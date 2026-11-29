@@ -4592,6 +4592,8 @@
                 "hint": "Répartissez le budget par poste (transport, logement, repas…) pour suivre le prévu et le réel de chacun.",
                 "label": "Poste",
                 "amount": "Prévu",
+                "category": "Catégorie du poste",
+                "noCategory": "Sans classement automatique",
                 "add": "Ajouter un poste",
                 "save": "Enregistrer",
                 "edit": "Modifier",

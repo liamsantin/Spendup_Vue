@@ -1,26 +1,44 @@
 <script setup lang="ts">
 /**
  * Postes d'un budget d'événement (transport, logement, repas…) : prévu / réel par poste avec jauge,
- * ajout, modification et suppression. Chaque action renvoie le budget à jour, transmis au parent par `update`.
+ * ajout, modification et suppression. Une catégorie facultative par poste y classe seules les dépenses rattachées.
+ * Chaque action renvoie le budget à jour, transmis au parent par `update`.
  */
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { calendarApi } from '@/features/calendar/api';
 import { formatOccurrenceAmount } from '@/features/calendar/occurrences';
 import type { CalendarBudgetLine, CalendarEventBudget } from '@/features/calendar/types';
+import { flattenCategories } from '@/features/categories/format';
+import { categorySelectItems } from '@/features/categories/payload';
+import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import { getErrorMessage } from '@/utils/errors/app-error';
 
 const props = defineProps<{ eventPublicId: string; budget: CalendarEventBudget }>();
 const emit = defineEmits<{ update: [budget: CalendarEventBudget] }>();
 
 const { t } = useI18n();
+const categoriesStore = useCategoriesStore();
+
+onMounted(() => {
+    if (!categoriesStore.initialized) void categoriesStore.loadList().catch(() => undefined);
+});
+
+const expenseTypes = new Set(['depense', 'mixte']);
+const categoryItems = computed(() => {
+    const roots = categoriesStore.items
+        .filter((item) => expenseTypes.has(item.type))
+        .map((root) => ({ ...root, children: (root.children ?? []).filter((child) => expenseTypes.has(child.type)) }));
+    return categorySelectItems(roots, { noneTitle: t('calendarPage.budget.lines.noCategory') });
+});
+const categoryNames = computed(() => new Map(flattenCategories(categoriesStore.items).map((c) => [c.publicId, c.name])));
 
 const acting = ref(false);
 const error = ref<string | null>(null);
 /** Poste en cours de modification (`new` : ajout). */
 const editingId = ref<string | null>(null);
-const draft = ref({ label: '', plannedAmount: '' });
+const draft = ref({ label: '', plannedAmount: '', categoryPublicId: '' });
 
 const lines = computed(() => props.budget.lines ?? []);
 const linesTotal = computed(() => lines.value.reduce((sum, line) => sum + line.plannedAmount, 0));
@@ -38,7 +56,11 @@ function width(line: CalendarBudgetLine): number {
 }
 
 function start(line?: CalendarBudgetLine) {
-    draft.value = { label: line?.label ?? '', plannedAmount: line ? String(line.plannedAmount) : '' };
+    draft.value = {
+        label: line?.label ?? '',
+        plannedAmount: line ? String(line.plannedAmount) : '',
+        categoryPublicId: line?.categoryPublicId ?? ''
+    };
     editingId.value = line?.publicId ?? 'new';
 }
 
@@ -58,7 +80,11 @@ async function run(action: () => Promise<CalendarEventBudget>) {
 
 function save() {
     if (!canSave.value) return;
-    const line = { label: draft.value.label.trim(), plannedAmount: Math.round(amount.value * 100) / 100 };
+    const line = {
+        label: draft.value.label.trim(),
+        plannedAmount: Math.round(amount.value * 100) / 100,
+        categoryPublicId: draft.value.categoryPublicId || null
+    };
     const id = editingId.value;
     void run(() =>
         id && id !== 'new'
@@ -82,7 +108,12 @@ function remove(line: CalendarBudgetLine) {
             <li v-for="line in lines" :key="line.publicId" class="cal-lines__item">
                 <template v-if="editingId !== line.publicId">
                     <div class="cal-lines__row">
-                        <span class="cal-lines__label">{{ line.label }}</span>
+                        <span class="cal-lines__label">
+                            {{ line.label }}
+                            <span v-if="line.categoryPublicId && categoryNames.get(line.categoryPublicId)" class="cal-lines__category">
+                                {{ categoryNames.get(line.categoryPublicId) }}
+                            </span>
+                        </span>
                         <span class="cal-lines__figures" :class="{ 'cal-lines__over': line.exceeded, 'cal-lines__near': line.warning }">
                             {{ t('calendarPage.budget.lines.spent', { spent: money(line.spent), planned: money(line.plannedAmount) }) }}
                         </span>
@@ -121,6 +152,13 @@ function remove(line: CalendarBudgetLine) {
                         inputmode="decimal"
                         :aria-label="t('calendarPage.budget.lines.amount')"
                     />
+                    <select
+                        v-model="draft.categoryPublicId"
+                        class="su-input cal-lines__input-category"
+                        :aria-label="t('calendarPage.budget.lines.category')"
+                    >
+                        <option v-for="item in categoryItems" :key="item.value" :value="item.value">{{ item.title }}</option>
+                    </select>
                     <button type="button" class="su-btn" :disabled="acting" @click="editingId = null">
                         {{ t('calendarPage.budget.lines.cancel') }}
                     </button>
@@ -146,6 +184,13 @@ function remove(line: CalendarBudgetLine) {
                 :placeholder="t('calendarPage.budget.lines.amount')"
                 :aria-label="t('calendarPage.budget.lines.amount')"
             />
+            <select
+                v-model="draft.categoryPublicId"
+                class="su-input cal-lines__input-category"
+                :aria-label="t('calendarPage.budget.lines.category')"
+            >
+                <option v-for="item in categoryItems" :key="item.value" :value="item.value">{{ item.title }}</option>
+            </select>
             <button type="button" class="su-btn" :disabled="acting" @click="editingId = null">
                 {{ t('calendarPage.budget.lines.cancel') }}
             </button>
@@ -230,5 +275,15 @@ function remove(line: CalendarBudgetLine) {
 
 .cal-lines__input-amount {
     flex: 1 1 90px;
+}
+
+.cal-lines__input-category {
+    flex: 2 1 140px;
+}
+
+.cal-lines__category {
+    margin-left: 6px;
+    font-size: 12px;
+    opacity: 0.7;
 }
 </style>

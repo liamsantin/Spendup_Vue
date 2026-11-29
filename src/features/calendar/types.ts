@@ -336,7 +336,12 @@ export type CalendarBudgetLine = {
     count: number;
     /** Presque atteint : au moins 80 % du prévu sans le dépasser. */
     warning?: boolean;
+    /** Catégorie de dépense du poste (sous-catégories comprises) : les dépenses rattachées s'y classent seules. */
+    categoryPublicId?: string | null;
 };
+
+/** Saisie d'un poste : libellé, montant prévu, catégorie de classement automatique (facultative). */
+export type CalendarBudgetLineInput = { label: string; plannedAmount: number; categoryPublicId?: string | null };
 
 /** Prévu / réel d'un événement (`GET /api/calendar-events/{id}/budget`). */
 export type CalendarEventBudget = {

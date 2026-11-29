@@ -12,6 +12,20 @@ const api = vi.hoisted(() => ({
 }));
 
 vi.mock('@/features/calendar/api', () => ({ calendarApi: api }));
+const categories = vi.hoisted(() => ({
+    initialized: true,
+    loadList: vi.fn(),
+    items: [
+        {
+            publicId: 'C-FOOD',
+            name: 'Alimentation',
+            type: 'depense',
+            children: [{ publicId: 'C-RESTO', name: 'Restaurant', type: 'depense', children: [] }]
+        },
+        { publicId: 'C-SALARY', name: 'Salaire', type: 'revenu', children: [] }
+    ]
+}));
+vi.mock('@/features/categories/stores/categories-store', () => ({ useCategoriesStore: () => categories }));
 vi.mock('vue-i18n', async (importOriginal) => ({
     ...(await importOriginal<typeof import('vue-i18n')>()),
     useI18n: () => ({
@@ -86,7 +100,7 @@ describe('CalendarEventBudget — postes', () => {
         await wrapper.find('input.cal-lines__input-amount').setValue('600,5');
         await wrapper.find('form.cal-lines__form').trigger('submit');
         await flushPromises();
-        expect(api.addBudgetLine).toHaveBeenCalledWith('EVT', { label: 'Logement', plannedAmount: 600.5 });
+        expect(api.addBudgetLine).toHaveBeenCalledWith('EVT', { label: 'Logement', plannedAmount: 600.5, categoryPublicId: null });
         expect(wrapper.text()).toContain('Logement');
 
         await wrapper.find('select.cal-budget__line').setValue('L1');
@@ -114,6 +128,31 @@ describe('CalendarEventBudget — postes', () => {
         expect(wrapper.find('.cal-lines__figures').classes()).toContain('cal-lines__near');
     });
 
+    it('choisit la catégorie de classement automatique d’un poste (dépenses seulement)', async () => {
+        const withLine = { ...base, lines: [lodging] };
+        api.eventBudget.mockResolvedValue(withLine);
+        api.budgetSuggestions.mockResolvedValue({ items: [] });
+        api.updateBudgetLine.mockResolvedValue({ ...withLine, lines: [{ ...lodging, categoryPublicId: 'C-RESTO' }] });
+        const wrapper = mount(BudgetSection, { props: { eventPublicId: 'EVT' }, global: { stubs } });
+        await flushPromises();
+
+        await wrapper
+            .findAll('button')
+            .find((b) => b.text() === 'calendarPage.budget.lines.edit')!
+            .trigger('click');
+        const select = wrapper.find('select.cal-lines__input-category');
+        expect(select.findAll('option').map((o) => o.attributes('value'))).toEqual(['', 'C-FOOD', 'C-RESTO']);
+        await select.setValue('C-RESTO');
+        await wrapper.find('form.cal-lines__form').trigger('submit');
+        await flushPromises();
+        expect(api.updateBudgetLine).toHaveBeenCalledWith('EVT', 'L1', {
+            label: 'Logement',
+            plannedAmount: 600,
+            categoryPublicId: 'C-RESTO'
+        });
+        expect(wrapper.find('.cal-lines__category').text()).toBe('Restaurant');
+    });
+
     it('modifie et supprime un poste', async () => {
         const withLine = { ...base, lines: [lodging] };
         api.eventBudget.mockResolvedValue(withLine);
@@ -133,7 +172,7 @@ describe('CalendarEventBudget — postes', () => {
         await wrapper.find('input.cal-lines__input-amount').setValue('800');
         await wrapper.find('form.cal-lines__form').trigger('submit');
         await flushPromises();
-        expect(api.updateBudgetLine).toHaveBeenCalledWith('EVT', 'L1', { label: 'Hôtels', plannedAmount: 800 });
+        expect(api.updateBudgetLine).toHaveBeenCalledWith('EVT', 'L1', { label: 'Hôtels', plannedAmount: 800, categoryPublicId: null });
         expect(wrapper.text()).toContain('Hôtels');
 
         await wrapper

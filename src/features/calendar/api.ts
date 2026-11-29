@@ -2,6 +2,7 @@ import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import type {
     CalendarEvent,
     CalendarBudgetTransaction,
+    CalendarBudgetLineInput,
     CalendarEventBudget,
     CalendarBudgetSplit,
     CalendarEventSavingsGoal,
@@ -141,14 +142,14 @@ export const calendarApi = {
         ) as Promise<CalendarEventBudget>;
     },
 
-    addBudgetLine(eventPublicId: string, line: { label: string; plannedAmount: number }) {
+    addBudgetLine(eventPublicId: string, line: CalendarBudgetLineInput) {
         return fetchWrapper.post(
             `/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/lines`,
             line
         ) as Promise<CalendarEventBudget>;
     },
 
-    updateBudgetLine(eventPublicId: string, linePublicId: string, line: { label: string; plannedAmount: number }) {
+    updateBudgetLine(eventPublicId: string, linePublicId: string, line: CalendarBudgetLineInput) {
         return fetchWrapper.put(
             `/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/lines/${encodeURIComponent(linePublicId)}`,
             line

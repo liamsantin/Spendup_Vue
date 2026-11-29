@@ -4592,6 +4592,8 @@
                 "hint": "Split the budget into lines (transport, lodging, meals…) to track planned and actual spending for each.",
                 "label": "Line",
                 "amount": "Planned",
+                "category": "Line category",
+                "noCategory": "No automatic sorting",
                 "add": "Add a line",
                 "save": "Save",
                 "edit": "Edit",
