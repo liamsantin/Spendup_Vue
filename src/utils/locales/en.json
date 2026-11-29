@@ -4425,6 +4425,14 @@
             "debts": "Debts created",
             "debtLine": "{from}: {amount} (repaid {repaid})",
             "report": "Download the report (PDF)",
+            "share": "Share",
+            "shareValue": "Share value",
+            "shareModes": {
+                "equal": "Equal share",
+                "percent": "Percentage",
+                "fixed": "Fixed amount"
+            },
+            "exceeded": "The chosen shares exceed the total: they are scaled down and the others pay nothing.",
             "roles": {
                 "organisateur": "Organizer",
                 "participant": "Participant",

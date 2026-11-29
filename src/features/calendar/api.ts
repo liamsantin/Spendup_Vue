@@ -208,6 +208,14 @@ export const calendarApi = {
         ) as Promise<CalendarBudgetSplit>;
     },
 
+    /** Part d'un invité : pourcentage ou montant fixe ; `{}` revient à la part égale. */
+    setSplitShare(eventPublicId: string, userPublicId: string, share: { percent?: number; fixedAmount?: number }) {
+        return fetchWrapper.put(
+            `/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/split/shares/${encodeURIComponent(userPublicId)}`,
+            share
+        ) as Promise<CalendarBudgetSplit>;
+    },
+
     setParticipantRole(eventPublicId: string, userPublicId: string, role: CalendarSplitRole) {
         return fetchWrapper.put(
             `/api/calendar-events/${encodeURIComponent(eventPublicId)}/participants/${encodeURIComponent(userPublicId)}/role`,

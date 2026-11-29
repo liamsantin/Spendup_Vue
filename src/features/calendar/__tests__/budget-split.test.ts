@@ -6,6 +6,7 @@ const api = vi.hoisted(() => ({
     budgetSplit: vi.fn(),
     createSplitDebts: vi.fn(),
     setParticipantRole: vi.fn(),
+    setSplitShare: vi.fn(),
     budgetReportPdf: vi.fn(),
     eventSavingsGoal: vi.fn(),
     createEventSavingsGoal: vi.fn(),
@@ -101,6 +102,39 @@ describe('CalendarEventSplit', () => {
         await flushPromises();
         expect(api.createSplitDebts).toHaveBeenCalledWith('EVT', '2026-12-31');
         expect(wrapper.text()).toContain('calendarPage.split.debtLine');
+    });
+
+    it('fixe une part en pourcentage ou montant, revient à la part égale et signale un dépassement', async () => {
+        api.budgetSplit.mockResolvedValue(split);
+        api.setSplitShare.mockResolvedValue({
+            ...split,
+            sharesExceedTotal: true,
+            people: split.people.map((p) => (p.userPublicId === 'U2' ? { ...p, sharePercent: 50 } : p))
+        });
+        const wrapper = mount(CalendarEventSplit, { props: { eventPublicId: 'EVT', title: 'Week-end ski' }, global: { stubs } });
+        await flushPromises();
+
+        // L'organisateur n'a pas de part réglable.
+        expect(wrapper.findAll('select.cal-split__mode')).toHaveLength(2);
+        expect(wrapper.find('input.cal-split__value').exists()).toBe(false);
+
+        // Choisir « pourcentage » attend la valeur avant d'enregistrer.
+        await wrapper.findAll('select.cal-split__mode')[0]!.setValue('percent');
+        expect(api.setSplitShare).not.toHaveBeenCalled();
+        await wrapper.find('input.cal-split__value').setValue('50');
+        await flushPromises();
+        expect(api.setSplitShare).toHaveBeenCalledWith('EVT', 'U2', { percent: 50 });
+        expect(wrapper.text()).toContain('calendarPage.split.exceeded');
+        expect((wrapper.find('input.cal-split__value').element as HTMLInputElement).value).toBe('50');
+
+        await wrapper.findAll('select.cal-split__mode')[1]!.setValue('fixed');
+        await wrapper.findAll('input.cal-split__value')[1]!.setValue('30');
+        await flushPromises();
+        expect(api.setSplitShare).toHaveBeenLastCalledWith('EVT', 'U3', { fixedAmount: 30 });
+
+        await wrapper.findAll('select.cal-split__mode')[0]!.setValue('equal');
+        await flushPromises();
+        expect(api.setSplitShare).toHaveBeenLastCalledWith('EVT', 'U2', {});
     });
 
     it('n’affiche pas le partage pour une seule personne', async () => {

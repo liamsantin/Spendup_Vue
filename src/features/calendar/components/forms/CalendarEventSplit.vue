@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Partage des frais d'un événement à budget (phase 5) : rôle de chaque invité, payé / part / reste par personne,
+ * Partage des frais d'un événement à budget (phase 5) : rôle et part (égale, pourcentage, montant fixe) de chaque invité, payé / part / reste par personne,
  * remboursements proposés et création des dettes partagées dues à l'organisateur. Le bilan PDF se télécharge ici.
  */
 import { computed, onMounted, ref, watch } from 'vue';
@@ -13,7 +13,8 @@ import {
     CALENDAR_SPLIT_ROLES,
     type CalendarBudgetSplit,
     type CalendarSplitPerson,
-    type CalendarSplitRole
+    type CalendarSplitRole,
+    type CalendarSplitShareMode
 } from '@/features/calendar/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
 
@@ -28,6 +29,7 @@ const error = ref<string | null>(null);
 const dueDate = ref('');
 
 const roleItems = computed(() => CALENDAR_SPLIT_ROLES.map((value) => ({ title: t(`calendarPage.split.roles.${value}`), value })));
+const SHARE_MODES: CalendarSplitShareMode[] = ['equal', 'percent', 'fixed'];
 const creatable = computed(() => split.value?.transfers.filter((x) => x.canCreate) ?? []);
 const names = computed(() => new Map((split.value?.people ?? []).map((p) => [p.userPublicId, p.displayName])));
 
@@ -68,6 +70,51 @@ async function run(action: () => Promise<void>) {
     } finally {
         acting.value = false;
     }
+}
+
+/** Mode choisi mais pas encore enregistré (pourcentage ou montant en attente de sa valeur). */
+const pendingMode = ref<Record<string, CalendarSplitShareMode>>({});
+
+/** Un invité prend une part réglable s'il est encore participant et que son rôle partage les frais. */
+function shareEditable(person: CalendarSplitPerson): boolean {
+    return editable(person) && person.sharesCost && person.role !== 'observateur';
+}
+
+function shareMode(person: CalendarSplitPerson): CalendarSplitShareMode {
+    const pending = pendingMode.value[person.userPublicId];
+    if (pending) return pending;
+    if (person.sharePercent != null) return 'percent';
+    if (person.shareFixedAmount != null) return 'fixed';
+    return 'equal';
+}
+
+function shareValue(person: CalendarSplitPerson): number | '' {
+    const mode = shareMode(person);
+    if (mode === 'percent') return person.sharePercent ?? '';
+    if (mode === 'fixed') return person.shareFixedAmount ?? '';
+    return '';
+}
+
+function saveShare(person: CalendarSplitPerson, share: { percent?: number; fixedAmount?: number }) {
+    void run(async () => {
+        split.value = await calendarApi.setSplitShare(props.eventPublicId, person.userPublicId, share);
+        delete pendingMode.value[person.userPublicId];
+    });
+}
+
+function setShareMode(person: CalendarSplitPerson, mode: CalendarSplitShareMode) {
+    if (mode === shareMode(person)) return;
+    if (mode === 'equal') {
+        saveShare(person, {});
+        return;
+    }
+    pendingMode.value = { ...pendingMode.value, [person.userPublicId]: mode };
+}
+
+function setShareValue(person: CalendarSplitPerson, raw: string) {
+    const value = Number(raw);
+    if (raw.trim() === '' || !Number.isFinite(value) || value <= 0) return;
+    saveShare(person, shareMode(person) === 'percent' ? { percent: value } : { fixedAmount: value });
 }
 
 function setRole(person: CalendarSplitPerson, role: CalendarSplitRole) {
@@ -141,6 +188,32 @@ defineExpose({ reload: load });
                             />
                         </div>
                         <span v-else class="cal-split__meta">{{ roleLabel(person.role) }}</span>
+                        <div v-if="shareEditable(person)" class="cal-split__share">
+                            <select
+                                class="su-input cal-split__mode"
+                                :aria-label="t('calendarPage.split.share')"
+                                :value="shareMode(person)"
+                                :disabled="acting"
+                                @change="setShareMode(person, ($event.target as HTMLSelectElement).value as CalendarSplitShareMode)"
+                            >
+                                <option v-for="mode in SHARE_MODES" :key="mode" :value="mode">
+                                    {{ t(`calendarPage.split.shareModes.${mode}`) }}
+                                </option>
+                            </select>
+                            <input
+                                v-if="shareMode(person) !== 'equal'"
+                                type="number"
+                                min="0.01"
+                                :max="shareMode(person) === 'percent' ? 100 : undefined"
+                                step="0.01"
+                                class="su-input cal-split__value"
+                                :aria-label="t('calendarPage.split.shareValue')"
+                                :value="shareValue(person)"
+                                :disabled="acting"
+                                @change="setShareValue(person, ($event.target as HTMLInputElement).value)"
+                            />
+                            <span v-if="shareMode(person) === 'percent'" class="cal-split__meta">%</span>
+                        </div>
                         <span class="cal-split__balance" :class="{ 'is-owed': person.outstanding > 0, 'is-owing': person.outstanding < 0 }">
                             {{
                                 person.outstanding === 0
@@ -150,6 +223,7 @@ defineExpose({ reload: load });
                         </span>
                     </li>
                 </ul>
+                <p v-if="split.sharesExceedTotal" class="cal-split__hint cal-split__warn">{{ t('calendarPage.split.exceeded') }}</p>
 
                 <template v-if="split.transfers.length">
                     <h4 class="cal-split__sub">{{ t('calendarPage.split.transfers') }}</h4>
@@ -254,6 +328,26 @@ defineExpose({ reload: load });
 .cal-split__role {
     flex: 0 0 170px;
     max-width: 170px;
+}
+
+.cal-split__share {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+}
+
+.cal-split__mode {
+    width: 140px;
+}
+
+.cal-split__value {
+    width: 90px;
+}
+
+.cal-split__warn {
+    color: var(--danger, #9b2c2c);
+    opacity: 1;
 }
 
 .cal-split__balance {

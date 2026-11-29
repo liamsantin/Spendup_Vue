@@ -4425,6 +4425,14 @@
             "debts": "Dettes créées",
             "debtLine": "{from} : {amount} (remboursé {repaid})",
             "report": "Télécharger le bilan (PDF)",
+            "share": "Part",
+            "shareValue": "Valeur de la part",
+            "shareModes": {
+                "equal": "Part égale",
+                "percent": "Pourcentage",
+                "fixed": "Montant fixe"
+            },
+            "exceeded": "Les parts choisies dépassent le total : elles sont réduites en proportion et les autres ne paient rien.",
             "roles": {
                 "organisateur": "Organisateur",
                 "participant": "Participant",

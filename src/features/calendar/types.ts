@@ -349,7 +349,13 @@ export type CalendarSplitPerson = {
     share: number;
     balance: number;
     outstanding: number;
+    /** Part choisie par l'organisateur ; les deux nuls : part égale du reste. */
+    sharePercent?: number | null;
+    shareFixedAmount?: number | null;
 };
+
+/** Mode de part d'un invité dans le partage des frais. */
+export type CalendarSplitShareMode = 'equal' | 'percent' | 'fixed';
 
 /** Remboursement proposé ; `blockedReason` : `notCreditor` ou `notFriend` quand `canCreate` est faux. */
 export type CalendarSplitTransfer = {
@@ -372,13 +378,17 @@ export type CalendarSplitDebt = {
     status: string;
 };
 
-/** Partage des frais à parts égales (`GET /api/calendar-events/{id}/budget/split`). */
+/**
+ * Partage des frais (`GET /api/calendar-events/{id}/budget/split`) : parts choisies d'abord, le reste à parts égales.
+ * `sharesExceedTotal` : les parts choisies dépassent le total et ont été réduites en proportion.
+ */
 export type CalendarBudgetSplit = {
     currency: string;
     total: number;
     people: CalendarSplitPerson[];
     transfers: CalendarSplitTransfer[];
     debts: CalendarSplitDebt[];
+    sharesExceedTotal?: boolean;
 };
 
 /** Objectif d'épargne dédié (`goal` null sans objectif) et proposition ; `suggestedTargetDate` null si l'événement a commencé. */
