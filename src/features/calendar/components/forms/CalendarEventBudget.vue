@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * Budget d'un événement (phase 5) : prévu / réel avec jauge, dépenses rattachées, suggestions sur la période.
+ * Budget d'un événement (phase 5) : prévu / réel avec jauge, dépenses rattachées, suggestions sur la période,
+ * puis partage des frais, objectif d'épargne dédié et bilan PDF.
  * Chargé à l'ouverture d'un événement existant ; une absence de budget (404) affiche le formulaire d'ajout.
  */
 import { computed, onMounted, ref, watch } from 'vue';
@@ -8,11 +9,13 @@ import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { calendarApi } from '@/features/calendar/api';
+import CalendarEventGoal from '@/features/calendar/components/forms/CalendarEventGoal.vue';
+import CalendarEventSplit from '@/features/calendar/components/forms/CalendarEventSplit.vue';
 import { formatOccurrenceAmount } from '@/features/calendar/occurrences';
 import { CALENDAR_BUDGET_TYPES, type CalendarBudgetTransaction, type CalendarEventBudget } from '@/features/calendar/types';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 
-const props = defineProps<{ eventPublicId: string }>();
+const props = defineProps<{ eventPublicId: string; title?: string }>();
 
 const { t } = useI18n();
 
@@ -22,6 +25,7 @@ const loading = ref(true);
 const acting = ref(false);
 const error = ref<string | null>(null);
 const editing = ref(false);
+const splitRef = ref<{ reload: () => Promise<void> } | null>(null);
 const draft = ref({ eventType: 'other', plannedBudget: '', notes: '' });
 
 const typeItems = computed(() => CALENDAR_BUDGET_TYPES.map((value) => ({ title: t(`calendarPage.budget.types.${value}`), value })));
@@ -95,6 +99,7 @@ function attach(transaction: CalendarBudgetTransaction) {
     void run(async () => {
         budget.value = await calendarApi.attachBudgetTransaction(props.eventPublicId, transaction.publicId);
         suggestions.value = suggestions.value.filter((item) => item.publicId !== transaction.publicId);
+        await splitRef.value?.reload();
     });
 }
 
@@ -102,6 +107,7 @@ function detach(transaction: CalendarBudgetTransaction) {
     void run(async () => {
         budget.value = await calendarApi.detachBudgetTransaction(props.eventPublicId, transaction.publicId);
         suggestions.value = (await calendarApi.budgetSuggestions(props.eventPublicId)).items;
+        await splitRef.value?.reload();
     });
 }
 
@@ -202,6 +208,9 @@ watch(
                     </li>
                 </ul>
             </template>
+
+            <CalendarEventSplit ref="splitRef" :event-public-id="eventPublicId" :title="title ?? ''" />
+            <CalendarEventGoal :event-public-id="eventPublicId" />
 
             <button type="button" class="su-link cal-budget__remove" :disabled="acting" @click="removeBudget">
                 {{ t('calendarPage.budget.remove') }}

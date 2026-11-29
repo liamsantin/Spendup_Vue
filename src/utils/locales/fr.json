@@ -4410,6 +4410,43 @@
         }
     },
     "calendarPage": {
+        "split": {
+            "title": "Partage des frais",
+            "alone": "Invitez des participants pour partager les frais.",
+            "figures": "payé {paid} · part {share}",
+            "role": "Rôle",
+            "formerGuest": "Ancien invité",
+            "settled": "Réglé",
+            "transfers": "Remboursements",
+            "owes": "{from} doit {amount} à {to}",
+            "balanced": "Tout le monde est quitte.",
+            "dueDate": "Échéance (facultative)",
+            "createDebts": "Créer la dette | Créer les {count} dettes",
+            "debts": "Dettes créées",
+            "debtLine": "{from} : {amount} (remboursé {repaid})",
+            "report": "Télécharger le bilan (PDF)",
+            "roles": {
+                "organisateur": "Organisateur",
+                "participant": "Participant",
+                "payeur": "Payeur seulement",
+                "beneficiaire": "Bénéficiaire",
+                "observateur": "Observateur"
+            },
+            "blocked": {
+                "notCreditor": "à régler par la personne concernée",
+                "notFriend": "pas dans vos amis"
+            }
+        },
+        "goal": {
+            "title": "Objectif d'épargne",
+            "monthly": "Il reste {amount} par mois à mettre de côté d'ici le {date}.",
+            "unlink": "Retirer le lien",
+            "suggestion": "Épargner {amount} d'ici le {date}, soit {monthly} par mois.",
+            "create": "Créer l'objectif",
+            "started": "L'événement a commencé : plus d'objectif à créer.",
+            "existing": "Lier un objectif existant",
+            "link": "Lier"
+        },
         "guests": {
             "title": "Invités",
             "summary": "{accepted} oui · {maybe} peut-être · {pending} en attente",

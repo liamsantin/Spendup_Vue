@@ -3,6 +3,9 @@ import type {
     CalendarEvent,
     CalendarBudgetTransaction,
     CalendarEventBudget,
+    CalendarBudgetSplit,
+    CalendarEventSavingsGoal,
+    CalendarSplitRole,
     SetCalendarEventBudgetPayload,
     CalendarForecast,
     CalendarEventScope,
@@ -191,6 +194,54 @@ export const calendarApi = {
     /** Réglages du destinataire : couleur (vide = celle du propriétaire), masquage. */
     updateMyShare(calendarPublicId: string, payload: { color?: string; isHidden?: boolean }) {
         return fetchWrapper.patch(`/api/calendars/${encodeURIComponent(calendarPublicId)}/shares/me`, payload) as Promise<CalendarInfo>;
+    },
+
+    budgetSplit(eventPublicId: string) {
+        return fetchWrapper.get(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/split`) as Promise<CalendarBudgetSplit>;
+    },
+
+    /** Crée les dettes partagées dues à l'appelant ; échéance optionnelle (`yyyy-MM-dd`). */
+    createSplitDebts(eventPublicId: string, dueDate?: string) {
+        return fetchWrapper.post(
+            `/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/split/debts`,
+            dueDate ? { dueDate } : {}
+        ) as Promise<CalendarBudgetSplit>;
+    },
+
+    setParticipantRole(eventPublicId: string, userPublicId: string, role: CalendarSplitRole) {
+        return fetchWrapper.put(
+            `/api/calendar-events/${encodeURIComponent(eventPublicId)}/participants/${encodeURIComponent(userPublicId)}/role`,
+            { role }
+        ) as Promise<CalendarParticipantList>;
+    },
+
+    eventSavingsGoal(eventPublicId: string) {
+        return fetchWrapper.get(
+            `/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/savings-goal`
+        ) as Promise<CalendarEventSavingsGoal>;
+    },
+
+    /** Crée un objectif dédié ; sans valeur, la proposition du serveur (budget prévu, veille du début). */
+    createEventSavingsGoal(eventPublicId: string, payload: { name?: string; targetAmount?: number; targetDate?: string } = {}) {
+        return fetchWrapper.post(
+            `/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/savings-goal`,
+            payload
+        ) as Promise<CalendarEventSavingsGoal>;
+    },
+
+    linkEventSavingsGoal(eventPublicId: string, goalPublicId: string) {
+        return fetchWrapper.put(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/savings-goal`, {
+            goalPublicId
+        }) as Promise<CalendarEventSavingsGoal>;
+    },
+
+    unlinkEventSavingsGoal(eventPublicId: string) {
+        return fetchWrapper.delete(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/savings-goal`) as Promise<void>;
+    },
+
+    /** Bilan PDF de l'événement. */
+    budgetReportPdf(eventPublicId: string) {
+        return fetchWrapper.getBlob(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/report.pdf`);
     },
 
     budgetSuggestions(eventPublicId: string) {

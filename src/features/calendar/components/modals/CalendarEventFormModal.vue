@@ -259,7 +259,7 @@ function onScope(scope: CalendarEventScope) {
             :is-organizer="canEdit"
             @responded="emit('changed')"
         />
-        <CalendarEventBudget v-if="isEdit && event && !loading && canEdit" :event-public-id="event.publicId" />
+        <CalendarEventBudget v-if="isEdit && event && !loading && canEdit" :event-public-id="event.publicId" :title="event.title" />
 
         <template #footer="{ close }">
             <button v-if="isEdit && event && canEdit" type="button" class="su-btn su-btn--danger" :disabled="acting" @click="onDelete">

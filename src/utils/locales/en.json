@@ -4410,6 +4410,43 @@
         }
     },
     "calendarPage": {
+        "split": {
+            "title": "Cost sharing",
+            "alone": "Invite participants to share the costs.",
+            "figures": "paid {paid} · share {share}",
+            "role": "Role",
+            "formerGuest": "Former guest",
+            "settled": "Settled",
+            "transfers": "Repayments",
+            "owes": "{from} owes {amount} to {to}",
+            "balanced": "Everyone is even.",
+            "dueDate": "Due date (optional)",
+            "createDebts": "Create the debt | Create the {count} debts",
+            "debts": "Debts created",
+            "debtLine": "{from}: {amount} (repaid {repaid})",
+            "report": "Download the report (PDF)",
+            "roles": {
+                "organisateur": "Organizer",
+                "participant": "Participant",
+                "payeur": "Payer only",
+                "beneficiaire": "Beneficiary",
+                "observateur": "Observer"
+            },
+            "blocked": {
+                "notCreditor": "to be settled by the person concerned",
+                "notFriend": "not in your friends"
+            }
+        },
+        "goal": {
+            "title": "Savings goal",
+            "monthly": "{amount} a month left to put aside by {date}.",
+            "unlink": "Unlink",
+            "suggestion": "Save {amount} by {date}, i.e. {monthly} a month.",
+            "create": "Create the goal",
+            "started": "The event has started: no goal to create.",
+            "existing": "Link an existing goal",
+            "link": "Link"
+        },
         "guests": {
             "title": "Guests",
             "summary": "{accepted} yes · {maybe} maybe · {pending} pending",

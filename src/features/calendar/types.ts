@@ -1,3 +1,5 @@
+import type { SavingsGoal } from '@/features/savings-goals/types';
+
 /** Sources financières projetées par l'API (`ICalendarSourceProvider`). */
 export const CALENDAR_SOURCE_KEYS = [
     'recurringExpense',
@@ -331,6 +333,62 @@ export type CalendarEventBudget = {
     percent: number | null;
     exceeded: boolean;
     transactions: CalendarBudgetTransaction[];
+};
+
+/** Rôles attribuables pour le partage des frais (`organisateur` ne l'est pas). */
+export const CALENDAR_SPLIT_ROLES = ['participant', 'payeur', 'beneficiaire', 'observateur'] as const;
+export type CalendarSplitRole = (typeof CALENDAR_SPLIT_ROLES)[number];
+
+/** Personne du partage. `role` null : n'est plus participant mais garde une dette liée. `outstanding` positif : on lui doit. */
+export type CalendarSplitPerson = {
+    userPublicId: string;
+    displayName: string;
+    role: string | null;
+    sharesCost: boolean;
+    paid: number;
+    share: number;
+    balance: number;
+    outstanding: number;
+};
+
+/** Remboursement proposé ; `blockedReason` : `notCreditor` ou `notFriend` quand `canCreate` est faux. */
+export type CalendarSplitTransfer = {
+    fromUserPublicId: string;
+    fromName: string;
+    toUserPublicId: string;
+    toName: string;
+    amount: number;
+    canCreate: boolean;
+    blockedReason: string | null;
+};
+
+export type CalendarSplitDebt = {
+    publicId: string;
+    debtorUserPublicId: string;
+    creditorUserPublicId: string;
+    amount: number;
+    repaidAmount: number;
+    currency: string;
+    status: string;
+};
+
+/** Partage des frais à parts égales (`GET /api/calendar-events/{id}/budget/split`). */
+export type CalendarBudgetSplit = {
+    currency: string;
+    total: number;
+    people: CalendarSplitPerson[];
+    transfers: CalendarSplitTransfer[];
+    debts: CalendarSplitDebt[];
+};
+
+/** Objectif d'épargne dédié (`goal` null sans objectif) et proposition ; `suggestedTargetDate` null si l'événement a commencé. */
+export type CalendarEventSavingsGoal = {
+    goal: SavingsGoal | null;
+    currency: string;
+    suggestedTarget: number;
+    suggestedTargetDate: string | null;
+    monthsLeft: number | null;
+    monthlyNeeded: number | null;
 };
 
 export type SetCalendarEventBudgetPayload = { eventType: string; plannedBudget: number; currency?: string; notes?: string };
