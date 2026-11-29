@@ -4586,6 +4586,22 @@
             "attach": "Link",
             "detach": "Unlink",
             "remove": "Remove budget",
+            "lines": {
+                "title": "Budget lines",
+                "hint": "Split the budget into lines (transport, lodging, meals…) to track planned and actual spending for each.",
+                "label": "Line",
+                "amount": "Planned",
+                "add": "Add a line",
+                "save": "Save",
+                "edit": "Edit",
+                "remove": "Remove",
+                "cancel": "Cancel",
+                "spent": "{spent} / {planned}",
+                "unassigned": "Unassigned: {amount}",
+                "exceedPlanned": "The lines add up to {amount}, more than the planned budget.",
+                "line": "Expense line",
+                "none": "Unassigned"
+            },
             "types": {
                 "vacances": "Holiday",
                 "demenagement": "Move",

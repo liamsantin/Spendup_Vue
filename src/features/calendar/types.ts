@@ -320,6 +320,20 @@ export type CalendarBudgetTransaction = {
     amount: number;
     currency: string;
     transactionType: string;
+    /** Poste du budget ; nul ou absent : hors poste (ou suggestion). */
+    linePublicId?: string | null;
+};
+
+/** Prévu / réel d'un poste du budget (transport, logement…). */
+export type CalendarBudgetLine = {
+    publicId: string;
+    label: string;
+    plannedAmount: number;
+    spent: number;
+    remaining: number;
+    percent: number | null;
+    exceeded: boolean;
+    count: number;
 };
 
 /** Prévu / réel d'un événement (`GET /api/calendar-events/{id}/budget`). */
@@ -333,6 +347,11 @@ export type CalendarEventBudget = {
     percent: number | null;
     exceeded: boolean;
     transactions: CalendarBudgetTransaction[];
+    lines?: CalendarBudgetLine[];
+    /** Dépensé hors poste. */
+    unassignedSpent?: number;
+    /** La somme des postes dépasse le budget prévu. */
+    linesExceedPlanned?: boolean;
 };
 
 /** Rôles attribuables pour le partage des frais (`organisateur` ne l'est pas). */

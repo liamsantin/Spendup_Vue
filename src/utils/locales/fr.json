@@ -4586,6 +4586,22 @@
             "attach": "Rattacher",
             "detach": "Détacher",
             "remove": "Supprimer le budget",
+            "lines": {
+                "title": "Postes",
+                "hint": "Répartissez le budget par poste (transport, logement, repas…) pour suivre le prévu et le réel de chacun.",
+                "label": "Poste",
+                "amount": "Prévu",
+                "add": "Ajouter un poste",
+                "save": "Enregistrer",
+                "edit": "Modifier",
+                "remove": "Supprimer",
+                "cancel": "Annuler",
+                "spent": "{spent} / {planned}",
+                "unassigned": "Hors poste : {amount}",
+                "exceedPlanned": "La somme des postes ({amount}) dépasse le budget prévu.",
+                "line": "Poste de la dépense",
+                "none": "Hors poste"
+            },
             "types": {
                 "vacances": "Vacances",
                 "demenagement": "Déménagement",

@@ -126,10 +126,39 @@ export const calendarApi = {
         return fetchWrapper.delete(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget`) as Promise<void>;
     },
 
-    attachBudgetTransaction(eventPublicId: string, transactionPublicId: string) {
+    attachBudgetTransaction(eventPublicId: string, transactionPublicId: string, linePublicId?: string | null) {
         return fetchWrapper.post(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/transactions`, {
-            transactionPublicId
+            transactionPublicId,
+            ...(linePublicId ? { linePublicId } : {})
         }) as Promise<CalendarEventBudget>;
+    },
+
+    /** Classe une dépense rattachée dans un poste (`null` : hors poste). */
+    setBudgetTransactionLine(eventPublicId: string, transactionPublicId: string, linePublicId: string | null) {
+        return fetchWrapper.put(
+            `/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/transactions/${encodeURIComponent(transactionPublicId)}/line`,
+            { linePublicId }
+        ) as Promise<CalendarEventBudget>;
+    },
+
+    addBudgetLine(eventPublicId: string, line: { label: string; plannedAmount: number }) {
+        return fetchWrapper.post(
+            `/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/lines`,
+            line
+        ) as Promise<CalendarEventBudget>;
+    },
+
+    updateBudgetLine(eventPublicId: string, linePublicId: string, line: { label: string; plannedAmount: number }) {
+        return fetchWrapper.put(
+            `/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/lines/${encodeURIComponent(linePublicId)}`,
+            line
+        ) as Promise<CalendarEventBudget>;
+    },
+
+    deleteBudgetLine(eventPublicId: string, linePublicId: string) {
+        return fetchWrapper.delete(
+            `/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/lines/${encodeURIComponent(linePublicId)}`
+        ) as Promise<CalendarEventBudget>;
     },
 
     detachBudgetTransaction(eventPublicId: string, transactionPublicId: string) {

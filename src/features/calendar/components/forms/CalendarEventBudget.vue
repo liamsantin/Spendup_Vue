@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Budget d'un événement (phase 5) : prévu / réel avec jauge, dépenses rattachées, suggestions sur la période,
+ * Budget d'un événement (phase 5) : prévu / réel avec jauge, postes, dépenses rattachées (classées par poste), suggestions sur la période,
  * puis partage des frais, objectif d'épargne dédié et bilan PDF.
  * Chargé à l'ouverture d'un événement existant ; une absence de budget (404) affiche le formulaire d'ajout.
  */
@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { calendarApi } from '@/features/calendar/api';
+import CalendarEventBudgetLines from '@/features/calendar/components/forms/CalendarEventBudgetLines.vue';
 import CalendarEventGoal from '@/features/calendar/components/forms/CalendarEventGoal.vue';
 import CalendarEventSplit from '@/features/calendar/components/forms/CalendarEventSplit.vue';
 import { formatOccurrenceAmount } from '@/features/calendar/occurrences';
@@ -103,6 +104,12 @@ function attach(transaction: CalendarBudgetTransaction) {
     });
 }
 
+function setLine(transaction: CalendarBudgetTransaction, linePublicId: string) {
+    void run(async () => {
+        budget.value = await calendarApi.setBudgetTransactionLine(props.eventPublicId, transaction.publicId, linePublicId || null);
+    });
+}
+
 function detach(transaction: CalendarBudgetTransaction) {
     void run(async () => {
         budget.value = await calendarApi.detachBudgetTransaction(props.eventPublicId, transaction.publicId);
@@ -182,6 +189,8 @@ watch(
                 }}
             </p>
 
+            <CalendarEventBudgetLines :event-public-id="eventPublicId" :budget="budget" @update="budget = $event" />
+
             <h4 class="cal-budget__sub">{{ t('calendarPage.budget.expenses') }}</h4>
             <p v-if="!budget.transactions.length" class="cal-budget__hint">{{ t('calendarPage.budget.noExpenses') }}</p>
             <ul v-else class="cal-budget__list">
@@ -189,6 +198,17 @@ watch(
                     <span class="cal-budget__date">{{ item.operationDate }}</span>
                     <span class="cal-budget__label">{{ item.label }}</span>
                     <span class="cal-budget__amount">{{ money(item.amount, item.currency) }}</span>
+                    <select
+                        v-if="budget.lines?.length"
+                        class="su-input cal-budget__line"
+                        :value="item.linePublicId ?? ''"
+                        :disabled="acting"
+                        :aria-label="t('calendarPage.budget.lines.line')"
+                        @change="setLine(item, ($event.target as HTMLSelectElement).value)"
+                    >
+                        <option value="">{{ t('calendarPage.budget.lines.none') }}</option>
+                        <option v-for="line in budget.lines" :key="line.publicId" :value="line.publicId">{{ line.label }}</option>
+                    </select>
                     <button type="button" class="su-link" :disabled="acting" @click="detach(item)">
                         {{ t('calendarPage.budget.detach') }}
                     </button>
@@ -311,6 +331,13 @@ watch(
 
 .cal-budget__amount {
     font-variant-numeric: tabular-nums;
+}
+
+.cal-budget__line {
+    width: auto;
+    max-width: 140px;
+    padding: 2px 6px;
+    font-size: 13px;
 }
 
 .cal-budget__remove {
