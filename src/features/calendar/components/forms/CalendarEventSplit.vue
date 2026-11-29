@@ -128,18 +128,18 @@ defineExpose({ reload: load });
                                 {{ t('calendarPage.split.figures', { paid: money(person.paid), share: money(person.share) }) }}
                             </span>
                         </span>
-                        <AppSelect
-                            v-if="editable(person)"
-                            class="cal-split__role"
-                            :model-value="person.role"
-                            :items="roleItems"
-                            item-title="title"
-                            item-value="value"
-                            :label="t('calendarPage.split.role')"
-                            :disabled="acting"
-                            hide-details
-                            @update:model-value="setRole(person, $event as CalendarSplitRole)"
-                        />
+                        <div v-if="editable(person)" class="cal-split__role">
+                            <AppSelect
+                                :model-value="person.role"
+                                :items="roleItems"
+                                item-title="title"
+                                item-value="value"
+                                :label="t('calendarPage.split.role')"
+                                :disabled="acting"
+                                hide-details
+                                @update:model-value="setRole(person, $event as CalendarSplitRole)"
+                            />
+                        </div>
                         <span v-else class="cal-split__meta">{{ roleLabel(person.role) }}</span>
                         <span class="cal-split__balance" :class="{ 'is-owed': person.outstanding > 0, 'is-owing': person.outstanding < 0 }">
                             {{
@@ -226,6 +226,7 @@ defineExpose({ reload: load });
 
 .cal-split__list li {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
     padding: 6px 0;
@@ -237,11 +238,12 @@ defineExpose({ reload: load });
     font-size: 14px;
 }
 
+/* Le nom garde une largeur lisible : sur une fenêtre étroite, le rôle et le solde passent à la ligne. */
 .cal-split__name {
     display: flex;
-    flex: 1;
+    flex: 1 1 12em;
     flex-direction: column;
-    min-width: 0;
+    min-width: 12em;
 }
 
 .cal-split__meta {
@@ -250,10 +252,12 @@ defineExpose({ reload: load });
 }
 
 .cal-split__role {
+    flex: 0 0 170px;
     max-width: 170px;
 }
 
 .cal-split__balance {
+    flex: none;
     min-width: 90px;
     text-align: right;
     font-variant-numeric: tabular-nums;
