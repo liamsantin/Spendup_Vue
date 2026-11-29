@@ -181,11 +181,13 @@ watch(
                     :style="{ width: `${barWidth}%` }"
                 />
             </span>
-            <p class="cal-budget__hint" :class="{ 'cal-budget__over': budget.exceeded }">
+            <p class="cal-budget__hint" :class="{ 'cal-budget__over': budget.exceeded, 'cal-budget__warn': budget.warning }">
                 {{
                     budget.exceeded
                         ? t('calendarPage.budget.exceeded', { amount: money(Math.abs(budget.remaining), budget.currency) })
-                        : t('calendarPage.budget.remaining', { amount: money(budget.remaining, budget.currency) })
+                        : budget.warning
+                          ? t('calendarPage.budget.nearlyReached', { amount: money(budget.remaining, budget.currency) })
+                          : t('calendarPage.budget.remaining', { amount: money(budget.remaining, budget.currency) })
                 }}
             </p>
 
@@ -284,6 +286,11 @@ watch(
 
 .cal-budget__over {
     color: var(--danger, #9b2c2c);
+    opacity: 1;
+}
+
+.cal-budget__warn {
+    color: var(--warning, #8a5a00);
     opacity: 1;
 }
 

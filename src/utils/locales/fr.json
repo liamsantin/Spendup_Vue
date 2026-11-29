@@ -4580,6 +4580,7 @@
             "planned": "Budget prévu",
             "remaining": "Il reste {amount}",
             "exceeded": "Dépassé de {amount}",
+            "nearlyReached": "Presque atteint : il reste {amount}",
             "expenses": "Dépenses rattachées",
             "noExpenses": "Aucune dépense rattachée.",
             "suggestions": "Suggestions sur la période",

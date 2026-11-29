@@ -97,6 +97,23 @@ describe('CalendarEventBudget — postes', () => {
         expect(wrapper.text()).not.toContain('calendarPage.budget.lines.unassigned');
     });
 
+    it('signale un budget et un poste presque atteints (80 %)', async () => {
+        api.eventBudget.mockResolvedValue({
+            ...base,
+            spent: 850,
+            remaining: 150,
+            percent: 85,
+            warning: true,
+            lines: [{ ...lodging, spent: 500, remaining: 100, percent: 83.3, count: 1, warning: true }]
+        });
+        api.budgetSuggestions.mockResolvedValue({ items: [] });
+        const wrapper = mount(BudgetSection, { props: { eventPublicId: 'EVT' }, global: { stubs } });
+        await flushPromises();
+
+        expect(wrapper.find('.cal-budget__warn').text()).toContain('calendarPage.budget.nearlyReached');
+        expect(wrapper.find('.cal-lines__figures').classes()).toContain('cal-lines__near');
+    });
+
     it('modifie et supprime un poste', async () => {
         const withLine = { ...base, lines: [lodging] };
         api.eventBudget.mockResolvedValue(withLine);

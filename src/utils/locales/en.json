@@ -4580,6 +4580,7 @@
             "planned": "Planned budget",
             "remaining": "{amount} left",
             "exceeded": "Over by {amount}",
+            "nearlyReached": "Nearly reached: {amount} left",
             "expenses": "Linked expenses",
             "noExpenses": "No expense linked.",
             "suggestions": "Suggestions for the period",

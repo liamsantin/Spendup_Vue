@@ -334,6 +334,8 @@ export type CalendarBudgetLine = {
     percent: number | null;
     exceeded: boolean;
     count: number;
+    /** Presque atteint : au moins 80 % du prévu sans le dépasser. */
+    warning?: boolean;
 };
 
 /** Prévu / réel d'un événement (`GET /api/calendar-events/{id}/budget`). */
@@ -352,6 +354,8 @@ export type CalendarEventBudget = {
     unassignedSpent?: number;
     /** La somme des postes dépasse le budget prévu. */
     linesExceedPlanned?: boolean;
+    /** Presque atteint : au moins 80 % du prévu sans le dépasser. */
+    warning?: boolean;
 };
 
 /** Rôles attribuables pour le partage des frais (`organisateur` ne l'est pas). */

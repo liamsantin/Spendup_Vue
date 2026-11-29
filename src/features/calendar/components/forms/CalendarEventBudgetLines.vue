@@ -83,7 +83,7 @@ function remove(line: CalendarBudgetLine) {
                 <template v-if="editingId !== line.publicId">
                     <div class="cal-lines__row">
                         <span class="cal-lines__label">{{ line.label }}</span>
-                        <span class="cal-lines__figures" :class="{ 'cal-lines__over': line.exceeded }">
+                        <span class="cal-lines__figures" :class="{ 'cal-lines__over': line.exceeded, 'cal-lines__near': line.warning }">
                             {{ t('calendarPage.budget.lines.spent', { spent: money(line.spent), planned: money(line.plannedAmount) }) }}
                         </span>
                         <button type="button" class="su-link" :disabled="acting" @click="start(line)">
@@ -183,6 +183,10 @@ function remove(line: CalendarBudgetLine) {
 .cal-lines__over {
     color: var(--danger, #9b2c2c);
     opacity: 1;
+}
+
+.cal-lines__near {
+    color: var(--warning, #8a5a00);
 }
 
 .cal-lines__list {
