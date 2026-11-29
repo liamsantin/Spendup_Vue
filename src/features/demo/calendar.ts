@@ -402,6 +402,8 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
     }
     // Social : la démo n'a ni invité ni partage ; inviter, répondre ou partager demande un compte.
     if (path === '/api/calendar/invitations' && method === 'GET') return { status: 200, body: { items: [] } };
+    // Budgets d'événement : absents de la démo, une dépense n'a donc aucun événement à proposer.
+    if (/^\/api\/calendar\/transactions\/[^/]+\/budget-events$/.test(path) && method === 'GET') return { status: 200, body: { items: [] } };
     if (/^\/api\/calendar-events\/[^/]+\/participants$/.test(path) && method === 'GET') {
         return { status: 200, body: { items: [], accepted: 0, declined: 0, maybe: 0, pending: 0 } };
     }

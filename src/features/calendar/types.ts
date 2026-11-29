@@ -340,6 +340,18 @@ export type CalendarBudgetLine = {
     categoryPublicId?: string | null;
 };
 
+/** Événement à budget proposé pour une dépense : période (dates locales), rattachement en cours et poste. */
+export type CalendarTransactionBudgetEvent = {
+    eventPublicId: string;
+    title: string;
+    from: string;
+    to: string;
+    currency: string;
+    attached: boolean;
+    linePublicId?: string | null;
+    lineLabel?: string | null;
+};
+
 /** Saisie d'un poste : libellé, montant prévu, catégorie de classement automatique (facultative). */
 export type CalendarBudgetLineInput = { label: string; plannedAmount: number; categoryPublicId?: string | null };
 

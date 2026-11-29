@@ -1,4 +1,5 @@
 export { calendarApi } from '@/features/calendar/api';
+export { default as TransactionBudgetEvents } from '@/features/calendar/components/TransactionBudgetEvents.vue';
 export { useCalendarOccurrences } from '@/features/calendar/composables/useCalendarOccurrences';
 export { addDaysYmd, monthGrid, occurrenceDays, parseYmd, toYmd, weekDays, weekStartYmd, ymdOf } from '@/features/calendar/dates';
 export type { MonthGrid } from '@/features/calendar/dates';

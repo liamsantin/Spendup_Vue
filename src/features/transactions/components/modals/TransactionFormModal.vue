@@ -10,6 +10,7 @@ import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import TransactionReimbursements from '@/features/transactions/components/forms/TransactionReimbursements.vue';
+import { TransactionBudgetEvents } from '@/features/calendar';
 import TransactionTaxNature from '@/features/transactions/components/forms/TransactionTaxNature.vue';
 import { resolveTaxNature, type SetTransactionTaxNaturePayload } from '@/features/transactions/tax-nature';
 import { categorySelectItems } from '@/features/categories/payload';
@@ -811,6 +812,11 @@ function onOpenAttachment(file: TransactionFile) {
                     :public-id="liveTransaction.publicId"
                     :transaction-type="form.type"
                     :effective-nature="effectiveTaxNature"
+                    :disabled="store.acting || !canEditFiles"
+                />
+                <TransactionBudgetEvents
+                    v-if="isEdit && liveTransaction && form.type === 'depense'"
+                    :transaction-public-id="liveTransaction.publicId"
                     :disabled="store.acting || !canEditFiles"
                 />
                 <button

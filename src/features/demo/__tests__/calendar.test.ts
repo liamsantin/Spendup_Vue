@@ -100,6 +100,7 @@ describe('routeCalendar', () => {
         expect(routeCalendar('GET', '/api/calendar/invitations', query)!.body).toEqual({ items: [] });
         expect(routeCalendar('GET', '/api/calendar-events/DEMOEVTDENT/participants', query)!.body).toMatchObject({ items: [], pending: 0 });
         expect(routeCalendar('GET', '/api/calendars/x/shares', query)!.body).toEqual({ items: [] });
+        expect(routeCalendar('GET', '/api/calendar/transactions/TXN0001/budget-events', query)!.body).toEqual({ items: [] });
         expect(() => routeCalendar('PUT', '/api/calendar-events/DEMOEVTDENT/response', query, { status: 'accepte' })).toThrow(
             'Disponible avec un compte.'
         );

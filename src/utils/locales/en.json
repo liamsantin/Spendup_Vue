@@ -4587,6 +4587,14 @@
             "attach": "Link",
             "detach": "Unlink",
             "remove": "Remove budget",
+            "txBudget": {
+                "title": "Event budget",
+                "attach": "Attach",
+                "detach": "Detach",
+                "attached": "Attached",
+                "inLine": "Line: {line}",
+                "failed": "The action failed. Try again."
+            },
             "lines": {
                 "title": "Budget lines",
                 "hint": "Split the budget into lines (transport, lodging, meals…) to track planned and actual spending for each.",

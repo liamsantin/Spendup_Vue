@@ -3,6 +3,7 @@ import type {
     CalendarEvent,
     CalendarBudgetTransaction,
     CalendarBudgetLineInput,
+    CalendarTransactionBudgetEvent,
     CalendarEventBudget,
     CalendarBudgetSplit,
     CalendarEventSavingsGoal,
@@ -160,6 +161,13 @@ export const calendarApi = {
         return fetchWrapper.delete(
             `/api/calendar-events/${encodeURIComponent(eventPublicId)}/budget/lines/${encodeURIComponent(linePublicId)}`
         ) as Promise<CalendarEventBudget>;
+    },
+
+    /** Événements à budget d'une dépense : rattachés, puis ceux dont la période couvre sa date. */
+    transactionBudgetEvents(transactionPublicId: string) {
+        return fetchWrapper.get(`/api/calendar/transactions/${encodeURIComponent(transactionPublicId)}/budget-events`) as Promise<{
+            items: CalendarTransactionBudgetEvent[];
+        }>;
     },
 
     detachBudgetTransaction(eventPublicId: string, transactionPublicId: string) {

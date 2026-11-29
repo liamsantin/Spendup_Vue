@@ -4587,6 +4587,14 @@
             "attach": "Rattacher",
             "detach": "Détacher",
             "remove": "Supprimer le budget",
+            "txBudget": {
+                "title": "Budget d’un événement",
+                "attach": "Rattacher",
+                "detach": "Détacher",
+                "attached": "Rattachée",
+                "inLine": "Poste : {line}",
+                "failed": "L'action n'a pas abouti. Réessayez."
+            },
             "lines": {
                 "title": "Postes",
                 "hint": "Répartissez le budget par poste (transport, logement, repas…) pour suivre le prévu et le réel de chacun.",
