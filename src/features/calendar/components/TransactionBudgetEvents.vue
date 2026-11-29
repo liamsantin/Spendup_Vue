@@ -57,8 +57,8 @@ watch(() => props.transactionPublicId, load);
 </script>
 
 <template>
-    <section v-if="items.length" class="tx-events" :aria-label="t('calendarPage.txBudget.title')" data-test="tx-budget-events">
-        <span class="tx-events__title">{{ t('calendarPage.txBudget.title') }}</span>
+    <section v-if="items.length" class="tx-events" :aria-label="t('calendarPage.budget.txBudget.title')" data-test="tx-budget-events">
+        <span class="tx-events__title">{{ t('calendarPage.budget.txBudget.title') }}</span>
         <ul class="tx-events__list">
             <li v-for="item in items" :key="item.eventPublicId" class="tx-events__item">
                 <span class="tx-events__name">
@@ -67,8 +67,8 @@ watch(() => props.transactionPublicId, load);
                     <span v-if="item.attached" class="tx-events__meta">
                         {{
                             item.lineLabel
-                                ? t('calendarPage.txBudget.inLine', { line: item.lineLabel })
-                                : t('calendarPage.txBudget.attached')
+                                ? t('calendarPage.budget.txBudget.inLine', { line: item.lineLabel })
+                                : t('calendarPage.budget.txBudget.attached')
                         }}
                     </span>
                 </span>
@@ -79,14 +79,14 @@ watch(() => props.transactionPublicId, load);
                     :disabled="disabled || busy"
                     @click="detach(item)"
                 >
-                    {{ t('calendarPage.txBudget.detach') }}
+                    {{ t('calendarPage.budget.txBudget.detach') }}
                 </button>
                 <button v-else type="button" class="su-btn su-btn--ink su-btn--sm" :disabled="disabled || busy" @click="attach(item)">
-                    {{ t('calendarPage.txBudget.attach') }}
+                    {{ t('calendarPage.budget.txBudget.attach') }}
                 </button>
             </li>
         </ul>
-        <p v-if="failed" class="tx-events__hint">{{ t('calendarPage.txBudget.failed') }}</p>
+        <p v-if="failed" class="tx-events__hint">{{ t('calendarPage.budget.txBudget.failed') }}</p>
     </section>
 </template>
 

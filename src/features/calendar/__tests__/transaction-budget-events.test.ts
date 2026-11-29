@@ -45,12 +45,12 @@ describe('TransactionBudgetEvents', () => {
         await wrapper.find('button').trigger('click');
         await flushPromises();
         expect(api.attachBudgetTransaction).toHaveBeenCalledWith('EVT', 'T1');
-        expect(wrapper.text()).toContain('calendarPage.txBudget.inLine:{"line":"Logement"}');
+        expect(wrapper.text()).toContain('calendarPage.budget.txBudget.inLine:{"line":"Logement"}');
 
         await wrapper.find('button').trigger('click');
         await flushPromises();
         expect(api.detachBudgetTransaction).toHaveBeenCalledWith('EVT', 'T1');
-        expect(wrapper.find('button').text()).toBe('calendarPage.txBudget.attach');
+        expect(wrapper.find('button').text()).toBe('calendarPage.budget.txBudget.attach');
     });
 
     it('signale un échec sans masquer la liste', async () => {
@@ -60,7 +60,7 @@ describe('TransactionBudgetEvents', () => {
         await flushPromises();
         await wrapper.find('button').trigger('click');
         await flushPromises();
-        expect(wrapper.text()).toContain('calendarPage.txBudget.failed');
+        expect(wrapper.text()).toContain('calendarPage.budget.txBudget.failed');
         expect(wrapper.text()).toContain('Vacances');
     });
 });
