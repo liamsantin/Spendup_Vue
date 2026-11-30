@@ -164,7 +164,9 @@ watch(
     () => props.modelValue,
     (value) => {
         if (value) void load();
-    }
+    },
+    // Ouverte dès le montage (lien `?event=` d'une notification) : charger aussi.
+    { immediate: true }
 );
 
 function done() {
@@ -308,9 +310,9 @@ function onScope(scope: CalendarEventScope) {
                             :aria-invalid="!!budgetError || undefined"
                             @keydown.enter.prevent="onSave"
                         />
-                        <p v-if="budgetError" class="cal-modal__budget-error">{{ budgetError }}</p>
                     </div>
                 </div>
+                <p v-if="budgetError" class="cal-modal__budget-error">{{ budgetError }}</p>
             </template>
         </section>
         <CalendarEventBudget v-if="isEdit && event && !loading && canEdit" :event-public-id="event.publicId" :title="event.title" />

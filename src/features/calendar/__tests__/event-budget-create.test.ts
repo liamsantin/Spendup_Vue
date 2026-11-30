@@ -6,6 +6,7 @@ const api = vi.hoisted(() => ({
     calendars: vi.fn(),
     preferences: vi.fn(),
     createEvent: vi.fn(),
+    getEvent: vi.fn(),
     eventBudget: vi.fn(),
     budgetSuggestions: vi.fn(),
     setEventBudget: vi.fn()
@@ -83,6 +84,17 @@ describe('budget à la création d’un événement', () => {
         expect(api.createEvent).toHaveBeenCalledWith(
             expect.objectContaining({ title: 'Mariage', budget: { eventType: 'other', plannedBudget: 1500.5 } })
         );
+    });
+});
+
+describe('fenêtre ouverte dès le montage (lien ?event= d’une notification)', () => {
+    it('charge l’événement', async () => {
+        vi.clearAllMocks();
+        api.calendars.mockResolvedValue({ items: [] });
+        api.getEvent.mockResolvedValue(null);
+        mount(FormModal, { props: { modelValue: true, eventPublicId: 'E1', date: '2026-09-05' }, global: { stubs: modalStubs } });
+        await flushPromises();
+        expect(api.getEvent).toHaveBeenCalledWith('E1');
     });
 });
 
