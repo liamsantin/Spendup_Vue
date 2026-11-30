@@ -403,6 +403,19 @@ function openInvitation(eventPublicId: string) {
     formOpen.value = true;
 }
 
+// Lien d'une notification (`?event=…` : budget, bilan) : ouvre l'événement puis retire le paramètre.
+watch(
+    () => route.query.event,
+    (id) => {
+        if (typeof id !== 'string' || !id) return;
+        openInvitation(id);
+        const query = { ...route.query };
+        delete query.event;
+        void router.replace({ query });
+    },
+    { immediate: true }
+);
+
 function onEventChanged() {
     invitationsVersion.value++;
     reload();

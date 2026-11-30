@@ -234,6 +234,8 @@ export type CreateCalendarEventPayload = {
     recurrenceRule?: string;
     /** Absent : rappel par défaut des réglages ; `[]` : aucun rappel. */
     reminders?: CalendarReminder[];
+    /** Budget facultatif, créé avec l'événement (la saisie invalide refuse tout). */
+    budget?: SetCalendarEventBudgetPayload;
 };
 
 /** Portée d'une modification ou d'une suppression sur un événement récurrent. */

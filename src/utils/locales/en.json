@@ -4621,7 +4621,8 @@
                 "achatImportant": "Major purchase",
                 "projet": "Project",
                 "other": "Other"
-            }
+            },
+            "createHint": "Optional. Lines, expenses and cost sharing are set later in the event."
         },
         "filters": "Filters",
         "closeDay": "Close day details",
@@ -4783,6 +4784,7 @@
             "remindersHint": "Reminders apply to the whole series.",
             "customRuleHint": "This repeat rule comes from an import and is kept as is.",
             "errors": {
+                "budgetInvalid": "Enter a positive amount.",
                 "titleRequired": "A title is required.",
                 "titleTooLong": "200 characters at most.",
                 "startRequired": "Pick a start date.",

@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { calendarApi } from '@/features/calendar/api';
 import CalendarEventBudget from '@/features/calendar/components/forms/CalendarEventBudget.vue';
 import CalendarEventGuests from '@/features/calendar/components/forms/CalendarEventGuests.vue';
@@ -24,7 +25,13 @@ import {
     type CalendarEventFormFields,
     type CalendarEventPayloadFail
 } from '@/features/calendar/payload';
-import type { CalendarEvent, CalendarEventScope, CalendarInfo, CalendarOccurrence } from '@/features/calendar/types';
+import {
+    CALENDAR_BUDGET_TYPES,
+    type CalendarEvent,
+    type CalendarEventScope,
+    type CalendarInfo,
+    type CalendarOccurrence
+} from '@/features/calendar/types';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 
 const props = defineProps<{
@@ -64,6 +71,10 @@ const acting = ref(false);
 const error = ref<string | null>(null);
 const fieldErrors = reactive<CalendarEventFormFieldErrors>({});
 const scopeDialog = ref<'save' | 'delete' | null>(null);
+/** Budget facultatif saisi à la création (le reste se règle ensuite dans l'événement). */
+const budgetDraft = reactive({ open: false, eventType: 'other', planned: '' });
+const budgetError = ref<string | null>(null);
+const budgetTypeItems = computed(() => CALENDAR_BUDGET_TYPES.map((value) => ({ title: t(`calendarPage.budget.types.${value}`), value })));
 const confirmDelete = ref(false);
 
 const isEdit = computed(() => !!props.eventPublicId);
@@ -94,6 +105,7 @@ const scopeOpen = computed({
 
 function clearErrors() {
     error.value = null;
+    budgetError.value = null;
     for (const key of Object.keys(fieldErrors) as (keyof CalendarEventFormFields)[]) fieldErrors[key] = null;
 }
 
@@ -124,6 +136,7 @@ async function load() {
             event.value = loaded;
             Object.assign(form, eventToFormFields(loaded, props.occurrence));
         } else {
+            Object.assign(budgetDraft, { open: false, eventType: 'other', planned: '' });
             const writable = calendarItems.value.map((c) => c.value);
             const preferred = preferences?.defaultCalendarId;
             Object.assign(
@@ -164,9 +177,18 @@ async function onSave() {
     if (!isEdit.value) {
         const built = buildCreateEventPayload(form);
         if (!built.ok) return showFail(built);
+        let budget: { eventType: string; plannedBudget: number } | undefined;
+        if (budgetDraft.open && budgetDraft.planned.trim() !== '') {
+            const planned = Number(budgetDraft.planned.replace(',', '.'));
+            if (!Number.isFinite(planned) || planned < 0) {
+                budgetError.value = t('calendarPage.form.errors.budgetInvalid');
+                return;
+            }
+            budget = { eventType: budgetDraft.eventType, plannedBudget: planned };
+        }
         acting.value = true;
         try {
-            await calendarApi.createEvent(built.payload);
+            await calendarApi.createEvent(budget ? { ...built.payload, budget } : built.payload);
             done();
         } catch (e) {
             showError(e);
@@ -259,6 +281,38 @@ function onScope(scope: CalendarEventScope) {
             :is-organizer="canEdit"
             @responded="emit('changed')"
         />
+        <section v-if="!isEdit && !loading && canEdit" class="cal-modal__budget" :aria-label="t('calendarPage.budget.title')">
+            <button v-if="!budgetDraft.open" type="button" class="su-link" @click="budgetDraft.open = true">
+                {{ t('calendarPage.budget.add') }}
+            </button>
+            <template v-else>
+                <h3 class="cal-modal__budget-title">{{ t('calendarPage.budget.title') }}</h3>
+                <p class="cal-modal__budget-hint">{{ t('calendarPage.budget.createHint') }}</p>
+                <div class="cal-modal__budget-row">
+                    <AppSelect
+                        v-model="budgetDraft.eventType"
+                        :items="budgetTypeItems"
+                        item-title="title"
+                        item-value="value"
+                        :label="t('calendarPage.budget.type')"
+                        hide-details
+                    />
+                    <div class="su-field">
+                        <label class="su-field__label" for="cal-create-budget">{{ t('calendarPage.budget.planned') }}</label>
+                        <input
+                            id="cal-create-budget"
+                            v-model="budgetDraft.planned"
+                            class="su-input"
+                            inputmode="decimal"
+                            placeholder="CHF"
+                            :aria-invalid="!!budgetError || undefined"
+                            @keydown.enter.prevent="onSave"
+                        />
+                        <p v-if="budgetError" class="cal-modal__budget-error">{{ budgetError }}</p>
+                    </div>
+                </div>
+            </template>
+        </section>
         <CalendarEventBudget v-if="isEdit && event && !loading && canEdit" :event-public-id="event.publicId" :title="event.title" />
 
         <template #footer="{ close }">
@@ -313,6 +367,41 @@ function onScope(scope: CalendarEventScope) {
     margin: 0;
     padding: 0;
     border: 0;
+}
+
+.cal-modal__budget {
+    margin-top: 16px;
+}
+
+.cal-modal__budget-title {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.cal-modal__budget-hint {
+    margin: 0 0 8px;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.cal-modal__budget-error {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--danger, #9b2c2c);
+}
+
+.cal-modal__budget-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: end;
+}
+
+@media (max-width: 600px) {
+    .cal-modal__budget-row {
+        grid-template-columns: 1fr;
+    }
 }
 
 .cal-modal__spacer {

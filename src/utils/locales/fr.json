@@ -4621,7 +4621,8 @@
                 "achatImportant": "Achat important",
                 "projet": "Projet",
                 "other": "Autre"
-            }
+            },
+            "createHint": "Facultatif. Postes, dépenses et partage des frais se règlent ensuite dans l'événement."
         },
         "filters": "Filtres",
         "closeDay": "Fermer le détail du jour",
@@ -4783,6 +4784,7 @@
             "remindersHint": "Les rappels valent pour toute la série.",
             "customRuleHint": "Cette répétition vient d’un import : elle est gardée telle quelle.",
             "errors": {
+                "budgetInvalid": "Saisissez un montant positif.",
                 "titleRequired": "Le titre est obligatoire.",
                 "titleTooLong": "200 caractères au plus.",
                 "startRequired": "Choisissez la date de début.",

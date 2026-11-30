@@ -157,6 +157,7 @@ watch(
                         class="su-input"
                         inputmode="decimal"
                         :placeholder="budget?.currency ?? 'CHF'"
+                        @keydown.enter.prevent="saveBudget"
                     />
                 </div>
                 <div class="cal-budget__actions">
