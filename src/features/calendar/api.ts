@@ -10,6 +10,7 @@ import type {
     CalendarSplitRole,
     SetCalendarEventBudgetPayload,
     CalendarForecast,
+    CalendarYear,
     CalendarEventScope,
     CalendarInfo,
     CalendarInvitation,
@@ -42,6 +43,11 @@ export const calendarApi = {
 
     forecast(from: string, to: string) {
         return fetchWrapper.get(`/api/calendar/forecast?${new URLSearchParams({ from, to }).toString()}`) as Promise<CalendarForecast>;
+    },
+
+    /** Vue Année : jours ayant au moins un élément, montants dans une seule devise. */
+    year(year: number) {
+        return fetchWrapper.get(`/api/calendar/year?${new URLSearchParams({ year: String(year) }).toString()}`) as Promise<CalendarYear>;
     },
 
     calendars() {

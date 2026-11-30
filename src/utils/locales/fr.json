@@ -4519,7 +4519,21 @@
             "day": "Jour",
             "week": "Semaine",
             "month": "Mois",
-            "agenda": "Agenda"
+            "agenda": "Agenda",
+            "year": "Année"
+        },
+        "year": {
+            "totalOut": "Sorties de l’année",
+            "totalIn": "Entrées",
+            "byCount": "Intensité selon le nombre d’éléments (aucun montant).",
+            "less": "Moins",
+            "more": "Plus",
+            "otherCurrencies": "Montants en {list} non additionnés.",
+            "empty": "Aucun élément cette année.",
+            "openMonth": "Ouvrir le mois",
+            "items": "aucun élément | 1 élément | {n} éléments",
+            "out": "{amount} sortant",
+            "in": "{amount} entrant"
         },
         "allDayShort": "Journée",
         "quick": {

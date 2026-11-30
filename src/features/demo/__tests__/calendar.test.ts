@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { demoEventsForMonth, demoOccurrences, routeCalendar } from '@/features/demo/calendar';
 import { resetDemoDb } from '@/features/demo/db';
-import type { CalendarEvent, CalendarOccurrencesResult } from '@/features/calendar/types';
+import type { CalendarEvent, CalendarOccurrencesResult, CalendarYear } from '@/features/calendar/types';
 
 describe('demoEventsForMonth', () => {
     beforeEach(() => {
@@ -244,5 +244,24 @@ describe('routeCalendar : éléments masqués', () => {
         routeCalendar('DELETE', `/api/calendar/exclusions/${sourceKey}/${entityPublicId}`, query);
         expect(demoOccurrences(from, to).items.some((o) => o.entityPublicId === entityPublicId)).toBe(true);
         expect(() => routeCalendar('POST', '/api/calendar/exclusions', query, { sourceKey: 'nope', entityPublicId: 'x' })).toThrow();
+    });
+});
+
+describe('routeCalendar : vue Année', () => {
+    beforeEach(() => {
+        resetDemoDb();
+    });
+
+    it('jours de l’année triés, échelle cohérente, année invalide refusée', () => {
+        const result = routeCalendar('GET', '/api/calendar/year', new URLSearchParams({ year: '2026' }));
+        const year = result!.body as CalendarYear;
+        expect(year.year).toBe(2026);
+        expect(year.currency).toBe('CHF');
+        expect(year.days.length).toBeGreaterThan(0);
+        expect(year.days.every((d) => d.date.startsWith('2026-') && d.count > 0)).toBe(true);
+        expect(year.days.map((d) => d.date)).toEqual(year.days.map((d) => d.date).sort());
+        expect(year.maxOutgoing).toBeGreaterThan(0);
+        expect(year.maxOutgoing).toBe(Math.max(...year.days.map((d) => d.outgoing)));
+        expect(() => routeCalendar('GET', '/api/calendar/year', new URLSearchParams({ year: 'x' }))).toThrow();
     });
 });

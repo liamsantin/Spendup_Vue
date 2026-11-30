@@ -4519,7 +4519,21 @@
             "day": "Day",
             "week": "Week",
             "month": "Month",
-            "agenda": "Agenda"
+            "agenda": "Agenda",
+            "year": "Year"
+        },
+        "year": {
+            "totalOut": "Outgoing this year",
+            "totalIn": "Incoming",
+            "byCount": "Intensity by number of items (no amounts).",
+            "less": "Less",
+            "more": "More",
+            "otherCurrencies": "Amounts in {list} not added up.",
+            "empty": "Nothing this year.",
+            "openMonth": "Open the month",
+            "items": "no item | 1 item | {n} items",
+            "out": "{amount} out",
+            "in": "{amount} in"
         },
         "allDayShort": "All day",
         "quick": {

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 /**
- * Calendrier : navigation, vues Jour, Semaine, Mois et Agenda, formulaire d'événement. Charge les occurrences de la
+ * Calendrier : navigation, vues Jour, Semaine, Mois, Agenda et Année, formulaire d'événement. Charge les occurrences de la
  * période affichée (en vue Mois, toute la grille, jours des mois voisins compris) ; en mode démo, la même requête
  * est servie par `features/demo/calendar.ts`.
  *
  * Affichage pleine page (le titre de page est replié par AppCalendarPage) : les vues se choisissent dans la barre,
  * le détail d'un jour du Mois s'ouvre dans un panneau flottant (Échap le ferme).
  *
- * Raccourcis : `T` aujourd'hui, `J` / `K` période précédente / suivante, `C` nouvel événement, `1` à `4` les vues.
+ * Raccourcis : `T` aujourd'hui, `J` / `K` période précédente / suivante, `C` nouvel événement, `1` à `5` les vues.
  */
 import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -31,6 +31,7 @@ import CalendarLayersPanel from '@/features/calendar/components/side/CalendarLay
 import CalendarDayPanel from '@/features/calendar/components/side/CalendarDayPanel.vue';
 import CalendarInvitations from '@/features/calendar/components/side/CalendarInvitations.vue';
 import CalendarTimeGrid from '@/features/calendar/components/week/CalendarTimeGrid.vue';
+import CalendarYearGrid from '@/features/calendar/components/year/CalendarYearGrid.vue';
 import { useCalendarOccurrences } from '@/features/calendar/composables/useCalendarOccurrences';
 import { useCalendarPreferences } from '@/features/calendar/composables/useCalendarPreferences';
 import { addDaysYmd, monthGrid, parseYmd, visibleDays, weekDays, ymdOf } from '@/features/calendar/dates';
@@ -54,7 +55,8 @@ import {
     type CalendarOccurrence,
     type CalendarProfile,
     type CalendarSourceList,
-    type CalendarViewMode
+    type CalendarViewMode,
+    type CalendarYear
 } from '@/features/calendar/types';
 import type { PlacedSpan } from '@/features/calendar/timegrid';
 import { SETTINGS_PATHS } from '@/features/user-settings/settings-paths';
@@ -106,17 +108,25 @@ const range = computed(() => {
             return { from: week.value[0], to: week.value[week.value.length - 1] };
         case 'agenda':
             return { from: selected.value, to: addDaysYmd(selected.value, agendaSpan.value - 1) };
+        case 'year':
+            // La vue Année lit `GET /api/calendar/year` : les occurrences ne servent qu'au jour choisi.
+            return { from: selected.value, to: selected.value };
         default:
             return { from: grid.value.from, to: grid.value.to };
     }
 });
 const from = computed(() => range.value.from);
 const to = computed(() => range.value.to);
-const { items: allItems, loading, error, reload } = useCalendarOccurrences(from, to);
+const { items: allItems, loading, error, reload: reloadOccurrences } = useCalendarOccurrences(from, to);
+
+/** Après un enregistrement : occurrences, et carte de la vue Année si elle est affichée. */
+async function reload() {
+    await Promise.all([reloadOccurrences(), loadYear()]);
+}
 
 // ── solde projeté (vues Mois, Semaine et Jour, réglage « Solde projeté ») ──
 const forecast = ref<CalendarForecast | null>(null);
-const showForecast = computed(() => !!preferences.value?.showProjectedBalance && view.value !== 'agenda');
+const showForecast = computed(() => !!preferences.value?.showProjectedBalance && view.value !== 'agenda' && view.value !== 'year');
 const forecastByDay = computed(() =>
     showForecast.value && forecast.value ? new Map(forecast.value.days.map((d) => [d.date, d])) : undefined
 );
@@ -220,6 +230,36 @@ function toggleLayer(key: string) {
     saveHiddenLayers(next);
 }
 
+// ── vue Année (carte de chaleur, `GET /api/calendar/year`) ──
+const yearData = ref<CalendarYear | null>(null);
+const yearLoading = ref(false);
+const yearError = ref(false);
+let yearSeq = 0;
+
+async function loadYear() {
+    if (view.value !== 'year') return;
+    const ticket = ++yearSeq;
+    yearLoading.value = true;
+    yearError.value = false;
+    try {
+        const data = await calendarApi.year(year.value);
+        if (ticket === yearSeq) yearData.value = data;
+    } catch {
+        if (ticket === yearSeq) {
+            yearData.value = null;
+            yearError.value = true;
+        }
+    } finally {
+        if (ticket === yearSeq) yearLoading.value = false;
+    }
+}
+watch([view, year], () => void loadYear(), { immediate: true });
+
+function openMonth(monthIndex: number) {
+    selected.value = ymdOf(new Date(year.value, monthIndex, 1));
+    view.value = 'month';
+}
+
 watch(view, () => {
     agendaSpan.value = AGENDA_STEP_DAYS;
     dayOpen.value = false;
@@ -271,6 +311,8 @@ const title = computed(() => {
         case 'week':
         case 'agenda':
             return rangeTitle(from.value, to.value);
+        case 'year':
+            return String(year.value);
         default:
             return capitalize(
                 new Intl.DateTimeFormat(locale.value, { month: 'long', year: 'numeric' }).format(new Date(year.value, month.value, 1))
@@ -289,6 +331,9 @@ function shift(delta: number) {
         case 'agenda':
             selected.value = addDaysYmd(selected.value, AGENDA_STEP_DAYS * delta);
             agendaSpan.value = AGENDA_STEP_DAYS;
+            break;
+        case 'year':
+            selected.value = ymdOf(new Date(year.value + delta, 0, 1));
             break;
         default:
             selected.value = ymdOf(new Date(year.value, month.value + delta, 1));
@@ -526,7 +571,7 @@ function onKeydown(event: KeyboardEvent) {
     }
 
     const key = event.key.toLowerCase();
-    const viewIndex = ['1', '2', '3', '4'].indexOf(key);
+    const viewIndex = ['1', '2', '3', '4', '5'].indexOf(key);
     if (key === 't') goToday();
     else if (key === 'j') shift(-1);
     else if (key === 'k') shift(1);
@@ -545,6 +590,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
 
 <template>
     <div class="cal-root">
+        <AppAlert v-if="view === 'year' && yearError" type="error" class="cal-alert">
+            {{ t('calendarPage.loadError') }}
+        </AppAlert>
         <AppAlert v-if="error" type="error" class="cal-alert">
             {{ t('calendarPage.loadError') }}
         </AppAlert>
@@ -674,6 +722,18 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
                 @more="createEvent($event.ymd, $event.time, $event.title, $event.endTime)"
                 @created="reload"
                 @reschedule="onReschedule"
+            />
+
+            <CalendarYearGrid
+                v-else-if="view === 'year'"
+                :year="year"
+                :data="yearData"
+                :loading="yearLoading"
+                :today="todayYmd"
+                :week-starts-on="weekStartsOn"
+                :label="title"
+                @day="openDay"
+                @month="openMonth"
             />
 
             <CalendarAgendaList

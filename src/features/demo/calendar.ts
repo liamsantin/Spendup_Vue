@@ -1,5 +1,6 @@
 import { occurrenceDays, parseYmd, toYmd } from '@/features/calendar/dates';
 import type {
+    CalendarYear,
     CalendarSourceExclusion,
     CalendarProfile,
     CalendarSourceSetting,
@@ -329,6 +330,42 @@ function demoExclusions(): CalendarSourceExclusion[] {
     return fresh;
 }
 
+/**
+ * Vue Année, comme `GET /api/calendar/year` : par jour (jours de l'occurrence dans l'année), nombre d'éléments ;
+ * sortant / entrant portés par le premier jour, dans la devise la plus fréquente (les autres sont listées).
+ */
+export function demoYear(year: number): CalendarYear {
+    const from = `${year}-01-01`;
+    const to = `${year}-12-31`;
+    const items = demoOccurrences(from, to).items;
+    const withAmount = items.filter((o) => o.amount !== null && o.currency);
+    const frequency = new Map<string, number>();
+    for (const o of withAmount) frequency.set(o.currency!, (frequency.get(o.currency!) ?? 0) + 1);
+    const currency = [...frequency].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? null;
+    const days = new Map<string, { count: number; outgoing: number; incoming: number }>();
+    for (const o of items) {
+        const amount = o.amount !== null && o.currency === currency ? o.amount : 0;
+        occurrenceDays(o).forEach((day, index) => {
+            if (day < from || day > to) return;
+            const cur = days.get(day) ?? { count: 0, outgoing: 0, incoming: 0 };
+            cur.count += 1;
+            if (index === 0) {
+                if (amount < 0) cur.outgoing += -amount;
+                else cur.incoming += amount;
+            }
+            days.set(day, cur);
+        });
+    }
+    const list = [...days].sort((a, b) => a[0].localeCompare(b[0])).map(([date, d]) => ({ date, ...d }));
+    return {
+        year,
+        currency,
+        maxOutgoing: Math.max(0, ...list.map((d) => d.outgoing)),
+        otherCurrencies: [...new Set(withAmount.map((o) => o.currency!).filter((c) => c !== currency))].sort(),
+        days: list
+    };
+}
+
 type Result = { status: number; body: unknown };
 
 /** Routes calendrier du mode démo : occurrences, calendrier « Personnel » et événements saisis ; le reste demande un compte. */
@@ -340,6 +377,11 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
         const to = query.get('to');
         if (!from || !to || from > to) throw new AppError('Fenêtre de dates invalide.', 400);
         return { status: 200, body: demoOccurrences(from, to) };
+    }
+    if (path === '/api/calendar/year' && method === 'GET') {
+        const year = Number(query.get('year'));
+        if (!Number.isInteger(year) || year < 1900 || year > 2200) throw new AppError('Année invalide.', 400);
+        return { status: 200, body: demoYear(year) };
     }
     if (path === '/api/calendars' && method === 'GET') return { status: 200, body: { items: [DEMO_CALENDAR] } };
     if (path === '/api/calendar/preferences' && method === 'GET') {

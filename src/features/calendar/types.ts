@@ -18,8 +18,8 @@ export const CALENDAR_SOURCE_KEYS = [
 
 export type CalendarSourceKey = (typeof CALENDAR_SOURCE_KEYS)[number];
 
-/** Vues du calendrier, dans l'ordre des raccourcis `1` à `4`. */
-export const CALENDAR_VIEWS = ['day', 'week', 'month', 'agenda'] as const;
+/** Vues du calendrier, dans l'ordre des raccourcis `1` à `5`. */
+export const CALENDAR_VIEWS = ['day', 'week', 'month', 'agenda', 'year'] as const;
 
 export type CalendarViewMode = (typeof CALENDAR_VIEWS)[number];
 
@@ -458,3 +458,15 @@ export type CalendarEventSavingsGoal = {
 };
 
 export type SetCalendarEventBudgetPayload = { eventType: string; plannedBudget: number; currency?: string; notes?: string };
+
+/** Un jour de la vue Année : éléments, total sortant et entrant (devise de la réponse). */
+export type CalendarYearDay = { date: string; count: number; outgoing: number; incoming: number };
+
+/** `GET /api/calendar/year` : jours ayant au moins un élément ; `maxOutgoing` sert d'échelle à la carte de chaleur. */
+export type CalendarYear = {
+    year: number;
+    currency: string | null;
+    maxOutgoing: number;
+    otherCurrencies: string[];
+    days: CalendarYearDay[];
+};
