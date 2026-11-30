@@ -15,7 +15,10 @@ import type {
     CalendarInvitation,
     CalendarParticipantList,
     CalendarRsvpStatus,
+    CalendarFamilyShare,
+    CalendarList,
     CalendarShare,
+    CalendarShareList,
     CalendarOccurrencesQuery,
     CalendarOccurrencesResult,
     CalendarPreferences,
@@ -42,7 +45,12 @@ export const calendarApi = {
     },
 
     calendars() {
-        return fetchWrapper.get('/api/calendars') as Promise<{ items: CalendarInfo[] }>;
+        return fetchWrapper.get('/api/calendars') as Promise<CalendarList>;
+    },
+
+    /** Calendrier Famille : `calendarType: 'famille'` (membre actif, 10 au plus). */
+    createCalendar(payload: { name: string; calendarType?: string; color?: string | null }) {
+        return fetchWrapper.post('/api/calendars', payload) as Promise<CalendarInfo>;
     },
 
     preferences() {
@@ -208,7 +216,7 @@ export const calendarApi = {
     },
 
     shares(calendarPublicId: string) {
-        return fetchWrapper.get(`/api/calendars/${encodeURIComponent(calendarPublicId)}/shares`) as Promise<{ items: CalendarShare[] }>;
+        return fetchWrapper.get(`/api/calendars/${encodeURIComponent(calendarPublicId)}/shares`) as Promise<CalendarShareList>;
     },
 
     /** Partage à un ami, ou change le niveau d'un partage existant. */
@@ -225,6 +233,16 @@ export const calendarApi = {
     },
 
     /** Le destinataire quitte un calendrier partagé. */
+    shareWithFamily(calendarPublicId: string, permission: string) {
+        return fetchWrapper.put(`/api/calendars/${encodeURIComponent(calendarPublicId)}/shares/family`, {
+            permission
+        }) as Promise<CalendarFamilyShare>;
+    },
+
+    unshareFamily(calendarPublicId: string) {
+        return fetchWrapper.delete(`/api/calendars/${encodeURIComponent(calendarPublicId)}/shares/family`) as Promise<void>;
+    },
+
     leaveShare(calendarPublicId: string) {
         return fetchWrapper.post(`/api/calendars/${encodeURIComponent(calendarPublicId)}/shares/leave`, {}) as Promise<void>;
     },

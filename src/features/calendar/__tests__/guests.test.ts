@@ -102,4 +102,12 @@ describe('CalendarEventGuests', () => {
         expect(wrapper.emitted('responded')).toHaveLength(1);
         expect(wrapper.find('[aria-pressed="true"]').text()).toBe('calendarPage.guests.answer.peutEtre');
     });
+
+    it('calendrier reçu en lecture sans invitation : aucune réponse proposée', async () => {
+        api.participants.mockResolvedValue(listOf([lea]));
+        const wrapper = mountGuests(false);
+        await flushPromises();
+        expect(wrapper.find('.cal-guests__rsvp').exists()).toBe(false);
+        expect(wrapper.text()).toContain('Léa Roth');
+    });
 });

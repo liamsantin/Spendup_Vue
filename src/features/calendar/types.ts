@@ -74,7 +74,12 @@ export type CalendarInfo = {
     isOwner: boolean;
     permission: string;
     isHidden: boolean;
+    /** Reçu seulement par le partage à la famille : ni couleur propre, ni masquage, ni départ. */
+    viaFamily?: boolean;
 };
+
+/** `GET /api/calendars` : `familyName` = foyer actif de l'utilisateur, nul sans famille. */
+export type CalendarList = { items: CalendarInfo[]; familyName?: string | null };
 
 /** Réglages généraux (`GET /api/calendar/preferences`). Groupes Affichage, Création, Fuseau. */
 export type CalendarPreferences = {
@@ -219,6 +224,15 @@ export type CalendarSharePermission = (typeof CALENDAR_SHARE_PERMISSIONS)[number
 
 /** Partage d'un calendrier (`GET /api/calendars/{id}/shares`). */
 export type CalendarShare = { userPublicId: string; displayName: string; permission: string };
+
+/** Niveaux d'un partage à la famille (la gestion reste individuelle). */
+export const CALENDAR_FAMILY_SHARE_PERMISSIONS = ['freeBusy', 'read', 'write'] as const;
+
+/** Partage d'un calendrier personnel à la famille. */
+export type CalendarFamilyShare = { familyName: string; permission: string };
+
+/** `GET /api/calendars/{id}/shares`. */
+export type CalendarShareList = { items: CalendarShare[]; family?: CalendarFamilyShare | null };
 
 export type CreateCalendarEventPayload = {
     calendarPublicId: string | null;

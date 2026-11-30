@@ -1,14 +1,21 @@
 <script setup lang="ts">
 /**
  * Partage des calendriers (phase 4). Mes calendriers : partager à un ami (libre / occupé, lecture, écriture, gestion),
- * changer le niveau, retirer. Calendriers partagés avec moi : masquer, quitter. Les calendriers Famille ne se partagent pas.
+ * changer le niveau, retirer ; partager à sa famille (libre / occupé, lecture, écriture). Calendriers partagés avec moi :
+ * masquer, quitter (sauf reçus par la famille). Calendriers Famille : liste et création. Ils ne se partagent pas.
  */
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { calendarApi } from '@/features/calendar/api';
-import { CALENDAR_SHARE_PERMISSIONS, type CalendarInfo, type CalendarShare } from '@/features/calendar/types';
+import {
+    CALENDAR_FAMILY_SHARE_PERMISSIONS,
+    CALENDAR_SHARE_PERMISSIONS,
+    type CalendarFamilyShare,
+    type CalendarInfo,
+    type CalendarShare
+} from '@/features/calendar/types';
 import { listAllFriends } from '@/features/friends';
 import type { FriendItem } from '@/features/friends/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
@@ -17,6 +24,9 @@ const { t } = useI18n();
 
 const calendars = ref<CalendarInfo[]>([]);
 const shares = ref<Record<string, CalendarShare[]>>({});
+const familyShares = ref<Record<string, CalendarFamilyShare | null>>({});
+const familyName = ref<string | null>(null);
+const newFamilyCalendar = ref('');
 const friends = ref<FriendItem[]>([]);
 const drafts = ref<Record<string, { userPublicId: string | null; permission: string }>>({});
 const loading = ref(true);
@@ -25,6 +35,11 @@ const error = ref<string | null>(null);
 
 const owned = computed(() => calendars.value.filter((c) => c.isOwner && c.calendarType !== 'famille'));
 const received = computed(() => calendars.value.filter((c) => !c.isOwner && c.calendarType !== 'famille'));
+const familyCalendars = computed(() => calendars.value.filter((c) => c.calendarType === 'famille'));
+const familyItems = computed(() => [
+    { title: t('calendarPage.sharing.familyNone'), value: 'none' },
+    ...CALENDAR_FAMILY_SHARE_PERMISSIONS.map((value) => ({ title: t(`calendarPage.sharing.permissions.${value}`), value }))
+]);
 const permissionItems = computed(() =>
     CALENDAR_SHARE_PERMISSIONS.map((value) => ({ title: t(`calendarPage.sharing.permissions.${value}`), value }))
 );
@@ -51,10 +66,12 @@ async function load() {
     try {
         const [list, friendList] = await Promise.all([calendarApi.calendars(), listAllFriends()]);
         calendars.value = list.items;
+        familyName.value = list.familyName ?? null;
         friends.value = friendList;
         const mine = list.items.filter((c) => c.isOwner && c.calendarType !== 'famille');
         const loaded = await Promise.all(mine.map((c) => calendarApi.shares(c.publicId)));
         shares.value = Object.fromEntries(mine.map((c, i) => [c.publicId, loaded[i]!.items]));
+        familyShares.value = Object.fromEntries(mine.map((c, i) => [c.publicId, loaded[i]!.family ?? null]));
         drafts.value = Object.fromEntries(mine.map((c) => [c.publicId, { userPublicId: null, permission: 'read' }]));
     } catch (e) {
         error.value = getErrorMessage(e);
@@ -77,7 +94,28 @@ async function run(action: () => Promise<void>) {
 }
 
 async function refreshShares(calendarPublicId: string) {
-    shares.value = { ...shares.value, [calendarPublicId]: (await calendarApi.shares(calendarPublicId)).items };
+    const list = await calendarApi.shares(calendarPublicId);
+    shares.value = { ...shares.value, [calendarPublicId]: list.items };
+    familyShares.value = { ...familyShares.value, [calendarPublicId]: list.family ?? null };
+}
+
+function setFamily(calendarPublicId: string, permission: string) {
+    if (permission === (familyShares.value[calendarPublicId]?.permission ?? 'none')) return;
+    void run(async () => {
+        if (permission === 'none') await calendarApi.unshareFamily(calendarPublicId);
+        else await calendarApi.shareWithFamily(calendarPublicId, permission);
+        await refreshShares(calendarPublicId);
+    });
+}
+
+function createFamilyCalendar() {
+    const name = newFamilyCalendar.value.trim();
+    if (!name) return;
+    void run(async () => {
+        const created = await calendarApi.createCalendar({ name, calendarType: 'famille' });
+        calendars.value = [...calendars.value, created];
+        newFamilyCalendar.value = '';
+    });
 }
 
 function add(calendarPublicId: string) {
@@ -157,6 +195,21 @@ onMounted(() => void load());
                 </ul>
                 <p v-else class="cal-sharing__empty">{{ t('calendarPage.sharing.none') }}</p>
 
+                <div v-if="familyName" class="cal-sharing__family">
+                    <span class="cal-sharing__family-label">{{ t('calendarPage.sharing.family', { name: familyName }) }}</span>
+                    <AppSelect
+                        class="cal-sharing__level"
+                        :model-value="familyShares[calendar.publicId]?.permission ?? 'none'"
+                        :items="familyItems"
+                        item-title="title"
+                        item-value="value"
+                        :label="t('calendarPage.sharing.level')"
+                        :disabled="busy"
+                        hide-details
+                        @update:model-value="setFamily(calendar.publicId, String($event))"
+                    />
+                </div>
+
                 <p v-if="!friendItemsFor(calendar.publicId).length" class="cal-sharing__empty">
                     {{ t('calendarPage.guests.noFriends') }}
                     <RouterLink to="/app/friends">{{ t('calendarPage.guests.addFriends') }}</RouterLink>
@@ -195,9 +248,12 @@ onMounted(() => void load());
                     <li v-for="calendar in received" :key="calendar.publicId" class="cal-list__item">
                         <span class="cal-list__main">
                             <span class="cal-list__title">{{ calendar.name }}</span>
-                            <span class="cal-list__meta">{{ permissionLabel(calendar.permission) }}</span>
+                            <span class="cal-list__meta">
+                                {{ permissionLabel(calendar.permission) }}
+                                <template v-if="calendar.viaFamily"> · {{ t('calendarPage.sharing.viaFamily') }}</template>
+                            </span>
                         </span>
-                        <label class="cal-sharing__toggle">
+                        <label v-if="!calendar.viaFamily" class="cal-sharing__toggle">
                             <span>{{ t('calendarPage.sharing.visible') }}</span>
                             <AppSwitch
                                 :model-value="!calendar.isHidden"
@@ -205,11 +261,43 @@ onMounted(() => void load());
                                 @update:model-value="setHidden(calendar, !$event)"
                             />
                         </label>
-                        <button type="button" class="su-btn su-btn--ghost" :disabled="busy" @click="leave(calendar)">
+                        <button
+                            v-if="!calendar.viaFamily"
+                            type="button"
+                            class="su-btn su-btn--ghost"
+                            :disabled="busy"
+                            @click="leave(calendar)"
+                        >
                             {{ t('calendarPage.sharing.leave') }}
                         </button>
                     </li>
                 </ul>
+            </div>
+
+            <div v-if="familyName" class="cal-sharing__calendar is-full">
+                <h3>{{ t('calendarPage.sharing.familyCalendars') }}</h3>
+                <p class="cal-sharing__empty">{{ t('calendarPage.sharing.familyHint', { name: familyName }) }}</p>
+                <ul v-if="familyCalendars.length" class="cal-list">
+                    <li v-for="calendar in familyCalendars" :key="calendar.publicId" class="cal-list__item">
+                        <span class="cal-list__main">
+                            <span class="cal-list__title">{{ calendar.name }}</span>
+                        </span>
+                    </li>
+                </ul>
+                <p v-else class="cal-sharing__empty">{{ t('calendarPage.sharing.familyEmpty') }}</p>
+                <form class="cal-sharing__create" @submit.prevent="createFamilyCalendar">
+                    <input
+                        id="cal-family-new"
+                        v-model="newFamilyCalendar"
+                        class="su-input"
+                        maxlength="100"
+                        :placeholder="t('calendarPage.sharing.familyNewName')"
+                        :aria-label="t('calendarPage.sharing.familyNewName')"
+                    />
+                    <button type="submit" class="su-btn" :disabled="busy || !newFamilyCalendar.trim()">
+                        {{ t('calendarPage.sharing.familyCreate') }}
+                    </button>
+                </form>
             </div>
         </div>
     </section>
@@ -238,6 +326,35 @@ onMounted(() => void load());
     .cal-sharing__add {
         grid-template-columns: 1fr;
     }
+}
+
+.cal-sharing__family {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 200px);
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.cal-sharing__family-label {
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.cal-sharing__family .cal-sharing__level {
+    max-width: none;
+}
+
+.cal-sharing__calendar > .cal-sharing__empty + .cal-list {
+    margin-top: 8px;
+}
+
+.cal-sharing__create {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-top: 8px;
 }
 
 .cal-sharing__toggle {

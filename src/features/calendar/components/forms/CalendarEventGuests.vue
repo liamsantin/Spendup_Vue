@@ -125,7 +125,8 @@ watch(
         <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
 
         <template v-else>
-            <div v-if="!isOrganizer" class="cal-guests__rsvp" role="group" :aria-label="t('calendarPage.guests.respond')">
+            <!-- Réponse réservée aux invités : un calendrier reçu en lecture (ami, famille) ne fait pas de vous un invité. -->
+            <div v-if="!isOrganizer && myStatus" class="cal-guests__rsvp" role="group" :aria-label="t('calendarPage.guests.respond')">
                 <button
                     v-for="status in CALENDAR_RSVP_STATUSES"
                     :key="status"

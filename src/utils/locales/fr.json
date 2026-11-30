@@ -4486,7 +4486,7 @@
         },
         "sharing": {
             "title": "Partage",
-            "hint": "Partagez un calendrier avec un ami et gérez les calendriers qu'on vous partage. Les calendriers Famille sont visibles de tous les membres.",
+            "hint": "Partagez un calendrier avec un ami ou avec votre famille, et gérez les calendriers qu'on vous partage. Les calendriers Famille sont visibles de tous les membres.",
             "none": "Partagé avec personne.",
             "friend": "Ami",
             "level": "Niveau",
@@ -4495,6 +4495,14 @@
             "received": "Partagés avec moi",
             "visible": "Afficher",
             "leave": "Quitter",
+            "family": "Famille « {name} »",
+            "familyNone": "Non partagé",
+            "viaFamily": "Via la famille",
+            "familyCalendars": "Calendriers Famille",
+            "familyHint": "Visibles et modifiables par tous les membres de « {name} ».",
+            "familyEmpty": "Aucun calendrier Famille.",
+            "familyNewName": "Nom du calendrier",
+            "familyCreate": "Créer",
             "permissions": {
                 "freeBusy": "Libre / occupé",
                 "read": "Lecture",

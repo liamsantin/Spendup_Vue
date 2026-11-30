@@ -4486,7 +4486,7 @@
         },
         "sharing": {
             "title": "Sharing",
-            "hint": "Share a calendar with a friend and manage calendars shared with you. Family calendars are visible to every member.",
+            "hint": "Share a calendar with a friend or with your family, and manage calendars shared with you. Family calendars are visible to every member.",
             "none": "Not shared.",
             "friend": "Friend",
             "level": "Level",
@@ -4495,6 +4495,14 @@
             "received": "Shared with me",
             "visible": "Show",
             "leave": "Leave",
+            "family": "Family “{name}”",
+            "familyNone": "Not shared",
+            "viaFamily": "Through the family",
+            "familyCalendars": "Family calendars",
+            "familyHint": "Visible and editable by every member of “{name}”.",
+            "familyEmpty": "No family calendar.",
+            "familyNewName": "Calendar name",
+            "familyCreate": "Create",
             "permissions": {
                 "freeBusy": "Free / busy",
                 "read": "Read",
