@@ -320,7 +320,21 @@ export type UpdateCalendarSourcePayload = {
     /** Liste vide : retirer le filtre. */
     accountIds?: string[];
     categoryIds?: string[];
+    includeInFeed?: boolean;
 };
+
+/** Flux d'abonnement `.ics` (`GET /api/calendar/feeds`) ; le jeton n'est jamais relisible. */
+export type CalendarFeed = {
+    publicId: string;
+    name: string;
+    showAmounts: boolean;
+    createdAt: string;
+    lastUsedAt: string | null;
+    revokedAt: string | null;
+};
+
+/** Flux créé : `token` et `feedPath` ne sont renvoyés qu'une fois. */
+export type CreatedCalendarFeed = { feed: CalendarFeed; token: string; feedPath: string };
 
 /** Élément d'une source masqué par l'utilisateur (`GET /api/calendar/exclusions`). */
 export type CalendarSourceExclusion = { sourceKey: string; entityPublicId: string; label: string };

@@ -1,7 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { demoEventsForMonth, demoOccurrences, routeCalendar } from '@/features/demo/calendar';
 import { resetDemoDb } from '@/features/demo/db';
-import type { CalendarEvent, CalendarOccurrencesResult, CalendarYear } from '@/features/calendar/types';
+import type {
+    CalendarEvent,
+    CalendarFeed,
+    CalendarOccurrencesResult,
+    CalendarSourceSetting,
+    CalendarYear,
+    CreatedCalendarFeed
+} from '@/features/calendar/types';
 
 describe('demoEventsForMonth', () => {
     beforeEach(() => {
@@ -263,5 +270,30 @@ describe('routeCalendar : vue Année', () => {
         expect(year.maxOutgoing).toBeGreaterThan(0);
         expect(year.maxOutgoing).toBe(Math.max(...year.days.map((d) => d.outgoing)));
         expect(() => routeCalendar('GET', '/api/calendar/year', new URLSearchParams({ year: 'x' }))).toThrow();
+    });
+});
+
+describe('routeCalendar : flux d’abonnement', () => {
+    beforeEach(() => {
+        resetDemoDb();
+    });
+
+    it('crée, liste et révoque un flux ; inclut une source', () => {
+        const created = routeCalendar('POST', '/api/calendar/feeds', new URLSearchParams(), { name: ' Téléphone ', showAmounts: true });
+        expect(created!.status).toBe(201);
+        const { feed, feedPath } = created!.body as CreatedCalendarFeed;
+        expect(feed).toMatchObject({ name: 'Téléphone', showAmounts: true, revokedAt: null });
+        expect(feedPath).toMatch(/^\/api\/calendar\/feed\//);
+
+        const list = () => (routeCalendar('GET', '/api/calendar/feeds', new URLSearchParams())!.body as { items: CalendarFeed[] }).items;
+        expect(list().map((f) => f.publicId)).toEqual([feed.publicId]);
+        expect(routeCalendar('DELETE', `/api/calendar/feeds/${feed.publicId}`, new URLSearchParams())!.status).toBe(204);
+        expect(list()[0]!.revokedAt).not.toBeNull();
+        expect(() => routeCalendar('DELETE', '/api/calendar/feeds/inconnu', new URLSearchParams())).toThrow();
+
+        const source = routeCalendar('PATCH', '/api/calendar/sources/recurringExpense', new URLSearchParams(), {
+            includeInFeed: true
+        });
+        expect((source!.body as CalendarSourceSetting).includeInFeed).toBe(true);
     });
 });

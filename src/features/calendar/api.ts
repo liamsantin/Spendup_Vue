@@ -25,7 +25,9 @@ import type {
     CalendarPreferences,
     CalendarSourceExclusion,
     CalendarProfile,
+    CalendarFeed,
     CalendarSourceList,
+    CreatedCalendarFeed,
     CalendarSourceSetting,
     UpdateCalendarSourcePayload,
     CreateCalendarEventPayload,
@@ -77,6 +79,18 @@ export const calendarApi = {
 
     setSourceProfile(profile: CalendarProfile) {
         return fetchWrapper.put('/api/calendar/sources/profile', { profile }) as Promise<CalendarSourceList>;
+    },
+
+    feeds() {
+        return fetchWrapper.get('/api/calendar/feeds') as Promise<{ items: CalendarFeed[] }>;
+    },
+
+    createFeed(payload: { name?: string; showAmounts: boolean }) {
+        return fetchWrapper.post('/api/calendar/feeds', payload) as Promise<CreatedCalendarFeed>;
+    },
+
+    revokeFeed(publicId: string) {
+        return fetchWrapper.delete(`/api/calendar/feeds/${encodeURIComponent(publicId)}`) as Promise<void>;
     },
 
     exclusions() {

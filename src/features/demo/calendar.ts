@@ -1,6 +1,7 @@
 import { occurrenceDays, parseYmd, toYmd } from '@/features/calendar/dates';
 import type {
     CalendarYear,
+    CalendarFeed,
     CalendarSourceExclusion,
     CalendarProfile,
     CalendarSourceSetting,
@@ -319,6 +320,17 @@ function demoSources(): DemoSources {
     return fresh;
 }
 
+const feedsByDb = new WeakMap<object, CalendarFeed[]>();
+
+function demoFeeds(): CalendarFeed[] {
+    const db = demoDb();
+    const current = feedsByDb.get(db);
+    if (current) return current;
+    const fresh: CalendarFeed[] = [];
+    feedsByDb.set(db, fresh);
+    return fresh;
+}
+
 const exclusionsByDb = new WeakMap<object, CalendarSourceExclusion[]>();
 
 function demoExclusions(): CalendarSourceExclusion[] {
@@ -411,8 +423,35 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
         else if (patch.minAmount != null) source.minAmount = patch.minAmount;
         if (patch.accountIds) source.accountIds = patch.accountIds.length ? patch.accountIds : null;
         if (patch.categoryIds) source.categoryIds = patch.categoryIds.length ? patch.categoryIds : null;
+        if (patch.includeInFeed != null) source.includeInFeed = patch.includeInFeed;
         source.isCustom = true;
         return { status: 200, body: source };
+    }
+    if (path === '/api/calendar/feeds' && method === 'GET') return { status: 200, body: { items: demoFeeds() } };
+    if (path === '/api/calendar/feeds' && method === 'POST') {
+        const { name, showAmounts } = (body ?? {}) as { name?: string; showAmounts?: boolean };
+        const label = name?.trim() || 'Mon calendrier';
+        if (label.length > 100) throw new AppError('Le nom ne peut pas dépasser 100 caractères.', 400);
+        const list = demoFeeds();
+        if (list.filter((f) => !f.revokedAt).length >= 10) throw new AppError('Au plus 10 flux actifs : révoquez-en un d’abord.', 400);
+        const feed: CalendarFeed = {
+            publicId: createPublicId(),
+            name: label,
+            showAmounts: !!showAmounts,
+            createdAt: new Date().toISOString(),
+            lastUsedAt: null,
+            revokedAt: null
+        };
+        list.unshift(feed);
+        const token = `demo-${feed.publicId}`;
+        return { status: 201, body: { feed, token, feedPath: `/api/calendar/feed/${token}` } };
+    }
+    const feedId = /^\/api\/calendar\/feeds\/([^/]+)$/.exec(path)?.[1];
+    if (feedId && method === 'DELETE') {
+        const feed = demoFeeds().find((f) => f.publicId === decodeURIComponent(feedId));
+        if (!feed) throw new AppError('Flux introuvable.', 404);
+        feed.revokedAt ??= new Date().toISOString();
+        return { status: 204, body: undefined };
     }
     if (path === '/api/calendar/exclusions' && method === 'GET') return { status: 200, body: { items: demoExclusions() } };
     if (path === '/api/calendar/exclusions' && method === 'POST') {
