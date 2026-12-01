@@ -177,7 +177,7 @@ Les champs Vuetify (≈ 390 usages de `error-messages`) relient automatiquement 
     - graphiques avec résumé et « Voir les données » (`AppChartData`) ;
     - `eslint-plugin-vuejs-accessibility` + `axe-core` dans Vitest (`src/test/axe.ts`).
 - **Labels fait** : les 81 labels visuels sont reliés à leur champ (`for` / `id` via `useId()`), saisie OTP en groupe nommé, règle `label-has-for` en erreur.
-- **Dette suivie au lint (46 avertissements)** : zones cliquables à la souris sans clavier propre, 27 `no-static-element-interactions` + 19 `click-events-have-key-events`. Une partie est voulue (cartes cliquables à la souris dont l'action existe au clavier sur le bouton du titre, conteneurs `@click.stop`) ; à trier : grille mois du calendrier, `CalendarTimeGrid`, `FilesDirectory` / `ImportUploadModal` (zones de dépôt), `AppSidebar`, `HeaderSearch`, `AppFoldableTabs`, `RecurringDetail`, `TransactionListItem`, `FileListItem`, `TierListItem`, `ImportTemplateListItem`, `CategoryListItem`, `PaymentMethodListItem`, `AccountListItem`.
+- **Lint trié (0 avertissement)** : le seul vrai défaut était `TierListItem` (détail du tiers ouvrable à la souris seulement) : nom en bouton `.su-card-open`. Les 26 autres zones sont voulues (cartes et lignes dont l'action existe sur un bouton, double-clic en raccourci, zones de dépôt avec « Parcourir », voile de la sidebar, délégations d'événements) : chacune porte un `eslint-disable-next-line … -- <équivalent clavier>`. `click-events-have-key-events` et `no-static-element-interactions` sont repassées en erreur.
 - **P2 fait** (sauf campagne manuelle) :
     - un seul `<main>` (celui de `BlankLayout`) ;
     - `alt=""` sur les images décoratives, sous-titre 404 / maintenance en `<p>` (saut `h1` → `h4`) ;
@@ -185,11 +185,11 @@ Les champs Vuetify (≈ 390 usages de `error-messages`) relient automatiquement 
     - sidebar : boutons « Monter / Descendre » au survol d'une section (`tabindex=-1`, le clavier garde Alt + ↑ / ↓, exposé par `aria-keyshortcuts`) ;
     - erreur de fichier de l'import annoncée (`v-announce="'assertive'"`) et reliée au bouton du fichier.
 - **Non vérifié** : aucun contrôle dans le navigateur ni au lecteur d'écran sur ces lots ; seuls les tests Vitest (dont axe-core sur les composants partagés) les couvrent.
-- **Reste** : tri des 46 avertissements, campagne de tests manuels (dont l'aspect des boutons de la sidebar).
+- **Reste** : campagne de tests manuels (dont l'aspect des boutons de la sidebar).
 
 ### Reprise du chantier
 
-- Commits sur `feature/calendars` : `d4a6cf11` (P0), `81c6793a` (P1), `3ff43bcf` (labels), lot P2 (commit suivant `aeb95eb0`).
+- Commits sur `feature/calendars` : `d4a6cf11` (P0), `81c6793a` (P1), `3ff43bcf` (labels), `e969dc48` (P2), puis le tri du lint.
 - Briques réutilisables :
     - `src/app/a11y/route-a11y.ts` : `setPageTitle`, focus du `h1` à chaque changement de route ;
     - `src/app/a11y/announcer.ts` : `announce()`, directive `v-announce` (`.once`, valeur `'assertive'`) ;
@@ -197,7 +197,7 @@ Les champs Vuetify (≈ 390 usages de `error-messages`) relient automatiquement 
     - classe `.su-card-open` : titre de carte en vrai bouton ;
     - jeton `--field-line` : bordure de champ à 3:1 ;
     - `src/test/axe.ts` : `axeViolations(element)`.
-- Lint : `label-has-for` en erreur (`AppSwitch` déclaré comme champ), `no-autofocus` désactivé (focus du premier champ d'une modale).
+- Lint : `label-has-for` en erreur (`AppSwitch` déclaré comme champ), `no-autofocus` désactivé (focus du premier champ d'une modale), zone cliquable à la souris seule = `eslint-disable-next-line` justifié.
 - `npm run typecheck` et `npm run build` manquent de mémoire avec le tas Node par défaut (déjà le cas avant le chantier) : lancer avec `NODE_OPTIONS=--max-old-space-size=8192`.
 
 ## Plan d'action

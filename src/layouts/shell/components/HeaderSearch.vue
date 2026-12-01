@@ -208,6 +208,7 @@ onUnmounted(() => {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- délégation des touches du champ de recherche -->
     <div ref="root" class="hsearch" :class="{ 'is-open': panelOpen }" @keydown="onKeydown">
         <label class="hsearch__field">
             <SearchIcon class="hsearch__icon" :size="18" stroke-width="1.7" aria-hidden="true" />

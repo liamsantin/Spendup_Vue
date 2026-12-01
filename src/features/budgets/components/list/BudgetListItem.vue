@@ -78,6 +78,7 @@ function onActivate(event: MouseEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- carte cliquable à la souris ; au clavier, le bouton du titre -->
     <div
         class="budget-row"
         :class="{ 'budget-row--editable': !acting, 'is-paused': !budget.isActive, 'is-over': overspent }"

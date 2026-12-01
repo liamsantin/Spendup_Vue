@@ -208,6 +208,7 @@ async function onSubmit() {
                 hide-details
             />
 
+            <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- zone de dépôt ; au clavier, le bouton Parcourir -->
             <div
                 class="import-upload__drop"
                 :class="{ 'is-dragging': dragging, 'has-file': !!file, 'has-error': !!fileError }"

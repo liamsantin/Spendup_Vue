@@ -57,9 +57,9 @@ export default defineConfig(
             'vue/multi-word-component-names': 'off',
             // Un champ dans le label OU relié par `for`/`id` suffit (WCAG 1.3.1). `AppSwitch` rend un vrai input.
             'vuejs-accessibility/label-has-for': ['error', { required: { some: ['nesting', 'id'] }, controlComponents: ['AppSwitch'] }],
-            // Cartes et lignes cliquables à la souris : l'action existe au clavier sur un vrai bouton du titre.
-            'vuejs-accessibility/click-events-have-key-events': 'warn',
-            'vuejs-accessibility/no-static-element-interactions': 'warn',
+            // click-events-have-key-events / no-static-element-interactions restent en erreur : une zone cliquable
+            // à la souris seule (carte, dépôt, voile) se justifie au cas par cas par un eslint-disable-next-line
+            // qui nomme son équivalent clavier.
             // Focus sur le premier champ à l'ouverture d'une modale : comportement attendu (APG Dialog).
             'vuejs-accessibility/no-autofocus': 'off'
         }

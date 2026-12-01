@@ -386,6 +386,7 @@ watch(open, (value) => {
             :disabled="disabled"
         >
             <template #activator="{ props: activatorProps }">
+                <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- le clavier passe par le champ combobox -->
                 <div
                     class="app-select__control"
                     :class="{ 'app-select__control--open': open, 'app-select__control--placeholder': showsPlaceholder }"

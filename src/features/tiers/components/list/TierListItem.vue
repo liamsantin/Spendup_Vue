@@ -81,6 +81,7 @@ const tap = useRowTap(
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- carte cliquable à la souris ; au clavier, le bouton du titre -->
     <div
         class="tier-row"
         :class="[`is-${tier.nature}`, { 'tier-row--editable': !acting }]"
@@ -96,7 +97,9 @@ const tap = useRowTap(
         </span>
 
         <div class="tier-row__meta">
-            <p class="tier-row__name">{{ tier.name }}</p>
+            <p class="tier-row__name">
+                <button type="button" class="su-card-open" @click="emit('open', tier)">{{ tier.name }}</button>
+            </p>
             <p v-if="detailLine" class="tier-row__sub">{{ detailLine }}</p>
             <p class="tier-row__sub tier-row__type">
                 <span class="su-sq" aria-hidden="true" />
@@ -254,6 +257,16 @@ const tap = useRowTap(
     display: flex;
     flex-direction: column;
     gap: 2px;
+}
+
+.tier-row:has(.su-card-open:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+}
+
+/* la ligne porte le contour : pas de second cadre sur le nom */
+.tier-row .su-card-open:focus-visible {
+    outline: none;
 }
 
 .tier-row__name {

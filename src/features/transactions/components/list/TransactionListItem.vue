@@ -107,6 +107,7 @@ function onActivate(event: MouseEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- ligne cliquable à la souris ; au clavier, le bouton Modifier -->
     <div
         class="transaction-list-item tx-row"
         :class="{ 'is-editable': canWrite && !acting, 'is-selectable': selectable }"

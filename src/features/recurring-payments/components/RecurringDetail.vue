@@ -410,6 +410,7 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
                             />
                         </button>
                         <div v-show="groupOpen[group.key]" class="recurring-dues-group__list">
+                            <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- ligne cliquable à la souris ; au clavier, le bouton Voir la transaction -->
                             <div
                                 v-for="due in group.items"
                                 :key="due.publicId"

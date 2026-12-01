@@ -71,6 +71,7 @@ function onActivate(event: MouseEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- carte cliquable à la souris ; au clavier, le bouton du titre -->
     <article
         class="liability-card"
         :class="{ 'liability-card--editable': !acting, 'is-annule': canceled }"

@@ -52,6 +52,7 @@ function onActivate(event: MouseEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- carte cliquable à la souris ; au clavier, le bouton du titre -->
     <article class="tax-card" @click="onActivate">
         <div class="tax-card__head">
             <p class="tax-card__kicker">{{ item.canton }}</p>

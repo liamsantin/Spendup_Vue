@@ -499,6 +499,7 @@ onBeforeUnmount(() => {
                             :style="{ top: px((dayEndHour ?? 24) * 60), height: px((24 - (dayEndHour ?? 24)) * 60) }"
                             aria-hidden="true"
                         />
+                        <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- role="button" + tabindex quand le bloc est actionnable -->
                         <div
                             v-for="block in column.layout.timed"
                             :key="block.occurrence.id"

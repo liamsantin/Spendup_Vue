@@ -323,6 +323,7 @@ function onDrop(event: DragEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- zone de dépôt ; au clavier, le bouton Parcourir -->
     <div class="files-panel" @dragenter="onDragEnter" @dragover="onDragOver" @dragleave="onDragLeave" @drop="onDrop">
         <input
             ref="fileInputRef"

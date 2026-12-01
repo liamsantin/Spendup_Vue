@@ -74,6 +74,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown,
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- barrière de propagation, pas une action -->
     <form
         ref="root"
         class="cal-quick"

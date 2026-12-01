@@ -109,6 +109,7 @@ const toneStyle = occurrenceToneStyle;
                         <span class="su-sq" aria-hidden="true" />
                         <span class="cal-month__event-title">{{ occurrence.title }}</span>
                     </span>
+                    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- raccourci souris ; au clavier, la case du jour puis la vue Jour -->
                     <span
                         v-if="cell.occurrences.length > MAX_PILLS"
                         class="cal-month__more"

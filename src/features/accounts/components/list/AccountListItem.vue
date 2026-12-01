@@ -61,6 +61,7 @@ function onEdit() {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- double-clic = raccourci souris du bouton Modifier -->
     <article
         class="account-block"
         :data-account-id="account.publicId"

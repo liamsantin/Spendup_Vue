@@ -38,6 +38,7 @@ function onActivate(event: MouseEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- carte cliquable à la souris ; au clavier, le bouton du titre -->
     <div class="tag-row" :class="{ 'tag-row--editable': !acting }" :style="colorStyle" :data-tag-id="tag.publicId" @click="onActivate">
         <span class="su-sq tag-row__sq" aria-hidden="true" />
         <p class="tag-row__name">

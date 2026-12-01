@@ -61,6 +61,7 @@ const tap = useRowTap(
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- ligne cliquable à la souris ; au clavier, le bouton Aperçu -->
     <div
         class="file-row"
         :class="{ 'file-row--editable': !acting && !elsewhere, 'is-elsewhere': elsewhere }"

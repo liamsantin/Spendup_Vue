@@ -269,6 +269,7 @@ void props;
         </div>
 
         <!-- voile de fond, uniquement sur mobile -->
+        <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- voile ; au clavier, Échap et le bouton Fermer -->
         <div class="scrim" @click="open = false" />
     </div>
 </template>

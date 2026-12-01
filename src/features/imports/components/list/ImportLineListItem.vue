@@ -44,6 +44,7 @@ function onActivate(event: MouseEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- carte cliquable à la souris ; au clavier, le bouton du titre -->
     <article class="import-line-card" :class="[`is-${line.status}`, { 'is-muted': line.status === 'ignoree' }]" @click="onActivate">
         <div class="import-line-card__top">
             <div class="import-line-card__meta">
