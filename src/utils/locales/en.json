@@ -3490,6 +3490,14 @@
             "move": "Share with household",
             "moveHint": "It becomes a household account and only turns personal again if the household is dissolved. An account shared with a friend or linked to a goal, a recurring item or an asset is refused."
         },
+        "sharing": {
+            "label": "Shared with the household “{family}”",
+            "hint": {
+                "account": "Household account: every member records transactions on it. Never primary, in the household currency.",
+                "budget": "Covers all expenses on shared accounts, without a category.",
+                "goal": "Visible to every member; can only be linked to a shared account."
+            }
+        },
         "plan": {
             "createFeature": "Create a household",
             "grace": {

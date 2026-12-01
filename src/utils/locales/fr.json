@@ -3490,6 +3490,14 @@
             "move": "Mettre en commun",
             "moveHint": "Il devient un compte du foyer et ne redevient personnel qu’à la dissolution. Un compte partagé à un ami ou lié à un objectif, une récurrence ou un bien est refusé."
         },
+        "sharing": {
+            "label": "Commun au foyer « {family} »",
+            "hint": {
+                "account": "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer.",
+                "budget": "Porte sur toutes les dépenses des comptes communs, sans catégorie.",
+                "goal": "Visible par tous les membres ; rattachable à un compte commun seulement."
+            }
+        },
         "plan": {
             "createFeature": "Créer un foyer",
             "grace": {

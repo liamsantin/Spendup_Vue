@@ -111,4 +111,11 @@ describe('savings-goals payload', () => {
         expect(isSavingsGoalFormDirty(existing, fields({ openingAmount: '200' }))).toBe(true);
         expect(isSavingsGoalFormDirty(existing, fields({ targetDate: null }))).toBe(true);
     });
+
+    it('objectif commun : family true seulement à la création', () => {
+        const created = buildCreateSavingsGoalPayload(fields({ family: true }));
+        expect(created.ok && created.payload.family).toBe(true);
+        const personal = buildCreateSavingsGoalPayload(fields());
+        expect(personal.ok && 'family' in personal.payload).toBe(false);
+    });
 });

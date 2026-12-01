@@ -74,6 +74,23 @@ export const useFamilyStore = defineStore('family', () => {
         }
     }
 
+    let ensuring: Promise<void> | null = null;
+
+    /** Foyer seul, sans détails, s'il n'est pas déjà chargé (formulaires « commun » des autres pages). Sans erreur. */
+    function ensureFamily(): Promise<void> {
+        if (loaded.value || family.value) return Promise.resolve();
+        ensuring ??= familyApi
+            .get()
+            .then((current) => {
+                if (!loaded.value) family.value = current;
+            })
+            .catch(() => undefined)
+            .finally(() => {
+                ensuring = null;
+            });
+        return ensuring;
+    }
+
     /** Seulement les invitations reçues (bandeau du tableau de bord). */
     async function loadReceived() {
         try {
@@ -158,6 +175,7 @@ export const useFamilyStore = defineStore('family', () => {
         permissions,
         seatsLeft,
         load,
+        ensureFamily,
         loadReceived,
         create,
         update,

@@ -3,7 +3,7 @@
  * Section « En commun » de /app/foyer (phase 6) : soldes des comptes communs, budgets communs du mois, objectifs communs.
  * Propriétaire et admins : créer un compte, un budget ou un objectif commun, ou mettre en commun un de leurs comptes.
  */
-import { computed, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { bankPayloadFields } from '@/features/accounts/account-form-payload';
@@ -17,6 +17,7 @@ import { balancesByCurrency, movableAccounts, pickFamilyResources } from '@/feat
 import { useFamilyStore } from '@/features/family/stores/family-store';
 import { savingsGoalsApi } from '@/features/savings-goals/api';
 import type { SavingsGoal } from '@/features/savings-goals/types';
+import { useNotificationsStore } from '@/features/notifications';
 import { getErrorMessage } from '@/utils/errors/app-error';
 
 type Kind = 'account' | 'budget' | 'goal';
@@ -133,7 +134,27 @@ async function move() {
     if (await act(() => accountsApi.moveToFamily(id))) moveId.value = null;
 }
 
+// Temps réel : un autre membre crée, modifie ou alimente une ressource commune → rechargement groupé.
+const notifications = useNotificationsStore();
+let reloadTimer: ReturnType<typeof setTimeout> | null = null;
+function scheduleReload() {
+    if (reloadTimer) clearTimeout(reloadTimer);
+    reloadTimer = setTimeout(() => {
+        reloadTimer = null;
+        if (!busy.value) void load();
+    }, 400);
+}
+const unsubscribers = [
+    notifications.subscribeToAccountChanged(scheduleReload),
+    notifications.subscribeToBudgetChanged(scheduleReload),
+    notifications.subscribeToSavingsGoalChanged(scheduleReload)
+];
+
 onMounted(load);
+onBeforeUnmount(() => {
+    unsubscribers.forEach((unsubscribe) => unsubscribe());
+    if (reloadTimer) clearTimeout(reloadTimer);
+});
 </script>
 
 <template>

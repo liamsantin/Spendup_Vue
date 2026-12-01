@@ -55,6 +55,8 @@ export type Account = {
     hiddenFields: HiddenAccountField[];
     /** Compte commun du foyer (titulaire technique : propriétaire du foyer ; tout membre y saisit des transactions). */
     isFamily?: boolean;
+    /** Compte commun : l'utilisateur est propriétaire ou admin du foyer (modifier, archiver, supprimer). */
+    familyCanManage?: boolean;
 };
 
 export type AccountShare = {

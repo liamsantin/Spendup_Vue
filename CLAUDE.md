@@ -18,6 +18,10 @@
 - **Une seule fois, à la fin** : `npx vitest run` (suite complète), `npm run typecheck`, eslint + prettier sur les fichiers touchés, `npm run build`.
 - **Pas de vérification dans le navigateur** quand les tests (notamment ceux du mode démo) couvrent déjà le parcours. La faire seulement si on la demande, ou pour un changement purement visuel.
 
+## Module d'abonnement : en tout dernier
+
+- Le module d'abonnement réel (API `/api/subscription`, paiement) se fait **en toute fin de projet** (décidé le 2026-12-01) ; `src/features/subscription` reste une maquette d'ici là. Ne pas le proposer comme prochaine étape.
+
 ## Style et économie de tokens
 
 - Réponses courtes, directes et factuelles : va droit au but.

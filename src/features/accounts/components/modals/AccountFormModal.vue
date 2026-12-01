@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
+import { useFamilySharing } from '@/features/family/sharing';
 import { computed, onUnmounted, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
@@ -49,11 +51,15 @@ const tiersStore = useTiersStore();
 const isEdit = ref(false);
 const editAccount = ref<Account | null>(null);
 
+const sharing = useFamilySharing();
+/** Création d'un compte commun du foyer (propriétaire ou admin). */
+const familyShared = ref(false);
+
 const isFirstOwnedAccount = computed(() => store.ownedAccounts.length === 0);
 const ownerFieldsLocked = computed(() => isEdit.value && !!editAccount.value && !canEditAccountOwnerFields(editAccount.value));
 const canManagePrimary = computed(() => !isEdit.value || (editAccount.value?.isOwned === true && editAccount.value.myRole === 'owner'));
 const showPrimarySwitch = computed(() => {
-    if (!canManagePrimary.value) return false;
+    if (!canManagePrimary.value || familyShared.value) return false;
     if (!isEdit.value) return true;
     return !!editAccount.value?.isPrimary;
 });
@@ -272,11 +278,25 @@ watch(
         if (!value) return;
         isEdit.value = !!props.account;
         editAccount.value = props.account ?? null;
+        familyShared.value = false;
         resetForm();
         // IBAN identique à la dernière ouverture : le watch ne se redéclenche pas.
         scheduleIbanResolve(form.iban);
     }
 );
+
+watch(familyShared, (value) => {
+    if (isEdit.value) return;
+    form.bank = null;
+    if (value) {
+        form.isPrimary = false;
+        const currency = sharing.currency.value;
+        if (currency && (CURRENCIES as readonly string[]).includes(currency)) form.currency = currency as Currency;
+        return;
+    }
+    form.isPrimary = isFirstOwnedAccount.value;
+    form.currency = settings.current.defaultCurrency;
+});
 
 async function onSave() {
     if (isEdit.value && !canSave.value) return;
@@ -356,8 +376,9 @@ async function onSave() {
                 iban: emptyToNull(form.iban),
                 accountNumber: emptyToNull(form.accountNumber),
                 color: normalizeAccountColor(form.color),
-                isPrimary: isFirstOwnedAccount.value ? true : form.isPrimary,
-                ...bankPayloadFields(form.bank ?? detectedBankChoice.value)
+                isPrimary: familyShared.value ? false : isFirstOwnedAccount.value ? true : form.isPrimary,
+                ...bankPayloadFields(form.bank ?? detectedBankChoice.value),
+                ...(familyShared.value ? { family: true } : {})
             });
             syncBankTier(created);
             emit('saved', created);
@@ -383,6 +404,8 @@ async function onSave() {
             {{ localError.message }}
         </AppAlert>
 
+        <FamilyShareSwitch v-if="!isEdit" v-model="familyShared" kind="account" />
+
         <AccountForm
             :form="form"
             :is-edit="isEdit"
@@ -393,6 +416,7 @@ async function onSave() {
             :bank-locked-name="editAccount?.bank?.name ?? editAccount?.institutionName"
             :bank-required="bankRequired"
             :bank-notice="bankNotice"
+            :bank-registry-only="familyShared"
             :field-errors="fieldErrors"
             :type-items="typeItems"
             :currency-items="currencyItems"

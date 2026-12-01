@@ -183,6 +183,47 @@ describe('ressources communes de la démo (phase 6)', () => {
         expect(statusOf(() => call('POST', `/api/accounts/${primary.publicId}/family`))).toBe(400);
     });
 
+    it('budget commun : dépenses des comptes communs seulement ; les budgets personnels les ignorent', () => {
+        const today = new Date();
+        const ymd = (day: number) =>
+            `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const joint = call<{ publicId: string; familyCanManage: boolean }>('POST', '/api/accounts', {
+            name: 'Commun',
+            type: 'courant',
+            initialBalance: 0,
+            family: true
+        });
+        expect(joint.familyCanManage).toBe(true);
+        const shared = call<{ publicId: string }>('POST', '/api/budgets', {
+            name: 'Ménage',
+            limitAmount: 600,
+            periode: 'mensuel',
+            startDate: ymd(1),
+            family: true
+        });
+        const personal = call<{ publicId: string }>('POST', '/api/budgets', {
+            name: 'Divers',
+            limitAmount: 600,
+            periode: 'mensuel',
+            startDate: ymd(1)
+        });
+        const spent = (id: string) =>
+            call<{ items: { publicId: string; spentAmount: number }[] }>('GET', '/api/budgets').items.find((b) => b.publicId === id)!
+                .spentAmount;
+        const personalBefore = spent(personal.publicId);
+
+        call('POST', '/api/transactions', {
+            type: 'depense',
+            accountPublicId: joint.publicId,
+            label: 'Courses',
+            amount: 75,
+            operationDate: ymd(today.getDate())
+        });
+
+        expect(spent(shared.publicId)).toBe(75);
+        expect(spent(personal.publicId)).toBe(personalBefore);
+    });
+
     it('sans foyer : rien n’est marqué commun et la mise en commun est refusée', () => {
         demoDb().family = null;
         expect(

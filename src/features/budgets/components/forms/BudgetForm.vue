@@ -152,7 +152,7 @@ function onCategoryCreated(category: Category) {
             </div>
         </div>
 
-        <div class="budget-form__row">
+        <div v-if="!form.family" class="budget-form__row">
             <label for="budget-form-category" class="budget-form__label">{{ t('budgetsPage.form.fields.category') }}</label>
             <div class="budget-form__field">
                 <AppSelect

@@ -981,10 +981,17 @@ function budgetCategoryIds(db: DemoDb, publicId: string | null): Set<string> | n
 }
 
 function spentForBudget(db: DemoDb, budget: Budget): number {
+    const familyAccounts = new Set(db.accounts.filter((a) => a.isFamily).map((a) => a.publicId));
+    const onFamilyAccount = (tx: DemoDb['transactions'][number]) => tx.movements.some((m) => familyAccounts.has(m.accountPublicId));
     const ids = budgetCategoryIds(db, budget.categoryPublicId);
+    // budget commun : toutes les dépenses des comptes communs ; budget personnel : hors comptes communs (comme l'API)
+    const inScope = budget.isFamily
+        ? (tx: DemoDb['transactions'][number]) => onFamilyAccount(tx)
+        : (tx: DemoDb['transactions'][number]) =>
+              !onFamilyAccount(tx) && (ids ? ids.has(tx.categoryPublicId ?? '') : tx.categoryPublicId == null);
     return roundMoney(
         db.transactions
-            .filter((tx) => tx.type === 'depense' && (ids ? ids.has(tx.categoryPublicId ?? '') : tx.categoryPublicId == null))
+            .filter((tx) => tx.type === 'depense' && inScope(tx))
             .filter((tx) => tx.operationDate >= budget.periodStart && tx.operationDate <= budget.periodEnd)
             .reduce((sum, tx) => sum + (tx.amount ?? 0), 0)
     );

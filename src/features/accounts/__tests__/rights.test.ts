@@ -203,4 +203,39 @@ describe('accounts rights', () => {
         expect(canRestoreAccount(archivedEditor)).toBe(false);
         expect(canDeleteAccount(archivedOwner)).toBe(true);
     });
+
+    it('compte commun du foyer : géré par le propriétaire et les admins seulement, jamais partagé ni principal', () => {
+        const member = account({
+            myRole: 'editor',
+            isOwned: false,
+            isPrimary: false,
+            isActive: true,
+            isFamily: true,
+            familyCanManage: false
+        });
+        const admin = account({
+            myRole: 'editor',
+            isOwned: false,
+            isPrimary: false,
+            isActive: true,
+            isFamily: true,
+            familyCanManage: true
+        });
+        const owner = account({ myRole: 'owner', isOwned: true, isPrimary: false, isActive: true, isFamily: true, familyCanManage: true });
+
+        expect(canEditAccount(member)).toBe(false);
+        expect(canArchiveAccount(member)).toBe(false);
+        expect(canDeleteAccount(member)).toBe(false);
+        expect(canLeaveAccountShare(member)).toBe(false);
+        expect(canWriteBalanceSnapshots(member)).toBe(true);
+
+        expect(canEditAccount(admin)).toBe(true);
+        expect(canArchiveAccount(admin)).toBe(true);
+        expect(canDeleteAccount(admin)).toBe(true);
+        expect(canRestoreAccount({ ...admin, isActive: false })).toBe(true);
+
+        expect(canManageShares(owner)).toBe(false);
+        expect(canSetPrimaryAccount(owner)).toBe(false);
+        expect(canLeaveAccountShare(owner)).toBe(false);
+    });
 });

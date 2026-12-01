@@ -433,7 +433,8 @@ function createAccount(body: CreateAccountPayload) {
         myRole: 'owner' as const,
         hiddenFields: [],
         // démo : Sacha est propriétaire du foyer, donc titulaire de ses comptes communs
-        isFamily: body.family === true && db.family != null
+        isFamily: body.family === true && db.family != null,
+        familyCanManage: body.family === true && db.family != null
     };
     db.accounts.push(created);
     return created;
@@ -447,6 +448,7 @@ function moveAccountToFamily(id: string) {
     if (account.isFamily) throw new AppError('Ce compte est déjà un compte du foyer.', 400);
     if (account.isPrimary) throw new AppError('Impossible de mettre en commun le compte principal.', 400);
     account.isFamily = true;
+    account.familyCanManage = true;
     account.updatedAt = stamp();
     return account;
 }
