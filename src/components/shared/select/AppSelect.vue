@@ -232,15 +232,27 @@ function onCreate() {
 
 function onQueryInput(value: string) {
     query.value = value.slice(0, props.searchMax);
+    openMenu();
+}
+
+function scrollToHighlight() {
+    void nextTick(() => document.getElementById(optionId(highlightedIndex.value))?.scrollIntoView?.({ block: 'nearest' }));
+}
+
+/** À l'ouverture, l'option active part de la valeur choisie (elle a pu changer depuis le dernier filtrage). */
+function openMenu() {
+    if (open.value) return;
+    syncHighlight();
     open.value = true;
+    scrollToHighlight();
 }
 
 function moveHighlight(delta: number) {
     const count = visibleItems.value.length;
     if (!count) return;
-    open.value = true;
+    openMenu();
     highlightedIndex.value = (highlightedIndex.value + delta + count) % count;
-    void nextTick(() => document.getElementById(optionId(highlightedIndex.value))?.scrollIntoView({ block: 'nearest' }));
+    scrollToHighlight();
 }
 
 const activeDescendant = computed(() =>
@@ -305,7 +317,7 @@ function focusInput() {
 
 function onFocus() {
     if (props.disabled || pointerDownOnControl) return;
-    open.value = true;
+    openMenu();
     void nextTick(() => inputRef.value?.select());
 }
 
@@ -322,7 +334,7 @@ function onControlClick() {
         open.value = false;
         return;
     }
-    open.value = true;
+    openMenu();
     focusInput();
 }
 
@@ -347,7 +359,8 @@ watch(
     { immediate: true }
 );
 
-watch(visibleItems, (items) => {
+/** Option active = suggestion en cours, sinon valeur choisie, sinon la première. */
+function syncHighlight(items = visibleItems.value) {
     if (!items.length) {
         highlightedIndex.value = 0;
         return;
@@ -355,7 +368,9 @@ watch(visibleItems, (items) => {
     const selected = items.findIndex((item) => item.value === props.modelValue);
     const completed = completion.value ? items.findIndex((item) => item.value === completion.value?.value) : -1;
     highlightedIndex.value = completed >= 0 ? completed : selected >= 0 ? selected : 0;
-});
+}
+
+watch(visibleItems, (items) => syncHighlight(items));
 
 watch(open, (value) => {
     if (value) return;

@@ -88,6 +88,15 @@ describe('AppSelect — combobox', () => {
         expect(wrapper.find(`[id="${active}"]`).text()).toBe('Transport');
     });
 
+    it('à l’ouverture, l’option active est la valeur choisie, même changée depuis', async () => {
+        const wrapper = mountSelect();
+        await wrapper.setProps({ modelValue: 'car' });
+        const input = wrapper.find('input');
+        await input.trigger('focus');
+        expect(wrapper.find('.app-select-menu__option.is-active').text()).toBe('Transport');
+        expect(wrapper.find(`[id="${input.attributes('aria-activedescendant')}"]`).text()).toBe('Transport');
+    });
+
     it('relie le message d’erreur au champ', () => {
         const wrapper = mountSelect({ errorMessages: 'Choisissez une catégorie.' });
         const input = wrapper.find('input');
