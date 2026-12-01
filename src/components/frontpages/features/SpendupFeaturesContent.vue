@@ -184,7 +184,11 @@ const sections: FeatureSection[] = [
                 title: 'Comptes partagés',
                 text: 'En lecture seule ou en modification, au choix. Vous décidez des champs visibles, l’IBAN compris.'
             },
-            { title: 'Dépenses entre amis', text: 'Qui a avancé quoi, qui doit combien à qui, et les remboursements jusqu’au solde.' }
+            { title: 'Dépenses entre amis', text: 'Qui a avancé quoi, qui doit combien à qui, et les remboursements jusqu’au solde.' },
+            {
+                title: 'Foyer',
+                text: 'Jusqu’à 5 personnes, par invitation, lien ou QR code. Calendriers Famille et agendas partagés ; chacun garde son espace.'
+            }
         ]
     },
     {
