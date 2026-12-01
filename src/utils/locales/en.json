@@ -3484,6 +3484,7 @@
                 "goal": "Visible to everyone; link it to a shared account to track contributions."
             },
             "create": "Create",
+            "bank": "Bank",
             "moveTitle": "Share one of your accounts",
             "moveLabel": "Account",
             "move": "Share with household",

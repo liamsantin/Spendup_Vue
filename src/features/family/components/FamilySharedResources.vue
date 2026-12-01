@@ -6,8 +6,11 @@
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import { bankPayloadFields } from '@/features/accounts/account-form-payload';
 import { accountsApi } from '@/features/accounts/api';
 import type { Account } from '@/features/accounts/types';
+import BankPicker from '@/features/banks/components/BankPicker.vue';
+import type { BankChoice } from '@/features/banks/types';
 import { budgetsApi } from '@/features/budgets/api';
 import type { Budget } from '@/features/budgets/types';
 import { balancesByCurrency, movableAccounts, pickFamilyResources } from '@/features/family/resources';
@@ -31,6 +34,8 @@ const error = ref<string | null>(null);
 const kind = ref<Kind>('account');
 const name = ref('');
 const amount = ref<string>('');
+/** Compte courant : banque obligatoire (API). Référentiel seulement : la banque est rattachée au propriétaire du foyer. */
+const bank = ref<BankChoice | null>(null);
 const moveId = ref<string | null>(null);
 
 const canManage = computed(() => store.family?.permissions.canManageResources === true);
@@ -49,7 +54,7 @@ const parsedAmount = computed(() => {
 const canCreate = computed(() => {
     if (!name.value.trim() || busy.value) return false;
     // compte : solde initial (0 accepté) ; budget et objectif : montant strictement positif
-    return kind.value === 'account' ? !Number.isNaN(parsedAmount.value) : parsedAmount.value > 0;
+    return kind.value === 'account' ? !Number.isNaN(parsedAmount.value) && bank.value !== null : parsedAmount.value > 0;
 });
 
 function money(value: number, code: string) {
@@ -106,6 +111,7 @@ async function create() {
                 type: 'courant',
                 currency: currency.value as Account['currency'],
                 initialBalance: value,
+                ...bankPayloadFields(bank.value),
                 family: true
             });
         }
@@ -117,6 +123,7 @@ async function create() {
     if (done) {
         name.value = '';
         amount.value = '';
+        bank.value = null;
     }
 }
 
@@ -202,6 +209,14 @@ onMounted(load);
                         hide-details="auto"
                         inputmode="decimal"
                         :label="t(`familyPage.shared.amount.${kind}`, { currency })"
+                    />
+                    <BankPicker
+                        v-if="kind === 'account'"
+                        v-model="bank"
+                        :show-my-banks="false"
+                        :allow-none="false"
+                        :label="t('familyPage.shared.bank')"
+                        hide-details
                     />
                     <button type="submit" class="su-btn su-btn--ink" :disabled="!canCreate">{{ t('familyPage.shared.create') }}</button>
                 </div>

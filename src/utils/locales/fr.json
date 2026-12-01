@@ -3484,6 +3484,7 @@
                 "goal": "Visible par tous ; rattachez-le ensuite à un compte commun pour suivre les versements."
             },
             "create": "Créer",
+            "bank": "Banque",
             "moveTitle": "Mettre un de vos comptes en commun",
             "moveLabel": "Compte",
             "move": "Mettre en commun",
