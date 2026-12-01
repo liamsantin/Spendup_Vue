@@ -182,7 +182,7 @@ function yearlyTotal(plan: PricingPlan): string {
         <AnnounceBar />
         <Header />
 
-        <main>
+        <div>
             <section class="page-hero">
                 <div class="s-container">
                     <div class="s-grid page-hero__grid">
@@ -456,7 +456,7 @@ function yearlyTotal(plan: PricingPlan): string {
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
 
         <Footer />
     </div>

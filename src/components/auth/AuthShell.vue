@@ -27,7 +27,7 @@ const { t } = useI18n();
         <AnnounceBar />
         <Header />
 
-        <main class="auth-page">
+        <div class="auth-page">
             <div class="s-container">
                 <div class="s-grid auth-page__layout">
                     <aside class="auth-page__copy">
@@ -62,6 +62,6 @@ const { t } = useI18n();
                     </section>
                 </div>
             </div>
-        </main>
+        </div>
     </div>
 </template>

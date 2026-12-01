@@ -48,6 +48,8 @@
         "menu": "Menu",
         "closeMenu": "Close menu",
         "toggleMenu": "Open or close the menu",
+        "moveUp": "Move “{label}” up",
+        "moveDown": "Move “{label}” down",
         "headers": {
             "general": "General",
             "friends": "Friends",

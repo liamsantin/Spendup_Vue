@@ -9,9 +9,9 @@ const homeTo = useAppHomeTarget();
 <template>
     <div class="d-flex justify-center align-center text-center h-100vh">
         <div>
-            <img src="@/assets/images/backgrounds/errorimg.svg" width="500" alt="404" />
+            <img src="@/assets/images/backgrounds/errorimg.svg" width="500" alt="" />
             <h1 class="text-h1 pt-3">{{ t('auth.pages.errorTitle') }}</h1>
-            <h4 class="text-h4 my-8">{{ t('auth.pages.errorNotFound') }}</h4>
+            <p class="text-h4 my-8">{{ t('auth.pages.errorNotFound') }}</p>
             <v-btn flat color="primary" class="mb-4" :to="homeTo">{{ t('auth.pages.backHome') }}</v-btn>
         </div>
     </div>

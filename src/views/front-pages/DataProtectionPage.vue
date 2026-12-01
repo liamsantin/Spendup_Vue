@@ -36,7 +36,7 @@ const showPricing = isPricingPageEnabled();
             </v-container>
         </section>
 
-        <main class="legal-main">
+        <div class="legal-main">
             <v-container class="max-width-1218 data-protection-body">
                 <LegalToc />
                 <div class="legal-intro">
@@ -374,7 +374,7 @@ const showPricing = isPricingPageEnabled();
                     <v-btn variant="outlined" color="primary" class="text-none" to="/">Retour à l’accueil</v-btn>
                 </div>
             </v-container>
-        </main>
+        </div>
 
         <Footer />
     </div>

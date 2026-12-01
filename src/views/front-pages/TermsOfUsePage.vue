@@ -27,7 +27,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
             </v-container>
         </section>
 
-        <main class="legal-main">
+        <div class="legal-main">
             <v-container class="max-width-1218 terms-body">
                 <LegalToc />
                 <div class="legal-intro">
@@ -206,7 +206,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                     <v-btn variant="outlined" color="primary" class="text-none" to="/">Retour à l’accueil</v-btn>
                 </div>
             </v-container>
-        </main>
+        </div>
 
         <Footer />
     </div>

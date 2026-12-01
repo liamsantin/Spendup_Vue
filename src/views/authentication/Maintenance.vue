@@ -14,9 +14,9 @@ const retryTo = computed(() => (auth.isAuthenticated ? auth.returnUrl || APP_HOM
 <template>
     <div class="d-flex justify-center align-center text-center h-100">
         <div>
-            <img src="@/assets/images/backgrounds/maintenance.svg" width="500" alt="under_construction" />
+            <img src="@/assets/images/backgrounds/maintenance.svg" width="500" alt="" />
             <h1 class="text-h1">{{ t('auth.pages.errorTitle') }}</h1>
-            <h4 class="text-h4 my-8">{{ t('auth.pages.maintenanceBody') }}</h4>
+            <p class="text-h4 my-8">{{ t('auth.pages.maintenanceBody') }}</p>
             <v-btn v-if="retryTo" flat color="primary" class="mb-4 mr-2" :to="retryTo">{{ t('common.retry') }}</v-btn>
             <v-btn flat :color="retryTo ? undefined : 'primary'" class="mb-4" :to="homeTo">{{ t('auth.pages.backHome') }}</v-btn>
         </div>

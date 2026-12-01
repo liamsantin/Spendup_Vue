@@ -130,15 +130,27 @@ function dropSide(id: string): 'before' | 'after' | null {
     return target.after ? 'after' : 'before';
 }
 
+/** Décale une section d'un cran ; renvoie `false` si rien ne bouge. */
+function shift(id: string, delta: -1 | 1) {
+    if (!isMovable(id)) return false;
+    const next = shiftNavId(movableIds.value, id, delta);
+    if (sameOrder(next)) return false;
+    emit('reorder', next);
+    return true;
+}
+
+/* pointeur : boutons « Monter / Descendre » de la rangée (alternative au glisser, WCAG 2.5.7) */
+function onMove(item: NavItem, delta: -1 | 1) {
+    shift(item.id, delta);
+}
+
 /* clavier : Alt + ↑ / ↓ sur la rangée d'une section */
 async function onRowKeydown(event: KeyboardEvent, id: string) {
     if (!event.altKey || !isMovable(id)) return;
     if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
     if (!(event.target as HTMLElement).classList.contains('row')) return;
     event.preventDefault();
-    const next = shiftNavId(movableIds.value, id, event.key === 'ArrowUp' ? -1 : 1);
-    if (sameOrder(next)) return;
-    emit('reorder', next);
+    if (!shift(id, event.key === 'ArrowUp' ? -1 : 1)) return;
     await nextTick();
     surface.value?.querySelector<HTMLElement>(`[data-nav-id="${id}"] > .row`)?.focus();
 }
@@ -213,6 +225,9 @@ void props;
                             :active-id="activeId"
                             :expanded="expandedRail"
                             :index="i"
+                            :movable="isMovable(item.id)"
+                            :can-move-up="movableIds.indexOf(item.id) > 0"
+                            :can-move-down="movableIds.indexOf(item.id) < movableIds.length - 1"
                             :data-nav-id="item.id"
                             :draggable="isMovable(item.id) ? 'true' : undefined"
                             :class="{
@@ -223,6 +238,7 @@ void props;
                             @toggle="toggleItem"
                             @select="selectLeaf"
                             @tab="openTab"
+                            @move="onMove"
                             @dragstart="onDragStart($event, item.id)"
                             @dragover="onDragOver($event, item.id)"
                             @drop="onDrop"

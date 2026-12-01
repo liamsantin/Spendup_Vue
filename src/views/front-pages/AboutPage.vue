@@ -125,7 +125,7 @@ const sections: AboutSection[] = [
         <AnnounceBar />
         <Header />
 
-        <main>
+        <div>
             <section class="page-hero">
                 <div class="s-container">
                     <div class="s-grid page-hero__grid">
@@ -235,7 +235,7 @@ const sections: AboutSection[] = [
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
 
         <Footer />
     </div>

@@ -3,9 +3,10 @@
  * Choix du compte + fichier (+ modèle et moyen de paiement par défaut optionnels) → `POST /api/imports`.
  * N’écrit aucune transaction : ouvre ensuite l’écran de mapping ou de revue.
  */
-import { computed, ref, watch } from 'vue';
+import { computed, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CloudUploadIcon, FileSpreadsheetIcon, FileTextIcon, LockIcon, XIcon } from 'vue-tabler-icons';
+import { vAnnounce } from '@/app/a11y/announcer';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
@@ -45,6 +46,8 @@ const fileError = ref<string | null>(null);
 const localError = ref<string | null>(null);
 const dragging = ref(false);
 const inputRef = ref<HTMLInputElement | null>(null);
+/** Erreur de fichier : annoncée à son apparition et reliée au bouton du fichier (WCAG 3.3.1). */
+const fileErrorId = useId();
 
 const open = computed({
     get: () => props.modelValue,
@@ -227,6 +230,7 @@ async function onSubmit() {
                         class="su-orb"
                         :disabled="store.acting"
                         :aria-label="t('importsPage.upload.clearFile')"
+                        :aria-describedby="fileError ? fileErrorId : undefined"
                         @click="clearFile"
                     >
                         <XIcon :size="16" stroke-width="1.7" />
@@ -249,7 +253,7 @@ async function onSubmit() {
                     @change="onFileSelected"
                 />
             </div>
-            <p v-if="fileError" class="import-upload__error">{{ fileError }}</p>
+            <p v-if="fileError" :id="fileErrorId" v-announce="'assertive'" class="import-upload__error">{{ fileError }}</p>
 
             <div v-if="demoActive" class="import-upload__demo">
                 <p class="import-upload__promise">
