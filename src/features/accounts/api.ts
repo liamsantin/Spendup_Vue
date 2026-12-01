@@ -33,6 +33,11 @@ export const accountsApi = {
         return fetchWrapper.put(`/api/accounts/${encodeURIComponent(publicId)}`, body) as Promise<Account>;
     },
 
+    /** Met un compte personnel en commun dans le foyer actif (titulaire, propriétaire ou admin du foyer). */
+    moveToFamily(publicId: string) {
+        return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/family`) as Promise<Account>;
+    },
+
     setPrimary(publicId: string) {
         return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/primary`) as Promise<Account>;
     },

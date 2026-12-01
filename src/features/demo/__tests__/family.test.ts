@@ -148,3 +148,48 @@ describe('gouvernance du foyer en démo (phase 4)', () => {
         expect(call<Family>('POST', '/api/family', { name: 'Nouveau foyer' }).myRole).toBe('chef');
     });
 });
+
+describe('ressources communes de la démo (phase 6)', () => {
+    beforeEach(() => {
+        resetDemoDb();
+    });
+
+    it('crée un compte, un budget et un objectif communs, puis met un compte en commun', () => {
+        expect(call<Family>('GET', '/api/family').permissions.canManageResources).toBe(true);
+        const account = call<{ publicId: string; isFamily: boolean }>('POST', '/api/accounts', {
+            name: 'Commun',
+            type: 'courant',
+            initialBalance: 100,
+            family: true
+        });
+        expect(account.isFamily).toBe(true);
+        expect(
+            call<{ isFamily: boolean }>('POST', '/api/budgets', {
+                name: 'Ménage',
+                limitAmount: 600,
+                periode: 'mensuel',
+                startDate: '2026-12-01',
+                family: true
+            }).isFamily
+        ).toBe(true);
+        expect(
+            call<{ isFamily: boolean }>('POST', '/api/savings-goals', { name: 'Voiture', targetAmount: 5000, family: true }).isFamily
+        ).toBe(true);
+
+        const personal = demoDb().accounts.find((a) => !a.isPrimary && !a.isFamily && a.isActive)!;
+        expect(call<{ isFamily: boolean }>('POST', `/api/accounts/${personal.publicId}/family`).isFamily).toBe(true);
+        expect(statusOf(() => call('POST', `/api/accounts/${personal.publicId}/family`))).toBe(400);
+        const primary = demoDb().accounts.find((a) => a.isPrimary)!;
+        expect(statusOf(() => call('POST', `/api/accounts/${primary.publicId}/family`))).toBe(400);
+    });
+
+    it('sans foyer : rien n’est marqué commun et la mise en commun est refusée', () => {
+        demoDb().family = null;
+        expect(
+            call<{ isFamily: boolean }>('POST', '/api/accounts', { name: 'Seul', type: 'courant', initialBalance: 0, family: true })
+                .isFamily
+        ).toBe(false);
+        const personal = demoDb().accounts.find((a) => !a.isPrimary && a.isActive)!;
+        expect(statusOf(() => call('POST', `/api/accounts/${personal.publicId}/family`))).toBe(400);
+    });
+});

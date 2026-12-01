@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * Avec foyer : en-tête, membres (actions selon les droits), invitations en attente, bloc « Inviter », zone de danger.
+ * Avec foyer : en-tête, ressources communes (« En commun »), membres (actions selon les droits), invitations en attente,
+ * bloc « Inviter », zone de danger.
  * Propriétaire : transférer la propriété (il devient admin, puis peut quitter) ou dissoudre le foyer.
  */
 import { computed, ref } from 'vue';
@@ -11,6 +12,7 @@ import FriendListItem from '@/features/friends/components/FriendListItem.vue';
 import { getFriendDisplayName } from '@/features/friends/display-name';
 import FamilyEditModal from '@/features/family/components/FamilyEditModal.vue';
 import FamilyInvitePanel from '@/features/family/components/FamilyInvitePanel.vue';
+import FamilySharedResources from '@/features/family/components/FamilySharedResources.vue';
 import { memberActions } from '@/features/family/rules';
 import { useFamilyStore } from '@/features/family/stores/family-store';
 import type { FamilyMember } from '@/features/family/types';
@@ -123,6 +125,8 @@ async function confirmDissolve() {
                 </div>
             </dl>
         </section>
+
+        <FamilySharedResources />
 
         <div class="su-split">
             <section class="su-section">

@@ -431,7 +431,8 @@
         },
         "badges": {
             "primary": "Principal",
-            "archived": "Archivé"
+            "archived": "Archivé",
+            "family": "Foyer"
         },
         "list": {
             "accountNumber": "N° {number}",
@@ -3453,6 +3454,40 @@
             "one": "Vous êtes invité à rejoindre « {family} ».",
             "many": "Vous avez {count} invitations à rejoindre un foyer.",
             "open": "Voir"
+        },
+        "shared": {
+            "title": "En commun",
+            "subtitle": "Comptes, budgets et objectifs du foyer, visibles par tous les membres.",
+            "loading": "Chargement…",
+            "emptyManager": "Rien en commun pour l’instant : créez un compte, un budget ou un objectif commun ci-dessous.",
+            "emptyMember": "Rien en commun pour l’instant. Le propriétaire et les admins créent les comptes, budgets et objectifs communs.",
+            "accounts": "Comptes communs",
+            "budgets": "Budgets du mois",
+            "goals": "Objectifs communs",
+            "total": "Total",
+            "createTitle": "Créer en commun",
+            "kind": "Type",
+            "kinds": {
+                "account": "Compte",
+                "budget": "Budget mensuel",
+                "goal": "Objectif d’épargne"
+            },
+            "name": "Nom",
+            "amount": {
+                "account": "Solde initial ({currency})",
+                "budget": "Plafond ({currency})",
+                "goal": "Montant visé ({currency})"
+            },
+            "hint": {
+                "account": "Compte courant dans la devise du foyer. Tous les membres y saisissent des transactions.",
+                "budget": "Porte sur toutes les dépenses des comptes communs, quel que soit le membre qui les saisit.",
+                "goal": "Visible par tous ; rattachez-le ensuite à un compte commun pour suivre les versements."
+            },
+            "create": "Créer",
+            "moveTitle": "Mettre un de vos comptes en commun",
+            "moveLabel": "Compte",
+            "move": "Mettre en commun",
+            "moveHint": "Il devient un compte du foyer et ne redevient personnel qu’à la dissolution. Un compte partagé à un ami ou lié à un objectif, une récurrence ou un bien est refusé."
         }
     },
     "friendsPage": {

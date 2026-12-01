@@ -27,6 +27,8 @@ Foyer **courant** : aucune route ne prend d'identifiant de foyer.
 | POST                        | `/leave`, `/transfer`, `/invitations`, `/invitations/{id}/accept\|decline`, `/code`, `/join`         |
 | DELETE                      | `/invitations/{id}`, `/code`                                                                         |
 
+Ressources communes (phase 6) : `family: true` sur `POST /api/accounts`, `/api/budgets`, `/api/savings-goals` ; `POST /api/accounts/{id}/family` (mise en commun) ; `isFamily` sur les réponses ; `permissions.canManageResources`.
+
 ## Invariants
 
 - Rôles API : `chef` (propriétaire), `admin`, `membre`. Actions sur un membre calculées par `memberActions` à partir de `permissions` (admin n'exclut qu'un `membre`, seul le propriétaire gère les rôles).
@@ -35,6 +37,8 @@ Foyer **courant** : aucune route ne prend d'identifiant de foyer.
 - Le lien d'invitation passe par le garde d'authentification : connexion ou inscription, puis retour (`returnUrl`).
 - Pas de foyer : les réglages de partage du calendrier renvoient vers `/app/foyer`.
 - Zone sensible : le propriétaire transfère la propriété (il devient admin, puis peut quitter) ou dissout le foyer (`DELETE /api/family`), chacun après confirmation ; un admin ou un membre quitte.
+
+- Section « En commun » (`FamilySharedResources.vue`) : lit les listes habituelles (comptes, budgets actifs, objectifs) et garde `isFamily` (`pickFamilyResources`) ; création et mise en commun réservées à `canManageResources`. Un membre a le rôle `editor` sur un compte commun mais ne le modifie pas (refus API).
 
 ## Persistence
 

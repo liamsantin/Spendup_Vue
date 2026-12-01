@@ -22,6 +22,8 @@ export type FamilyPermissions = {
     canTransferOwnership: boolean;
     canDissolve: boolean;
     canLeave: boolean;
+    /** Créer, modifier, supprimer les comptes, budgets et objectifs communs (propriétaire et admins). */
+    canManageResources?: boolean;
 };
 
 /** `GET /api/family` (204 → pas de foyer). `seatsUsed` = membres actifs + invitations en attente. */

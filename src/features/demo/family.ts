@@ -134,7 +134,8 @@ function permissions(role: FamilyRole): FamilyPermissions {
         canManageRoles: role === 'chef',
         canTransferOwnership: role === 'chef',
         canDissolve: role === 'chef',
-        canLeave: role !== 'chef'
+        canLeave: role !== 'chef',
+        canManageResources: manager
     };
 }
 

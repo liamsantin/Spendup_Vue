@@ -221,6 +221,7 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     }
     const accountAction = match(path, '/api/accounts/:id/:action');
     if (accountAction && method === 'POST' && accountAction.action === 'primary') return ok(setPrimary(accountAction.id));
+    if (accountAction && method === 'POST' && accountAction.action === 'family') return ok(moveAccountToFamily(accountAction.id));
     if (accountAction && method === 'POST' && (accountAction.action === 'archive' || accountAction.action === 'restore')) {
         return ok(setActive(accountAction.id, accountAction.action === 'restore'));
     }
@@ -430,10 +431,24 @@ function createAccount(body: CreateAccountPayload) {
         updatedAt: null,
         isOwned: true,
         myRole: 'owner' as const,
-        hiddenFields: []
+        hiddenFields: [],
+        // démo : Sacha est propriétaire du foyer, donc titulaire de ses comptes communs
+        isFamily: body.family === true && db.family != null
     };
     db.accounts.push(created);
     return created;
+}
+
+/** Démo : met un compte en commun (mêmes refus principaux que l'API : sans foyer, compte principal, déjà commun). */
+function moveAccountToFamily(id: string) {
+    const db = demoDb();
+    const account = findAccount(id);
+    if (!db.family) throw new AppError('Vous n’êtes membre d’aucun foyer.', 400);
+    if (account.isFamily) throw new AppError('Ce compte est déjà un compte du foyer.', 400);
+    if (account.isPrimary) throw new AppError('Impossible de mettre en commun le compte principal.', 400);
+    account.isFamily = true;
+    account.updatedAt = stamp();
+    return account;
 }
 
 function updateAccount(id: string, body: UpdateAccountPayload) {
@@ -1311,7 +1326,8 @@ function createBudget(body: CreateBudgetPayload) {
         percentUsed: 0,
         isCurrent: true,
         createdAt: stamp(),
-        updatedAt: null
+        updatedAt: null,
+        isFamily: body.family === true && demoDb().family != null
     };
     demoDb().budgets.push(created);
     refreshBudgets(demoDb());
@@ -1373,7 +1389,8 @@ function createGoal(body: CreateSavingsGoalPayload) {
         accountPublicId: body.accountPublicId ?? null,
         contributions: [],
         createdAt: stamp(),
-        updatedAt: null
+        updatedAt: null,
+        isFamily: body.family === true && demoDb().family != null
     };
     demoDb().goals.push(created);
     refreshGoals(demoDb());

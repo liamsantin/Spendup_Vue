@@ -431,7 +431,8 @@
         },
         "badges": {
             "primary": "Primary",
-            "archived": "Archived"
+            "archived": "Archived",
+            "family": "Household"
         },
         "list": {
             "accountNumber": "No. {number}",
@@ -3453,6 +3454,40 @@
             "one": "You are invited to join “{family}”.",
             "many": "You have {count} invitations to join a household.",
             "open": "See"
+        },
+        "shared": {
+            "title": "Shared",
+            "subtitle": "Household accounts, budgets and goals, visible to every member.",
+            "loading": "Loading…",
+            "emptyManager": "Nothing shared yet: create a shared account, budget or goal below.",
+            "emptyMember": "Nothing shared yet. The owner and admins create shared accounts, budgets and goals.",
+            "accounts": "Shared accounts",
+            "budgets": "This month’s budgets",
+            "goals": "Shared goals",
+            "total": "Total",
+            "createTitle": "Create shared",
+            "kind": "Type",
+            "kinds": {
+                "account": "Account",
+                "budget": "Monthly budget",
+                "goal": "Savings goal"
+            },
+            "name": "Name",
+            "amount": {
+                "account": "Opening balance ({currency})",
+                "budget": "Limit ({currency})",
+                "goal": "Target ({currency})"
+            },
+            "hint": {
+                "account": "Current account in the household currency. Every member can add transactions.",
+                "budget": "Covers every expense on the shared accounts, whoever enters it.",
+                "goal": "Visible to everyone; link it to a shared account to track contributions."
+            },
+            "create": "Create",
+            "moveTitle": "Share one of your accounts",
+            "moveLabel": "Account",
+            "move": "Share with household",
+            "moveHint": "It becomes a household account and only turns personal again if the household is dissolved. An account shared with a friend or linked to a goal, a recurring item or an asset is refused."
         }
     },
     "friendsPage": {
