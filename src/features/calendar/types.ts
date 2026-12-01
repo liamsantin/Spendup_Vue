@@ -336,6 +336,9 @@ export type CalendarFeed = {
 /** Flux créé : `token` et `feedPath` ne sont renvoyés qu'une fois. */
 export type CreatedCalendarFeed = { feed: CalendarFeed; token: string; feedPath: string };
 
+/** Bilan d'un import `.ics` (`POST /api/calendars/{id}/ics/import`) : UID déjà connus ignorés. */
+export type CalendarIcsImportResult = { created: number; skipped: number; errors: string[] };
+
 /** Élément d'une source masqué par l'utilisateur (`GET /api/calendar/exclusions`). */
 export type CalendarSourceExclusion = { sourceKey: string; entityPublicId: string; label: string };
 

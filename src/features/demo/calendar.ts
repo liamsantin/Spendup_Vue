@@ -427,7 +427,8 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
         source.isCustom = true;
         return { status: 200, body: source };
     }
-    if (path === '/api/calendar/feeds' && method === 'GET') return { status: 200, body: { items: demoFeeds() } };
+    // Copies : comme l'API, la réponse ne doit pas partager le tableau de la démo (sinon un flux créé apparaît deux fois).
+    if (path === '/api/calendar/feeds' && method === 'GET') return { status: 200, body: { items: demoFeeds().map((f) => ({ ...f })) } };
     if (path === '/api/calendar/feeds' && method === 'POST') {
         const { name, showAmounts } = (body ?? {}) as { name?: string; showAmounts?: boolean };
         const label = name?.trim() || 'Mon calendrier';
@@ -444,7 +445,7 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
         };
         list.unshift(feed);
         const token = `demo-${feed.publicId}`;
-        return { status: 201, body: { feed, token, feedPath: `/api/calendar/feed/${token}` } };
+        return { status: 201, body: { feed: { ...feed }, token, feedPath: `/api/calendar/feed/${token}` } };
     }
     const feedId = /^\/api\/calendar\/feeds\/([^/]+)$/.exec(path)?.[1];
     if (feedId && method === 'DELETE') {
@@ -481,6 +482,8 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
         const reminders = payload.reminders ?? (reminder == null ? [] : [{ beforeMinutes: reminder, canal: 'app' }]);
         return { status: 200, body: createDemoEvent(events, { ...payload, reminders }, createPublicId()) };
     }
+    // Export / import `.ics` : demandent un compte (rien à télécharger ni à enregistrer en démo).
+    if (/^\/api\/(calendars|calendar-events)\/[^/]+\/ics(\/import)?$/.test(path)) throw new AppError('Disponible avec un compte.', 403);
     // Social : la démo n'a ni invité ni partage ; inviter, répondre ou partager demande un compte.
     if (path === '/api/calendar/invitations' && method === 'GET') return { status: 200, body: { items: [] } };
     // Budgets d'événement : absents de la démo, une dépense n'a donc aucun événement à proposer.

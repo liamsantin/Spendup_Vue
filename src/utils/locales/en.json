@@ -4672,6 +4672,24 @@
         "addNote": "Add a note, reminder or guests",
         "newEvent": "New event",
         "settings": {
+            "ics": {
+                "title": "Import and export",
+                "hint": "Exchange your events with Google Calendar, Outlook or Apple Calendar in .ics format.",
+                "exportTitle": "Export a calendar",
+                "calendar": "Calendar",
+                "export": "Download (.ics)",
+                "importTitle": "Import an .ics file",
+                "importHint": "Events already imported are skipped. 1 MB and 500 events at most; reminders, attendees and modified occurrences are not imported.",
+                "target": "Target calendar",
+                "file": ".ics file",
+                "import": "Import",
+                "created": "No event imported. | 1 event imported. | {n} events imported.",
+                "skipped": "none skipped | 1 event already there, skipped. | {n} events already there, skipped.",
+                "errors": "no error | 1 event could not be read: | {n} events could not be read:",
+                "tooBig": "The file is empty or larger than 1 MB.",
+                "noCalendar": "No calendar to import or export.",
+                "error": "Operation failed."
+            },
             "feeds": {
                 "title": "Subscription feeds",
                 "hint": "Show your Spendup calendar in Google Calendar, Outlook or Apple Calendar. A feed address is secret: anyone who has it can see its content. Revoke it if in doubt.",
@@ -4789,6 +4807,7 @@
             "weekNumber": "Week {week}"
         },
         "form": {
+            "exportIcs": "Export (.ics)",
             "createTitle": "New event",
             "editTitle": "Edit event",
             "delete": "Delete",

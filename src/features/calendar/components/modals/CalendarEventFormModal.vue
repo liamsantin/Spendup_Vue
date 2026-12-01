@@ -32,6 +32,7 @@ import {
     type CalendarInfo,
     type CalendarOccurrence
 } from '@/features/calendar/types';
+import { icsFileName, saveBlob } from '@/features/calendar/feeds';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 
 const props = defineProps<{
@@ -252,6 +253,19 @@ async function remove(scope: CalendarEventScope) {
     }
 }
 
+/** Télécharge l'événement en `.ics` (organisateur ou invité). */
+async function exportIcs() {
+    if (!event.value) return;
+    acting.value = true;
+    try {
+        saveBlob(await calendarApi.exportEventIcs(event.value.publicId), icsFileName(event.value.title, 'evenement'));
+    } catch (e) {
+        showError(e);
+    } finally {
+        acting.value = false;
+    }
+}
+
 function onScope(scope: CalendarEventScope) {
     if (scopeDialog.value === 'delete') void remove(scope);
     else void save(scope);
@@ -320,6 +334,9 @@ function onScope(scope: CalendarEventScope) {
         <template #footer="{ close }">
             <button v-if="isEdit && event && canEdit" type="button" class="su-btn su-btn--danger" :disabled="acting" @click="onDelete">
                 {{ t('calendarPage.form.delete') }}
+            </button>
+            <button v-if="isEdit && event" type="button" class="su-btn su-btn--ghost" :disabled="acting" @click="exportIcs">
+                {{ t('calendarPage.form.exportIcs') }}
             </button>
             <span class="cal-modal__spacer" />
             <button type="button" class="su-btn" :disabled="acting" @click="close">

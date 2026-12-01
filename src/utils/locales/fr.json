@@ -4672,6 +4672,24 @@
         "addNote": "Ajouter une note, un rappel ou des invités",
         "newEvent": "Nouvel événement",
         "settings": {
+            "ics": {
+                "title": "Importer et exporter",
+                "hint": "Échangez vos événements avec Google Agenda, Outlook ou Apple Calendrier au format .ics.",
+                "exportTitle": "Exporter un calendrier",
+                "calendar": "Calendrier",
+                "export": "Télécharger (.ics)",
+                "importTitle": "Importer un fichier .ics",
+                "importHint": "Les événements déjà importés sont ignorés. 1 Mo et 500 événements au plus ; les rappels, participants et occurrences modifiées ne sont pas repris.",
+                "target": "Calendrier cible",
+                "file": "Fichier .ics",
+                "import": "Importer",
+                "created": "Aucun événement importé. | 1 événement importé. | {n} événements importés.",
+                "skipped": "aucun ignoré | 1 événement déjà présent, ignoré. | {n} événements déjà présents, ignorés.",
+                "errors": "aucune erreur | 1 événement non lu : | {n} événements non lus :",
+                "tooBig": "Le fichier est vide ou dépasse 1 Mo.",
+                "noCalendar": "Aucun calendrier à importer ou exporter.",
+                "error": "Opération impossible."
+            },
             "feeds": {
                 "title": "Flux d’abonnement",
                 "hint": "Affichez votre calendrier Spendup dans Google Agenda, Outlook ou Apple Calendrier. L’adresse d’un flux est secrète : toute personne qui la connaît voit son contenu. Révoquez-la en cas de doute.",
@@ -4789,6 +4807,7 @@
             "weekNumber": "Semaine {week}"
         },
         "form": {
+            "exportIcs": "Exporter (.ics)",
             "createTitle": "Nouvel événement",
             "editTitle": "Modifier l’événement",
             "delete": "Supprimer",

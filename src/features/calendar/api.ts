@@ -26,6 +26,7 @@ import type {
     CalendarSourceExclusion,
     CalendarProfile,
     CalendarFeed,
+    CalendarIcsImportResult,
     CalendarSourceList,
     CreatedCalendarFeed,
     CalendarSourceSetting,
@@ -79,6 +80,23 @@ export const calendarApi = {
 
     setSourceProfile(profile: CalendarProfile) {
         return fetchWrapper.put('/api/calendar/sources/profile', { profile }) as Promise<CalendarSourceList>;
+    },
+
+    /** Calendrier en `.ics` (propriétaire ou calendrier Famille). */
+    exportCalendarIcs(calendarPublicId: string) {
+        return fetchWrapper.getBlob(`/api/calendars/${encodeURIComponent(calendarPublicId)}/ics`);
+    },
+
+    /** Événement en `.ics` (organisateur ou invité). */
+    exportEventIcs(eventPublicId: string) {
+        return fetchWrapper.getBlob(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/ics`);
+    },
+
+    /** Importe le texte d'un `.ics` (1 Mo, 500 événements au plus). */
+    importIcs(calendarPublicId: string, ics: string) {
+        return fetchWrapper.post(`/api/calendars/${encodeURIComponent(calendarPublicId)}/ics/import`, {
+            ics
+        }) as Promise<CalendarIcsImportResult>;
     },
 
     feeds() {

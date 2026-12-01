@@ -287,6 +287,8 @@ describe('routeCalendar : flux d’abonnement', () => {
 
         const list = () => (routeCalendar('GET', '/api/calendar/feeds', new URLSearchParams())!.body as { items: CalendarFeed[] }).items;
         expect(list().map((f) => f.publicId)).toEqual([feed.publicId]);
+        list().push({ ...feed, publicId: 'copie' });
+        expect(list()).toHaveLength(1);
         expect(routeCalendar('DELETE', `/api/calendar/feeds/${feed.publicId}`, new URLSearchParams())!.status).toBe(204);
         expect(list()[0]!.revokedAt).not.toBeNull();
         expect(() => routeCalendar('DELETE', '/api/calendar/feeds/inconnu', new URLSearchParams())).toThrow();
@@ -295,5 +297,12 @@ describe('routeCalendar : flux d’abonnement', () => {
             includeInFeed: true
         });
         expect((source!.body as CalendarSourceSetting).includeInFeed).toBe(true);
+    });
+
+    it('export et import .ics demandent un compte', () => {
+        const q = new URLSearchParams();
+        expect(() => routeCalendar('GET', '/api/calendars/DEMO/ics', q)).toThrow('Disponible avec un compte.');
+        expect(() => routeCalendar('GET', '/api/calendar-events/E1/ics', q)).toThrow('Disponible avec un compte.');
+        expect(() => routeCalendar('POST', '/api/calendars/DEMO/ics/import', q, { ics: 'x' })).toThrow('Disponible avec un compte.');
     });
 });
