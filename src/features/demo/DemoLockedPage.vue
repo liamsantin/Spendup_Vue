@@ -25,6 +25,7 @@ function back() {
 
 <style scoped>
 .demo-locked {
+    flex: none;
     max-width: 36rem;
     margin-top: 8px;
     gap: 12px;

@@ -57,6 +57,13 @@ const cells = computed(() =>
     }))
 );
 
+/** Semaines de la grille : `role="row"` autour des cellules (ARIA grid). */
+const weeks = computed(() => {
+    const rows: (typeof cells.value)[] = [];
+    for (let i = 0; i < cells.value.length; i += columnCount.value) rows.push(cells.value.slice(i, i + columnCount.value));
+    return rows;
+});
+
 function toneClass(occurrence: CalendarOccurrence) {
     const status = paymentStatus(occurrence);
     return [`cal-tone--${occurrenceTone(occurrence)}`, { 'cal-is-canceled': isCanceled(occurrence) }, status ? `cal-pay--${status}` : ''];
@@ -71,74 +78,79 @@ const toneStyle = occurrenceToneStyle;
             <span v-for="(weekday, index) in weekdays" :key="index">{{ weekday }}</span>
         </div>
         <div class="cal-month__grid" role="grid" :style="{ '--weeks': weekCount }">
-            <button
-                v-for="(cell, index) in cells"
-                :key="cell.ymd"
-                type="button"
-                role="gridcell"
-                class="cal-month__cell"
-                :class="{
-                    'is-out': !cell.inMonth,
-                    'is-today': cell.ymd === today,
-                    'is-selected': cell.ymd === selected
-                }"
-                :aria-selected="cell.ymd === selected"
-                :aria-label="`${cell.day} · ${t('calendarPage.eventCount', { count: cell.occurrences.length }, cell.occurrences.length)}`"
-                @click="emit('select', cell.ymd)"
-                @dblclick="emit('create', cell.ymd)"
-            >
-                <span class="cal-month__day">
-                    <span
-                        v-if="showWeekNumbers && index % columnCount === 0"
-                        class="cal-month__weeknum"
-                        :title="t('calendarPage.settings.weekNumber', { week: isoWeek(cell.ymd) })"
-                    >
-                        {{ isoWeek(cell.ymd) }}
-                    </span>
-                    {{ cell.day }}
-                    <span v-if="cell.ymd === today" class="cal-month__today-mark" aria-hidden="true" />
-                </span>
-                <span class="cal-month__events">
-                    <span
-                        v-for="occurrence in cell.occurrences.slice(0, MAX_PILLS)"
-                        :key="occurrence.id"
-                        class="cal-month__event"
-                        :class="toneClass(occurrence)"
-                        :style="toneStyle(occurrence)"
-                    >
-                        <span class="su-sq" aria-hidden="true" />
-                        <span class="cal-month__event-title">{{ occurrence.title }}</span>
-                    </span>
-                    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- raccourci souris ; au clavier, la case du jour puis la vue Jour -->
-                    <span
-                        v-if="cell.occurrences.length > MAX_PILLS"
-                        class="cal-month__more"
-                        :title="t('calendarPage.viewDay')"
-                        @click.stop="emit('viewAll', cell.ymd)"
-                    >
-                        {{ t('calendarPage.more', { count: cell.occurrences.length - MAX_PILLS }) }}
-                    </span>
-                </span>
-                <span v-if="cell.total" class="cal-month__total" :class="cell.total.amount < 0 ? 'su-neg' : 'su-pos'">{{
-                    formatOccurrenceAmount(cell.total.amount, cell.total.currency)
-                }}</span>
-                <span
-                    v-if="forecast?.get(cell.ymd)"
-                    class="cal-month__balance"
-                    :class="{ 'cal-month__balance--risk': forecast.get(cell.ymd)!.atRisk }"
-                    :title="t('calendarPage.projectedBalance')"
-                    >{{ formatOccurrenceAmount(forecast.get(cell.ymd)!.balance, currency ?? '', false) }}</span
+            <div v-for="week in weeks" :key="week[0].ymd" role="row" class="cal-month__row">
+                <button
+                    v-for="(cell, cellIndex) in week"
+                    :key="cell.ymd"
+                    type="button"
+                    role="gridcell"
+                    class="cal-month__cell"
+                    :class="{
+                        'is-out': !cell.inMonth,
+                        'is-today': cell.ymd === today,
+                        'is-selected': cell.ymd === selected
+                    }"
+                    :aria-selected="cell.ymd === selected"
+                    @click="emit('select', cell.ymd)"
+                    @dblclick="emit('create', cell.ymd)"
                 >
-                <span v-if="cell.occurrences.length" class="cal-month__dots" aria-hidden="true">
+                    <span class="cal-month__day">
+                        <span
+                            v-if="showWeekNumbers && cellIndex === 0"
+                            class="cal-month__weeknum"
+                            :title="t('calendarPage.settings.weekNumber', { week: isoWeek(cell.ymd) })"
+                        >
+                            {{ isoWeek(cell.ymd) }}
+                        </span>
+                        {{ cell.day }}
+                        <!-- nom = texte visible (jour, événements, montants) + le nombre d'événements (WCAG 2.5.3) -->
+                        <span class="d-sr-only"
+                            >· {{ t('calendarPage.eventCount', { count: cell.occurrences.length }, cell.occurrences.length) }}</span
+                        >
+                        <span v-if="cell.ymd === today" class="cal-month__today-mark" aria-hidden="true" />
+                    </span>
+                    <span class="cal-month__events">
+                        <span
+                            v-for="occurrence in cell.occurrences.slice(0, MAX_PILLS)"
+                            :key="occurrence.id"
+                            class="cal-month__event"
+                            :class="toneClass(occurrence)"
+                            :style="toneStyle(occurrence)"
+                        >
+                            <span class="su-sq" aria-hidden="true" />
+                            <span class="cal-month__event-title">{{ occurrence.title }}</span>
+                        </span>
+                        <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- raccourci souris ; au clavier, la case du jour puis la vue Jour -->
+                        <span
+                            v-if="cell.occurrences.length > MAX_PILLS"
+                            class="cal-month__more"
+                            :title="t('calendarPage.viewDay')"
+                            @click.stop="emit('viewAll', cell.ymd)"
+                        >
+                            {{ t('calendarPage.more', { count: cell.occurrences.length - MAX_PILLS }) }}
+                        </span>
+                    </span>
+                    <span v-if="cell.total" class="cal-month__total" :class="cell.total.amount < 0 ? 'su-neg' : 'su-pos'">{{
+                        formatOccurrenceAmount(cell.total.amount, cell.total.currency)
+                    }}</span>
                     <span
-                        v-for="occurrence in cell.occurrences.slice(0, 4)"
-                        :key="occurrence.id"
-                        class="su-sq"
-                        :class="toneClass(occurrence)"
-                        :style="toneStyle(occurrence)"
-                    />
-                </span>
-            </button>
+                        v-if="forecast?.get(cell.ymd)"
+                        class="cal-month__balance"
+                        :class="{ 'cal-month__balance--risk': forecast.get(cell.ymd)!.atRisk }"
+                        :title="t('calendarPage.projectedBalance')"
+                        >{{ formatOccurrenceAmount(forecast.get(cell.ymd)!.balance, currency ?? '', false) }}</span
+                    >
+                    <span v-if="cell.occurrences.length" class="cal-month__dots" aria-hidden="true">
+                        <span
+                            v-for="occurrence in cell.occurrences.slice(0, 4)"
+                            :key="occurrence.id"
+                            class="su-sq"
+                            :class="toneClass(occurrence)"
+                            :style="toneStyle(occurrence)"
+                        />
+                    </span>
+                </button>
+            </div>
         </div>
     </section>
 </template>
@@ -167,6 +179,11 @@ const toneStyle = occurrenceToneStyle;
     grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
     grid-template-rows: repeat(var(--weeks, 6), minmax(148px, auto));
     border-left: 1px solid var(--line);
+}
+
+/* rangées ARIA seulement : la mise en page reste la grille CSS du parent */
+.cal-month__row {
+    display: contents;
 }
 
 .cal-month__cell {

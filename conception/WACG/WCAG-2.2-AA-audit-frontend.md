@@ -1,8 +1,77 @@
 # Audit accessibilité WCAG 2.2 AA — Frontend Spend.Up
 
-> Date : 27 novembre 2026 · Mis à jour : 1er décembre 2026 · Référentiel : [WCAG-2.2-AA-guide-frontend.md](WCAG-2.2-AA-guide-frontend.md)
+> Date : 27 novembre 2026 · Mis à jour : 1er décembre 2026 (état final) · Référentiel : [WCAG-2.2-AA-guide-frontend.md](WCAG-2.2-AA-guide-frontend.md)
 >
-> Les sections Synthèse à Definition of Done décrivent l'état **au moment de l'audit**. L'état courant est dans [Avancement](#avancement-1er-décembre-2026) et dans la colonne « Statut » du [Plan d'action](#plan-daction).
+> Les sections Synthèse à Definition of Done décrivent l'état **au moment de l'audit**. L'état final est dans [État final](#état-final-1er-décembre-2026) ; le détail des lots est dans [Avancement](#avancement-1er-décembre-2026) et dans la colonne « Statut » du [Plan d'action](#plan-daction).
+
+## État final (1er décembre 2026)
+
+Les 48 critères évalués sont **conformes ou N/A** au niveau du code. Les 18 actions du plan sont faites (P0, P1, P2). Il reste une écoute complète au lecteur d'écran par une personne : elle ne se fait pas par outil.
+
+| Principe       | Conforme | Partiel | Non conforme | À vérifier | N/A   |
+| -------------- | -------- | ------- | ------------ | ---------- | ----- |
+| Perceptible    | 14       | 0       | 0            | 0          | 2     |
+| Utilisable     | 19       | 0       | 0            | 0          | 0     |
+| Compréhensible | 11       | 0       | 0            | 0          | 0     |
+| Robuste        | 2        | 0       | 0            | 0          | 0     |
+| **Total**      | **46**   | **0**   | **0**        | **0**      | **2** |
+
+**Comment c'est vérifié**
+
+- **Code** : lint `eslint-plugin-vuejs-accessibility` à 0, axe-core dans Vitest sur les composants partagés.
+- **Navigateur** : mode démo, 35 pages, à 320 px et 1280 px :
+    - axe-core (WCAG 2.0 à 2.2, A et AA) : **0 violation**, hors bouton de la DevTools Vue, présent en dev seulement ;
+    - reflow : aucun défilement horizontal à 320 px. Cette largeur correspond au zoom 400 % d'un écran de 1280 px ; le zoom 200 % (640 px) affiche la même mise en page mobile ;
+    - espacement du texte (interligne 1.5, lettres 0.12 em, mots 0.16 em, paragraphes 2 em) : aucun texte coupé ;
+    - cibles : aucune cible de moins de 24 px sans espacement suffisant, hors ascenseur de défilement ;
+    - focus : aucun élément focalisé caché sous la barre d'onglets mobile.
+- **Non couvert** : écoute NVDA ou VoiceOver par une personne. Les noms, rôles, états et annonces sont vérifiés par axe et par les tests, pas à l'oreille.
+
+**Critères « À vérifier » ou « Partiel » tranchés lors de la campagne**
+
+| Critère                             | Final    | Constat ou correction                                                                                                                                                                                                |
+| ----------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.3.2 Ordre logique                 | Conforme | Les `order` CSS ne déplacent que des métadonnées dans une carte mobile ; l'ordre du DOM reste celui de la lecture                                                                                                    |
+| 1.3.3 Caractéristiques sensorielles | Conforme | « ci-dessus / ci-dessous » toujours accompagné du nom de la case ; aucune consigne par couleur ou position seule                                                                                                     |
+| 1.4.4 Redimensionnement             | Conforme | 200 % = mise en page 640 px, sans perte                                                                                                                                                                              |
+| 1.4.10 Reflow                       | Conforme | 35 pages à 320 px sans défilement horizontal. **Corrigé** : le champ de recherche du header, réduit à 1 px, recouvre la barre au focus (`AppHeader.vue`)                                                             |
+| 1.4.12 Espacement du texte          | Conforme | **Corrigé** : le conteneur de page coupait le contenu qui dépasse (`overflow: hidden`) ; il défile désormais (`AppShell.vue`)                                                                                        |
+| 1.4.13 Contenu au survol            | Conforme | **Corrigé** : infobulles survolables (`interactive`) et ouvertes au focus (`TaxHelpTip`) ; boutons « Archiver / Supprimer » bloqués en `aria-disabled` focalisable, la raison s'affiche au clavier (`AccountDetail`) |
+| 2.1.2 Pas de piège                  | Conforme | Modales `persistent` : bouton Fermer toujours présent et atteignable                                                                                                                                                 |
+| 2.2.1 Délai réglable                | Conforme | **Corrigé** : les notifications éphémères (8 s) restent affichées tant que le pointeur ou le focus est dessus                                                                                                        |
+| 2.2.2 Pause, arrêt                  | Conforme | Notifications éphémères fermables et en pause au survol ; zone `aria-live` désormais permanente, la 1re notification est lue (`FriendLiveChips`)                                                                     |
+| 2.4.4 Fonction du lien              | Conforme | **Corrigé** : écran 2FA, les liens « Cliquez ici » (`href="#"`) deviennent des boutons nommés par leur action                                                                                                        |
+| 2.4.11 Focus non masqué             | Conforme | `scroll-padding-top` sous le header ; sur mobile, le contenu s'arrête au-dessus de la barre d'onglets                                                                                                                |
+| 2.5.2 Annulation du pointeur        | Conforme | `AppSelect` s'ouvre au `click` ; les `pointerdown` restants sont des glisser (couleur, calendrier) avec alternative clavier ou saisie                                                                                |
+| 2.5.3 Étiquette dans le nom         | Conforme | **Corrigé** : « + Nouveau » et ses items, onglets d'étapes des impôts, logo de la sidebar, cloche des notifications, cases du mois du calendrier                                                                     |
+| 2.5.8 Taille des cibles             | Conforme | Mesure sur 35 pages à 320 px et 1280 px : aucune cible < 24 px en conflit                                                                                                                                            |
+| 3.1.2 Langue d'un passage           | Conforme | Aucun passage en allemand dans l'interface ; JuraTax, FriTax et LAMal sont des noms propres                                                                                                                          |
+| 3.2.1 / 3.2.2 Focus et saisie       | Conforme | Aucun changement de contexte au focus ni à la saisie                                                                                                                                                                 |
+| 3.2.6 Aide cohérente                | Conforme | Pas de mécanisme d'aide global (contact, chat) dans l'app : rien à aligner. S'il en est ajouté un, le placer dans le shell                                                                                           |
+| 3.3.2 Étiquettes                    | Conforme | Recherches : `type="search"`, icône loupe et `aria-label` ; `AppSelect` relié par `for` / `id`                                                                                                                       |
+| 3.3.3 Suggestion après erreur       | Conforme | Messages de validation précis, aucun message générique « invalide »                                                                                                                                                  |
+| 3.3.4 Prévention des erreurs        | Conforme | Commit d'import : récapitulatif (totaux, solde, lignes non tranchées) avant validation ; statut de déclaration modifiable, donc réversible                                                                           |
+| 3.3.7 Saisie redondante             | Conforme | Parcours en étapes (impôts, import) : les données saisies sont conservées d'une étape à l'autre                                                                                                                      |
+| 4.1.2 Nom, rôle, valeur             | Conforme | **Corrigé** (axe) : champ de recherche du header sans `aria-expanded` hors rôle ; grille du mois avec ses rangées `role="row"`                                                                                       |
+
+**Definition of Done**
+
+| Case du guide                                       | État final                                  |
+| --------------------------------------------------- | ------------------------------------------- |
+| HTML sémantique                                     | Oui                                         |
+| `<title>` unique, `lang` défini                     | Oui                                         |
+| Clavier, focus visible et non masqué                | Oui                                         |
+| Contrastes (4.5:1 / 3:1)                            | Oui                                         |
+| Pas d'info par la couleur seule                     | Oui                                         |
+| Alternatives textuelles                             | Oui                                         |
+| Labels, `autocomplete`, erreurs reliées             | Oui                                         |
+| Confirmation des actions financières / destructives | Oui                                         |
+| Messages dynamiques annoncés                        | Oui                                         |
+| Cibles ≥ 24 px, alternative au glisser              | Oui                                         |
+| OK à 200 % et 400 %                                 | Oui                                         |
+| 0 erreur axe / Lighthouse                           | Oui (axe, 35 pages)                         |
+| Parcours au lecteur d'écran                         | À faire par une personne (NVDA / VoiceOver) |
+| Authentification accessible (bonus 3.3.8)           | Oui                                         |
 
 ## Synthèse
 
@@ -184,12 +253,22 @@ Les champs Vuetify (≈ 390 usages de `error-messages`) relient automatiquement 
     - `autocomplete` du profil (`given-name`, `family-name`, `tel`, `address-line1`) ; les `off` restants portent sur des tiers, des recherches ou des secrets, hors 1.3.5 ;
     - sidebar : boutons « Monter / Descendre » au survol d'une section (`tabindex=-1`, le clavier garde Alt + ↑ / ↓, exposé par `aria-keyshortcuts`) ;
     - erreur de fichier de l'import annoncée (`v-announce="'assertive'"`) et reliée au bouton du fichier.
-- **Non vérifié** : aucun contrôle dans le navigateur ni au lecteur d'écran sur ces lots ; seuls les tests Vitest (dont axe-core sur les composants partagés) les couvrent.
-- **Reste** : campagne de tests manuels (dont l'aspect des boutons de la sidebar).
+- **Campagne de vérification faite** (voir [État final](#état-final-1er-décembre-2026)) : 10 défauts corrigés :
+    - champ de recherche à 320 px ;
+    - contenu coupé avec l'espacement du texte ;
+    - infobulles hors clavier ;
+    - liens 2FA ;
+    - pause des notifications éphémères ;
+    - 5 noms accessibles sans le texte visible ;
+    - 2 erreurs ARIA relevées par axe.
+
+    Les boutons de la sidebar s'affichent bien au survol (Monter grisé sur la première section).
+
+- **Reste** : écoute au lecteur d'écran par une personne.
 
 ### Reprise du chantier
 
-- Commits sur `feature/calendars` : `d4a6cf11` (P0), `81c6793a` (P1), `3ff43bcf` (labels), `e969dc48` (P2), puis le tri du lint.
+- Commits sur `feature/calendars` : `d4a6cf11` (P0), `81c6793a` (P1), `3ff43bcf` (labels), `e969dc48` (P2), `57066f04` (tri du lint), puis la campagne de vérification.
 - Briques réutilisables :
     - `src/app/a11y/route-a11y.ts` : `setPageTitle`, focus du `h1` à chaque changement de route ;
     - `src/app/a11y/announcer.ts` : `announce()`, directive `v-announce` (`.once`, valeur `'assertive'`) ;
@@ -223,4 +302,4 @@ Corriger 6 composants partagés et le routeur lève la majorité des non-conform
 | P2       | `alt` : `alt=""` sur les images décoratives, texte utile sur 404 / maintenance                                                                                                    | 1.1.1         | `ContactBar.vue`, `BaseBreadcrumb.vue`, `Error.vue`, `Maintenance.vue`               | S      | Fait (tout en `alt=""` : le `h1` porte le message)  |
 | P2       | `autocomplete` sur les données perso (profil, contact) au lieu de `off`                                                                                                           | 1.3.5         | `src/features/user-settings/`, `SpendupContactContent.vue`                           | S      | Fait (profil ; contact déjà correct)                |
 | P2       | Sidebar : boutons « Monter / Descendre » au pointeur ; erreur d'import en `role="alert"` reliée au champ                                                                          | 2.5.7, 3.3.1  | `AppSidebar.vue`, `ImportUploadModal.vue`                                            | S      | Fait (erreur annoncée via `v-announce`)             |
-| P2       | Campagne de tests manuels : NVDA, zoom 200 % / 400 %, 320 px, espacement du texte sur les 15 critères « À vérifier »                                                              | —             | —                                                                                    | L      | À faire                                             |
+| P2       | Campagne de tests manuels : NVDA, zoom 200 % / 400 %, 320 px, espacement du texte sur les 15 critères « À vérifier »                                                              | —             | —                                                                                    | L      | Fait (sauf écoute NVDA par une personne)            |

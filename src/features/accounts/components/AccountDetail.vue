@@ -412,11 +412,12 @@ function seeAllTransactions() {
                     </button>
 
                     <template v-if="!smAndDown">
-                        <v-tooltip v-if="isPrimaryActionBlocked(account)" location="top">
+                        <!-- bouton inactif mais focalisable (aria-disabled) : la raison s'affiche aussi au clavier -->
+                        <v-tooltip v-if="isPrimaryActionBlocked(account)" location="top" interactive>
                             <template #activator="{ props: tip }">
-                                <div v-bind="tip">
-                                    <button type="button" class="su-btn" disabled>{{ t('comptesPage.actions.archive') }}</button>
-                                </div>
+                                <button v-bind="tip" type="button" class="su-btn" aria-disabled="true">
+                                    {{ t('comptesPage.actions.archive') }}
+                                </button>
                             </template>
                             <span>{{ t('comptesPage.hints.primaryNoArchive') }}</span>
                         </v-tooltip>
@@ -438,13 +439,11 @@ function seeAllTransactions() {
                         >
                             {{ t('comptesPage.actions.restore') }}
                         </button>
-                        <v-tooltip v-if="isPrimaryActionBlocked(account) && account.isOwned" location="top">
+                        <v-tooltip v-if="isPrimaryActionBlocked(account) && account.isOwned" location="top" interactive>
                             <template #activator="{ props: tip }">
-                                <div v-bind="tip">
-                                    <button type="button" class="su-btn su-btn--danger" disabled>
-                                        {{ t('comptesPage.actions.delete') }}
-                                    </button>
-                                </div>
+                                <button v-bind="tip" type="button" class="su-btn su-btn--danger" aria-disabled="true">
+                                    {{ t('comptesPage.actions.delete') }}
+                                </button>
                             </template>
                             <span>{{ t('comptesPage.hints.primaryNoDelete') }}</span>
                         </v-tooltip>

@@ -4216,9 +4216,8 @@
             "otpLabel": "Saisissez votre code à 6 chiffres",
             "recoveryLabel": "Code de récupération",
             "submit": "Vérifier",
-            "useRecovery": "Utiliser un code de récupération ?",
-            "useOtp": "Revenir au code à 6 chiffres ?",
-            "clickHere": "Cliquez ici",
+            "useRecovery": "Utiliser un code de récupération",
+            "useOtp": "Revenir au code à 6 chiffres",
             "problem": "Un problème ?",
             "backToLogin": "Retour à la connexion",
             "errors": {

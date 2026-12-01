@@ -83,24 +83,18 @@ function backToLogin() {
         <AppAlert v-if="error" type="error" class="mt-3">{{ error }}</AppAlert>
 
         <p class="auth-field__hint mt-5">
-            <template v-if="!useRecovery">
+            <button v-if="!useRecovery" type="button" class="auth-shell__link" @click="useRecovery = true">
                 {{ t('auth.twoStep.useRecovery') }}
-                <a href="#" class="auth-shell__link pl-1" @click.prevent="useRecovery = true">
-                    {{ t('auth.twoStep.clickHere') }}
-                </a>
-            </template>
-            <template v-else>
+            </button>
+            <button v-else type="button" class="auth-shell__link" @click="useRecovery = false">
                 {{ t('auth.twoStep.useOtp') }}
-                <a href="#" class="auth-shell__link pl-1" @click.prevent="useRecovery = false">
-                    {{ t('auth.twoStep.clickHere') }}
-                </a>
-            </template>
+            </button>
         </p>
         <p class="auth-field__hint mt-3">
             {{ t('auth.twoStep.problem') }}
-            <a href="#" class="auth-shell__link pl-1" @click.prevent="backToLogin">
+            <button type="button" class="auth-shell__link ml-1" @click="backToLogin">
                 {{ t('auth.twoStep.backToLogin') }}
-            </a>
+            </button>
         </p>
     </div>
 </template>

@@ -273,6 +273,12 @@ function stepTitle(item: { number: number; label: string }): string {
     return `${item.number} ${item.label}`;
 }
 
+/** Nom de l'onglet : commence par le texte visible (WCAG 2.5.3), puis le titre long et l'état. */
+function stepAriaLabel(item: { id: string; number: number; label: string; long: string }): string {
+    const long = item.long !== item.label ? ` (${item.long})` : '';
+    return `${stepTitle(item)}${long}, ${isStepDone(item.id) ? t('taxPage.stepDone') : t('taxPage.stepOpen')}`;
+}
+
 const currentStep = computed(() => steps.value.find((item) => item.id === step.value) ?? steps.value[0]);
 
 const ficheKinds = computed((): TaxEntryKind[] => {
@@ -1347,7 +1353,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
                     :class="{ 'is-active': step === item.id, 'is-done': isStepDone(item.id) }"
                     :aria-pressed="step === item.id"
                     :title="item.long"
-                    :aria-label="`${item.number} ${item.long}, ${isStepDone(item.id) ? t('taxPage.stepDone') : t('taxPage.stepOpen')}`"
+                    :aria-label="stepAriaLabel(item)"
                     @click="step = item.id"
                 >
                     <span class="su-tab__label" :data-label="stepTitle(item)">{{ stepTitle(item) }}</span>

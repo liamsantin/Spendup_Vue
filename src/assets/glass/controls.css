@@ -210,7 +210,8 @@
     transform: none;
 }
 
-.su-btn:disabled {
+.su-btn:disabled,
+.su-btn[aria-disabled='true'] {
     opacity: 0.45;
     cursor: default;
 }

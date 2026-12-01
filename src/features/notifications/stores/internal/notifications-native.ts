@@ -91,8 +91,29 @@ export function createNotificationsNative(state: NotificationsState) {
 
         const key = `${notification.id}-${Date.now()}`;
         liveFriendChips.value = [...liveFriendChips.value, { key, notification }];
-        const timer = setTimeout(() => dismissLiveFriendChip(key), LIVE_CHIP_DISMISS_MS);
-        liveChipTimers.set(key, timer);
+        if (!liveChipsHeld) armLiveChipTimer(key);
+    }
+
+    let liveChipsHeld = false;
+
+    function armLiveChipTimer(key: string) {
+        liveChipTimers.set(
+            key,
+            setTimeout(() => dismissLiveFriendChip(key), LIVE_CHIP_DISMISS_MS)
+        );
+    }
+
+    /** Suspend le retrait automatique tant que le pointeur ou le focus est sur les chips (WCAG 2.2.1). */
+    function holdLiveFriendChips() {
+        liveChipsHeld = true;
+        liveChipTimers.forEach((timer) => clearTimeout(timer));
+        liveChipTimers.clear();
+    }
+
+    /** Relance le délai complet de chaque chip restant. */
+    function releaseLiveFriendChips() {
+        liveChipsHeld = false;
+        liveFriendChips.value.forEach((chip) => armLiveChipTimer(chip.key));
     }
 
     return {
@@ -101,7 +122,9 @@ export function createNotificationsNative(state: NotificationsState) {
         dismissLiveFriendChip,
         dismissLiveFriendChipsByNotificationId,
         clearLiveFriendChips,
-        pushLiveFriendChip
+        pushLiveFriendChip,
+        holdLiveFriendChips,
+        releaseLiveFriendChips
     };
 }
 

@@ -192,7 +192,9 @@ watch(isMobile, (mobile) => {
     width: 100%;
     max-width: none;
     margin: 0;
-    overflow: hidden;
+    /* les pages défilent d'habitude dans leur propre .su-page ; filet de sécurité si un contenu dépasse
+       (zoom, espacement du texte, page simple) : défilement plutôt que coupure (WCAG 1.4.10 / 1.4.12) */
+    overflow: hidden auto;
     padding: var(--content-pad-y) var(--content-pad-x) 0;
 }
 

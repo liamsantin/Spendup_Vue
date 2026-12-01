@@ -204,7 +204,7 @@ void props;
                         type="button"
                         class="head__brand"
                         :aria-expanded="open"
-                        :aria-label="t('nav.toggleMenu')"
+                        :aria-label="`Spend.Up, ${t('nav.toggleMenu')}`"
                         @click="toggle"
                     >
                         <Logo plain />

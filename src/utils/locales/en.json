@@ -4216,9 +4216,8 @@
             "otpLabel": "Enter your 6-digit code",
             "recoveryLabel": "Recovery code",
             "submit": "Verify",
-            "useRecovery": "Use a recovery code?",
-            "useOtp": "Back to the 6-digit code?",
-            "clickHere": "Click here",
+            "useRecovery": "Use a recovery code",
+            "useOtp": "Back to the 6-digit code",
             "problem": "Having trouble?",
             "backToLogin": "Back to sign in",
             "errors": {

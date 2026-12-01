@@ -72,6 +72,8 @@ export const useNotificationsStore = defineStore('notifications', () => {
         dispatchLocalAccountChanged: hub.dispatchLocalAccountChanged,
         dismissLiveFriendChip: native.dismissLiveFriendChip,
         dismissLiveFriendChipsByNotificationId: native.dismissLiveFriendChipsByNotificationId,
+        holdLiveFriendChips: native.holdLiveFriendChips,
+        releaseLiveFriendChips: native.releaseLiveFriendChips,
         fetchUnreadCount: inbox.fetchUnreadCount,
         loadInbox: inbox.loadInbox,
         openInbox: inbox.openInbox,

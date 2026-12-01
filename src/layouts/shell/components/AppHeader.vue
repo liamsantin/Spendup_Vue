@@ -148,4 +148,20 @@ const { t } = useI18n();
         margin: 0 2px;
     }
 }
+
+/* très petit écran (320 px, zoom 400 %) : le champ n'a plus de place ; au focus il recouvre la barre (WCAG 1.4.10) */
+@media (max-width: 479px) {
+    .bar__search:focus-within {
+        position: absolute;
+        inset: 0 8px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        background: var(--bg);
+    }
+
+    .bar__search:focus-within > :deep(.hsearch__field) {
+        flex: 1;
+    }
+}
 </style>
