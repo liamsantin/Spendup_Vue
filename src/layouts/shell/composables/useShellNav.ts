@@ -241,6 +241,9 @@ export function idsFromPath(path: string): { openId: string | null; activeId: st
     if (pathIs(path, '/app/friends')) {
         return { openId: SHELL_NAV_IDS.network, activeId: SHELL_NAV_IDS.friends };
     }
+    if (pathIs(path, '/app/foyer')) {
+        return { openId: SHELL_NAV_IDS.network, activeId: SHELL_NAV_IDS.household };
+    }
     if (pathIs(path, SETTINGS_PATHS.preferences)) {
         return { openId: SHELL_NAV_IDS.settings, activeId: SHELL_NAV_IDS.preferences };
     }
@@ -352,7 +355,7 @@ export function useShellNav() {
 
     const networkLeaves = computed<NavLeaf[]>(() => [
         live(SHELL_NAV_IDS.friends, t('nav.items.friends'), FriendsNavIcon, '/app/friends'),
-        upcoming(SHELL_NAV_IDS.household, t('nav.items.household'), HouseholdNavIcon)
+        live(SHELL_NAV_IDS.household, t('nav.items.household'), HouseholdNavIcon, '/app/foyer')
     ]);
 
     const settingsLeaves = computed<NavLeaf[]>(() => [

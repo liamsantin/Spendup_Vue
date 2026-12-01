@@ -1,3 +1,4 @@
+import { seedDemoFamily, type DemoFamily } from '@/features/demo/family';
 import type { Alias } from '@/features/aliases/types';
 import type { ImportTemplate } from '@/features/imports/types';
 import type { DemoImportJob } from '@/features/demo/imports/routes';
@@ -104,6 +105,8 @@ export type DemoDb = {
     expenseDues: Record<string, RecurringDue[]>;
     incomeDues: Record<string, RecurringDue[]>;
     friendsDirectory: DemoFriend[];
+    /** Foyer de Sacha (`null` après l'avoir quitté). */
+    family: DemoFamily | null;
     files: FileDto[];
     fileBlobs: Record<string, Blob>;
     liabilities: Liability[];
@@ -893,6 +896,7 @@ export function createDemoDb(): DemoDb {
         ],
         ...recurring,
         friendsDirectory,
+        family: seedDemoFamily(),
         ...wealth,
         files: [],
         fileBlobs: {},
@@ -1111,7 +1115,8 @@ export function slideDemoDb(source: DemoDb, now?: Date): DemoDb {
         'imports',
         'importTemplates',
         'importFiles',
-        'calendarEvents'
+        'calendarEvents',
+        'family'
     ]);
     const slid: Record<string, unknown> = { ...source };
     for (const key of Object.keys(slid)) {

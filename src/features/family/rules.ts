@@ -1,0 +1,70 @@
+import type { FamilyInvitationCode, FamilyMember, FamilyPermissions, FamilyRole } from '@/features/family/types';
+
+/** Page du foyer (P4) et lien d'invitation par code. */
+export const FAMILY_PATH = '/app/foyer';
+export const FAMILY_JOIN_PATH = `${FAMILY_PATH}/rejoindre`;
+
+export const FAMILY_NAME_MAX_LENGTH = 100;
+export const FAMILY_DESCRIPTION_MAX_LENGTH = 500;
+export const FAMILY_CODE_LENGTH = 8;
+export const FAMILY_CODE_DEFAULT_DAYS = 7;
+export const FAMILY_CODE_MAX_DAYS = 30;
+/** Devises acceptées par l'API (celles des comptes). */
+export const FAMILY_CURRENCIES = ['CHF', 'EUR', 'USD', 'GBP'] as const;
+
+/** Alphabet du code côté API : ni 0/O, ni 1/I/L. */
+const CODE_PATTERN = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/;
+
+/** Même normalisation que l'API : majuscules, espaces et tirets ignorés. */
+export function normalizeFamilyCode(raw: string | null | undefined): string {
+    return String(raw ?? '')
+        .toUpperCase()
+        .replace(/[\s-]+/g, '');
+}
+
+export function isValidFamilyCode(raw: string | null | undefined): boolean {
+    return CODE_PATTERN.test(normalizeFamilyCode(raw));
+}
+
+/** Code affiché en deux blocs lisibles (`ABCD-EFGH`). */
+export function formatFamilyCode(code: string): string {
+    const normalized = normalizeFamilyCode(code);
+    return normalized.length === FAMILY_CODE_LENGTH ? `${normalized.slice(0, 4)}-${normalized.slice(4)}` : normalized;
+}
+
+/** Chemin applicatif du lien d'invitation (`/app/foyer/rejoindre/{code}`). */
+export function familyJoinPath(code: string): string {
+    return `${FAMILY_JOIN_PATH}/${encodeURIComponent(normalizeFamilyCode(code))}`;
+}
+
+export type FamilyCodeState = 'active' | 'inactive' | 'expired';
+
+export function familyCodeState(code: FamilyInvitationCode | null | undefined, now: Date = new Date()): FamilyCodeState {
+    if (!code?.isActive) return 'inactive';
+    if (code.expiresAt && new Date(code.expiresAt).getTime() <= now.getTime()) return 'expired';
+    return 'active';
+}
+
+const ROLE_ORDER: Record<FamilyRole, number> = { chef: 0, admin: 1, membre: 2 };
+
+/** Propriétaire, puis admins, puis membres ; à rôle égal, les plus anciens d'abord. */
+export function sortFamilyMembers(members: FamilyMember[]): FamilyMember[] {
+    return [...members].sort(
+        (a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role] || String(a.joinedAt ?? '').localeCompare(String(b.joinedAt ?? ''))
+    );
+}
+
+/** Actions proposées sur un membre, d'après les droits de l'appelant (section 5.3 de la roadmap). */
+export function memberActions(
+    member: FamilyMember,
+    permissions: FamilyPermissions,
+    myRole: FamilyRole
+): { promote: boolean; demote: boolean; remove: boolean } {
+    if (member.isMe || member.role === 'chef') return { promote: false, demote: false, remove: false };
+    const remove = permissions.canRemoveMembers && (myRole === 'chef' || member.role === 'membre');
+    return {
+        promote: permissions.canManageRoles && member.role === 'membre',
+        demote: permissions.canManageRoles && member.role === 'admin',
+        remove
+    };
+}

@@ -299,6 +299,12 @@ onMounted(() => void load());
                     </button>
                 </form>
             </div>
+            <div v-else class="cal-sharing__calendar is-full" data-test="cal-no-family">
+                <p class="cal-sharing__empty">
+                    {{ t('calendarPage.sharing.noFamily') }}
+                    <RouterLink to="/app/foyer">{{ t('calendarPage.sharing.openFamily') }}</RouterLink>
+                </p>
+            </div>
         </div>
     </section>
 </template>
