@@ -59,10 +59,12 @@
 }
 
 .cal-list__row {
-    display: flex;
+    display: grid;
     flex: 1 1 auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 10px;
+    column-gap: 10px;
+    row-gap: 2px;
     min-width: 0;
     padding: 0;
     border: 0;
@@ -110,11 +112,29 @@
     flex: none;
 }
 
+// titre et montant sur la 1re ligne, la méta dessous (toute la largeur) : les titres ne sont plus coupés par le montant
 .cal-list__main {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    min-width: 0;
+    display: contents;
+}
+
+.cal-list__sq {
+    grid-row: 1;
+    grid-column: 1;
+}
+
+.cal-list__title {
+    grid-row: 1;
+    grid-column: 2;
+}
+
+.cal-list__amount {
+    grid-row: 1;
+    grid-column: 3;
+}
+
+.cal-list__meta {
+    grid-row: 2;
+    grid-column: 2 / -1;
 }
 
 .cal-list__title,

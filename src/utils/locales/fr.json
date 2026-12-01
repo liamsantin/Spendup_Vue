@@ -4562,6 +4562,7 @@
         "selectedDay": "Jour sélectionné",
         "viewDay": "Voir tout le jour",
         "emptyDay": "Rien de prévu ce jour-là.",
+        "dayCount": "aucun élément | {n} élément | {n} éléments",
         "loadError": "Impossible de charger le calendrier. Réessayez dans un instant.",
         "allDay": "Journée entière",
         "canceled": "Annulé",

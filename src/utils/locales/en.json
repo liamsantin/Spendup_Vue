@@ -4562,6 +4562,7 @@
         "selectedDay": "Selected day",
         "viewDay": "See the whole day",
         "emptyDay": "Nothing planned that day.",
+        "dayCount": "no items | {n} item | {n} items",
         "loadError": "The calendar could not be loaded. Try again in a moment.",
         "allDay": "All day",
         "canceled": "Canceled",

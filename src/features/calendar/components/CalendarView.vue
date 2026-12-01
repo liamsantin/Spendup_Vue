@@ -756,10 +756,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
 
         <!-- Mois (bureau) : détail du jour choisi, flottant au-dessus de la grille. -->
         <aside v-if="view === 'month' && dayOpen" class="cal-float">
-            <button type="button" class="su-orb cal-float__close" :aria-label="t('calendarPage.closeDay')" @click="dayOpen = false">
-                <XIcon :size="16" stroke-width="1.8" aria-hidden="true" />
-            </button>
-            <CalendarDayPanel :title="selectedTitle" :items="selectedItems" @open="openEvent" @view-all="viewDay()" />
+            <CalendarDayPanel floating :title="selectedTitle" :items="selectedItems" @open="openEvent" @view-all="viewDay()">
+                <template #close>
+                    <button type="button" class="su-orb cal-float__close" :aria-label="t('calendarPage.closeDay')" @click="dayOpen = false">
+                        <XIcon :size="18" stroke-width="1.8" aria-hidden="true" />
+                    </button>
+                </template>
+            </CalendarDayPanel>
         </aside>
 
         <RecurringDueConfirmModal
@@ -907,20 +910,18 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
     right: 24px;
     bottom: 24px;
     z-index: 4;
-    width: min(380px, calc(100% - 48px));
-    max-height: 60%;
-    overflow-y: auto;
-    padding: 12px;
-    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    width: min(420px, calc(100% - 48px));
+    max-height: min(70%, 560px);
+    overflow: hidden;
+    border: 1px solid var(--ink);
     background: var(--bg);
-    box-shadow: 0 8px 32px color-mix(in srgb, var(--ink) 18%, transparent);
+    box-shadow: 0 12px 40px color-mix(in srgb, var(--ink) 20%, transparent);
 }
 
 .cal-float__close {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    z-index: 1;
+    margin: -4px 0 0;
 }
 
 @media (max-width: 767px) {
