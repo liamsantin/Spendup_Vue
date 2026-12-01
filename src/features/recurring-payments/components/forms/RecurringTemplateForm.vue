@@ -5,7 +5,7 @@
 /* eslint-disable vue/no-mutating-props -- shared reactive form owned by parent */
 defineOptions({ name: 'RecurringTemplateForm' });
 
-import { computed, ref, watch } from 'vue';
+import { computed, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
@@ -30,6 +30,9 @@ import {
 } from '@/features/recurring-payments/types';
 import TagPicker from '@/features/tags/components/forms/TagPicker.vue';
 import TierPicker from '@/features/tiers/components/forms/TierPicker.vue';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 export type RecurringTemplateFormFieldErrors = {
     name?: string | null;
@@ -294,9 +297,10 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showTemplate" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.startDate') }} *</label>
+            <label :for="`${fieldId}-start-date`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.startDate') }} *</label>
             <div class="recurring-form__field">
                 <AppDatePicker
+                    :id="`${fieldId}-start-date`"
                     v-model="startDateModel"
                     :label="t('recurrencesPage.form.fields.startDate')"
                     :error="!!fieldErrors.startDate"
@@ -305,9 +309,10 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showTemplate" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.endDate') }}</label>
+            <label :for="`${fieldId}-end-date`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.endDate') }}</label>
             <div class="recurring-form__field">
                 <AppDatePicker
+                    :id="`${fieldId}-end-date`"
                     v-model="endDateModel"
                     clearable
                     :min="form.startDate || undefined"
@@ -403,16 +408,26 @@ function openPaymentMethodCreate(name: string) {
                 </div>
             </div>
             <div class="recurring-form__row">
-                <label class="recurring-form__label">{{ t('recurrencesPage.form.insurance.renewalDate') }}</label>
+                <label :for="`${fieldId}-renewal-date`" class="recurring-form__label">{{
+                    t('recurrencesPage.form.insurance.renewalDate')
+                }}</label>
                 <div class="recurring-form__field">
-                    <AppDatePicker v-model="insuranceRenewalModel" clearable :label="t('recurrencesPage.form.insurance.renewalDate')" />
+                    <AppDatePicker
+                        :id="`${fieldId}-renewal-date`"
+                        v-model="insuranceRenewalModel"
+                        clearable
+                        :label="t('recurrencesPage.form.insurance.renewalDate')"
+                    />
                 </div>
             </div>
         </template>
         <div v-if="showClassification" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.paymentMethod') }}</label>
+            <label :for="`${fieldId}-payment-method`" class="recurring-form__label">{{
+                t('recurrencesPage.form.fields.paymentMethod')
+            }}</label>
             <div class="recurring-form__field">
                 <AppSelect
+                    :id="`${fieldId}-payment-method`"
                     v-model="form.paymentMethodPublicId"
                     :items="paymentMethodItems"
                     searchable
@@ -427,9 +442,10 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showClassification" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.category') }}</label>
+            <label :for="`${fieldId}-category`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.category') }}</label>
             <div class="recurring-form__field">
                 <AppSelect
+                    :id="`${fieldId}-category`"
                     v-model="form.categoryPublicId"
                     :items="categoryItems"
                     searchable
@@ -442,15 +458,15 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showClassification && isExpense" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.tags') }}</label>
+            <label :for="`${fieldId}-tags`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.tags') }}</label>
             <div class="recurring-form__field">
-                <TagPicker v-model="form.tagPublicIds" />
+                <TagPicker :id="`${fieldId}-tags`" v-model="form.tagPublicIds" />
             </div>
         </div>
         <div v-if="showClassification" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.tier') }}</label>
+            <label :for="`${fieldId}-tier`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.tier') }}</label>
             <div class="recurring-form__field">
-                <TierPicker v-model="form.tierPublicId" />
+                <TierPicker :id="`${fieldId}-tier`" v-model="form.tierPublicId" />
             </div>
         </div>
         <div v-if="showClassification" class="recurring-form__row">

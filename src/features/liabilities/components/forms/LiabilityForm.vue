@@ -5,7 +5,7 @@
 /* eslint-disable vue/no-mutating-props -- formulaire réactif partagé, détenu par le parent */
 defineOptions({ name: 'LiabilityForm' });
 
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
@@ -13,6 +13,9 @@ import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { TierPicker } from '@/features/tiers';
 import { LIABILITY_CURRENCIES, LIABILITY_NAME_MAX, LIABILITY_TYPES } from '@/features/liabilities/types';
 import type { LiabilityFormFields } from '@/features/liabilities/payload';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 export type LiabilityFormFieldErrors = {
     name?: string | null;
@@ -96,7 +99,7 @@ const plannedEndDateModel = computed({
         </div>
 
         <div class="liability-form__row">
-            <label class="liability-form__label">{{ t('liabilitiesPage.form.fields.type') }} *</label>
+            <label for="liability-form-type" class="liability-form__label">{{ t('liabilitiesPage.form.fields.type') }} *</label>
             <div class="liability-form__field">
                 <AppSelect
                     id="liability-form-type"
@@ -111,9 +114,10 @@ const plannedEndDateModel = computed({
         </div>
 
         <div class="liability-form__row">
-            <label class="liability-form__label">{{ t('liabilitiesPage.form.fields.lender') }}</label>
+            <label :for="`${fieldId}-lender`" class="liability-form__label">{{ t('liabilitiesPage.form.fields.lender') }}</label>
             <div class="liability-form__field">
                 <TierPicker
+                    :id="`${fieldId}-lender`"
                     v-model="form.lenderTierPublicId"
                     :label="t('liabilitiesPage.form.fields.lender')"
                     :none-label="t('liabilitiesPage.form.noLender')"
@@ -185,17 +189,25 @@ const plannedEndDateModel = computed({
         </div>
 
         <div class="liability-form__row">
-            <label class="liability-form__label">{{ t('liabilitiesPage.form.fields.startDate') }}</label>
+            <label :for="`${fieldId}-start-date`" class="liability-form__label">{{ t('liabilitiesPage.form.fields.startDate') }}</label>
             <div class="liability-form__field">
-                <AppDatePicker v-model="startDateModel" :label="t('liabilitiesPage.form.fields.startDate')" clearable />
+                <AppDatePicker
+                    :id="`${fieldId}-start-date`"
+                    v-model="startDateModel"
+                    :label="t('liabilitiesPage.form.fields.startDate')"
+                    clearable
+                />
                 <p v-if="fieldErrors.startDate" class="text-caption text-error mt-1 mb-0">{{ fieldErrors.startDate }}</p>
             </div>
         </div>
 
         <div class="liability-form__row">
-            <label class="liability-form__label">{{ t('liabilitiesPage.form.fields.plannedEndDate') }}</label>
+            <label :for="`${fieldId}-planned-end-date`" class="liability-form__label">{{
+                t('liabilitiesPage.form.fields.plannedEndDate')
+            }}</label>
             <div class="liability-form__field">
                 <AppDatePicker
+                    :id="`${fieldId}-planned-end-date`"
                     v-model="plannedEndDateModel"
                     :label="t('liabilitiesPage.form.fields.plannedEndDate')"
                     :min="form.startDate || undefined"
@@ -206,7 +218,7 @@ const plannedEndDateModel = computed({
         </div>
 
         <div class="liability-form__row">
-            <label class="liability-form__label">{{ t('liabilitiesPage.form.fields.asset') }}</label>
+            <label for="liability-form-asset" class="liability-form__label">{{ t('liabilitiesPage.form.fields.asset') }}</label>
             <div class="liability-form__field">
                 <AppSelect
                     id="liability-form-asset"
@@ -242,7 +254,9 @@ const plannedEndDateModel = computed({
         </div>
 
         <div class="liability-form__row">
-            <label class="liability-form__label">{{ t('liabilitiesPage.form.fields.recurringExpense') }}</label>
+            <label for="liability-form-expense" class="liability-form__label">{{
+                t('liabilitiesPage.form.fields.recurringExpense')
+            }}</label>
             <div class="liability-form__field">
                 <AppSelect
                     id="liability-form-expense"
@@ -280,7 +294,7 @@ const plannedEndDateModel = computed({
         </div>
 
         <div class="liability-form__row">
-            <label class="liability-form__label">{{ t('liabilitiesPage.form.fields.currency') }}</label>
+            <label for="liability-form-currency" class="liability-form__label">{{ t('liabilitiesPage.form.fields.currency') }}</label>
             <div class="liability-form__field">
                 <AppSelect
                     id="liability-form-currency"

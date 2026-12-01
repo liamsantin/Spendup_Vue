@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { useAuthStore } from '@/features/auth';
@@ -7,6 +7,9 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import OtpDigitsInput from '@/components/auth/OtpDigitsInput.vue';
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton.vue';
 import AuthPasswordField from '@/components/auth/AuthPasswordField.vue';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const auth = useAuthStore();
 const route = useRoute();
@@ -126,11 +129,11 @@ async function onResendGoogleCredential(idToken: string) {
     <div class="auth-form">
         <p class="auth-field__hint mb-4">{{ t('auth.confirmEmailChange.hint') }}</p>
         <div class="auth-field">
-            <label class="auth-field__label">{{ t('auth.confirmEmailChange.newEmail') }}</label>
-            <VTextField v-model="email" type="email" hide-details="auto" autocomplete="email" />
+            <label :for="`${fieldId}-new-email`" class="auth-field__label">{{ t('auth.confirmEmailChange.newEmail') }}</label>
+            <VTextField :id="`${fieldId}-new-email`" v-model="email" type="email" hide-details="auto" autocomplete="email" />
         </div>
-        <label class="auth-field__label">{{ t('auth.confirmEmailChange.otpLabel') }}</label>
-        <OtpDigitsInput v-model="code" field-class="confirm-email-change-otp" @complete="submit" />
+        <p :id="`${fieldId}-otp`" class="auth-field__label">{{ t('auth.confirmEmailChange.otpLabel') }}</p>
+        <OtpDigitsInput :labelledby="`${fieldId}-otp`" v-model="code" field-class="confirm-email-change-otp" @complete="submit" />
 
         <button v-if="!showResendAuth" type="button" class="su-btn su-btn--ghost auth-submit" :disabled="resending" @click="openResend">
             {{ t('auth.confirmEmailChange.resend') }}

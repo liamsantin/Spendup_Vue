@@ -5,7 +5,7 @@
  */
 defineOptions({ name: 'TaxInstallmentsSection' });
 
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { todayYmd } from '@/features/accounts/format';
 import { taxApi } from '@/features/tax/api';
@@ -18,6 +18,9 @@ import type {
     TaxInstallments
 } from '@/features/tax/types';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const props = defineProps<{
     publicId: string;
@@ -206,27 +209,55 @@ watch(() => props.publicId, load);
 
         <form class="tax-form" @submit.prevent="add">
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.installments.competenceLabel') }}</label>
+                <label :for="`${fieldId}-competence-label`" class="tax-form__label">{{ t('taxPage.installments.competenceLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-select v-model="draft.competence" :items="competenceItems" color="primary" variant="outlined" hide-details />
+                    <v-select
+                        :id="`${fieldId}-competence-label`"
+                        v-model="draft.competence"
+                        :items="competenceItems"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.installments.dueLabel') }}</label>
+                <label :for="`${fieldId}-due-label`" class="tax-form__label">{{ t('taxPage.installments.dueLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field v-model="draft.dueDate" type="date" color="primary" variant="outlined" hide-details />
+                    <v-text-field
+                        :id="`${fieldId}-due-label`"
+                        v-model="draft.dueDate"
+                        type="date"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.installments.amountLabel') }}</label>
+                <label :for="`${fieldId}-amount-label`" class="tax-form__label">{{ t('taxPage.installments.amountLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field v-model="draft.amount" inputmode="decimal" color="primary" variant="outlined" hide-details />
+                    <v-text-field
+                        :id="`${fieldId}-amount-label`"
+                        v-model="draft.amount"
+                        inputmode="decimal"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.installments.noteLabel') }}</label>
+                <label :for="`${fieldId}-note-label`" class="tax-form__label">{{ t('taxPage.installments.noteLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field v-model="draft.note" maxlength="255" color="primary" variant="outlined" hide-details />
+                    <v-text-field
+                        :id="`${fieldId}-note-label`"
+                        v-model="draft.note"
+                        maxlength="255"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__actions">

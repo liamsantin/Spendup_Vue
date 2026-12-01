@@ -3,7 +3,7 @@
  * Saisie manuelle du cours d'un instrument (`POST /api/instruments/{id}/price`).
  * Date ≤ aujourd'hui (fuseau des settings) ; le serveur pousse `investmentPriceUpdated` sur chaque compte porteur.
  */
-import { computed, reactive, watch } from 'vue';
+import { computed, reactive, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
@@ -15,6 +15,9 @@ import { formatCalendarDate, formatPrice } from '@/features/investments/format';
 import { buildSetPricePayload, emptyPriceFormFields, type PriceFormFields } from '@/features/investments/payload';
 import { useInstrumentsStore } from '@/features/investments/stores/instruments-store';
 import type { Instrument } from '@/features/investments/types';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const props = defineProps<{
     modelValue: boolean;
@@ -128,9 +131,10 @@ async function onSave() {
                 </div>
             </div>
             <div class="price-form__row">
-                <label class="price-form__label">{{ t('investmentsPage.priceForm.fields.date') }}</label>
+                <label :for="`${fieldId}-date`" class="price-form__label">{{ t('investmentsPage.priceForm.fields.date') }}</label>
                 <div class="price-form__field">
                     <AppDatePicker
+                        :id="`${fieldId}-date`"
                         v-model="dateModel"
                         :label="t('investmentsPage.priceForm.fields.date')"
                         :max="today"

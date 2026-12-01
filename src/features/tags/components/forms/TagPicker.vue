@@ -22,13 +22,16 @@ const props = withDefaults(
         errorMessages?: string | null;
         label?: string;
         hint?: string | null;
+        /** Id du champ, pour un `<label for>` externe. */
+        id?: string;
     }>(),
     {
         disabled: false,
         error: false,
         errorMessages: null,
         label: undefined,
-        hint: null
+        hint: null,
+        id: undefined
     }
 );
 
@@ -126,6 +129,7 @@ onUnmounted(() => {
             </button>
         </div>
         <AppSelect
+            :id="id"
             v-model="addValue"
             :items="remainingItems"
             :label="label || t('tagsPage.picker.add')"

@@ -22,6 +22,7 @@
         "more": "Plus d’actions",
         "actions": "Actions",
         "chartData": "Voir les données du graphique",
+        "otpDigit": "Chiffre {n} sur {total}",
         "skipToContent": "Aller au contenu",
         "reset": "Réinitialiser",
         "minAmount": "Montant min.",

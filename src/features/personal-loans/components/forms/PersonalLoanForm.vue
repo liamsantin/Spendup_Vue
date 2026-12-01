@@ -6,7 +6,7 @@
 /* eslint-disable vue/no-mutating-props -- formulaire réactif partagé, détenu par le parent */
 defineOptions({ name: 'PersonalLoanForm' });
 
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
@@ -19,6 +19,9 @@ import {
     PERSONAL_LOAN_NOTES_MAX
 } from '@/features/personal-loans/types';
 import type { PersonalLoanFormFields } from '@/features/personal-loans/payload';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 export type PersonalLoanFormFieldErrors = {
     direction?: string | null;
@@ -81,7 +84,7 @@ const plannedEndDateModel = computed({
         </div>
 
         <div class="loan-form__row">
-            <label class="loan-form__label">{{ t('personalLoansPage.form.fields.direction') }} *</label>
+            <label for="loan-form-direction" class="loan-form__label">{{ t('personalLoansPage.form.fields.direction') }} *</label>
             <div class="loan-form__field">
                 <AppSelect
                     id="loan-form-direction"
@@ -97,9 +100,10 @@ const plannedEndDateModel = computed({
         </div>
 
         <div class="loan-form__row">
-            <label class="loan-form__label">{{ t('personalLoansPage.form.fields.counterpart') }} *</label>
+            <label :for="`${fieldId}-counterpart`" class="loan-form__label">{{ t('personalLoansPage.form.fields.counterpart') }} *</label>
             <div class="loan-form__field">
                 <TierPicker
+                    :id="`${fieldId}-counterpart`"
                     v-model="form.counterpartTierPublicId"
                     :label="t('personalLoansPage.form.fields.counterpart')"
                     :disabled="lockIdentity"
@@ -170,17 +174,24 @@ const plannedEndDateModel = computed({
         </div>
 
         <div class="loan-form__row">
-            <label class="loan-form__label">{{ t('personalLoansPage.form.fields.startDate') }} *</label>
+            <label :for="`${fieldId}-start-date`" class="loan-form__label">{{ t('personalLoansPage.form.fields.startDate') }} *</label>
             <div class="loan-form__field">
-                <AppDatePicker v-model="startDateModel" :label="t('personalLoansPage.form.fields.startDate')" />
+                <AppDatePicker
+                    :id="`${fieldId}-start-date`"
+                    v-model="startDateModel"
+                    :label="t('personalLoansPage.form.fields.startDate')"
+                />
                 <p v-if="fieldErrors.startDate" class="text-caption text-error mt-1 mb-0">{{ fieldErrors.startDate }}</p>
             </div>
         </div>
 
         <div class="loan-form__row">
-            <label class="loan-form__label">{{ t('personalLoansPage.form.fields.plannedEndDate') }}</label>
+            <label :for="`${fieldId}-planned-end-date`" class="loan-form__label">{{
+                t('personalLoansPage.form.fields.plannedEndDate')
+            }}</label>
             <div class="loan-form__field">
                 <AppDatePicker
+                    :id="`${fieldId}-planned-end-date`"
                     v-model="plannedEndDateModel"
                     :label="t('personalLoansPage.form.fields.plannedEndDate')"
                     :min="form.startDate || undefined"
@@ -191,7 +202,7 @@ const plannedEndDateModel = computed({
         </div>
 
         <div class="loan-form__row">
-            <label class="loan-form__label">{{ t('personalLoansPage.form.fields.currency') }}</label>
+            <label for="loan-form-currency" class="loan-form__label">{{ t('personalLoansPage.form.fields.currency') }}</label>
             <div class="loan-form__field">
                 <AppSelect
                     id="loan-form-currency"

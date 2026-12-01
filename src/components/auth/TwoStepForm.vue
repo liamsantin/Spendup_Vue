@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/features/auth';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import OtpDigitsInput from '@/components/auth/OtpDigitsInput.vue';
 import { AppError } from '@/utils/errors/app-error';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -63,13 +66,13 @@ function backToLogin() {
 <template>
     <div class="auth-form">
         <template v-if="!useRecovery">
-            <label class="auth-field__label">{{ t('auth.twoStep.otpLabel') }}</label>
-            <OtpDigitsInput v-model="digitsCode" field-class="two-step-otp" @complete="verify" />
+            <p :id="`${fieldId}-otp`" class="auth-field__label">{{ t('auth.twoStep.otpLabel') }}</p>
+            <OtpDigitsInput :labelledby="`${fieldId}-otp`" v-model="digitsCode" field-class="two-step-otp" @complete="verify" />
         </template>
         <template v-else>
             <div class="auth-field">
-                <label class="auth-field__label">{{ t('auth.twoStep.recoveryLabel') }}</label>
-                <VTextField v-model="recoveryCode" hide-details="auto" autocomplete="one-time-code" />
+                <label :for="`${fieldId}-recovery-label`" class="auth-field__label">{{ t('auth.twoStep.recoveryLabel') }}</label>
+                <VTextField :id="`${fieldId}-recovery-label`" v-model="recoveryCode" hide-details="auto" autocomplete="one-time-code" />
             </div>
         </template>
 

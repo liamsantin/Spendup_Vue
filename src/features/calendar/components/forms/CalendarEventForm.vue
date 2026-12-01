@@ -119,7 +119,7 @@ function onStartTime(value: string) {
         </div>
 
         <div v-if="calendarItems.length > 1" class="cal-form__row">
-            <label class="cal-form__label">{{ t('calendarPage.form.fields.calendar') }}</label>
+            <label for="cal-form-calendar" class="cal-form__label">{{ t('calendarPage.form.fields.calendar') }}</label>
             <div class="cal-form__field">
                 <AppSelect
                     id="cal-form-calendar"
@@ -184,7 +184,7 @@ function onStartTime(value: string) {
         </div>
 
         <div class="cal-form__row">
-            <label class="cal-form__label">{{ t('calendarPage.form.fields.repeat') }}</label>
+            <label for="cal-form-repeat" class="cal-form__label">{{ t('calendarPage.form.fields.repeat') }}</label>
             <div class="cal-form__field">
                 <AppSelect
                     id="cal-form-repeat"
@@ -198,7 +198,7 @@ function onStartTime(value: string) {
         </div>
 
         <div v-if="showsRepeatEnd" class="cal-form__row">
-            <label class="cal-form__label">{{ t('calendarPage.form.fields.repeatEnd') }}</label>
+            <label for="cal-form-repeat-end" class="cal-form__label">{{ t('calendarPage.form.fields.repeatEnd') }}</label>
             <div class="cal-form__field cal-form__when">
                 <AppSelect
                     id="cal-form-repeat-end"
@@ -263,7 +263,7 @@ function onStartTime(value: string) {
         </div>
 
         <div class="cal-form__row cal-form__row--top">
-            <label class="cal-form__label">{{ t('calendarPage.form.fields.reminders') }}</label>
+            <p class="cal-form__label">{{ t('calendarPage.form.fields.reminders') }}</p>
             <div class="cal-form__field">
                 <ul v-if="form.reminders.length" class="cal-form__reminders">
                     <li v-for="(reminder, index) in form.reminders" :key="`${reminder.beforeMinutes}-${reminder.canal}`" class="su-chip">

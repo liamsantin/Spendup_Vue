@@ -4,7 +4,7 @@
  * Achat / vente / dépôt / retrait : quantité + prix (total auto = q × p, modifiable) ; dividende / frais : total seul.
  * `transactionPublicId` (jambe cash) n'a pas encore de sélecteur : `null` à la création, conservé tel quel en modification.
  */
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, reactive, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
@@ -27,6 +27,9 @@ import { useInstrumentsStore } from '@/features/investments/stores/instruments-s
 import { useInvestmentsStore } from '@/features/investments/stores/investments-store';
 import { OPERATION_NOTES_MAX, OPERATION_TYPES, type InstrumentCurrency, type InvestmentOperation } from '@/features/investments/types';
 import InstrumentPicker from '@/features/investments/components/forms/InstrumentPicker.vue';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 type FieldErrors = Partial<Record<keyof OperationFormFields, string | null>>;
 
@@ -210,9 +213,12 @@ async function onSave() {
 
         <div class="inv-form">
             <div class="inv-form__row">
-                <label class="inv-form__label">{{ t('investmentsPage.operationForm.fields.instrument') }} *</label>
+                <label :for="`${fieldId}-instrument`" class="inv-form__label"
+                    >{{ t('investmentsPage.operationForm.fields.instrument') }} *</label
+                >
                 <div class="inv-form__field">
                     <InstrumentPicker
+                        :id="`${fieldId}-instrument`"
                         v-model="form.instrumentPublicId"
                         :label="t('investmentsPage.operationForm.fields.instrument')"
                         :fallback-label="fallbackInstrumentLabel"
@@ -223,9 +229,10 @@ async function onSave() {
             </div>
 
             <div class="inv-form__row">
-                <label class="inv-form__label">{{ t('investmentsPage.operationForm.fields.type') }} *</label>
+                <label :for="`${fieldId}-type`" class="inv-form__label">{{ t('investmentsPage.operationForm.fields.type') }} *</label>
                 <div class="inv-form__field">
                     <AppSelect
+                        :id="`${fieldId}-type`"
                         :model-value="form.type"
                         :items="typeItems"
                         :label="t('investmentsPage.operationForm.fields.type')"
@@ -238,9 +245,10 @@ async function onSave() {
             </div>
 
             <div class="inv-form__row">
-                <label class="inv-form__label">{{ t('investmentsPage.operationForm.fields.date') }} *</label>
+                <label :for="`${fieldId}-date`" class="inv-form__label">{{ t('investmentsPage.operationForm.fields.date') }} *</label>
                 <div class="inv-form__field">
                     <AppDatePicker
+                        :id="`${fieldId}-date`"
                         v-model="dateModel"
                         :label="t('investmentsPage.operationForm.fields.date')"
                         :max="today"

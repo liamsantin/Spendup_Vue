@@ -55,9 +55,8 @@ export default defineConfig(
             '@typescript-eslint/comma-dangle': 'off',
             // Pages / chrome front (Error, Header, Footer…) — noms intentionnels
             'vue/multi-word-component-names': 'off',
-            // Un champ dans le label OU relié par `for`/`id` suffit (WCAG 1.3.1).
-            // Dette connue (~80 labels visuels non reliés) : avertissement jusqu'à la reprise des formulaires.
-            'vuejs-accessibility/label-has-for': ['warn', { required: { some: ['nesting', 'id'] } }],
+            // Un champ dans le label OU relié par `for`/`id` suffit (WCAG 1.3.1). `AppSwitch` rend un vrai input.
+            'vuejs-accessibility/label-has-for': ['error', { required: { some: ['nesting', 'id'] }, controlComponents: ['AppSwitch'] }],
             // Cartes et lignes cliquables à la souris : l'action existe au clavier sur un vrai bouton du titre.
             'vuejs-accessibility/click-events-have-key-events': 'warn',
             'vuejs-accessibility/no-static-element-interactions': 'warn',

@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { useAuthStore } from '@/features/auth';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import OtpDigitsInput from '@/components/auth/OtpDigitsInput.vue';
 import AuthPasswordField from '@/components/auth/AuthPasswordField.vue';
+
+// Ids des champs : chaque libellé visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const route = useRoute();
 const auth = useAuthStore();
@@ -106,8 +109,14 @@ async function resend() {
     <div class="auth-form">
         <template v-if="hasEmail">
             <p class="auth-field__hint mb-4">{{ t('auth.confirmEmail.sentTo', { email }) }}</p>
-            <label class="auth-field__label">{{ t('auth.confirmEmail.otpLabel') }}</label>
-            <OtpDigitsInput v-model="code" field-class="confirm-email-otp" :disabled="canRetryLogin" @complete="confirm" />
+            <p :id="`${fieldId}-otp`" class="auth-field__label">{{ t('auth.confirmEmail.otpLabel') }}</p>
+            <OtpDigitsInput
+                :labelledby="`${fieldId}-otp`"
+                v-model="code"
+                field-class="confirm-email-otp"
+                :disabled="canRetryLogin"
+                @complete="confirm"
+            />
             <AuthPasswordField
                 v-if="needsPassword && !canRetryLogin"
                 v-model="password"

@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { EyeIcon, EyeOffIcon } from 'vue-tabler-icons';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 defineOptions({ name: 'AuthPasswordField' });
 
@@ -31,8 +34,9 @@ const toggleLabel = computed(() => (visible.value ? t('auth.pages.hidePassword')
 
 <template>
     <div class="auth-field">
-        <label class="auth-field__label">{{ label }}</label>
+        <label :for="`${fieldId}-field`" class="auth-field__label">{{ label }}</label>
         <VTextField
+            :id="`${fieldId}-field`"
             :model-value="modelValue"
             :rules="rules"
             :type="visible ? 'text' : 'password'"

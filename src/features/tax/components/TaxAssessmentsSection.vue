@@ -5,7 +5,7 @@
  */
 defineOptions({ name: 'TaxAssessmentsSection' });
 
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { displayFileName } from '@/features/files/file-name-display';
 import { useFilesStore } from '@/features/files/stores/files-store';
@@ -20,6 +20,9 @@ import type {
     TaxStatus
 } from '@/features/tax/types';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const props = defineProps<{
     publicId: string;
@@ -345,51 +348,101 @@ watch(() => props.publicId, load);
 
         <form v-if="filed" class="tax-form" @submit.prevent="save">
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.kindLabel') }}</label>
+                <label :for="`${fieldId}-kind-label`" class="tax-form__label">{{ t('taxPage.assessments.kindLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-select v-model="draft.kind" :items="kindItems" color="primary" variant="outlined" hide-details />
+                    <v-select
+                        :id="`${fieldId}-kind-label`"
+                        v-model="draft.kind"
+                        :items="kindItems"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.competenceLabel') }}</label>
+                <label :for="`${fieldId}-competence-label`" class="tax-form__label">{{ t('taxPage.assessments.competenceLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-select v-model="draft.competence" :items="competenceItems" color="primary" variant="outlined" hide-details />
+                    <v-select
+                        :id="`${fieldId}-competence-label`"
+                        v-model="draft.competence"
+                        :items="competenceItems"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.issuedLabel') }}</label>
-                <div class="tax-form__field">
-                    <v-text-field v-model="draft.issuedAt" type="date" color="primary" variant="outlined" hide-details />
-                </div>
-            </div>
-            <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.incomeLabel') }}</label>
-                <div class="tax-form__field">
-                    <v-text-field v-model="draft.taxableIncome" inputmode="decimal" color="primary" variant="outlined" hide-details />
-                </div>
-            </div>
-            <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.wealthLabel') }}</label>
-                <div class="tax-form__field">
-                    <v-text-field v-model="draft.taxableWealth" inputmode="decimal" color="primary" variant="outlined" hide-details />
-                </div>
-            </div>
-            <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.totalTaxLabel') }}</label>
-                <div class="tax-form__field">
-                    <v-text-field v-model="draft.totalTax" inputmode="decimal" color="primary" variant="outlined" hide-details />
-                </div>
-            </div>
-            <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.interestLabel') }}</label>
-                <div class="tax-form__field">
-                    <v-text-field v-model="draft.interest" inputmode="decimal" color="primary" variant="outlined" hide-details />
-                </div>
-            </div>
-            <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.balanceLabel') }}</label>
+                <label :for="`${fieldId}-issued-label`" class="tax-form__label">{{ t('taxPage.assessments.issuedLabel') }}</label>
                 <div class="tax-form__field">
                     <v-text-field
+                        :id="`${fieldId}-issued-label`"
+                        v-model="draft.issuedAt"
+                        type="date"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
+                </div>
+            </div>
+            <div class="tax-form__row">
+                <label :for="`${fieldId}-income-label`" class="tax-form__label">{{ t('taxPage.assessments.incomeLabel') }}</label>
+                <div class="tax-form__field">
+                    <v-text-field
+                        :id="`${fieldId}-income-label`"
+                        v-model="draft.taxableIncome"
+                        inputmode="decimal"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
+                </div>
+            </div>
+            <div class="tax-form__row">
+                <label :for="`${fieldId}-wealth-label`" class="tax-form__label">{{ t('taxPage.assessments.wealthLabel') }}</label>
+                <div class="tax-form__field">
+                    <v-text-field
+                        :id="`${fieldId}-wealth-label`"
+                        v-model="draft.taxableWealth"
+                        inputmode="decimal"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
+                </div>
+            </div>
+            <div class="tax-form__row">
+                <label :for="`${fieldId}-total-tax-label`" class="tax-form__label">{{ t('taxPage.assessments.totalTaxLabel') }}</label>
+                <div class="tax-form__field">
+                    <v-text-field
+                        :id="`${fieldId}-total-tax-label`"
+                        v-model="draft.totalTax"
+                        inputmode="decimal"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
+                </div>
+            </div>
+            <div class="tax-form__row">
+                <label :for="`${fieldId}-interest-label`" class="tax-form__label">{{ t('taxPage.assessments.interestLabel') }}</label>
+                <div class="tax-form__field">
+                    <v-text-field
+                        :id="`${fieldId}-interest-label`"
+                        v-model="draft.interest"
+                        inputmode="decimal"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
+                </div>
+            </div>
+            <div class="tax-form__row">
+                <label :for="`${fieldId}-balance-label`" class="tax-form__label">{{ t('taxPage.assessments.balanceLabel') }}</label>
+                <div class="tax-form__field">
+                    <v-text-field
+                        :id="`${fieldId}-balance-label`"
                         v-model="draft.balance"
                         inputmode="decimal"
                         :hint="t('taxPage.assessments.balanceHint')"
@@ -400,27 +453,58 @@ watch(() => props.publicId, load);
                 </div>
             </div>
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.dueLabel') }}</label>
+                <label :for="`${fieldId}-due-label`" class="tax-form__label">{{ t('taxPage.assessments.dueLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field v-model="draft.paymentDueDate" type="date" color="primary" variant="outlined" hide-details />
+                    <v-text-field
+                        :id="`${fieldId}-due-label`"
+                        v-model="draft.paymentDueDate"
+                        type="date"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.noteLabel') }}</label>
+                <label :for="`${fieldId}-note-label`" class="tax-form__label">{{ t('taxPage.assessments.noteLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field v-model="draft.note" maxlength="255" color="primary" variant="outlined" hide-details />
+                    <v-text-field
+                        :id="`${fieldId}-note-label`"
+                        v-model="draft.note"
+                        maxlength="255"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.fileLabel') }}</label>
+                <label :for="`${fieldId}-file-label`" class="tax-form__label">{{ t('taxPage.assessments.fileLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-select v-model="draft.filePublicId" :items="fileItems" clearable color="primary" variant="outlined" hide-details />
+                    <v-select
+                        :id="`${fieldId}-file-label`"
+                        v-model="draft.filePublicId"
+                        :items="fileItems"
+                        clearable
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div v-for="(row, index) in draft.deviations" :key="index" class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.assessments.deviationLine') }}</label>
+                <label :for="`${fieldId}-deviation-line-${index}`" class="tax-form__label">{{
+                    t('taxPage.assessments.deviationLine')
+                }}</label>
                 <div class="tax-form__field">
-                    <v-select v-model="row.code" :items="lineItems" color="primary" variant="outlined" hide-details />
+                    <v-select
+                        :id="`${fieldId}-deviation-line-${index}`"
+                        v-model="row.code"
+                        :items="lineItems"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                     <v-text-field
                         v-model="row.assessed"
                         :label="t('taxPage.assessments.deviationAssessed')"

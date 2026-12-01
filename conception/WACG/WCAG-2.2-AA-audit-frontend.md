@@ -174,7 +174,8 @@ Les champs Vuetify (≈ 390 usages de `error-messages`) relient automatiquement 
     - titres de cartes en vrais boutons ;
     - graphiques avec résumé et « Voir les données » (`AppChartData`) ;
     - `eslint-plugin-vuejs-accessibility` + `axe-core` dans Vitest (`src/test/axe.ts`).
-- **Dette suivie au lint (avertissements)** : ~80 labels visuels non reliés à leur champ (`label-has-for`), zones cliquables à la souris sans clavier propre (`no-static-element-interactions`).
+- **Labels fait** : les 81 labels visuels sont reliés à leur champ (`for` / `id` via `useId()`), saisie OTP en groupe nommé, règle `label-has-for` en erreur.
+- **Dette suivie au lint (avertissements)** : zones cliquables à la souris sans clavier propre (`no-static-element-interactions`, `click-events-have-key-events`).
 - **Reste** : P2 (sauf socle global déjà fait) et la campagne de tests manuels.
 
 ## Plan d'action

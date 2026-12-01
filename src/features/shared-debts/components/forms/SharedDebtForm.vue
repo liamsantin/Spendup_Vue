@@ -7,12 +7,15 @@
 /* eslint-disable vue/no-mutating-props -- formulaire réactif partagé, détenu par le parent */
 defineOptions({ name: 'SharedDebtForm' });
 
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { SHARED_DEBT_CURRENCIES, SHARED_DEBT_LABEL_MAX } from '@/features/shared-debts/types';
 import type { SharedDebtFormFields } from '@/features/shared-debts/payload';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 export type SharedDebtFormFieldErrors = {
     debtorUserPublicId?: string | null;
@@ -144,7 +147,7 @@ const dueDateModel = computed({
         </div>
 
         <div class="shared-debt-form__row">
-            <label class="shared-debt-form__label">{{ t('sharedDebtsPage.form.fields.currency') }}</label>
+            <label for="shared-debt-form-currency" class="shared-debt-form__label">{{ t('sharedDebtsPage.form.fields.currency') }}</label>
             <div class="shared-debt-form__field">
                 <AppSelect
                     id="shared-debt-form-currency"
@@ -161,9 +164,14 @@ const dueDateModel = computed({
         </div>
 
         <div class="shared-debt-form__row">
-            <label class="shared-debt-form__label">{{ t('sharedDebtsPage.form.fields.dueDate') }}</label>
+            <label :for="`${fieldId}-due-date`" class="shared-debt-form__label">{{ t('sharedDebtsPage.form.fields.dueDate') }}</label>
             <div class="shared-debt-form__field">
-                <AppDatePicker v-model="dueDateModel" :label="t('sharedDebtsPage.form.fields.dueDate')" clearable />
+                <AppDatePicker
+                    :id="`${fieldId}-due-date`"
+                    v-model="dueDateModel"
+                    :label="t('sharedDebtsPage.form.fields.dueDate')"
+                    clearable
+                />
                 <p v-if="fieldErrors.dueDate" class="shared-debt-form__hint shared-debt-form__hint--error">{{ fieldErrors.dueDate }}</p>
             </div>
         </div>

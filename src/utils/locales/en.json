@@ -22,6 +22,7 @@
         "more": "More actions",
         "actions": "Actions",
         "chartData": "Show chart data",
+        "otpDigit": "Digit {n} of {total}",
         "skipToContent": "Skip to content",
         "reset": "Reset",
         "minAmount": "Min. amount",

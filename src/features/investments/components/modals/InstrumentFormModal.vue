@@ -3,7 +3,7 @@
  * Création / modification d'un instrument du catalogue personnel.
  * `symbol`, `type`, `currency` sont figés par l'API dès qu'une opération existe (400 affiché tel quel).
  */
-import { computed, reactive, watch } from 'vue';
+import { computed, reactive, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
@@ -32,6 +32,9 @@ import {
     type Instrument,
     type InstrumentCurrency
 } from '@/features/investments/types';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 type FieldErrors = Partial<Record<keyof InstrumentFormFields, string | null>>;
 
@@ -188,9 +191,10 @@ async function onSave() {
             </div>
 
             <div class="inv-form__row">
-                <label class="inv-form__label">{{ t('investmentsPage.instrumentForm.fields.type') }} *</label>
+                <label :for="`${fieldId}-type`" class="inv-form__label">{{ t('investmentsPage.instrumentForm.fields.type') }} *</label>
                 <div class="inv-form__field">
                     <AppSelect
+                        :id="`${fieldId}-type`"
                         v-model="form.type"
                         :items="typeItems"
                         :label="t('investmentsPage.instrumentForm.fields.type')"
@@ -201,9 +205,12 @@ async function onSave() {
             </div>
 
             <div class="inv-form__row">
-                <label class="inv-form__label">{{ t('investmentsPage.instrumentForm.fields.currency') }} *</label>
+                <label :for="`${fieldId}-currency`" class="inv-form__label"
+                    >{{ t('investmentsPage.instrumentForm.fields.currency') }} *</label
+                >
                 <div class="inv-form__field">
                     <AppSelect
+                        :id="`${fieldId}-currency`"
                         v-model="form.currency"
                         :items="currencyItems"
                         :label="t('investmentsPage.instrumentForm.fields.currency')"
@@ -253,9 +260,12 @@ async function onSave() {
                 </div>
 
                 <div v-if="form.lastPrice.trim()" class="inv-form__row">
-                    <label class="inv-form__label">{{ t('investmentsPage.instrumentForm.fields.lastPriceDate') }}</label>
+                    <label :for="`${fieldId}-last-price-date`" class="inv-form__label">{{
+                        t('investmentsPage.instrumentForm.fields.lastPriceDate')
+                    }}</label>
                     <div class="inv-form__field">
                         <AppDatePicker
+                            :id="`${fieldId}-last-price-date`"
                             v-model="priceDateModel"
                             :label="t('investmentsPage.instrumentForm.fields.lastPriceDate')"
                             :max="today"

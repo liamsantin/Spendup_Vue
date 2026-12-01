@@ -2,10 +2,13 @@
 /** Fiches répétées (enfants, emplois, immeubles, dettes, établissements) de l'étape ouverte. */
 defineOptions({ name: 'TaxFichesSection' });
 
-import { ref } from 'vue';
+import { ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import type { TaxEntry, TaxEntryKind, TaxPerson } from '@/features/tax/types';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 export interface TaxFicheDraft {
     title: string;
@@ -90,27 +93,51 @@ async function submit(kind: TaxEntryKind) {
             </article>
             <form class="tax-form" @submit.prevent="submit(kind)">
                 <div class="tax-form__row">
-                    <label class="tax-form__label">{{ t('taxPage.fiches.title') }}</label>
+                    <label :for="`${fieldId}-title-${kind}`" class="tax-form__label">{{ t('taxPage.fiches.title') }}</label>
                     <div class="tax-form__field">
-                        <v-text-field v-model="draftOf(kind).title" color="primary" variant="outlined" hide-details />
+                        <v-text-field
+                            :id="`${fieldId}-title-${kind}`"
+                            v-model="draftOf(kind).title"
+                            color="primary"
+                            variant="outlined"
+                            hide-details
+                        />
                     </div>
                 </div>
                 <div class="tax-form__row">
-                    <label class="tax-form__label">{{ t('taxPage.fiches.detail') }}</label>
+                    <label :for="`${fieldId}-detail-${kind}`" class="tax-form__label">{{ t('taxPage.fiches.detail') }}</label>
                     <div class="tax-form__field">
-                        <v-text-field v-model="draftOf(kind).detail" color="primary" variant="outlined" hide-details />
+                        <v-text-field
+                            :id="`${fieldId}-detail-${kind}`"
+                            v-model="draftOf(kind).detail"
+                            color="primary"
+                            variant="outlined"
+                            hide-details
+                        />
                     </div>
                 </div>
                 <div v-if="kind !== 'child'" class="tax-form__row">
-                    <label class="tax-form__label">{{ amountLabel(kind) }}</label>
+                    <label :for="`${fieldId}-amount-${kind}`" class="tax-form__label">{{ amountLabel(kind) }}</label>
                     <div class="tax-form__field">
-                        <v-text-field v-model="draftOf(kind).amount" color="primary" variant="outlined" hide-details />
+                        <v-text-field
+                            :id="`${fieldId}-amount-${kind}`"
+                            v-model="draftOf(kind).amount"
+                            color="primary"
+                            variant="outlined"
+                            hide-details
+                        />
                     </div>
                 </div>
                 <div v-if="secondaryLabel(kind)" class="tax-form__row">
-                    <label class="tax-form__label">{{ secondaryLabel(kind) }}</label>
+                    <label :for="`${fieldId}-secondary-${kind}`" class="tax-form__label">{{ secondaryLabel(kind) }}</label>
                     <div class="tax-form__field">
-                        <v-text-field v-model="draftOf(kind).secondary" color="primary" variant="outlined" hide-details />
+                        <v-text-field
+                            :id="`${fieldId}-secondary-${kind}`"
+                            v-model="draftOf(kind).secondary"
+                            color="primary"
+                            variant="outlined"
+                            hide-details
+                        />
                     </div>
                 </div>
                 <div class="tax-form__actions">
