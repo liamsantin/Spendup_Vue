@@ -33,6 +33,7 @@ export type NotificationType =
     | 'familyRoleChanged'
     | 'familyOwnershipTransferred'
     | 'familyDissolved'
+    | 'familyPlanLapsed'
     | 'other'
     | (string & {});
 

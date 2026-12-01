@@ -13,12 +13,13 @@ import { getFriendDisplayName } from '@/features/friends/display-name';
 import FamilyEditModal from '@/features/family/components/FamilyEditModal.vue';
 import FamilyInvitePanel from '@/features/family/components/FamilyInvitePanel.vue';
 import FamilySharedResources from '@/features/family/components/FamilySharedResources.vue';
-import { memberActions } from '@/features/family/rules';
+import { familyPlanNotice, memberActions } from '@/features/family/rules';
 import { useFamilyStore } from '@/features/family/stores/family-store';
 import type { FamilyMember } from '@/features/family/types';
 
 const { t, locale } = useI18n();
 const store = useFamilyStore();
+const planNotice = computed(() => familyPlanNotice(store.family));
 
 const editOpen = ref(false);
 const leaveOpen = ref(false);
@@ -125,6 +126,18 @@ async function confirmDissolve() {
                 </div>
             </dl>
         </section>
+
+        <div v-if="planNotice" class="family-plan" :class="`family-plan--${planNotice.state}`" role="status" data-test="family-plan">
+            <strong>{{ t(`familyPage.plan.${planNotice.state}.title`) }}</strong>
+            <span>
+                {{
+                    t(`familyPage.plan.${planNotice.state}.body`, {
+                        readOnly: formatDate(planNotice.readOnlyFrom),
+                        dissolves: formatDate(planNotice.dissolvesAt)
+                    })
+                }}
+            </span>
+        </div>
 
         <FamilySharedResources />
 
@@ -356,5 +369,19 @@ async function confirmDissolve() {
 .family-me {
     color: var(--gray);
     font-size: 13px;
+}
+
+.family-plan {
+    display: grid;
+    gap: 4px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line, rgba(0, 0, 0, 0.08));
+    background: var(--surface-warn, rgba(255, 193, 7, 0.12));
+    font-size: 14px;
+}
+
+.family-plan--readOnly {
+    background: var(--surface-danger, rgba(198, 40, 40, 0.1));
 }
 </style>

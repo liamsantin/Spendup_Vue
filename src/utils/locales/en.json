@@ -3488,6 +3488,17 @@
             "moveLabel": "Account",
             "move": "Share with household",
             "moveHint": "It becomes a household account and only turns personal again if the household is dissolved. An account shared with a friend or linked to a goal, a recurring item or an asset is refused."
+        },
+        "plan": {
+            "createFeature": "Create a household",
+            "grace": {
+                "title": "Family plan ended",
+                "body": "The owner no longer has the Family plan: the household no longer accepts new members. Read-only from {readOnly}, dissolved on {dissolves} unless the plan is renewed."
+            },
+            "readOnly": {
+                "title": "Household is read-only",
+                "body": "The owner no longer has the Family plan: you can view, leave, transfer or dissolve the household. Dissolved on {dissolves} unless the plan is renewed."
+            }
         }
     },
     "friendsPage": {

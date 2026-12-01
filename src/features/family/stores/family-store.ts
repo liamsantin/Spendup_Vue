@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 import { familyApi } from '@/features/family/api';
-import { sortFamilyMembers } from '@/features/family/rules';
+import { planRequirementFrom, sortFamilyMembers, type PlanRequirement } from '@/features/family/rules';
 import type {
     CreateFamilyPayload,
     Family,
@@ -27,6 +27,8 @@ export const useFamilyStore = defineStore('family', () => {
     const loading = ref(false);
     const acting = ref(false);
     const error = ref<string | null>(null);
+    /** Dernière action refusée faute d'offre (403 `PLAN_REQUIRED`, phase 7) : l'écran propose l'offre requise. */
+    const planRequired = ref<PlanRequirement | null>(null);
 
     const hasFamily = computed(() => family.value != null);
     const permissions = computed(() => family.value?.permissions ?? null);
@@ -84,6 +86,7 @@ export const useFamilyStore = defineStore('family', () => {
     async function run<T>(action: () => Promise<T>, after: 'family' | 'details' | 'none' = 'details'): Promise<T> {
         acting.value = true;
         error.value = null;
+        planRequired.value = null;
         try {
             const result = await action();
             if (after === 'family') await load();
@@ -94,6 +97,7 @@ export const useFamilyStore = defineStore('family', () => {
             return result;
         } catch (e: unknown) {
             error.value = getErrorMessage(e);
+            planRequired.value = planRequirementFrom(e);
             throw e;
         } finally {
             acting.value = false;
@@ -149,6 +153,7 @@ export const useFamilyStore = defineStore('family', () => {
         loading,
         acting,
         error,
+        planRequired,
         hasFamily,
         permissions,
         seatsLeft,

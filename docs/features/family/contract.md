@@ -29,6 +29,8 @@ Foyer **courant** : aucune route ne prend d'identifiant de foyer.
 
 Ressources communes (phase 6) : `family: true` sur `POST /api/accounts`, `/api/budgets`, `/api/savings-goals` ; `POST /api/accounts/{id}/family` (mise en commun) ; `isFamily` sur les réponses ; `permissions.canManageResources`.
 
+Offre Famille (phase 7) : `POST /api/family` → 403 `PLAN_REQUIRED` (`details.featureCode`, `details.requiredPlanCode`) sans l'offre ; `GET /api/family` → `plan: { state: 'ok' | 'grace' | 'readOnly', readOnlyFrom, dissolvesAt }` et `maxMembers` du plan ; notification `familyPlanLapsed`. Toujours `ok` tant que l'abonnement est désactivé côté API.
+
 ## Invariants
 
 - Rôles API : `chef` (propriétaire), `admin`, `membre`. Actions sur un membre calculées par `memberActions` à partir de `permissions` (admin n'exclut qu'un `membre`, seul le propriétaire gère les rôles).
@@ -39,6 +41,8 @@ Ressources communes (phase 6) : `family: true` sur `POST /api/accounts`, `/api/b
 - Zone sensible : le propriétaire transfère la propriété (il devient admin, puis peut quitter) ou dissout le foyer (`DELETE /api/family`), chacun après confirmation ; un admin ou un membre quitte.
 
 - Section « En commun » (`FamilySharedResources.vue`) : lit les listes habituelles (comptes, budgets actifs, objectifs) et garde `isFamily` (`pickFamilyResources`) ; création et mise en commun réservées à `canManageResources`. Un membre a le rôle `editor` sur un compte commun mais ne le modifie pas (refus API).
+
+- Offre (phase 7) : `store.planRequired` (rempli par `planRequirementFrom` sur une erreur `PLAN_REQUIRED`) affiche `PlanUpsell` dans `FamilyStart.vue` ; `familyPlanNotice` affiche le bandeau de grâce ou de lecture seule dans `FamilyOverview.vue`.
 
 ## Persistence
 

@@ -26,6 +26,20 @@ export type FamilyPermissions = {
     canManageResources?: boolean;
 };
 
+/**
+ * Offre Famille du propriétaire (phase 7) : `grace` = plus d'entrées ; `readOnly` = consulter, quitter, transférer, dissoudre.
+ * Toujours `ok` tant que le système d'abonnement est désactivé côté API.
+ */
+export type FamilyPlanState = 'ok' | 'grace' | 'readOnly';
+
+export type FamilyPlan = {
+    state: FamilyPlanState;
+    /** ISO UTC, hors `ok`. */
+    readOnlyFrom: string | null;
+    /** ISO UTC, hors `ok` : dissolution automatique sans reprise de l'offre. */
+    dissolvesAt: string | null;
+};
+
 /** `GET /api/family` (204 → pas de foyer). `seatsUsed` = membres actifs + invitations en attente. */
 export type Family = {
     publicId: string;
@@ -40,6 +54,8 @@ export type Family = {
     rowVersion: number;
     createdAt: string;
     permissions: FamilyPermissions;
+    /** Absent d'une API antérieure à la phase 7 : traité comme `ok`. */
+    plan?: FamilyPlan | null;
 };
 
 export type CreateFamilyPayload = {

@@ -1,4 +1,5 @@
-import type { FamilyInvitationCode, FamilyMember, FamilyPermissions, FamilyRole } from '@/features/family/types';
+import type { Family, FamilyInvitationCode, FamilyMember, FamilyPermissions, FamilyPlan, FamilyRole } from '@/features/family/types';
+import { AppError } from '@/utils/errors/app-error';
 
 /** Page du foyer (P4) et lien d'invitation par code. */
 export const FAMILY_PATH = '/app/foyer';
@@ -11,6 +12,31 @@ export const FAMILY_CODE_DEFAULT_DAYS = 7;
 export const FAMILY_CODE_MAX_DAYS = 30;
 /** Devises acceptées par l'API (celles des comptes). */
 export const FAMILY_CURRENCIES = ['CHF', 'EUR', 'USD', 'GBP'] as const;
+
+/** Erreur API d'une action réservée à une offre (403). */
+export const PLAN_REQUIRED_CODE = 'PLAN_REQUIRED';
+/** Fonction et offre qui permettent de créer un foyer. */
+export const FAMILY_CREATE_FEATURE = 'family.create';
+export const FAMILY_PLAN_CODE = 'family';
+
+export type PlanRequirement = { featureCode: string; requiredPlanCode: string };
+
+/** Offre manquante d'après une erreur API `PLAN_REQUIRED`, sinon `null`. */
+export function planRequirementFrom(error: unknown): PlanRequirement | null {
+    const appError = AppError.fromUnknown(error);
+    if (appError.code !== PLAN_REQUIRED_CODE) return null;
+    const details = (appError.details ?? {}) as Partial<PlanRequirement>;
+    return {
+        featureCode: details.featureCode ?? FAMILY_CREATE_FEATURE,
+        requiredPlanCode: details.requiredPlanCode ?? FAMILY_PLAN_CODE
+    };
+}
+
+/** Offre du foyer à signaler (grâce ou lecture seule), sinon `null`. */
+export function familyPlanNotice(family: Pick<Family, 'plan'> | null | undefined): FamilyPlan | null {
+    const plan = family?.plan;
+    return plan && plan.state !== 'ok' ? plan : null;
+}
 
 /** Alphabet du code côté API : ni 0/O, ni 1/I/L. */
 const CODE_PATTERN = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/;

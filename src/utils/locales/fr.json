@@ -3488,6 +3488,17 @@
             "moveLabel": "Compte",
             "move": "Mettre en commun",
             "moveHint": "Il devient un compte du foyer et ne redevient personnel qu’à la dissolution. Un compte partagé à un ami ou lié à un objectif, une récurrence ou un bien est refusé."
+        },
+        "plan": {
+            "createFeature": "Créer un foyer",
+            "grace": {
+                "title": "Offre Famille arrêtée",
+                "body": "Le propriétaire n’a plus l’offre Famille : le foyer n’accepte plus de nouveaux membres. Lecture seule dès le {readOnly}, dissolution le {dissolves} sans reprise de l’offre."
+            },
+            "readOnly": {
+                "title": "Foyer en lecture seule",
+                "body": "Le propriétaire n’a plus l’offre Famille : vous pouvez consulter, quitter, transférer ou dissoudre le foyer. Dissolution le {dissolves} sans reprise de l’offre."
+            }
         }
     },
     "friendsPage": {

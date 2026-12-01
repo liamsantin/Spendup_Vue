@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import FriendListItem from '@/features/friends/components/FriendListItem.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import PlanUpsell from '@/features/subscription/components/PlanUpsell.vue';
 import {
     FAMILY_CURRENCIES,
     FAMILY_DESCRIPTION_MAX_LENGTH,
@@ -148,6 +149,14 @@ async function decline(invitationPublicId: string) {
                         hide-details
                     />
                     <p class="family-form__hint">{{ t('familyPage.create.hint') }}</p>
+                    <PlanUpsell
+                        v-if="store.planRequired"
+                        compact
+                        data-test="family-plan-upsell"
+                        :feature-code="store.planRequired.featureCode"
+                        :required-plan-code="store.planRequired.requiredPlanCode"
+                        :feature-name="t('familyPage.plan.createFeature')"
+                    />
                     <div class="family-form__actions">
                         <button type="submit" class="su-btn su-btn--ink" :disabled="!canCreate">
                             {{ t('familyPage.create.submit') }}
