@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Page Fonctionnalités : un hero, puis sept sections bâties sur le même gabarit que l'accueil
+ * Page Fonctionnalités : un hero, puis huit sections bâties sur le même gabarit que l'accueil
  * (intitulé numéroté fixé à gauche, capture et liste à droite), puis l'appel final.
  * Chaque point décrit un écran qui existe dans l'application : rien d'annoncé à l'avance.
  */
@@ -95,7 +95,7 @@ const sections: FeatureSection[] = [
             },
             { title: 'Objectifs d’épargne', text: 'Vacances, fonds d’urgence ou achat important : suivez vos progrès vers chaque projet.' },
             { title: 'Revenus et charges récurrents', text: 'Salaire, loyer, crédits et abonnements, avec leurs prochaines échéances.' },
-            { title: 'Calendrier', text: 'Le mois en un coup d’œil, avec revenus, charges et échéances au bon jour.' }
+            { title: 'Dans le calendrier', text: 'Budgets, objectifs et échéances apparaissent aussi au bon jour dans votre calendrier.' }
         ]
     },
     {
@@ -138,8 +138,42 @@ const sections: FeatureSection[] = [
         ]
     },
     {
-        id: 'partager',
+        id: 'calendrier',
         number: '06',
+        layout: ['wide', 'numbered'],
+        kicker: 'Calendrier',
+        title: 'Votre agenda et vos finances, au même endroit.',
+        lead: 'Rendez-vous, anniversaires et vacances à côté du salaire et du loyer, en vue jour, semaine, mois, année ou liste. Vous choisissez ce qui s’affiche, source par source.',
+        items: [
+            {
+                title: 'Événements et répétitions',
+                text: 'Une heure, une journée ou plusieurs jours, répétés chaque semaine, chaque mois ou à votre rythme. Glissez-déposez pour déplacer.'
+            },
+            {
+                title: 'Vos finances au bon jour',
+                text: 'Revenus et charges récurrents, acomptes d’impôts, contrats, dettes, objectifs et budgets, avec le solde prévu du mois.'
+            },
+            {
+                title: 'Rappels',
+                text: 'Dans l’application ou par e-mail, avant un événement ou une échéance. Une alerte vous prévient si le solde prévu ne suffit pas.'
+            },
+            {
+                title: 'Un budget par événement',
+                text: 'Vacances ou mariage : budget prévu et réel, postes, dépenses rattachées, frais partagés entre participants et bilan PDF.'
+            },
+            {
+                title: 'À plusieurs',
+                text: 'Invitez vos amis et suivez leurs réponses, partagez un calendrier en lecture ou en modification, tenez celui de la famille.'
+            },
+            {
+                title: 'Avec vos autres agendas',
+                text: 'Un lien d’abonnement pour Google Agenda ou Outlook, montants masqués si vous le souhaitez, et l’import ou l’export de fichiers .ics.'
+            }
+        ]
+    },
+    {
+        id: 'partager',
+        number: '07',
         layout: ['flip'],
         kicker: 'Partager',
         title: 'Gérez ensemble, sans tout mélanger.',
@@ -155,7 +189,7 @@ const sections: FeatureSection[] = [
     },
     {
         id: 'securite',
-        number: '07',
+        number: '08',
         layout: ['dark'],
         kicker: 'Sécurité',
         title: 'Protégé par défaut. Contrôlé par vous.',

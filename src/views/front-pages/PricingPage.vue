@@ -50,6 +50,7 @@ const plans: PricingPlan[] = [
             'Transactions, catégories et tiers',
             'Justificatifs PDF (30 Mo)',
             'Partage d’un compte entre amis',
+            'Calendrier, rappels et partage',
             '1 budget et 3 récurrences'
         ],
         cta: 'Commencer gratuitement'
@@ -99,6 +100,7 @@ const plans: PricingPlan[] = [
             'Les membres profitent du plan, sans payer',
             'Jusqu’à 50 comptes',
             'Justificatifs PDF (10 Go)',
+            'Calendriers Famille communs au foyer',
             'Les espaces personnels restent séparés'
         ],
         cta: 'Choisir Famille'
@@ -112,12 +114,15 @@ const comparisonRows: { label: string; values: Record<PlanCode, CompareValue> }[
     { label: 'Comptes, transactions, catégories, tiers', values: { free: true, student: true, solo: true, family: true } },
     { label: 'Justificatifs PDF', values: { free: true, student: true, solo: true, family: true } },
     { label: 'Partage d’un compte entre amis', values: { free: true, student: true, solo: true, family: true } },
+    { label: 'Calendrier, rappels et invitations', values: { free: true, student: true, solo: true, family: true } },
+    { label: 'Partage de calendriers, abonnement et fichiers .ics', values: { free: true, student: true, solo: true, family: true } },
     { label: 'IBAN et numéros chiffrés (Coffre)', values: { free: true, student: true, solo: true, family: true } },
     { label: 'Budgets et récurrences', values: { free: 'limited', student: true, solo: true, family: true } },
     { label: 'Imports de relevés (CSV, Excel)', values: { free: false, student: true, solo: true, family: true } },
     { label: 'Plusieurs devises', values: { free: false, student: true, solo: true, family: true } },
     { label: 'Créer un foyer et y inviter', values: { free: false, student: false, solo: false, family: true } },
-    { label: 'Rejoindre un foyer', values: { free: true, student: true, solo: true, family: true } }
+    { label: 'Rejoindre un foyer', values: { free: true, student: true, solo: true, family: true } },
+    { label: 'Calendriers Famille (membres d’un foyer)', values: { free: true, student: true, solo: true, family: true } }
 ];
 
 const quotaRows: { label: string; values: Record<PlanCode, string> }[] = [
@@ -146,6 +151,10 @@ const questions = [
     {
         title: 'Le partage entre amis est-il payant ?',
         text: 'Non. Partager un compte avec un ami est inclus dès l’offre Gratuit. L’offre Famille sert à réunir un foyer entier sous un même plan.'
+    },
+    {
+        title: 'Le calendrier est-il inclus dans toutes les offres ?',
+        text: 'Oui. Événements, rappels, invitations, partage, lien d’abonnement et fichiers .ics sont inclus dès l’offre Gratuit. Les calendriers Famille demandent un foyer : seul son propriétaire a l’offre Famille, les membres le rejoignent même avec un compte gratuit.'
     },
     {
         title: 'Que se passe-t-il si je résilie ?',

@@ -111,6 +111,23 @@ const taxLimits = [
     }
 ];
 
+/** Calendrier : quatre points, chacun décrit un écran du module (détail dans la page Fonctionnalités). */
+const calendarPoints = [
+    {
+        title: 'Votre agenda et vos finances',
+        text: 'Rendez-vous, anniversaires et vacances, à côté du salaire, du loyer et des acomptes d’impôts.'
+    },
+    {
+        title: 'Des rappels au bon moment',
+        text: 'Avant un événement ou une échéance, et une alerte quand le solde prévu ne suffit pas.'
+    },
+    { title: 'À plusieurs', text: 'Invitez vos amis, partagez un calendrier ou tenez celui de la famille.' },
+    {
+        title: 'Avec vos autres agendas',
+        text: 'Un lien d’abonnement pour Google Agenda ou Outlook, et l’import ou l’export de fichiers .ics.'
+    }
+];
+
 /** Ce que recouvre l’hébergement : faits vérifiables, sans répéter le mot « Suisse ». */
 const swissFacts = [
     { label: 'Ce qui est hébergé', value: 'Comptes, transactions, documents et sauvegardes' },
@@ -396,12 +413,41 @@ const demoPoints = [
             </div>
         </section>
 
-        <!-- 06 : sans connexion bancaire -->
+        <!-- 06 : calendrier — l’agenda et les finances au même endroit -->
+        <section id="calendrier" class="s-section home-calendar">
+            <div class="s-container">
+                <div v-reveal class="s-grid demo">
+                    <div class="demo__copy">
+                        <span class="s-kicker"><b>06</b> Calendrier</span>
+                        <h2 class="s-h2">Votre agenda, <span class="s-primary">avec vos finances au bon jour.</span></h2>
+                        <p>
+                            Vos événements et vos échéances dans un seul calendrier, en vue jour, semaine, mois, année ou liste. Vous
+                            choisissez ce qui s’y affiche.
+                        </p>
+                        <div class="s-actions">
+                            <v-btn color="primary" size="large" flat class="text-none" :href="$crossHref('demo', '/demo/calendrier')">
+                                Essayer dans la démo
+                                <ArrowRightIcon size="18" class="ms-3" />
+                            </v-btn>
+                            <RouterLink to="/fonctionnalites#calendrier" class="home-link">Voir le détail</RouterLink>
+                        </div>
+                    </div>
+                    <ul class="demo__points">
+                        <li v-for="point in calendarPoints" :key="point.title">
+                            <h3>{{ point.title }}</h3>
+                            <p>{{ point.text }}</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07 : sans connexion bancaire -->
         <section id="sans-connexion-bancaire" class="s-section home-trust">
             <div class="s-container">
                 <div v-reveal class="s-grid trust">
                     <div class="trust__statement">
-                        <span class="s-kicker"><b>06</b> Sans connexion bancaire</span>
+                        <span class="s-kicker"><b>07</b> Sans connexion bancaire</span>
                         <h2 class="s-h2">Spend.Up ne se connecte pas à votre banque. <span>Et c’est voulu.</span></h2>
                     </div>
 
@@ -415,12 +461,12 @@ const demoPoints = [
             </div>
         </section>
 
-        <!-- 07 : disponible partout, dont l’application de bureau -->
+        <!-- 08 : disponible partout, dont l’application de bureau -->
         <section id="applications" class="s-section home-anywhere">
             <div class="s-container">
                 <div v-reveal class="s-grid anywhere">
                     <div class="anywhere__copy">
-                        <span class="s-kicker"><b>07</b> Disponible partout</span>
+                        <span class="s-kicker"><b>08</b> Disponible partout</span>
                         <h2 class="s-h2">Sur le web, sur smartphone et sur votre ordinateur.</h2>
                         <p>Vos données restent synchronisées d’un appareil à l’autre.</p>
                         <div class="s-actions">
@@ -441,12 +487,12 @@ const demoPoints = [
             </div>
         </section>
 
-        <!-- 08 : essayer sans créer de compte -->
+        <!-- 09 : essayer sans créer de compte -->
         <section id="essayer-la-demo" class="s-section home-demo">
             <div class="s-container">
                 <div v-reveal class="s-grid demo">
                     <div class="demo__copy">
-                        <span class="s-kicker"><b>08</b> Essayer la démo</span>
+                        <span class="s-kicker"><b>09</b> Essayer la démo</span>
                         <h2 class="s-h2">Parcourez Spend.Up avant de créer un compte.</h2>
                         <p>
                             Un foyer d’exemple est déjà rempli : comptes, transactions, budgets, récurrences et patrimoine. Vous pouvez y
