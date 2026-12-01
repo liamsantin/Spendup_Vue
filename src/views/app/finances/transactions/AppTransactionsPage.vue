@@ -896,7 +896,11 @@ watch(
 .transactions-sort-menu__item:hover,
 .transactions-sort-menu__item:focus-visible {
     background: var(--soft);
-    outline: none;
+}
+
+.transactions-sort-menu__item:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .transactions-sort-menu__item.is-active {

@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends string | number | null">
-import { computed, nextTick, ref, useAttrs, watch } from 'vue';
+import { computed, nextTick, ref, useAttrs, useId, watch } from 'vue';
 import { CheckIcon, ChevronDownIcon, PlusIcon } from 'vue-tabler-icons';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 import { matchesSearchTokens } from '@/utils/helpers/text-search';
@@ -66,6 +66,12 @@ const emit = defineEmits<{
 }>();
 
 const attrs = useAttrs();
+// Combobox APG (WCAG 4.1.2) : l'option active est annoncée via `aria-activedescendant`, le focus reste dans le champ.
+const uid = useId();
+const inputId = computed(() => (typeof attrs.id === 'string' && attrs.id ? attrs.id : `${uid}-input`));
+const listboxId = `${uid}-listbox`;
+const detailsId = `${uid}-details`;
+const optionId = (index: number) => `${uid}-option-${index}`;
 const open = ref(false);
 const query = ref('');
 const inputRef = ref<HTMLInputElement | null>(null);
@@ -234,6 +240,16 @@ function moveHighlight(delta: number) {
     if (!count) return;
     open.value = true;
     highlightedIndex.value = (highlightedIndex.value + delta + count) % count;
+    void nextTick(() => document.getElementById(optionId(highlightedIndex.value))?.scrollIntoView({ block: 'nearest' }));
+}
+
+const activeDescendant = computed(() =>
+    open.value && visibleItems.value[highlightedIndex.value] ? optionId(highlightedIndex.value) : undefined
+);
+
+/** L'activateur du menu est un simple conteneur : les attributs ARIA du menu vont sur le champ (combobox). */
+function controlProps(activatorProps: Record<string, unknown>) {
+    return Object.fromEntries(Object.entries(activatorProps).filter(([key]) => !key.startsWith('aria-')));
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -358,7 +374,7 @@ watch(open, (value) => {
             'app-select--active': !isPlaceholderValue(modelValue)
         }"
     >
-        <span v-if="showsFloatLabel" class="app-select__legend">{{ label }}</span>
+        <label v-if="showsFloatLabel" class="app-select__legend" :for="inputId">{{ label }}</label>
         <v-menu
             v-model="open"
             :close-on-content-click="false"
@@ -373,7 +389,7 @@ watch(open, (value) => {
                 <div
                     class="app-select__control"
                     :class="{ 'app-select__control--open': open, 'app-select__control--placeholder': showsPlaceholder }"
-                    v-bind="activatorProps"
+                    v-bind="controlProps(activatorProps)"
                     tabindex="-1"
                     @pointerdown="onControlPointerDown"
                     @click="onControlClick"
@@ -387,6 +403,7 @@ watch(open, (value) => {
                         </span>
                         <input
                             v-bind="attrs"
+                            :id="inputId"
                             ref="inputRef"
                             class="app-select__input"
                             :class="{ 'app-select__input--placeholder': showsPlaceholder }"
@@ -397,7 +414,12 @@ watch(open, (value) => {
                             :aria-label="label"
                             :aria-required="required || undefined"
                             :aria-invalid="hasError || undefined"
+                            :aria-describedby="showDetails ? detailsId : undefined"
+                            role="combobox"
+                            aria-haspopup="listbox"
                             :aria-expanded="open"
+                            :aria-controls="open ? listboxId : undefined"
+                            :aria-activedescendant="activeDescendant"
                             aria-autocomplete="both"
                             autocomplete="off"
                             :maxlength="searchMax"
@@ -406,17 +428,19 @@ watch(open, (value) => {
                             @keydown="onKeydown"
                         />
                     </div>
-                    <ChevronDownIcon class="app-select__chevron" :size="19" stroke-width="1.6" />
+                    <ChevronDownIcon class="app-select__chevron" :size="19" stroke-width="1.6" aria-hidden="true" />
                 </div>
             </template>
 
             <v-sheet class="app-select-menu__surface" :class="{ 'app-select__menu': searchable }">
                 <PerfectScrollbar class="app-select-menu__scroll" :options="PERFECT_SCROLLBAR_OPTIONS">
-                    <div class="app-select-menu__options" role="listbox" :aria-label="label">
+                    <div :id="listboxId" class="app-select-menu__options" role="listbox" :aria-label="label">
                         <button
                             v-for="(item, index) in visibleItems"
+                            :id="optionId(index)"
                             :key="`${typeof item.value}:${String(item.value)}`"
                             type="button"
+                            tabindex="-1"
                             class="app-select-menu__option"
                             :class="{
                                 'is-selected': item.value === modelValue && !isPlaceholderValue(item.value),
@@ -430,7 +454,7 @@ watch(open, (value) => {
                             @click="select(item.value)"
                         >
                             <span>{{ item.title }}</span>
-                            <span v-if="item.value === modelValue" class="app-select-menu__check">
+                            <span v-if="item.value === modelValue" class="app-select-menu__check" aria-hidden="true">
                                 <CheckIcon :size="13" stroke-width="2.2" />
                             </span>
                         </button>
@@ -453,8 +477,11 @@ watch(open, (value) => {
             </v-sheet>
         </v-menu>
 
-        <div v-if="showDetails" class="app-select__details" :class="{ 'app-select__details--error': hasError }">
-            {{ messages[0] || hint }}
+        <!-- Zone vivante permanente : l'erreur qui apparaît est annoncée et reliée au champ (WCAG 3.3.1, 4.1.3). -->
+        <div :id="detailsId" aria-live="polite">
+            <div v-if="showDetails" class="app-select__details" :class="{ 'app-select__details--error': hasError }">
+                {{ messages[0] || hint }}
+            </div>
         </div>
     </div>
 </template>
@@ -500,7 +527,7 @@ watch(open, (value) => {
     width: 100%;
     min-height: 42px;
     padding: 0 12px 0 14px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--field-line);
     border-radius: 0;
     background: var(--raise);
     color: var(--ink);
@@ -525,7 +552,7 @@ watch(open, (value) => {
 .app-select__control--open {
     outline: none;
     border-color: var(--ink);
-    box-shadow: none;
+    box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 .app-select--error .app-select__control {

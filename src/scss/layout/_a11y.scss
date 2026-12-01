@@ -1,0 +1,39 @@
+/*
+ * Socle accessibilité WCAG 2.2 AA — voir conception/WACG/WCAG-2.2-AA-guide-frontend.md.
+ */
+
+/* 2.4.11 : un élément focalisé ne passe pas sous le header collant. */
+html {
+    scroll-padding-top: calc(var(--header-h, 72px) + 8px);
+}
+
+/* Cibles de focus programmatique (h1 de page, <main>) : non interactives, pas de cadre. */
+h1[tabindex='-1']:focus,
+main[tabindex='-1']:focus {
+    outline: none;
+}
+
+/* 2.3.3 / préférences système : animations et transitions quasi instantanées. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Contraste élevé Windows : les focus en fond ou box-shadow disparaissent, on impose un contour système. */
+@media (forced-colors: active) {
+    :focus-visible:not(h1, main) {
+        outline: 2px solid Highlight !important;
+        outline-offset: 2px;
+    }
+
+    .app-select__control,
+    .su-search {
+        border-color: CanvasText;
+    }
+}

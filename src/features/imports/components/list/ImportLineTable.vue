@@ -66,6 +66,7 @@ function onSort(value: AppDataTableSort) {
 
 <template>
     <AppDataTable
+        :caption="t('importsPage.title')"
         :columns="columns"
         :sort-key="sortKey"
         :sort-direction="sortDirection"

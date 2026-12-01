@@ -557,6 +557,8 @@ function onDragScope(open: boolean) {
 }
 
 // ── raccourcis clavier ──
+const rootEl = ref<HTMLElement | null>(null);
+
 function onKeydown(event: KeyboardEvent) {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
     const target = event.target as HTMLElement | null;
@@ -569,6 +571,9 @@ function onKeydown(event: KeyboardEvent) {
         event.preventDefault();
         return;
     }
+
+    // Raccourcis à une touche actifs seulement quand le focus est dans le calendrier (WCAG 2.1.4).
+    if (!(target && rootEl.value?.contains(target))) return;
 
     const key = event.key.toLowerCase();
     const viewIndex = ['1', '2', '3', '4', '5'].indexOf(key);
@@ -589,7 +594,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
 </script>
 
 <template>
-    <div class="cal-root">
+    <div ref="rootEl" class="cal-root">
         <AppAlert v-if="view === 'year' && yearError" type="error" class="cal-alert">
             {{ t('calendarPage.loadError') }}
         </AppAlert>

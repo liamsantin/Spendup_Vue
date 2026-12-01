@@ -8,6 +8,7 @@ import { appToDemoPath, isDemoSession } from '@/features/demo/session';
 import { isTauri } from '@/utils/helpers/platform-helpers';
 import { SECURITY_PATHS } from '@/features/user-settings/settings-paths';
 import { APP_TARGET, crossHref } from '@/utils/helpers/app-target';
+import { installRouteA11y } from '@/app/a11y/route-a11y';
 
 const tauriHomeRedirect: RouteRecordRaw = {
     path: '/',
@@ -60,6 +61,8 @@ export const router = createRouter({
     },
     routes: routesForTarget()
 });
+
+installRouteA11y(router);
 
 router.beforeEach((to) => {
     if (!isDemoSession()) return;

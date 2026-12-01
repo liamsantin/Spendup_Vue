@@ -464,7 +464,11 @@ function onActivate(event: MouseEvent) {
 .tx-row-menu__item:hover:not(:disabled),
 .tx-row-menu__item:focus-visible {
     background: var(--soft);
-    outline: none;
+}
+
+.tx-row-menu__item:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .tx-row-menu__item.is-danger {

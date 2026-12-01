@@ -213,7 +213,11 @@
 .su-menu-item:hover,
 .su-menu-item:focus-visible {
     background: var(--soft);
-    outline: none;
+}
+
+.su-menu-item:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .su-menu-item__icon {
@@ -344,14 +348,20 @@
 
 .app-select-menu__option:hover,
 .app-select-menu__option:focus-visible {
-    outline: none;
     background: var(--soft);
     color: var(--ink);
 }
 
+.app-select-menu__option:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+}
+
+/* option active au clavier (aria-activedescendant) : filet gauche contrasté, le fond seul est trop pâle */
 .app-select-menu__option.is-active {
     background: var(--soft);
     color: var(--ink);
+    box-shadow: inset 3px 0 0 var(--ink);
 }
 
 .app-select-menu__option.is-placeholder {

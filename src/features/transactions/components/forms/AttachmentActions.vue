@@ -348,7 +348,11 @@ onBeforeUnmount(() => {
 .attach-actions__option:hover,
 .attach-actions__option:focus-visible {
     background: var(--soft);
-    outline: none;
+}
+
+.attach-actions__option:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .attach-actions__option span:first-child {
@@ -461,7 +465,11 @@ onBeforeUnmount(() => {
 .attach-actions__file:hover:not(:disabled),
 .attach-actions__file:focus-visible {
     background: var(--soft);
-    outline: none;
+}
+
+.attach-actions__file:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .attach-actions__file:disabled {
