@@ -34,6 +34,7 @@
 }
 
 .su-modal .text-h5,
+.su-modal h2,
 .su-modal h5 {
     margin: 0;
     font-family: var(--font-heading);

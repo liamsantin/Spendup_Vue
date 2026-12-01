@@ -6,6 +6,7 @@
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { useSupportCode } from '@/features/user-settings/composables/useSupportCode';
+import { vAnnounce } from '@/app/a11y/announcer';
 
 const { t } = useI18n();
 
@@ -51,7 +52,7 @@ const supportCode = useSupportCode();
             </div>
 
             <!-- Code affiché une seule fois : grand, en chasse fixe, sur filet 2 px, avec copie et expiration. -->
-            <div v-if="supportCode.generated" class="is-full security-support-code__reveal" role="status" aria-live="polite">
+            <div v-if="supportCode.generated" v-announce class="is-full security-support-code__reveal">
                 <p class="security-support-code__label">{{ t('security.supportCode.codeLabel') }}</p>
                 <div class="security-support-code__code-row">
                     <code class="security-support-code__code" data-test="support-code-value">{{ supportCode.generated.code }}</code>

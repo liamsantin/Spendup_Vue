@@ -241,6 +241,8 @@ async function onSubmit() {
                 </button>
                 <input
                     ref="inputRef"
+                    tabindex="-1"
+                    aria-hidden="true"
                     type="file"
                     class="d-none"
                     :accept="demoActive ? IMPORT_ACCEPT_DEMO : IMPORT_ACCEPT"

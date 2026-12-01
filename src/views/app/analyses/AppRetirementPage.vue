@@ -24,6 +24,7 @@ import {
 import { parseTaxAmount } from '@/features/tax/format';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import { vAnnounce } from '@/app/a11y/announcer';
 
 const { t, locale } = useI18n();
 const settings = useUserSettingsStore();
@@ -507,7 +508,7 @@ const ageText = computed(() => {
                         </button>
                     </template>
                 </div>
-                <p v-if="message" :class="message.kind === 'error' ? 'retire__error' : 'retire__ok'" role="status">
+                <p v-if="message" v-announce :class="message.kind === 'error' ? 'retire__error' : 'retire__ok'">
                     {{ message.text }}
                 </p>
             </section>

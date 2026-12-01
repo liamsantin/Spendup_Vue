@@ -40,7 +40,9 @@ function onActivate(event: MouseEvent) {
 <template>
     <div class="tag-row" :class="{ 'tag-row--editable': !acting }" :style="colorStyle" :data-tag-id="tag.publicId" @click="onActivate">
         <span class="su-sq tag-row__sq" aria-hidden="true" />
-        <p class="tag-row__name">{{ tag.name }}</p>
+        <p class="tag-row__name">
+            <button type="button" class="su-card-open" :disabled="acting" @click="emit('edit', tag)">{{ tag.name }}</button>
+        </p>
         <span class="tag-row__usage">{{ usageText }}</span>
         <div class="tag-row__actions">
             <button

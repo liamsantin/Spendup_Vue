@@ -137,7 +137,7 @@
     --field-line: #767a85;
     --blue-ink: #9db6ff;
     --violet-ink: #b6a8ff;
-    --blue-btn: #4b74ec;
+    --blue-btn: #3d63e0; /* blanc dessus : 5.17:1 */
     --blue-soft: rgba(93, 135, 255, 0.16);
     --danger: #ff8a80;
     --danger-line: #5a3233;

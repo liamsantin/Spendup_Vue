@@ -184,6 +184,8 @@ async function onSave() {
                     />
                     <input
                         ref="inputRef"
+                        tabindex="-1"
+                        aria-hidden="true"
                         class="re-doc-picker__input"
                         type="file"
                         :accept="`${FILE_PDF_MIME},.pdf`"

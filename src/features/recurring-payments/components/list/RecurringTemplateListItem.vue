@@ -85,16 +85,15 @@ function onActivate(event: MouseEvent) {
         class="recurring-row"
         :class="[`is-${kind}`, { 'is-paused': !template.isActive }]"
         :data-recurring-id="template.publicId"
-        role="button"
-        tabindex="0"
         @click="onActivate"
-        @keydown.enter.prevent="emit('open', template)"
     >
         <span class="su-tile recurring-row__tile" :class="`su-tile--${visual.tone}`" aria-hidden="true">
             <component :is="visual.icon" :size="18" stroke-width="1.7" />
         </span>
         <div class="recurring-row__meta">
-            <p class="recurring-row__name">{{ template.name }}</p>
+            <p class="recurring-row__name">
+                <button type="button" class="su-card-open" @click="emit('open', template)">{{ template.name }}</button>
+            </p>
             <p class="recurring-row__sub">
                 <span>{{ subLabel }}</span>
                 <TagChips v-if="isExpenseTemplate(template)" :tag-public-ids="template.tagPublicIds" compact class="recurring-row__tags" />
@@ -152,9 +151,14 @@ function onActivate(event: MouseEvent) {
     background: var(--soft);
 }
 
-.recurring-row:focus-visible {
+.recurring-row:has(.su-card-open:focus-visible) {
     outline: 2px solid var(--ink);
     outline-offset: -2px;
+}
+
+/* la carte porte le contour : pas de second cadre sur le titre */
+.recurring-row .su-card-open:focus-visible {
+    outline: none;
 }
 
 .recurring-row.is-paused > :not(.recurring-row__actions) {

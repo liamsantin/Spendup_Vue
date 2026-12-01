@@ -47,7 +47,12 @@ function onActivate(event: MouseEvent) {
     <article class="import-line-card" :class="[`is-${line.status}`, { 'is-muted': line.status === 'ignoree' }]" @click="onActivate">
         <div class="import-line-card__top">
             <div class="import-line-card__meta">
-                <p class="import-line-card__label">{{ labelText }}</p>
+                <p class="import-line-card__label">
+                    <button v-if="editable" type="button" class="su-card-open" :disabled="acting" @click="emit('edit', line)">
+                        {{ labelText }}
+                    </button>
+                    <template v-else>{{ labelText }}</template>
+                </p>
                 <p class="import-line-card__sub">
                     {{ t('importsPage.lines.lineNumber', { n: line.lineNumber }) }} · {{ dateLabel }}
                     <span v-if="categoryLabel"> · {{ categoryLabel }}</span>

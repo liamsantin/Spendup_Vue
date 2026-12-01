@@ -8,6 +8,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { EVOLUTION_CHART_PADDING, formatNetWorthAmount, monthLabel, projectPoints, type ProjectedPoint } from '@/features/net-worth/format';
 import type { NetWorthEvolutionPoint } from '@/features/net-worth/types';
+import AppChartData from '@/components/shared/chart/AppChartData.vue';
 
 const CHART_HEIGHT = 220;
 const GRID_LINES = 4;
@@ -83,93 +84,116 @@ function money(value: number): string {
     return formatNetWorthAmount(value, props.currency, props.locale);
 }
 
+/** Résumé lu à la place du dessin (WCAG 1.1.1) : valeur de départ et d'arrivée. */
+const summary = computed(() => {
+    const list = props.points;
+    const start = list[0];
+    const end = list[list.length - 1];
+    if (!start || !end) return t('netWorthPage.evolution.chartLabel');
+    const params = {
+        from: money(start.netWorth),
+        fromMonth: monthLabel(start.periode, props.locale),
+        to: money(end.netWorth),
+        toMonth: monthLabel(end.periode, props.locale)
+    };
+    return list.length > 1 ? t('netWorthPage.evolution.summary', params) : t('netWorthPage.evolution.summarySingle', params);
+});
+
+const dataRows = computed(() => props.points.map((point) => [monthLabel(point.periode, props.locale), money(point.netWorth)]));
+
 const axisY = computed(() => props.height - EVOLUTION_CHART_PADDING.bottom);
 const labelY = computed(() => props.height - 8);
 </script>
 
 <template>
-    <div ref="hostRef" class="nw-chart" :style="{ height: `${height}px` }">
-        <svg
-            class="nw-chart__svg"
-            :width="width"
-            :height="height"
-            :viewBox="`0 0 ${width} ${height}`"
-            role="img"
-            :aria-label="t('netWorthPage.evolution.chartLabel')"
-        >
-            <!-- grille pointillée grise -->
-            <line
-                v-for="(y, index) in gridLines"
-                :key="`grid-${index}`"
-                class="nw-chart__grid"
-                :x1="EVOLUTION_CHART_PADDING.left"
-                :x2="width - EVOLUTION_CHART_PADDING.right"
-                :y1="y"
-                :y2="y"
-            />
-            <!-- axe des mois : filet fin plein -->
-            <line
-                class="nw-chart__axis"
-                :x1="EVOLUTION_CHART_PADDING.left"
-                :x2="width - EVOLUTION_CHART_PADDING.right"
-                :y1="axisY"
-                :y2="axisY"
-            />
+    <div class="nw-chart-block">
+        <div ref="hostRef" class="nw-chart" :style="{ height: `${height}px` }">
+            <svg class="nw-chart__svg" :width="width" :height="height" :viewBox="`0 0 ${width} ${height}`" role="img" :aria-label="summary">
+                <!-- grille pointillée grise -->
+                <line
+                    v-for="(y, index) in gridLines"
+                    :key="`grid-${index}`"
+                    class="nw-chart__grid"
+                    :x1="EVOLUTION_CHART_PADDING.left"
+                    :x2="width - EVOLUTION_CHART_PADDING.right"
+                    :y1="y"
+                    :y2="y"
+                />
+                <!-- axe des mois : filet fin plein -->
+                <line
+                    class="nw-chart__axis"
+                    :x1="EVOLUTION_CHART_PADDING.left"
+                    :x2="width - EVOLUTION_CHART_PADDING.right"
+                    :y1="axisY"
+                    :y2="axisY"
+                />
 
-            <!-- courbe 2 px bleue sans aplat -->
-            <path v-if="projected.length > 1" class="nw-chart__line" :d="linePath" />
+                <!-- courbe 2 px bleue sans aplat -->
+                <path v-if="projected.length > 1" class="nw-chart__line" :d="linePath" />
 
-            <!-- premier et dernier point : petit carré noir, valeur écrite -->
-            <template v-if="first">
+                <!-- premier et dernier point : petit carré noir, valeur écrite -->
+                <template v-if="first">
+                    <rect
+                        v-if="!first.isCurrent"
+                        class="nw-chart__dot"
+                        :x="first.x - MARK_SIZE / 2"
+                        :y="first.y - MARK_SIZE / 2"
+                        :width="MARK_SIZE"
+                        :height="MARK_SIZE"
+                    />
+                    <text class="nw-chart__value" :x="first.x" :y="first.y - 10" text-anchor="start">{{ money(first.netWorth) }}</text>
+                </template>
+                <template v-if="last">
+                    <rect
+                        v-if="!last.isCurrent"
+                        class="nw-chart__dot"
+                        :x="last.x - MARK_SIZE / 2"
+                        :y="last.y - MARK_SIZE / 2"
+                        :width="MARK_SIZE"
+                        :height="MARK_SIZE"
+                    />
+                    <text class="nw-chart__value" :x="last.x" :y="last.y - 10" text-anchor="end">{{ money(last.netWorth) }}</text>
+                </template>
+
+                <!-- point courant : carré bleu plein -->
                 <rect
-                    v-if="!first.isCurrent"
-                    class="nw-chart__dot"
-                    :x="first.x - MARK_SIZE / 2"
-                    :y="first.y - MARK_SIZE / 2"
+                    v-if="current"
+                    class="nw-chart__current"
+                    :x="current.x - MARK_SIZE / 2"
+                    :y="current.y - MARK_SIZE / 2"
                     :width="MARK_SIZE"
                     :height="MARK_SIZE"
                 />
-                <text class="nw-chart__value" :x="first.x" :y="first.y - 10" text-anchor="start">{{ money(first.netWorth) }}</text>
-            </template>
-            <template v-if="last">
-                <rect
-                    v-if="!last.isCurrent"
-                    class="nw-chart__dot"
-                    :x="last.x - MARK_SIZE / 2"
-                    :y="last.y - MARK_SIZE / 2"
-                    :width="MARK_SIZE"
-                    :height="MARK_SIZE"
-                />
-                <text class="nw-chart__value" :x="last.x" :y="last.y - 10" text-anchor="end">{{ money(last.netWorth) }}</text>
-            </template>
 
-            <!-- point courant : carré bleu plein -->
-            <rect
-                v-if="current"
-                class="nw-chart__current"
-                :x="current.x - MARK_SIZE / 2"
-                :y="current.y - MARK_SIZE / 2"
-                :width="MARK_SIZE"
-                :height="MARK_SIZE"
-            />
-
-            <!-- axe des mois en 12.5 px gris -->
-            <text
-                v-for="label in axisLabels"
-                :key="label.key"
-                class="nw-chart__month"
-                :class="{ 'is-current': label.isCurrent }"
-                :x="label.x"
-                :y="labelY"
-                :text-anchor="label.anchor"
-            >
-                {{ label.text }}
-            </text>
-        </svg>
+                <!-- axe des mois en 12.5 px gris -->
+                <text
+                    v-for="label in axisLabels"
+                    :key="label.key"
+                    class="nw-chart__month"
+                    :class="{ 'is-current': label.isCurrent }"
+                    :x="label.x"
+                    :y="labelY"
+                    :text-anchor="label.anchor"
+                >
+                    {{ label.text }}
+                </text>
+            </svg>
+        </div>
+        <AppChartData
+            v-if="points.length"
+            :caption="t('netWorthPage.evolution.chartLabel')"
+            :columns="[t('netWorthPage.evolution.month'), t('netWorthPage.evolution.value')]"
+            :rows="dataRows"
+        />
     </div>
 </template>
 
 <style scoped>
+.nw-chart-block {
+    width: 100%;
+    min-width: 0;
+}
+
 .nw-chart {
     width: 100%;
     min-width: 0;

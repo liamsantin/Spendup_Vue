@@ -151,7 +151,15 @@ onBeforeUnmount(() => {
 
 <template>
     <div ref="rootRef" class="attach-actions" :class="{ 'attach-actions--menu': menu }">
-        <input ref="inputRef" class="attach-actions__input" type="file" :accept="`${FILE_PDF_MIME},.pdf`" @change="onFileSelected" />
+        <input
+            ref="inputRef"
+            tabindex="-1"
+            aria-hidden="true"
+            class="attach-actions__input"
+            type="file"
+            :accept="`${FILE_PDF_MIME},.pdf`"
+            @change="onFileSelected"
+        />
 
         <!-- onglet : un bouton « Ajouter », menu ouvert vers la gauche -->
         <div v-if="menu" class="attach-actions__picker">

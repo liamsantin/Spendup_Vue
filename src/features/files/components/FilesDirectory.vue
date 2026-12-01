@@ -29,6 +29,7 @@ import FileSyncModal from '@/features/files/components/sync/FileSyncModal.vue';
 import { useFileSyncStore } from '@/features/files/sync/sync-store';
 import { downloadCsv } from '@/utils/helpers/csv';
 import { sensitiveExportValue } from '@/features/vault/display';
+import { vAnnounce } from '@/app/a11y/announcer';
 
 const FILES_PATH = '/app/gestion/files';
 
@@ -323,7 +324,15 @@ function onDrop(event: DragEvent) {
 
 <template>
     <div class="files-panel" @dragenter="onDragEnter" @dragover="onDragOver" @dragleave="onDragLeave" @drop="onDrop">
-        <input ref="fileInputRef" class="files-panel__input" type="file" :accept="`${FILE_PDF_MIME},.pdf`" @change="onFileSelected" />
+        <input
+            ref="fileInputRef"
+            tabindex="-1"
+            aria-hidden="true"
+            class="files-panel__input"
+            type="file"
+            :accept="`${FILE_PDF_MIME},.pdf`"
+            @change="onFileSelected"
+        />
 
         <AppAlert
             v-if="localError || store.error"
@@ -349,7 +358,7 @@ function onDrop(event: DragEvent) {
             </button>
         </div>
 
-        <div v-if="uploading" class="files-panel__progress" role="status">
+        <div v-if="uploading" v-announce.once class="files-panel__progress">
             <p>{{ t('filesPage.upload.progress', { name: uploadingName, percent: uploadProgress }) }}</p>
             <div class="su-gauge files-panel__bar">
                 <span class="su-gauge__fill su-gauge__fill--blue" :style="{ width: `${uploadProgress}%` }" />

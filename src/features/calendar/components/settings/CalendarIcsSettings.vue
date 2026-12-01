@@ -10,6 +10,7 @@ import { calendarApi } from '@/features/calendar/api';
 import { ICS_IMPORT_MAX_CHARS, icsFileName, saveBlob } from '@/features/calendar/feeds';
 import type { CalendarIcsImportResult, CalendarInfo } from '@/features/calendar/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import { vAnnounce } from '@/app/a11y/announcer';
 
 const { t } = useI18n();
 
@@ -138,7 +139,7 @@ onMounted(async () => {
                             {{ t('calendarPage.settings.ics.import') }}
                         </button>
                     </div>
-                    <div v-if="result" class="cal-ics__result" role="status" data-test="ics-result">
+                    <div v-if="result" v-announce class="cal-ics__result" data-test="ics-result">
                         <p>{{ t('calendarPage.settings.ics.created', { n: result.created }, result.created) }}</p>
                         <p v-if="result.skipped">{{ t('calendarPage.settings.ics.skipped', { n: result.skipped }, result.skipped) }}</p>
                         <template v-if="result.errors.length">

@@ -84,10 +84,7 @@ function onActivate(event: MouseEvent) {
         class="su-person shared-debt-row"
         :class="{ 'is-closed': closed }"
         :data-shared-debt-id="sharedDebt.publicId"
-        role="button"
-        tabindex="0"
         @click="onActivate"
-        @keydown.enter.prevent="emit('open', sharedDebt)"
     >
         <UserPhotoAvatar
             :photo-url="sharedDebt.counterpart.profilePicture"
@@ -96,7 +93,9 @@ function onActivate(event: MouseEvent) {
             :size="36"
         />
         <span class="su-person__meta">
-            <span class="su-person__name">{{ name }}</span>
+            <span class="su-person__name"
+                ><button type="button" class="su-card-open" @click="emit('open', sharedDebt)">{{ name }}</button></span
+            >
             <span class="su-person__sub">{{ subline }}</span>
         </span>
         <span class="shared-debt-row__status" :class="{ 'su-over': overdue }">{{ statusText }}</span>
@@ -142,9 +141,14 @@ function onActivate(event: MouseEvent) {
     min-height: 60px;
 }
 
-.shared-debt-row:focus-visible {
+.shared-debt-row:has(.su-card-open:focus-visible) {
     outline: 2px solid var(--ink);
     outline-offset: -2px;
+}
+
+/* la carte porte le contour : pas de second cadre sur le titre */
+.shared-debt-row .su-card-open:focus-visible {
+    outline: none;
 }
 
 /* dette close (remboursée / annulée) : la ligne s’efface, le statut reste lisible */

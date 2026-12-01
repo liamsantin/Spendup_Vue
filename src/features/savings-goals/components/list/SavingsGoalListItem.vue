@@ -73,10 +73,7 @@ function onActivate(event: MouseEvent) {
         class="goal-card"
         :class="{ 'goal-card--editable': !acting, 'is-abandonne': abandoned, 'is-overdue': late }"
         :data-savings-goal-id="savingsGoal.publicId"
-        role="button"
-        tabindex="0"
         @click="onActivate"
-        @keydown.enter.prevent="emit('open', savingsGoal)"
     >
         <div class="goal-card__head">
             <p class="goal-card__percent">{{ percentText }}</p>
@@ -105,7 +102,9 @@ function onActivate(event: MouseEvent) {
                 </v-menu>
             </div>
         </div>
-        <h3 class="goal-card__name">{{ savingsGoal.name }}</h3>
+        <h3 class="goal-card__name">
+            <button type="button" class="su-card-open" @click="emit('open', savingsGoal)">{{ savingsGoal.name }}</button>
+        </h3>
         <p class="goal-card__account">{{ accountLabel }}</p>
         <div class="su-gauge goal-card__gauge" role="img" :aria-label="percentText">
             <span class="su-gauge__fill" :class="fillClass" :style="{ width: `${barWidth}%` }" />
@@ -150,9 +149,14 @@ function onActivate(event: MouseEvent) {
     border-color: var(--ink);
 }
 
-.goal-card:focus-visible {
+.goal-card:has(.su-card-open:focus-visible) {
     outline: 2px solid var(--ink);
     outline-offset: 4px;
+}
+
+/* la carte porte le contour : pas de second cadre sur le titre */
+.goal-card .su-card-open:focus-visible {
+    outline: none;
 }
 
 .goal-card.is-abandonne > :not(.goal-card__head):not(.goal-card__status) {

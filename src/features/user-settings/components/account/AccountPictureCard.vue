@@ -51,6 +51,8 @@ function openFilePicker() {
                 />
                 <input
                     ref="fileInputRef"
+                    tabindex="-1"
+                    aria-hidden="true"
                     type="file"
                     class="d-none"
                     accept="image/jpeg,image/png,image/webp"

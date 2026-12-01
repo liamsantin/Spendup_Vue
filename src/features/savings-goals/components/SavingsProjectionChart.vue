@@ -7,6 +7,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatSavingsGoalAmount } from '@/features/savings-goals/format';
 import type { SavingsProjectionPoint } from '@/features/savings-goals/projection';
+import AppChartData from '@/components/shared/chart/AppChartData.vue';
 
 const PADDING = { top: 28, right: 16, bottom: 30, left: 16 };
 const GRID_LINES = 4;
@@ -104,18 +105,28 @@ const lastPoint = computed(() => series.value[series.value.length - 1] ?? null);
 function money(value: number): string {
     return formatSavingsGoalAmount(value, props.currency, props.locale);
 }
+
+function yearText(year: number): string {
+    return year === 0 ? t('savingsGoalsPage.projection.today') : t('savingsGoalsPage.projection.axisYear', { n: year }, year);
+}
+
+/** Résumé lu à la place du dessin (WCAG 1.1.1) : valeur et total versé à l'horizon. */
+const summary = computed(() => {
+    const end = lastPoint.value;
+    if (!end || end.year === 0) return t('savingsGoalsPage.projection.chartLabel');
+    return t('savingsGoalsPage.projection.summary', {
+        horizon: t('savingsGoalsPage.projection.yearsOption', { n: end.year }, end.year),
+        value: money(end.value),
+        contributed: money(end.contributed)
+    });
+});
+
+const dataRows = computed(() => series.value.map((p) => [yearText(p.year), money(p.value), money(p.contributed)]));
 </script>
 
 <template>
     <div ref="hostRef" class="proj-chart">
-        <svg
-            class="proj-chart__svg"
-            :width="width"
-            :height="height"
-            :viewBox="`0 0 ${width} ${height}`"
-            role="img"
-            :aria-label="t('savingsGoalsPage.projection.chartLabel')"
-        >
+        <svg class="proj-chart__svg" :width="width" :height="height" :viewBox="`0 0 ${width} ${height}`" role="img" :aria-label="summary">
             <line v-for="(y, i) in gridLines" :key="`g-${i}`" class="proj-chart__grid" :x1="plot.left" :x2="plot.right" :y1="y" :y2="y" />
             <line class="proj-chart__axis" :x1="plot.left" :x2="plot.right" :y1="plot.bottom" :y2="plot.bottom" />
 
@@ -150,6 +161,15 @@ function money(value: number): string {
             <span class="proj-chart__swatch proj-chart__swatch--value" />{{ t('savingsGoalsPage.projection.legendValue') }}
             <span class="proj-chart__swatch proj-chart__swatch--paid" />{{ t('savingsGoalsPage.projection.legendContributed') }}
         </p>
+        <AppChartData
+            :caption="t('savingsGoalsPage.projection.chartLabel')"
+            :columns="[
+                t('savingsGoalsPage.projection.yearColumn'),
+                t('savingsGoalsPage.projection.legendValue'),
+                t('savingsGoalsPage.projection.legendContributed')
+            ]"
+            :rows="dataRows"
+        />
     </div>
 </template>
 

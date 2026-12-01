@@ -26,6 +26,7 @@ import {
     type ContactFormErrors,
     type ContactFormValues
 } from './contact-form';
+import { vAnnounce } from '@/app/a11y/announcer';
 
 const email = contactEmail();
 
@@ -199,7 +200,7 @@ const channels = computed<ContactChannel[]>(() => [
                     </div>
 
                     <div class="contact-card">
-                        <div v-if="sent" class="contact-sent" role="status">
+                        <div v-if="sent" v-announce class="contact-sent">
                             <span class="contact-sent__icon"><MailOpenedIcon size="30" stroke-width="1.6" /></span>
                             <h2 class="textPrimary">Message envoyé</h2>
                             <p class="text-medium-emphasis">

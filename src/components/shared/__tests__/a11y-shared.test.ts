@@ -9,6 +9,8 @@ vi.mock('vuetify', () => ({ useDisplay: () => ({ smAndDown: { value: true } }) }
 
 import AppDataTable from '@/components/shared/data-table/AppDataTable.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import AppChartData from '@/components/shared/chart/AppChartData.vue';
+import { axeViolations } from '@/test/axe';
 
 describe('AppDataTable — accessibilité', () => {
     const columns = [
@@ -93,5 +95,34 @@ describe('AppSelect — combobox', () => {
         const described = wrapper.find(`[id="${input.attributes('aria-describedby')}"]`);
         expect(described.attributes('aria-live')).toBe('polite');
         expect(described.text()).toBe('Choisissez une catégorie.');
+    });
+});
+
+describe('axe-core — composants partagés', () => {
+    it('AppDataTable, AppSelect et AppChartData sans violation', async () => {
+        const table = mount(AppDataTable, {
+            attachTo: document.body,
+            props: { columns: [{ key: 'name', label: 'Nom', sortable: true }], caption: 'Fichiers', sortKey: 'name', sortDirection: 'asc' },
+            slots: { default: '<tr><td>a</td></tr>' }
+        });
+        const chart = mount(AppChartData, {
+            attachTo: document.body,
+            props: { caption: 'Patrimoine', columns: ['Mois', 'Valeur'], rows: [['oct. 26', '1 000 CHF']] }
+        });
+        const select = mount(AppSelect, {
+            attachTo: document.body,
+            props: { modelValue: 'home', items: [{ title: 'Logement', value: 'home' }], label: 'Catégorie', errorMessages: 'Requis' },
+            global: {
+                stubs: {
+                    VMenu: { template: '<div><slot name="activator" :props="{}" /></div>' },
+                    VSheet: true,
+                    PerfectScrollbar: { template: '<div><slot /></div>' }
+                }
+            }
+        });
+        expect(await axeViolations(document.body)).toEqual([]);
+        table.unmount();
+        chart.unmount();
+        select.unmount();
     });
 });

@@ -433,3 +433,31 @@
 .su-alert {
     margin: 0 0 16px;
 }
+
+/* titre de carte cliquable : vrai bouton (clavier, lecteur d'écran) ; la carte entière reste cliquable à la souris */
+.su-card-open {
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    white-space: inherit;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.su-card-open:disabled {
+    cursor: default;
+}
+
+.su-card-open:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}

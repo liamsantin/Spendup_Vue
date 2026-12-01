@@ -82,13 +82,12 @@ function onActivate(event: MouseEvent) {
         class="budget-row"
         :class="{ 'budget-row--editable': !acting, 'is-paused': !budget.isActive, 'is-over': overspent }"
         :data-budget-id="budget.publicId"
-        role="button"
-        tabindex="0"
         @click="onActivate"
-        @keydown.enter.prevent="emit('open', budget)"
     >
         <div class="budget-row__head">
-            <p class="budget-row__name">{{ budget.name }}</p>
+            <p class="budget-row__name">
+                <button type="button" class="su-card-open" @click="emit('open', budget)">{{ budget.name }}</button>
+            </p>
             <p class="budget-row__amounts" :aria-label="percentText">
                 <span class="budget-row__spent">{{ spentText }}</span>
                 <span class="budget-row__limit"> / {{ limitText }}</span>
@@ -160,9 +159,14 @@ function onActivate(event: MouseEvent) {
     background: var(--soft);
 }
 
-.budget-row:focus-visible {
+.budget-row:has(.su-card-open:focus-visible) {
     outline: 2px solid var(--ink);
     outline-offset: -2px;
+}
+
+/* la carte porte le contour : pas de second cadre sur le titre */
+.budget-row .su-card-open:focus-visible {
+    outline: none;
 }
 
 .budget-row.is-paused > :not(.budget-row__head),

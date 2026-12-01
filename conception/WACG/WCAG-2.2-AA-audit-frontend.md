@@ -164,6 +164,19 @@ Les champs Vuetify (≈ 390 usages de `error-messages`) relient automatiquement 
 | Parcours au lecteur d'écran                         | À tester | —                                                       |
 | Authentification accessible (bonus 3.3.8)           | Oui      | —                                                       |
 
+## Avancement (1er décembre 2026)
+
+- **P0 fait** : bordures `--field-line` (3.69:1 / 3.84:1), focus des menus, raccourcis du calendrier limités au focus, titre + focus par route (`src/app/a11y/route-a11y.ts`), `AppDataTable` en une table, `AppSelect` en combobox, socle `src/scss/layout/_a11y.scss` (scroll-padding, reduced-motion, forced-colors).
+- **P1 fait** :
+    - modales nommées (`aria-labelledby`, titre `h2`) ;
+    - utilitaires `text-primary` / `bg-primary` sur les jetons « ink » / « btn », `--blue-btn` sombre #3d63e0 ;
+    - annonceur global (`AppAnnouncer` + directive `v-announce`) ;
+    - titres de cartes en vrais boutons ;
+    - graphiques avec résumé et « Voir les données » (`AppChartData`) ;
+    - `eslint-plugin-vuejs-accessibility` + `axe-core` dans Vitest (`src/test/axe.ts`).
+- **Dette suivie au lint (avertissements)** : ~80 labels visuels non reliés à leur champ (`label-has-for`), zones cliquables à la souris sans clavier propre (`no-static-element-interactions`).
+- **Reste** : P2 (sauf socle global déjà fait) et la campagne de tests manuels.
+
 ## Plan d'action
 
 Corriger 6 composants partagés et le routeur lève la majorité des non-conformités sur les ~40 modules. Effort : S < ½ jour, M = 1–2 jours, L > 2 jours.

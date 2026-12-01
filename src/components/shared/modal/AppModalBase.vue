@@ -10,7 +10,7 @@
  */
 defineOptions({ name: 'AppModalBase' });
 
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick, ref, useId } from 'vue';
 import { XIcon } from 'vue-tabler-icons';
 import { useI18n } from 'vue-i18n';
 import { useDisplay } from 'vuetify';
@@ -20,6 +20,10 @@ import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 export type AppModalMobileLayout = 'dialog' | 'fullscreen' | 'sheet';
 
 const { t } = useI18n();
+
+// Nom et description de la boîte de dialogue (WCAG 4.1.2) : `role="dialog"` est posé par v-dialog.
+const titleId = useId();
+const subtitleId = `${titleId}-subtitle`;
 const { smAndDown } = useDisplay();
 
 const props = withDefaults(
@@ -170,6 +174,8 @@ defineExpose({
         :content-class="overlayContentClass"
         :content-props="overlayContentProps"
         :persistent="persistent"
+        :aria-labelledby="titleId"
+        :aria-describedby="subtitle ? subtitleId : undefined"
         @after-enter="onAfterEnter"
         @after-leave="emit('after-leave')"
     >
@@ -185,12 +191,12 @@ defineExpose({
         >
             <div class="app-modal-base__header">
                 <div class="pr-12">
-                    <h5 class="text-h5">{{ title }}</h5>
-                    <div v-if="subtitle" class="text-subtitle-1 text-medium-emphasis mt-1">{{ subtitle }}</div>
+                    <h2 :id="titleId" class="text-h5">{{ title }}</h2>
+                    <div v-if="subtitle" :id="subtitleId" class="text-subtitle-1 text-medium-emphasis mt-1">{{ subtitle }}</div>
                     <slot name="header-extra" />
                 </div>
                 <button type="button" class="su-orb app-modal-base__close" :aria-label="t('common.close')" @click="close">
-                    <XIcon :size="18" stroke-width="1.5" />
+                    <XIcon :size="18" stroke-width="1.5" aria-hidden="true" />
                 </button>
             </div>
 

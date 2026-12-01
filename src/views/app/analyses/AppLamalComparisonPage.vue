@@ -16,6 +16,7 @@ import { getErrorMessage } from '@/utils/errors/app-error';
 import { recurrenceDetailPath } from '@/features/recurring-payments/paths';
 import { parseTaxAmount } from '@/features/tax/format';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import { vAnnounce } from '@/app/a11y/announcer';
 
 const PRIMINFO_URL = 'https://www.priminfo.admin.ch';
 /** Repères de saisie (exemples, pas des montants légaux). */
@@ -340,7 +341,7 @@ onMounted(() => void load());
                                 : t('lamalComparison.saveHint')
                         }}
                     </p>
-                    <p v-if="message" :class="message.kind === 'error' ? 'lamal__error' : 'lamal__muted'" role="status">
+                    <p v-if="message" v-announce :class="message.kind === 'error' ? 'lamal__error' : 'lamal__muted'">
                         {{ message.text }}
                     </p>
                 </section>

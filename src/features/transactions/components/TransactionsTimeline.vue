@@ -48,6 +48,7 @@ import { tierSearchHaystack } from '@/features/tiers/format';
 import { usePaymentMethodsStore } from '@/features/payment-methods';
 import TransactionListItem from '@/features/transactions/components/list/TransactionListItem.vue';
 import TransactionFormModal from '@/features/transactions/components/modals/TransactionFormModal.vue';
+import { vAnnounce } from '@/app/a11y/announcer';
 
 const props = defineProps<{
     /** Si défini, force le filtre compte (fiche compte) et ignore la query. */
@@ -769,8 +770,8 @@ async function confirmDelete() {
         />
 
         <Teleport to="body">
-            <div v-if="addUndo" class="budget-add-toast" role="status">
-                <p class="budget-add-toast__text">{{ t('transactionsPage.envelope.addedToast', { name: addUndo.label }) }}</p>
+            <div v-if="addUndo" class="budget-add-toast">
+                <p v-announce class="budget-add-toast__text">{{ t('transactionsPage.envelope.addedToast', { name: addUndo.label }) }}</p>
                 <button type="button" class="su-btn su-btn--sm budget-add-toast__undo" :disabled="store.acting" @click="undoAddToBudget">
                     {{ t('common.cancel') }}
                 </button>

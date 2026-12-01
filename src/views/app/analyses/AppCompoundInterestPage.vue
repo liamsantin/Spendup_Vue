@@ -32,6 +32,7 @@ import SavingsProjectionChart from '@/features/savings-goals/components/SavingsP
 import { parseTaxAmount } from '@/features/tax/format';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import { vAnnounce } from '@/app/a11y/announcer';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -375,7 +376,7 @@ onMounted(() => {
                         {{ t('compoundInterest.goalSolveYears') }}
                     </button>
                 </div>
-                <p v-if="goalNote" :class="goalNote.kind === 'error' ? 'compound__error' : 'compound__ok'" role="status">
+                <p v-if="goalNote" v-announce :class="goalNote.kind === 'error' ? 'compound__error' : 'compound__ok'">
                     {{ goalNote.text }}
                 </p>
 
@@ -562,7 +563,7 @@ onMounted(() => {
                         </button>
                     </template>
                 </div>
-                <p v-if="message" :class="message.kind === 'error' ? 'compound__error' : 'compound__ok'" role="status">
+                <p v-if="message" v-announce :class="message.kind === 'error' ? 'compound__error' : 'compound__ok'">
                     {{ message.text }}
                 </p>
             </section>
