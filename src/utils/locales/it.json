@@ -3983,7 +3983,6 @@
                     "type": "Tipo",
                     "browser": "Browser",
                     "os": "Sistema",
-                    "location": "Posizione",
                     "ip": "Indirizzo IP",
                     "lastActive": "Ultima attività",
                     "firstSeen": "Primo accesso",

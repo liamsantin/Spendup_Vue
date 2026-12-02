@@ -9,8 +9,7 @@ describe('normalizeAuthDevice', () => {
             isTrusted: true,
             isCurrentDevice: true,
             trustedUntil: '2026-09-01T16:00:00+02:00',
-            lastIpAddress: '127.0.0.1',
-            lastCountry: 'Local'
+            lastIpAddress: '127.0.0.1'
         });
 
         expect(device).toMatchObject({
@@ -19,8 +18,7 @@ describe('normalizeAuthDevice', () => {
             isTrusted: true,
             isCurrentDevice: true,
             trustedUntil: '2026-09-01T16:00:00+02:00',
-            ipAddress: '127.0.0.1',
-            country: 'Local'
+            ipAddress: '127.0.0.1'
         });
     });
 

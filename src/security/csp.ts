@@ -1,7 +1,7 @@
 /**
  * Politiques CSP Spend.Up (SPA Vue).
  * - Dev : Report-Only (HMR Vite nécessite unsafe-eval / ws).
- * - Prod : enforce (build hashé + Google GIS + fonts).
+ * - Prod : enforce (build hashé + Google GIS). Polices servies par Spend.Up (`@fontsource/inter-tight`).
  * - Desktop Tauri : miroir dans `src-tauri/tauri.conf.json` (`app.security.csp` + `devCsp`)
  *   avec en plus `ipc:` / `http://ipc.localhost` et `asset:` / `http://asset.localhost`.
  *   Tauri ajoute nonces/hashes script au build.
@@ -12,8 +12,8 @@ const SHARED = [
     // Aucune image externe : avatars du catalogue (même site), photos chargées en `blob:`, QR en `data:`.
     // Une adresse d'image ne peut donc pas emporter de texte vers un autre site.
     "img-src 'self' data: blob:",
-    "font-src 'self' https://fonts.gstatic.com data:",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' data:",
+    "style-src 'self' 'unsafe-inline'",
     "frame-src 'self' blob: https://accounts.google.com",
     "base-uri 'self'",
     "form-action 'self'",

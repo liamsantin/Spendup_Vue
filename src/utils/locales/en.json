@@ -3974,7 +3974,6 @@
                     "type": "Type",
                     "browser": "Browser",
                     "os": "System",
-                    "location": "Location",
                     "ip": "IP address",
                     "lastActive": "Last activity",
                     "firstSeen": "First sign-in",

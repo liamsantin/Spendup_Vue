@@ -210,9 +210,6 @@ export type AuthDevice = {
     browser?: string | null;
     os?: string | null;
     ipAddress?: string | null;
-    country?: string | null;
-    city?: string | null;
-    region?: string | null;
     createdAt?: string | null;
     firstSeenAt?: string | null;
     lastSeenAt?: string | null;

@@ -10,7 +10,6 @@ function device(overrides: Partial<AuthDevice> = {}): AuthDevice {
         isCurrentDevice: undefined,
         trustedUntil: null,
         ipAddress: null,
-        country: null,
         ...overrides
     };
 }
