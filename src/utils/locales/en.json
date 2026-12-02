@@ -431,7 +431,8 @@
         },
         "badges": {
             "primary": "Primary",
-            "archived": "Archived"
+            "archived": "Archived",
+            "family": "Household"
         },
         "list": {
             "accountNumber": "No. {number}",
@@ -3329,6 +3330,186 @@
             "noBank": "None"
         }
     },
+    "familyPage": {
+        "title": "Household",
+        "subtitle": "The people you share everyday life with: up to 5, owner included.",
+        "roles": {
+            "chef": "Owner",
+            "admin": "Admin",
+            "membre": "Member"
+        },
+        "fields": {
+            "name": "Household name",
+            "namePlaceholder": "E.g. The Martins",
+            "description": "Description (optional)",
+            "currency": "Currency"
+        },
+        "actions": {
+            "accept": "Join",
+            "decline": "Decline",
+            "edit": "Edit",
+            "promote": "Make admin",
+            "demote": "Remove admin",
+            "remove": "Remove",
+            "cancelInvitation": "Cancel",
+            "leave": "Leave household",
+            "transfer": "Transfer",
+            "dissolve": "Dissolve household"
+        },
+        "received": {
+            "title": "Invitations",
+            "subtitle": "You have been invited to join a household.",
+            "line": "{family} · owner {owner} · {count} member(s) · {date}"
+        },
+        "create": {
+            "title": "Create my household",
+            "subtitle": "You will be its owner.",
+            "hint": "You can then invite friends or share a code.",
+            "submit": "Create household"
+        },
+        "join": {
+            "title": "Join a household",
+            "subtitle": "With the code or link a member sent you.",
+            "codeLabel": "Invitation code",
+            "codePlaceholder": "ABCD-EFGH",
+            "hint": "8 characters; dashes and spaces are ignored.",
+            "submit": "See household",
+            "pageTitle": "Join a household",
+            "pageSubtitle": "Code {code}",
+            "invalid": "This code opens no household: it is unknown, turned off or expired.",
+            "previewLine": "Owner {owner} · {count} / {max} members",
+            "confirmHint": "When you join, the household managers are told. Your accounts and transactions stay private.",
+            "alreadyInFamily": "You are already in “{name}”. Leave it first to join another household.",
+            "full": "This household is full.",
+            "confirm": "Join",
+            "back": "Back to household"
+        },
+        "facts": {
+            "members": "Seats",
+            "seats": "{used} / {max}",
+            "owner": "Owner",
+            "myRole": "My role"
+        },
+        "members": {
+            "title": "Members",
+            "subtitle": "Name, role and arrival date: nothing else is visible.",
+            "line": "{role} · since {date}",
+            "me": "You"
+        },
+        "pending": {
+            "title": "Pending",
+            "line": "Invited on {date}"
+        },
+        "invite": {
+            "title": "Invite",
+            "subtitle": "{count} seat(s) left, pending invitations included.",
+            "full": "The household is full: 5 people, pending invitations included.",
+            "friendTitle": "A friend",
+            "friend": "Friend",
+            "send": "Invite",
+            "noFriends": "No friend to invite.",
+            "addFriends": "Add friends"
+        },
+        "code": {
+            "title": "Code, link or QR",
+            "hint": "Anyone with the code joins directly: only share it with people close to you.",
+            "inactive": "The code is turned off.",
+            "expired": "The code has expired.",
+            "duration": "Valid for",
+            "days": "{count} day | {count} day | {count} days",
+            "activate": "Turn on code",
+            "expires": "Expires on {date}",
+            "copy": "Copy link",
+            "copied": "Link copied",
+            "regenerate": "New code",
+            "deactivate": "Turn off",
+            "qrAlt": "Invitation link QR"
+        },
+        "danger": {
+            "title": "Sensitive actions",
+            "leaveHint": "Your shares with the household stop; you can come back with a new invitation.",
+            "ownerHint": "To leave the household, first transfer ownership or dissolve it.",
+            "transferTitle": "Transfer ownership",
+            "transferHint": "The new owner gets every right; you become an admin and can then leave the household.",
+            "transferAlone": "No other member: invite someone before transferring, or dissolve the household.",
+            "newOwner": "New owner",
+            "dissolveTitle": "Dissolve household",
+            "dissolveHint": "Every member leaves and is told; family calendars become your personal calendars."
+        },
+        "confirm": {
+            "removeTitle": "Remove this member?",
+            "removeBody": "{name} leaves the household and is told.",
+            "leaveTitle": "Leave household?",
+            "leaveBody": "You are leaving “{name}”.",
+            "transferTitle": "Transfer ownership?",
+            "transferBody": "{name} becomes the household owner. You stay an admin.",
+            "dissolveTitle": "Dissolve household?",
+            "dissolveBody": "“{name}” is dissolved for all its members. This cannot be undone."
+        },
+        "edit": {
+            "title": "Edit household",
+            "save": "Save"
+        },
+        "banner": {
+            "one": "You are invited to join “{family}”.",
+            "many": "You have {count} invitations to join a household.",
+            "open": "See"
+        },
+        "shared": {
+            "title": "Shared",
+            "subtitle": "Household accounts, budgets and goals, visible to every member.",
+            "loading": "Loading…",
+            "emptyManager": "Nothing shared yet: create a shared account, budget or goal below.",
+            "emptyMember": "Nothing shared yet. The owner and admins create shared accounts, budgets and goals.",
+            "accounts": "Shared accounts",
+            "budgets": "This month’s budgets",
+            "goals": "Shared goals",
+            "total": "Total",
+            "createTitle": "Create shared",
+            "kind": "Type",
+            "kinds": {
+                "account": "Account",
+                "budget": "Monthly budget",
+                "goal": "Savings goal"
+            },
+            "name": "Name",
+            "amount": {
+                "account": "Opening balance ({currency})",
+                "budget": "Limit ({currency})",
+                "goal": "Target ({currency})"
+            },
+            "hint": {
+                "account": "Current account in the household currency. Every member can add transactions.",
+                "budget": "Covers every expense on the shared accounts, whoever enters it.",
+                "goal": "Visible to everyone; link it to a shared account to track contributions."
+            },
+            "create": "Create",
+            "bank": "Bank",
+            "moveTitle": "Share one of your accounts",
+            "moveLabel": "Account",
+            "move": "Share with household",
+            "moveHint": "It becomes a household account and only turns personal again if the household is dissolved. An account shared with a friend or linked to a goal, a recurring item or an asset is refused."
+        },
+        "sharing": {
+            "label": "Shared with the household “{family}”",
+            "hint": {
+                "account": "Household account: every member records transactions on it. Never primary, in the household currency.",
+                "budget": "Covers all expenses on shared accounts, without a category.",
+                "goal": "Visible to every member; can only be linked to a shared account."
+            }
+        },
+        "plan": {
+            "createFeature": "Create a household",
+            "grace": {
+                "title": "Family plan ended",
+                "body": "The owner no longer has the Family plan: the household no longer accepts new members. Read-only from {readOnly}, dissolved on {dissolves} unless the plan is renewed."
+            },
+            "readOnly": {
+                "title": "Household is read-only",
+                "body": "The owner no longer has the Family plan: you can view, leave, transfer or dissolve the household. Dissolved on {dissolves} unless the plan is renewed."
+            }
+        }
+    },
     "friendsPage": {
         "title": "Friends",
         "subtitle": "Your people, pending requests, and new connections.",
@@ -4093,7 +4274,9 @@
             "firstDayOfWeek": "First day of week",
             "locales": {
                 "frCH": "French (Switzerland)",
-                "enUS": "English (US)"
+                "enUS": "English (US)",
+                "deCH": "Deutsch (Schweiz)",
+                "itCH": "Italiano (Svizzera)"
             },
             "firstDay": {
                 "0": "Sunday",
@@ -4507,6 +4690,8 @@
             "familyCalendars": "Family calendars",
             "familyHint": "Visible and editable by every member of “{name}”.",
             "familyEmpty": "No family calendar.",
+            "noFamily": "You have no household: family calendars and sharing with family need one.",
+            "openFamily": "Create or join a household",
             "familyNewName": "Calendar name",
             "familyCreate": "Create",
             "permissions": {

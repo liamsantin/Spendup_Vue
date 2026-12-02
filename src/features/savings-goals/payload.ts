@@ -32,6 +32,8 @@ export type SavingsGoalFormFields = {
     accountPublicId: string;
     currency: SavingsGoalCurrency | '';
     abandon: boolean;
+    /** Objectif commun du foyer (création seulement) : compte rattaché = compte commun. */
+    family?: boolean;
 };
 
 export type BuildSavingsGoalPayloadOk<T> = { ok: true; payload: T };
@@ -60,7 +62,8 @@ export function emptySavingsGoalFormFields(
         targetDate: null,
         accountPublicId: '',
         currency: defaults.currency ?? '',
-        abandon: false
+        abandon: false,
+        family: false
     };
 }
 
@@ -73,7 +76,8 @@ export function savingsGoalToFormFields(goal: SavingsGoal): SavingsGoalFormField
         targetDate: goal.targetDate,
         accountPublicId: goal.accountPublicId ?? '',
         currency: goal.currency,
-        abandon: goal.status === 'abandonne'
+        abandon: goal.status === 'abandonne',
+        family: goal.isFamily === true
     };
 }
 
@@ -157,7 +161,8 @@ export function buildCreateSavingsGoalPayload(
             expectedReturnRate: common.expectedReturnRate,
             targetDate: common.targetDate,
             accountPublicId: common.accountPublicId,
-            currency
+            currency,
+            ...(fields.family ? { family: true } : {})
         }
     };
 }

@@ -10,8 +10,8 @@ describe('subscriptionMockApi', () => {
         const plans = await subscriptionMockApi.listPlans();
         expect(plans.map((plan) => plan.code)).toEqual(['free', 'solo', 'family']);
         expect(plans.find((plan) => plan.isCurrent)?.code).toBe('free');
-        expect(plans.find((plan) => plan.code === 'free')?.quotas.find((q) => q.code === 'familyMembers')?.limit).toBe(0);
-        expect(plans.find((plan) => plan.code === 'family')?.quotas.find((q) => q.code === 'familyMembers')?.limit).toBe(5);
+        expect(plans.find((plan) => plan.code === 'free')?.quotas.find((q) => q.code === 'family.members')?.limit).toBe(0);
+        expect(plans.find((plan) => plan.code === 'family')?.quotas.find((q) => q.code === 'family.members')?.limit).toBe(5);
     });
 
     it('renvoie un abonnement actif sur free sans échéance', async () => {
@@ -20,7 +20,7 @@ describe('subscriptionMockApi', () => {
         expect(subscription.plan.isCurrent).toBe(true);
         expect(subscription.status).toBe('active');
         expect(subscription.expiresAt).toBeNull();
-        expect(subscription.usage.some((entry) => entry.code === 'familyMembers')).toBe(true);
+        expect(subscription.usage.some((entry) => entry.code === 'family.members')).toBe(true);
     });
 
     it('PUT bascule le plan et remet isCurrent', async () => {

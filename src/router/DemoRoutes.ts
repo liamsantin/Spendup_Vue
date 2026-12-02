@@ -8,6 +8,8 @@ const OPEN_DEMO_PATHS = new Set([
     'calendrier',
     'parametres/calendrier',
     'friends',
+    'foyer',
+    'foyer/rejoindre/:code',
     'finances/comptes',
     'finances/comptes/:publicId',
     'finances/transactions',

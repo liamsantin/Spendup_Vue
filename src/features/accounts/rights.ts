@@ -1,5 +1,13 @@
 import type { Account, AccountRole, AccountShare, UpdateAccountPayload } from '@/features/accounts/types';
 
+/** Champs du foyer (phase 6), optionnels pour les appelants qui ne les ont pas. */
+type FamilyFields = Partial<Pick<Account, 'isFamily' | 'familyCanManage'>>;
+
+/** Compte commun : seuls le propriétaire et les admins du foyer le gèrent (l'API refuse sinon). */
+function familyManaged(account: FamilyFields): boolean | null {
+    return account.isFamily ? account.familyCanManage === true : null;
+}
+
 export function canViewAccount(account: Pick<Account, 'myRole'>): boolean {
     return account.myRole === 'owner' || account.myRole === 'editor' || account.myRole === 'viewer';
 }
@@ -18,8 +26,9 @@ export function canCreateAccount(): boolean {
 }
 
 /** Rename léger + édition (owner ou editor) — compte actif uniquement. */
-export function canEditAccount(account: Pick<Account, 'myRole' | 'isActive'>): boolean {
+export function canEditAccount(account: Pick<Account, 'myRole' | 'isActive'> & FamilyFields): boolean {
     if (!account.isActive) return false;
+    if (familyManaged(account) === false) return false;
     return account.myRole === 'owner' || account.myRole === 'editor';
 }
 
@@ -56,35 +65,45 @@ export function canWriteBalanceSnapshots(account: Pick<Account, 'myRole' | 'isAc
     return account.myRole === 'owner' || account.myRole === 'editor';
 }
 
-export function canArchiveAccount(account: Pick<Account, 'myRole' | 'isOwned' | 'isPrimary' | 'isActive'>): boolean {
+export function canArchiveAccount(account: Pick<Account, 'myRole' | 'isOwned' | 'isPrimary' | 'isActive'> & FamilyFields): boolean {
+    const family = familyManaged(account);
+    if (family !== null) return family && !account.isPrimary && account.isActive;
     if (!account.isOwned || account.isPrimary || !account.isActive) return false;
     return account.myRole === 'owner';
 }
 
-export function canRestoreAccount(account: Pick<Account, 'myRole' | 'isOwned' | 'isActive'>): boolean {
+export function canRestoreAccount(account: Pick<Account, 'myRole' | 'isOwned' | 'isActive'> & FamilyFields): boolean {
+    const family = familyManaged(account);
+    if (family !== null) return family && !account.isActive;
     if (!account.isOwned || account.isActive) return false;
     return account.myRole === 'owner';
 }
 
-export function canSetPrimaryAccount(account: Pick<Account, 'myRole' | 'isOwned' | 'isPrimary' | 'isActive'>): boolean {
+export function canSetPrimaryAccount(account: Pick<Account, 'myRole' | 'isOwned' | 'isPrimary' | 'isActive'> & FamilyFields): boolean {
+    // un compte commun n'est jamais principal
+    if (account.isFamily) return false;
     if (!account.isOwned || account.isPrimary || !account.isActive) return false;
     return account.myRole === 'owner';
 }
 
-export function canDeleteAccount(account: Pick<Account, 'myRole' | 'isOwned' | 'isPrimary'>): boolean {
+export function canDeleteAccount(account: Pick<Account, 'myRole' | 'isOwned' | 'isPrimary'> & FamilyFields): boolean {
+    const family = familyManaged(account);
+    if (family !== null) return family && !account.isPrimary;
     if (!account.isOwned || account.isPrimary) return false;
     return account.myRole === 'owner';
 }
 
 /** Inviter / gérer les partages — owner owned sur compte actif. */
-export function canManageShares(account: Pick<Account, 'myRole' | 'isOwned' | 'isActive'>): boolean {
-    if (!account.isActive) return false;
+export function canManageShares(account: Pick<Account, 'myRole' | 'isOwned' | 'isActive'> & FamilyFields): boolean {
+    // un compte commun ne se partage pas à un ami
+    if (!account.isActive || account.isFamily) return false;
     return account.isOwned && account.myRole === 'owner';
 }
 
 /** Quitter un partage actif — destinataire uniquement (`isOwned: false`). */
-export function canLeaveAccountShare(account: Pick<Account, 'isOwned' | 'myRole'>): boolean {
-    if (account.isOwned) return false;
+export function canLeaveAccountShare(account: Pick<Account, 'isOwned' | 'myRole'> & FamilyFields): boolean {
+    // compte commun : on quitte le foyer, pas le compte
+    if (account.isOwned || account.isFamily) return false;
     return account.myRole === 'viewer' || account.myRole === 'editor';
 }
 

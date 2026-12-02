@@ -77,6 +77,10 @@ describe('idsFromPath', () => {
             openId: SHELL_NAV_IDS.network,
             activeId: SHELL_NAV_IDS.friends
         });
+        expect(idsFromPath('/app/foyer/rejoindre/SACHA234')).toEqual({
+            openId: SHELL_NAV_IDS.network,
+            activeId: SHELL_NAV_IDS.household
+        });
         expect(idsFromPath('/app/planning/impots')).toEqual({
             openId: SHELL_NAV_IDS.planning,
             activeId: SHELL_NAV_IDS.tax

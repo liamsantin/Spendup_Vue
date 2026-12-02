@@ -53,6 +53,10 @@ describe('partage des calendriers avec la famille', () => {
         await flushPromises();
         expect(wrapper.find('.cal-sharing__family').exists()).toBe(false);
         expect(wrapper.text()).not.toContain('calendarPage.sharing.familyCalendars');
+        // renvoi vers la page du foyer (phase 3 de la roadmap Foyer)
+        const noFamily = wrapper.find('[data-test="cal-no-family"]');
+        expect(noFamily.text()).toContain('calendarPage.sharing.noFamily');
+        expect(noFamily.html()).toContain('/app/foyer');
     });
 
     it('partage puis retire un calendrier, crée un calendrier Famille, reçu par la famille sans quitter', async () => {

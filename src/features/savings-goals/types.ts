@@ -36,6 +36,8 @@ export type SavingsGoal = {
     contributions: SavingsGoalContribution[];
     createdAt: string;
     updatedAt: string | null;
+    /** Objectif commun du foyer. */
+    isFamily?: boolean;
 };
 
 export type SavingsGoalList = {
@@ -56,6 +58,8 @@ export type CreateSavingsGoalPayload = {
     accountPublicId?: string | null;
     currency?: SavingsGoalCurrency | null;
     expectedReturnRate?: number | null;
+    /** Objectif commun du foyer actif (propriétaire ou admin) ; compte éventuel : un compte du foyer. */
+    family?: boolean;
 };
 
 export type UpdateSavingsGoalPayload = {

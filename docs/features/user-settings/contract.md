@@ -21,6 +21,7 @@ Nav sidebar **Confidentialité** → `SETTINGS_PATHS.privacy` (`/app/parametres/
 - PATCH = clés dirty uniquement ; `null` explicite inclus (ex. idle off) ; patch vide = no-op.
 - Avant save : clamp `idleLogoutMinutes` (5–10080 ou null), `trustedDeviceDurationDays` (1–365).
 - Après save : `applyUserSettingsToRuntime` (i18n/thème) + `notifications.syncRealtimePreference`.
+- Langues : `locale` des réglages `fr-CH`, `de-CH`, `it-CH`, `en-US` → locale i18n `fr`, `de-CH`, `it-CH`, `en` (`localeToAppLocale`). Textes dans `src/utils/locales/{fr,en,de,it}.json` (mêmes clés, mêmes variables : `src/utils/locales/__tests__/locales.test.ts`). Allemand et italien gardent la région pour les formats `Intl` suisses. Le suisse-allemand n'a pas de forme écrite standard : l'interface est en allemand standard, conventions suisses (« ss », pas de « ß »).
 - Échec `ensureLoaded` dans le guard : non bloquant ; hydrate draft depuis defaults si besoin.
 
 ## Invariants

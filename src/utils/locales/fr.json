@@ -431,7 +431,8 @@
         },
         "badges": {
             "primary": "Principal",
-            "archived": "Archivé"
+            "archived": "Archivé",
+            "family": "Foyer"
         },
         "list": {
             "accountNumber": "N° {number}",
@@ -3329,6 +3330,186 @@
             "noBank": "Aucune"
         }
     },
+    "familyPage": {
+        "title": "Foyer",
+        "subtitle": "Les personnes avec qui vous partagez votre quotidien : jusqu'à 5, propriétaire compris.",
+        "roles": {
+            "chef": "Propriétaire",
+            "admin": "Admin",
+            "membre": "Membre"
+        },
+        "fields": {
+            "name": "Nom du foyer",
+            "namePlaceholder": "Ex. Famille Martin",
+            "description": "Description (facultatif)",
+            "currency": "Devise"
+        },
+        "actions": {
+            "accept": "Rejoindre",
+            "decline": "Refuser",
+            "edit": "Modifier",
+            "promote": "Nommer admin",
+            "demote": "Retirer admin",
+            "remove": "Exclure",
+            "cancelInvitation": "Annuler",
+            "leave": "Quitter le foyer",
+            "transfer": "Transférer",
+            "dissolve": "Dissoudre le foyer"
+        },
+        "received": {
+            "title": "Invitations reçues",
+            "subtitle": "On vous propose de rejoindre un foyer.",
+            "line": "{family} · propriétaire {owner} · {count} membre(s) · {date}"
+        },
+        "create": {
+            "title": "Créer mon foyer",
+            "subtitle": "Vous en serez le propriétaire.",
+            "hint": "Vous pourrez ensuite inviter vos amis ou partager un code.",
+            "submit": "Créer le foyer"
+        },
+        "join": {
+            "title": "Rejoindre un foyer",
+            "subtitle": "Avec le code ou le lien reçu d'un membre.",
+            "codeLabel": "Code d'invitation",
+            "codePlaceholder": "ABCD-EFGH",
+            "hint": "8 caractères ; tirets et espaces ignorés.",
+            "submit": "Voir le foyer",
+            "pageTitle": "Rejoindre un foyer",
+            "pageSubtitle": "Code {code}",
+            "invalid": "Ce code n'ouvre aucun foyer : il est inconnu, désactivé ou expiré.",
+            "previewLine": "Propriétaire {owner} · {count} / {max} membres",
+            "confirmHint": "En rejoignant, les responsables du foyer en sont avertis. Vos comptes et transactions restent privés.",
+            "alreadyInFamily": "Vous êtes déjà dans « {name} ». Quittez-le d'abord pour rejoindre un autre foyer.",
+            "full": "Ce foyer est complet.",
+            "confirm": "Rejoindre",
+            "back": "Retour au foyer"
+        },
+        "facts": {
+            "members": "Places",
+            "seats": "{used} / {max}",
+            "owner": "Propriétaire",
+            "myRole": "Mon rôle"
+        },
+        "members": {
+            "title": "Membres",
+            "subtitle": "Nom, rôle et date d'arrivée : rien d'autre n'est visible.",
+            "line": "{role} · depuis le {date}",
+            "me": "Vous"
+        },
+        "pending": {
+            "title": "En attente",
+            "line": "Invité le {date}"
+        },
+        "invite": {
+            "title": "Inviter",
+            "subtitle": "Encore {count} place(s), invitations en attente comprises.",
+            "full": "Le foyer est complet : 5 personnes, invitations en attente comprises.",
+            "friendTitle": "Un ami",
+            "friend": "Ami",
+            "send": "Inviter",
+            "noFriends": "Aucun ami à inviter.",
+            "addFriends": "Ajouter des amis"
+        },
+        "code": {
+            "title": "Code, lien ou QR",
+            "hint": "Toute personne qui a le code entre directement : partagez-le seulement avec vos proches.",
+            "inactive": "Le code est désactivé.",
+            "expired": "Le code a expiré.",
+            "duration": "Valable",
+            "days": "{count} jour | {count} jour | {count} jours",
+            "activate": "Activer le code",
+            "expires": "Expire le {date}",
+            "copy": "Copier le lien",
+            "copied": "Lien copié",
+            "regenerate": "Nouveau code",
+            "deactivate": "Désactiver",
+            "qrAlt": "QR du lien d'invitation"
+        },
+        "danger": {
+            "title": "Zone sensible",
+            "leaveHint": "Vos partages avec le foyer cessent ; vous pourrez revenir avec une nouvelle invitation.",
+            "ownerHint": "Pour quitter le foyer, transférez d’abord la propriété ou dissolvez-le.",
+            "transferTitle": "Transférer la propriété",
+            "transferHint": "Le nouveau propriétaire obtient tous les droits ; vous devenez admin et pouvez ensuite quitter le foyer.",
+            "transferAlone": "Aucun autre membre : invitez quelqu’un avant de transférer, ou dissolvez le foyer.",
+            "newOwner": "Nouveau propriétaire",
+            "dissolveTitle": "Dissoudre le foyer",
+            "dissolveHint": "Tous les membres en sortent et en sont avertis ; les calendriers Famille deviennent vos calendriers personnels."
+        },
+        "confirm": {
+            "removeTitle": "Exclure ce membre ?",
+            "removeBody": "{name} quitte le foyer et en est averti.",
+            "leaveTitle": "Quitter le foyer ?",
+            "leaveBody": "Vous quittez « {name} ».",
+            "transferTitle": "Transférer la propriété ?",
+            "transferBody": "{name} devient propriétaire du foyer. Vous restez admin.",
+            "dissolveTitle": "Dissoudre le foyer ?",
+            "dissolveBody": "« {name} » est dissous pour tous ses membres. Cette action est définitive."
+        },
+        "edit": {
+            "title": "Modifier le foyer",
+            "save": "Enregistrer"
+        },
+        "banner": {
+            "one": "Vous êtes invité à rejoindre « {family} ».",
+            "many": "Vous avez {count} invitations à rejoindre un foyer.",
+            "open": "Voir"
+        },
+        "shared": {
+            "title": "En commun",
+            "subtitle": "Comptes, budgets et objectifs du foyer, visibles par tous les membres.",
+            "loading": "Chargement…",
+            "emptyManager": "Rien en commun pour l’instant : créez un compte, un budget ou un objectif commun ci-dessous.",
+            "emptyMember": "Rien en commun pour l’instant. Le propriétaire et les admins créent les comptes, budgets et objectifs communs.",
+            "accounts": "Comptes communs",
+            "budgets": "Budgets du mois",
+            "goals": "Objectifs communs",
+            "total": "Total",
+            "createTitle": "Créer en commun",
+            "kind": "Type",
+            "kinds": {
+                "account": "Compte",
+                "budget": "Budget mensuel",
+                "goal": "Objectif d’épargne"
+            },
+            "name": "Nom",
+            "amount": {
+                "account": "Solde initial ({currency})",
+                "budget": "Plafond ({currency})",
+                "goal": "Montant visé ({currency})"
+            },
+            "hint": {
+                "account": "Compte courant dans la devise du foyer. Tous les membres y saisissent des transactions.",
+                "budget": "Porte sur toutes les dépenses des comptes communs, quel que soit le membre qui les saisit.",
+                "goal": "Visible par tous ; rattachez-le ensuite à un compte commun pour suivre les versements."
+            },
+            "create": "Créer",
+            "bank": "Banque",
+            "moveTitle": "Mettre un de vos comptes en commun",
+            "moveLabel": "Compte",
+            "move": "Mettre en commun",
+            "moveHint": "Il devient un compte du foyer et ne redevient personnel qu’à la dissolution. Un compte partagé à un ami ou lié à un objectif, une récurrence ou un bien est refusé."
+        },
+        "sharing": {
+            "label": "Commun au foyer « {family} »",
+            "hint": {
+                "account": "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer.",
+                "budget": "Porte sur toutes les dépenses des comptes communs, sans catégorie.",
+                "goal": "Visible par tous les membres ; rattachable à un compte commun seulement."
+            }
+        },
+        "plan": {
+            "createFeature": "Créer un foyer",
+            "grace": {
+                "title": "Offre Famille arrêtée",
+                "body": "Le propriétaire n’a plus l’offre Famille : le foyer n’accepte plus de nouveaux membres. Lecture seule dès le {readOnly}, dissolution le {dissolves} sans reprise de l’offre."
+            },
+            "readOnly": {
+                "title": "Foyer en lecture seule",
+                "body": "Le propriétaire n’a plus l’offre Famille : vous pouvez consulter, quitter, transférer ou dissoudre le foyer. Dissolution le {dissolves} sans reprise de l’offre."
+            }
+        }
+    },
     "friendsPage": {
         "title": "Amis",
         "subtitle": "Retrouvez vos proches, les demandes en attente et de nouvelles personnes.",
@@ -4093,7 +4274,9 @@
             "firstDayOfWeek": "Premier jour de la semaine",
             "locales": {
                 "frCH": "Français (Suisse)",
-                "enUS": "English (US)"
+                "enUS": "English (US)",
+                "deCH": "Deutsch (Schweiz)",
+                "itCH": "Italiano (Svizzera)"
             },
             "firstDay": {
                 "0": "Dimanche",
@@ -4507,6 +4690,8 @@
             "familyCalendars": "Calendriers Famille",
             "familyHint": "Visibles et modifiables par tous les membres de « {name} ».",
             "familyEmpty": "Aucun calendrier Famille.",
+            "noFamily": "Vous n'avez pas de foyer : les calendriers Famille et le partage à la famille en ont besoin.",
+            "openFamily": "Créer ou rejoindre un foyer",
             "familyNewName": "Nom du calendrier",
             "familyCreate": "Créer",
             "permissions": {

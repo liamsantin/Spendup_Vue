@@ -25,6 +25,16 @@ export type NotificationType =
     | 'sharedDebtCanceled'
     | 'taxDeadline'
     | 'aidReminder'
+    | 'familyInvitation'
+    | 'familyInvitationAnswered'
+    | 'familyMemberJoined'
+    | 'familyMemberLeft'
+    | 'familyMemberRemoved'
+    | 'familyRoleChanged'
+    | 'familyOwnershipTransferred'
+    | 'familyDissolved'
+    | 'familyPlanLapsed'
+    | 'familyPlanReadOnly'
     | 'other'
     | (string & {});
 

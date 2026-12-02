@@ -33,6 +33,8 @@ export type BudgetFormFields = {
     isActive: boolean;
     categoryPublicId: string;
     currency: BudgetCurrency | '';
+    /** Budget commun du foyer (création seulement) : sans catégorie. */
+    family?: boolean;
 };
 
 export type BuildBudgetPayloadOk<T> = { ok: true; payload: T };
@@ -40,7 +42,7 @@ export type BuildBudgetPayloadFail = { ok: false; code: BudgetPayloadErrorCode; 
 export type BuildBudgetPayloadResult<T> = BuildBudgetPayloadOk<T> | BuildBudgetPayloadFail;
 
 export type BudgetPayloadContext = {
-    knownBudgets?: readonly Pick<Budget, 'publicId' | 'periode' | 'startDate' | 'categoryPublicId'>[];
+    knownBudgets?: readonly (Pick<Budget, 'publicId' | 'periode' | 'startDate' | 'categoryPublicId'> & Pick<Partial<Budget>, 'isFamily'>)[];
     excludePublicId?: string | null;
     /** Devise figée à la création — obligatoire en PUT. */
     lockedCurrency?: BudgetCurrency | null;
@@ -63,7 +65,8 @@ export function emptyBudgetFormFields(
         endDate: null,
         isActive: true,
         categoryPublicId: '',
-        currency: defaults.currency ?? ''
+        currency: defaults.currency ?? '',
+        family: false
     };
 }
 
@@ -76,7 +79,8 @@ export function budgetToFormFields(budget: Budget): BudgetFormFields {
         endDate: budget.endDate,
         isActive: budget.isActive,
         categoryPublicId: budget.categoryPublicId ?? '',
-        currency: budget.currency
+        currency: budget.currency,
+        family: budget.isFamily === true
     };
 }
 
@@ -115,7 +119,8 @@ function commonFields(
         if (endDate < startDate) return fail('endDateBeforeStart', 'endDate');
     }
 
-    const categoryPublicId = emptyToNull(fields.categoryPublicId);
+    // budget commun : jamais de catégorie (P10)
+    const categoryPublicId = fields.family ? null : emptyToNull(fields.categoryPublicId);
     if (categoryPublicId && context.categoryTypes) {
         const type = context.categoryTypes.get(categoryPublicId);
         if (type && type !== 'depense' && type !== 'mixte') {
@@ -123,7 +128,9 @@ function commonFields(
         }
     }
 
-    if (isDuplicateBudgetScope(fields.periode, startDate, categoryPublicId, context.knownBudgets ?? [], context.excludePublicId)) {
+    // unicité par périmètre : budgets personnels d'un côté, budgets du foyer de l'autre
+    const known = (context.knownBudgets ?? []).filter((b) => (b.isFamily === true) === (fields.family === true));
+    if (isDuplicateBudgetScope(fields.periode, startDate, categoryPublicId, known, context.excludePublicId)) {
         return fail('scopeDuplicate', 'periode');
     }
 
@@ -163,7 +170,8 @@ export function buildCreateBudgetPayload(
             endDate: common.endDate,
             isActive: common.isActive,
             categoryPublicId: common.categoryPublicId,
-            currency
+            currency,
+            ...(fields.family ? { family: true } : {})
         }
     };
 }

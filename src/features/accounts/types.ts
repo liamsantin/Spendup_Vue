@@ -53,6 +53,10 @@ export type Account = {
      * Owner / editor : toujours `[]`.
      */
     hiddenFields: HiddenAccountField[];
+    /** Compte commun du foyer (titulaire technique : propriétaire du foyer ; tout membre y saisit des transactions). */
+    isFamily?: boolean;
+    /** Compte commun : l'utilisateur est propriétaire ou admin du foyer (modifier, archiver, supprimer). */
+    familyCanManage?: boolean;
 };
 
 export type AccountShare = {
@@ -113,6 +117,8 @@ export type CreateAccountPayload = {
     ibanFingerprint?: string | null;
     /** Identifiant public choisi par le client (GUID minuscule) pour chiffrer avant l’envoi ; absent : le serveur le génère. */
     publicId?: string;
+    /** Compte commun du foyer actif (propriétaire ou admin). */
+    family?: boolean;
 };
 
 /**

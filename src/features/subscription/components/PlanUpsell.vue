@@ -17,7 +17,7 @@ const props = withDefaults(
     defineProps<{
         /** Feature qui manque au plan courant. */
         featureCode?: string | null;
-        /** Quota atteint (ex. `familyMembers`). */
+        /** Quota atteint (ex. `family.members`). */
         quotaCode?: string | null;
         /** Plan requis si déjà connu ; sinon déduit des plans publics. */
         requiredPlanCode?: string | null;

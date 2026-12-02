@@ -29,9 +29,11 @@ export function normalizeSecuritySettings(settings: UserSettings): UserSettings 
     };
 }
 
-/** Mappe `fr-CH` / `en-US` → locale i18n `fr` / `en`. */
+/** Mappe la locale des réglages (`fr-CH`, `en-US`, `de-CH`, `it-CH`…) → locale i18n `fr` / `en` / `de-CH` / `it-CH`. */
 export function localeToAppLocale(locale: string): AppLocale {
     const base = locale.trim().toLowerCase().split('-')[0] ?? 'fr';
+    if (base === 'de') return 'de-CH';
+    if (base === 'it') return 'it-CH';
     return isAppLocale(base) ? base : 'fr';
 }
 

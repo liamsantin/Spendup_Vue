@@ -1,3 +1,4 @@
+import { seedDemoFamily, type DemoFamily } from '@/features/demo/family';
 import type { Alias } from '@/features/aliases/types';
 import type { ImportTemplate } from '@/features/imports/types';
 import type { DemoImportJob } from '@/features/demo/imports/routes';
@@ -104,6 +105,8 @@ export type DemoDb = {
     expenseDues: Record<string, RecurringDue[]>;
     incomeDues: Record<string, RecurringDue[]>;
     friendsDirectory: DemoFriend[];
+    /** Foyer de Sacha (`null` après l'avoir quitté). */
+    family: DemoFamily | null;
     files: FileDto[];
     fileBlobs: Record<string, Blob>;
     liabilities: Liability[];
@@ -893,6 +896,7 @@ export function createDemoDb(): DemoDb {
         ],
         ...recurring,
         friendsDirectory,
+        family: seedDemoFamily(),
         ...wealth,
         files: [],
         fileBlobs: {},
@@ -977,10 +981,17 @@ function budgetCategoryIds(db: DemoDb, publicId: string | null): Set<string> | n
 }
 
 function spentForBudget(db: DemoDb, budget: Budget): number {
+    const familyAccounts = new Set(db.accounts.filter((a) => a.isFamily).map((a) => a.publicId));
+    const onFamilyAccount = (tx: DemoDb['transactions'][number]) => tx.movements.some((m) => familyAccounts.has(m.accountPublicId));
     const ids = budgetCategoryIds(db, budget.categoryPublicId);
+    // budget commun : toutes les dépenses des comptes communs ; budget personnel : hors comptes communs (comme l'API)
+    const inScope = budget.isFamily
+        ? (tx: DemoDb['transactions'][number]) => onFamilyAccount(tx)
+        : (tx: DemoDb['transactions'][number]) =>
+              !onFamilyAccount(tx) && (ids ? ids.has(tx.categoryPublicId ?? '') : tx.categoryPublicId == null);
     return roundMoney(
         db.transactions
-            .filter((tx) => tx.type === 'depense' && (ids ? ids.has(tx.categoryPublicId ?? '') : tx.categoryPublicId == null))
+            .filter((tx) => tx.type === 'depense' && inScope(tx))
             .filter((tx) => tx.operationDate >= budget.periodStart && tx.operationDate <= budget.periodEnd)
             .reduce((sum, tx) => sum + (tx.amount ?? 0), 0)
     );
@@ -1111,7 +1122,8 @@ export function slideDemoDb(source: DemoDb, now?: Date): DemoDb {
         'imports',
         'importTemplates',
         'importFiles',
-        'calendarEvents'
+        'calendarEvents',
+        'family'
     ]);
     const slid: Record<string, unknown> = { ...source };
     for (const key of Object.keys(slid)) {

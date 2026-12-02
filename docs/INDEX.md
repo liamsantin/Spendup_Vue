@@ -25,6 +25,7 @@
 | Auth           | [`features/auth/contract.md`](features/auth/contract.md)                     |
 | Notifications  | [`features/notifications/contract.md`](features/notifications/contract.md)   |
 | Friends        | [`features/friends/contract.md`](features/friends/contract.md)               |
+| Foyer          | [`features/family/contract.md`](features/family/contract.md)                 |
 | Accounts       | [`features/accounts/contract.md`](features/accounts/contract.md)             |
 | Categories     | [`features/categories/contract.md`](features/categories/contract.md)         |
 | Tiers          | [`features/tiers/contract.md`](features/tiers/contract.md)                   |

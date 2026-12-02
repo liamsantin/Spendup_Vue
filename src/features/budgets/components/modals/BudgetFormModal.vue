@@ -21,6 +21,9 @@ import { categorySelectItems } from '@/features/categories/payload';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import { useUserSettingsStore } from '@/features/user-settings';
 import BudgetForm, { type BudgetFormFieldErrors } from '@/features/budgets/components/forms/BudgetForm.vue';
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
+import { useFamilySharing } from '@/features/family/sharing';
+import { isBudgetCurrency } from '@/features/budgets/format';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -36,6 +39,7 @@ const { t } = useI18n();
 const store = useBudgetsStore();
 const categoriesStore = useCategoriesStore();
 const settings = useUserSettingsStore();
+const sharing = useFamilySharing();
 
 const isEdit = ref(false);
 const editBudget = ref<Budget | null>(null);
@@ -65,6 +69,18 @@ const categoryTypes = computed(() => {
         map.set(item.publicId, item.type);
     }
     return map;
+});
+
+const familyShared = computed({
+    get: () => form.family === true,
+    set: (value: boolean) => {
+        form.family = value;
+        if (!value) return;
+        // budget commun : sans catégorie, devise du foyer par défaut
+        form.categoryPublicId = '';
+        const currency = sharing.currency.value;
+        if (currency && isBudgetCurrency(currency)) form.currency = currency;
+    }
 });
 
 const currencyHint = computed(() => {
@@ -179,6 +195,8 @@ async function onSave() {
         <AppAlert v-if="localError.message" type="error" class="mb-4" closable @dismiss="localError.message = null">
             {{ localError.message }}
         </AppAlert>
+
+        <FamilyShareSwitch v-if="!isEdit" v-model="familyShared" kind="budget" />
 
         <BudgetForm
             :form="form"

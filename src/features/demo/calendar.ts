@@ -395,7 +395,10 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
         if (!Number.isInteger(year) || year < 1900 || year > 2200) throw new AppError('Année invalide.', 400);
         return { status: 200, body: demoYear(year) };
     }
-    if (path === '/api/calendars' && method === 'GET') return { status: 200, body: { items: [DEMO_CALENDAR] } };
+    if (path === '/api/calendars' && method === 'GET') {
+        // Comme l'API : nom du foyer actif (calendrier Famille, partage à la famille), nul sans foyer.
+        return { status: 200, body: { items: [DEMO_CALENDAR], familyName: demoDb().family?.name ?? null } };
+    }
     if (path === '/api/calendar/preferences' && method === 'GET') {
         return { status: 200, body: preferencesBody(demoPreferences()) };
     }
