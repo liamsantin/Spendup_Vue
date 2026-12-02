@@ -159,7 +159,9 @@ function toFamily(family: DemoFamily): Family {
         maxMembers: MAX_MEMBERS,
         rowVersion: family.rowVersion,
         createdAt: family.createdAt,
-        permissions: permissions(mine.role)
+        permissions: permissions(mine.role),
+        // Comme l'API tant que le système d'abonnement est désactivé : la démo n'a pas d'offre à perdre.
+        plan: { state: 'ok', readOnlyFrom: null, dissolvesAt: null }
     };
 }
 

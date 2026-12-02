@@ -34,6 +34,7 @@ export type NotificationType =
     | 'familyOwnershipTransferred'
     | 'familyDissolved'
     | 'familyPlanLapsed'
+    | 'familyPlanReadOnly'
     | 'other'
     | (string & {});
 

@@ -29,7 +29,7 @@ Foyer **courant** : aucune route ne prend d'identifiant de foyer.
 
 Ressources communes (phase 6) : `family: true` sur `POST /api/accounts`, `/api/budgets`, `/api/savings-goals` ; `POST /api/accounts/{id}/family` (mise en commun) ; `isFamily` sur les réponses ; `familyCanManage` sur un compte commun (propriétaire ou admin) ; `permissions.canManageResources`. Temps réel : `accountChanged`, `budgetChanged`, `savingsGoalChanged` poussés à tous les membres actifs pour une ressource commune.
 
-Offre Famille (phase 7) : `POST /api/family` → 403 `PLAN_REQUIRED` (`details.featureCode`, `details.requiredPlanCode`) sans l'offre ; `GET /api/family` → `plan: { state: 'ok' | 'grace' | 'readOnly', readOnlyFrom, dissolvesAt }` et `maxMembers` du plan ; notification `familyPlanLapsed`. Toujours `ok` tant que l'abonnement est désactivé côté API.
+Offre Famille (phase 7) : `POST /api/family` → 403 `PLAN_REQUIRED` (`details.featureCode`, `details.requiredPlanCode`) sans l'offre ; `GET /api/family` → `plan: { state: 'ok' | 'grace' | 'readOnly', readOnlyFrom, dissolvesAt }` et `maxMembers` du plan ; notifications `familyPlanLapsed` (perte de l’offre) et `familyPlanReadOnly` (passage en lecture seule). Toujours `ok` tant que l'abonnement est désactivé côté API.
 
 ## Invariants
 

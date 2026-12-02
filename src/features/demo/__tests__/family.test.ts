@@ -33,6 +33,14 @@ describe('foyer de la démo (API simulée)', () => {
         expect(list.members[0].isMe).toBe(true);
     });
 
+    it('offre toujours « ok » et foyer visible du calendrier, puis plus après dissolution', () => {
+        expect(call<Family>('GET', '/api/family').plan).toEqual({ state: 'ok', readOnlyFrom: null, dissolvesAt: null });
+        expect(call<{ familyName: string | null }>('GET', '/api/calendars').familyName).toBe('Famille Démo');
+
+        call('DELETE', '/api/family');
+        expect(call<{ familyName: string | null }>('GET', '/api/calendars').familyName).toBeNull();
+    });
+
     it('invite un ami, refuse un non-ami, puis annule', () => {
         expect(statusOf(() => call('POST', '/api/family/invitations', { userPublicId: 'FRDELEN' }))).toBe(400);
         const pending = call<{ invitationPublicId: string }>('POST', '/api/family/invitations', { userPublicId: 'FRDADAM' });
