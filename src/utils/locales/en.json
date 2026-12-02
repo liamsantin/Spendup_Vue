@@ -4274,7 +4274,9 @@
             "firstDayOfWeek": "First day of week",
             "locales": {
                 "frCH": "French (Switzerland)",
-                "enUS": "English (US)"
+                "enUS": "English (US)",
+                "deCH": "Deutsch (Schweiz)",
+                "itCH": "Italiano (Svizzera)"
             },
             "firstDay": {
                 "0": "Sunday",

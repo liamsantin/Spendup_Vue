@@ -1,12 +1,16 @@
 import { createI18n } from 'vue-i18n';
 import messages from '@/utils/locales/messages';
 
-export type AppLocale = 'fr' | 'en';
+/**
+ * Langues de l'interface. L'allemand et l'italien portent la région (`de-CH`, `it-CH`) : la locale i18n sert aussi
+ * aux formats `Intl` (montants 1’234.50, dates), qui doivent être suisses.
+ */
+export type AppLocale = 'fr' | 'en' | 'de-CH' | 'it-CH';
 
-export const APP_LOCALES: AppLocale[] = ['fr', 'en'];
+export const APP_LOCALES: AppLocale[] = ['fr', 'en', 'de-CH', 'it-CH'];
 
 export function isAppLocale(value: unknown): value is AppLocale {
-    return value === 'fr' || value === 'en';
+    return typeof value === 'string' && (APP_LOCALES as string[]).includes(value);
 }
 
 export const DEFAULT_LOCALE: AppLocale = 'fr';

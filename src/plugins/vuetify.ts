@@ -1,7 +1,7 @@
 import { createVuetify } from 'vuetify';
 import 'vuetify/styles';
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg';
-import { en, fr } from 'vuetify/locale';
+import { de, en, fr, it } from 'vuetify/locale';
 import { DEFAULT_LOCALE } from '@/plugins/i18n';
 
 import { BLUE_THEME, AQUA_THEME, PURPLE_THEME, GREEN_THEME, CYAN_THEME, ORANGE_THEME } from '@/theme/LightTheme';
@@ -28,13 +28,15 @@ export default createVuetify({
     locale: {
         locale: DEFAULT_LOCALE,
         fallback: 'en',
-        messages: { fr, en }
+        messages: { fr, en, 'de-CH': de, 'it-CH': it }
     },
 
     date: {
         locale: {
             fr: 'fr-FR',
-            en: 'en-US'
+            en: 'en-US',
+            'de-CH': 'de-CH',
+            'it-CH': 'it-CH'
         }
     },
 

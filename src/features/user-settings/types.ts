@@ -85,6 +85,8 @@ export const USER_SETTINGS_DEFAULTS: UserSettings = {
 
 export const LOCALE_OPTIONS = [
     { value: 'fr-CH', labelKey: 'userSettings.regional.locales.frCH' },
+    { value: 'de-CH', labelKey: 'userSettings.regional.locales.deCH' },
+    { value: 'it-CH', labelKey: 'userSettings.regional.locales.itCH' },
     { value: 'en-US', labelKey: 'userSettings.regional.locales.enUS' }
 ] as const;
 
