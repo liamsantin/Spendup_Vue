@@ -2,7 +2,7 @@
 
 > Code : `src/features/family/`  
 > Statut : active (phases 3 et 4 de la roadmap Foyer, 2026-12-01) · Relu : 2026-12-01  
-> Voir aussi : `features/friends/contract.md`, API `Spendup_Api/Docs/features/family/feature-family.md`, roadmap `Spendup_Api/Conception/Foyer/roadmap-module-foyer.md`
+> Voir aussi : `features/friends/contract.md`, API `Spendup_Api/Docs/features/family/feature-family.md`, roadmap `Spendup_Api/Conception/_Archives/Foyer/roadmap-module-foyer.md`
 
 ## Boundaries
 
