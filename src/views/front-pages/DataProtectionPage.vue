@@ -379,7 +379,10 @@ const operator = LEGAL_OPERATOR;
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">
                         <li class="mb-2">Obtenir une copie des données qui vous concernent</li>
                         <li class="mb-2">Corriger des informations inexactes, directement dans l’application</li>
-                        <li class="mb-2">Recevoir vos données dans un format réutilisable, sur demande</li>
+                        <li class="mb-2">
+                            Recevoir vos données dans un format réutilisable : téléchargement direct dans Réglages, Confidentialité («
+                            Exporter mes données », un export par heure), ou sur demande
+                        </li>
                         <li class="mb-2">Vous opposer à un traitement ou demander sa limitation</li>
                         <li class="mb-2">Supprimer votre compte et vos données</li>
                     </ul>

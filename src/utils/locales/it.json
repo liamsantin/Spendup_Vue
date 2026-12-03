@@ -4252,6 +4252,19 @@
                 "nobody": "Nessuno"
             }
         },
+        "accountExport": {
+            "title": "Esportare i miei dati",
+            "subtitle": "Scarichi una copia di tutti i dati del suo conto, in un formato leggibile da altri programmi.",
+            "contentJson": "donnees.json: tutti i suoi dati, tabella per tabella.",
+            "contentCsv": "transactions.csv: le sue transazioni, da aprire in un foglio di calcolo.",
+            "contentFiles": "I suoi file PDF sono elencati con le loro informazioni; il contenuto si scarica dalla pagina File.",
+            "limit": "Le verrà chiesto di confermare la sua identità. Al massimo un’esportazione all’ora. I campi della sua Cassaforte vengono decifrati su questo dispositivo.",
+            "button": "Scaricare i miei dati",
+            "done": "Esportazione scaricata.",
+            "unreadable": "{count} campi cifrati non hanno potuto essere letti su questo dispositivo e sono contrassegnati «Cifrato».",
+            "vaultLocked": "La sua Cassaforte è bloccata su questo dispositivo. La sblocchi, poi rilanci l’esportazione.",
+            "readme": "Esportazione dei suoi dati del {date}\n\nQuesta cartella contiene:\n- donnees.json: tutti i dati del suo conto, tabella per tabella (nomi tecnici di tabelle e colonne).\n- transactions.csv: le sue transazioni (separatore punto e virgola).\n\nI campi della sua Cassaforte sono stati decifrati sul suo dispositivo. Un campo contrassegnato «Cifrato» non ha potuto essere letto con la chiave di questo dispositivo.\nI suoi file PDF figurano nella tabella «file»; il contenuto si scarica dalla pagina File.\nI dati che altre persone condividono con lei non sono inclusi, salvo ciò che ha inserito personalmente.\n"
+        },
         "notifications": {
             "title": "Notifiche",
             "subtitle": "E-mail, avvisi in-app e frequenza del riepilogo.",

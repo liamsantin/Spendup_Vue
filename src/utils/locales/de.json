@@ -4252,6 +4252,19 @@
                 "nobody": "Niemand"
             }
         },
+        "accountExport": {
+            "title": "Meine Daten exportieren",
+            "subtitle": "Laden Sie eine Kopie aller Daten Ihres Kontos herunter, in einem Format, das andere Programme lesen können.",
+            "contentJson": "donnees.json: alle Ihre Daten, Tabelle für Tabelle.",
+            "contentCsv": "transactions.csv: Ihre Transaktionen, zum Öffnen in einer Tabellenkalkulation.",
+            "contentFiles": "Ihre PDF-Dateien werden mit ihren Angaben aufgeführt; ihr Inhalt lässt sich auf der Seite Dateien herunterladen.",
+            "limit": "Sie werden nach Ihrer Identität gefragt. Höchstens ein Export pro Stunde. Die Felder Ihres Tresors werden auf diesem Gerät entschlüsselt.",
+            "button": "Meine Daten herunterladen",
+            "done": "Export heruntergeladen.",
+            "unreadable": "{count} verschlüsselte Felder konnten auf diesem Gerät nicht gelesen werden und sind als «Verschlüsselt» markiert.",
+            "vaultLocked": "Ihr Tresor ist auf diesem Gerät gesperrt. Entsperren Sie ihn und starten Sie den Export erneut.",
+            "readme": "Export Ihrer Daten vom {date}\n\nDieser Ordner enthält:\n- donnees.json: alle Daten Ihres Kontos, Tabelle für Tabelle (technische Namen der Tabellen und Spalten).\n- transactions.csv: Ihre Transaktionen (Trennzeichen Semikolon).\n\nDie Felder Ihres Tresors wurden auf Ihrem Gerät entschlüsselt. Ein als «Verschlüsselt» markiertes Feld konnte mit dem Schlüssel dieses Geräts nicht gelesen werden.\nIhre PDF-Dateien stehen in der Tabelle «file»; ihr Inhalt lässt sich auf der Seite Dateien herunterladen.\nDaten, die andere Personen mit Ihnen teilen, sind nicht enthalten, ausser dem, was Sie selbst eingegeben haben.\n"
+        },
         "notifications": {
             "title": "Benachrichtigungen",
             "subtitle": "E-Mail, In-App-Warnungen und Häufigkeit der Zusammenfassung.",

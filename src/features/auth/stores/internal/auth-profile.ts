@@ -192,6 +192,15 @@ export function createAuthProfile(session: AuthSessionState, deps: ProfileDeps) 
         await forceReLogin(t('auth.notices.accountDeleted'));
     }
 
+    /**
+     * Demande l'export des données du compte.
+     * @param stepUp Preuve de propriété, après un `STEP_UP_REQUIRED`.
+     */
+    async function exportAccount(stepUp?: StepUpProof) {
+        const token = await requireAccessToken();
+        return authApi.exportAccount(token, stepUp);
+    }
+
     return {
         fetchMe,
         updateProfile,
@@ -203,7 +212,8 @@ export function createAuthProfile(session: AuthSessionState, deps: ProfileDeps) 
         changeEmail,
         changePassword,
         unlinkGoogle,
-        deleteAccount
+        deleteAccount,
+        exportAccount
     };
 }
 

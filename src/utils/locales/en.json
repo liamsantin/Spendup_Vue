@@ -4243,6 +4243,19 @@
                 "nobody": "Nobody"
             }
         },
+        "accountExport": {
+            "title": "Export my data",
+            "subtitle": "Download a copy of all the data in your account, in a format other programs can read.",
+            "contentJson": "donnees.json: all your data, table by table.",
+            "contentCsv": "transactions.csv: your transactions, to open in a spreadsheet.",
+            "contentFiles": "Your PDF files are listed with their details; their content can be downloaded from the Files page.",
+            "limit": "You will be asked to confirm your identity. At most one export per hour. The fields of your Vault are decrypted on this device.",
+            "button": "Download my data",
+            "done": "Export downloaded.",
+            "unreadable": "{count} encrypted fields could not be read on this device and are marked “Encrypted”.",
+            "vaultLocked": "Your Vault is locked on this device. Unlock it, then start the export again.",
+            "readme": "Export of your data from {date}\n\nThis folder contains:\n- donnees.json: all the data in your account, table by table (technical table and column names).\n- transactions.csv: your transactions (semicolon separator).\n\nThe fields of your Vault were decrypted on your device. A field marked “Encrypted” could not be read with this device’s key.\nYour PDF files are listed in the “file” table; their content can be downloaded from the Files page.\nData that other people share with you is not included, except what you entered yourself.\n"
+        },
         "notifications": {
             "title": "Notifications",
             "subtitle": "Email, in-app alerts and digest frequency.",

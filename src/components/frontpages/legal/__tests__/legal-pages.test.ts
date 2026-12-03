@@ -53,6 +53,11 @@ describe('pages légales', () => {
         expect(pages.dataProtection).toContain('Un identifiant d’appareil');
     });
 
+    it('annonce l’export en libre-service là où il existe (roadmap Conformité, phase 7)', () => {
+        expect(pages.dataProtection).toContain('téléchargement direct dans Réglages, Confidentialité');
+        expect(pages.dataProtection).toContain('un export par heure');
+    });
+
     it('fixe le droit applicable, le for et la réserve de l’art. 100 CO dans les conditions', () => {
         expect(pages.terms).toContain('droit suisse');
         expect(pages.terms).toContain('Le for est');
