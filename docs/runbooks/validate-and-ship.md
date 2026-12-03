@@ -1,21 +1,24 @@
 # Runbook — validate & ship
 
-> Relu : 2026-08-16
+> Relu : 2026-12-03
 
 | Étape          | Commande                                                              |
 | -------------- | --------------------------------------------------------------------- |
 | Tests          | `npm test`                                                            |
 | Qualité locale | `npm run validate` (= typecheck + lint + format:check + test + build) |
+| Dépendances    | `npm audit --audit-level=high` (haute ou critique : bloquant)         |
 | Pre-commit     | Husky → lint-staged (ESLint + Prettier sur staged)                    |
-| CI             | `.github/workflows/ci.yml`                                            |
+| CI             | `.github/workflows/ci.yml` (audit des dépendances, puis validate)     |
 
-Ne pas merger si `validate` échoue. Pas d’API réelle dans les tests unitaires.
+Ne pas merger si `validate` ou l’audit échoue. Pas d’API réelle dans les tests unitaires.
+
+Audit en échec : `npm audit fix` (jamais `--force` sans relire ce qu’il change), puis relancer `validate`. Les vulnérabilités modérées ou faibles ne bloquent pas : les suivre, les corriger quand une version compatible sort.
 
 ## Release web + desktop Windows
 
 Ordre détaillé : [`tauri-desktop.md` → Publier web + application Windows](tauri-desktop.md#publier-web--application-windows-ordre).
 
-1. `npm run validate`
+1. `npm audit --audit-level=high` puis `npm run validate` (le site web se déploie à la main : l’audit n’est pas automatique ici)
 2. `npm run tauri:publish-msi` (build app + MSI dans `public/downloads/`)
 3. Commit du MSI (+ code)
 4. Déployer le site web

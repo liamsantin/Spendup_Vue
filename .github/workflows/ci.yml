@@ -27,6 +27,10 @@ jobs:
             - name: Install
               run: npm ci
 
+            # Une vulnérabilité npm haute ou critique (dépendances de prod et de dev) fait échouer la CI.
+            - name: Audit des dépendances
+              run: npm audit --audit-level=high
+
             - name: Typecheck
               run: npm run typecheck
 
