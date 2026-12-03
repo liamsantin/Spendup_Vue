@@ -42,6 +42,7 @@ import TransactionFormModal from '@/features/transactions/components/modals/Tran
 import { transactionsApi } from '@/features/transactions/api';
 import { formatSignedAmountDelta, recurrenceAmountVariance } from '@/features/transactions/format';
 import { TRANSACTION_FILES_MAX, type Transaction } from '@/features/transactions/types';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     kind: RecurringKind;
@@ -286,7 +287,7 @@ function statusLabel(due: RecurringDue) {
 }
 
 function dueAmount(due: RecurringDue) {
-    const currency = template.value?.currency ?? 'CHF';
+    const currency = template.value?.currency ?? userCurrency();
     return formatPlannedAmount(due.actualAmount ?? due.plannedAmount, currency, locale.value);
 }
 
@@ -298,7 +299,7 @@ function dueVariance(due: RecurringDue) {
 function dueDeltaLabel(due: RecurringDue) {
     const variance = dueVariance(due);
     if (!variance) return '';
-    return formatSignedAmountDelta(variance.delta, template.value?.currency ?? 'CHF', locale.value);
+    return formatSignedAmountDelta(variance.delta, template.value?.currency ?? userCurrency(), locale.value);
 }
 
 async function onSkip() {

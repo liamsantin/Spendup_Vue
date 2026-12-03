@@ -11,6 +11,7 @@ import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import type { AccountShare } from '@/features/accounts/types';
 import AccountShareEditModal from '@/features/accounts/components/modals/AccountShareEditModal.vue';
 import ShareInviteModal from '@/features/accounts/components/modals/ShareInviteModal.vue';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     accountPublicId: string;
@@ -51,7 +52,7 @@ function shareLabel(share: AccountShare) {
 }
 
 function formatDate(value: string) {
-    return new Intl.DateTimeFormat(locale.value || undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
 }
 
 function roleChipLabel(share: AccountShare) {

@@ -284,7 +284,7 @@ export function createDemoDb(): DemoDb {
         iid: '00240'
     };
     return {
-        settings: { ...USER_SETTINGS_DEFAULTS },
+        settings: { ...USER_SETTINGS_DEFAULTS, hiddenModules: [], navOrder: [] },
         accounts: [
             account('ACCCOUR', 'Compte courant', 'courant', 4820.4, true, ubs),
             account('ACCSAVE', 'Épargne', 'epargne', 18600, false, ubs),

@@ -21,6 +21,7 @@ import {
 } from '@/features/calendar/types';
 import { TIMEZONE_OPTIONS } from '@/features/user-settings/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const REMINDER_CHOICES = [0, 5, 10, 15, 30, 60, 120, 1440];
 const DURATION_CHOICES = [30, 60];
@@ -71,7 +72,7 @@ watch(isDirty, (value) => emit('dirty', value));
 const viewItems = computed(() => CALENDAR_VIEWS.map((value) => ({ title: t(`calendarPage.views.${value}`), value })));
 const weekDayItems = computed(() =>
     [1, 2, 3, 4, 5, 6, 7].map((value) => ({
-        title: new Intl.DateTimeFormat(locale.value, { weekday: 'long' }).format(new Date(2024, 0, value)),
+        title: new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'long' }).format(new Date(2024, 0, value)),
         value
     }))
 );

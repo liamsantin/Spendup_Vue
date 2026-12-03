@@ -9,7 +9,7 @@ const draft = defineModel<UserSettings>({ required: true });
 const { t } = useI18n();
 
 const digestItems = computed(() => [
-    { title: t('userSettings.notifications.digest.off'), value: 'off' },
+    { title: t('userSettings.notifications.digest.none'), value: 'none' },
     { title: t('userSettings.notifications.digest.daily'), value: 'daily' },
     { title: t('userSettings.notifications.digest.weekly'), value: 'weekly' }
 ]);

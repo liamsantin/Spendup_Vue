@@ -17,6 +17,7 @@ import { repaymentYears, simulateRepayment } from '@/features/liabilities/repaym
 import type { Liability } from '@/features/liabilities/types';
 import { parseTaxAmount } from '@/features/tax/format';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -31,7 +32,7 @@ const rateText = ref('');
 const paymentText = ref('');
 
 const hide = computed(() => settings.current.hideSensitiveAmounts);
-const currency = computed<Currency>(() => (debts.value.find((d) => d.publicId === selected.value)?.currency ?? 'CHF') as Currency);
+const currency = computed<Currency>(() => (debts.value.find((d) => d.publicId === selected.value)?.currency ?? userCurrency()) as Currency);
 
 const principal = computed(() => parseTaxAmount(principalText.value));
 const payment = computed(() => parseTaxAmount(paymentText.value));

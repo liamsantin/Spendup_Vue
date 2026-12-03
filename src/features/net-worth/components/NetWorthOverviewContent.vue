@@ -27,7 +27,8 @@ import {
 } from '@/features/net-worth/format';
 import { useNetWorthStore } from '@/features/net-worth/stores/net-worth-store';
 import type { NetWorthBucket } from '@/features/net-worth/types';
-import { SWISS_MINUS } from '@/features/accounts/format';
+import { SWISS_MINUS, withAmountSign } from '@/features/accounts/format';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 const ACCOUNTS_PATH = '/app/finances/comptes';
 
@@ -35,7 +36,7 @@ const { t, te, locale } = useI18n();
 const store = useNetWorthStore();
 
 const overview = computed(() => store.overview);
-const currency = computed(() => overview.value?.currency ?? 'CHF');
+const currency = computed(() => overview.value?.currency ?? userCurrency());
 
 /** `su-loading` au premier chargement seulement ; ensuite les chiffres restent affichés pendant les rechargements. */
 const showLoading = computed(() => store.loading && !overview.value);
@@ -47,7 +48,7 @@ function money(amount: number): string {
 /** Montant de passif : toujours en négatif noir, vrai signe moins. */
 function negative(amount: number): string {
     if (amount === 0) return money(0);
-    return `${SWISS_MINUS}${money(Math.abs(amount))}`;
+    return withAmountSign(SWISS_MINUS, money(Math.abs(amount)));
 }
 
 // ── en-tête ─────────────────────────────────────────────────────────────────
@@ -304,7 +305,7 @@ async function onRetry() {
                     <div class="su-kv su-kv--strong nw-friends__row">
                         <span>{{ t('netWorthPage.friends.receivable') }}</span>
                         <span :class="{ 'su-pos': friends.receivable > 0 }">{{
-                            friends.receivable > 0 ? `+${money(friends.receivable)}` : money(friends.receivable)
+                            friends.receivable > 0 ? withAmountSign('+', money(friends.receivable)) : money(friends.receivable)
                         }}</span>
                     </div>
                     <div class="su-kv su-kv--strong nw-friends__row">

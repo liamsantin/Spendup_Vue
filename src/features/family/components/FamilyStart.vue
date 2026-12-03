@@ -18,6 +18,7 @@ import {
 } from '@/features/family/rules';
 import { useFamilyStore } from '@/features/family/stores/family-store';
 import { getFriendDisplayName } from '@/features/friends/display-name';
+import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const router = useRouter();
@@ -25,7 +26,7 @@ const store = useFamilyStore();
 
 const name = ref('');
 const description = ref('');
-const currency = ref<string>('CHF');
+const currency = ref<string>(userCurrency());
 const code = ref('');
 
 const currencyItems = FAMILY_CURRENCIES.map((value) => ({ title: value, value }));
@@ -33,7 +34,7 @@ const canCreate = computed(() => name.value.trim().length > 0 && !store.acting);
 const codeValid = computed(() => isValidFamilyCode(code.value));
 
 function formatDate(value: string) {
-    return new Intl.DateTimeFormat(locale.value || undefined, { dateStyle: 'medium' }).format(new Date(value));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium' }).format(new Date(value));
 }
 
 async function create() {

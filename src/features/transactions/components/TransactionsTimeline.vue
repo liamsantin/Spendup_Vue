@@ -34,6 +34,7 @@ import {
 } from '@/features/transactions/format';
 import { downloadCsv } from '@/utils/helpers/csv';
 import { amountSignOf, signedTransactionAmount } from '@/features/transactions/composables/useTransactionRowDisplay';
+import { withAmountSign } from '@/features/accounts/format';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
 import {
     TRANSACTION_PAGE_SIZE_DEFAULT,
@@ -49,6 +50,7 @@ import { usePaymentMethodsStore } from '@/features/payment-methods';
 import TransactionListItem from '@/features/transactions/components/list/TransactionListItem.vue';
 import TransactionFormModal from '@/features/transactions/components/modals/TransactionFormModal.vue';
 import { vAnnounce } from '@/app/a11y/announcer';
+import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     /** Si défini, force le filtre compte (fiche compte) et ignore la query. */
@@ -287,7 +289,7 @@ function calendarDate(ymd: string): Date | null {
 }
 
 function formatSignedTotal(value: number, currency: string): string {
-    return `${amountSignOf(value)}${resolveTransactionAmountDisplay(Math.abs(value), currency, locale.value).text}`;
+    return withAmountSign(amountSignOf(value), resolveTransactionAmountDisplay(Math.abs(value), currency, locale.value).text);
 }
 
 /** Total d'un jour : somme des montants signés connus ; `null` si aucun montant n'est lisible. */
@@ -315,13 +317,13 @@ const dateGroups = computed(() => {
         }
         map.get(key)!.push(item);
     }
-    const dayFormat = new Intl.DateTimeFormat(locale.value, { day: 'numeric', timeZone: 'UTC' });
-    const weekdayFormat = new Intl.DateTimeFormat(locale.value, { weekday: 'long', timeZone: 'UTC' });
+    const dayFormat = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { day: 'numeric', timeZone: 'UTC' });
+    const weekdayFormat = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'long', timeZone: 'UTC' });
     return order.map((date) => {
         const items = map.get(date)!;
         const parsed = calendarDate(date);
         const total = sumSigned(items);
-        const currency = items[0]?.currency ?? 'CHF';
+        const currency = items[0]?.currency ?? userCurrency();
         return {
             date,
             label: formatOperationDate(date, locale.value),
@@ -361,7 +363,9 @@ const summary = computed<TransactionsSummary | null>(() => {
         const parsed = calendarDate(`${items[0]!.operationDate.slice(0, 7)}-01`);
         if (parsed) {
             monthLabel = capitalize(
-                new Intl.DateTimeFormat(locale.value, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(parsed)
+                new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+                    parsed
+                )
             );
         }
     }

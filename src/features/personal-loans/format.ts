@@ -11,6 +11,7 @@ import {
     type PersonalLoanCurrency
 } from '@/features/personal-loans/types';
 import { matchesSearchTokens } from '@/utils/helpers/text-search';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -37,7 +38,7 @@ export function formatCalendarDate(value: string | null | undefined, locale?: st
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
     if (!match) return value;
     const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 export function isLoanDirection(value: unknown): value is LoanDirection {
@@ -57,7 +58,7 @@ export function formatPersonalLoanAmount(amount: number, currency: string, local
 }
 
 export function formatPercentRepaid(value: number, locale?: string): string {
-    return `${new Intl.NumberFormat(locale || undefined, {
+    return `${new Intl.NumberFormat(resolveFormatLocale(locale), {
         maximumFractionDigits: 2,
         minimumFractionDigits: 0
     }).format(value)} %`;

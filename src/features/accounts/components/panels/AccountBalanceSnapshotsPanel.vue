@@ -10,7 +10,7 @@ import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { useAuthStore } from '@/features/auth';
-import { formatAccountBalance, formatSnapshotDate } from '@/features/accounts/format';
+import { formatAccountBalance, formatSnapshotDate, withAmountSign } from '@/features/accounts/format';
 import { canManageShares, canRestoreAccount, isSharedAccount } from '@/features/accounts/rights';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import type { Account, AccountBalanceSnapshot } from '@/features/accounts/types';
@@ -243,7 +243,9 @@ async function onLoadMore() {
                                 {{ formatAccountBalance(0, account.currency, locale) }}
                             </template>
                             <template v-else>
-                                {{ balanceDiff >= 0 ? '+' : '' }}{{ formatAccountBalance(balanceDiff, account.currency, locale) }}
+                                {{
+                                    withAmountSign(balanceDiff >= 0 ? '+' : '', formatAccountBalance(balanceDiff, account.currency, locale))
+                                }}
                             </template>
                         </p>
                         <p class="su-fig__note">{{ t('comptesPage.snapshots.diff') }}</p>

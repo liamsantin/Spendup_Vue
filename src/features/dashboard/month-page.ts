@@ -14,15 +14,20 @@ export const SPENDING_KIND_COLORS: Record<MonthSpendingKind, string> = {
 
 const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 
+/** Mois en cours : une date (mois civil), ou déjà un mois `YYYY-MM` (ex. le mois financier des réglages). */
+function currentMonthKey(current: Date | string): string {
+    return typeof current === 'string' ? current : monthKey(current);
+}
+
 /** Mois `YYYY-MM` lu dans l’adresse ; absent ou invalide = mois en cours. */
-export function parseMonthQuery(raw: unknown, today = new Date()): string {
+export function parseMonthQuery(raw: unknown, current: Date | string = new Date()): string {
     const value = Array.isArray(raw) ? raw[0] : raw;
-    return typeof value === 'string' && MONTH_RE.test(value) ? value : monthKey(today);
+    return typeof value === 'string' && MONTH_RE.test(value) ? value : currentMonthKey(current);
 }
 
 /** Lien vers la page du mois ; le mois en cours garde une adresse sans paramètre. */
-export function monthPageLocation(month: string, today = new Date()): { path: string; query: Record<string, string> } {
-    return { path: MONTH_PATH, query: month === monthKey(today) ? {} : { m: month } };
+export function monthPageLocation(month: string, current: Date | string = new Date()): { path: string; query: Record<string, string> } {
+    return { path: MONTH_PATH, query: month === currentMonthKey(current) ? {} : { m: month } };
 }
 
 /** Filtres de la page Transactions : dépenses du mois, éventuellement d’une catégorie. */

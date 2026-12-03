@@ -7,6 +7,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { UserPhotoAvatar } from '@/features/friends';
 import { isPriorityNotificationType, resolveNotificationLink, useNotificationsStore } from '@/features/notifications';
 import type { AppNotification } from '@/features/notifications';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const router = useRouter();
@@ -15,7 +16,7 @@ const store = useNotificationsStore();
 /** Date courte « 23.10 » ; l’heure reste dans l’attribut `title`. */
 function formatCreatedAt(iso: string): string {
     try {
-        return new Intl.DateTimeFormat(locale.value || undefined, { day: '2-digit', month: '2-digit' }).format(new Date(iso));
+        return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { day: '2-digit', month: '2-digit' }).format(new Date(iso));
     } catch {
         return iso;
     }
@@ -23,7 +24,9 @@ function formatCreatedAt(iso: string): string {
 
 function formatCreatedAtFull(iso: string): string {
     try {
-        return new Intl.DateTimeFormat(locale.value || undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
+        return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium', timeStyle: 'short' }).format(
+            new Date(iso)
+        );
     } catch {
         return iso;
     }

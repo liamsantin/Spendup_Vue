@@ -16,6 +16,7 @@ import type { CreateBudgetPayload, UpdateBudgetPayload } from '@/features/budget
 import type { CreateCategoryPayload, UpdateCategoryPayload } from '@/features/categories/types';
 import type { CreateSavingsGoalPayload, UpdateSavingsGoalPayload } from '@/features/savings-goals/types';
 import type { CreateTransactionPayload, UpdateTransactionPayload } from '@/features/transactions/types';
+import { invalidPlanningFields } from '@/features/user-settings/planning';
 import type { UserSettings } from '@/features/user-settings/types';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
 import { mortgageRemainingFor, routeWealth } from '@/features/demo/wealth';
@@ -132,7 +133,12 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
 
     if (path === '/api/settings' && method === 'GET') return ok(db.settings);
     if (path === '/api/settings' && (method === 'PUT' || method === 'PATCH')) {
-        db.settings = { ...db.settings, ...(body as Partial<UserSettings>) };
+        const patch = { ...(body as Partial<UserSettings> & { stepUp?: unknown }) };
+        delete patch.stepUp;
+        // mêmes bornes que l'API pour les seuils de planification et les listes du menu
+        const invalid = invalidPlanningFields(patch);
+        if (invalid.length) throw new AppError(`Réglage invalide : ${invalid.join(', ')}.`, 400);
+        db.settings = { ...db.settings, ...patch };
         return ok(db.settings);
     }
 

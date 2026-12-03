@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { UserPhotoAvatar, useFriendNicknameLabels } from '@/features/friends';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import type { IncomingAccountShare } from '@/features/accounts/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     invite: IncomingAccountShare;
@@ -22,7 +23,7 @@ onMounted(() => {
 });
 
 function formatDate(value: string) {
-    return new Intl.DateTimeFormat(locale.value || undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
 }
 
 async function onAccept() {

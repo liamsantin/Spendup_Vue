@@ -20,6 +20,7 @@ import type {
     TaxStatus
 } from '@/features/tax/types';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -94,7 +95,7 @@ const fileItems = computed(() =>
 
 function formatDate(iso: string): string {
     const date = new Date(`${iso}T00:00:00`);
-    return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString(locale.value);
+    return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString(resolveFormatLocale(locale.value));
 }
 
 function labelOf(code: string): string {

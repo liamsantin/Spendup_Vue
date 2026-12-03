@@ -33,6 +33,33 @@ Nav sidebar **Confidentialité** → `SETTINGS_PATHS.privacy` (`/app/parametres/
 - Après save : `applyUserSettingsToRuntime` (i18n/thème) + `notifications.syncRealtimePreference`.
 - Langues : `locale` des réglages `fr-CH`, `de-CH`, `it-CH`, `en-US` → locale i18n `fr`, `de-CH`, `it-CH`, `en` (`localeToAppLocale`). Textes dans `src/utils/locales/{fr,en,de,it}.json` (mêmes clés, mêmes variables : `src/utils/locales/__tests__/locales.test.ts`). Allemand et italien gardent la région pour les formats `Intl` suisses. Le suisse-allemand n'a pas de forme écrite standard : l'interface est en allemand standard, conventions suisses (« ss », pas de « ß »).
 - Échec `ensureLoaded` dans le guard : non bloquant ; hydrate draft depuis defaults si besoin.
+- Réglages d'affichage (`display-preferences.ts`) : le store recopie `locale`, `defaultCurrency`, `hideSensitiveAmounts`, `firstDayOfWeek` (watch synchrone) dans un état réactif lisible hors composant. À utiliser au lieu de valeurs en dur :
+    - devise : `userCurrency()` / `currencyOrDefault(c)` (seul repli : `USER_SETTINGS_DEFAULTS.defaultCurrency`) ; les CHF fiscaux (impôts, LaMal) restent en dur ;
+    - locale `Intl` : `resolveFormatLocale(locale)` → locale complète des réglages (`fr-CH`, pas `fr` / `fr-FR`) ; Vuetify suit via `applyVuetifyDateLocale` (`main.ts`). Les montants gardent le format unique de la D.A. (`formatSwissNumber`) ;
+    - masquage : `formatAccountBalance` / `formatAmountNumber` / `splitAmountParts` rendent `••••` (`reveal` pour forcer l'affichage), `withAmountSign` n'ajoute pas de signe à un montant masqué ;
+    - premier jour de semaine : ISO 1–7 ; `isoToVuetifyFirstDayOfWeek` pour Vuetify (7 → 0), transmis à `AppDatePicker` ;
+    - fuseau : `useTodayYmd(() => settings.current.timezone)` / `todayInTimeZone` (`utils/helpers/today.ts`).
+- Composable `useUserPreferences()` : mêmes valeurs en `computed` pour les composants.
+
+## Alertes, calculs et menu (phase 3)
+
+Champs de `UserSettings` (GET complet, PUT complet, PATCH partiel), défauts dans `USER_SETTINGS_DEFAULTS`, bornes dans `PLANNING_SETTING_BOUNDS` / `NAV_MODULE_*` (`types.ts`). Nettoyage et validation dans `planning.ts` (sans dépendance, partagé avec le mode démo).
+
+| Champ                    | Type                           | Défaut | Bornes                                                           | Effet                                                                                                                                                    |
+| ------------------------ | ------------------------------ | ------ | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `budgetAlertThreshold`   | entier, %                      | 80     | 50–100                                                           | API : alertes budget, `warning` des budgets d'événement. Front : `budgetProgressTone` → `warn`, note « seuil d'alerte atteint » de la liste des budgets. |
+| `lowBalanceThreshold`    | 2 décimales, devise par défaut | 0      | 0–1 000 000 000                                                  | API : `atRisk` / `firstRiskDate` de la prévision calendrier. Front : texte de la carte calendrier du tableau de bord (« sous {montant} » si > 0).        |
+| `dueSoonDays`            | entier, jours                  | 7      | 1–60                                                             | API : échéances proches (impôts…). Mode démo : rappels `deadlineSoon` des tranches d'impôt.                                                              |
+| `forecastAverageMonths`  | entier                         | 3      | 1–12                                                             | API : moyennes des prévisions, objectifs d'épargne, subsides. Front : textes « moyenne de vos N derniers mois ».                                         |
+| `financialMonthStartDay` | entier                         | 1      | 1–28                                                             | Vue Mois et tableau de bord (D8) : voir ci-dessous.                                                                                                      |
+| `hiddenModules`          | `string[]`                     | `[]`   | ≤ 30, `^[a-z][a-z0-9-]{0,39}$`, sans doublon, jamais `dashboard` | Menu seulement (D7) : sections retirées de la barre latérale, pages toujours accessibles.                                                                |
+| `navOrder`               | `string[]`                     | `[]`   | ≤ 30, même motif, sans doublon                                   | Ordre des sections du menu.                                                                                                                              |
+
+- Lecture : `withSettingsDefaults` (défauts + nettoyage ; une valeur hors bornes reprend le défaut). Envoi : `normalizePlanningSettings` borne les nombres (entier / centime) et nettoie les listes. Les listes sont comparées par valeur (`settingsEqual`, `diffSettings`) et toujours envoyées en tableau (`[]`, jamais `null`).
+- Copie réactive (`display-preferences.ts`) : `userBudgetAlertThreshold()`, `userLowBalanceThreshold()`, `userDueSoonDays()`, `userForecastAverageMonths()`, `userFinancialMonthStartDay()`.
+- Préférences : cartes `PreferencesPlanningCard` (« Alertes et calculs », champs bornés, erreur hors bornes, ramené dans les bornes en quittant le champ) et `PreferencesModulesCard` (« Modules visibles », un interrupteur par section de `PRIMARY_NAV_SECTIONS`, tableau de bord verrouillé ; Outils absent en démo).
+- Menu (`layouts/shell/navOrder.ts`, `useShellNav`) : ordre lu dans `navOrder`, enregistré par `store.patchSettings({ navOrder })` (affichage immédiat, retour à l'ordre serveur en cas d'échec) ; un brouillon des Préférences en cours garde ses autres modifications. Réordonner les sections visibles laisse les masquées à leur place (`mergeVisibleNavOrder`). Plus de localStorage : l'ancienne clé locale est envoyée une fois si `navOrder` serveur est vide, puis supprimée (sinon supprimée sans envoi ; gardée si l'envoi échoue ; pas en démo).
+- Mois financier (`features/dashboard/financial-month.ts`, seul helper) : le mois `YYYY-MM` couvre du jour S au jour S-1 du mois suivant ; le mois en cours est le précédent tant que le jour (fuseau des réglages) est avant S. S = 1 : comportement inchangé.
 
 ## Invariants
 
@@ -44,4 +71,6 @@ Nav sidebar **Confidentialité** → `SETTINGS_PATHS.privacy` (`/app/parametres/
 
 - `stores/__tests__/user-settings-store.test.ts`
 - `__tests__/mappers.test.ts`, `mappers.security.test.ts`, `account-profile.test.ts`
+- `__tests__/display-preferences.test.ts`, `accounts/__tests__/format-privacy.test.ts`, `demo/__tests__/user-settings.test.ts`
+- `__tests__/planning.test.ts`, `layouts/shell/__tests__/navSettings.test.ts`, `dashboard/__tests__/financial-month.test.ts`
 - `account-export/__tests__/account-export.test.ts`, `composables/__tests__/useAccountExport.test.ts`, `demo/__tests__/account-export.test.ts`

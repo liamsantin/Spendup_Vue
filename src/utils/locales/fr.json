@@ -287,6 +287,15 @@
         }
     },
     "dashboard": {
+        "financialMonth": {
+            "title": "Chiffres de la période {month}",
+            "income": "Revenus ({month})",
+            "expense": "Dépenses ({month})",
+            "spendingSubtitle": "Période {month}, jusqu’à aujourd’hui.",
+            "ledeMonth": "Voici le bilan de la période {month} jusqu’à aujourd’hui.",
+            "ledePositive": "Sur la période {month}, vous avez gagné {amount} de plus que vous n’avez dépensé.",
+            "ledeNegative": "Sur la période {month}, vos dépenses dépassent vos revenus de {amount}."
+        },
         "pageTitle": "Tableau de bord",
         "subtitle": "Vos comptes, vos dépenses du mois et ce qui arrive.",
         "breadcrumbs": {
@@ -336,7 +345,8 @@
             "empty": "Rien d’agendé dans les {days} prochains jours.",
             "allDay": "Journée entière",
             "failed": "Le calendrier n’a pas pu être chargé.",
-            "risk": "Solde projeté négatif dès le {date}"
+            "risk": "Solde projeté négatif dès le {date}",
+            "riskBelow": "Solde projeté sous {amount} dès le {date}"
         },
         "savingsGoals": {
             "title": "Objectifs d’épargne",
@@ -1162,6 +1172,7 @@
             "spentOf": "{spent} / {limit}",
             "remaining": "Reste {amount}",
             "overBy": "Dépassé de {amount}",
+            "nearLimit": "Reste {amount} · seuil d’alerte atteint",
             "window": "{start} → {end}"
         },
         "empty": {
@@ -1425,7 +1436,7 @@
             "title": "Projection d’épargne",
             "intro": "Si vous continuez à épargner chaque mois, voici ce que votre objectif vaudrait, en partant de {start} déjà épargnés.",
             "monthlyLabel": "Versement mensuel",
-            "monthlyHintHistory": "Rythme des trois derniers mois (versements liés à l’objectif). Modifiez-le pour tester un autre montant.",
+            "monthlyHintHistory": "Rythme du dernier mois (versements liés à l’objectif). Modifiez-le pour tester un autre montant. | Rythme des {months} derniers mois (versements liés à l’objectif). Modifiez-le pour tester un autre montant.",
             "monthlyHint": "Montant versé à chaque fin de mois.",
             "rateLabel": "Rendement annuel supposé (%)",
             "rateHint": "Une hypothèse de votre part, pas une promesse. Laissez vide pour 0 %.",
@@ -1920,11 +1931,11 @@
         "cumulative": "Cumul depuis janvier",
         "cumulativeShort": "Cumul",
         "cumulativeHint": "Somme des restes de chaque mois ; ce n’est pas le solde de vos comptes.",
-        "estimateNote": "Estimation : les mois à venir reposent sur vos récurrences, vos budgets et la moyenne de vos 3 derniers mois.",
+        "estimateNote": "Estimation : les mois à venir reposent sur vos récurrences, vos budgets et votre dernier mois. | Estimation : les mois à venir reposent sur vos récurrences, vos budgets et la moyenne de vos {months} derniers mois.",
         "month": "Mois",
         "phase": { "passe": "Réel", "courant": "En cours", "futur": "Prévu" },
         "plannedShare": "dont {share} prévu",
-        "source": { "constate": "constaté", "recurrence": "récurrence", "budget": "budget", "moyenne": "moyenne 3 mois" },
+        "source": { "constate": "constaté", "recurrence": "récurrence", "budget": "budget", "moyenne": "moyenne {months} mois" },
         "incomeLine": "Revenus",
         "uncategorized": "Sans catégorie",
         "monthEmpty": "Rien pour ce mois.",
@@ -4304,7 +4315,7 @@
             "pushCalendar": "Calendrier : invitations, modifications, annulations, rappels (in-app)",
             "digestFrequency": "Fréquence du résumé",
             "digest": {
-                "off": "Désactivé",
+                "none": "Désactivé",
                 "daily": "Quotidien",
                 "weekly": "Hebdomadaire"
             }
@@ -4323,18 +4334,24 @@
                 "itCH": "Italiano (Svizzera)"
             },
             "firstDay": {
-                "0": "Dimanche",
                 "1": "Lundi",
                 "2": "Mardi",
                 "3": "Mercredi",
                 "4": "Jeudi",
                 "5": "Vendredi",
-                "6": "Samedi"
+                "6": "Samedi",
+                "7": "Dimanche"
             }
         },
         "themeColors": {
             "title": "Couleurs du thème",
-            "subtitle": "Choisissez une couleur prédéfinie pour le mode jour et le mode nuit.",
+            "subtitle": "Choisissez le mode d’affichage et une couleur prédéfinie pour le mode jour et le mode nuit.",
+            "mode": "Mode d’affichage",
+            "modes": {
+                "light": "Clair",
+                "dark": "Sombre",
+                "system": "Selon le système"
+            },
             "day": "Couleur du thème (jour)",
             "night": "Couleur du thème (nuit)"
         },
@@ -4349,6 +4366,31 @@
                 "budget": "Budget",
                 "transactions": "Transactions"
             }
+        },
+        "planning": {
+            "title": "Alertes et calculs",
+            "subtitle": "Seuils des alertes, échéances proches, moyennes des prévisions et début du mois.",
+            "budgetAlertThreshold": "Seuil d’alerte des budgets",
+            "budgetAlertThresholdHint": "Un budget est signalé dès que ce pourcentage est consommé. Entre {min} et {max} %.",
+            "lowBalanceThreshold": "Solde plancher",
+            "lowBalanceThresholdHint": "Un solde projeté sous ce montant ({currency}) est signalé. 0 : dès qu’il passe sous zéro.",
+            "dueSoonDays": "Échéance proche",
+            "dueSoonDaysHint": "Jours avant une échéance pour la signaler comme proche. Entre {min} et {max} jours.",
+            "forecastAverageMonths": "Moyenne des prévisions",
+            "forecastAverageMonthsHint": "Mois écoulés pris pour estimer les mois à venir. Entre {min} et {max} mois.",
+            "financialMonthStartDay": "Début du mois financier",
+            "financialMonthStartDayHint": "Jour où commence votre mois (ex. jour du salaire), pour la vue Mois et le tableau de bord. 1 : mois civil. Entre {min} et {max}.",
+            "outOfRange": "Valeur attendue entre {min} et {max}.",
+            "units": {
+                "percent": "%",
+                "days": "jours",
+                "months": "mois"
+            }
+        },
+        "modules": {
+            "title": "Modules visibles",
+            "subtitle": "Sections affichées dans le menu. Une section masquée reste accessible par son adresse.",
+            "alwaysVisible": "Toujours visible"
         }
     },
     "auth": {
@@ -5038,7 +5080,7 @@
             "referenceAccount": "Compte de référence",
             "referenceAccountHint": "Le solde projeté ne tient compte que de ce compte.",
             "allAccounts": "Tous les comptes",
-            "projectedBalanceHint": "Affiche, sous chaque jour du mois, le solde estimé de vos comptes (charges, revenus et impôts à venir). Un solde négatif est signalé.",
+            "projectedBalanceHint": "Affiche, sous chaque jour du mois, le solde estimé de vos comptes (charges, revenus et impôts à venir). Un solde sous votre solde plancher (Préférences, 0 par défaut) est signalé.",
             "discreetModeHint": "Masque tous les montants (utile en présentant votre écran). Rien n’est envoyé par le serveur.",
             "creation": "Création",
             "creationHint": "Valeurs proposées pour un nouvel événement. Ce qui est saisi l’emporte.",

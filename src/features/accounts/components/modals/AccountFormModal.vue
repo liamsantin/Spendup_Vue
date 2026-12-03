@@ -26,6 +26,7 @@ import type { Bank, BankChoice } from '@/features/banks/types';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import type { Tier } from '@/features/tiers/types';
 import { isCipher } from '@/features/vault/crypto';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 const IBAN_RESOLVE_DEBOUNCE_MS = 300;
 
@@ -84,7 +85,7 @@ const fieldErrors = reactive<AccountFormFieldErrors>({
 const form = reactive({
     name: '',
     type: 'courant' as AccountType,
-    currency: 'CHF' as Currency,
+    currency: userCurrency() as Currency,
     initialBalance: 0,
     iban: '',
     accountNumber: '',

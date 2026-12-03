@@ -10,6 +10,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { dayOfYmd, formatSignedPlannedAmount, isExpenseTemplate, todayLocalYmd } from '@/features/recurring-payments/format';
 import type { RecurringExpense, RecurringIncome, RecurringKind } from '@/features/recurring-payments/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const LANES = 4;
 
@@ -30,7 +31,9 @@ const daysInMonth = computed(() => {
 
 const monthLabel = computed(() => {
     const [y, m] = monthPrefix.value.split('-').map(Number);
-    const label = new Intl.DateTimeFormat(locale.value || undefined, { month: 'long', year: 'numeric' }).format(new Date(y, m - 1, 1, 12));
+    const label = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'long', year: 'numeric' }).format(
+        new Date(y, m - 1, 1, 12)
+    );
     return label.charAt(0).toUpperCase() + label.slice(1);
 });
 

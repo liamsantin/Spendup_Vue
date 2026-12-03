@@ -3,26 +3,36 @@ import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-
 import type { RecurringExpense, RecurringIncome } from '@/features/recurring-payments/types';
 import { DASHBOARD_UPCOMING_DAYS, monthToDateRanges, ymd, type DateRange } from '@/features/dashboard/format';
 import { insightsApi, type MonthInsights } from '@/features/dashboard/insights';
+import { financialMonthOf, financialMonthRange, normalizeStartDay, shiftMonthKey } from '@/features/dashboard/financial-month';
+import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import { todayInTimeZone } from '@/utils/helpers/today';
 
 const RECURRING_PAGE_SIZE = 200;
 
-/** Résumé d’une période du mois, calculé par l’API (`GET /api/insights/month`, sans pagination). */
+/** Résumé d’une période du mois, calculé par l’API (`GET /api/insights/month`, sans pagination) ; `from` est le début du mois financier. */
 function loadPeriod(range: DateRange, currency: string): Promise<MonthInsights> {
     return insightsApi.month(range.from.slice(0, 7), currency, range.to);
 }
 
 /**
- * Chiffres du mois pour le tableau de bord : résumé du mois en cours jusqu’à aujourd’hui et de la même période
- * du mois précédent (calculés côté serveur, sans troncature), et modèles récurrents actifs dont l’échéance
+ * Chiffres du mois pour le tableau de bord : résumé du mois en cours (mois financier des réglages) jusqu’à aujourd’hui
+ * et de la même période du mois précédent (calculés côté serveur, sans troncature), et modèles récurrents actifs dont l’échéance
  * tombe dans les 30 prochains jours. Rechargé quand la devise du résumé change.
  * @param currency Devise des chiffres (celle du compte principal).
  */
 export function useDashboardMonth(currency: Readonly<Ref<string>>) {
-    const ranges = monthToDateRanges();
-    const today = new Date();
+    // « Aujourd'hui » dans le fuseau des réglages, pas celui du navigateur ; mois selon le jour de début du mois financier.
+    const settings = useUserSettingsStore().current;
+    const todayYmd = todayInTimeZone(settings.timezone);
+    const startDay = normalizeStartDay(settings.financialMonthStartDay);
+    const ranges = monthToDateRanges(todayYmd, startDay);
+    const month = financialMonthOf(todayYmd, startDay);
+    /** Mois financier complet en cours et précédent (libellés « 25 nov. – 24 déc. » quand S ≠ 1). */
+    const periods = { current: financialMonthRange(month, startDay), previous: financialMonthRange(shiftMonthKey(month, -1), startDay) };
+    const [y, m, d] = todayYmd.split('-').map(Number);
     const upcomingRange: DateRange = {
-        from: ymd(today),
-        to: ymd(new Date(today.getFullYear(), today.getMonth(), today.getDate() + DASHBOARD_UPCOMING_DAYS))
+        from: todayYmd,
+        to: ymd(new Date(y, m - 1, d + DASHBOARD_UPCOMING_DAYS))
     };
 
     const loading = ref(true);
@@ -59,5 +69,18 @@ export function useDashboardMonth(currency: Readonly<Ref<string>>) {
     });
     watch(currency, () => void load());
 
-    return { ranges, upcomingRange, loading, failed, current, previous, expenses, incomes, reload: load };
+    return {
+        today: todayYmd,
+        startDay,
+        periods,
+        ranges,
+        upcomingRange,
+        loading,
+        failed,
+        current,
+        previous,
+        expenses,
+        incomes,
+        reload: load
+    };
 }

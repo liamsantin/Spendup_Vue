@@ -1,5 +1,6 @@
 import { isBalanceHidden } from '@/features/accounts/format';
 import type { Account, Currency } from '@/features/accounts/types';
+import { addDaysToYmd, daysBetweenYmd, financialMonthOf, financialMonthRange, shiftMonthKey } from '@/features/dashboard/financial-month';
 
 export type CurrencyTotal = {
     currency: Currency;
@@ -51,23 +52,41 @@ function pad(n: number): string {
     return String(n).padStart(2, '0');
 }
 
+/** Jours entre `today` et `value` (`YYYY-MM-DD`) : 0 aujourd’hui, 1 demain, −1 hier. */
+export function daysFromToday(value: string, today: string): number {
+    return Math.round((toLocalDay(value).getTime() - toLocalDay(today).getTime()) / 86_400_000);
+}
+
 export function ymd(date: Date): string {
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 export type DateRange = { from: string; to: string };
 
+/** Jour calendaire `YYYY-MM-DD` → date locale (minuit). Une `Date` est rendue telle quelle. */
+function toLocalDay(value: string | Date): Date {
+    if (value instanceof Date) return value;
+    const [y, m, d] = value.slice(0, 10).split('-').map(Number);
+    return new Date(y, m - 1, d);
+}
+
 /**
- * Mois en cours jusqu’à aujourd’hui, et même période du mois précédent
- * (du 1er au même jour, borné à la fin du mois : comparer un 10 octobre à un 10 septembre, pas à tout septembre).
+ * Mois en cours jusqu’à aujourd’hui, et même période du mois précédent (autant de jours depuis le début du mois,
+ * bornée à la fin de ce mois : comparer un 10 octobre à un 10 septembre, pas à tout septembre).
+ * Le mois suit le mois financier de l’utilisateur (`financialMonthStartDay`) : avec S = 25, le 3 décembre est dans
+ * la période du 25 novembre au 24 décembre. S = 1 : le mois civil.
+ * @param today Jour courant : `YYYY-MM-DD` dans le fuseau des réglages (`todayInTimeZone`), ou une date locale.
+ * @param startDay Jour de début du mois financier (1 à 28).
  */
-export function monthToDateRanges(now = new Date()): { current: DateRange; previous: DateRange } {
-    const day = now.getDate();
-    const prevStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-    const prevLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+export function monthToDateRanges(today: string | Date = new Date(), startDay = 1): { current: DateRange; previous: DateRange } {
+    const todayYmd = ymd(toLocalDay(today));
+    const month = financialMonthOf(todayYmd, startDay);
+    const current = financialMonthRange(month, startDay);
+    const previous = financialMonthRange(shiftMonthKey(month, -1), startDay);
+    const sameDay = addDaysToYmd(previous.from, daysBetweenYmd(current.from, todayYmd));
     return {
-        current: { from: ymd(new Date(now.getFullYear(), now.getMonth(), 1)), to: ymd(now) },
-        previous: { from: ymd(prevStart), to: ymd(new Date(prevStart.getFullYear(), prevStart.getMonth(), Math.min(day, prevLastDay))) }
+        current: { from: current.from, to: todayYmd },
+        previous: { from: previous.from, to: sameDay < previous.to ? sameDay : previous.to }
     };
 }
 

@@ -1,7 +1,9 @@
-import { formatSwissNumber } from '@/features/accounts/format';
+import { formatAccountBalance, withAmountSign } from '@/features/accounts/format';
+import type { Currency } from '@/features/accounts/types';
 import { occurrenceDays } from '@/features/calendar/dates';
 import { LAMAL_COMPARISON_PATH } from '@/features/insurance/lamal';
 import type { CalendarEvent, CalendarOccurrence, CalendarTone } from '@/features/calendar/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const SOURCE_TONES: Record<string, CalendarTone> = {
     recurringIncome: 'income',
@@ -203,21 +205,25 @@ export function upcomingOutflows(
 
 /** Montant suisse avec devise ; `signed` préfixe `+` ou `−`. */
 export function formatOccurrenceAmount(amount: number, currency: string, signed = true): string {
-    const formatted = `${formatSwissNumber(Math.abs(amount))} ${currency}`;
+    const formatted = formatAccountBalance(Math.abs(amount), currency as Currency);
     if (!signed) return formatted;
-    return `${amount < 0 ? '−' : '+'}${formatted}`;
+    return withAmountSign(amount < 0 ? '−' : '+', formatted);
 }
 
 /** Heure de début locale (`HH:mm` selon la langue) ; null pour une journée entière. */
 export function occurrenceTime(occurrence: CalendarOccurrence, locale: string): string | null {
     if (occurrence.isFullDay || !occurrence.startUtc) return null;
-    return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(new Date(occurrence.startUtc));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { hour: '2-digit', minute: '2-digit' }).format(
+        new Date(occurrence.startUtc)
+    );
 }
 
 /** Heures de début et de fin locales (« 09:00 – 10:30 ») ; null pour une journée entière. */
 export function occurrenceTimeRange(occurrence: CalendarOccurrence, locale: string): string | null {
     const start = occurrenceTime(occurrence, locale);
     if (!start || !occurrence.endUtc || occurrence.endUtc === occurrence.startUtc) return start;
-    const end = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(new Date(occurrence.endUtc));
+    const end = new Intl.DateTimeFormat(resolveFormatLocale(locale), { hour: '2-digit', minute: '2-digit' }).format(
+        new Date(occurrence.endUtc)
+    );
     return `${start} – ${end}`;
 }

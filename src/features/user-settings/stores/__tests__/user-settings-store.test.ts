@@ -95,4 +95,36 @@ describe('useUserSettingsStore draft', () => {
             trustedDeviceDurationDays: 365
         });
     });
+
+    it('saveDraft borne les réglages de planification et envoie les listes du menu', async () => {
+        getSettings.mockResolvedValue({ ...USER_SETTINGS_DEFAULTS });
+        patchSettings.mockImplementation(async (patch: object) => ({ ...USER_SETTINGS_DEFAULTS, ...patch }));
+        const store = useUserSettingsStore();
+
+        await store.ensureLoaded();
+        store.draft.budgetAlertThreshold = 30;
+        store.draft.hiddenModules = ['tools', 'dashboard'];
+        expect(store.isDirty).toBe(true);
+        await store.saveDraft();
+
+        expect(patchSettings).toHaveBeenCalledWith({ budgetAlertThreshold: 50, hiddenModules: ['tools'] });
+        expect(store.current.hiddenModules).toEqual(['tools']);
+        expect(store.isDirty).toBe(false);
+    });
+
+    it('patchSettings (ordre du menu) garde les autres modifications du brouillon', async () => {
+        getSettings.mockResolvedValue({ ...USER_SETTINGS_DEFAULTS });
+        patchSettings.mockImplementation(async (patch: object) => ({ ...USER_SETTINGS_DEFAULTS, ...patch }));
+        const store = useUserSettingsStore();
+
+        await store.ensureLoaded();
+        store.draft.dueSoonDays = 14;
+        await store.patchSettings({ navOrder: ['wealth', 'finances'] });
+
+        expect(patchSettings).toHaveBeenCalledWith({ navOrder: ['wealth', 'finances'] });
+        expect(store.current.navOrder).toEqual(['wealth', 'finances']);
+        expect(store.draft.navOrder).toEqual(['wealth', 'finances']);
+        expect(store.draft.dueSoonDays).toBe(14);
+        expect(store.isDirty).toBe(true);
+    });
 });

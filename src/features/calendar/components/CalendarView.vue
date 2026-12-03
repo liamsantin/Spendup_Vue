@@ -60,7 +60,10 @@ import {
 } from '@/features/calendar/types';
 import type { PlacedSpan } from '@/features/calendar/timegrid';
 import { SETTINGS_PATHS } from '@/features/user-settings/settings-paths';
+import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import { useTodayYmd } from '@/utils/helpers/today';
 import { AppError } from '@/utils/errors/app-error';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 /** L'agenda charge 30 jours de plus à chaque fois, jusqu'à un an (fenêtre maximale de l'API). */
 const AGENDA_STEP_DAYS = 30;
@@ -74,9 +77,11 @@ const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const { preferences, load: loadPreferences } = useCalendarPreferences();
+const userSettings = useUserSettingsStore();
 
-const todayYmd = ymdOf(new Date());
-const selected = ref(todayYmd);
+/** « Aujourd'hui » dans le fuseau des réglages (pas celui du navigateur), recalculé après minuit. */
+const todayYmd = useTodayYmd(() => userSettings.current.timezone);
+const selected = ref(todayYmd.value);
 const agendaSpan = ref(AGENDA_STEP_DAYS);
 
 const weekStartsOn = computed(() => preferences.value?.weekStartsOn ?? 1);
@@ -271,7 +276,11 @@ const byDay = computed(() => groupByDay(items.value));
 const monthPrefix = computed(() => selected.value.slice(0, 7));
 const selectedItems = computed(() => byDay.value.get(selected.value) ?? []);
 const selectedTitle = computed(() =>
-    capitalize(new Intl.DateTimeFormat(locale.value, { weekday: 'long', day: 'numeric', month: 'long' }).format(parseYmd(selected.value)))
+    capitalize(
+        new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'long', day: 'numeric', month: 'long' }).format(
+            parseYmd(selected.value)
+        )
+    )
 );
 
 // ── vue Agenda ──
@@ -296,7 +305,11 @@ function capitalize(label: string): string {
 
 function rangeTitle(first: string, last: string): string {
     const sameYear = first.slice(0, 4) === last.slice(0, 4);
-    const format = new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: sameYear ? 'long' : 'short', year: 'numeric' });
+    const format = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), {
+        day: 'numeric',
+        month: sameYear ? 'long' : 'short',
+        year: 'numeric'
+    });
     return format.formatRange(parseYmd(first), parseYmd(last));
 }
 
@@ -304,9 +317,12 @@ const title = computed(() => {
     switch (view.value) {
         case 'day':
             return capitalize(
-                new Intl.DateTimeFormat(locale.value, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(
-                    parseYmd(selected.value)
-                )
+                new Intl.DateTimeFormat(resolveFormatLocale(locale.value), {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(parseYmd(selected.value))
             );
         case 'week':
         case 'agenda':
@@ -315,7 +331,9 @@ const title = computed(() => {
             return String(year.value);
         default:
             return capitalize(
-                new Intl.DateTimeFormat(locale.value, { month: 'long', year: 'numeric' }).format(new Date(year.value, month.value, 1))
+                new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'long', year: 'numeric' }).format(
+                    new Date(year.value, month.value, 1)
+                )
             );
     }
 });
@@ -341,7 +359,7 @@ function shift(delta: number) {
 }
 
 function goToday() {
-    selected.value = todayYmd;
+    selected.value = todayYmd.value;
     agendaSpan.value = AGENDA_STEP_DAYS;
 }
 
@@ -382,7 +400,7 @@ function openDay(ymd: string) {
 const formOpen = ref(false);
 const editing = ref<CalendarOccurrence | null>(null);
 const draft = ref<{ date: string; time: string | null; endTime: string | null; title: string }>({
-    date: todayYmd,
+    date: todayYmd.value,
     time: null,
     endTime: null,
     title: ''

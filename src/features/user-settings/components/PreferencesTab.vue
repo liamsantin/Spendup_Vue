@@ -7,6 +7,8 @@ import { useUserSettingsStore } from '@/features/user-settings/stores/user-setti
 import PreferencesRegionalCard from '@/features/user-settings/components/preferences/PreferencesRegionalCard.vue';
 import PreferencesThemeColorsCard from '@/features/user-settings/components/preferences/PreferencesThemeColorsCard.vue';
 import PreferencesDashboardCard from '@/features/user-settings/components/preferences/PreferencesDashboardCard.vue';
+import PreferencesPlanningCard from '@/features/user-settings/components/preferences/PreferencesPlanningCard.vue';
+import PreferencesModulesCard from '@/features/user-settings/components/preferences/PreferencesModulesCard.vue';
 
 const store = useUserSettingsStore();
 const { draft, isDirty, draftReady, saving } = storeToRefs(store);
@@ -76,6 +78,8 @@ defineExpose({
             <PreferencesRegionalCard v-model="draft" />
             <PreferencesThemeColorsCard v-model="draft" />
             <PreferencesDashboardCard v-model="draft" />
+            <PreferencesPlanningCard v-model="draft" />
+            <PreferencesModulesCard v-model="draft" />
         </div>
     </div>
 </template>

@@ -23,6 +23,7 @@ import { useUserSettingsStore } from '@/features/user-settings';
 import { useTodayYmd } from '@/utils/helpers/today';
 import { TRANSACTION_LABEL_MAX, type TransactionType } from '@/features/transactions/types';
 import type { TransactionFormFields } from '@/features/transactions/payload';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -111,7 +112,7 @@ const canCreatePaymentMethod = computed(() => {
 /** Devise affichée en suffixe gris du champ montant : celle du compte choisi (CHF par défaut). */
 const amountCurrency = computed(() => {
     const account = accountsStore.accounts.find((item) => item.publicId === props.form.accountPublicId);
-    return account?.currency ?? 'CHF';
+    return account?.currency ?? userCurrency();
 });
 
 const recurrenceAmountHint = computed(() => {

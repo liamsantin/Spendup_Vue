@@ -23,6 +23,7 @@ import {
 } from '@/features/aids/catalogue';
 import { AID_CANTONS, AID_FEDERAL, AID_THEMES, type AidEntry, type AidTheme, type LegalParameter } from '@/features/aids/types';
 import { useAuthStore } from '@/features/auth';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const auth = useAuthStore();
@@ -62,7 +63,7 @@ const visible = computed(() =>
 );
 const groups = computed(() => groupAidsByTheme(visible.value));
 
-const dateFormat = computed(() => new Intl.DateTimeFormat(locale.value, { dateStyle: 'long' }));
+const dateFormat = computed(() => new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'long' }));
 const verified = (entry: AidEntry): string => dateFormat.value.format(new Date(`${entry.verifiedAt}T12:00:00`));
 
 function scopeLabel(entry: AidEntry): string {

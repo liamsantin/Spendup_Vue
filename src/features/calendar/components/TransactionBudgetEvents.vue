@@ -8,6 +8,7 @@ import { onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { calendarApi } from '@/features/calendar/api';
 import type { CalendarTransactionBudgetEvent } from '@/features/calendar/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{ transactionPublicId: string; disabled?: boolean }>();
 
@@ -47,7 +48,7 @@ function detach(item: CalendarTransactionBudgetEvent) {
 }
 
 function period(item: CalendarTransactionBudgetEvent): string {
-    const format = new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const format = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { day: 'numeric', month: 'short', timeZone: 'UTC' });
     const day = (ymd: string) => format.format(new Date(`${ymd}T00:00:00Z`));
     return item.from === item.to ? day(item.from) : `${day(item.from)} – ${day(item.to)}`;
 }

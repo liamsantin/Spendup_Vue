@@ -2,7 +2,6 @@ import { formatAccountBalance } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
 import {
     BUDGET_ALERT_OVER_PERCENT,
-    BUDGET_ALERT_WARN_PERCENT,
     BUDGET_CURRENCIES,
     BUDGET_PERIODES,
     type Budget,
@@ -11,6 +10,7 @@ import {
     type ListBudgetsQuery
 } from '@/features/budgets/types';
 import { matchesSearchTokens } from '@/utils/helpers/text-search';
+import { resolveFormatLocale, userBudgetAlertThreshold } from '@/features/user-settings/display-preferences';
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -49,7 +49,7 @@ export function formatCalendarDate(value: string | null | undefined, locale?: st
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
     if (!match) return value;
     const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 export function formatBudgetAmount(amount: number, currency: string, locale?: string): string {
@@ -57,7 +57,7 @@ export function formatBudgetAmount(amount: number, currency: string, locale?: st
 }
 
 export function formatPercentUsed(value: number, locale?: string): string {
-    return `${new Intl.NumberFormat(locale || undefined, {
+    return `${new Intl.NumberFormat(resolveFormatLocale(locale), {
         maximumFractionDigits: 2,
         minimumFractionDigits: 0
     }).format(value)} %`;
@@ -70,10 +70,18 @@ export function budgetBarWidth(budget: Pick<Budget, 'isCurrent' | 'percentUsed'>
 
 export type BudgetProgressTone = 'idle' | 'ok' | 'warn' | 'over';
 
-export function budgetProgressTone(budget: Pick<Budget, 'isActive' | 'isCurrent' | 'percentUsed' | 'remainingAmount'>): BudgetProgressTone {
+/**
+ * Teinte de la jauge : `warn` dès le seuil d'alerte de l'utilisateur (`budgetAlertThreshold`, 80 % par défaut),
+ * `over` à 100 % ou au-delà.
+ * @param warnPercent Seuil d'avertissement ; par défaut celui des réglages.
+ */
+export function budgetProgressTone(
+    budget: Pick<Budget, 'isActive' | 'isCurrent' | 'percentUsed' | 'remainingAmount'>,
+    warnPercent = userBudgetAlertThreshold()
+): BudgetProgressTone {
     if (!budget.isActive || !budget.isCurrent) return 'idle';
     if (budget.remainingAmount < 0 || budget.percentUsed >= BUDGET_ALERT_OVER_PERCENT) return 'over';
-    if (budget.percentUsed >= BUDGET_ALERT_WARN_PERCENT) return 'warn';
+    if (budget.percentUsed >= warnPercent) return 'warn';
     return 'ok';
 }
 
@@ -169,7 +177,7 @@ export function endOfMonthYmd(today = todayLocalYmd()): string {
  */
 export function formatBudgetMonth(locale?: string, today = todayLocalYmd()): string {
     const [y, m] = today.split('-').map(Number);
-    const month = new Intl.DateTimeFormat(locale || undefined, { month: 'long' }).format(new Date(y, m - 1, 1, 12));
+    const month = new Intl.DateTimeFormat(resolveFormatLocale(locale), { month: 'long' }).format(new Date(y, m - 1, 1, 12));
     if (!(locale ?? '').toLowerCase().startsWith('fr')) return month;
     return /^[aeiouyàâéèêëîïôöûüh]/i.test(month) ? `d’${month}` : `de ${month}`;
 }

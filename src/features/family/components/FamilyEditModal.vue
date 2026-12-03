@@ -5,6 +5,7 @@ import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { FAMILY_CURRENCIES, FAMILY_DESCRIPTION_MAX_LENGTH, FAMILY_NAME_MAX_LENGTH } from '@/features/family/rules';
 import { useFamilyStore } from '@/features/family/stores/family-store';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{ modelValue: boolean }>();
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
@@ -14,7 +15,7 @@ const store = useFamilyStore();
 
 const name = ref('');
 const description = ref('');
-const currency = ref('CHF');
+const currency = ref<string>(userCurrency());
 const currencyItems = FAMILY_CURRENCIES.map((value) => ({ title: value, value }));
 
 const open = computed({

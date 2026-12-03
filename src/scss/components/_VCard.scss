@@ -40,11 +40,3 @@
         }
     }
 }
-
-// Theme cards
-.cardBordered {
-    .v-card {
-        box-shadow: none !important;
-        border: 1px solid rgb(var(--v-theme-borderColor));
-    }
-}

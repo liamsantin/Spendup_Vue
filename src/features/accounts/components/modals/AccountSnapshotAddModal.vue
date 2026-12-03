@@ -7,10 +7,12 @@ import { useDisplay } from 'vuetify';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
-import { parseAccountAmount, snapshotAtForUpdate, snapshotIsoToYmd, todayYmd, ymdToSnapshotIso } from '@/features/accounts/format';
+import { parseAccountAmount, snapshotAtForUpdate, snapshotIsoToYmd, ymdToSnapshotIso } from '@/features/accounts/format';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import type { AccountBalanceSnapshot, CreateBalanceSnapshotPayload, UpdateBalanceSnapshotPayload } from '@/features/accounts/types';
 import AccountSnapshotForm from '@/features/accounts/components/forms/AccountSnapshotForm.vue';
+import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import { todayInTimeZone } from '@/utils/helpers/today';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -24,6 +26,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const settings = useUserSettingsStore();
 const { smAndDown } = useDisplay();
 const store = useAccountsStore();
 
@@ -41,7 +44,7 @@ type SnapshotFormModel = {
 function emptyForm(): SnapshotFormModel {
     return {
         balance: 0,
-        snapshotAt: todayYmd(),
+        snapshotAt: todayInTimeZone(settings.current.timezone),
         note: ''
     };
 }

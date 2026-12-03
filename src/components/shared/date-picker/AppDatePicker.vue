@@ -7,6 +7,8 @@ defineOptions({ name: 'AppDatePicker' });
 
 import { computed, ref } from 'vue';
 import { CalendarIcon } from 'vue-tabler-icons';
+import { i18n } from '@/plugins/i18n';
+import { isoToVuetifyFirstDayOfWeek, resolveFormatLocale, userFirstDayOfWeek } from '@/features/user-settings/display-preferences';
 
 const props = withDefaults(
     defineProps<{
@@ -49,9 +51,11 @@ const emit = defineEmits<{
 
 const menuOpen = ref(false);
 
-const displayFormatter = new Intl.DateTimeFormat('fr-FR', {
-    dateStyle: 'medium'
-});
+/** Locale de format des réglages (`fr-CH`…), alignée sur la langue affichée. */
+const displayFormatter = computed(() => new Intl.DateTimeFormat(resolveFormatLocale(i18n.global.locale.value), { dateStyle: 'medium' }));
+
+/** Premier jour de semaine des réglages (ISO 1–7), converti pour Vuetify (0 = dimanche). */
+const firstDayOfWeek = computed(() => isoToVuetifyFirstDayOfWeek(userFirstDayOfWeek()));
 
 function parseYmd(value: string | null | undefined): Date | null {
     if (!value) return null;
@@ -85,7 +89,7 @@ function toYmd(value: unknown): string | null {
 
 const displayValue = computed(() => {
     const date = parseYmd(props.modelValue);
-    return date ? displayFormatter.format(date) : '';
+    return date ? displayFormatter.value.format(date) : '';
 });
 
 const pickerValue = computed(() => parseYmd(props.modelValue));
@@ -129,6 +133,7 @@ function clear() {
             :min="min"
             :max="max"
             :show-adjacent-months="showAdjacentMonths"
+            :first-day-of-week="firstDayOfWeek"
             @update:model-value="onPick"
         />
     </v-menu>

@@ -18,6 +18,7 @@ import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import { useNotificationsStore } from '@/features/notifications/stores/notifications-store';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 export function useDashboardOverview() {
     const { t, locale } = useI18n();
@@ -45,7 +46,7 @@ export function useDashboardOverview() {
     });
 
     const todayLabel = computed(() =>
-        new Intl.DateTimeFormat(locale.value, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
+        new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
     );
 
     const showBalance = computed(() => settings.current.showBalanceOnDashboard);

@@ -9,6 +9,7 @@ import { calendarApi } from '@/features/calendar/api';
 import { addDaysYmd, parseYmd } from '@/features/calendar/dates';
 import { browserTimezone, EVENT_TITLE_MAX, localToUtcIso } from '@/features/calendar/payload';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     ymd: string;
@@ -33,7 +34,9 @@ const saving = ref(false);
 const error = ref<string | null>(null);
 
 const when = computed(() => {
-    const day = new Intl.DateTimeFormat(locale.value, { weekday: 'short', day: 'numeric', month: 'short' }).format(parseYmd(props.ymd));
+    const day = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'short', day: 'numeric', month: 'short' }).format(
+        parseYmd(props.ymd)
+    );
     return `${day} · ${props.time}${props.endTime ? ` – ${props.endTime}` : ''}`;
 });
 

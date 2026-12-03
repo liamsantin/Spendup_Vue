@@ -10,6 +10,7 @@ import { formatOccurrenceAmount } from '@/features/calendar/occurrences';
 import { HEAT_LEVELS, heatLevel, heatScale, monthTotals, yearMonthCells } from '@/features/calendar/year';
 import type { CalendarYear, CalendarYearDay } from '@/features/calendar/types';
 import { parseYmd } from '@/features/calendar/dates';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     year: number;
@@ -36,14 +37,14 @@ const weekdays = computed(() => {
     const start = (props.weekStartsOn ?? 1) % 7;
     // 2023-01-01 est un dimanche : on part de là pour nommer les jours dans l'ordre de la semaine.
     return Array.from({ length: 7 }, (_, i) =>
-        new Intl.DateTimeFormat(locale.value, { weekday: 'narrow' }).format(new Date(2023, 0, 1 + ((start + i) % 7)))
+        new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'narrow' }).format(new Date(2023, 0, 1 + ((start + i) % 7)))
     );
 });
 
 const months = computed(() =>
     Array.from({ length: 12 }, (_, month) => ({
         month,
-        name: new Intl.DateTimeFormat(locale.value, { month: 'long' }).format(new Date(props.year, month, 1)),
+        name: new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'long' }).format(new Date(props.year, month, 1)),
         cells: yearMonthCells(props.year, month, props.weekStartsOn ?? 1),
         total: totals.value[month]!
     }))
@@ -54,7 +55,9 @@ function money(amount: number): string {
 }
 
 function dayLabel(ymd: string): string {
-    const date = new Intl.DateTimeFormat(locale.value, { weekday: 'long', day: 'numeric', month: 'long' }).format(parseYmd(ymd));
+    const date = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'long', day: 'numeric', month: 'long' }).format(
+        parseYmd(ymd)
+    );
     const day = byDate.value.get(ymd);
     if (!day) return `${date} : ${t('calendarPage.year.items', { n: 0 }, 0)}`;
     const parts = [t('calendarPage.year.items', { n: day.count }, day.count)];

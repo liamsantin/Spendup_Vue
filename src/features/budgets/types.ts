@@ -65,5 +65,5 @@ export const BUDGET_CURRENCIES: BudgetCurrency[] = ['CHF', 'EUR', 'USD', 'GBP'];
 
 export const BUDGET_NAME_MAX = 150;
 
-export const BUDGET_ALERT_WARN_PERCENT = 80;
+/** Avertissement : seuil réglé par l'utilisateur (`budgetAlertThreshold`, 80 par défaut), lu par `userBudgetAlertThreshold()`. */
 export const BUDGET_ALERT_OVER_PERCENT = 100;

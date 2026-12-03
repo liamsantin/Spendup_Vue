@@ -13,8 +13,10 @@ import { formatAccountBalance } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
 import { DASHBOARD_MASKED_AMOUNT } from '@/features/dashboard/format';
 import { monthKey, monthStart, shiftMonth, spendingSegments, type MonthFlows } from '@/features/dashboard/insights';
+import { financialMonthRange, formatFinancialPeriod } from '@/features/dashboard/financial-month';
 import { groupExpensesByKind, monthTransactionsQuery, SPENDING_KIND_COLORS } from '@/features/dashboard/month-page';
 import { useMonthInsights } from '@/features/dashboard/composables/useMonthInsights';
+import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     month: string;
@@ -22,26 +24,34 @@ const props = defineProps<{
     currency?: string | null;
     hideAmounts: boolean;
     findCategory: Parameters<typeof groupExpensesByKind>[1];
+    /** Mois financier en cours (`YYYY-MM`) ; absent = mois civil en cours. */
+    currentMonth?: string;
+    /** Jour de début du mois financier (1 à 28) ; 1 ou absent = mois civil. */
+    startDay?: number;
 }>();
 
 const emit = defineEmits<{ 'update:month': [month: string] }>();
 
 const { t, locale } = useI18n();
 
-const current = monthKey();
+const current = computed(() => props.currentMonth ?? monthKey());
 const { data, loading, failed, reload } = useMonthInsights(toRef(props, 'month'), toRef(props, 'currency'));
 
-const monthTitle = computed(() =>
-    new Intl.DateTimeFormat(locale.value, { month: 'long', year: 'numeric' }).format(monthStart(props.month))
-);
+/** « décembre 2026 », ou la période « 25 nov. – 24 déc. 2026 » quand le mois financier ne commence pas le 1er. */
+const monthTitle = computed(() => {
+    const formatLocale = resolveFormatLocale(locale.value);
+    if (props.startDay && props.startDay > 1)
+        return formatFinancialPeriod(financialMonthRange(props.month, props.startDay), formatLocale, true);
+    return new Intl.DateTimeFormat(formatLocale, { month: 'long', year: 'numeric' }).format(monthStart(props.month));
+});
 
-function money(amount: number, cur: string = data.value?.currency ?? props.currency ?? 'CHF'): string {
+function money(amount: number, cur: string = data.value?.currency ?? props.currency ?? userCurrency()): string {
     if (props.hideAmounts) return DASHBOARD_MASKED_AMOUNT;
     return formatAccountBalance(amount, cur as Currency, locale.value);
 }
 
 function percent(share: number): string {
-    return new Intl.NumberFormat(locale.value, { style: 'percent', maximumFractionDigits: 0 }).format(share);
+    return new Intl.NumberFormat(resolveFormatLocale(locale.value), { style: 'percent', maximumFractionDigits: 0 }).format(share);
 }
 
 function rate(flows: MonthFlows): string {

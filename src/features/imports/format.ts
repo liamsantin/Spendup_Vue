@@ -16,6 +16,7 @@ import {
     type ImportSourceType,
     type ImportStatus
 } from '@/features/imports/types';
+import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 
 export function isImportStatus(value: unknown): value is ImportStatus {
     return typeof value === 'string' && IMPORT_STATUSES.includes(value as ImportStatus);
@@ -130,7 +131,7 @@ export function validateImportFile(
 /** Montant signé d’une ligne (négatif = dépense), `—` si absent. */
 export function formatImportAmount(amount: number | null | undefined, currency: string | null | undefined, locale?: string): string {
     if (amount == null || !Number.isFinite(amount)) return '—';
-    return formatAccountBalance(amount, (currency || 'CHF') as Currency, locale);
+    return formatAccountBalance(amount, (currency || userCurrency()) as Currency, locale);
 }
 
 export function importAmountTone(amount: number | null | undefined): 'is-debit' | 'is-credit' | null {
@@ -143,7 +144,7 @@ export function formatImportTimestamp(value: string | null | undefined, locale?:
     if (!value) return '';
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return value;
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 /** Problème bloquant sur la devise : non éditable, seule issue « Ignorer ». */

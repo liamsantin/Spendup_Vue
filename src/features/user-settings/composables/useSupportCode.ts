@@ -1,6 +1,7 @@
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAuthStore, type SupportCode, type SupportCodeStatus } from '@/features/auth';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 /** Durée d’affichage du libellé « Copié » sur le bouton. */
 const COPIED_FEEDBACK_MS = 2000;
@@ -25,7 +26,7 @@ export function useSupportCode() {
 
     const dateFormatter = computed(
         () =>
-            new Intl.DateTimeFormat(locale.value, {
+            new Intl.DateTimeFormat(resolveFormatLocale(locale.value), {
                 dateStyle: 'medium',
                 timeStyle: 'short'
             })

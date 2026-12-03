@@ -31,6 +31,7 @@ import {
     type TimedBlock
 } from '@/features/calendar/timegrid';
 import type { CalendarOccurrence } from '@/features/calendar/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const DRAG_THRESHOLD_PX = 4;
 
@@ -95,7 +96,7 @@ function hourLabel(hour: number, timeZone?: string): string {
     if ((props.hour24 ?? true) && !timeZone) return minutesToHhmm(hour * 60);
     const date = new Date();
     date.setHours(hour, 0, 0, 0);
-    return new Intl.DateTimeFormat(locale.value, {
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), {
         hour: props.hour24 === false ? 'numeric' : '2-digit',
         minute: '2-digit',
         hour12: props.hour24 === false,
@@ -120,9 +121,13 @@ const columns = computed(() =>
         const date = parseYmd(ymd);
         return {
             ymd,
-            weekday: new Intl.DateTimeFormat(locale.value, { weekday: 'short' }).format(date),
+            weekday: new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'short' }).format(date),
             day: date.getDate(),
-            fullLabel: new Intl.DateTimeFormat(locale.value, { weekday: 'long', day: 'numeric', month: 'long' }).format(date),
+            fullLabel: new Intl.DateTimeFormat(resolveFormatLocale(locale.value), {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            }).format(date),
             layout: layoutDay(props.byDay.get(ymd) ?? [], ymd)
         };
     })

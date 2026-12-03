@@ -37,6 +37,7 @@ import type { RecurringKind } from '@/features/recurring-payments/types';
 import type { RecurringTypePick } from '@/features/recurring-payments/components/forms/RecurringTypeChoice.vue';
 import { useAccountsStore } from '@/features/accounts';
 import { useCreateFromQuery } from '@/components/shared/board/useCreateFromQuery';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const TABS = ['all', 'expenses', 'incomes', 'upcoming'] as const;
 type DueSettlement = 'all' | 'planned' | 'settled';
@@ -116,7 +117,7 @@ const pageSubtitle = computed(() => {
     const monthPrefix = todayLocalYmd().slice(0, 7);
     const dues = scoped.filter((item) => item.isActive && item.nextDueDate?.startsWith(monthPrefix)).length;
     const [y, m] = monthPrefix.split('-').map(Number);
-    const month = new Intl.DateTimeFormat(locale.value || undefined, { month: 'long' }).format(new Date(y, m - 1, 1, 12));
+    const month = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'long' }).format(new Date(y, m - 1, 1, 12));
     return [
         t('recurrencesPage.hero.active', { count: active }, active),
         t('recurrencesPage.hero.duesInMonth', { count: dues, month }, dues)

@@ -23,7 +23,7 @@
                 </template>
             </div>
 
-            <div class="su-figs dash-figs" role="group" :aria-label="t('dashboard.month.title', { month: monthLabel })">
+            <div class="su-figs dash-figs" role="group" :aria-label="t(monthTextKey('title'), { month: monthLabel })">
                 <div v-for="kpi in monthKpis" :key="kpi.id" class="su-fig">
                     <p class="su-fig__label">{{ kpi.label }}</p>
                     <p class="su-fig__num" :class="[kpi.positive ? 'su-pos' : '', { 'is-loading': month.loading.value }]">
@@ -51,7 +51,8 @@
         <!-- ── grille 12 colonnes : 7 | 5 ── -->
         <div class="su-g12 dash-main">
             <div class="dash-col dash-col--main">
-                <MonthRemainingCard :currency="currency" :hide-amounts="hideAmounts" />
+                <!-- Vue par défaut « transactions » : les transactions récentes passent en tête, le reste du mois dessous. -->
+                <MonthRemainingCard v-if="defaultDashboardView !== 'transactions'" :currency="currency" :hide-amounts="hideAmounts" />
 
                 <DashboardBudgetsCard v-if="defaultDashboardView === 'budget'" :hide-amounts="hideAmounts" />
 
@@ -87,10 +88,12 @@
                     </div>
                 </section>
 
+                <MonthRemainingCard v-if="defaultDashboardView === 'transactions'" :currency="currency" :hide-amounts="hideAmounts" />
+
                 <section class="su-section">
                     <header class="su-section__head">
                         <h2>{{ t('dashboard.spending.title') }}</h2>
-                        <p>{{ t('dashboard.spending.subtitle', { month: monthLabel }) }}</p>
+                        <p>{{ t(monthTextKey('spendingSubtitle'), { month: monthLabel }) }}</p>
                     </header>
 
                     <div v-if="month.loading.value" class="su-loading"><span class="su-spin" /></div>
@@ -186,13 +189,16 @@ import { DashboardSavingsGoalsCard } from '@/features/savings-goals';
 import { SAVINGS_GOALS_PATHS } from '@/features/savings-goals/paths';
 import { RECURRENCES_PATHS } from '@/features/recurring-payments/paths';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 import MonthRemainingCard from '@/features/dashboard/components/MonthRemainingCard.vue';
 import { useDashboardMonth } from '@/features/dashboard/composables/useDashboardMonth';
 import { useDashboardOverview } from '@/features/dashboard/composables/useDashboardOverview';
 import type { MonthInsights } from '@/features/dashboard/insights';
+import { formatFinancialPeriod } from '@/features/dashboard/financial-month';
 import {
     DASHBOARD_MASKED_AMOUNT,
     DASHBOARD_UPCOMING_DAYS,
+    daysFromToday,
     formatShortDayMonth,
     percentChange,
     splitHeroAmount,
@@ -228,12 +234,34 @@ const {
     categoryById,
     accountById
 } = useDashboardOverview();
-/** Les chiffres du mois sont dans la devise du compte principal (CHF par défaut). */
-const currency = computed<Currency>(() => primaryCurrency.value ?? 'CHF');
+/** Les chiffres du mois sont dans la devise du compte principal (sinon la devise par défaut des réglages). */
+const currency = computed<Currency>(() => primaryCurrency.value ?? userCurrency());
 
 const month = useDashboardMonth(currency);
 
-const monthLabel = computed(() => new Intl.DateTimeFormat(locale.value, { month: 'long' }).format(new Date()));
+/** Mois financier (jour de début ≠ 1) : libellés de période « 25 nov. – 24 déc. » et phrases adaptées. */
+const financialPeriod = month.startDay !== 1;
+
+const monthLabel = computed(() =>
+    financialPeriod
+        ? formatFinancialPeriod(month.periods.current, resolveFormatLocale(locale.value))
+        : new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'long' }).format(new Date())
+);
+
+const MONTH_TEXT_KEYS = {
+    title: 'dashboard.month.title',
+    income: 'dashboard.month.income',
+    expense: 'dashboard.month.expense',
+    spendingSubtitle: 'dashboard.spending.subtitle',
+    ledeMonth: 'dashboard.hero.ledeMonth',
+    ledePositive: 'dashboard.hero.ledePositive',
+    ledeNegative: 'dashboard.hero.ledeNegative'
+} as const;
+
+/** Clé du texte qui cite le mois : formulation « période » quand le mois financier ne suit pas le mois civil. */
+function monthTextKey(key: keyof typeof MONTH_TEXT_KEYS): string {
+    return financialPeriod ? `dashboard.financialMonth.${key}` : MONTH_TEXT_KEYS[key];
+}
 
 /** Revenus, dépenses et solde d’une période, tels que les calcule l’API (transferts exclus). */
 function periodFlows(period: MonthInsights | null) {
@@ -272,16 +300,18 @@ function signedMoney(amount: number, cur: string = currency.value): string {
 }
 
 function formatPercent(share: number): string {
-    return new Intl.NumberFormat(locale.value, { style: 'percent', maximumFractionDigits: 0 }).format(share);
+    return new Intl.NumberFormat(resolveFormatLocale(locale.value), { style: 'percent', maximumFractionDigits: 0 }).format(share);
 }
 
 /** « +12 % vs sept. » ou « Pas de comparaison possible ». */
 function comparison(currentValue: number, previousValue: number): string {
     const change = percentChange(currentValue, previousValue);
     if (change == null) return t('dashboard.month.noComparison');
-    const previousMonth = new Intl.DateTimeFormat(locale.value, { month: 'short' }).format(
-        new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1)
-    );
+    const previousMonth = financialPeriod
+        ? formatFinancialPeriod(month.periods.previous, resolveFormatLocale(locale.value))
+        : new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'short' }).format(
+              new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1)
+          );
     return t('dashboard.month.vsPrevious', { change: `${change > 0 ? '+' : ''}${change} %`, month: previousMonth });
 }
 
@@ -290,14 +320,14 @@ const monthKpis = computed(() => {
     return [
         {
             id: 'income',
-            label: t('dashboard.month.income', { month: monthLabel.value }),
+            label: t(monthTextKey('income'), { month: monthLabel.value }),
             value: money(flows.value.income),
             hint: comparison(flows.value.income, previousFlows.value.income),
             positive: false
         },
         {
             id: 'expense',
-            label: t('dashboard.month.expense', { month: monthLabel.value }),
+            label: t(monthTextKey('expense'), { month: monthLabel.value }),
             value: money(flows.value.expense),
             hint: comparison(flows.value.expense, previousFlows.value.expense),
             positive: false
@@ -321,8 +351,8 @@ const monthKpis = computed(() => {
 
 const heroLede = computed(() => {
     if (month.loading.value || !flows.value.count) return t('dashboard.hero.lede');
-    if (hideAmounts.value) return t('dashboard.hero.ledeMonth', { month: monthLabel.value });
-    const key = flows.value.net >= 0 ? 'dashboard.hero.ledePositive' : 'dashboard.hero.ledeNegative';
+    if (hideAmounts.value) return t(monthTextKey('ledeMonth'), { month: monthLabel.value });
+    const key = monthTextKey(flows.value.net >= 0 ? 'ledePositive' : 'ledeNegative');
     return t(key, { month: monthLabel.value, amount: money(Math.abs(flows.value.net)) });
 });
 
@@ -388,16 +418,9 @@ function accountBalance(account: Account): string {
     return formatAccountBalance(account.currentBalance, account.currency, locale.value);
 }
 
-function parseYmd(value: string): Date {
-    const [y, m, d] = value.split('-').map(Number);
-    return new Date(y, m - 1, d);
-}
-
 function relativeDay(value: string): string {
-    const today = new Date();
-    const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    const days = Math.round((parseYmd(value).getTime() - start.getTime()) / 86_400_000);
-    return new Intl.RelativeTimeFormat(locale.value, { numeric: 'auto' }).format(days, 'day');
+    const days = daysFromToday(value, month.today);
+    return new Intl.RelativeTimeFormat(resolveFormatLocale(locale.value), { numeric: 'auto' }).format(days, 'day');
 }
 
 function txIcon(type: Transaction['type']) {

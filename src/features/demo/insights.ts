@@ -1,6 +1,7 @@
 import type { Category } from '@/features/categories/types';
 import type { MonthFlows, MonthInsights, MonthSpendingKind, OtherCurrencyFlows } from '@/features/dashboard/insights';
 import type { DemoDb } from '@/features/demo/db';
+import { financialMonthOf, financialMonthRange } from '@/features/dashboard/financial-month';
 import type { ForecastLine, ForecastMonth, ForecastSource, YearForecast } from '@/features/forecasts/forecasts';
 import { AppError } from '@/utils/errors/app-error';
 
@@ -69,14 +70,21 @@ function expenseByCategory(flows: readonly Flow[], roots: readonly Category[]): 
         .sort((a, b) => b.amount - a.amount || String(a.categoryPublicId).localeCompare(String(b.categoryPublicId)));
 }
 
-/** `GET /api/insights/month` du mode démo : mêmes règles que l'API, sur la base de l'onglet. */
-export function demoMonthInsights(db: DemoDb, month: string | null, currency: string | null, through: string | null = null): MonthInsights {
+/**
+ * `GET /api/insights/month` du mode démo : mêmes règles que l'API, sur la base de l'onglet.
+ * Mois financier des réglages (du jour S au jour S-1 du mois suivant) ; `startDay` = 1 force le mois civil (prévisions).
+ */
+export function demoMonthInsights(
+    db: DemoDb,
+    month: string | null,
+    currency: string | null,
+    through: string | null = null,
+    startDay: number = db.settings.financialMonthStartDay
+): MonthInsights {
     const now = new Date();
-    const key =
-        month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? month : `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-    const [year, mon] = key.split('-').map(Number);
-    const from = `${key}-01`;
-    const monthEnd = `${key}-${String(new Date(year, mon, 0).getDate()).padStart(2, '0')}`;
+    const todayYmd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const key = month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? month : financialMonthOf(todayYmd, startDay);
+    const { from, to: monthEnd } = financialMonthRange(key, startDay);
     if (through && (through < from || through > monthEnd)) throw new AppError('La date de fin doit être dans le mois demandé.', 400);
     const to = through || monthEnd;
     const main =
@@ -192,7 +200,7 @@ export function demoYearForecast(db: DemoDb, year: string | null, currency: stri
     const months: ForecastMonth[] = [];
     for (let m = 1; m <= 12; m++) {
         const key = `${target}-${String(m).padStart(2, '0')}`;
-        const insights = demoMonthInsights(db, key, main);
+        const insights = demoMonthInsights(db, key, main, null, 1);
         main = insights.currency;
         const lines: ForecastLine[] = [];
         const add = (partial: Partial<ForecastLine> & Pick<ForecastLine, 'direction' | 'amount' | 'source'>) =>

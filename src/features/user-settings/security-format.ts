@@ -1,3 +1,4 @@
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 /**
  * Formatage et libellés des écrans Sécurité → Accès techniques / Transparence.
  * Fonctions pures (testables sans composant) : dates, durées, clés i18n des énumérations API.
@@ -70,7 +71,7 @@ export function formatDay(locale: string, day: string | null | undefined): strin
     if (!day) return '';
     const date = parseDay(day);
     if (!date) return day;
-    return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 /** Mois `AAAA-MM` formaté (« novembre 2026 ») ; chaîne brute si invalide. */
@@ -79,7 +80,7 @@ export function formatMonth(locale: string, month: string | null | undefined): s
     const match = /^(\d{4})-(\d{2})$/.exec(month);
     if (!match) return month;
     const date = new Date(Number(match[1]), Number(match[2]) - 1, 1);
-    return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { month: 'long', year: 'numeric' }).format(date);
 }
 
 /** Instant ISO → date et heure courtes ; chaîne brute si invalide. */
@@ -87,7 +88,7 @@ export function formatDateTime(locale: string, value: string | null | undefined)
     if (!value) return '';
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return value;
-    return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
 /** Instant ISO → heure seule (« 14:32 ») ; chaîne brute si invalide. */
@@ -95,10 +96,10 @@ export function formatTime(locale: string, value: string | null | undefined): st
     if (!value) return '';
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return value;
-    return new Intl.DateTimeFormat(locale, { timeStyle: 'short' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { timeStyle: 'short' }).format(date);
 }
 
 /** Entier formaté avec les séparateurs de la locale. */
 export function formatCount(locale: string, value: number | null | undefined): string {
-    return new Intl.NumberFormat(locale).format(value ?? 0);
+    return new Intl.NumberFormat(resolveFormatLocale(locale)).format(value ?? 0);
 }

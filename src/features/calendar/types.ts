@@ -367,7 +367,7 @@ export type CalendarBudgetLine = {
     percent: number | null;
     exceeded: boolean;
     count: number;
-    /** Presque atteint : au moins 80 % du prévu sans le dépasser. */
+    /** Presque atteint (calculé par l'API) : au moins le seuil d'alerte de l'utilisateur (`budgetAlertThreshold`, 80 % par défaut) sans dépasser le prévu. */
     warning?: boolean;
     /** Catégorie de dépense du poste (sous-catégories comprises) : les dépenses rattachées s'y classent seules. */
     categoryPublicId?: string | null;
@@ -404,7 +404,7 @@ export type CalendarEventBudget = {
     unassignedSpent?: number;
     /** La somme des postes dépasse le budget prévu. */
     linesExceedPlanned?: boolean;
-    /** Presque atteint : au moins 80 % du prévu sans le dépasser. */
+    /** Presque atteint (calculé par l'API) : au moins le seuil d'alerte de l'utilisateur (`budgetAlertThreshold`, 80 % par défaut) sans dépasser le prévu. */
     warning?: boolean;
 };
 

@@ -1,4 +1,5 @@
 import { isCipher } from '@/features/vault/crypto';
+import { MASKED_AMOUNT, resolveFormatLocale, sensitiveAmountsHidden } from '@/features/user-settings/display-preferences';
 import type { Account, Currency, HiddenAccountField } from '@/features/accounts/types';
 
 /** Signe moins typographique (U+2212), jamais le trait d'union. */
@@ -29,9 +30,61 @@ export function formatSwissNumber(amount: number, { minimumFractionDigits = 2, m
     return amount < 0 ? `${SWISS_MINUS}${digits}` : digits;
 }
 
-/** Montant + devise en suffixe : « 48’688.55 CHF », « −1’650.00 CHF ». `locale` est ignoré (format unique). */
-export function formatAccountBalance(amount: number, currency: Currency, locale?: string): string {
+export { MASKED_AMOUNT, sensitiveAmountsHidden };
+
+/** Options des formats de montant. */
+export type AmountFormatOptions = {
+    /** Affiche le montant même si l'utilisateur masque les montants sensibles (saisie, export). */
+    reveal?: boolean;
+};
+
+/**
+ * Montant sans devise au format suisse, ou `••••` si l'utilisateur masque les montants sensibles.
+ * Pour les chiffres affichés à part de leur devise (chiffre héros, listes).
+ */
+export function formatAmountNumber(amount: number, { reveal = false }: AmountFormatOptions = {}): string {
+    if (!reveal && sensitiveAmountsHidden()) return MASKED_AMOUNT;
+    return formatSwissNumber(amount);
+}
+
+export type AmountParts = {
+    /** Vrai signe moins « − » (U+2212) ou chaîne vide. */
+    sign: string;
+    /** Partie entière formatée (« 284’800 »), ou `••••` si les montants sont masqués. */
+    main: string;
+    /** Décimales avec le séparateur (« .00 ») ou `null`. */
+    decimals: string | null;
+};
+
+/** Préfixe un signe (`+`, `−`) à un montant formaté ; aucun signe sur un montant masqué. */
+export function withAmountSign(sign: string, text: string): string {
+    return text === MASKED_AMOUNT ? text : `${sign}${text}`;
+}
+
+/** Chiffre héros : entier en grand, décimales à part. Masqué (ni signe ni décimales) si l'utilisateur cache les montants. */
+export function splitAmountParts(amount: number, options: AmountFormatOptions = {}): AmountParts {
+    if (!options.reveal && sensitiveAmountsHidden()) return { sign: '', main: MASKED_AMOUNT, decimals: null };
+    const digits = formatSwissNumber(Math.abs(amount));
+    const dot = digits.lastIndexOf('.');
+    return {
+        sign: amount < 0 ? SWISS_MINUS : '',
+        main: dot >= 0 ? digits.slice(0, dot) : digits,
+        decimals: dot >= 0 ? digits.slice(dot) : null
+    };
+}
+
+/**
+ * Montant + devise en suffixe : « 48’688.55 CHF », « −1’650.00 CHF ». `locale` est ignoré (format unique).
+ * Point central du masquage : `••••` si l'utilisateur masque les montants sensibles (sauf `reveal`).
+ */
+export function formatAccountBalance(
+    amount: number,
+    currency: Currency,
+    locale?: string,
+    { reveal = false }: AmountFormatOptions = {}
+): string {
     void locale;
+    if (!reveal && sensitiveAmountsHidden()) return MASKED_AMOUNT;
     try {
         return `${formatSwissNumber(amount)} ${currency}`;
     } catch {
@@ -285,7 +338,7 @@ export function formatSnapshotDate(value: string, locale?: string): string {
     const ymd = snapshotIsoToYmd(value);
     const [y, m, d] = ymd.split('-').map(Number);
     const date = new Date(Date.UTC(y, m - 1, d, 12));
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
 }
 
 /**

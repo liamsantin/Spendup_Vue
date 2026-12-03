@@ -5,6 +5,7 @@ defineOptions({ name: 'TaxPillar3aSection' });
 import { useI18n } from 'vue-i18n';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import type { TaxPillar3a } from '@/features/tax/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 defineProps<{
     data: TaxPillar3a;
@@ -14,7 +15,7 @@ const { t, locale } = useI18n();
 const money = useTaxMoney();
 
 function dateLabel(value: string): string {
-    return new Intl.DateTimeFormat(locale.value).format(new Date(`${value}T00:00:00`));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value)).format(new Date(`${value}T00:00:00`));
 }
 </script>
 

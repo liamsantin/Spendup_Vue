@@ -9,6 +9,7 @@ import {
     isValidYmd
 } from '@/features/budgets/format';
 import type { Budget } from '@/features/budgets/types';
+import { setDisplayPreferences } from '@/features/user-settings/display-preferences';
 
 function budget(partial: Partial<Budget> = {}): Budget {
     return {
@@ -58,6 +59,20 @@ describe('budgets format', () => {
         expect(budgetProgressTone(budget({ percentUsed: 80, remainingAmount: 80 }))).toBe('warn');
         expect(budgetProgressTone(budget({ percentUsed: 110, remainingAmount: -40 }))).toBe('over');
         expect(budgetProgressTone(budget({ isActive: false, percentUsed: 90 }))).toBe('idle');
+    });
+
+    it('avertit dès le seuil d’alerte de l’utilisateur : 60 % vs 80 % par défaut', () => {
+        const at65 = budget({ percentUsed: 65, remainingAmount: 140 });
+        expect(budgetProgressTone(at65)).toBe('ok');
+        setDisplayPreferences({ budgetAlertThreshold: 60 });
+        try {
+            expect(budgetProgressTone(at65)).toBe('warn');
+            expect(budgetProgressTone(budget({ percentUsed: 59, remainingAmount: 160 }))).toBe('ok');
+            expect(budgetProgressTone(budget({ percentUsed: 100, remainingAmount: 0 }))).toBe('over');
+        } finally {
+            setDisplayPreferences(null);
+        }
+        expect(budgetProgressTone(at65)).toBe('ok');
     });
 
     it('distingue à venir / en cours / terminé', () => {

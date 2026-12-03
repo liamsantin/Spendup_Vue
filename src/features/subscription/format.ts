@@ -1,4 +1,5 @@
 import type { SubscriptionPlan, SubscriptionQuota, SubscriptionUsage, UserSubscription } from '@/features/subscription/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 export type QuotaUsageRow = {
     code: string;
@@ -100,5 +101,5 @@ export function formatSubscriptionDate(value: string | null | undefined, locale?
     if (!value) return null;
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return value;
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'long' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'long' }).format(date);
 }

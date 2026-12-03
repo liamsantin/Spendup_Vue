@@ -27,6 +27,7 @@ import {
 import { useSharedDebtsStore } from '@/features/shared-debts/stores/shared-debts-store';
 import SharedDebtFormModal from '@/features/shared-debts/components/modals/SharedDebtFormModal.vue';
 import SharedDebtSettleModal from '@/features/shared-debts/components/modals/SharedDebtSettleModal.vue';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     sharedDebtPublicId: string;
@@ -62,7 +63,7 @@ function timestamp(value: string | null): string {
     if (!value) return '';
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return value;
-    return new Intl.DateTimeFormat(locale.value || undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
 const figures = computed(() => {

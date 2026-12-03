@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { getOrCreateDeviceId, useAuthStore, type AuthDevice } from '@/features/auth';
 import { resolveIsCurrentDevice } from '@/features/auth/device-current';
 import { withStepUpRetry } from '@/features/auth/step-up';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 type DeviceDetailRow = { label: string; value: string };
 
@@ -98,7 +99,7 @@ export function useSecurityDevices(options: { onSuccess: (message: string) => vo
 
     const dateFormatter = computed(
         () =>
-            new Intl.DateTimeFormat(locale.value, {
+            new Intl.DateTimeFormat(resolveFormatLocale(locale.value), {
                 dateStyle: 'medium',
                 timeStyle: 'short'
             })

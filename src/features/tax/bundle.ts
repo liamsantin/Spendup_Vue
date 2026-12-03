@@ -2,6 +2,7 @@ import type { ComposerTranslation } from 'vue-i18n';
 import { loadReadablePdf } from '@/features/files/content';
 import { taxApi } from '@/features/tax/api';
 import type { TaxReturn } from '@/features/tax/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import { isCipher } from '@/features/vault/crypto';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
@@ -59,7 +60,11 @@ export function bundlePlan(tax: TaxReturn): BundleItem[] {
 /** Sommaire texte : pièces incluses, pièces attendues non reçues, pièces qui n'ont pas pu être ajoutées. */
 export function bundleSummary(tax: TaxReturn, plan: BundleItem[], skipped: string[], t: ComposerTranslation, now: Date): string {
     const title = tax.name?.trim() ? `${tax.name.trim()} · ${tax.year} · ${tax.canton}` : `${tax.year} · ${tax.canton}`;
-    const out = [t('taxPage.bundle.summaryTitle', { title }), t('taxPage.bundle.generated', { date: now.toLocaleDateString() }), ''];
+    const out = [
+        t('taxPage.bundle.summaryTitle', { title }),
+        t('taxPage.bundle.generated', { date: now.toLocaleDateString(resolveFormatLocale()) }),
+        ''
+    ];
     out.push(t('taxPage.bundle.files'));
     if (plan.length) for (const item of plan) out.push(`  ${item.name}`);
     else out.push(`  ${t('taxPage.bundle.none')}`);

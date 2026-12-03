@@ -19,6 +19,7 @@ import { savingsGoalsApi } from '@/features/savings-goals/api';
 import type { SavingsGoal } from '@/features/savings-goals/types';
 import { useNotificationsStore } from '@/features/notifications';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 
 type Kind = 'account' | 'budget' | 'goal';
 
@@ -40,7 +41,7 @@ const bank = ref<BankChoice | null>(null);
 const moveId = ref<string | null>(null);
 
 const canManage = computed(() => store.family?.permissions.canManageResources === true);
-const currency = computed(() => store.family?.currency ?? 'CHF');
+const currency = computed(() => store.family?.currency ?? userCurrency());
 const shared = computed(() => pickFamilyResources(accounts.value, budgets.value, goals.value));
 const totals = computed(() => balancesByCurrency(shared.value.accounts));
 const isEmpty = computed(() => !shared.value.accounts.length && !shared.value.budgets.length && !shared.value.goals.length);
@@ -59,7 +60,7 @@ const canCreate = computed(() => {
 });
 
 function money(value: number, code: string) {
-    return new Intl.NumberFormat(locale.value || undefined, { style: 'currency', currency: code }).format(value);
+    return new Intl.NumberFormat(resolveFormatLocale(locale.value), { style: 'currency', currency: code }).format(value);
 }
 
 function firstOfMonth() {

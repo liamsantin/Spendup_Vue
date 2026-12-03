@@ -17,6 +17,7 @@ import { recurrenceDetailPath } from '@/features/recurring-payments/paths';
 import { parseTaxAmount } from '@/features/tax/format';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { vAnnounce } from '@/app/a11y/announcer';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const PRIMINFO_URL = 'https://www.priminfo.admin.ch';
 /** Repères de saisie (exemples, pas des montants légaux). */
@@ -80,7 +81,7 @@ function money(amount: number): string {
 }
 
 function franchiseLabel(franchise: number): string {
-    return new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }).format(franchise);
+    return new Intl.NumberFormat(resolveFormatLocale(locale.value), { maximumFractionDigits: 0 }).format(franchise);
 }
 
 async function load() {
@@ -337,7 +338,9 @@ onMounted(() => void load());
                     <p class="lamal__muted">
                         {{
                             context.saved
-                                ? t('lamalComparison.savedOn', { date: new Date(context.saved.updatedAt).toLocaleDateString(locale) })
+                                ? t('lamalComparison.savedOn', {
+                                      date: new Date(context.saved.updatedAt).toLocaleDateString(resolveFormatLocale(locale))
+                                  })
                                 : t('lamalComparison.saveHint')
                         }}
                     </p>

@@ -8,6 +8,7 @@ import {
     IDLE_LOGOUT_MINUTES_MIN,
     TRUSTED_DEVICE_DAYS_MAX,
     TRUSTED_DEVICE_DAYS_MIN,
+    USER_SETTINGS_DEFAULTS,
     type UserSettings
 } from '@/features/user-settings/types';
 
@@ -48,7 +49,7 @@ function onIdleMinutesBlur() {
 function onTrustedDaysBlur() {
     const value = draft.value.trustedDeviceDurationDays;
     if (!Number.isFinite(value)) {
-        draft.value.trustedDeviceDurationDays = 30;
+        draft.value.trustedDeviceDurationDays = USER_SETTINGS_DEFAULTS.trustedDeviceDurationDays;
         return;
     }
     draft.value.trustedDeviceDurationDays = Math.min(TRUSTED_DEVICE_DAYS_MAX, Math.max(TRUSTED_DEVICE_DAYS_MIN, Math.round(value)));

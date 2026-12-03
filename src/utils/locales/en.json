@@ -287,6 +287,15 @@
         }
     },
     "dashboard": {
+        "financialMonth": {
+            "title": "Figures for {month}",
+            "income": "Income ({month})",
+            "expense": "Spending ({month})",
+            "spendingSubtitle": "{month}, so far.",
+            "ledeMonth": "Here’s your summary for {month} so far.",
+            "ledePositive": "Over {month}, you earned {amount} more than you spent.",
+            "ledeNegative": "Over {month}, your spending exceeds your income by {amount}."
+        },
         "pageTitle": "Dashboard",
         "subtitle": "Your accounts, this month’s spending and what’s coming.",
         "breadcrumbs": {
@@ -336,7 +345,8 @@
             "empty": "Nothing scheduled in the next {days} days.",
             "allDay": "All day",
             "failed": "The calendar could not be loaded.",
-            "risk": "Projected balance negative from {date}"
+            "risk": "Projected balance negative from {date}",
+            "riskBelow": "Projected balance below {amount} from {date}"
         },
         "savingsGoals": {
             "title": "Savings goals",
@@ -1162,6 +1172,7 @@
             "spentOf": "{spent} / {limit}",
             "remaining": "{amount} left",
             "overBy": "Over by {amount}",
+            "nearLimit": "{amount} left · alert threshold reached",
             "window": "{start} → {end}"
         },
         "empty": {
@@ -1425,7 +1436,7 @@
             "title": "Savings projection",
             "intro": "If you keep saving every month, here is what this goal would be worth, starting from the {start} already saved.",
             "monthlyLabel": "Monthly contribution",
-            "monthlyHintHistory": "Pace of the last three months (contributions linked to the goal). Change it to try another amount.",
+            "monthlyHintHistory": "Pace of the last month (contributions linked to the goal). Change it to try another amount. | Pace of the last {months} months (contributions linked to the goal). Change it to try another amount.",
             "monthlyHint": "Amount paid at the end of each month.",
             "rateLabel": "Assumed annual return (%)",
             "rateHint": "Your own assumption, not a promise. Leave empty for 0%.",
@@ -1920,11 +1931,11 @@
         "cumulative": "Running total since January",
         "cumulativeShort": "Total",
         "cumulativeHint": "Sum of each month’s remainder; this is not your account balance.",
-        "estimateNote": "Estimate: coming months rely on your recurring items, your budgets and the average of your last 3 months.",
+        "estimateNote": "Estimate: coming months rely on your recurring items, your budgets and your last month. | Estimate: coming months rely on your recurring items, your budgets and the average of your last {months} months.",
         "month": "Month",
         "phase": { "passe": "Actual", "courant": "Current", "futur": "Forecast" },
         "plannedShare": "{share} forecast",
-        "source": { "constate": "actual", "recurrence": "recurring", "budget": "budget", "moyenne": "3-month average" },
+        "source": { "constate": "actual", "recurrence": "recurring", "budget": "budget", "moyenne": "{months}-month average" },
         "incomeLine": "Income",
         "uncategorized": "Uncategorized",
         "monthEmpty": "Nothing for this month.",
@@ -4304,7 +4315,7 @@
             "pushCalendar": "Calendar: invitations, changes, cancellations, reminders (in-app)",
             "digestFrequency": "Digest frequency",
             "digest": {
-                "off": "Off",
+                "none": "Off",
                 "daily": "Daily",
                 "weekly": "Weekly"
             }
@@ -4323,18 +4334,24 @@
                 "itCH": "Italiano (Svizzera)"
             },
             "firstDay": {
-                "0": "Sunday",
                 "1": "Monday",
                 "2": "Tuesday",
                 "3": "Wednesday",
                 "4": "Thursday",
                 "5": "Friday",
-                "6": "Saturday"
+                "6": "Saturday",
+                "7": "Sunday"
             }
         },
         "themeColors": {
             "title": "Theme colors",
-            "subtitle": "Pick a predefined color for day and night modes.",
+            "subtitle": "Pick the display mode and a predefined color for day and night modes.",
+            "mode": "Display mode",
+            "modes": {
+                "light": "Light",
+                "dark": "Dark",
+                "system": "Follow system"
+            },
             "day": "Theme color (day)",
             "night": "Theme color (night)"
         },
@@ -4349,6 +4366,31 @@
                 "budget": "Budget",
                 "transactions": "Transactions"
             }
+        },
+        "planning": {
+            "title": "Alerts and calculations",
+            "subtitle": "Alert thresholds, upcoming due dates, forecast averages and start of the month.",
+            "budgetAlertThreshold": "Budget alert threshold",
+            "budgetAlertThresholdHint": "A budget is flagged once this percentage is used. Between {min} and {max} %.",
+            "lowBalanceThreshold": "Minimum balance",
+            "lowBalanceThresholdHint": "A projected balance below this amount ({currency}) is flagged. 0: as soon as it goes below zero.",
+            "dueSoonDays": "Due soon",
+            "dueSoonDaysHint": "Days before a due date to flag it as due soon. Between {min} and {max} days.",
+            "forecastAverageMonths": "Forecast average",
+            "forecastAverageMonthsHint": "Past months used to estimate the coming months. Between {min} and {max} months.",
+            "financialMonthStartDay": "Start of the financial month",
+            "financialMonthStartDayHint": "Day your month starts (e.g. payday), for the Month view and the dashboard. 1: calendar month. Between {min} and {max}.",
+            "outOfRange": "Expected a value between {min} and {max}.",
+            "units": {
+                "percent": "%",
+                "days": "days",
+                "months": "months"
+            }
+        },
+        "modules": {
+            "title": "Visible modules",
+            "subtitle": "Sections shown in the menu. A hidden section stays reachable by its address.",
+            "alwaysVisible": "Always visible"
         }
     },
     "auth": {
@@ -5038,7 +5080,7 @@
             "referenceAccount": "Reference account",
             "referenceAccountHint": "The projected balance only counts this account.",
             "allAccounts": "All accounts",
-            "projectedBalanceHint": "Shows the estimated balance of your accounts under each day of the month (upcoming expenses, income and taxes). A negative balance is flagged.",
+            "projectedBalanceHint": "Shows the estimated balance of your accounts under each day of the month (upcoming expenses, income and taxes). A balance below your minimum balance (Preferences, 0 by default) is flagged.",
             "discreetModeHint": "Hides every amount (handy when sharing your screen). The server sends none.",
             "creation": "Creation",
             "creationHint": "Values offered for a new event. What you type always wins.",

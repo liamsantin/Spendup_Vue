@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n';
 import { DotsIcon, PencilIcon, PlayerPauseIcon, PlayerPlayIcon, TrashIcon } from 'vue-tabler-icons';
 import {
     budgetBarWidth,
+    budgetProgressTone,
     budgetScheduleStatus,
     formatBudgetAmount,
     formatCalendarDate,
@@ -62,6 +63,8 @@ const note = computed(() => {
     if (schedule.value === 'ended') return { text: t('budgetsPage.badges.ended'), tone: '' };
     if (overspent.value) return { text: t('budgetsPage.list.overBy', { amount: remainingText.value }), tone: 'su-over' };
     if (reached.value) return { text: t('budgetsPage.overview.reached'), tone: '' };
+    if (budgetProgressTone(props.budget) === 'warn')
+        return { text: t('budgetsPage.list.nearLimit', { amount: remainingText.value }), tone: '' };
     return { text: t('budgetsPage.list.remaining', { amount: remainingText.value }), tone: '' };
 });
 
