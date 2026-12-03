@@ -27,6 +27,18 @@ type SwitchKey =
 
 const emailSwitches: SwitchKey[] = ['emailSecurityAlerts', 'emailFriendRequest', 'emailFinancialAlerts', 'emailCalendar'];
 const pushSwitches: SwitchKey[] = ['pushNotifications', 'pushSecurityAlerts', 'pushFriendRequest', 'pushFinancialAlerts', 'pushCalendar'];
+
+/** Heures calmes : 22 h → 7 h à l'activation ; désactivées, les deux heures sont nulles. */
+const QUIET_DEFAULT = { start: 22, end: 7 };
+const hourItems = Array.from({ length: 24 }, (_, hour) => ({ title: `${String(hour).padStart(2, '0')}:00`, value: hour }));
+const quietEnabled = computed({
+    get: () => draft.value.quietHoursStart !== null && draft.value.quietHoursEnd !== null,
+    set: (enabled: boolean | null) => {
+        draft.value.quietHoursStart = enabled ? QUIET_DEFAULT.start : null;
+        draft.value.quietHoursEnd = enabled ? QUIET_DEFAULT.end : null;
+    }
+});
+const quietSameHours = computed(() => quietEnabled.value && draft.value.quietHoursStart === draft.value.quietHoursEnd);
 </script>
 
 <template>
@@ -53,6 +65,37 @@ const pushSwitches: SwitchKey[] = ['pushNotifications', 'pushSecurityAlerts', 'p
                     </div>
                     <AppSwitch :id="`pref-notif-${key}`" v-model="draft[key]" />
                 </div>
+            </div>
+            <div class="su-field">
+                <div class="su-switch-row">
+                    <div class="su-switch-row__text">
+                        <label class="su-switch-row__label" for="pref-notif-quiet">{{ t('userSettings.notifications.quietHours') }}</label>
+                    </div>
+                    <AppSwitch id="pref-notif-quiet" v-model="quietEnabled" />
+                </div>
+                <div v-if="quietEnabled" class="d-flex ga-2">
+                    <AppSelect
+                        id="pref-notif-quiet-start"
+                        v-model="draft.quietHoursStart"
+                        :items="hourItems"
+                        item-title="title"
+                        item-value="value"
+                        :label="t('userSettings.notifications.quietHoursStart')"
+                        hide-details
+                    />
+                    <AppSelect
+                        id="pref-notif-quiet-end"
+                        v-model="draft.quietHoursEnd"
+                        :items="hourItems"
+                        item-title="title"
+                        item-value="value"
+                        :label="t('userSettings.notifications.quietHoursEnd')"
+                        hide-details
+                    />
+                </div>
+                <p class="su-field__hint">
+                    {{ quietSameHours ? t('userSettings.notifications.quietHoursSame') : t('userSettings.notifications.quietHoursHint') }}
+                </p>
             </div>
             <div class="su-field">
                 <label class="su-field__label" for="pref-notif-digest">{{ t('userSettings.notifications.digestFrequency') }}</label>

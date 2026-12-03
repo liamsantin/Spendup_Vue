@@ -4314,6 +4314,11 @@
             "emailCalendar": "Calendrier : invitations, modifications, annulations (e-mail)",
             "pushCalendar": "Calendrier : invitations, modifications, annulations, rappels (in-app)",
             "digestFrequency": "Fréquence du résumé",
+            "quietHours": "Heures calmes",
+            "quietHoursStart": "Début",
+            "quietHoursEnd": "Fin",
+            "quietHoursHint": "Pendant ces heures, ni bandeau ni notification système (les alertes de sécurité passent). Les notifications restent dans la boîte.",
+            "quietHoursSame": "Le début et la fin doivent être différents.",
             "digest": {
                 "none": "Désactivé",
                 "daily": "Quotidien",
@@ -4361,6 +4366,31 @@
             "defaultView": "Vue par défaut",
             "showBalance": "Afficher le solde",
             "hideSensitiveAmounts": "Masquer les montants sensibles",
+            "widgets": "Widgets affichés",
+            "widgetNames": {
+                "remaining": "Reste du mois",
+                "recent": "Transactions récentes",
+                "spending": "Dépenses par catégorie",
+                "upcoming": "Prochaines échéances",
+                "calendar": "Calendrier",
+                "accounts": "Comptes",
+                "budgets": "Budgets",
+                "savings-goals": "Objectifs d’épargne"
+            },
+            "dashboardItemCount": "Éléments par liste",
+            "dashboardItemCountHint": "Transactions récentes, catégories, échéances, comptes et calendrier. Entre {min} et {max}.",
+            "dashboardUpcomingDays": "Horizon des échéances",
+            "dashboardUpcomingDaysHint": "Jours couverts par « Prochaines échéances » et le total à venir. Entre {min} et {max} jours.",
+            "homePage": "Page d’accueil",
+            "homePageHint": "Page ouverte après la connexion.",
+            "homePages": {
+                "dashboard": "Tableau de bord",
+                "calendar": "Calendrier",
+                "transactions": "Transactions",
+                "accounts": "Comptes",
+                "budgets": "Budgets",
+                "recurring": "Échéances"
+            },
             "views": {
                 "overview": "Vue d’ensemble",
                 "budget": "Budget",
@@ -4380,11 +4410,57 @@
             "forecastAverageMonthsHint": "Mois écoulés pris pour estimer les mois à venir. Entre {min} et {max} mois.",
             "financialMonthStartDay": "Début du mois financier",
             "financialMonthStartDayHint": "Jour où commence votre mois (ex. jour du salaire), pour la vue Mois et le tableau de bord. 1 : mois civil. Entre {min} et {max}.",
+            "overdueGraceDays": "Jours de grâce",
+            "overdueGraceDaysHint": "Jours après la date prévue avant qu’une échéance récurrente non réglée passe « en retard ». 0 : dès le lendemain. Entre {min} et {max} jours.",
+            "reminderHour": "Heure d’envoi des rappels",
+            "reminderHourHint": "Heure locale des rappels d’échéance, du récapitulatif et des bilans d’événement. Entre {min} et {max} h.",
+            "compoundScenarioSpread": "Scénarios des intérêts composés",
+            "compoundScenarioSpreadHint": "Écart de rendement des scénarios pessimiste et optimiste. Entre {min} et {max} points.",
+            "pillar3aSpreadYears": "Consommation du 3e pilier",
+            "pillar3aSpreadYearsHint": "Années sur lesquelles le capital 3a est réparti par défaut dans le simulateur retraite. Entre {min} et {max} ans.",
+            "advanced": "Avancé : rapprochement à l’import",
+            "advancedHint": "Tolérances pour relier une ligne de relevé à une échéance récurrente. Les valeurs par défaut conviennent à la plupart des relevés.",
+            "importDateWindowDays": "Écart de dates",
+            "importDateWindowDaysHint": "Jours d’écart admis entre la ligne et l’échéance. Entre {min} et {max} jours.",
+            "importAmountTolerancePercent": "Écart de montant",
+            "importAmountTolerancePercentHint": "Écart admis par rapport au montant prévu (au moins 1.00). Entre {min} et {max} %.",
             "outOfRange": "Valeur attendue entre {min} et {max}.",
             "units": {
                 "percent": "%",
                 "days": "jours",
-                "months": "mois"
+                "months": "mois",
+                "hour": "h",
+                "years": "ans",
+                "points": "points"
+            }
+        },
+        "display": {
+            "title": "Affichage et listes",
+            "subtitle": "Montants, listes et messages.",
+            "showCents": "Afficher les centimes",
+            "showCentsHint": "Sinon, les montants affichés sont arrondis à l’unité (la saisie et les exports gardent les centimes).",
+            "rememberListFilters": "Garder les filtres des listes",
+            "rememberListFiltersHint": "Filtres, tri et éléments inactifs retrouvés en revenant sur la liste, pendant la session.",
+            "listPageSize": "Éléments par page",
+            "listPageSizeHint": "Transactions chargées à la fois. Entre {min} et {max}.",
+            "messageDurationPercent": "Durée des messages",
+            "messageDurationPercentHint": "Durée d’affichage des messages et du délai d’annulation, en % de la durée normale. Entre {min} et {max} %.",
+            "netWorthChartMonths": "Période du patrimoine",
+            "netWorthChartMonthsHint": "Mois affichés par défaut dans l’évolution du patrimoine. Entre {min} et {max} mois."
+        },
+        "entry": {
+            "title": "Saisie",
+            "subtitle": "Valeurs proposées pour une nouvelle transaction.",
+            "none": "Aucune",
+            "category": "Catégorie d’une dépense",
+            "paymentMethod": "Moyen de paiement",
+            "paymentMethodHint": "Proposé seulement sur le compte de ce moyen de paiement.",
+            "budgetPeriod": "Période d’un nouveau budget",
+            "budgetPeriods": {
+                "hebdomadaire": "Hebdomadaire",
+                "mensuel": "Mensuel",
+                "trimestriel": "Trimestriel",
+                "annuel": "Annuel"
             }
         },
         "modules": {

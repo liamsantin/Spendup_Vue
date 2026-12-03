@@ -52,11 +52,15 @@
         <div class="su-g12 dash-main">
             <div class="dash-col dash-col--main">
                 <!-- Vue par défaut « transactions » : les transactions récentes passent en tête, le reste du mois dessous. -->
-                <MonthRemainingCard v-if="defaultDashboardView !== 'transactions'" :currency="currency" :hide-amounts="hideAmounts" />
+                <MonthRemainingCard
+                    v-if="showWidget('remaining') && defaultDashboardView !== 'transactions'"
+                    :currency="currency"
+                    :hide-amounts="hideAmounts"
+                />
 
-                <DashboardBudgetsCard v-if="defaultDashboardView === 'budget'" :hide-amounts="hideAmounts" />
+                <DashboardBudgetsCard v-if="showWidget('budgets') && defaultDashboardView === 'budget'" :hide-amounts="hideAmounts" />
 
-                <section class="su-section">
+                <section v-if="showWidget('recent')" class="su-section">
                     <header class="su-section__head">
                         <h2>{{ t('dashboard.recent.title') }}</h2>
                         <RouterLink to="/app/finances/transactions" class="su-link">{{ t('dashboard.actions.seeAll') }}</RouterLink>
@@ -88,9 +92,13 @@
                     </div>
                 </section>
 
-                <MonthRemainingCard v-if="defaultDashboardView === 'transactions'" :currency="currency" :hide-amounts="hideAmounts" />
+                <MonthRemainingCard
+                    v-if="showWidget('remaining') && defaultDashboardView === 'transactions'"
+                    :currency="currency"
+                    :hide-amounts="hideAmounts"
+                />
 
-                <section class="su-section">
+                <section v-if="showWidget('spending')" class="su-section">
                     <header class="su-section__head">
                         <h2>{{ t('dashboard.spending.title') }}</h2>
                         <p>{{ t(monthTextKey('spendingSubtitle'), { month: monthLabel }) }}</p>
@@ -119,7 +127,7 @@
             </div>
 
             <div class="dash-col dash-col--side">
-                <section class="su-section">
+                <section v-if="showWidget('upcoming')" class="su-section">
                     <header class="su-section__head">
                         <h2>{{ t('dashboard.upcoming.title') }}</h2>
                         <RouterLink :to="RECURRENCES_PATHS.echeances" class="su-link">{{ t('dashboard.actions.seeAll') }}</RouterLink>
@@ -141,9 +149,9 @@
                     </ul>
                 </section>
 
-                <DashboardCalendarCard :hide-amounts="hideAmounts" />
+                <DashboardCalendarCard v-if="showWidget('calendar')" :hide-amounts="hideAmounts" />
 
-                <section class="su-section">
+                <section v-if="showWidget('accounts')" class="su-section">
                     <header class="su-section__head">
                         <h2>{{ t('dashboard.accounts.title') }}</h2>
                         <RouterLink to="/app/finances/comptes" class="su-link">{{ t('dashboard.actions.seeAll') }}</RouterLink>
@@ -169,8 +177,8 @@
                     </p>
                 </section>
 
-                <DashboardBudgetsCard v-if="defaultDashboardView !== 'budget'" :hide-amounts="hideAmounts" />
-                <DashboardSavingsGoalsCard :hide-amounts="hideAmounts" />
+                <DashboardBudgetsCard v-if="showWidget('budgets') && defaultDashboardView !== 'budget'" :hide-amounts="hideAmounts" />
+                <DashboardSavingsGoalsCard v-if="showWidget('savings-goals')" :hide-amounts="hideAmounts" />
             </div>
         </div>
     </div>
@@ -189,7 +197,12 @@ import { DashboardSavingsGoalsCard } from '@/features/savings-goals';
 import { SAVINGS_GOALS_PATHS } from '@/features/savings-goals/paths';
 import { RECURRENCES_PATHS } from '@/features/recurring-payments/paths';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
-import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
+import {
+    resolveFormatLocale,
+    userCurrency,
+    userDashboardItemCount,
+    userDashboardUpcomingDays
+} from '@/features/user-settings/display-preferences';
 import MonthRemainingCard from '@/features/dashboard/components/MonthRemainingCard.vue';
 import { useDashboardMonth } from '@/features/dashboard/composables/useDashboardMonth';
 import { useDashboardOverview } from '@/features/dashboard/composables/useDashboardOverview';
@@ -197,7 +210,6 @@ import type { MonthInsights } from '@/features/dashboard/insights';
 import { formatFinancialPeriod } from '@/features/dashboard/financial-month';
 import {
     DASHBOARD_MASKED_AMOUNT,
-    DASHBOARD_UPCOMING_DAYS,
     daysFromToday,
     formatShortDayMonth,
     percentChange,
@@ -231,6 +243,7 @@ const {
     overspentBudgetCount,
     overdueSavingsGoalCount,
     defaultDashboardView,
+    showWidget,
     categoryById,
     accountById
 } = useDashboardOverview();
@@ -273,7 +286,7 @@ const flows = computed(() => periodFlows(month.current.value));
 const previousFlows = computed(() => periodFlows(month.previous.value));
 
 const allUpcoming = computed(() => upcomingDues(month.expenses.value, month.incomes.value, month.upcomingRange, Number.POSITIVE_INFINITY));
-const upcomingList = computed(() => allUpcoming.value.slice(0, 5));
+const upcomingList = computed(() => allUpcoming.value.slice(0, userDashboardItemCount()));
 const upcomingOutflow = computed(() =>
     allUpcoming.value.filter((due) => due.amount < 0 && due.currency === currency.value).reduce((sum, due) => sum + Math.abs(due.amount), 0)
 );
@@ -341,7 +354,7 @@ const monthKpis = computed(() => {
         },
         {
             id: 'upcoming',
-            label: t('dashboard.month.upcoming', { days: DASHBOARD_UPCOMING_DAYS }),
+            label: t('dashboard.month.upcoming', { days: userDashboardUpcomingDays() }),
             value: money(upcomingOutflow.value),
             hint: t('dashboard.month.upcomingHint', { count: upcomingCount }, upcomingCount),
             positive: false
@@ -357,7 +370,7 @@ const heroLede = computed(() => {
 });
 
 const spending = computed(() =>
-    topCategoryTotals(month.current.value?.expenseByCategory ?? []).map((row) => {
+    topCategoryTotals(month.current.value?.expenseByCategory ?? [], userDashboardItemCount()).map((row) => {
         if (row.categoryPublicId === 'other') {
             return { key: 'other', name: t('dashboard.spending.other'), color: OTHER_COLOR, amount: row.amount, share: row.share };
         }

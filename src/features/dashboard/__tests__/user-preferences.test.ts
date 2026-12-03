@@ -31,7 +31,7 @@ vi.mock('@/features/recurring-payments/api', () => ({
     recurringIncomesApi: { list: apis.incomes }
 }));
 
-const overview = vi.hoisted(() => ({ view: 'overview' as string }));
+const overview = vi.hoisted(() => ({ view: 'overview' as string, hidden: [] as string[] }));
 
 vi.mock('@/features/dashboard/composables/useDashboardOverview', async () => {
     const { ref: vueRef } = await import('vue');
@@ -53,6 +53,7 @@ vi.mock('@/features/dashboard/composables/useDashboardOverview', async () => {
             overspentBudgetCount: vueRef(0),
             overdueSavingsGoalCount: vueRef(0),
             defaultDashboardView: vueRef(overview.view),
+            showWidget: (widget: string) => !overview.hidden.includes(widget),
             categoryById: () => null,
             accountById: () => null
         })
@@ -105,6 +106,24 @@ describe('« aujourd’hui » du tableau de bord dans le fuseau des réglages', 
         expect(result!.ranges.current).toEqual({ from: '2026-04-01', to: '2026-04-01' });
         expect(result!.upcomingRange).toEqual({ from: '2026-04-01', to: '2026-05-01' });
     });
+
+    it('horizon des échéances réglé (`dashboardUpcomingDays`)', () => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date('2026-12-03T10:00:00Z'));
+        useUserSettingsStore().settings = { ...USER_SETTINGS_DEFAULTS, timezone: 'Europe/Zurich', dashboardUpcomingDays: 60 };
+
+        let result: ReturnType<typeof useDashboardMonth> | null = null;
+        mount(
+            defineComponent({
+                setup() {
+                    result = useDashboardMonth(ref('CHF'));
+                    return () => h('div');
+                }
+            })
+        );
+
+        expect(result!.upcomingRange).toEqual({ from: '2026-12-03', to: '2027-02-01' });
+    });
 });
 
 describe('mois financier du tableau de bord', () => {
@@ -148,8 +167,9 @@ describe('mois financier du tableau de bord', () => {
 });
 
 describe('vue par défaut du tableau de bord', () => {
-    function mountWith(view: DefaultDashboardView) {
+    function mountWith(view: DefaultDashboardView, hidden: string[] = []) {
         overview.view = view;
+        overview.hidden = hidden;
         return mount(DashboardContent, {
             global: {
                 stubs: {
@@ -184,5 +204,13 @@ describe('vue par défaut du tableau de bord', () => {
 
     it('`transactions` : les transactions récentes passent en tête', () => {
         expect(mainOrder(mountWith('transactions'))).toEqual(['dashboard.recent.title', 'remaining', 'dashboard.spending.title']);
+    });
+
+    it('widgets masqués (`dashboardHiddenWidgets`) : retirés des deux colonnes, quelle que soit la vue', () => {
+        const wrapper = mountWith('budget', ['remaining', 'budgets', 'spending', 'accounts']);
+        expect(mainOrder(wrapper)).toEqual(['dashboard.recent.title']);
+        const side = wrapper.find('.dash-col--side').text();
+        expect(side).toContain('dashboard.upcoming.title');
+        expect(side).not.toContain('dashboard.accounts.title');
     });
 });

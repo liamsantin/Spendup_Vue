@@ -12,7 +12,7 @@ import { AppError } from '@/utils/errors/app-error';
 
 const round2 = (value: number): number => Math.round((Number(value) + Number.EPSILON) * 100) / 100;
 
-/** Saisie arrondie et complétée (répartition de 20 ans par défaut), comme l’API. */
+/** Saisie arrondie et complétée (répartition des réglages, 20 ans par défaut), comme l’API. */
 function normalize(body: Partial<RetirementInput>): RetirementInput {
     const gender = String(body.gender ?? '')
         .trim()
@@ -25,7 +25,7 @@ function normalize(body: Partial<RetirementInput>): RetirementInput {
         lppCapital: round2(body.lppCapital ?? 0),
         lppConversionRatePercent: round2(body.lppConversionRatePercent ?? 0),
         pillar3aCapital: round2(body.pillar3aCapital ?? 0),
-        pillar3aSpreadYears: body.pillar3aSpreadYears ?? RETIREMENT_DEFAULT_SPREAD_YEARS,
+        pillar3aSpreadYears: body.pillar3aSpreadYears ?? demoDb().settings.pillar3aSpreadYears ?? RETIREMENT_DEFAULT_SPREAD_YEARS,
         monthlyExpensesOverride:
             body.monthlyExpensesOverride === null || body.monthlyExpensesOverride === undefined
                 ? null

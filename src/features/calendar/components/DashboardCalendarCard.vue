@@ -8,12 +8,11 @@ import { formatOccurrenceAmount, isCanceled, occurrenceTime } from '@/features/c
 import type { CalendarOccurrence } from '@/features/calendar/types';
 import { DASHBOARD_MASKED_AMOUNT, formatShortDayMonth } from '@/features/dashboard/format';
 import { formatAccountBalance } from '@/features/accounts/format';
-import { userCurrency, userLowBalanceThreshold } from '@/features/user-settings/display-preferences';
+import { userCurrency, userDashboardItemCount, userLowBalanceThreshold } from '@/features/user-settings/display-preferences';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { useTodayYmd } from '@/utils/helpers/today';
 
 const DAYS = 7;
-const LIMIT = 5;
 
 defineProps<{ hideAmounts?: boolean }>();
 
@@ -33,7 +32,7 @@ const rows = computed(() =>
         .map((o) => ({ o, day: occurrenceDays(o)[0] ?? '' }))
         .filter(({ day }) => day >= today.value)
         .sort((a, b) => a.day.localeCompare(b.day) || a.o.title.localeCompare(b.o.title))
-        .slice(0, LIMIT)
+        .slice(0, userDashboardItemCount())
 );
 
 /** Alerte du solde projeté : « négatif » au plancher 0, sinon « sous {montant} » (solde plancher des réglages). */

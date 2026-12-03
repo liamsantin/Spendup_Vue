@@ -1,5 +1,5 @@
 import { isCipher } from '@/features/vault/crypto';
-import { MASKED_AMOUNT, resolveFormatLocale, sensitiveAmountsHidden } from '@/features/user-settings/display-preferences';
+import { MASKED_AMOUNT, centsShown, resolveFormatLocale, sensitiveAmountsHidden } from '@/features/user-settings/display-preferences';
 import type { Account, Currency, HiddenAccountField } from '@/features/accounts/types';
 
 /** Signe moins typographique (U+2212), jamais le trait d'union. */
@@ -32,6 +32,13 @@ export function formatSwissNumber(amount: number, { minimumFractionDigits = 2, m
 
 export { MASKED_AMOUNT, sensitiveAmountsHidden };
 
+/** Montant affiché : centimes selon le réglage `showCents` ; toujours deux décimales pour `reveal` (saisie, export). */
+function displayedNumber(amount: number, reveal: boolean): string {
+    return reveal || centsShown()
+        ? formatSwissNumber(amount)
+        : formatSwissNumber(amount, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+
 /** Options des formats de montant. */
 export type AmountFormatOptions = {
     /** Affiche le montant même si l'utilisateur masque les montants sensibles (saisie, export). */
@@ -44,7 +51,7 @@ export type AmountFormatOptions = {
  */
 export function formatAmountNumber(amount: number, { reveal = false }: AmountFormatOptions = {}): string {
     if (!reveal && sensitiveAmountsHidden()) return MASKED_AMOUNT;
-    return formatSwissNumber(amount);
+    return displayedNumber(amount, reveal);
 }
 
 export type AmountParts = {
@@ -64,7 +71,7 @@ export function withAmountSign(sign: string, text: string): string {
 /** Chiffre héros : entier en grand, décimales à part. Masqué (ni signe ni décimales) si l'utilisateur cache les montants. */
 export function splitAmountParts(amount: number, options: AmountFormatOptions = {}): AmountParts {
     if (!options.reveal && sensitiveAmountsHidden()) return { sign: '', main: MASKED_AMOUNT, decimals: null };
-    const digits = formatSwissNumber(Math.abs(amount));
+    const digits = displayedNumber(Math.abs(amount), !!options.reveal);
     const dot = digits.lastIndexOf('.');
     return {
         sign: amount < 0 ? SWISS_MINUS : '',
@@ -86,7 +93,7 @@ export function formatAccountBalance(
     void locale;
     if (!reveal && sensitiveAmountsHidden()) return MASKED_AMOUNT;
     try {
-        return `${formatSwissNumber(amount)} ${currency}`;
+        return `${displayedNumber(amount, reveal)} ${currency}`;
     } catch {
         return `${amount.toFixed(2)} ${currency}`;
     }

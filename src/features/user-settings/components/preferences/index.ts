@@ -1,3 +1,5 @@
+export { default as PreferencesDisplayCard } from '@/features/user-settings/components/preferences/PreferencesDisplayCard.vue';
+export { default as PreferencesEntryCard } from '@/features/user-settings/components/preferences/PreferencesEntryCard.vue';
 export { default as PreferencesDashboardCard } from '@/features/user-settings/components/preferences/PreferencesDashboardCard.vue';
 export { default as PreferencesModulesCard } from '@/features/user-settings/components/preferences/PreferencesModulesCard.vue';
 export { default as PreferencesNotificationsCard } from '@/features/user-settings/components/preferences/PreferencesNotificationsCard.vue';

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
     clampPlanningValue,
     invalidPlanningFields,
+    isQuietHour,
     isValidModuleList,
     isValidPlanningValue,
     normalizePlanningSettings,
@@ -18,6 +19,7 @@ import {
     userLowBalanceThreshold
 } from '@/features/user-settings/display-preferences';
 import { USER_SETTINGS_DEFAULTS } from '@/features/user-settings/types';
+import { homePagePath } from '@/features/user-settings/home-page';
 
 describe('réglages de planification : défauts', () => {
     it('défauts alignés sur l’API', () => {
@@ -27,6 +29,13 @@ describe('réglages de planification : défauts', () => {
             dueSoonDays: 7,
             forecastAverageMonths: 3,
             financialMonthStartDay: 1,
+            importDateWindowDays: 7,
+            importAmountTolerancePercent: 10,
+            overdueGraceDays: 0,
+            reminderHour: 8,
+            dashboardHiddenWidgets: [],
+            dashboardItemCount: 5,
+            dashboardUpcomingDays: 30,
             hiddenModules: [],
             navOrder: []
         });
@@ -40,6 +49,7 @@ describe('réglages de planification : défauts', () => {
         const merged = withSettingsDefaults({ ...older, dueSoonDays: null as unknown as number });
         expect(merged.budgetAlertThreshold).toBe(80);
         expect(merged.dueSoonDays).toBe(7);
+        expect(withSettingsDefaults(older)).toMatchObject({ overdueGraceDays: 0, reminderHour: 8, importDateWindowDays: 7 });
         expect(merged.hiddenModules).toEqual([]);
         expect(merged.navOrder).toEqual([]);
     });
@@ -50,7 +60,13 @@ describe('réglages de planification : bornes et validation', () => {
         ['budgetAlertThreshold', 50, 100, 49, 101, 80.5],
         ['dueSoonDays', 1, 60, 0, 61, 7.5],
         ['forecastAverageMonths', 1, 12, 0, 13, 2.5],
-        ['financialMonthStartDay', 1, 28, 0, 29, 1.5]
+        ['financialMonthStartDay', 1, 28, 0, 29, 1.5],
+        ['importDateWindowDays', 1, 30, 0, 31, 7.5],
+        ['importAmountTolerancePercent', 0, 50, -1, 51, 10.5],
+        ['overdueGraceDays', 0, 30, -1, 31, 2.5],
+        ['reminderHour', 0, 23, -1, 24, 8.5],
+        ['dashboardItemCount', 3, 20, 2, 21, 5.5],
+        ['dashboardUpcomingDays', 7, 90, 6, 91, 30.5]
     ] as const)('%s : %d–%d entier', (key, min, max, below, above, fraction) => {
         expect(isValidPlanningValue(key, min)).toBe(true);
         expect(isValidPlanningValue(key, max)).toBe(true);
@@ -100,8 +116,11 @@ describe('réglages de planification : bornes et validation', () => {
             budgetAlertThreshold: 120,
             financialMonthStartDay: 31,
             hiddenModules: ['dashboard', 'tools'],
-            navOrder: ['wealth', 'wealth', 'finances']
+            navOrder: ['wealth', 'wealth', 'finances'],
+            dashboardHiddenWidgets: ['spending', 'spending', 'Bad']
         });
+        expect(next.dashboardHiddenWidgets).toEqual(['spending']);
+        expect(invalidPlanningFields({ dashboardHiddenWidgets: ['recent', 'recent'] })).toEqual(['dashboardHiddenWidgets']);
         expect(next).toMatchObject({
             budgetAlertThreshold: 100,
             financialMonthStartDay: 28,
@@ -111,11 +130,62 @@ describe('réglages de planification : bornes et validation', () => {
     });
 });
 
+describe('page d’accueil, heures calmes, saisie par défaut', () => {
+    it('page d’accueil : adresse de chaque page, tableau de bord pour une valeur inconnue', () => {
+        expect(homePagePath('calendar')).toBe('/app/calendrier');
+        expect(homePagePath('recurring')).toBe('/app/finances/recurrences/echeances');
+        expect(homePagePath('settings')).toBe('/app');
+        expect(normalizePlanningSettings({ ...USER_SETTINGS_DEFAULTS, homePage: 'x' as never }).homePage).toBe('dashboard');
+    });
+
+    it('heures calmes : plage du jour, plage qui passe minuit, désactivées si incomplètes ou égales', () => {
+        expect(isQuietHour(13, 12, 14)).toBe(true);
+        expect(isQuietHour(14, 12, 14)).toBe(false);
+        expect(isQuietHour(23, 22, 7)).toBe(true);
+        expect(isQuietHour(3, 22, 7)).toBe(true);
+        expect(isQuietHour(7, 22, 7)).toBe(false);
+        expect(isQuietHour(3, null, 7)).toBe(false);
+        expect(isQuietHour(3, 7, 7)).toBe(false);
+        expect(normalizePlanningSettings({ ...USER_SETTINGS_DEFAULTS, quietHoursStart: 22, quietHoursEnd: null })).toMatchObject({
+            quietHoursStart: null,
+            quietHoursEnd: null
+        });
+    });
+
+    it('calques du calendrier, période de budget et interrupteurs normalisés', () => {
+        const next = normalizePlanningSettings({
+            ...USER_SETTINGS_DEFAULTS,
+            calendarHiddenLayers: ['events', 'recurringExpense', 'events', 'bad key'],
+            defaultBudgetPeriod: 'quotidien' as never,
+            showCents: undefined as never,
+            rememberListFilters: 'yes' as never
+        });
+        expect(next).toMatchObject({
+            calendarHiddenLayers: ['events', 'recurringExpense'],
+            defaultBudgetPeriod: 'mensuel',
+            showCents: true,
+            rememberListFilters: false
+        });
+    });
+
+    it('PATCH : les deux heures calmes partent ensemble ; identifiants vides ramenés à null', () => {
+        const base = cloneSettings({ ...USER_SETTINGS_DEFAULTS, quietHoursStart: 22, quietHoursEnd: 7 });
+        expect(diffSettings({ ...base, quietHoursEnd: 6 }, base)).toEqual({ quietHoursStart: 22, quietHoursEnd: 6 });
+        expect(
+            normalizePlanningSettings({ ...base, defaultExpenseCategoryPublicId: '  ', defaultPaymentMethodPublicId: ' pm ' })
+        ).toMatchObject({
+            defaultExpenseCategoryPublicId: null,
+            defaultPaymentMethodPublicId: 'pm'
+        });
+    });
+});
+
 describe('brouillon : listes comparées par valeur', () => {
     it('égalité, copie et PATCH des listes', () => {
         const base = cloneSettings(USER_SETTINGS_DEFAULTS);
         const same = cloneSettings(base);
         expect(same.hiddenModules).not.toBe(base.hiddenModules);
+        expect(same.dashboardHiddenWidgets).not.toBe(base.dashboardHiddenWidgets);
         expect(settingsEqual(base, same)).toBe(true);
 
         same.hiddenModules = ['tools'];

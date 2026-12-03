@@ -1,9 +1,10 @@
 import { onMounted, ref, shallowRef, watch, type Ref } from 'vue';
 import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
 import type { RecurringExpense, RecurringIncome } from '@/features/recurring-payments/types';
-import { DASHBOARD_UPCOMING_DAYS, monthToDateRanges, ymd, type DateRange } from '@/features/dashboard/format';
+import { monthToDateRanges, ymd, type DateRange } from '@/features/dashboard/format';
 import { insightsApi, type MonthInsights } from '@/features/dashboard/insights';
 import { financialMonthOf, financialMonthRange, normalizeStartDay, shiftMonthKey } from '@/features/dashboard/financial-month';
+import { userDashboardUpcomingDays } from '@/features/user-settings/display-preferences';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { todayInTimeZone } from '@/utils/helpers/today';
 
@@ -17,7 +18,7 @@ function loadPeriod(range: DateRange, currency: string): Promise<MonthInsights> 
 /**
  * Chiffres du mois pour le tableau de bord : résumé du mois en cours (mois financier des réglages) jusqu’à aujourd’hui
  * et de la même période du mois précédent (calculés côté serveur, sans troncature), et modèles récurrents actifs dont l’échéance
- * tombe dans les 30 prochains jours. Rechargé quand la devise du résumé change.
+ * tombe dans l'horizon des réglages (`dashboardUpcomingDays`, 30 jours par défaut). Rechargé quand la devise du résumé change.
  * @param currency Devise des chiffres (celle du compte principal).
  */
 export function useDashboardMonth(currency: Readonly<Ref<string>>) {
@@ -32,7 +33,7 @@ export function useDashboardMonth(currency: Readonly<Ref<string>>) {
     const [y, m, d] = todayYmd.split('-').map(Number);
     const upcomingRange: DateRange = {
         from: todayYmd,
-        to: ymd(new Date(y, m - 1, d + DASHBOARD_UPCOMING_DAYS))
+        to: ymd(new Date(y, m - 1, d + userDashboardUpcomingDays()))
     };
 
     const loading = ref(true);

@@ -6,19 +6,13 @@ import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { useBudgetsStore } from '@/features/budgets/stores/budgets-store';
 import { useSavingsGoalsStore } from '@/features/savings-goals/stores/savings-goals-store';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
-import {
-    DASHBOARD_ACCOUNTS_LIMIT,
-    DASHBOARD_MASKED_AMOUNT,
-    DASHBOARD_RECENT_LIMIT,
-    greetingPeriod,
-    pickPrimaryCurrency,
-    sumVisibleBalances
-} from '@/features/dashboard/format';
+import { DASHBOARD_MASKED_AMOUNT, greetingPeriod, pickPrimaryCurrency, sumVisibleBalances } from '@/features/dashboard/format';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import { useNotificationsStore } from '@/features/notifications/stores/notifications-store';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
-import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import { resolveFormatLocale, userDashboardItemCount } from '@/features/user-settings/display-preferences';
+import type { DashboardWidget } from '@/features/user-settings/types';
 
 export function useDashboardOverview() {
     const { t, locale } = useI18n();
@@ -76,7 +70,7 @@ export function useDashboardOverview() {
             }));
     });
 
-    const recentTransactions = computed(() => transactions.items.slice(0, DASHBOARD_RECENT_LIMIT));
+    const recentTransactions = computed(() => transactions.items.slice(0, userDashboardItemCount()));
 
     /** Comptes actifs (possédés puis partagés), le principal en tête. */
     const topAccounts = computed(() =>
@@ -85,7 +79,7 @@ export function useDashboardOverview() {
             .sort(
                 (a, b) => Number(b.isPrimary) - Number(a.isPrimary) || Number(b.isOwned) - Number(a.isOwned) || a.name.localeCompare(b.name)
             )
-            .slice(0, DASHBOARD_ACCOUNTS_LIMIT)
+            .slice(0, userDashboardItemCount())
     );
     const activeAccountCount = computed(() => accounts.accounts.filter((account) => account.isActive).length);
 
@@ -124,6 +118,8 @@ export function useDashboardOverview() {
         ),
         overdueSavingsGoalCount: computed(() => savingsGoals.items.filter((item) => item.status === 'active' && item.isOverdue).length),
         defaultDashboardView: computed(() => settings.current.defaultDashboardView),
+        /** Widget affiché, sauf s'il est masqué dans les réglages (`dashboardHiddenWidgets`). */
+        showWidget: (widget: DashboardWidget) => !(settings.current.dashboardHiddenWidgets ?? []).includes(widget),
         categoryById: (publicId: string) => categories.findByPublicId(publicId),
         /** Compte par identifiant public (sous-ligne « date · compte » des dernières transactions). */
         accountById: (publicId: string) => accounts.accounts.find((account) => account.publicId === publicId) ?? null

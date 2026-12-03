@@ -182,6 +182,27 @@ const categoryItems = computed(() => {
     return items;
 });
 
+/**
+ * Catégorie de dépense proposée par les réglages (`defaultExpenseCategoryPublicId`), si elle existe encore parmi les
+ * catégories de dépense ; sinon rien.
+ */
+function settingsExpenseCategory(): string {
+    const id = userSettings.current.defaultExpenseCategoryPublicId?.trim();
+    if (!id) return '';
+    const items = categorySelectItems(filterCategoryTreeByType(categoriesStore.tree, 'depense'));
+    return items.some((item) => item.value === id) ? id : '';
+}
+
+/**
+ * Nouvelle transaction sans moyen de paiement : celui des réglages (`defaultPaymentMethodPublicId`) s'il est actif sur le
+ * compte choisi.
+ */
+function applySettingsPaymentMethod() {
+    if (isEdit.value || form.paymentMethodPublicId) return;
+    const id = userSettings.current.defaultPaymentMethodPublicId?.trim();
+    if (id && paymentMethodItems.value.some((item) => item.value === id)) form.paymentMethodPublicId = id;
+}
+
 /** Modèles du type et du compte choisis : seuls candidats valables pour une nouvelle liaison. */
 function recurrenceTemplatesForForm() {
     if (form.type === 'transfert') return [];
@@ -511,6 +532,9 @@ watch(
             assetsStore.loadList().catch(() => undefined),
             tagsStore.loadList().catch(() => undefined)
         ]);
+        // Saisie par défaut des réglages, une fois catégories et moyens de paiement chargés.
+        if (!isEdit.value && form.type === 'depense' && !form.categoryPublicId) form.categoryPublicId = settingsExpenseCategory();
+        applySettingsPaymentMethod();
     }
 );
 
@@ -526,7 +550,7 @@ watch(
         } else if (form.counterpartyAccountPublicId === form.accountPublicId) {
             form.counterpartyAccountPublicId = '';
         }
-        form.categoryPublicId = '';
+        form.categoryPublicId = type === 'depense' ? settingsExpenseCategory() : '';
         form.recurrencePublicId = '';
         form.savingsGoalPublicId = '';
     }
@@ -549,6 +573,7 @@ watch(
         if (!isEdit.value) {
             const stillValid = paymentMethodItems.value.some((item) => item.value === form.paymentMethodPublicId);
             if (!stillValid) form.paymentMethodPublicId = '';
+            applySettingsPaymentMethod();
             syncRecurrenceSelection();
         }
         syncSavingsGoalSelection();

@@ -16,7 +16,7 @@ import {
  */
 type DisplayPreferences = Pick<
     UserSettings,
-    'locale' | 'defaultCurrency' | 'hideSensitiveAmounts' | 'firstDayOfWeek' | PlanningSettingKey
+    'locale' | 'defaultCurrency' | 'hideSensitiveAmounts' | 'showCents' | 'firstDayOfWeek' | PlanningSettingKey
 > & {
     /** Fuseau IANA des réglages ; null tant qu'il n'est pas connu (fuseau du navigateur). */
     timezone: string | null;
@@ -27,12 +27,24 @@ const state = reactive<DisplayPreferences>({
     locale: USER_SETTINGS_DEFAULTS.locale,
     defaultCurrency: USER_SETTINGS_DEFAULTS.defaultCurrency,
     hideSensitiveAmounts: USER_SETTINGS_DEFAULTS.hideSensitiveAmounts,
+    showCents: USER_SETTINGS_DEFAULTS.showCents,
     firstDayOfWeek: USER_SETTINGS_DEFAULTS.firstDayOfWeek,
     budgetAlertThreshold: USER_SETTINGS_DEFAULTS.budgetAlertThreshold,
     lowBalanceThreshold: USER_SETTINGS_DEFAULTS.lowBalanceThreshold,
     dueSoonDays: USER_SETTINGS_DEFAULTS.dueSoonDays,
     forecastAverageMonths: USER_SETTINGS_DEFAULTS.forecastAverageMonths,
-    financialMonthStartDay: USER_SETTINGS_DEFAULTS.financialMonthStartDay
+    financialMonthStartDay: USER_SETTINGS_DEFAULTS.financialMonthStartDay,
+    importDateWindowDays: USER_SETTINGS_DEFAULTS.importDateWindowDays,
+    importAmountTolerancePercent: USER_SETTINGS_DEFAULTS.importAmountTolerancePercent,
+    overdueGraceDays: USER_SETTINGS_DEFAULTS.overdueGraceDays,
+    reminderHour: USER_SETTINGS_DEFAULTS.reminderHour,
+    dashboardItemCount: USER_SETTINGS_DEFAULTS.dashboardItemCount,
+    dashboardUpcomingDays: USER_SETTINGS_DEFAULTS.dashboardUpcomingDays,
+    compoundScenarioSpread: USER_SETTINGS_DEFAULTS.compoundScenarioSpread,
+    pillar3aSpreadYears: USER_SETTINGS_DEFAULTS.pillar3aSpreadYears,
+    listPageSize: USER_SETTINGS_DEFAULTS.listPageSize,
+    messageDurationPercent: USER_SETTINGS_DEFAULTS.messageDurationPercent,
+    netWorthChartMonths: USER_SETTINGS_DEFAULTS.netWorthChartMonths
 });
 
 /** Copie les réglages d'affichage (appelé par le store à chaque chargement, sauvegarde ou réinitialisation). */
@@ -40,6 +52,7 @@ export function setDisplayPreferences(settings: Partial<DisplayPreferences> | nu
     state.locale = settings?.locale?.trim() || USER_SETTINGS_DEFAULTS.locale;
     state.defaultCurrency = resolveDefaultCurrency(settings?.defaultCurrency);
     state.hideSensitiveAmounts = !!settings?.hideSensitiveAmounts;
+    state.showCents = settings?.showCents !== false;
     state.firstDayOfWeek = isIsoWeekday(settings?.firstDayOfWeek) ? settings.firstDayOfWeek : USER_SETTINGS_DEFAULTS.firstDayOfWeek;
     state.timezone = validTimeZone(settings?.timezone);
     for (const key of PLANNING_SETTING_KEYS) state[key] = planningValueOrDefault(key, settings?.[key]);
@@ -153,6 +166,21 @@ export function sensitiveAmountsHidden(): boolean {
     return state.hideSensitiveAmounts;
 }
 
+/** Vrai si les montants s'affichent avec leurs centimes (réglage `showCents`, oui par défaut). */
+export function centsShown(): boolean {
+    return state.showCents;
+}
+
+/** Durée d'un message ou d'un délai d'annulation allongée selon le réglage `messageDurationPercent` (100 % par défaut). */
+export function userMessageDuration(baseMs: number): number {
+    return Math.round((baseMs * state.messageDurationPercent) / 100);
+}
+
+/** Éléments par page des listes paginées (50 par défaut). */
+export function userListPageSize(): number {
+    return state.listPageSize;
+}
+
 // ── seuils et calculs (planification) ────────────────────────────────────────
 
 /** La valeur si elle est dans les bornes de l'API, sinon le défaut (même règle que l'API à la lecture). */
@@ -179,6 +207,26 @@ export function userDueSoonDays(): number {
 /** Mois constatés pris pour les moyennes des prévisions (3 par défaut). */
 export function userForecastAverageMonths(): number {
     return state.forecastAverageMonths;
+}
+
+/** Éléments affichés par liste du tableau de bord (5 par défaut). */
+export function userDashboardItemCount(): number {
+    return state.dashboardItemCount;
+}
+
+/** Horizon des prochaines échéances du tableau de bord, en jours (30 par défaut). */
+export function userDashboardUpcomingDays(): number {
+    return state.dashboardUpcomingDays;
+}
+
+/** Écart des scénarios des intérêts composés, en points de rendement (2 par défaut). */
+export function userCompoundScenarioSpread(): number {
+    return state.compoundScenarioSpread;
+}
+
+/** Années de consommation du capital 3a proposées par défaut (20 par défaut). */
+export function userPillar3aSpreadYears(): number {
+    return state.pillar3aSpreadYears;
 }
 
 /** Jour de début du mois financier (1 par défaut : mois civil). */

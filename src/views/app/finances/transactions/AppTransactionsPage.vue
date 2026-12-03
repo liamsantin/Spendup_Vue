@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
+import { useRememberedListState } from '@/features/user-settings/remembered-list-state';
 import { CheckIcon, FileExportIcon, PlusIcon, SearchIcon, XIcon } from 'vue-tabler-icons';
 import { useBoardSearch } from '@/components/shared/board/useBoardSearch';
 import { useCreateFromQuery } from '@/components/shared/board/useCreateFromQuery';
@@ -37,6 +38,8 @@ import { RECURRING_PAGE_SIZE_MAX, useRecurringPaymentsStore } from '@/features/r
 import { tierSelectItems, useTiersStore } from '@/features/tiers';
 const { t, locale } = useI18n();
 const route = useRoute();
+/** Filtres et tri gardés pour la session si le réglage `rememberListFilters` est actif. */
+useRememberedListState('transactions');
 const router = useRouter();
 const store = useTransactionsStore();
 const accountsStore = useAccountsStore();

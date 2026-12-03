@@ -39,11 +39,10 @@ import {
     EVENTS_LAYER,
     countByLayer,
     filterByLayers,
-    loadHiddenLayers,
     loadSeenSources,
     newSourceKeys,
-    saveHiddenLayers,
-    saveSeenSources
+    saveSeenSources,
+    takeLegacyHiddenLayers
 } from '@/features/calendar/layers';
 import { groupByDay } from '@/features/calendar/occurrences';
 import { buildUpdateEventPayload, eventToFormFields, occurrenceStartOf } from '@/features/calendar/payload';
@@ -219,21 +218,38 @@ async function chooseProfile(profile: CalendarProfile) {
     }
 }
 
-const hiddenLayers = ref<Set<string>>(loadHiddenLayers());
+/** Couches masquées : réglage `calendarHiddenLayers`, suivi d'un appareil à l'autre ; mis à jour tout de suite à l'écran. */
+const hiddenLayers = ref<Set<string>>(new Set(userSettings.current.calendarHiddenLayers ?? []));
+watch(
+    () => userSettings.current.calendarHiddenLayers,
+    (keys) => (hiddenLayers.value = new Set(keys ?? []))
+);
 const layerCounts = computed(() => countByLayer(allItems.value));
 const items = computed(() => filterByLayers(allItems.value, hiddenLayers.value));
 
+function saveHiddenLayers(next: ReadonlySet<string>) {
+    hiddenLayers.value = new Set(next);
+    void userSettings.patchSettings({ calendarHiddenLayers: [...next] }).catch(() => undefined);
+}
+
 function resetLayers() {
-    hiddenLayers.value = new Set();
-    saveHiddenLayers(hiddenLayers.value);
+    saveHiddenLayers(new Set());
 }
 
 function toggleLayer(key: string) {
     const next = new Set(hiddenLayers.value);
     if (!next.delete(key)) next.add(key);
-    hiddenLayers.value = next;
     saveHiddenLayers(next);
 }
+
+// Ancienne préférence locale : reprise une fois si le réglage serveur est vide.
+void userSettings
+    .ensureLoaded()
+    .then(() => {
+        const legacy = takeLegacyHiddenLayers();
+        if (legacy.length && !(userSettings.current.calendarHiddenLayers ?? []).length) saveHiddenLayers(new Set(legacy));
+    })
+    .catch(() => undefined);
 
 // ── vue Année (carte de chaleur, `GET /api/calendar/year`) ──
 const yearData = ref<CalendarYear | null>(null);

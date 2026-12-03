@@ -32,9 +32,9 @@ export const useUserSettingsStore = defineStore('user-settings', () => {
     // (formats, sélecteur de dates, alertes) : copie tenue à jour ici.
     watch(
         () => {
-            const { locale, defaultCurrency, hideSensitiveAmounts, firstDayOfWeek, timezone } = current.value;
+            const { locale, defaultCurrency, hideSensitiveAmounts, showCents, firstDayOfWeek, timezone } = current.value;
             const planning = Object.fromEntries(PLANNING_SETTING_KEYS.map((key) => [key, current.value[key]]));
-            return { locale, defaultCurrency, hideSensitiveAmounts, firstDayOfWeek, timezone, ...planning };
+            return { locale, defaultCurrency, hideSensitiveAmounts, showCents, firstDayOfWeek, timezone, ...planning };
         },
         (value) => setDisplayPreferences(value),
         { immediate: true, flush: 'sync' }

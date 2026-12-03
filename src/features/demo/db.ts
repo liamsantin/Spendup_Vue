@@ -1284,8 +1284,10 @@ export function netWorthSnapshots(): NetWorthSnapshot[] {
     const months = ['2026-06-01', '2026-07-01', '2026-08-01', '2026-09-01', '2026-10-01', '2026-11-01'].map((month) =>
         shiftYmd(month, monthShift)
     );
-    return months.map((periode, index) => {
-        const netWorth = roundMoney(current.netWorth - (months.length - 1 - index) * 1800);
+    // Période par défaut des graphiques (réglage `netWorthChartMonths`), comme l'API sans début demandé.
+    const shown = months.slice(-Math.max(1, demoDb().settings.netWorthChartMonths ?? months.length));
+    return shown.map((periode, index) => {
+        const netWorth = roundMoney(current.netWorth - (shown.length - 1 - index) * 1800);
         return {
             periode,
             totalAccounts: current.totalAccounts,

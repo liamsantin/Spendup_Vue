@@ -45,6 +45,48 @@ export type UserSettings = {
     forecastAverageMonths: number;
     /** Jour de début du mois financier (1–28) ; 1 = mois civil. */
     financialMonthStartDay: number;
+    /** Import : écart maximal en jours entre une ligne et l'échéance récurrente rapprochée (1–30). */
+    importDateWindowDays: number;
+    /** Import : écart de montant toléré pour le rapprochement, en % du prévu (0–50 ; au moins 1.00). */
+    importAmountTolerancePercent: number;
+    /** Jours de grâce avant qu'une échéance récurrente non réglée passe « en retard » (0–30). */
+    overdueGraceDays: number;
+    /** Heure locale (0–23) d'envoi des rappels financiers, du récapitulatif et des bilans d'événement. */
+    reminderHour: number;
+    /** Widgets masqués du tableau de bord (identifiants de `DASHBOARD_WIDGETS`). */
+    dashboardHiddenWidgets: string[];
+    /** Éléments affichés par liste du tableau de bord : transactions récentes, catégories, échéances, comptes, calendrier (3–20). */
+    dashboardItemCount: number;
+    /** Horizon des prochaines échéances du tableau de bord, en jours (7–90). */
+    dashboardUpcomingDays: number;
+    /** Intérêts composés : écart, en points de rendement, des scénarios pessimiste et optimiste (1–10). */
+    compoundScenarioSpread: number;
+    /** Retraite : années de consommation du capital 3a proposées par défaut (1–40). */
+    pillar3aSpreadYears: number;
+    /** Page ouverte après la connexion, quand aucun lien de retour n'est en attente. */
+    homePage: HomePage;
+    /** Début des heures calmes (0–23, heure locale) : ni chip ni notification système ; null = désactivé. */
+    quietHoursStart: number | null;
+    /** Fin des heures calmes (0–23, exclue) ; null = désactivé. */
+    quietHoursEnd: number | null;
+    /** Catégorie proposée pour une nouvelle dépense (identifiant public) ; null = aucune. */
+    defaultExpenseCategoryPublicId: string | null;
+    /** Moyen de paiement proposé pour une nouvelle transaction sur son compte ; null = aucun. */
+    defaultPaymentMethodPublicId: string | null;
+    /** Éléments par page des listes paginées (transactions), 10–200. */
+    listPageSize: number;
+    /** Durée d'affichage des messages et des délais d'annulation, en % de la durée normale (100–400). */
+    messageDurationPercent: number;
+    /** Mois affichés par défaut dans les graphiques de patrimoine (3–60). */
+    netWorthChartMonths: number;
+    /** Affiche les centimes des montants ; sinon arrondis à l'unité (affichage seulement). */
+    showCents: boolean;
+    /** Garde filtres, tris et « inactifs affichés » des listes en revenant sur la page (pour la session). */
+    rememberListFilters: boolean;
+    /** Période proposée pour un nouveau budget. */
+    defaultBudgetPeriod: 'hebdomadaire' | 'mensuel' | 'trimestriel' | 'annuel';
+    /** Calques masqués du calendrier (`events` ou clés de source), suivis d'un appareil à l'autre. */
+    calendarHiddenLayers: string[];
     /** Sections du menu masquées (le menu seulement : les pages restent accessibles). Jamais `dashboard`. */
     hiddenModules: string[];
     /** Ordre des sections du menu choisi par l'utilisateur ; vide = ordre par défaut. */
@@ -87,6 +129,27 @@ export const USER_SETTINGS_DEFAULTS: UserSettings = {
     dueSoonDays: 7,
     forecastAverageMonths: 3,
     financialMonthStartDay: 1,
+    importDateWindowDays: 7,
+    importAmountTolerancePercent: 10,
+    overdueGraceDays: 0,
+    reminderHour: 8,
+    dashboardHiddenWidgets: [],
+    dashboardItemCount: 5,
+    dashboardUpcomingDays: 30,
+    compoundScenarioSpread: 2,
+    pillar3aSpreadYears: 20,
+    homePage: 'dashboard',
+    quietHoursStart: null,
+    quietHoursEnd: null,
+    defaultExpenseCategoryPublicId: null,
+    defaultPaymentMethodPublicId: null,
+    listPageSize: 50,
+    messageDurationPercent: 100,
+    netWorthChartMonths: 12,
+    showCents: true,
+    rememberListFilters: false,
+    defaultBudgetPeriod: 'mensuel',
+    calendarHiddenLayers: [],
     hiddenModules: [],
     navOrder: []
 };
@@ -126,7 +189,18 @@ export type PlanningSettingKey =
     | 'lowBalanceThreshold'
     | 'dueSoonDays'
     | 'forecastAverageMonths'
-    | 'financialMonthStartDay';
+    | 'financialMonthStartDay'
+    | 'importDateWindowDays'
+    | 'importAmountTolerancePercent'
+    | 'overdueGraceDays'
+    | 'reminderHour'
+    | 'dashboardItemCount'
+    | 'dashboardUpcomingDays'
+    | 'compoundScenarioSpread'
+    | 'pillar3aSpreadYears'
+    | 'listPageSize'
+    | 'messageDurationPercent'
+    | 'netWorthChartMonths';
 
 /** Bornes API des réglages de planification ; `decimals` : 0 = entier. */
 export const PLANNING_SETTING_BOUNDS: Record<PlanningSettingKey, { min: number; max: number; decimals: number }> = {
@@ -134,8 +208,42 @@ export const PLANNING_SETTING_BOUNDS: Record<PlanningSettingKey, { min: number; 
     lowBalanceThreshold: { min: 0, max: 1_000_000_000, decimals: 2 },
     dueSoonDays: { min: 1, max: 60, decimals: 0 },
     forecastAverageMonths: { min: 1, max: 12, decimals: 0 },
-    financialMonthStartDay: { min: 1, max: 28, decimals: 0 }
+    financialMonthStartDay: { min: 1, max: 28, decimals: 0 },
+    importDateWindowDays: { min: 1, max: 30, decimals: 0 },
+    importAmountTolerancePercent: { min: 0, max: 50, decimals: 0 },
+    overdueGraceDays: { min: 0, max: 30, decimals: 0 },
+    reminderHour: { min: 0, max: 23, decimals: 0 },
+    dashboardItemCount: { min: 3, max: 20, decimals: 0 },
+    dashboardUpcomingDays: { min: 7, max: 90, decimals: 0 },
+    compoundScenarioSpread: { min: 1, max: 10, decimals: 0 },
+    pillar3aSpreadYears: { min: 1, max: 40, decimals: 0 },
+    listPageSize: { min: 10, max: 200, decimals: 0 },
+    messageDurationPercent: { min: 100, max: 400, decimals: 0 },
+    netWorthChartMonths: { min: 3, max: 60, decimals: 0 }
 };
+
+/** Périodes proposées pour un nouveau budget (`defaultBudgetPeriod`). */
+export const BUDGET_PERIOD_OPTIONS = ['hebdomadaire', 'mensuel', 'trimestriel', 'annuel'] as const;
+
+/** Clé d'un calque du calendrier acceptée par l'API (`calendarHiddenLayers`). */
+export const CALENDAR_LAYER_KEY_PATTERN = /^[A-Za-z][A-Za-z0-9-]{0,39}$/;
+
+/** Pages proposées comme page d'accueil après la connexion (`homePage`), acceptées par l'API. */
+export const HOME_PAGES = ['dashboard', 'calendar', 'transactions', 'accounts', 'budgets', 'recurring'] as const;
+export type HomePage = (typeof HOME_PAGES)[number];
+
+/** Widgets du tableau de bord que l'utilisateur peut masquer (`dashboardHiddenWidgets`), dans l'ordre d'affichage. */
+export const DASHBOARD_WIDGETS = [
+    'remaining',
+    'recent',
+    'spending',
+    'upcoming',
+    'calendar',
+    'accounts',
+    'budgets',
+    'savings-goals'
+] as const;
+export type DashboardWidget = (typeof DASHBOARD_WIDGETS)[number];
 
 export const PLANNING_SETTING_KEYS = Object.keys(PLANNING_SETTING_BOUNDS) as PlanningSettingKey[];
 

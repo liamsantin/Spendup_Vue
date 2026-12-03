@@ -15,7 +15,7 @@ import { formatPercentRepaid } from '@/features/liabilities/format';
 import { formatPercent, formatSignedDelta, splitHeroAmount } from '@/features/net-worth/format';
 import { formatSavingsGoalAmount } from '@/features/savings-goals/format';
 import { formatSignedAmountDelta } from '@/features/transactions/format';
-import { setDisplayPreferences } from '@/features/user-settings/display-preferences';
+import { setDisplayPreferences, userListPageSize, userMessageDuration } from '@/features/user-settings/display-preferences';
 
 afterEach(() => setDisplayPreferences(null));
 
@@ -51,6 +51,26 @@ describe('masquage des montants sensibles (centralisé dans les formats)', () =>
 
     it('un champ caché du compte reste un tiret, même sans le réglage', () => {
         expect(resolveAccountBalanceDisplay(10, 'CHF', true)).toEqual({ text: '—', hidden: true });
+    });
+});
+
+describe('centimes, durée des messages et pagination (réglages d’affichage)', () => {
+    it('sans centimes : montants affichés arrondis à l’unité, saisie (`reveal`) inchangée', () => {
+        setDisplayPreferences({ showCents: false });
+        expect(formatAccountBalance(48688.55, 'CHF')).toBe('48’689 CHF');
+        expect(formatAmountNumber(-1650.4)).toBe('−1’650');
+        expect(splitAmountParts(1650.75)).toEqual({ sign: '', main: '1’651', decimals: null });
+        expect(formatAccountBalance(48688.55, 'CHF', undefined, { reveal: true })).toBe('48’688.55 CHF');
+    });
+
+    it('durée des messages en % de la durée normale ; éléments par page des réglages', () => {
+        expect(userMessageDuration(8000)).toBe(8000);
+        expect(userListPageSize()).toBe(50);
+        setDisplayPreferences({ messageDurationPercent: 250, listPageSize: 100 });
+        expect(userMessageDuration(8000)).toBe(20000);
+        expect(userListPageSize()).toBe(100);
+        setDisplayPreferences({ messageDurationPercent: 50 });
+        expect(userMessageDuration(8000)).toBe(8000);
     });
 });
 

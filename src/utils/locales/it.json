@@ -4323,6 +4323,11 @@
             "emailCalendar": "Calendario: inviti, modifiche, annullamenti (e-mail)",
             "pushCalendar": "Calendario: inviti, modifiche, annullamenti, promemoria (in-app)",
             "digestFrequency": "Frequenza del riepilogo",
+            "quietHours": "Ore di silenzio",
+            "quietHoursStart": "Inizio",
+            "quietHoursEnd": "Fine",
+            "quietHoursHint": "In queste ore nessun banner né notifica di sistema (gli avvisi di sicurezza passano). Le notifiche restano nella casella.",
+            "quietHoursSame": "Inizio e fine devono essere diversi.",
             "digest": {
                 "none": "Disattivato",
                 "daily": "Giornaliero",
@@ -4370,6 +4375,31 @@
             "defaultView": "Vista predefinita",
             "showBalance": "Mostra il saldo",
             "hideSensitiveAmounts": "Nascondi gli importi sensibili",
+            "widgets": "Widget visualizzati",
+            "widgetNames": {
+                "remaining": "Resto del mese",
+                "recent": "Transazioni recenti",
+                "spending": "Spese per categoria",
+                "upcoming": "Prossime scadenze",
+                "calendar": "Calendario",
+                "accounts": "Conti",
+                "budgets": "Budget",
+                "savings-goals": "Obiettivi di risparmio"
+            },
+            "dashboardItemCount": "Elementi per elenco",
+            "dashboardItemCountHint": "Transazioni recenti, categorie, scadenze, conti e calendario. Tra {min} e {max}.",
+            "dashboardUpcomingDays": "Orizzonte delle scadenze",
+            "dashboardUpcomingDaysHint": "Giorni coperti da «Prossime scadenze» e dal totale in arrivo. Tra {min} e {max} giorni.",
+            "homePage": "Pagina iniziale",
+            "homePageHint": "Pagina aperta dopo l’accesso.",
+            "homePages": {
+                "dashboard": "Dashboard",
+                "calendar": "Calendario",
+                "transactions": "Transazioni",
+                "accounts": "Conti",
+                "budgets": "Budget",
+                "recurring": "Scadenze"
+            },
             "views": {
                 "overview": "Panoramica",
                 "budget": "Budget",
@@ -4389,11 +4419,57 @@
             "forecastAverageMonthsHint": "Mesi trascorsi usati per stimare i mesi a venire. Tra {min} e {max} mesi.",
             "financialMonthStartDay": "Inizio del mese finanziario",
             "financialMonthStartDayHint": "Giorno in cui inizia il suo mese (es. giorno dello stipendio), per la vista Mese e la dashboard. 1: mese civile. Tra {min} e {max}.",
+            "overdueGraceDays": "Giorni di tolleranza",
+            "overdueGraceDaysHint": "Giorni dopo la scadenza prima che una voce ricorrente non pagata diventi «in ritardo». 0: dal giorno dopo. Tra {min} e {max} giorni.",
+            "reminderHour": "Ora dei promemoria",
+            "reminderHourHint": "Ora locale dei promemoria di scadenza, del riepilogo e dei resoconti degli eventi. Tra {min} e {max}.",
+            "compoundScenarioSpread": "Scenari dell’interesse composto",
+            "compoundScenarioSpreadHint": "Scarto di rendimento degli scenari pessimista e ottimista. Tra {min} e {max} punti.",
+            "pillar3aSpreadYears": "Consumo del pilastro 3a",
+            "pillar3aSpreadYearsHint": "Anni su cui il capitale 3a è ripartito per impostazione predefinita nel simulatore pensione. Tra {min} e {max} anni.",
+            "advanced": "Avanzate: abbinamento all’importazione",
+            "advancedHint": "Tolleranze per collegare una riga dell’estratto a una voce ricorrente. I valori predefiniti vanno bene per la maggior parte degli estratti.",
+            "importDateWindowDays": "Scarto di date",
+            "importDateWindowDaysHint": "Giorni ammessi tra la riga e la scadenza. Tra {min} e {max} giorni.",
+            "importAmountTolerancePercent": "Scarto di importo",
+            "importAmountTolerancePercentHint": "Scarto ammesso rispetto all’importo previsto (almeno 1.00). Tra {min} e {max} %.",
             "outOfRange": "Valore atteso tra {min} e {max}.",
             "units": {
                 "percent": "%",
                 "days": "giorni",
-                "months": "mesi"
+                "months": "mesi",
+                "hour": "h",
+                "years": "anni",
+                "points": "punti"
+            }
+        },
+        "display": {
+            "title": "Visualizzazione ed elenchi",
+            "subtitle": "Importi, elenchi e messaggi.",
+            "showCents": "Mostra i centesimi",
+            "showCentsHint": "Altrimenti gli importi visualizzati sono arrotondati all’unità (inserimento ed esportazioni mantengono i centesimi).",
+            "rememberListFilters": "Mantieni i filtri degli elenchi",
+            "rememberListFiltersHint": "Filtri, ordinamento ed elementi inattivi ritrovati tornando all’elenco, durante la sessione.",
+            "listPageSize": "Elementi per pagina",
+            "listPageSizeHint": "Transazioni caricate alla volta. Tra {min} e {max}.",
+            "messageDurationPercent": "Durata dei messaggi",
+            "messageDurationPercentHint": "Durata di visualizzazione dei messaggi e del tempo per annullare, in % della durata normale. Tra {min} e {max} %.",
+            "netWorthChartMonths": "Periodo del patrimonio",
+            "netWorthChartMonthsHint": "Mesi mostrati per impostazione predefinita nell’evoluzione del patrimonio. Tra {min} e {max} mesi."
+        },
+        "entry": {
+            "title": "Inserimento",
+            "subtitle": "Valori proposti per una nuova transazione.",
+            "none": "Nessuna",
+            "category": "Categoria di una spesa",
+            "paymentMethod": "Mezzo di pagamento",
+            "paymentMethodHint": "Proposto solo sul conto di questo mezzo di pagamento.",
+            "budgetPeriod": "Periodo di un nuovo budget",
+            "budgetPeriods": {
+                "hebdomadaire": "Settimanale",
+                "mensuel": "Mensile",
+                "trimestriel": "Trimestrale",
+                "annuel": "Annuale"
             }
         },
         "modules": {

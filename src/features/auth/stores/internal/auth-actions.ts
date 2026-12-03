@@ -9,6 +9,7 @@ import { APP_HOME_ROUTE, type AuthSessionState } from '@/features/auth/stores/in
 import type { AuthLogout } from '@/features/auth/stores/internal/auth-logout';
 import type { AuthProfile } from '@/features/auth/stores/internal/auth-profile';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
+import { resolveHomePagePath } from '@/features/user-settings/home-page';
 import type { VaultWrapRequest } from '@/features/vault/types';
 
 function t(key: string) {
@@ -87,13 +88,14 @@ export function createAuthActions(session: AuthSessionState, deps: ActionsDeps) 
     }
 
     /**
-     * Navigue vers `returnUrl` sanitisé (ou l’accueil app). Un lien conservé pour un autre compte
-     * (re-login forcé de A, puis connexion de B dans le même onglet) est ignoré.
+     * Navigue vers `returnUrl` sanitisé, sinon vers la page d'accueil des réglages (`homePage`, tableau de bord par défaut).
+     * Un lien conservé pour un autre compte (re-login forcé de A, puis connexion de B dans le même onglet) est ignoré.
      */
     async function navigateAfterLogin() {
         const owner = returnUrlOwner.value;
         const sameAccount = !owner || owner === session.user.value?.userPublicId;
-        const target = sameAccount ? sanitizeReturnUrl(returnUrl.value, APP_HOME_ROUTE) : APP_HOME_ROUTE;
+        const home = returnUrl.value && sameAccount ? APP_HOME_ROUTE : await resolveHomePagePath();
+        const target = sameAccount ? sanitizeReturnUrl(returnUrl.value, home) : home;
         returnUrl.value = null;
         returnUrlOwner.value = null;
         await router.push(target);

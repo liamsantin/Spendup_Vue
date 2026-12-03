@@ -4314,6 +4314,11 @@
             "emailCalendar": "Calendar: invitations, changes, cancellations (email)",
             "pushCalendar": "Calendar: invitations, changes, cancellations, reminders (in-app)",
             "digestFrequency": "Digest frequency",
+            "quietHours": "Quiet hours",
+            "quietHoursStart": "Start",
+            "quietHoursEnd": "End",
+            "quietHoursHint": "During these hours, no banner or system notification (security alerts still show). Notifications stay in the inbox.",
+            "quietHoursSame": "Start and end must differ.",
             "digest": {
                 "none": "Off",
                 "daily": "Daily",
@@ -4361,6 +4366,31 @@
             "defaultView": "Default view",
             "showBalance": "Show balance",
             "hideSensitiveAmounts": "Hide sensitive amounts",
+            "widgets": "Widgets shown",
+            "widgetNames": {
+                "remaining": "Rest of the month",
+                "recent": "Recent transactions",
+                "spending": "Spending by category",
+                "upcoming": "Upcoming",
+                "calendar": "Calendar",
+                "accounts": "Accounts",
+                "budgets": "Budgets",
+                "savings-goals": "Savings goals"
+            },
+            "dashboardItemCount": "Items per list",
+            "dashboardItemCountHint": "Recent transactions, categories, due items, accounts and calendar. Between {min} and {max}.",
+            "dashboardUpcomingDays": "Upcoming horizon",
+            "dashboardUpcomingDaysHint": "Days covered by “Upcoming” and the upcoming total. Between {min} and {max} days.",
+            "homePage": "Home page",
+            "homePageHint": "Page opened after signing in.",
+            "homePages": {
+                "dashboard": "Dashboard",
+                "calendar": "Calendar",
+                "transactions": "Transactions",
+                "accounts": "Accounts",
+                "budgets": "Budgets",
+                "recurring": "Due items"
+            },
             "views": {
                 "overview": "Overview",
                 "budget": "Budget",
@@ -4380,11 +4410,57 @@
             "forecastAverageMonthsHint": "Past months used to estimate the coming months. Between {min} and {max} months.",
             "financialMonthStartDay": "Start of the financial month",
             "financialMonthStartDayHint": "Day your month starts (e.g. payday), for the Month view and the dashboard. 1: calendar month. Between {min} and {max}.",
+            "overdueGraceDays": "Grace days",
+            "overdueGraceDaysHint": "Days after the due date before an unpaid recurring item becomes “overdue”. 0: from the next day. Between {min} and {max} days.",
+            "reminderHour": "Reminder time",
+            "reminderHourHint": "Local hour for due-date reminders, the digest and event reports. Between {min} and {max}.",
+            "compoundScenarioSpread": "Compound interest scenarios",
+            "compoundScenarioSpreadHint": "Return gap of the pessimistic and optimistic scenarios. Between {min} and {max} points.",
+            "pillar3aSpreadYears": "Pillar 3a drawdown",
+            "pillar3aSpreadYearsHint": "Years over which pillar 3a capital is spread by default in the retirement simulator. Between {min} and {max} years.",
+            "advanced": "Advanced: import matching",
+            "advancedHint": "Tolerances for linking a statement line to a recurring item. The defaults suit most statements.",
+            "importDateWindowDays": "Date gap",
+            "importDateWindowDaysHint": "Days allowed between the line and the due date. Between {min} and {max} days.",
+            "importAmountTolerancePercent": "Amount gap",
+            "importAmountTolerancePercentHint": "Difference allowed from the planned amount (at least 1.00). Between {min} and {max} %.",
             "outOfRange": "Expected a value between {min} and {max}.",
             "units": {
                 "percent": "%",
                 "days": "days",
-                "months": "months"
+                "months": "months",
+                "hour": "h",
+                "years": "years",
+                "points": "points"
+            }
+        },
+        "display": {
+            "title": "Display and lists",
+            "subtitle": "Amounts, lists and messages.",
+            "showCents": "Show cents",
+            "showCentsHint": "Otherwise amounts shown are rounded to the unit (entry and exports keep cents).",
+            "rememberListFilters": "Keep list filters",
+            "rememberListFiltersHint": "Filters, sorting and inactive items restored when returning to the list, during the session.",
+            "listPageSize": "Items per page",
+            "listPageSizeHint": "Transactions loaded at a time. Between {min} and {max}.",
+            "messageDurationPercent": "Message duration",
+            "messageDurationPercentHint": "Display time of messages and of the undo delay, in % of the normal duration. Between {min} and {max} %.",
+            "netWorthChartMonths": "Net worth period",
+            "netWorthChartMonthsHint": "Months shown by default in the net worth trend. Between {min} and {max} months."
+        },
+        "entry": {
+            "title": "Entry",
+            "subtitle": "Values suggested for a new transaction.",
+            "none": "None",
+            "category": "Expense category",
+            "paymentMethod": "Payment method",
+            "paymentMethodHint": "Suggested only on the account of this payment method.",
+            "budgetPeriod": "Period of a new budget",
+            "budgetPeriods": {
+                "hebdomadaire": "Weekly",
+                "mensuel": "Monthly",
+                "trimestriel": "Quarterly",
+                "annuel": "Yearly"
             }
         },
         "modules": {

@@ -4323,6 +4323,11 @@
             "emailCalendar": "Kalender: Einladungen, Änderungen, Absagen (E-Mail)",
             "pushCalendar": "Kalender: Einladungen, Änderungen, Absagen, Erinnerungen (In-App)",
             "digestFrequency": "Häufigkeit der Zusammenfassung",
+            "quietHours": "Ruhezeiten",
+            "quietHoursStart": "Beginn",
+            "quietHoursEnd": "Ende",
+            "quietHoursHint": "In dieser Zeit weder Banner noch Systembenachrichtigung (Sicherheitswarnungen erscheinen weiterhin). Benachrichtigungen bleiben im Posteingang.",
+            "quietHoursSame": "Beginn und Ende müssen sich unterscheiden.",
             "digest": {
                 "none": "Deaktiviert",
                 "daily": "Täglich",
@@ -4370,6 +4375,31 @@
             "defaultView": "Standardansicht",
             "showBalance": "Saldo anzeigen",
             "hideSensitiveAmounts": "Sensible Beträge verbergen",
+            "widgets": "Angezeigte Widgets",
+            "widgetNames": {
+                "remaining": "Rest des Monats",
+                "recent": "Letzte Transaktionen",
+                "spending": "Ausgaben nach Kategorie",
+                "upcoming": "Nächste Fälligkeiten",
+                "calendar": "Kalender",
+                "accounts": "Konten",
+                "budgets": "Budgets",
+                "savings-goals": "Sparziele"
+            },
+            "dashboardItemCount": "Einträge pro Liste",
+            "dashboardItemCountHint": "Letzte Transaktionen, Kategorien, Fälligkeiten, Konten und Kalender. Zwischen {min} und {max}.",
+            "dashboardUpcomingDays": "Horizont der Fälligkeiten",
+            "dashboardUpcomingDaysHint": "Tage, die „Nächste Fälligkeiten“ und die anstehende Summe abdecken. Zwischen {min} und {max} Tagen.",
+            "homePage": "Startseite",
+            "homePageHint": "Seite, die nach der Anmeldung geöffnet wird.",
+            "homePages": {
+                "dashboard": "Dashboard",
+                "calendar": "Kalender",
+                "transactions": "Transaktionen",
+                "accounts": "Konten",
+                "budgets": "Budgets",
+                "recurring": "Fälligkeiten"
+            },
             "views": {
                 "overview": "Übersicht",
                 "budget": "Budget",
@@ -4389,11 +4419,57 @@
             "forecastAverageMonthsHint": "Vergangene Monate, mit denen die kommenden Monate geschätzt werden. Zwischen {min} und {max} Monaten.",
             "financialMonthStartDay": "Beginn des Finanzmonats",
             "financialMonthStartDayHint": "Tag, an dem Ihr Monat beginnt (z. B. Zahltag), für die Monatsansicht und das Dashboard. 1: Kalendermonat. Zwischen {min} und {max}.",
+            "overdueGraceDays": "Karenztage",
+            "overdueGraceDaysHint": "Tage nach dem Fälligkeitsdatum, bevor eine unbezahlte wiederkehrende Position als „überfällig“ gilt. 0: ab dem Folgetag. Zwischen {min} und {max} Tagen.",
+            "reminderHour": "Uhrzeit der Erinnerungen",
+            "reminderHourHint": "Lokale Uhrzeit für Fälligkeitserinnerungen, die Zusammenfassung und Ereignisberichte. Zwischen {min} und {max} Uhr.",
+            "compoundScenarioSpread": "Szenarien Zinseszins",
+            "compoundScenarioSpreadHint": "Renditeabstand des pessimistischen und optimistischen Szenarios. Zwischen {min} und {max} Prozentpunkten.",
+            "pillar3aSpreadYears": "Verbrauch der Säule 3a",
+            "pillar3aSpreadYearsHint": "Jahre, auf die das 3a-Kapital im Pensionsrechner standardmässig verteilt wird. Zwischen {min} und {max} Jahren.",
+            "advanced": "Erweitert: Abgleich beim Import",
+            "advancedHint": "Toleranzen, um eine Auszugszeile einer wiederkehrenden Position zuzuordnen. Die Standardwerte passen für die meisten Auszüge.",
+            "importDateWindowDays": "Datumsabweichung",
+            "importDateWindowDaysHint": "Erlaubte Tage zwischen Zeile und Fälligkeit. Zwischen {min} und {max} Tagen.",
+            "importAmountTolerancePercent": "Betragsabweichung",
+            "importAmountTolerancePercentHint": "Erlaubte Abweichung vom geplanten Betrag (mindestens 1.00). Zwischen {min} und {max} %.",
             "outOfRange": "Erwartet wird ein Wert zwischen {min} und {max}.",
             "units": {
                 "percent": "%",
                 "days": "Tage",
-                "months": "Monate"
+                "months": "Monate",
+                "hour": "Uhr",
+                "years": "Jahre",
+                "points": "Punkte"
+            }
+        },
+        "display": {
+            "title": "Anzeige und Listen",
+            "subtitle": "Beträge, Listen und Meldungen.",
+            "showCents": "Rappen anzeigen",
+            "showCentsHint": "Sonst werden angezeigte Beträge auf ganze Einheiten gerundet (Erfassung und Exporte behalten die Rappen).",
+            "rememberListFilters": "Listenfilter behalten",
+            "rememberListFiltersHint": "Filter, Sortierung und inaktive Einträge bleiben beim Zurückkehren zur Liste erhalten, während der Sitzung.",
+            "listPageSize": "Einträge pro Seite",
+            "listPageSizeHint": "Gleichzeitig geladene Transaktionen. Zwischen {min} und {max}.",
+            "messageDurationPercent": "Anzeigedauer der Meldungen",
+            "messageDurationPercentHint": "Anzeigedauer der Meldungen und der Frist zum Rückgängigmachen, in % der normalen Dauer. Zwischen {min} und {max} %.",
+            "netWorthChartMonths": "Zeitraum des Vermögens",
+            "netWorthChartMonthsHint": "Standardmässig angezeigte Monate in der Vermögensentwicklung. Zwischen {min} und {max} Monaten."
+        },
+        "entry": {
+            "title": "Erfassung",
+            "subtitle": "Vorgeschlagene Werte für eine neue Transaktion.",
+            "none": "Keine",
+            "category": "Kategorie einer Ausgabe",
+            "paymentMethod": "Zahlungsmittel",
+            "paymentMethodHint": "Nur auf dem Konto dieses Zahlungsmittels vorgeschlagen.",
+            "budgetPeriod": "Zeitraum eines neuen Budgets",
+            "budgetPeriods": {
+                "hebdomadaire": "Wöchentlich",
+                "mensuel": "Monatlich",
+                "trimestriel": "Vierteljährlich",
+                "annuel": "Jährlich"
             }
         },
         "modules": {

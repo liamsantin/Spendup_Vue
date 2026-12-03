@@ -37,7 +37,6 @@ import { amountSignOf, signedTransactionAmount } from '@/features/transactions/c
 import { withAmountSign } from '@/features/accounts/format';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
 import {
-    TRANSACTION_PAGE_SIZE_DEFAULT,
     TRANSACTION_PAGE_SIZE_MAX,
     TRANSACTION_SEARCH_MAX,
     TRANSACTION_TYPES,
@@ -50,7 +49,7 @@ import { usePaymentMethodsStore } from '@/features/payment-methods';
 import TransactionListItem from '@/features/transactions/components/list/TransactionListItem.vue';
 import TransactionFormModal from '@/features/transactions/components/modals/TransactionFormModal.vue';
 import { vAnnounce } from '@/app/a11y/announcer';
-import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
+import { resolveFormatLocale, userCurrency, userListPageSize, userMessageDuration } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     /** Si défini, force le filtre compte (fiche compte) et ignore la query. */
@@ -429,7 +428,7 @@ function showAddUndo(publicId: string, previousCategoryPublicId: string, label: 
     addUndoTimer = setTimeout(() => {
         addUndoTimer = null;
         addUndo.value = null;
-    }, ADD_UNDO_MS);
+    }, userMessageDuration(ADD_UNDO_MS));
 }
 
 async function onEnvelopeAction(transaction: Transaction) {
@@ -487,7 +486,7 @@ async function loadTimeline(force = false) {
                 from: filterFrom.value ?? undefined,
                 to: filterTo.value ?? undefined,
                 search: filterSearch.value ?? undefined,
-                pageSize: needsClientFullScan.value ? TRANSACTION_PAGE_SIZE_MAX : TRANSACTION_PAGE_SIZE_DEFAULT,
+                pageSize: needsClientFullScan.value ? TRANSACTION_PAGE_SIZE_MAX : userListPageSize(),
                 force
             }),
             categoriesStore.loadList({ force }).catch(() => undefined),

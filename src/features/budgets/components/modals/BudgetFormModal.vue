@@ -128,6 +128,7 @@ function resetForm() {
         form,
         emptyBudgetFormFields({
             currency: settings.current.defaultCurrency,
+            periode: settings.current.defaultBudgetPeriod,
             startDate: todayLocalYmd()
         })
     );

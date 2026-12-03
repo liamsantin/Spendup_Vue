@@ -93,7 +93,7 @@ export function applyUserSettingsToRuntime(settings: UserSettings) {
     bindSystemThemeListener();
 }
 
-/** Égalité de valeur : les listes (`hiddenModules`, `navOrder`) sont comparées élément par élément. */
+/** Égalité de valeur : les listes (`hiddenModules`, `navOrder`, `dashboardHiddenWidgets`) sont comparées élément par élément. */
 function sameValue(a: unknown, b: unknown): boolean {
     if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((value, index) => value === b[index]);
     return a === b;
@@ -103,7 +103,9 @@ export function cloneSettings(settings: UserSettings): UserSettings {
     return {
         ...settings,
         hiddenModules: [...(settings.hiddenModules ?? [])],
-        navOrder: [...(settings.navOrder ?? [])]
+        navOrder: [...(settings.navOrder ?? [])],
+        dashboardHiddenWidgets: [...(settings.dashboardHiddenWidgets ?? [])],
+        calendarHiddenLayers: [...(settings.calendarHiddenLayers ?? [])]
     };
 }
 
@@ -124,6 +126,11 @@ export function diffSettings(current: UserSettings, baseline: UserSettings): Use
             const value = current[key];
             (patch as Record<string, unknown>)[key] = Array.isArray(value) ? [...value] : value;
         }
+    }
+    // L'API attend les deux heures calmes ensemble.
+    if ('quietHoursStart' in patch || 'quietHoursEnd' in patch) {
+        patch.quietHoursStart = current.quietHoursStart;
+        patch.quietHoursEnd = current.quietHoursEnd;
     }
     return patch;
 }
