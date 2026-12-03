@@ -7,6 +7,9 @@ import AuthShell from '@/components/auth/AuthShell.vue';
 import LoginForm from '@/components/auth/LoginForm.vue';
 import RegisterForm from '@/components/auth/RegisterForm.vue';
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton.vue';
+import InfomaniakSignInButton from '@/components/auth/InfomaniakSignInButton.vue';
+import { isInfomaniakConfigured } from '@/features/auth/infomaniak-oauth';
+import type { InfomaniakCodeProof } from '@/features/auth/types';
 import AuthLegalLink from '@/components/auth/AuthLegalLink.vue';
 import AuthProcessingOverlay from '@/components/auth/AuthProcessingOverlay.vue';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
@@ -41,6 +44,9 @@ watch(
 const title = computed(() => t(isRegister.value ? 'auth.pages.registerTitle' : 'auth.pages.loginTitle'));
 const subtitle = computed(() => t(isRegister.value ? 'auth.pages.registerSubtitle' : 'auth.pages.loginSubtitle'));
 const googleLabel = computed(() => t(isRegister.value ? 'auth.google.signUp' : 'auth.google.signIn'));
+const infomaniakLabel = computed(() => t(isRegister.value ? 'auth.infomaniak.signUp' : 'auth.infomaniak.signIn'));
+const infomaniakEnabled = isInfomaniakConfigured();
+const infomaniakProcessing = ref(false);
 
 async function onGoogleCredential(idToken: string) {
     googleError.value = null;
@@ -50,6 +56,17 @@ async function onGoogleCredential(idToken: string) {
     } catch (error: unknown) {
         googleError.value = error instanceof Error ? error.message : String(error);
         googleProcessing.value = false;
+    }
+}
+
+async function onInfomaniakCode(proof: InfomaniakCodeProof) {
+    googleError.value = null;
+    infomaniakProcessing.value = true;
+    try {
+        await authStore.loginWithInfomaniak(proof);
+    } catch (error: unknown) {
+        googleError.value = error instanceof Error ? error.message : String(error);
+        infomaniakProcessing.value = false;
     }
 }
 </script>
@@ -81,9 +98,19 @@ async function onGoogleCredential(idToken: string) {
 
         <AppAlert v-if="googleError" type="error" class="mb-4">{{ googleError }}</AppAlert>
 
-        <GoogleSignInButton :class="isRegister ? 'mb-2' : 'mb-6'" :label="googleLabel" @credential="onGoogleCredential" />
-        <!-- Google crée le compte sans passer par le formulaire : consentement affiché avant le clic -->
-        <i18n-t v-if="isRegister" keypath="auth.google.legalNotice" tag="p" class="auth-google-legal">
+        <GoogleSignInButton
+            :class="isRegister || infomaniakEnabled ? 'mb-2' : 'mb-6'"
+            :label="googleLabel"
+            @credential="onGoogleCredential"
+        />
+        <InfomaniakSignInButton :class="isRegister ? 'mb-2' : 'mb-6'" :label="infomaniakLabel" @code="onInfomaniakCode" />
+        <!-- Google ou Infomaniak créent le compte sans passer par le formulaire : consentement affiché avant le clic -->
+        <i18n-t
+            v-if="isRegister"
+            :keypath="infomaniakEnabled ? 'auth.external.legalNotice' : 'auth.google.legalNotice'"
+            tag="p"
+            class="auth-google-legal"
+        >
             <template #terms>
                 <AuthLegalLink to="/conditions-utilisation">{{ t('auth.register.termsLink') }}</AuthLegalLink>
             </template>
@@ -101,9 +128,9 @@ async function onGoogleCredential(idToken: string) {
 
         <template #overlay>
             <AuthProcessingOverlay
-                :active="googleProcessing"
+                :active="googleProcessing || infomaniakProcessing"
                 :title="t('auth.google.finalizingTitle')"
-                :subtitle="t('auth.google.finalizingSubtitle')"
+                :subtitle="infomaniakProcessing ? t('auth.infomaniak.finalizingSubtitle') : t('auth.google.finalizingSubtitle')"
             />
         </template>
     </AuthShell>

@@ -65,7 +65,8 @@ const operator = LEGAL_OPERATOR;
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">2. Création et gestion du compte</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        L’utilisation de Spend.Up nécessite un compte, créé avec une adresse e-mail et un mot de passe, ou avec Google.
+                        L’utilisation de Spend.Up nécessite un compte, créé avec une adresse e-mail et un mot de passe, ou avec Google ou
+                        Infomaniak.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">Vous vous engagez à :</p>
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">

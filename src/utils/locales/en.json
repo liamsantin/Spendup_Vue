@@ -3700,8 +3700,11 @@
             "unlinkGoogle": "Unlink Google",
             "success": {
                 "usernameUpdated": "Username updated.",
-                "googleUnlinked": "Google account unlinked."
-            }
+                "googleUnlinked": "Google account unlinked.",
+                "infomaniakUnlinked": "Infomaniak account unlinked."
+            },
+            "infomaniakLinked": "Your Infomaniak account is linked to this account.",
+            "unlinkInfomaniak": "Unlink Infomaniak"
         },
         "danger": {
             "title": "Danger zone",
@@ -3745,7 +3748,8 @@
                 "invalidEmail": "Enter a valid email address.",
                 "confirmGoogle": "Confirm with Google to continue.",
                 "currentPasswordRequired": "Current password is required."
-            }
+            },
+            "infomaniakHint": "Infomaniak account: set a password first (Credentials) to change your email address."
         },
         "passwordModal": {
             "changeTitle": "Change password",
@@ -3804,10 +3808,22 @@
             "errors": {
                 "confirmGoogleFirst": "First confirm your Google account, then click Delete permanently.",
                 "passwordRequired": "Enter your password to confirm."
-            }
+            },
+            "infomaniakHint": "Infomaniak account: after clicking, confirm your identity with Infomaniak."
         },
         "leaveConfirm": "You have unsaved changes. Do you really want to leave this page?",
-        "googleSignIn": "Sign in with Google"
+        "googleSignIn": "Sign in with Google",
+        "unlinkInfomaniakModal": {
+            "title": "Unlink the Infomaniak account",
+            "subtitle": "Your current password is required to confirm this action.",
+            "fields": {
+                "currentPassword": "Current password"
+            },
+            "confirm": "Unlink Infomaniak",
+            "errors": {
+                "currentRequired": "Enter your current password."
+            }
+        }
     },
     "vault": {
         "unreadable": "Unreadable",
@@ -4528,11 +4544,30 @@
             "fields": {
                 "password": "Current password",
                 "otp": "Authenticator code",
-                "google": "Confirm with your Google account"
+                "google": "Confirm with your Google account",
+                "infomaniak": "Confirm with your Infomaniak account"
             },
             "errors": {
                 "incomplete": "Complete the requested verification."
-            }
+            },
+            "infomaniakConfirm": "Confirm with Infomaniak",
+            "infomaniakReady": "Infomaniak account confirmed."
+        },
+        "infomaniak": {
+            "signIn": "Sign in with Infomaniak",
+            "signUp": "Sign up with Infomaniak",
+            "waiting": "Finish signing in in the Infomaniak window…",
+            "popupBlocked": "The Infomaniak sign-in window was blocked. Allow pop-ups for this site, then try again.",
+            "timeout": "The Infomaniak sign-in timed out. Try again.",
+            "inProgress": "An Infomaniak sign-in is already in progress.",
+            "failed": "The Infomaniak sign-in failed. Try again.",
+            "unavailable": "Confirming with Infomaniak is not available here. Use the web browser.",
+            "finalizingSubtitle": "Finishing your Infomaniak sign-in.",
+            "callbackRelaying": "Signing in with Infomaniak…",
+            "callbackDone": "Sign-in sent. You can close this window."
+        },
+        "external": {
+            "legalNotice": "By continuing with Google or Infomaniak, you accept our {terms} and our {privacy}."
         }
     },
     "banksPage": {

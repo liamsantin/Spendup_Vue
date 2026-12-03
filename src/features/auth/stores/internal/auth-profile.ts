@@ -183,6 +183,17 @@ export function createAuthProfile(session: AuthSessionState, deps: ProfileDeps) 
     }
 
     /**
+     * Délie le compte Infomaniak (nécessite un mot de passe).
+     * @param currentPassword Mot de passe actuel.
+     * @param stepUp Preuve step-up optionnelle.
+     */
+    async function unlinkInfomaniak(currentPassword: string, stepUp?: StepUpProof) {
+        const token = await requireAccessToken();
+        await authApi.unlinkInfomaniak(token, currentPassword, stepUp);
+        await fetchMe();
+    }
+
+    /**
      * Supprime le compte puis force un re-login.
      * @param payload Preuve (mdp / Google / step-up).
      */
@@ -212,6 +223,7 @@ export function createAuthProfile(session: AuthSessionState, deps: ProfileDeps) 
         changeEmail,
         changePassword,
         unlinkGoogle,
+        unlinkInfomaniak,
         deleteAccount,
         exportAccount
     };

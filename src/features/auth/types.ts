@@ -21,11 +21,20 @@ export type AccountExport = {
     tables: Record<string, AccountExportRow[]>;
 };
 
+/** Code d'autorisation Infomaniak (flux par code avec PKCE), échangé par l'API. */
+export type InfomaniakCodeProof = {
+    code: string;
+    codeVerifier: string;
+    redirectUri: string;
+    nonce: string;
+};
+
 /** Preuve fraîche pour actions sensibles (P1 step-up). */
 export type StepUpProof = {
     password?: string;
     otp?: string;
     googleIdToken?: string;
+    infomaniak?: InfomaniakCodeProof;
 };
 
 export type StepUpRequiredDetails = {
@@ -33,6 +42,8 @@ export type StepUpRequiredDetails = {
     requiresOtp: boolean;
     requiresGoogleIdToken: boolean;
     acceptedMethods: string[];
+    /** Compte lié à Infomaniak sans mot de passe : un code Infomaniak suffit (ou le jeton Google si demandé aussi). */
+    requiresInfomaniak?: boolean;
 };
 
 export type AuthSession = {
@@ -87,6 +98,8 @@ export type Me = {
     hasPassword?: boolean | null;
     /** Compte lié à Google (GIS). */
     hasGoogle?: boolean | null;
+    /** Compte lié à Infomaniak (OpenID Connect). */
+    hasInfomaniak?: boolean | null;
 };
 
 /** Corps soft de `PUT /api/auth/profile` — `null` = vider le champ. Photo hors scope. */

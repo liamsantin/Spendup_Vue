@@ -63,9 +63,11 @@ Un nom d'utilisateur compte 3 à 30 caractères : lettres minuscules, chiffres, 
 
 **Avec Google**, cliquez sur **S'inscrire avec Google**. Vous n'avez ni mot de passe ni case à cocher : continuer avec Google vaut acceptation des conditions.
 
+**Avec Infomaniak**, cliquez sur **S'inscrire avec Infomaniak** : la page de connexion d'Infomaniak s'ouvre dans une petite fenêtre, qui se ferme d'elle-même une fois connecté. Si rien ne s'ouvre, autorisez les fenêtres pour ce site. Ce bouton n'existe pas dans l'app de bureau.
+
 ### 1.3 Se connecter
 
-- Saisissez votre **nom d'utilisateur ou e-mail** et votre **mot de passe**, puis cliquez sur **Connexion**. Ou utilisez **Se connecter avec Google**.
+- Saisissez votre **nom d'utilisateur ou e-mail** et votre **mot de passe**, puis cliquez sur **Connexion**. Ou utilisez **Se connecter avec Google** ou **Se connecter avec Infomaniak**.
 - Après la connexion, vous arrivez sur le tableau de bord, ou sur la page que vous vouliez ouvrir.
 - Si la double authentification est activée, l'écran **Vérification en deux étapes** demande le code à 6 chiffres de votre application d'authentification. Vous pouvez aussi **Utiliser un code de récupération**.
 

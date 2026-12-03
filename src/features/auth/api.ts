@@ -11,6 +11,7 @@ import type {
     Me,
     RegisterResult,
     StepUpProof,
+    InfomaniakCodeProof,
     SupportCode,
     SupportCodeStatus,
     TransparencyReport,
@@ -55,10 +56,12 @@ function normalizeMe(raw: Me | null | undefined): Me {
     const source = raw as Me & Record<string, unknown>;
     const hasPassword = pickBool(source, 'hasPassword', 'has_password', 'HasPassword');
     const hasGoogle = pickBool(source, 'hasGoogle', 'has_google', 'HasGoogle', 'googleLinked', 'google_linked', 'GoogleLinked');
+    const hasInfomaniak = pickBool(source, 'hasInfomaniak', 'has_infomaniak', 'HasInfomaniak');
     return {
         ...raw,
         ...(hasPassword !== undefined ? { hasPassword } : {}),
-        ...(hasGoogle !== undefined ? { hasGoogle } : {})
+        ...(hasGoogle !== undefined ? { hasGoogle } : {}),
+        ...(hasInfomaniak !== undefined ? { hasInfomaniak } : {})
     };
 }
 
@@ -160,6 +163,11 @@ export const authApi = {
 
     google(idToken: string) {
         return authHttp.post<AuthSession>('/api/auth/google', { idToken, ...getDeviceInfo() });
+    },
+
+    /** Connexion Infomaniak : l'API échange le code (secret côté serveur) et ouvre la session. */
+    infomaniak(proof: InfomaniakCodeProof) {
+        return authHttp.post<AuthSession>('/api/auth/infomaniak', { ...proof, ...getDeviceInfo() });
     },
 
     verify2fa(twoFactorToken: string, code: string) {
@@ -373,6 +381,17 @@ export const authApi = {
     unlinkGoogle(accessToken: string | null | undefined, currentPassword: string, stepUp?: StepUpProof) {
         return authHttp.post<null>(
             '/api/auth/google/unlink',
+            {
+                currentPassword,
+                ...(stepUp ? { stepUp } : {})
+            },
+            accessToken
+        );
+    },
+
+    unlinkInfomaniak(accessToken: string | null | undefined, currentPassword: string, stepUp?: StepUpProof) {
+        return authHttp.post<null>(
+            '/api/auth/infomaniak/unlink',
             {
                 currentPassword,
                 ...(stepUp ? { stepUp } : {})

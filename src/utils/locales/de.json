@@ -3709,8 +3709,11 @@
             "unlinkGoogle": "Google trennen",
             "success": {
                 "usernameUpdated": "Benutzername aktualisiert.",
-                "googleUnlinked": "Google-Konto getrennt."
-            }
+                "googleUnlinked": "Google-Konto getrennt.",
+                "infomaniakUnlinked": "Infomaniak-Konto getrennt."
+            },
+            "infomaniakLinked": "Ihr Infomaniak-Konto ist mit diesem Konto verknüpft.",
+            "unlinkInfomaniak": "Infomaniak trennen"
         },
         "danger": {
             "title": "Gefahrenzone",
@@ -3754,7 +3757,8 @@
                 "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
                 "confirmGoogle": "Bestätigen Sie mit Google, um fortzufahren.",
                 "currentPasswordRequired": "Das aktuelle Passwort ist erforderlich."
-            }
+            },
+            "infomaniakHint": "Infomaniak-Konto: Legen Sie zuerst ein Passwort fest (Zugangsdaten), um die E-Mail-Adresse zu ändern."
         },
         "passwordModal": {
             "changeTitle": "Passwort ändern",
@@ -3813,10 +3817,22 @@
             "errors": {
                 "confirmGoogleFirst": "Bestätigen Sie zuerst Ihr Google-Konto und klicken Sie dann auf «Endgültig löschen».",
                 "passwordRequired": "Geben Sie Ihr Passwort zur Bestätigung ein."
-            }
+            },
+            "infomaniakHint": "Infomaniak-Konto: Bestätigen Sie nach dem Klick Ihre Identität mit Infomaniak."
         },
         "leaveConfirm": "Sie haben nicht gespeicherte Änderungen. Möchten Sie diese Seite wirklich verlassen?",
-        "googleSignIn": "Mit Google anmelden"
+        "googleSignIn": "Mit Google anmelden",
+        "unlinkInfomaniakModal": {
+            "title": "Infomaniak-Konto trennen",
+            "subtitle": "Ihr aktuelles Passwort ist zur Bestätigung erforderlich.",
+            "fields": {
+                "currentPassword": "Aktuelles Passwort"
+            },
+            "confirm": "Infomaniak trennen",
+            "errors": {
+                "currentRequired": "Geben Sie Ihr aktuelles Passwort ein."
+            }
+        }
     },
     "vault": {
         "unreadable": "Unlesbar",
@@ -4537,11 +4553,30 @@
             "fields": {
                 "password": "Aktuelles Passwort",
                 "otp": "Authentifizierungscode",
-                "google": "Bestätigen Sie mit Ihrem Google-Konto"
+                "google": "Bestätigen Sie mit Ihrem Google-Konto",
+                "infomaniak": "Bestätigen Sie mit Ihrem Infomaniak-Konto"
             },
             "errors": {
                 "incomplete": "Schliessen Sie die verlangte Überprüfung ab."
-            }
+            },
+            "infomaniakConfirm": "Mit Infomaniak bestätigen",
+            "infomaniakReady": "Infomaniak-Konto bestätigt."
+        },
+        "infomaniak": {
+            "signIn": "Mit Infomaniak anmelden",
+            "signUp": "Mit Infomaniak registrieren",
+            "waiting": "Schliessen Sie die Anmeldung im Infomaniak-Fenster ab…",
+            "popupBlocked": "Das Anmeldefenster von Infomaniak wurde blockiert. Erlauben Sie Pop-ups für diese Website und versuchen Sie es erneut.",
+            "timeout": "Die Anmeldung mit Infomaniak ist abgelaufen. Versuchen Sie es erneut.",
+            "inProgress": "Eine Anmeldung mit Infomaniak läuft bereits.",
+            "failed": "Die Anmeldung mit Infomaniak ist fehlgeschlagen. Versuchen Sie es erneut.",
+            "unavailable": "Die Bestätigung mit Infomaniak ist hier nicht verfügbar. Verwenden Sie den Webbrowser.",
+            "finalizingSubtitle": "Ihre Anmeldung mit Infomaniak wird abgeschlossen.",
+            "callbackRelaying": "Anmeldung mit Infomaniak…",
+            "callbackDone": "Anmeldung übermittelt. Sie können dieses Fenster schliessen."
+        },
+        "external": {
+            "legalNotice": "Wenn Sie mit Google oder Infomaniak fortfahren, akzeptieren Sie unsere {terms} und unsere {privacy}."
         }
     },
     "banksPage": {

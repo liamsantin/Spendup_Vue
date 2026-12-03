@@ -40,6 +40,13 @@ describe('pages légales', () => {
         expect(pages.dataProtection).toContain('Data Privacy Framework');
     });
 
+    it('décrit la connexion Infomaniak : déclenchée au clic, données transmises, pas de mot de passe', () => {
+        expect(pages.dataProtection).toContain('Se connecter avec Infomaniak');
+        expect(pages.dataProtection).toContain('Infomaniak nous transmet votre identifiant Infomaniak');
+        expect(pages.dataProtection).toContain('Nous ne recevons pas votre mot de passe Infomaniak');
+        expect(pages.terms).toContain('ou avec Google ou Infomaniak');
+    });
+
     it('chiffre les durées de conservation des journaux', () => {
         expect(pages.dataProtection).not.toContain('pour une durée limitée');
         for (const duration of ['90 jours', '13 mois', '12 mois', '24 mois', '24 heures']) {

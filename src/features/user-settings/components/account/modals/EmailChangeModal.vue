@@ -16,6 +16,7 @@ defineProps<{
     error: string | null;
     showEmailPassword: boolean;
     showEmailGoogle: boolean;
+    showEmailInfomaniakHint?: boolean;
     canSubmit: boolean;
 }>();
 
@@ -77,6 +78,9 @@ const { t } = useI18n();
                 <p class="text-subtitle-2 text-medium-emphasis mb-3">{{ t('accounts.emailModal.googleHint') }}</p>
                 <GoogleSignInButton @credential="emit('googleCredential', $event)" />
             </template>
+            <p v-else-if="showEmailInfomaniakHint" class="text-subtitle-2 text-medium-emphasis mb-3">
+                {{ t('accounts.emailModal.infomaniakHint') }}
+            </p>
         </form>
 
         <template #footer="{ close }">

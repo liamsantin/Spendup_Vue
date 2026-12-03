@@ -279,7 +279,10 @@ const operator = LEGAL_OPERATOR;
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">
                         <li class="mb-2">
                             <strong>Infomaniak Network SA, en Suisse</strong> : hébergement du site et de l’application, base de données,
-                            stockage des fichiers, sauvegardes et envoi des e-mails, dans ses centres de données en Suisse.
+                            stockage des fichiers, sauvegardes et envoi des e-mails, dans ses centres de données en Suisse. Si vous cliquez
+                            sur « Se connecter avec Infomaniak », la page de connexion d’Infomaniak s’ouvre dans une fenêtre ; si vous vous
+                            connectez, Infomaniak nous transmet votre identifiant Infomaniak, votre nom et votre adresse e-mail, avec
+                            l’indication qu’elle a été vérifiée. Nous ne recevons pas votre mot de passe Infomaniak.
                         </li>
                         <li class="mb-2">
                             <strong>Google LLC, aux États-Unis</strong>, uniquement si vous cliquez sur « Continuer avec Google ». Le module
@@ -354,7 +357,7 @@ const operator = LEGAL_OPERATOR;
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Les polices et l’interface sont servies par Spend.Up : aucune page n’appelle un service tiers tant que vous ne
-                        cliquez pas sur « Continuer avec Google ».
+                        cliquez pas sur « Continuer avec Google » ou « Se connecter avec Infomaniak ».
                     </p>
                 </section>
 

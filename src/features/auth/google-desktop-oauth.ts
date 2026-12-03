@@ -1,4 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
+import { pkceChallenge, randomUrlSafe } from '@/features/auth/pkce';
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 import { openUrl } from '@tauri-apps/plugin-opener';
 
@@ -47,25 +48,6 @@ export function isGoogleDesktopCancelled(error: unknown): boolean {
 export function isGoogleDesktopBrowserOpenError(error: unknown): boolean {
     const message = error instanceof Error ? error.message : String(error);
     return message.includes(BROWSER_OPEN_ERROR);
-}
-
-function base64UrlEncode(bytes: Uint8Array): string {
-    let binary = '';
-    bytes.forEach((b) => {
-        binary += String.fromCharCode(b);
-    });
-    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-function randomUrlSafe(byteLength: number): string {
-    const bytes = crypto.getRandomValues(new Uint8Array(byteLength));
-    return base64UrlEncode(bytes);
-}
-
-async function pkceChallenge(verifier: string): Promise<string> {
-    const data = new TextEncoder().encode(verifier);
-    const digest = await crypto.subtle.digest('SHA-256', data);
-    return base64UrlEncode(new Uint8Array(digest));
 }
 
 function parseCallbackUrl(url: string): { code?: string; state?: string; error?: string; errorDescription?: string } {

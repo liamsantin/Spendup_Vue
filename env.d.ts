@@ -6,6 +6,8 @@ interface ImportMetaEnv {
     readonly VITE_GOOGLE_CLIENT_ID: string;
     /** Client OAuth Desktop Google (PKCE / Tauri) — audience acceptée côté API. */
     readonly VITE_GOOGLE_DESKTOP_CLIENT_ID: string;
+    /** Client OAuth Infomaniak (public) — même valeur que Authentication:Infomaniak:ClientId côté API. Vide = bouton masqué. */
+    readonly VITE_INFOMANIAK_CLIENT_ID: string;
     /** `development` | `production` */
     readonly VITE_APP_ENV: string;
     /** `true` = cookies HttpOnly + CSRF (same-site). Défaut / prod = Bearer (`false`). */

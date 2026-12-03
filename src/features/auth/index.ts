@@ -18,6 +18,16 @@ export {
     isGoogleDesktopCancelled,
     isGoogleDesktopBrowserOpenError
 } from '@/features/auth/google-desktop-oauth';
+export {
+    INFOMANIAK_CALLBACK_PATH,
+    isInfomaniakConfigured,
+    requestInfomaniakCode,
+    cancelInfomaniakOAuth,
+    isInfomaniakOAuthInProgress,
+    relayInfomaniakCallback,
+    infomaniakErrorKey,
+    InfomaniakOAuthError
+} from '@/features/auth/infomaniak-oauth';
 export { withStepUpRetry, isStepUpRequired, getStepUpChallenge, STEP_UP_REQUIRED_CODE } from '@/features/auth/step-up';
 export { isIdleSessionError, isIdleSessionMessage } from '@/features/auth/idle-session';
 export {

@@ -208,6 +208,17 @@ Règles métier :
 - Même email qu’un compte local → **lien auto** puis session.
 - Après changement d’email local, le lien Google est **retiré**.
 
+### 5.3 bis Connexion avec Infomaniak (OpenID Connect)
+
+Ajoutée le 2026-12-03. Le secret de l’application Infomaniak reste côté API : le navigateur obtient un **code**, l’API l’échange.
+
+- `features/auth/infomaniak-oauth.ts` : `requestInfomaniakCode()` ouvre `https://login.infomaniak.com/authorize` dans une fenêtre **dans le clic** (sinon bloquée), avec `state`, `nonce`, PKCE `S256`, portées `openid email profile`. Une seule demande à la fois ; 5 min au plus ; `cancelInfomaniakOAuth()`.
+- Retour sur `/auth/infomaniak/callback` (`InfomaniakCallbackPage.vue`) : relaie `{ code, state, error }` par `BroadcastChannel('infomaniak-oauth')` et `postMessage` (même origine), efface la requête de l’URL, ferme la fenêtre. Le canal suffit si Infomaniak coupe le lien avec la fenêtre parente (COOP).
+- Résultat : `InfomaniakCodeProof = { code, codeVerifier, redirectUri, nonce }`, envoyé à `POST /api/auth/infomaniak` (connexion, `loginWithInfomaniak`) ou dans `stepUp.infomaniak` (confirmation d’identité).
+- `InfomaniakSignInButton.vue` : masqué si `VITE_INFOMANIAK_CLIENT_ID` est vide **ou dans l’app de bureau** (adresse de retour en boucle locale non vérifiée chez Infomaniak) ; `showUnavailable` affiche alors une phrase (step-up).
+- Adresse de retour = `window.location.origin + /auth/infomaniak/callback` : à déclarer chez Infomaniak **et** dans `Authentication:Infomaniak:RedirectUris` (API) pour chaque origine (app, développement).
+- Règles métier : identiques à Google (e-mail vérifié exigé, lien automatique par e-mail, lien retiré au changement d’e-mail, dissociation avec mot de passe local).
+
 ### 5.4 Refresh
 
 ```txt
@@ -276,6 +287,7 @@ Préfixe : **`/api/auth`**
 | `POST`   | `/resend-verification`  | —                 | email                                                | `null`                            |
 | `POST`   | `/login`                | —                 | identifier, password, deviceIdentifier?, deviceName? | `AuthSession`                     |
 | `POST`   | `/google`               | —                 | idToken, deviceIdentifier?, deviceName?              | `AuthSession`                     |
+| `POST`   | `/infomaniak`           | —                 | code, codeVerifier, redirectUri, nonce, device…?     | `AuthSession`                     |
 | `POST`   | `/2fa/verify`           | —                 | twoFactorToken, code, device…?                       | `AuthTokens`                      |
 | `POST`   | `/refresh`              | —                 | refreshToken?, deviceIdentifier?                     | `AuthTokens`                      |
 | `POST`   | `/logout`               | refresh et/ou JWT | refreshToken?                                        | `null`                            |
@@ -292,6 +304,7 @@ Préfixe : **`/api/auth`**
 | `POST`   | `/email/change`         | JWT               | newEmail, currentPassword? **ou** googleIdToken?     | `null`                            |
 | `POST`   | `/email/confirm-change` | —                 | email, code                                          | `null`                            |
 | `POST`   | `/google/unlink`        | JWT               | currentPassword                                      | `null`                            |
+| `POST`   | `/infomaniak/unlink`    | JWT               | currentPassword                                      | `null`                            |
 | `DELETE` | `/account`              | JWT               | currentPassword? **ou** googleIdToken?               | `null`                            |
 | `POST`   | `/2fa/setup`            | JWT               | —                                                    | secret, otpAuthUri, recoveryCodes |
 | `POST`   | `/2fa/enable`           | JWT               | code                                                 | `null`                            |
@@ -539,11 +552,11 @@ Front : normalisation `trustedUntil` / `isCurrentDevice`, badge appareil courant
 Contrat API (réf. `Spendup_Api/.../feature-step-up.md`) :
 
 1. Appeler l’action.
-2. Si HTTP **403** + `code: "STEP_UP_REQUIRED"` → dialogue selon `details` (`requiresPassword` / `requiresOtp` / `requiresGoogleIdToken`).
-3. Relancer avec `"stepUp": { "password?", "otp?", "googleIdToken?" }`.
+2. Si HTTP **403** + `code: "STEP_UP_REQUIRED"` → dialogue selon `details` (`requiresPassword` / `requiresOtp` / `requiresGoogleIdToken` / `requiresInfomaniak`). Google et Infomaniak demandés ensemble : l’un ou l’autre suffit.
+3. Relancer avec `"stepUp": { "password?", "otp?", "googleIdToken?", "infomaniak?" }` (le code Infomaniak est envoyé dès qu’il arrive : il expire vite).
 
 Front : `withStepUpRetry` + `StepUpDialog` (monté dans `FullLayout`).  
-Endpoints branchés : change password/email, unlink Google, delete account, trust/revoke/revoke-all devices.
+Endpoints branchés : change password/email, unlink Google, unlink Infomaniak, delete account, trust/revoke/revoke-all devices. Compte Infomaniak sans mot de passe : la suppression part sans preuve et le dialogue demande Infomaniak ; le changement d’e-mail affiche qu’il faut d’abord un mot de passe. `/me` renvoie `hasGoogle` et `hasInfomaniak` (`hasGoogle` n’était pas envoyé par l’API avant le 2026-12-03).
 
 ### 12.4 Settings session (enforcement serveur) — **implémenté front + API**
 

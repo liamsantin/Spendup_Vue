@@ -24,6 +24,12 @@ const AuthRoutes = {
             component: () => import('@/views/authentication/SideForgotPassword.vue')
         },
         {
+            // Fenêtre de connexion Infomaniak : relaie le code puis se ferme (features/auth/infomaniak-oauth.ts).
+            name: 'Infomaniak Callback',
+            path: '/auth/infomaniak/callback',
+            component: () => import('@/views/authentication/InfomaniakCallbackPage.vue')
+        },
+        {
             name: 'Side Two Steps',
             path: '/auth/two-step',
             component: () => import('@/views/authentication/SideTwoStep.vue')

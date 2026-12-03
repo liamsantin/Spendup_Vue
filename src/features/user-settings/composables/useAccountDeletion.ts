@@ -19,10 +19,17 @@ export function useAccountDeletion() {
     const deleteError = ref<string | null>(null);
     const deletePasswordExpanded = ref(false);
 
-    const isGoogleOnlyAccount = computed(() => auth.user?.hasPassword === false);
-    const showDeleteGoogle = computed(() => isGoogleOnlyAccount.value || auth.user?.hasGoogle !== false);
-    const showDeletePassword = computed(() => !isGoogleOnlyAccount.value);
-    const canSubmitDelete = computed(() => !!deleteGoogleIdToken.value || (!!deletePassword.value && showDeletePassword.value));
+    /** Pas de mot de passe : compte lié seulement à Google et/ou Infomaniak. */
+    const isExternalOnlyAccount = computed(() => auth.user?.hasPassword === false);
+    const showDeleteGoogle = computed(
+        () => auth.user?.hasGoogle === true || (isExternalOnlyAccount.value && auth.user?.hasInfomaniak !== true)
+    );
+    const showDeletePassword = computed(() => !isExternalOnlyAccount.value);
+    /** Compte Infomaniak sans mot de passe : la confirmation Infomaniak est demandée après le clic (step-up). */
+    const confirmWithInfomaniak = computed(() => isExternalOnlyAccount.value && auth.user?.hasInfomaniak === true);
+    const canSubmitDelete = computed(
+        () => !!deleteGoogleIdToken.value || (!!deletePassword.value && showDeletePassword.value) || confirmWithInfomaniak.value
+    );
 
     /** Ouvre le modal et réinitialise les preuves. */
     function openDeleteModal() {
@@ -57,6 +64,10 @@ export function useAccountDeletion() {
         }
         if (showDeletePassword.value && deletePassword.value) {
             await runDeleteAccount({ currentPassword: deletePassword.value });
+            return;
+        }
+        if (confirmWithInfomaniak.value) {
+            await runDeleteAccount({});
             return;
         }
         if (showDeleteGoogle.value && !deleteGoogleIdToken.value) {
@@ -99,6 +110,7 @@ export function useAccountDeletion() {
         deletePasswordExpanded,
         showDeleteGoogle,
         showDeletePassword,
+        confirmWithInfomaniak,
         canSubmitDelete,
         openDeleteModal,
         submitDeleteAccount,

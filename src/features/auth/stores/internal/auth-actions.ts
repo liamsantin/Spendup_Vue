@@ -1,6 +1,6 @@
 import { router } from '@/router';
 import { authApi } from '@/features/auth/api';
-import type { AuthSession, StepUpProof } from '@/features/auth/types';
+import type { AuthSession, InfomaniakCodeProof, StepUpProof } from '@/features/auth/types';
 import { rememberCsrfToken } from '@/features/auth/csrf';
 import { sanitizeReturnUrl } from '@/features/auth/safe-return-url';
 import { clearStoredTokens } from '@/features/auth/session-storage';
@@ -138,7 +138,22 @@ export function createAuthActions(session: AuthSessionState, deps: ActionsDeps) 
      * @param idToken Jeton d’identité Google.
      */
     async function loginWithGoogle(idToken: string) {
-        const authSession = await authApi.google(idToken);
+        await finishExternalLogin(await authApi.google(idToken));
+    }
+
+    /**
+     * Connexion via Infomaniak : le code est échangé par l’API.
+     * @param proof Code d’autorisation, vérificateur PKCE, adresse de retour et nonce.
+     */
+    async function loginWithInfomaniak(proof: InfomaniakCodeProof) {
+        await finishExternalLogin(await authApi.infomaniak(proof));
+    }
+
+    /**
+     * Suite commune d’une connexion par fournisseur externe (pas de mot de passe saisi).
+     * @param authSession Session ou challenge 2FA renvoyé par l’API.
+     */
+    async function finishExternalLogin(authSession: AuthSession) {
         const outcome = await applySession(authSession);
         if (outcome === '2fa') {
             await router.push('/auth/two-step');
@@ -369,6 +384,7 @@ export function createAuthActions(session: AuthSessionState, deps: ActionsDeps) 
         navigateAfterLogin,
         login,
         loginWithGoogle,
+        loginWithInfomaniak,
         register,
         confirmEmail,
         retryPendingLogin,
