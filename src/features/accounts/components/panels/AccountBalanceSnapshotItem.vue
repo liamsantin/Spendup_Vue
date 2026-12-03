@@ -6,6 +6,7 @@ import { useAuthStore } from '@/features/auth';
 import { UserPhotoAvatar } from '@/features/friends';
 import { formatAccountBalance, formatSnapshotDate } from '@/features/accounts/format';
 import type { AccountBalanceSnapshot, Currency } from '@/features/accounts/types';
+import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 
 const props = defineProps<{
     snapshot: AccountBalanceSnapshot;
@@ -23,9 +24,10 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n();
 const auth = useAuthStore();
+const settings = useUserSettingsStore();
 
 function formatDate(value: string) {
-    return formatSnapshotDate(value, locale.value);
+    return formatSnapshotDate(value, locale.value, settings.current.timezone);
 }
 
 const authorLabel = computed(() => {

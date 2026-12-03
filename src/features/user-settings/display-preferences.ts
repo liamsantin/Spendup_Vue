@@ -14,9 +14,16 @@ import {
  * Copie réactive tenue à jour par le store des réglages : un rendu ou un `computed` qui les lit se recalcule
  * quand l'utilisateur change de devise, de locale, de masquage ou d'un seuil.
  */
-type DisplayPreferences = Pick<UserSettings, 'locale' | 'defaultCurrency' | 'hideSensitiveAmounts' | 'firstDayOfWeek' | PlanningSettingKey>;
+type DisplayPreferences = Pick<
+    UserSettings,
+    'locale' | 'defaultCurrency' | 'hideSensitiveAmounts' | 'firstDayOfWeek' | PlanningSettingKey
+> & {
+    /** Fuseau IANA des réglages ; null tant qu'il n'est pas connu (fuseau du navigateur). */
+    timezone: string | null;
+};
 
 const state = reactive<DisplayPreferences>({
+    timezone: null,
     locale: USER_SETTINGS_DEFAULTS.locale,
     defaultCurrency: USER_SETTINGS_DEFAULTS.defaultCurrency,
     hideSensitiveAmounts: USER_SETTINGS_DEFAULTS.hideSensitiveAmounts,
@@ -34,6 +41,7 @@ export function setDisplayPreferences(settings: Partial<DisplayPreferences> | nu
     state.defaultCurrency = resolveDefaultCurrency(settings?.defaultCurrency);
     state.hideSensitiveAmounts = !!settings?.hideSensitiveAmounts;
     state.firstDayOfWeek = isIsoWeekday(settings?.firstDayOfWeek) ? settings.firstDayOfWeek : USER_SETTINGS_DEFAULTS.firstDayOfWeek;
+    state.timezone = validTimeZone(settings?.timezone);
     for (const key of PLANNING_SETTING_KEYS) state[key] = planningValueOrDefault(key, settings?.[key]);
 }
 
@@ -86,6 +94,37 @@ export function resolveFormatLocale(requested?: string | null): string {
     if (languageOf(asked) === languageOf(configured)) return configured;
     if (asked.includes('-')) return asked;
     return DEFAULT_REGION_BY_LANGUAGE[languageOf(asked)] ?? asked;
+}
+
+// ── fuseau horaire ───────────────────────────────────────────────────────────
+
+/** Fuseau IANA reconnu par le navigateur, sinon null. */
+function validTimeZone(value: string | null | undefined): string | null {
+    const zone = value?.trim();
+    if (!zone) return null;
+    try {
+        new Intl.DateTimeFormat('en-US', { timeZone: zone });
+        return zone;
+    } catch {
+        return null;
+    }
+}
+
+/** Fuseau du navigateur (`UTC` s'il est inconnu). */
+export function browserTimeZone(): string {
+    try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    } catch {
+        return 'UTC';
+    }
+}
+
+/**
+ * Fuseau de l'utilisateur : celui des réglages, sinon celui du navigateur.
+ * Les heures du calendrier sont affichées et saisies dans ce fuseau, comme l'API les interprète.
+ */
+export function userTimeZone(): string {
+    return state.timezone ?? browserTimeZone();
 }
 
 // ── premier jour de semaine ──────────────────────────────────────────────────

@@ -14,6 +14,7 @@ import { formatAccountBalance, formatSnapshotDate, withAmountSign } from '@/feat
 import { canManageShares, canRestoreAccount, isSharedAccount } from '@/features/accounts/rights';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import type { Account, AccountBalanceSnapshot } from '@/features/accounts/types';
+import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import AccountSnapshotAddModal from '@/features/accounts/components/modals/AccountSnapshotAddModal.vue';
 import AccountBalanceSnapshotItem from '@/features/accounts/components/panels/AccountBalanceSnapshotItem.vue';
 
@@ -26,6 +27,7 @@ const { t, locale } = useI18n();
 const { smAndDown } = useDisplay();
 const store = useAccountsStore();
 const auth = useAuthStore();
+const settings = useUserSettingsStore();
 
 const formOpen = ref(false);
 const editTarget = ref<AccountBalanceSnapshot | null>(null);
@@ -79,7 +81,7 @@ const diffTone = computed(() => {
 });
 
 function formatDate(value: string) {
-    return formatSnapshotDate(value, locale.value);
+    return formatSnapshotDate(value, locale.value, settings.current.timezone);
 }
 
 function authorLabel(snapshot: AccountBalanceSnapshot) {

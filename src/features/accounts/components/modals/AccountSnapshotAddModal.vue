@@ -52,7 +52,7 @@ function emptyForm(): SnapshotFormModel {
 function formFromSnapshot(snapshot: AccountBalanceSnapshot): SnapshotFormModel {
     return {
         balance: snapshot.balance,
-        snapshotAt: snapshotIsoToYmd(snapshot.snapshotAt),
+        snapshotAt: snapshotIsoToYmd(snapshot.snapshotAt, new Date(), settings.current.timezone),
         note: snapshot.note ?? ''
     };
 }
@@ -100,14 +100,19 @@ async function submit() {
         if (isEdit.value && editSnapshot.value) {
             const payload: UpdateBalanceSnapshotPayload = {
                 balance,
-                snapshotAt: snapshotAtForUpdate(form.value.snapshotAt, editSnapshot.value.snapshotAt),
+                snapshotAt: snapshotAtForUpdate(
+                    form.value.snapshotAt,
+                    editSnapshot.value.snapshotAt,
+                    new Date(),
+                    settings.current.timezone
+                ),
                 note
             };
             await store.updateBalanceSnapshot(props.accountPublicId, editSnapshot.value.publicId, payload);
         } else {
             const payload: CreateBalanceSnapshotPayload = {
                 balance,
-                snapshotAt: ymdToSnapshotIso(form.value.snapshotAt),
+                snapshotAt: ymdToSnapshotIso(form.value.snapshotAt, new Date(), settings.current.timezone),
                 note
             };
             await store.createBalanceSnapshot(props.accountPublicId, payload);

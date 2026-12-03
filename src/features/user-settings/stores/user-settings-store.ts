@@ -28,13 +28,13 @@ export const useUserSettingsStore = defineStore('user-settings', () => {
 
     const current = computed(() => settings.value ?? USER_SETTINGS_DEFAULTS);
 
-    // Devise, locale, masquage, premier jour de semaine et seuils de planification lus hors composant
+    // Devise, locale, fuseau, masquage, premier jour de semaine et seuils de planification lus hors composant
     // (formats, sélecteur de dates, alertes) : copie tenue à jour ici.
     watch(
         () => {
-            const { locale, defaultCurrency, hideSensitiveAmounts, firstDayOfWeek } = current.value;
+            const { locale, defaultCurrency, hideSensitiveAmounts, firstDayOfWeek, timezone } = current.value;
             const planning = Object.fromEntries(PLANNING_SETTING_KEYS.map((key) => [key, current.value[key]]));
-            return { locale, defaultCurrency, hideSensitiveAmounts, firstDayOfWeek, ...planning };
+            return { locale, defaultCurrency, hideSensitiveAmounts, firstDayOfWeek, timezone, ...planning };
         },
         (value) => setDisplayPreferences(value),
         { immediate: true, flush: 'sync' }

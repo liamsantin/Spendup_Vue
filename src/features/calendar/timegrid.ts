@@ -1,8 +1,10 @@
 /**
  * Grille horaire des vues Semaine et Jour : partage d'un jour entre bandeau « journée entière » et blocs horaires,
- * et placement côte à côte des blocs qui se chevauchent. Les minutes sont celles de l'horloge locale (0 à 1440).
+ * et placement côte à côte des blocs qui se chevauchent. Les minutes sont celles de l'horloge du fuseau de l'utilisateur
+ * (réglage `timezone`, sinon le navigateur), de 0 à 1440.
  */
-import { addDaysYmd, occurrenceDays, parseYmd } from '@/features/calendar/dates';
+import { addDaysYmd, occurrenceDays } from '@/features/calendar/dates';
+import { zonedMinutes, zonedToUtcMs } from '@/utils/helpers/zoned-time';
 import type { CalendarOccurrence } from '@/features/calendar/types';
 
 export const DAY_MINUTES = 1440;
@@ -31,8 +33,9 @@ function pad(n: number): string {
     return String(n).padStart(2, '0');
 }
 
+/** Minutes depuis minuit d'un instant, dans le fuseau de l'utilisateur. */
 export function wallMinutes(date: Date): number {
-    return date.getHours() * 60 + date.getMinutes();
+    return zonedMinutes(date);
 }
 
 /** `HH:mm` d'une minute du jour (bornée à 23:59). */
@@ -128,8 +131,8 @@ export function placedMinutes(placed: PlacedSpan): { ymd: string; startMin: numb
 
 /** Répartit les occurrences d'un jour (déjà filtrées sur ce jour) entre bandeau et grille. */
 export function layoutDay(items: readonly CalendarOccurrence[], ymd: string): DayLayout {
-    const dayStart = parseYmd(ymd).getTime();
-    const nextStart = parseYmd(addDaysYmd(ymd, 1)).getTime();
+    const dayStart = zonedToUtcMs(ymd);
+    const nextStart = zonedToUtcMs(addDaysYmd(ymd, 1));
     const allDay: CalendarOccurrence[] = [];
     const segments: { occurrence: CalendarOccurrence; startMin: number; endMin: number }[] = [];
 

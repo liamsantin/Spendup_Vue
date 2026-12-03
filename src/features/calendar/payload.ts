@@ -1,11 +1,14 @@
 /**
- * Formulaire d'événement ↔ requêtes `/api/calendar-events`. Les heures saisies sont celles du navigateur ;
- * elles partent en UTC avec le fuseau du navigateur.
+ * Formulaire d'événement ↔ requêtes `/api/calendar-events`. Les heures saisies sont celles du fuseau de l'utilisateur
+ * (réglage `timezone`, sinon le navigateur) ; elles partent en UTC avec ce fuseau.
  *
  * En modification, le formulaire montre l'occurrence ouverte (pas forcément le début de la série) et seuls
  * les champs changés partent. Portée `series` : un changement d'horaire décale toute la série d'autant.
  */
-import { addDaysYmd, parseYmd, ymdOf } from '@/features/calendar/dates';
+import { addDaysYmd, parseYmd } from '@/features/calendar/dates';
+import { minutesToHhmm } from '@/features/calendar/timegrid';
+import { userTimeZone } from '@/features/user-settings/display-preferences';
+import { zonedHhmm, zonedParts, zonedToUtcIso, zonedYmd } from '@/utils/helpers/zoned-time';
 import { buildRepeat, parseRepeat, repeatChanged, type RepeatErrorCode, type RepeatFields } from '@/features/calendar/recurrence';
 import type {
     CalendarEvent,
@@ -26,7 +29,7 @@ export type CalendarEventFormFields = RepeatFields & {
     calendarPublicId: string;
     isFullDay: boolean;
     startDate: string | null;
-    /** `HH:mm`, heure locale. */
+    /** `HH:mm`, heure du fuseau de l'utilisateur. */
     startTime: string;
     endDate: string | null;
     endTime: string;
@@ -49,32 +52,22 @@ export type CalendarEventPayloadErrorCode =
 export type CalendarEventPayloadFail = { ok: false; code: CalendarEventPayloadErrorCode; field: keyof CalendarEventFormFields };
 type Result<T> = { ok: true; payload: T } | CalendarEventPayloadFail;
 
-function pad(n: number): string {
-    return String(n).padStart(2, '0');
-}
-
-function hhmmOf(date: Date): string {
-    return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
-}
-
 function isHhmm(value: string): boolean {
     return /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
 }
 
-/** Instant UTC (ISO) d'une date et d'une heure locales. */
-export function localToUtcIso(ymd: string, hhmm: string): string {
-    const date = parseYmd(ymd);
+function hhmmToMinutes(hhmm: string): number {
     const [h, m] = hhmm.split(':').map(Number);
-    date.setHours(h, m, 0, 0);
-    return date.toISOString();
+    return h * 60 + m;
+}
+
+/** Instant UTC (ISO) d'une date et d'une heure du fuseau de l'utilisateur. */
+export function localToUtcIso(ymd: string, hhmm: string): string {
+    return zonedToUtcIso(ymd, hhmm);
 }
 
 function dayDiff(from: string, to: string): number {
     return Math.round((parseYmd(to).getTime() - parseYmd(from).getTime()) / 86_400_000);
-}
-
-export function browserTimezone(): string {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Zurich';
 }
 
 /** Début d'origine de l'occurrence, tel qu'attendu par `occurrenceStart` (suffixe de l'identifiant). */
@@ -96,17 +89,15 @@ export function emptyEventFormFields(
     } = {},
     now: Date = new Date()
 ): CalendarEventFormFields {
-    const start = parseYmd(ymd);
-    if (defaults.startTime && isHhmm(defaults.startTime)) {
-        const [h, m] = defaults.startTime.split(':').map(Number);
-        start.setHours(h, m, 0, 0);
-    } else if (ymd === ymdOf(now)) start.setHours(Math.min(now.getHours() + 1, 23), 0, 0, 0);
-    else start.setHours(9, 0, 0, 0);
-    const end = new Date(start.getTime() + (defaults.durationMinutes ?? 60) * 60_000);
+    // Minutes depuis minuit de `ymd`, dans le fuseau de l'utilisateur ; la fin peut passer au lendemain.
+    let startMin: number;
+    if (defaults.startTime && isHhmm(defaults.startTime)) startMin = hhmmToMinutes(defaults.startTime);
+    else if (ymd === zonedYmd(now)) startMin = Math.min(zonedParts(now).hour + 1, 23) * 60;
+    else startMin = 9 * 60;
+    let endMin = startMin + (defaults.durationMinutes ?? 60);
     if (defaults.endTime && isHhmm(defaults.endTime)) {
-        const [h, m] = defaults.endTime.split(':').map(Number);
-        end.setHours(h, m, 0, 0);
-        if (end.getTime() <= start.getTime()) end.setDate(end.getDate() + 1);
+        endMin = hhmmToMinutes(defaults.endTime);
+        if (endMin <= startMin) endMin += 1440;
     }
     return {
         ...parseRepeat(null, null),
@@ -114,9 +105,9 @@ export function emptyEventFormFields(
         calendarPublicId: defaults.calendarPublicId ?? '',
         isFullDay: false,
         startDate: ymd,
-        startTime: hhmmOf(start),
-        endDate: ymdOf(end),
-        endTime: hhmmOf(end),
+        startTime: minutesToHhmm(startMin),
+        endDate: addDaysYmd(ymd, Math.floor(endMin / 1440)),
+        endTime: minutesToHhmm(endMin % 1440),
         lieu: '',
         description: '',
         reminders: defaults.reminderMinutes == null ? [] : [{ beforeMinutes: defaults.reminderMinutes, canal: 'app' }]
@@ -126,7 +117,7 @@ export function emptyEventFormFields(
 /** Champs d'un événement, à la date de l'occurrence ouverte si elle est fournie. */
 export function eventToFormFields(event: CalendarEvent, occurrence?: CalendarOccurrence | null): CalendarEventFormFields {
     const source = occurrence ?? event;
-    const seriesStart = event.isFullDay ? event.startDate : event.startUtc ? ymdOf(new Date(event.startUtc)) : null;
+    const seriesStart = event.isFullDay ? event.startDate : event.startUtc ? zonedYmd(new Date(event.startUtc)) : null;
     const base = {
         ...parseRepeat(event.recurrenceRule, seriesStart),
         title: event.title,
@@ -142,7 +133,7 @@ export function eventToFormFields(event: CalendarEvent, occurrence?: CalendarOcc
     }
     const start = new Date(source.startUtc ?? event.startUtc ?? Date.now());
     const end = new Date(source.endUtc ?? source.startUtc ?? start.toISOString());
-    return { ...base, startDate: ymdOf(start), startTime: hhmmOf(start), endDate: ymdOf(end), endTime: hhmmOf(end) };
+    return { ...base, startDate: zonedYmd(start), startTime: zonedHhmm(start), endDate: zonedYmd(end), endTime: zonedHhmm(end) };
 }
 
 type Timing = { startDate: string; endDate: string; startUtc: string | null; endUtc: string | null };
@@ -176,7 +167,7 @@ function validate(fields: CalendarEventFormFields): { ok: true; timing: Timing; 
     return { ok: true, timing, rule: repeat.rule };
 }
 
-export function buildCreateEventPayload(fields: CalendarEventFormFields, timezone = browserTimezone()): Result<CreateCalendarEventPayload> {
+export function buildCreateEventPayload(fields: CalendarEventFormFields, timezone = userTimeZone()): Result<CreateCalendarEventPayload> {
     const checked = validate(fields);
     if (!checked.ok) return checked;
     const { timing, rule } = checked;
@@ -262,7 +253,7 @@ function timingPayload(fields: CalendarEventFormFields, timing: Timing, ctx: Upd
         const startDate = addDaysYmd(event.startDate, dayDiff(initial.startDate, timing.startDate));
         return { startDate, endDate: addDaysYmd(startDate, span) };
     }
-    const timezone = ctx.timezone ?? browserTimezone();
+    const timezone = ctx.timezone ?? userTimeZone();
     const startMs = Date.parse(timing.startUtc!);
     const duration = Date.parse(timing.endUtc!) - startMs;
     if (scope !== 'series' || !event.startUtc || !initial.startDate) {

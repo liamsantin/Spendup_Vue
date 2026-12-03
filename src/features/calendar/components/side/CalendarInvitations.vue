@@ -9,7 +9,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { calendarApi } from '@/features/calendar/api';
 import type { CalendarInvitation, CalendarRsvpStatus } from '@/features/calendar/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
-import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import { resolveFormatLocale, userTimeZone } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{ version: number }>();
 const emit = defineEmits<{ open: [eventPublicId: string]; responded: [] }>();
@@ -27,9 +27,11 @@ function when(item: CalendarInvitation): string {
             return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium' }).format(new Date(y!, m! - 1, d!));
         }
         if (item.startUtc) {
-            return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium', timeStyle: 'short' }).format(
-                new Date(item.startUtc)
-            );
+            return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+                timeZone: userTimeZone()
+            }).format(new Date(item.startUtc));
         }
     } catch {
         // date illisible : on n'affiche rien

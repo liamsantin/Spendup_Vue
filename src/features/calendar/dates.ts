@@ -1,4 +1,5 @@
 import type { CalendarOccurrence } from '@/features/calendar/types';
+import { zonedYmd } from '@/utils/helpers/zoned-time';
 
 /** Au-delà, une occurrence n'est plus étalée jour par jour (garde-fou contre une date de fin aberrante). */
 const MAX_SPAN_DAYS = 62;
@@ -80,7 +81,7 @@ export function monthGrid(year: number, month: number, weekStartsOn = 1): MonthG
 }
 
 /**
- * Jours locaux couverts par une occurrence. Journée entière : `startDate` à `endDate` inclus.
+ * Jours couverts par une occurrence, dans le fuseau de l'utilisateur. Journée entière : `startDate` à `endDate` inclus.
  * Horaire : du jour du début au jour de la dernière minute (un événement qui finit à minuit ne déborde pas).
  */
 export function occurrenceDays(occurrence: CalendarOccurrence): string[] {
@@ -92,8 +93,8 @@ export function occurrenceDays(occurrence: CalendarOccurrence): string[] {
     } else {
         const start = new Date(occurrence.startUtc);
         const end = occurrence.endUtc ? new Date(occurrence.endUtc) : start;
-        first = ymdOf(start);
-        last = end > start ? ymdOf(new Date(end.getTime() - 1)) : first;
+        first = zonedYmd(start);
+        last = end > start ? zonedYmd(end.getTime() - 1) : first;
     }
     if (!first) return [];
     if (!last || last < first) return [first];

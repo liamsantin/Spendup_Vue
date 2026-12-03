@@ -8,7 +8,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CalendarQuickCreate from '@/features/calendar/components/week/CalendarQuickCreate.vue';
-import { isoWeek, parseYmd, ymdOf } from '@/features/calendar/dates';
+import { isoWeek, parseYmd } from '@/features/calendar/dates';
 import {
     formatOccurrenceAmount,
     isCanceled,
@@ -31,7 +31,8 @@ import {
     type TimedBlock
 } from '@/features/calendar/timegrid';
 import type { CalendarOccurrence } from '@/features/calendar/types';
-import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import { resolveFormatLocale, userTimeZone } from '@/features/user-settings/display-preferences';
+import { zonedToUtcMs, zonedYmd } from '@/utils/helpers/zoned-time';
 
 const DRAG_THRESHOLD_PX = 4;
 
@@ -94,13 +95,13 @@ const openAtHour = computed(() => props.dayStartHour ?? 7);
 
 function hourLabel(hour: number, timeZone?: string): string {
     if ((props.hour24 ?? true) && !timeZone) return minutesToHhmm(hour * 60);
-    const date = new Date();
-    date.setHours(hour, 0, 0, 0);
+    // Heure pleine du fuseau de l'utilisateur, affichée dans `timeZone` (second fuseau) ou dans le sien.
+    const date = new Date(zonedToUtcMs(zonedYmd(now.value), minutesToHhmm(hour * 60)));
     return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), {
         hour: props.hour24 === false ? 'numeric' : '2-digit',
         minute: '2-digit',
         hour12: props.hour24 === false,
-        timeZone
+        timeZone: timeZone ?? userTimeZone()
     }).format(date);
 }
 
@@ -134,7 +135,7 @@ const columns = computed(() =>
 );
 
 const nowTop = computed(() => (wallMinutes(now.value) * HOUR_PX) / 60);
-const nowYmd = computed(() => ymdOf(now.value));
+const nowYmd = computed(() => zonedYmd(now.value));
 
 function px(minutes: number): string {
     return `${(minutes * HOUR_PX) / 60}px`;
