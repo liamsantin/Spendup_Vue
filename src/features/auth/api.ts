@@ -4,6 +4,7 @@ import { getDeviceInfo } from '@/features/auth/device';
 import { normalizeAuthDevices } from '@/features/auth/normalizeDevices';
 import type {
     AccessLogPage,
+    AccountExport,
     ApiResponse,
     AuthSession,
     AuthTokens,
@@ -385,6 +386,14 @@ export const authApi = {
         payload: { currentPassword?: string; googleIdToken?: string; stepUp?: StepUpProof }
     ) {
         return authHttp.delete<null>('/api/auth/account', payload, accessToken);
+    },
+
+    /**
+     * Export des données du compte (art. 28 LPD). Preuve de propriété exigée (`STEP_UP_REQUIRED`), un export par heure.
+     * Les champs du Coffre arrivent chiffrés (`enc:v1:`).
+     */
+    exportAccount(accessToken: string | null | undefined, stepUp?: StepUpProof) {
+        return authHttp.post<AccountExport>('/api/auth/me/export', stepUp ? { stepUp } : {}, accessToken);
     },
 
     /** Le serveur demande une preuve de propriété (`STEP_UP_REQUIRED`) avant de poser un second facteur. */

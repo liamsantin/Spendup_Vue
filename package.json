@@ -26,6 +26,7 @@
         "prepare": "husky"
     },
     "dependencies": {
+        "@fontsource/inter-tight": "^5.3.0",
         "@microsoft/signalr": "^10.0.0",
         "@solar-icons/vue": "^2.2.0",
         "@tauri-apps/api": "^2.11.1",

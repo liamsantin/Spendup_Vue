@@ -3,6 +3,9 @@ import { createPinia } from 'pinia';
 import App from './App.vue';
 import { router } from './router';
 import vuetify from './plugins/vuetify';
+// Police servie par Spend.Up (aucun appel à Google Fonts) : roadmap Conformité, phase 1.
+import '@fontsource/inter-tight/400.css';
+import '@fontsource/inter-tight/700.css';
 import '@/scss/style.scss';
 import '@/layouts/shell/assets/tokens.css';
 import '@/layouts/shell/assets/motion.css';

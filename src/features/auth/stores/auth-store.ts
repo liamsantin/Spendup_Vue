@@ -83,6 +83,7 @@ export const useAuthStore = defineStore('auth', () => {
         changePassword: profile.changePassword,
         unlinkGoogle: profile.unlinkGoogle,
         deleteAccount: profile.deleteAccount,
+        exportAccount: profile.exportAccount,
         ensureAccessToken: session.ensureAccessToken,
         requireAccessToken: session.requireAccessToken,
         logout: logout.logout,

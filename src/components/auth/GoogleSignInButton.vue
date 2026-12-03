@@ -46,8 +46,19 @@ let resizeObserver: ResizeObserver | null = null;
 /** Chargeur GIS partagé (évite des listeners `load` empilés à chaque mount). */
 let gisScriptPromise: Promise<void> | null = null;
 
+function isGisLoaded(): boolean {
+    return typeof google !== 'undefined' && Boolean(google.accounts?.id);
+}
+
+/**
+ * Web : le script Google n'est chargé qu'au clic (roadmap Conformité, P5). Aucun visiteur n'est envoyé chez
+ * Google sans l'avoir choisi. Si le script est déjà chargé dans l'onglet, le bouton officiel s'affiche d'emblée.
+ */
+const webActivated = ref(!useDesktopFlow && isGisLoaded());
+const webLoading = ref(false);
+
 function loadGisScript(): Promise<void> {
-    if (typeof google !== 'undefined' && google.accounts?.id) {
+    if (isGisLoaded()) {
         return Promise.resolve();
     }
     if (gisScriptPromise) return gisScriptPromise;
@@ -181,19 +192,40 @@ async function cancelDesktopFlow() {
     }
 }
 
-onMounted(() => {
-    if (useDesktopFlow) return;
-    void renderGis();
-    if (root.value && typeof ResizeObserver !== 'undefined') {
-        let lastWidth = root.value.clientWidth;
-        resizeObserver = new ResizeObserver(() => {
-            const next = root.value?.clientWidth ?? 0;
-            if (Math.abs(next - lastWidth) < 2) return;
-            lastWidth = next;
-            void renderGis();
-        });
-        resizeObserver.observe(root.value);
+/** Clic sur le bouton Spend.Up : charge le script Google, puis affiche le bouton officiel à sa place. */
+async function activateGis() {
+    if (webLoading.value || webActivated.value) return;
+    error.value = null;
+    webLoading.value = true;
+    try {
+        await loadGisScript();
+        webActivated.value = true;
+        await renderGis();
+        observeWidth();
+    } catch (e: unknown) {
+        error.value = e instanceof Error ? e.message : String(e);
+    } finally {
+        webLoading.value = false;
     }
+}
+
+/** Réaffiche le bouton officiel quand la largeur change (le bouton GIS a une largeur fixe). */
+function observeWidth() {
+    if (resizeObserver || !root.value || typeof ResizeObserver === 'undefined') return;
+    let lastWidth = root.value.clientWidth;
+    resizeObserver = new ResizeObserver(() => {
+        const next = root.value?.clientWidth ?? 0;
+        if (Math.abs(next - lastWidth) < 2) return;
+        lastWidth = next;
+        void renderGis();
+    });
+    resizeObserver.observe(root.value);
+}
+
+onMounted(() => {
+    if (useDesktopFlow || !webActivated.value) return;
+    void renderGis();
+    observeWidth();
 });
 
 onUnmounted(() => {
@@ -241,9 +273,15 @@ onUnmounted(() => {
                 </v-btn>
             </div>
         </template>
-        <div v-else ref="container" class="google-signin__btn" />
+        <template v-else>
+            <button v-if="!webActivated" type="button" class="su-btn auth-submit" :disabled="webLoading" @click="activateGis">
+                <span v-if="webLoading" class="su-spin" aria-hidden="true" />
+                <BrandGoogleIcon v-else :size="18" stroke-width="1.8" />
+                {{ displayLabel }}
+            </button>
+            <div v-show="webActivated" ref="container" class="google-signin__btn" />
+        </template>
         <AppAlert v-if="error" type="warning" class="mt-2">{{ error }}</AppAlert>
-        <span v-if="!useDesktopFlow" class="d-none">{{ displayLabel }}</span>
     </div>
 </template>
 

@@ -1,0 +1,72 @@
+/**
+ * Garde-fous des pages légales (roadmap Conformité, phase 4) : l'éditeur est identifié partout, les destinataires
+ * annoncés correspondent à `sous-traitants.md`, la date de mise à jour vient d'une seule constante.
+ */
+import { describe, expect, it } from 'vitest';
+import dataProtection from '@/views/front-pages/DataProtectionPage.vue?raw';
+import terms from '@/views/front-pages/TermsOfUsePage.vue?raw';
+import legalNotice from '@/views/front-pages/LegalNoticePage.vue?raw';
+import footer from '@/components/frontpages/layout/Footer.vue?raw';
+import routes from '@/router/FrontPagesRoutes.ts?raw';
+import { LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
+
+/** Le formatage replie les phrases sur plusieurs lignes : on compare le texte, espaces normalisés. */
+const flat = (source: string) => source.replace(/\s+/g, ' ');
+const pages = { dataProtection: flat(dataProtection), terms: flat(terms), legalNotice: flat(legalNotice) };
+
+describe('pages légales', () => {
+    it('identifie l’éditeur avec un nom, une adresse postale et une adresse de contact', () => {
+        expect(LEGAL_OPERATOR.name).not.toBe('');
+        expect(LEGAL_OPERATOR.street).not.toBe('');
+        expect(LEGAL_OPERATOR.postalCode).toMatch(/^\d{4}$/);
+        expect(LEGAL_OPERATOR.email).toBe('contact@spendup.ch');
+    });
+
+    it.each(Object.entries(pages))('%s reprend l’éditeur et la date commune', (_, source) => {
+        expect(source).toContain('LEGAL_OPERATOR');
+        expect(source).toContain('LEGAL_LAST_UPDATE');
+        expect(source).not.toMatch(/Dernière mise à jour : [a-zé]+ \d{4}/);
+    });
+
+    it('rend les mentions légales accessibles depuis le pied de page', () => {
+        expect(routes).toContain("path: 'mentions-legales'");
+        expect(footer).toContain("to: '/mentions-legales'");
+    });
+
+    it('n’annonce que les destinataires réels, avec pays et garantie', () => {
+        expect(pages.dataProtection).not.toContain('Render');
+        expect(pages.dataProtection).toContain('Infomaniak Network SA, en Suisse');
+        expect(pages.dataProtection).toContain('Google LLC, aux États-Unis');
+        expect(pages.dataProtection).toContain('Data Privacy Framework');
+    });
+
+    it('chiffre les durées de conservation des journaux', () => {
+        expect(pages.dataProtection).not.toContain('pour une durée limitée');
+        for (const duration of ['90 jours', '13 mois', '12 mois', '24 mois', '24 heures']) {
+            expect(pages.dataProtection).toContain(duration);
+        }
+    });
+
+    it('annonce la durée de conservation des messages et des demandes (décision du 2026-12-03)', () => {
+        expect(pages.dataProtection).toContain('2 ans après notre');
+        expect(pages.dataProtection).toContain('dernière réponse');
+    });
+
+    it('décrit le cookie de session tel qu’il est', () => {
+        expect(pages.dataProtection).not.toContain('effacée à la fermeture de l’onglet');
+        expect(pages.dataProtection).toContain('jusqu’à');
+        expect(pages.dataProtection).toContain('Un identifiant d’appareil');
+    });
+
+    it('annonce l’export en libre-service là où il existe (roadmap Conformité, phase 7)', () => {
+        expect(pages.dataProtection).toContain('téléchargement direct dans Réglages, Confidentialité');
+        expect(pages.dataProtection).toContain('un export par heure');
+    });
+
+    it('fixe le droit applicable, le for et la réserve de l’art. 100 CO dans les conditions', () => {
+        expect(pages.terms).toContain('droit suisse');
+        expect(pages.terms).toContain('Le for est');
+        expect(pages.terms).toContain('art. 100 du Code des obligations');
+        expect(pages.terms).toContain('30 jours avant');
+    });
+});

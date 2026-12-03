@@ -57,6 +57,11 @@ const FrontPagesRoutes = {
             path: 'protection-des-donnees',
             component: () => import('@/views/front-pages/DataProtectionPage.vue')
         },
+        {
+            name: 'LegalNotice',
+            path: 'mentions-legales',
+            component: () => import('@/views/front-pages/LegalNoticePage.vue')
+        },
         // Ancienne adresse, gardée pour les liens déjà diffusés
         { path: 'politique-confidentialite', redirect: '/protection-des-donnees' }
     ]

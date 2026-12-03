@@ -6,6 +6,21 @@ export type ApiResponse<T> = {
     details?: unknown;
 };
 
+/** Une ligne de l'export de compte : colonnes sous leur nom SQL. */
+export type AccountExportRow = Record<string, unknown>;
+
+/**
+ * Export de compte (`POST /api/auth/me/export`, art. 28 LPD) : tables et colonnes sous leur nom SQL, champs du Coffre
+ * encore chiffrés (`enc:v1:`).
+ */
+export type AccountExport = {
+    format: string;
+    version: number;
+    generatedAt: string;
+    user: AccountExportRow;
+    tables: Record<string, AccountExportRow[]>;
+};
+
 /** Preuve fraîche pour actions sensibles (P1 step-up). */
 export type StepUpProof = {
     password?: string;
@@ -210,9 +225,6 @@ export type AuthDevice = {
     browser?: string | null;
     os?: string | null;
     ipAddress?: string | null;
-    country?: string | null;
-    city?: string | null;
-    region?: string | null;
     createdAt?: string | null;
     firstSeenAt?: string | null;
     lastSeenAt?: string | null;

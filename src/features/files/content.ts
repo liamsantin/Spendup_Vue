@@ -33,12 +33,18 @@ function elsewhereFrom(e: unknown): FileContentElsewhereError | null {
     return new FileContentElsewhereError(details.device?.name ?? 'un autre appareil');
 }
 
+export type LoadContentOptions = {
+    /** `false` : ne pas garder dans le dossier local un fichier téléchargé (export de compte). Vrai par défaut. */
+    keep?: boolean;
+};
+
 /**
  * Contenu tel que stocké (scellé si chiffré) : copie du dossier local d'abord (app de bureau), sinon téléchargement.
- * Un fichier en ligne ouvert depuis l'app de bureau est gardé dans le dossier (« fichier à la demande »).
+ * Un fichier en ligne ouvert depuis l'app de bureau est gardé dans le dossier (« fichier à la demande »), sauf avec
+ * `keep: false`.
  * @throws FileContentElsewhereError si le contenu n'est que sur un autre poste.
  */
-export async function loadStoredContent(publicId: string): Promise<Blob> {
+export async function loadStoredContent(publicId: string, options: LoadContentOptions = {}): Promise<Blob> {
     const sync = isTauri() ? useFileSyncStore() : null;
     const local = await sync?.readLocal(publicId);
     if (local) return local;
@@ -48,7 +54,7 @@ export async function loadStoredContent(publicId: string): Promise<Blob> {
     } catch (e: unknown) {
         throw elsewhereFrom(e) ?? e;
     }
-    const known = sync?.remote.get(publicId);
+    const known = options.keep === false ? undefined : sync?.remote.get(publicId);
     if (sync && known) await sync.keepDownloaded(known, raw).catch(() => undefined);
     return raw;
 }
@@ -56,11 +62,12 @@ export async function loadStoredContent(publicId: string): Promise<Blob> {
 /**
  * Charge un PDF (copie locale ou téléchargement) et le déchiffre si le Coffre l’a chiffré. Le blob renvoyé a toujours le MIME PDF.
  * @param publicId Identifiant public du fichier.
+ * @param options Voir `loadStoredContent`.
  * @throws FileContentLockedError si le contenu est chiffré et indéchiffrable ici.
  * @throws FileContentElsewhereError si le contenu n'est que sur un autre poste.
  */
-export async function loadReadablePdf(publicId: string): Promise<Blob> {
-    const raw = await loadStoredContent(publicId);
+export async function loadReadablePdf(publicId: string, options: LoadContentOptions = {}): Promise<Blob> {
+    const raw = await loadStoredContent(publicId, options);
     const readable = await useVaultStore().decryptPdf(raw, publicId);
     if (!readable) throw new FileContentLockedError();
     return asPdfBlob(readable);

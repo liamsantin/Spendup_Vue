@@ -35,14 +35,6 @@ const KNOWN_RAW_KEYS = new Set([
     'lastIpAddress',
     'IpAddress',
     'ip',
-    'country',
-    'last_country',
-    'lastCountry',
-    'Country',
-    'city',
-    'City',
-    'region',
-    'Region',
     'createdAt',
     'created_at',
     'CreatedAt',
@@ -73,8 +65,6 @@ const KNOWN_RAW_KEYS = new Set([
     'TrustedUntil',
     'lastIpAddress',
     'last_ip_address',
-    'lastCountry',
-    'last_country',
     'is_hidden',
     'isHidden',
     'IsHidden'
@@ -176,12 +166,10 @@ export function useSecurityDevices(options: { onSuccess: (message: string) => vo
      * @param device Appareil source.
      */
     function deviceDetailRows(device: AuthDevice): DeviceDetailRow[] {
-        const location = [device.city, device.region, device.country].filter(Boolean).join(', ') || null;
         const rows: Array<{ label: string; value: string | null | undefined }> = [
             { label: t('security.devices.details.rows.type'), value: device.deviceType },
             { label: t('security.devices.details.rows.browser'), value: device.browser },
             { label: t('security.devices.details.rows.os'), value: device.os },
-            { label: t('security.devices.details.rows.location'), value: location },
             { label: t('security.devices.details.rows.ip'), value: device.ipAddress },
             { label: t('security.devices.details.rows.lastActive'), value: formatDeviceDate(device.lastSeenAt || device.lastActiveAt) },
             { label: t('security.devices.details.rows.firstSeen'), value: formatDeviceDate(device.firstSeenAt || device.createdAt) },

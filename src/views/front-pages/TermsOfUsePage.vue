@@ -5,6 +5,9 @@ import Header from '@/components/frontpages/layout/Header.vue';
 import Footer from '@/components/frontpages/layout/Footer.vue';
 import LegalToc from '@/components/frontpages/legal/LegalToc.vue';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import { LEGAL_LAST_UPDATE, LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
+
+const operator = LEGAL_OPERATOR;
 </script>
 
 <template>
@@ -47,6 +50,10 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Spend.Up est un outil de suivi. Il ne fournit aucun conseil financier, fiscal ou juridique, et n’exécute aucune
                         opération bancaire.
+                    </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        Spend.Up est édité par {{ operator.name }}, à {{ operator.city }} ({{ operator.country }}), ci-après « l’éditeur ».
+                        Ses coordonnées complètes figurent dans les <RouterLink to="/mentions-legales">Mentions légales</RouterLink>.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         En utilisant le service, vous acceptez les présentes conditions d’utilisation.
@@ -97,8 +104,8 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                         exactitude.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Elles sont hébergées en Suisse et traitées uniquement pour faire fonctionner le service, conformément à la loi
-                        fédérale sur la protection des données (nLPD). Le détail figure sur la page
+                        Elles sont hébergées en Suisse et traitées uniquement pour fournir le service, conformément à la loi fédérale sur la
+                        protection des données (nLPD). Le détail figure sur la page
                         <router-link to="/protection-des-donnees">Protection des données</router-link>.
                     </p>
                 </section>
@@ -170,10 +177,14 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">9. Limitation de responsabilité</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">Spend.Up est fourni « en l’état ».</p>
-                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Dans les limites autorisées par la loi, l’éditeur ne peut être tenu responsable des dommages indirects, pertes de
                         données, pertes financières ou interruptions d’activité résultant de l’utilisation du service, ni des décisions
                         prises sur la base des informations qui y figurent.
+                    </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
+                        Cette limitation ne s’applique pas aux dommages causés intentionnellement ou par une faute grave de l’éditeur (art.
+                        100 du Code des obligations).
                     </p>
                 </section>
 
@@ -185,20 +196,36 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                         Ces conditions peuvent être modifiées pour tenir compte de l’évolution du service, des exigences légales ou des
                         améliorations de sécurité.
                     </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        Un changement important vous est annoncé par e-mail au moins 30 jours avant d’entrer en vigueur. Pendant ce délai,
+                        vous pouvez supprimer votre compte si vous ne l’acceptez pas.
+                    </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Continuer à utiliser Spend.Up après leur publication vaut acceptation des nouvelles conditions.
+                        Continuer à utiliser Spend.Up après l’entrée en vigueur vaut acceptation des nouvelles conditions.
+                    </p>
+                </section>
+
+                <v-divider class="my-10" />
+
+                <section class="mb-10">
+                    <h2 class="text-h5 font-weight-bold textPrimary mb-4">11. Droit applicable et for</h2>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">Les présentes conditions sont soumises au droit suisse.</p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
+                        Le for est au domicile de l’éditeur, à {{ operator.city }} (canton du Jura). Si vous utilisez Spend.Up à titre
+                        privé, vous pouvez aussi agir devant le tribunal de votre domicile, et les règles impératives de protection des
+                        consommateurs de votre pays de résidence restent réservées.
                     </p>
                 </section>
 
                 <v-divider class="my-10" />
 
                 <section class="mb-4">
-                    <h2 class="text-h5 font-weight-bold textPrimary mb-4">11. Contact</h2>
+                    <h2 class="text-h5 font-weight-bold textPrimary mb-4">12. Contact</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Pour toute question sur ces conditions, écrivez-nous depuis la page
-                        <router-link to="/contact">Contact</router-link>.
+                        Pour toute question sur ces conditions, écrivez à <a :href="`mailto:${operator.email}`">{{ operator.email }}</a> ou
+                        depuis la page <router-link to="/contact">Contact</router-link>.
                     </p>
-                    <p class="text-body-1 font-weight-bold textPrimary mb-0">Dernière mise à jour : novembre 2026</p>
+                    <p class="text-body-1 font-weight-bold textPrimary mb-0">Dernière mise à jour : {{ LEGAL_LAST_UPDATE }}</p>
                 </section>
 
                 <div class="d-flex flex-wrap ga-3 mt-12">

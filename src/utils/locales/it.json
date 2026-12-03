@@ -3983,7 +3983,6 @@
                     "type": "Tipo",
                     "browser": "Browser",
                     "os": "Sistema",
-                    "location": "Posizione",
                     "ip": "Indirizzo IP",
                     "lastActive": "Ultima attività",
                     "firstSeen": "Primo accesso",
@@ -4253,6 +4252,35 @@
                 "nobody": "Nessuno"
             }
         },
+        "accountExport": {
+            "title": "Esportare i miei dati",
+            "subtitle": "Scarichi una copia di tutti i dati del suo conto, in un formato leggibile da altri programmi.",
+            "contentJson": "donnees.json: tutti i suoi dati, tabella per tabella.",
+            "contentCsv": "transactions.csv: le sue transazioni, da aprire in un foglio di calcolo.",
+            "contentFiles": "documents/: i suoi file PDF, con un indice (documents/index.csv).",
+            "limit": "Le verrà chiesto di confermare la sua identità. Al massimo un’esportazione all’ora. I campi della sua Cassaforte vengono decifrati su questo dispositivo.",
+            "button": "Scaricare i miei dati",
+            "progress": "Documenti {done}/{total}…",
+            "done": "Esportazione scaricata.",
+            "unreadable": "{count} campi cifrati non hanno potuto essere letti su questo dispositivo e sono contrassegnati «Cifrato».",
+            "documentsSkipped": "{count} documento/i non hanno potuto essere aggiunti: il motivo figura in documents/index.csv.",
+            "vaultLocked": "La sua Cassaforte è bloccata su questo dispositivo. La sblocchi, poi rilanci l’esportazione.",
+            "readme": "Esportazione dei suoi dati del {date}\n\nQuesta cartella contiene:\n- donnees.json: tutti i dati del suo conto, tabella per tabella (nomi tecnici di tabelle e colonne).\n- transactions.csv: le sue transazioni (separatore punto e virgola).\n- documents/: i suoi file PDF, leggibili (decifrati sul suo dispositivo se sono nella sua Cassaforte). documents/index.csv collega ogni PDF alla sua riga della tabella «file» e indica perché un documento manca (cestino, file conservato su un altro computer, Cassaforte illeggibile).\n\nI campi della sua Cassaforte sono stati decifrati sul suo dispositivo. Un campo contrassegnato «Cifrato» non ha potuto essere letto con la chiave di questo dispositivo.\nI dati che altre persone condividono con lei non sono inclusi, salvo ciò che ha inserito personalmente.\n",
+            "documentIndex": {
+                "path": "File nell’archivio",
+                "publicId": "Identificativo",
+                "name": "Nome",
+                "status": "Stato"
+            },
+            "documentStatus": {
+                "included": "Incluso",
+                "notActive": "Non incluso: nel cestino o archiviato",
+                "elsewhere": "Non incluso: conservato solo su «{device}»",
+                "locked": "Non incluso: cifrato dalla Cassaforte, illeggibile su questo dispositivo",
+                "missing": "Non incluso: contenuto non trovato sul server",
+                "error": "Non incluso: caricamento impossibile, riavvii l’esportazione più tardi"
+            }
+        },
         "notifications": {
             "title": "Notifiche",
             "subtitle": "E-mail, avvisi in-app e frequenza del riepilogo.",
@@ -4339,7 +4367,7 @@
             "tabLogin": "Accesso",
             "tabRegister": "Registrazione",
             "brandEyebrow": "Finanze personali, finalmente chiare",
-            "assurance": "2FA, controllo dei dispositivi ed esportazione dei suoi dati.",
+            "assurance": "2FA, controllo dei dispositivi e dati ospitati in Svizzera.",
             "newHere": "Nuovo su Spend.Up?",
             "createAccount": "Crea un account",
             "alreadyHaveAccount": "Ha già un account?",

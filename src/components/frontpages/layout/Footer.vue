@@ -34,7 +34,8 @@ const columns = computed(() => [
         title: 'Légal',
         links: [
             { label: "Conditions d'utilisation", to: '/conditions-utilisation' },
-            { label: 'Protection des données', to: '/protection-des-donnees' }
+            { label: 'Protection des données', to: '/protection-des-donnees' },
+            { label: 'Mentions légales', to: '/mentions-legales' }
         ]
     }
 ]);
