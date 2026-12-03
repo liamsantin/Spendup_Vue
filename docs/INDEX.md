@@ -17,6 +17,7 @@
 | Checklists opérationnelles                 | [`runbooks/`](runbooks/add-app-feature.md)                                                       |
 | Décisions figées                           | [`adr/`](adr/0000-template.md)                                                                   |
 | Desktop Tauri                              | [`runbooks/tauri-desktop.md`](runbooks/tauri-desktop.md) · [ADR 0004](adr/0004-tauri-desktop.md) |
+| Mode d'emploi pour les utilisateurs        | [`guide-utilisateur/mode-d-emploi.md`](guide-utilisateur/mode-d-emploi.md)                       |
 
 ## Features documentées
 
