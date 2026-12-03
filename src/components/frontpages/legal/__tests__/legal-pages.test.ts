@@ -47,6 +47,11 @@ describe('pages légales', () => {
         }
     });
 
+    it('annonce la durée de conservation des messages et des demandes (décision du 2026-12-03)', () => {
+        expect(pages.dataProtection).toContain('2 ans après notre');
+        expect(pages.dataProtection).toContain('dernière réponse');
+    });
+
     it('décrit le cookie de session tel qu’il est', () => {
         expect(pages.dataProtection).not.toContain('effacée à la fermeture de l’onglet');
         expect(pages.dataProtection).toContain('jusqu’à');

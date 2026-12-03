@@ -314,6 +314,10 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Accès techniques à votre espace et journal de l’administration : 24 mois</li>
                         <li class="mb-2">Notifications lues : 30 jours</li>
                         <li class="mb-2">
+                            Messages envoyés à notre adresse de contact ou par la page Contact, et suivi de vos demandes : 2 ans après notre
+                            dernière réponse
+                        </li>
+                        <li class="mb-2">
                             Fichier et données brutes d’un import : supprimés dès que l’import est validé, annulé ou supprimé ; un import
                             jamais validé expire après 30 jours
                         </li>
