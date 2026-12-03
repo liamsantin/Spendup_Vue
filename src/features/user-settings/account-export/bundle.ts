@@ -1,6 +1,6 @@
 /**
- * Contenu du fichier d'export de compte (décision P6) : un ZIP avec le JSON complet, le CSV des transactions et un
- * fichier d'explication. Les PDF sont listés (table `file`) et ne sont pas inclus dans cette version.
+ * Contenu du fichier d'export de compte (décision P6) : un ZIP avec le JSON complet, le CSV des transactions, un
+ * fichier d'explication et, depuis la V2, les PDF dans `documents/` avec leur index (`documents.ts`).
  */
 import type { AccountExport, AccountExportRow } from '@/features/auth/types';
 import { buildCsv, type CsvValue } from '@/utils/helpers/csv';
@@ -64,16 +64,22 @@ export function exportFileName(generatedAt: string): string {
  * @param data Export déjà déchiffré.
  * @param texts Textes traduits.
  * @param now Date posée sur les fichiers de l'archive.
+ * @param documents Fichiers ajoutés après les données (PDF et index de `documents/`).
  * @returns Les octets du ZIP.
  */
-export function buildAccountExportZip(data: AccountExport, texts: AccountExportTexts, now = new Date()): Uint8Array<ArrayBuffer> {
+export function buildAccountExportZip(
+    data: AccountExport,
+    texts: AccountExportTexts,
+    now = new Date(),
+    documents: readonly ZipEntry[] = []
+): Uint8Array<ArrayBuffer> {
     const entries: ZipEntry[] = [
         { name: 'LISEZMOI.txt', data: texts.readme },
         { name: 'donnees.json', data: JSON.stringify(data, null, 2) }
     ];
     const transactions = tableCsv(data.tables[TRANSACTIONS_TABLE] ?? []);
     if (transactions) entries.push({ name: 'transactions.csv', data: transactions });
-    return createZip(entries, now);
+    return createZip([...entries, ...documents], now);
 }
 
 /**

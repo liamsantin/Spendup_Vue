@@ -4248,13 +4248,29 @@
             "subtitle": "Téléchargez une copie de toutes les données de votre compte, dans un format lisible par d’autres programmes.",
             "contentJson": "donnees.json : toutes vos données, table par table.",
             "contentCsv": "transactions.csv : vos transactions, à ouvrir dans un tableur.",
-            "contentFiles": "Vos fichiers PDF sont listés avec leurs informations ; leur contenu se télécharge depuis la page Fichiers.",
+            "contentFiles": "documents/ : vos fichiers PDF, avec un index (documents/index.csv).",
             "limit": "Votre identité vous sera demandée. Un export par heure au plus. Les champs de votre Coffre sont déchiffrés sur cet appareil.",
             "button": "Télécharger mes données",
+            "progress": "Documents {done}/{total}…",
             "done": "Export téléchargé.",
             "unreadable": "{count} champ(s) chiffré(s) n’ont pas pu être lus sur cet appareil et sont marqués « Chiffré ».",
+            "documentsSkipped": "{count} document(s) n’ont pas pu être ajoutés : la raison figure dans documents/index.csv.",
             "vaultLocked": "Votre Coffre est verrouillé sur cet appareil. Déverrouillez-le, puis relancez l’export.",
-            "readme": "Export de vos données du {date}\n\nCe dossier contient :\n- donnees.json : toutes les données de votre compte, table par table (noms techniques des tables et des colonnes).\n- transactions.csv : vos transactions (séparateur point-virgule).\n\nLes champs de votre Coffre ont été déchiffrés sur votre appareil. Un champ marqué « Chiffré » n’a pas pu être lu avec la clé de cet appareil.\nVos fichiers PDF figurent dans la table « file » ; leur contenu se télécharge depuis la page Fichiers.\nLes données que d’autres personnes partagent avec vous n’y figurent pas, sauf ce que vous y avez saisi vous-même.\n"
+            "readme": "Export de vos données du {date}\n\nCe dossier contient :\n- donnees.json : toutes les données de votre compte, table par table (noms techniques des tables et des colonnes).\n- transactions.csv : vos transactions (séparateur point-virgule).\n- documents/ : vos fichiers PDF, lisibles (déchiffrés sur votre appareil s’ils sont dans votre Coffre). documents/index.csv relie chaque PDF à sa ligne de la table « file » et indique pourquoi un document manque (corbeille, fichier gardé sur un autre poste, Coffre illisible).\n\nLes champs de votre Coffre ont été déchiffrés sur votre appareil. Un champ marqué « Chiffré » n’a pas pu être lu avec la clé de cet appareil.\nLes données que d’autres personnes partagent avec vous n’y figurent pas, sauf ce que vous y avez saisi vous-même.\n",
+            "documentIndex": {
+                "path": "Fichier dans l’archive",
+                "publicId": "Identifiant",
+                "name": "Nom",
+                "status": "État"
+            },
+            "documentStatus": {
+                "included": "Inclus",
+                "notActive": "Non inclus : dans la corbeille ou archivé",
+                "elsewhere": "Non inclus : gardé seulement sur « {device} »",
+                "locked": "Non inclus : chiffré par le Coffre, illisible sur cet appareil",
+                "missing": "Non inclus : contenu introuvable sur le serveur",
+                "error": "Non inclus : chargement impossible, relancez l’export plus tard"
+            }
         },
         "notifications": {
             "title": "Notifications",

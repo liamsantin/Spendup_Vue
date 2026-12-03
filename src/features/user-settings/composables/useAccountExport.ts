@@ -8,16 +8,29 @@ import { buildDemoAccountExport } from '@/features/demo/account-export';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { decryptAccountExport, type DecryptStats } from '@/features/user-settings/account-export/decrypt';
 import { buildAccountExportZip, downloadZip, exportFileName } from '@/features/user-settings/account-export/bundle';
+import {
+    collectDocuments,
+    DOCUMENTS_INDEX,
+    documentsIndexCsv,
+    type ExportDocument
+} from '@/features/user-settings/account-export/documents';
+import { loadReadablePdf } from '@/features/files/content';
 import { getErrorMessage } from '@/utils/errors/app-error';
 
 const CANCELLED = 'STEP_UP_CANCELLED';
 
 export type AccountExportState = 'idle' | 'vaultLocked' | 'done';
 
+/** Documents traités pendant le chargement des PDF. */
+export type DocumentsProgress = { done: number; total: number };
+
+/** Bilan des PDF : ajoutés à l'archive, absents (raison dans `documents/index.csv`). */
+export type DocumentsStats = { included: number; skipped: number };
+
 /**
  * Export des données du compte (art. 28 LPD) : preuve de propriété, déchiffrement des champs du Coffre dans le
- * navigateur, puis téléchargement d'un ZIP (JSON complet, CSV des transactions, explication). En mode démo, l'export
- * est construit depuis la base démo.
+ * navigateur, chargement des PDF, puis téléchargement d'un ZIP (JSON complet, CSV des transactions, PDF et leur index,
+ * explication). En mode démo, l'export est construit depuis la base démo.
  */
 export function useAccountExport() {
     const { t } = useI18n();
@@ -25,6 +38,13 @@ export function useAccountExport() {
     const error = ref<string | null>(null);
     const state = ref<AccountExportState>('idle');
     const stats = ref<DecryptStats | null>(null);
+    const progress = ref<DocumentsProgress | null>(null);
+    const documents = ref<DocumentsStats | null>(null);
+
+    function statusLabel(document: ExportDocument): string {
+        if (!document.reason) return t('userSettings.accountExport.documentStatus.included');
+        return t(`userSettings.accountExport.documentStatus.${document.reason}`, { device: document.device ?? '' });
+    }
 
     /**
      * Coffre existant mais clé absente de l'appareil : demande la phrase avant l'appel, pour ne pas consommer
@@ -52,6 +72,8 @@ export function useAccountExport() {
         error.value = null;
         state.value = 'idle';
         stats.value = null;
+        progress.value = null;
+        documents.value = null;
         try {
             if (!isDemoSession() && !(await vaultReady())) {
                 state.value = 'vaultLocked';
@@ -64,19 +86,50 @@ export function useAccountExport() {
                 (table, column, publicId, value) => vault.decrypt(table, column, publicId, value),
                 t('vault.encrypted')
             );
-            const zip = buildAccountExportZip(data, {
-                readme: t('userSettings.accountExport.readme', { date: data.generatedAt.slice(0, 10) })
-            });
+            const collected = await collectDocuments(
+                data,
+                (publicId) => loadReadablePdf(publicId, { keep: false }),
+                t('vault.encrypted'),
+                (done, total) => (progress.value = { done, total })
+            );
+            const extra = collected.documents.length
+                ? [
+                      ...collected.entries,
+                      {
+                          name: DOCUMENTS_INDEX,
+                          data: documentsIndexCsv(collected.documents, {
+                              header: [
+                                  t('userSettings.accountExport.documentIndex.path'),
+                                  t('userSettings.accountExport.documentIndex.publicId'),
+                                  t('userSettings.accountExport.documentIndex.name'),
+                                  t('userSettings.accountExport.documentIndex.status')
+                              ],
+                              status: statusLabel
+                          })
+                      }
+                  ]
+                : [];
+            const zip = buildAccountExportZip(
+                data,
+                { readme: t('userSettings.accountExport.readme', { date: data.generatedAt.slice(0, 10) }) },
+                new Date(),
+                extra
+            );
             downloadZip(zip, exportFileName(data.generatedAt));
             stats.value = counted;
+            documents.value = {
+                included: collected.entries.length,
+                skipped: collected.documents.length - collected.entries.length
+            };
             state.value = 'done';
         } catch (e: unknown) {
             if ((e as { code?: string } | null)?.code === CANCELLED) return;
             error.value = getErrorMessage(e);
         } finally {
             running.value = false;
+            progress.value = null;
         }
     }
 
-    return { running, error, state, stats, run };
+    return { running, error, state, stats, progress, documents, run };
 }

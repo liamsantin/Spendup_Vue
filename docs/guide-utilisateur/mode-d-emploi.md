@@ -902,12 +902,13 @@ Le fichier contient :
 
 - **donnees.json** : toutes les données de votre compte, table par table ;
 - **transactions.csv** : vos transactions, à ouvrir dans un tableur ;
+- **documents/** : vos fichiers PDF, avec **documents/index.csv**, qui indique pour chaque fichier s'il est inclus et, sinon, pourquoi ;
 - **LISEZMOI.txt** : l'explication du contenu.
 
 À savoir :
 
 - Les champs de votre Coffre sont déchiffrés **sur votre appareil**, avant le téléchargement. Si votre Coffre est verrouillé, l'application vous demande de l'ouvrir d'abord.
-- Vos PDF sont listés, avec leurs informations. Leur contenu se télécharge depuis la page Fichiers.
+- Vos PDF sont ajoutés lisibles, déchiffrés sur votre appareil s'ils sont dans votre Coffre. Ne sont pas inclus : les fichiers de la corbeille, ceux gardés seulement sur un autre ordinateur (app de bureau), et ceux que la clé de cet appareil ne peut pas lire.
 - Les données que d'autres personnes partagent avec vous n'y figurent pas, sauf ce que vous y avez saisi vous-même.
 - Vous pouvez faire **un export par heure** au plus.
 

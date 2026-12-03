@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
     requestPhraseUnlock: vi.fn(),
     decrypt: vi.fn(),
     downloadZip: vi.fn(),
+    loadPdf: vi.fn(),
     demo: { active: false },
     stepUp: vi.fn()
 }));
@@ -26,6 +27,16 @@ vi.mock('@/features/vault/stores/vault-store', () => ({
         decrypt: mocks.decrypt
     })
 }));
+// Mock complet : le vrai module tire la synchro de l'app de bureau, et avec elle l'i18n.
+vi.mock('@/features/files/content', () => ({
+    FileContentElsewhereError: class extends Error {
+        constructor(readonly deviceName: string) {
+            super(deviceName);
+        }
+    },
+    FileContentLockedError: class extends Error {},
+    loadReadablePdf: mocks.loadPdf
+}));
 vi.mock('@/features/user-settings/account-export/bundle', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@/features/user-settings/account-export/bundle')>()),
     downloadZip: mocks.downloadZip
@@ -34,6 +45,20 @@ vi.mock('@/features/user-settings/account-export/bundle', async (importOriginal)
 import { useAccountExport } from '@/features/user-settings/composables/useAccountExport';
 
 type State = ReturnType<typeof useAccountExport>;
+
+/** Noms des fichiers d'une archive, lus dans le répertoire central. */
+function readZipNames(bytes: Uint8Array): string[] {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const end = bytes.length - 22;
+    let central = view.getUint32(end + 16, true);
+    const names: string[] = [];
+    for (let i = 0; i < view.getUint16(end + 10, true); i += 1) {
+        const length = view.getUint16(central + 28, true);
+        names.push(new TextDecoder().decode(bytes.subarray(central + 46, central + 46 + length)));
+        central += 46 + length;
+    }
+    return names;
+}
 
 function mountComposable(): State {
     let state!: State;
@@ -66,6 +91,7 @@ describe('useAccountExport', () => {
         mocks.ensureStatus.mockResolvedValue({ exists: true });
         mocks.ensureReady.mockResolvedValue({ dek: {} });
         mocks.decrypt.mockResolvedValue({ ok: true, value: 'CH93' });
+        mocks.loadPdf.mockResolvedValue(new Blob(['%PDF-1.7']));
     });
 
     it('demande l’export avec step-up, déchiffre et télécharge le ZIP', async () => {
@@ -78,6 +104,38 @@ describe('useAccountExport', () => {
         expect(mocks.downloadZip.mock.calls[0][1]).toBe('donnees-2026-12-03.zip');
         expect(state.state.value).toBe('done');
         expect(state.stats.value).toEqual({ decrypted: 1, unreadable: 0 });
+    });
+
+    it('ajoute les PDF actifs et leur index, sans garder de copie locale', async () => {
+        mocks.exportAccount.mockResolvedValue({
+            ...sample,
+            tables: {
+                ...sample.tables,
+                file: [
+                    { public_id: 'F1', name_original: 'facture.pdf', status: 'Active', deleted_at: null },
+                    { public_id: 'F2', name_original: 'ancien.pdf', status: 'Active', deleted_at: '2026-12-01T00:00:00Z' }
+                ]
+            }
+        });
+        const state = mountComposable();
+        await state.run();
+
+        expect(mocks.loadPdf).toHaveBeenCalledOnce();
+        expect(mocks.loadPdf).toHaveBeenCalledWith('F1', { keep: false });
+        const names = readZipNames(mocks.downloadZip.mock.calls[0][0]);
+        expect(names).toContain('documents/facture.pdf');
+        expect(names).toContain('documents/index.csv');
+        expect(state.documents.value).toEqual({ included: 1, skipped: 1 });
+        expect(state.progress.value).toBeNull();
+    });
+
+    it('sans fichier : ni dossier documents ni index', async () => {
+        const state = mountComposable();
+        await state.run();
+
+        expect(mocks.loadPdf).not.toHaveBeenCalled();
+        expect(readZipNames(mocks.downloadZip.mock.calls[0][0]).some((n) => n.startsWith('documents/'))).toBe(false);
+        expect(state.documents.value).toEqual({ included: 0, skipped: 0 });
     });
 
     it('Coffre verrouillé : demande la phrase sans appeler l’API', async () => {

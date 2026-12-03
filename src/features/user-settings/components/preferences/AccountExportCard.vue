@@ -7,7 +7,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { useAccountExport } from '@/features/user-settings/composables/useAccountExport';
 
 const { t } = useI18n();
-const { running, error, state, stats, run } = useAccountExport();
+const { running, error, state, stats, progress, documents, run } = useAccountExport();
 </script>
 
 <template>
@@ -23,6 +23,9 @@ const { running, error, state, stats, run } = useAccountExport();
         <AppAlert v-else-if="state === 'done'" type="success" class="mb-3">
             {{ t('userSettings.accountExport.done') }}
             <template v-if="stats?.unreadable"> {{ t('userSettings.accountExport.unreadable', { count: stats.unreadable }) }}</template>
+            <template v-if="documents?.skipped">
+                {{ t('userSettings.accountExport.documentsSkipped', { count: documents.skipped }) }}</template
+            >
         </AppAlert>
         <ul class="account-export__list">
             <li>{{ t('userSettings.accountExport.contentJson') }}</li>
@@ -32,7 +35,8 @@ const { running, error, state, stats, run } = useAccountExport();
         <p class="account-export__note">{{ t('userSettings.accountExport.limit') }}</p>
         <button type="button" class="su-btn su-btn--ink" :disabled="running" data-testid="account-export-button" @click="run">
             <span v-if="running" class="su-spin" />
-            {{ t('userSettings.accountExport.button') }}
+            <template v-if="progress">{{ t('userSettings.accountExport.progress', progress) }}</template>
+            <template v-else>{{ t('userSettings.accountExport.button') }}</template>
         </button>
     </section>
 </template>

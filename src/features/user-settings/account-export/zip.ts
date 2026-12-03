@@ -7,6 +7,17 @@ export type ZipEntry = { name: string; data: Uint8Array | string };
 
 const encoder = new TextEncoder();
 
+/** Limites d'une archive ZIP sans extension ZIP64 : 65 535 fichiers, 4 Gio. */
+export const ZIP_MAX_ENTRIES = 0xffff;
+export const ZIP_MAX_BYTES = 0xffffffff;
+
+export class ZipTooLargeError extends Error {
+    constructor() {
+        super("L'export est trop volumineux pour une seule archive. Écrivez-nous pour le recevoir autrement.");
+        this.name = 'ZipTooLargeError';
+    }
+}
+
 let crcTable: Uint32Array | null = null;
 
 function table(): Uint32Array {
@@ -41,8 +52,10 @@ function dosDateTime(date: Date): { time: number; day: number } {
  * @param entries Fichiers (nom avec `/` pour les dossiers, contenu texte en UTF-8 ou octets).
  * @param now Date posée sur chaque fichier.
  * @returns Les octets de l'archive.
+ * @throws ZipTooLargeError au-delà des limites d'une archive sans ZIP64.
  */
 export function createZip(entries: readonly ZipEntry[], now = new Date()): Uint8Array<ArrayBuffer> {
+    if (entries.length > ZIP_MAX_ENTRIES) throw new ZipTooLargeError();
     const { time, day } = dosDateTime(now);
     const locals: Uint8Array[] = [];
     const centrals: Uint8Array[] = [];
@@ -90,6 +103,7 @@ export function createZip(entries: readonly ZipEntry[], now = new Date()): Uint8
     }
 
     const centralSize = centrals.reduce((sum, part) => sum + part.length, 0);
+    if (offset + centralSize > ZIP_MAX_BYTES) throw new ZipTooLargeError();
     const end = new Uint8Array(22);
     const ev = new DataView(end.buffer);
     ev.setUint32(0, 0x06054b50, true);

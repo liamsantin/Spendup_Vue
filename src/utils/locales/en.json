@@ -4248,13 +4248,29 @@
             "subtitle": "Download a copy of all the data in your account, in a format other programs can read.",
             "contentJson": "donnees.json: all your data, table by table.",
             "contentCsv": "transactions.csv: your transactions, to open in a spreadsheet.",
-            "contentFiles": "Your PDF files are listed with their details; their content can be downloaded from the Files page.",
+            "contentFiles": "documents/: your PDF files, with an index (documents/index.csv).",
             "limit": "You will be asked to confirm your identity. At most one export per hour. The fields of your Vault are decrypted on this device.",
             "button": "Download my data",
+            "progress": "Documents {done}/{total}…",
             "done": "Export downloaded.",
             "unreadable": "{count} encrypted fields could not be read on this device and are marked “Encrypted”.",
+            "documentsSkipped": "{count} document(s) could not be added: the reason is in documents/index.csv.",
             "vaultLocked": "Your Vault is locked on this device. Unlock it, then start the export again.",
-            "readme": "Export of your data from {date}\n\nThis folder contains:\n- donnees.json: all the data in your account, table by table (technical table and column names).\n- transactions.csv: your transactions (semicolon separator).\n\nThe fields of your Vault were decrypted on your device. A field marked “Encrypted” could not be read with this device’s key.\nYour PDF files are listed in the “file” table; their content can be downloaded from the Files page.\nData that other people share with you is not included, except what you entered yourself.\n"
+            "readme": "Export of your data from {date}\n\nThis folder contains:\n- donnees.json: all the data in your account, table by table (technical table and column names).\n- transactions.csv: your transactions (semicolon separator).\n- documents/: your PDF files, readable (decrypted on your device if they are in your Vault). documents/index.csv links each PDF to its row in the “file” table and explains why a document is missing (trash, file kept on another computer, Vault unreadable).\n\nThe fields of your Vault were decrypted on your device. A field marked “Encrypted” could not be read with this device’s key.\nData that other people share with you is not included, except what you entered yourself.\n",
+            "documentIndex": {
+                "path": "File in the archive",
+                "publicId": "Identifier",
+                "name": "Name",
+                "status": "Status"
+            },
+            "documentStatus": {
+                "included": "Included",
+                "notActive": "Not included: in the trash or archived",
+                "elsewhere": "Not included: kept only on “{device}”",
+                "locked": "Not included: encrypted by the Vault, unreadable on this device",
+                "missing": "Not included: content not found on the server",
+                "error": "Not included: could not be loaded, run the export again later"
+            }
         },
         "notifications": {
             "title": "Notifications",

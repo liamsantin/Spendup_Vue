@@ -1,7 +1,7 @@
 /**
  * Export de compte simulé en mode démo : même forme que `POST /api/auth/me/export`, construit depuis la base démo
- * (objets du front, en camelCase), sans réseau ni champ chiffré. Les transactions gardent le nom de table SQL pour
- * sortir aussi en CSV.
+ * (objets du front, en camelCase), sans réseau ni champ chiffré. Les transactions et les fichiers gardent le nom de
+ * table SQL, pour sortir en CSV et pour que les PDF de la démo entrent dans l'archive (`documents.ts`).
  */
 import type { AccountExport, AccountExportRow } from '@/features/auth/types';
 import { demoDb } from '@/features/demo/db';
@@ -11,7 +11,7 @@ import { demoMe } from '@/features/demo/user';
 const SKIPPED = new Set(['fileBlobs', 'importFiles']);
 
 /** Noms de table SQL pour les collections qui en ont un équivalent direct. */
-const TABLE_NAMES: Record<string, string> = { transactions: 'financial_transaction' };
+const TABLE_NAMES: Record<string, string> = { transactions: 'financial_transaction', files: 'file' };
 
 function isRow(value: unknown): value is AccountExportRow {
     return (
