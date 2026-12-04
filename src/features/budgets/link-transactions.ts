@@ -24,9 +24,12 @@ export function isTransactionInBudgetWindow(
     return transaction.operationDate >= budget.periodStart && transaction.operationDate <= budget.periodEnd;
 }
 
-/** Dépense comptée dans l'enveloppe, comme côté API : une jambe de virement interne n'est pas une dépense. */
+/**
+ * Dépense comptée dans l'enveloppe, comme côté API : une jambe de virement interne n'est pas une dépense ; une dépense
+ * ventilée y compte dès qu'une de ses parts est dans les catégories du budget.
+ */
 export function isTransactionCountedInBudget(
-    transaction: Pick<Transaction, 'type' | 'operationDate' | 'categoryPublicId' | 'currency' | 'internalTransferPublicId'>,
+    transaction: Pick<Transaction, 'type' | 'operationDate' | 'categoryPublicId' | 'currency' | 'internalTransferPublicId' | 'splits'>,
     budget: Pick<Budget, 'periodStart' | 'periodEnd' | 'currency' | 'categoryPublicId'>,
     linkedCategoryIds: Set<string> | null
 ): boolean {
@@ -35,6 +38,7 @@ export function isTransactionCountedInBudget(
     if (transaction.currency !== budget.currency) return false;
     if (!isTransactionInBudgetWindow(transaction, budget)) return false;
     if (!linkedCategoryIds) return true;
+    if (transaction.splits?.length) return transaction.splits.some((part) => linkedCategoryIds.has(part.categoryPublicId));
     return !!transaction.categoryPublicId && linkedCategoryIds.has(transaction.categoryPublicId);
 }
 
@@ -54,7 +58,7 @@ export function isTransactionLinkableToBudget(
     return isTransactionInBudgetWindow(transaction, budget);
 }
 
-/** Dépense déjà dans l’enveloppe, que l’on peut retirer en vidant sa catégorie. */
+/** Dépense déjà dans l’enveloppe, que l’on peut retirer en vidant sa catégorie (pas une dépense ventilée : ses autres parts seraient perdues). */
 export function isTransactionUnlinkableFromBudget(
     transaction: Transaction,
     budget: Pick<Budget, 'periodStart' | 'periodEnd' | 'currency' | 'categoryPublicId'>,
@@ -64,6 +68,7 @@ export function isTransactionUnlinkableFromBudget(
     if (!budget.categoryPublicId) return false;
     if (transaction.amount == null) return false;
     if (!canWriteTransaction(transaction, accounts)) return false;
+    if (transaction.splits?.length) return false;
     return isTransactionCountedInBudget(transaction, budget, linkedCategoryIds);
 }
 

@@ -256,6 +256,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
         refreshBudgets(demoDb());
         return ok(result);
     }
+    // ventilation (lot 3b) : réservée à un vrai compte
+    if (match(path, '/api/transactions/:id/split')) locked();
     const txNatureId = match(path, '/api/transactions/:id/tax-nature');
     if (txNatureId && method === 'PUT') return ok(setTransactionTaxNature(txNatureId.id, body as SetTransactionTaxNaturePayload));
     const txId = match(path, '/api/transactions/:id');

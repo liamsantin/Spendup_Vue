@@ -11,6 +11,8 @@ import { usePaymentMethodsStore } from '@/features/payment-methods/stores/paymen
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import TransactionReimbursements from '@/features/transactions/components/forms/TransactionReimbursements.vue';
 import TransactionInternalTransfer from '@/features/transactions/components/forms/TransactionInternalTransfer.vue';
+import TransactionSplit from '@/features/transactions/components/forms/TransactionSplit.vue';
+import type { TransactionSplitResult } from '@/features/transactions/split';
 import { TransactionBudgetEvents } from '@/features/calendar';
 import TransactionTaxNature from '@/features/transactions/components/forms/TransactionTaxNature.vue';
 import { resolveTaxNature, type SetTransactionTaxNaturePayload } from '@/features/transactions/tax-nature';
@@ -756,6 +758,11 @@ async function onTaxNatureChange(payload: SetTransactionTaxNaturePayload) {
     }
 }
 
+/** La ventilation pose la catégorie de la plus grosse part : le formulaire la reprend, sinon l'enregistrer la retirerait. */
+function onSplitChanged(result: TransactionSplitResult) {
+    form.categoryPublicId = result.categoryPublicId ?? '';
+}
+
 function onOpenAttachment(file: TransactionFile) {
     previewFile.value = file;
     previewOpen.value = true;
@@ -830,6 +837,12 @@ function onOpenAttachment(file: TransactionFile) {
                     :tier-hint="tierHint"
                     :savings-goal-hint="savingsGoalHint"
                     :asset-hint="assetHint"
+                />
+                <TransactionSplit
+                    v-if="isEdit && liveTransaction && form.type === 'depense' && liveTransaction.amount !== null && canEditFiles"
+                    :transaction="liveTransaction"
+                    :disabled="store.acting"
+                    @changed="onSplitChanged"
                 />
                 <TransactionTaxNature
                     v-if="isEdit && liveTransaction && form.type !== 'transfert' && canSetTaxNature"

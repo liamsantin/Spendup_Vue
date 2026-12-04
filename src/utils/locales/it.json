@@ -910,6 +910,7 @@
             "noNextDue": "Nessuna scadenza in arrivo"
         },
         "detail": {
+            "priceFrom": "Prezzo dal {date}",
             "nextDue": "Prossima scadenza",
             "backToList": "Torna alle ricorrenze",
             "title": "Ricorrenza",
@@ -956,6 +957,7 @@
             "transactionGone": "La transazione non esiste più. La scadenza potrebbe essere stata riaperta."
         },
         "expenseTypes": {
+            "virement": "Ordine permanente",
             "leasing": "Leasing",
             "assurance": "Assicurazione",
             "credit": "Credito",
@@ -1018,6 +1020,12 @@
             "noPaymentMethod": "Nessun mezzo di pagamento"
         },
         "form": {
+            "transferHint": "Un altro dei tuoi conti, nella stessa valuta. Ogni scadenza confermata crea un bonifico; non conta come spesa.",
+            "priceChangesHint": "Aumento dell’affitto o del premio: dalla data indicata, ogni scadenza usa il nuovo importo.",
+            "priceFrom": "Dal",
+            "priceAmount": "Nuovo importo",
+            "priceRemove": "Rimuovi questo prezzo",
+            "priceAdd": "Aggiungi una variazione di prezzo",
             "createExpenseTitle": "Nuova spesa ricorrente",
             "createIncomeTitle": "Nuova entrata ricorrente",
             "editExpenseTitle": "Modifica la spesa",
@@ -1038,6 +1046,8 @@
             "createCategory": "Nuova categoria",
             "createTag": "Nuovo tag",
             "fields": {
+                "targetAccount": "Conto accreditato",
+                "priceChanges": "Variazioni di prezzo",
                 "isActive": "Attivo",
                 "account": "Conto",
                 "name": "Nome",
@@ -1069,6 +1079,12 @@
                 "deductibleUnknown": "Specifichi il tipo per sapere se i premi sono deducibili."
             },
             "errors": {
+                "targetRequired": "Scegli il conto accreditato.",
+                "targetSame": "Il conto accreditato deve essere diverso dal conto addebitato.",
+                "priceDateInvalid": "Una variazione di prezzo cade dopo la data di inizio (e al più alla data di fine).",
+                "priceAmountInvalid": "Ogni nuovo prezzo deve essere un importo positivo.",
+                "priceDuplicate": "Due variazioni di prezzo hanno la stessa data.",
+                "priceTooMany": "Al massimo 24 variazioni di prezzo.",
                 "nameRequired": "Il nome è obbligatorio.",
                 "nameTooLong": "Il nome è troppo lungo.",
                 "typeInvalid": "Tipo non valido.",
@@ -2747,6 +2763,33 @@
         }
     },
     "transactionsPage": {
+        "split": {
+            "title": "Ripartizione",
+            "intro": "Una spesa che mescola più voci (spesa e farmacia) può essere ripartita su più categorie. Ogni parte conta nella sua categoria per Il mio mese, i budget e le previsioni.",
+            "start": "Ripartire su più categorie",
+            "edit": "Modifica la ripartizione",
+            "clear": "Rimuovi la ripartizione",
+            "keptHint": "La transazione mantiene la categoria della parte più grande. Cambiarne l’importo o la categoria rimuove la ripartizione.",
+            "category": "Categoria",
+            "pickCategory": "Scegli una categoria",
+            "unknownCategory": "Categoria eliminata",
+            "amount": "Importo",
+            "note": "Nota",
+            "fill": "Resto",
+            "removePart": "Rimuovi questa parte",
+            "addPart": "Aggiungi una parte",
+            "remaining": "Da ripartire: {amount}",
+            "balanced": "L’importo è interamente ripartito.",
+            "save": "Salva la ripartizione",
+            "errors": {
+                "tooFew": "Servono almeno due parti.",
+                "tooMany": "Al massimo {max} parti.",
+                "category": "Scegli una categoria per ogni parte.",
+                "amount": "Ogni parte deve avere un importo positivo (al massimo due decimali).",
+                "note": "La nota di una parte supera {note} caratteri.",
+                "sum": "La somma delle parti deve essere uguale all’importo della transazione."
+            }
+        },
         "internalTransfer": {
             "title": "Bonifico interno",
             "linked": "Collegato a {leg}.",

@@ -910,6 +910,7 @@
             "noNextDue": "Keine kommende Fälligkeit"
         },
         "detail": {
+            "priceFrom": "Preis ab {date}",
             "nextDue": "Nächste Fälligkeit",
             "backToList": "Zurück zu den wiederkehrenden Zahlungen",
             "title": "Wiederkehrende Zahlung",
@@ -956,6 +957,7 @@
             "transactionGone": "Die Transaktion existiert nicht mehr. Die Fälligkeit wurde möglicherweise wieder geöffnet."
         },
         "expenseTypes": {
+            "virement": "Dauerauftrag",
             "leasing": "Leasing",
             "assurance": "Versicherung",
             "credit": "Kredit",
@@ -1018,6 +1020,12 @@
             "noPaymentMethod": "Kein Zahlungsmittel"
         },
         "form": {
+            "transferHint": "Ein anderes deiner Konten in derselben Währung. Jede bestätigte Fälligkeit erzeugt eine Überweisung; sie zählt nicht als Ausgabe.",
+            "priceChangesHint": "Miet- oder Prämienerhöhung: Ab dem angegebenen Datum gilt für jede Fälligkeit der neue Betrag.",
+            "priceFrom": "Ab",
+            "priceAmount": "Neuer Betrag",
+            "priceRemove": "Diesen Preis entfernen",
+            "priceAdd": "Preisänderung hinzufügen",
             "createExpenseTitle": "Neue wiederkehrende Ausgabe",
             "createIncomeTitle": "Neue wiederkehrende Einnahme",
             "editExpenseTitle": "Ausgabe bearbeiten",
@@ -1038,6 +1046,8 @@
             "createCategory": "Neue Kategorie",
             "createTag": "Neuer Tag",
             "fields": {
+                "targetAccount": "Gutgeschriebenes Konto",
+                "priceChanges": "Preisänderungen",
                 "isActive": "Aktiv",
                 "account": "Konto",
                 "name": "Name",
@@ -1069,6 +1079,12 @@
                 "deductibleUnknown": "Geben Sie die Art an, um zu wissen, ob die Prämien abziehbar sind."
             },
             "errors": {
+                "targetRequired": "Wähle das gutgeschriebene Konto.",
+                "targetSame": "Das gutgeschriebene Konto muss sich vom belasteten Konto unterscheiden.",
+                "priceDateInvalid": "Eine Preisänderung liegt nach dem Startdatum (und höchstens am Enddatum).",
+                "priceAmountInvalid": "Jeder neue Preis muss ein positiver Betrag sein.",
+                "priceDuplicate": "Zwei Preisänderungen haben dasselbe Datum.",
+                "priceTooMany": "Höchstens 24 Preisänderungen.",
                 "nameRequired": "Der Name ist obligatorisch.",
                 "nameTooLong": "Der Name ist zu lang.",
                 "typeInvalid": "Ungültige Art.",
@@ -2747,6 +2763,33 @@
         }
     },
     "transactionsPage": {
+        "split": {
+            "title": "Aufteilung",
+            "intro": "Eine Ausgabe, die mehrere Posten mischt (Lebensmittel und Apotheke), lässt sich auf mehrere Kategorien aufteilen. Jeder Teil zählt in seiner Kategorie für Mein Monat, Budgets und Prognosen.",
+            "start": "Auf mehrere Kategorien aufteilen",
+            "edit": "Aufteilung bearbeiten",
+            "clear": "Aufteilung entfernen",
+            "keptHint": "Die Transaktion behält die Kategorie des grössten Teils. Wird ihr Betrag oder ihre Kategorie geändert, entfällt die Aufteilung.",
+            "category": "Kategorie",
+            "pickCategory": "Kategorie wählen",
+            "unknownCategory": "Gelöschte Kategorie",
+            "amount": "Betrag",
+            "note": "Hinweis",
+            "fill": "Rest",
+            "removePart": "Diesen Teil entfernen",
+            "addPart": "Teil hinzufügen",
+            "remaining": "Noch zu verteilen: {amount}",
+            "balanced": "Der Betrag ist vollständig verteilt.",
+            "save": "Aufteilung speichern",
+            "errors": {
+                "tooFew": "Es braucht mindestens zwei Teile.",
+                "tooMany": "Höchstens {max} Teile.",
+                "category": "Wähle für jeden Teil eine Kategorie.",
+                "amount": "Jeder Teil braucht einen positiven Betrag (höchstens zwei Dezimalstellen).",
+                "note": "Der Hinweis eines Teils ist länger als {note} Zeichen.",
+                "sum": "Die Summe der Teile muss dem Betrag der Transaktion entsprechen."
+            }
+        },
         "internalTransfer": {
             "title": "Interne Überweisung",
             "linked": "Verknüpft mit {leg}.",

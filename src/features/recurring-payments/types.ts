@@ -9,7 +9,17 @@ export type RecurringExpenseType =
     | 'impot'
     | 'service'
     | 'entretien'
-    | 'other';
+    | 'other'
+    /** Virement permanent vers un autre compte (épargne, 3a) : l'échéance crée un virement (lot 3c). */
+    | 'virement';
+
+/** Tarif daté (lot 3c) : à partir de `effectiveFrom`, chaque échéance vaut `amount` ; avant le premier, `plannedAmount`. */
+export type RecurringPriceChange = {
+    effectiveFrom: string;
+    amount: number;
+};
+
+export const RECURRING_PRICE_CHANGES_MAX = 24;
 
 export type RecurringExpenseFrequency = 'quotidien' | 'hebdomadaire' | 'mensuel' | 'trimestriel' | 'semestriel' | 'annuel';
 
@@ -94,6 +104,10 @@ export type RecurringExpense = {
     files: RecurringFile[];
     /** Fiche d'assurance (charge de type `assurance`) ; `null` ou absente sinon. */
     insurance?: InsuranceDetails | null;
+    /** Compte crédité d'un virement permanent (type `virement`), sinon `null`. */
+    targetAccountPublicId?: string | null;
+    /** Tarifs datés, triés par date. */
+    priceChanges?: RecurringPriceChange[];
 };
 
 /** Types d'assurance : seuls maladie, vie et accident sont déductibles (nature fiscale déduite par l'API). */
@@ -201,6 +215,10 @@ export type CreateRecurringExpensePayload = {
     tagPublicIds: string[];
     /** Fiche d'assurance, envoyée seulement pour une charge de type `assurance`. */
     insurance?: InsuranceInput;
+    /** Compte crédité, seulement pour un virement permanent. */
+    targetAccountPublicId: string | null;
+    /** Tarifs datés : la liste remplace l'existante (vide = aucun). */
+    priceChanges: RecurringPriceChange[];
 };
 
 export type UpdateRecurringExpensePayload = CreateRecurringExpensePayload;
@@ -319,6 +337,7 @@ export const RECURRING_EXPENSE_TYPES: RecurringExpenseType[] = [
     'impot',
     'service',
     'entretien',
+    'virement',
     'other'
 ];
 

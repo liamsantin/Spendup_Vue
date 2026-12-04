@@ -170,7 +170,7 @@ const figures = computed(() => {
     ];
 });
 
-/** Caractéristiques : type, compte, période, jour de paiement (revenu), état. */
+/** Caractéristiques : type, compte (et compte crédité d'un virement), tarifs datés, période, jour de paiement (revenu), état. */
 const facts = computed(() => {
     const current = template.value;
     if (!current) return [];
@@ -183,6 +183,19 @@ const facts = computed(() => {
         list.push({ id: 'type', label: field('incomeType'), value: t(`recurrencesPage.incomeTypes.${income.value.incomeType}`) });
     }
     list.push({ id: 'account', label: field('account'), value: account.value?.name ?? t('recurrencesPage.unknownAccount') });
+    const targetId = expense.value?.targetAccountPublicId;
+    if (targetId) {
+        const target = accountsStore.accounts.find((item) => item.publicId === targetId);
+        list.push({ id: 'target', label: field('targetAccount'), value: target?.name ?? t('recurrencesPage.unknownAccount') });
+    }
+    // tarifs datés (lot 3c) : chacun, dans l'ordre
+    for (const change of expense.value?.priceChanges ?? []) {
+        list.push({
+            id: `price-${change.effectiveFrom}`,
+            label: t('recurrencesPage.detail.priceFrom', { date: formatCalendarDate(change.effectiveFrom, locale.value) }),
+            value: formatPlannedAmount(change.amount, current.currency, locale.value)
+        });
+    }
     list.push({ id: 'start', label: field('startDate'), value: formatCalendarDate(current.startDate, locale.value) });
     if (current.endDate) list.push({ id: 'end', label: field('endDate'), value: formatCalendarDate(current.endDate, locale.value) });
     if (income.value?.paymentDay != null) list.push({ id: 'day', label: field('paymentDay'), value: String(income.value.paymentDay) });

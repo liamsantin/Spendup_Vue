@@ -910,6 +910,7 @@
             "noNextDue": "Pas d’échéance à venir"
         },
         "detail": {
+            "priceFrom": "Tarif dès le {date}",
             "nextDue": "Prochaine échéance",
             "backToList": "Retour aux récurrences",
             "title": "Récurrence",
@@ -956,6 +957,7 @@
             "transactionGone": "La transaction n’existe plus. L’échéance a peut-être été rouverte."
         },
         "expenseTypes": {
+            "virement": "Virement permanent",
             "leasing": "Leasing",
             "assurance": "Assurance",
             "credit": "Crédit",
@@ -1018,6 +1020,12 @@
             "noPaymentMethod": "Aucun moyen de paiement"
         },
         "form": {
+            "transferHint": "Un autre de tes comptes, dans la même devise. Chaque échéance confirmée crée un virement ; il ne compte pas comme une dépense.",
+            "priceChangesHint": "Hausse de loyer ou de prime : à partir de la date indiquée, chaque échéance prend le nouveau montant.",
+            "priceFrom": "À partir du",
+            "priceAmount": "Nouveau montant",
+            "priceRemove": "Retirer ce tarif",
+            "priceAdd": "Ajouter un changement de tarif",
             "createExpenseTitle": "Nouvelle charge récurrente",
             "createIncomeTitle": "Nouveau revenu récurrent",
             "editExpenseTitle": "Modifier la charge",
@@ -1038,6 +1046,8 @@
             "createCategory": "Nouvelle catégorie",
             "createTag": "Nouveau tag",
             "fields": {
+                "targetAccount": "Compte crédité",
+                "priceChanges": "Évolution du tarif",
                 "isActive": "Actif",
                 "account": "Compte",
                 "name": "Nom",
@@ -1069,6 +1079,12 @@
                 "deductibleUnknown": "Précisez le type pour savoir si les primes sont déductibles."
             },
             "errors": {
+                "targetRequired": "Choisis le compte crédité.",
+                "targetSame": "Le compte crédité doit être différent du compte débité.",
+                "priceDateInvalid": "Un changement de tarif tombe après la date de début (et au plus à la date de fin).",
+                "priceAmountInvalid": "Chaque nouveau tarif doit être un montant positif.",
+                "priceDuplicate": "Deux changements de tarif ont la même date.",
+                "priceTooMany": "24 changements de tarif au plus.",
                 "nameRequired": "Le nom est obligatoire.",
                 "nameTooLong": "Le nom est trop long.",
                 "typeInvalid": "Type invalide.",
@@ -2738,6 +2754,33 @@
         }
     },
     "transactionsPage": {
+        "split": {
+            "title": "Ventilation",
+            "intro": "Une dépense qui mélange plusieurs postes (courses et pharmacie) peut être répartie sur plusieurs catégories. Chaque part compte dans sa catégorie pour Mon mois, les budgets et les prévisions.",
+            "start": "Ventiler sur plusieurs catégories",
+            "edit": "Modifier la ventilation",
+            "clear": "Retirer la ventilation",
+            "keptHint": "La transaction garde la catégorie de la plus grosse part. Changer son montant ou sa catégorie retire la ventilation.",
+            "category": "Catégorie",
+            "pickCategory": "Choisir une catégorie",
+            "unknownCategory": "Catégorie supprimée",
+            "amount": "Montant",
+            "note": "Précision",
+            "fill": "Reste",
+            "removePart": "Retirer cette part",
+            "addPart": "Ajouter une part",
+            "remaining": "Reste à répartir : {amount}",
+            "balanced": "Le montant est entièrement réparti.",
+            "save": "Enregistrer la ventilation",
+            "errors": {
+                "tooFew": "Il faut au moins deux parts.",
+                "tooMany": "{max} parts au plus.",
+                "category": "Choisis une catégorie pour chaque part.",
+                "amount": "Chaque part doit avoir un montant positif (deux décimales au plus).",
+                "note": "La précision d’une part dépasse {note} caractères.",
+                "sum": "La somme des parts doit être égale au montant de la transaction."
+            }
+        },
         "internalTransfer": {
             "title": "Virement interne",
             "linked": "Relié à {leg}.",

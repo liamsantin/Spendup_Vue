@@ -1,6 +1,7 @@
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import type { DetectInternalTransfersResult, TransactionInternalTransfer } from '@/features/transactions/internal-transfers';
 import type { LinkReimbursementPayload, ReimbursementCandidate, TransactionReimbursements } from '@/features/transactions/reimbursements';
+import type { SetTransactionSplitPayload, TransactionSplitResult } from '@/features/transactions/split';
 import type { SetTransactionTaxNaturePayload, TransactionTaxNatureResult } from '@/features/transactions/tax-nature';
 import {
     TRANSACTION_PAGE_SIZE_DEFAULT,
@@ -84,6 +85,16 @@ export const transactionsApi = {
             `/api/transactions/${encodeURIComponent(txPublicId)}/tax-nature`,
             body
         ) as Promise<TransactionTaxNatureResult>;
+    },
+
+    /** Ventile une dépense sur plusieurs catégories (remplace la ventilation du lecteur). */
+    setSplit(txPublicId: string, body: SetTransactionSplitPayload) {
+        return fetchWrapper.put(`/api/transactions/${encodeURIComponent(txPublicId)}/split`, body) as Promise<TransactionSplitResult>;
+    },
+
+    /** Retire la ventilation du lecteur ; la transaction garde la catégorie de la plus grosse part. */
+    clearSplit(txPublicId: string) {
+        return fetchWrapper.delete(`/api/transactions/${encodeURIComponent(txPublicId)}/split`) as Promise<TransactionSplitResult>;
     },
 
     reimbursements(txPublicId: string) {

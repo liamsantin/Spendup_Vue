@@ -6,6 +6,7 @@ import { useUserSettingsStore } from '@/features/user-settings/stores/user-setti
 import { involvedAccountPublicIds, normalizeTransaction, sanitizeFilePublicIds } from '@/features/transactions/format';
 import { transactionsApi } from '@/features/transactions/api';
 import type { SetTransactionTaxNaturePayload } from '@/features/transactions/tax-nature';
+import type { SetTransactionSplitPayload } from '@/features/transactions/split';
 import { canWriteTransaction, canWriteTransactions, canWriteTransfer } from '@/features/transactions/rights';
 import { buildCreateTransactionPayload, buildUpdateTransactionPayload, type TransactionFormFields } from '@/features/transactions/payload';
 import { refreshTagCountersIfLoaded } from '@/features/tags/stores/tags-store';
@@ -389,6 +390,27 @@ export function createTransactionsCrud(state: TransactionsState) {
         }
     }
 
+    /**
+     * Ventilation (lot 3b) : `body` la pose, `null` la retire. Ni montant ni mouvement ne changent ; la catégorie en cache
+     * devient celle de la plus grosse part.
+     */
+    async function setTransactionSplit(txPublicId: string, body: SetTransactionSplitPayload | null) {
+        beginActing();
+        clearError();
+        try {
+            const result = body ? await transactionsApi.setSplit(txPublicId, body) : await transactionsApi.clearSplit(txPublicId);
+            const known = state.allKnownItems().find((item) => item.publicId === txPublicId);
+            if (known) upsertItem({ ...known, categoryPublicId: result.categoryPublicId, splits: result.splits });
+            return result;
+        } catch (e: unknown) {
+            const err = AppError.fromUnknown(e);
+            error.value = err.message;
+            throw err;
+        } finally {
+            endActing();
+        }
+    }
+
     async function attachTransactionFile(txPublicId: string, filePublicId: string) {
         beginActing();
         clearError();
@@ -570,6 +592,7 @@ export function createTransactionsCrud(state: TransactionsState) {
         updateTransaction,
         attachTransactionFile,
         setTransactionTaxNature,
+        setTransactionSplit,
         detachTransactionFile,
         deleteTransaction,
         refetchAccount,

@@ -910,6 +910,7 @@
             "noNextDue": "No upcoming due"
         },
         "detail": {
+            "priceFrom": "Price from {date}",
             "nextDue": "Next due date",
             "backToList": "Back to recurrences",
             "title": "Recurring",
@@ -956,6 +957,7 @@
             "transactionGone": "The transaction no longer exists. The due may have been reopened."
         },
         "expenseTypes": {
+            "virement": "Standing transfer",
             "leasing": "Leasing",
             "assurance": "Insurance",
             "credit": "Loan",
@@ -1018,6 +1020,12 @@
             "noPaymentMethod": "No payment method"
         },
         "form": {
+            "transferHint": "Another of your accounts, in the same currency. Each confirmed due creates a transfer; it does not count as an expense.",
+            "priceChangesHint": "Rent or premium increase: from the given date, each due uses the new amount.",
+            "priceFrom": "From",
+            "priceAmount": "New amount",
+            "priceRemove": "Remove this price",
+            "priceAdd": "Add a price change",
             "createExpenseTitle": "New recurring expense",
             "createIncomeTitle": "New recurring income",
             "editExpenseTitle": "Edit recurring expense",
@@ -1038,6 +1046,8 @@
             "createCategory": "New category",
             "createTag": "New tag",
             "fields": {
+                "targetAccount": "Credited account",
+                "priceChanges": "Price changes",
                 "isActive": "Active",
                 "account": "Account",
                 "name": "Name",
@@ -1069,6 +1079,12 @@
                 "deductibleUnknown": "Specify the type to know whether premiums are deductible."
             },
             "errors": {
+                "targetRequired": "Choose the credited account.",
+                "targetSame": "The credited account must differ from the debited account.",
+                "priceDateInvalid": "A price change falls after the start date (and no later than the end date).",
+                "priceAmountInvalid": "Each new price must be a positive amount.",
+                "priceDuplicate": "Two price changes have the same date.",
+                "priceTooMany": "24 price changes at most.",
                 "nameRequired": "Name is required.",
                 "nameTooLong": "Name is too long.",
                 "typeInvalid": "Invalid type.",
@@ -2738,6 +2754,33 @@
         }
     },
     "transactionsPage": {
+        "split": {
+            "title": "Split",
+            "intro": "An expense that mixes several things (groceries and pharmacy) can be spread over several categories. Each part counts in its own category in My month, budgets and forecasts.",
+            "start": "Split across categories",
+            "edit": "Edit the split",
+            "clear": "Remove the split",
+            "keptHint": "The transaction keeps the category of the largest part. Changing its amount or category removes the split.",
+            "category": "Category",
+            "pickCategory": "Choose a category",
+            "unknownCategory": "Deleted category",
+            "amount": "Amount",
+            "note": "Note",
+            "fill": "Remainder",
+            "removePart": "Remove this part",
+            "addPart": "Add a part",
+            "remaining": "Left to allocate: {amount}",
+            "balanced": "The amount is fully allocated.",
+            "save": "Save the split",
+            "errors": {
+                "tooFew": "At least two parts are needed.",
+                "tooMany": "{max} parts at most.",
+                "category": "Choose a category for each part.",
+                "amount": "Each part needs a positive amount (two decimals at most).",
+                "note": "A part’s note is longer than {note} characters.",
+                "sum": "The parts must add up to the transaction amount."
+            }
+        },
         "internalTransfer": {
             "title": "Internal transfer",
             "linked": "Linked to {leg}.",

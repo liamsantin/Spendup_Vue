@@ -161,7 +161,12 @@ export function useTransactionRowDisplay(transaction: Ref<Transaction>, statemen
         return name ? t('transactionsPage.list.createdBy', { name }) : t('transactionsPage.list.createdByUnknown');
     });
 
-    const categoryLabel = computed(() => category.value?.name ?? null);
+    /** Dépense ventilée : la catégorie principale, suivie du nombre d'autres parts (« Courses +1 »). */
+    const categoryLabel = computed(() => {
+        const name = category.value?.name ?? null;
+        const others = (transaction.value.splits?.length ?? 0) - 1;
+        return name && others > 0 ? `${name} +${others}` : name;
+    });
 
     /** Contrepartie personnelle : `null` sur un compte partagé ≠ « sans contrepartie », juste « aucune à moi ». */
     const tierLabel = computed(() => {

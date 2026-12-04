@@ -11,6 +11,7 @@ import {
     GiftIcon,
     HomeIcon,
     PercentageIcon,
+    PigMoneyIcon,
     PlugIcon,
     ReceiptIcon,
     ReceiptTaxIcon,
@@ -35,6 +36,7 @@ const EXPENSE_VISUALS: Record<string, RecurringTypeVisual> = {
     impot: { icon: ReceiptTaxIcon, tone: 'amber' },
     service: { icon: PlugIcon, tone: 'teal' },
     entretien: { icon: ToolIcon, tone: 'amber' },
+    virement: { icon: PigMoneyIcon, tone: 'green' },
     other: { icon: ReceiptIcon, tone: 'gray' }
 };
 
