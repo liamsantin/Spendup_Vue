@@ -619,12 +619,12 @@
             "empty": "Ancora nessun estratto.",
             "emptyHint": "Aggiunga il saldo visualizzato dalla sua banca per seguire le differenze.",
             "latestDeclared": "Ultimo saldo dichiarato",
-            "diff": "Differenza rispetto al saldo calcolato",
+            "diff": "Differenza rispetto al saldo calcolato a quella data",
             "diffShort": "Differenza",
             "matched": "Aggiornato",
             "mismatch": "Differenza rilevata",
             "summaryTitle": "Sintesi",
-            "summarySubtitle": "Ultimo saldo dichiarato e differenza rispetto al saldo calcolato.",
+            "summarySubtitle": "Ultimo saldo dichiarato e differenza rispetto al saldo calcolato alla sua data.",
             "history": "Cronologia",
             "loadMore": "Carica altro",
             "createdBy": "Da {name}",
@@ -2636,6 +2636,19 @@
         }
     },
     "transactionsPage": {
+        "internalTransfer": {
+            "title": "Bonifico interno",
+            "linked": "Collegato a {leg}.",
+            "linkedHint": "Nessuna delle due operazioni conta come spesa o come entrata.",
+            "unlink": "Annulla il bonifico",
+            "link": "Collega",
+            "candidates": "Probabile operazione corrispondente su un altro dei suoi conti:",
+            "failed": "Azione impossibile per il momento.",
+            "detect": "Trova i bonifici interni",
+            "detectHint": "Collega spese ed entrate dello stesso importo passate tra i suoi conti a pochi giorni di distanza.",
+            "detected": "Nessun bonifico interno collegato | 1 bonifico interno collegato | {count} bonifici interni collegati",
+            "noneDetected": "Nessun nuovo bonifico interno trovato."
+        },
         "reimbursements": {
             "title": "Rimborsi",
             "invoiceSummary": "Rimborsato: {reimbursed} · A carico: {net}",
@@ -3316,6 +3329,7 @@
             "templateSaved": "Modello salvato. Sarà proposto alla prossima importazione.",
             "entitiesCreated": "{list} | {list} creato | {list} creati",
             "recurrencesDetected": "Nessuna ricorrenza rilevata | 1 ricorrenza rilevata nella sua cronologia | {count} ricorrenze rilevate nella sua cronologia",
+            "internalTransfersLinked": "Nessun bonifico interno riconosciuto | 1 bonifico interno riconosciuto: non conta né come spesa né come entrata | {count} bonifici interni riconosciuti: non contano né come spese né come entrate",
             "recurrencesTitle": "Nessuna ricorrenza da seguire | 1 ricorrenza da seguire? | {count} ricorrenze da seguire?",
             "recurrencesHint": "Queste operazioni tornano regolarmente su questo conto. Crei la ricorrenza per anticipare le prossime scadenze."
         },

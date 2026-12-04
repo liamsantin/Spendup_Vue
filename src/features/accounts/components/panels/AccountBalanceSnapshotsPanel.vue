@@ -10,7 +10,7 @@ import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { useAuthStore } from '@/features/auth';
-import { formatAccountBalance, formatSnapshotDate, withAmountSign } from '@/features/accounts/format';
+import { formatAccountBalance, formatSnapshotDate, snapshotBalanceDiff, withAmountSign } from '@/features/accounts/format';
 import { canManageShares, canRestoreAccount, isSharedAccount } from '@/features/accounts/rights';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import type { Account, AccountBalanceSnapshot } from '@/features/accounts/types';
@@ -55,10 +55,7 @@ const latestSnapshot = computed(() => store.balanceSnapshots[0] ?? null);
 const showAuthors = computed(() => isSharedAccount(props.account, store.shares));
 const canRestore = computed(() => canRestoreAccount(props.account));
 
-const balanceDiff = computed(() => {
-    if (!latestSnapshot.value || props.account.currentBalance == null) return null;
-    return props.account.currentBalance - latestSnapshot.value.balance;
-});
+const balanceDiff = computed(() => snapshotBalanceDiff(latestSnapshot.value, props.account.currentBalance));
 
 const isMatched = computed(() => balanceDiff.value !== null && Math.abs(balanceDiff.value) < 0.005);
 

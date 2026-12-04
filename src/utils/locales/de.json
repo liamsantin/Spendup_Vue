@@ -619,12 +619,12 @@
             "empty": "Noch keine Auszüge.",
             "emptyHint": "Erfassen Sie den Saldo Ihrer Bank, um Abweichungen zu verfolgen.",
             "latestDeclared": "Zuletzt erfasster Saldo",
-            "diff": "Abweichung vom berechneten Saldo",
+            "diff": "Abweichung vom berechneten Saldo an diesem Datum",
             "diffShort": "Abweichung",
             "matched": "Aktuell",
             "mismatch": "Abweichung erkannt",
             "summaryTitle": "Zusammenfassung",
-            "summarySubtitle": "Zuletzt erfasster Saldo und Abweichung vom berechneten Saldo.",
+            "summarySubtitle": "Zuletzt erfasster Saldo und Abweichung vom an diesem Datum berechneten Saldo.",
             "history": "Verlauf",
             "loadMore": "Mehr laden",
             "createdBy": "Von {name}",
@@ -2636,6 +2636,19 @@
         }
     },
     "transactionsPage": {
+        "internalTransfer": {
+            "title": "Interne Überweisung",
+            "linked": "Verknüpft mit {leg}.",
+            "linkedHint": "Keine der beiden Buchungen zählt als Ausgabe oder Einnahme.",
+            "unlink": "Überweisung aufheben",
+            "link": "Verknüpfen",
+            "candidates": "Wahrscheinliche Gegenbuchung auf einem anderen Ihrer Konten:",
+            "failed": "Aktion derzeit nicht möglich.",
+            "detect": "Interne Überweisungen finden",
+            "detectHint": "Verknüpft Ausgaben und Einnahmen mit gleichem Betrag, die innert weniger Tage zwischen Ihren Konten gebucht wurden.",
+            "detected": "Keine interne Überweisung verknüpft | 1 interne Überweisung verknüpft | {count} interne Überweisungen verknüpft",
+            "noneDetected": "Keine neue interne Überweisung gefunden."
+        },
         "reimbursements": {
             "title": "Rückerstattungen",
             "invoiceSummary": "Zurückerstattet: {reimbursed} · Selbst getragen: {net}",
@@ -3316,6 +3329,7 @@
             "templateSaved": "Vorlage gespeichert. Sie wird beim nächsten Import vorgeschlagen.",
             "entitiesCreated": "{list} | {list} erstellt | {list} erstellt",
             "recurrencesDetected": "Keine wiederkehrende Zahlung erkannt | 1 wiederkehrende Zahlung in Ihrem Verlauf erkannt | {count} wiederkehrende Zahlungen in Ihrem Verlauf erkannt",
+            "internalTransfersLinked": "Keine interne Überweisung erkannt | 1 interne Überweisung erkannt: Sie zählt weder als Ausgabe noch als Einnahme | {count} interne Überweisungen erkannt: Sie zählen weder als Ausgaben noch als Einnahmen",
             "recurrencesTitle": "Keine wiederkehrende Zahlung zu verfolgen | 1 wiederkehrende Zahlung verfolgen? | {count} wiederkehrende Zahlungen verfolgen?",
             "recurrencesHint": "Diese Buchungen kommen regelmässig auf diesem Konto vor. Erstellen Sie die wiederkehrende Zahlung, um die nächsten Fälligkeiten vorwegzunehmen."
         },

@@ -1,6 +1,6 @@
 import { isCipher } from '@/features/vault/crypto';
 import { MASKED_AMOUNT, centsShown, resolveFormatLocale, sensitiveAmountsHidden } from '@/features/user-settings/display-preferences';
-import type { Account, Currency, HiddenAccountField } from '@/features/accounts/types';
+import type { Account, AccountBalanceSnapshot, Currency, HiddenAccountField } from '@/features/accounts/types';
 
 /** Signe moins typographique (U+2212), jamais le trait d'union. */
 export const SWISS_MINUS = '−';
@@ -376,4 +376,18 @@ export function isLightAccountColor(value: string | null | undefined): boolean {
     const toLinear = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
     const luminance = 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
     return luminance > 0.4;
+}
+
+/**
+ * Écart d'un relevé : solde calculé à sa date − solde constaté. Sans solde calculé (ancienne réponse), retombe sur le solde
+ * d'aujourd'hui. `null` sans relevé ou sans solde connu.
+ */
+export function snapshotBalanceDiff(
+    snapshot: Pick<AccountBalanceSnapshot, 'balance' | 'computedBalance'> | null | undefined,
+    currentBalance: number | null | undefined
+): number | null {
+    if (!snapshot) return null;
+    const computed = snapshot.computedBalance ?? currentBalance;
+    if (computed == null) return null;
+    return computed - snapshot.balance;
 }

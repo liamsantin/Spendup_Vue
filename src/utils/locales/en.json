@@ -619,12 +619,12 @@
             "empty": "No snapshots yet.",
             "emptyHint": "Add the balance shown by your bank to track discrepancies.",
             "latestDeclared": "Last declared balance",
-            "diff": "Difference from calculated balance",
+            "diff": "Difference from the balance calculated on that date",
             "diffShort": "Difference",
             "matched": "Up to date",
             "mismatch": "Difference found",
             "summaryTitle": "Summary",
-            "summarySubtitle": "Last declared balance and difference from the calculated balance.",
+            "summarySubtitle": "Last declared balance and difference from the balance calculated on its date.",
             "history": "History",
             "loadMore": "Load more",
             "createdBy": "By {name}",
@@ -2627,6 +2627,19 @@
         }
     },
     "transactionsPage": {
+        "internalTransfer": {
+            "title": "Internal transfer",
+            "linked": "Linked to {leg}.",
+            "linkedHint": "Neither transaction counts as an expense or as income.",
+            "unlink": "Undo the transfer",
+            "link": "Link",
+            "candidates": "Likely matching transaction on another of your accounts:",
+            "failed": "Action not possible right now.",
+            "detect": "Find internal transfers",
+            "detectHint": "Links expenses and income of the same amount moved between your accounts a few days apart.",
+            "detected": "No internal transfer linked | 1 internal transfer linked | {count} internal transfers linked",
+            "noneDetected": "No new internal transfer found."
+        },
         "reimbursements": {
             "title": "Reimbursements",
             "invoiceSummary": "Reimbursed: {reimbursed} · Out of pocket: {net}",
@@ -3307,6 +3320,7 @@
             "templateSaved": "Template saved. It will be offered on the next import.",
             "entitiesCreated": "{list} | {list} created | {list} created",
             "recurrencesDetected": "No recurrence detected | 1 recurrence detected in your history | {count} recurrences detected in your history",
+            "internalTransfersLinked": "No internal transfer recognised | 1 internal transfer recognised: it counts neither as an expense nor as income | {count} internal transfers recognised: they count neither as expenses nor as income",
             "recurrencesTitle": "No recurrence to track | Track 1 recurrence? | Track {count} recurrences?",
             "recurrencesHint": "These transactions come back regularly on this account. Create the recurrence to anticipate upcoming dues."
         },

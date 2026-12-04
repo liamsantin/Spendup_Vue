@@ -52,6 +52,12 @@ const detectedRecurrencesText = computed(() => {
     return detected ? t('importsPage.result.recurrencesDetected', { count: detected }, detected) : null;
 });
 
+/** « 1 virement interne reconnu » : lignes reliées à leur contrepartie sur un autre compte, hors revenus et dépenses. */
+const internalTransfersText = computed(() => {
+    const linked = props.summary?.linkedInternalTransfers ?? 0;
+    return linked ? t('importsPage.result.internalTransfersLinked', { count: linked }, linked) : null;
+});
+
 const transactionsLink = computed(() => {
     const query: Record<string, string> = {};
     if (props.item.accountPublicId) query.account = props.item.accountPublicId;
@@ -118,6 +124,9 @@ function onTemplateSaved() {
                     </p>
                     <p v-if="createdEntitiesText" class="import-result__text">{{ createdEntitiesText }}</p>
                     <p v-if="detectedRecurrencesText" class="import-result__text">{{ detectedRecurrencesText }}</p>
+                    <p v-if="internalTransfersText" class="import-result__text" data-test="import-result-internal-transfers">
+                        {{ internalTransfersText }}
+                    </p>
                 </template>
                 <template v-else>
                     <h2 class="su-h2">{{ t('importsPage.result.cancelledTitle') }}</h2>

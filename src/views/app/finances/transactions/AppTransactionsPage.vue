@@ -3,13 +3,16 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { useRememberedListState } from '@/features/user-settings/remembered-list-state';
-import { CheckIcon, FileExportIcon, PlusIcon, SearchIcon, XIcon } from 'vue-tabler-icons';
+import { ArrowsExchangeIcon, CheckIcon, FileExportIcon, PlusIcon, SearchIcon, XIcon } from 'vue-tabler-icons';
 import { useBoardSearch } from '@/components/shared/board/useBoardSearch';
 import { useCreateFromQuery } from '@/components/shared/board/useCreateFromQuery';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppDropdownFilter from '@/components/shared/dropdown-filter/AppDropdownFilter.vue';
 import AppAmountRangeFields from '@/components/shared/dropdown-filter/AppAmountRangeFields.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
+import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import { transactionsApi } from '@/features/transactions/api';
+import { getErrorMessage } from '@/utils/errors/app-error';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { serializeAmountFilter } from '@/components/shared/dropdown-filter/amount-range';
 import {
@@ -42,6 +45,26 @@ const route = useRoute();
 useRememberedListState('transactions');
 const router = useRouter();
 const store = useTransactionsStore();
+
+/** Repérage après coup des virements internes (deux jambes importées sur deux comptes) : résultat affiché au-dessus de la liste. */
+const detectingTransfers = ref(false);
+const transfersNotice = ref<{ type: 'success' | 'info' | 'error'; text: string } | null>(null);
+
+async function onDetectInternalTransfers() {
+    detectingTransfers.value = true;
+    transfersNotice.value = null;
+    try {
+        const { linked } = await transactionsApi.detectInternalTransfers();
+        transfersNotice.value = linked
+            ? { type: 'success', text: t('transactionsPage.internalTransfer.detected', { count: linked }, linked) }
+            : { type: 'info', text: t('transactionsPage.internalTransfer.noneDetected') };
+        if (linked) await store.refetchActive().catch(() => undefined);
+    } catch (e: unknown) {
+        transfersNotice.value = { type: 'error', text: getErrorMessage(e) };
+    } finally {
+        detectingTransfers.value = false;
+    }
+}
 const accountsStore = useAccountsStore();
 const budgetsStore = useBudgetsStore();
 const categoriesStore = useCategoriesStore();
@@ -732,6 +755,17 @@ watch(
                 <div class="transactions-toolbar__actions">
                     <button
                         type="button"
+                        class="su-btn su-btn--ghost"
+                        :disabled="detectingTransfers"
+                        :title="t('transactionsPage.internalTransfer.detectHint')"
+                        data-test="transactions-detect-internal-transfers"
+                        @click="onDetectInternalTransfers"
+                    >
+                        <ArrowsExchangeIcon :size="16" stroke-width="1.6" />
+                        {{ t('transactionsPage.internalTransfer.detect') }}
+                    </button>
+                    <button
+                        type="button"
                         class="su-btn"
                         :disabled="!visibleCount"
                         :aria-label="t('transactionsPage.actions.export')"
@@ -753,6 +787,17 @@ watch(
                 </div>
             </div>
         </template>
+
+        <AppAlert
+            v-if="transfersNotice"
+            :type="transfersNotice.type"
+            class="transactions-page__banner"
+            closable
+            data-test="transactions-internal-transfers-notice"
+            @dismiss="transfersNotice = null"
+        >
+            {{ transfersNotice.text }}
+        </AppAlert>
 
         <BudgetEnvelopeBanner
             v-if="envelopeBudget"

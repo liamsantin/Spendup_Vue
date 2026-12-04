@@ -68,6 +68,8 @@ Delete Fichiers d’un PDF encore lié → 400 « Impossible de supprimer un fic
 - Montant masqué (`null`) → placeholder `—`, jamais `0`.
 - 404 → message neutre + retrait local. Viewer qui tente une écriture côté store → 403 UI (l’API attache répond 404).
 - `onAuthenticatedSession()` : branche realtime **sans** charger la liste.
+- Virement interne (lot 1b) : `internalTransferPublicId` = autre jambe reliée (une dépense et un revenu de même montant sur deux comptes du titulaire). Une jambe reliée n'est ni une dépense ni un revenu : hors budgets (`isTransactionCountedInBudget`) et hors « Mon mois ». Routes `GET|POST|DELETE /api/transactions/{id}/internal-transfer` et `POST /api/transactions/internal-transfers/detect` (`{ linked }`) ; section « Virement interne » de la fiche (`TransactionInternalTransfer.vue`), bouton « Repérer les virements internes » de la liste. Démo : `features/demo/flows.ts`.
+- Remboursement relié : sa part reliée n'est pas un revenu ; elle réduit la dépense de la catégorie de la facture le jour où il arrive (API et démo).
 
 ## UI
 

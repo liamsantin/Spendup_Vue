@@ -1,5 +1,5 @@
 import { AppError } from '@/utils/errors/app-error';
-import { demoDb } from '@/features/demo/db';
+import { demoDb, refreshBudgets } from '@/features/demo/db';
 import type {
     LinkReimbursementPayload,
     ReimbursementCandidate,
@@ -67,10 +67,11 @@ function candidates(reimbursement: Transaction): { items: ReimbursementCandidate
         .filter(
             (tx) =>
                 tx.type === 'depense' &&
-                tx.taxNatureStatus !== 'ecartee' &&
-                (tx.taxNature === 'medicalExpense' ||
-                    (!tx.taxNature &&
-                        categories.find((category) => category.publicId === tx.categoryPublicId)?.taxNature === 'medicalExpense')) &&
+                ((tx.taxNatureStatus !== 'ecartee' &&
+                    (tx.taxNature === 'medicalExpense' ||
+                        (!tx.taxNature &&
+                            categories.find((category) => category.publicId === tx.categoryPublicId)?.taxNature === 'medicalExpense'))) ||
+                    (!!reimbursement.tierPublicId && tx.tierPublicId === reimbursement.tierPublicId)) &&
                 tx.operationDate <= reimbursement.operationDate
         )
         .map((tx) => {
@@ -105,6 +106,7 @@ function link(reimbursement: Transaction, body: LinkReimbursementPayload) {
     );
     if (existing) existing.amount = amount;
     else db.reimbursementLinks.push({ reimbursementPublicId: reimbursement.publicId, invoicePublicId: invoice.publicId, amount });
+    refreshBudgets(db);
     return build(reimbursement);
 }
 
@@ -127,6 +129,7 @@ export function routeReimbursements(method: string, path: string, body: unknown)
             (item) => !(item.reimbursementPublicId === reimbursement.publicId && item.invoicePublicId === invoiceId)
         );
         if (db.reimbursementLinks.length === before) throw new AppError('Lien introuvable.', 404);
+        refreshBudgets(db);
         return ok(build(reimbursement));
     }
     return null;

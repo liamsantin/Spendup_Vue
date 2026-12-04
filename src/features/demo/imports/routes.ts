@@ -5,6 +5,7 @@
  * revue (relecture avec un autre mapping), puis sont oubliés à la validation, à l'annulation ou à la
  * suppression. Les lignes vivent dans la base en mémoire de la démo et disparaissent au rechargement.
  */
+import { detectInternalTransfers } from '@/features/demo/flows';
 import { AppError } from '@/utils/errors/app-error';
 import type { Account } from '@/features/accounts/types';
 import type {
@@ -1314,6 +1315,11 @@ function commit(job: DemoImportJob, body: unknown) {
         applyMovement(tx, 1);
         line.transactionPublicId = tx.publicId;
     }
+    // virements internes : une ligne dont la contrepartie est sans ambiguïté sur un autre compte est reliée (comme l'API)
+    const linkedInternalTransfers = detectInternalTransfers(
+        db,
+        new Set(toWrite.map((line) => line.transactionPublicId).filter((id): id is string => !!id))
+    );
     refreshBudgets(db);
     refreshGoals(db);
 
@@ -1331,7 +1337,8 @@ function commit(job: DemoImportJob, body: unknown) {
         createdTransactions: toWrite.length,
         createdTiers: created.createdTiers,
         createdPaymentMethods: created.createdPaymentMethods,
-        detectedRecurrences: 0
+        detectedRecurrences: 0,
+        linkedInternalTransfers
     };
 }
 

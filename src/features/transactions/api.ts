@@ -1,4 +1,5 @@
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
+import type { DetectInternalTransfersResult, TransactionInternalTransfer } from '@/features/transactions/internal-transfers';
 import type { LinkReimbursementPayload, ReimbursementCandidate, TransactionReimbursements } from '@/features/transactions/reimbursements';
 import type { SetTransactionTaxNaturePayload, TransactionTaxNatureResult } from '@/features/transactions/tax-nature';
 import {
@@ -94,6 +95,28 @@ export const transactionsApi = {
         return fetchWrapper.delete(
             `/api/transactions/${encodeURIComponent(txPublicId)}/reimbursements/${encodeURIComponent(invoicePublicId)}`
         ) as Promise<TransactionReimbursements>;
+    },
+
+    internalTransfer(txPublicId: string) {
+        return fetchWrapper.get(
+            `/api/transactions/${encodeURIComponent(txPublicId)}/internal-transfer`
+        ) as Promise<TransactionInternalTransfer>;
+    },
+
+    linkInternalTransfer(txPublicId: string, counterpartPublicId: string) {
+        return fetchWrapper.post(`/api/transactions/${encodeURIComponent(txPublicId)}/internal-transfer`, {
+            counterpartPublicId
+        }) as Promise<TransactionInternalTransfer>;
+    },
+
+    unlinkInternalTransfer(txPublicId: string) {
+        return fetchWrapper.delete(
+            `/api/transactions/${encodeURIComponent(txPublicId)}/internal-transfer`
+        ) as Promise<TransactionInternalTransfer>;
+    },
+
+    detectInternalTransfers() {
+        return fetchWrapper.post('/api/transactions/internal-transfers/detect', {}) as Promise<DetectInternalTransfersResult>;
     },
 
     attachFile(txPublicId: string, filePublicId: string) {

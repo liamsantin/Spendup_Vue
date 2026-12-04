@@ -25,6 +25,7 @@ import { routeCalendar } from '@/features/demo/calendar';
 import { routeFamily } from '@/features/demo/family';
 import { routeImports } from '@/features/demo/imports/routes';
 import { routeReimbursements } from '@/features/demo/reimbursements';
+import { buildInternalTransfer, detectInternalTransfers, linkInternalTransfer, unlinkInternalTransfer } from '@/features/demo/flows';
 import type { UpdateFileRequest } from '@/features/files/types';
 import {
     demoFileContent,
@@ -238,6 +239,21 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (path === '/api/transactions' && method === 'POST') return ok(createTransaction(body as CreateTransactionPayload));
     const reimbursements = routeReimbursements(method, path, body);
     if (reimbursements) return reimbursements;
+    if (path === '/api/transactions/internal-transfers/detect' && method === 'POST') {
+        const linked = detectInternalTransfers(demoDb());
+        refreshBudgets(demoDb());
+        return ok({ linked });
+    }
+    const internalTransferId = match(path, '/api/transactions/:id/internal-transfer');
+    if (internalTransferId && method === 'GET') return ok(buildInternalTransfer(demoDb(), internalTransferId.id));
+    if (internalTransferId && (method === 'POST' || method === 'DELETE')) {
+        const result =
+            method === 'POST'
+                ? linkInternalTransfer(demoDb(), internalTransferId.id, (body as { counterpartPublicId: string }).counterpartPublicId)
+                : unlinkInternalTransfer(demoDb(), internalTransferId.id);
+        refreshBudgets(demoDb());
+        return ok(result);
+    }
     const txNatureId = match(path, '/api/transactions/:id/tax-nature');
     if (txNatureId && method === 'PUT') return ok(setTransactionTaxNature(txNatureId.id, body as SetTransactionTaxNaturePayload));
     const txId = match(path, '/api/transactions/:id');

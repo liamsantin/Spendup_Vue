@@ -3,6 +3,7 @@ import { findCategoryInTree } from '@/features/categories/format';
 import type { Category } from '@/features/categories/types';
 import { transactionToFormFields, type TransactionFormFields } from '@/features/transactions/payload';
 import { canWriteTransaction } from '@/features/transactions/rights';
+import { isInternalTransferLeg } from '@/features/transactions/internal-transfers';
 import type { Transaction } from '@/features/transactions/types';
 import type { Account } from '@/features/accounts/types';
 
@@ -23,12 +24,14 @@ export function isTransactionInBudgetWindow(
     return transaction.operationDate >= budget.periodStart && transaction.operationDate <= budget.periodEnd;
 }
 
+/** Dépense comptée dans l'enveloppe, comme côté API : une jambe de virement interne n'est pas une dépense. */
 export function isTransactionCountedInBudget(
-    transaction: Pick<Transaction, 'type' | 'operationDate' | 'categoryPublicId' | 'currency'>,
+    transaction: Pick<Transaction, 'type' | 'operationDate' | 'categoryPublicId' | 'currency' | 'internalTransferPublicId'>,
     budget: Pick<Budget, 'periodStart' | 'periodEnd' | 'currency' | 'categoryPublicId'>,
     linkedCategoryIds: Set<string> | null
 ): boolean {
     if (transaction.type !== 'depense') return false;
+    if (isInternalTransferLeg(transaction)) return false;
     if (transaction.currency !== budget.currency) return false;
     if (!isTransactionInBudgetWindow(transaction, budget)) return false;
     if (!linkedCategoryIds) return true;
@@ -46,6 +49,7 @@ export function isTransactionLinkableToBudget(
     if (!canWriteTransaction(transaction, accounts)) return false;
     if (isTransactionCountedInBudget(transaction, budget, linkedCategoryIds)) return false;
     if (transaction.type !== 'depense') return false;
+    if (isInternalTransferLeg(transaction)) return false;
     if (transaction.currency !== budget.currency) return false;
     return isTransactionInBudgetWindow(transaction, budget);
 }

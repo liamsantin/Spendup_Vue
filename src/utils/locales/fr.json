@@ -619,12 +619,12 @@
             "empty": "Aucun relevé pour l’instant.",
             "emptyHint": "Ajoutez le solde affiché dans votre banque pour suivre les écarts.",
             "latestDeclared": "Dernier solde déclaré",
-            "diff": "Écart avec le solde calculé",
+            "diff": "Écart avec le solde calculé à cette date",
             "diffShort": "Écart",
             "matched": "À jour",
             "mismatch": "Écart détecté",
             "summaryTitle": "Synthèse",
-            "summarySubtitle": "Dernier solde déclaré et écart avec le solde calculé.",
+            "summarySubtitle": "Dernier solde déclaré et écart avec le solde calculé à sa date.",
             "history": "Historique",
             "loadMore": "Charger plus",
             "createdBy": "Par {name}",
@@ -2627,6 +2627,19 @@
         }
     },
     "transactionsPage": {
+        "internalTransfer": {
+            "title": "Virement interne",
+            "linked": "Relié à {leg}.",
+            "linkedHint": "Les deux opérations ne comptent ni comme dépense ni comme revenu.",
+            "unlink": "Défaire le virement",
+            "link": "Relier",
+            "candidates": "Opération correspondante probable sur un autre de vos comptes :",
+            "failed": "Action impossible pour le moment.",
+            "detect": "Repérer les virements internes",
+            "detectHint": "Relie les dépenses et revenus de même montant passés entre vos comptes à quelques jours d'écart.",
+            "detected": "Aucun virement interne relié | 1 virement interne relié | {count} virements internes reliés",
+            "noneDetected": "Aucun nouveau virement interne trouvé."
+        },
         "reimbursements": {
             "title": "Remboursements",
             "invoiceSummary": "Remboursé : {reimbursed} · À charge : {net}",
@@ -3307,6 +3320,7 @@
             "templateSaved": "Modèle enregistré. Il sera proposé au prochain import.",
             "entitiesCreated": "{list} | {list} créé | {list} créés",
             "recurrencesDetected": "Aucune récurrence détectée | 1 récurrence détectée dans ton historique | {count} récurrences détectées dans ton historique",
+            "internalTransfersLinked": "Aucun virement interne reconnu | 1 virement interne reconnu : il ne compte ni comme dépense ni comme revenu | {count} virements internes reconnus : ils ne comptent ni comme dépenses ni comme revenus",
             "recurrencesTitle": "Aucune récurrence à suivre | 1 récurrence à suivre ? | {count} récurrences à suivre ?",
             "recurrencesHint": "Ces opérations reviennent régulièrement sur ce compte. Crée la récurrence pour anticiper les prochaines échéances."
         },

@@ -272,6 +272,8 @@ export type CommitImportResult = {
     createdPaymentMethods: number;
     /** Suggestions de récurrences créées ou rafraîchies par cet import (`GET /api/recurring-suggestions?importPublicId=`). */
     detectedRecurrences: number;
+    /** Lignes reliées à leur contrepartie sur un autre compte du titulaire : virements internes, hors revenus et dépenses. */
+    linkedInternalTransfers?: number;
 };
 
 /** Ce que le commit vient de créer (panneau de résultat). */

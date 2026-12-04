@@ -71,6 +71,8 @@ export type Transaction = {
     taxNatureStatus?: TransactionTaxNatureStatus | null;
     /** Enfant gardé, pour la nature « garde ». */
     taxBeneficiary?: string | null;
+    /** Autre jambe du virement interne relié : la transaction n'est alors ni une dépense ni un revenu. */
+    internalTransferPublicId?: string | null;
 };
 
 export type TransactionList = {

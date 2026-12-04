@@ -175,6 +175,8 @@ export type AccountBalanceSnapshot = {
     createdByUserPublicId: string | null;
     createdByDisplayName: string | null;
     createdByPhotoUrl: string | null;
+    /** Solde calculé par l'application à la date du relevé : l'écart se lit contre lui, pas contre le solde d'aujourd'hui. */
+    computedBalance?: number | null;
 };
 
 export type AccountBalanceSnapshotsListResult = {
