@@ -1,3 +1,4 @@
+import type { LegalParameters } from '@/features/aids/types';
 import { demoDb } from '@/features/demo/db';
 import { demoLegalParameters } from '@/features/demo/legal-parameters';
 import { computeRetirement, retirementInputIssue, type RetirementLegal } from '@/features/retirement/calculator';
@@ -46,8 +47,8 @@ function checked(body: Partial<RetirementInput>): RetirementInput {
     return input;
 }
 
-function legal(): RetirementLegal {
-    const parameters = demoLegalParameters(null);
+/** Paramètres du calcul retraite tirés du catalogue légal (même lecture que l’API). */
+export function retirementLegal(parameters: LegalParameters): RetirementLegal {
     const item = (key: string) => parameters.items.find((parameter) => parameter.key === key);
     const value = (key: string): number => item(key)?.value ?? 0;
     return {
@@ -65,6 +66,10 @@ function legal(): RetirementLegal {
         pillar3aMaxWithoutLpp: value('pillar3aMaxWithoutLpp'),
         pillar3aRateWithoutLpp: value('pillar3aRateWithoutLpp')
     };
+}
+
+function legal(): RetirementLegal {
+    return retirementLegal(demoLegalParameters(null));
 }
 
 /** Estimation de la démo : sans transactions chiffrées, les dépenses viennent de la saisie seulement. */

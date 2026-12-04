@@ -17,6 +17,7 @@
         "lint:fix": "eslint . --fix",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
+        "sync:demo-fixtures": "dotnet run --project ../Spendup_Api/Spendup_Api.csproj -- export demo-fixtures src/features/demo/fixtures",
         "validate": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build",
         "tauri": "tauri",
         "tauri:dev": "tauri dev",
