@@ -244,7 +244,11 @@ function transactionsLink(categoryPublicId?: string | null) {
     margin: 0;
     font-size: 1.125rem;
     text-align: center;
-    text-transform: capitalize;
+}
+
+/* « Décembre 2026 » : seule la première lettre (pas « 25 Nov. – 24 Déc. » pour un mois financier). */
+.month-page__month::first-letter {
+    text-transform: uppercase;
 }
 
 .month-page__empty {

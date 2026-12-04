@@ -120,4 +120,14 @@ function onBlur(key: PlanningSettingKey) {
     font-weight: 600;
     margin-bottom: 8px;
 }
+
+/* Le contenu d'un <details> passe par un emplacement interne du navigateur qui remet `box-sizing` à `content-box` :
+   sans cette règle, les champs hérités en `inherit` débordent (62 px au lieu de 44). */
+.planning-advanced > * {
+    box-sizing: border-box;
+}
+
+.planning-advanced > .su-settings__fields {
+    margin-top: 16px;
+}
 </style>
