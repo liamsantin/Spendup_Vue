@@ -46,7 +46,6 @@ import { clearCsrfToken, rememberCsrfToken } from '@/features/auth/csrf';
 import { isAuthCookieMode } from '@/utils/helpers/axios-helpers';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { clearDemoSession, isDemoSession, markDemoSession } from '@/features/demo/session';
-import { resetDemoDb } from '@/features/demo/db';
 import { demoMe } from '@/features/demo/user';
 
 export const APP_HOME_ROUTE = '/app';
@@ -205,8 +204,10 @@ export function createAuthSession() {
         clearCsrfToken();
         bootstrapDone = false;
         bootstrapInFlight = null;
+        const wasDemo = isDemoSession();
         clearDemoSession();
-        resetDemoDb();
+        // La base démo n'existe que si la démo a servi : on ne charge le moteur que dans ce cas.
+        if (wasDemo) void import('@/features/demo/db').then((m) => m.resetDemoDb());
         useStepUpStore().reset();
         useUserSettingsStore().reset();
         useNotificationsStore().reset();

@@ -4,7 +4,6 @@ import type { AccountExport } from '@/features/auth/types';
 import { useAuthStore } from '@/features/auth/stores/auth-store';
 import { withStepUpRetry } from '@/features/auth/step-up';
 import { isDemoSession } from '@/features/demo/session';
-import { buildDemoAccountExport } from '@/features/demo/account-export';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { decryptAccountExport, type DecryptStats } from '@/features/user-settings/account-export/decrypt';
 import { buildAccountExportZip, downloadZip, exportFileName } from '@/features/user-settings/account-export/bundle';
@@ -60,7 +59,7 @@ export function useAccountExport() {
     }
 
     async function fetchExport(): Promise<AccountExport> {
-        if (isDemoSession()) return buildDemoAccountExport();
+        if (isDemoSession()) return (await import('@/features/demo/account-export')).buildDemoAccountExport();
         const auth = useAuthStore();
         return withStepUpRetry((stepUp) => auth.exportAccount(stepUp));
     }

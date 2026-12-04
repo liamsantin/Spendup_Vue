@@ -1,13 +1,17 @@
-import de from './de.json';
-import en from './en.json';
 import fr from './fr.json';
-import it from './it.json';
 
-const messages = {
-    en,
-    fr,
-    'de-CH': de,
-    'it-CH': it
-};
+/**
+ * Le français est le repli de toutes les langues : il reste dans le bundle initial.
+ * Les trois autres langues (environ 1 Mo) sont chargées à la demande (`loadLocaleMessages`).
+ */
+export type MessageSchema = typeof fr;
 
-export default messages;
+export const baseMessages = { fr };
+
+export const localeLoaders = {
+    en: () => import('./en.json'),
+    'de-CH': () => import('./de.json'),
+    'it-CH': () => import('./it.json')
+} as const;
+
+export default baseMessages;

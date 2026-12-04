@@ -20,7 +20,6 @@ import { selectableTemplates } from '@/features/imports/mapping';
 import { useImportsStore } from '@/features/imports/stores/imports-store';
 import { IMPORT_ACCEPT, IMPORT_ACCEPT_DEMO, type Import, type ImportSourceType } from '@/features/imports/types';
 import { demoActive } from '@/features/demo/session';
-import { demoSampleStatementFile, downloadDemoSampleStatement } from '@/features/demo/imports/sample';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -159,11 +158,13 @@ function clearFile() {
 }
 
 /** Démo : relevé d'exemple fabriqué dans l'onglet. */
-function useSample() {
+async function useSample() {
+    const { demoSampleStatementFile } = await import('@/features/demo/imports/sample');
     pick(demoSampleStatementFile(t('importsPage.upload.demo.sampleName')));
 }
 
-function downloadSample() {
+async function downloadSample() {
+    const { downloadDemoSampleStatement } = await import('@/features/demo/imports/sample');
     downloadDemoSampleStatement(t('importsPage.upload.demo.sampleName'));
 }
 
