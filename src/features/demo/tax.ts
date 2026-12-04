@@ -39,6 +39,7 @@ import type {
     UpsertTaxEntryPayload
 } from '@/features/tax/types';
 import { createPublicId, demoDb } from '@/features/demo/db';
+import { demoLegalParameters } from '@/features/demo/legal-parameters';
 import type { TaxProvision } from '@/features/tax/provision';
 
 type TaxBucket = 'income' | 'deduction' | 'asset' | 'liability' | 'none';
@@ -437,23 +438,6 @@ function toListItem(tax: DemoTaxReturn): TaxReturnListItem {
     };
 }
 
-function annualFactor(frequency: string): number | null {
-    switch (frequency) {
-        case 'hebdomadaire':
-            return 52;
-        case 'mensuelle':
-            return 12;
-        case 'trimestrielle':
-            return 4;
-        case 'semestrielle':
-            return 2;
-        case 'annuelle':
-            return 1;
-        default:
-            return null;
-    }
-}
-
 function incomeCode(type: string): string | null {
     switch (type) {
         case 'salaire':
@@ -476,6 +460,75 @@ function incomeCode(type: string): string | null {
         default:
             return null;
     }
+}
+
+/** Nombre d'échéances d'une série tombant dans l'année, entre sa date de début et sa date de fin (comme l'API). */
+function duesInYear(startDate: string, endDate: string | null, frequency: string, year: number): number {
+    const months: Record<string, number> = { mensuelle: 1, trimestrielle: 3, semestrielle: 6, annuelle: 12 };
+    const from = `${year}-01-01`;
+    const to = endDate && endDate < `${year}-12-31` ? endDate : `${year}-12-31`;
+    const start = new Date(`${startDate}T00:00:00Z`);
+    let count = 0;
+    for (let i = 0; i < 2000; i++) {
+        const date = new Date(start);
+        if (frequency === 'hebdomadaire') date.setUTCDate(start.getUTCDate() + 7 * i);
+        else if (months[frequency]) date.setUTCMonth(start.getUTCMonth() + months[frequency] * i);
+        else return 0;
+        const iso = date.toISOString().slice(0, 10);
+        if (iso > to) break;
+        if (iso >= from) count++;
+    }
+    return count;
+}
+
+/** Lignes communes d'un couple (fortune, dettes et ce qui en découle, charges du ménage) : « 1+2 », comme l'API. */
+const SHARED_LINES = new Set([
+    'income.securities',
+    'income.property',
+    'deduction.debtInterest',
+    'deduction.insurance',
+    'deduction.healthGross',
+    'deduction.healthReimbursed',
+    'deduction.donations',
+    'deduction.politicalContributions',
+    'deduction.childcare',
+    'liability.debts'
+]);
+
+/** Plafonds 3a fédéraux du catalogue légal de démo ; aucun si l'année n'y figure pas (pas de repli sur une autre année). */
+function pillar3aFederalLimits(year: number, paid: number): TaxPillar3a['limits'] {
+    let legal;
+    try {
+        legal = demoLegalParameters(year);
+    } catch {
+        return [];
+    }
+    if (legal.isFallback) return [];
+    const find = (key: string) => legal.items.find((item) => item.key === key);
+    const withLpp = find('pillar3aMaxWithLpp');
+    const withoutLpp = find('pillar3aMaxWithoutLpp');
+    const rate = find('pillar3aRateWithoutLpp');
+    if (withLpp?.value == null || withoutLpp?.value == null) return [];
+    return [
+        {
+            appliesTo: 'employeeWithPillar2',
+            maxAmount: withLpp.value,
+            percentOfIncome: null,
+            remaining: Math.max(0, withLpp.value - paid),
+            sourceUrl: withLpp.source
+        },
+        {
+            appliesTo: 'withoutPillar2',
+            maxAmount: withoutLpp.value,
+            percentOfIncome: rate?.value ?? null,
+            remaining: Math.max(0, withoutLpp.value - paid),
+            sourceUrl: withoutLpp.source
+        }
+    ];
+}
+
+function suggestionPerson(code: string, couple: boolean): TaxPerson {
+    return couple && (code.startsWith('asset.') || SHARED_LINES.has(code)) ? '1+2' : '1';
 }
 
 function suggestionSource(code: string): TaxSuggestionSource {
@@ -727,7 +780,7 @@ function buildMedical(tax: DemoTaxReturn): TaxMedical {
     };
 }
 
-/** « 3a de l'année » de la démo : transactions de l'année dont la nature 3a est confirmée. Pas de plafond (profil non relu). */
+/** « 3a de l'année » de la démo : transactions de l'année dont la nature 3a est confirmée ; plafonds fédéraux du catalogue légal de démo. */
 function buildPillar3a(tax: DemoTaxReturn): TaxPillar3a {
     const contributions: TaxPillar3a['contributions'] = demoDb()
         .transactions.filter(
@@ -746,21 +799,25 @@ function buildPillar3a(tax: DemoTaxReturn): TaxPillar3a {
             basis: 'nature' as const
         }))
         .sort((a, b) => a.date.localeCompare(b.date));
+    const paid = contributions.reduce((sum, item) => sum + item.amount, 0);
+    const limits = pillar3aFederalLimits(tax.year, paid);
     return {
         year: tax.year,
         canton: tax.canton,
         currency: 'CHF',
-        paid: contributions.reduce((sum, item) => sum + item.amount, 0),
-        limitsAvailable: false,
-        limits: [],
-        contributions
+        paid,
+        limitsAvailable: limits.length > 0,
+        limits,
+        contributions,
+        limitsOrigin: limits.length > 0 ? 'federal' : null
     };
 }
 
 /** Propositions pour les cases vides, tirées du foyer de démo (revenus récurrents, dettes, actifs). */
 function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
     const db = demoDb();
-    const taken = new Set(tax.amounts.filter((item) => item.person === '1').map((item) => `${item.code}|${item.competence}`));
+    // Une case remplie pour une personne suffit : proposer une autre personne doublerait le montant.
+    const taken = new Set(tax.amounts.map((item) => `${item.code}|${item.competence}`));
     const sums = new Map<string, number>();
     const contributors = new Map<string, TaxSuggestionSourceItem[]>();
     const add = (code: string, amount: number, from: TaxSuggestionSourceItem) => {
@@ -769,23 +826,23 @@ function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
     };
 
     for (const income of db.recurringIncomes) {
-        const factor = annualFactor(String(income.frequency));
         const code = incomeCode(String(income.incomeType));
-        if (!income.isActive || income.currency !== 'CHF' || factor === null || code === null) continue;
-        add(code, round(income.plannedAmount * factor), { publicId: income.publicId, name: income.name });
+        const ended = income.endDate != null && income.endDate >= `${tax.year}-01-01`;
+        if ((!income.isActive && !ended) || income.currency !== 'CHF' || code === null) continue;
+        const count = duesInYear(income.startDate, income.endDate, String(income.frequency), tax.year);
+        if (count > 0) add(code, round(income.plannedAmount * count), { publicId: income.publicId, name: income.name });
     }
 
-    const liabilities = db.liabilities.filter((item) => item.currency === 'CHF' && item.status !== 'annule' && item.status !== 'rembourse');
+    // Un leasing n'est pas une dette ; une carte n'a pas d'intérêts estimés.
+    const liabilities = db.liabilities.filter(
+        (item) => item.currency === 'CHF' && item.status !== 'annule' && item.status !== 'rembourse' && item.type !== 'leasing'
+    );
     for (const item of liabilities.filter((row) => row.remainingAmount > 0)) {
         add('liability.debts', item.remainingAmount, { publicId: item.publicId, name: item.name });
     }
-    const interestSources = liabilities
-        .filter((item) => item.interestRate && item.interestRate > 0)
-        .map((item) => ({ publicId: item.publicId, name: item.name }));
-    const interest = liabilities.reduce(
-        (sum, item) => sum + (item.interestRate && item.interestRate > 0 ? round((item.remainingAmount * item.interestRate) / 100) : 0),
-        0
-    );
+    const withInterest = liabilities.filter((item) => item.type !== 'carteCredit' && item.interestRate && item.interestRate > 0);
+    const interestSources = withInterest.map((item) => ({ publicId: item.publicId, name: item.name }));
+    const interest = withInterest.reduce((sum, item) => sum + round((item.remainingAmount * (item.interestRate ?? 0)) / 100), 0);
 
     const assets = db.assets.filter((item) => item.isActive && item.currency === 'CHF');
     for (const item of assets.filter((row) => row.type === 'immobilier' && row.estimatedValue > 0)) {
@@ -798,7 +855,8 @@ function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
     const origins: Record<string, string> = {
         'asset.property': 'Valeur estimée des immeubles, pas la valeur fiscale. À vérifier.',
         'asset.crypto': 'Valeur estimée des cryptomonnaies. À vérifier.',
-        'liability.debts': 'Capital restant des dettes. À vérifier au 31 décembre.'
+        'liability.debts':
+            'Restant dû au 31 décembre (mensualités payées déduites) et comptes crédit débiteurs ; les leasings n’en font pas partie. À vérifier avec les attestations.'
     };
     const items: TaxSuggestion[] = [];
     const offer = (
@@ -813,7 +871,7 @@ function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
         items.push({
             code: definition.code,
             label: definition.label,
-            person: '1',
+            person: suggestionPerson(definition.code, tax.couple),
             competence,
             amount: round(amount),
             currency: 'CHF',
@@ -829,7 +887,8 @@ function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
                 definition,
                 'both',
                 amount,
-                origins[code] ?? 'Revenu récurrent annualisé. À vérifier.',
+                origins[code] ??
+                    'Revenu récurrent : échéances de l’année, entre sa date de début et sa date de fin. À vérifier avec le certificat.',
                 suggestionSource(code),
                 contributors.get(code) ?? []
             );
@@ -837,7 +896,8 @@ function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
     }
     const debtInterest = findLine('deduction.debtInterest');
     if (debtInterest && interest > 0) {
-        const origin = 'Intérêts estimés : capital restant × taux. À vérifier.';
+        const origin =
+            'Intérêts estimés : capital restant moyen de l’année × taux, au prorata de la période. À vérifier avec les attestations.';
         offer(debtInterest, 'cantonal', interest, origin, 'liability', interestSources);
         offer(debtInterest, 'federal', interest, origin, 'liability', interestSources);
     }

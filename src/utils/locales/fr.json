@@ -6772,7 +6772,8 @@
             "none": "Aucun versement repéré cette année (virement vers un compte 3a, ou nature « 3e pilier a » confirmée sur une transaction).",
             "limit": "plafond {max}, reste {remaining}",
             "limitPercent": "{percent} % du revenu",
-            "noLimit": "Plafond non affiché : le profil du canton n'a pas encore été relu.",
+            "noLimit": "Plafond non affiché : cette année n'est pas encore au catalogue des paramètres légaux.",
+            "federalLimits": "Plafonds fédéraux (OPP 3), les mêmes dans tous les cantons. Celui qui s'applique dépend de votre affiliation à une caisse de pension.",
             "certificate": "Le montant déductible est celui de l'attestation annuelle de la fondation : comparez-le au versé.",
             "appliesTo": {
                 "employeeWithPillar2": "Avec 2e pilier",

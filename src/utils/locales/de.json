@@ -6797,7 +6797,8 @@
             "none": "In diesem Jahr keine Einzahlung erkannt (Überweisung auf ein 3a-Konto oder auf einer Transaktion bestätigte Art «Säule 3a»).",
             "limit": "Obergrenze {max}, verbleibend {remaining}",
             "limitPercent": "{percent} % des Einkommens",
-            "noLimit": "Obergrenze nicht angezeigt: Das Profil des Kantons wurde noch nicht geprüft.",
+            "noLimit": "Obergrenze nicht angezeigt: Dieses Jahr ist noch nicht im Katalog der gesetzlichen Parameter.",
+            "federalLimits": "Bundesrechtliche Obergrenzen (BVV 3), in allen Kantonen gleich. Welche gilt, hängt davon ab, ob Sie einer Pensionskasse angeschlossen sind.",
             "certificate": "Abziehbar ist der Betrag der Jahresbescheinigung der Stiftung: Vergleichen Sie ihn mit dem Einbezahlten.",
             "appliesTo": {
                 "employeeWithPillar2": "Mit 2. Säule",

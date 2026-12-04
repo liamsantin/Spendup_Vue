@@ -6797,7 +6797,8 @@
             "none": "Nessun versamento rilevato quest'anno (bonifico verso un conto 3a, o natura «pilastro 3a» confermata su una transazione).",
             "limit": "limite {max}, restano {remaining}",
             "limitPercent": "{percent} % del reddito",
-            "noLimit": "Limite non visualizzato: il profilo del Cantone non è ancora stato verificato.",
+            "noLimit": "Limite non visualizzato: quest'anno non è ancora nel catalogo dei parametri legali.",
+            "federalLimits": "Limiti federali (OPP 3), uguali in tutti i Cantoni. Quello applicabile dipende dall'affiliazione a una cassa pensioni.",
             "certificate": "L'importo deducibile è quello dell'attestazione annuale della fondazione: lo confronti con il versato.",
             "appliesTo": {
                 "employeeWithPillar2": "Con 2° pilastro",
