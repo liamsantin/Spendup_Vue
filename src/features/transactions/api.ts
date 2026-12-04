@@ -47,6 +47,18 @@ export const transactionsApi = {
         if (to) params.set('to', to);
         const search = query.search?.trim().slice(0, TRANSACTION_SEARCH_MAX);
         if (search) params.set('search', search);
+        if (query.minAmount != null && Number.isFinite(query.minAmount)) params.set('minAmount', String(query.minAmount));
+        if (query.maxAmount != null && Number.isFinite(query.maxAmount)) params.set('maxAmount', String(query.maxAmount));
+        const paymentMethodPublicId = query.paymentMethodPublicId?.trim();
+        if (paymentMethodPublicId) params.set('paymentMethodPublicId', paymentMethodPublicId);
+        const budgetPublicId = query.budgetPublicId?.trim();
+        if (budgetPublicId) {
+            params.set('budgetPublicId', budgetPublicId);
+            if (query.budgetScope === 'out') params.set('budgetScope', 'out');
+        }
+        const savingsGoalPublicId = query.savingsGoalPublicId?.trim();
+        if (savingsGoalPublicId) params.set('savingsGoalPublicId', savingsGoalPublicId);
+        if (query.sort && query.sort !== 'dateDesc') params.set('sort', query.sort);
         return fetchWrapper.get(`/api/transactions?${params}`) as Promise<TransactionList>;
     },
 

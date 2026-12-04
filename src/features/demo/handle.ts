@@ -16,6 +16,7 @@ import type { CreateBudgetPayload, UpdateBudgetPayload } from '@/features/budget
 import type { CreateCategoryPayload, UpdateCategoryPayload } from '@/features/categories/types';
 import type { CreateSavingsGoalPayload, UpdateSavingsGoalPayload } from '@/features/savings-goals/types';
 import type { CreateTransactionPayload, UpdateTransactionPayload } from '@/features/transactions/types';
+import { isTransactionSort, sortTransactions } from '@/features/transactions/format';
 import { invalidPlanningFields } from '@/features/user-settings/planning';
 import type { UserSettings } from '@/features/user-settings/types';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
@@ -49,6 +50,7 @@ import type { CreateRecurringExpensePayload, CreateRecurringIncomePayload, Recur
 import {
     DEMO_BANKS,
     applyMovement,
+    budgetMatchers,
     buildMovements,
     createPublicId,
     currencyOr,
@@ -537,6 +539,35 @@ function listTransactions(query: URLSearchParams) {
     if (from) items = items.filter((tx) => tx.operationDate >= from);
     if (to) items = items.filter((tx) => tx.operationDate <= to);
     if (search) items = items.filter((tx) => tx.label.toLowerCase().includes(search) || String(tx.amount ?? '').includes(search));
+    // filtres appliqués par l'API avant la pagination (C-F4)
+    const minAmount = query.get('minAmount');
+    const maxAmount = query.get('maxAmount');
+    if (minAmount != null || maxAmount != null) {
+        const min = minAmount != null ? Math.abs(Number(minAmount)) : null;
+        const max = maxAmount != null ? Math.abs(Number(maxAmount)) : null;
+        items = items.filter(
+            (tx) => tx.amount != null && (min == null || Math.abs(tx.amount) >= min) && (max == null || Math.abs(tx.amount) <= max)
+        );
+    }
+    const paymentMethod = query.get('paymentMethodPublicId');
+    if (paymentMethod) items = items.filter((tx) => tx.paymentMethodPublicId === paymentMethod);
+    const goal = query.get('savingsGoalPublicId');
+    if (goal) items = items.filter((tx) => tx.savingsGoalPublicId === goal);
+    const budgetId = query.get('budgetPublicId');
+    if (budgetId) {
+        const db = demoDb();
+        const budget = db.budgets.find((row) => row.publicId === budgetId) ?? notFound('Budget introuvable.');
+        const { inScope, inCategory } = budgetMatchers(db, budget);
+        const out = query.get('budgetScope') === 'out';
+        // « out » : dépenses de la période qu'on peut ajouter à un budget personnel catégorisé
+        const canAdd = !budget.isFamily && !!budget.categoryPublicId;
+        items = items.filter(
+            (tx) =>
+                tx.type === 'depense' && inScope(tx) && (out ? canAdd && !inCategory(tx.categoryPublicId) : inCategory(tx.categoryPublicId))
+        );
+    }
+    const sort = query.get('sort');
+    if (isTransactionSort(sort)) items = sortTransactions(items, sort);
     return pageOf(items, query);
 }
 

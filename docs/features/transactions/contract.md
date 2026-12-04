@@ -31,7 +31,7 @@ Auth : Bearer JWT **ou** cookie `spendup_access`. JSON camelCase, enveloppe `{ s
 | POST    | `/api/transactions/{txPublicId}/files`                | editor+ | Body `{ filePublicId }`. `200` + TX à jour                                                                                    |
 | DELETE  | `/api/transactions/{txPublicId}/files/{filePublicId}` | editor+ | Détache, `204`. Le PDF reste dans Fichiers                                                                                    |
 
-Filtres liste : `accountPublicId`, `categoryPublicId`, `tagPublicId`, `tierPublicId`, `recurringExpensePublicId`, `recurringIncomePublicId`, `from`, `to`, `page`, `pageSize` (défaut 50, max 200).
+Filtres liste : `accountPublicId`, `categoryPublicId`, `tagPublicId`, `tierPublicId`, `recurringExpensePublicId`, `recurringIncomePublicId`, `assetPublicId`, `type`, `from`, `to`, `search`, `minAmount`, `maxAmount`, `paymentMethodPublicId`, `budgetPublicId` + `budgetScope` (`in` | `out`), `savingsGoalPublicId`, `sort`, `page`, `pageSize` (défaut 50, max 200). Tous filtrés par le serveur avant la pagination (C-F4, 2026-12-04) : la liste ne charge plus jusqu'à 31 pages pour filtrer en mémoire, et `totalCount` est exact. Ils font partie de la clé de cache du store (`listCacheKey`) ; la liste garde le filtre local pour retirer aussitôt une ligne modifiée (ex. ajoutée au budget). Démo : `listTransactions` de `features/demo/handle.ts`.
 
 `source` : `manuelle` (saisie), `recurrence` (due confirmée) ou `import` (commit d’un relevé, voir `features/imports/contract.md`). Ne **pas** envoyer `source` au POST TX. Sur une TX récurrente : `recurringExpensePublicId` / `recurringIncomePublicId` / `duePublicId`.
 

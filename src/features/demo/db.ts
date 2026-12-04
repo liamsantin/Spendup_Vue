@@ -981,7 +981,11 @@ function budgetCategoryIds(db: DemoDb, publicId: string | null): Set<string> | n
     return ids;
 }
 
-function spentForBudget(db: DemoDb, budget: Budget): number {
+/**
+ * Périmètre (comptes, devise, période, hors virements internes) et catégories d'un budget, comme l'API : sert au consommé
+ * et au filtre « budget » de la liste des transactions (C-F4).
+ */
+export function budgetMatchers(db: DemoDb, budget: Budget) {
     const familyAccounts = new Set(db.accounts.filter((a) => a.isFamily).map((a) => a.publicId));
     const onFamilyAccount = (tx: DemoDb['transactions'][number]) => tx.movements.some((m) => familyAccounts.has(m.accountPublicId));
     const ids = budgetCategoryIds(db, budget.categoryPublicId);
@@ -993,6 +997,11 @@ function spentForBudget(db: DemoDb, budget: Budget): number {
         tx.operationDate >= budget.periodStart &&
         tx.operationDate <= budget.periodEnd &&
         !internalCounterpart(db, tx);
+    return { inScope, inCategory };
+}
+
+function spentForBudget(db: DemoDb, budget: Budget): number {
+    const { inScope, inCategory } = budgetMatchers(db, budget);
     // dépenses, moins la part reliée des remboursements arrivés dans la fenêtre (catégorie de la facture), comme l'API
     const spent = db.transactions
         .filter((tx) => tx.type === 'depense' && inScope(tx) && inCategory(tx.categoryPublicId))
