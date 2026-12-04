@@ -84,8 +84,7 @@ describe('savings-goals link-transactions', () => {
         expect(isTransactionLinkableToSavingsGoal(tx({ savingsGoalPublicId: 'g-other' }), goal(), owner)).toBe(false);
     });
 
-    it('accepte une écriture rapprochée et refuse un statut hors comptage', () => {
-        expect(isTransactionLinkableToSavingsGoal(tx({ status: 'rapprochee' }), goal(), owner)).toBe(true);
+    it('refuse une écriture dont le mouvement touche un autre compte', () => {
         expect(
             isTransactionLinkableToSavingsGoal(
                 tx({ status: 'validee', movements: [{ accountPublicId: 'acc-9', amount: 10, sens: 'credit' }] }),

@@ -19,7 +19,7 @@ export type SavingsGoal = {
     openingAmount: number;
     /** Rendement annuel supposé en % (projection d’épargne), `null` si non renseigné. */
     expectedReturnRate: number | null;
-    /** Somme des transactions rattachées (validee/rapprochee, même devise, mouvement sur le compte). */
+    /** Somme des transactions rattachées (validee, même devise, mouvement sur le compte). */
     contributedAmount: number;
     /** `openingAmount` + `contributedAmount`. */
     currentAmount: number;

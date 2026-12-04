@@ -989,19 +989,17 @@
         },
         "incomeFrequencies": {
             "hebdomadaire": "Weekly",
-            "mensuelle": "Monthly",
-            "trimestrielle": "Quarterly",
-            "semestrielle": "Biannual",
-            "annuelle": "Yearly"
+            "mensuel": "Monthly",
+            "trimestriel": "Quarterly",
+            "semestriel": "Biannual",
+            "annuel": "Yearly"
         },
         "dueStatuses": {
             "prevue": "Scheduled",
-            "generee": "Generated",
             "payee": "Paid",
             "enRetard": "Overdue",
             "canceled": "Cancelled",
             "prevu": "Scheduled",
-            "pending": "Pending",
             "encaisse": "Received",
             "partiel": "Partial",
             "annule": "Cancelled",
@@ -6368,11 +6366,11 @@
             "other": "Other"
         },
         "periodicities": {
-            "ponctuelle": "One-off",
-            "mensuelle": "Monthly",
-            "trimestrielle": "Quarterly",
-            "semestrielle": "Half-yearly",
-            "annuelle": "Yearly"
+            "ponctuel": "One-off",
+            "mensuel": "Monthly",
+            "trimestriel": "Quarterly",
+            "semestriel": "Half-yearly",
+            "annuel": "Yearly"
         },
         "maintenanceTypes": {
             "peinture": "Painting",

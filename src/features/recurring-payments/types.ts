@@ -27,10 +27,10 @@ export type RecurringIncomeType =
     | 'remboursement'
     | 'other';
 
-export type RecurringIncomeFrequency = 'hebdomadaire' | 'mensuelle' | 'trimestrielle' | 'semestrielle' | 'annuelle';
+export type RecurringIncomeFrequency = 'hebdomadaire' | 'mensuel' | 'trimestriel' | 'semestriel' | 'annuel';
 
-export type RecurringExpenseDueStatus = 'prevue' | 'generee' | 'payee' | 'enRetard' | 'canceled';
-export type RecurringIncomeDueStatus = 'prevu' | 'pending' | 'encaisse' | 'partiel' | 'annule' | 'retard';
+export type RecurringExpenseDueStatus = 'prevue' | 'payee' | 'enRetard' | 'canceled';
+export type RecurringIncomeDueStatus = 'prevu' | 'encaisse' | 'partiel' | 'annule' | 'retard';
 export type RecurringDueStatus = RecurringExpenseDueStatus | RecurringIncomeDueStatus;
 
 export type RecurringDue = {
@@ -243,7 +243,7 @@ export type AttachRecurringFilePayload = {
 export type RecurringSuggestionStatus = 'propose' | 'accepte' | 'ignore';
 
 /** Fréquence détectée (même vocabulaire que les revenus récurrents). */
-export type RecurringSuggestionFrequency = 'hebdomadaire' | 'mensuelle' | 'trimestrielle' | 'semestrielle' | 'annuelle';
+export type RecurringSuggestionFrequency = 'hebdomadaire' | 'mensuel' | 'trimestriel' | 'semestriel' | 'annuel';
 
 /** Série régulière détectée dans l’historique d’un compte, pas encore suivie par une récurrence. */
 export type RecurringSuggestion = {
@@ -346,24 +346,18 @@ export const RECURRING_INCOME_TYPES: RecurringIncomeType[] = [
     'other'
 ];
 
-export const RECURRING_INCOME_FREQUENCIES: RecurringIncomeFrequency[] = [
-    'hebdomadaire',
-    'mensuelle',
-    'trimestrielle',
-    'semestrielle',
-    'annuelle'
-];
+export const RECURRING_INCOME_FREQUENCIES: RecurringIncomeFrequency[] = ['hebdomadaire', 'mensuel', 'trimestriel', 'semestriel', 'annuel'];
 
 export const RECURRING_SUGGESTION_FREQUENCIES: RecurringSuggestionFrequency[] = [
     'hebdomadaire',
-    'mensuelle',
-    'trimestrielle',
-    'semestrielle',
-    'annuelle'
+    'mensuel',
+    'trimestriel',
+    'semestriel',
+    'annuel'
 ];
 
-export const RECURRING_EXPENSE_OPEN_DUE_STATUSES: RecurringExpenseDueStatus[] = ['prevue', 'generee', 'enRetard'];
-export const RECURRING_INCOME_OPEN_DUE_STATUSES: RecurringIncomeDueStatus[] = ['prevu', 'pending', 'retard', 'partiel'];
+export const RECURRING_EXPENSE_OPEN_DUE_STATUSES: RecurringExpenseDueStatus[] = ['prevue', 'enRetard'];
+export const RECURRING_INCOME_OPEN_DUE_STATUSES: RecurringIncomeDueStatus[] = ['prevu', 'retard'];
 export const RECURRING_EXPENSE_SETTLED_DUE_STATUS: RecurringExpenseDueStatus = 'payee';
 export const RECURRING_INCOME_SETTLED_DUE_STATUS: RecurringIncomeDueStatus = 'encaisse';
 

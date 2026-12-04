@@ -7,8 +7,8 @@ import type { ForecastLine, ForecastMonth, ForecastSource, YearForecast } from '
 import { AppError } from '@/utils/errors/app-error';
 
 /** Mêmes statuts « ouverts » que l'API : échéance pas encore réglée ni annulée. */
-const OPEN_EXPENSE = new Set(['prevue', 'generee', 'enRetard']);
-const OPEN_INCOME = new Set(['prevu', 'pending', 'retard']);
+const OPEN_EXPENSE = new Set(['prevue', 'enRetard']);
+const OPEN_INCOME = new Set(['prevu', 'retard']);
 const KINDS: MonthSpendingKind[] = ['obligatoire', 'plaisir', 'epargne', 'nonClasse'];
 
 type Flow = {

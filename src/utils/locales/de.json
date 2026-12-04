@@ -989,19 +989,17 @@
         },
         "incomeFrequencies": {
             "hebdomadaire": "Wöchentlich",
-            "mensuelle": "Monatlich",
-            "trimestrielle": "Vierteljährlich",
-            "semestrielle": "Halbjährlich",
-            "annuelle": "Jährlich"
+            "mensuel": "Monatlich",
+            "trimestriel": "Vierteljährlich",
+            "semestriel": "Halbjährlich",
+            "annuel": "Jährlich"
         },
         "dueStatuses": {
             "prevue": "Geplant",
-            "generee": "Erzeugt",
             "payee": "Bezahlt",
             "enRetard": "Verspätet",
             "canceled": "Storniert",
             "prevu": "Geplant",
-            "pending": "Ausstehend",
             "encaisse": "Eingegangen",
             "partiel": "Teilweise",
             "annule": "Storniert",
@@ -6393,11 +6391,11 @@
             "other": "Andere"
         },
         "periodicities": {
-            "ponctuelle": "Einmalig",
-            "mensuelle": "Monatlich",
-            "trimestrielle": "Vierteljährlich",
-            "semestrielle": "Halbjährlich",
-            "annuelle": "Jährlich"
+            "ponctuel": "Einmalig",
+            "mensuel": "Monatlich",
+            "trimestriel": "Vierteljährlich",
+            "semestriel": "Halbjährlich",
+            "annuel": "Jährlich"
         },
         "maintenanceTypes": {
             "peinture": "Malerarbeiten",

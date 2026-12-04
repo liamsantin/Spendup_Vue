@@ -2,7 +2,7 @@ import type { TransactionSort } from '@/features/transactions/format';
 import type { TransactionTaxNatureStatus } from '@/features/transactions/tax-nature';
 
 export type TransactionType = 'depense' | 'revenu' | 'transfert';
-export type TransactionStatus = 'validee' | 'rapprochee';
+export type TransactionStatus = 'validee';
 export type TransactionSource = 'manuelle' | 'recurrence' | 'import';
 export type MovementSens = 'debit' | 'credit';
 

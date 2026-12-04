@@ -103,7 +103,7 @@ export function emptyRecurringForm(kind: RecurringKind, accountPublicId = ''): R
         expenseType: 'loyer',
         incomeType: 'salaire',
         expenseFrequency: 'mensuel',
-        incomeFrequency: 'mensuelle',
+        incomeFrequency: 'mensuel',
         plannedAmount: '',
         startDate: '',
         endDate: null,

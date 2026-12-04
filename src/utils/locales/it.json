@@ -989,19 +989,17 @@
         },
         "incomeFrequencies": {
             "hebdomadaire": "Settimanale",
-            "mensuelle": "Mensile",
-            "trimestrielle": "Trimestrale",
-            "semestrielle": "Semestrale",
-            "annuelle": "Annuale"
+            "mensuel": "Mensile",
+            "trimestriel": "Trimestrale",
+            "semestriel": "Semestrale",
+            "annuel": "Annuale"
         },
         "dueStatuses": {
             "prevue": "Prevista",
-            "generee": "Generata",
             "payee": "Pagata",
             "enRetard": "In ritardo",
             "canceled": "Annullata",
             "prevu": "Previsto",
-            "pending": "In sospeso",
             "encaisse": "Incassato",
             "partiel": "Parziale",
             "annule": "Annullato",
@@ -6393,11 +6391,11 @@
             "other": "Altro"
         },
         "periodicities": {
-            "ponctuelle": "Puntuale",
-            "mensuelle": "Mensile",
-            "trimestrielle": "Trimestrale",
-            "semestrielle": "Semestrale",
-            "annuelle": "Annuale"
+            "ponctuel": "Puntuale",
+            "mensuel": "Mensile",
+            "trimestriel": "Trimestrale",
+            "semestriel": "Semestrale",
+            "annuel": "Annuale"
         },
         "maintenanceTypes": {
             "peinture": "Pittura",

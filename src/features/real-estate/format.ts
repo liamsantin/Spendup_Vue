@@ -116,13 +116,13 @@ export function matchesRealEstateSearch(asset: Pick<Asset, 'name' | 'realEstate'
 /** Équivalent mensuel recalculé localement (l’API le renvoie : repli d’affichage seulement). */
 export function monthlyEquivalentOf(amount: number, periodicity: ChargePeriodicity): number {
     switch (periodicity) {
-        case 'mensuelle':
+        case 'mensuel':
             return amount;
-        case 'trimestrielle':
+        case 'trimestriel':
             return amount / 3;
-        case 'semestrielle':
+        case 'semestriel':
             return amount / 6;
-        case 'annuelle':
+        case 'annuel':
             return amount / 12;
         default:
             return 0;

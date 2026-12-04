@@ -464,7 +464,7 @@ function incomeCode(type: string): string | null {
 
 /** Nombre d'échéances d'une série tombant dans l'année, entre sa date de début et sa date de fin (comme l'API). */
 function duesInYear(startDate: string, endDate: string | null, frequency: string, year: number): number {
-    const months: Record<string, number> = { mensuelle: 1, trimestrielle: 3, semestrielle: 6, annuelle: 12 };
+    const months: Record<string, number> = { mensuel: 1, trimestriel: 3, semestriel: 6, annuel: 12 };
     const from = `${year}-01-01`;
     const to = endDate && endDate < `${year}-12-31` ? endDate : `${year}-12-31`;
     const start = new Date(`${startDate}T00:00:00Z`);
