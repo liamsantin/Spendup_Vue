@@ -3,6 +3,7 @@ import { resetDemoDb } from '@/features/demo/db';
 import { handleDemoRequest } from '@/features/demo/handle';
 import {
     computeRetirement,
+    coordinatedSalary,
     monthsToRetirement,
     referenceAge,
     retirementInputIssue,
@@ -15,7 +16,22 @@ import DemoRoutes from '@/router/DemoRoutes';
 const BASE = '/api/retirement';
 /** Même date que les tests de l’API : 18 juillet 2026. */
 const TODAY = new Date(2026, 6, 18);
-const LEGAL: RetirementLegal = { year: 2026, avsPensionMin: 1260, avsPensionMax: 2520, lppMinConversionRatePercent: 6.8 };
+/** Montants suisses 2026 du catalogue légal. */
+const LEGAL: RetirementLegal = {
+    year: 2026,
+    avsPensionMin: 1260,
+    avsPensionMax: 2520,
+    lppMinConversionRatePercent: 6.8,
+    lppEntryThreshold: 22680,
+    lppCoordinationDeduction: 26460,
+    lppMinCoordinatedSalary: 3780,
+    lppMaxSalary: 90720,
+    lppMinInterestRatePercent: 1.25,
+    lppOldAgeCreditRates: [7, 10, 15, 18],
+    pillar3aMaxWithLpp: 7258,
+    pillar3aMaxWithoutLpp: 36288,
+    pillar3aRateWithoutLpp: 20
+};
 
 function input(partial: Partial<RetirementInput> = {}): RetirementInput {
     return {
@@ -29,6 +45,11 @@ function input(partial: Partial<RetirementInput> = {}): RetirementInput {
         pillar3aSpreadYears: 20,
         monthlyExpensesOverride: null,
         expectedReturnPercent: 0,
+        annualSalary: 0,
+        pillar3aAnnualContribution: 0,
+        pillar3aReturnPercent: 0,
+        inflationPercent: 0,
+        lppCapitalIsCurrent: false,
         ...partial
     };
 }
@@ -68,6 +89,7 @@ describe('calcul', () => {
         expect(result.coverageRate).toBe(1.1667);
         expect(result.savings).toBeNull();
         expect(result.warnings).toEqual([]);
+        expect(result.limits).toEqual(['inflationNotIncluded', 'capitalTaxNotIncluded']);
     });
 
     it('calcule le capital manquant et l’épargne mensuelle à 0 % sur 102 mois', () => {
@@ -85,12 +107,68 @@ describe('calcul', () => {
         expect(growing.savings?.requiredCapital).toBe(flat.savings?.requiredCapital);
     });
 
-    it('déduit la rente LPP du capital et du taux de conversion', () => {
+    it('déduit la rente LPP du capital projeté du certificat et du taux de conversion', () => {
         const result = run({ avsMonthlyPension: 0, lppCapital: 500000, lppConversionRatePercent: 6.8, monthlyExpensesOverride: 3000 });
 
         expect(result.lppMonthly).toBe(2833.33);
+        expect(result.lppProjection).toBeNull();
         expect(result.warnings).not.toContain('lppRateBelowMinimum');
         expect(run({ lppCapital: 500000, lppConversionRatePercent: 5 }).warnings).toContain('lppRateBelowMinimum');
+    });
+
+    it.each([
+        [20000, 0],
+        [25000, 3780],
+        [80000, 53540],
+        [150000, 64260]
+    ])('calcule le salaire coordonné LPP 2026 de %i : %i', (salary, expected) => {
+        expect(coordinatedSalary(salary, LEGAL)).toBe(expected);
+    });
+
+    it('projette les bonifications LPP obligatoires jusqu’à l’âge de référence, comme l’API', () => {
+        const result = run({
+            birthYear: 1996,
+            annualSalary: 80000,
+            inflationPercent: 1.25,
+            lppCapitalIsCurrent: true,
+            monthlyExpensesOverride: 5000
+        });
+
+        expect(result.lppProjection?.coordinatedSalary).toBe(53540);
+        expect(result.lppProjection?.conversionRatePercent).toBe(6.8);
+        expect(result.lppProjection?.projectedCapital).toBe(247087.1);
+        expect(result.lppMonthly).toBe(1400.16);
+        expect(result.limits).toEqual(['lppMandatoryMinimum']);
+    });
+
+    it('fait rapporter l’intérêt minimal à l’avoir actuel sans salaire, et le signale', () => {
+        const result = run({ lppCapital: 500000, lppConversionRatePercent: 6.8, lppCapitalIsCurrent: true, monthlyExpensesOverride: 3000 });
+
+        expect(result.lppProjection?.projectedCapital).toBeCloseTo(500000 * Math.pow(1.0125, 102 / 12), 0);
+        expect(result.limits).toContain('lppCreditsNotProjected');
+    });
+
+    it('escompte la rente d’un certificat du renchérissement', () => {
+        const result = run({ lppAnnualPension: 24000, inflationPercent: 1, monthlyExpensesOverride: 4000 });
+
+        expect(result.lppMonthly).toBe(Math.round((24000 / Math.pow(1.01, 102 / 12) / 12) * 100) / 100);
+        expect(result.limits).not.toContain('inflationNotIncluded');
+    });
+
+    it('plafonne le versement 3a au maximum déductible', () => {
+        const affiliated = run({ birthYear: 1996, annualSalary: 80000, pillar3aAnnualContribution: 10000, monthlyExpensesOverride: 5000 });
+        expect(affiliated.pillar3aProjection).toEqual({
+            currentCapital: 0,
+            annualContribution: 7258,
+            returnPercent: 0,
+            projectedCapital: 250401,
+            contributionCapped: true
+        });
+        expect(affiliated.warnings).toContain('pillar3aContributionCapped');
+
+        const small = run({ birthYear: 1996, annualSalary: 20000, pillar3aAnnualContribution: 5000, monthlyExpensesOverride: 5000 });
+        expect(small.pillar3aProjection?.annualContribution).toBe(4000);
+        expect(small.warnings).toContain('lppBelowEntryThreshold');
     });
 
     it('ne propose plus d’épargne mensuelle une fois l’âge de référence atteint', () => {
@@ -130,7 +208,10 @@ describe('validation', () => {
             { avsMonthlyPension: -1 },
             { lppCapital: 500000 },
             { pillar3aSpreadYears: 0 },
-            { expectedReturnPercent: 25 }
+            { expectedReturnPercent: 25 },
+            { pillar3aReturnPercent: 25 },
+            { inflationPercent: 11 },
+            { annualSalary: -1 }
         ]) {
             expect(retirementInputIssue(input(partial), TODAY)).not.toBeNull();
         }
@@ -145,6 +226,13 @@ describe('démo', () => {
         expect(result.legalYear).toBe(2026);
         expect(result.avsPensionMax).toBe(2520);
         expect(result.gap).toBeGreaterThan(0);
+
+        const projected = handleDemoRequest(
+            'POST',
+            `${BASE}/simulate`,
+            input({ birthYear: 1996, annualSalary: 80000, lppCapitalIsCurrent: true, monthlyExpensesOverride: 5000 })
+        ) as RetirementResult;
+        expect(projected.lppProjection?.coordinatedSalary).toBeGreaterThan(0);
         expect((handleDemoRequest('GET', `${BASE}/profile`) as RetirementProfile).input).toBeNull();
     });
 

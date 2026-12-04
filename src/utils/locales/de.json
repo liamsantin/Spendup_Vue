@@ -1605,7 +1605,7 @@
     },
     "retirement": {
         "title": "Pensionierungssimulator",
-        "subtitle": "Ihre bekannten Renten im Vergleich zu Ihrem heutigen Lebensstandard.",
+        "subtitle": "Ihre projizierten AHV-, BVG- und 3a-Renten im Vergleich zu Ihrem heutigen Lebensstandard.",
         "intro": "Geben Sie die Zahlen aus Ihren offiziellen Dokumenten ein: den AHV-Kontoauszug, den Ausweis Ihrer Pensionskasse und Ihre Guthaben der Säule 3a. Der Simulator vergleicht das Total mit Ihren monatlichen Ausgaben und zeigt gegebenenfalls, was fehlt.",
         "estimateNote": "Schätzung ohne rechtliche Gültigkeit: Massgebend sind die AHV- und BVG-Kassen. Dies ist keine Vorsorgeberatung.",
         "stepPerson": "1. Sie",
@@ -1625,7 +1625,8 @@
         "lppModeLabel": "Ihr BVG-Ausweis gibt an",
         "lppMode": {
             "pension": "Eine projizierte Jahresrente",
-            "capital": "Ein projiziertes Kapital"
+            "capital": "Ein projiziertes Kapital",
+            "current": "Nur mein heutiges Guthaben"
         },
         "lppPensionLabel": "Projizierte jährliche BVG-Rente",
         "lppPensionHint": "Jahresrente im Pensionierungsalter gemäss Ihrem Ausweis. Leer lassen, wenn Sie keine BVG haben.",
@@ -1655,7 +1656,9 @@
             "avsAboveMax": "Die eingegebene AHV-Rente übersteigt das Maximum des Jahres ({max} pro Monat): Prüfen Sie sie oder geben Sie die Zahlen einer einzigen Person ein.",
             "avsBelowMin": "Die eingegebene AHV-Rente liegt unter dem Minimum einer Vollrente ({min} pro Monat): bei Beitragslücken möglich, im Auszug zu prüfen.",
             "lppRateBelowMinimum": "Der eingegebene Umwandlungssatz liegt unter dem gesetzlichen Minimum von {rate} %, das nur für den obligatorischen Teil gilt: Massgebend ist der Satz Ihrer Kasse.",
-            "noExpenses": "Es sind keine Ausgaben bekannt: Geben Sie Ihre monatlichen Ausgaben ein, um die Differenz zu berechnen."
+            "noExpenses": "Es sind keine Ausgaben bekannt: Geben Sie Ihre monatlichen Ausgaben ein, um die Differenz zu berechnen.",
+            "lppBelowEntryThreshold": "Ihr Lohn liegt unter der BVG-Eintrittsschwelle des Jahres: Es werden keine obligatorischen Altersgutschriften projiziert.",
+            "pillar3aContributionCapped": "Die 3a-Einzahlung übersteigt den abzugsfähigen Maximalbetrag: Sie wird auf {contribution} pro Jahr begrenzt."
         },
         "totalMonthly": "Geschätzte Gesamtrente",
         "totalNote": "Pro Monat, AHV + BVG + verteilte Säule 3a.",
@@ -1685,10 +1688,32 @@
         "deletedOk": "Eingaben gelöscht.",
         "saveFailed": "Das Speichern ist fehlgeschlagen.",
         "howTitle": "Wie es berechnet wird",
-        "howTotal": "Gesamtrente pro Monat = AHV × 13 / 12, plus BVG-Rente geteilt durch 12 (oder Kapital × Umwandlungssatz), plus das über die gewählte Dauer verteilte 3a-Kapital.",
+        "howTotal": "Gesamtrente pro Monat = AHV × 13 / 12, plus BVG-Rente geteilt durch 12 (oder Kapital × Umwandlungssatz), plus das projizierte 3a-Kapital, verteilt über die gewählte Dauer.",
         "howExpenses": "Die Ausgaben sind der Durchschnitt Ihrer vergangenen Monate (bis zu 12, ab dem ersten Monat mit Ausgaben), ausser Sie geben sie selbst ein.",
         "howSavings": "Fehlendes Kapital = monatliche Differenz × 12 × Verteilungsjahre. Das monatliche Sparen ist eine konstante Einzahlung bis zum Referenzalter, zur angenommenen Rendite.",
-        "howNotCounted": "Nicht berücksichtigt: Berechnung der AHV-Rente aus Ihren Beitragsjahren, Ehepaar, Vorbezug oder Aufschub, BVG-Einkäufe, Steuern und Inflation."
+        "howNotCounted": "Nicht berücksichtigt: AHV-Rente aus Ihren Beitragsjahren, Ehepaare, Vorbezug oder Aufschub, BVG-Einkäufe, überobligatorischer Teil, Steuer auf Kapitalleistungen.",
+        "salaryLabel": "Bruttojahreslohn (AHV)",
+        "salaryHint": "Freiwillig. Dient zur Projektion Ihres obligatorischen BVG-Guthabens und zur Begrenzung Ihrer 3a-Einzahlungen. Leer lassen, wenn Sie ihn nicht kennen.",
+        "lppCurrentCapitalLabel": "Heutiges Altersguthaben",
+        "lppCurrentCapitalHint": "BVG-Guthaben von heute gemäss Ausweis. Es wird mit Ihrem Lohn zum gesetzlichen Minimum bis zum Referenzalter projiziert.",
+        "lppRateCurrentHint": "Der Satz Ihrer Kasse. Leer lassen für das gesetzliche Minimum des obligatorischen Teils.",
+        "pillar3aContributionLabel": "3a-Einzahlung pro Jahr",
+        "pillar3aContributionHint": "Freiwillig. Jedes Jahr bis zur Pensionierung einbezahlt, höchstens der abzugsfähige Maximalbetrag des Jahres.",
+        "pillar3aReturnLabel": "Angenommene jährliche 3a-Rendite (%)",
+        "pillar3aReturnHint": "3a-Konto oder 3a-Wertschriften: eine Annahme, kein Versprechen. Leer lassen für 0 %.",
+        "inflationLabel": "Angenommene jährliche Teuerung (%)",
+        "inflationHint": "Die Beträge werden dann in heutigen Franken angezeigt. Leer lassen für 0 %.",
+        "limitsTitle": "Grenzen dieser Schätzung",
+        "limit": {
+            "inflationNotIncluded": "Ohne Teuerung werden künftige Beträge nicht in heutige Franken umgerechnet.",
+            "capitalTaxNotIncluded": "Die Säule 3a wird als Kapital ausbezahlt: Die kantonale Steuer auf diesen Bezug ist nicht abgezogen.",
+            "lppMandatoryMinimum": "Das BVG-Guthaben wird zum gesetzlichen Minimum (obligatorischer Teil) projiziert: Ihre Kasse kann mehr leisten.",
+            "lppCreditsNotProjected": "Ohne Lohn werden nur die Zinsen Ihres BVG-Guthabens projiziert, keine künftigen Altersgutschriften."
+        },
+        "lppProjectionLine": "Projiziertes BVG-Guthaben im Referenzalter: {capital} (koordinierter Lohn {salary}, Mindestzins {interest} %, Umwandlung zu {conversion} %).",
+        "pillar3aProjectionLine": "Projiziertes 3a-Kapital im Referenzalter: {capital} (Einzahlung von {contribution} pro Jahr, Rendite von {rate} %).",
+        "amountsTodayNote": "Beträge in heutigen Franken, mit einer Teuerung von {rate} % pro Jahr.",
+        "howLpp": "Heutiges BVG-Guthaben: Monat für Monat projiziert mit den gesetzlichen Altersgutschriften (je nach Alter 7, 10, 15 und 18 % des koordinierten Lohns) und dem vom Bundesrat festgelegten Mindestzins, dann in eine Rente umgewandelt. Schwellen und Sätze stammen aus den Schweizer gesetzlichen Parametern des Jahres."
     },
     "compoundInterest": {
         "title": "Zinseszinsrechner",

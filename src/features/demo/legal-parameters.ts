@@ -11,6 +11,7 @@ const OFAS_AMOUNTS_2027 = 'https://www.bsv.admin.ch/dam/fr/sd-web/7b0mzel2zpRw/f
 const OFAS_SYNOPTIC = 'https://www.bsv.admin.ch/dam/fr/sd-web/pOeFN0JP-S5E/tableau-synoptique-securite-sociale-suisse.pdf';
 const OFAS_FAMILY_2026 = 'https://www.bsv.admin.ch/dam/fr/sd-web/acU7RgJgeisY/Arten%20und%20Ans%C3%A4tze%20der%20Familienzulagen_2026.pdf';
 const LPP_ART_14 = 'https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/fr';
+const OPP2_ART_12 = 'https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/fr';
 const LAFAM_ART_5 = 'https://www.fedlex.admin.ch/eli/cc/2008/51/fr';
 const PRIMINFO = 'https://www.priminfo.admin.ch/fr/faq';
 const OFSP_COST_SHARING = 'https://www.bag.admin.ch/fr/assurance-maladie-participation-aux-couts-pour-assures-domicilies-en-suisse';
@@ -29,6 +30,10 @@ interface YearSources {
     avsNote: string | null;
     lamalFranchiseNote: string | null;
     familyAllowanceNote: string;
+    /** Montants limites LPP obligatoires (art. 2, 7 et 8), adaptés avec la rente AVS maximale. */
+    lppLimits: { entryThreshold: number; coordinationDeduction: number; minCoordinatedSalary: number; maxSalary: number };
+    lppMinInterestRate: number;
+    lppInterestNote: string | null;
     /** Source du plafond couple quand elle diffère de ofas (2026 : tableau synoptique). */
     coupleCapSource?: string;
 }
@@ -82,6 +87,28 @@ function build(y: YearSources): LegalParameter[] {
             y.lpp,
             'Minimum légal ; le taux de la caisse de pension peut être différent.'
         ),
+        amount('lppEntryThreshold', 'LPP : salaire annuel minimal (seuil d’entrée)', y.lppLimits.entryThreshold, 'CHF/an', y.ofas),
+        amount('lppCoordinationDeduction', 'LPP : déduction de coordination', y.lppLimits.coordinationDeduction, 'CHF/an', y.ofas),
+        amount('lppMinCoordinatedSalary', 'LPP : salaire coordonné minimal', y.lppLimits.minCoordinatedSalary, 'CHF/an', y.ofas),
+        amount('lppMaxSalary', 'LPP : limite supérieure du salaire annuel', y.lppLimits.maxSalary, 'CHF/an', y.ofas),
+        amount(
+            'lppMinInterestRate',
+            'LPP : taux d’intérêt minimal de l’avoir de vieillesse obligatoire',
+            y.lppMinInterestRate,
+            '%',
+            OPP2_ART_12,
+            y.lppInterestNote ?? 'Minimum légal sur la partie obligatoire ; la caisse de pension peut servir davantage.'
+        ),
+        {
+            ...list(
+                'lppOldAgeCreditRates',
+                'LPP : bonifications de vieillesse en % du salaire coordonné (25-34, 35-44, 45-54, 55-65 ans)',
+                [7, 10, 15, 18],
+                LPP_ART_14,
+                'LPP, art. 16 ; l’âge est la différence entre l’année civile et l’année de naissance. Taux minimaux : la caisse peut prévoir davantage.'
+            ),
+            unit: '%'
+        },
         amount('lamalOrdinaryFranchise', 'Franchise ordinaire LAMal, adulte', 300, 'CHF/an', PRIMINFO, y.lamalFranchiseNote),
         list('lamalOptionalFranchises', 'Franchises à option LAMal, adulte', [500, 1000, 1500, 2000, 2500], PRIMINFO),
         amount('lamalQuotePartRate', 'Quote-part LAMal au-delà de la franchise', 10, '%', OFSP_COST_SHARING),
@@ -113,6 +140,9 @@ function build(y: YearSources): LegalParameter[] {
     ];
 }
 
+/** Montants limites LPP 2025, inchangés en 2026 (fiches OFAS des montants valables). */
+const LPP_LIMITS_2025_2026 = { entryThreshold: 22680, coordinationDeduction: 26460, minCoordinatedSalary: 3780, maxSalary: 90720 };
+
 const YEARS = new Map<number, LegalParameter[]>([
     [
         2025,
@@ -127,7 +157,10 @@ const YEARS = new Map<number, LegalParameter[]>([
             avsPensionMax: 2520,
             avsNote: null,
             lamalFranchiseNote: null,
-            familyAllowanceNote: 'Minimum fédéral relevé au 1er janvier 2025 (LAFam, art. 5) ; plusieurs cantons versent davantage.'
+            familyAllowanceNote: 'Minimum fédéral relevé au 1er janvier 2025 (LAFam, art. 5) ; plusieurs cantons versent davantage.',
+            lppLimits: LPP_LIMITS_2025_2026,
+            lppMinInterestRate: 1.25,
+            lppInterestNote: null
         })
     ],
     [
@@ -144,6 +177,9 @@ const YEARS = new Map<number, LegalParameter[]>([
             avsNote: THIRTEENTH_PENSION_NOTE,
             lamalFranchiseNote: 'Hausse à 400 CHF mise en consultation par le Conseil fédéral le 13.03.2026 ; à suivre.',
             familyAllowanceNote: 'Minimum fédéral ; plusieurs cantons versent davantage.',
+            lppLimits: LPP_LIMITS_2025_2026,
+            lppMinInterestRate: 1.25,
+            lppInterestNote: null,
             coupleCapSource: OFAS_SYNOPTIC
         })
     ],
@@ -162,7 +198,10 @@ const YEARS = new Map<number, LegalParameter[]>([
             lamalFranchiseNote:
                 'Pas de hausse décidée au 04.12.2026 (projet à 400 CHF en consultation depuis le 13.03.2026) ; à revérifier.',
             familyAllowanceNote:
-                'Minimum fédéral inchangé au 1er janvier 2027 (aucune adaptation trouvée au 04.12.2026) ; plusieurs cantons versent davantage.'
+                'Minimum fédéral inchangé au 1er janvier 2027 (aucune adaptation trouvée au 04.12.2026) ; plusieurs cantons versent davantage.',
+            lppLimits: { entryThreshold: 23040, coordinationDeduction: 26880, minCoordinatedSalary: 3840, maxSalary: 92160 },
+            lppMinInterestRate: 2,
+            lppInterestNote: 'Relevé de 1,25 % à 2 % par le Conseil fédéral le 04.11.2026 ; texte de l’OPP 2 à revérifier au recueil.'
         })
     ]
 ]);
