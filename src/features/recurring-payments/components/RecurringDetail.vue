@@ -6,6 +6,7 @@
  */
 defineOptions({ name: 'RecurringDetail' });
 
+import { recurringAnnualAmount, recurringWatchAlerts } from '@/features/recurring-payments/watch';
 import { computed, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CalendarEventIcon, CheckIcon, ChevronDownIcon, EyeIcon } from 'vue-tabler-icons';
@@ -195,6 +196,26 @@ const facts = computed(() => {
             label: t('recurrencesPage.detail.priceFrom', { date: formatCalendarDate(change.effectiveFrom, locale.value) }),
             value: formatPlannedAmount(change.amount, current.currency, locale.value)
         });
+    }
+    // suivi (lot 3e) : coût sur un an, puis hausse de tarif et échéances non vues
+    if (expense.value) {
+        list.push({
+            id: 'annual',
+            label: t('recurrencesPage.watch.annual'),
+            value: formatPlannedAmount(recurringAnnualAmount(expense.value), current.currency, locale.value)
+        });
+        for (const alert of recurringWatchAlerts(expense.value)) {
+            list.push({
+                id: `watch-${alert.kind}`,
+                label: t('recurrencesPage.watch.title'),
+                value:
+                    alert.kind === 'priceIncrease'
+                        ? t('recurrencesPage.watch.priceIncrease', {
+                              amount: formatPlannedAmount(alert.paid, current.currency, locale.value)
+                          })
+                        : t('recurrencesPage.watch.missed', { count: alert.count }, alert.count)
+            });
+        }
     }
     list.push({ id: 'start', label: field('startDate'), value: formatCalendarDate(current.startDate, locale.value) });
     if (current.endDate) list.push({ id: 'end', label: field('endDate'), value: formatCalendarDate(current.endDate, locale.value) });

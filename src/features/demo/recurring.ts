@@ -1,4 +1,5 @@
 import { recurringAmountAt } from '@/features/recurring-payments/price-changes';
+import { computeExpenseWatch } from '@/features/recurring-payments/watch';
 import {
     insuranceTaxNature,
     type CreateRecurringExpensePayload,
@@ -317,6 +318,8 @@ export function refreshExpenseUpcoming(expense: RecurringExpense, dues: Recurrin
     const today = todayYmd();
     expense.nextDueDate = nextOpen(dues, today);
     expense.upcomingDues = dues.filter((due) => due.scheduledAt >= today).slice(0, 3);
+    // suivi (lot 3e) : coût annualisé, échéances manquées, hausse de tarif
+    Object.assign(expense, computeExpenseWatch(expense, dues, today));
 }
 
 export function refreshIncomeUpcoming(income: RecurringIncome, dues: RecurringDue[]) {

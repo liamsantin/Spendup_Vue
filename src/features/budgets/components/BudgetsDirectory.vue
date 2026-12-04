@@ -8,6 +8,7 @@ import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { budgetToFormFields } from '@/features/budgets/payload';
 import { BUDGETS_PATHS, budgetDetailPath, budgetPublicIdFromPath } from '@/features/budgets/paths';
 import {
+    budgetAvailable,
     budgetAvailablePerDay,
     budgetDaysRemaining,
     budgetFilledSegments,
@@ -94,7 +95,7 @@ const overview = computed(() => {
         const global = scoped[0];
         return {
             spent: global.spentAmount,
-            limit: global.limitAmount,
+            limit: budgetAvailable(global),
             remaining: global.remainingAmount,
             percent: global.percentUsed,
             currency,
@@ -103,7 +104,7 @@ const overview = computed(() => {
         };
     }
     const spent = scoped.reduce((sum, budget) => sum + budget.spentAmount, 0);
-    const limit = scoped.reduce((sum, budget) => sum + budget.limitAmount, 0);
+    const limit = scoped.reduce((sum, budget) => sum + budgetAvailable(budget), 0);
     return {
         spent,
         limit,

@@ -12,7 +12,7 @@ import AppSelect from '@/components/shared/select/AppSelect.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import CategoryFormModal from '@/features/categories/components/modals/CategoryFormModal.vue';
 import type { Category } from '@/features/categories/types';
-import { BUDGET_CURRENCIES, BUDGET_NAME_MAX, BUDGET_PERIODES } from '@/features/budgets/types';
+import { BUDGET_CURRENCIES, BUDGET_NAME_MAX, BUDGET_PERIODES, BUDGET_ROLLOVERS } from '@/features/budgets/types';
 import type { BudgetFormFields } from '@/features/budgets/payload';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
@@ -26,6 +26,7 @@ export type BudgetFormFieldErrors = {
     endDate?: string | null;
     categoryPublicId?: string | null;
     currency?: string | null;
+    rollover?: string | null;
 };
 
 const props = withDefaults(
@@ -47,6 +48,8 @@ const props = withDefaults(
 const { t } = useI18n();
 
 const periodeItems = computed(() => BUDGET_PERIODES.map((value) => ({ title: t(`budgetsPage.periodes.${value}`), value })));
+const rolloverItems = computed(() => BUDGET_ROLLOVERS.map((value) => ({ title: t(`budgetsPage.rollovers.${value}`), value })));
+const rolloverHint = computed(() => t(`budgetsPage.form.rolloverHints.${props.form.rollover ?? 'aucun'}`));
 const currencyItems = computed(() => BUDGET_CURRENCIES.map((value) => ({ title: value, value })));
 
 const categoryCreateOpen = ref(false);
@@ -127,6 +130,22 @@ function onCategoryCreated(category: Category) {
                     :error="!!fieldErrors.periode"
                     :error-messages="fieldErrors.periode || undefined"
                 />
+            </div>
+        </div>
+
+        <div class="budget-form__row">
+            <label for="budget-form-rollover" class="budget-form__label">{{ t('budgetsPage.form.fields.rollover') }}</label>
+            <div class="budget-form__field">
+                <AppSelect
+                    id="budget-form-rollover"
+                    v-model="form.rollover"
+                    :items="rolloverItems"
+                    :label="t('budgetsPage.form.fields.rollover')"
+                    hide-details="auto"
+                    :error="!!fieldErrors.rollover"
+                    :error-messages="fieldErrors.rollover || undefined"
+                />
+                <p class="text-caption text-medium-emphasis mb-0 mt-1">{{ rolloverHint }}</p>
             </div>
         </div>
 

@@ -1019,8 +1019,11 @@ export function refreshBudgets(db: DemoDb): void {
     for (const budget of db.budgets) {
         const spent = spentForBudget(db, budget);
         budget.spentAmount = spent;
-        budget.remainingAmount = roundMoney(budget.limitAmount - spent);
-        budget.percentUsed = budget.limitAmount > 0 ? roundMoney((spent / budget.limitAmount) * 100) : 0;
+        // disponible = limite + report (lot 3d) ; la démo ne clôt pas de période, le report vaut 0 sauf donnée importée
+        const available = roundMoney(budget.limitAmount + (budget.carriedAmount ?? 0));
+        budget.availableAmount = available;
+        budget.remainingAmount = roundMoney(available - spent);
+        budget.percentUsed = available > 0 ? roundMoney((spent / available) * 100) : 100;
         budget.isCurrent = today >= budget.periodStart && today <= budget.periodEnd;
     }
 }

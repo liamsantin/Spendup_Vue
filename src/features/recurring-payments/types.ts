@@ -108,7 +108,18 @@ export type RecurringExpense = {
     targetAccountPublicId?: string | null;
     /** Tarifs datés, triés par date. */
     priceChanges?: RecurringPriceChange[];
+    /** Coût sur douze mois au tarif de la prochaine échéance (lot 3e). */
+    annualAmount?: number;
+    /** Échéances en retard d'affilée (« non vu depuis N échéances »), 0 pour un virement permanent. */
+    missedDues?: number;
+    /** Montant réglé de la dernière échéance payée, ou `null`. */
+    lastPaidAmount?: number | null;
+    /** Vrai si cette dernière échéance a été réglée plus cher que prévu. */
+    priceIncreased?: boolean;
 };
+
+/** À partir de combien d'échéances manquées d'affilée une charge est signalée (lot 3e). */
+export const RECURRING_MISSED_DUES_ALERT = 2;
 
 /** Types d'assurance : seuls maladie, vie et accident sont déductibles (nature fiscale déduite par l'API). */
 export const INSURANCE_TYPES = [

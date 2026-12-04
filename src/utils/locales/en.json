@@ -776,6 +776,14 @@
         }
     },
     "recurrencesPage": {
+        "watch": {
+            "title": "To watch",
+            "yearly": "No subscriptions / year | One subscription / year | {count} subscriptions / year",
+            "annual": "Cost over a year",
+            "priceIncrease": "Price increase: last payment was {amount}",
+            "missed": "Not seen for {count} payment | Not seen for {count} payment | Not seen for {count} payments",
+            "none": "Nothing to report."
+        },
         "insuranceTypes": {
             "healthBasic": "Basic health insurance",
             "healthSupplementary": "Supplementary health insurance",
@@ -1143,6 +1151,7 @@
         "subnav": "Recurrence views"
     },
     "budgetsPage": {
+        "rollovers": { "aucun": "No rollover", "reliquat": "Roll over what's left", "integral": "Roll over what's left and overspending" },
         "title": "Budgets",
         "subtitle": "Recurring envelopes, current-period tracking and alerts.",
         "hero": {
@@ -1150,6 +1159,7 @@
             "daysLeft": "{count} day left | {count} day left | {count} days left"
         },
         "overview": {
+            "carried": "Rollover",
             "spent": "Spent",
             "budget": "Budget",
             "remaining": "Left",
@@ -1215,6 +1225,7 @@
             "allCategories": "All categories"
         },
         "detail": {
+            "rolloverSince": "{mode}, since {date}",
             "tabs": {
                 "transactions": "Transactions",
                 "label": "Budget sections",
@@ -1254,6 +1265,11 @@
             "notFound": "Budget not found."
         },
         "form": {
+            "rolloverHints": {
+                "aucun": "Each period starts again from the limit.",
+                "reliquat": "What's left at the end of a period is added to the next one. Overspending is not carried over.",
+                "integral": "What's left is added to the next period, overspending is taken off it."
+            },
             "createTitle": "New budget",
             "editTitle": "Edit budget",
             "subtitle": "A recurring envelope. Spent is computed on every read.",
@@ -1272,6 +1288,7 @@
             "currencyLockedHint": "A budget’s currency cannot be changed.",
             "currencyDefaultHint": "Empty = settings currency ({currency}).",
             "fields": {
+                "rollover": "Rollover",
                 "name": "Name",
                 "limitAmount": "Limit amount",
                 "periode": "Period",
@@ -1282,6 +1299,7 @@
                 "isActive": "Active"
             },
             "errors": {
+                "rolloverInvalid": "Invalid rollover.",
                 "nameRequired": "Budget name is required.",
                 "nameTooLong": "Budget name exceeds 150 characters.",
                 "amountInvalid": "Budget limit is invalid.",

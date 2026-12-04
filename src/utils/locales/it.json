@@ -776,6 +776,14 @@
         }
     },
     "recurrencesPage": {
+        "watch": {
+            "title": "Da tenere d’occhio",
+            "yearly": "Nessun abbonamento / anno | Un abbonamento / anno | {count} abbonamenti / anno",
+            "annual": "Costo su un anno",
+            "priceIncrease": "Aumento di prezzo: ultima scadenza pagata {amount}",
+            "missed": "Non visto da {count} scadenza | Non visto da {count} scadenza | Non visto da {count} scadenze",
+            "none": "Niente da segnalare."
+        },
         "insuranceTypes": {
             "healthBasic": "Assicurazione malattia di base",
             "healthSupplementary": "Assicurazione malattia complementare",
@@ -1143,6 +1151,7 @@
         "subnav": "Viste delle ricorrenze"
     },
     "budgetsPage": {
+        "rollovers": { "aucun": "Nessun riporto", "reliquat": "Riporta il resto", "integral": "Riporta il resto e lo sforamento" },
         "title": "Budget",
         "subtitle": "Budget ricorrenti, monitoraggio del periodo in corso e avvisi.",
         "hero": {
@@ -1150,6 +1159,7 @@
             "daysLeft": "{count} giorno rimanente | {count} giorno rimanente | {count} giorni rimanenti"
         },
         "overview": {
+            "carried": "Riporto",
             "spent": "Speso",
             "budget": "Budget",
             "remaining": "Rimanente",
@@ -1215,6 +1225,7 @@
             "allCategories": "Tutte le categorie"
         },
         "detail": {
+            "rolloverSince": "{mode}, dal {date}",
             "tabs": {
                 "transactions": "Transazioni",
                 "label": "Sezioni del budget",
@@ -1254,6 +1265,11 @@
             "notFound": "Budget non trovato."
         },
         "form": {
+            "rolloverHints": {
+                "aucun": "Ogni periodo riparte dal limite.",
+                "reliquat": "Ciò che resta alla fine di un periodo si aggiunge al successivo. Uno sforamento non viene riportato.",
+                "integral": "Il resto si aggiunge al periodo successivo, uno sforamento viene detratto."
+            },
             "createTitle": "Nuovo budget",
             "editTitle": "Modifica il budget",
             "subtitle": "Un budget ricorrente. Il consumo è calcolato a ogni lettura.",
@@ -1272,6 +1288,7 @@
             "currencyLockedHint": "La valuta di un budget non può essere modificata.",
             "currencyDefaultHint": "Vuoto = valuta delle impostazioni ({currency}).",
             "fields": {
+                "rollover": "Riporto",
                 "name": "Nome",
                 "limitAmount": "Importo limite",
                 "periode": "Periodo",
@@ -1282,6 +1299,7 @@
                 "isActive": "Attivo"
             },
             "errors": {
+                "rolloverInvalid": "Riporto non valido.",
                 "nameRequired": "Il nome del budget è obbligatorio.",
                 "nameTooLong": "Il nome del budget supera 150 caratteri.",
                 "amountInvalid": "Il limite del budget non è valido.",

@@ -101,6 +101,7 @@ function clearFieldErrors() {
     fieldErrors.endDate = null;
     fieldErrors.categoryPublicId = null;
     fieldErrors.currency = null;
+    fieldErrors.rollover = null;
 }
 
 function payloadErrorText(code: BudgetPayloadErrorCode): string {

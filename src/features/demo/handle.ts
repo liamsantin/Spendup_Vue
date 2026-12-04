@@ -12,7 +12,7 @@ import type {
 } from '@/features/assets/types';
 import type { CreatePaymentMethodPayload, UpdatePaymentMethodPayload } from '@/features/payment-methods/types';
 import type { CreateTierPayload, TierBankPayload, UpdateTierPayload } from '@/features/tiers/types';
-import type { CreateBudgetPayload, UpdateBudgetPayload } from '@/features/budgets/types';
+import type { Budget, BudgetRollover, CreateBudgetPayload, UpdateBudgetPayload } from '@/features/budgets/types';
 import type { CreateCategoryPayload, UpdateCategoryPayload } from '@/features/categories/types';
 import type { CreateSavingsGoalPayload, UpdateSavingsGoalPayload } from '@/features/savings-goals/types';
 import type { CreateTransactionPayload, UpdateTransactionPayload } from '@/features/transactions/types';
@@ -931,6 +931,8 @@ function listExpenses(query: URLSearchParams) {
         if ((query.get('from') || query.get('to')) && !duesInRange(dues, query).length) return false;
         return true;
     });
+    // prochaine échéance et suivi (lot 3e) à jour, comme la réponse de l'API
+    for (const item of items) refreshExpenseUpcoming(item, db.expenseDues[item.publicId] ?? []);
     return pageOf(items, query);
 }
 
@@ -1369,6 +1371,17 @@ function findBudget(id: string) {
     return item;
 }
 
+/**
+ * Report (lot 3d), comme l'API : l'activer le fait partir de la période en cours, passer d'un mode actif à l'autre garde son
+ * départ, le couper l'efface. La démo ne clôt aucune période : le report reste à 0.
+ */
+function demoRollover(mode: BudgetRollover, current: Budget | null, periodStart: string) {
+    if (mode === 'aucun') return { rollover: mode, rolloverSince: null, carriedAmount: 0 };
+    const since =
+        current && current.rollover && current.rollover !== 'aucun' && current.rolloverSince ? current.rolloverSince : periodStart;
+    return { rollover: mode, rolloverSince: since, carriedAmount: current?.carriedAmount ?? 0 };
+}
+
 function createBudget(body: CreateBudgetPayload) {
     const bounds = periodBounds(body.periode, body.startDate);
     const created = {
@@ -1388,7 +1401,8 @@ function createBudget(body: CreateBudgetPayload) {
         isCurrent: true,
         createdAt: stamp(),
         updatedAt: null,
-        isFamily: body.family === true && demoDb().family != null
+        isFamily: body.family === true && demoDb().family != null,
+        ...demoRollover(body.rollover ?? 'aucun', null, bounds.periodStart)
     };
     demoDb().budgets.push(created);
     refreshBudgets(demoDb());
@@ -1408,6 +1422,7 @@ function updateBudget(id: string, body: UpdateBudgetPayload) {
     item.currency = body.currency;
     item.periodStart = bounds.periodStart;
     item.periodEnd = bounds.periodEnd;
+    Object.assign(item, demoRollover(body.rollover ?? item.rollover ?? 'aucun', item, bounds.periodStart));
     item.updatedAt = stamp();
     refreshBudgets(demoDb());
     return item;

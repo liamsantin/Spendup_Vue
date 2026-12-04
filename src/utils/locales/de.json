@@ -776,6 +776,14 @@
         }
     },
     "recurrencesPage": {
+        "watch": {
+            "title": "Im Auge behalten",
+            "yearly": "Kein Abo / Jahr | Ein Abo / Jahr | {count} Abos / Jahr",
+            "annual": "Kosten pro Jahr",
+            "priceIncrease": "Preiserhöhung: letzte Zahlung {amount}",
+            "missed": "Seit {count} Fälligkeit nicht gesehen | Seit {count} Fälligkeit nicht gesehen | Seit {count} Fälligkeiten nicht gesehen",
+            "none": "Nichts zu melden."
+        },
         "insuranceTypes": {
             "healthBasic": "Krankenversicherung Grundversicherung",
             "healthSupplementary": "Krankenversicherung Zusatzversicherung",
@@ -1143,6 +1151,7 @@
         "subnav": "Ansichten der wiederkehrenden Zahlungen"
     },
     "budgetsPage": {
+        "rollovers": { "aucun": "Kein Übertrag", "reliquat": "Rest übertragen", "integral": "Rest und Überschreitung übertragen" },
         "title": "Budgets",
         "subtitle": "Wiederkehrende Budgets, Verfolgung der laufenden Periode und Warnungen.",
         "hero": {
@@ -1150,6 +1159,7 @@
             "daysLeft": "{count} Tag verbleibend | {count} Tag verbleibend | {count} Tage verbleibend"
         },
         "overview": {
+            "carried": "Übertrag",
             "spent": "Ausgegeben",
             "budget": "Budget",
             "remaining": "Verbleibend",
@@ -1215,6 +1225,7 @@
             "allCategories": "Alle Kategorien"
         },
         "detail": {
+            "rolloverSince": "{mode}, seit {date}",
             "tabs": {
                 "transactions": "Transaktionen",
                 "label": "Bereiche des Budgets",
@@ -1254,6 +1265,11 @@
             "notFound": "Budget nicht gefunden."
         },
         "form": {
+            "rolloverHints": {
+                "aucun": "Jede Periode beginnt wieder beim Limit.",
+                "reliquat": "Was am Ende einer Periode übrig bleibt, kommt zur nächsten dazu. Eine Überschreitung wird nicht übertragen.",
+                "integral": "Der Rest kommt zur nächsten Periode dazu, eine Überschreitung wird davon abgezogen."
+            },
             "createTitle": "Neues Budget",
             "editTitle": "Budget bearbeiten",
             "subtitle": "Ein wiederkehrendes Budget. Der Verbrauch wird bei jedem Aufruf berechnet.",
@@ -1272,6 +1288,7 @@
             "currencyLockedHint": "Die Währung eines Budgets kann nicht geändert werden.",
             "currencyDefaultHint": "Leer = Währung aus den Einstellungen ({currency}).",
             "fields": {
+                "rollover": "Übertrag",
                 "name": "Name",
                 "limitAmount": "Limite",
                 "periode": "Periode",
@@ -1282,6 +1299,7 @@
                 "isActive": "Aktiv"
             },
             "errors": {
+                "rolloverInvalid": "Ungültiger Übertrag.",
                 "nameRequired": "Der Name des Budgets ist obligatorisch.",
                 "nameTooLong": "Der Name des Budgets ist länger als 150 Zeichen.",
                 "amountInvalid": "Die Limite des Budgets ist ungültig.",
