@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Page « Catalogue des aides suisses » : aides de la Confédération et des cantons romands, par thème. Le canton du profil est
+ * Page « Catalogue des aides suisses » : aides de la Confédération et des 26 cantons, par thème. Le canton du profil est
  * présélectionné. Information d’orientation, jamais une décision de droit : chaque fiche renvoie à la page officielle de l’organisme.
  * Les montants fédéraux viennent de `GET /api/legal-parameters`.
  */
@@ -42,7 +42,10 @@ const legal = ref<Map<string, LegalParameter>>(new Map());
 const legalYear = ref<number | null>(null);
 const legalFailed = ref(false);
 
-/** Le profil a un canton hors catalogue : on le dit, pour ne pas laisser croire qu’il n’existe aucune aide cantonale. */
+/**
+ * Le profil a un canton hors catalogue (les 26 cantons y sont : seul un code inconnu ou hors de Suisse arrive ici) :
+ * on le dit, pour ne pas laisser croire qu’il n’existe aucune aide cantonale.
+ */
 const profileCantonNotCovered = computed(() => {
     const own = auth.user?.canton?.toUpperCase();
     return !!own && defaultAidCanton(own) === AID_FEDERAL;

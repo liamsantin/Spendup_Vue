@@ -67,7 +67,7 @@ function scopeRank(entry: AidEntry): number {
 
 /**
  * Aides visibles : fédérales + celles du canton choisi (`all` = tout, `federal` = fédéral seul), puis thème et recherche
- * (titre, résumé, organisme). Triées par thème, les aides fédérales d’abord, puis les cantons romands dans l’ordre du catalogue.
+ * (titre, résumé, organisme). Triées par thème, les aides fédérales d’abord, puis les cantons dans l’ordre du catalogue (romands en tête).
  */
 export function filterAids(entries: AidEntry[], filter: AidFilter): AidEntry[] {
     const wanted = normalize(filter.query.trim());

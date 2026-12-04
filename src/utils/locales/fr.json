@@ -1805,7 +1805,7 @@
         "cantonFederal": "Confédération seulement",
         "cantonAll": "Tous les cantons du catalogue",
         "cantonHint": "Votre canton est préchoisi quand il figure au catalogue.",
-        "cantonNotCovered": "Les aides de votre canton ({canton}) ne sont pas encore au catalogue : seules les aides fédérales s’affichent. Choisissez un canton romand pour voir ses aides.",
+        "cantonNotCovered": "Les aides de votre canton ({canton}) ne sont pas encore au catalogue : seules les aides fédérales s’affichent. Choisissez un canton dans la liste pour voir ses aides.",
         "themeLabel": "Thème",
         "themeAll": "Tous les thèmes",
         "searchLabel": "Recherche",
@@ -4258,6 +4258,7 @@
             "profilePictureVisibility": "Visibilité de la photo",
             "friendRequestsFrom": "Demandes d’amis",
             "discoverableInSearch": "Visible dans la recherche",
+            "discoverableInSearchHint": "Désactivé par défaut. Activez-le pour que d’autres personnes puissent vous trouver et vous envoyer une demande d’ami.",
             "visibility": {
                 "public": "Public",
                 "friends": "Amis",

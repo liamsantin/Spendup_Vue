@@ -1805,7 +1805,7 @@
         "cantonFederal": "Confederation only",
         "cantonAll": "All cantons in the catalogue",
         "cantonHint": "Your canton is preselected when it is in the catalogue.",
-        "cantonNotCovered": "Aid from your canton ({canton}) is not in the catalogue yet: only federal aid is shown. Pick a French-speaking canton to see its aid.",
+        "cantonNotCovered": "Aid from your canton ({canton}) is not in the catalogue yet: only federal aid is shown. Pick a canton from the list to see its aid.",
         "themeLabel": "Theme",
         "themeAll": "All themes",
         "searchLabel": "Search",
@@ -4258,6 +4258,7 @@
             "profilePictureVisibility": "Profile picture visibility",
             "friendRequestsFrom": "Friend requests from",
             "discoverableInSearch": "Discoverable in search",
+            "discoverableInSearchHint": "Off by default. Turn it on so that other people can find you and send you a friend request.",
             "visibility": {
                 "public": "Public",
                 "friends": "Friends",

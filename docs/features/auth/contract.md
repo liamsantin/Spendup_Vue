@@ -31,7 +31,7 @@ En Dev, déjà autorisées notamment :
 
 En prod : ajouter l’origine du site Vue (ex. `https://app.spendup.ch`) dans la config API / variables d’env.
 
-**Bearer (défaut / prod, `VITE_AUTH_COOKIE_MODE=false`) :** `accessToken` + `refreshToken` dans le JSON ; header `Authorization: Bearer` ; pas de CSRF. Cookie-mode (`true`) reste un opt-in same-site (cookies HttpOnly + CSRF) — inutilisable en cross-site mobile.
+**Cookie-mode (prod web, `VITE_AUTH_COOKIE_MODE=true` + `VITE_AUTH_SAME_SITE_API=true`, figés dans `.env.app` depuis le 2026-12-04) :** cookies HttpOnly + CSRF, front et API sur le même site. **Bearer (dev, app de bureau, `VITE_AUTH_COOKIE_MODE=false`) :** `accessToken` + `refreshToken` dans le JSON ; header `Authorization: Bearer` ; pas de CSRF.
 
 ---
 
@@ -516,7 +516,7 @@ Collection Postman : `Postman/Spendup_Api.postman_collection.json`.
 
 ## 12. P1 — Contrat API cible (remédiation sécurité)
 
-État front prod : **Bearer** (ADR 0003). Le cookie-mode P1 ci-dessous reste un opt-in same-site (`VITE_AUTH_COOKIE_MODE=true`), pas le chemin mobile / cross-site.
+État front prod web : **cookie-mode** depuis la bascule « même site » (ADR 0003, mise à jour du 2026-12-04 ; `.env.app`). L'app de bureau reste en Bearer.
 
 ### 12.1 Cookies de session (opt-in same-site — pas le mode prod)
 

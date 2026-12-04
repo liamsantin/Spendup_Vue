@@ -66,7 +66,7 @@ describe('pages légales', () => {
     });
 
     it('annonce l’export en libre-service là où il existe (roadmap Conformité, phase 7)', () => {
-        expect(pages.dataProtection).toContain('téléchargement direct dans Réglages, Confidentialité');
+        expect(pages.dataProtection).toContain('téléchargement direct dans Paramètres, Confidentialité');
         expect(pages.dataProtection).toContain('un export par heure');
     });
 

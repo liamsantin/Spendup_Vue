@@ -30,6 +30,10 @@ Le compromis ci-dessous (jetons lisibles par le JS) n'est accepté que tant que 
 
 Procédure complète : `Docs/deployment.md` de l'API, « Bascule vers le même site ».
 
+## Mise à jour du 2026-12-04 — mode cookie figé pour le build web
+
+La bascule est faite côté API (`api.spendup.ch`, drapeaux `Return*TokenInBody` retirés de `appsettings.Production.json`) : le site ne reçoit plus les jetons dans le JSON. `.env.app` pose donc `VITE_AUTH_COOKIE_MODE=true` et `VITE_AUTH_SAME_SITE_API=true` : un `npm run build:app` sans variable d'environnement supplémentaire produit un site en cookie-mode. Le Bearer reste le mode du développement local et de l'app de bureau.
+
 ## Conséquences
 
 ### Positives
