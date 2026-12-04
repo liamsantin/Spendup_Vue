@@ -63,6 +63,7 @@
             "settings": "Settings"
         },
         "items": {
+            "rules": "Rules",
             "dashboard": "Dashboard",
             "calendar": "Calendar",
             "notifications": "Notifications",
@@ -1512,6 +1513,93 @@
             }
         }
     },
+    "rulesPage": {
+        "title": "Rules",
+        "subtitle": "File similar transactions automatically: on import, then in one click on existing ones.",
+        "searchPlaceholder": "Search a rule",
+        "count": "{count} rule | {count} rule | {count} rules",
+        "sens": {
+            "tous": "Expenses and income",
+            "debit": "Expenses",
+            "credit": "Income"
+        },
+        "empty": {
+            "list": "No rules yet. Create one, for example “MIGROS” filed under Groceries.",
+            "filtered": "No rule matches this search."
+        },
+        "actions": {
+            "create": "Add",
+            "edit": "Edit",
+            "delete": "Delete",
+            "apply": "Apply to existing transactions",
+            "applyAll": "Apply",
+            "search": "Search",
+            "clearSearch": "Clear search"
+        },
+        "list": {
+            "contains": "Label contains “{text}”",
+            "between": "from {min} to {max}",
+            "from": "from {min}",
+            "upTo": "up to {max}",
+            "priority": "Priority {priority}",
+            "inactive": "Disabled",
+            "category": "Category",
+            "tier": "Payee",
+            "nothing": "Nothing to set"
+        },
+        "form": {
+            "createTitle": "New rule",
+            "editTitle": "Edit rule",
+            "subtitle": "When the label contains this text, the rule sets what you choose. It applies to the next imports.",
+            "when": "When",
+            "then": "Then",
+            "settings": "Settings",
+            "labelContains": "Label contains",
+            "labelHint": "Case, accents and punctuation are ignored.",
+            "sens": "On",
+            "minAmount": "Minimum amount",
+            "maxAmount": "Maximum amount",
+            "category": "Category",
+            "noCategory": "Leave unchanged",
+            "categorySearch": "Search a category",
+            "tier": "Payee",
+            "taxNature": "Tax nature",
+            "noTaxNature": "Leave unchanged",
+            "taxNatureHint": "Confirmed on transactions of your own accounts.",
+            "name": "Rule name",
+            "priority": "Priority",
+            "priorityHint": "From 0 to 1000. The highest wins; on a tie, the longest text.",
+            "isActive": "Rule enabled",
+            "errors": {
+                "nameRequired": "The name is required.",
+                "nameTooLong": "The name is too long.",
+                "labelRequired": "Enter at least 2 letters or digits.",
+                "labelTooLong": "The text is too long.",
+                "amountInvalid": "Invalid amount (e.g. 120 or 49.90).",
+                "amountOrder": "The minimum amount exceeds the maximum amount.",
+                "actionRequired": "Choose at least a category, a payee or a tax nature.",
+                "priorityInvalid": "Priority between 0 and 1000."
+            }
+        },
+        "applyModal": {
+            "title": "Apply rules to existing transactions",
+            "titleOne": "Apply “{name}”",
+            "subtitle": "Only your own transactions are affected. By default, only empty fields are filled.",
+            "overwrite": "Also replace a category, payee or tax nature already set",
+            "matched": "No transaction recognised. | {count} transaction recognised. | {count} transactions recognised.",
+            "toUpdate": "None to change. | {count} to change. | {count} to change.",
+            "samples": "Transactions changed (most recent)",
+            "confirm": "Apply | Change {count} transaction | Change {count} transactions",
+            "done": "No transaction changed. | {count} transaction changed. | {count} transactions changed."
+        },
+        "deleteModal": {
+            "title": "Delete this rule?",
+            "body": "Transactions already filed keep their category, payee and tax nature."
+        },
+        "errors": {
+            "notFound": "Rule not found."
+        }
+    },
     "taxProvision": {
         "title": "Tax provision",
         "subtitle": "How much to set aside each month for your taxes.",
@@ -2720,6 +2808,7 @@
         },
         "searchPlaceholder": "Search…",
         "actions": {
+            "createRule": "Create a rule",
             "sort": "Sort",
             "filter": "Filter",
             "create": "Add",
@@ -3256,6 +3345,7 @@
                 "edit": "Correct"
             },
             "edit": {
+                "ruleHint": "Set by the rule “{name}”.",
                 "amountHint": "Negative = expense, positive = income ({currency}).",
                 "noCategory": "No category",
                 "noCategoryAction": "Leave without category",

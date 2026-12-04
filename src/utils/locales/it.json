@@ -63,6 +63,7 @@
             "settings": "Impostazioni"
         },
         "items": {
+            "rules": "Regole",
             "dashboard": "Dashboard",
             "calendar": "Calendario",
             "notifications": "Notifiche",
@@ -1512,6 +1513,93 @@
             }
         }
     },
+    "rulesPage": {
+        "title": "Regole",
+        "subtitle": "Classifica automaticamente le transazioni simili: all’importazione, poi con un clic su quelle esistenti.",
+        "searchPlaceholder": "Cerca una regola",
+        "count": "{count} regola | {count} regola | {count} regole",
+        "sens": {
+            "tous": "Uscite ed entrate",
+            "debit": "Uscite",
+            "credit": "Entrate"
+        },
+        "empty": {
+            "list": "Ancora nessuna regola. Creane una, ad esempio «MIGROS» in Spesa.",
+            "filtered": "Nessuna regola corrisponde a questa ricerca."
+        },
+        "actions": {
+            "create": "Aggiungi",
+            "edit": "Modifica",
+            "delete": "Elimina",
+            "apply": "Applica alle transazioni esistenti",
+            "applyAll": "Applica",
+            "search": "Cerca",
+            "clearSearch": "Cancella la ricerca"
+        },
+        "list": {
+            "contains": "La descrizione contiene «{text}»",
+            "between": "da {min} a {max}",
+            "from": "da {min}",
+            "upTo": "fino a {max}",
+            "priority": "Priorità {priority}",
+            "inactive": "Disattivata",
+            "category": "Categoria",
+            "tier": "Controparte",
+            "nothing": "Niente da impostare"
+        },
+        "form": {
+            "createTitle": "Nuova regola",
+            "editTitle": "Modifica la regola",
+            "subtitle": "Quando la descrizione contiene questo testo, la regola imposta ciò che scegli. Vale per le prossime importazioni.",
+            "when": "Quando",
+            "then": "Allora",
+            "settings": "Impostazioni",
+            "labelContains": "La descrizione contiene",
+            "labelHint": "Maiuscole, accenti e punteggiatura ignorati.",
+            "sens": "Su",
+            "minAmount": "Importo minimo",
+            "maxAmount": "Importo massimo",
+            "category": "Categoria",
+            "noCategory": "Non cambiare",
+            "categorySearch": "Cerca una categoria",
+            "tier": "Controparte",
+            "taxNature": "Natura fiscale",
+            "noTaxNature": "Non cambiare",
+            "taxNatureHint": "Confermata sulle transazioni dei tuoi conti.",
+            "name": "Nome della regola",
+            "priority": "Priorità",
+            "priorityHint": "Da 0 a 1000. Vince la più alta; a parità, il testo più lungo.",
+            "isActive": "Regola attiva",
+            "errors": {
+                "nameRequired": "Il nome è obbligatorio.",
+                "nameTooLong": "Il nome è troppo lungo.",
+                "labelRequired": "Inserisci almeno 2 lettere o cifre.",
+                "labelTooLong": "Il testo è troppo lungo.",
+                "amountInvalid": "Importo non valido (es. 120 o 49.90).",
+                "amountOrder": "L’importo minimo supera l’importo massimo.",
+                "actionRequired": "Scegli almeno una categoria, una controparte o una natura fiscale.",
+                "priorityInvalid": "Priorità tra 0 e 1000."
+            }
+        },
+        "applyModal": {
+            "title": "Applica le regole alle transazioni esistenti",
+            "titleOne": "Applica «{name}»",
+            "subtitle": "Riguarda solo le tue transazioni. Per impostazione predefinita, vengono compilati solo i campi vuoti.",
+            "overwrite": "Sostituisci anche categoria, controparte o natura fiscale già impostate",
+            "matched": "Nessuna transazione riconosciuta. | {count} transazione riconosciuta. | {count} transazioni riconosciute.",
+            "toUpdate": "Nessuna da modificare. | {count} da modificare. | {count} da modificare.",
+            "samples": "Transazioni modificate (le più recenti)",
+            "confirm": "Applica | Modifica {count} transazione | Modifica {count} transazioni",
+            "done": "Nessuna transazione modificata. | {count} transazione modificata. | {count} transazioni modificate."
+        },
+        "deleteModal": {
+            "title": "Eliminare questa regola?",
+            "body": "Le transazioni già classificate mantengono categoria, controparte e natura fiscale."
+        },
+        "errors": {
+            "notFound": "Regola non trovata."
+        }
+    },
     "taxProvision": {
         "title": "Accantonamento imposte",
         "subtitle": "Quanto mettere da parte ogni mese per le imposte.",
@@ -2729,6 +2817,7 @@
         },
         "searchPlaceholder": "Cerca…",
         "actions": {
+            "createRule": "Crea una regola",
             "sort": "Ordina",
             "filter": "Filtro",
             "create": "Aggiungi",
@@ -3265,6 +3354,7 @@
                 "edit": "Correggi"
             },
             "edit": {
+                "ruleHint": "Impostata dalla regola «{name}».",
                 "amountHint": "Negativo = spesa, positivo = entrata ({currency}).",
                 "noCategory": "Nessuna categoria",
                 "noCategoryAction": "Lascia senza categoria",

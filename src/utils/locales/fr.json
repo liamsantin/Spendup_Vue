@@ -63,6 +63,7 @@
             "settings": "Paramètres"
         },
         "items": {
+            "rules": "Règles",
             "dashboard": "Tableau de bord",
             "calendar": "Calendrier",
             "notifications": "Notifications",
@@ -1512,6 +1513,93 @@
             }
         }
     },
+    "rulesPage": {
+        "title": "Règles",
+        "subtitle": "Rangez automatiquement les transactions qui se ressemblent : à l’import, puis d’un clic sur l’existant.",
+        "searchPlaceholder": "Rechercher une règle",
+        "count": "{count} règle | {count} règle | {count} règles",
+        "sens": {
+            "tous": "Dépenses et revenus",
+            "debit": "Dépenses",
+            "credit": "Revenus"
+        },
+        "empty": {
+            "list": "Aucune règle pour l’instant. Créez-en une, par exemple « MIGROS » rangé en Courses.",
+            "filtered": "Aucune règle ne correspond à cette recherche."
+        },
+        "actions": {
+            "create": "Ajouter",
+            "edit": "Modifier",
+            "delete": "Supprimer",
+            "apply": "Appliquer aux transactions existantes",
+            "applyAll": "Appliquer",
+            "search": "Rechercher",
+            "clearSearch": "Effacer la recherche"
+        },
+        "list": {
+            "contains": "Libellé contient « {text} »",
+            "between": "de {min} à {max}",
+            "from": "dès {min}",
+            "upTo": "jusqu’à {max}",
+            "priority": "Priorité {priority}",
+            "inactive": "Désactivée",
+            "category": "Catégorie",
+            "tier": "Tier",
+            "nothing": "Rien à poser"
+        },
+        "form": {
+            "createTitle": "Nouvelle règle",
+            "editTitle": "Modifier la règle",
+            "subtitle": "Quand le libellé contient ce texte, la règle pose ce que vous choisissez. Elle s’applique aux prochains imports.",
+            "when": "Quand",
+            "then": "Alors",
+            "settings": "Réglages",
+            "labelContains": "Le libellé contient",
+            "labelHint": "Casse, accents et ponctuation ignorés.",
+            "sens": "Sur",
+            "minAmount": "Montant minimal",
+            "maxAmount": "Montant maximal",
+            "category": "Catégorie",
+            "noCategory": "Ne pas changer",
+            "categorySearch": "Rechercher une catégorie",
+            "tier": "Tier",
+            "taxNature": "Nature fiscale",
+            "noTaxNature": "Ne pas changer",
+            "taxNatureHint": "Confirmée sur les transactions de vos propres comptes.",
+            "name": "Nom de la règle",
+            "priority": "Priorité",
+            "priorityHint": "De 0 à 1000. La plus haute l’emporte ; à égalité, le texte le plus long.",
+            "isActive": "Règle active",
+            "errors": {
+                "nameRequired": "Le nom est obligatoire.",
+                "nameTooLong": "Le nom est trop long.",
+                "labelRequired": "Saisissez au moins 2 lettres ou chiffres.",
+                "labelTooLong": "Le texte est trop long.",
+                "amountInvalid": "Montant invalide (ex. 120 ou 49.90).",
+                "amountOrder": "Le montant minimal dépasse le montant maximal.",
+                "actionRequired": "Choisissez au moins une catégorie, un tier ou une nature fiscale.",
+                "priorityInvalid": "Priorité entre 0 et 1000."
+            }
+        },
+        "applyModal": {
+            "title": "Appliquer les règles aux transactions existantes",
+            "titleOne": "Appliquer « {name} »",
+            "subtitle": "Seules vos propres transactions sont concernées. Par défaut, seuls les champs vides sont remplis.",
+            "overwrite": "Remplacer aussi la catégorie, le tier ou la nature déjà posés",
+            "matched": "Aucune transaction reconnue. | {count} transaction reconnue. | {count} transactions reconnues.",
+            "toUpdate": "Aucune à modifier. | {count} à modifier. | {count} à modifier.",
+            "samples": "Transactions modifiées (les plus récentes)",
+            "confirm": "Appliquer | Modifier {count} transaction | Modifier {count} transactions",
+            "done": "Aucune transaction modifiée. | {count} transaction modifiée. | {count} transactions modifiées."
+        },
+        "deleteModal": {
+            "title": "Supprimer cette règle ?",
+            "body": "Les transactions déjà rangées gardent leur catégorie, leur tier et leur nature fiscale."
+        },
+        "errors": {
+            "notFound": "Règle introuvable."
+        }
+    },
     "taxProvision": {
         "title": "Provision d'impôts",
         "subtitle": "Combien mettre de côté chaque mois pour vos impôts.",
@@ -2720,6 +2808,7 @@
         },
         "searchPlaceholder": "Rechercher…",
         "actions": {
+            "createRule": "Créer une règle",
             "sort": "Trier",
             "filter": "Filtre",
             "create": "Ajouter",
@@ -3256,6 +3345,7 @@
                 "edit": "Corriger"
             },
             "edit": {
+                "ruleHint": "Posée par la règle « {name} ».",
                 "amountHint": "Négatif = dépense, positif = revenu ({currency}).",
                 "noCategory": "Aucune catégorie",
                 "noCategoryAction": "Laisser sans catégorie",

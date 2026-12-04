@@ -63,6 +63,7 @@
             "settings": "Einstellungen"
         },
         "items": {
+            "rules": "Regeln",
             "dashboard": "Dashboard",
             "calendar": "Kalender",
             "notifications": "Benachrichtigungen",
@@ -1512,6 +1513,93 @@
             }
         }
     },
+    "rulesPage": {
+        "title": "Regeln",
+        "subtitle": "Ähnliche Transaktionen automatisch einordnen: beim Import und mit einem Klick auf bestehende.",
+        "searchPlaceholder": "Regel suchen",
+        "count": "{count} Regel | {count} Regel | {count} Regeln",
+        "sens": {
+            "tous": "Ausgaben und Einnahmen",
+            "debit": "Ausgaben",
+            "credit": "Einnahmen"
+        },
+        "empty": {
+            "list": "Noch keine Regel. Erstellen Sie eine, zum Beispiel «MIGROS» unter Einkäufe.",
+            "filtered": "Keine Regel entspricht dieser Suche."
+        },
+        "actions": {
+            "create": "Hinzufügen",
+            "edit": "Bearbeiten",
+            "delete": "Löschen",
+            "apply": "Auf bestehende Transaktionen anwenden",
+            "applyAll": "Anwenden",
+            "search": "Suchen",
+            "clearSearch": "Suche löschen"
+        },
+        "list": {
+            "contains": "Buchungstext enthält «{text}»",
+            "between": "von {min} bis {max}",
+            "from": "ab {min}",
+            "upTo": "bis {max}",
+            "priority": "Priorität {priority}",
+            "inactive": "Deaktiviert",
+            "category": "Kategorie",
+            "tier": "Gegenpartei",
+            "nothing": "Nichts zu setzen"
+        },
+        "form": {
+            "createTitle": "Neue Regel",
+            "editTitle": "Regel bearbeiten",
+            "subtitle": "Enthält der Buchungstext diesen Text, setzt die Regel, was Sie wählen. Sie gilt für die nächsten Importe.",
+            "when": "Wenn",
+            "then": "Dann",
+            "settings": "Einstellungen",
+            "labelContains": "Buchungstext enthält",
+            "labelHint": "Gross-/Kleinschreibung, Akzente und Satzzeichen werden ignoriert.",
+            "sens": "Für",
+            "minAmount": "Mindestbetrag",
+            "maxAmount": "Höchstbetrag",
+            "category": "Kategorie",
+            "noCategory": "Nicht ändern",
+            "categorySearch": "Kategorie suchen",
+            "tier": "Gegenpartei",
+            "taxNature": "Steuerliche Art",
+            "noTaxNature": "Nicht ändern",
+            "taxNatureHint": "Bestätigt bei Transaktionen Ihrer eigenen Konten.",
+            "name": "Name der Regel",
+            "priority": "Priorität",
+            "priorityHint": "Von 0 bis 1000. Die höchste gewinnt; bei Gleichstand der längste Text.",
+            "isActive": "Regel aktiv",
+            "errors": {
+                "nameRequired": "Der Name ist erforderlich.",
+                "nameTooLong": "Der Name ist zu lang.",
+                "labelRequired": "Geben Sie mindestens 2 Buchstaben oder Ziffern ein.",
+                "labelTooLong": "Der Text ist zu lang.",
+                "amountInvalid": "Ungültiger Betrag (z. B. 120 oder 49.90).",
+                "amountOrder": "Der Mindestbetrag übersteigt den Höchstbetrag.",
+                "actionRequired": "Wählen Sie mindestens eine Kategorie, eine Gegenpartei oder eine steuerliche Art.",
+                "priorityInvalid": "Priorität zwischen 0 und 1000."
+            }
+        },
+        "applyModal": {
+            "title": "Regeln auf bestehende Transaktionen anwenden",
+            "titleOne": "«{name}» anwenden",
+            "subtitle": "Nur Ihre eigenen Transaktionen sind betroffen. Standardmässig werden nur leere Felder ausgefüllt.",
+            "overwrite": "Bereits gesetzte Kategorie, Gegenpartei oder steuerliche Art ebenfalls ersetzen",
+            "matched": "Keine Transaktion erkannt. | {count} Transaktion erkannt. | {count} Transaktionen erkannt.",
+            "toUpdate": "Keine zu ändern. | {count} zu ändern. | {count} zu ändern.",
+            "samples": "Geänderte Transaktionen (neueste)",
+            "confirm": "Anwenden | {count} Transaktion ändern | {count} Transaktionen ändern",
+            "done": "Keine Transaktion geändert. | {count} Transaktion geändert. | {count} Transaktionen geändert."
+        },
+        "deleteModal": {
+            "title": "Diese Regel löschen?",
+            "body": "Bereits eingeordnete Transaktionen behalten Kategorie, Gegenpartei und steuerliche Art."
+        },
+        "errors": {
+            "notFound": "Regel nicht gefunden."
+        }
+    },
     "taxProvision": {
         "title": "Steuerrückstellung",
         "subtitle": "Wie viel Sie jeden Monat für Ihre Steuern beiseitelegen sollten.",
@@ -2729,6 +2817,7 @@
         },
         "searchPlaceholder": "Suchen…",
         "actions": {
+            "createRule": "Regel erstellen",
             "sort": "Sortieren",
             "filter": "Filter",
             "create": "Hinzufügen",
@@ -3265,6 +3354,7 @@
                 "edit": "Korrigieren"
             },
             "edit": {
+                "ruleHint": "Von der Regel «{name}» gesetzt.",
                 "amountHint": "Negativ = Ausgabe, positiv = Einnahme ({currency}).",
                 "noCategory": "Keine Kategorie",
                 "noCategoryAction": "Ohne Kategorie lassen",

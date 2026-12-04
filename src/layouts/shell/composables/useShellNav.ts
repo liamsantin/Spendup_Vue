@@ -37,6 +37,7 @@ import {
     CalendarNavIcon,
     CategoriesNavIcon,
     TagsNavIcon,
+    RulesNavIcon,
     ContractsNavIcon,
     DashboardNavIcon,
     DebtsNavIcon,
@@ -105,6 +106,7 @@ export const SHELL_NAV_IDS = {
     tiers: 'tiers',
     categories: 'categories',
     tags: 'tags',
+    rules: 'rules',
     contracts: 'contracts',
     planning: 'planning',
     budgets: 'budgets',
@@ -187,6 +189,9 @@ export function idsFromPath(path: string): { openId: string | null; activeId: st
     }
     if (pathIs(path, '/app/gestion/tiers')) {
         return { openId: SHELL_NAV_IDS.gestion, activeId: SHELL_NAV_IDS.tiers };
+    }
+    if (pathIs(path, '/app/gestion/regles')) {
+        return { openId: SHELL_NAV_IDS.gestion, activeId: SHELL_NAV_IDS.rules };
     }
     if (pathIs(path, '/app/gestion/tags')) {
         return { openId: SHELL_NAV_IDS.gestion, activeId: SHELL_NAV_IDS.tags };
@@ -325,6 +330,7 @@ export function useShellNav() {
         live(SHELL_NAV_IDS.categories, t('nav.items.categories'), CategoriesNavIcon, '/app/gestion/categories'),
         live(SHELL_NAV_IDS.tiers, t('nav.items.tiers'), TiersNavIcon, '/app/gestion/tiers'),
         live(SHELL_NAV_IDS.tags, t('nav.items.tags'), TagsNavIcon, '/app/gestion/tags'),
+        live(SHELL_NAV_IDS.rules, t('nav.items.rules'), RulesNavIcon, '/app/gestion/regles'),
         live(SHELL_NAV_IDS.files, t('nav.items.files'), FilesNavIcon, '/app/gestion/files'),
         upcoming(SHELL_NAV_IDS.contracts, t('nav.items.contracts'), ContractsNavIcon)
     ]);

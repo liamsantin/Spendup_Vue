@@ -373,6 +373,10 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
         return noContent();
     }
 
+    // Règles de catégorisation : aucune dans la démo, la création demande un compte.
+    if (path === '/api/categorization-rules' && method === 'GET') return ok({ items: [], totalCount: 0 });
+    if (path.startsWith('/api/categorization-rules')) locked();
+
     if (path === '/api/tags' && method === 'GET') return ok({ items: db.tags, totalCount: db.tags.length });
     const tagId = match(path, '/api/tags/:id');
     if (tagId && method === 'GET') {
