@@ -1,6 +1,7 @@
 import type { Category } from '@/features/categories/types';
 import type { MonthFlows, MonthInsights, MonthSpendingKind, OtherCurrencyFlows } from '@/features/dashboard/insights';
 import type { DemoDb } from '@/features/demo/db';
+import { internalCounterpart, reimbursementParts } from '@/features/demo/flows';
 import { financialMonthOf, financialMonthRange } from '@/features/dashboard/financial-month';
 import type { ForecastLine, ForecastMonth, ForecastSource, YearForecast } from '@/features/forecasts/forecasts';
 import { AppError } from '@/utils/errors/app-error';
@@ -17,6 +18,8 @@ type Flow = {
     kind: MonthSpendingKind;
     planned: boolean;
     categoryPublicId?: string | null;
+    /** Part reliée d'un remboursement : dépense négative, pas une transaction de plus. */
+    offset?: boolean;
 };
 
 function round(value: number, digits = 2): number {
@@ -53,7 +56,7 @@ function summarize(flows: readonly Flow[]): MonthFlows {
         balance,
         savingsRate: income > 0 ? round((balance + savings) / income, 4) : null,
         byKind,
-        count: flows.length
+        count: flows.filter((f) => !f.offset).length
     };
 }
 
@@ -67,6 +70,7 @@ function expenseByCategory(flows: readonly Flow[], roots: readonly Category[]): 
     }
     return [...totals.entries()]
         .map(([categoryPublicId, amount]) => ({ categoryPublicId, amount: round(amount) }))
+        .filter((row) => row.amount !== 0)
         .sort((a, b) => b.amount - a.amount || String(a.categoryPublicId).localeCompare(String(b.categoryPublicId)));
 }
 
@@ -104,8 +108,34 @@ export function demoMonthInsights(
     for (const tx of db.transactions) {
         if (!inMonth(tx.operationDate) || tx.amount == null) continue;
         const amount = Math.abs(tx.amount);
-        if (tx.type === 'revenu') flows.push({ amount, currency: tx.currency, isIncome: true, kind: 'nonClasse', planned: false });
-        else if (tx.type === 'depense')
+        const counterpart = internalCounterpart(db, tx);
+        if (counterpart) {
+            // virement interne : ni dépense ni revenu ; vers l'épargne depuis un autre compte, c'est de la nouvelle épargne
+            const into = accountType.get(tx.movements[0]?.accountPublicId ?? '');
+            const fromType = accountType.get(counterpart.movements[0]?.accountPublicId ?? '');
+            if (tx.type === 'revenu' && tx.currency === main && into === 'epargne' && fromType !== 'epargne') savingsTransfers += amount;
+            continue;
+        }
+        if (tx.type === 'revenu') {
+            const parts = reimbursementParts(db, tx);
+            const income = amount - parts.reduce((sum, part) => sum + part.amount, 0);
+            if (income > 0) flows.push({ amount: income, currency: tx.currency, isIncome: true, kind: 'nonClasse', planned: false });
+            // le remboursement reste une transaction : entièrement relié, sa première part la compte
+            let counted = income > 0;
+            for (const part of parts) {
+                const offset = counted;
+                counted = true;
+                flows.push({
+                    amount: -part.amount,
+                    currency: tx.currency,
+                    isIncome: false,
+                    kind: kindOf(part.categoryPublicId),
+                    planned: false,
+                    categoryPublicId: part.categoryPublicId,
+                    offset
+                });
+            }
+        } else if (tx.type === 'depense')
             flows.push({
                 amount,
                 currency: tx.currency,

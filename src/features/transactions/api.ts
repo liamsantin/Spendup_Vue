@@ -1,4 +1,5 @@
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
+import type { DetectInternalTransfersResult, TransactionInternalTransfer } from '@/features/transactions/internal-transfers';
 import type { LinkReimbursementPayload, ReimbursementCandidate, TransactionReimbursements } from '@/features/transactions/reimbursements';
 import type { SetTransactionTaxNaturePayload, TransactionTaxNatureResult } from '@/features/transactions/tax-nature';
 import {
@@ -46,6 +47,18 @@ export const transactionsApi = {
         if (to) params.set('to', to);
         const search = query.search?.trim().slice(0, TRANSACTION_SEARCH_MAX);
         if (search) params.set('search', search);
+        if (query.minAmount != null && Number.isFinite(query.minAmount)) params.set('minAmount', String(query.minAmount));
+        if (query.maxAmount != null && Number.isFinite(query.maxAmount)) params.set('maxAmount', String(query.maxAmount));
+        const paymentMethodPublicId = query.paymentMethodPublicId?.trim();
+        if (paymentMethodPublicId) params.set('paymentMethodPublicId', paymentMethodPublicId);
+        const budgetPublicId = query.budgetPublicId?.trim();
+        if (budgetPublicId) {
+            params.set('budgetPublicId', budgetPublicId);
+            if (query.budgetScope === 'out') params.set('budgetScope', 'out');
+        }
+        const savingsGoalPublicId = query.savingsGoalPublicId?.trim();
+        if (savingsGoalPublicId) params.set('savingsGoalPublicId', savingsGoalPublicId);
+        if (query.sort && query.sort !== 'dateDesc') params.set('sort', query.sort);
         return fetchWrapper.get(`/api/transactions?${params}`) as Promise<TransactionList>;
     },
 
@@ -94,6 +107,28 @@ export const transactionsApi = {
         return fetchWrapper.delete(
             `/api/transactions/${encodeURIComponent(txPublicId)}/reimbursements/${encodeURIComponent(invoicePublicId)}`
         ) as Promise<TransactionReimbursements>;
+    },
+
+    internalTransfer(txPublicId: string) {
+        return fetchWrapper.get(
+            `/api/transactions/${encodeURIComponent(txPublicId)}/internal-transfer`
+        ) as Promise<TransactionInternalTransfer>;
+    },
+
+    linkInternalTransfer(txPublicId: string, counterpartPublicId: string) {
+        return fetchWrapper.post(`/api/transactions/${encodeURIComponent(txPublicId)}/internal-transfer`, {
+            counterpartPublicId
+        }) as Promise<TransactionInternalTransfer>;
+    },
+
+    unlinkInternalTransfer(txPublicId: string) {
+        return fetchWrapper.delete(
+            `/api/transactions/${encodeURIComponent(txPublicId)}/internal-transfer`
+        ) as Promise<TransactionInternalTransfer>;
+    },
+
+    detectInternalTransfers() {
+        return fetchWrapper.post('/api/transactions/internal-transfers/detect', {}) as Promise<DetectInternalTransfersResult>;
     },
 
     attachFile(txPublicId: string, filePublicId: string) {

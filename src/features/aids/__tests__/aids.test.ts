@@ -172,14 +172,24 @@ describe('montants légaux', () => {
         expect(formatAidAmount({ ...base, value: null, values: [500, 1000], unit: 'CHF/an' }, 'fr-CH')).toContain(' / ');
     });
 
-    it('la démo sert les paramètres 2026, avec repli explicite et refus avant 2026', () => {
+    it('la démo sert 2025 à 2027 comme l’API, avec repli explicite au-delà et refus avant 2025', () => {
+        const value = (p: LegalParameters, key: string) => p.items.find((i) => i.key === key)?.value;
+        const y2025 = handleDemoRequest('GET', '/api/legal-parameters?year=2025') as LegalParameters;
+        expect(y2025).toMatchObject({ year: 2025, isFallback: false, notice: null });
+        expect(value(y2025, 'avsPensionMin')).toBe(1260);
         const current = handleDemoRequest('GET', '/api/legal-parameters?year=2026') as LegalParameters;
         expect(current).toMatchObject({ year: 2026, isFallback: false, notice: null });
-        expect(current.items.find((i) => i.key === 'avsPensionMin')?.value).toBe(1260);
-        const later = handleDemoRequest('GET', '/api/legal-parameters?year=2027') as LegalParameters;
-        expect(later).toMatchObject({ requestedYear: 2027, year: 2026, isFallback: true });
-        expect(later.notice).toContain('2027');
-        expect(() => handleDemoRequest('GET', '/api/legal-parameters?year=2025')).toThrow();
+        expect(value(current, 'avsPensionMin')).toBe(1260);
+        const y2027 = handleDemoRequest('GET', '/api/legal-parameters?year=2027') as LegalParameters;
+        expect(y2027).toMatchObject({ year: 2027, isFallback: false, notice: null });
+        expect(value(y2027, 'avsPensionMin')).toBe(1280);
+        expect(value(y2027, 'avsCoupleCap')).toBe(3840);
+        expect(value(y2027, 'pillar3aMaxWithLpp')).toBe(7373);
+        expect(value(y2027, 'pillar3aMaxWithoutLpp')).toBe(36864);
+        const later = handleDemoRequest('GET', '/api/legal-parameters?year=2030') as LegalParameters;
+        expect(later).toMatchObject({ requestedYear: 2030, year: 2027, isFallback: true });
+        expect(later.notice).toContain('2030');
+        expect(() => handleDemoRequest('GET', '/api/legal-parameters?year=2024')).toThrow();
     });
 });
 

@@ -61,7 +61,8 @@ function sourceDetailPath(item: Pick<TaxSuggestion, 'code' | 'source'>, publicId
 export function taxSuggestionTargets(item: Pick<TaxSuggestion, 'code' | 'source' | 'sources'>): TaxSuggestionTarget[] {
     const targets: TaxSuggestionTarget[] = [];
     for (const source of item.sources ?? []) {
-        const path = sourceDetailPath(item, source.publicId);
+        // Une ligne de fortune ou de dettes mêle comptes, actifs et passifs : chaque élément dit sa sorte.
+        const path = sourceDetailPath({ code: item.code, source: source.kind || item.source }, source.publicId);
         if (path) targets.push({ name: source.name, path });
     }
     if (targets.length) return targets;

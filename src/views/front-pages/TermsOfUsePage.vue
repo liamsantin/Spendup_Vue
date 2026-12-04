@@ -161,7 +161,7 @@ const operator = LEGAL_OPERATOR;
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">8. Suspension ou suppression du compte</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Vous pouvez supprimer votre compte à tout moment, dans Réglages, Compte. La suppression est définitive.
+                        Vous pouvez supprimer votre compte à tout moment, dans Paramètres, Compte. La suppression est définitive.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         L’éditeur se réserve le droit de suspendre ou de supprimer un compte en cas :

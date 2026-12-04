@@ -98,7 +98,7 @@ export type UserSettingsPatch = Partial<UserSettings>;
 
 export const USER_SETTINGS_DEFAULTS: UserSettings = {
     profileVisibility: 'friends',
-    discoverableInSearch: true,
+    discoverableInSearch: false,
     friendRequestsFrom: 'everyone',
     profilePictureVisibility: 'friends',
     emailSecurityAlerts: true,

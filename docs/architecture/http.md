@@ -28,14 +28,14 @@ Exceptions : réponses **binaires** (`GET /api/files/{id}/content`, avatars uplo
 1. `ensureAccessToken()` : access absent ou `expiresAt` proche (~30 s) → `refreshSession()`.
 2. Mutex : un seul refresh concurrent (partagé store / `fetchWrapper`).
 3. 401 domaine → refresh → retry une fois ; sinon `forceReLogin()`.
-4. Mode Bearer (`VITE_AUTH_COOKIE_MODE=false`, défaut / prod) : header `Authorization` ; refresh `{ refreshToken }` dans le body ; pas de CSRF. Cookie-mode (`true`) : credentials + cookies HttpOnly + CSRF — same-site only.
+4. Mode Bearer (`VITE_AUTH_COOKIE_MODE=false`, dev et app de bureau) : header `Authorization` ; refresh `{ refreshToken }` dans le body ; pas de CSRF. Cookie-mode (`true`, **prod web** depuis la bascule « même site », figé dans `.env.app`) : credentials + cookies HttpOnly + CSRF — same-site only.
 
 ## Variables
 
-| Variable                | Rôle                                             |
-| ----------------------- | ------------------------------------------------ |
-| `VITE_API_BASE_URL`     | Base API (paths `/api/...`)                      |
-| `VITE_AUTH_COOKIE_MODE` | `false` = Bearer (prod). `true` = cookies + CSRF |
-| `VITE_GOOGLE_CLIENT_ID` | GIS — même ID que l’API                          |
+| Variable                | Rôle                                                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_BASE_URL`     | Base API (paths `/api/...`)                                                                                                           |
+| `VITE_AUTH_COOKIE_MODE` | `true` = cookies + CSRF (prod web, avec `VITE_AUTH_SAME_SITE_API=true`, figés dans `.env.app`). `false` = Bearer (dev, app de bureau) |
+| `VITE_GOOGLE_CLIENT_ID` | GIS — même ID que l’API                                                                                                               |
 
 Les `VITE_*` sont publiques (bundle). Secrets → backend uniquement.

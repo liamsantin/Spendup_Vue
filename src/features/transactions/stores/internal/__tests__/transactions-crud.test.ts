@@ -86,4 +86,28 @@ describe('transactions : recherche serveur', () => {
         expect(withAsset.assetPublicId).toBe('asset-1');
         expect(parseListCacheKey(listCacheKey(withAsset))).toEqual(withAsset);
     });
+
+    it('les filtres serveur (montant, moyen, budget, objectif, tri) font partie de la clé et sont repassés à l’API (C-F4)', async () => {
+        const query = normalizeListQuery({
+            minAmount: 10.5,
+            maxAmount: 200,
+            paymentMethodPublicId: ' pm-1 ',
+            budgetPublicId: 'bud-1',
+            budgetScope: 'out',
+            savingsGoalPublicId: 'goal-1',
+            sort: 'amountDesc',
+            search: 'a:b'
+        });
+        expect(parseListCacheKey(listCacheKey(query))).toEqual(query);
+        expect(listCacheKey(query)).not.toBe(listCacheKey({ ...query, budgetScope: 'in' }));
+        expect(normalizeListQuery({ budgetScope: 'out' }).budgetScope).toBeNull();
+        expect(normalizeListQuery({ sort: 'dateDesc' }).sort).toBeNull();
+
+        const { crud } = setup();
+        api.list.mockResolvedValueOnce({ items: [], page: 1, pageSize: 50, totalCount: 0 });
+        await crud.loadList({ budgetPublicId: 'bud-1', budgetScope: 'out', minAmount: 5, sort: 'labelAsc', force: true });
+        expect(api.list).toHaveBeenLastCalledWith(
+            expect.objectContaining({ budgetPublicId: 'bud-1', budgetScope: 'out', minAmount: 5, sort: 'labelAsc', page: 1 })
+        );
+    });
 });

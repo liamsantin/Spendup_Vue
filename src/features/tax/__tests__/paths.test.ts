@@ -57,6 +57,21 @@ describe('tax paths', () => {
         ]);
     });
 
+    it('ouvre la bonne fiche pour chaque élément d’une ligne qui mêle comptes et passifs', () => {
+        const debts = taxSuggestionTargets({
+            code: 'liability.debts',
+            source: 'liability',
+            sources: [
+                { publicId: 'LIA1', name: 'Hypothèque', kind: 'liability' },
+                { publicId: 'ACC1', name: 'Carte', kind: 'account' }
+            ]
+        });
+        expect(debts).toEqual([
+            { name: 'Hypothèque', path: '/app/patrimoine/dettes/LIA1' },
+            { name: 'Carte', path: '/app/finances/comptes/ACC1' }
+        ]);
+    });
+
     it('retombe sur la page de liste sans détail, et ne propose rien pour un relevé importé', () => {
         expect(taxSuggestionTargets({ code: 'liability.debts', source: 'liability' })).toEqual([
             { name: '', path: '/app/patrimoine/dettes' }

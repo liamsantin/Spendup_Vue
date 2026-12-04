@@ -73,6 +73,7 @@ const friendRequestItems = computed(() => [
                         <label class="su-switch-row__label" for="pref-discoverable">{{
                             t('userSettings.privacy.discoverableInSearch')
                         }}</label>
+                        <p class="su-switch-row__hint">{{ t('userSettings.privacy.discoverableInSearchHint') }}</p>
                     </div>
                     <AppSwitch id="pref-discoverable" v-model="draft.discoverableInSearch" />
                 </div>

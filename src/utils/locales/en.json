@@ -619,12 +619,12 @@
             "empty": "No snapshots yet.",
             "emptyHint": "Add the balance shown by your bank to track discrepancies.",
             "latestDeclared": "Last declared balance",
-            "diff": "Difference from calculated balance",
+            "diff": "Difference from the balance calculated on that date",
             "diffShort": "Difference",
             "matched": "Up to date",
             "mismatch": "Difference found",
             "summaryTitle": "Summary",
-            "summarySubtitle": "Last declared balance and difference from the calculated balance.",
+            "summarySubtitle": "Last declared balance and difference from the balance calculated on its date.",
             "history": "History",
             "loadMore": "Load more",
             "createdBy": "By {name}",
@@ -1605,7 +1605,7 @@
     },
     "retirement": {
         "title": "Retirement simulator",
-        "subtitle": "Your known pensions compared with your current lifestyle.",
+        "subtitle": "Your projected AVS, pension fund and pillar 3a pensions against your current lifestyle.",
         "intro": "Enter the figures from your official documents: your AVS account statement, your pension fund certificate and your pillar 3a savings. The simulator compares the total with your monthly spending and shows what is missing, if anything.",
         "estimateNote": "Estimate with no legal value: the AVS and pension fund offices prevail. This is not pension advice.",
         "stepPerson": "1. You",
@@ -1625,7 +1625,8 @@
         "lppModeLabel": "Your pension fund certificate shows",
         "lppMode": {
             "pension": "A projected annual pension",
-            "capital": "A projected capital"
+            "capital": "A projected capital",
+            "current": "Only my current savings"
         },
         "lppPensionLabel": "Projected annual pension fund pension",
         "lppPensionHint": "Annual pension at retirement age, per your certificate. Leave empty if you have no pension fund.",
@@ -1655,7 +1656,9 @@
             "avsAboveMax": "The AVS pension entered is above this year’s maximum ({max} per month): please check it, or enter the figures of a single person.",
             "avsBelowMin": "The AVS pension entered is below the minimum for a full pension ({min} per month): possible with contribution gaps, check it against your statement.",
             "lppRateBelowMinimum": "The conversion rate entered is below the legal minimum of {rate} %, which only applies to the mandatory part: your fund’s own rate is what counts.",
-            "noExpenses": "No spending is known: enter your monthly spending to work out the gap."
+            "noExpenses": "No spending is known: enter your monthly spending to work out the gap.",
+            "lppBelowEntryThreshold": "Your salary is below this year’s LPP entry threshold: no mandatory retirement credits are projected.",
+            "pillar3aContributionCapped": "The pillar 3a contribution exceeds the deductible maximum: it is capped at {contribution} per year."
         },
         "totalMonthly": "Estimated total pension",
         "totalNote": "Per month, AVS + pension fund + spread pillar 3a.",
@@ -1685,10 +1688,32 @@
         "deletedOk": "Entries deleted.",
         "saveFailed": "Saving failed.",
         "howTitle": "How it is calculated",
-        "howTotal": "Total monthly pension = AVS × 13 / 12, plus the pension fund pension divided by 12 (or capital × conversion rate), plus the pillar 3a capital spread over the chosen period.",
+        "howTotal": "Total monthly pension = AVS × 13 / 12, plus the pension fund pension divided by 12 (or capital × conversion rate), plus the projected pillar 3a capital spread over the chosen period.",
         "howExpenses": "Spending is the average of your past months (up to 12, from the first month with spending), unless you enter an amount.",
         "howSavings": "Capital needed = monthly gap × 12 × spread years. Monthly savings is a constant payment until the reference age, at the assumed return.",
-        "howNotCounted": "Not included: AVS pension calculated from your contribution years, couples, early or deferred retirement, pension fund buy-ins, taxes and inflation."
+        "howNotCounted": "Not included: AVS pension from your contribution years, couples, early or deferred retirement, pension fund buy-ins, extra-mandatory part, tax on lump-sum benefits.",
+        "salaryLabel": "Gross annual salary (AVS)",
+        "salaryHint": "Optional. Used to project your mandatory pension fund savings and to cap your pillar 3a contributions. Leave empty if you don’t know it.",
+        "lppCurrentCapitalLabel": "Current retirement savings",
+        "lppCurrentCapitalHint": "Today’s pension fund savings, from your certificate. They are projected to the reference age at the legal minimum, with your salary.",
+        "lppRateCurrentHint": "Your fund’s rate. Leave empty for the legal minimum of the mandatory part.",
+        "pillar3aContributionLabel": "Pillar 3a contribution per year",
+        "pillar3aContributionHint": "Optional. Paid every year until retirement, at most the deductible maximum of the year.",
+        "pillar3aReturnLabel": "Assumed annual pillar 3a return (%)",
+        "pillar3aReturnHint": "3a account or 3a securities: an assumption, not a promise. Leave empty for 0 %.",
+        "inflationLabel": "Assumed annual inflation (%)",
+        "inflationHint": "Amounts are then shown in today’s francs. Leave empty for 0 %.",
+        "limitsTitle": "Limits of this estimate",
+        "limit": {
+            "inflationNotIncluded": "Without inflation, future amounts are not converted into today’s francs.",
+            "capitalTaxNotIncluded": "Pillar 3a is paid out as a lump sum: the cantonal tax on this withdrawal is not deducted.",
+            "lppMandatoryMinimum": "Pension fund savings are projected at the legal minimum (mandatory part): your fund may do more.",
+            "lppCreditsNotProjected": "Without a salary, only the interest on your pension fund savings is projected, not future retirement credits."
+        },
+        "lppProjectionLine": "Projected pension fund savings at reference age: {capital} (coordinated salary {salary}, minimum interest {interest} %, conversion at {conversion} %).",
+        "pillar3aProjectionLine": "Projected pillar 3a capital at reference age: {capital} (contribution of {contribution} per year, return of {rate} %).",
+        "amountsTodayNote": "Amounts in today’s francs, with inflation of {rate} % per year.",
+        "howLpp": "Current pension fund savings: projected month by month with the legal retirement credits (7, 10, 15 then 18 % of the coordinated salary depending on age) and the minimum interest rate set by the Federal Council, then converted into a pension. Thresholds and rates come from the Swiss legal parameters of the year."
     },
     "compoundInterest": {
         "title": "Compound interest calculator",
@@ -1805,7 +1830,7 @@
         "cantonFederal": "Confederation only",
         "cantonAll": "All cantons in the catalogue",
         "cantonHint": "Your canton is preselected when it is in the catalogue.",
-        "cantonNotCovered": "Aid from your canton ({canton}) is not in the catalogue yet: only federal aid is shown. Pick a French-speaking canton to see its aid.",
+        "cantonNotCovered": "Aid from your canton ({canton}) is not in the catalogue yet: only federal aid is shown. Pick a canton from the list to see its aid.",
         "themeLabel": "Theme",
         "themeAll": "All themes",
         "searchLabel": "Search",
@@ -2627,6 +2652,19 @@
         }
     },
     "transactionsPage": {
+        "internalTransfer": {
+            "title": "Internal transfer",
+            "linked": "Linked to {leg}.",
+            "linkedHint": "Neither transaction counts as an expense or as income.",
+            "unlink": "Undo the transfer",
+            "link": "Link",
+            "candidates": "Likely matching transaction on another of your accounts:",
+            "failed": "Action not possible right now.",
+            "detect": "Find internal transfers",
+            "detectHint": "Links expenses and income of the same amount moved between your accounts a few days apart.",
+            "detected": "No internal transfer linked | 1 internal transfer linked | {count} internal transfers linked",
+            "noneDetected": "No new internal transfer found."
+        },
         "reimbursements": {
             "title": "Reimbursements",
             "invoiceSummary": "Reimbursed: {reimbursed} · Out of pocket: {net}",
@@ -3307,6 +3345,7 @@
             "templateSaved": "Template saved. It will be offered on the next import.",
             "entitiesCreated": "{list} | {list} created | {list} created",
             "recurrencesDetected": "No recurrence detected | 1 recurrence detected in your history | {count} recurrences detected in your history",
+            "internalTransfersLinked": "No internal transfer recognised | 1 internal transfer recognised: it counts neither as an expense nor as income | {count} internal transfers recognised: they count neither as expenses nor as income",
             "recurrencesTitle": "No recurrence to track | Track 1 recurrence? | Track {count} recurrences?",
             "recurrencesHint": "These transactions come back regularly on this account. Create the recurrence to anticipate upcoming dues."
         },
@@ -4258,6 +4297,7 @@
             "profilePictureVisibility": "Profile picture visibility",
             "friendRequestsFrom": "Friend requests from",
             "discoverableInSearch": "Discoverable in search",
+            "discoverableInSearchHint": "Off by default. Turn it on so that other people can find you and send you a friend request.",
             "visibility": {
                 "public": "Public",
                 "friends": "Friends",
@@ -6771,7 +6811,8 @@
             "none": "No contribution found this year (transfer to a 3a account, or the “Pillar 3a” nature confirmed on a transaction).",
             "limit": "limit {max}, {remaining} left",
             "limitPercent": "{percent}% of income",
-            "noLimit": "Limit not shown: the canton profile has not been reviewed yet.",
+            "noLimit": "Limit not shown: this year is not in the legal parameters catalogue yet.",
+            "federalLimits": "Federal limits (OPP 3), the same in every canton. Which one applies depends on whether you belong to a pension fund.",
             "certificate": "The deductible amount is the one on the foundation's annual certificate: compare it with what was paid.",
             "appliesTo": {
                 "employeeWithPillar2": "With 2nd pillar",

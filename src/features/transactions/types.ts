@@ -1,3 +1,4 @@
+import type { TransactionSort } from '@/features/transactions/format';
 import type { TransactionTaxNatureStatus } from '@/features/transactions/tax-nature';
 
 export type TransactionType = 'depense' | 'revenu' | 'transfert';
@@ -71,6 +72,8 @@ export type Transaction = {
     taxNatureStatus?: TransactionTaxNatureStatus | null;
     /** Enfant gardé, pour la nature « garde ». */
     taxBeneficiary?: string | null;
+    /** Autre jambe du virement interne relié : la transaction n'est alors ni une dépense ni un revenu. */
+    internalTransferPublicId?: string | null;
 };
 
 export type TransactionList = {
@@ -98,6 +101,16 @@ export type ListTransactionsQuery = {
      * le compte, la catégorie, les tags, le tiers, le moyen de paiement ou les justificatifs.
      */
     search?: string;
+    /** Bornes de montant (valeur absolue, incluses), filtrées par le serveur avant la pagination. */
+    minAmount?: number | null;
+    maxAmount?: number | null;
+    paymentMethodPublicId?: string;
+    /** Budget (période courante) : `in` = dépenses comptées, `out` = dépenses modifiables à y ajouter. Filtré par le serveur. */
+    budgetPublicId?: string;
+    budgetScope?: 'in' | 'out';
+    savingsGoalPublicId?: string;
+    /** Tri serveur, pour que les pages chargées soient les premières dans cet ordre. */
+    sort?: TransactionSort;
     page?: number;
     pageSize?: number;
 };

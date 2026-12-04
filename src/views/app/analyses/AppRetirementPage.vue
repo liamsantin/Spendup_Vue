@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * Page « Simulateur retraite » : compare les rentes connues (extrait AVS, certificat LPP, avoirs 3a) au train de vie actuel.
+ * Page « Simulateur retraite » : compare les rentes AVS, LPP et 3a projetées à l'âge de référence au train de vie actuel.
+ * Sans rente ni capital projetés du certificat, l'avoir LPP actuel est projeté au minimum légal suisse avec le salaire.
  * Le calcul est fait par l’API (`POST /api/retirement/simulate`) à chaque modification ; la saisie peut être enregistrée (un
  * profil par utilisateur). Estimation sans valeur légale : les caisses AVS et LPP font foi.
  */
@@ -32,12 +33,17 @@ const settings = useUserSettingsStore();
 const birthYearText = ref('');
 const gender = ref<RetirementGender>('male');
 const avsText = ref('');
-const lppMode = ref<'pension' | 'capital'>('pension');
+/** Ce que donne le certificat LPP : rente projetée, capital projeté, ou seulement l'avoir actuel (projeté par l'application). */
+const lppMode = ref<'pension' | 'capital' | 'current'>('pension');
+const salaryText = ref('');
 const lppPensionText = ref('');
 const lppCapitalText = ref('');
 const lppRateText = ref('');
 const lppRatePlaceholder = ref('');
 const pillar3aText = ref('');
+const pillar3aContributionText = ref('');
+const pillar3aReturnText = ref('');
+const inflationText = ref('');
 /** Solde des comptes 3a, connu s'il y en a au moins un en CHF. */
 const pillar3aBalance = ref<{ total: number; accountCount: number; otherCurrencyCount: number } | null>(null);
 /** Durée de consommation du 3a proposée : celle des réglages (`pillar3aSpreadYears`). */
@@ -66,12 +72,17 @@ const input = computed<RetirementInput>(() => ({
     gender: gender.value,
     avsMonthlyPension: amountOf(avsText.value),
     lppAnnualPension: lppMode.value === 'pension' ? amountOf(lppPensionText.value) : 0,
-    lppCapital: lppMode.value === 'capital' ? amountOf(lppCapitalText.value) : 0,
-    lppConversionRatePercent: lppMode.value === 'capital' ? amountOf(lppRateText.value) : 0,
+    lppCapital: lppMode.value === 'pension' ? 0 : amountOf(lppCapitalText.value),
+    lppConversionRatePercent: lppMode.value === 'pension' ? 0 : amountOf(lppRateText.value),
     pillar3aCapital: amountOf(pillar3aText.value),
     pillar3aSpreadYears: spreadText.value.trim() === '' ? null : Number(spreadText.value),
     monthlyExpensesOverride: expensesText.value.trim() === '' ? null : amountOf(expensesText.value),
-    expectedReturnPercent: amountOf(returnText.value)
+    expectedReturnPercent: amountOf(returnText.value),
+    annualSalary: amountOf(salaryText.value),
+    pillar3aAnnualContribution: amountOf(pillar3aContributionText.value),
+    pillar3aReturnPercent: amountOf(pillar3aReturnText.value),
+    inflationPercent: amountOf(inflationText.value),
+    lppCapitalIsCurrent: lppMode.value === 'current'
 }));
 
 const untouched = computed(() => birthYearText.value.trim() === '');
@@ -80,7 +91,8 @@ const hasIssue = computed(() => !untouched.value && retirementInputIssue(input.v
 const genderItems = computed(() => RETIREMENT_GENDERS.map((value) => ({ title: t(`retirement.gender.${value}`), value })));
 const lppModeItems = computed(() => [
     { title: t('retirement.lppMode.pension'), value: 'pension' },
-    { title: t('retirement.lppMode.capital'), value: 'capital' }
+    { title: t('retirement.lppMode.capital'), value: 'capital' },
+    { title: t('retirement.lppMode.current'), value: 'current' }
 ]);
 
 function money(amount: number): string {
@@ -94,8 +106,9 @@ function applyInput(i: RetirementInput) {
     birthYearText.value = String(i.birthYear);
     gender.value = i.gender;
     avsText.value = asText(i.avsMonthlyPension);
-    if (i.lppAnnualPension === 0 && i.lppCapital > 0) {
-        lppMode.value = 'capital';
+    salaryText.value = asText(i.annualSalary);
+    if (i.lppCapitalIsCurrent || (i.lppAnnualPension === 0 && i.lppCapital > 0)) {
+        lppMode.value = i.lppCapitalIsCurrent ? 'current' : 'capital';
         lppCapitalText.value = asText(i.lppCapital);
         lppRateText.value = asText(i.lppConversionRatePercent);
         lppPensionText.value = '';
@@ -106,6 +119,9 @@ function applyInput(i: RetirementInput) {
         lppRateText.value = '';
     }
     pillar3aText.value = asText(i.pillar3aCapital);
+    pillar3aContributionText.value = asText(i.pillar3aAnnualContribution);
+    pillar3aReturnText.value = asText(i.pillar3aReturnPercent);
+    inflationText.value = asText(i.inflationPercent);
     spreadText.value = i.pillar3aSpreadYears === null ? '' : String(i.pillar3aSpreadYears);
     expensesText.value = i.monthlyExpensesOverride === null ? '' : String(i.monthlyExpensesOverride);
     returnText.value = asText(i.expectedReturnPercent);
@@ -256,6 +272,19 @@ const ageText = computed(() => {
                         <AppSelect id="retire-gender" v-model="gender" :items="genderItems" hide-details />
                         <p class="retire__muted">{{ t('retirement.genderHint') }}</p>
                     </div>
+                    <div class="su-field">
+                        <label for="retire-salary" class="su-field__label">{{ t('retirement.salaryLabel') }}</label>
+                        <v-text-field
+                            id="retire-salary"
+                            v-model="salaryText"
+                            inputmode="decimal"
+                            color="primary"
+                            variant="outlined"
+                            hide-details
+                            :suffix="currency"
+                        />
+                        <p class="retire__muted">{{ t('retirement.salaryHint') }}</p>
+                    </div>
                 </div>
             </section>
 
@@ -297,7 +326,9 @@ const ageText = computed(() => {
                     </div>
                     <template v-else>
                         <div class="su-field">
-                            <label for="retire-lpp-capital" class="su-field__label">{{ t('retirement.lppCapitalLabel') }}</label>
+                            <label for="retire-lpp-capital" class="su-field__label">
+                                {{ lppMode === 'current' ? t('retirement.lppCurrentCapitalLabel') : t('retirement.lppCapitalLabel') }}
+                            </label>
                             <v-text-field
                                 id="retire-lpp-capital"
                                 v-model="lppCapitalText"
@@ -307,7 +338,9 @@ const ageText = computed(() => {
                                 hide-details
                                 :suffix="currency"
                             />
-                            <p class="retire__muted">{{ t('retirement.lppCapitalHint') }}</p>
+                            <p class="retire__muted">
+                                {{ lppMode === 'current' ? t('retirement.lppCurrentCapitalHint') : t('retirement.lppCapitalHint') }}
+                            </p>
                         </div>
                         <div class="su-field">
                             <label for="retire-lpp-rate" class="su-field__label">{{ t('retirement.lppRateLabel') }}</label>
@@ -320,7 +353,9 @@ const ageText = computed(() => {
                                 hide-details
                                 :placeholder="lppRatePlaceholder"
                             />
-                            <p class="retire__muted">{{ t('retirement.lppRateHint') }}</p>
+                            <p class="retire__muted">
+                                {{ lppMode === 'current' ? t('retirement.lppRateCurrentHint') : t('retirement.lppRateHint') }}
+                            </p>
                         </div>
                     </template>
                     <div class="su-field">
@@ -349,6 +384,32 @@ const ageText = computed(() => {
                                 }}
                             </template>
                         </p>
+                    </div>
+                    <div class="su-field">
+                        <label for="retire-3a-contribution" class="su-field__label">{{ t('retirement.pillar3aContributionLabel') }}</label>
+                        <v-text-field
+                            id="retire-3a-contribution"
+                            v-model="pillar3aContributionText"
+                            inputmode="decimal"
+                            color="primary"
+                            variant="outlined"
+                            hide-details
+                            :suffix="currency"
+                        />
+                        <p class="retire__muted">{{ t('retirement.pillar3aContributionHint') }}</p>
+                    </div>
+                    <div class="su-field">
+                        <label for="retire-3a-return" class="su-field__label">{{ t('retirement.pillar3aReturnLabel') }}</label>
+                        <v-text-field
+                            id="retire-3a-return"
+                            v-model="pillar3aReturnText"
+                            inputmode="decimal"
+                            color="primary"
+                            variant="outlined"
+                            hide-details
+                            placeholder="0"
+                        />
+                        <p class="retire__muted">{{ t('retirement.pillar3aReturnHint') }}</p>
                     </div>
                     <div class="su-field">
                         <label for="retire-spread" class="su-field__label">{{ t('retirement.spreadLabel') }}</label>
@@ -393,6 +454,19 @@ const ageText = computed(() => {
                         />
                         <p class="retire__muted">{{ t('retirement.returnHint') }}</p>
                     </div>
+                    <div class="su-field">
+                        <label for="retire-inflation" class="su-field__label">{{ t('retirement.inflationLabel') }}</label>
+                        <v-text-field
+                            id="retire-inflation"
+                            v-model="inflationText"
+                            inputmode="decimal"
+                            color="primary"
+                            variant="outlined"
+                            hide-details
+                            placeholder="0"
+                        />
+                        <p class="retire__muted">{{ t('retirement.inflationHint') }}</p>
+                    </div>
                 </div>
 
                 <p v-if="hasIssue" class="retire__error" role="alert">{{ t('retirement.issue') }}</p>
@@ -419,7 +493,8 @@ const ageText = computed(() => {
                                 t(`retirement.warning.${code}`, {
                                     min: money(result.avsPensionMin),
                                     max: money(result.avsPensionMax),
-                                    rate: result.lppMinConversionRatePercent
+                                    rate: result.lppMinConversionRatePercent,
+                                    contribution: money(result.pillar3aProjection?.annualContribution ?? 0)
                                 })
                             }}
                         </li>
@@ -466,6 +541,35 @@ const ageText = computed(() => {
                             </tbody>
                         </table>
                     </div>
+                    <p v-if="result.lppProjection" class="retire__muted" data-test="retire-lpp-projection">
+                        {{
+                            t('retirement.lppProjectionLine', {
+                                capital: money(result.lppProjection.projectedCapital),
+                                salary: money(result.lppProjection.coordinatedSalary),
+                                interest: result.lppProjection.interestRatePercent,
+                                conversion: result.lppProjection.conversionRatePercent
+                            })
+                        }}
+                    </p>
+                    <p v-if="result.pillar3aProjection" class="retire__muted" data-test="retire-3a-projection">
+                        {{
+                            t('retirement.pillar3aProjectionLine', {
+                                capital: money(result.pillar3aProjection.projectedCapital),
+                                contribution: money(result.pillar3aProjection.annualContribution),
+                                rate: result.pillar3aProjection.returnPercent
+                            })
+                        }}
+                    </p>
+                    <p v-if="result.input.inflationPercent > 0" class="retire__muted">
+                        {{ t('retirement.amountsTodayNote', { rate: result.input.inflationPercent }) }}
+                    </p>
+
+                    <template v-if="result.limits.length">
+                        <h3 class="retire__subhead">{{ t('retirement.limitsTitle') }}</h3>
+                        <ul class="retire__how" data-test="retire-limits">
+                            <li v-for="code in result.limits" :key="code">{{ t(`retirement.limit.${code}`) }}</li>
+                        </ul>
+                    </template>
 
                     <template v-if="result.savings">
                         <h3 class="retire__subhead">{{ t('retirement.savingsTitle') }}</h3>
@@ -521,6 +625,7 @@ const ageText = computed(() => {
                 </header>
                 <ul class="retire__how">
                     <li>{{ t('retirement.howTotal') }}</li>
+                    <li>{{ t('retirement.howLpp') }}</li>
                     <li>{{ t('retirement.howExpenses') }}</li>
                     <li>{{ t('retirement.howSavings') }}</li>
                     <li>{{ t('retirement.howNotCounted') }}</li>

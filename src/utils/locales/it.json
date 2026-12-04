@@ -619,12 +619,12 @@
             "empty": "Ancora nessun estratto.",
             "emptyHint": "Aggiunga il saldo visualizzato dalla sua banca per seguire le differenze.",
             "latestDeclared": "Ultimo saldo dichiarato",
-            "diff": "Differenza rispetto al saldo calcolato",
+            "diff": "Differenza rispetto al saldo calcolato a quella data",
             "diffShort": "Differenza",
             "matched": "Aggiornato",
             "mismatch": "Differenza rilevata",
             "summaryTitle": "Sintesi",
-            "summarySubtitle": "Ultimo saldo dichiarato e differenza rispetto al saldo calcolato.",
+            "summarySubtitle": "Ultimo saldo dichiarato e differenza rispetto al saldo calcolato alla sua data.",
             "history": "Cronologia",
             "loadMore": "Carica altro",
             "createdBy": "Da {name}",
@@ -1605,7 +1605,7 @@
     },
     "retirement": {
         "title": "Simulatore pensione",
-        "subtitle": "Le sue rendite note a confronto con il suo tenore di vita attuale.",
+        "subtitle": "Le sue rendite AVS, LPP e 3a proiettate rispetto al suo tenore di vita attuale.",
         "intro": "Inserisca le cifre dei suoi documenti ufficiali: l'estratto conto AVS, il certificato della sua cassa pensione e i suoi averi del pilastro 3a. Il simulatore confronta il totale con le sue spese mensili e indica eventualmente quanto manca.",
         "estimateNote": "Stima senza valore legale: fanno fede le casse AVS e LPP. Non è una consulenza in materia di previdenza.",
         "stepPerson": "1. Lei",
@@ -1625,7 +1625,8 @@
         "lppModeLabel": "Il suo certificato LPP indica",
         "lppMode": {
             "pension": "Una rendita annua proiettata",
-            "capital": "Un capitale proiettato"
+            "capital": "Un capitale proiettato",
+            "current": "Solo il mio avere attuale"
         },
         "lppPensionLabel": "Rendita LPP annua proiettata",
         "lppPensionHint": "Rendita annua all'età di pensionamento, secondo il suo certificato. Lasci vuoto se non ha una LPP.",
@@ -1655,7 +1656,9 @@
             "avsAboveMax": "La rendita AVS inserita supera il massimo dell'anno ({max} al mese): la verifichi o inserisca le cifre di una sola persona.",
             "avsBelowMin": "La rendita AVS inserita è inferiore al minimo di una rendita completa ({min} al mese): possibile in caso di lacune contributive, da verificare sull'estratto.",
             "lppRateBelowMinimum": "L'aliquota di conversione inserita è inferiore al minimo legale del {rate} %, che vale solo per la parte obbligatoria: conta l'aliquota della sua cassa.",
-            "noExpenses": "Non è nota alcuna spesa: inserisca le sue spese mensili per calcolare la differenza."
+            "noExpenses": "Non è nota alcuna spesa: inserisca le sue spese mensili per calcolare la differenza.",
+            "lppBelowEntryThreshold": "Il suo salario è sotto la soglia d’entrata LPP dell’anno: nessun accredito di vecchiaia obbligatorio è proiettato.",
+            "pillar3aContributionCapped": "Il versamento 3a supera l’importo massimo deducibile: è limitato a {contribution} all’anno."
         },
         "totalMonthly": "Rendita totale stimata",
         "totalNote": "Al mese, AVS + LPP + pilastro 3a ripartito.",
@@ -1685,10 +1688,32 @@
         "deletedOk": "Dati eliminati.",
         "saveFailed": "Il salvataggio non è riuscito.",
         "howTitle": "Come viene calcolato",
-        "howTotal": "Rendita totale al mese = AVS × 13 / 12, più la rendita LPP divisa per 12 (o capitale × aliquota di conversione), più il capitale 3a ripartito sulla durata scelta.",
+        "howTotal": "Rendita totale mensile = AVS × 13 / 12, più la rendita LPP divisa per 12 (o capitale × aliquota di conversione), più il capitale 3a proiettato ripartito sulla durata scelta.",
         "howExpenses": "Le spese sono la media dei mesi trascorsi (fino a 12, a partire dal primo mese con spese), a meno che non le inserisca lei.",
         "howSavings": "Capitale mancante = differenza mensile × 12 × anni di ripartizione. Il risparmio mensile è un versamento costante fino all'età di riferimento, al rendimento ipotizzato.",
-        "howNotCounted": "Non considerati: calcolo della rendita AVS dagli anni di contribuzione, coppia, pensionamento anticipato o posticipato, riscatti LPP, imposte e inflazione."
+        "howNotCounted": "Non considerati: rendita AVS dagli anni di contribuzione, coppie, pensionamento anticipato o differito, riscatti LPP, parte sovraobbligatoria, imposta sulle prestazioni in capitale.",
+        "salaryLabel": "Salario annuo lordo (AVS)",
+        "salaryHint": "Facoltativo. Serve a proiettare l’avere LPP obbligatorio e a limitare i versamenti 3a. Lasci vuoto se non lo conosce.",
+        "lppCurrentCapitalLabel": "Avere di vecchiaia attuale",
+        "lppCurrentCapitalHint": "Avere LPP di oggi, secondo il certificato. Viene proiettato fino all’età di riferimento al minimo legale, con il suo salario.",
+        "lppRateCurrentHint": "Quello della sua cassa. Lasci vuoto per il minimo legale della parte obbligatoria.",
+        "pillar3aContributionLabel": "Versamento 3a all’anno",
+        "pillar3aContributionHint": "Facoltativo. Versato ogni anno fino al pensionamento, al massimo l’importo deducibile dell’anno.",
+        "pillar3aReturnLabel": "Rendimento annuo ipotizzato del 3a (%)",
+        "pillar3aReturnHint": "Conto 3a o titoli 3a: un’ipotesi, non una promessa. Lasci vuoto per 0 %.",
+        "inflationLabel": "Rincaro annuo ipotizzato (%)",
+        "inflationHint": "Gli importi sono allora espressi in franchi di oggi. Lasci vuoto per 0 %.",
+        "limitsTitle": "Limiti di questa stima",
+        "limit": {
+            "inflationNotIncluded": "Senza rincaro, gli importi futuri non sono riportati in franchi di oggi.",
+            "capitalTaxNotIncluded": "Il 3a è versato in capitale: l’imposta cantonale su questo prelievo non è dedotta.",
+            "lppMandatoryMinimum": "L’avere LPP è proiettato al minimo legale (parte obbligatoria): la sua cassa può fare di più.",
+            "lppCreditsNotProjected": "Senza salario, sono proiettati solo gli interessi dell’avere LPP, non gli accrediti futuri."
+        },
+        "lppProjectionLine": "Avere LPP proiettato all’età di riferimento: {capital} (salario coordinato {salary}, interesse minimo {interest} %, conversione al {conversion} %).",
+        "pillar3aProjectionLine": "Capitale 3a proiettato all’età di riferimento: {capital} (versamento di {contribution} all’anno, rendimento del {rate} %).",
+        "amountsTodayNote": "Importi in franchi di oggi, con un rincaro del {rate} % all’anno.",
+        "howLpp": "Avere LPP attuale: proiettato mese per mese con gli accrediti di vecchiaia legali (7, 10, 15 poi 18 % del salario coordinato secondo l’età) e il tasso d’interesse minimo fissato dal Consiglio federale, poi convertito in rendita. Soglie e tassi provengono dai parametri legali svizzeri dell’anno."
     },
     "compoundInterest": {
         "title": "Calcolatore dell'interesse composto",
@@ -1805,7 +1830,7 @@
         "cantonFederal": "Solo Confederazione",
         "cantonAll": "Tutti i Cantoni del catalogo",
         "cantonHint": "Il suo Cantone è preselezionato quando figura nel catalogo.",
-        "cantonNotCovered": "Gli aiuti del suo Cantone ({canton}) non sono ancora nel catalogo: vengono mostrati solo gli aiuti federali. Scelga un Cantone romando per vedere i suoi aiuti.",
+        "cantonNotCovered": "Gli aiuti del suo Cantone ({canton}) non sono ancora nel catalogo: vengono mostrati solo gli aiuti federali. Scelga un Cantone dall’elenco per vedere i suoi aiuti.",
         "themeLabel": "Tema",
         "themeAll": "Tutti i temi",
         "searchLabel": "Ricerca",
@@ -2636,6 +2661,19 @@
         }
     },
     "transactionsPage": {
+        "internalTransfer": {
+            "title": "Bonifico interno",
+            "linked": "Collegato a {leg}.",
+            "linkedHint": "Nessuna delle due operazioni conta come spesa o come entrata.",
+            "unlink": "Annulla il bonifico",
+            "link": "Collega",
+            "candidates": "Probabile operazione corrispondente su un altro dei suoi conti:",
+            "failed": "Azione impossibile per il momento.",
+            "detect": "Trova i bonifici interni",
+            "detectHint": "Collega spese ed entrate dello stesso importo passate tra i suoi conti a pochi giorni di distanza.",
+            "detected": "Nessun bonifico interno collegato | 1 bonifico interno collegato | {count} bonifici interni collegati",
+            "noneDetected": "Nessun nuovo bonifico interno trovato."
+        },
         "reimbursements": {
             "title": "Rimborsi",
             "invoiceSummary": "Rimborsato: {reimbursed} · A carico: {net}",
@@ -3316,6 +3354,7 @@
             "templateSaved": "Modello salvato. Sarà proposto alla prossima importazione.",
             "entitiesCreated": "{list} | {list} creato | {list} creati",
             "recurrencesDetected": "Nessuna ricorrenza rilevata | 1 ricorrenza rilevata nella sua cronologia | {count} ricorrenze rilevate nella sua cronologia",
+            "internalTransfersLinked": "Nessun bonifico interno riconosciuto | 1 bonifico interno riconosciuto: non conta né come spesa né come entrata | {count} bonifici interni riconosciuti: non contano né come spese né come entrate",
             "recurrencesTitle": "Nessuna ricorrenza da seguire | 1 ricorrenza da seguire? | {count} ricorrenze da seguire?",
             "recurrencesHint": "Queste operazioni tornano regolarmente su questo conto. Crei la ricorrenza per anticipare le prossime scadenze."
         },
@@ -4267,6 +4306,7 @@
             "profilePictureVisibility": "Visibilità della foto",
             "friendRequestsFrom": "Richieste di amicizia",
             "discoverableInSearch": "Visibile nella ricerca",
+            "discoverableInSearchHint": "Disattivato per impostazione predefinita. Lo attivi affinché altre persone possano trovarla e inviarle una richiesta di amicizia.",
             "visibility": {
                 "public": "Pubblico",
                 "friends": "Amici",
@@ -6796,7 +6836,8 @@
             "none": "Nessun versamento rilevato quest'anno (bonifico verso un conto 3a, o natura «pilastro 3a» confermata su una transazione).",
             "limit": "limite {max}, restano {remaining}",
             "limitPercent": "{percent} % del reddito",
-            "noLimit": "Limite non visualizzato: il profilo del Cantone non è ancora stato verificato.",
+            "noLimit": "Limite non visualizzato: quest'anno non è ancora nel catalogo dei parametri legali.",
+            "federalLimits": "Limiti federali (OPP 3), uguali in tutti i Cantoni. Quello applicabile dipende dall'affiliazione a una cassa pensioni.",
             "certificate": "L'importo deducibile è quello dell'attestazione annuale della fondazione: lo confronti con il versato.",
             "appliesTo": {
                 "employeeWithPillar2": "Con 2° pilastro",

@@ -205,6 +205,8 @@ export type TaxSuggestionSource = 'recurringIncome' | 'recurringExpense' | 'tran
 export interface TaxSuggestionSourceItem {
     publicId: string;
     name: string;
+    /** Sorte de fiche (`account`, `asset`, `liability`, `transaction`) quand une ligne mêle plusieurs sortes d'éléments. */
+    kind?: TaxSuggestionSource | null;
 }
 
 /**
@@ -255,7 +257,7 @@ export interface TaxPillar3aContribution {
     basis: 'account' | 'nature';
 }
 
-/** Plafond issu d'un profil cantonal relu ; `remaining` est le reste avant ce plafond (information, pas une déduction). */
+/** Plafond 3a (profil cantonal relu ou plafond fédéral) ; `remaining` est le reste avant ce plafond (information, pas une déduction). */
 export interface TaxPillar3aLimit {
     appliesTo: string;
     maxAmount: number | null;
@@ -339,7 +341,10 @@ export interface TaxMedical {
     unlinkedReimbursements: { transactionPublicId: string; label: string; date: string; amount: number }[];
 }
 
-/** « 3a de l'année » : versé, plafonds du canton (vides tant que le profil n'est pas relu) et versements. */
+/**
+ * « 3a de l'année » : versé, plafonds et versements. Plafonds du profil relu du canton (`canton`), sinon plafonds
+ * fédéraux du catalogue des paramètres légaux (`federal`) ; vides si l'année n'y figure pas.
+ */
 export interface TaxPillar3a {
     year: number;
     canton: string;
@@ -348,6 +353,7 @@ export interface TaxPillar3a {
     limitsAvailable: boolean;
     limits: TaxPillar3aLimit[];
     contributions: TaxPillar3aContribution[];
+    limitsOrigin?: 'canton' | 'federal' | null;
 }
 
 export interface TaxReturnCreated {

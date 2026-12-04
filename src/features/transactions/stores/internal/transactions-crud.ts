@@ -16,6 +16,7 @@ import {
     listCacheKey,
     normalizeListQuery,
     parseListCacheKey,
+    serverListFilters,
     type TransactionsState
 } from '@/features/transactions/stores/internal/transactions-state';
 
@@ -182,6 +183,7 @@ export function createTransactionsCrud(state: TransactionsState) {
                             from: normalized.from ?? undefined,
                             to: normalized.to ?? undefined,
                             search: normalized.search ?? undefined,
+                            ...serverListFilters(normalized),
                             page: 1,
                             pageSize: query.pageSize ?? userListPageSize()
                         });
@@ -255,6 +257,7 @@ export function createTransactionsCrud(state: TransactionsState) {
                 from: query.from ?? undefined,
                 to: query.to ?? undefined,
                 search: query.search ?? undefined,
+                ...serverListFilters(query),
                 page: nextPage,
                 pageSize: size
             });
@@ -495,6 +498,7 @@ export function createTransactionsCrud(state: TransactionsState) {
                 from: current.from ?? undefined,
                 to: current.to ?? undefined,
                 search: current.search ?? undefined,
+                ...serverListFilters(current),
                 pageSize: pageSize.value || userListPageSize(),
                 force: true
             }).catch(() => undefined);
@@ -550,6 +554,7 @@ export function createTransactionsCrud(state: TransactionsState) {
             from: current.from ?? undefined,
             to: current.to ?? undefined,
             search: current.search ?? undefined,
+            ...serverListFilters(current),
             pageSize: pageSize.value || userListPageSize(),
             force
         }).catch(() => undefined);

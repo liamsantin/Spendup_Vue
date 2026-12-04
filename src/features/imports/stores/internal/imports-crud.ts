@@ -289,7 +289,8 @@ export function createImportsCrud(state: ImportsState, deps: CrudDeps) {
                 createdTransactions: result.createdTransactions,
                 createdTiers,
                 createdPaymentMethods,
-                detectedRecurrences: result.detectedRecurrences ?? 0
+                detectedRecurrences: result.detectedRecurrences ?? 0,
+                linkedInternalTransfers: result.linkedInternalTransfers ?? 0
             };
         });
     }

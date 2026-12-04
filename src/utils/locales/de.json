@@ -619,12 +619,12 @@
             "empty": "Noch keine Auszüge.",
             "emptyHint": "Erfassen Sie den Saldo Ihrer Bank, um Abweichungen zu verfolgen.",
             "latestDeclared": "Zuletzt erfasster Saldo",
-            "diff": "Abweichung vom berechneten Saldo",
+            "diff": "Abweichung vom berechneten Saldo an diesem Datum",
             "diffShort": "Abweichung",
             "matched": "Aktuell",
             "mismatch": "Abweichung erkannt",
             "summaryTitle": "Zusammenfassung",
-            "summarySubtitle": "Zuletzt erfasster Saldo und Abweichung vom berechneten Saldo.",
+            "summarySubtitle": "Zuletzt erfasster Saldo und Abweichung vom an diesem Datum berechneten Saldo.",
             "history": "Verlauf",
             "loadMore": "Mehr laden",
             "createdBy": "Von {name}",
@@ -1605,7 +1605,7 @@
     },
     "retirement": {
         "title": "Pensionierungssimulator",
-        "subtitle": "Ihre bekannten Renten im Vergleich zu Ihrem heutigen Lebensstandard.",
+        "subtitle": "Ihre projizierten AHV-, BVG- und 3a-Renten im Vergleich zu Ihrem heutigen Lebensstandard.",
         "intro": "Geben Sie die Zahlen aus Ihren offiziellen Dokumenten ein: den AHV-Kontoauszug, den Ausweis Ihrer Pensionskasse und Ihre Guthaben der Säule 3a. Der Simulator vergleicht das Total mit Ihren monatlichen Ausgaben und zeigt gegebenenfalls, was fehlt.",
         "estimateNote": "Schätzung ohne rechtliche Gültigkeit: Massgebend sind die AHV- und BVG-Kassen. Dies ist keine Vorsorgeberatung.",
         "stepPerson": "1. Sie",
@@ -1625,7 +1625,8 @@
         "lppModeLabel": "Ihr BVG-Ausweis gibt an",
         "lppMode": {
             "pension": "Eine projizierte Jahresrente",
-            "capital": "Ein projiziertes Kapital"
+            "capital": "Ein projiziertes Kapital",
+            "current": "Nur mein heutiges Guthaben"
         },
         "lppPensionLabel": "Projizierte jährliche BVG-Rente",
         "lppPensionHint": "Jahresrente im Pensionierungsalter gemäss Ihrem Ausweis. Leer lassen, wenn Sie keine BVG haben.",
@@ -1655,7 +1656,9 @@
             "avsAboveMax": "Die eingegebene AHV-Rente übersteigt das Maximum des Jahres ({max} pro Monat): Prüfen Sie sie oder geben Sie die Zahlen einer einzigen Person ein.",
             "avsBelowMin": "Die eingegebene AHV-Rente liegt unter dem Minimum einer Vollrente ({min} pro Monat): bei Beitragslücken möglich, im Auszug zu prüfen.",
             "lppRateBelowMinimum": "Der eingegebene Umwandlungssatz liegt unter dem gesetzlichen Minimum von {rate} %, das nur für den obligatorischen Teil gilt: Massgebend ist der Satz Ihrer Kasse.",
-            "noExpenses": "Es sind keine Ausgaben bekannt: Geben Sie Ihre monatlichen Ausgaben ein, um die Differenz zu berechnen."
+            "noExpenses": "Es sind keine Ausgaben bekannt: Geben Sie Ihre monatlichen Ausgaben ein, um die Differenz zu berechnen.",
+            "lppBelowEntryThreshold": "Ihr Lohn liegt unter der BVG-Eintrittsschwelle des Jahres: Es werden keine obligatorischen Altersgutschriften projiziert.",
+            "pillar3aContributionCapped": "Die 3a-Einzahlung übersteigt den abzugsfähigen Maximalbetrag: Sie wird auf {contribution} pro Jahr begrenzt."
         },
         "totalMonthly": "Geschätzte Gesamtrente",
         "totalNote": "Pro Monat, AHV + BVG + verteilte Säule 3a.",
@@ -1685,10 +1688,32 @@
         "deletedOk": "Eingaben gelöscht.",
         "saveFailed": "Das Speichern ist fehlgeschlagen.",
         "howTitle": "Wie es berechnet wird",
-        "howTotal": "Gesamtrente pro Monat = AHV × 13 / 12, plus BVG-Rente geteilt durch 12 (oder Kapital × Umwandlungssatz), plus das über die gewählte Dauer verteilte 3a-Kapital.",
+        "howTotal": "Gesamtrente pro Monat = AHV × 13 / 12, plus BVG-Rente geteilt durch 12 (oder Kapital × Umwandlungssatz), plus das projizierte 3a-Kapital, verteilt über die gewählte Dauer.",
         "howExpenses": "Die Ausgaben sind der Durchschnitt Ihrer vergangenen Monate (bis zu 12, ab dem ersten Monat mit Ausgaben), ausser Sie geben sie selbst ein.",
         "howSavings": "Fehlendes Kapital = monatliche Differenz × 12 × Verteilungsjahre. Das monatliche Sparen ist eine konstante Einzahlung bis zum Referenzalter, zur angenommenen Rendite.",
-        "howNotCounted": "Nicht berücksichtigt: Berechnung der AHV-Rente aus Ihren Beitragsjahren, Ehepaar, Vorbezug oder Aufschub, BVG-Einkäufe, Steuern und Inflation."
+        "howNotCounted": "Nicht berücksichtigt: AHV-Rente aus Ihren Beitragsjahren, Ehepaare, Vorbezug oder Aufschub, BVG-Einkäufe, überobligatorischer Teil, Steuer auf Kapitalleistungen.",
+        "salaryLabel": "Bruttojahreslohn (AHV)",
+        "salaryHint": "Freiwillig. Dient zur Projektion Ihres obligatorischen BVG-Guthabens und zur Begrenzung Ihrer 3a-Einzahlungen. Leer lassen, wenn Sie ihn nicht kennen.",
+        "lppCurrentCapitalLabel": "Heutiges Altersguthaben",
+        "lppCurrentCapitalHint": "BVG-Guthaben von heute gemäss Ausweis. Es wird mit Ihrem Lohn zum gesetzlichen Minimum bis zum Referenzalter projiziert.",
+        "lppRateCurrentHint": "Der Satz Ihrer Kasse. Leer lassen für das gesetzliche Minimum des obligatorischen Teils.",
+        "pillar3aContributionLabel": "3a-Einzahlung pro Jahr",
+        "pillar3aContributionHint": "Freiwillig. Jedes Jahr bis zur Pensionierung einbezahlt, höchstens der abzugsfähige Maximalbetrag des Jahres.",
+        "pillar3aReturnLabel": "Angenommene jährliche 3a-Rendite (%)",
+        "pillar3aReturnHint": "3a-Konto oder 3a-Wertschriften: eine Annahme, kein Versprechen. Leer lassen für 0 %.",
+        "inflationLabel": "Angenommene jährliche Teuerung (%)",
+        "inflationHint": "Die Beträge werden dann in heutigen Franken angezeigt. Leer lassen für 0 %.",
+        "limitsTitle": "Grenzen dieser Schätzung",
+        "limit": {
+            "inflationNotIncluded": "Ohne Teuerung werden künftige Beträge nicht in heutige Franken umgerechnet.",
+            "capitalTaxNotIncluded": "Die Säule 3a wird als Kapital ausbezahlt: Die kantonale Steuer auf diesen Bezug ist nicht abgezogen.",
+            "lppMandatoryMinimum": "Das BVG-Guthaben wird zum gesetzlichen Minimum (obligatorischer Teil) projiziert: Ihre Kasse kann mehr leisten.",
+            "lppCreditsNotProjected": "Ohne Lohn werden nur die Zinsen Ihres BVG-Guthabens projiziert, keine künftigen Altersgutschriften."
+        },
+        "lppProjectionLine": "Projiziertes BVG-Guthaben im Referenzalter: {capital} (koordinierter Lohn {salary}, Mindestzins {interest} %, Umwandlung zu {conversion} %).",
+        "pillar3aProjectionLine": "Projiziertes 3a-Kapital im Referenzalter: {capital} (Einzahlung von {contribution} pro Jahr, Rendite von {rate} %).",
+        "amountsTodayNote": "Beträge in heutigen Franken, mit einer Teuerung von {rate} % pro Jahr.",
+        "howLpp": "Heutiges BVG-Guthaben: Monat für Monat projiziert mit den gesetzlichen Altersgutschriften (je nach Alter 7, 10, 15 und 18 % des koordinierten Lohns) und dem vom Bundesrat festgelegten Mindestzins, dann in eine Rente umgewandelt. Schwellen und Sätze stammen aus den Schweizer gesetzlichen Parametern des Jahres."
     },
     "compoundInterest": {
         "title": "Zinseszinsrechner",
@@ -1805,7 +1830,7 @@
         "cantonFederal": "Nur Bund",
         "cantonAll": "Alle Kantone im Katalog",
         "cantonHint": "Ihr Kanton ist vorausgewählt, wenn er im Katalog enthalten ist.",
-        "cantonNotCovered": "Die Leistungen Ihres Kantons ({canton}) sind noch nicht im Katalog: Es werden nur die Bundesleistungen angezeigt. Wählen Sie einen Westschweizer Kanton, um seine Leistungen zu sehen.",
+        "cantonNotCovered": "Die Leistungen Ihres Kantons ({canton}) sind noch nicht im Katalog: Es werden nur die Bundesleistungen angezeigt. Wählen Sie einen Kanton aus der Liste, um seine Leistungen zu sehen.",
         "themeLabel": "Thema",
         "themeAll": "Alle Themen",
         "searchLabel": "Suche",
@@ -2636,6 +2661,19 @@
         }
     },
     "transactionsPage": {
+        "internalTransfer": {
+            "title": "Interne Überweisung",
+            "linked": "Verknüpft mit {leg}.",
+            "linkedHint": "Keine der beiden Buchungen zählt als Ausgabe oder Einnahme.",
+            "unlink": "Überweisung aufheben",
+            "link": "Verknüpfen",
+            "candidates": "Wahrscheinliche Gegenbuchung auf einem anderen Ihrer Konten:",
+            "failed": "Aktion derzeit nicht möglich.",
+            "detect": "Interne Überweisungen finden",
+            "detectHint": "Verknüpft Ausgaben und Einnahmen mit gleichem Betrag, die innert weniger Tage zwischen Ihren Konten gebucht wurden.",
+            "detected": "Keine interne Überweisung verknüpft | 1 interne Überweisung verknüpft | {count} interne Überweisungen verknüpft",
+            "noneDetected": "Keine neue interne Überweisung gefunden."
+        },
         "reimbursements": {
             "title": "Rückerstattungen",
             "invoiceSummary": "Zurückerstattet: {reimbursed} · Selbst getragen: {net}",
@@ -3316,6 +3354,7 @@
             "templateSaved": "Vorlage gespeichert. Sie wird beim nächsten Import vorgeschlagen.",
             "entitiesCreated": "{list} | {list} erstellt | {list} erstellt",
             "recurrencesDetected": "Keine wiederkehrende Zahlung erkannt | 1 wiederkehrende Zahlung in Ihrem Verlauf erkannt | {count} wiederkehrende Zahlungen in Ihrem Verlauf erkannt",
+            "internalTransfersLinked": "Keine interne Überweisung erkannt | 1 interne Überweisung erkannt: Sie zählt weder als Ausgabe noch als Einnahme | {count} interne Überweisungen erkannt: Sie zählen weder als Ausgaben noch als Einnahmen",
             "recurrencesTitle": "Keine wiederkehrende Zahlung zu verfolgen | 1 wiederkehrende Zahlung verfolgen? | {count} wiederkehrende Zahlungen verfolgen?",
             "recurrencesHint": "Diese Buchungen kommen regelmässig auf diesem Konto vor. Erstellen Sie die wiederkehrende Zahlung, um die nächsten Fälligkeiten vorwegzunehmen."
         },
@@ -4267,6 +4306,7 @@
             "profilePictureVisibility": "Sichtbarkeit des Fotos",
             "friendRequestsFrom": "Freundschaftsanfragen",
             "discoverableInSearch": "In der Suche sichtbar",
+            "discoverableInSearchHint": "Standardmässig deaktiviert. Aktivieren Sie die Option, damit andere Personen Sie finden und Ihnen eine Freundschaftsanfrage senden können.",
             "visibility": {
                 "public": "Öffentlich",
                 "friends": "Freunde",
@@ -6796,7 +6836,8 @@
             "none": "In diesem Jahr keine Einzahlung erkannt (Überweisung auf ein 3a-Konto oder auf einer Transaktion bestätigte Art «Säule 3a»).",
             "limit": "Obergrenze {max}, verbleibend {remaining}",
             "limitPercent": "{percent} % des Einkommens",
-            "noLimit": "Obergrenze nicht angezeigt: Das Profil des Kantons wurde noch nicht geprüft.",
+            "noLimit": "Obergrenze nicht angezeigt: Dieses Jahr ist noch nicht im Katalog der gesetzlichen Parameter.",
+            "federalLimits": "Bundesrechtliche Obergrenzen (BVV 3), in allen Kantonen gleich. Welche gilt, hängt davon ab, ob Sie einer Pensionskasse angeschlossen sind.",
             "certificate": "Abziehbar ist der Betrag der Jahresbescheinigung der Stiftung: Vergleichen Sie ihn mit dem Einbezahlten.",
             "appliesTo": {
                 "employeeWithPillar2": "Mit 2. Säule",

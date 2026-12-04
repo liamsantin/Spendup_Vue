@@ -3,6 +3,7 @@ import type { Alias } from '@/features/aliases/types';
 import type { ImportTemplate } from '@/features/imports/types';
 import type { DemoImportJob } from '@/features/demo/imports/routes';
 import { clearDemoDeviceStorage } from '@/features/demo/device-storage';
+import { internalCounterpart, reimbursementParts } from '@/features/demo/flows';
 import type { Account, AccountType, Currency } from '@/features/accounts/types';
 import type { Bank } from '@/features/banks/types';
 import type { Asset, AssetValuation, VehicleMaintenance, VehicleMileage } from '@/features/assets/types';
@@ -980,21 +981,37 @@ function budgetCategoryIds(db: DemoDb, publicId: string | null): Set<string> | n
     return ids;
 }
 
-function spentForBudget(db: DemoDb, budget: Budget): number {
+/**
+ * Périmètre (comptes, devise, période, hors virements internes) et catégories d'un budget, comme l'API : sert au consommé
+ * et au filtre « budget » de la liste des transactions (C-F4).
+ */
+export function budgetMatchers(db: DemoDb, budget: Budget) {
     const familyAccounts = new Set(db.accounts.filter((a) => a.isFamily).map((a) => a.publicId));
     const onFamilyAccount = (tx: DemoDb['transactions'][number]) => tx.movements.some((m) => familyAccounts.has(m.accountPublicId));
     const ids = budgetCategoryIds(db, budget.categoryPublicId);
     // budget commun : toutes les dépenses des comptes communs ; budget personnel : hors comptes communs (comme l'API)
-    const inScope = budget.isFamily
-        ? (tx: DemoDb['transactions'][number]) => onFamilyAccount(tx)
-        : (tx: DemoDb['transactions'][number]) =>
-              !onFamilyAccount(tx) && (ids ? ids.has(tx.categoryPublicId ?? '') : tx.categoryPublicId == null);
-    return roundMoney(
-        db.transactions
-            .filter((tx) => tx.type === 'depense' && inScope(tx))
-            .filter((tx) => tx.operationDate >= budget.periodStart && tx.operationDate <= budget.periodEnd)
-            .reduce((sum, tx) => sum + (tx.amount ?? 0), 0)
-    );
+    const inCategory = (categoryPublicId: string | null | undefined) => budget.isFamily || !ids || ids.has(categoryPublicId ?? '');
+    const inScope = (tx: DemoDb['transactions'][number]) =>
+        (budget.isFamily ? onFamilyAccount(tx) : !onFamilyAccount(tx)) &&
+        tx.currency === budget.currency &&
+        tx.operationDate >= budget.periodStart &&
+        tx.operationDate <= budget.periodEnd &&
+        !internalCounterpart(db, tx);
+    return { inScope, inCategory };
+}
+
+function spentForBudget(db: DemoDb, budget: Budget): number {
+    const { inScope, inCategory } = budgetMatchers(db, budget);
+    // dépenses, moins la part reliée des remboursements arrivés dans la fenêtre (catégorie de la facture), comme l'API
+    const spent = db.transactions
+        .filter((tx) => tx.type === 'depense' && inScope(tx) && inCategory(tx.categoryPublicId))
+        .reduce((sum, tx) => sum + (tx.amount ?? 0), 0);
+    const reimbursed = db.transactions
+        .filter((tx) => tx.type === 'revenu' && inScope(tx))
+        .flatMap((tx) => reimbursementParts(db, tx))
+        .filter((part) => inCategory(part.categoryPublicId))
+        .reduce((sum, part) => sum + part.amount, 0);
+    return roundMoney(spent - reimbursed);
 }
 
 export function refreshBudgets(db: DemoDb): void {

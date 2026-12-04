@@ -202,12 +202,12 @@ const operator = LEGAL_OPERATOR;
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-6">
                         Si vous vous connectez uniquement avec Google, le Coffre s’active dès que vous définissez une phrase de Coffre ou un
-                        mot de passe, dans Réglages, Sécurité. Les champs du Coffre ne sont jamais partagés avec vos amis.
+                        mot de passe, dans Paramètres, Sécurité. Les champs du Coffre ne sont jamais partagés avec vos amis.
                     </p>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Code de récupération</h3>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Dans Réglages, Sécurité, vous pouvez générer un code de récupération. Il est affiché une seule fois : conservez-le
+                        Dans Paramètres, Sécurité, vous pouvez générer un code de récupération. Il est affiché une seule fois : conservez-le
                         en lieu sûr. En cas d’oubli du mot de passe, il permet de rouvrir votre Coffre.
                     </p>
                     <AppAlert type="warning" class="text-body-2 mb-0">
@@ -235,8 +235,8 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Les champs chiffrés par le Coffre restent illisibles, même pendant cet accès.</li>
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Vous retrouvez chaque accès dans Réglages, Sécurité, Accès techniques. Le registre de transparence, au même endroit,
-                        publie aussi les visites de la console d’administration.
+                        Vous retrouvez chaque accès dans Paramètres, Sécurité, Accès techniques. Le registre de transparence, au même
+                        endroit, publie aussi les visites de la console d’administration.
                     </p>
                 </section>
 
@@ -258,7 +258,7 @@ const operator = LEGAL_OPERATOR;
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Ces rappels sont calculés automatiquement, sur nos serveurs, avec vos seules données. Ce sont des indications, pas
-                        une décision : seul votre canton détermine vos droits. Vous pouvez les couper dans Réglages, Notifications, en
+                        une décision : seul votre canton détermine vos droits. Vous pouvez les couper dans Paramètres, Notifications, en
                         désactivant les alertes financières.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
@@ -387,7 +387,7 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Obtenir une copie des données qui vous concernent</li>
                         <li class="mb-2">Corriger des informations inexactes, directement dans l’application</li>
                         <li class="mb-2">
-                            Recevoir vos données dans un format réutilisable : téléchargement direct dans Réglages, Confidentialité («
+                            Recevoir vos données dans un format réutilisable : téléchargement direct dans Paramètres, Confidentialité («
                             Exporter mes données », un export par heure), ou sur demande
                         </li>
                         <li class="mb-2">Vous opposer à un traitement ou demander sa limitation</li>
@@ -406,8 +406,8 @@ const operator = LEGAL_OPERATOR;
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">12. Suppression du compte</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Vous pouvez supprimer votre compte vous-même, dans Réglages, Compte. La suppression est définitive : votre compte et
-                        toutes les données associées sont effacés.
+                        Vous pouvez supprimer votre compte vous-même, dans Paramètres, Compte. La suppression est définitive : votre compte
+                        et toutes les données associées sont effacés.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Une copie peut subsister dans les sauvegardes chiffrées jusqu’à leur expiration, au plus tard 12 mois après.

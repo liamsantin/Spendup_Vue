@@ -36,13 +36,7 @@ import { downloadCsv } from '@/utils/helpers/csv';
 import { amountSignOf, signedTransactionAmount } from '@/features/transactions/composables/useTransactionRowDisplay';
 import { withAmountSign } from '@/features/accounts/format';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
-import {
-    TRANSACTION_PAGE_SIZE_MAX,
-    TRANSACTION_SEARCH_MAX,
-    TRANSACTION_TYPES,
-    type Transaction,
-    type TransactionType
-} from '@/features/transactions/types';
+import { TRANSACTION_SEARCH_MAX, TRANSACTION_TYPES, type Transaction, type TransactionType } from '@/features/transactions/types';
 import { TIER_PAGE_SIZE_MAX } from '@/features/tiers/types';
 import { tierSearchHaystack } from '@/features/tiers/format';
 import { usePaymentMethodsStore } from '@/features/payment-methods';
@@ -167,7 +161,7 @@ function filterValue(name: keyof TransactionsLockedFilters): string | null {
     return isolateFilters.value ? null : queryString(name);
 }
 const filterAccountId = computed(() => props.lockedAccountPublicId?.trim() || filterValue('account'));
-/** Objectif d’épargne imposé par une fiche : filtré côté client, sur les transactions du compte lié. */
+/** Objectif d’épargne imposé par une fiche : filtré par le serveur (C-F4). */
 const filterSavingsGoalId = computed(() => props.lockedFilters?.savingsGoal?.trim() || null);
 const filterAssetId = computed(() => props.lockedAssetPublicId?.trim() || null);
 const filterFrom = computed(() => filterValue('from'));
@@ -201,14 +195,6 @@ const envelopeScope = computed(() => {
 });
 const envelopeLinkedCategoryIds = computed(() =>
     envelopeBudget.value ? budgetLinkedCategoryIds(envelopeBudget.value, categoriesStore.items) : null
-);
-const needsClientFullScan = computed(
-    () =>
-        filterMinAmount.value != null ||
-        filterMaxAmount.value != null ||
-        !!filterPaymentMethodId.value ||
-        !!filterBudgetId.value ||
-        !!filterSavingsGoalId.value
 );
 const groupByDate = computed(() => listSort.value === 'dateDesc' || listSort.value === 'dateAsc');
 
@@ -486,7 +472,15 @@ async function loadTimeline(force = false) {
                 from: filterFrom.value ?? undefined,
                 to: filterTo.value ?? undefined,
                 search: filterSearch.value ?? undefined,
-                pageSize: needsClientFullScan.value ? TRANSACTION_PAGE_SIZE_MAX : userListPageSize(),
+                // montant, moyen de paiement, budget et objectif sont filtrés par le serveur avant la pagination (C-F4)
+                minAmount: filterMinAmount.value,
+                maxAmount: filterMaxAmount.value,
+                paymentMethodPublicId: filterPaymentMethodId.value ?? undefined,
+                budgetPublicId: filterBudgetId.value ?? undefined,
+                budgetScope: filterBudgetId.value ? envelopeScope.value : undefined,
+                savingsGoalPublicId: filterSavingsGoalId.value ?? undefined,
+                sort: listSort.value,
+                pageSize: userListPageSize(),
                 force
             }),
             categoriesStore.loadList({ force }).catch(() => undefined),
@@ -495,12 +489,6 @@ async function loadTimeline(force = false) {
             paymentMethodsStore.loadList({ force }).catch(() => undefined),
             assetsStore.loadList().catch(() => undefined)
         ]);
-        if (needsClientFullScan.value) {
-            let guard = 0;
-            while (store.hasMore && guard++ < 30) {
-                await store.loadMore();
-            }
-        }
     } catch (e: unknown) {
         const err = AppError.fromUnknown(e);
         if (err.status === 404) {

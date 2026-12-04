@@ -619,12 +619,12 @@
             "empty": "Aucun relevé pour l’instant.",
             "emptyHint": "Ajoutez le solde affiché dans votre banque pour suivre les écarts.",
             "latestDeclared": "Dernier solde déclaré",
-            "diff": "Écart avec le solde calculé",
+            "diff": "Écart avec le solde calculé à cette date",
             "diffShort": "Écart",
             "matched": "À jour",
             "mismatch": "Écart détecté",
             "summaryTitle": "Synthèse",
-            "summarySubtitle": "Dernier solde déclaré et écart avec le solde calculé.",
+            "summarySubtitle": "Dernier solde déclaré et écart avec le solde calculé à sa date.",
             "history": "Historique",
             "loadMore": "Charger plus",
             "createdBy": "Par {name}",
@@ -1605,7 +1605,7 @@
     },
     "retirement": {
         "title": "Simulateur retraite",
-        "subtitle": "Vos rentes connues face à votre train de vie actuel.",
+        "subtitle": "Vos rentes AVS, LPP et 3a projetées face à votre train de vie actuel.",
         "intro": "Saisissez les chiffres de vos documents officiels : l’extrait de compte AVS, le certificat de votre caisse de pension et vos avoirs de 3e pilier a. Le simulateur compare le total à vos dépenses mensuelles et indique ce qui manque, le cas échéant.",
         "estimateNote": "Estimation sans valeur légale : les caisses AVS et LPP font foi. Ce n’est pas un conseil en prévoyance.",
         "stepPerson": "1. Vous",
@@ -1625,7 +1625,8 @@
         "lppModeLabel": "Votre certificat LPP indique",
         "lppMode": {
             "pension": "Une rente annuelle projetée",
-            "capital": "Un capital projeté"
+            "capital": "Un capital projeté",
+            "current": "Seulement mon avoir actuel"
         },
         "lppPensionLabel": "Rente LPP annuelle projetée",
         "lppPensionHint": "Rente annuelle à l’âge de la retraite, selon votre certificat. Laissez vide si vous n’avez pas de LPP.",
@@ -1655,7 +1656,9 @@
             "avsAboveMax": "La rente AVS saisie dépasse le maximum de l’année ({max} par mois) : vérifiez-la, ou saisissez les chiffres d’une seule personne.",
             "avsBelowMin": "La rente AVS saisie est sous le minimum d’une rente complète ({min} par mois) : possible en cas de lacunes de cotisation, à vérifier sur l’extrait.",
             "lppRateBelowMinimum": "Le taux de conversion saisi est sous le minimum légal de {rate} %, qui ne vaut que pour la part obligatoire : c’est le taux de votre caisse qui compte.",
-            "noExpenses": "Aucune dépense n’est connue : saisissez vos dépenses mensuelles pour calculer l’écart."
+            "noExpenses": "Aucune dépense n’est connue : saisissez vos dépenses mensuelles pour calculer l’écart.",
+            "lppBelowEntryThreshold": "Votre salaire est sous le seuil d’entrée LPP de l’année : aucune bonification obligatoire n’est projetée.",
+            "pillar3aContributionCapped": "Le versement 3a dépasse le maximum déductible : il est limité à {contribution} par an."
         },
         "totalMonthly": "Rente totale estimée",
         "totalNote": "Par mois, AVS + LPP + 3e pilier a réparti.",
@@ -1685,10 +1688,32 @@
         "deletedOk": "Saisie supprimée.",
         "saveFailed": "L’enregistrement a échoué.",
         "howTitle": "Comment c’est calculé",
-        "howTotal": "Rente totale par mois = AVS × 13 / 12, plus la rente LPP divisée par 12 (ou capital × taux de conversion), plus le capital 3e pilier a réparti sur la durée choisie.",
+        "howTotal": "Rente totale par mois = AVS × 13 / 12, plus la rente LPP divisée par 12 (ou capital × taux de conversion), plus le capital 3e pilier a projeté, réparti sur la durée choisie.",
         "howExpenses": "Les dépenses sont la moyenne de vos mois écoulés (jusqu’à 12, à partir du premier mois avec des dépenses), sauf si vous en saisissez.",
         "howSavings": "Capital manquant = écart mensuel × 12 × années de répartition. L’épargne mensuelle est un versement constant jusqu’à l’âge de référence, au rendement supposé.",
-        "howNotCounted": "Non pris en compte : calcul de la rente AVS depuis vos années de cotisation, couple, retraite anticipée ou ajournée, rachats LPP, impôts et inflation."
+        "howNotCounted": "Non pris en compte : calcul de la rente AVS depuis vos années de cotisation, couple, retraite anticipée ou ajournée, rachats LPP, part surobligatoire, impôt sur les prestations en capital.",
+        "salaryLabel": "Salaire annuel brut (AVS)",
+        "salaryHint": "Facultatif. Sert à projeter votre avoir LPP obligatoire et à plafonner vos versements 3a. Laissez vide si vous ne le connaissez pas.",
+        "lppCurrentCapitalLabel": "Avoir de vieillesse actuel",
+        "lppCurrentCapitalHint": "Avoir LPP d’aujourd’hui, selon votre certificat. Il est projeté jusqu’à l’âge de référence au minimum légal, avec votre salaire.",
+        "lppRateCurrentHint": "Celui de votre caisse. Laissez vide pour le minimum légal de la part obligatoire.",
+        "pillar3aContributionLabel": "Versement 3a par an",
+        "pillar3aContributionHint": "Facultatif. Versé chaque année jusqu’à la retraite, au plus le maximum déductible de l’année.",
+        "pillar3aReturnLabel": "Rendement annuel supposé du 3a (%)",
+        "pillar3aReturnHint": "Compte 3a ou titres 3a : une hypothèse, pas une promesse. Laissez vide pour 0 %.",
+        "inflationLabel": "Renchérissement annuel supposé (%)",
+        "inflationHint": "Les montants sont alors exprimés en francs d’aujourd’hui. Laissez vide pour 0 %.",
+        "limitsTitle": "Limites de cette estimation",
+        "limit": {
+            "inflationNotIncluded": "Sans renchérissement saisi, les montants futurs ne sont pas ramenés en francs d’aujourd’hui.",
+            "capitalTaxNotIncluded": "Le 3a est versé en capital : l’impôt sur ce retrait, cantonal, n’est pas déduit.",
+            "lppMandatoryMinimum": "L’avoir LPP est projeté au minimum légal (part obligatoire) : votre caisse peut faire davantage.",
+            "lppCreditsNotProjected": "Sans salaire, seuls les intérêts de votre avoir LPP sont projetés, pas les bonifications futures."
+        },
+        "lppProjectionLine": "Avoir LPP projeté à l’âge de référence : {capital} (salaire coordonné {salary}, intérêt minimal {interest} %, conversion à {conversion} %).",
+        "pillar3aProjectionLine": "Capital 3a projeté à l’âge de référence : {capital} (versement de {contribution} par an, rendement de {rate} %).",
+        "amountsTodayNote": "Montants en francs d’aujourd’hui, avec un renchérissement de {rate} % par an.",
+        "howLpp": "Avoir LPP actuel : projeté mois par mois avec les bonifications de vieillesse légales (7, 10, 15 puis 18 % du salaire coordonné selon l’âge) et l’intérêt minimal fixé par le Conseil fédéral, puis converti en rente. Seuils et taux viennent des paramètres légaux suisses de l’année."
     },
     "compoundInterest": {
         "title": "Calculateur d’intérêts composés",
@@ -1805,7 +1830,7 @@
         "cantonFederal": "Confédération seulement",
         "cantonAll": "Tous les cantons du catalogue",
         "cantonHint": "Votre canton est préchoisi quand il figure au catalogue.",
-        "cantonNotCovered": "Les aides de votre canton ({canton}) ne sont pas encore au catalogue : seules les aides fédérales s’affichent. Choisissez un canton romand pour voir ses aides.",
+        "cantonNotCovered": "Les aides de votre canton ({canton}) ne sont pas encore au catalogue : seules les aides fédérales s’affichent. Choisissez un canton dans la liste pour voir ses aides.",
         "themeLabel": "Thème",
         "themeAll": "Tous les thèmes",
         "searchLabel": "Recherche",
@@ -2627,6 +2652,19 @@
         }
     },
     "transactionsPage": {
+        "internalTransfer": {
+            "title": "Virement interne",
+            "linked": "Relié à {leg}.",
+            "linkedHint": "Les deux opérations ne comptent ni comme dépense ni comme revenu.",
+            "unlink": "Défaire le virement",
+            "link": "Relier",
+            "candidates": "Opération correspondante probable sur un autre de vos comptes :",
+            "failed": "Action impossible pour le moment.",
+            "detect": "Repérer les virements internes",
+            "detectHint": "Relie les dépenses et revenus de même montant passés entre vos comptes à quelques jours d'écart.",
+            "detected": "Aucun virement interne relié | 1 virement interne relié | {count} virements internes reliés",
+            "noneDetected": "Aucun nouveau virement interne trouvé."
+        },
         "reimbursements": {
             "title": "Remboursements",
             "invoiceSummary": "Remboursé : {reimbursed} · À charge : {net}",
@@ -3307,6 +3345,7 @@
             "templateSaved": "Modèle enregistré. Il sera proposé au prochain import.",
             "entitiesCreated": "{list} | {list} créé | {list} créés",
             "recurrencesDetected": "Aucune récurrence détectée | 1 récurrence détectée dans ton historique | {count} récurrences détectées dans ton historique",
+            "internalTransfersLinked": "Aucun virement interne reconnu | 1 virement interne reconnu : il ne compte ni comme dépense ni comme revenu | {count} virements internes reconnus : ils ne comptent ni comme dépenses ni comme revenus",
             "recurrencesTitle": "Aucune récurrence à suivre | 1 récurrence à suivre ? | {count} récurrences à suivre ?",
             "recurrencesHint": "Ces opérations reviennent régulièrement sur ce compte. Crée la récurrence pour anticiper les prochaines échéances."
         },
@@ -4258,6 +4297,7 @@
             "profilePictureVisibility": "Visibilité de la photo",
             "friendRequestsFrom": "Demandes d’amis",
             "discoverableInSearch": "Visible dans la recherche",
+            "discoverableInSearchHint": "Désactivé par défaut. Activez-le pour que d’autres personnes puissent vous trouver et vous envoyer une demande d’ami.",
             "visibility": {
                 "public": "Public",
                 "friends": "Amis",
@@ -6771,7 +6811,8 @@
             "none": "Aucun versement repéré cette année (virement vers un compte 3a, ou nature « 3e pilier a » confirmée sur une transaction).",
             "limit": "plafond {max}, reste {remaining}",
             "limitPercent": "{percent} % du revenu",
-            "noLimit": "Plafond non affiché : le profil du canton n'a pas encore été relu.",
+            "noLimit": "Plafond non affiché : cette année n'est pas encore au catalogue des paramètres légaux.",
+            "federalLimits": "Plafonds fédéraux (OPP 3), les mêmes dans tous les cantons. Celui qui s'applique dépend de votre affiliation à une caisse de pension.",
             "certificate": "Le montant déductible est celui de l'attestation annuelle de la fondation : comparez-le au versé.",
             "appliesTo": {
                 "employeeWithPillar2": "Avec 2e pilier",

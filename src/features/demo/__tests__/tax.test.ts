@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { handleDemoRequest } from '@/features/demo/handle';
 import { demoDb, resetDemoDb } from '@/features/demo/db';
-import type { TaxReturn, TaxReturnListResult, TaxSuggestionList, TaxThemes } from '@/features/tax/types';
+import type { TaxPillar3a, TaxReturn, TaxReturnListResult, TaxSuggestionList, TaxThemes } from '@/features/tax/types';
 
 describe('démo : impôts', () => {
     beforeEach(() => {
@@ -247,6 +247,33 @@ describe('démo : impôts', () => {
         expect(reopened.corrections).toHaveLength(1);
         expect(() => handleDemoRequest('POST', `${base}/cancel-filing`, {})).toThrow();
         handleDemoRequest('PUT', `${base}/amounts/income.other`, { person: '1', competence: null, amount: 1 });
+    });
+});
+
+describe('démo : impôts, plafonds 3a et couple', () => {
+    beforeEach(() => {
+        resetDemoDb();
+    });
+
+    it('sert les plafonds 3a fédéraux de l’année, et aucun hors catalogue', () => {
+        const pillar = handleDemoRequest('GET', '/api/tax-returns/TAX2026/pillar3a') as TaxPillar3a;
+        expect(pillar.limitsAvailable).toBe(true);
+        expect(pillar.limitsOrigin).toBe('federal');
+        const withLpp = pillar.limits.find((item) => item.appliesTo === 'employeeWithPillar2');
+        expect(withLpp?.maxAmount).toBe(7258);
+        expect(withLpp?.remaining).toBe(Math.max(0, 7258 - pillar.paid));
+        expect(pillar.limits.find((item) => item.appliesTo === 'withoutPillar2')?.percentOfIncome).toBe(20);
+    });
+
+    it('en couple, propose les lignes communes aux deux personnes', () => {
+        const tax = demoDb().taxReturns.find((item) => item.publicId === 'TAX2026');
+        if (!tax) throw new Error('dossier de démo absent');
+        tax.couple = true;
+        const list = handleDemoRequest('GET', '/api/tax-returns/TAX2026/suggestions') as TaxSuggestionList;
+        const debts = list.items.find((item) => item.code === 'liability.debts');
+        if (debts) expect(debts.person).toBe('1+2');
+        const allowances = list.items.find((item) => item.code === 'income.allowances');
+        expect(allowances?.person).toBe('1');
     });
 });
 

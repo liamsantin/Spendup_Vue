@@ -98,6 +98,10 @@ describe('budgets link-transactions', () => {
         expect(isTransactionCountedInBudget(tx({ categoryPublicId: 'cat-other' }), budget(), ids)).toBe(false);
         expect(isTransactionCountedInBudget(tx({ type: 'revenu' }), budget(), ids)).toBe(false);
         expect(isTransactionCountedInBudget(tx({ operationDate: '2026-08-31' }), budget(), ids)).toBe(false);
+        // une jambe de virement interne n'est pas une dépense, comme côté API
+        expect(isTransactionCountedInBudget(tx({ categoryPublicId: 'cat-market', internalTransferPublicId: 'tx-2' }), budget(), ids)).toBe(
+            false
+        );
     });
 
     it('propose les dépenses de la fenêtre pas encore liées', () => {

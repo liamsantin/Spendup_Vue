@@ -112,7 +112,8 @@ async function onCommit() {
             createdTransactions: result.createdTransactions,
             createdTiers: result.createdTiers,
             createdPaymentMethods: result.createdPaymentMethods,
-            detectedRecurrences: result.detectedRecurrences
+            detectedRecurrences: result.detectedRecurrences,
+            linkedInternalTransfers: result.linkedInternalTransfers ?? 0
         });
         open.value = false;
     } catch (e: unknown) {

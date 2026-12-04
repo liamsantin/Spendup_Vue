@@ -581,11 +581,14 @@ Il vous oriente vers les aides de la Confédération et des cantons : santé, fa
 
 ### 12.5 Simulateur retraite
 
-Il compare vos rentes connues à votre train de vie actuel.
+Il compare vos rentes AVS, LPP et 3e pilier à l'âge de la retraite avec votre train de vie actuel.
 
-1. Saisissez votre année de naissance.
-2. Indiquez votre rente AVS estimée, ce qu'indique votre certificat LPP, et votre capital de 3e pilier.
-3. Le résultat montre le manque ou la marge par mois, et l'épargne à prévoir pour combler l'écart.
+1. Saisissez votre année de naissance et, si vous le connaissez, votre salaire annuel brut.
+2. Indiquez votre rente AVS estimée, puis ce qu'indique votre certificat LPP : une rente projetée, un capital projeté, ou seulement votre avoir actuel. Avec l'avoir actuel, le simulateur le projette jusqu'à la retraite au minimum légal suisse.
+3. Indiquez votre capital de 3e pilier et, si vous voulez, votre versement annuel et son rendement supposé.
+4. Le résultat montre le manque ou la marge par mois, et l'épargne à prévoir pour combler l'écart. Les limites de l'estimation sont listées sous le détail.
+
+Avec un renchérissement saisi dans les options, tous les montants sont en francs d'aujourd'hui.
 
 C'est une estimation sans valeur légale. Un seul profil est enregistré : l'enregistrer de nouveau remplace le précédent.
 

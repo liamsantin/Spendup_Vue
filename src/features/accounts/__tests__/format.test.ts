@@ -10,6 +10,7 @@ import {
     isValidIbanFormat,
     normalizeAccountColor,
     parseAccountAmount,
+    snapshotBalanceDiff,
     resolveAccountBalanceDisplay,
     safeAccountColor,
     isLightAccountColor,
@@ -225,5 +226,15 @@ describe('hidden fields helpers', () => {
         expect(isValidIbanFormat('1234')).toBe(false);
         expect(isValidIbanFormat('CH00X')).toBe(false);
         expect(isValidIbanFormat('CH9300762011623852958')).toBe(false);
+    });
+});
+
+describe('snapshotBalanceDiff', () => {
+    it('compare le relevé au solde calculé à sa date, sinon au solde du jour', () => {
+        expect(snapshotBalanceDiff({ balance: 900, computedBalance: 900 }, 850)).toBe(0);
+        expect(snapshotBalanceDiff({ balance: 900, computedBalance: 910 }, 850)).toBe(10);
+        expect(snapshotBalanceDiff({ balance: 900, computedBalance: null }, 850)).toBe(-50);
+        expect(snapshotBalanceDiff({ balance: 900 }, null)).toBeNull();
+        expect(snapshotBalanceDiff(null, 850)).toBeNull();
     });
 });

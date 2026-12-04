@@ -30,7 +30,12 @@ function normalize(body: Partial<RetirementInput>): RetirementInput {
             body.monthlyExpensesOverride === null || body.monthlyExpensesOverride === undefined
                 ? null
                 : round2(body.monthlyExpensesOverride),
-        expectedReturnPercent: round2(body.expectedReturnPercent ?? 0)
+        expectedReturnPercent: round2(body.expectedReturnPercent ?? 0),
+        annualSalary: round2(body.annualSalary ?? 0),
+        pillar3aAnnualContribution: round2(body.pillar3aAnnualContribution ?? 0),
+        pillar3aReturnPercent: round2(body.pillar3aReturnPercent ?? 0),
+        inflationPercent: round2(body.inflationPercent ?? 0),
+        lppCapitalIsCurrent: body.lppCapitalIsCurrent === true
     };
 }
 
@@ -43,12 +48,22 @@ function checked(body: Partial<RetirementInput>): RetirementInput {
 
 function legal(): RetirementLegal {
     const parameters = demoLegalParameters(null);
-    const value = (key: string): number => parameters.items.find((item) => item.key === key)?.value ?? 0;
+    const item = (key: string) => parameters.items.find((parameter) => parameter.key === key);
+    const value = (key: string): number => item(key)?.value ?? 0;
     return {
         year: parameters.year,
         avsPensionMin: value('avsPensionMin'),
         avsPensionMax: value('avsPensionMax'),
-        lppMinConversionRatePercent: value('lppMinConversionRate')
+        lppMinConversionRatePercent: value('lppMinConversionRate'),
+        lppEntryThreshold: value('lppEntryThreshold'),
+        lppCoordinationDeduction: value('lppCoordinationDeduction'),
+        lppMinCoordinatedSalary: value('lppMinCoordinatedSalary'),
+        lppMaxSalary: value('lppMaxSalary'),
+        lppMinInterestRatePercent: value('lppMinInterestRate'),
+        lppOldAgeCreditRates: item('lppOldAgeCreditRates')?.values ?? [],
+        pillar3aMaxWithLpp: value('pillar3aMaxWithLpp'),
+        pillar3aMaxWithoutLpp: value('pillar3aMaxWithoutLpp'),
+        pillar3aRateWithoutLpp: value('pillar3aRateWithoutLpp')
     };
 }
 

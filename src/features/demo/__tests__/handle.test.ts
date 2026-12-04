@@ -19,6 +19,45 @@ describe('handleDemoRequest', () => {
         expect(november.items.some((item) => item.label === 'Salaire octobre')).toBe(false);
     });
 
+    it('filtre montant, moyen de paiement, objectif, budget et tri avant la pagination, comme l’API (C-F4)', () => {
+        type Page = {
+            items: {
+                type: string;
+                amount: number | null;
+                categoryPublicId: string | null;
+                savingsGoalPublicId: string | null;
+                paymentMethodPublicId: string | null;
+            }[];
+            totalCount: number;
+        };
+        const list = (params: string) => handleDemoRequest('GET', `/api/transactions?page=1&pageSize=200&${params}`) as Page;
+        const db = demoDb();
+
+        const big = list('minAmount=100&sort=amountDesc');
+        expect(big.totalCount).toBe(db.transactions.filter((tx) => tx.amount != null && Math.abs(tx.amount) >= 100).length);
+        const amounts = big.items.map((item) => Math.abs(item.amount ?? 0));
+        expect(amounts).toEqual([...amounts].sort((a, b) => b - a));
+
+        const goal = list('savingsGoalPublicId=GOALVAC');
+        expect(goal.totalCount).toBeGreaterThan(0);
+        expect(goal.items.every((item) => item.savingsGoalPublicId === 'GOALVAC')).toBe(true);
+
+        const method = db.transactions.find((tx) => tx.paymentMethodPublicId)?.paymentMethodPublicId;
+        if (method) {
+            const byMethod = list(`paymentMethodPublicId=${method}`);
+            expect(byMethod.items.every((item) => item.paymentMethodPublicId === method)).toBe(true);
+        }
+
+        const budget = db.budgets.find((row) => !row.isFamily && row.categoryPublicId);
+        expect(budget).toBeDefined();
+        const inside = list(`budgetPublicId=${budget!.publicId}`);
+        const outside = list(`budgetPublicId=${budget!.publicId}&budgetScope=out`);
+        expect([...inside.items, ...outside.items].every((item) => item.type === 'depense')).toBe(true);
+        const insideCategories = new Set(inside.items.map((item) => item.categoryPublicId));
+        expect(outside.items.some((item) => insideCategories.has(item.categoryPublicId))).toBe(false);
+        expect(() => list('budgetPublicId=inconnu')).toThrow('Budget introuvable.');
+    });
+
     it('pose, écarte et réinitialise la nature fiscale d’une transaction', () => {
         const confirmed = handleDemoRequest('PUT', '/api/transactions/TXN0011/tax-nature', { taxNature: 'medicalExpense' }) as {
             taxNature: string | null;
