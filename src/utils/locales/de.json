@@ -287,6 +287,15 @@
         }
     },
     "dashboard": {
+        "financialMonth": {
+            "title": "Zahlen für {month}",
+            "income": "Einnahmen ({month})",
+            "expense": "Ausgaben ({month})",
+            "spendingSubtitle": "Zeitraum {month}, bis heute.",
+            "ledeMonth": "Hier ist die Bilanz für den Zeitraum {month} bis heute.",
+            "ledePositive": "Im Zeitraum {month} haben Sie {amount} mehr verdient als ausgegeben.",
+            "ledeNegative": "Im Zeitraum {month} übersteigen Ihre Ausgaben Ihre Einnahmen um {amount}."
+        },
         "pageTitle": "Dashboard",
         "subtitle": "Ihre Konten, Ihre Ausgaben des Monats und was ansteht.",
         "breadcrumbs": {
@@ -336,7 +345,8 @@
             "empty": "In den nächsten {days} Tagen ist nichts geplant.",
             "allDay": "Ganztägig",
             "failed": "Der Kalender konnte nicht geladen werden.",
-            "risk": "Prognostizierter Saldo ab {date} negativ"
+            "risk": "Prognostizierter Saldo ab {date} negativ",
+            "riskBelow": "Prognostizierter Saldo ab {date} unter {amount}"
         },
         "savingsGoals": {
             "title": "Sparziele",
@@ -1162,6 +1172,7 @@
             "spentOf": "{spent} / {limit}",
             "remaining": "Verbleibend {amount}",
             "overBy": "Überschritten um {amount}",
+            "nearLimit": "Verbleibend {amount} · Warnschwelle erreicht",
             "window": "{start} → {end}"
         },
         "empty": {
@@ -1425,7 +1436,7 @@
             "title": "Sparprojektion",
             "intro": "Wenn Sie weiterhin jeden Monat sparen, wäre Ihr Sparziel so viel wert, ausgehend von {start} bereits gespart.",
             "monthlyLabel": "Monatliche Einzahlung",
-            "monthlyHintHistory": "Tempo der letzten drei Monate (mit dem Sparziel verknüpfte Einzahlungen). Ändern Sie es, um einen anderen Betrag zu testen.",
+            "monthlyHintHistory": "Tempo des letzten Monats (mit dem Sparziel verknüpfte Einzahlungen). Ändern Sie es, um einen anderen Betrag zu testen. | Tempo der letzten {months} Monate (mit dem Sparziel verknüpfte Einzahlungen). Ändern Sie es, um einen anderen Betrag zu testen.",
             "monthlyHint": "Betrag, der jeweils Ende Monat eingezahlt wird.",
             "rateLabel": "Angenommene jährliche Rendite (%)",
             "rateHint": "Eine Annahme Ihrerseits, kein Versprechen. Leer lassen für 0 %.",
@@ -1920,7 +1931,7 @@
         "cumulative": "Kumuliert seit Januar",
         "cumulativeShort": "Kumuliert",
         "cumulativeHint": "Summe der Restbeträge jedes Monats; das ist nicht der Saldo Ihrer Konten.",
-        "estimateNote": "Schätzung: Die kommenden Monate beruhen auf Ihren wiederkehrenden Zahlungen, Ihren Budgets und dem Durchschnitt Ihrer letzten 3 Monate.",
+        "estimateNote": "Schätzung: Die kommenden Monate beruhen auf Ihren wiederkehrenden Zahlungen, Ihren Budgets und Ihrem letzten Monat. | Schätzung: Die kommenden Monate beruhen auf Ihren wiederkehrenden Zahlungen, Ihren Budgets und dem Durchschnitt Ihrer letzten {months} Monate.",
         "month": "Monat",
         "phase": {
             "passe": "Tatsächlich",
@@ -1932,7 +1943,7 @@
             "constate": "erfasst",
             "recurrence": "wiederkehrend",
             "budget": "Budget",
-            "moyenne": "Durchschnitt 3 Monate"
+            "moyenne": "Durchschnitt {months} Monate"
         },
         "incomeLine": "Einnahmen",
         "uncategorized": "Ohne Kategorie",
@@ -4312,8 +4323,13 @@
             "emailCalendar": "Kalender: Einladungen, Änderungen, Absagen (E-Mail)",
             "pushCalendar": "Kalender: Einladungen, Änderungen, Absagen, Erinnerungen (In-App)",
             "digestFrequency": "Häufigkeit der Zusammenfassung",
+            "quietHours": "Ruhezeiten",
+            "quietHoursStart": "Beginn",
+            "quietHoursEnd": "Ende",
+            "quietHoursHint": "In dieser Zeit weder Banner noch Systembenachrichtigung (Sicherheitswarnungen erscheinen weiterhin). Benachrichtigungen bleiben im Posteingang.",
+            "quietHoursSame": "Beginn und Ende müssen sich unterscheiden.",
             "digest": {
-                "off": "Deaktiviert",
+                "none": "Deaktiviert",
                 "daily": "Täglich",
                 "weekly": "Wöchentlich"
             }
@@ -4332,18 +4348,24 @@
                 "itCH": "Italiano (Svizzera)"
             },
             "firstDay": {
-                "0": "Sonntag",
                 "1": "Montag",
                 "2": "Dienstag",
                 "3": "Mittwoch",
                 "4": "Donnerstag",
                 "5": "Freitag",
-                "6": "Samstag"
+                "6": "Samstag",
+                "7": "Sonntag"
             }
         },
         "themeColors": {
             "title": "Designfarben",
-            "subtitle": "Wählen Sie eine vordefinierte Farbe für den Tag- und den Nachtmodus.",
+            "subtitle": "Wählen Sie den Anzeigemodus und eine vordefinierte Farbe für den Tag- und den Nachtmodus.",
+            "mode": "Anzeigemodus",
+            "modes": {
+                "light": "Hell",
+                "dark": "Dunkel",
+                "system": "Wie System"
+            },
             "day": "Designfarbe (Tag)",
             "night": "Designfarbe (Nacht)"
         },
@@ -4353,11 +4375,107 @@
             "defaultView": "Standardansicht",
             "showBalance": "Saldo anzeigen",
             "hideSensitiveAmounts": "Sensible Beträge verbergen",
+            "widgets": "Angezeigte Widgets",
+            "widgetNames": {
+                "remaining": "Rest des Monats",
+                "recent": "Letzte Transaktionen",
+                "spending": "Ausgaben nach Kategorie",
+                "upcoming": "Nächste Fälligkeiten",
+                "calendar": "Kalender",
+                "accounts": "Konten",
+                "budgets": "Budgets",
+                "savings-goals": "Sparziele"
+            },
+            "dashboardItemCount": "Einträge pro Liste",
+            "dashboardItemCountHint": "Letzte Transaktionen, Kategorien, Fälligkeiten, Konten und Kalender. Zwischen {min} und {max}.",
+            "dashboardUpcomingDays": "Horizont der Fälligkeiten",
+            "dashboardUpcomingDaysHint": "Tage, die „Nächste Fälligkeiten“ und die anstehende Summe abdecken. Zwischen {min} und {max} Tagen.",
+            "homePage": "Startseite",
+            "homePageHint": "Seite, die nach der Anmeldung geöffnet wird.",
+            "homePages": {
+                "dashboard": "Dashboard",
+                "calendar": "Kalender",
+                "transactions": "Transaktionen",
+                "accounts": "Konten",
+                "budgets": "Budgets",
+                "recurring": "Fälligkeiten"
+            },
             "views": {
                 "overview": "Übersicht",
                 "budget": "Budget",
                 "transactions": "Transaktionen"
             }
+        },
+        "planning": {
+            "title": "Warnungen und Berechnungen",
+            "subtitle": "Warnschwellen, bald fällige Zahlungen, Durchschnitt der Prognosen und Monatsbeginn.",
+            "budgetAlertThreshold": "Warnschwelle der Budgets",
+            "budgetAlertThresholdHint": "Ein Budget wird gemeldet, sobald dieser Anteil verbraucht ist. Zwischen {min} und {max} %.",
+            "lowBalanceThreshold": "Mindestsaldo",
+            "lowBalanceThresholdHint": "Ein prognostizierter Saldo unter diesem Betrag ({currency}) wird gemeldet. 0: sobald er unter null fällt.",
+            "dueSoonDays": "Bald fällig",
+            "dueSoonDaysHint": "Tage vor einer Fälligkeit, ab denen sie als bald fällig gilt. Zwischen {min} und {max} Tagen.",
+            "forecastAverageMonths": "Durchschnitt der Prognosen",
+            "forecastAverageMonthsHint": "Vergangene Monate, mit denen die kommenden Monate geschätzt werden. Zwischen {min} und {max} Monaten.",
+            "financialMonthStartDay": "Beginn des Finanzmonats",
+            "financialMonthStartDayHint": "Tag, an dem Ihr Monat beginnt (z. B. Zahltag), für die Monatsansicht und das Dashboard. 1: Kalendermonat. Zwischen {min} und {max}.",
+            "overdueGraceDays": "Karenztage",
+            "overdueGraceDaysHint": "Tage nach dem Fälligkeitsdatum, bevor eine unbezahlte wiederkehrende Position als „überfällig“ gilt. 0: ab dem Folgetag. Zwischen {min} und {max} Tagen.",
+            "reminderHour": "Uhrzeit der Erinnerungen",
+            "reminderHourHint": "Lokale Uhrzeit für Fälligkeitserinnerungen, die Zusammenfassung und Ereignisberichte. Zwischen {min} und {max} Uhr.",
+            "compoundScenarioSpread": "Szenarien Zinseszins",
+            "compoundScenarioSpreadHint": "Renditeabstand des pessimistischen und optimistischen Szenarios. Zwischen {min} und {max} Prozentpunkten.",
+            "pillar3aSpreadYears": "Verbrauch der Säule 3a",
+            "pillar3aSpreadYearsHint": "Jahre, auf die das 3a-Kapital im Pensionsrechner standardmässig verteilt wird. Zwischen {min} und {max} Jahren.",
+            "advanced": "Erweitert: Abgleich beim Import",
+            "advancedHint": "Toleranzen, um eine Auszugszeile einer wiederkehrenden Position zuzuordnen. Die Standardwerte passen für die meisten Auszüge.",
+            "importDateWindowDays": "Datumsabweichung",
+            "importDateWindowDaysHint": "Erlaubte Tage zwischen Zeile und Fälligkeit. Zwischen {min} und {max} Tagen.",
+            "importAmountTolerancePercent": "Betragsabweichung",
+            "importAmountTolerancePercentHint": "Erlaubte Abweichung vom geplanten Betrag (mindestens 1.00). Zwischen {min} und {max} %.",
+            "outOfRange": "Erwartet wird ein Wert zwischen {min} und {max}.",
+            "units": {
+                "percent": "%",
+                "days": "Tage",
+                "months": "Monate",
+                "hour": "Uhr",
+                "years": "Jahre",
+                "points": "Punkte"
+            }
+        },
+        "display": {
+            "title": "Anzeige und Listen",
+            "subtitle": "Beträge, Listen und Meldungen.",
+            "showCents": "Rappen anzeigen",
+            "showCentsHint": "Sonst werden angezeigte Beträge auf ganze Einheiten gerundet (Erfassung und Exporte behalten die Rappen).",
+            "rememberListFilters": "Listenfilter behalten",
+            "rememberListFiltersHint": "Filter, Sortierung und inaktive Einträge bleiben beim Zurückkehren zur Liste erhalten, während der Sitzung.",
+            "listPageSize": "Einträge pro Seite",
+            "listPageSizeHint": "Gleichzeitig geladene Transaktionen. Zwischen {min} und {max}.",
+            "messageDurationPercent": "Anzeigedauer der Meldungen",
+            "messageDurationPercentHint": "Anzeigedauer der Meldungen und der Frist zum Rückgängigmachen, in % der normalen Dauer. Zwischen {min} und {max} %.",
+            "netWorthChartMonths": "Zeitraum des Vermögens",
+            "netWorthChartMonthsHint": "Standardmässig angezeigte Monate in der Vermögensentwicklung. Zwischen {min} und {max} Monaten."
+        },
+        "entry": {
+            "title": "Erfassung",
+            "subtitle": "Vorgeschlagene Werte für eine neue Transaktion.",
+            "none": "Keine",
+            "category": "Kategorie einer Ausgabe",
+            "paymentMethod": "Zahlungsmittel",
+            "paymentMethodHint": "Nur auf dem Konto dieses Zahlungsmittels vorgeschlagen.",
+            "budgetPeriod": "Zeitraum eines neuen Budgets",
+            "budgetPeriods": {
+                "hebdomadaire": "Wöchentlich",
+                "mensuel": "Monatlich",
+                "trimestriel": "Vierteljährlich",
+                "annuel": "Jährlich"
+            }
+        },
+        "modules": {
+            "title": "Sichtbare Module",
+            "subtitle": "Im Menü angezeigte Bereiche. Ein ausgeblendeter Bereich bleibt über seine Adresse erreichbar.",
+            "alwaysVisible": "Immer sichtbar"
         }
     },
     "auth": {
@@ -5063,7 +5181,7 @@
             "referenceAccount": "Referenzkonto",
             "referenceAccountHint": "Der prognostizierte Saldo berücksichtigt nur dieses Konto.",
             "allAccounts": "Alle Konten",
-            "projectedBalanceHint": "Zeigt unter jedem Tag des Monats den geschätzten Saldo Ihrer Konten (kommende Ausgaben, Einnahmen und Steuern). Ein negativer Saldo wird hervorgehoben.",
+            "projectedBalanceHint": "Zeigt unter jedem Tag des Monats den geschätzten Saldo Ihrer Konten (kommende Ausgaben, Einnahmen und Steuern). Ein Saldo unter Ihrem Mindestsaldo (Präferenzen, standardmässig 0) wird hervorgehoben.",
             "discreetModeHint": "Verbirgt alle Beträge (nützlich, wenn Sie Ihren Bildschirm zeigen). Der Server sendet nichts.",
             "creation": "Erstellung",
             "creationHint": "Vorgeschlagene Werte für einen neuen Termin. Was eingegeben wird, hat Vorrang.",

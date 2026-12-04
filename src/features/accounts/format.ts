@@ -1,4 +1,5 @@
 import { isCipher } from '@/features/vault/crypto';
+import { MASKED_AMOUNT, centsShown, resolveFormatLocale, sensitiveAmountsHidden } from '@/features/user-settings/display-preferences';
 import type { Account, Currency, HiddenAccountField } from '@/features/accounts/types';
 
 /** Signe moins typographique (U+2212), jamais le trait d'union. */
@@ -29,11 +30,70 @@ export function formatSwissNumber(amount: number, { minimumFractionDigits = 2, m
     return amount < 0 ? `${SWISS_MINUS}${digits}` : digits;
 }
 
-/** Montant + devise en suffixe : « 48’688.55 CHF », « −1’650.00 CHF ». `locale` est ignoré (format unique). */
-export function formatAccountBalance(amount: number, currency: Currency, locale?: string): string {
+export { MASKED_AMOUNT, sensitiveAmountsHidden };
+
+/** Montant affiché : centimes selon le réglage `showCents` ; toujours deux décimales pour `reveal` (saisie, export). */
+function displayedNumber(amount: number, reveal: boolean): string {
+    return reveal || centsShown()
+        ? formatSwissNumber(amount)
+        : formatSwissNumber(amount, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+
+/** Options des formats de montant. */
+export type AmountFormatOptions = {
+    /** Affiche le montant même si l'utilisateur masque les montants sensibles (saisie, export). */
+    reveal?: boolean;
+};
+
+/**
+ * Montant sans devise au format suisse, ou `••••` si l'utilisateur masque les montants sensibles.
+ * Pour les chiffres affichés à part de leur devise (chiffre héros, listes).
+ */
+export function formatAmountNumber(amount: number, { reveal = false }: AmountFormatOptions = {}): string {
+    if (!reveal && sensitiveAmountsHidden()) return MASKED_AMOUNT;
+    return displayedNumber(amount, reveal);
+}
+
+export type AmountParts = {
+    /** Vrai signe moins « − » (U+2212) ou chaîne vide. */
+    sign: string;
+    /** Partie entière formatée (« 284’800 »), ou `••••` si les montants sont masqués. */
+    main: string;
+    /** Décimales avec le séparateur (« .00 ») ou `null`. */
+    decimals: string | null;
+};
+
+/** Préfixe un signe (`+`, `−`) à un montant formaté ; aucun signe sur un montant masqué. */
+export function withAmountSign(sign: string, text: string): string {
+    return text === MASKED_AMOUNT ? text : `${sign}${text}`;
+}
+
+/** Chiffre héros : entier en grand, décimales à part. Masqué (ni signe ni décimales) si l'utilisateur cache les montants. */
+export function splitAmountParts(amount: number, options: AmountFormatOptions = {}): AmountParts {
+    if (!options.reveal && sensitiveAmountsHidden()) return { sign: '', main: MASKED_AMOUNT, decimals: null };
+    const digits = displayedNumber(Math.abs(amount), !!options.reveal);
+    const dot = digits.lastIndexOf('.');
+    return {
+        sign: amount < 0 ? SWISS_MINUS : '',
+        main: dot >= 0 ? digits.slice(0, dot) : digits,
+        decimals: dot >= 0 ? digits.slice(dot) : null
+    };
+}
+
+/**
+ * Montant + devise en suffixe : « 48’688.55 CHF », « −1’650.00 CHF ». `locale` est ignoré (format unique).
+ * Point central du masquage : `••••` si l'utilisateur masque les montants sensibles (sauf `reveal`).
+ */
+export function formatAccountBalance(
+    amount: number,
+    currency: Currency,
+    locale?: string,
+    { reveal = false }: AmountFormatOptions = {}
+): string {
     void locale;
+    if (!reveal && sensitiveAmountsHidden()) return MASKED_AMOUNT;
     try {
-        return `${formatSwissNumber(amount)} ${currency}`;
+        return `${displayedNumber(amount, reveal)} ${currency}`;
     } catch {
         return `${amount.toFixed(2)} ${currency}`;
     }
@@ -218,11 +278,12 @@ export function todayYmdInTimeZone(timeZone: string | null | undefined, now = ne
 
 /**
  * Convertit une date calendaire `YYYY-MM-DD` en ISO UTC pour `snapshotAt`.
- * - Aujourd’hui (fuseau local) → heure actuelle (`now.toISOString()`), jamais fin de journée.
+ * - Aujourd’hui (dans `timeZone`, le fuseau des réglages ; à défaut celui du navigateur) → heure actuelle
+ *   (`now.toISOString()`), jamais fin de journée.
  * - Jour passé → midi UTC (`…T12:00:00.000Z`).
  * - Jour futur → clamp à maintenant (jamais une date future).
  */
-export function ymdToSnapshotIso(ymd: string, now = new Date()): string {
+export function ymdToSnapshotIso(ymd: string, now = new Date(), timeZone?: string | null): string {
     const trimmed = ymd.trim();
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
     if (!match) {
@@ -233,11 +294,11 @@ export function ymdToSnapshotIso(ymd: string, now = new Date()): string {
         const y = parsed.getUTCFullYear();
         const m = String(parsed.getUTCMonth() + 1).padStart(2, '0');
         const d = String(parsed.getUTCDate()).padStart(2, '0');
-        return ymdToSnapshotIso(`${y}-${m}-${d}`, now);
+        return ymdToSnapshotIso(`${y}-${m}-${d}`, now, timeZone);
     }
 
     const datePart = `${match[1]}-${match[2]}-${match[3]}`;
-    const today = todayYmd(now);
+    const today = todayYmdInTimeZone(timeZone, now);
     if (datePart > today) {
         return now.toISOString();
     }
@@ -253,39 +314,39 @@ const DATE_ONLY_TIME_RE = /^\d{4}-\d{2}-\d{2}(?:T(?:12|00):00(?::00(?:\.0+)?)?Z)
 /**
  * Extrait le jour calendaire `YYYY-MM-DD` d’un `snapshotAt` ISO.
  * - Relevé « jour seul » (date nue, midi ou minuit UTC) → partie date, sans conversion.
- * - Instant réel (relevé du jour, `now.toISOString()`) → jour **local** : un relevé saisi
- *   à 00:30 en UTC+2 est stocké la veille en UTC mais appartient bien à aujourd’hui.
+ * - Instant réel (relevé du jour, `now.toISOString()`) → jour dans `timeZone` (fuseau des réglages ; à défaut
+ *   celui du navigateur) : un relevé saisi à 00:30 en UTC+2 est stocké la veille en UTC mais appartient bien à aujourd’hui.
  */
-export function snapshotIsoToYmd(iso: string, now = new Date()): string {
+export function snapshotIsoToYmd(iso: string, now = new Date(), timeZone?: string | null): string {
     const trimmed = iso.trim();
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(trimmed);
     if (match && DATE_ONLY_TIME_RE.test(trimmed)) return `${match[1]}-${match[2]}-${match[3]}`;
     const parsed = new Date(trimmed);
-    if (!Number.isNaN(parsed.getTime())) return todayYmd(parsed);
+    if (!Number.isNaN(parsed.getTime())) return todayYmdInTimeZone(timeZone, parsed);
     if (match) return `${match[1]}-${match[2]}-${match[3]}`;
-    return todayYmd(now);
+    return todayYmdInTimeZone(timeZone, now);
 }
 
 /**
  * PUT relevé : conserve l’heure d’origine si le jour calendaire n’a pas changé.
  * Sinon même règle que create (`ymdToSnapshotIso`).
  */
-export function snapshotAtForUpdate(formYmd: string, originalIso: string, now = new Date()): string {
+export function snapshotAtForUpdate(formYmd: string, originalIso: string, now = new Date(), timeZone?: string | null): string {
     const trimmedIso = originalIso.trim();
-    if (snapshotIsoToYmd(trimmedIso, now) === formYmd.trim() && /Z$/i.test(trimmedIso)) {
+    if (snapshotIsoToYmd(trimmedIso, now, timeZone) === formYmd.trim() && /Z$/i.test(trimmedIso)) {
         return trimmedIso;
     }
-    return ymdToSnapshotIso(formYmd, now);
+    return ymdToSnapshotIso(formYmd, now, timeZone);
 }
 
 /**
- * Affiche la date calendaire d’un `snapshotAt` (même règle que `snapshotIsoToYmd`) sans dérive timezone.
+ * Affiche la date calendaire d’un `snapshotAt` (même règle que `snapshotIsoToYmd`, dans `timeZone`) sans dérive timezone.
  */
-export function formatSnapshotDate(value: string, locale?: string): string {
-    const ymd = snapshotIsoToYmd(value);
+export function formatSnapshotDate(value: string, locale?: string, timeZone?: string | null): string {
+    const ymd = snapshotIsoToYmd(value, new Date(), timeZone);
     const [y, m, d] = ymd.split('-').map(Number);
     const date = new Date(Date.UTC(y, m - 1, d, 12));
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
 }
 
 /**

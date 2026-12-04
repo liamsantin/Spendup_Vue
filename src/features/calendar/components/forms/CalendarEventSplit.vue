@@ -17,6 +17,7 @@ import {
     type CalendarSplitShareMode
 } from '@/features/calendar/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{ eventPublicId: string; title: string }>();
 
@@ -34,7 +35,7 @@ const creatable = computed(() => split.value?.transfers.filter((x) => x.canCreat
 const names = computed(() => new Map((split.value?.people ?? []).map((p) => [p.userPublicId, p.displayName])));
 
 function money(amount: number): string {
-    return formatOccurrenceAmount(amount, split.value?.currency ?? 'CHF', false);
+    return formatOccurrenceAmount(amount, split.value?.currency ?? userCurrency(), false);
 }
 
 /** Le rôle se change pour un invité encore participant ; l'organisateur et les anciens participants restent figés. */

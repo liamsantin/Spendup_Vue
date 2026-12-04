@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { UserSettings } from '@/features/user-settings/types';
+import AppSelect from '@/components/shared/select/AppSelect.vue';
+import type { ThemeActive, UserSettings } from '@/features/user-settings/types';
 import { DAY_THEME_COLORS, NIGHT_THEME_COLORS, normalizeHex } from '@/features/user-settings/themeColorOptions';
 
 const draft = defineModel<UserSettings>({ required: true });
 const { t } = useI18n();
+
+const THEME_MODES: ThemeActive[] = ['light', 'dark', 'system'];
+const modeItems = computed(() => THEME_MODES.map((value) => ({ title: t(`userSettings.themeColors.modes.${value}`), value })));
 
 function isDaySelected(hex: string): boolean {
     return normalizeHex(draft.value.themeColor) === normalizeHex(hex);
@@ -22,6 +27,18 @@ function isNightSelected(hex: string): boolean {
             <p>{{ t('userSettings.themeColors.subtitle') }}</p>
         </div>
         <div class="su-settings__fields">
+            <div class="su-field">
+                <label class="su-field__label" for="pref-theme-mode">{{ t('userSettings.themeColors.mode') }}</label>
+                <AppSelect
+                    id="pref-theme-mode"
+                    v-model="draft.themeActive"
+                    :items="modeItems"
+                    item-title="title"
+                    item-value="value"
+                    :label="t('userSettings.themeColors.mode')"
+                    hide-details
+                />
+            </div>
             <!-- Carrés 32 px ; sélection = cadre 2 px noir (plus de rond ni de carte). -->
             <div class="su-field" role="group" :aria-label="t('userSettings.themeColors.day')">
                 <span class="su-field__label">{{ t('userSettings.themeColors.day') }}</span>

@@ -6,13 +6,14 @@ import { useDisplay } from 'vuetify';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { shouldVirtualize } from '@/utils/helpers/list-virtualization';
 import { useUserSettingsStore } from '@/features/user-settings';
-import { isBalanceHidden, safeAccountColor } from '@/features/accounts/format';
+import { isBalanceHidden, safeAccountColor, splitAmountParts } from '@/features/accounts/format';
 import { accountDetailPath } from '@/features/accounts/paths';
 import { canEditAccount } from '@/features/accounts/rights';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import type { Account } from '@/features/accounts/types';
 import AccountFormModal from '@/features/accounts/components/modals/AccountFormModal.vue';
 import AccountListItem from '@/features/accounts/components/list/AccountListItem.vue';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 /** Hauteur d'un bloc compte en liste virtualisée (une colonne). */
 const VIRTUAL_ITEM_HEIGHT = 196;
@@ -54,20 +55,15 @@ const netWorthAccounts = computed(() => visibleBalanceAccounts.value.filter((acc
 
 const netWorth = computed(() => netWorthAccounts.value.reduce((sum, account) => sum + (account.currentBalance ?? 0), 0));
 
-/** Partie entière / décimales du chiffre héros, selon la locale (le formatage reste celui d'`Intl`). */
+/** Partie entière / décimales du chiffre héros (format unique des montants, masqué si l'utilisateur cache les montants). */
 const netWorthParts = computed(() => {
-    const parts = new Intl.NumberFormat('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).formatToParts(netWorth.value);
-    const decimalIndex = parts.findIndex((part) => part.type === 'decimal');
-    // apostrophe typographique pour les milliers (format suisse de la D.A.)
-    const text = (list: Intl.NumberFormatPart[]) => list.map((part) => (part.type === 'group' ? '’' : part.value)).join('');
-    if (decimalIndex < 0) return { integer: text(parts), fraction: '' };
-    return {
-        integer: text(parts.slice(0, decimalIndex)),
-        fraction: text(parts.slice(decimalIndex))
-    };
+    const parts = splitAmountParts(netWorth.value);
+    return { integer: `${parts.sign}${parts.main}`, fraction: parts.decimals ?? '' };
 });
 
-const percentFormatter = computed(() => new Intl.NumberFormat(locale.value || undefined, { style: 'percent', maximumFractionDigits: 0 }));
+const percentFormatter = computed(
+    () => new Intl.NumberFormat(resolveFormatLocale(locale.value), { style: 'percent', maximumFractionDigits: 0 })
+);
 
 /** Segments de la barre de répartition : un par compte à solde positif, coloré par la couleur du compte ou l'alternance de repli. */
 const segments = computed(() => {

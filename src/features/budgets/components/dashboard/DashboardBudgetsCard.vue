@@ -7,6 +7,7 @@ import { budgetBarWidth, budgetProgressTone, formatBudgetAmount, formatPercentUs
 import { useBudgetsStore } from '@/features/budgets/stores/budgets-store';
 import { useUserSettingsStore } from '@/features/user-settings';
 import { BUDGET_GAUGE_SEGMENTS, DASHBOARD_MASKED_AMOUNT, summarizeBudgets } from '@/features/dashboard/format';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     hideAmounts?: boolean;
@@ -22,12 +23,12 @@ const rows = computed(() => store.items.filter((item) => item.isActive).slice(0,
 const summary = computed(() => summarizeBudgets(store.items, settings.current.defaultCurrency));
 const isOver = computed(() => (summary.value?.percent ?? 0) > 100);
 
-const monthLabel = computed(() => new Intl.DateTimeFormat(locale.value, { month: 'long' }).format(new Date()));
+const monthLabel = computed(() => new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'long' }).format(new Date()));
 
 const percentText = computed(() => {
     if (!summary.value) return '';
     if (props.hideAmounts) return DASHBOARD_MASKED_AMOUNT;
-    return new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }).format(summary.value.percent);
+    return new Intl.NumberFormat(resolveFormatLocale(locale.value), { maximumFractionDigits: 0 }).format(summary.value.percent);
 });
 
 const summaryLine = computed(() => {

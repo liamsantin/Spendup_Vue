@@ -13,3 +13,4 @@ export * from '@/features/user-settings/composables/useSupportCode';
 export * from '@/features/user-settings/composables/useAccessLog';
 export * from '@/features/user-settings/composables/useTransparency';
 export * from '@/features/user-settings/composables/useVaultSecurity';
+export * from '@/features/user-settings/composables/useUserPreferences';

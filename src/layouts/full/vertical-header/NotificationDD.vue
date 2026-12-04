@@ -8,6 +8,7 @@ import { resolveNotificationLink, useNotificationsStore } from '@/features/notif
 import type { AppNotification } from '@/features/notifications';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 import { useHeaderMenuOverlay } from './useHeaderMenuOverlay';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const router = useRouter();
@@ -23,7 +24,7 @@ const bellLabel = computed(() =>
 
 function formatCreatedAt(iso: string): string {
     try {
-        return new Intl.DateTimeFormat(locale.value || undefined, {
+        return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), {
             dateStyle: 'short',
             timeStyle: 'short'
         }).format(new Date(iso));

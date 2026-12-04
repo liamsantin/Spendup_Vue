@@ -28,11 +28,14 @@ import {
 import { recurrenceDetailPath } from '@/features/recurring-payments/paths';
 import TaxProvisionNote from '@/features/tax/components/TaxProvisionNote.vue';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import { resolveFormatLocale, userCurrency, userForecastAverageMonths } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const settings = useUserSettingsStore();
+/** Mois constatés pris pour la moyenne des mois à venir (réglage `forecastAverageMonths`, appliqué par l'API). */
+const averageMonths = computed(() => userForecastAverageMonths());
 
 const year = computed(() => parseYearQuery(route.query.y));
 /** Devise choisie (`?c=`) ; `null` = devise du compte principal. */
@@ -96,12 +99,12 @@ const currencies = computed(() => data.value?.currencies ?? []);
 
 function money(amount: number): string {
     if (hideAmounts.value) return DASHBOARD_MASKED_AMOUNT;
-    return formatAccountBalance(amount, (data.value?.currency ?? 'CHF') as Currency, locale.value);
+    return formatAccountBalance(amount, (data.value?.currency ?? userCurrency()) as Currency, locale.value);
 }
 
 function monthLabel(key: string): string {
     const [y, m] = key.split('-').map(Number);
-    return new Intl.DateTimeFormat(locale.value, { month: 'long' }).format(new Date(y, m - 1, 1));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'long' }).format(new Date(y, m - 1, 1));
 }
 
 function toggle(key: string) {
@@ -116,7 +119,7 @@ const currentIndex = computed(() => (data.value?.months ?? []).findIndex((m) => 
 const isEmpty = computed(() => !!data.value && data.value.months.every((m) => m.lines.length === 0));
 
 function percent(share: number): string {
-    return new Intl.NumberFormat(locale.value, { style: 'percent', maximumFractionDigits: 0 }).format(share);
+    return new Intl.NumberFormat(resolveFormatLocale(locale.value), { style: 'percent', maximumFractionDigits: 0 }).format(share);
 }
 
 function lineLabel(line: ForecastLine): string {
@@ -198,7 +201,7 @@ function monthLink(month: ForecastMonth) {
                                 fill="var(--blue)"
                             />
                         </svg>
-                        <p class="forecast__muted">{{ t('forecastsPage.estimateNote') }}</p>
+                        <p class="forecast__muted">{{ t('forecastsPage.estimateNote', { months: averageMonths }, averageMonths) }}</p>
                     </section>
 
                     <section class="su-section">
@@ -249,7 +252,7 @@ function monthLink(month: ForecastMonth) {
                                                             }}</RouterLink>
                                                             <template v-else>{{ lineLabel(line) }}</template>
                                                             <span class="forecast__source">{{
-                                                                t(`forecastsPage.source.${line.source}`)
+                                                                t(`forecastsPage.source.${line.source}`, { months: averageMonths })
                                                             }}</span>
                                                         </span>
                                                         <span>{{ line.direction === 'revenu' ? '+' : '−' }}{{ money(line.amount) }}</span>

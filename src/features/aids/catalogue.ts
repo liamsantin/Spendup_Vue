@@ -11,6 +11,7 @@ import {
     type AidYear,
     type LegalParameter
 } from '@/features/aids/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 /** Années au catalogue, de la plus ancienne à la plus récente. Ajouter `data/aids-{année}.ts` chaque novembre. */
 export const AID_YEARS: AidYear[] = [{ year: 2026, entries: AIDS_2026 }];
@@ -99,7 +100,7 @@ export function groupAidsByTheme(entries: AidEntry[]): { theme: AidTheme; items:
 
 /** Montant légal prêt à afficher (ex. « 1’260 CHF/mois », « 6.8 % », « 500 / 1’000 CHF/an »). */
 export function formatAidAmount(parameter: LegalParameter, locale: string): string {
-    const number = (value: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value);
+    const number = (value: number) => new Intl.NumberFormat(resolveFormatLocale(locale), { maximumFractionDigits: 2 }).format(value);
     if (parameter.values?.length) return `${parameter.values.map(number).join(' / ')} ${parameter.unit}`;
     if (parameter.value === null) return '';
     return parameter.unit === '%' ? `${number(parameter.value)} %` : `${number(parameter.value)} ${parameter.unit}`;

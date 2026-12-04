@@ -287,6 +287,15 @@
         }
     },
     "dashboard": {
+        "financialMonth": {
+            "title": "Cifre del periodo {month}",
+            "income": "Entrate ({month})",
+            "expense": "Spese ({month})",
+            "spendingSubtitle": "Periodo {month}, fino a oggi.",
+            "ledeMonth": "Ecco il bilancio del periodo {month} fino a oggi.",
+            "ledePositive": "Nel periodo {month} ha guadagnato {amount} più di quanto ha speso.",
+            "ledeNegative": "Nel periodo {month} le sue spese superano le entrate di {amount}."
+        },
         "pageTitle": "Dashboard",
         "subtitle": "I suoi conti, le spese del mese e ciò che arriva.",
         "breadcrumbs": {
@@ -336,7 +345,8 @@
             "empty": "Nulla in programma nei prossimi {days} giorni.",
             "allDay": "Tutto il giorno",
             "failed": "Non è stato possibile caricare il calendario.",
-            "risk": "Saldo previsto negativo dal {date}"
+            "risk": "Saldo previsto negativo dal {date}",
+            "riskBelow": "Saldo previsto sotto {amount} dal {date}"
         },
         "savingsGoals": {
             "title": "Obiettivi di risparmio",
@@ -1162,6 +1172,7 @@
             "spentOf": "{spent} / {limit}",
             "remaining": "Restano {amount}",
             "overBy": "Superato di {amount}",
+            "nearLimit": "Restano {amount} · soglia di avviso raggiunta",
             "window": "{start} → {end}"
         },
         "empty": {
@@ -1425,7 +1436,7 @@
             "title": "Proiezione del risparmio",
             "intro": "Se continua a risparmiare ogni mese, ecco quanto varrebbe il suo obiettivo, partendo da {start} già risparmiati.",
             "monthlyLabel": "Versamento mensile",
-            "monthlyHintHistory": "Ritmo degli ultimi tre mesi (versamenti collegati all'obiettivo). Lo modifichi per provare un altro importo.",
+            "monthlyHintHistory": "Ritmo dell'ultimo mese (versamenti collegati all'obiettivo). Lo modifichi per provare un altro importo. | Ritmo degli ultimi {months} mesi (versamenti collegati all'obiettivo). Lo modifichi per provare un altro importo.",
             "monthlyHint": "Importo versato alla fine di ogni mese.",
             "rateLabel": "Rendimento annuo ipotizzato (%)",
             "rateHint": "Un'ipotesi sua, non una promessa. Lasci vuoto per 0 %.",
@@ -1920,7 +1931,7 @@
         "cumulative": "Cumulato da gennaio",
         "cumulativeShort": "Cumulato",
         "cumulativeHint": "Somma dei residui di ogni mese; non è il saldo dei suoi conti.",
-        "estimateNote": "Stima: i mesi a venire si basano sulle sue ricorrenze, sui suoi budget e sulla media degli ultimi 3 mesi.",
+        "estimateNote": "Stima: i mesi a venire si basano sulle sue ricorrenze, sui suoi budget e sull'ultimo mese. | Stima: i mesi a venire si basano sulle sue ricorrenze, sui suoi budget e sulla media degli ultimi {months} mesi.",
         "month": "Mese",
         "phase": {
             "passe": "Effettivo",
@@ -1932,7 +1943,7 @@
             "constate": "registrato",
             "recurrence": "ricorrenza",
             "budget": "budget",
-            "moyenne": "media 3 mesi"
+            "moyenne": "media {months} mesi"
         },
         "incomeLine": "Entrate",
         "uncategorized": "Senza categoria",
@@ -4312,8 +4323,13 @@
             "emailCalendar": "Calendario: inviti, modifiche, annullamenti (e-mail)",
             "pushCalendar": "Calendario: inviti, modifiche, annullamenti, promemoria (in-app)",
             "digestFrequency": "Frequenza del riepilogo",
+            "quietHours": "Ore di silenzio",
+            "quietHoursStart": "Inizio",
+            "quietHoursEnd": "Fine",
+            "quietHoursHint": "In queste ore nessun banner né notifica di sistema (gli avvisi di sicurezza passano). Le notifiche restano nella casella.",
+            "quietHoursSame": "Inizio e fine devono essere diversi.",
             "digest": {
-                "off": "Disattivato",
+                "none": "Disattivato",
                 "daily": "Giornaliero",
                 "weekly": "Settimanale"
             }
@@ -4332,18 +4348,24 @@
                 "itCH": "Italiano (Svizzera)"
             },
             "firstDay": {
-                "0": "Domenica",
                 "1": "Lunedì",
                 "2": "Martedì",
                 "3": "Mercoledì",
                 "4": "Giovedì",
                 "5": "Venerdì",
-                "6": "Sabato"
+                "6": "Sabato",
+                "7": "Domenica"
             }
         },
         "themeColors": {
             "title": "Colori del tema",
-            "subtitle": "Scelga un colore predefinito per la modalità giorno e la modalità notte.",
+            "subtitle": "Scelga la modalità di visualizzazione e un colore predefinito per la modalità giorno e la modalità notte.",
+            "mode": "Modalità di visualizzazione",
+            "modes": {
+                "light": "Chiara",
+                "dark": "Scura",
+                "system": "Come il sistema"
+            },
             "day": "Colore del tema (giorno)",
             "night": "Colore del tema (notte)"
         },
@@ -4353,11 +4375,107 @@
             "defaultView": "Vista predefinita",
             "showBalance": "Mostra il saldo",
             "hideSensitiveAmounts": "Nascondi gli importi sensibili",
+            "widgets": "Widget visualizzati",
+            "widgetNames": {
+                "remaining": "Resto del mese",
+                "recent": "Transazioni recenti",
+                "spending": "Spese per categoria",
+                "upcoming": "Prossime scadenze",
+                "calendar": "Calendario",
+                "accounts": "Conti",
+                "budgets": "Budget",
+                "savings-goals": "Obiettivi di risparmio"
+            },
+            "dashboardItemCount": "Elementi per elenco",
+            "dashboardItemCountHint": "Transazioni recenti, categorie, scadenze, conti e calendario. Tra {min} e {max}.",
+            "dashboardUpcomingDays": "Orizzonte delle scadenze",
+            "dashboardUpcomingDaysHint": "Giorni coperti da «Prossime scadenze» e dal totale in arrivo. Tra {min} e {max} giorni.",
+            "homePage": "Pagina iniziale",
+            "homePageHint": "Pagina aperta dopo l’accesso.",
+            "homePages": {
+                "dashboard": "Dashboard",
+                "calendar": "Calendario",
+                "transactions": "Transazioni",
+                "accounts": "Conti",
+                "budgets": "Budget",
+                "recurring": "Scadenze"
+            },
             "views": {
                 "overview": "Panoramica",
                 "budget": "Budget",
                 "transactions": "Transazioni"
             }
+        },
+        "planning": {
+            "title": "Avvisi e calcoli",
+            "subtitle": "Soglie degli avvisi, scadenze vicine, media delle previsioni e inizio del mese.",
+            "budgetAlertThreshold": "Soglia di avviso dei budget",
+            "budgetAlertThresholdHint": "Un budget viene segnalato quando questa percentuale è consumata. Tra {min} e {max} %.",
+            "lowBalanceThreshold": "Saldo minimo",
+            "lowBalanceThresholdHint": "Un saldo previsto sotto questo importo ({currency}) viene segnalato. 0: appena scende sotto zero.",
+            "dueSoonDays": "Scadenza vicina",
+            "dueSoonDaysHint": "Giorni prima di una scadenza per segnalarla come vicina. Tra {min} e {max} giorni.",
+            "forecastAverageMonths": "Media delle previsioni",
+            "forecastAverageMonthsHint": "Mesi trascorsi usati per stimare i mesi a venire. Tra {min} e {max} mesi.",
+            "financialMonthStartDay": "Inizio del mese finanziario",
+            "financialMonthStartDayHint": "Giorno in cui inizia il suo mese (es. giorno dello stipendio), per la vista Mese e la dashboard. 1: mese civile. Tra {min} e {max}.",
+            "overdueGraceDays": "Giorni di tolleranza",
+            "overdueGraceDaysHint": "Giorni dopo la scadenza prima che una voce ricorrente non pagata diventi «in ritardo». 0: dal giorno dopo. Tra {min} e {max} giorni.",
+            "reminderHour": "Ora dei promemoria",
+            "reminderHourHint": "Ora locale dei promemoria di scadenza, del riepilogo e dei resoconti degli eventi. Tra {min} e {max}.",
+            "compoundScenarioSpread": "Scenari dell’interesse composto",
+            "compoundScenarioSpreadHint": "Scarto di rendimento degli scenari pessimista e ottimista. Tra {min} e {max} punti.",
+            "pillar3aSpreadYears": "Consumo del pilastro 3a",
+            "pillar3aSpreadYearsHint": "Anni su cui il capitale 3a è ripartito per impostazione predefinita nel simulatore pensione. Tra {min} e {max} anni.",
+            "advanced": "Avanzate: abbinamento all’importazione",
+            "advancedHint": "Tolleranze per collegare una riga dell’estratto a una voce ricorrente. I valori predefiniti vanno bene per la maggior parte degli estratti.",
+            "importDateWindowDays": "Scarto di date",
+            "importDateWindowDaysHint": "Giorni ammessi tra la riga e la scadenza. Tra {min} e {max} giorni.",
+            "importAmountTolerancePercent": "Scarto di importo",
+            "importAmountTolerancePercentHint": "Scarto ammesso rispetto all’importo previsto (almeno 1.00). Tra {min} e {max} %.",
+            "outOfRange": "Valore atteso tra {min} e {max}.",
+            "units": {
+                "percent": "%",
+                "days": "giorni",
+                "months": "mesi",
+                "hour": "h",
+                "years": "anni",
+                "points": "punti"
+            }
+        },
+        "display": {
+            "title": "Visualizzazione ed elenchi",
+            "subtitle": "Importi, elenchi e messaggi.",
+            "showCents": "Mostra i centesimi",
+            "showCentsHint": "Altrimenti gli importi visualizzati sono arrotondati all’unità (inserimento ed esportazioni mantengono i centesimi).",
+            "rememberListFilters": "Mantieni i filtri degli elenchi",
+            "rememberListFiltersHint": "Filtri, ordinamento ed elementi inattivi ritrovati tornando all’elenco, durante la sessione.",
+            "listPageSize": "Elementi per pagina",
+            "listPageSizeHint": "Transazioni caricate alla volta. Tra {min} e {max}.",
+            "messageDurationPercent": "Durata dei messaggi",
+            "messageDurationPercentHint": "Durata di visualizzazione dei messaggi e del tempo per annullare, in % della durata normale. Tra {min} e {max} %.",
+            "netWorthChartMonths": "Periodo del patrimonio",
+            "netWorthChartMonthsHint": "Mesi mostrati per impostazione predefinita nell’evoluzione del patrimonio. Tra {min} e {max} mesi."
+        },
+        "entry": {
+            "title": "Inserimento",
+            "subtitle": "Valori proposti per una nuova transazione.",
+            "none": "Nessuna",
+            "category": "Categoria di una spesa",
+            "paymentMethod": "Mezzo di pagamento",
+            "paymentMethodHint": "Proposto solo sul conto di questo mezzo di pagamento.",
+            "budgetPeriod": "Periodo di un nuovo budget",
+            "budgetPeriods": {
+                "hebdomadaire": "Settimanale",
+                "mensuel": "Mensile",
+                "trimestriel": "Trimestrale",
+                "annuel": "Annuale"
+            }
+        },
+        "modules": {
+            "title": "Moduli visibili",
+            "subtitle": "Sezioni mostrate nel menu. Una sezione nascosta resta raggiungibile dal suo indirizzo.",
+            "alwaysVisible": "Sempre visibile"
         }
     },
     "auth": {
@@ -5063,7 +5181,7 @@
             "referenceAccount": "Conto di riferimento",
             "referenceAccountHint": "Il saldo previsto considera solo questo conto.",
             "allAccounts": "Tutti i conti",
-            "projectedBalanceHint": "Mostra, sotto ogni giorno del mese, il saldo stimato dei suoi conti (spese, entrate e imposte in arrivo). Un saldo negativo viene segnalato.",
+            "projectedBalanceHint": "Mostra, sotto ogni giorno del mese, il saldo stimato dei suoi conti (spese, entrate e imposte in arrivo). Un saldo sotto il suo saldo minimo (Preferenze, 0 per impostazione predefinita) viene segnalato.",
             "discreetModeHint": "Nasconde tutti gli importi (utile quando presenta lo schermo). Il server non invia nulla.",
             "creation": "Creazione",
             "creationHint": "Valori proposti per un nuovo evento. Ciò che viene inserito ha la precedenza.",

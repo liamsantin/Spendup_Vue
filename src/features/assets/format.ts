@@ -1,6 +1,6 @@
 import type { Component } from 'vue';
 import { BoxIcon, CarIcon, CoinBitcoinIcon, DiamondIcon, HomeIcon, PigMoneyIcon } from 'vue-tabler-icons';
-import { formatAccountBalance, formatSwissNumber } from '@/features/accounts/format';
+import { formatAccountBalance, formatAmountNumber } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
 import {
     ASSET_CURRENCIES,
@@ -12,6 +12,7 @@ import {
     type RealEstateDetails
 } from '@/features/assets/types';
 import { matchesSearchTokens } from '@/utils/helpers/text-search';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -35,7 +36,7 @@ export function formatCalendarDate(value: string | null | undefined, locale?: st
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
     if (!match) return value;
     const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 export function isAssetType(value: unknown): value is AssetType {
@@ -50,19 +51,19 @@ export function formatAssetValue(amount: number, currency: string, locale?: stri
     return formatAccountBalance(amount, currency as Currency, locale);
 }
 
-/** Montant seul (sans devise), pour afficher la devise à part en petit gris. */
+/** Montant seul (sans devise), pour afficher la devise à part en petit gris ; masqué selon les réglages. */
 export function formatAssetAmount(amount: number): string {
-    return formatSwissNumber(Number(amount) || 0);
+    return formatAmountNumber(Number(amount) || 0);
 }
 
 /** Nombre entier (kilométrage, quantité…) en notation suisse, sans décimales. */
 export function formatAssetInteger(value: number, locale?: string): string {
-    return new Intl.NumberFormat(locale || 'fr-CH', { maximumFractionDigits: 0 }).format(value);
+    return new Intl.NumberFormat(resolveFormatLocale(locale), { maximumFractionDigits: 0 }).format(value);
 }
 
 /** Quantité crypto : jusqu’à 8 décimales affichées. */
 export function formatCryptoQuantity(value: number, locale?: string): string {
-    return new Intl.NumberFormat(locale || 'fr-CH', { maximumFractionDigits: 8 }).format(value);
+    return new Intl.NumberFormat(resolveFormatLocale(locale), { maximumFractionDigits: 8 }).format(value);
 }
 
 export type AssetTileTone = 'blue' | 'violet' | 'amber' | 'teal' | 'rose' | 'green' | 'gray';

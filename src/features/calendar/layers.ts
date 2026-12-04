@@ -35,22 +35,18 @@ export function countByLayer(items: readonly CalendarOccurrence[]): Map<string, 
     return counts;
 }
 
-/** Couches masquées sur cet appareil (préférence locale, voir roadmap 7.1). */
-export function loadHiddenLayers(): Set<string> {
+/**
+ * Ancienne liste des couches masquées de cet appareil (avant le réglage serveur `calendarHiddenLayers`), retirée du
+ * stockage local à la lecture : elle n'est reprise qu'une fois.
+ */
+export function takeLegacyHiddenLayers(): string[] {
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_KEY);
         const parsed: unknown = raw ? JSON.parse(raw) : [];
-        return new Set(Array.isArray(parsed) ? parsed.filter((value): value is string => typeof value === 'string') : []);
+        return Array.isArray(parsed) ? parsed.filter((value): value is string => typeof value === 'string') : [];
     } catch {
-        return new Set();
-    }
-}
-
-export function saveHiddenLayers(hidden: ReadonlySet<string>): void {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...hidden]));
-    } catch {
-        // stockage indisponible : le choix vaut pour la session seulement
+        return [];
     }
 }
 

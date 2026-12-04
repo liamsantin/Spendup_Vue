@@ -5,6 +5,7 @@
  * et n'est jamais réécrite.
  */
 import { parseYmd } from '@/features/calendar/dates';
+import { zonedToUtcMs, zonedYmd } from '@/utils/helpers/zoned-time';
 
 export const REPEAT_PRESETS = ['none', 'daily', 'weekdays', 'weekly', 'monthly', 'yearly'] as const;
 export type RepeatPreset = (typeof REPEAT_PRESETS)[number] | 'custom';
@@ -51,24 +52,22 @@ function parts(rule: string): Map<string, string> {
     return map;
 }
 
-/** `UNTIL` → jour local `yyyy-MM-dd` (date seule, ou instant UTC ramené au fuseau du navigateur). */
+/** `UNTIL` → jour `yyyy-MM-dd` (date seule, ou instant UTC ramené au fuseau de l'utilisateur). */
 export function untilToYmd(until: string): string | null {
     const date = /^(\d{4})(\d{2})(\d{2})$/.exec(until);
     if (date) return `${date[1]}-${date[2]}-${date[3]}`;
     const utc = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(until);
     if (!utc) return null;
-    const instant = new Date(Date.UTC(+utc[1], +utc[2] - 1, +utc[3], +utc[4], +utc[5], +utc[6]));
-    return `${instant.getFullYear()}-${pad(instant.getMonth() + 1)}-${pad(instant.getDate())}`;
+    return zonedYmd(Date.UTC(+utc[1], +utc[2] - 1, +utc[3], +utc[4], +utc[5], +utc[6]));
 }
 
 /**
  * `UNTIL` d'un dernier jour inclus : la date pour une journée entière, sinon la fin de ce jour
- * dans le fuseau du navigateur, en UTC (`yyyyMMddTHHmmssZ`).
+ * dans le fuseau de l'utilisateur, en UTC (`yyyyMMddTHHmmssZ`).
  */
 export function ymdToUntil(ymd: string, isFullDay: boolean): string {
     if (isFullDay) return ymd.replaceAll('-', '');
-    const end = parseYmd(ymd);
-    end.setHours(23, 59, 59, 0);
+    const end = new Date(zonedToUtcMs(ymd, '23:59') + 59_000);
     return (
         `${end.getUTCFullYear()}${pad(end.getUTCMonth() + 1)}${pad(end.getUTCDate())}` +
         `T${pad(end.getUTCHours())}${pad(end.getUTCMinutes())}${pad(end.getUTCSeconds())}Z`

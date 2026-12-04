@@ -18,6 +18,7 @@ import OperationsList from '@/features/investments/components/OperationsList.vue
 import InstrumentFormModal from '@/features/investments/components/modals/InstrumentFormModal.vue';
 import InstrumentPriceModal from '@/features/investments/components/modals/InstrumentPriceModal.vue';
 import OperationFormModal from '@/features/investments/components/modals/OperationFormModal.vue';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     accountPublicId: string;
@@ -39,7 +40,7 @@ const deleteTarget = ref<InvestmentOperation | null>(null);
 
 const account = computed(() => accountsStore.accounts.find((item) => item.publicId === props.accountPublicId) ?? null);
 const canWrite = computed(() => canWriteInvestments(account.value));
-const accountRef = computed(() => ({ publicId: props.accountPublicId, currency: account.value?.currency ?? 'CHF' }));
+const accountRef = computed(() => ({ publicId: props.accountPublicId, currency: account.value?.currency ?? userCurrency() }));
 const defaultCurrency = computed<InstrumentCurrency | null>(() => {
     const currency = account.value?.currency;
     return isInstrumentCurrency(currency) ? currency : null;

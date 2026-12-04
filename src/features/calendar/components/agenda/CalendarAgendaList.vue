@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n';
 import CalendarOccurrenceRow from '@/features/calendar/components/list/CalendarOccurrenceRow.vue';
 import { parseYmd } from '@/features/calendar/dates';
 import type { CalendarOccurrence } from '@/features/calendar/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     days: { ymd: string; items: CalendarOccurrence[] }[];
@@ -33,14 +34,16 @@ const groups = computed(() =>
             ymd,
             items,
             day: date.getDate(),
-            weekday: new Intl.DateTimeFormat(locale.value, { weekday: 'short' }).format(date),
-            month: new Intl.DateTimeFormat(locale.value, { month: 'short', year: 'numeric' }).format(date)
+            weekday: new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'short' }).format(date),
+            month: new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'short', year: 'numeric' }).format(date)
         };
     })
 );
 
 const untilLabel = computed(() =>
-    new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'long', year: 'numeric' }).format(parseYmd(props.until))
+    new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { day: 'numeric', month: 'long', year: 'numeric' }).format(
+        parseYmd(props.until)
+    )
 );
 
 function maybeMore(entries: IntersectionObserverEntry[]) {

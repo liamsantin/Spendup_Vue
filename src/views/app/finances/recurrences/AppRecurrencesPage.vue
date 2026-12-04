@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
+import { useRememberedListState } from '@/features/user-settings/remembered-list-state';
 import { useDisplay } from 'vuetify';
 import { AbcIcon, ArrowsSortIcon, BuildingBankIcon, CalendarDueIcon, CoinIcon, FileExportIcon, SparklesIcon } from 'vue-tabler-icons';
 import AppChoiceList from '@/components/shared/dropdown-filter/AppChoiceList.vue';
@@ -37,6 +38,7 @@ import type { RecurringKind } from '@/features/recurring-payments/types';
 import type { RecurringTypePick } from '@/features/recurring-payments/components/forms/RecurringTypeChoice.vue';
 import { useAccountsStore } from '@/features/accounts';
 import { useCreateFromQuery } from '@/components/shared/board/useCreateFromQuery';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const TABS = ['all', 'expenses', 'incomes', 'upcoming'] as const;
 type DueSettlement = 'all' | 'planned' | 'settled';
@@ -53,6 +55,8 @@ const directoryRef = ref<{
 } | null>(null);
 const upcomingRef = ref<{ exportCsv: () => void; visibleCount: number } | null>(null);
 const showInactive = ref(true);
+/** Filtres, tri et « inactifs affichés » gardés pour la session si le réglage `rememberListFilters` est actif. */
+useRememberedListState('recurrences', showInactive);
 const suggestionsOpen = ref(false);
 const { width: viewportWidth } = useDisplay();
 const compactNotch = computed(() => viewportWidth.value < 768);
@@ -116,7 +120,7 @@ const pageSubtitle = computed(() => {
     const monthPrefix = todayLocalYmd().slice(0, 7);
     const dues = scoped.filter((item) => item.isActive && item.nextDueDate?.startsWith(monthPrefix)).length;
     const [y, m] = monthPrefix.split('-').map(Number);
-    const month = new Intl.DateTimeFormat(locale.value || undefined, { month: 'long' }).format(new Date(y, m - 1, 1, 12));
+    const month = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'long' }).format(new Date(y, m - 1, 1, 12));
     return [
         t('recurrencesPage.hero.active', { count: active }, active),
         t('recurrencesPage.hero.duesInMonth', { count: dues, month }, dues)

@@ -22,6 +22,7 @@ import {
     computeSavingsProjection
 } from '@/features/savings-goals/projection';
 import type { SavingsGoal } from '@/features/savings-goals/types';
+import { userForecastAverageMonths } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{ goal: SavingsGoal }>();
 
@@ -31,6 +32,8 @@ const loaded = ref(false);
 const loadFailed = ref(false);
 const startAmount = ref(0);
 const fromHistory = ref(true);
+/** Mois du rythme constaté (réglage `forecastAverageMonths`, appliqué par l'API). */
+const averageMonths = computed(() => userForecastAverageMonths());
 const monthlyText = ref('');
 const rateText = ref('');
 const years = ref(String(SAVINGS_PROJECTION_MAX_YEARS));
@@ -106,7 +109,9 @@ watch(
                     />
                     <p class="sg-proj__muted">
                         {{
-                            fromHistory ? t('savingsGoalsPage.projection.monthlyHintHistory') : t('savingsGoalsPage.projection.monthlyHint')
+                            fromHistory
+                                ? t('savingsGoalsPage.projection.monthlyHintHistory', { months: averageMonths }, averageMonths)
+                                : t('savingsGoalsPage.projection.monthlyHint')
                         }}
                     </p>
                 </div>

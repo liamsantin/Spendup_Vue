@@ -20,6 +20,7 @@ import { transactionFormFieldsWithSavingsGoal } from '@/features/savings-goals/l
 import LinkedTransactionsPanel from '@/features/transactions/components/LinkedTransactionsPanel.vue';
 import type { TransactionsLockedFilters } from '@/features/transactions/components/TransactionsTimeline.vue';
 import type { Transaction } from '@/features/transactions/types';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 export type SavingsGoalDetailTab = 'informations' | 'projection' | 'transactions';
 
@@ -44,7 +45,7 @@ const linkOpen = ref(false);
 const transactionsKey = ref(0);
 
 const goal = computed(() => store.findByPublicId(props.savingsGoalPublicId));
-const money = (amount: number) => formatSavingsGoalAmount(amount, goal.value?.currency ?? 'CHF', locale.value);
+const money = (amount: number) => formatSavingsGoalAmount(amount, goal.value?.currency ?? userCurrency(), locale.value);
 
 const exceeded = computed(() => !!goal.value && goal.value.remainingAmount < 0);
 

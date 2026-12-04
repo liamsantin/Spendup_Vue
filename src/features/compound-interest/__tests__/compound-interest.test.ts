@@ -8,7 +8,7 @@ import {
     type CompoundInterestRequest,
     type CompoundInterestResult
 } from '@/features/compound-interest/types';
-import { resetDemoDb } from '@/features/demo/db';
+import { demoDb, resetDemoDb } from '@/features/demo/db';
 import { handleDemoRequest } from '@/features/demo/handle';
 import { idsFromPath } from '@/layouts/shell/composables/useShellNav';
 import DemoRoutes from '@/router/DemoRoutes';
@@ -105,6 +105,14 @@ describe('calcul local des intérêts composés', () => {
         expect(middle.scenarios.map((s) => s.annualRatePercent)).toEqual([3, 5, 7]);
         expect(middle.scenarios[1]?.finalValue).toBe(middle.finalValue);
         expect(run({ initialAmount: 1000, annualRatePercent: 99 }).scenarios.map((s) => s.annualRatePercent)).toEqual([97, 99]);
+    });
+
+    it('écart des scénarios réglé (`compoundScenarioSpread`) : calcul de la page et de la démo', () => {
+        const request = input({ initialAmount: 1000, annualRatePercent: 5, years: 5, compounding: 'yearly' });
+        expect(computeCompoundInterest(request, 5)?.scenarios.map((s) => s.annualRatePercent)).toEqual([0, 5, 10]);
+        demoDb().settings.compoundScenarioSpread = 4;
+        const demo = handleDemoRequest('POST', `${BASE}/simulate`, request) as { scenarios: { annualRatePercent: number }[] };
+        expect(demo.scenarios.map((s) => s.annualRatePercent)).toEqual([1, 5, 9]);
     });
 
     it('refuse les valeurs hors limites et un résultat trop grand', () => {

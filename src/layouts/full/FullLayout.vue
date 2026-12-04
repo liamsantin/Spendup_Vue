@@ -18,11 +18,7 @@ const { open, openId, activeId, primaryNav, secondaryNav, headerLinks, headerMen
 
 <template>
     <v-locale-provider :locale="appSettings.locale">
-        <v-app
-            :theme="appSettings.actTheme"
-            class="app-shell-host"
-            :class="[appSettings.actTheme, appSettings.setBorderCard ? 'cardBordered' : '']"
-        >
+        <v-app :theme="appSettings.actTheme" class="app-shell-host" :class="appSettings.actTheme">
             <AppShell
                 v-model:open="open"
                 v-model:open-id="openId"
@@ -35,7 +31,7 @@ const { open, openId, activeId, primaryNav, secondaryNav, headerLinks, headerMen
                 :title="title"
                 @reorder="setNavOrder"
             >
-                <div class="page-content" :class="appSettings.boxed ? 'maxWidth' : ''">
+                <div class="page-content maxWidth">
                     <DemoBanner v-if="demoActive" />
                     <RouterView />
                 </div>

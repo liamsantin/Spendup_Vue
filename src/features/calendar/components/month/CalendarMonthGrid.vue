@@ -16,6 +16,7 @@ import {
     paymentStatus
 } from '@/features/calendar/occurrences';
 import type { CalendarOccurrence } from '@/features/calendar/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 /** Pastilles visibles par jour avant « +N » (cellules hautes, pleine largeur). */
 const MAX_PILLS = 6;
@@ -44,7 +45,9 @@ const { t, locale } = useI18n();
 const columnCount = computed(() => props.columns ?? 7);
 /** Libellés de la première semaine affichée, dans l'ordre des colonnes. */
 const weekdays = computed(() =>
-    props.days.slice(0, columnCount.value).map((ymd) => new Intl.DateTimeFormat(locale.value, { weekday: 'short' }).format(parseYmd(ymd)))
+    props.days
+        .slice(0, columnCount.value)
+        .map((ymd) => new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'short' }).format(parseYmd(ymd)))
 );
 
 const cells = computed(() =>

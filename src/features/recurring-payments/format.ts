@@ -1,4 +1,4 @@
-import { formatAccountBalance } from '@/features/accounts/format';
+import { formatAccountBalance, withAmountSign } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
 import { sanitizeTagPublicIds } from '@/features/tags/format';
 import {
@@ -9,6 +9,7 @@ import {
     type RecurringIncome,
     type RecurringKind
 } from '@/features/recurring-payments/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -45,7 +46,7 @@ export function formatCalendarDate(value: string | null | undefined, locale?: st
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
     if (!match) return value;
     const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 export function formatPlannedAmount(amount: number, currency: string, locale?: string): string {
@@ -262,7 +263,7 @@ export function formatShortDayMonth(value: string | null | undefined, locale?: s
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
     if (!match) return value;
     const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
-    return new Intl.DateTimeFormat(locale || undefined, { day: '2-digit', month: '2-digit' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { day: '2-digit', month: '2-digit' }).format(date);
 }
 
 /** Jour du mois d’une date `YYYY-MM-DD` (1–31), `null` si la date est invalide. */
@@ -306,5 +307,5 @@ export function recurringNature(item: RecurringExpense | RecurringIncome): Recur
 /** Montant signé : « +CHF 6’850.00 » pour un revenu (bleu), « −CHF 1’650.00 » pour une charge (noir). */
 export function formatSignedPlannedAmount(amount: number, kind: RecurringKind, currency: string, locale?: string): string {
     const formatted = formatPlannedAmount(Math.abs(amount), currency, locale);
-    return kind === 'income' ? `+${formatted}` : `−${formatted}`;
+    return withAmountSign(kind === 'income' ? '+' : '−', formatted);
 }

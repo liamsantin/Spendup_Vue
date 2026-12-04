@@ -72,7 +72,7 @@ function normalize(body: Partial<CompoundInterestRequest>): CompoundInterestRequ
 function compute(input: CompoundInterestRequest): CompoundInterestResult {
     const issue = compoundInputIssue(input);
     if (issue) invalid(MESSAGES[issue]);
-    return computeCompoundInterest(input) ?? invalid(MESSAGES.overflow);
+    return computeCompoundInterest(input, demoDb().settings.compoundScenarioSpread) ?? invalid(MESSAGES.overflow);
 }
 
 /** Calcul sans enregistrement : mêmes limites que l’API, même méthode que la page. */

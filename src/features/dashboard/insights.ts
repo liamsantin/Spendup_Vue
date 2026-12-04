@@ -32,7 +32,9 @@ export type OtherCurrencyFlows = {
 /** Réponse de `GET /api/insights/month` : constaté (transactions) et prévu (échéances ouvertes) séparés. */
 export type MonthInsights = {
     month: string;
+    /** Premier jour de la période : le jour de début du mois financier de l'utilisateur (le 1er par défaut). */
     from: string;
+    /** Dernier jour pris en compte : fin de la période (veille du jour de début du mois suivant), ou la date `to` demandée. */
     to: string;
     currency: string;
     actual: MonthFlows;
@@ -47,8 +49,8 @@ export type MonthInsights = {
 
 export const insightsApi = {
     /**
-     * Résumé du mois `YYYY-MM`, calculé côté serveur sans pagination.
-     * `to` (`YYYY-MM-DD`, dans le mois) limite le constaté et le prévu aux jours jusqu’à cette date.
+     * Résumé du mois `YYYY-MM`, calculé côté serveur sans pagination. Le mois suit le mois financier de l'utilisateur
+     * (du jour S au jour S-1 du mois suivant, voir `financial-month.ts`). `to` (`YYYY-MM-DD`, dans la période) limite le constaté et le prévu aux jours jusqu’à cette date.
      */
     month(month: string, currency?: string | null, to?: string | null) {
         const params = new URLSearchParams({ month });

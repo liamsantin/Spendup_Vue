@@ -9,6 +9,9 @@ import {
     isSharedDebtNotificationType
 } from '@/features/notifications/link';
 import { showNativeNotification } from '@/features/notifications/native-notify';
+import { isQuietHour } from '@/features/user-settings/planning';
+import { userMessageDuration } from '@/features/user-settings/display-preferences';
+import { zonedParts } from '@/utils/helpers/zoned-time';
 import type { AppNotification } from '@/features/notifications/types';
 import type { NotificationsState } from '@/features/notifications/stores/internal/notifications-state';
 
@@ -24,12 +27,19 @@ export function createNotificationsNative(state: NotificationsState) {
     const liveChipTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
     /**
-     * Gate prefs push (`pushNotifications` + sous-préférences).
+     * Gate prefs push (`pushNotifications` + sous-préférences) et heures calmes (`quietHoursStart` / `quietHoursEnd`,
+     * heure du fuseau des réglages ; les alertes de sécurité passent toujours).
      * Chips live in-app + notifications OS (Tauri). N’affecte pas l’inbox / badge / listes amis.
      */
     function shouldShowLiveChip(type: string): boolean {
         const settings = useUserSettingsStore().current;
         if (!settings.pushNotifications) return false;
+        if (
+            !isSecurityNotificationType(type) &&
+            isQuietHour(zonedParts(Date.now()).hour, settings.quietHoursStart, settings.quietHoursEnd)
+        ) {
+            return false;
+        }
         if (isSecurityNotificationType(type) && !settings.pushSecurityAlerts) return false;
         if (isFriendNotificationType(type) && !settings.pushFriendRequest) return false;
         if (isAccountShareNotificationType(type) && !settings.pushFinancialAlerts) return false;
@@ -99,7 +109,7 @@ export function createNotificationsNative(state: NotificationsState) {
     function armLiveChipTimer(key: string) {
         liveChipTimers.set(
             key,
-            setTimeout(() => dismissLiveFriendChip(key), LIVE_CHIP_DISMISS_MS)
+            setTimeout(() => dismissLiveFriendChip(key), userMessageDuration(LIVE_CHIP_DISMISS_MS))
         );
     }
 

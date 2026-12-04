@@ -14,6 +14,7 @@ import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { addDaysYmd, parseYmd } from '@/features/calendar/dates';
 import { EVENT_REMINDERS_MAX, EVENT_TITLE_MAX, type CalendarEventFormFields } from '@/features/calendar/payload';
 import { REPEAT_COUNT_MAX, REPEAT_PRESETS, type RepeatEnd } from '@/features/calendar/recurrence';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 export type CalendarEventFormFieldErrors = Partial<Record<keyof CalendarEventFormFields, string | null>>;
 
@@ -35,8 +36,8 @@ const startDay = computed(() => (props.form.startDate ? parseYmd(props.form.star
 
 const repeatItems = computed(() => {
     const day = startDay.value;
-    const weekday = day ? new Intl.DateTimeFormat(locale.value, { weekday: 'long' }).format(day) : '';
-    const dayMonth = day ? new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'long' }).format(day) : '';
+    const weekday = day ? new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'long' }).format(day) : '';
+    const dayMonth = day ? new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { day: 'numeric', month: 'long' }).format(day) : '';
     const items = REPEAT_PRESETS.map((value) => ({
         value,
         title: t(`calendarPage.form.repeat.${value}`, { day: value === 'weekly' ? weekday : (day?.getDate() ?? ''), date: dayMonth })

@@ -1,4 +1,4 @@
-import { formatAccountBalance } from '@/features/accounts/format';
+import { formatAccountBalance, withAmountSign } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
 import type { Asset, RealEstateDetails } from '@/features/assets/types';
 import {
@@ -20,6 +20,7 @@ import {
     type UnitType
 } from '@/features/real-estate/types';
 import { matchesSearchTokens } from '@/utils/helpers/text-search';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -43,7 +44,7 @@ export function formatCalendarDate(value: string | null | undefined, locale?: st
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
     if (!match) return value;
     const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 export function formatRealEstateAmount(amount: number, currency: string, locale?: string): string {
@@ -53,7 +54,7 @@ export function formatRealEstateAmount(amount: number, currency: string, locale?
 /** Nombre court (surface, pièces) : au plus 2 décimales, sans zéro inutile. */
 export function formatShortNumber(value: number | null | undefined, locale?: string): string {
     if (value == null || !Number.isFinite(value)) return '';
-    return new Intl.NumberFormat(locale || undefined, { maximumFractionDigits: 2 }).format(value);
+    return new Intl.NumberFormat(resolveFormatLocale(locale), { maximumFractionDigits: 2 }).format(value);
 }
 
 /* ── gardes d’énumérations ───────────────────────────────────────────────── */
@@ -179,8 +180,8 @@ const MINUS = '\u2212';
 export function formatSignedRealEstateAmount(amount: number, currency: string, locale?: string): string {
     const value = Number(amount) || 0;
     const abs = formatRealEstateAmount(Math.abs(value), currency, locale);
-    if (value > 0) return `+${abs}`;
-    if (value < 0) return `${MINUS}${abs}`;
+    if (value > 0) return withAmountSign('+', abs);
+    if (value < 0) return withAmountSign(MINUS, abs);
     return abs;
 }
 

@@ -9,6 +9,7 @@ import FriendNicknameModal from '@/features/friends/components/FriendNicknameMod
 import { getFriendDisplayNameFromItem } from '@/features/friends/display-name';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import type { FriendItem } from '@/features/friends/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const store = useFriendsStore();
@@ -21,7 +22,7 @@ const nicknameTarget = ref<FriendItem | null>(null);
 const removeDisplayName = computed(() => (removeTarget.value ? getFriendDisplayNameFromItem(removeTarget.value) : ''));
 
 function formatDate(value: string) {
-    return new Intl.DateTimeFormat(locale.value || undefined, { dateStyle: 'medium' }).format(new Date(value));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium' }).format(new Date(value));
 }
 
 function openRemoveFriend(friend: FriendItem) {

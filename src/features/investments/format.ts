@@ -1,4 +1,4 @@
-import { formatAccountBalance, formatSwissNumber, SWISS_MINUS } from '@/features/accounts/format';
+import { formatAccountBalance, formatSwissNumber, SWISS_MINUS, withAmountSign } from '@/features/accounts/format';
 import type { Account, Currency } from '@/features/accounts/types';
 import {
     INSTRUMENT_CURRENCIES,
@@ -14,6 +14,7 @@ import {
     type Position,
     type PositionsResult
 } from '@/features/investments/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ISIN_RE = /^[A-Z]{2}[A-Z0-9]{9}\d$/;
@@ -49,7 +50,7 @@ export function formatCalendarDate(value: string | null | undefined, locale?: st
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
     if (!match) return value;
     const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 export function isInstrumentType(value: unknown): value is InstrumentType {
@@ -97,8 +98,8 @@ export function formatMoney(amount: number, currency: string, locale?: string): 
 /** Montant signé : `+` devant un positif, vrai signe moins devant un négatif. */
 export function formatSignedMoney(amount: number, currency: string, locale?: string): string {
     const text = formatMoney(Math.abs(amount), currency, locale);
-    if (amount > 0) return `+${text}`;
-    if (amount < 0) return `${SWISS_MINUS}${text}`;
+    if (amount > 0) return withAmountSign('+', text);
+    if (amount < 0) return withAmountSign(SWISS_MINUS, text);
     return text;
 }
 

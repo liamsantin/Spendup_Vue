@@ -16,6 +16,7 @@ import {
 import { recurringTypeVisual } from '@/features/recurring-payments/components/list/recurring-icons';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import type { RecurringUpcomingRow } from '@/features/recurring-payments/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     rows: RecurringUpcomingRow[];
@@ -50,8 +51,8 @@ const days = computed<Day[]>(() => {
         groups.set(key, bucket);
     }
     // jour de la semaine + mois : « Dimanche · nov. » lève l'ambiguïté quand la liste passe d'un mois à l'autre
-    const weekdayFormat = new Intl.DateTimeFormat(locale.value || undefined, { weekday: 'long' });
-    const monthFormat = new Intl.DateTimeFormat(locale.value || undefined, { month: 'short' });
+    const weekdayFormat = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'long' });
+    const monthFormat = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'short' });
     return [...groups.entries()].map(([key, rows]) => {
         const date = parseYmd(key);
         const net = rows.reduce((sum, row) => sum + (row.kind === 'income' ? row.due.plannedAmount : -row.due.plannedAmount), 0);

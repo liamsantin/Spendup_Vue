@@ -26,6 +26,7 @@ import BudgetLinkTransactionsModal from '@/features/budgets/components/modals/Bu
 import { transactionFormFieldsWithCategory } from '@/features/budgets/link-transactions';
 import LinkedTransactionsPanel from '@/features/transactions/components/LinkedTransactionsPanel.vue';
 import type { Transaction } from '@/features/transactions/types';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 export type BudgetDetailTab = 'informations' | 'transactions';
 
@@ -60,7 +61,7 @@ async function onLinked() {
 }
 
 const budget = computed(() => store.findByPublicId(props.budgetPublicId));
-const money = (amount: number) => formatBudgetAmount(amount, budget.value?.currency ?? 'CHF', locale.value);
+const money = (amount: number) => formatBudgetAmount(amount, budget.value?.currency ?? userCurrency(), locale.value);
 
 const overspent = computed(() => !!budget.value && isBudgetOverspent(budget.value));
 const schedule = computed(() => (budget.value ? budgetScheduleStatus(budget.value) : null));

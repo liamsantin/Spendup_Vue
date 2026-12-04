@@ -41,6 +41,7 @@ import type {
     RecurringKind
 } from '@/features/recurring-payments/types';
 import { RECURRING_PAGE_SIZE_DEFAULT, RECURRING_PAGE_SIZE_MAX } from '@/features/recurring-payments/types';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = withDefaults(
     defineProps<{
@@ -154,7 +155,7 @@ const figs = computed(() => {
     return natures.map((nature) => {
         const rows = items.value.filter((item) => item.isActive && recurringNature(item) === nature);
         const total = rows.reduce((sum, item) => sum + item.plannedAmount * recurringMonthlyFactor(item.frequency), 0);
-        const currency = rows[0]?.currency ?? 'CHF';
+        const currency = rows[0]?.currency ?? userCurrency();
         return {
             key: nature,
             label: labels[nature],

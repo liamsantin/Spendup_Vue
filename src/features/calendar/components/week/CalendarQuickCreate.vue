@@ -7,12 +7,13 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { calendarApi } from '@/features/calendar/api';
 import { addDaysYmd, parseYmd } from '@/features/calendar/dates';
-import { browserTimezone, EVENT_TITLE_MAX, localToUtcIso } from '@/features/calendar/payload';
+import { EVENT_TITLE_MAX, localToUtcIso } from '@/features/calendar/payload';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import { resolveFormatLocale, userTimeZone } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     ymd: string;
-    /** `HH:mm`, heure locale. */
+    /** `HH:mm`, heure du fuseau de l'utilisateur. */
     time: string;
     /** Fin de la plage tirée (`HH:mm`). Absente : durée par défaut des réglages. Minuit se code `00:00`. */
     endTime?: string | null;
@@ -33,7 +34,9 @@ const saving = ref(false);
 const error = ref<string | null>(null);
 
 const when = computed(() => {
-    const day = new Intl.DateTimeFormat(locale.value, { weekday: 'short', day: 'numeric', month: 'short' }).format(parseYmd(props.ymd));
+    const day = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'short', day: 'numeric', month: 'short' }).format(
+        parseYmd(props.ymd)
+    );
     return `${day} · ${props.time}${props.endTime ? ` – ${props.endTime}` : ''}`;
 });
 
@@ -51,7 +54,7 @@ async function submit() {
             ...(props.endTime
                 ? { endUtc: localToUtcIso(props.endTime <= props.time ? addDaysYmd(props.ymd, 1) : props.ymd, props.endTime) }
                 : {}),
-            timezone: browserTimezone()
+            timezone: userTimeZone()
         });
         emit('created');
     } catch (e) {

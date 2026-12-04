@@ -84,7 +84,8 @@ const input = computed<CompoundInterestRequest>(() => ({
 
 const untouched = computed(() => initialText.value.trim() === '' && contributionText.value.trim() === '');
 const issue = computed(() => compoundInputIssue(input.value));
-const result = computed(() => (issue.value ? null : computeCompoundInterest(input.value)));
+/** Scénarios à ± l'écart des réglages (`compoundScenarioSpread`). */
+const result = computed(() => (issue.value ? null : computeCompoundInterest(input.value, settings.current.compoundScenarioSpread)));
 const issueText = computed(() => {
     if (untouched.value) return null;
     if (issue.value) return t(`compoundInterest.issue.${issue.value}`);

@@ -11,6 +11,7 @@ import { calendarApi } from '@/features/calendar/api';
 import { MAX_ACTIVE_FEEDS, feedUrl, webcalUrl } from '@/features/calendar/feeds';
 import type { CalendarFeed, CalendarSourceSetting } from '@/features/calendar/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 
@@ -37,7 +38,9 @@ const revokeOpen = computed({
 });
 
 function formatDate(iso: string): string {
-    return new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { day: 'numeric', month: 'long', year: 'numeric' }).format(
+        new Date(iso)
+    );
 }
 
 function feedMeta(feed: CalendarFeed): string {

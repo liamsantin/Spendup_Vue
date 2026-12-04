@@ -6,6 +6,7 @@ import {
     type FileDto,
     type FileUsage
 } from '@/features/files/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -128,13 +129,13 @@ function formatOneDecimal(value: number): string {
 export function formatDocumentDate(ymd: string, locale: string): string {
     if (!isValidYmd(ymd)) return ymd;
     const [y, m, d] = ymd.split('-').map(Number);
-    return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(y, m - 1, d));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(new Date(y, m - 1, d));
 }
 
 export function formatInstant(iso: string, locale: string): string {
     const date = new Date(iso);
     if (Number.isNaN(date.getTime())) return iso;
-    return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 export type FileUsageTone = 'ok' | 'warn' | 'danger';

@@ -18,6 +18,7 @@ import type { RecurringDue, RecurringExpense, RecurringIncome, RecurringKind } f
 import { formatOperationDate, matchesTransactionSearch, resolveTransactionAmountDisplay } from '@/features/transactions/format';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
 import { TRANSACTION_PAGE_SIZE_MAX, TRANSACTION_SEARCH_MAX, type Transaction } from '@/features/transactions/types';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -81,7 +82,7 @@ function amountText(transaction: Transaction): string {
 }
 
 function dueAmountText(due: RecurringDue): string {
-    const currency = props.template?.currency ?? 'CHF';
+    const currency = props.template?.currency ?? userCurrency();
     return formatPlannedAmount(due.plannedAmount, currency, locale.value);
 }
 

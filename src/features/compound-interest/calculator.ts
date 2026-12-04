@@ -144,10 +144,14 @@ export function solveCompoundGoal(input: CompoundInterestRequest, target: number
 }
 
 /**
- * Résultat complet : total, une ligne par année, coût des frais et trois rendements comparés (saisi, -2 et +2 points quand
- * ils restent dans les limites). `null` si les paramètres sont invalides ou si le résultat dépasse les limites du calcul.
+ * Résultat complet : total, une ligne par année, coût des frais et trois rendements comparés (saisi, moins et plus
+ * `scenarioStep` points — 2 par défaut, réglage `compoundScenarioSpread` — quand ils restent dans les limites).
+ * `null` si les paramètres sont invalides ou si le résultat dépasse les limites du calcul.
  */
-export function computeCompoundInterest(input: CompoundInterestRequest): CompoundInterestResult | null {
+export function computeCompoundInterest(
+    input: CompoundInterestRequest,
+    scenarioStep: number = COMPOUND_SCENARIO_STEP
+): CompoundInterestResult | null {
     if (compoundInputIssue(input)) return null;
 
     const main = run(input, input.annualRatePercent, input.annualFeePercent);
@@ -156,7 +160,7 @@ export function computeCompoundInterest(input: CompoundInterestRequest): Compoun
     if (!last || ![...main, ...withoutFees].every((row) => Number.isFinite(row.value) && Math.abs(row.value) <= VALUE_LIMIT)) return null;
 
     const scenarios: CompoundInterestScenario[] = [];
-    for (const delta of [-COMPOUND_SCENARIO_STEP, 0, COMPOUND_SCENARIO_STEP]) {
+    for (const delta of [-scenarioStep, 0, scenarioStep]) {
         const rate = input.annualRatePercent + delta;
         if (rate < COMPOUND_RATE_MIN || rate > COMPOUND_RATE_MAX) continue;
         const end = delta === 0 ? last : run(input, rate, input.annualFeePercent).slice(-1)[0];

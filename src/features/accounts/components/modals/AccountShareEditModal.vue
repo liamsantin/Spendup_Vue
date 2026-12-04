@@ -12,6 +12,7 @@ import type { AccountShare, HiddenAccountField, ShareRole } from '@/features/acc
 import ShareRolePicker from '@/features/accounts/components/forms/ShareRolePicker.vue';
 import ShareHiddenFieldsPicker from '@/features/accounts/components/forms/ShareHiddenFieldsPicker.vue';
 import { DEFAULT_VIEWER_HIDDEN_FIELDS } from '@/features/accounts/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -53,7 +54,7 @@ const canSave = computed(() => {
 });
 
 function formatDate(value: string) {
-    return new Intl.DateTimeFormat(locale.value || undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
 }
 
 watch(

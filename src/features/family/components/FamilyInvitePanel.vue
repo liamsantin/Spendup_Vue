@@ -12,6 +12,7 @@ import { listAllFriends } from '@/features/friends/list-all';
 import type { FriendItem } from '@/features/friends/types';
 import { FAMILY_CODE_DEFAULT_DAYS, familyCodeState, familyJoinPath, formatFamilyCode } from '@/features/family/rules';
 import { useFamilyStore } from '@/features/family/stores/family-store';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const store = useFamilyStore();
@@ -45,7 +46,7 @@ const link = computed(() => {
 });
 const expiresLabel = computed(() =>
     store.code?.expiresAt
-        ? new Intl.DateTimeFormat(locale.value || undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(
+        ? new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium', timeStyle: 'short' }).format(
               new Date(store.code.expiresAt)
           )
         : null

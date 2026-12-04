@@ -16,6 +16,7 @@ import FamilySharedResources from '@/features/family/components/FamilySharedReso
 import { familyPlanNotice, memberActions } from '@/features/family/rules';
 import { useFamilyStore } from '@/features/family/stores/family-store';
 import type { FamilyMember } from '@/features/family/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const store = useFamilyStore();
@@ -47,7 +48,7 @@ const transferName = computed(() => transferItems.value.find((item) => item.valu
 function formatDate(value: string | null, withTime = false) {
     if (!value) return '';
     return new Intl.DateTimeFormat(
-        locale.value || undefined,
+        resolveFormatLocale(locale.value),
         withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' }
     ).format(new Date(value));
 }

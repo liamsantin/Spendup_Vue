@@ -24,6 +24,7 @@ import { useBudgetsStore } from '@/features/budgets/stores/budgets-store';
 import { BUDGET_NAME_MAX, type Budget, type BudgetPeriode } from '@/features/budgets/types';
 import BudgetListItem from '@/features/budgets/components/list/BudgetListItem.vue';
 import BudgetFormModal from '@/features/budgets/components/modals/BudgetFormModal.vue';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -122,7 +123,9 @@ const overviewView = computed(() => {
     const filled = budgetFilledSegments(data.percent, GAUGE_SEGMENTS);
     const money = (amount: number) => formatBudgetAmount(amount, data.currency, locale.value);
     return {
-        percentInt: new Intl.NumberFormat(locale.value || undefined, { maximumFractionDigits: 0 }).format(Math.max(0, data.percent)),
+        percentInt: new Intl.NumberFormat(resolveFormatLocale(locale.value), { maximumFractionDigits: 0 }).format(
+            Math.max(0, data.percent)
+        ),
         percentText: formatPercentUsed(data.percent, locale.value),
         segments: Array.from({ length: GAUGE_SEGMENTS }, (_, index) => (over ? 'is-over' : index < filled ? 'is-used' : '')),
         spent: money(data.spent),

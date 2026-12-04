@@ -15,6 +15,7 @@ import CalendarEventSplit from '@/features/calendar/components/forms/CalendarEve
 import { formatOccurrenceAmount } from '@/features/calendar/occurrences';
 import { CALENDAR_BUDGET_TYPES, type CalendarBudgetTransaction, type CalendarEventBudget } from '@/features/calendar/types';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{ eventPublicId: string; title?: string }>();
 
@@ -156,7 +157,7 @@ watch(
                         v-model="draft.plannedBudget"
                         class="su-input"
                         inputmode="decimal"
-                        :placeholder="budget?.currency ?? 'CHF'"
+                        :placeholder="budget?.currency ?? userCurrency()"
                         @keydown.enter.prevent="saveBudget"
                     />
                 </div>

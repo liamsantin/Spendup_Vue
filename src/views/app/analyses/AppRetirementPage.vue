@@ -40,7 +40,8 @@ const lppRatePlaceholder = ref('');
 const pillar3aText = ref('');
 /** Solde des comptes 3a, connu s'il y en a au moins un en CHF. */
 const pillar3aBalance = ref<{ total: number; accountCount: number; otherCurrencyCount: number } | null>(null);
-const spreadText = ref(String(RETIREMENT_DEFAULT_SPREAD_YEARS));
+/** Durée de consommation du 3a proposée : celle des réglages (`pillar3aSpreadYears`). */
+const spreadText = ref(String(settings.current.pillar3aSpreadYears ?? RETIREMENT_DEFAULT_SPREAD_YEARS));
 const expensesText = ref('');
 const returnText = ref('');
 

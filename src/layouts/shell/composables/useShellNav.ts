@@ -21,6 +21,7 @@ import { COMPOUND_INTEREST_PATH } from '@/features/compound-interest/types';
 import { REPAYMENT_SIMULATOR_PATH } from '@/features/liabilities/repayment';
 import { MONTH_PATH } from '@/features/dashboard/month-page';
 import { SECURITY_PATHS, SETTINGS_PATHS } from '@/features/user-settings/settings-paths';
+import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import {
     AccountsNavIcon,
     DashboardActiveNavIcon,
@@ -82,7 +83,7 @@ import {
     WealthOverviewNavIcon
 } from '../solarNavIcons';
 import type { NavIcon, NavItem, NavLeaf } from '../types/navigation';
-import { applyNavOrder, useNavOrder } from '../navOrder';
+import { applyNavOrder, LOCKED_NAV_IDS, mergeVisibleNavOrder, migrateLegacyNavOrder, useNavOrder, withoutHiddenNav } from '../navOrder';
 
 export const SHELL_NAV_IDS = {
     dashboard: 'dashboard',
@@ -391,9 +392,27 @@ export function useShellNav() {
         section(SHELL_NAV_IDS.network, t('nav.headers.network'), NetworkNavIcon, networkLeaves.value, false, NetworkActiveNavIcon)
     ]);
 
-    /* L'utilisateur peut réordonner les sections ; Tableau de bord reste en tête. */
+    /* L'utilisateur peut réordonner et masquer des sections (réglages `navOrder` / `hiddenModules`, menu seulement :
+       les pages restent accessibles) ; Tableau de bord reste en tête et toujours visible. */
+    const settingsStore = useUserSettingsStore();
     const navOrder = useNavOrder();
-    const primaryNav = computed<NavItem[]>(() => applyNavOrder(defaultPrimaryNav.value, navOrder.savedOrder.value));
+    const orderedNav = computed<NavItem[]>(() => applyNavOrder(defaultPrimaryNav.value, navOrder.savedOrder.value));
+    const primaryNav = computed<NavItem[]>(() => withoutHiddenNav(orderedNav.value, settingsStore.current.hiddenModules));
+
+    /** Réordonnancement des sections visibles : les sections masquées gardent leur place dans l'ordre enregistré. */
+    function setNavOrder(visibleIds: string[]) {
+        const fullOrder = orderedNav.value.map((item) => item.id).filter((id) => !LOCKED_NAV_IDS.includes(id));
+        void navOrder.save(mergeVisibleNavOrder(fullOrder, visibleIds));
+    }
+
+    // Ancien ordre gardé dans le navigateur : envoyé une fois au serveur, puis oublié (hors démo : il appartient au compte).
+    watch(
+        () => settingsStore.loaded,
+        (loaded) => {
+            if (loaded && !demoActive.value) void migrateLegacyNavOrder(settingsStore).catch(() => undefined);
+        },
+        { immediate: true }
+    );
 
     const headerLinks = computed<NavLeaf[]>(() => [
         live(SHELL_NAV_IDS.calendar, t('nav.items.calendar'), CalendarNavIcon, '/app/calendrier'),
@@ -423,7 +442,7 @@ export function useShellNav() {
         openId,
         activeId,
         primaryNav,
-        setNavOrder: navOrder.save,
+        setNavOrder,
         resetNavOrder: navOrder.reset,
         secondaryNav,
         headerLinks,

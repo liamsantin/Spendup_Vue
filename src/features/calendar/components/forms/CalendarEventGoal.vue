@@ -14,6 +14,7 @@ import type { CalendarEventSavingsGoal } from '@/features/calendar/types';
 import { savingsGoalsApi } from '@/features/savings-goals/api';
 import type { SavingsGoal } from '@/features/savings-goals/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{ eventPublicId: string }>();
 
@@ -35,13 +36,13 @@ const linkable = computed(() =>
 const percent = computed(() => Math.min(100, Math.max(0, goal.value?.percentReached ?? 0)));
 
 function money(amount: number): string {
-    return formatOccurrenceAmount(amount, state.value?.currency ?? 'CHF', false);
+    return formatOccurrenceAmount(amount, state.value?.currency ?? userCurrency(), false);
 }
 
 function day(ymd: string | null): string {
     if (!ymd) return '';
     const [y, m, d] = ymd.split('-').map(Number);
-    return new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(new Date(y!, m! - 1, d!));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium' }).format(new Date(y!, m! - 1, d!));
 }
 
 async function load() {

@@ -11,15 +11,18 @@ import { useI18n } from 'vue-i18n';
 import { formatAccountBalance } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
 import { DASHBOARD_MASKED_AMOUNT } from '@/features/dashboard/format';
-import { monthKey, spendingSegments } from '@/features/dashboard/insights';
+import { spendingSegments } from '@/features/dashboard/insights';
 import { MONTH_PATH, SPENDING_KIND_COLORS } from '@/features/dashboard/month-page';
 import { useMonthInsights } from '@/features/dashboard/composables/useMonthInsights';
+import { useFinancialMonth } from '@/features/dashboard/composables/useFinancialMonth';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{ currency: string; hideAmounts: boolean }>();
 
 const { t, locale } = useI18n();
 
-const month = computed(() => monthKey());
+// mois financier des réglages (jour de début), le mois civil par défaut
+const { currentMonth: month } = useFinancialMonth();
 const { data, loading, failed, reload } = useMonthInsights(month, toRef(props, 'currency'));
 
 function money(amount: number): string {
@@ -28,7 +31,7 @@ function money(amount: number): string {
 }
 
 function percent(share: number): string {
-    return new Intl.NumberFormat(locale.value, { style: 'percent', maximumFractionDigits: 0 }).format(share);
+    return new Intl.NumberFormat(resolveFormatLocale(locale.value), { style: 'percent', maximumFractionDigits: 0 }).format(share);
 }
 
 const actual = computed(() => data.value?.actual ?? null);
