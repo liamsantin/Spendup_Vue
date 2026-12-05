@@ -21,6 +21,15 @@ export const taxNaturesApi = {
             taxNature: string | null;
             source: 'eligible' | 'history' | null;
         }>;
+    },
+    /** Nature proposée par la règle de catégorisation qui reconnaît une transaction enregistrée ; vide après un geste. */
+    suggestFromRules(transactionPublicId: string) {
+        const params = new URLSearchParams({ transactionPublicId });
+        return fetchWrapper.get(`/api/tax-natures/suggest-from-rules?${params}`) as Promise<{
+            taxNature: string | null;
+            rulePublicId: string | null;
+            ruleName: string | null;
+        }>;
     }
 };
 

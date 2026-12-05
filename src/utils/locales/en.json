@@ -2831,6 +2831,7 @@
             "beneficiary": "Child concerned",
             "beneficiaryHint": "First name of the child",
             "beneficiarySave": "Save child",
+            "ruleSource": "Suggestion: your rule “{name}”.",
             "tierSource": {
                 "eligible": "Suggestion: this organisation receives deductible donations.",
                 "history": "Suggestion: the nature you confirmed most often for this counterparty."

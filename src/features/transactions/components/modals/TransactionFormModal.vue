@@ -850,6 +850,7 @@ function onOpenAttachment(file: TransactionFile) {
                     :tax-nature-status="liveTransaction.taxNatureStatus"
                     :tax-beneficiary="liveTransaction.taxBeneficiary"
                     :tier-public-id="liveTransaction.tierPublicId"
+                    :transaction-public-id="liveTransaction.publicId"
                     :category-nature="categoryTaxNature"
                     :transaction-type="form.type"
                     :disabled="store.acting || !canEditFiles"

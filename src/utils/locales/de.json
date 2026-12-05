@@ -2840,6 +2840,7 @@
             "beneficiary": "Betroffenes Kind",
             "beneficiaryHint": "Vorname des betreuten Kindes",
             "beneficiarySave": "Kind speichern",
+            "ruleSource": "Vorschlag: Ihre Regel «{name}».",
             "tierSource": {
                 "eligible": "Vorschlag: Diese Organisation erhält abziehbare Spenden.",
                 "history": "Vorschlag: die Art, die Sie für diesen Kontakt am häufigsten bestätigt haben."

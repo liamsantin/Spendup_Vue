@@ -274,6 +274,9 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (path === '/api/tax-natures/suggest' && method === 'GET') return ok({ taxNature: null });
     if (path === '/api/tax-natures/suggest-for-tier' && method === 'GET')
         return ok(demoTierNatureSuggestion(db, query.get('tierPublicId'), query.get('type')));
+    // Pas de règles de catégorisation dans la démo : aucune suggestion.
+    if (path === '/api/tax-natures/suggest-from-rules' && method === 'GET')
+        return ok({ taxNature: null, rulePublicId: null, ruleName: null });
     if (path === '/api/insights/month' && method === 'GET')
         return ok(demoMonthInsights(db, query.get('month'), query.get('currency'), query.get('to')));
     if (path === '/api/forecasts/year' && method === 'GET') return ok(demoYearForecast(db, query.get('year'), query.get('currency')));

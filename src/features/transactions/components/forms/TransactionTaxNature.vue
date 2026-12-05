@@ -21,6 +21,8 @@ const props = defineProps<{
     categoryNature: string | null | undefined;
     /** Tiers de la transaction : sert à suggérer une nature quand ni geste ni catégorie n'en donnent. */
     tierPublicId?: string | null;
+    /** Transaction enregistrée : une règle de catégorisation qui la reconnaît peut proposer sa nature. */
+    transactionPublicId?: string | null;
     transactionType: TransactionType;
     disabled?: boolean;
 }>();
@@ -40,30 +42,53 @@ watch(
     }
 );
 
-const tierSuggestion = ref<{ code: string; source: 'eligible' | 'history' } | null>(null);
+/** Suggestion hors catégorie : la règle qui reconnaît la transaction, sinon le tiers. */
+const extraSuggestion = ref<{ code: string; hint: string } | null>(null);
 
 const effective = computed(() =>
     resolveTaxNature({ taxNature: props.taxNature, taxNatureStatus: props.taxNatureStatus }, props.categoryNature)
 );
 
-/** Suggestion du tiers : seulement sans nature ni suggestion de la catégorie ; une erreur réseau la laisse simplement absente. */
+async function ruleSuggestion(transactionPublicId: string | null | undefined) {
+    if (!transactionPublicId) return null;
+    const result = await taxNaturesApi.suggestFromRules(transactionPublicId);
+    return result.taxNature
+        ? { code: result.taxNature, hint: t('transactionsPage.taxNature.ruleSource', { name: result.ruleName ?? '' }) }
+        : null;
+}
+
+async function tierSuggestion(tierPublicId: string | null | undefined, type: TransactionType) {
+    if (!tierPublicId) return null;
+    const result = await taxNaturesApi.suggestForTier(tierPublicId, type);
+    return result.taxNature && result.source
+        ? { code: result.taxNature, hint: t(`transactionsPage.taxNature.tierSource.${result.source}`) }
+        : null;
+}
+
+/**
+ * Suggestion de la règle, sinon du tiers : seulement sans nature ni suggestion de la catégorie ; une erreur réseau la
+ * laisse simplement absente. Une réponse dépassée par un changement plus récent est ignorée.
+ */
+let suggestionRequest = 0;
 watch(
-    () => [props.tierPublicId, props.transactionType, effective.value.state] as const,
-    async ([tierPublicId, type, state]) => {
-        tierSuggestion.value = null;
-        if (!tierPublicId || state !== 'none' || type === 'transfert') return;
+    () => [props.transactionPublicId, props.tierPublicId, props.transactionType, effective.value.state] as const,
+    async ([transactionPublicId, tierPublicId, type, state]) => {
+        const request = ++suggestionRequest;
+        extraSuggestion.value = null;
+        if (state !== 'none' || type === 'transfert') return;
+        let found: { code: string; hint: string } | null = null;
         try {
-            const result = await taxNaturesApi.suggestForTier(tierPublicId, type);
-            if (result.taxNature && result.source) tierSuggestion.value = { code: result.taxNature, source: result.source };
+            found = (await ruleSuggestion(transactionPublicId)) ?? (await tierSuggestion(tierPublicId, type));
         } catch {
-            tierSuggestion.value = null;
+            found = null;
         }
+        if (request === suggestionRequest) extraSuggestion.value = found;
     },
     { immediate: true }
 );
 
-function confirmTierSuggestion() {
-    if (tierSuggestion.value) emit('change', { taxNature: tierSuggestion.value.code });
+function confirmExtraSuggestion() {
+    if (extraSuggestion.value) emit('change', { taxNature: extraSuggestion.value.code });
 }
 
 const label = computed(() => (effective.value.code ? t(`taxNatures.${effective.value.code}`) : null));
@@ -119,11 +144,11 @@ function reset() {
         </div>
 
         <p v-if="label" class="tx-tax-nature__value">{{ label }}</p>
-        <div v-else-if="tierSuggestion" class="tx-tax-nature__choose" data-test="tx-tax-tier-suggestion">
-            <p class="tx-tax-nature__value">{{ t(`taxNatures.${tierSuggestion.code}`) }}</p>
-            <p class="tx-tax-nature__hint">{{ t(`transactionsPage.taxNature.tierSource.${tierSuggestion.source}`) }}</p>
+        <div v-else-if="extraSuggestion" class="tx-tax-nature__choose" data-test="tx-tax-tier-suggestion">
+            <p class="tx-tax-nature__value">{{ t(`taxNatures.${extraSuggestion.code}`) }}</p>
+            <p class="tx-tax-nature__hint">{{ extraSuggestion.hint }}</p>
             <div class="tx-tax-nature__actions">
-                <button type="button" class="su-btn su-btn--ink su-btn--sm" :disabled="disabled" @click="confirmTierSuggestion">
+                <button type="button" class="su-btn su-btn--ink su-btn--sm" :disabled="disabled" @click="confirmExtraSuggestion">
                     {{ t('transactionsPage.taxNature.confirm') }}
                 </button>
             </div>

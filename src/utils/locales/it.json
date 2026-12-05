@@ -2840,6 +2840,7 @@
             "beneficiary": "Figlio interessato",
             "beneficiaryHint": "Nome del figlio accudito",
             "beneficiarySave": "Salva il figlio",
+            "ruleSource": "Suggerimento: la sua regola «{name}».",
             "tierSource": {
                 "eligible": "Suggerimento: questo ente riceve donazioni deducibili.",
                 "history": "Suggerimento: la natura che ha confermato più spesso per questa controparte."
