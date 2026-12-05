@@ -274,7 +274,7 @@ export function dayOfYmd(value: string | null | undefined): number | null {
 
 /**
  * Facteur pour ramener un montant planifié à un équivalent mensuel selon la fréquence
- * (vocabulaire charges et revenus confondu). Fréquence inconnue : 1.
+ * (même vocabulaire pour les charges et les revenus). Fréquence inconnue : 1.
  */
 export function recurringMonthlyFactor(frequency: string | null | undefined): number {
     switch ((frequency ?? '').trim()) {
@@ -283,13 +283,10 @@ export function recurringMonthlyFactor(frequency: string | null | undefined): nu
         case 'hebdomadaire':
             return 52 / 12;
         case 'trimestriel':
-        case 'trimestrielle':
             return 1 / 3;
         case 'semestriel':
-        case 'semestrielle':
             return 1 / 6;
         case 'annuel':
-        case 'annuelle':
             return 1 / 12;
         default:
             return 1;

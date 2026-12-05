@@ -144,16 +144,22 @@ export function buildCreatePaymentMethodPayload(
 
 export function buildUpdatePaymentMethodPayload(
     fields: PaymentMethodFormFields,
-    items: readonly Pick<PaymentMethod, 'label' | 'publicId' | 'accountPublicId'>[] = [],
+    items: readonly (Pick<PaymentMethod, 'label' | 'publicId' | 'accountPublicId'> &
+        Partial<Pick<PaymentMethod, 'expirationDate' | 'isActive'>>)[] = [],
     excludePublicId?: string | null,
     now?: Date
 ): BuildPaymentMethodPayloadResult<UpdatePaymentMethodPayload> {
     if (typeof fields.isActive !== 'boolean') {
         return fail('isActiveRequired', 'isActive');
     }
+    // C-F9, comme l'API : une carte expirée restée active se modifie sans corriger sa date ; une nouvelle date passée, ou
+    // une réactivation, reste refusée.
+    const current = excludePublicId ? items.find((item) => item.publicId === excludePublicId) : undefined;
+    const keepsStoredDate =
+        !!current && current.isActive === true && emptyToNull(fields.expirationDate) === emptyToNull(current.expirationDate ?? null);
     const common = commonFields(fields, items, {
         excludePublicId,
-        requireActiveNotExpired: fields.isActive,
+        requireActiveNotExpired: fields.isActive && !keepsStoredDate,
         now
     });
     if (!common.ok) return common;

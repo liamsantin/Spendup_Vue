@@ -64,7 +64,7 @@ describe('recurring payload', () => {
 
     it('refuse mensuel vs mensuelle côté revenu', () => {
         const fields = { ...emptyRecurringForm('income', 'acc-1'), name: 'Salaire', plannedAmount: '5000', startDate: '2026-08-01' };
-        fields.incomeFrequency = 'mensuelle';
+        fields.incomeFrequency = 'mensuel';
         const ok = buildCreateIncomePayload(fields, ctx);
         expect(ok.ok).toBe(true);
     });
@@ -75,7 +75,7 @@ describe('recurring payload', () => {
             name: 'Salaire',
             plannedAmount: '5000',
             startDate: '2026-08-01',
-            incomeFrequency: 'mensuelle' as const,
+            incomeFrequency: 'mensuel' as const,
             paymentDay: '31'
         };
         const result = buildCreateIncomePayload(fields, ctx);

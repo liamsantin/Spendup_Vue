@@ -11,6 +11,8 @@ import { usePaymentMethodsStore } from '@/features/payment-methods/stores/paymen
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import TransactionReimbursements from '@/features/transactions/components/forms/TransactionReimbursements.vue';
 import TransactionInternalTransfer from '@/features/transactions/components/forms/TransactionInternalTransfer.vue';
+import TransactionSplit from '@/features/transactions/components/forms/TransactionSplit.vue';
+import type { TransactionSplitResult } from '@/features/transactions/split';
 import { TransactionBudgetEvents } from '@/features/calendar';
 import TransactionTaxNature from '@/features/transactions/components/forms/TransactionTaxNature.vue';
 import { resolveTaxNature, type SetTransactionTaxNaturePayload } from '@/features/transactions/tax-nature';
@@ -54,6 +56,8 @@ import TransactionFilePreviewModal from '@/features/transactions/components/moda
 import { useFilesStore } from '@/features/files/stores/files-store';
 import { isQuotaExceededMessage, wouldExceedQuota } from '@/features/files/format';
 import type { FileDto } from '@/features/files/types';
+import RuleFormModal from '@/features/categorization-rules/components/RuleFormModal.vue';
+import type { RuleSeed } from '@/features/categorization-rules/payload';
 import { validatePdfFile } from '@/features/files/validate-upload';
 
 const props = defineProps<{
@@ -101,6 +105,13 @@ function todayForUser(): string {
 
 const isEdit = ref(false);
 const editTransaction = ref<Transaction | null>(null);
+const ruleOpen = ref(false);
+/** « Ranger toutes celles-ci pareil » : règle pré-remplie depuis la transaction ouverte (libellé, catégorie, tier). */
+const ruleSeed = computed<RuleSeed | null>(() => {
+    const tx = editTransaction.value;
+    if (!tx) return null;
+    return { label: tx.label, type: tx.type, categoryPublicId: tx.categoryPublicId, tierPublicId: tx.tierPublicId };
+});
 const recurrencePlannedAmount = computed(() =>
     editTransaction.value ? plannedAmountForRecurrenceTransaction(editTransaction.value) : null
 );
@@ -747,6 +758,11 @@ async function onTaxNatureChange(payload: SetTransactionTaxNaturePayload) {
     }
 }
 
+/** La ventilation pose la catégorie de la plus grosse part : le formulaire la reprend, sinon l'enregistrer la retirerait. */
+function onSplitChanged(result: TransactionSplitResult) {
+    form.categoryPublicId = result.categoryPublicId ?? '';
+}
+
 function onOpenAttachment(file: TransactionFile) {
     previewFile.value = file;
     previewOpen.value = true;
@@ -822,12 +838,19 @@ function onOpenAttachment(file: TransactionFile) {
                     :savings-goal-hint="savingsGoalHint"
                     :asset-hint="assetHint"
                 />
+                <TransactionSplit
+                    v-if="isEdit && liveTransaction && form.type === 'depense' && liveTransaction.amount !== null && canEditFiles"
+                    :transaction="liveTransaction"
+                    :disabled="store.acting"
+                    @changed="onSplitChanged"
+                />
                 <TransactionTaxNature
                     v-if="isEdit && liveTransaction && form.type !== 'transfert' && canSetTaxNature"
                     :tax-nature="liveTransaction.taxNature"
                     :tax-nature-status="liveTransaction.taxNatureStatus"
                     :tax-beneficiary="liveTransaction.taxBeneficiary"
                     :tier-public-id="liveTransaction.tierPublicId"
+                    :transaction-public-id="liveTransaction.publicId"
                     :category-nature="categoryTaxNature"
                     :transaction-type="form.type"
                     :disabled="store.acting || !canEditFiles"
@@ -880,6 +903,15 @@ function onOpenAttachment(file: TransactionFile) {
         </template>
 
         <template #footer="{ close }">
+            <button
+                v-if="isEdit && ruleSeed"
+                type="button"
+                class="su-btn su-btn--ghost tx-form__rule"
+                :disabled="store.acting"
+                @click="ruleOpen = true"
+            >
+                {{ t('transactionsPage.actions.createRule') }}
+            </button>
             <button type="button" class="su-btn" :disabled="store.acting" @click="close">
                 {{ t('common.cancel') }}
             </button>
@@ -890,9 +922,15 @@ function onOpenAttachment(file: TransactionFile) {
     </AppModalTabs>
 
     <TransactionFilePreviewModal v-model="previewOpen" :file="previewFile" />
+    <RuleFormModal v-model="ruleOpen" :seed="ruleSeed" />
 </template>
 
 <style scoped>
+/* « Créer une règle » : action secondaire, poussée à gauche du pied de la modale */
+.tx-form__rule {
+    margin-right: auto;
+}
+
 /* « Délier la transaction » : bouton danger discret, aligné à gauche sous les champs */
 .tx-form-modal__unlink {
     margin: 24px 0 4px;

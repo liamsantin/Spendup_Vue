@@ -25,6 +25,10 @@ export type NotificationType =
     | 'sharedDebtCanceled'
     | 'taxDeadline'
     | 'aidReminder'
+    /** Échéance de charge réglée plus cher que prévu (lot 3e). */
+    | 'recurringPriceIncrease'
+    /** Carte qui expire dans les 30 jours (lot 3e). */
+    | 'paymentMethodExpiring'
     | 'familyInvitation'
     | 'familyInvitationAnswered'
     | 'familyMemberJoined'

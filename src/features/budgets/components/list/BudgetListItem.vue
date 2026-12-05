@@ -8,6 +8,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { DotsIcon, PencilIcon, PlayerPauseIcon, PlayerPlayIcon, TrashIcon } from 'vue-tabler-icons';
 import {
+    budgetAvailable,
     budgetBarWidth,
     budgetProgressTone,
     budgetScheduleStatus,
@@ -45,7 +46,8 @@ const schedule = computed(() => budgetScheduleStatus(props.budget));
 const overspent = computed(() => isBudgetOverspent(props.budget));
 const reached = computed(() => props.budget.isCurrent && !overspent.value && props.budget.percentUsed >= BUDGET_ALERT_OVER_PERCENT);
 const spentText = computed(() => formatBudgetAmount(props.budget.spentAmount, props.budget.currency, locale.value));
-const limitText = computed(() => formatBudgetAmount(props.budget.limitAmount, props.budget.currency, locale.value));
+// disponible : limite + report de la période (lot 3d)
+const limitText = computed(() => formatBudgetAmount(budgetAvailable(props.budget), props.budget.currency, locale.value));
 const remainingText = computed(() => formatBudgetAmount(Math.abs(props.budget.remainingAmount), props.budget.currency, locale.value));
 const windowText = computed(() =>
     t('budgetsPage.list.window', {

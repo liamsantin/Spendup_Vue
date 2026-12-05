@@ -140,6 +140,11 @@ const AppRoutes: RouteRecordRaw = {
             component: () => import('@/views/app/gestion/tags/AppTagsPage.vue')
         },
         {
+            name: 'AppCategorizationRules',
+            path: 'gestion/regles',
+            component: () => import('@/views/app/gestion/regles/AppRulesPage.vue')
+        },
+        {
             name: 'AppTiers',
             path: 'gestion/tiers/:publicId?',
             component: () => import('@/views/app/gestion/tiers/AppTiersPage.vue')

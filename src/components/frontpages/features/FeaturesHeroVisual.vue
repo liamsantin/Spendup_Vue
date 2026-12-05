@@ -4,6 +4,10 @@
  * Dessinée en SVG dans la grammaire suisse du site (filets fins, noir, rouge, bleu de marque).
  * Les traits rouges avancent vers le centre ; ils restent immobiles si prefers-reduced-motion.
  */
+import { computed } from 'vue';
+import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+
+const { t } = useLandingI18n();
 
 interface SourceNode {
     x: number;
@@ -17,16 +21,22 @@ const CENTER = { x: 320, y: 280 };
 const NODE_W = 164;
 const NODE_H = 58;
 
-const nodes: SourceNode[] = [
-    { x: 320, y: 46, label: 'Compte courant', meta: '12 480.00 CHF', accent: 'ink' },
-    { x: 530, y: 120, label: 'Carte de crédit', meta: '•••• 4821', accent: 'primary' },
+const nodes = computed<SourceNode[]>(() => [
+    { x: 320, y: 46, label: t('landing.features.visual.account'), meta: '12 480.00 CHF', accent: 'ink' },
+    { x: 530, y: 120, label: t('landing.features.visual.card'), meta: '•••• 4821', accent: 'primary' },
     { x: 556, y: 280, label: 'TWINT', meta: '− 18.50 CHF', accent: 'red' },
-    { x: 530, y: 440, label: 'Abonnement', meta: '18.90 CHF / mois', accent: 'primary' },
-    { x: 320, y: 514, label: 'Justificatif', meta: 'facture-mai.pdf', accent: 'ink' },
-    { x: 110, y: 440, label: 'Salaire', meta: '+ 6 200.00 CHF', accent: 'red' },
-    { x: 84, y: 280, label: 'Relevé importé', meta: 'releve.csv · 142 lignes', accent: 'primary' },
-    { x: 110, y: 120, label: 'Patrimoine', meta: 'Immobilier · Placements', accent: 'ink' }
-];
+    {
+        x: 530,
+        y: 440,
+        label: t('landing.features.visual.subscription'),
+        meta: t('landing.features.visual.subscriptionMeta'),
+        accent: 'primary'
+    },
+    { x: 320, y: 514, label: t('landing.features.visual.receipt'), meta: t('landing.features.visual.receiptMeta'), accent: 'ink' },
+    { x: 110, y: 440, label: t('landing.features.visual.salary'), meta: '+ 6 200.00 CHF', accent: 'red' },
+    { x: 84, y: 280, label: t('landing.features.visual.statement'), meta: t('landing.features.visual.statementMeta'), accent: 'primary' },
+    { x: 110, y: 120, label: t('landing.features.visual.wealth'), meta: t('landing.features.visual.wealthMeta'), accent: 'ink' }
+]);
 
 const accentColor: Record<SourceNode['accent'], string> = {
     red: '#d0021b',
@@ -36,12 +46,7 @@ const accentColor: Record<SourceNode['accent'], string> = {
 </script>
 
 <template>
-    <svg
-        class="features-hero-visual"
-        viewBox="0 0 640 560"
-        role="img"
-        aria-label="Comptes, cartes, TWINT, relevés, justificatifs, abonnements, salaire et patrimoine réunis dans Spend.Up"
-    >
+    <svg class="features-hero-visual" viewBox="0 0 640 560" role="img" :aria-label="t('landing.features.visual.label')">
         <!-- Liaisons : filet gris fixe, trait rouge qui avance de la source vers le centre -->
         <g class="features-hero-visual__links">
             <template v-for="(node, index) in nodes" :key="`link-${index}`">
@@ -87,7 +92,9 @@ const accentColor: Record<SourceNode['accent'], string> = {
             <text :x="CENTER.x - 34.5" :y="CENTER.y - 29.4" class="features-hero-visual__hub-brand">Spend<tspan fill="#5d87ff">.</tspan>Up</text>
 
             <line :x1="CENTER.x - 87" :y1="CENTER.y" :x2="CENTER.x + 87" :y2="CENTER.y" stroke="#ffffff" stroke-opacity="0.18" />
-            <text :x="CENTER.x" :y="CENTER.y + 26" text-anchor="middle" class="features-hero-visual__hub-meta">Patrimoine net</text>
+            <text :x="CENTER.x" :y="CENTER.y + 26" text-anchor="middle" class="features-hero-visual__hub-meta">
+                {{ t('landing.features.visual.netWorth') }}
+            </text>
             <text :x="CENTER.x" :y="CENTER.y + 52" text-anchor="middle" class="features-hero-visual__hub-value">48 210 CHF</text>
         </g>
     </svg>

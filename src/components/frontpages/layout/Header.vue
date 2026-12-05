@@ -5,6 +5,10 @@ import Logo from '@/layouts/full/logo/Logo.vue';
 import Navigations from './Navigation.vue';
 import { ArrowRightIcon, Menu2Icon, XIcon } from 'vue-tabler-icons';
 import { isTauri } from '@/utils/helpers/platform-helpers';
+import { useAuthStore } from '@/features/auth';
+import { applyInitialPublicLocale, useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+
+const { t } = useLandingI18n();
 
 /** App de bureau : en-tête réduit au logo, sans liens du site public */
 const desktop = isTauri();
@@ -42,6 +46,8 @@ onMounted(() => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('keydown', onKeydown);
     syncScrollState();
+    // Langue du visiteur (choix gardé ou langue du navigateur) ; une personne connectée garde ses réglages.
+    void applyInitialPublicLocale(useAuthStore().isAuthenticated);
 });
 
 onBeforeUnmount(() => {
@@ -88,7 +94,7 @@ watch(
                             color="textPrimary"
                             :href="$crossHref('demo', '/demo')"
                         >
-                            Démo
+                            {{ t('landing.header.demo') }}
                         </v-btn>
                         <v-btn
                             class="header-login d-md-flex d-none text-none h-43 px-4 flex-shrink-0"
@@ -96,7 +102,7 @@ watch(
                             color="textPrimary"
                             :href="$crossHref('app', '/auth?tab=login')"
                         >
-                            Connexion
+                            {{ t('landing.header.login') }}
                         </v-btn>
                         <v-btn
                             class="header-cta d-md-flex d-none text-none h-43 px-5 flex-shrink-0"
@@ -104,7 +110,7 @@ watch(
                             flat
                             :href="$crossHref('app', '/auth?tab=register')"
                         >
-                            Créer un compte
+                            {{ t('landing.header.register') }}
                             <ArrowRightIcon size="17" class="ms-2" />
                         </v-btn>
 
@@ -113,7 +119,7 @@ watch(
                             variant="text"
                             class="front-nav-burger d-lg-none flex-shrink-0"
                             icon
-                            :aria-label="menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
+                            :aria-label="menuOpen ? t('landing.header.closeMenu') : t('landing.header.openMenu')"
                             :aria-expanded="menuOpen"
                             aria-controls="front-mobile-menu"
                             @click="menuOpen = !menuOpen"
@@ -128,7 +134,7 @@ watch(
                             variant="text"
                             class="hidden-lg-and-up flex-shrink-0"
                             icon
-                            aria-label="Ouvrir le menu latéral"
+                            :aria-label="t('landing.header.openSideMenu')"
                             @click.stop="appsdrawer = !appsdrawer"
                         >
                             <Menu2Icon size="22" stroke-width="1.5" />

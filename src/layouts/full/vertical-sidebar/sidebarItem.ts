@@ -20,7 +20,8 @@ import {
     SettingsNavIcon,
     SubscriptionNavIcon,
     TiersNavIcon,
-    TagsNavIcon
+    TagsNavIcon,
+    RulesNavIcon
 } from '@/layouts/shell/solarNavIcons';
 // Les icônes de thème (parents) sont en trait (« linear ») via solarNavIcons.
 
@@ -145,6 +146,11 @@ const sidebarThemes: sidebarTheme[] = [
                 title: 'nav.items.tags',
                 icon: TagsNavIcon,
                 to: '/app/gestion/tags'
+            },
+            {
+                title: 'nav.items.rules',
+                icon: RulesNavIcon,
+                to: '/app/gestion/regles'
             }
         ]
     },

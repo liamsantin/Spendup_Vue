@@ -19,6 +19,17 @@ describe('handleDemoRequest', () => {
         expect(november.items.some((item) => item.label === 'Salaire octobre')).toBe(false);
     });
 
+    it('n’a aucune règle de catégorisation et réserve leur création à un compte', () => {
+        expect(handleDemoRequest('GET', '/api/categorization-rules')).toEqual({ items: [], totalCount: 0 });
+        expect(() => handleDemoRequest('POST', '/api/categorization-rules', { name: 'Migros' })).toThrow(/compte/);
+        expect(() => handleDemoRequest('POST', '/api/categorization-rules/apply', { dryRun: true })).toThrow(/compte/);
+    });
+
+    it('réserve la ventilation d’une dépense à un vrai compte', () => {
+        expect(() => handleDemoRequest('PUT', '/api/transactions/tx-1/split', { parts: [] })).toThrow(/compte/);
+        expect(() => handleDemoRequest('DELETE', '/api/transactions/tx-1/split')).toThrow(/compte/);
+    });
+
     it('filtre montant, moyen de paiement, objectif, budget et tri avant la pagination, comme l’API (C-F4)', () => {
         type Page = {
             items: {

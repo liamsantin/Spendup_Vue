@@ -5,7 +5,7 @@ import { canWriteTransaction } from '@/features/transactions/rights';
 import { transactionToFormFields, type TransactionFormFields } from '@/features/transactions/payload';
 import type { Transaction, TransactionStatus } from '@/features/transactions/types';
 
-const COUNTED_STATUSES = new Set<TransactionStatus>(['validee', 'rapprochee']);
+const COUNTED_STATUSES = new Set<TransactionStatus>(['validee']);
 
 export function isCountedSavingsGoalTransactionStatus(status: TransactionStatus | string | null | undefined): boolean {
     return typeof status === 'string' && COUNTED_STATUSES.has(status as TransactionStatus);

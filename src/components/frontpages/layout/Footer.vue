@@ -4,43 +4,50 @@ import { ArrowRightIcon, ArrowUpRightIcon, BrandInstagramIcon, MailIcon } from '
 import { crossHref } from '@/utils/helpers/app-target';
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
 import { contactEmail } from '@/components/frontpages/contact/contact-form';
+import { PUBLIC_LOCALES, setPublicLocale, useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+import type { AppLocale } from '@/plugins/i18n';
 
 /**
- * Footer des landing pages : bloc marque (accroche, e-mail, Instagram) à gauche,
+ * Footer des landing pages : bloc marque (accroche, e-mail, Instagram, langue du site) à gauche,
  * colonnes de liens à droite, ligne de mentions puis le grand logotype.
  */
+const { t, locale } = useLandingI18n();
 const email = contactEmail();
 
 const instagram = { handle: '@spendupapp', href: 'https://www.instagram.com/spendupapp/' };
 
 const columns = computed(() => [
     {
-        title: 'Produit',
+        title: t('landing.footer.product'),
         links: [
-            { label: 'Fonctionnalités', to: '/fonctionnalites' },
-            ...(isPricingPageEnabled() ? [{ label: 'Tarifs', to: '/tarifs' }] : []),
-            { label: 'Créer un compte', href: crossHref('app', '/auth?tab=register') },
-            { label: 'Se connecter', href: crossHref('app', '/auth?tab=login') }
+            { label: t('landing.nav.features'), to: '/fonctionnalites' },
+            ...(isPricingPageEnabled() ? [{ label: t('landing.nav.pricing'), to: '/tarifs' }] : []),
+            { label: t('landing.footer.register'), href: crossHref('app', '/auth?tab=register') },
+            { label: t('landing.footer.login'), href: crossHref('app', '/auth?tab=login') }
         ]
     },
     {
         title: 'Spend.Up',
         links: [
-            { label: 'À propos', to: '/a-propos' },
-            { label: 'Contact', to: '/contact' }
+            { label: t('landing.nav.about'), to: '/a-propos' },
+            { label: t('landing.nav.contact'), to: '/contact' }
         ]
     },
     {
-        title: 'Légal',
+        title: t('landing.footer.legal'),
         links: [
-            { label: "Conditions d'utilisation", to: '/conditions-utilisation' },
-            { label: 'Protection des données', to: '/protection-des-donnees' },
-            { label: 'Mentions légales', to: '/mentions-legales' }
+            { label: t('landing.footer.terms'), to: '/conditions-utilisation' },
+            { label: t('landing.common.dataProtection'), to: '/protection-des-donnees' },
+            { label: t('landing.footer.legalNotice'), to: '/mentions-legales' }
         ]
     }
 ]);
 
 const year = new Date().getFullYear();
+
+function chooseLocale(code: AppLocale) {
+    if (code !== locale.value) void setPublicLocale(code);
+}
 </script>
 
 <template>
@@ -49,7 +56,7 @@ const year = new Date().getFullYear();
             <div class="footer-main">
                 <div class="footer-brand">
                     <p class="footer-brand__claim">
-                        Toute votre vie financière, <span class="footer-brand__accent">au même endroit.</span>
+                        {{ t('landing.footer.claim') }} <span class="footer-brand__accent">{{ t('landing.footer.claimAccent') }}</span>
                     </p>
                     <ul class="footer-brand__reach">
                         <li v-if="email">
@@ -63,13 +70,13 @@ const year = new Date().getFullYear();
                                 <BrandInstagramIcon size="20" stroke-width="1.7" />
                                 <span>{{ instagram.handle }}</span>
                                 <ArrowUpRightIcon size="14" class="footer-reach__ext" />
-                                <span class="footer-sr">(Instagram, nouvel onglet)</span>
+                                <span class="footer-sr">{{ t('landing.footer.instagramNewTab') }}</span>
                             </a>
                         </li>
                     </ul>
                     <div class="footer-brand__actions">
                         <RouterLink to="/contact" class="footer-brand__cta">
-                            Nous écrire
+                            {{ t('landing.footer.writeUs') }}
                             <ArrowRightIcon size="16" />
                         </RouterLink>
                         <a
@@ -77,11 +84,27 @@ const year = new Date().getFullYear();
                             target="_blank"
                             rel="noopener noreferrer"
                             class="footer-brand__social"
-                            aria-label="Spend.Up sur Instagram (nouvel onglet)"
+                            :aria-label="t('landing.footer.instagramLabel')"
                         >
                             <BrandInstagramIcon size="20" stroke-width="1.7" />
                         </a>
                     </div>
+                    <nav class="footer-languages" :aria-label="t('landing.languages.label')" data-test="footer-languages">
+                        <button
+                            v-for="item in PUBLIC_LOCALES"
+                            :key="item.code"
+                            type="button"
+                            class="footer-languages__option"
+                            :class="{ 'footer-languages__option--active': locale === item.code }"
+                            :lang="item.code"
+                            :title="item.name"
+                            :aria-label="item.name"
+                            :aria-pressed="locale === item.code"
+                            @click="chooseLocale(item.code)"
+                        >
+                            {{ item.label }}
+                        </button>
+                    </nav>
                 </div>
 
                 <div class="footer-columns">
@@ -102,14 +125,14 @@ const year = new Date().getFullYear();
                     <rect x="13" y="6" width="6" height="20" fill="#FFFFFF" />
                     <rect x="6" y="13" width="20" height="6" fill="#FFFFFF" />
                 </svg>
-                © {{ year }} Spend.Up · Tous droits réservés · Développé en Suisse
+                {{ t('landing.footer.rights', { year }) }}
             </p>
         </v-container>
 
         <!-- Dernière ligne : le logotype collé en bas à gauche, la mention dans le coin bas droit -->
         <div class="footer-bottom">
             <div class="footer-wordmark" aria-hidden="true">Spend<span class="footer-wordmark__dot">.</span>Up</div>
-            <p class="footer-legal footer-legal--corner">© {{ year }} Spend.Up · Tous droits réservés · Développé en Suisse</p>
+            <p class="footer-legal footer-legal--corner">{{ t('landing.footer.rights', { year }) }}</p>
         </div>
     </footer>
 </template>

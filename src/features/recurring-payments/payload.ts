@@ -13,6 +13,7 @@ import {
     RECURRING_NOTES_MAX,
     RECURRING_PAYMENT_DAY_MAX,
     RECURRING_PAYMENT_DAY_MIN,
+    RECURRING_PRICE_CHANGES_MAX,
     type ConfirmDueBody,
     type CreateRecurringExpensePayload,
     type CreateRecurringIncomePayload,
@@ -22,6 +23,7 @@ import {
     type RecurringIncomeFrequency,
     type RecurringIncomeType,
     type RecurringKind,
+    type RecurringPriceChange,
     type UpdateRecurringExpensePayload,
     type UpdateRecurringIncomePayload
 } from '@/features/recurring-payments/types';
@@ -46,7 +48,19 @@ export type RecurringPayloadErrorCode =
     | 'insuranceSubsidyTooHigh'
     | 'isActiveRequired'
     | 'paymentDateInvalid'
-    | 'paymentDateFuture';
+    | 'paymentDateFuture'
+    | 'targetRequired'
+    | 'targetSame'
+    | 'priceDateInvalid'
+    | 'priceAmountInvalid'
+    | 'priceDuplicate'
+    | 'priceTooMany';
+
+/** Ligne de tarif daté du formulaire : saisie telle quelle. */
+export type RecurringPriceChangeRow = {
+    effectiveFrom: string;
+    amount: string;
+};
 
 export type RecurringTemplateFormFields = {
     kind: RecurringKind;
@@ -73,6 +87,10 @@ export type RecurringTemplateFormFields = {
     insuranceGrossPremium: string;
     insurancePremiumSubsidy: string;
     insurancePolicyNumber: string;
+    /** Compte crédité d'un virement permanent (type `virement`). */
+    targetAccountPublicId: string;
+    /** Tarifs datés (charges seulement). */
+    priceChanges: RecurringPriceChangeRow[];
 };
 
 export type ConfirmDueFormFields = {
@@ -103,7 +121,7 @@ export function emptyRecurringForm(kind: RecurringKind, accountPublicId = ''): R
         expenseType: 'loyer',
         incomeType: 'salaire',
         expenseFrequency: 'mensuel',
-        incomeFrequency: 'mensuelle',
+        incomeFrequency: 'mensuel',
         plannedAmount: '',
         startDate: '',
         endDate: null,
@@ -120,8 +138,36 @@ export function emptyRecurringForm(kind: RecurringKind, accountPublicId = ''): R
         insuranceFranchise: '',
         insuranceGrossPremium: '',
         insurancePremiumSubsidy: '',
-        insurancePolicyNumber: ''
+        insurancePolicyNumber: '',
+        targetAccountPublicId: '',
+        priceChanges: []
     };
+}
+
+/** Tarifs datés : dates après le début (et au plus à la fin), uniques ; montants positifs. Triés par date. */
+function buildPriceChanges(
+    fields: RecurringTemplateFormFields,
+    startDate: string,
+    endDate: string | null
+): BuildRecurringPayloadResult<RecurringPriceChange[]> {
+    if (fields.priceChanges.length > RECURRING_PRICE_CHANGES_MAX) return fail('priceTooMany', 'priceChanges');
+    const result: RecurringPriceChange[] = [];
+    for (const row of fields.priceChanges) {
+        const effectiveFrom = row.effectiveFrom.trim();
+        if (!isValidYmd(effectiveFrom) || effectiveFrom <= startDate || (endDate && effectiveFrom > endDate)) {
+            return fail('priceDateInvalid', 'priceChanges');
+        }
+        const amount = parseAccountAmount(row.amount);
+        if (amount == null || amount <= 0) return fail('priceAmountInvalid', 'priceChanges');
+        if (result.some((item) => item.effectiveFrom === effectiveFrom)) return fail('priceDuplicate', 'priceChanges');
+        result.push({ effectiveFrom, amount });
+    }
+    return { ok: true, payload: result.sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom)) };
+}
+
+/** Lignes du formulaire depuis les tarifs de l'API. */
+export function priceChangeRows(changes: readonly RecurringPriceChange[] | undefined): RecurringPriceChangeRow[] {
+    return (changes ?? []).map((change) => ({ effectiveFrom: change.effectiveFrom, amount: String(change.amount) }));
 }
 
 /** Montant facultatif : vide donne `null`, illisible ou négatif donne `undefined`. */
@@ -238,11 +284,21 @@ export function buildCreateExpensePayload(
     if (!RECURRING_EXPENSE_FREQUENCIES.includes(fields.expenseFrequency)) return fail('frequencyInvalid', 'expenseFrequency');
     const common = commonTemplateFields(fields, ctx);
     if (!common.ok) return common;
+    let targetAccountPublicId: string | null = null;
+    if (fields.expenseType === 'virement') {
+        targetAccountPublicId = fields.targetAccountPublicId.trim();
+        if (!targetAccountPublicId) return fail('targetRequired', 'targetAccountPublicId');
+        if (targetAccountPublicId === common.payload.accountPublicId) return fail('targetSame', 'targetAccountPublicId');
+    }
+    const prices = buildPriceChanges(fields, common.payload.startDate, common.payload.endDate);
+    if (!prices.ok) return prices;
     const payload: CreateRecurringExpensePayload = {
         ...common.payload,
         expenseType: fields.expenseType,
         frequency: fields.expenseFrequency,
-        tagPublicIds: sanitizeTagPublicIds(fields.tagPublicIds)
+        tagPublicIds: sanitizeTagPublicIds(fields.tagPublicIds),
+        targetAccountPublicId,
+        priceChanges: prices.payload
     };
     if (fields.expenseType === 'assurance') {
         const insurance = buildInsurance(fields);
@@ -347,11 +403,25 @@ export function isExpenseFormDirty(
         tagPublicIds?: string[] | null;
         notes: string | null;
         insurance?: InsuranceInput | null;
+        targetAccountPublicId?: string | null;
+        priceChanges?: RecurringPriceChange[];
     },
     fields: RecurringTemplateFormFields
 ): boolean {
     const amount = parseAccountAmount(fields.plannedAmount);
     if (fields.expenseType === 'assurance' && insuranceSheetChanged(current.insurance ?? null, fields)) return true;
+    if (fields.expenseType === 'virement' && fields.targetAccountPublicId !== (current.targetAccountPublicId ?? '')) return true;
+    const prices = priceChangeRows(current.priceChanges);
+    if (
+        prices.length !== fields.priceChanges.length ||
+        fields.priceChanges.some(
+            (row, index) =>
+                row.effectiveFrom !== prices[index]?.effectiveFrom ||
+                parseAccountAmount(row.amount) !== current.priceChanges?.[index]?.amount
+        )
+    ) {
+        return true;
+    }
     return (
         fields.name.trim() !== current.name ||
         fields.expenseType !== current.expenseType ||

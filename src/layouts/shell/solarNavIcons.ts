@@ -42,6 +42,7 @@ export { FileTextIcon as FilesNavIcon } from '@solar-icons/vue/linear/file-text'
 export { UserIdIcon as TiersNavIcon } from '@solar-icons/vue/linear/user-id';
 export { TagIcon as CategoriesNavIcon } from '@solar-icons/vue/linear/tag';
 export { HashtagSquareIcon as TagsNavIcon } from '@solar-icons/vue/linear/hashtag-square';
+export { MagicWandIcon as RulesNavIcon } from '@solar-icons/vue/linear/magic-wand';
 export { DocumentTextIcon as ContractsNavIcon } from '@solar-icons/vue/linear/document-text';
 export { PieChart2Icon as BudgetsNavIcon } from '@solar-icons/vue/linear/pie-chart-2';
 export { TargetIcon as GoalsNavIcon } from '@solar-icons/vue/linear/target';

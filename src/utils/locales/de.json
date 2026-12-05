@@ -63,6 +63,7 @@
             "settings": "Einstellungen"
         },
         "items": {
+            "rules": "Regeln",
             "dashboard": "Dashboard",
             "calendar": "Kalender",
             "notifications": "Benachrichtigungen",
@@ -775,6 +776,14 @@
         }
     },
     "recurrencesPage": {
+        "watch": {
+            "title": "Im Auge behalten",
+            "yearly": "Kein Abo / Jahr | Ein Abo / Jahr | {count} Abos / Jahr",
+            "annual": "Kosten pro Jahr",
+            "priceIncrease": "Preiserhöhung: letzte Zahlung {amount}",
+            "missed": "Seit {count} Fälligkeit nicht gesehen | Seit {count} Fälligkeit nicht gesehen | Seit {count} Fälligkeiten nicht gesehen",
+            "none": "Nichts zu melden."
+        },
         "insuranceTypes": {
             "healthBasic": "Krankenversicherung Grundversicherung",
             "healthSupplementary": "Krankenversicherung Zusatzversicherung",
@@ -909,6 +918,7 @@
             "noNextDue": "Keine kommende Fälligkeit"
         },
         "detail": {
+            "priceFrom": "Preis ab {date}",
             "nextDue": "Nächste Fälligkeit",
             "backToList": "Zurück zu den wiederkehrenden Zahlungen",
             "title": "Wiederkehrende Zahlung",
@@ -955,6 +965,7 @@
             "transactionGone": "Die Transaktion existiert nicht mehr. Die Fälligkeit wurde möglicherweise wieder geöffnet."
         },
         "expenseTypes": {
+            "virement": "Dauerauftrag",
             "leasing": "Leasing",
             "assurance": "Versicherung",
             "credit": "Kredit",
@@ -989,19 +1000,17 @@
         },
         "incomeFrequencies": {
             "hebdomadaire": "Wöchentlich",
-            "mensuelle": "Monatlich",
-            "trimestrielle": "Vierteljährlich",
-            "semestrielle": "Halbjährlich",
-            "annuelle": "Jährlich"
+            "mensuel": "Monatlich",
+            "trimestriel": "Vierteljährlich",
+            "semestriel": "Halbjährlich",
+            "annuel": "Jährlich"
         },
         "dueStatuses": {
             "prevue": "Geplant",
-            "generee": "Erzeugt",
             "payee": "Bezahlt",
             "enRetard": "Verspätet",
             "canceled": "Storniert",
             "prevu": "Geplant",
-            "pending": "Ausstehend",
             "encaisse": "Eingegangen",
             "partiel": "Teilweise",
             "annule": "Storniert",
@@ -1019,6 +1028,12 @@
             "noPaymentMethod": "Kein Zahlungsmittel"
         },
         "form": {
+            "transferHint": "Ein anderes deiner Konten in derselben Währung. Jede bestätigte Fälligkeit erzeugt eine Überweisung; sie zählt nicht als Ausgabe.",
+            "priceChangesHint": "Miet- oder Prämienerhöhung: Ab dem angegebenen Datum gilt für jede Fälligkeit der neue Betrag.",
+            "priceFrom": "Ab",
+            "priceAmount": "Neuer Betrag",
+            "priceRemove": "Diesen Preis entfernen",
+            "priceAdd": "Preisänderung hinzufügen",
             "createExpenseTitle": "Neue wiederkehrende Ausgabe",
             "createIncomeTitle": "Neue wiederkehrende Einnahme",
             "editExpenseTitle": "Ausgabe bearbeiten",
@@ -1039,6 +1054,8 @@
             "createCategory": "Neue Kategorie",
             "createTag": "Neuer Tag",
             "fields": {
+                "targetAccount": "Gutgeschriebenes Konto",
+                "priceChanges": "Preisänderungen",
                 "isActive": "Aktiv",
                 "account": "Konto",
                 "name": "Name",
@@ -1070,6 +1087,12 @@
                 "deductibleUnknown": "Geben Sie die Art an, um zu wissen, ob die Prämien abziehbar sind."
             },
             "errors": {
+                "targetRequired": "Wähle das gutgeschriebene Konto.",
+                "targetSame": "Das gutgeschriebene Konto muss sich vom belasteten Konto unterscheiden.",
+                "priceDateInvalid": "Eine Preisänderung liegt nach dem Startdatum (und höchstens am Enddatum).",
+                "priceAmountInvalid": "Jeder neue Preis muss ein positiver Betrag sein.",
+                "priceDuplicate": "Zwei Preisänderungen haben dasselbe Datum.",
+                "priceTooMany": "Höchstens 24 Preisänderungen.",
                 "nameRequired": "Der Name ist obligatorisch.",
                 "nameTooLong": "Der Name ist zu lang.",
                 "typeInvalid": "Ungültige Art.",
@@ -1128,6 +1151,7 @@
         "subnav": "Ansichten der wiederkehrenden Zahlungen"
     },
     "budgetsPage": {
+        "rollovers": { "aucun": "Kein Übertrag", "reliquat": "Rest übertragen", "integral": "Rest und Überschreitung übertragen" },
         "title": "Budgets",
         "subtitle": "Wiederkehrende Budgets, Verfolgung der laufenden Periode und Warnungen.",
         "hero": {
@@ -1135,6 +1159,7 @@
             "daysLeft": "{count} Tag verbleibend | {count} Tag verbleibend | {count} Tage verbleibend"
         },
         "overview": {
+            "carried": "Übertrag",
             "spent": "Ausgegeben",
             "budget": "Budget",
             "remaining": "Verbleibend",
@@ -1200,6 +1225,7 @@
             "allCategories": "Alle Kategorien"
         },
         "detail": {
+            "rolloverSince": "{mode}, seit {date}",
             "tabs": {
                 "transactions": "Transaktionen",
                 "label": "Bereiche des Budgets",
@@ -1239,6 +1265,11 @@
             "notFound": "Budget nicht gefunden."
         },
         "form": {
+            "rolloverHints": {
+                "aucun": "Jede Periode beginnt wieder beim Limit.",
+                "reliquat": "Was am Ende einer Periode übrig bleibt, kommt zur nächsten dazu. Eine Überschreitung wird nicht übertragen.",
+                "integral": "Der Rest kommt zur nächsten Periode dazu, eine Überschreitung wird davon abgezogen."
+            },
             "createTitle": "Neues Budget",
             "editTitle": "Budget bearbeiten",
             "subtitle": "Ein wiederkehrendes Budget. Der Verbrauch wird bei jedem Aufruf berechnet.",
@@ -1257,6 +1288,7 @@
             "currencyLockedHint": "Die Währung eines Budgets kann nicht geändert werden.",
             "currencyDefaultHint": "Leer = Währung aus den Einstellungen ({currency}).",
             "fields": {
+                "rollover": "Übertrag",
                 "name": "Name",
                 "limitAmount": "Limite",
                 "periode": "Periode",
@@ -1267,6 +1299,7 @@
                 "isActive": "Aktiv"
             },
             "errors": {
+                "rolloverInvalid": "Ungültiger Übertrag.",
                 "nameRequired": "Der Name des Budgets ist obligatorisch.",
                 "nameTooLong": "Der Name des Budgets ist länger als 150 Zeichen.",
                 "amountInvalid": "Die Limite des Budgets ist ungültig.",
@@ -1512,6 +1545,93 @@
                 "nameDuplicate": "Ein Tag mit diesem Namen existiert bereits.",
                 "colorInvalid": "Die Farbe muss ein Hexadezimalcode sein (#RGB oder #RRGGBB)."
             }
+        }
+    },
+    "rulesPage": {
+        "title": "Regeln",
+        "subtitle": "Ähnliche Transaktionen automatisch einordnen: beim Import und mit einem Klick auf bestehende.",
+        "searchPlaceholder": "Regel suchen",
+        "count": "{count} Regel | {count} Regel | {count} Regeln",
+        "sens": {
+            "tous": "Ausgaben und Einnahmen",
+            "debit": "Ausgaben",
+            "credit": "Einnahmen"
+        },
+        "empty": {
+            "list": "Noch keine Regel. Erstellen Sie eine, zum Beispiel «MIGROS» unter Einkäufe.",
+            "filtered": "Keine Regel entspricht dieser Suche."
+        },
+        "actions": {
+            "create": "Hinzufügen",
+            "edit": "Bearbeiten",
+            "delete": "Löschen",
+            "apply": "Auf bestehende Transaktionen anwenden",
+            "applyAll": "Anwenden",
+            "search": "Suchen",
+            "clearSearch": "Suche löschen"
+        },
+        "list": {
+            "contains": "Buchungstext enthält «{text}»",
+            "between": "von {min} bis {max}",
+            "from": "ab {min}",
+            "upTo": "bis {max}",
+            "priority": "Priorität {priority}",
+            "inactive": "Deaktiviert",
+            "category": "Kategorie",
+            "tier": "Gegenpartei",
+            "nothing": "Nichts zu setzen"
+        },
+        "form": {
+            "createTitle": "Neue Regel",
+            "editTitle": "Regel bearbeiten",
+            "subtitle": "Enthält der Buchungstext diesen Text, setzt die Regel, was Sie wählen. Sie gilt für die nächsten Importe.",
+            "when": "Wenn",
+            "then": "Dann",
+            "settings": "Einstellungen",
+            "labelContains": "Buchungstext enthält",
+            "labelHint": "Gross-/Kleinschreibung, Akzente und Satzzeichen werden ignoriert.",
+            "sens": "Für",
+            "minAmount": "Mindestbetrag",
+            "maxAmount": "Höchstbetrag",
+            "category": "Kategorie",
+            "noCategory": "Nicht ändern",
+            "categorySearch": "Kategorie suchen",
+            "tier": "Gegenpartei",
+            "taxNature": "Steuerliche Art",
+            "noTaxNature": "Nicht ändern",
+            "taxNatureHint": "Bestätigt bei Transaktionen Ihrer eigenen Konten.",
+            "name": "Name der Regel",
+            "priority": "Priorität",
+            "priorityHint": "Von 0 bis 1000. Die höchste gewinnt; bei Gleichstand der längste Text.",
+            "isActive": "Regel aktiv",
+            "errors": {
+                "nameRequired": "Der Name ist erforderlich.",
+                "nameTooLong": "Der Name ist zu lang.",
+                "labelRequired": "Geben Sie mindestens 2 Buchstaben oder Ziffern ein.",
+                "labelTooLong": "Der Text ist zu lang.",
+                "amountInvalid": "Ungültiger Betrag (z. B. 120 oder 49.90).",
+                "amountOrder": "Der Mindestbetrag übersteigt den Höchstbetrag.",
+                "actionRequired": "Wählen Sie mindestens eine Kategorie, eine Gegenpartei oder eine steuerliche Art.",
+                "priorityInvalid": "Priorität zwischen 0 und 1000."
+            }
+        },
+        "applyModal": {
+            "title": "Regeln auf bestehende Transaktionen anwenden",
+            "titleOne": "«{name}» anwenden",
+            "subtitle": "Nur Ihre eigenen Transaktionen sind betroffen. Standardmässig werden nur leere Felder ausgefüllt.",
+            "overwrite": "Bereits gesetzte Kategorie, Gegenpartei oder steuerliche Art ebenfalls ersetzen",
+            "matched": "Keine Transaktion erkannt. | {count} Transaktion erkannt. | {count} Transaktionen erkannt.",
+            "toUpdate": "Keine zu ändern. | {count} zu ändern. | {count} zu ändern.",
+            "samples": "Geänderte Transaktionen (neueste)",
+            "confirm": "Anwenden | {count} Transaktion ändern | {count} Transaktionen ändern",
+            "done": "Keine Transaktion geändert. | {count} Transaktion geändert. | {count} Transaktionen geändert."
+        },
+        "deleteModal": {
+            "title": "Diese Regel löschen?",
+            "body": "Bereits eingeordnete Transaktionen behalten Kategorie, Gegenpartei und steuerliche Art."
+        },
+        "errors": {
+            "notFound": "Regel nicht gefunden."
         }
     },
     "taxProvision": {
@@ -2661,6 +2781,33 @@
         }
     },
     "transactionsPage": {
+        "split": {
+            "title": "Aufteilung",
+            "intro": "Eine Ausgabe, die mehrere Posten mischt (Lebensmittel und Apotheke), lässt sich auf mehrere Kategorien aufteilen. Jeder Teil zählt in seiner Kategorie für Mein Monat, Budgets und Prognosen.",
+            "start": "Auf mehrere Kategorien aufteilen",
+            "edit": "Aufteilung bearbeiten",
+            "clear": "Aufteilung entfernen",
+            "keptHint": "Die Transaktion behält die Kategorie des grössten Teils. Wird ihr Betrag oder ihre Kategorie geändert, entfällt die Aufteilung.",
+            "category": "Kategorie",
+            "pickCategory": "Kategorie wählen",
+            "unknownCategory": "Gelöschte Kategorie",
+            "amount": "Betrag",
+            "note": "Hinweis",
+            "fill": "Rest",
+            "removePart": "Diesen Teil entfernen",
+            "addPart": "Teil hinzufügen",
+            "remaining": "Noch zu verteilen: {amount}",
+            "balanced": "Der Betrag ist vollständig verteilt.",
+            "save": "Aufteilung speichern",
+            "errors": {
+                "tooFew": "Es braucht mindestens zwei Teile.",
+                "tooMany": "Höchstens {max} Teile.",
+                "category": "Wähle für jeden Teil eine Kategorie.",
+                "amount": "Jeder Teil braucht einen positiven Betrag (höchstens zwei Dezimalstellen).",
+                "note": "Der Hinweis eines Teils ist länger als {note} Zeichen.",
+                "sum": "Die Summe der Teile muss dem Betrag der Transaktion entsprechen."
+            }
+        },
         "internalTransfer": {
             "title": "Interne Überweisung",
             "linked": "Verknüpft mit {leg}.",
@@ -2693,6 +2840,7 @@
             "beneficiary": "Betroffenes Kind",
             "beneficiaryHint": "Vorname des betreuten Kindes",
             "beneficiarySave": "Kind speichern",
+            "ruleSource": "Vorschlag: Ihre Regel «{name}».",
             "tierSource": {
                 "eligible": "Vorschlag: Diese Organisation erhält abziehbare Spenden.",
                 "history": "Vorschlag: die Art, die Sie für diesen Kontakt am häufigsten bestätigt haben."
@@ -2731,6 +2879,7 @@
         },
         "searchPlaceholder": "Suchen…",
         "actions": {
+            "createRule": "Regel erstellen",
             "sort": "Sortieren",
             "filter": "Filter",
             "create": "Hinzufügen",
@@ -3267,6 +3416,7 @@
                 "edit": "Korrigieren"
             },
             "edit": {
+                "ruleHint": "Von der Regel «{name}» gesetzt.",
                 "amountHint": "Negativ = Ausgabe, positiv = Einnahme ({currency}).",
                 "noCategory": "Keine Kategorie",
                 "noCategoryAction": "Ohne Kategorie lassen",
@@ -6393,11 +6543,11 @@
             "other": "Andere"
         },
         "periodicities": {
-            "ponctuelle": "Einmalig",
-            "mensuelle": "Monatlich",
-            "trimestrielle": "Vierteljährlich",
-            "semestrielle": "Halbjährlich",
-            "annuelle": "Jährlich"
+            "ponctuel": "Einmalig",
+            "mensuel": "Monatlich",
+            "trimestriel": "Vierteljährlich",
+            "semestriel": "Halbjährlich",
+            "annuel": "Jährlich"
         },
         "maintenanceTypes": {
             "peinture": "Malerarbeiten",

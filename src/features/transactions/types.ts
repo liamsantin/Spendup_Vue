@@ -1,8 +1,9 @@
 import type { TransactionSort } from '@/features/transactions/format';
+import type { TransactionSplitPart } from '@/features/transactions/split';
 import type { TransactionTaxNatureStatus } from '@/features/transactions/tax-nature';
 
 export type TransactionType = 'depense' | 'revenu' | 'transfert';
-export type TransactionStatus = 'validee' | 'rapprochee';
+export type TransactionStatus = 'validee';
 export type TransactionSource = 'manuelle' | 'recurrence' | 'import';
 export type MovementSens = 'debit' | 'credit';
 
@@ -74,6 +75,8 @@ export type Transaction = {
     taxBeneficiary?: string | null;
     /** Autre jambe du virement interne relié : la transaction n'est alors ni une dépense ni un revenu. */
     internalTransferPublicId?: string | null;
+    /** Ventilation **du lecteur** sur plusieurs catégories (dépense seulement) ; vide sinon. `categoryPublicId` est alors la plus grosse part. */
+    splits?: TransactionSplitPart[];
 };
 
 export type TransactionList = {

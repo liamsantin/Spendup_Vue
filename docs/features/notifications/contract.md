@@ -53,6 +53,7 @@ Hub `{apiBase}/hubs/realtime` — détails `architecture/realtime.md`.
 - Types inbox produit (amis) : `friendRequest`, `friendAccepted` ; anciens types friend encore deep-linkables.
 - Types inbox produit (comptes) : `accountShareInvite`, `accountShareAccepted`, `accountShareRefused`, `accountShareRevoked`, `accountShareLeft`, `accountShareRoleChanged`.
 - Types inbox produit (budgets) : `budgetAlert`.
+- Types inbox du lot 3e : `recurringPriceIncrease` (échéance réglée plus cher que prévu, lien vers la fiche de la charge) et `paymentMethodExpiring` (carte qui expire dans les 30 jours, lien vers l'onglet Moyens de paiement du compte) ; chip et notification OS coupés par `pushFinancialAlerts`.
 - Types inbox produit (objectifs) : `savingsGoalReached` (`pushFinancialAlerts`, `link` `/savings-goals/{id}`).
 - Chips live : `friendRequest`, `friendAccepted`, `accountShareInvite`.
 - Inbox transactionnelle : la ligne est écrite même si `pushNotifications` est off — seul le push SignalR est filtré. Incoming shares / inbox REST restent la source de vérité pour les invitations en attente.

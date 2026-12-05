@@ -23,6 +23,7 @@ import {
     buildUpdateIncomePayload,
     emptyRecurringForm,
     isExpenseFormDirty,
+    priceChangeRows,
     isIncomeFormDirty,
     type RecurringPayloadErrorCode,
     type RecurringTemplateFormFields
@@ -113,7 +114,13 @@ const paymentMethodItems = computed(() => {
 });
 
 const categoryItems = computed(() => {
-    const allowed = resolvedKind.value === 'expense' ? new Set(['depense', 'mixte']) : new Set(['revenu', 'mixte']);
+    // un virement permanent crée des virements : catégories de virement (ou mixtes)
+    const allowed =
+        resolvedKind.value === 'income'
+            ? new Set(['revenu', 'mixte'])
+            : form.expenseType === 'virement'
+              ? new Set(['transfert', 'mixte'])
+              : new Set(['depense', 'mixte']);
     const roots = categoriesStore.items.filter((item) => allowed.has(item.type));
     const filtered = roots.map((root) => ({
         ...root,
@@ -131,6 +138,19 @@ const unsubscribeTagDeleted = tagsStore.subscribeToDeleted((publicId) => {
     if (!form.tagPublicIds.includes(publicId)) return;
     form.tagPublicIds = form.tagPublicIds.filter((id) => id !== publicId);
 });
+
+// passer de « virement » à une autre charge (ou l'inverse) change les catégories possibles : une catégorie devenue
+// incompatible est retirée, l'API la refuserait
+watch(
+    () => form.expenseType,
+    () => {
+        const known = categoriesStore.items.length > 0;
+        if (known && form.categoryPublicId && !categoryItems.value.some((item) => item.value === form.categoryPublicId)) {
+            form.categoryPublicId = '';
+        }
+        if (form.expenseType !== 'virement') form.targetAccountPublicId = '';
+    }
+);
 
 onUnmounted(() => {
     unsubscribeTagDeleted();
@@ -203,6 +223,8 @@ function clearFieldErrors() {
     fieldErrors.insuranceGrossPremium = null;
     fieldErrors.insurancePremiumSubsidy = null;
     fieldErrors.insurancePolicyNumber = null;
+    fieldErrors.targetAccountPublicId = null;
+    fieldErrors.priceChanges = null;
 }
 
 function fillFromExpense(item: RecurringExpense) {
@@ -226,6 +248,8 @@ function fillFromExpense(item: RecurringExpense) {
     form.insuranceGrossPremium = insurance?.grossPremium == null ? '' : String(insurance.grossPremium);
     form.insurancePremiumSubsidy = insurance?.premiumSubsidy == null ? '' : String(insurance.premiumSubsidy);
     form.insurancePolicyNumber = insurance?.policyNumber ?? '';
+    form.targetAccountPublicId = item.targetAccountPublicId ?? '';
+    form.priceChanges = priceChangeRows(item.priceChanges);
 }
 
 function fillFromIncome(item: RecurringIncome) {

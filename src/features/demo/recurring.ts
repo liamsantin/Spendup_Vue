@@ -1,3 +1,5 @@
+import { recurringAmountAt } from '@/features/recurring-payments/price-changes';
+import { computeExpenseWatch } from '@/features/recurring-payments/watch';
 import {
     insuranceTaxNature,
     type CreateRecurringExpensePayload,
@@ -156,7 +158,7 @@ const INCOMES: IncomeDraft[] = [
         publicId: 'RINSAL1',
         name: 'Salaire',
         incomeType: 'salaire',
-        frequency: 'mensuelle',
+        frequency: 'mensuel',
         plannedAmount: 6200,
         day: 1,
         every: 1,
@@ -170,7 +172,7 @@ const INCOMES: IncomeDraft[] = [
         publicId: 'RINALL1',
         name: 'Allocations familiales',
         incomeType: 'allocation',
-        frequency: 'mensuelle',
+        frequency: 'mensuel',
         plannedAmount: 322,
         day: 10,
         every: 1,
@@ -316,6 +318,8 @@ export function refreshExpenseUpcoming(expense: RecurringExpense, dues: Recurrin
     const today = todayYmd();
     expense.nextDueDate = nextOpen(dues, today);
     expense.upcomingDues = dues.filter((due) => due.scheduledAt >= today).slice(0, 3);
+    // suivi (lot 3e) : coût annualisé, échéances manquées, hausse de tarif
+    Object.assign(expense, computeExpenseWatch(expense, dues, today));
 }
 
 export function refreshIncomeUpcoming(income: RecurringIncome, dues: RecurringDue[]) {
@@ -334,7 +338,13 @@ function everyMonths(frequency: string): number {
 export function duesFromExpense(expense: RecurringExpense): RecurringDue[] {
     const day = Number(expense.startDate.slice(8, 10)) || 1;
     const anchor = expense.startDate.slice(0, 7);
-    return duesFor(expense.publicId, expense.plannedAmount, datesFor(anchor, everyMonths(expense.frequency), day), 'payee', 'prevue');
+    // tarifs datés (lot 3c) : chaque échéance prend le montant en vigueur à sa date, comme l'API
+    return duesFor(expense.publicId, expense.plannedAmount, datesFor(anchor, everyMonths(expense.frequency), day), 'payee', 'prevue').map(
+        (due) => {
+            const amount = recurringAmountAt(expense.plannedAmount, expense.priceChanges, due.scheduledAt);
+            return { ...due, plannedAmount: amount, actualAmount: due.actualAmount === null ? null : amount };
+        }
+    );
 }
 
 export function duesFromIncome(income: RecurringIncome): RecurringDue[] {
@@ -365,7 +375,9 @@ export function expenseFromPayload(publicId: string, body: CreateRecurringExpens
         updatedAt: null,
         upcomingDues: [],
         files: [],
-        insurance: body.expenseType === 'assurance' && body.insurance ? insuranceDetails(body.insurance) : null
+        insurance: body.expenseType === 'assurance' && body.insurance ? insuranceDetails(body.insurance) : null,
+        targetAccountPublicId: body.expenseType === 'virement' ? body.targetAccountPublicId : null,
+        priceChanges: [...(body.priceChanges ?? [])].sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom))
     };
 }
 

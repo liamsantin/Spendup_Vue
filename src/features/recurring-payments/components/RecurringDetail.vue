@@ -6,6 +6,7 @@
  */
 defineOptions({ name: 'RecurringDetail' });
 
+import { recurringAnnualAmount, recurringWatchAlerts } from '@/features/recurring-payments/watch';
 import { computed, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CalendarEventIcon, CheckIcon, ChevronDownIcon, EyeIcon } from 'vue-tabler-icons';
@@ -170,7 +171,7 @@ const figures = computed(() => {
     ];
 });
 
-/** Caractéristiques : type, compte, période, jour de paiement (revenu), état. */
+/** Caractéristiques : type, compte (et compte crédité d'un virement), tarifs datés, période, jour de paiement (revenu), état. */
 const facts = computed(() => {
     const current = template.value;
     if (!current) return [];
@@ -183,6 +184,39 @@ const facts = computed(() => {
         list.push({ id: 'type', label: field('incomeType'), value: t(`recurrencesPage.incomeTypes.${income.value.incomeType}`) });
     }
     list.push({ id: 'account', label: field('account'), value: account.value?.name ?? t('recurrencesPage.unknownAccount') });
+    const targetId = expense.value?.targetAccountPublicId;
+    if (targetId) {
+        const target = accountsStore.accounts.find((item) => item.publicId === targetId);
+        list.push({ id: 'target', label: field('targetAccount'), value: target?.name ?? t('recurrencesPage.unknownAccount') });
+    }
+    // tarifs datés (lot 3c) : chacun, dans l'ordre
+    for (const change of expense.value?.priceChanges ?? []) {
+        list.push({
+            id: `price-${change.effectiveFrom}`,
+            label: t('recurrencesPage.detail.priceFrom', { date: formatCalendarDate(change.effectiveFrom, locale.value) }),
+            value: formatPlannedAmount(change.amount, current.currency, locale.value)
+        });
+    }
+    // suivi (lot 3e) : coût sur un an, puis hausse de tarif et échéances non vues
+    if (expense.value) {
+        list.push({
+            id: 'annual',
+            label: t('recurrencesPage.watch.annual'),
+            value: formatPlannedAmount(recurringAnnualAmount(expense.value), current.currency, locale.value)
+        });
+        for (const alert of recurringWatchAlerts(expense.value)) {
+            list.push({
+                id: `watch-${alert.kind}`,
+                label: t('recurrencesPage.watch.title'),
+                value:
+                    alert.kind === 'priceIncrease'
+                        ? t('recurrencesPage.watch.priceIncrease', {
+                              amount: formatPlannedAmount(alert.paid, current.currency, locale.value)
+                          })
+                        : t('recurrencesPage.watch.missed', { count: alert.count }, alert.count)
+            });
+        }
+    }
     list.push({ id: 'start', label: field('startDate'), value: formatCalendarDate(current.startDate, locale.value) });
     if (current.endDate) list.push({ id: 'end', label: field('endDate'), value: formatCalendarDate(current.endDate, locale.value) });
     if (income.value?.paymentDay != null) list.push({ id: 'day', label: field('paymentDay'), value: String(income.value.paymentDay) });

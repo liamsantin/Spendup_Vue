@@ -1,0 +1,1635 @@
+{
+  "retirementCases": [
+    {
+      "name": "jeune salariée, capital LPP actuel projeté",
+      "today": "2026-12-04",
+      "currency": "CHF",
+      "input": {
+        "birthYear": 1995,
+        "gender": "female",
+        "avsMonthlyPension": 2200,
+        "lppAnnualPension": 0,
+        "lppCapital": 45000,
+        "lppConversionRatePercent": 6.8,
+        "pillar3aCapital": 18000,
+        "pillar3aSpreadYears": 20,
+        "monthlyExpensesOverride": 5200,
+        "expectedReturnPercent": 0,
+        "annualSalary": 92000,
+        "pillar3aAnnualContribution": 7258,
+        "pillar3aReturnPercent": 2.5,
+        "inflationPercent": 0,
+        "lppCapitalIsCurrent": true
+      },
+      "result": {
+        "input": {
+          "birthYear": 1995,
+          "gender": "female",
+          "avsMonthlyPension": 2200,
+          "lppAnnualPension": 0,
+          "lppCapital": 45000,
+          "lppConversionRatePercent": 6.8,
+          "pillar3aCapital": 18000,
+          "pillar3aSpreadYears": 20,
+          "monthlyExpensesOverride": 5200,
+          "expectedReturnPercent": 0,
+          "annualSalary": 92000,
+          "pillar3aAnnualContribution": 7258,
+          "pillar3aReturnPercent": 2.5,
+          "inflationPercent": 0,
+          "lppCapitalIsCurrent": true
+        },
+        "currency": "CHF",
+        "legalYear": 2026,
+        "referenceAge": {
+          "years": 65,
+          "extraMonths": 0
+        },
+        "alreadyRetired": false,
+        "avsMonthly": 2383.33,
+        "lppMonthly": 2353.39,
+        "pillar3aMonthly": 1715.62,
+        "totalMonthly": 6452.34,
+        "monthlyExpenses": 5200,
+        "expensesSource": "input",
+        "expensesMonthsUsed": 0,
+        "gap": -1252.34,
+        "coverageRate": 1.2408,
+        "savings": null,
+        "avsPensionMin": 1260,
+        "avsPensionMax": 2520,
+        "lppMinConversionRatePercent": 6.8,
+        "warnings": [],
+        "limits": [
+          "lppMandatoryMinimum",
+          "inflationNotIncluded",
+          "capitalTaxNotIncluded"
+        ],
+        "lppProjection": {
+          "currentCapital": 45000,
+          "coordinatedSalary": 64260,
+          "interestRatePercent": 1.25,
+          "conversionRatePercent": 6.8,
+          "projectedCapital": 415303.90
+        },
+        "pillar3aProjection": {
+          "currentCapital": 18000,
+          "annualContribution": 7258,
+          "returnPercent": 2.5,
+          "projectedCapital": 411747.88,
+          "contributionCapped": false
+        }
+      }
+    },
+    {
+      "name": "salarié de 50 ans, rente LPP du certificat",
+      "today": "2026-12-04",
+      "currency": "CHF",
+      "input": {
+        "birthYear": 1976,
+        "gender": "male",
+        "avsMonthlyPension": 2450,
+        "lppAnnualPension": 28800,
+        "lppCapital": 0,
+        "lppConversionRatePercent": 0,
+        "pillar3aCapital": 90000,
+        "pillar3aSpreadYears": 15,
+        "monthlyExpensesOverride": 6800,
+        "expectedReturnPercent": 3,
+        "annualSalary": 0,
+        "pillar3aAnnualContribution": 0,
+        "pillar3aReturnPercent": 0,
+        "inflationPercent": 1,
+        "lppCapitalIsCurrent": false
+      },
+      "result": {
+        "input": {
+          "birthYear": 1976,
+          "gender": "male",
+          "avsMonthlyPension": 2450,
+          "lppAnnualPension": 28800,
+          "lppCapital": 0,
+          "lppConversionRatePercent": 0,
+          "pillar3aCapital": 90000,
+          "pillar3aSpreadYears": 15,
+          "monthlyExpensesOverride": 6800,
+          "expectedReturnPercent": 3,
+          "annualSalary": 0,
+          "pillar3aAnnualContribution": 0,
+          "pillar3aReturnPercent": 0,
+          "inflationPercent": 1,
+          "lppCapitalIsCurrent": false
+        },
+        "currency": "CHF",
+        "legalYear": 2026,
+        "referenceAge": {
+          "years": 65,
+          "extraMonths": 0
+        },
+        "alreadyRetired": false,
+        "avsMonthly": 2654.17,
+        "lppMonthly": 2086.18,
+        "pillar3aMonthly": 434.62,
+        "totalMonthly": 5174.97,
+        "monthlyExpenses": 6800,
+        "expensesSource": "input",
+        "expensesMonthsUsed": 0,
+        "gap": 1625.03,
+        "coverageRate": 0.7610,
+        "savings": {
+          "requiredCapital": 292505.40,
+          "monthsToRetirement": 169,
+          "returnPercent": 3,
+          "monthlySavings": 1504.03
+        },
+        "avsPensionMin": 1260,
+        "avsPensionMax": 2520,
+        "lppMinConversionRatePercent": 6.8,
+        "warnings": [],
+        "limits": [
+          "capitalTaxNotIncluded"
+        ],
+        "lppProjection": null,
+        "pillar3aProjection": {
+          "currentCapital": 90000,
+          "annualContribution": 0,
+          "returnPercent": 0,
+          "projectedCapital": 78231.77,
+          "contributionCapped": false
+        }
+      }
+    },
+    {
+      "name": "bas salaire sous le seuil LPP",
+      "today": "2026-12-04",
+      "currency": "CHF",
+      "input": {
+        "birthYear": 1988,
+        "gender": "female",
+        "avsMonthlyPension": 1500,
+        "lppAnnualPension": 0,
+        "lppCapital": 0,
+        "lppConversionRatePercent": 0,
+        "pillar3aCapital": 0,
+        "pillar3aSpreadYears": 20,
+        "monthlyExpensesOverride": 3900,
+        "expectedReturnPercent": 0,
+        "annualSalary": 21000,
+        "pillar3aAnnualContribution": 50000,
+        "pillar3aReturnPercent": 1,
+        "inflationPercent": 0,
+        "lppCapitalIsCurrent": false
+      },
+      "result": {
+        "input": {
+          "birthYear": 1988,
+          "gender": "female",
+          "avsMonthlyPension": 1500,
+          "lppAnnualPension": 0,
+          "lppCapital": 0,
+          "lppConversionRatePercent": 0,
+          "pillar3aCapital": 0,
+          "pillar3aSpreadYears": 20,
+          "monthlyExpensesOverride": 3900,
+          "expectedReturnPercent": 0,
+          "annualSalary": 21000,
+          "pillar3aAnnualContribution": 50000,
+          "pillar3aReturnPercent": 1,
+          "inflationPercent": 0,
+          "lppCapitalIsCurrent": false
+        },
+        "currency": "CHF",
+        "legalYear": 2026,
+        "referenceAge": {
+          "years": 65,
+          "extraMonths": 0
+        },
+        "alreadyRetired": false,
+        "avsMonthly": 1625,
+        "lppMonthly": 0.0,
+        "pillar3aMonthly": 520.95,
+        "totalMonthly": 2145.95,
+        "monthlyExpenses": 3900,
+        "expensesSource": "input",
+        "expensesMonthsUsed": 0,
+        "gap": 1754.05,
+        "coverageRate": 0.5502,
+        "savings": {
+          "requiredCapital": 420972.00,
+          "monthsToRetirement": 313,
+          "returnPercent": 0,
+          "monthlySavings": 1344.96
+        },
+        "avsPensionMin": 1260,
+        "avsPensionMax": 2520,
+        "lppMinConversionRatePercent": 6.8,
+        "warnings": [
+          "lppBelowEntryThreshold",
+          "pillar3aContributionCapped"
+        ],
+        "limits": [
+          "inflationNotIncluded",
+          "capitalTaxNotIncluded"
+        ],
+        "lppProjection": null,
+        "pillar3aProjection": {
+          "currentCapital": 0,
+          "annualContribution": 4200,
+          "returnPercent": 1,
+          "projectedCapital": 125028.34,
+          "contributionCapped": true
+        }
+      }
+    },
+    {
+      "name": "déjà retraité",
+      "today": "2026-12-04",
+      "currency": "CHF",
+      "input": {
+        "birthYear": 1955,
+        "gender": "male",
+        "avsMonthlyPension": 2300,
+        "lppAnnualPension": 18000,
+        "lppCapital": 0,
+        "lppConversionRatePercent": 0,
+        "pillar3aCapital": 30000,
+        "pillar3aSpreadYears": 20,
+        "monthlyExpensesOverride": 4000,
+        "expectedReturnPercent": 0,
+        "annualSalary": 0,
+        "pillar3aAnnualContribution": 0,
+        "pillar3aReturnPercent": 0,
+        "inflationPercent": 0,
+        "lppCapitalIsCurrent": false
+      },
+      "result": {
+        "input": {
+          "birthYear": 1955,
+          "gender": "male",
+          "avsMonthlyPension": 2300,
+          "lppAnnualPension": 18000,
+          "lppCapital": 0,
+          "lppConversionRatePercent": 0,
+          "pillar3aCapital": 30000,
+          "pillar3aSpreadYears": 20,
+          "monthlyExpensesOverride": 4000,
+          "expectedReturnPercent": 0,
+          "annualSalary": 0,
+          "pillar3aAnnualContribution": 0,
+          "pillar3aReturnPercent": 0,
+          "inflationPercent": 0,
+          "lppCapitalIsCurrent": false
+        },
+        "currency": "CHF",
+        "legalYear": 2026,
+        "referenceAge": {
+          "years": 65,
+          "extraMonths": 0
+        },
+        "alreadyRetired": true,
+        "avsMonthly": 2491.67,
+        "lppMonthly": 1500,
+        "pillar3aMonthly": 125,
+        "totalMonthly": 4116.67,
+        "monthlyExpenses": 4000,
+        "expensesSource": "input",
+        "expensesMonthsUsed": 0,
+        "gap": -116.67,
+        "coverageRate": 1.0292,
+        "savings": null,
+        "avsPensionMin": 1260,
+        "avsPensionMax": 2520,
+        "lppMinConversionRatePercent": 6.8,
+        "warnings": [],
+        "limits": [
+          "capitalTaxNotIncluded"
+        ],
+        "lppProjection": null,
+        "pillar3aProjection": null
+      }
+    },
+    {
+      "name": "taux de conversion sous le minimum, AVS hors bornes",
+      "today": "2026-12-04",
+      "currency": "CHF",
+      "input": {
+        "birthYear": 1980,
+        "gender": "male",
+        "avsMonthlyPension": 3000,
+        "lppAnnualPension": 0,
+        "lppCapital": 400000,
+        "lppConversionRatePercent": 5,
+        "pillar3aCapital": 0,
+        "pillar3aSpreadYears": 20,
+        "monthlyExpensesOverride": 9000,
+        "expectedReturnPercent": 4,
+        "annualSalary": 0,
+        "pillar3aAnnualContribution": 0,
+        "pillar3aReturnPercent": 0,
+        "inflationPercent": 0,
+        "lppCapitalIsCurrent": false
+      },
+      "result": {
+        "input": {
+          "birthYear": 1980,
+          "gender": "male",
+          "avsMonthlyPension": 3000,
+          "lppAnnualPension": 0,
+          "lppCapital": 400000,
+          "lppConversionRatePercent": 5,
+          "pillar3aCapital": 0,
+          "pillar3aSpreadYears": 20,
+          "monthlyExpensesOverride": 9000,
+          "expectedReturnPercent": 4,
+          "annualSalary": 0,
+          "pillar3aAnnualContribution": 0,
+          "pillar3aReturnPercent": 0,
+          "inflationPercent": 0,
+          "lppCapitalIsCurrent": false
+        },
+        "currency": "CHF",
+        "legalYear": 2026,
+        "referenceAge": {
+          "years": 65,
+          "extraMonths": 0
+        },
+        "alreadyRetired": false,
+        "avsMonthly": 3250,
+        "lppMonthly": 1666.67,
+        "pillar3aMonthly": 0,
+        "totalMonthly": 4916.67,
+        "monthlyExpenses": 9000,
+        "expensesSource": "input",
+        "expensesMonthsUsed": 0,
+        "gap": 4083.33,
+        "coverageRate": 0.5463,
+        "savings": {
+          "requiredCapital": 979999.20,
+          "monthsToRetirement": 217,
+          "returnPercent": 4,
+          "monthlySavings": 3107.43
+        },
+        "avsPensionMin": 1260,
+        "avsPensionMax": 2520,
+        "lppMinConversionRatePercent": 6.8,
+        "warnings": [
+          "avsAboveMax",
+          "lppRateBelowMinimum"
+        ],
+        "limits": [
+          "inflationNotIncluded"
+        ],
+        "lppProjection": null,
+        "pillar3aProjection": null
+      }
+    },
+    {
+      "name": "sans dépenses saisies",
+      "today": "2026-12-04",
+      "currency": "CHF",
+      "input": {
+        "birthYear": 1990,
+        "gender": "female",
+        "avsMonthlyPension": 2000,
+        "lppAnnualPension": 0,
+        "lppCapital": 120000,
+        "lppConversionRatePercent": 6,
+        "pillar3aCapital": 0,
+        "pillar3aSpreadYears": 20,
+        "monthlyExpensesOverride": null,
+        "expectedReturnPercent": 0,
+        "annualSalary": 0,
+        "pillar3aAnnualContribution": 0,
+        "pillar3aReturnPercent": 0,
+        "inflationPercent": 0,
+        "lppCapitalIsCurrent": false
+      },
+      "result": {
+        "input": {
+          "birthYear": 1990,
+          "gender": "female",
+          "avsMonthlyPension": 2000,
+          "lppAnnualPension": 0,
+          "lppCapital": 120000,
+          "lppConversionRatePercent": 6,
+          "pillar3aCapital": 0,
+          "pillar3aSpreadYears": 20,
+          "monthlyExpensesOverride": null,
+          "expectedReturnPercent": 0,
+          "annualSalary": 0,
+          "pillar3aAnnualContribution": 0,
+          "pillar3aReturnPercent": 0,
+          "inflationPercent": 0,
+          "lppCapitalIsCurrent": false
+        },
+        "currency": "CHF",
+        "legalYear": 2026,
+        "referenceAge": {
+          "years": 65,
+          "extraMonths": 0
+        },
+        "alreadyRetired": false,
+        "avsMonthly": 2166.67,
+        "lppMonthly": 600,
+        "pillar3aMonthly": 0,
+        "totalMonthly": 2766.67,
+        "monthlyExpenses": 0,
+        "expensesSource": "none",
+        "expensesMonthsUsed": 0,
+        "gap": -2766.67,
+        "coverageRate": null,
+        "savings": null,
+        "avsPensionMin": 1260,
+        "avsPensionMax": 2520,
+        "lppMinConversionRatePercent": 6.8,
+        "warnings": [
+          "lppRateBelowMinimum",
+          "noExpenses"
+        ],
+        "limits": [
+          "inflationNotIncluded"
+        ],
+        "lppProjection": null,
+        "pillar3aProjection": null
+      }
+    }
+  ],
+  "compoundCases": [
+    {
+      "name": "capital seul, capitalisation annuelle",
+      "request": {
+        "initialAmount": 10000,
+        "contributionAmount": 0,
+        "annualRatePercent": 5,
+        "years": 10,
+        "contributionFrequency": null,
+        "contributionAtStart": false,
+        "contributionGrowthPercent": 0,
+        "compounding": "yearly",
+        "annualFeePercent": 0,
+        "inflationPercent": 0
+      },
+      "scenarioStep": 2,
+      "result": {
+        "input": {
+          "initialAmount": 10000,
+          "contributionAmount": 0,
+          "annualRatePercent": 5,
+          "years": 10,
+          "contributionFrequency": null,
+          "contributionAtStart": false,
+          "contributionGrowthPercent": 0,
+          "compounding": "yearly",
+          "annualFeePercent": 0,
+          "inflationPercent": 0
+        },
+        "finalValue": 16288.95,
+        "totalContributed": 10000,
+        "totalInterest": 6288.95,
+        "finalRealValue": 16288.95,
+        "feeCost": 0,
+        "points": [
+          {
+            "year": 1,
+            "contributed": 10000,
+            "value": 10500,
+            "interest": 500.00,
+            "yearInterest": 500.00,
+            "realValue": 10500
+          },
+          {
+            "year": 2,
+            "contributed": 10000,
+            "value": 11025,
+            "interest": 1025.00,
+            "yearInterest": 525.00,
+            "realValue": 11025
+          },
+          {
+            "year": 3,
+            "contributed": 10000,
+            "value": 11576.25,
+            "interest": 1576.25,
+            "yearInterest": 551.25,
+            "realValue": 11576.25
+          },
+          {
+            "year": 4,
+            "contributed": 10000,
+            "value": 12155.06,
+            "interest": 2155.06,
+            "yearInterest": 578.81,
+            "realValue": 12155.06
+          },
+          {
+            "year": 5,
+            "contributed": 10000,
+            "value": 12762.82,
+            "interest": 2762.82,
+            "yearInterest": 607.75,
+            "realValue": 12762.82
+          },
+          {
+            "year": 6,
+            "contributed": 10000,
+            "value": 13400.96,
+            "interest": 3400.96,
+            "yearInterest": 638.14,
+            "realValue": 13400.96
+          },
+          {
+            "year": 7,
+            "contributed": 10000,
+            "value": 14071.00,
+            "interest": 4071.00,
+            "yearInterest": 670.05,
+            "realValue": 14071.00
+          },
+          {
+            "year": 8,
+            "contributed": 10000,
+            "value": 14774.55,
+            "interest": 4774.55,
+            "yearInterest": 703.55,
+            "realValue": 14774.55
+          },
+          {
+            "year": 9,
+            "contributed": 10000,
+            "value": 15513.28,
+            "interest": 5513.28,
+            "yearInterest": 738.73,
+            "realValue": 15513.28
+          },
+          {
+            "year": 10,
+            "contributed": 10000,
+            "value": 16288.95,
+            "interest": 6288.95,
+            "yearInterest": 775.66,
+            "realValue": 16288.95
+          }
+        ],
+        "scenarios": [
+          {
+            "annualRatePercent": 3,
+            "finalValue": 13439.16,
+            "totalInterest": 3439.16
+          },
+          {
+            "annualRatePercent": 5,
+            "finalValue": 16288.95,
+            "totalInterest": 6288.95
+          },
+          {
+            "annualRatePercent": 7,
+            "finalValue": 19671.51,
+            "totalInterest": 9671.51
+          }
+        ]
+      }
+    },
+    {
+      "name": "versements mensuels en fin de mois",
+      "request": {
+        "initialAmount": 0,
+        "contributionAmount": 100,
+        "annualRatePercent": 12,
+        "years": 1,
+        "contributionFrequency": "monthly",
+        "contributionAtStart": false,
+        "contributionGrowthPercent": 0,
+        "compounding": null,
+        "annualFeePercent": 0,
+        "inflationPercent": 0
+      },
+      "scenarioStep": 2,
+      "result": {
+        "input": {
+          "initialAmount": 0,
+          "contributionAmount": 100,
+          "annualRatePercent": 12,
+          "years": 1,
+          "contributionFrequency": "monthly",
+          "contributionAtStart": false,
+          "contributionGrowthPercent": 0,
+          "compounding": null,
+          "annualFeePercent": 0,
+          "inflationPercent": 0
+        },
+        "finalValue": 1268.25,
+        "totalContributed": 1200,
+        "totalInterest": 68.25,
+        "finalRealValue": 1268.25,
+        "feeCost": 0,
+        "points": [
+          {
+            "year": 1,
+            "contributed": 1200,
+            "value": 1268.25,
+            "interest": 68.25,
+            "yearInterest": 68.25,
+            "realValue": 1268.25
+          }
+        ],
+        "scenarios": [
+          {
+            "annualRatePercent": 10,
+            "finalValue": 1256.56,
+            "totalInterest": 56.56
+          },
+          {
+            "annualRatePercent": 12,
+            "finalValue": 1268.25,
+            "totalInterest": 68.25
+          },
+          {
+            "annualRatePercent": 14,
+            "finalValue": 1280.07,
+            "totalInterest": 80.07
+          }
+        ]
+      }
+    },
+    {
+      "name": "versements mensuels en début de mois",
+      "request": {
+        "initialAmount": 0,
+        "contributionAmount": 100,
+        "annualRatePercent": 12,
+        "years": 1,
+        "contributionFrequency": "monthly",
+        "contributionAtStart": true,
+        "contributionGrowthPercent": 0,
+        "compounding": null,
+        "annualFeePercent": 0,
+        "inflationPercent": 0
+      },
+      "scenarioStep": 2,
+      "result": {
+        "input": {
+          "initialAmount": 0,
+          "contributionAmount": 100,
+          "annualRatePercent": 12,
+          "years": 1,
+          "contributionFrequency": "monthly",
+          "contributionAtStart": true,
+          "contributionGrowthPercent": 0,
+          "compounding": null,
+          "annualFeePercent": 0,
+          "inflationPercent": 0
+        },
+        "finalValue": 1280.93,
+        "totalContributed": 1200,
+        "totalInterest": 80.93,
+        "finalRealValue": 1280.93,
+        "feeCost": 0,
+        "points": [
+          {
+            "year": 1,
+            "contributed": 1200,
+            "value": 1280.93,
+            "interest": 80.93,
+            "yearInterest": 80.93,
+            "realValue": 1280.93
+          }
+        ],
+        "scenarios": [
+          {
+            "annualRatePercent": 10,
+            "finalValue": 1267.03,
+            "totalInterest": 67.03
+          },
+          {
+            "annualRatePercent": 12,
+            "finalValue": 1280.93,
+            "totalInterest": 80.93
+          },
+          {
+            "annualRatePercent": 14,
+            "finalValue": 1295.01,
+            "totalInterest": 95.01
+          }
+        ]
+      }
+    },
+    {
+      "name": "hausse des versements, frais et inflation",
+      "request": {
+        "initialAmount": 5000,
+        "contributionAmount": 300,
+        "annualRatePercent": 6,
+        "years": 25,
+        "contributionFrequency": "monthly",
+        "contributionAtStart": false,
+        "contributionGrowthPercent": 2,
+        "compounding": "monthly",
+        "annualFeePercent": 0.8,
+        "inflationPercent": 1.5
+      },
+      "scenarioStep": 3,
+      "result": {
+        "input": {
+          "initialAmount": 5000,
+          "contributionAmount": 300,
+          "annualRatePercent": 6,
+          "years": 25,
+          "contributionFrequency": "monthly",
+          "contributionAtStart": false,
+          "contributionGrowthPercent": 2,
+          "compounding": "monthly",
+          "annualFeePercent": 0.8,
+          "inflationPercent": 1.5
+        },
+        "finalValue": 242063.01,
+        "totalContributed": 120309.08,
+        "totalInterest": 121753.93,
+        "finalRealValue": 166831.24,
+        "feeCost": 31043.59,
+        "points": [
+          {
+            "year": 1,
+            "contributed": 8600,
+            "value": 8953.34,
+            "interest": 353.34,
+            "yearInterest": 353.34,
+            "realValue": 8821.02
+          },
+          {
+            "year": 2,
+            "contributed": 12272,
+            "value": 13190.96,
+            "interest": 918.96,
+            "yearInterest": 565.62,
+            "realValue": 12803.96
+          },
+          {
+            "year": 3,
+            "contributed": 16017.44,
+            "value": 17729.49,
+            "interest": 1712.05,
+            "yearInterest": 793.08,
+            "realValue": 16955.01
+          },
+          {
+            "year": 4,
+            "contributed": 19837.79,
+            "value": 22586.44,
+            "interest": 2748.65,
+            "yearInterest": 1036.61,
+            "realValue": 21280.59
+          },
+          {
+            "year": 5,
+            "contributed": 23734.54,
+            "value": 27780.32,
+            "interest": 4045.78,
+            "yearInterest": 1297.12,
+            "realValue": 25787.37
+          },
+          {
+            "year": 6,
+            "contributed": 27709.24,
+            "value": 33330.63,
+            "interest": 5621.40,
+            "yearInterest": 1575.62,
+            "realValue": 30482.27
+          },
+          {
+            "year": 7,
+            "contributed": 31763.42,
+            "value": 39257.95,
+            "interest": 7494.53,
+            "yearInterest": 1873.14,
+            "realValue": 35372.47
+          },
+          {
+            "year": 8,
+            "contributed": 35898.69,
+            "value": 45583.99,
+            "interest": 9685.31,
+            "yearInterest": 2190.77,
+            "realValue": 40465.42
+          },
+          {
+            "year": 9,
+            "contributed": 40116.66,
+            "value": 52331.65,
+            "interest": 12214.99,
+            "yearInterest": 2529.68,
+            "realValue": 45768.85
+          },
+          {
+            "year": 10,
+            "contributed": 44419.00,
+            "value": 59525.06,
+            "interest": 15106.07,
+            "yearInterest": 2891.08,
+            "realValue": 51290.80
+          },
+          {
+            "year": 11,
+            "contributed": 48807.38,
+            "value": 67189.71,
+            "interest": 18382.33,
+            "yearInterest": 3276.27,
+            "realValue": 57039.58
+          },
+          {
+            "year": 12,
+            "contributed": 53283.52,
+            "value": 75352.45,
+            "interest": 22068.92,
+            "yearInterest": 3686.59,
+            "realValue": 63023.84
+          },
+          {
+            "year": 13,
+            "contributed": 57849.19,
+            "value": 84041.59,
+            "interest": 26192.40,
+            "yearInterest": 4123.48,
+            "realValue": 69252.54
+          },
+          {
+            "year": 14,
+            "contributed": 62506.18,
+            "value": 93287.03,
+            "interest": 30780.85,
+            "yearInterest": 4588.45,
+            "realValue": 75735.00
+          },
+          {
+            "year": 15,
+            "contributed": 67256.30,
+            "value": 103120.24,
+            "interest": 35863.94,
+            "yearInterest": 5083.09,
+            "realValue": 82480.88
+          },
+          {
+            "year": 16,
+            "contributed": 72101.43,
+            "value": 113574.44,
+            "interest": 41473.01,
+            "yearInterest": 5609.08,
+            "realValue": 89500.18
+          },
+          {
+            "year": 17,
+            "contributed": 77043.46,
+            "value": 124684.65,
+            "interest": 47641.20,
+            "yearInterest": 6168.18,
+            "realValue": 96803.33
+          },
+          {
+            "year": 18,
+            "contributed": 82084.32,
+            "value": 136487.80,
+            "interest": 54403.47,
+            "yearInterest": 6762.27,
+            "realValue": 104401.10
+          },
+          {
+            "year": 19,
+            "contributed": 87226.01,
+            "value": 149022.80,
+            "interest": 61796.79,
+            "yearInterest": 7393.32,
+            "realValue": 112304.70
+          },
+          {
+            "year": 20,
+            "contributed": 92470.53,
+            "value": 162330.71,
+            "interest": 69860.18,
+            "yearInterest": 8063.39,
+            "realValue": 120525.75
+          },
+          {
+            "year": 21,
+            "contributed": 97819.94,
+            "value": 176454.78,
+            "interest": 78634.84,
+            "yearInterest": 8774.67,
+            "realValue": 129076.31
+          },
+          {
+            "year": 22,
+            "contributed": 103276.34,
+            "value": 191440.65,
+            "interest": 88164.31,
+            "yearInterest": 9529.47,
+            "realValue": 137968.91
+          },
+          {
+            "year": 23,
+            "contributed": 108841.87,
+            "value": 207336.39,
+            "interest": 98494.52,
+            "yearInterest": 10330.21,
+            "realValue": 147216.52
+          },
+          {
+            "year": 24,
+            "contributed": 114518.70,
+            "value": 224192.70,
+            "interest": 109673.99,
+            "yearInterest": 11179.47,
+            "realValue": 156832.64
+          },
+          {
+            "year": 25,
+            "contributed": 120309.08,
+            "value": 242063.01,
+            "interest": 121753.93,
+            "yearInterest": 12079.94,
+            "realValue": 166831.24
+          }
+        ],
+        "scenarios": [
+          {
+            "annualRatePercent": 3,
+            "finalValue": 158779.18,
+            "totalInterest": 38470.10
+          },
+          {
+            "annualRatePercent": 6,
+            "finalValue": 242063.01,
+            "totalInterest": 121753.93
+          },
+          {
+            "annualRatePercent": 9,
+            "finalValue": 387051.63,
+            "totalInterest": 266742.55
+          }
+        ]
+      }
+    },
+    {
+      "name": "versements trimestriels, capitalisation quotidienne",
+      "request": {
+        "initialAmount": 2000,
+        "contributionAmount": 1500,
+        "annualRatePercent": 4,
+        "years": 15,
+        "contributionFrequency": "quarterly",
+        "contributionAtStart": true,
+        "contributionGrowthPercent": 0,
+        "compounding": "daily",
+        "annualFeePercent": 0,
+        "inflationPercent": 0
+      },
+      "scenarioStep": 2,
+      "result": {
+        "input": {
+          "initialAmount": 2000,
+          "contributionAmount": 1500,
+          "annualRatePercent": 4,
+          "years": 15,
+          "contributionFrequency": "quarterly",
+          "contributionAtStart": true,
+          "contributionGrowthPercent": 0,
+          "compounding": "daily",
+          "annualFeePercent": 0,
+          "inflationPercent": 0
+        },
+        "finalValue": 127577.28,
+        "totalContributed": 92000,
+        "totalInterest": 35577.28,
+        "finalRealValue": 127577.28,
+        "feeCost": 0,
+        "points": [
+          {
+            "year": 1,
+            "contributed": 8000,
+            "value": 8233.88,
+            "interest": 233.88,
+            "yearInterest": 233.88,
+            "realValue": 8233.88
+          },
+          {
+            "year": 2,
+            "contributed": 14000,
+            "value": 14722.16,
+            "interest": 722.16,
+            "yearInterest": 488.28,
+            "realValue": 14722.16
+          },
+          {
+            "year": 3,
+            "contributed": 20000,
+            "value": 21475.22,
+            "interest": 1475.22,
+            "yearInterest": 753.06,
+            "realValue": 21475.22
+          },
+          {
+            "year": 4,
+            "contributed": 26000,
+            "value": 28503.86,
+            "interest": 2503.86,
+            "yearInterest": 1028.64,
+            "realValue": 28503.86
+          },
+          {
+            "year": 5,
+            "contributed": 32000,
+            "value": 35819.32,
+            "interest": 3819.32,
+            "yearInterest": 1315.47,
+            "realValue": 35819.32
+          },
+          {
+            "year": 6,
+            "contributed": 38000,
+            "value": 43433.32,
+            "interest": 5433.32,
+            "yearInterest": 1614.00,
+            "realValue": 43433.32
+          },
+          {
+            "year": 7,
+            "contributed": 44000,
+            "value": 51358.04,
+            "interest": 7358.04,
+            "yearInterest": 1924.72,
+            "realValue": 51358.04
+          },
+          {
+            "year": 8,
+            "contributed": 50000,
+            "value": 59606.15,
+            "interest": 9606.15,
+            "yearInterest": 2248.11,
+            "realValue": 59606.15
+          },
+          {
+            "year": 9,
+            "contributed": 56000,
+            "value": 68190.85,
+            "interest": 12190.85,
+            "yearInterest": 2584.70,
+            "realValue": 68190.85
+          },
+          {
+            "year": 10,
+            "contributed": 62000,
+            "value": 77125.89,
+            "interest": 15125.89,
+            "yearInterest": 2935.03,
+            "realValue": 77125.89
+          },
+          {
+            "year": 11,
+            "contributed": 68000,
+            "value": 86425.54,
+            "interest": 18425.54,
+            "yearInterest": 3299.66,
+            "realValue": 86425.54
+          },
+          {
+            "year": 12,
+            "contributed": 74000,
+            "value": 96104.71,
+            "interest": 22104.71,
+            "yearInterest": 3679.16,
+            "realValue": 96104.71
+          },
+          {
+            "year": 13,
+            "contributed": 80000,
+            "value": 106178.86,
+            "interest": 26178.86,
+            "yearInterest": 4074.15,
+            "realValue": 106178.86
+          },
+          {
+            "year": 14,
+            "contributed": 86000,
+            "value": 116664.13,
+            "interest": 30664.13,
+            "yearInterest": 4485.27,
+            "realValue": 116664.13
+          },
+          {
+            "year": 15,
+            "contributed": 92000,
+            "value": 127577.28,
+            "interest": 35577.28,
+            "yearInterest": 4913.15,
+            "realValue": 127577.28
+          }
+        ],
+        "scenarios": [
+          {
+            "annualRatePercent": 2,
+            "finalValue": 107919.49,
+            "totalInterest": 15919.49
+          },
+          {
+            "annualRatePercent": 4,
+            "finalValue": 127577.28,
+            "totalInterest": 35577.28
+          },
+          {
+            "annualRatePercent": 6,
+            "finalValue": 151970.26,
+            "totalInterest": 59970.26
+          }
+        ]
+      }
+    },
+    {
+      "name": "versement annuel, capitalisation trimestrielle",
+      "request": {
+        "initialAmount": 0,
+        "contributionAmount": 7258,
+        "annualRatePercent": 3.5,
+        "years": 30,
+        "contributionFrequency": "yearly",
+        "contributionAtStart": false,
+        "contributionGrowthPercent": 1,
+        "compounding": "quarterly",
+        "annualFeePercent": 0.5,
+        "inflationPercent": 0
+      },
+      "scenarioStep": 1,
+      "result": {
+        "input": {
+          "initialAmount": 0,
+          "contributionAmount": 7258,
+          "annualRatePercent": 3.5,
+          "years": 30,
+          "contributionFrequency": "yearly",
+          "contributionAtStart": false,
+          "contributionGrowthPercent": 1,
+          "compounding": "quarterly",
+          "annualFeePercent": 0.5,
+          "inflationPercent": 0
+        },
+        "finalValue": 393784.71,
+        "totalContributed": 252468.74,
+        "totalInterest": 141315.96,
+        "finalRealValue": 393784.71,
+        "feeCost": 32874.96,
+        "points": [
+          {
+            "year": 1,
+            "contributed": 7258,
+            "value": 7258,
+            "interest": 0,
+            "yearInterest": 0,
+            "realValue": 7258
+          },
+          {
+            "year": 2,
+            "contributed": 14588.58,
+            "value": 14808.78,
+            "interest": 220.20,
+            "yearInterest": 220.20,
+            "realValue": 14808.78
+          },
+          {
+            "year": 3,
+            "contributed": 21992.47,
+            "value": 22661.95,
+            "interest": 669.49,
+            "yearInterest": 449.29,
+            "realValue": 22661.95
+          },
+          {
+            "year": 4,
+            "contributed": 29470.39,
+            "value": 30827.42,
+            "interest": 1357.03,
+            "yearInterest": 687.55,
+            "realValue": 30827.42
+          },
+          {
+            "year": 5,
+            "contributed": 37023.09,
+            "value": 39315.41,
+            "interest": 2292.31,
+            "yearInterest": 935.28,
+            "realValue": 39315.41
+          },
+          {
+            "year": 6,
+            "contributed": 44651.33,
+            "value": 48136.44,
+            "interest": 3485.11,
+            "yearInterest": 1192.80,
+            "realValue": 48136.44
+          },
+          {
+            "year": 7,
+            "contributed": 52355.84,
+            "value": 57301.37,
+            "interest": 4945.53,
+            "yearInterest": 1460.42,
+            "realValue": 57301.37
+          },
+          {
+            "year": 8,
+            "contributed": 60137.40,
+            "value": 66821.40,
+            "interest": 6684.01,
+            "yearInterest": 1738.48,
+            "realValue": 66821.40
+          },
+          {
+            "year": 9,
+            "contributed": 67996.77,
+            "value": 76708.09,
+            "interest": 8711.32,
+            "yearInterest": 2027.31,
+            "realValue": 76708.09
+          },
+          {
+            "year": 10,
+            "contributed": 75934.74,
+            "value": 86973.32,
+            "interest": 11038.58,
+            "yearInterest": 2327.26,
+            "realValue": 86973.32
+          },
+          {
+            "year": 11,
+            "contributed": 83952.09,
+            "value": 97629.36,
+            "interest": 13677.28,
+            "yearInterest": 2638.70,
+            "realValue": 97629.36
+          },
+          {
+            "year": 12,
+            "contributed": 92049.61,
+            "value": 108688.88,
+            "interest": 16639.27,
+            "yearInterest": 2962.00,
+            "realValue": 108688.88
+          },
+          {
+            "year": 13,
+            "contributed": 100228.10,
+            "value": 120164.91,
+            "interest": 19936.81,
+            "yearInterest": 3297.53,
+            "realValue": 120164.91
+          },
+          {
+            "year": 14,
+            "contributed": 108488.38,
+            "value": 132070.90,
+            "interest": 23582.51,
+            "yearInterest": 3645.71,
+            "realValue": 132070.90
+          },
+          {
+            "year": 15,
+            "contributed": 116831.27,
+            "value": 144420.70,
+            "interest": 27589.44,
+            "yearInterest": 4006.92,
+            "realValue": 144420.70
+          },
+          {
+            "year": 16,
+            "contributed": 125257.58,
+            "value": 157228.62,
+            "interest": 31971.04,
+            "yearInterest": 4381.61,
+            "realValue": 157228.62
+          },
+          {
+            "year": 17,
+            "contributed": 133768.16,
+            "value": 170509.39,
+            "interest": 36741.23,
+            "yearInterest": 4770.19,
+            "realValue": 170509.39
+          },
+          {
+            "year": 18,
+            "contributed": 142363.84,
+            "value": 184278.19,
+            "interest": 41914.35,
+            "yearInterest": 5173.12,
+            "realValue": 184278.19
+          },
+          {
+            "year": 19,
+            "contributed": 151045.48,
+            "value": 198550.68,
+            "interest": 47505.20,
+            "yearInterest": 5590.85,
+            "realValue": 198550.68
+          },
+          {
+            "year": 20,
+            "contributed": 159813.93,
+            "value": 213343.00,
+            "interest": 53529.07,
+            "yearInterest": 6023.87,
+            "realValue": 213343.00
+          },
+          {
+            "year": 21,
+            "contributed": 168670.07,
+            "value": 228671.79,
+            "interest": 60001.72,
+            "yearInterest": 6472.65,
+            "realValue": 228671.79
+          },
+          {
+            "year": 22,
+            "contributed": 177614.77,
+            "value": 244554.21,
+            "interest": 66939.44,
+            "yearInterest": 6937.72,
+            "realValue": 244554.21
+          },
+          {
+            "year": 23,
+            "contributed": 186648.92,
+            "value": 261007.93,
+            "interest": 74359.01,
+            "yearInterest": 7419.58,
+            "realValue": 261007.93
+          },
+          {
+            "year": 24,
+            "contributed": 195773.41,
+            "value": 278051.19,
+            "interest": 82277.78,
+            "yearInterest": 7918.77,
+            "realValue": 278051.19
+          },
+          {
+            "year": 25,
+            "contributed": 204989.14,
+            "value": 295702.77,
+            "interest": 90713.63,
+            "yearInterest": 8435.85,
+            "realValue": 295702.77
+          },
+          {
+            "year": 26,
+            "contributed": 214297.03,
+            "value": 313982.05,
+            "interest": 99685.01,
+            "yearInterest": 8971.38,
+            "realValue": 313982.05
+          },
+          {
+            "year": 27,
+            "contributed": 223698.00,
+            "value": 332908.98,
+            "interest": 109210.98,
+            "yearInterest": 9525.96,
+            "realValue": 332908.98
+          },
+          {
+            "year": 28,
+            "contributed": 233192.98,
+            "value": 352504.15,
+            "interest": 119311.16,
+            "yearInterest": 10100.19,
+            "realValue": 352504.15
+          },
+          {
+            "year": 29,
+            "contributed": 242782.91,
+            "value": 372788.77,
+            "interest": 130005.86,
+            "yearInterest": 10694.69,
+            "realValue": 372788.77
+          },
+          {
+            "year": 30,
+            "contributed": 252468.74,
+            "value": 393784.71,
+            "interest": 141315.96,
+            "yearInterest": 11310.11,
+            "realValue": 393784.71
+          }
+        ],
+        "scenarios": [
+          {
+            "annualRatePercent": 2.5,
+            "finalValue": 337174.90,
+            "totalInterest": 84706.16
+          },
+          {
+            "annualRatePercent": 3.5,
+            "finalValue": 393784.71,
+            "totalInterest": 141315.96
+          },
+          {
+            "annualRatePercent": 4.5,
+            "finalValue": 463060.91,
+            "totalInterest": 210592.17
+          }
+        ]
+      }
+    },
+    {
+      "name": "rendement négatif",
+      "request": {
+        "initialAmount": 50000,
+        "contributionAmount": 0,
+        "annualRatePercent": -3,
+        "years": 8,
+        "contributionFrequency": null,
+        "contributionAtStart": false,
+        "contributionGrowthPercent": 0,
+        "compounding": "yearly",
+        "annualFeePercent": 0,
+        "inflationPercent": 0
+      },
+      "scenarioStep": 2,
+      "result": {
+        "input": {
+          "initialAmount": 50000,
+          "contributionAmount": 0,
+          "annualRatePercent": -3,
+          "years": 8,
+          "contributionFrequency": null,
+          "contributionAtStart": false,
+          "contributionGrowthPercent": 0,
+          "compounding": "yearly",
+          "annualFeePercent": 0,
+          "inflationPercent": 0
+        },
+        "finalValue": 39187.17,
+        "totalContributed": 50000,
+        "totalInterest": -10812.83,
+        "finalRealValue": 39187.17,
+        "feeCost": 0,
+        "points": [
+          {
+            "year": 1,
+            "contributed": 50000,
+            "value": 48500,
+            "interest": -1500.00,
+            "yearInterest": -1500.00,
+            "realValue": 48500
+          },
+          {
+            "year": 2,
+            "contributed": 50000,
+            "value": 47045,
+            "interest": -2955.00,
+            "yearInterest": -1455.00,
+            "realValue": 47045
+          },
+          {
+            "year": 3,
+            "contributed": 50000,
+            "value": 45633.65,
+            "interest": -4366.35,
+            "yearInterest": -1411.35,
+            "realValue": 45633.65
+          },
+          {
+            "year": 4,
+            "contributed": 50000,
+            "value": 44264.64,
+            "interest": -5735.36,
+            "yearInterest": -1369.01,
+            "realValue": 44264.64
+          },
+          {
+            "year": 5,
+            "contributed": 50000,
+            "value": 42936.70,
+            "interest": -7063.30,
+            "yearInterest": -1327.94,
+            "realValue": 42936.70
+          },
+          {
+            "year": 6,
+            "contributed": 50000,
+            "value": 41648.60,
+            "interest": -8351.40,
+            "yearInterest": -1288.10,
+            "realValue": 41648.60
+          },
+          {
+            "year": 7,
+            "contributed": 50000,
+            "value": 40399.14,
+            "interest": -9600.86,
+            "yearInterest": -1249.46,
+            "realValue": 40399.14
+          },
+          {
+            "year": 8,
+            "contributed": 50000,
+            "value": 39187.17,
+            "interest": -10812.83,
+            "yearInterest": -1211.97,
+            "realValue": 39187.17
+          }
+        ],
+        "scenarios": [
+          {
+            "annualRatePercent": -5,
+            "finalValue": 33171.02,
+            "totalInterest": -16828.98
+          },
+          {
+            "annualRatePercent": -3,
+            "finalValue": 39187.17,
+            "totalInterest": -10812.83
+          },
+          {
+            "annualRatePercent": -1,
+            "finalValue": 46137.23,
+            "totalInterest": -3862.77
+          }
+        ]
+      }
+    }
+  ],
+  "compoundGoalCases": [
+    {
+      "name": "versement pour 100 000 en 15 ans",
+      "request": {
+        "initialAmount": 5000,
+        "contributionAmount": 1,
+        "annualRatePercent": 5,
+        "years": 15,
+        "contributionFrequency": "monthly",
+        "contributionAtStart": false,
+        "contributionGrowthPercent": 0,
+        "compounding": null,
+        "annualFeePercent": 0,
+        "inflationPercent": 0
+      },
+      "target": 100000,
+      "solve": "contribution",
+      "contribution": 334.59,
+      "months": null
+    },
+    {
+      "name": "durée pour 250 000 avec 800 par mois",
+      "request": {
+        "initialAmount": 10000,
+        "contributionAmount": 800,
+        "annualRatePercent": 6,
+        "years": 50,
+        "contributionFrequency": "monthly",
+        "contributionAtStart": false,
+        "contributionGrowthPercent": 0,
+        "compounding": null,
+        "annualFeePercent": 0,
+        "inflationPercent": 0
+      },
+      "target": 250000,
+      "solve": "years",
+      "contribution": null,
+      "months": 177
+    },
+    {
+      "name": "durée inatteignable",
+      "request": {
+        "initialAmount": 0,
+        "contributionAmount": 10,
+        "annualRatePercent": 0,
+        "years": 50,
+        "contributionFrequency": "monthly",
+        "contributionAtStart": false,
+        "contributionGrowthPercent": 0,
+        "compounding": null,
+        "annualFeePercent": 0,
+        "inflationPercent": 0
+      },
+      "target": 1000000,
+      "solve": "years",
+      "contribution": null,
+      "months": null
+    },
+    {
+      "name": "versement avec frais et hausse",
+      "request": {
+        "initialAmount": 0,
+        "contributionAmount": 1,
+        "annualRatePercent": 4,
+        "years": 20,
+        "contributionFrequency": "monthly",
+        "contributionAtStart": true,
+        "contributionGrowthPercent": 2,
+        "compounding": "monthly",
+        "annualFeePercent": 1,
+        "inflationPercent": 0
+      },
+      "target": 300000,
+      "solve": "contribution",
+      "contribution": 765.21,
+      "months": null
+    }
+  ]
+}

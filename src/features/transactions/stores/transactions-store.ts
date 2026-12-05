@@ -51,6 +51,7 @@ export const useTransactionsStore = defineStore('transactions', () => {
         updateTransaction: crud.updateTransaction,
         attachTransactionFile: crud.attachTransactionFile,
         setTransactionTaxNature: crud.setTransactionTaxNature,
+        setTransactionSplit: crud.setTransactionSplit,
         detachTransactionFile: crud.detachTransactionFile,
         deleteTransaction: crud.deleteTransaction,
         refetchAccount: crud.refetchAccount,

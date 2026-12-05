@@ -2,6 +2,9 @@ export type BudgetPeriode = 'hebdomadaire' | 'mensuel' | 'trimestriel' | 'annuel
 
 export type BudgetCurrency = 'CHF' | 'EUR' | 'USD' | 'GBP';
 
+/** Report d'une période sur la suivante (lot 3d) : aucun, reste positif seulement, reste et dépassement. */
+export type BudgetRollover = 'aucun' | 'reliquat' | 'integral';
+
 export type Budget = {
     publicId: string;
     name: string;
@@ -22,6 +25,14 @@ export type Budget = {
     updatedAt: string | null;
     /** Budget commun du foyer : toutes les dépenses des comptes communs, sans catégorie. */
     isFamily?: boolean;
+    /** Mode de report (lot 3d) ; absent = `aucun`. */
+    rollover?: BudgetRollover;
+    /** Report entrant des périodes passées (négatif : dépassement reporté). */
+    carriedAmount?: number;
+    /** Limite + report ; `remainingAmount` et `percentUsed` portent sur ce disponible. */
+    availableAmount?: number;
+    /** Début de la période à partir de laquelle le report se cumule. */
+    rolloverSince?: string | null;
 };
 
 export type BudgetList = {
@@ -46,6 +57,7 @@ export type CreateBudgetPayload = {
     currency?: BudgetCurrency | null;
     /** Budget commun du foyer actif (propriétaire ou admin), sans catégorie. */
     family?: boolean;
+    rollover?: BudgetRollover;
 };
 
 export type UpdateBudgetPayload = {
@@ -57,9 +69,12 @@ export type UpdateBudgetPayload = {
     isActive: boolean;
     categoryPublicId: string | null;
     currency: BudgetCurrency;
+    rollover: BudgetRollover;
 };
 
 export const BUDGET_PERIODES: BudgetPeriode[] = ['hebdomadaire', 'mensuel', 'trimestriel', 'annuel'];
+
+export const BUDGET_ROLLOVERS: BudgetRollover[] = ['aucun', 'reliquat', 'integral'];
 
 export const BUDGET_CURRENCIES: BudgetCurrency[] = ['CHF', 'EUR', 'USD', 'GBP'];
 

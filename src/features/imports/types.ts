@@ -170,6 +170,8 @@ export type ImportLine = {
     balance: number | null;
     categoryPublicId: string | null;
     categorySuggested: boolean;
+    /** Règle de catégorisation qui a reconnu la ligne ; retirée dès qu’on change soi-même la catégorie ou le tier. */
+    categorizationRule?: { publicId: string; name: string } | null;
     unmatchedCategoryName: string | null;
     tierPublicId: string | null;
     unmatchedTierName: string | null;
