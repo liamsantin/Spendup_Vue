@@ -46,6 +46,15 @@ export class DemoNetworkBlockedError extends Error {
 }
 
 /**
+ * Langue de l'interface pour l'API (`Accept-Language`) : les messages d'erreur reviennent dans cette langue.
+ * Lue sur `<html lang>`, tenu à jour par `setI18nLocale` ; français avant le chargement de l'interface.
+ */
+export function apiAcceptLanguage(): string {
+    const lang = typeof document === 'undefined' ? '' : document.documentElement.lang.trim();
+    return lang || 'fr';
+}
+
+/**
  * Instance Axios de base (JSON). Sans interceptor refresh. Timeout 30s.
  * Seul endroit du front où un client HTTP est créé (vérifié par `network-exits.test.ts`) :
  * chaque instance porte donc le verrou de la démo.
@@ -59,6 +68,7 @@ export function createApiAxios(): AxiosInstance {
     });
     instance.interceptors.request.use((config) => {
         if (isDemoSession()) throw new DemoNetworkBlockedError(config.method, config.url);
+        config.headers.set('Accept-Language', apiAcceptLanguage());
         return config;
     });
     return instance;

@@ -1,5 +1,7 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { nextTick } from 'vue';
 import { createTestPinia } from '@/test/pinia';
+import { i18n } from '@/plugins/i18n';
 
 const {
     unreadCount,
@@ -123,6 +125,11 @@ type HubHandlers = {
 };
 
 describe('useNotificationsStore', () => {
+    afterEach(() => {
+        // Le store observe la langue globale (i18n) : on l'arrête pour qu'il ne réagisse pas dans les tests suivants.
+        useNotificationsStore().$dispose();
+    });
+
     beforeEach(() => {
         createTestPinia();
         settingsState.current = {
@@ -198,6 +205,30 @@ describe('useNotificationsStore', () => {
         expect(store.items).toHaveLength(1);
         expect(store.unreadCount).toBe(1);
         expect(store.inboxLoaded).toBe(true);
+    });
+
+    it('recharge l’inbox affichée quand la langue de l’interface change (textes traduits par l’API)', async () => {
+        list.mockResolvedValue({ items: [makeNotification(1)], unreadCount: 1, page: 1, pageSize: 20, totalCount: 1 });
+        const store = useNotificationsStore();
+        await store.openInbox();
+        expect(list).toHaveBeenCalledTimes(1);
+
+        i18n.global.locale.value = 'de-CH';
+        await nextTick();
+        await Promise.resolve();
+
+        expect(list).toHaveBeenCalledTimes(2);
+        i18n.global.locale.value = 'fr';
+    });
+
+    it('ne charge rien au changement de langue si l’inbox n’a jamais été ouverte', async () => {
+        useNotificationsStore();
+
+        i18n.global.locale.value = 'it-CH';
+        await nextTick();
+
+        expect(list).not.toHaveBeenCalled();
+        i18n.global.locale.value = 'fr';
     });
 
     it('loadMore dédoublonne les items déjà présents (chevauchement après notif live)', async () => {
