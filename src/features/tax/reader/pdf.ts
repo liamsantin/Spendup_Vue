@@ -1,4 +1,5 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
+import { readAssessmentPages, type AssessmentRead } from './assessment';
 import { readForm } from './engine';
 import { findProfile } from './profiles';
 import type { PageTokens, ReadReport } from './types';
@@ -46,6 +47,17 @@ export async function readTaxPdf(file: File, labelFor?: (target: string) => stri
     const task = getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
     try {
         return readPages(await extractPages(await task.promise), labelFor);
+    } finally {
+        void task.destroy();
+    }
+}
+
+/** Lit une décision de taxation ou un décompte en PDF sur l'appareil (aucun envoi réseau) : `null` si rien n'est reconnu. */
+export async function readAssessmentPdf(file: Blob): Promise<AssessmentRead | null> {
+    const { getDocument } = await loadPdfjs();
+    const task = getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+    try {
+        return readAssessmentPages(await extractPages(await task.promise));
     } finally {
         void task.destroy();
     }

@@ -7165,7 +7165,32 @@
             "invalid": "Indichi la data del documento.",
             "contest": "Presenta un reclamo",
             "settle": "Segna come saldato",
-            "reopen": "Riapri"
+            "reopen": "Riapri",
+            "installmentsLabel": "Acconti dedotti",
+            "installmentsHint": "Vuoto: la somma delle rate pagate inserite.",
+            "read": {
+                "button": "Leggi il PDF della decisione",
+                "reading": "Lettura…",
+                "hint": "Il PDF (originale dell'amministrazione, non una scansione) viene letto sul tuo dispositivo: per la lettura non viene inviato nulla. Sono compilati solo i campi vuoti; ricontrolla prima di salvare.",
+                "unknown": "In questo PDF non è stata riconosciuta alcuna decisione né importo (scansioni e foto non vengono lette). Inserisci gli importi a mano.",
+                "failed": "Impossibile leggere questo PDF. Inserisci gli importi a mano.",
+                "filled": "Campi compilati dal PDF: {count}.",
+                "checkOk": "Controllo: imposta + interessi − acconti corrisponde al saldo letto.",
+                "checkMismatch": "Controllo: imposta + interessi − acconti non corrisponde al saldo letto. Verifica questi importi.",
+                "ambiguous": "Letto più volte con importi diversi, da verificare: {fields}.",
+                "otherYear": "Questo documento riguarda il periodo fiscale {year}, non quello di questo incarto.",
+                "noCompetence": "Imposta cantonale o federale: non riconosciuta, sceglila.",
+                "review": "Confronta ogni campo con il documento, poi salva.",
+                "notStored": "Impossibile archiviare il PDF nei tuoi file: allegalo più tardi se necessario.",
+                "field": {
+                    "taxableIncome": "reddito imponibile",
+                    "taxableWealth": "sostanza imponibile",
+                    "totalTax": "imposta totale",
+                    "installmentsPaid": "acconti",
+                    "interest": "interessi",
+                    "balance": "saldo"
+                }
+            }
         },
         "installments": {
             "step": "Pagamenti",

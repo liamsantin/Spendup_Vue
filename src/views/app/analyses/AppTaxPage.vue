@@ -1543,6 +1543,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
             v-if="step === PAYMENTS"
             :public-id="declaration.publicId"
             :filed="declaration.locked"
+            :year="declaration.year"
             :lines="paymentLines"
             @changed="reloadDeclaration"
         />

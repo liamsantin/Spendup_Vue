@@ -7140,7 +7140,32 @@
             "invalid": "Enter the document date.",
             "contest": "File an objection",
             "settle": "Mark as settled",
-            "reopen": "Reopen"
+            "reopen": "Reopen",
+            "installmentsLabel": "Instalments deducted",
+            "installmentsHint": "Left empty: the total of the paid instalments you entered.",
+            "read": {
+                "button": "Read the assessment PDF",
+                "reading": "Reading…",
+                "hint": "The PDF (the tax office's original, not a scan) is read on your device: nothing is sent for reading. Only empty fields are filled; check before saving.",
+                "unknown": "No assessment or amount was recognised in this PDF (scans and photos are not read). Enter the amounts by hand.",
+                "failed": "This PDF could not be read. Enter the amounts by hand.",
+                "filled": "Fields filled from the PDF: {count}.",
+                "checkOk": "Check: tax + interest − instalments matches the balance read.",
+                "checkMismatch": "Check: tax + interest − instalments does not match the balance read. Verify these amounts.",
+                "ambiguous": "Read several times with different amounts, to check: {fields}.",
+                "otherYear": "This document is for tax period {year}, not this return's.",
+                "noCompetence": "Cantonal or federal tax: not recognised, please choose.",
+                "review": "Compare each field with the document, then save.",
+                "notStored": "The PDF could not be stored in your files: attach it later if needed.",
+                "field": {
+                    "taxableIncome": "taxable income",
+                    "taxableWealth": "taxable wealth",
+                    "totalTax": "total tax",
+                    "installmentsPaid": "instalments",
+                    "interest": "interest",
+                    "balance": "balance"
+                }
+            }
         },
         "installments": {
             "step": "Payments",

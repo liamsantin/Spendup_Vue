@@ -2,6 +2,8 @@
 /**
  * Décision de taxation et décomptes de l'administration : la personne recopie ce que le papier indique.
  * Rien n'est calculé : l'application range les montants et les compare à ce qui a été déclaré.
+ * Un PDF natif de la décision peut pré-remplir le formulaire : il est lu sur l'appareil (aucun envoi réseau),
+ * seules les cases vides sont remplies, et rien n'est enregistré sans relecture.
  */
 defineOptions({ name: 'TaxAssessmentsSection' });
 
@@ -10,6 +12,8 @@ import { useI18n } from 'vue-i18n';
 import { displayFileName } from '@/features/files/file-name-display';
 import { useFilesStore } from '@/features/files/stores/files-store';
 import { taxApi } from '@/features/tax/api';
+import type { AssessmentAmountField, AssessmentRead } from '@/features/tax/reader/assessment';
+import { readAssessmentPdf } from '@/features/tax/reader/pdf';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import type {
     TaxAssessment,
@@ -29,6 +33,8 @@ const props = defineProps<{
     publicId: string;
     /** La déclaration est déposée : la décision ne se saisit qu'ensuite. */
     filed: boolean;
+    /** Année du dossier : une décision lue d'une autre période fiscale est signalée. */
+    year?: number;
     /** Lignes du catalogue, pour choisir celle d'un écart. */
     lines: { code: string; label: string }[];
 }>();
@@ -64,6 +70,7 @@ function emptyDraft() {
         taxableIncome: '',
         taxableWealth: '',
         totalTax: '',
+        installmentsPaid: '',
         interest: '',
         balance: '',
         paymentDueDate: '',
@@ -162,6 +169,7 @@ async function save() {
         taxableIncome: parseAmount(draft.value.taxableIncome),
         taxableWealth: parseAmount(draft.value.taxableWealth),
         totalTax: parseAmount(draft.value.totalTax),
+        installmentsPaid: parseAmount(draft.value.installmentsPaid),
         interest: parseAmount(draft.value.interest),
         balance: parseAmount(draft.value.balance),
         paymentDueDate: draft.value.paymentDueDate || null,
@@ -193,6 +201,7 @@ function edit(item: TaxAssessment) {
         taxableIncome: text(item.taxableIncome),
         taxableWealth: text(item.taxableWealth),
         totalTax: text(item.totalTax),
+        installmentsPaid: text(item.installmentsPaid),
         interest: text(item.interest),
         balance: custom ? text(item.balance) : '',
         paymentDueDate: item.paymentDueDate ?? '',
@@ -205,6 +214,76 @@ function edit(item: TaxAssessment) {
 function cancelEdit() {
     editing.value = null;
     draft.value = emptyDraft();
+    readNotes.value = [];
+}
+
+const reading = ref(false);
+/** Compte rendu de la dernière lecture de PDF (montants lus, contrôles). */
+const readNotes = ref<{ text: string; warn: boolean }[]>([]);
+const pdfInput = ref<HTMLInputElement | null>(null);
+
+const AMOUNT_FIELDS: AssessmentAmountField[] = ['taxableIncome', 'taxableWealth', 'totalTax', 'installmentsPaid', 'interest', 'balance'];
+
+/** Remplit les cases vides du formulaire avec la lecture ; une case déjà saisie n'est jamais écrasée. */
+function applyRead(read: AssessmentRead): number {
+    const target = draft.value;
+    let filled = 0;
+    if (!editing.value) {
+        if (read.competence) target.competence = read.competence;
+        if (read.kind) target.kind = read.kind;
+    }
+    if (read.issuedAt && !target.issuedAt) target.issuedAt = read.issuedAt;
+    if (read.paymentDueDate && !target.paymentDueDate) target.paymentDueDate = read.paymentDueDate;
+    for (const field of AMOUNT_FIELDS) {
+        const value = read.amounts[field];
+        if (value === undefined || target[field].trim()) continue;
+        target[field] = String(value);
+        filled++;
+    }
+    return filled;
+}
+
+async function readPdf(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    reading.value = true;
+    error.value = '';
+    readNotes.value = [];
+    try {
+        const read = await readAssessmentPdf(file);
+        if (!read) {
+            readNotes.value = [{ text: t('taxPage.assessments.read.unknown'), warn: true }];
+            return;
+        }
+        const filled = applyRead(read);
+        const notes = [{ text: t('taxPage.assessments.read.filled', { count: filled }), warn: false }];
+        if (read.check === 'ok') notes.push({ text: t('taxPage.assessments.read.checkOk'), warn: false });
+        if (read.check === 'mismatch') notes.push({ text: t('taxPage.assessments.read.checkMismatch'), warn: true });
+        if (read.ambiguous.length) {
+            const labels = read.ambiguous.map((field) => t(`taxPage.assessments.read.field.${field}`)).join(', ');
+            notes.push({ text: t('taxPage.assessments.read.ambiguous', { fields: labels }), warn: true });
+        }
+        if (read.year !== null && props.year !== undefined && read.year !== props.year) {
+            notes.push({ text: t('taxPage.assessments.read.otherYear', { year: read.year }), warn: true });
+        }
+        if (!read.competence && !editing.value) notes.push({ text: t('taxPage.assessments.read.noCompetence'), warn: true });
+        notes.push({ text: t('taxPage.assessments.read.review'), warn: false });
+        readNotes.value = notes;
+        // Le PDF est rangé dans la bibliothèque (chiffré par le Coffre s'il est ouvert) et joint au document.
+        if (!draft.value.filePublicId) {
+            try {
+                draft.value.filePublicId = (await filesStore.uploadFile(file)).publicId;
+            } catch {
+                readNotes.value.push({ text: t('taxPage.assessments.read.notStored'), warn: true });
+            }
+        }
+    } catch {
+        readNotes.value = [{ text: t('taxPage.assessments.read.failed'), warn: true }];
+    } finally {
+        reading.value = false;
+    }
 }
 
 async function link(item: TaxAssessment) {
@@ -348,6 +427,24 @@ watch(() => props.publicId, load);
         </div>
 
         <form v-if="filed" class="tax-form" @submit.prevent="save">
+            <div class="tax-form__actions">
+                <input
+                    ref="pdfInput"
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    :aria-label="t('taxPage.assessments.read.button')"
+                    class="d-none"
+                    data-test="tax-assessment-pdf-input"
+                    @change="readPdf"
+                />
+                <button type="button" class="su-btn" :disabled="saving || reading" @click="pdfInput?.click()">
+                    {{ reading ? t('taxPage.assessments.read.reading') : t('taxPage.assessments.read.button') }}
+                </button>
+            </div>
+            <p class="tax-muted">{{ t('taxPage.assessments.read.hint') }}</p>
+            <ul v-if="readNotes.length" class="tax-pillar3a__list" data-test="tax-assessment-read" aria-live="polite">
+                <li v-for="(note, index) in readNotes" :key="index" :class="{ 'tax-check is-toCheck': note.warn }">{{ note.text }}</li>
+            </ul>
             <div class="tax-form__row">
                 <label :for="`${fieldId}-kind-label`" class="tax-form__label">{{ t('taxPage.assessments.kindLabel') }}</label>
                 <div class="tax-form__field">
@@ -423,6 +520,22 @@ watch(() => props.publicId, load);
                         color="primary"
                         variant="outlined"
                         hide-details
+                    />
+                </div>
+            </div>
+            <div class="tax-form__row">
+                <label :for="`${fieldId}-installments-label`" class="tax-form__label">{{
+                    t('taxPage.assessments.installmentsLabel')
+                }}</label>
+                <div class="tax-form__field">
+                    <v-text-field
+                        :id="`${fieldId}-installments-label`"
+                        v-model="draft.installmentsPaid"
+                        inputmode="decimal"
+                        :hint="t('taxPage.assessments.installmentsHint')"
+                        persistent-hint
+                        color="primary"
+                        variant="outlined"
                     />
                 </div>
             </div>

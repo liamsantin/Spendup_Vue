@@ -7140,7 +7140,32 @@
             "invalid": "Indiquez la date du document.",
             "contest": "Faire une réclamation",
             "settle": "Marquer comme soldé",
-            "reopen": "Rouvrir"
+            "reopen": "Rouvrir",
+            "installmentsLabel": "Acomptes déduits",
+            "installmentsHint": "Laissé vide : la somme des tranches payées saisies.",
+            "read": {
+                "button": "Lire le PDF de la décision",
+                "reading": "Lecture…",
+                "hint": "Le PDF (original de l'administration, pas un scan) est lu sur votre appareil : rien n'est envoyé pour la lecture. Seules les cases vides sont remplies ; relisez avant d'enregistrer.",
+                "unknown": "Aucune décision ni montant reconnu dans ce PDF (un scan ou une photo n'est pas lu). Saisissez les montants à la main.",
+                "failed": "Ce PDF n'a pas pu être lu. Saisissez les montants à la main.",
+                "filled": "Cases remplies depuis le PDF : {count}.",
+                "checkOk": "Contrôle : impôt + intérêts − acomptes correspond au solde lu.",
+                "checkMismatch": "Contrôle : impôt + intérêts − acomptes ne correspond pas au solde lu. Vérifiez ces montants.",
+                "ambiguous": "Lu plusieurs fois avec des montants différents, à vérifier : {fields}.",
+                "otherYear": "Ce document concerne la période fiscale {year}, pas celle de ce dossier.",
+                "noCompetence": "Impôt cantonal ou fédéral : non reconnu, choisissez-le.",
+                "review": "Comparez chaque case avec le document, puis enregistrez.",
+                "notStored": "Le PDF n'a pas pu être rangé dans vos fichiers : joignez-le plus tard si besoin.",
+                "field": {
+                    "taxableIncome": "revenu imposable",
+                    "taxableWealth": "fortune imposable",
+                    "totalTax": "impôt total",
+                    "installmentsPaid": "acomptes",
+                    "interest": "intérêts",
+                    "balance": "solde"
+                }
+            }
         },
         "installments": {
             "step": "Paiements",

@@ -522,7 +522,7 @@ Chaque ligne indique sa source. Le « Cumul depuis janvier » additionne les res
     - un montant pour le canton et un pour la Confédération, avec un raccourci « même montant » ;
     - le montant de l'an dernier est rappelé.
 3. **Pièces** : la liste des pièces attendues, à joindre une à une. L'application vous propose aussi les justificatifs déjà présents dans vos transactions.
-4. **Paiements** : les tranches d'impôt, à marquer comme payées ou à rapprocher d'un paiement réel. Une fois la déclaration déposée, enregistrez ici la **décision de taxation**.
+4. **Paiements** : les tranches d'impôt, à marquer comme payées ou à rapprocher d'un paiement réel. Une fois la déclaration déposée, enregistrez ici la **décision de taxation**. **Lire le PDF de la décision** remplit les cases vides depuis le PDF reçu de l'administration (pas un scan) : la lecture se fait sur votre appareil, relisez puis enregistrez.
 
 **Exporter :** un récapitulatif PDF à recopier, les justificatifs en ZIP, un tableur CSV ou un fichier de données.
 

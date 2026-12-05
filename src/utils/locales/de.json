@@ -7165,7 +7165,32 @@
             "invalid": "Geben Sie das Dokumentdatum an.",
             "contest": "Einsprache erheben",
             "settle": "Als beglichen markieren",
-            "reopen": "Wieder öffnen"
+            "reopen": "Wieder öffnen",
+            "installmentsLabel": "Abgezogene Akontozahlungen",
+            "installmentsHint": "Leer lassen: Summe der erfassten bezahlten Raten.",
+            "read": {
+                "button": "PDF der Veranlagung lesen",
+                "reading": "Wird gelesen…",
+                "hint": "Das PDF (Original der Steuerverwaltung, kein Scan) wird auf Ihrem Gerät gelesen: Für das Lesen wird nichts gesendet. Nur leere Felder werden ausgefüllt; vor dem Speichern prüfen.",
+                "unknown": "In diesem PDF wurde keine Veranlagung und kein Betrag erkannt (Scans und Fotos werden nicht gelesen). Geben Sie die Beträge von Hand ein.",
+                "failed": "Dieses PDF konnte nicht gelesen werden. Geben Sie die Beträge von Hand ein.",
+                "filled": "Aus dem PDF ausgefüllte Felder: {count}.",
+                "checkOk": "Kontrolle: Steuer + Zinsen − Akontozahlungen entspricht dem gelesenen Saldo.",
+                "checkMismatch": "Kontrolle: Steuer + Zinsen − Akontozahlungen entspricht nicht dem gelesenen Saldo. Prüfen Sie diese Beträge.",
+                "ambiguous": "Mehrmals mit unterschiedlichen Beträgen gelesen, zu prüfen: {fields}.",
+                "otherYear": "Dieses Dokument betrifft die Steuerperiode {year}, nicht die dieses Dossiers.",
+                "noCompetence": "Kantons- oder Bundessteuer: nicht erkannt, bitte wählen.",
+                "review": "Vergleichen Sie jedes Feld mit dem Dokument und speichern Sie dann.",
+                "notStored": "Das PDF konnte nicht in Ihren Dateien abgelegt werden: Hängen Sie es bei Bedarf später an.",
+                "field": {
+                    "taxableIncome": "steuerbares Einkommen",
+                    "taxableWealth": "steuerbares Vermögen",
+                    "totalTax": "Steuer total",
+                    "installmentsPaid": "Akontozahlungen",
+                    "interest": "Zinsen",
+                    "balance": "Saldo"
+                }
+            }
         },
         "installments": {
             "step": "Zahlungen",
