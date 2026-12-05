@@ -7,6 +7,7 @@ import CalendarSourcesSettings from '@/features/calendar/components/settings/Cal
 import CalendarHiddenSettings from '@/features/calendar/components/settings/CalendarHiddenSettings.vue';
 import CalendarFeedsSettings from '@/features/calendar/components/settings/CalendarFeedsSettings.vue';
 import CalendarIcsSettings from '@/features/calendar/components/settings/CalendarIcsSettings.vue';
+import CalendarSubscriptionsSettings from '@/features/calendar/components/settings/CalendarSubscriptionsSettings.vue';
 import CalendarSharingSettings from '@/features/calendar/components/settings/CalendarSharingSettings.vue';
 import AppSettingsFormPage from '@/views/app/parametres/AppSettingsFormPage.vue';
 
@@ -42,6 +43,7 @@ function onCancel() {
         <CalendarSourcesSettings />
         <CalendarSharingSettings />
         <CalendarFeedsSettings />
+        <CalendarSubscriptionsSettings />
         <CalendarIcsSettings />
         <CalendarHiddenSettings />
     </AppSettingsFormPage>

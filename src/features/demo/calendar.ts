@@ -457,6 +457,12 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
         feed.revokedAt ??= new Date().toISOString();
         return { status: 204, body: undefined };
     }
+    // Abonnements entrants : le serveur récupère des flux externes, ce que la démo (sans serveur) ne fait pas.
+    if (path === '/api/calendar/subscriptions' && method === 'GET') return { status: 200, body: { items: [] } };
+    if (path === '/api/calendar/subscriptions' && method === 'POST') {
+        throw new AppError('Les abonnements à d’autres calendriers ne sont pas disponibles en mode démo.', 400);
+    }
+    if (/^\/api\/calendar\/subscriptions\/[^/]+(\/refresh)?$/.test(path)) throw new AppError('Abonnement introuvable.', 404);
     if (path === '/api/calendar/exclusions' && method === 'GET') return { status: 200, body: { items: demoExclusions() } };
     if (path === '/api/calendar/exclusions' && method === 'POST') {
         const { sourceKey, entityPublicId } = (body ?? {}) as { sourceKey?: string; entityPublicId?: string };

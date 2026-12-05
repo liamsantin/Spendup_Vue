@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { calendarApi } from '@/features/calendar/api';
 import { ICS_IMPORT_MAX_CHARS, icsFileName, saveBlob } from '@/features/calendar/feeds';
+import { isSubscriptionCalendar } from '@/features/calendar/subscriptions';
 import type { CalendarIcsImportResult, CalendarInfo } from '@/features/calendar/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { vAnnounce } from '@/app/a11y/announcer';
@@ -25,8 +26,8 @@ const file = ref<File | null>(null);
 const fileInput = ref<HTMLInputElement | null>(null);
 const result = ref<CalendarIcsImportResult | null>(null);
 
-/** L'API n'accepte que les calendriers dont on est propriétaire et les calendriers Famille du foyer. */
-const usable = computed(() => calendars.value.filter((c) => c.isOwner || c.calendarType === 'famille'));
+/** L'API n'accepte que les calendriers dont on est propriétaire et les calendriers Famille du foyer, hors abonnements (lecture seule). */
+const usable = computed(() => calendars.value.filter((c) => (c.isOwner || c.calendarType === 'famille') && !isSubscriptionCalendar(c)));
 const items = computed(() => usable.value.map((c) => ({ title: c.name, value: c.publicId })));
 
 async function run(action: () => Promise<void>) {

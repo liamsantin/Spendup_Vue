@@ -21,6 +21,7 @@ import {
 } from '@/features/calendar/types';
 import { TIMEZONE_OPTIONS } from '@/features/user-settings/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import { isSubscriptionCalendar } from '@/features/calendar/subscriptions';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const REMINDER_CHOICES = [0, 5, 10, 15, 30, 60, 120, 1440];
@@ -154,7 +155,10 @@ async function reload() {
     error.value = null;
     try {
         const [prefs, list, accountList] = await Promise.all([load(), calendarApi.calendars(), accountsApi.list()]);
-        calendars.value = list.items.map((item) => ({ title: item.name, value: item.publicId }));
+        // Un abonnement (lecture seule) ne peut pas recevoir les nouveaux événements.
+        calendars.value = list.items
+            .filter((item) => !isSubscriptionCalendar(item))
+            .map((item) => ({ title: item.name, value: item.publicId }));
         accounts.value = accountList.items.filter((a) => a.isActive !== false).map((a) => ({ title: a.name, value: a.publicId }));
         const next = toDraft(prefs);
         draft.value = next;

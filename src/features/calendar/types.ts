@@ -336,6 +336,41 @@ export type CalendarFeed = {
 /** Flux créé : `token` et `feedPath` ne sont renvoyés qu'une fois. */
 export type CreatedCalendarFeed = { feed: CalendarFeed; token: string; feedPath: string };
 
+/**
+ * Abonnement entrant (`GET /api/calendar/subscriptions`) : flux ICS externe (`ics`) ou jours fériés d'un canton (`holidays`).
+ * `calendarId` = identifiant public de son calendrier en lecture seule ; l'URL n'est jamais relue (seul `host`).
+ */
+export type CalendarSubscription = {
+    calendarId: string;
+    kind: 'ics' | 'holidays';
+    name: string;
+    host: string | null;
+    canton: string | null;
+    color: string | null;
+    refreshMinutes: number;
+    isEnabled: boolean;
+    lastFetchedAt: string | null;
+    lastError: string | null;
+    eventCount: number;
+    createdAt: string;
+};
+
+export type CreateCalendarSubscriptionPayload = {
+    kind: 'ics' | 'holidays';
+    name?: string;
+    url?: string;
+    canton?: string;
+    color?: string | null;
+    refreshMinutes?: number;
+};
+
+export type UpdateCalendarSubscriptionPayload = {
+    name?: string;
+    color?: string;
+    refreshMinutes?: number;
+    isEnabled?: boolean;
+};
+
 /** Bilan d'un import `.ics` (`POST /api/calendars/{id}/ics/import`) : UID déjà connus ignorés. */
 export type CalendarIcsImportResult = { created: number; skipped: number; errors: string[] };
 

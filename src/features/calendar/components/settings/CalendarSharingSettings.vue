@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { calendarApi } from '@/features/calendar/api';
+import { isSubscriptionCalendar } from '@/features/calendar/subscriptions';
 import {
     CALENDAR_FAMILY_SHARE_PERMISSIONS,
     CALENDAR_SHARE_PERMISSIONS,
@@ -33,7 +34,7 @@ const loading = ref(true);
 const busy = ref(false);
 const error = ref<string | null>(null);
 
-const owned = computed(() => calendars.value.filter((c) => c.isOwner && c.calendarType !== 'famille'));
+const owned = computed(() => calendars.value.filter((c) => c.isOwner && c.calendarType !== 'famille' && !isSubscriptionCalendar(c)));
 const received = computed(() => calendars.value.filter((c) => !c.isOwner && c.calendarType !== 'famille'));
 const familyCalendars = computed(() => calendars.value.filter((c) => c.calendarType === 'famille'));
 const familyItems = computed(() => [

@@ -26,6 +26,9 @@ import type {
     CalendarSourceExclusion,
     CalendarProfile,
     CalendarFeed,
+    CalendarSubscription,
+    CreateCalendarSubscriptionPayload,
+    UpdateCalendarSubscriptionPayload,
     CalendarIcsImportResult,
     CalendarSourceList,
     CreatedCalendarFeed,
@@ -109,6 +112,34 @@ export const calendarApi = {
 
     revokeFeed(publicId: string) {
         return fetchWrapper.delete(`/api/calendar/feeds/${encodeURIComponent(publicId)}`) as Promise<void>;
+    },
+
+    subscriptions() {
+        return fetchWrapper.get('/api/calendar/subscriptions') as Promise<{ items: CalendarSubscription[] }>;
+    },
+
+    /** S'abonne : le flux est récupéré tout de suite par le serveur (refusé s'il est injoignable ou illisible). */
+    createSubscription(payload: CreateCalendarSubscriptionPayload) {
+        return fetchWrapper.post('/api/calendar/subscriptions', payload) as Promise<CalendarSubscription>;
+    },
+
+    updateSubscription(calendarId: string, payload: UpdateCalendarSubscriptionPayload) {
+        return fetchWrapper.patch(
+            `/api/calendar/subscriptions/${encodeURIComponent(calendarId)}`,
+            payload
+        ) as Promise<CalendarSubscription>;
+    },
+
+    /** Actualise tout de suite (au plus une fois par minute) ; un échec revient dans `lastError`. */
+    refreshSubscription(calendarId: string) {
+        return fetchWrapper.post(
+            `/api/calendar/subscriptions/${encodeURIComponent(calendarId)}/refresh`,
+            {}
+        ) as Promise<CalendarSubscription>;
+    },
+
+    deleteSubscription(calendarId: string) {
+        return fetchWrapper.delete(`/api/calendar/subscriptions/${encodeURIComponent(calendarId)}`) as Promise<void>;
     },
 
     exclusions() {
