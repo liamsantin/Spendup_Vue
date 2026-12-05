@@ -3935,7 +3935,7 @@
             },
             "errors": {
                 "invalidUsername": "Username must be 3–30 characters ([a-z0-9._-]).",
-                "invalidPassword": "Password must be at least 8 characters and include a letter and a digit.",
+                "invalidPassword": "Password must be at least 8 characters and include a letter, a digit and a special character.",
                 "passwordMismatch": "Confirmation does not match the password.",
                 "passwordFailedAfterUsername": "Username “{username}” is saved, but the password was not created: {error} Try again to create the password."
             },
@@ -3974,7 +3974,7 @@
             "errors": {
                 "currentRequired": "Enter your current password.",
                 "currentIncorrect": "Current password is incorrect.",
-                "invalidNew": "New password must be at least 8 characters and include a letter and a digit.",
+                "invalidNew": "New password must be at least 8 characters and include a letter, a digit and a special character.",
                 "mismatch": "Confirmation does not match the new password.",
                 "vaultPhraseRequired": "Enter your vault phrase.",
                 "vaultPhraseIncorrect": "Incorrect vault phrase."
@@ -4740,14 +4740,14 @@
             "email": "Email",
             "password": "Password",
             "confirmPassword": "Confirm password",
-            "passwordHint": "At least 8 characters, including a letter and a digit.",
+            "passwordHint": "At least 8 characters, including a letter, a digit and a special character.",
             "submit": "Create account",
             "or": "or",
             "errors": {
                 "identifier": "Enter a username or email.",
                 "email": "Enter a valid email address.",
                 "username": "Username must be 3–30 characters ([a-z0-9._-]).",
-                "password": "Password must be at least 8 characters, with a letter and a digit.",
+                "password": "Password must be at least 8 characters, with a letter, a digit and a special character.",
                 "mismatch": "Password confirmation does not match.",
                 "terms": "You must accept the terms of use to create an account."
             },

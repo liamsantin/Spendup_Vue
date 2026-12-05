@@ -4,8 +4,8 @@ import type { TaxSuggestion } from '@/features/tax/types';
 import { deviceStorage } from '@/features/demo/device-storage';
 
 /**
- * Montants lus dans un PDF importé, gardés sur cet appareil (localStorage) tant que l'utilisateur ne les a pas
- * acceptés : ils survivent donc à un rechargement de la page, sans jamais passer par le réseau.
+ * Montants lus dans un PDF importé, gardés en mémoire de l'onglet tant que l'utilisateur ne les a pas
+ * acceptés : un rechargement les oublie, et ils ne passent ni par le réseau ni par le localStorage.
  * Le message d'import, lui, ne s'affiche qu'une fois (mémoire).
  */
 
@@ -34,31 +34,32 @@ export interface PendingRead {
 const PREFIX = 'spendup.tax.read.';
 const IMPORTED_PREFIX = 'spendup.tax.fromImport.';
 const notices = new Map<string, string>();
+/** Montants lus : mémoire de l'onglet seulement. Rien en clair dans le localStorage. */
+const reads = new Map<string, StoredRead>();
 
 function key(publicId: string): string {
     return `${PREFIX}${publicId}`;
 }
 
-function load(publicId: string): StoredRead | null {
+function forgetDeviceCopy(publicId: string) {
     try {
-        const raw = deviceStorage.getItem(key(publicId));
-        const parsed: unknown = raw ? JSON.parse(raw) : null;
-        if (Array.isArray(parsed)) {
-            return { profileLabel: '', items: parsed as TaxSuggestion[], totals: [], unmapped: [], dismissed: true };
-        }
-        return parsed && typeof parsed === 'object' ? (parsed as StoredRead) : null;
+        deviceStorage.removeItem(key(publicId));
     } catch {
-        return null;
+        /* une copie ancienne, si le stockage est indisponible, reste jusqu'au prochain passage */
     }
 }
 
+function load(publicId: string): StoredRead | null {
+    forgetDeviceCopy(publicId);
+    return reads.get(publicId) ?? null;
+}
+
 function save(publicId: string, value: StoredRead | null) {
-    try {
-        if (value && (value.items.length || (!value.dismissed && (value.totals.length || value.unmapped.length)))) {
-            deviceStorage.setItem(key(publicId), JSON.stringify(value));
-        } else deviceStorage.removeItem(key(publicId));
-    } catch {
-        /* stockage indisponible : les montants lus ne survivront pas à un rechargement */
+    forgetDeviceCopy(publicId);
+    if (value && (value.items.length || (!value.dismissed && (value.totals.length || value.unmapped.length)))) {
+        reads.set(publicId, value);
+    } else {
+        reads.delete(publicId);
     }
 }
 

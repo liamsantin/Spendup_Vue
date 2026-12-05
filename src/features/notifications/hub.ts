@@ -105,7 +105,7 @@ function attachWakeListeners() {
     });
 }
 
-/** Cookie `spendup_access` est Path=/api — hors scope du hub `/hubs/realtime`. */
+/** Mode Bearer (bureau) : le WebSocket ne peut pas poser d'en-tête, SignalR met le JWT dans l'URL. Le mode cookies ne le fait pas. */
 export const HUB_ACCESS_TOKEN_REQUIRED = 'SignalR requires an access token in memory (API: ReturnAccessTokenInBody=true).';
 
 function hubUrl(): string {
@@ -113,15 +113,15 @@ function hubUrl(): string {
 }
 
 /**
- * JWT pour negotiate / WebSocket.
- * Le client SignalR pose `Authorization: Bearer` (HTTP) et `?access_token=` (WebSocket).
+ * JWT pour negotiate / WebSocket, bureau seulement.
+ * Le client SignalR pose `Authorization: Bearer` sur la négociation et `?access_token=` sur le WebSocket.
+ * En cookies, on n'appelle pas cette fabrique : le cookie HttpOnly (chemin `/`) part avec `withCredentials`.
  */
 async function accessTokenFactory(): Promise<string> {
     const auth = useAuthStore();
     let token = (await auth.ensureAccessToken())?.trim() || '';
     if (token) return token;
 
-    // Refresh une fois : souvent le body renvoie un access même en cookie-mode.
     const refreshed = await auth.refreshSession();
     if (refreshed) {
         token = String(auth.accessToken ?? '').trim();
@@ -230,11 +230,9 @@ function attachHandlers(conn: HubConnection) {
 }
 
 function buildConnection(): HubConnection {
+    const cookieMode = isAuthCookieMode();
     const builder = new HubConnectionBuilder()
-        .withUrl(hubUrl(), {
-            accessTokenFactory,
-            withCredentials: isAuthCookieMode()
-        })
+        .withUrl(hubUrl(), cookieMode ? { withCredentials: true } : { accessTokenFactory, withCredentials: false })
         .withAutomaticReconnect()
         .configureLogging(import.meta.env.DEV ? LogLevel.Information : LogLevel.Warning);
 
@@ -289,8 +287,16 @@ export async function startNotificationsHub(): Promise<void> {
     if (startPromise) return startPromise;
 
     startPromise = (async () => {
-        // Échoue tôt si aucun JWT mémoire (évite un start opaque 401).
-        await accessTokenFactory();
+        // Cookies : pas de JWT dans l'URL. Bureau : échoue tôt si aucun JWT mémoire.
+        if (!isAuthCookieMode()) {
+            await accessTokenFactory();
+        } else {
+            const auth = useAuthStore();
+            if (!auth.isAuthenticated) {
+                const refreshed = await auth.refreshSession();
+                if (!refreshed) throw new Error(HUB_ACCESS_TOKEN_REQUIRED);
+            }
+        }
 
         // une connexion déjà ouverte puis fermée : sa relance doit resynchroniser ce qui a été manqué
         const restarting = !!connection;

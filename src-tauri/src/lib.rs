@@ -368,6 +368,7 @@ pub fn run() {
             oauth_loopback_wait,
             oauth_loopback_cancel,
             google_exchange_code,
+            local_files::local_files_bind_session,
             local_files::local_files_get_root,
             local_files::local_files_pick_root,
             local_files::local_files_set_root,
@@ -389,6 +390,7 @@ pub fn run() {
             }
             app.manage(OauthState::default());
             app.manage(local_files::PickedRoot::default());
+            app.manage(local_files::SessionAccount::default());
             Ok(())
         })
         .run(tauri::generate_context!())

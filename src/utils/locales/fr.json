@@ -3935,7 +3935,7 @@
             },
             "errors": {
                 "invalidUsername": "Le nom d’utilisateur doit faire 3–30 caractères ([a-z0-9._-]).",
-                "invalidPassword": "Le mot de passe doit contenir au moins 8 caractères, une lettre et un chiffre.",
+                "invalidPassword": "Le mot de passe doit contenir au moins 8 caractères, une lettre, un chiffre et un caractère spécial.",
                 "passwordMismatch": "La confirmation ne correspond pas au mot de passe.",
                 "passwordFailedAfterUsername": "Le nom d’utilisateur « {username} » est enregistré, mais le mot de passe n’a pas été créé : {error} Réessayez pour créer le mot de passe."
             },
@@ -3974,7 +3974,7 @@
             "errors": {
                 "currentRequired": "Saisissez votre mot de passe actuel.",
                 "currentIncorrect": "Mot de passe actuel incorrect.",
-                "invalidNew": "Le nouveau mot de passe doit contenir au moins 8 caractères, une lettre et un chiffre.",
+                "invalidNew": "Le nouveau mot de passe doit contenir au moins 8 caractères, une lettre, un chiffre et un caractère spécial.",
                 "mismatch": "La confirmation ne correspond pas au nouveau mot de passe.",
                 "vaultPhraseRequired": "Saisissez votre phrase de Coffre.",
                 "vaultPhraseIncorrect": "Phrase de Coffre incorrecte."
@@ -4740,14 +4740,14 @@
             "email": "Email",
             "password": "Mot de passe",
             "confirmPassword": "Confirmation du mot de passe",
-            "passwordHint": "8 caractères minimum, dont une lettre et un chiffre.",
+            "passwordHint": "8 caractères minimum, dont une lettre, un chiffre et un caractère spécial.",
             "submit": "Créer un compte",
             "or": "ou",
             "errors": {
                 "identifier": "Saisissez un nom d’utilisateur ou un e-mail.",
                 "email": "Saisissez une adresse e-mail valide.",
                 "username": "Le nom d’utilisateur doit faire 3–30 caractères ([a-z0-9._-]).",
-                "password": "Le mot de passe doit contenir au moins 8 caractères, une lettre et un chiffre.",
+                "password": "Le mot de passe doit contenir au moins 8 caractères, une lettre, un chiffre et un caractère spécial.",
                 "mismatch": "La confirmation ne correspond pas au mot de passe.",
                 "terms": "Vous devez accepter les conditions générales d’utilisation pour créer un compte."
             },

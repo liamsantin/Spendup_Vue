@@ -41,6 +41,11 @@ export const localStore = {
         return { path, configured, available };
     },
 
+    /** Vérifie le jeton auprès de l'API et mémorise le seul compte autorisé sur le disque. */
+    bindSession(accessToken: string): Promise<string> {
+        return invoke<string>('local_files_bind_session', { accessToken });
+    },
+
     /** Sélecteur natif ; `null` si annulé. */
     pickRoot(): Promise<string | null> {
         return invoke<string | null>('local_files_pick_root');

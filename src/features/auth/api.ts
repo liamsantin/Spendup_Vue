@@ -424,8 +424,8 @@ export const authApi = {
         return authHttp.post<null>('/api/auth/2fa/enable', { code }, accessToken);
     },
 
-    disable2fa(accessToken: string | null | undefined, code: string) {
-        return authHttp.post<null>('/api/auth/2fa/disable', { code }, accessToken);
+    disable2fa(accessToken: string | null | undefined, code: string, stepUp?: StepUpProof) {
+        return authHttp.post<null>('/api/auth/2fa/disable', { code, stepUp }, accessToken);
     },
 
     /** État du code d’assistance courant (sans le code). */

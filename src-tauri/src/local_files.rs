@@ -23,6 +23,9 @@ const TRASH_DIR: &str = ".corbeille";
 const INDEX_FILE: &str = ".spendup-index.json";
 const TMP_SUFFIX: &str = ".tmp";
 const MAX_NAME_LEN: usize = 200;
+/// Même plafond que l'API (`FileStorage:MaxFileBytes`).
+const MAX_FILE_BYTES: usize = 10_485_760;
+const MAX_INDEX_BYTES: usize = 1_048_576;
 
 #[derive(Default, Serialize, Deserialize)]
 struct SyncConfig {
@@ -180,6 +183,80 @@ pub fn local_files_get_root(app: AppHandle) -> Result<(String, bool, bool), Stri
 #[derive(Default)]
 pub struct PickedRoot(Mutex<Option<String>>);
 
+/// Compte dont la session a été vérifiée auprès de l'API. Les commandes disque refusent tout autre identifiant.
+#[derive(Default)]
+pub struct SessionAccount(Mutex<Option<String>>);
+
+fn require_bound(session: &SessionAccount, account: &str) -> Result<(), String> {
+    validate_account(account)?;
+    let bound = session.0.lock().map_err(|_| "Session locale indisponible.".to_string())?;
+    match bound.as_deref() {
+        Some(id) if id == account => Ok(()),
+        _ => Err("Compte non autorisé.".into()),
+    }
+}
+
+fn api_base() -> Result<String, String> {
+    if let Ok(value) = std::env::var("SPENDUP_API_BASE_URL") {
+        let trimmed = value.trim().trim_end_matches('/').to_string();
+        if is_allowed_api_base(&trimmed) {
+            return Ok(trimmed);
+        }
+    }
+    if cfg!(debug_assertions) {
+        Ok("http://127.0.0.1:5124".into())
+    } else {
+        Ok("https://api.spendup.ch".into())
+    }
+}
+
+fn is_allowed_api_base(value: &str) -> bool {
+    value == "https://api.spendup.ch"
+        || value.starts_with("http://127.0.0.1:")
+        || value == "http://127.0.0.1"
+        || value.starts_with("http://localhost:")
+        || value == "http://localhost"
+}
+
+/// Lie le dossier local au compte du jeton : l'identifiant vient de `GET /api/auth/me`, pas de la page.
+#[tauri::command]
+pub async fn local_files_bind_session(session: State<'_, SessionAccount>, access_token: String) -> Result<String, String> {
+    let token = access_token.trim();
+    if token.is_empty() || token.len() > 4096 {
+        return Err("Session invalide.".into());
+    }
+    let base = api_base()?;
+    let url = format!("{base}/api/auth/me");
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(10))
+        .build()
+        .map_err(|e| e.to_string())?;
+    let response = client
+        .get(url)
+        .header("Authorization", format!("Bearer {token}"))
+        .send()
+        .await
+        .map_err(|_| "Session impossible à vérifier.".to_string())?;
+    if !response.status().is_success() {
+        return Err("Session impossible à vérifier.".into());
+    }
+    let body: MeEnvelope = response.json().await.map_err(|_| "Session impossible à vérifier.".to_string())?;
+    let public_id = body.result.and_then(|me| me.user_public_id).filter(|id| validate_account(id).is_ok()).ok_or("Session impossible à vérifier.")?;
+    *session.0.lock().map_err(|_| "Session locale indisponible.".to_string())? = Some(public_id.clone());
+    Ok(public_id)
+}
+
+#[derive(Deserialize)]
+struct MeEnvelope {
+    result: Option<MeBody>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct MeBody {
+    user_public_id: Option<String>,
+}
+
 /// Ouvre le sélecteur natif de dossier ; `None` si l'utilisateur annule.
 #[tauri::command]
 pub async fn local_files_pick_root(app: AppHandle, picked_root: State<'_, PickedRoot>) -> Result<Option<String>, String> {
@@ -220,6 +297,7 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), String> {
 pub async fn local_files_set_root(
     app: AppHandle,
     picked_root: State<'_, PickedRoot>,
+    session: State<'_, SessionAccount>,
     path: String,
     move_account: Option<String>,
 ) -> Result<String, String> {
@@ -239,7 +317,7 @@ pub async fn local_files_set_root(
     let old_root = root(&app)?;
 
     if let Some(account) = move_account {
-        validate_account(&account)?;
+        require_bound(&session, &account)?;
         let old_canon = old_root.canonicalize().unwrap_or(old_root.clone());
         if old_canon != new_root {
             if new_root.starts_with(&old_canon) || old_canon.starts_with(&new_root) {
@@ -265,7 +343,8 @@ pub async fn local_files_set_root(
 
 /// Fichiers PDF du dossier du compte (ni dossiers, ni fichiers cachés, ni temporaires).
 #[tauri::command]
-pub fn local_files_list(app: AppHandle, account: String) -> Result<Vec<LocalEntry>, String> {
+pub fn local_files_list(app: AppHandle, session: State<'_, SessionAccount>, account: String) -> Result<Vec<LocalEntry>, String> {
+    require_bound(&session, &account)?;
     let dir = account_dir(&app, &account)?;
     let mut out = Vec::new();
     for entry in fs::read_dir(&dir).map_err(|e| e.to_string())? {
@@ -288,7 +367,8 @@ pub fn local_files_list(app: AppHandle, account: String) -> Result<Vec<LocalEntr
 
 /// Lit un fichier du compte (réponse binaire, sans passer par JSON).
 #[tauri::command]
-pub fn local_files_read(app: AppHandle, account: String, name: String) -> Result<Response, String> {
+pub fn local_files_read(app: AppHandle, session: State<'_, SessionAccount>, account: String, name: String) -> Result<Response, String> {
+    require_bound(&session, &account)?;
     let path = file_path(&app, &account, &name)?;
     let bytes = fs::read(&path).map_err(|_| "NOT_FOUND".to_string())?;
     Ok(Response::new(bytes))
@@ -297,12 +377,16 @@ pub fn local_files_read(app: AppHandle, account: String, name: String) -> Result
 /// Écrit un fichier de façon atomique (`.tmp` puis renommage) et renvoie l'empreinte relue sur le disque.
 /// Corps binaire brut ; en-têtes `x-account` et `x-name` encodés avec `encodeURIComponent`.
 #[tauri::command]
-pub fn local_files_write(app: AppHandle, request: Request<'_>) -> Result<WriteResult, String> {
+pub fn local_files_write(app: AppHandle, session: State<'_, SessionAccount>, request: Request<'_>) -> Result<WriteResult, String> {
     let account = header(&request, "x-account")?;
+    require_bound(&session, &account)?;
     let name = header(&request, "x-name")?;
     let InvokeBody::Raw(bytes) = request.body() else {
         return Err("Corps binaire attendu.".into());
     };
+    if bytes.len() > MAX_FILE_BYTES {
+        return Err("Fichier trop volumineux.".into());
+    }
     let path = file_path(&app, &account, &name)?;
     let tmp = path.with_file_name(format!(".{name}{TMP_SUFFIX}"));
     {
@@ -320,7 +404,8 @@ pub fn local_files_write(app: AppHandle, request: Request<'_>) -> Result<WriteRe
 
 /// Empreinte SHA-256 d'un fichier du compte (contrôle d'intégrité).
 #[tauri::command]
-pub fn local_files_hash(app: AppHandle, account: String, name: String) -> Result<WriteResult, String> {
+pub fn local_files_hash(app: AppHandle, session: State<'_, SessionAccount>, account: String, name: String) -> Result<WriteResult, String> {
+    require_bound(&session, &account)?;
     let path = file_path(&app, &account, &name)?;
     if !path.exists() {
         return Err("NOT_FOUND".into());
@@ -331,7 +416,8 @@ pub fn local_files_hash(app: AppHandle, account: String, name: String) -> Result
 
 /// Renomme un fichier du compte (nom lisible changé, passage chiffré ↔ clair).
 #[tauri::command]
-pub fn local_files_rename(app: AppHandle, account: String, from: String, to: String) -> Result<(), String> {
+pub fn local_files_rename(app: AppHandle, session: State<'_, SessionAccount>, account: String, from: String, to: String) -> Result<(), String> {
+    require_bound(&session, &account)?;
     let source = file_path(&app, &account, &from)?;
     let target = file_path(&app, &account, &to)?;
     if target.exists() {
@@ -342,7 +428,8 @@ pub fn local_files_rename(app: AppHandle, account: String, from: String, to: Str
 
 /// Supprime un fichier du compte. Avec `to_trash`, le déplace dans `.corbeille/` (préfixé de l'horodatage).
 #[tauri::command]
-pub fn local_files_delete(app: AppHandle, account: String, name: String, to_trash: bool) -> Result<(), String> {
+pub fn local_files_delete(app: AppHandle, session: State<'_, SessionAccount>, account: String, name: String, to_trash: bool) -> Result<(), String> {
+    require_bound(&session, &account)?;
     let path = file_path(&app, &account, &name)?;
     if !path.exists() {
         return Ok(());
@@ -358,7 +445,8 @@ pub fn local_files_delete(app: AppHandle, account: String, name: String, to_tras
 
 /// Vide la corbeille des éléments plus vieux que `max_age_days`. Renvoie le nombre de fichiers supprimés.
 #[tauri::command]
-pub fn local_files_purge_trash(app: AppHandle, account: String, max_age_days: u64) -> Result<u32, String> {
+pub fn local_files_purge_trash(app: AppHandle, session: State<'_, SessionAccount>, account: String, max_age_days: u64) -> Result<u32, String> {
+    require_bound(&session, &account)?;
     let trash = account_dir(&app, &account)?.join(TRASH_DIR);
     if !trash.exists() {
         return Ok(0);
@@ -383,14 +471,19 @@ pub fn local_files_purge_trash(app: AppHandle, account: String, max_age_days: u6
 
 /// Lit l'index de synchro du compte (JSON géré par le front), ou `None`.
 #[tauri::command]
-pub fn local_files_read_index(app: AppHandle, account: String) -> Result<Option<String>, String> {
+pub fn local_files_read_index(app: AppHandle, session: State<'_, SessionAccount>, account: String) -> Result<Option<String>, String> {
+    require_bound(&session, &account)?;
     let path = account_dir(&app, &account)?.join(INDEX_FILE);
     Ok(fs::read_to_string(path).ok())
 }
 
 /// Écrit l'index de synchro du compte (atomique).
 #[tauri::command]
-pub fn local_files_write_index(app: AppHandle, account: String, json: String) -> Result<(), String> {
+pub fn local_files_write_index(app: AppHandle, session: State<'_, SessionAccount>, account: String, json: String) -> Result<(), String> {
+    require_bound(&session, &account)?;
+    if json.len() > MAX_INDEX_BYTES {
+        return Err("Index trop volumineux.".into());
+    }
     serde_json::from_str::<serde_json::Value>(&json).map_err(|_| "Index JSON invalide.".to_string())?;
     let dir = account_dir(&app, &account)?;
     let tmp = dir.join(format!("{INDEX_FILE}{TMP_SUFFIX}"));
@@ -444,6 +537,16 @@ mod tests {
         assert!(validate_account("Ab12Cd3").is_ok());
         assert!(validate_account("../x").is_err());
         assert!(validate_account("").is_err());
+    }
+
+    #[test]
+    fn api_base_is_allowlisted() {
+        assert!(is_allowed_api_base("https://api.spendup.ch"));
+        assert!(is_allowed_api_base("http://127.0.0.1:5124"));
+        assert!(is_allowed_api_base("http://localhost:5124"));
+        assert!(!is_allowed_api_base("https://evil.test"));
+        assert!(!is_allowed_api_base("http://169.254.169.254"));
+        assert!(!is_allowed_api_base("https://api.spendup.ch.evil.test"));
     }
 
     #[test]

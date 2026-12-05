@@ -3944,7 +3944,7 @@
             },
             "errors": {
                 "invalidUsername": "Il nome utente deve avere 3–30 caratteri ([a-z0-9._-]).",
-                "invalidPassword": "La password deve contenere almeno 8 caratteri, una lettera e una cifra.",
+                "invalidPassword": "La password deve contenere almeno 8 caratteri, una lettera, una cifra e un carattere speciale.",
                 "passwordMismatch": "La conferma non corrisponde alla password.",
                 "passwordFailedAfterUsername": "Il nome utente «{username}» è salvato, ma la password non è stata creata: {error} Riprovi a creare la password."
             },
@@ -3983,7 +3983,7 @@
             "errors": {
                 "currentRequired": "Inserisca la sua password attuale.",
                 "currentIncorrect": "Password attuale errata.",
-                "invalidNew": "La nuova password deve contenere almeno 8 caratteri, una lettera e una cifra.",
+                "invalidNew": "La nuova password deve contenere almeno 8 caratteri, una lettera, una cifra e un carattere speciale.",
                 "mismatch": "La conferma non corrisponde alla nuova password.",
                 "vaultPhraseRequired": "Inserisca la sua frase della Cassaforte.",
                 "vaultPhraseIncorrect": "Frase della Cassaforte errata."
@@ -4749,14 +4749,14 @@
             "email": "E-mail",
             "password": "Password",
             "confirmPassword": "Conferma della password",
-            "passwordHint": "Almeno 8 caratteri, di cui una lettera e una cifra.",
+            "passwordHint": "Almeno 8 caratteri, di cui una lettera, una cifra e un carattere speciale.",
             "submit": "Crea un account",
             "or": "o",
             "errors": {
                 "identifier": "Inserisca un nome utente o un'e-mail.",
                 "email": "Inserisca un indirizzo e-mail valido.",
                 "username": "Il nome utente deve avere 3–30 caratteri ([a-z0-9._-]).",
-                "password": "La password deve contenere almeno 8 caratteri, una lettera e una cifra.",
+                "password": "La password deve contenere almeno 8 caratteri, una lettera, una cifra e un carattere speciale.",
                 "mismatch": "La conferma non corrisponde alla password.",
                 "terms": "Deve accettare le condizioni generali d'uso per creare un account."
             },

@@ -6,7 +6,16 @@
     "permissions": [
         "core:default",
         "core:event:default",
-        "opener:default",
+        {
+            "identifier": "opener:allow-open-url",
+            "allow": [
+                { "url": "https://accounts.google.com/*" },
+                { "url": "https://spendup.ch/*" },
+                { "url": "https://www.spendup.ch/*" },
+                { "url": "https://app.spendup.ch/*" },
+                { "url": "https://demo.spendup.ch/*" }
+            ]
+        },
         "deep-link:default",
         "notification:default",
         "allow-oauth-loopback-wait",

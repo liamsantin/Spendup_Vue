@@ -51,10 +51,11 @@ describe('account-profile', () => {
         expect(isProfileDirty({ ...snap, canton: 'GE' }, snap)).toBe(true);
     });
 
-    it('isValidAccountPassword exige 8+, lettre et chiffre', () => {
+    it('isValidAccountPassword exige 8+, lettre, chiffre et caractère spécial', () => {
         expect(isValidAccountPassword('Short1')).toBe(false);
         expect(isValidAccountPassword('longenough')).toBe(false);
         expect(isValidAccountPassword('12345678')).toBe(false);
-        expect(isValidAccountPassword('Secret12')).toBe(true);
+        expect(isValidAccountPassword('Secret12')).toBe(false);
+        expect(isValidAccountPassword('Secret12!')).toBe(true);
     });
 });

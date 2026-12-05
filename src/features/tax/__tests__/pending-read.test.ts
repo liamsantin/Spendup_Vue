@@ -23,7 +23,7 @@ const item = (code: string, competence: TaxSuggestion['competence'] = 'both'): T
 const read = (items: TaxSuggestion[]) => ({ profileLabel: 'JuraTax 2025', items, totals: [], unmapped: [] });
 
 describe('pending-read', () => {
-    it('garde les montants lus après plusieurs ouvertures (rechargement)', () => {
+    it('garde les montants lus après plusieurs ouvertures du même onglet', () => {
         stashPendingRead('t1', read([item('income.employed'), item('deduction.donations')]), 'ok');
         expect(takePendingRead('t1').notice).toBe('ok');
         const again = takePendingRead('t1');

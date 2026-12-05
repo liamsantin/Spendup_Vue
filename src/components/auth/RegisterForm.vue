@@ -67,7 +67,12 @@ async function onSubmit() {
         error.value = t('auth.register.errors.username');
         return;
     }
-    if (password.value.length < 8 || !/[A-Za-z]/.test(password.value) || !/\d/.test(password.value)) {
+    if (
+        password.value.length < 8 ||
+        !/[A-Za-z]/.test(password.value) ||
+        !/\d/.test(password.value) ||
+        !/[^A-Za-z0-9]/.test(password.value)
+    ) {
         error.value = t('auth.register.errors.password');
         return;
     }

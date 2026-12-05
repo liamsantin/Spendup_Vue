@@ -317,9 +317,9 @@ export function createAuthActions(session: AuthSessionState, deps: ActionsDeps) 
      * Désactive la 2FA.
      * @param code Code TOTP.
      */
-    async function disableTwoFactor(code: string) {
+    async function disableTwoFactor(code: string, stepUp?: StepUpProof) {
         const token = await requireAccessToken();
-        await authApi.disable2fa(token, code);
+        await authApi.disable2fa(token, code, stepUp);
         await fetchMe();
     }
 

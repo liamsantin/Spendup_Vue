@@ -111,9 +111,10 @@ export const useFileSyncStore = defineStore('fileSync', () => {
     /** Démarre la synchro pour le compte connecté (appelé après la connexion). */
     async function start() {
         if (!available) return;
-        const me = useAuthStore().user;
-        if (!me?.userPublicId) return;
-        account = me.userPublicId;
+        const auth = useAuthStore();
+        const token = await auth.ensureAccessToken();
+        if (!token) return;
+        account = await localStore.bindSession(token);
         serverSince = null;
         remote.clear();
         missing.clear();
