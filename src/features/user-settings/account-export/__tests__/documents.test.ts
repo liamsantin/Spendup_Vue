@@ -27,6 +27,8 @@ describe('safeDocumentName', () => {
     it('retire dossiers et caractères interdits, garde une seule extension .pdf', () => {
         expect(safeDocumentName('../factures/mars:2026?.PDF', 'ID')).toBe('_factures_mars_2026_.pdf');
         expect(safeDocumentName('  .relevé.  ', 'ID')).toBe('relevé.pdf');
+        expect(safeDocumentName('Ticket Coop.HEIC', 'ID', 'jpg')).toBe('Ticket Coop.jpg');
+        expect(safeDocumentName('', 'ID', 'png')).toBe('ID.png');
         expect(safeDocumentName('contrat', 'ID')).toBe('contrat.pdf');
     });
 

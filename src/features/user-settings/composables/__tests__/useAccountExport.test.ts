@@ -35,7 +35,8 @@ vi.mock('@/features/files/content', () => ({
         }
     },
     FileContentLockedError: class extends Error {},
-    loadReadablePdf: mocks.loadPdf
+    loadReadableFile: mocks.loadPdf,
+    readableKind: () => 'pdf'
 }));
 vi.mock('@/features/user-settings/account-export/bundle', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@/features/user-settings/account-export/bundle')>()),

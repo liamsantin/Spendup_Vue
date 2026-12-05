@@ -79,7 +79,7 @@ import type {
 import { isQuotaExceededMessage, wouldExceedQuota } from '@/features/files/format';
 import { useFilesStore } from '@/features/files/stores/files-store';
 import type { FileDto } from '@/features/files/types';
-import { validatePdfFile } from '@/features/files/validate-upload';
+import { prepareUploadFile } from '@/features/files/validate-upload';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 
 const { t, te, locale } = useI18n();
@@ -797,12 +797,13 @@ async function attachFile(filePublicId: string) {
     await loadReminders(current.publicId);
 }
 
-async function onAttachUpload(file: File) {
-    const valid = await validatePdfFile(file);
+async function onAttachUpload(picked: File) {
+    const valid = await prepareUploadFile(picked);
     if (!valid.ok) {
         error.value = t(`filesPage.errors.${valid.code}`);
         return;
     }
+    const file = valid.file;
     if (filesStore.usage && wouldExceedQuota(filesStore.usage, file.size)) {
         error.value = t('filesPage.errors.quotaExceeded');
         return;

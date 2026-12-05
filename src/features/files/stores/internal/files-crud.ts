@@ -1,3 +1,4 @@
+import { uploadKindOf } from '@/features/files/kinds';
 import { AppError } from '@/utils/errors/app-error';
 import { filesApi } from '@/features/files/api';
 import { isQuotaExceededMessage } from '@/features/files/format';
@@ -209,7 +210,7 @@ export function createFilesCrud(state: FilesState) {
     const UPLOAD_ID_RETRIES = 3;
 
     /**
-     * Périmètre étendu ouvert : le client choisit le `publicId`, chiffre le PDF (AAD `file:content:<publicId>`)
+     * Périmètre étendu ouvert : le client choisit le `publicId`, chiffre le fichier (PDF ou photo, type déclaré) (AAD `file:content:<publicId>`)
      * et son nom (`file:name_original:<publicId>`), puis envoie tout en un seul `POST` avec `encrypted=true`.
      * Un 409 `CONFLICT` sur l’identifiant fait retirer un identifiant et rechiffrer. Sinon : upload en clair.
      */
@@ -221,14 +222,15 @@ export function createFilesCrud(state: FilesState) {
             }
         };
         const vault = useVaultStore();
+        const kind = await uploadKindOf(file);
         for (let attempt = 0; ; attempt += 1) {
             const publicId = generatePublicId();
-            const sealed = await vault.encryptPdf(file, publicId);
+            const sealed = await vault.encryptFile(file, publicId);
             if (!sealed) {
                 return decryptFileFields(await filesApi.upload(file, progress));
             }
             try {
-                return await decryptFileFields(await filesApi.upload(sealed, progress, { encrypted: true, publicId }));
+                return await decryptFileFields(await filesApi.upload(sealed, progress, { encrypted: true, publicId, kind }));
             } catch (e: unknown) {
                 if (!isConflictError(e) || attempt >= UPLOAD_ID_RETRIES) throw e;
             }

@@ -22,7 +22,7 @@ import {
     wrapDek,
     type VaultKeys
 } from '@/features/vault/crypto';
-import { decryptPdfBlob, encryptPdfFile } from '@/features/vault/file-content';
+import { decryptFileBlob, encryptUploadFile } from '@/features/vault/file-content';
 import { clearVaultKeys, loadVaultRecord, saveVaultKeys } from '@/features/vault/key-storage';
 import { runVaultMigration, type MigrationProgress } from '@/features/vault/migration';
 import { formatRecoveryCode, generateRecoveryCode } from '@/features/vault/recovery-code';
@@ -383,29 +383,29 @@ export const useVaultStore = defineStore('vault', () => {
     }
 
     /**
-     * Chiffre un PDF avant `POST /api/files` si le périmètre étendu est ouvert, sinon `null` (envoi en clair).
+     * Chiffre un PDF ou une photo avant `POST /api/files` si le périmètre étendu est ouvert, sinon `null` (envoi en clair).
      * Le fichier renvoyé porte le nom réel déjà chiffré (`enc:v1:`, AAD `file:name_original:<publicId>`)
      * et un contenu lié à `file:content:<publicId>`.
-     * @param file PDF choisi par l’utilisateur.
+     * @param file Fichier choisi par l’utilisateur (photo déjà réduite).
      * @param publicId Identifiant public choisi par le client pour ce fichier.
      */
-    async function encryptPdf(file: File, publicId: string): Promise<File | null> {
+    async function encryptFile(file: File, publicId: string): Promise<File | null> {
         if (!(await canEncrypt('file', 'name_original'))) return null;
         const current = keys.value;
         if (!current) return null;
         const sentName = await encryptField(current.dek, 'file', 'name_original', publicId, file.name);
-        return encryptPdfFile(current.dek, file, publicId, sentName);
+        return encryptUploadFile(current.dek, file, publicId, sentName);
     }
 
     /**
-     * Déchiffre un contenu téléchargé si nécessaire ; un PDF en clair est renvoyé tel quel.
+     * Déchiffre un contenu téléchargé si nécessaire ; un PDF ou une photo en clair est renvoyé tel quel.
      * @param blob Contenu renvoyé par l’API.
      * @param publicId Identifiant public du fichier (AAD du contenu, avec repli sur l’AAD historique).
-     * @returns Le PDF lisible, ou `null` si chiffré et indéchiffrable sur cet appareil.
+     * @returns Le contenu lisible (type MIME du contenu), ou `null` si chiffré et indéchiffrable sur cet appareil.
      */
-    async function decryptPdf(blob: Blob, publicId: string): Promise<Blob | null> {
+    async function decryptFile(blob: Blob, publicId: string): Promise<Blob | null> {
         const current = await ensureReady();
-        return decryptPdfBlob(current?.dek ?? null, blob, publicId);
+        return decryptFileBlob(current?.dek ?? null, blob, publicId);
     }
 
     /**
@@ -624,8 +624,8 @@ export const useVaultStore = defineStore('vault', () => {
         encrypt,
         decrypt,
         fingerprint,
-        encryptPdf,
-        decryptPdf,
+        encryptFile,
+        decryptFile,
         runMigration,
         startBackgroundMigration,
         rewrapForPassword,

@@ -928,10 +928,10 @@
             "compareLamal": "KVG-Franchisen vergleichen",
             "duesExisting": "Bestehende Transaktionen",
             "duesUpcoming": "Kommende Transaktionen",
-            "filesTitle": "PDF-Belege",
+            "filesTitle": "Belege",
             "filesOnTemplate": "Zur wiederkehrenden Zahlung",
             "filesOnTransactions": "Zu den Transaktionen",
-            "filesOnTransactionsEmpty": "Kein PDF mit den Transaktionen dieser wiederkehrenden Zahlung verknüpft.",
+            "filesOnTransactionsEmpty": "Kein Beleg mit den Transaktionen dieser wiederkehrenden Zahlung verknüpft.",
             "tabs": {
                 "label": "Bereiche der wiederkehrenden Zahlung",
                 "informations": "Informationen",
@@ -2595,11 +2595,11 @@
     },
     "filesPage": {
         "title": "Dateien",
-        "subtitle": "Ihre persönlichen PDF-Dokumente. Privat gespeichert, nur über Spend.Up zugänglich.",
+        "subtitle": "Ihre persönlichen Dokumente, PDFs und Fotos. Privat gespeichert, nur über Spend.Up zugänglich.",
         "loadMore": "Mehr laden",
         "count": "{count} Datei | {count} Datei | {count} Dateien",
         "searchPlaceholder": "Dokument suchen…",
-        "uploadHint": "Nur PDF, maximal 10 MB.",
+        "uploadHint": "PDF oder Foto (JPEG, PNG, HEIC), maximal 10 MB. Fotos werden vor dem Hochladen auf Ihrem Gerät verkleinert.",
         "usage": {
             "usedOfQuota": "{used} / {quota}",
             "usedUnlimited": "{used}",
@@ -2609,15 +2609,15 @@
             "unique": "{count} eindeutige Datei | {count} eindeutige Datei | {count} eindeutige Dateien"
         },
         "drop": {
-            "title": "PDF hier ablegen",
+            "title": "Datei hier ablegen",
             "body": "Eine Datei aufs Mal, maximal 10 MB."
         },
         "empty": {
-            "list": "Noch keine Dokumente. Fügen Sie ein PDF hinzu, um es hier aufzubewahren.",
+            "list": "Noch keine Dokumente. Fügen Sie ein PDF oder ein Foto hinzu, um es hier aufzubewahren.",
             "filtered": "Kein Dokument entspricht dieser Suche."
         },
         "actions": {
-            "upload": "PDF hinzufügen",
+            "upload": "Datei hinzufügen",
             "create": "Hinzufügen",
             "export": "Exportieren",
             "search": "Suchen",
@@ -2657,7 +2657,7 @@
         },
         "preview": {
             "title": "Vorschau",
-            "unavailable": "Dieses PDF kann nicht angezeigt werden.",
+            "unavailable": "Dieses Dokument kann nicht angezeigt werden.",
             "pageOf": "Seite {current} von {total}",
             "zoomOut": "Verkleinern",
             "zoomIn": "Vergrössern",
@@ -2683,11 +2683,11 @@
             },
             "prompt": {
                 "title": "Ihre Dokumente online synchronisieren?",
-                "body": "Ihre PDFs bleiben unbegrenzt in einem Ordner dieses Computers. Die Synchronisierung kopiert die ältesten im Rahmen Ihres Kontingents online, damit Sie sie auf Ihren anderen Geräten wiederfinden.",
+                "body": "Ihre Dokumente bleiben unbegrenzt in einem Ordner dieses Computers. Die Synchronisierung kopiert die ältesten im Rahmen Ihres Kontingents online, damit Sie sie auf Ihren anderen Geräten wiederfinden.",
                 "enable": "Synchronisierung aktivieren",
                 "later": "Später"
             },
-            "vaultAdvice": "Ihre PDFs sind nicht verschlüsselt: Sie sind im Ordner dieses Computers und online lesbar. Empfohlen: Aktivieren Sie den Tresor, um sie mit Ihrem Passwort zu verschlüsseln.",
+            "vaultAdvice": "Ihre Dokumente sind nicht verschlüsselt: Sie sind im Ordner dieses Computers und online lesbar. Empfohlen: Aktivieren Sie den Tresor, um sie mit Ihrem Passwort zu verschlüsseln.",
             "panel": {
                 "disabled": "Online-Synchronisierung deaktiviert",
                 "upToDate": "Synchronisierung aktuell",
@@ -2727,7 +2727,7 @@
             },
             "settings": {
                 "title": "Dokumente auf diesem Computer",
-                "subtitle": "Ihre PDFs liegen ohne Grössenbeschränkung in einem Ordner dieses Computers. Von einem anderen Gerät gelöschte Dokumente werden {days} Tage im Unterordner .corbeille aufbewahrt.",
+                "subtitle": "Ihre Dokumente liegen ohne Grössenbeschränkung in einem Ordner dieses Computers. Von einem anderen Gerät gelöschte Dokumente werden {days} Tage im Unterordner .corbeille aufbewahrt.",
                 "folder": "Dokumentenordner",
                 "change": "Ändern…",
                 "moving": "Wird verschoben…",
@@ -2741,13 +2741,15 @@
         },
         "errors": {
             "notFound": "Diese Datei ist nicht mehr verfügbar.",
-            "required": "PDF-Datei erforderlich.",
+            "required": "Datei erforderlich.",
             "tooLarge": "Die Datei ist grösser als 10 MB.",
             "notPdf": "Es werden nur PDF-Dateien akzeptiert.",
             "quotaExceeded": "Speicherkontingent überschritten.",
             "linkedToTransactions": "Diese Datei ist noch mit einer Transaktion, einer wiederkehrenden Zahlung oder einem Vermögenswert verknüpft. Lösen Sie sie zuerst.",
             "nameRequired": "Der Dateiname ist obligatorisch.",
-            "documentDateInvalid": "Das Dokumentdatum ist ungültig."
+            "documentDateInvalid": "Das Dokumentdatum ist ungültig.",
+            "unsupported": "Es werden nur PDFs und Fotos (JPEG, PNG, HEIC) akzeptiert.",
+            "unreadable": "Dieses Foto konnte auf diesem Gerät nicht gelesen werden."
         },
         "form": {
             "editTitle": "Datei bearbeiten",
@@ -3058,12 +3060,20 @@
                 "tier": "Meine Gegenpartei",
                 "savingsGoal": "Sparziel",
                 "asset": "Vermögenswert",
-                "attachments": "PDF-Belege"
+                "attachments": "Belege"
+            },
+            "receipt": {
+                "reading": "Beleg wird auf Ihrem Gerät gelesen…",
+                "found": "Auf dem Beleg gelesen: {values}.",
+                "amount": "Betrag {amount}",
+                "date": "Datum {date}",
+                "apply": "Übernehmen",
+                "nothing": "Auf diesem Foto sind weder Betrag noch Datum lesbar."
             },
             "attachments": {
-                "hint": "Nur PDF, maximal {max}. Lösen löscht die Datei nicht aus Ihrer Bibliothek.",
+                "hint": "PDF oder Foto, maximal {max}. Lösen löscht die Datei nicht aus Ihrer Bibliothek.",
                 "empty": "Keine Belege.",
-                "upload": "PDF hochladen",
+                "upload": "PDF oder Foto hochladen",
                 "uploading": "Wird gesendet…",
                 "pick": "Aus «Dateien» wählen",
                 "detach": "Lösen",
@@ -3074,7 +3084,7 @@
                 "maxFiles": "Höchstens {max} Dateien.",
                 "choose": "Wählen",
                 "chooseTitle": "Datei wählen",
-                "chooseSubtitle": "Alle PDFs Ihrer Bibliothek. Wählen Sie eine oder mehrere aus.",
+                "chooseSubtitle": "Alle Dateien Ihrer Bibliothek. Wählen Sie eine oder mehrere aus.",
                 "chooseNoMatch": "Keine Datei entspricht der Suche.",
                 "chooseSelected": "Keine Datei ausgewählt | {count} Datei ausgewählt | {count} Dateien ausgewählt",
                 "chooseConfirm": "Hinzufügen | {count} Datei hinzufügen | {count} Dateien hinzufügen"
@@ -4474,7 +4484,7 @@
             "subtitle": "Laden Sie eine Kopie aller Daten Ihres Kontos herunter, in einem Format, das andere Programme lesen können.",
             "contentJson": "donnees.json: alle Ihre Daten, Tabelle für Tabelle.",
             "contentCsv": "transactions.csv: Ihre Transaktionen, zum Öffnen in einer Tabellenkalkulation.",
-            "contentFiles": "documents/: Ihre PDF-Dateien, mit einem Verzeichnis (documents/index.csv).",
+            "contentFiles": "documents/: Ihre PDF-Dateien und Fotos, mit einem Verzeichnis (documents/index.csv).",
             "limit": "Sie werden nach Ihrer Identität gefragt. Höchstens ein Export pro Stunde. Die Felder Ihres Tresors werden auf diesem Gerät entschlüsselt.",
             "button": "Meine Daten herunterladen",
             "progress": "Dokumente {done}/{total}…",
@@ -5718,7 +5728,7 @@
             "attachments": {
                 "onAsset": "Zum Vermögenswert",
                 "onTransactions": "Zu den Transaktionen",
-                "empty": "Kein PDF zu den mit diesem Vermögenswert verknüpften Transaktionen."
+                "empty": "Kein Beleg zu den mit diesem Vermögenswert verknüpften Transaktionen."
             },
             "sold": "Veräussert",
             "boughtFor": "gekauft am {date} für {amount}",
@@ -6487,7 +6497,7 @@
             "open": "{name} öffnen",
             "unlink": "Lösen",
             "deleteTitle": "Dieses Dokument lösen?",
-            "deleteBody": "Das Dokument wird von der Immobilie entfernt. Die PDF-Datei bleibt in Ihren Dateien.",
+            "deleteBody": "Das Dokument wird von der Immobilie entfernt. Die Datei bleibt in Ihren Dateien.",
             "columns": {
                 "name": "Dokument",
                 "type": "Art",
@@ -6607,7 +6617,7 @@
                 "cost": "Kosten",
                 "nextMaintenanceDate": "Nächster Termin",
                 "provider": "Dienstleister",
-                "file": "PDF-Datei",
+                "file": "Datei",
                 "documentType": "Art des Dokuments",
                 "documentName": "Angezeigter Name",
                 "documentDate": "Dokumentdatum",
@@ -6638,11 +6648,11 @@
             "document": {
                 "createTitle": "Neues Dokument",
                 "editTitle": "Dokument bearbeiten",
-                "subtitle": "Ein PDF aus Ihren Dateien, der Immobilie zugeordnet.",
+                "subtitle": "Ein PDF oder Foto aus Ihren Dateien, der Immobilie zugeordnet.",
                 "noFile": "Datei wählen",
-                "upload": "PDF hochladen",
+                "upload": "Datei hochladen",
                 "uploading": "Wird hochgeladen… {percent} %",
-                "fileHint": "Wählen Sie ein bestehendes PDF oder laden Sie eines hoch (höchstens 10 MB).",
+                "fileHint": "Wählen Sie eine bestehende Datei oder laden Sie ein PDF oder Foto hoch (höchstens 10 MB).",
                 "fileLockedHint": "Um die Datei zu wechseln, lösen Sie dieses Dokument und fügen Sie ein neues hinzu.",
                 "nameHint": "Leer: Dateiname.",
                 "dateHint": "Leer: Dateidatum."
@@ -6686,7 +6696,7 @@
                 "costInvalid": "Ungültige Kosten.",
                 "costNegative": "Die Kosten dürfen nicht negativ sein.",
                 "documentTypeInvalid": "Wählen Sie eine Art von Dokument.",
-                "fileRequired": "Wählen Sie ein PDF oder laden Sie eines hoch.",
+                "fileRequired": "Wählen Sie eine Datei oder laden Sie eine hoch.",
                 "documentDateInvalid": "Ungültiges Dokumentdatum.",
                 "tenantRequired": "Der Mieter ist obligatorisch.",
                 "rentInvalid": "Ungültige Miete.",

@@ -18,8 +18,9 @@ import {
 } from '@/features/files/format';
 import { downloadFileBlob } from '@/features/files/composables/useFileContentUrl';
 import { useFilesStore } from '@/features/files/stores/files-store';
-import { FILE_PAGE_SIZE_MAX, FILE_PDF_MIME, FILE_SEARCH_MAX, type FileDto } from '@/features/files/types';
-import { validatePdfFile } from '@/features/files/validate-upload';
+import { FILE_PAGE_SIZE_MAX, FILE_SEARCH_MAX, type FileDto } from '@/features/files/types';
+import { FILE_UPLOAD_ACCEPT } from '@/features/files/kinds';
+import { prepareUploadFile } from '@/features/files/validate-upload';
 import FileListItem from '@/features/files/components/list/FileListItem.vue';
 import FileTable from '@/features/files/components/list/FileTable.vue';
 import FileEditModal from '@/features/files/components/modals/FileEditModal.vue';
@@ -255,12 +256,13 @@ async function uploadFiles(list: FileList | File[]) {
     // un fichier refusé n'arrête pas les suivants ; chaque refus est nommé dans le message final
     const failures: string[] = [];
     const fail = (file: File, message: string) => failures.push(`${file.name} : ${message}`);
-    for (const file of files) {
-        const check = await validatePdfFile(file);
+    for (const picked of files) {
+        const check = await prepareUploadFile(picked);
         if (!check.ok) {
-            fail(file, t(`filesPage.errors.${check.code}`));
+            fail(picked, t(`filesPage.errors.${check.code}`));
             continue;
         }
+        const file = check.file;
         const usage = store.usage;
         if (usage && wouldExceedQuota(usage, file.size)) {
             fail(file, t('filesPage.errors.quotaExceeded'));
@@ -331,7 +333,7 @@ function onDrop(event: DragEvent) {
             aria-hidden="true"
             class="files-panel__input"
             type="file"
-            :accept="`${FILE_PDF_MIME},.pdf`"
+            :accept="FILE_UPLOAD_ACCEPT"
             @change="onFileSelected"
         />
 

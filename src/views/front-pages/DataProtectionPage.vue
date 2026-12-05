@@ -98,8 +98,13 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Patrimoine : biens immobiliers, véhicules, placements, cryptomonnaies et objets de valeur</li>
                         <li class="mb-2">Dettes, prêts entre particuliers et dépenses partagées</li>
                         <li class="mb-2">Tiers que vous enregistrez, avec leurs coordonnées</li>
-                        <li class="mb-2">Documents PDF et relevés que vous importez</li>
+                        <li class="mb-2">Documents PDF, photos de justificatifs et relevés que vous importez</li>
                     </ul>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-6">
+                        Une photo de justificatif est réduite sur votre appareil avant l’envoi, ce qui retire ses métadonnées, position GPS
+                        comprise. La lecture du montant et de la date d’une photo de ticket se fait aussi sur votre appareil : la photo
+                        n’est envoyée à personne pour cela.
+                    </p>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Les personnes que vous mentionnez</h3>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-6">
@@ -131,7 +136,7 @@ const operator = LEGAL_OPERATOR;
                     </p>
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">
                         <li class="mb-2">Le serveur de l’application et sa base de données</li>
-                        <li class="mb-2">Vos documents PDF et vos imports</li>
+                        <li class="mb-2">Vos documents PDF, vos photos de justificatifs et vos imports</li>
                         <li class="mb-2">Les sauvegardes</li>
                         <li class="mb-2">Les e-mails que nous vous envoyons</li>
                         <li class="mb-2">Le site et les fichiers de l’interface, polices comprises</li>
@@ -196,7 +201,7 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Vos notes et descriptions</li>
                         <li class="mb-2">Les adresses de vos biens immobiliers et le lieu de rangement de vos objets de valeur</li>
                         <li class="mb-2">Les noms et coordonnées de vos tiers, numéros de TVA et IDE compris</li>
-                        <li class="mb-2">Vos documents PDF, contenu et nom du fichier</li>
+                        <li class="mb-2">Vos documents PDF et vos photos de justificatifs, contenu et nom du fichier</li>
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Les montants, dates, libellés et catégories ne sont pas chiffrés par le Coffre : ils servent aux calculs, aux

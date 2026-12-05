@@ -13,7 +13,7 @@ import {
     documentsIndexCsv,
     type ExportDocument
 } from '@/features/user-settings/account-export/documents';
-import { loadReadablePdf } from '@/features/files/content';
+import { loadReadableFile } from '@/features/files/content';
 import { getErrorMessage } from '@/utils/errors/app-error';
 
 const CANCELLED = 'STEP_UP_CANCELLED';
@@ -87,7 +87,7 @@ export function useAccountExport() {
             );
             const collected = await collectDocuments(
                 data,
-                (publicId) => loadReadablePdf(publicId, { keep: false }),
+                (publicId) => loadReadableFile(publicId, { keep: false }),
                 t('vault.encrypted'),
                 (done, total) => (progress.value = { done, total })
             );

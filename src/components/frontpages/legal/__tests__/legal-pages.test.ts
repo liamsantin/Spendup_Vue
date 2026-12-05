@@ -33,6 +33,13 @@ describe('pages légales', () => {
         expect(footer).toContain("to: '/mentions-legales'");
     });
 
+    it('annonce les photos de justificatifs, réduites et lues sur l’appareil', () => {
+        const text = pages.dataProtection.replace(/\s+/g, ' ');
+        expect(text).toContain('photos de justificatifs');
+        expect(text).toContain('position GPS comprise');
+        expect(text).toContain('la photo n’est envoyée à personne pour cela');
+    });
+
     it('n’annonce que les destinataires réels, avec pays et garantie', () => {
         expect(pages.dataProtection).not.toContain('Render');
         expect(pages.dataProtection).toContain('Infomaniak Network SA, en Suisse');

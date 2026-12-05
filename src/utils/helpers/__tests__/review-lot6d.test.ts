@@ -10,7 +10,7 @@ import { useStepUpStore } from '@/features/auth/stores/step-up-store';
 import { DOWNLOAD_URL_REVOKE_DELAY_MS, downloadFileBlob } from '@/features/files/composables/useFileContentUrl';
 
 vi.mock('@/features/files/content', () => ({
-    loadReadablePdf: vi.fn(async () => new Blob(['%PDF-1.4'], { type: 'application/pdf' }))
+    loadReadableFile: vi.fn(async () => new Blob(['%PDF-1.4'], { type: 'application/pdf' }))
 }));
 
 describe('lot 6d · page suivante après une suppression locale (V2.7, V3.8, R13)', () => {

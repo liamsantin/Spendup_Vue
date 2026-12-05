@@ -14,7 +14,7 @@ import type { AttachmentSource } from '@/features/attachments/api';
 import { isQuotaExceededMessage, wouldExceedQuota } from '@/features/files/format';
 import { useFilesStore } from '@/features/files/stores/files-store';
 import type { FileDto } from '@/features/files/types';
-import { validatePdfFile } from '@/features/files/validate-upload';
+import { prepareUploadFile } from '@/features/files/validate-upload';
 import AttachmentActions from '@/features/transactions/components/forms/AttachmentActions.vue';
 import TransactionAttachments from '@/features/transactions/components/forms/TransactionAttachments.vue';
 import TransactionFilePreviewModal from '@/features/transactions/components/modals/TransactionFilePreviewModal.vue';
@@ -68,12 +68,13 @@ async function attach(filePublicId: string) {
     files.value = result.items ?? [];
 }
 
-async function onUpload(file: File) {
-    const valid = await validatePdfFile(file);
+async function onUpload(picked: File) {
+    const valid = await prepareUploadFile(picked);
     if (!valid.ok) {
         localError.value = t(`filesPage.errors.${valid.code}`);
         return;
     }
+    const file = valid.file;
     if (filesStore.usage && wouldExceedQuota(filesStore.usage, file.size)) {
         localError.value = t('filesPage.errors.quotaExceeded');
         return;

@@ -16,7 +16,8 @@ import { CheckIcon, FilePlusIcon, PlusIcon, SearchIcon, UploadIcon } from 'vue-t
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { displayFileName } from '@/features/files/file-name-display';
 import { fileSizeParts } from '@/features/files/format';
-import { FILE_PDF_MIME, type FileDto } from '@/features/files/types';
+import type { FileDto } from '@/features/files/types';
+import { FILE_UPLOAD_ACCEPT } from '@/features/files/kinds';
 import { TRANSACTION_FILES_MAX } from '@/features/transactions/types';
 
 const props = withDefaults(
@@ -157,7 +158,7 @@ onBeforeUnmount(() => {
             aria-hidden="true"
             class="attach-actions__input"
             type="file"
-            :accept="`${FILE_PDF_MIME},.pdf`"
+            :accept="FILE_UPLOAD_ACCEPT"
             @change="onFileSelected"
         />
 

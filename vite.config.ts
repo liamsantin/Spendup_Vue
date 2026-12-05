@@ -11,6 +11,7 @@ import {
     excludeDesktopInstaller,
     excludeDownloadsOutsideLanding,
     netlifyHeadersCsp,
+    ocrAssets,
     vueTablerIconsTreeshake
 } from './vite.plugins';
 
@@ -49,6 +50,8 @@ export default defineConfig(({ command, mode }) => {
             netlifyHeadersCsp(cspProd, outDir),
             apacheHeadersCsp(cspProd, outDir),
             excludeDesktopInstaller(outDir),
+            // OCR des tickets servi par Spend.Up ; la vitrine n'a pas l'app
+            ocrAssets(target !== 'landing'),
             ...(target && target !== 'landing' ? [excludeDownloadsOutsideLanding(outDir)] : [])
         ],
         build: { outDir },

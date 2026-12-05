@@ -1,3 +1,4 @@
+import type { FileKind } from '@/features/files/kinds';
 /**
  * Règles pures de la synchro façon drive : nom du fichier sur le disque, état affiché, file d'envoi.
  *
@@ -36,11 +37,11 @@ const MAX_STEM = 120;
  * Nom sur le disque. Contenu scellé par le Coffre : `<publicId>.spdf` (le vrai nom est chiffré côté serveur).
  * En clair : nom lisible suivi d'un suffixe court de l'identifiant, pour rester unique dans le dossier.
  */
-export function localFileName(publicId: string, displayName: string, encrypted: boolean): string {
+export function localFileName(publicId: string, displayName: string, encrypted: boolean, kind: FileKind = 'pdf'): string {
     if (encrypted) return `${publicId}.spdf`;
     const stem =
         displayName
-            .replace(/\.pdf$/i, '')
+            .replace(/\.(pdf|jpe?g|png|heic|heif)$/i, '')
             .replace(FORBIDDEN, ' ')
             .replace(/\.+/g, '.')
             .replace(/\s+/g, ' ')
@@ -48,7 +49,7 @@ export function localFileName(publicId: string, displayName: string, encrypted: 
             .replace(/^\.+|\.+$/g, '')
             .slice(0, MAX_STEM)
             .trim() || 'document';
-    return `${stem}__${publicId.slice(0, 8)}.pdf`;
+    return `${stem}__${publicId.slice(0, 8)}.${kind}`;
 }
 
 export type SyncStatus =

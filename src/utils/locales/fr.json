@@ -928,10 +928,10 @@
             "compareLamal": "Comparer les franchises LAMal",
             "duesExisting": "Transactions existantes",
             "duesUpcoming": "Transactions à venir",
-            "filesTitle": "Justificatifs PDF",
+            "filesTitle": "Justificatifs",
             "filesOnTemplate": "Sur la récurrence",
             "filesOnTransactions": "Sur les transactions",
-            "filesOnTransactionsEmpty": "Aucun PDF lié aux transactions de cette récurrence.",
+            "filesOnTransactionsEmpty": "Aucun justificatif lié aux transactions de cette récurrence.",
             "tabs": {
                 "label": "Sections de la récurrence",
                 "informations": "Informations",
@@ -2586,11 +2586,11 @@
     },
     "filesPage": {
         "title": "Fichiers",
-        "subtitle": "Vos documents PDF personnels. Stockés de façon privée, accessibles uniquement depuis Spend.Up.",
+        "subtitle": "Vos documents personnels, PDF et photos. Stockés de façon privée, accessibles uniquement depuis Spend.Up.",
         "loadMore": "Charger plus",
         "count": "{count} fichier | {count} fichier | {count} fichiers",
         "searchPlaceholder": "Rechercher un document…",
-        "uploadHint": "PDF uniquement, 10 Mo maximum.",
+        "uploadHint": "PDF ou photo (JPEG, PNG, HEIC), 10 Mo maximum. Les photos sont réduites sur votre appareil avant l’envoi.",
         "usage": {
             "usedOfQuota": "{used} / {quota}",
             "usedUnlimited": "{used}",
@@ -2600,15 +2600,15 @@
             "unique": "{count} fichier unique | {count} fichier unique | {count} fichiers uniques"
         },
         "drop": {
-            "title": "Déposer le PDF ici",
+            "title": "Déposer le fichier ici",
             "body": "Un fichier à la fois, 10 Mo maximum."
         },
         "empty": {
-            "list": "Aucun document pour l’instant. Ajoutez un PDF pour le conserver ici.",
+            "list": "Aucun document pour l’instant. Ajoutez un PDF ou une photo pour le conserver ici.",
             "filtered": "Aucun document ne correspond à cette recherche."
         },
         "actions": {
-            "upload": "Ajouter un PDF",
+            "upload": "Ajouter un fichier",
             "create": "Ajouter",
             "export": "Exporter",
             "search": "Rechercher",
@@ -2648,7 +2648,7 @@
         },
         "preview": {
             "title": "Aperçu",
-            "unavailable": "Impossible d’afficher ce PDF.",
+            "unavailable": "Impossible d’afficher ce document.",
             "pageOf": "Page {current} sur {total}",
             "zoomOut": "Zoom arrière",
             "zoomIn": "Zoom avant",
@@ -2674,11 +2674,11 @@
             },
             "prompt": {
                 "title": "Synchroniser vos documents en ligne ?",
-                "body": "Vos PDF restent dans un dossier de cet ordinateur, sans limite. La synchro en copie les plus anciens en ligne, dans la limite de votre quota, pour les retrouver sur vos autres appareils.",
+                "body": "Vos documents restent dans un dossier de cet ordinateur, sans limite. La synchro en copie les plus anciens en ligne, dans la limite de votre quota, pour les retrouver sur vos autres appareils.",
                 "enable": "Activer la synchro",
                 "later": "Plus tard"
             },
-            "vaultAdvice": "Vos PDF ne sont pas chiffrés : ils sont lisibles dans le dossier de cet ordinateur et en ligne. Conseillé : activez le Coffre pour les chiffrer avec votre mot de passe.",
+            "vaultAdvice": "Vos documents ne sont pas chiffrés : ils sont lisibles dans le dossier de cet ordinateur et en ligne. Conseillé : activez le Coffre pour les chiffrer avec votre mot de passe.",
             "panel": {
                 "disabled": "Synchro en ligne désactivée",
                 "upToDate": "Synchro à jour",
@@ -2718,7 +2718,7 @@
             },
             "settings": {
                 "title": "Documents sur cet ordinateur",
-                "subtitle": "Vos PDF sont rangés dans un dossier de cet ordinateur, sans limite de taille. Les documents supprimés depuis un autre appareil sont gardés {days} jours dans le sous-dossier .corbeille.",
+                "subtitle": "Vos documents sont rangés dans un dossier de cet ordinateur, sans limite de taille. Les documents supprimés depuis un autre appareil sont gardés {days} jours dans le sous-dossier .corbeille.",
                 "folder": "Dossier des documents",
                 "change": "Changer…",
                 "moving": "Déplacement…",
@@ -2732,13 +2732,15 @@
         },
         "errors": {
             "notFound": "Ce fichier n’est plus disponible.",
-            "required": "Fichier PDF requis.",
+            "required": "Fichier requis.",
             "tooLarge": "Le fichier dépasse 10 Mo.",
             "notPdf": "Seuls les fichiers PDF sont acceptés.",
             "quotaExceeded": "Quota de stockage dépassé.",
             "linkedToTransactions": "Ce fichier est encore lié à une transaction, une récurrence ou un actif. Déliez-le d’abord.",
             "nameRequired": "Le nom du fichier est obligatoire.",
-            "documentDateInvalid": "La date du document est invalide."
+            "documentDateInvalid": "La date du document est invalide.",
+            "unsupported": "Seuls les PDF et les photos (JPEG, PNG, HEIC) sont acceptés.",
+            "unreadable": "Cette photo n’a pas pu être lue sur cet appareil."
         },
         "form": {
             "editTitle": "Modifier le fichier",
@@ -3049,12 +3051,20 @@
                 "tier": "Ma contrepartie",
                 "savingsGoal": "Objectif d’épargne",
                 "asset": "Actif",
-                "attachments": "Justificatifs PDF"
+                "attachments": "Justificatifs"
+            },
+            "receipt": {
+                "reading": "Lecture du ticket sur votre appareil…",
+                "found": "Lu sur le ticket : {values}.",
+                "amount": "montant {amount}",
+                "date": "date {date}",
+                "apply": "Appliquer",
+                "nothing": "Ni montant ni date lisibles sur cette photo."
             },
             "attachments": {
-                "hint": "PDF uniquement, {max} maximum. Détacher ne supprime pas le fichier de votre bibliothèque.",
+                "hint": "PDF ou photo, {max} maximum. Détacher ne supprime pas le fichier de votre bibliothèque.",
                 "empty": "Aucun justificatif.",
-                "upload": "Uploader un PDF",
+                "upload": "Ajouter un PDF ou une photo",
                 "uploading": "Envoi…",
                 "pick": "Choisir dans Fichiers",
                 "detach": "Détacher",
@@ -3065,7 +3075,7 @@
                 "maxFiles": "{max} fichiers au plus.",
                 "choose": "Choisir",
                 "chooseTitle": "Choisir un fichier",
-                "chooseSubtitle": "Tous les PDF de votre bibliothèque. Cochez-en un ou plusieurs.",
+                "chooseSubtitle": "Tous les fichiers de votre bibliothèque. Cochez-en un ou plusieurs.",
                 "chooseNoMatch": "Aucun fichier ne correspond à la recherche.",
                 "chooseSelected": "Aucun fichier sélectionné | {count} fichier sélectionné | {count} fichiers sélectionnés",
                 "chooseConfirm": "Ajouter | Ajouter {count} fichier | Ajouter {count} fichiers"
@@ -4465,7 +4475,7 @@
             "subtitle": "Téléchargez une copie de toutes les données de votre compte, dans un format lisible par d’autres programmes.",
             "contentJson": "donnees.json : toutes vos données, table par table.",
             "contentCsv": "transactions.csv : vos transactions, à ouvrir dans un tableur.",
-            "contentFiles": "documents/ : vos fichiers PDF, avec un index (documents/index.csv).",
+            "contentFiles": "documents/ : vos fichiers PDF et vos photos, avec un index (documents/index.csv).",
             "limit": "Votre identité vous sera demandée. Un export par heure au plus. Les champs de votre Coffre sont déchiffrés sur cet appareil.",
             "button": "Télécharger mes données",
             "progress": "Documents {done}/{total}…",
@@ -5693,7 +5703,7 @@
             "attachments": {
                 "onAsset": "Sur l’actif",
                 "onTransactions": "Sur les transactions",
-                "empty": "Aucun PDF sur les transactions liées à cet actif."
+                "empty": "Aucun justificatif sur les transactions liées à cet actif."
             },
             "sold": "Cédé",
             "boughtFor": "acheté le {date} pour {amount}",
@@ -6462,7 +6472,7 @@
             "open": "Ouvrir {name}",
             "unlink": "Délier",
             "deleteTitle": "Délier ce document ?",
-            "deleteBody": "Le document est retiré du bien. Le fichier PDF reste dans vos fichiers.",
+            "deleteBody": "Le document est retiré du bien. Le fichier reste dans vos fichiers.",
             "columns": {
                 "name": "Document",
                 "type": "Type",
@@ -6582,7 +6592,7 @@
                 "cost": "Coût",
                 "nextMaintenanceDate": "Prochaine échéance",
                 "provider": "Prestataire",
-                "file": "Fichier PDF",
+                "file": "Fichier",
                 "documentType": "Type de document",
                 "documentName": "Nom affiché",
                 "documentDate": "Date du document",
@@ -6613,11 +6623,11 @@
             "document": {
                 "createTitle": "Nouveau document",
                 "editTitle": "Modifier le document",
-                "subtitle": "Un PDF de vos fichiers, classé avec le bien.",
+                "subtitle": "Un PDF ou une photo de vos fichiers, classé avec le bien.",
                 "noFile": "Choisir un fichier",
-                "upload": "Téléverser un PDF",
+                "upload": "Téléverser un fichier",
                 "uploading": "Téléversement… {percent} %",
-                "fileHint": "Choisissez un PDF existant ou téléversez-en un (10 Mo au plus).",
+                "fileHint": "Choisissez un fichier existant ou téléversez un PDF ou une photo (10 Mo au plus).",
                 "fileLockedHint": "Pour changer de fichier, déliez ce document puis ajoutez-en un nouveau.",
                 "nameHint": "Vide : nom du fichier.",
                 "dateHint": "Vide : date du fichier."
@@ -6661,7 +6671,7 @@
                 "costInvalid": "Coût invalide.",
                 "costNegative": "Le coût ne peut pas être négatif.",
                 "documentTypeInvalid": "Choisissez un type de document.",
-                "fileRequired": "Choisissez ou téléversez un PDF.",
+                "fileRequired": "Choisissez ou téléversez un fichier.",
                 "documentDateInvalid": "Date du document invalide.",
                 "tenantRequired": "Le locataire est obligatoire.",
                 "rentInvalid": "Loyer invalide.",

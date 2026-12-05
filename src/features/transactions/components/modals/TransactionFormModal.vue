@@ -58,7 +58,8 @@ import { isQuotaExceededMessage, wouldExceedQuota } from '@/features/files/forma
 import type { FileDto } from '@/features/files/types';
 import RuleFormModal from '@/features/categorization-rules/components/RuleFormModal.vue';
 import type { RuleSeed } from '@/features/categorization-rules/payload';
-import { validatePdfFile } from '@/features/files/validate-upload';
+import { prepareUploadFile } from '@/features/files/validate-upload';
+import { useReceiptReading } from '@/features/files/ocr/useReceiptReading';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -345,6 +346,9 @@ const form = reactive<TransactionFormFields>({
     tagPublicIds: []
 });
 
+/** Lecture d'une photo de ticket (OCR sur l'appareil) : montant et date proposés. */
+const receipt = useReceiptReading();
+
 const open = computed({
     get: () => props.modelValue,
     set: (value: boolean) => emit('update:modelValue', value)
@@ -442,6 +446,7 @@ function formatAmountInput(value: number | null | undefined): string {
 let typeSetByReset = false;
 
 function resetForm() {
+    receipt.clear();
     typeSetByReset = false;
     localError.message = null;
     tierDeletedHint.value = false;
@@ -657,14 +662,15 @@ async function ensureCanAddFile(): Promise<boolean> {
     return true;
 }
 
-async function onUploadAttachment(file: File) {
+async function onUploadAttachment(picked: File) {
     localError.message = null;
     if (!(await ensureCanAddFile())) return;
-    const check = await validatePdfFile(file);
+    const check = await prepareUploadFile(picked);
     if (!check.ok) {
         localError.message = t(`filesPage.errors.${check.code}`);
         return;
     }
+    const file = check.file;
     if (filesStore.usage && wouldExceedQuota(filesStore.usage, file.size)) {
         localError.message = t('filesPage.errors.quotaExceeded');
         return;
@@ -679,11 +685,38 @@ async function onUploadAttachment(file: File) {
             if (pendingFiles.value.some((item) => item.publicId === uploaded.publicId)) return;
             pendingFiles.value = [...pendingFiles.value, toTxFile(uploaded)];
         }
+        // photo d'un ticket : montant et date lus sur l'appareil, proposés sans rien remplir d'office
+        if (check.kind !== 'pdf') void receipt.read(file, locale.value, todayForUser());
     } catch (e: unknown) {
         localError.message = attachmentError(getErrorMessage(e));
     } finally {
         uploadingFile.value = false;
     }
+}
+
+/** Libellé de la proposition lue sur le ticket. */
+const receiptProposal = computed(() => {
+    const found = receipt.result.value;
+    if (!found) return '';
+    const parts: string[] = [];
+    if (found.amount !== null) parts.push(t('transactionsPage.form.receipt.amount', { amount: formatAmountInput(found.amount) }));
+    if (found.date !== null) {
+        const date = new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium', timeZone: 'UTC' }).format(
+            new Date(`${found.date}T00:00:00Z`)
+        );
+        parts.push(t('transactionsPage.form.receipt.date', { date }));
+    }
+    return parts.join(' · ');
+});
+
+/** Reprend dans le formulaire le montant et la date lus sur le ticket. */
+function applyReceipt() {
+    const found = receipt.result.value;
+    if (!found) return;
+    if (found.amount !== null) form.amount = formatAmountInput(found.amount);
+    if (found.date !== null) form.operationDate = found.date;
+    receipt.clear();
+    activeTab.value = 'operation';
 }
 
 async function onPickAttachment(file: FileDto) {
@@ -782,6 +815,20 @@ function onOpenAttachment(file: TransactionFile) {
     >
         <AppAlert v-if="localError.message" type="error" class="mb-4" closable @dismiss="localError.message = null">
             {{ localError.message }}
+        </AppAlert>
+        <AppAlert v-if="receipt.reading.value" type="info" class="mb-4">
+            {{ t('transactionsPage.form.receipt.reading') }}
+        </AppAlert>
+        <AppAlert v-else-if="receipt.result.value" type="info" class="mb-4" closable @dismiss="receipt.clear()">
+            <span class="tx-form__receipt">
+                <span>{{ t('transactionsPage.form.receipt.found', { values: receiptProposal }) }}</span>
+                <button type="button" class="su-btn su-btn--ghost" @click="applyReceipt">
+                    {{ t('transactionsPage.form.receipt.apply') }}
+                </button>
+            </span>
+        </AppAlert>
+        <AppAlert v-else-if="receipt.failed.value" type="warning" class="mb-4" closable @dismiss="receipt.clear()">
+            {{ t('transactionsPage.form.receipt.nothing') }}
         </AppAlert>
 
         <template #panel-operation>
@@ -986,5 +1033,11 @@ function onOpenAttachment(file: TransactionFile) {
 /* la toolbar porte déjà le filet 2 px : pas de second filet sous l'en-tête */
 .tx-form-modal .app-modal-base__header + .v-divider {
     display: none;
+}
+.tx-form__receipt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
 }
 </style>

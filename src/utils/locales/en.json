@@ -928,10 +928,10 @@
             "compareLamal": "Compare LAMal deductibles",
             "duesExisting": "Existing transactions",
             "duesUpcoming": "Upcoming transactions",
-            "filesTitle": "PDF attachments",
+            "filesTitle": "Receipts",
             "filesOnTemplate": "On the recurrence",
             "filesOnTransactions": "On transactions",
-            "filesOnTransactionsEmpty": "No PDFs linked to this recurrence’s transactions.",
+            "filesOnTransactionsEmpty": "No receipts linked to this recurrence’s transactions.",
             "tabs": {
                 "label": "Recurrence sections",
                 "informations": "Information",
@@ -2586,11 +2586,11 @@
     },
     "filesPage": {
         "title": "Files",
-        "subtitle": "Your personal PDF documents. Stored privately and only accessible from Spend.Up.",
+        "subtitle": "Your personal documents, PDFs and photos. Stored privately and only accessible from Spend.Up.",
         "loadMore": "Load more",
         "count": "{count} file | {count} file | {count} files",
         "searchPlaceholder": "Search a document…",
-        "uploadHint": "PDF only, 10 MB max.",
+        "uploadHint": "PDF or photo (JPEG, PNG, HEIC), 10 MB max. Photos are downsized on your device before upload.",
         "usage": {
             "usedOfQuota": "{used} / {quota}",
             "usedUnlimited": "{used}",
@@ -2600,15 +2600,15 @@
             "unique": "{count} unique file | {count} unique file | {count} unique files"
         },
         "drop": {
-            "title": "Drop the PDF here",
+            "title": "Drop the file here",
             "body": "One file at a time, 10 MB max."
         },
         "empty": {
-            "list": "No documents yet. Add a PDF to keep it here.",
+            "list": "No documents yet. Add a PDF or a photo to keep it here.",
             "filtered": "No document matches this search."
         },
         "actions": {
-            "upload": "Add a PDF",
+            "upload": "Add a file",
             "create": "Add",
             "export": "Export",
             "search": "Search",
@@ -2648,7 +2648,7 @@
         },
         "preview": {
             "title": "Preview",
-            "unavailable": "This PDF cannot be displayed.",
+            "unavailable": "This document cannot be displayed.",
             "pageOf": "Page {current} of {total}",
             "zoomOut": "Zoom out",
             "zoomIn": "Zoom in",
@@ -2674,11 +2674,11 @@
             },
             "prompt": {
                 "title": "Sync your documents online?",
-                "body": "Your PDFs stay in a folder on this computer, with no limit. Sync copies the oldest ones online, within your quota, so you can reach them from your other devices.",
+                "body": "Your documents stay in a folder on this computer, with no limit. Sync copies the oldest ones online, within your quota, so you can reach them from your other devices.",
                 "enable": "Turn on sync",
                 "later": "Later"
             },
-            "vaultAdvice": "Your PDFs are not encrypted: they are readable in this computer's folder and online. Recommended: turn on the Vault to encrypt them with your password.",
+            "vaultAdvice": "Your documents are not encrypted: they are readable in this computer's folder and online. Recommended: turn on the Vault to encrypt them with your password.",
             "panel": {
                 "disabled": "Online sync is off",
                 "upToDate": "Sync up to date",
@@ -2718,7 +2718,7 @@
             },
             "settings": {
                 "title": "Documents on this computer",
-                "subtitle": "Your PDFs are kept in a folder on this computer, with no size limit. Documents deleted from another device are kept {days} days in the .corbeille subfolder.",
+                "subtitle": "Your documents are kept in a folder on this computer, with no size limit. Documents deleted from another device are kept {days} days in the .corbeille subfolder.",
                 "folder": "Documents folder",
                 "change": "Change…",
                 "moving": "Moving…",
@@ -2732,13 +2732,15 @@
         },
         "errors": {
             "notFound": "This file is no longer available.",
-            "required": "A PDF file is required.",
+            "required": "A file is required.",
             "tooLarge": "The file exceeds 10 MB.",
             "notPdf": "Only PDF files are accepted.",
             "quotaExceeded": "Storage quota exceeded.",
             "linkedToTransactions": "This file is still linked to a transaction, a recurrence or an asset. Detach it first.",
             "nameRequired": "The file name is required.",
-            "documentDateInvalid": "The document date is invalid."
+            "documentDateInvalid": "The document date is invalid.",
+            "unsupported": "Only PDFs and photos (JPEG, PNG, HEIC) are accepted.",
+            "unreadable": "This photo could not be read on this device."
         },
         "form": {
             "editTitle": "Edit file",
@@ -3049,12 +3051,20 @@
                 "tier": "My counterparty",
                 "savingsGoal": "Savings goal",
                 "asset": "Asset",
-                "attachments": "PDF receipts"
+                "attachments": "Receipts"
+            },
+            "receipt": {
+                "reading": "Reading the receipt on your device…",
+                "found": "Read on the receipt: {values}.",
+                "amount": "amount {amount}",
+                "date": "date {date}",
+                "apply": "Apply",
+                "nothing": "No readable amount or date on this photo."
             },
             "attachments": {
-                "hint": "PDF only, {max} max. Detaching does not delete the file from your library.",
+                "hint": "PDF or photo, {max} max. Detaching does not delete the file from your library.",
                 "empty": "No receipts yet.",
-                "upload": "Upload a PDF",
+                "upload": "Upload a PDF or a photo",
                 "uploading": "Uploading…",
                 "pick": "Choose from Files",
                 "detach": "Detach",
@@ -3065,7 +3075,7 @@
                 "maxFiles": "{max} files at most.",
                 "choose": "Choose",
                 "chooseTitle": "Choose a file",
-                "chooseSubtitle": "All the PDFs in your library. Tick one or more.",
+                "chooseSubtitle": "All the files in your library. Tick one or more.",
                 "chooseNoMatch": "No file matches the search.",
                 "chooseSelected": "No file selected | {count} file selected | {count} files selected",
                 "chooseConfirm": "Add | Add {count} file | Add {count} files"
@@ -4465,7 +4475,7 @@
             "subtitle": "Download a copy of all the data in your account, in a format other programs can read.",
             "contentJson": "donnees.json: all your data, table by table.",
             "contentCsv": "transactions.csv: your transactions, to open in a spreadsheet.",
-            "contentFiles": "documents/: your PDF files, with an index (documents/index.csv).",
+            "contentFiles": "documents/: your PDF files and photos, with an index (documents/index.csv).",
             "limit": "You will be asked to confirm your identity. At most one export per hour. The fields of your Vault are decrypted on this device.",
             "button": "Download my data",
             "progress": "Documents {done}/{total}…",
@@ -5693,7 +5703,7 @@
             "attachments": {
                 "onAsset": "On the asset",
                 "onTransactions": "On the transactions",
-                "empty": "No PDF on the transactions linked to this asset."
+                "empty": "No receipts on the transactions linked to this asset."
             },
             "sold": "Sold",
             "boughtFor": "bought on {date} for {amount}",
@@ -6462,7 +6472,7 @@
             "open": "Open {name}",
             "unlink": "Unlink",
             "deleteTitle": "Unlink this document?",
-            "deleteBody": "The document is removed from the property. The PDF file stays in your files.",
+            "deleteBody": "The document is removed from the property. The file stays in your files.",
             "columns": {
                 "name": "Document",
                 "type": "Type",
@@ -6582,7 +6592,7 @@
                 "cost": "Cost",
                 "nextMaintenanceDate": "Next due",
                 "provider": "Contractor",
-                "file": "PDF file",
+                "file": "File",
                 "documentType": "Document type",
                 "documentName": "Display name",
                 "documentDate": "Document date",
@@ -6613,11 +6623,11 @@
             "document": {
                 "createTitle": "New document",
                 "editTitle": "Edit document",
-                "subtitle": "A PDF from your files, filed with the property.",
+                "subtitle": "A PDF or photo from your files, filed with the property.",
                 "noFile": "Choose a file",
-                "upload": "Upload a PDF",
+                "upload": "Upload a file",
                 "uploading": "Uploading… {percent}%",
-                "fileHint": "Pick an existing PDF or upload one (10 MB max).",
+                "fileHint": "Pick an existing file or upload a PDF or photo (10 MB max).",
                 "fileLockedHint": "To change the file, unlink this document and add a new one.",
                 "nameHint": "Empty: file name.",
                 "dateHint": "Empty: file date."
@@ -6661,7 +6671,7 @@
                 "costInvalid": "Invalid cost.",
                 "costNegative": "The cost cannot be negative.",
                 "documentTypeInvalid": "Choose a document type.",
-                "fileRequired": "Pick or upload a PDF.",
+                "fileRequired": "Pick or upload a file.",
                 "documentDateInvalid": "Invalid document date.",
                 "tenantRequired": "The tenant is required.",
                 "rentInvalid": "Invalid rent.",

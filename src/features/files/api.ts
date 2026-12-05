@@ -1,9 +1,11 @@
+import type { FileKind } from '@/features/files/kinds';
 import { fetchWrapper, type FetchFormOptions } from '@/utils/helpers/fetch-helpers';
 import {
     FILE_PAGE_SIZE_DEFAULT,
     FILE_PAGE_SIZE_MAX,
     FILE_UPLOAD_ENCRYPTED_FIELD,
     FILE_UPLOAD_FIELD,
+    FILE_UPLOAD_KIND_FIELD,
     FILE_UPLOAD_PUBLIC_ID_FIELD,
     type FileChangesDto,
     type FileDto,
@@ -41,21 +43,23 @@ export const filesApi = {
 
     /**
      * Contenu brut — pas d’enveloppe. Toujours via fetch authentifié, jamais en `src` iframe.
-     * Un fichier chiffré par le Coffre arrive tel quel (octets opaques) : `vault.decryptPdf` le rend lisible.
+     * Un fichier chiffré par le Coffre arrive tel quel (octets opaques) : `vault.decryptFile` le rend lisible.
      */
     getContent(publicId: string) {
         return fetchWrapper.getBlob(`/api/files/${encodeURIComponent(publicId)}/content`);
     },
 
     /**
-     * Upload multipart. `encrypted` : le contenu a été chiffré dans le navigateur (pas de contrôle `%PDF`,
-     * pas de déduplication). `publicId` : identifiant choisi par le client (GUID minuscule) ; le nom du
+     * Upload multipart d'un PDF ou d'une photo (JPEG, PNG). `encrypted` : le contenu a été chiffré dans le navigateur
+     * (pas de contrôle du contenu, pas de déduplication ; `kind` donne alors son type). `publicId` : identifiant choisi par le client (GUID minuscule) ; le nom du
      * fichier multipart peut alors déjà être chiffré (`enc:v1:`).
      */
-    upload(file: File, options: FetchFormOptions = {}, vault: { encrypted?: boolean; publicId?: string } = {}) {
+    upload(file: File, options: FetchFormOptions = {}, vault: { encrypted?: boolean; publicId?: string; kind?: FileKind } = {}) {
         const form = new FormData();
         form.append(FILE_UPLOAD_FIELD, file);
         if (vault.encrypted) form.append(FILE_UPLOAD_ENCRYPTED_FIELD, 'true');
+        // contenu chiffré : le serveur ne peut pas le lire, le type est déclaré (`pdf` s'il manque)
+        if (vault.encrypted && vault.kind) form.append(FILE_UPLOAD_KIND_FIELD, vault.kind);
         if (vault.publicId) form.append(FILE_UPLOAD_PUBLIC_ID_FIELD, vault.publicId);
         return fetchWrapper.postForm('/api/files', form, options) as Promise<FileDto>;
     },

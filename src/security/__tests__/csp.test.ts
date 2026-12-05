@@ -29,7 +29,10 @@ describe('csp', () => {
         expect(CSP_PROD_ENFORCE).not.toContain('127.0.0.1:*');
         expect(CSP_PROD_ENFORCE).toContain('http://localhost:5124');
         expect(CSP_PROD_ENFORCE).toContain('ws://localhost:5124');
-        expect(CSP_PROD_ENFORCE).not.toContain('unsafe-eval');
+        // `'wasm-unsafe-eval'` (moteur OCR) n'autorise pas `eval` ; `'unsafe-eval'` reste interdit
+        expect(CSP_PROD_ENFORCE).not.toContain("'unsafe-eval'");
+        expect(CSP_PROD_ENFORCE).toContain("'wasm-unsafe-eval'");
+        expect(CSP_PROD_ENFORCE).toContain("worker-src 'self' blob:");
         // Pas de source « https: » / « wss: » nue (wildcard schéma).
         expect(CSP_PROD_ENFORCE).not.toMatch(/connect-src[^;]*?(?:^|[\s;])https:(?=[\s;]|$)/);
         expect(CSP_PROD_ENFORCE).not.toMatch(/connect-src[^;]*?(?:^|[\s;])wss:(?=[\s;]|$)/);
@@ -68,7 +71,8 @@ describe('tauri.conf.json CSP', () => {
         expect(csp).not.toBeNull();
         if (!csp) throw new Error('expected csp');
         expect(csp['script-src']).toContain("'self'");
-        expect(csp['script-src']).not.toContain('unsafe-eval');
+        expect(csp['script-src']).not.toContain("'unsafe-eval'");
+        expect(csp['worker-src']).toBe("'self' blob:");
         expect(csp['connect-src']).toContain('ipc:');
         expect(csp['connect-src']).toContain('http://ipc.localhost');
         expect(csp['connect-src']).toContain('https://accounts.google.com');

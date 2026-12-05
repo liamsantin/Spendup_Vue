@@ -130,3 +130,55 @@ export function vueTablerIconsTreeshake(): Plugin {
         }
     };
 }
+
+/** Langues de l'OCR des tickets (modèles `4.0.0_best_int` de `@tesseract.js-data`). */
+export const OCR_LANGUAGES = ['fra', 'deu', 'ita', 'eng'] as const;
+
+/** Variantes du moteur, toutes en LSTM seul : le worker choisit selon le SIMD de l'appareil. */
+const OCR_CORE_FILES = ['tesseract-core-lstm.wasm.js', 'tesseract-core-simd-lstm.wasm.js', 'tesseract-core-relaxedsimd-lstm.wasm.js'];
+
+/** Fichiers servis sous `ocr/` : chemin servi → lecture (modèles décompressés, servis sans `.gz`). */
+async function ocrAssetMap(): Promise<Map<string, () => Promise<Buffer>>> {
+    const { gunzipSync } = await import('node:zlib');
+    const root = process.cwd();
+    const map = new Map<string, () => Promise<Buffer>>();
+    map.set('ocr/worker.min.js', () => readFile(resolve(root, 'node_modules/tesseract.js/dist/worker.min.js')));
+    for (const file of OCR_CORE_FILES) {
+        map.set(`ocr/core/${file}`, () => readFile(resolve(root, 'node_modules/tesseract.js-core', file)));
+    }
+    for (const lang of OCR_LANGUAGES) {
+        map.set(`ocr/lang/${lang}.traineddata`, async () =>
+            gunzipSync(await readFile(resolve(root, `node_modules/@tesseract.js-data/${lang}/4.0.0_best_int/${lang}.traineddata.gz`)))
+        );
+    }
+    return map;
+}
+
+/**
+ * OCR des tickets, entièrement sur l'appareil : le worker, le moteur WebAssembly et les modèles de langue de
+ * tesseract.js sont servis par Spend.Up (`ocr/…`), jamais par un CDN. Servis par le serveur de dev, émis au build
+ * (sauf la vitrine, qui n'a pas l'app). Chaque fichier n'est chargé qu'au premier usage de l'OCR.
+ */
+export function ocrAssets(enabled = true): Plugin {
+    let assets: Map<string, () => Promise<Buffer>> | null = null;
+    const load = async () => (assets ??= await ocrAssetMap());
+    return {
+        name: 'spendup-ocr-assets',
+        configureServer(server) {
+            server.middlewares.use(async (req, res, next) => {
+                const path = (req.url ?? '').split('?')[0].replace(/^\//, '');
+                if (!path.startsWith('ocr/')) return next();
+                const read = (await load()).get(path);
+                if (!read) return next();
+                res.setHeader('Content-Type', path.endsWith('.js') ? 'text/javascript' : 'application/octet-stream');
+                res.end(await read());
+            });
+        },
+        async generateBundle() {
+            if (!enabled) return;
+            for (const [fileName, read] of await load()) {
+                this.emitFile({ type: 'asset', fileName, source: await read() });
+            }
+        }
+    };
+}

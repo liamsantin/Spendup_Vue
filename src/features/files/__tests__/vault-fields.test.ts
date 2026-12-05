@@ -86,16 +86,16 @@ describe('nom et description des fichiers (périmètre étendu)', () => {
 
         // Upload : le client choisit l’identifiant, le nom part chiffré dans le multipart, le contenu lié à cet identifiant.
         const publicId = '0f8fad5b-d9cb-469f-a165-70867728950e';
-        const sealed = await vault.encryptPdf(
+        const sealed = await vault.encryptFile(
             new File([new TextEncoder().encode('%PDF-1.4 test')], 'x.pdf', { type: 'application/pdf' }),
             publicId
         );
         expect(isCipher(sealed?.name)).toBe(true);
         const keys = await vault.ensureReady();
         expect(await decryptField(keys!.dek, 'file', 'name_original', publicId, sealed!.name)).toEqual({ ok: true, value: 'x.pdf' });
-        const back = await vault.decryptPdf(sealed as File, publicId);
+        const back = await vault.decryptFile(sealed as File, publicId);
         expect(back?.type).toBe('application/pdf');
-        expect(await vault.decryptPdf(sealed as File, 'autre-id')).toBeNull();
+        expect(await vault.decryptFile(sealed as File, 'autre-id')).toBeNull();
     }, 20_000);
 
     it('offre free : nom, description et contenu restent en clair', async () => {
@@ -105,8 +105,8 @@ describe('nom et description des fichiers (périmètre étendu)', () => {
             nameOriginal: 'contrat.pdf',
             description: 'Bail'
         });
-        expect(await vault.encryptPdf(new File(['%PDF-1.4'], 'x.pdf'), '0f8fad5b-d9cb-469f-a165-70867728950e')).toBeNull();
+        expect(await vault.encryptFile(new File(['%PDF-1.4'], 'x.pdf'), '0f8fad5b-d9cb-469f-a165-70867728950e')).toBeNull();
         const plain = new Blob([new TextEncoder().encode('%PDF-1.4 clair')], { type: 'application/pdf' });
-        expect(await vault.decryptPdf(plain, 'FILE-1')).toBe(plain);
+        expect(await vault.decryptFile(plain, 'FILE-1')).toBe(plain);
     }, 20_000);
 });

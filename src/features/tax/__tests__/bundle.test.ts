@@ -3,7 +3,10 @@ import type { ComposerTranslation } from 'vue-i18n';
 import type { TaxReturn } from '@/features/tax/types';
 
 const loadReadablePdf = vi.fn();
-vi.mock('@/features/files/content', () => ({ loadReadablePdf: (id: string) => loadReadablePdf(id) }));
+vi.mock('@/features/files/content', () => ({
+    loadReadableFile: (id: string) => loadReadablePdf(id),
+    readableKind: (blob: Blob) => (blob.type === 'image/jpeg' ? 'jpg' : 'pdf')
+}));
 const decrypt = vi.fn();
 vi.mock('@/features/vault/stores/vault-store', () => ({ useVaultStore: () => ({ decrypt }) }));
 vi.mock('@/features/tax/api', () => ({
@@ -88,6 +91,8 @@ describe('dossier de justificatifs', () => {
     it('assemble l’archive et continue quand une pièce ne peut pas être lue', async () => {
         loadReadablePdf.mockImplementation(async (id: string) => {
             if (id === 'F1') throw new Error('Coffre fermé');
+            // une pièce photo garde l’extension de son contenu
+            if (id === 'F3') return new Blob([`%PDF ${id}`], { type: 'image/jpeg' });
             return new Blob([`%PDF ${id}`]);
         });
         const bundle = await buildTaxBundle(tax(), t, new Date(2026, 10, 17));
@@ -95,7 +100,7 @@ describe('dossier de justificatifs', () => {
         expect(bundle.skipped).toBe(1);
         const text = new TextDecoder().decode(new Uint8Array(await bundle.blob.arrayBuffer()));
         expect(text).toContain('01 - Dossier - déclaration 2024.pdf');
-        expect(text).toContain('03 - Pilier 3a - attestation 3a.pdf');
+        expect(text).toContain('03 - Pilier 3a - attestation 3a.jpg');
         expect(text).toContain('declaration-2025-JU.pdf');
         expect(text).toContain('declaration-2025-JU.json');
         expect(text).toContain('%PDF F3');

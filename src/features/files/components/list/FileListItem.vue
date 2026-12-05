@@ -4,7 +4,8 @@
  */
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { CloudIcon, DownloadIcon, EyeIcon, PdfIcon, PencilIcon, TrashIcon } from 'vue-tabler-icons';
+import { CloudIcon, DownloadIcon, EyeIcon, PdfIcon, PencilIcon, PhotoIcon, TrashIcon } from 'vue-tabler-icons';
+import { isImageFile } from '@/features/files/kinds';
 import FileSyncBadge from '@/features/files/components/sync/FileSyncBadge.vue';
 import { useFileSyncStore } from '@/features/files/sync/sync-store';
 import { useRowTap } from '@/components/shared/board/useRowTap';
@@ -72,7 +73,8 @@ const tap = useRowTap(
         @touchcancel="tap.onTouchcancel"
     >
         <span class="su-tile su-tile--rose file-row__tile" aria-hidden="true">
-            <PdfIcon :size="18" stroke-width="1.7" />
+            <PhotoIcon v-if="isImageFile(file)" :size="18" stroke-width="1.7" />
+            <PdfIcon v-else :size="18" stroke-width="1.7" />
         </span>
 
         <div class="file-row__meta">

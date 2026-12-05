@@ -928,10 +928,10 @@
             "compareLamal": "Confronta le franchigie LAMal",
             "duesExisting": "Transazioni esistenti",
             "duesUpcoming": "Transazioni in arrivo",
-            "filesTitle": "Giustificativi PDF",
+            "filesTitle": "Giustificativi",
             "filesOnTemplate": "Sulla ricorrenza",
             "filesOnTransactions": "Sulle transazioni",
-            "filesOnTransactionsEmpty": "Nessun PDF collegato alle transazioni di questa ricorrenza.",
+            "filesOnTransactionsEmpty": "Nessun giustificativo collegato alle transazioni di questa ricorrenza.",
             "tabs": {
                 "label": "Sezioni della ricorrenza",
                 "informations": "Informazioni",
@@ -2595,11 +2595,11 @@
     },
     "filesPage": {
         "title": "File",
-        "subtitle": "I suoi documenti PDF personali. Conservati in modo privato, accessibili solo da Spend.Up.",
+        "subtitle": "I suoi documenti personali, PDF e foto. Conservati in modo privato, accessibili solo da Spend.Up.",
         "loadMore": "Carica altro",
         "count": "{count} file | {count} file | {count} file",
         "searchPlaceholder": "Cerca un documento…",
-        "uploadHint": "Solo PDF, massimo 10 MB.",
+        "uploadHint": "PDF o foto (JPEG, PNG, HEIC), massimo 10 MB. Le foto vengono ridotte sul suo dispositivo prima dell’invio.",
         "usage": {
             "usedOfQuota": "{used} / {quota}",
             "usedUnlimited": "{used}",
@@ -2609,15 +2609,15 @@
             "unique": "{count} file unico | {count} file unico | {count} file unici"
         },
         "drop": {
-            "title": "Rilasci qui il PDF",
+            "title": "Rilasci qui il file",
             "body": "Un file alla volta, massimo 10 MB."
         },
         "empty": {
-            "list": "Ancora nessun documento. Aggiunga un PDF per conservarlo qui.",
+            "list": "Ancora nessun documento. Aggiunga un PDF o una foto per conservarlo qui.",
             "filtered": "Nessun documento corrisponde a questa ricerca."
         },
         "actions": {
-            "upload": "Aggiungi un PDF",
+            "upload": "Aggiungi un file",
             "create": "Aggiungi",
             "export": "Esporta",
             "search": "Cerca",
@@ -2657,7 +2657,7 @@
         },
         "preview": {
             "title": "Anteprima",
-            "unavailable": "Impossibile visualizzare questo PDF.",
+            "unavailable": "Impossibile visualizzare questo documento.",
             "pageOf": "Pagina {current} di {total}",
             "zoomOut": "Riduci",
             "zoomIn": "Ingrandisci",
@@ -2683,11 +2683,11 @@
             },
             "prompt": {
                 "title": "Sincronizzare i suoi documenti online?",
-                "body": "I suoi PDF restano in una cartella di questo computer, senza limiti. La sincronizzazione copia online i più vecchi, entro i limiti della sua quota, per ritrovarli sugli altri dispositivi.",
+                "body": "I suoi documenti restano in una cartella di questo computer, senza limiti. La sincronizzazione copia online i più vecchi, entro i limiti della sua quota, per ritrovarli sugli altri dispositivi.",
                 "enable": "Attiva la sincronizzazione",
                 "later": "Più tardi"
             },
-            "vaultAdvice": "I suoi PDF non sono cifrati: sono leggibili nella cartella di questo computer e online. Consigliato: attivi la Cassaforte per cifrarli con la sua password.",
+            "vaultAdvice": "I suoi documenti non sono cifrati: sono leggibili nella cartella di questo computer e online. Consigliato: attivi la Cassaforte per cifrarli con la sua password.",
             "panel": {
                 "disabled": "Sincronizzazione online disattivata",
                 "upToDate": "Sincronizzazione aggiornata",
@@ -2727,7 +2727,7 @@
             },
             "settings": {
                 "title": "Documenti su questo computer",
-                "subtitle": "I suoi PDF sono archiviati in una cartella di questo computer, senza limiti di dimensione. I documenti eliminati da un altro dispositivo vengono conservati {days} giorni nella sottocartella .corbeille.",
+                "subtitle": "I suoi documenti sono archiviati in una cartella di questo computer, senza limiti di dimensione. I documenti eliminati da un altro dispositivo vengono conservati {days} giorni nella sottocartella .corbeille.",
                 "folder": "Cartella dei documenti",
                 "change": "Cambia…",
                 "moving": "Spostamento…",
@@ -2741,13 +2741,15 @@
         },
         "errors": {
             "notFound": "Questo file non è più disponibile.",
-            "required": "File PDF richiesto.",
+            "required": "File richiesto.",
             "tooLarge": "Il file supera 10 MB.",
             "notPdf": "Sono accettati solo file PDF.",
             "quotaExceeded": "Quota di archiviazione superata.",
             "linkedToTransactions": "Questo file è ancora collegato a una transazione, a una ricorrenza o a un attivo. Lo scolleghi prima.",
             "nameRequired": "Il nome del file è obbligatorio.",
-            "documentDateInvalid": "La data del documento non è valida."
+            "documentDateInvalid": "La data del documento non è valida.",
+            "unsupported": "Sono accettati solo PDF e foto (JPEG, PNG, HEIC).",
+            "unreadable": "Questa foto non ha potuto essere letta su questo dispositivo."
         },
         "form": {
             "editTitle": "Modifica il file",
@@ -3058,12 +3060,20 @@
                 "tier": "La mia controparte",
                 "savingsGoal": "Obiettivo di risparmio",
                 "asset": "Attivo",
-                "attachments": "Giustificativi PDF"
+                "attachments": "Giustificativi"
+            },
+            "receipt": {
+                "reading": "Lettura dello scontrino sul suo dispositivo…",
+                "found": "Letto sullo scontrino: {values}.",
+                "amount": "importo {amount}",
+                "date": "data {date}",
+                "apply": "Applica",
+                "nothing": "Né importo né data leggibili su questa foto."
             },
             "attachments": {
-                "hint": "Solo PDF, massimo {max}. Scollegare non elimina il file dalla sua biblioteca.",
+                "hint": "PDF o foto, massimo {max}. Scollegare non elimina il file dalla sua biblioteca.",
                 "empty": "Nessun giustificativo.",
-                "upload": "Carica un PDF",
+                "upload": "Carica un PDF o una foto",
                 "uploading": "Invio…",
                 "pick": "Scegli da File",
                 "detach": "Scollega",
@@ -3074,7 +3084,7 @@
                 "maxFiles": "Al massimo {max} file.",
                 "choose": "Scegli",
                 "chooseTitle": "Scegli un file",
-                "chooseSubtitle": "Tutti i PDF della sua biblioteca. Ne selezioni uno o più.",
+                "chooseSubtitle": "Tutti i file della sua biblioteca. Ne selezioni uno o più.",
                 "chooseNoMatch": "Nessun file corrisponde alla ricerca.",
                 "chooseSelected": "Nessun file selezionato | {count} file selezionato | {count} file selezionati",
                 "chooseConfirm": "Aggiungi | Aggiungi {count} file | Aggiungi {count} file"
@@ -4474,7 +4484,7 @@
             "subtitle": "Scarichi una copia di tutti i dati del suo conto, in un formato leggibile da altri programmi.",
             "contentJson": "donnees.json: tutti i suoi dati, tabella per tabella.",
             "contentCsv": "transactions.csv: le sue transazioni, da aprire in un foglio di calcolo.",
-            "contentFiles": "documents/: i suoi file PDF, con un indice (documents/index.csv).",
+            "contentFiles": "documents/: i suoi file PDF e le sue foto, con un indice (documents/index.csv).",
             "limit": "Le verrà chiesto di confermare la sua identità. Al massimo un’esportazione all’ora. I campi della sua Cassaforte vengono decifrati su questo dispositivo.",
             "button": "Scaricare i miei dati",
             "progress": "Documenti {done}/{total}…",
@@ -5718,7 +5728,7 @@
             "attachments": {
                 "onAsset": "Sull'attivo",
                 "onTransactions": "Sulle transazioni",
-                "empty": "Nessun PDF sulle transazioni collegate a questo attivo."
+                "empty": "Nessun giustificativo sulle transazioni collegate a questo attivo."
             },
             "sold": "Ceduto",
             "boughtFor": "acquistato il {date} per {amount}",
@@ -6487,7 +6497,7 @@
             "open": "Apri {name}",
             "unlink": "Scollega",
             "deleteTitle": "Scollegare questo documento?",
-            "deleteBody": "Il documento viene rimosso dal bene. Il file PDF resta nei suoi file.",
+            "deleteBody": "Il documento viene rimosso dal bene. Il file resta nei suoi file.",
             "columns": {
                 "name": "Documento",
                 "type": "Tipo",
@@ -6607,7 +6617,7 @@
                 "cost": "Costo",
                 "nextMaintenanceDate": "Prossima scadenza",
                 "provider": "Fornitore di servizi",
-                "file": "File PDF",
+                "file": "File",
                 "documentType": "Tipo di documento",
                 "documentName": "Nome visualizzato",
                 "documentDate": "Data del documento",
@@ -6638,11 +6648,11 @@
             "document": {
                 "createTitle": "Nuovo documento",
                 "editTitle": "Modifica il documento",
-                "subtitle": "Un PDF dei suoi file, classificato con il bene.",
+                "subtitle": "Un PDF o una foto dei suoi file, classificato con il bene.",
                 "noFile": "Scegli un file",
-                "upload": "Carica un PDF",
+                "upload": "Carica un file",
                 "uploading": "Caricamento… {percent} %",
-                "fileHint": "Scelga un PDF esistente o ne carichi uno (al massimo 10 MB).",
+                "fileHint": "Scelga un file esistente o carichi un PDF o una foto (al massimo 10 MB).",
                 "fileLockedHint": "Per cambiare file, scolleghi questo documento e ne aggiunga uno nuovo.",
                 "nameHint": "Vuoto: nome del file.",
                 "dateHint": "Vuoto: data del file."
@@ -6686,7 +6696,7 @@
                 "costInvalid": "Costo non valido.",
                 "costNegative": "Il costo non può essere negativo.",
                 "documentTypeInvalid": "Scelga un tipo di documento.",
-                "fileRequired": "Scelga o carichi un PDF.",
+                "fileRequired": "Scelga o carichi un file.",
                 "documentDateInvalid": "Data del documento non valida.",
                 "tenantRequired": "L'inquilino è obbligatorio.",
                 "rentInvalid": "Affitto non valido.",

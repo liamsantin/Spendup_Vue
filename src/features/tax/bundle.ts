@@ -1,5 +1,5 @@
 import type { ComposerTranslation } from 'vue-i18n';
-import { loadReadablePdf } from '@/features/files/content';
+import { loadReadableFile, readableKind } from '@/features/files/content';
 import { taxApi } from '@/features/tax/api';
 import type { TaxReturn } from '@/features/tax/types';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
@@ -50,7 +50,7 @@ export function bundlePlan(tax: TaxReturn): BundleItem[] {
     const width = Math.max(2, String(sorted.length).length);
     return sorted.map((doc, index) => {
         const lineLabel = doc.lineCode ? (labels.get(doc.lineCode) ?? doc.label) : null;
-        const base = doc.fileName.replace(/\.pdf$/i, '');
+        const base = doc.fileName.replace(/\.(pdf|jpe?g|png|heic|heif)$/i, '');
         const number = String(index + 1).padStart(width, '0');
         const name = safeFileName(`${number} - ${lineLabel ?? 'Dossier'} - ${base}`);
         return { name: `${name}.pdf`, filePublicId: doc.filePublicId, lineLabel, fileName: doc.fileName };
@@ -111,8 +111,10 @@ export async function buildTaxBundle(tax: TaxReturn, t: ComposerTranslation, now
     const skipped: string[] = [];
     for (const item of plan) {
         try {
-            const blob = await loadReadablePdf(item.filePublicId);
-            entries.push({ name: item.name, data: new Uint8Array(await blob.arrayBuffer()) });
+            const blob = await loadReadableFile(item.filePublicId);
+            // le plan nomme en `.pdf` ; une photo garde son extension
+            const name = item.name.replace(/\.pdf$/, `.${readableKind(blob)}`);
+            entries.push({ name, data: new Uint8Array(await blob.arrayBuffer()) });
         } catch (e) {
             skipped.push(`${item.name} : ${getErrorMessage(AppError.fromUnknown(e))}`);
         }

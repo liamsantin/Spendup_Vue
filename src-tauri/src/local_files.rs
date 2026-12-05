@@ -1,7 +1,7 @@
-//! Dossier local des PDF (synchro façon drive).
+//! Dossier local des PDF et des photos de justificatifs (synchro façon drive).
 //!
 //! Le webview n'a aucun accès disque générique : il passe par ces commandes, qui ne travaillent que dans
-//! `<racine>/<compte>/`, avec un nom de fichier validé (pas de séparateur, pas de `..`, extension `.pdf` ou `.spdf`).
+//! `<racine>/<compte>/`, avec un nom de fichier validé (pas de séparateur, pas de `..`, extension `.pdf`, `.jpg`, `.png` ou `.spdf`).
 //! La racine est choisie par l'utilisateur (sélecteur natif : `local_files_set_root` refuse tout autre chemin) et mémorisée dans `file-sync.json` du dossier de config
 //! de l'app ; par défaut `Documents/Spend.Up`. Les suppressions venues d'un autre appareil vont dans `.corbeille/`.
 
@@ -89,7 +89,7 @@ fn validate_account(account: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Nom de fichier simple dans le dossier du compte : pas de chemin, pas de fichier caché, extension PDF.
+/// Nom de fichier simple dans le dossier du compte : pas de chemin, pas de fichier caché, extension PDF, JPEG, PNG ou scellée.
 fn validate_name(name: &str) -> Result<(), String> {
     let lower = name.to_lowercase();
     let invalid = name.is_empty()
@@ -98,7 +98,7 @@ fn validate_name(name: &str) -> Result<(), String> {
         || name.ends_with(' ')
         || name.contains("..")
         || name.chars().any(|c| c.is_control() || "<>:\"/\\|?*".contains(c))
-        || !(lower.ends_with(".pdf") || lower.ends_with(".spdf"));
+        || ![".pdf", ".jpg", ".png", ".spdf"].iter().any(|ext| lower.ends_with(ext));
     if invalid {
         return Err("Nom de fichier invalide.".into());
     }
@@ -416,6 +416,8 @@ mod tests {
     fn accepts_plain_pdf_names() {
         assert!(validate_name("Relevé UBS mars 2026__a1b2c3d4.pdf").is_ok());
         assert!(validate_name("0f8e5a2c-1111-4222-8333-944445555666.spdf").is_ok());
+        assert!(validate_name("Ticket Migros__a1b2c3d4.jpg").is_ok());
+        assert!(validate_name("Capture__a1b2c3d4.png").is_ok());
     }
 
     #[test]

@@ -5,13 +5,14 @@
  * pourquoi un document manque.
  */
 import type { AccountExport, AccountExportRow } from '@/features/auth/types';
-import { FileContentElsewhereError, FileContentLockedError } from '@/features/files/content';
+import { FileContentElsewhereError, FileContentLockedError, readableKind } from '@/features/files/content';
+import type { FileKind } from '@/features/files/kinds';
 import { isCipher } from '@/features/vault/crypto';
 import type { ZipEntry } from '@/features/user-settings/account-export/zip';
 import { buildCsv } from '@/utils/helpers/csv';
 import { AppError } from '@/utils/errors/app-error';
 
-/** Dossier des PDF dans l'archive. */
+/** Dossier des documents (PDF et photos) dans l'archive. */
 export const DOCUMENTS_DIR = 'documents';
 
 /** Index des documents, toujours écrit quand la table `file` a des lignes. */
@@ -46,7 +47,7 @@ export type ExportDocument = {
     device?: string;
 };
 
-/** Chargement d'un PDF lisible (`loadReadablePdf` sans garde locale). */
+/** Chargement d'un fichier lisible, PDF ou photo (`loadReadableFile` sans garde locale). */
 export type DocumentLoader = (publicId: string) => Promise<Blob>;
 
 export type DocumentProgress = (done: number, total: number) => void;
@@ -76,21 +77,24 @@ export function isActiveFile(row: AccountExportRow): boolean {
 }
 
 /**
- * Nom sûr pour l'archive : sans dossier ni caractère interdit sous Windows, terminé par `.pdf`.
+ * Nom sûr pour l'archive : sans dossier ni caractère interdit sous Windows, terminé par l'extension du contenu.
  * @param name Nom d'origine.
  * @param fallback Nom de repli (identifiant public) si le nom est vide ou illisible.
+ * @param kind Type du contenu : `.pdf`, `.jpg` ou `.png`.
  */
-export function safeDocumentName(name: string, fallback: string): string {
+export function safeDocumentName(name: string, fallback: string, kind: FileKind = 'pdf'): string {
     const cleaned = name.replace(/[\u0000-\u001f\u007f<>:"/\\|?*]/g, '_').replace(/^[\s.]+|[\s.]+$/g, '');
-    const base = (cleaned || fallback).replace(/\.pdf$/i, '');
-    return `${base.slice(0, MAX_NAME_LENGTH - 4)}.pdf`;
+    const base = (cleaned || fallback).replace(/\.(pdf|jpe?g|png|heic|heif)$/i, '');
+    return `${base.slice(0, MAX_NAME_LENGTH - 4)}.${kind}`;
 }
 
 /** Ajoute « (2) », « (3) »… si le nom est déjà pris (comparaison sans casse, comme Windows et macOS). */
 function uniquePath(used: Set<string>, name: string): string {
-    const base = name.replace(/\.pdf$/, '');
+    const dot = name.lastIndexOf('.');
+    const base = name.slice(0, dot);
+    const extension = name.slice(dot);
     let candidate = `${DOCUMENTS_DIR}/${name}`;
-    for (let n = 2; used.has(candidate.toLowerCase()); n += 1) candidate = `${DOCUMENTS_DIR}/${base} (${n}).pdf`;
+    for (let n = 2; used.has(candidate.toLowerCase()); n += 1) candidate = `${DOCUMENTS_DIR}/${base} (${n})${extension}`;
     used.add(candidate.toLowerCase());
     return candidate;
 }
@@ -106,7 +110,7 @@ function skipReason(e: unknown): Pick<ExportDocument, 'reason' | 'device'> {
  * Charge le contenu des fichiers de l'export, un par un. Un échec n'arrête pas l'export : le document est noté
  * absent avec sa raison (l'export de l'heure est déjà consommé).
  * @param data Export déjà déchiffré (noms lisibles).
- * @param load Chargement d'un PDF lisible.
+ * @param load Chargement d'un fichier lisible (PDF ou photo).
  * @param unreadableLabel Marqueur d'un champ illisible : un tel nom est remplacé par l'identifiant public.
  * @param onProgress Avancement (documents traités, total à charger).
  */
@@ -134,7 +138,7 @@ export async function collectDocuments(
         }
         try {
             const blob = await load(publicId);
-            const path = uniquePath(used, safeDocumentName(name, publicId));
+            const path = uniquePath(used, safeDocumentName(name, publicId, readableKind(blob)));
             entries.push({ name: path, data: new Uint8Array(await blob.arrayBuffer()) });
             documents.push({ publicId, name, path, reason: null });
         } catch (e: unknown) {

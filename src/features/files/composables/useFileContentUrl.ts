@@ -1,14 +1,14 @@
 import { onUnmounted, ref, shallowRef } from 'vue';
-import { loadReadablePdf } from '@/features/files/content';
+import { loadReadableFile } from '@/features/files/content';
 import { getErrorMessage } from '@/utils/errors/app-error';
 
 /**
- * Charge un PDF via `GET /content` (Bearer), le déchiffre si le Coffre l’a chiffré, et expose une blob URL.
+ * Charge un PDF ou une photo via `GET /content` (Bearer), le déchiffre si le Coffre l’a chiffré, et expose une blob URL.
  * Révoque l’URL au unmount — ne pas persister.
  */
 export function useFileContentUrl() {
     const objectUrl = ref<string | null>(null);
-    /** PDF déchiffré, pour un lecteur qui lit les octets plutôt que l’URL (la CSP bloque fetch sur blob:). */
+    /** Contenu déchiffré (type MIME du contenu), pour un lecteur qui lit les octets plutôt que l’URL (la CSP bloque fetch sur blob:). */
     const blob = shallowRef<Blob | null>(null);
     const loading = ref(false);
     const error = ref<string | null>(null);
@@ -28,10 +28,10 @@ export function useFileContentUrl() {
         loading.value = true;
         revoke();
         try {
-            const pdf = await loadReadablePdf(publicId);
+            const readable = await loadReadableFile(publicId);
             if (id !== requestId) return;
-            blob.value = pdf;
-            objectUrl.value = URL.createObjectURL(pdf);
+            blob.value = readable;
+            objectUrl.value = URL.createObjectURL(readable);
         } catch (e: unknown) {
             if (id !== requestId) return;
             error.value = getErrorMessage(e);
@@ -59,7 +59,7 @@ export function useFileContentUrl() {
 export const DOWNLOAD_URL_REVOKE_DELAY_MS = 60_000;
 
 export async function downloadFileBlob(publicId: string, nameOriginal: string) {
-    const blob = await loadReadablePdf(publicId);
+    const blob = await loadReadableFile(publicId);
     const url = URL.createObjectURL(blob);
     try {
         const link = document.createElement('a');
