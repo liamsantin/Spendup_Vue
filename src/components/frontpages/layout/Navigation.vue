@@ -4,6 +4,9 @@ import { RouterLink, useRoute } from 'vue-router';
 import Logo from '@/layouts/full/logo/Logo.vue';
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
 import { APP_TARGET, crossHref } from '@/utils/helpers/app-target';
+import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+
+const { t } = useLandingI18n();
 
 const props = withDefaults(
     defineProps<{
@@ -21,11 +24,11 @@ const route = useRoute();
 
 const navigation = computed(() => {
     const items = [
-        { menu: 'Accueil', href: '/', badge: false },
-        { menu: 'Fonctionnalités', href: '/fonctionnalites', badge: false },
-        ...(isPricingPageEnabled() ? [{ menu: 'Tarifs', href: '/tarifs', badge: false }] : []),
-        { menu: 'À propos', href: '/a-propos', badge: false },
-        { menu: 'Contact', href: '/contact', badge: false }
+        { menu: t('landing.nav.home'), href: '/', badge: false },
+        { menu: t('landing.nav.features'), href: '/fonctionnalites', badge: false },
+        ...(isPricingPageEnabled() ? [{ menu: t('landing.nav.pricing'), href: '/tarifs', badge: false }] : []),
+        { menu: t('landing.nav.about'), href: '/a-propos', badge: false },
+        { menu: t('landing.nav.contact'), href: '/contact', badge: false }
     ];
     return items;
 });
@@ -57,7 +60,7 @@ const linkClass = (href: string) => [
         </component>
     </nav>
 
-    <nav v-else-if="dropdown" class="front-nav-dropdown" aria-label="Menu principal">
+    <nav v-else-if="dropdown" class="front-nav-dropdown" :aria-label="t('landing.nav.menuLabel')">
         <ul class="front-nav-dropdown__links">
             <li v-for="(item, i) in navigation" :key="i">
                 <component
@@ -73,12 +76,18 @@ const linkClass = (href: string) => [
         </ul>
 
         <div class="front-nav-dropdown__actions">
-            <v-btn class="text-none" size="x-large" variant="outlined" block :href="$crossHref('demo', '/demo')" @click="emit('navigate')"
-                >Démo</v-btn
+            <v-btn
+                class="text-none"
+                size="x-large"
+                variant="outlined"
+                block
+                :href="$crossHref('demo', '/demo')"
+                @click="emit('navigate')"
+                >{{ t('landing.header.demo') }}</v-btn
             >
-            <v-btn class="text-none" size="x-large" flat block :href="$crossHref('app', '/auth?tab=register')" @click="emit('navigate')"
-                >Créer un compte</v-btn
-            >
+            <v-btn class="text-none" size="x-large" flat block :href="$crossHref('app', '/auth?tab=register')" @click="emit('navigate')">{{
+                t('landing.header.register')
+            }}</v-btn>
             <v-btn
                 class="text-none"
                 size="x-large"
@@ -87,7 +96,7 @@ const linkClass = (href: string) => [
                 :href="$crossHref('app', '/auth?tab=login')"
                 @click="emit('navigate')"
             >
-                Connexion
+                {{ t('landing.header.login') }}
             </v-btn>
         </div>
     </nav>
@@ -113,7 +122,7 @@ const linkClass = (href: string) => [
             flat
             :href="$crossHref('app', '/auth?tab=login')"
         >
-            <span class="text-white">Connexion</span>
+            <span class="text-white">{{ t('landing.header.login') }}</span>
         </v-btn>
     </div>
 </template>

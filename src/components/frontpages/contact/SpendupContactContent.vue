@@ -20,6 +20,7 @@ import {
     contactEmail,
     sendContactMessage,
     CONTACT_MESSAGE_MAX,
+    CONTACT_MESSAGE_MIN,
     CONTACT_NAME_MAX,
     CONTACT_SUBJECTS,
     validateContactForm,
@@ -27,6 +28,9 @@ import {
     type ContactFormValues
 } from './contact-form';
 import { vAnnounce } from '@/app/a11y/announcer';
+import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+
+const { t } = useLandingI18n();
 
 const email = contactEmail();
 
@@ -48,7 +52,15 @@ const copied = ref(false);
 const website = ref('');
 
 /** Lien de secours : le même message, ouvert dans la messagerie du visiteur. */
-const fallbackMailto = computed(() => (email ? buildContactMailto(email, form) : null));
+const fallbackMailto = computed(() => (email ? buildContactMailto(email, form, t(`landing.contact.subjects.${form.subject}`)) : null));
+
+/** Texte de l'erreur d'un champ, dans la langue courante. */
+function errorText(field: keyof ContactFormValues): string | undefined {
+    const code = errors.value[field];
+    return code
+        ? t(`landing.contact.errors.${code}`, { min: CONTACT_MESSAGE_MIN, max: field === 'name' ? CONTACT_NAME_MAX : CONTACT_MESSAGE_MAX })
+        : undefined;
+}
 
 const messageLength = computed(() => form.message.trim().length);
 
@@ -67,10 +79,7 @@ async function onSubmit() {
         await sendContactMessage(form, website.value);
         sent.value = true;
     } catch (e) {
-        sendError.value =
-            e instanceof ApiError && e.status === 400 && e.message
-                ? e.message
-                : 'L’envoi n’a pas abouti. Réessayez dans un instant ou écrivez-nous directement.';
+        sendError.value = e instanceof ApiError && e.status === 400 && e.message ? e.message : t('landing.contact.form.sendError');
     } finally {
         sending.value = false;
     }
@@ -95,7 +104,7 @@ async function copyEmail() {
     }
 }
 
-type ContactChannel = { icon: Component; title: string; text: string } & (
+type ContactChannel = { key: string; icon: Component; title: string; text: string } & (
     | { action: 'copy' }
     | { to: string; linkLabel: string }
     | { href: string; linkLabel: string }
@@ -105,31 +114,35 @@ const channels = computed<ContactChannel[]>(() => [
     ...(email
         ? [
               {
+                  key: 'write',
                   icon: MailIcon,
-                  title: 'Écrivez-nous',
-                  text: 'Une question, une idée, un retour ? Nous lisons chaque message.',
+                  title: t('landing.contact.channels.write.title'),
+                  text: t('landing.contact.channels.write.text'),
                   action: 'copy' as const
               }
           ]
         : []),
     {
+        key: 'user',
         icon: LifebuoyIcon,
-        title: 'Déjà utilisateur ?',
-        text: 'Précisez l’adresse e-mail de votre compte : nous retrouverons plus vite votre espace.',
+        title: t('landing.contact.channels.user.title'),
+        text: t('landing.contact.channels.user.text'),
         href: crossHref('app', '/auth?tab=login'),
-        linkLabel: 'Se connecter'
+        linkLabel: t('landing.contact.channels.user.link')
     },
     {
+        key: 'data',
         icon: DatabaseExportIcon,
-        title: 'Vos données personnelles',
-        text: 'Chiffrement, hébergement en Suisse et vos droits au sens de la nLPD, expliqués simplement.',
+        title: t('landing.contact.channels.data.title'),
+        text: t('landing.contact.channels.data.text'),
         to: '/protection-des-donnees',
-        linkLabel: 'Protection des données'
+        linkLabel: t('landing.contact.channels.data.link')
     },
     {
+        key: 'follow',
         icon: BrandInstagramIcon,
-        title: 'Suivez-nous',
-        text: 'Les nouveautés et les coulisses de Spend.Up, sur Instagram.',
+        title: t('landing.contact.channels.follow.title'),
+        text: t('landing.contact.channels.follow.text'),
         href: 'https://www.instagram.com/spendupapp/',
         linkLabel: '@spendupapp'
     }
@@ -143,17 +156,16 @@ const channels = computed<ContactChannel[]>(() => [
                 <div class="contact-layout">
                     <div class="contact-intro">
                         <div class="contact-hero__copy">
-                            <span class="contact-kicker su-hero-in">Contact</span>
+                            <span class="contact-kicker su-hero-in">{{ t('landing.contact.kicker') }}</span>
                             <h1 class="textPrimary su-hero-in" style="--su-in-delay: 80ms">
-                                Une question&nbsp;? <span class="s-primary">Parlons‑en.</span>
+                                {{ t('landing.contact.title') }} <span class="s-primary">{{ t('landing.contact.titleAccent') }}</span>
                             </h1>
                             <p class="text-medium-emphasis su-hero-in" style="--su-in-delay: 160ms">
-                                Support, données personnelles, presse ou partenariat : écrivez-nous, une personne de l’équipe Spend.Up vous
-                                répond directement.
+                                {{ t('landing.contact.lead') }}
                             </p>
                         </div>
                         <aside class="contact-aside">
-                            <article v-for="channel in channels" :key="channel.title" class="contact-channel">
+                            <article v-for="channel in channels" :key="channel.key" class="contact-channel">
                                 <span class="contact-channel__icon"><component :is="channel.icon" size="21" stroke-width="1.7" /></span>
                                 <div>
                                     <h3 class="textPrimary">{{ channel.title }}</h3>
@@ -166,7 +178,9 @@ const channels = computed<ContactChannel[]>(() => [
                                     >
                                         <span>{{ email }}</span>
                                         <component :is="copied ? CheckIcon : CopyIcon" size="16" />
-                                        <span class="contact-sr">{{ copied ? 'Adresse copiée' : 'Copier l’adresse' }}</span>
+                                        <span class="contact-sr">{{
+                                            copied ? t('landing.contact.copied') : t('landing.contact.copy')
+                                        }}</span>
                                     </button>
                                     <RouterLink v-else-if="'to' in channel" :to="channel.to" class="contact-channel__link">
                                         {{ channel.linkLabel }}
@@ -192,8 +206,8 @@ const channels = computed<ContactChannel[]>(() => [
                                     <rect x="6" y="13" width="20" height="6" fill="#FFFFFF" />
                                 </svg>
                                 <div>
-                                    <strong>Une équipe et des données en Suisse</strong>
-                                    <span><MapPinIcon size="14" /> Hébergement chez Infomaniak, à Genève</span>
+                                    <strong>{{ t('landing.contact.swissTitle') }}</strong>
+                                    <span><MapPinIcon size="14" /> {{ t('landing.contact.swissText') }}</span>
                                 </div>
                             </div>
                         </aside>
@@ -202,25 +216,25 @@ const channels = computed<ContactChannel[]>(() => [
                     <div class="contact-card">
                         <div v-if="sent" v-announce class="contact-sent">
                             <span class="contact-sent__icon"><MailOpenedIcon size="30" stroke-width="1.6" /></span>
-                            <h2 class="textPrimary">Message envoyé</h2>
+                            <h2 class="textPrimary">{{ t('landing.contact.sent.title') }}</h2>
                             <p class="text-medium-emphasis">
-                                Merci, nous avons bien reçu votre message. Nous vous répondrons à l’adresse
+                                {{ t('landing.contact.sent.before') }}
                                 <strong>{{ form.email.trim() }}</strong
-                                >, en général sous deux jours ouvrables.
+                                >{{ t('landing.contact.sent.after') }}
                             </p>
                             <v-btn color="primary" variant="outlined" size="large" class="text-none" @click="resetForm">
-                                Écrire un autre message
+                                {{ t('landing.contact.sent.again') }}
                             </v-btn>
                         </div>
 
                         <form v-else class="contact-form" novalidate @submit.prevent="onSubmit">
                             <header class="contact-form__head">
-                                <h2 class="textPrimary">Envoyer un message</h2>
-                                <p class="text-medium-emphasis">Tous les champs sont nécessaires pour vous répondre.</p>
+                                <h2 class="textPrimary">{{ t('landing.contact.form.title') }}</h2>
+                                <p class="text-medium-emphasis">{{ t('landing.contact.form.text') }}</p>
                             </header>
 
                             <fieldset class="contact-subjects">
-                                <legend>Votre demande concerne</legend>
+                                <legend>{{ t('landing.contact.form.subjectLegend') }}</legend>
                                 <label
                                     v-for="subject in CONTACT_SUBJECTS"
                                     :key="subject.value"
@@ -229,36 +243,36 @@ const channels = computed<ContactChannel[]>(() => [
                                 >
                                     <input v-model="form.subject" type="radio" name="subject" :value="subject.value" />
                                     <CheckIcon v-if="form.subject === subject.value" size="15" stroke-width="2.4" />
-                                    {{ subject.label }}
+                                    {{ t(`landing.contact.subjects.${subject.value}`) }}
                                 </label>
                             </fieldset>
 
                             <div class="contact-form__row">
                                 <v-text-field
                                     v-model="form.name"
-                                    label="Nom et prénom"
+                                    :label="t('landing.contact.form.name')"
                                     variant="outlined"
                                     color="primary"
                                     autocomplete="name"
                                     :maxlength="CONTACT_NAME_MAX"
-                                    :error-messages="errors.name"
+                                    :error-messages="errorText('name')"
                                     @update:model-value="revalidate"
                                 />
                                 <v-text-field
                                     v-model="form.email"
-                                    label="Adresse e-mail"
+                                    :label="t('landing.contact.form.email')"
                                     type="email"
                                     variant="outlined"
                                     color="primary"
                                     autocomplete="email"
-                                    :error-messages="errors.email"
+                                    :error-messages="errorText('email')"
                                     @update:model-value="revalidate"
                                 />
                             </div>
 
                             <v-textarea
                                 v-model="form.message"
-                                label="Votre message"
+                                :label="t('landing.contact.form.message')"
                                 variant="outlined"
                                 color="primary"
                                 rows="6"
@@ -266,7 +280,7 @@ const channels = computed<ContactChannel[]>(() => [
                                 :maxlength="CONTACT_MESSAGE_MAX"
                                 :counter="CONTACT_MESSAGE_MAX"
                                 :counter-value="() => messageLength"
-                                :error-messages="errors.message"
+                                :error-messages="errorText('message')"
                                 @update:model-value="revalidate"
                             />
 
@@ -274,27 +288,30 @@ const channels = computed<ContactChannel[]>(() => [
                                 v-model="form.consent"
                                 color="primary"
                                 density="comfortable"
-                                :error-messages="errors.consent"
+                                :error-messages="errorText('consent')"
                                 @update:model-value="revalidate"
                             >
                                 <template #label>
-                                    <span class="contact-consent">
-                                        J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la
-                                        <RouterLink to="/protection-des-donnees" @click.stop>page Protection des données</RouterLink>).
-                                    </span>
+                                    <i18n-t keypath="landing.contact.form.consent" tag="span" class="contact-consent" scope="global">
+                                        <template #link>
+                                            <RouterLink to="/protection-des-donnees" @click.stop>{{
+                                                t('landing.contact.form.consentLink')
+                                            }}</RouterLink>
+                                        </template>
+                                    </i18n-t>
                                 </template>
                             </v-checkbox>
 
                             <!-- Champ piège : hors écran, ignoré des lecteurs d'écran et du remplissage automatique -->
                             <div class="contact-trap" aria-hidden="true">
-                                <label for="contact-website">Site web</label>
+                                <label for="contact-website">{{ t('landing.contact.form.website') }}</label>
                                 <input id="contact-website" v-model="website" type="text" name="website" tabindex="-1" autocomplete="off" />
                             </div>
 
                             <p v-if="sendError" class="contact-form__error" role="alert">
                                 {{ sendError }}
                                 <template v-if="fallbackMailto">
-                                    <a :href="fallbackMailto">Ouvrir le message dans ma messagerie</a>
+                                    <a :href="fallbackMailto">{{ t('landing.contact.form.openMail') }}</a>
                                 </template>
                             </p>
 
@@ -309,11 +326,9 @@ const channels = computed<ContactChannel[]>(() => [
                                     :disabled="sending"
                                 >
                                     <SendIcon size="18" class="me-2" />
-                                    Envoyer le message
+                                    {{ t('landing.contact.form.send') }}
                                 </v-btn>
-                                <span class="contact-form__hint"
-                                    >Votre message nous parvient directement, sans ouvrir votre messagerie.</span
-                                >
+                                <span class="contact-form__hint">{{ t('landing.contact.form.hint') }}</span>
                             </div>
                         </form>
                     </div>

@@ -29,7 +29,16 @@ export interface ContactFormValues {
     consent: boolean;
 }
 
-export type ContactFormErrors = Partial<Record<keyof ContactFormValues, string>>;
+/** Code d'erreur d'un champ ; le texte vient de `landing.contact.errors.<code>` (avec `min` et `max`). */
+export type ContactFormErrorCode =
+    | 'nameRequired'
+    | 'nameTooLong'
+    | 'emailInvalid'
+    | 'messageTooShort'
+    | 'messageTooLong'
+    | 'consentRequired';
+
+export type ContactFormErrors = Partial<Record<keyof ContactFormValues, ContactFormErrorCode>>;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -43,12 +52,12 @@ export function validateContactForm(values: ContactFormValues): ContactFormError
     const errors: ContactFormErrors = {};
     const name = values.name.trim();
     const message = values.message.trim();
-    if (!name) errors.name = 'Indiquez votre nom.';
-    else if (name.length > CONTACT_NAME_MAX) errors.name = `${CONTACT_NAME_MAX} caractères au maximum.`;
-    if (!EMAIL_RE.test(values.email.trim())) errors.email = 'Indiquez une adresse e-mail valide.';
-    if (message.length < CONTACT_MESSAGE_MIN) errors.message = `Votre message doit compter au moins ${CONTACT_MESSAGE_MIN} caractères.`;
-    else if (message.length > CONTACT_MESSAGE_MAX) errors.message = `${CONTACT_MESSAGE_MAX} caractères au maximum.`;
-    if (!values.consent) errors.consent = 'Votre accord est nécessaire pour que nous puissions vous répondre.';
+    if (!name) errors.name = 'nameRequired';
+    else if (name.length > CONTACT_NAME_MAX) errors.name = 'nameTooLong';
+    if (!EMAIL_RE.test(values.email.trim())) errors.email = 'emailInvalid';
+    if (message.length < CONTACT_MESSAGE_MIN) errors.message = 'messageTooShort';
+    else if (message.length > CONTACT_MESSAGE_MAX) errors.message = 'messageTooLong';
+    if (!values.consent) errors.consent = 'consentRequired';
     return errors;
 }
 
@@ -67,9 +76,12 @@ export async function sendContactMessage(values: ContactFormValues, website = ''
     });
 }
 
-/** Lien `mailto:` pré-rempli (objet + corps encodés), proposé en secours si l'envoi échoue. */
-export function buildContactMailto(to: string, values: ContactFormValues): string {
-    const subjectLabel = CONTACT_SUBJECTS.find((item) => item.value === values.subject)?.label ?? 'Contact';
+/**
+ * Lien `mailto:` pré-rempli (objet + corps encodés), proposé en secours si l'envoi échoue. `subjectLabel` : l'objet
+ * dans la langue du visiteur (par défaut, le libellé français).
+ */
+export function buildContactMailto(to: string, values: ContactFormValues, subjectLabel?: string): string {
+    subjectLabel ??= CONTACT_SUBJECTS.find((item) => item.value === values.subject)?.label ?? 'Contact';
     const subject = `[Spend.Up] ${subjectLabel} — ${values.name.trim()}`;
     const body = [values.message.trim(), '', '—', `${values.name.trim()} <${values.email.trim()}>`].join('\n');
     return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

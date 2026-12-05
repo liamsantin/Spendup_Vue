@@ -1,0 +1,827 @@
+{
+    "common": {
+        "startFree": "Kostenlos starten",
+        "tryDemo": "Demo ausprobieren",
+        "tryInDemo": "In der Demo ausprobieren",
+        "seeFeatures": "Funktionen ansehen",
+        "seeDetail": "Details ansehen",
+        "seePricing": "Preise ansehen",
+        "createSpace": "Meinen Bereich erstellen",
+        "dataProtection": "Datenschutz",
+        "sectionsLabel": "Abschnitte der Seite",
+        "onlyEmail": "Sie brauchen nur eine E-Mail-Adresse.",
+        "startFreeNoCommitment": "Starten Sie kostenlos und unverbindlich."
+    },
+    "languages": {
+        "label": "Sprache der Website",
+        "legalNotice": "Dieser rechtliche Text ist nur auf Französisch verfügbar."
+    },
+    "nav": {
+        "home": "Startseite",
+        "features": "Funktionen",
+        "pricing": "Preise",
+        "about": "Über uns",
+        "contact": "Kontakt",
+        "menuLabel": "Hauptmenü"
+    },
+    "header": {
+        "demo": "Demo",
+        "login": "Anmelden",
+        "register": "Konto erstellen",
+        "openMenu": "Menü öffnen",
+        "closeMenu": "Menü schliessen",
+        "openSideMenu": "Seitenmenü öffnen"
+    },
+    "announce": {
+        "badge": "Neu",
+        "text": "Spend.Up — Plattform für persönliche Finanzen (experimentelles Projekt)"
+    },
+    "footer": {
+        "claim": "Ihr ganzes Finanzleben,",
+        "claimAccent": "an einem Ort.",
+        "instagramNewTab": "(Instagram, neuer Tab)",
+        "instagramLabel": "Spend.Up auf Instagram (neuer Tab)",
+        "writeUs": "Schreiben Sie uns",
+        "product": "Produkt",
+        "legal": "Rechtliches",
+        "register": "Konto erstellen",
+        "login": "Anmelden",
+        "terms": "Nutzungsbedingungen",
+        "legalNotice": "Impressum",
+        "rights": "© {year} Spend.Up · Alle Rechte vorbehalten · Entwickelt in der Schweiz"
+    },
+    "home": {
+        "hero": {
+            "titleLead": "Die künftige Plattform für Ihre Finanzen,",
+            "titleAccent": "100 % Schweiz.",
+            "lead": "Spend.Up vereint Ihr ganzes Finanzleben an einem Ort: Konten, Budgets, Ziele und Vermögen. Ohne je auf Ihre Bankkonten zuzugreifen.",
+            "note": "Ohne Bankverbindung · Web, Smartphone und Windows",
+            "desktopAlt": "Spend.Up-Dashboard: sichtbarer Saldo, Einnahmen und Ausgaben des Monats, Ausgaben nach Kategorie und Konten",
+            "phoneAlt": "Dasselbe Dashboard auf dem Smartphone"
+        },
+        "swiss": {
+            "kicker": "Hosting",
+            "title": "Ihre Daten bleiben in der Schweiz,",
+            "titleAccent": "bei Infomaniak.",
+            "text": "Ausnahmslos alles.",
+            "facts": {
+                "hosted": { "label": "Was gehostet wird", "value": "Konten, Transaktionen, Dokumente und Backups" },
+                "host": { "label": "Der Hoster", "value": "Infomaniak, unabhängig, 1994 in Genf gegründet" },
+                "law": { "label": "Der rechtliche Rahmen", "value": "Bundesgesetz über den Datenschutz (revDSG)" },
+                "abroad": { "label": "Im Ausland", "value": "Keine Kopie, keine fremde Cloud" }
+            }
+        },
+        "encryption": {
+            "kicker": "Verschlüsselung",
+            "title": "Ihre sensiblen Daten,",
+            "titleAccent": "selbst für uns unlesbar.",
+            "text": "Ihre sensibelsten Informationen werden in Ihrem Browser verschlüsselt, mit einem Schlüssel, den unsere Server nicht besitzen. Niemand ausser Ihnen kann sie lesen, nicht einmal ein Administrator.",
+            "link": "Alles zum Datenschutz",
+            "layers": {
+                "device": {
+                    "where": "Auf Ihrem Gerät",
+                    "title": "Sensible Daten verschlüsselt",
+                    "textPricing": "IBAN, Kontonummern und Kontrollschilder, je nach Abo auch Notizen und PDF-Dokumente: mit AES-256 in Ihrem Browser verschlüsselt, bevor etwas gesendet wird. Der Schlüssel wird aus Ihrem Passwort abgeleitet, und unsere Server erhalten ihn nie im Klartext.",
+                    "text": "IBAN, Kontonummern, Kontrollschilder und andere sensible Daten: mit AES-256 in Ihrem Browser verschlüsselt, bevor etwas gesendet wird. Der Schlüssel wird aus Ihrem Passwort abgeleitet, und unsere Server erhalten ihn nie im Klartext."
+                },
+                "transit": {
+                    "where": "Zwischen Ihnen und uns",
+                    "title": "Verschlüsselte Verbindung",
+                    "text": "Der gesamte Austausch mit unseren Servern läuft über eine verschlüsselte HTTPS-Verbindung. Ihre sensiblen Daten, bereits auf Ihrem Gerät verschlüsselt, reisen so unter zwei Schutzschichten."
+                },
+                "servers": {
+                    "where": "Auf unseren Servern",
+                    "title": "Verschlüsselte Datenbank",
+                    "text": "Die gesamte Datenbank ist im Ruhezustand verschlüsselt, auf der Festplatte, in den Rechenzentren von Infomaniak in der Schweiz. Eine kopierte oder gestohlene Festplatte bliebe unlesbar."
+                },
+                "backups": {
+                    "where": "In den Backups",
+                    "title": "Verschlüsselte Backups",
+                    "text": "Jedes Backup wird vor dem Speichern verschlüsselt. Ihre sensiblen Daten werden unverändert kopiert, weiterhin mit Ihrem Schlüssel verschlüsselt."
+                }
+            }
+        },
+        "benefits": {
+            "kicker": "Was Sie davon haben",
+            "title": "Ein klarer Überblick, heute und für morgen.",
+            "see": {
+                "title": "Klar sehen",
+                "text": "Jede Ausgabe nach Kategorie, Konto und Gegenpartei geordnet.",
+                "alt": "Die Spend.Up-Transaktionen auf dem Smartphone, nach Tag geordnet"
+            },
+            "plan": {
+                "title": "Vorausplanen",
+                "text": "Miete, Lohn, Abos: Ihre Fälligkeiten vor Monatsende.",
+                "alt": "Die anstehenden Fälligkeiten in Spend.Up auf dem Smartphone"
+            },
+            "build": {
+                "title": "Aufbauen",
+                "text": "Budgets und Ziele, die mit jedem Import vorankommen.",
+                "alt": "Die Spend.Up-Budgets auf dem Smartphone mit ihrem Fortschritt"
+            }
+        },
+        "steps": {
+            "kicker": "So funktioniert es",
+            "title": "In drei Schritten bereit.",
+            "text": "Keine Bankverbindung einzurichten, keine Partnerschaft abzuwarten: Die Dateien aus Ihrem E-Banking genügen.",
+            "create": {
+                "title": "Erstellen Sie Ihren Bereich",
+                "textPricing": "Eine E-Mail-Adresse oder Ihr Google-Konto genügt, und das Gratis-Abo verlangt keine Kreditkarte. Mit einem Passwort entsteht Ihr Tresor gleich mit, ohne Einstellungen.",
+                "text": "Eine E-Mail-Adresse oder Ihr Google-Konto genügt. Mit einem Passwort entsteht Ihr Tresor gleich mit, ohne Einstellungen."
+            },
+            "import": {
+                "title": "Importieren Sie Ihre Kontoauszüge",
+                "text": "Exportieren Sie eine CSV- oder Excel-Datei aus Ihrem E-Banking, ordnen Sie die Spalten einmal zu und behalten Sie sie als Vorlage für die nächsten Importe. Sie prüfen jede Zeile, bevor Sie sie bestätigen."
+            },
+            "drive": {
+                "title": "Steuern Sie",
+                "text": "Budgets, Sparziele, wiederkehrende Zahlungen und Vermögen an einem Ort. Eine Warnung meldet sich, wenn ein Budget sein Limit erreicht."
+            }
+        },
+        "tax": {
+            "kicker": "Steuern",
+            "title": "Ihre Steuererklärung,",
+            "titleAccent": "das ganze Jahr vorbereitet.",
+            "text": "Was Sie bereits in Spend.Up erfassen, wird zum Entwurf Ihrer Steuererklärung, pro Jahr und für alle 26 Kantone. Sie bestätigen jeden Betrag und übertragen ihn dann in die offizielle Software.",
+            "phases": {
+                "prepare": {
+                    "title": "Vorbereiten",
+                    "text": "Eine Erklärung pro Jahr und Kanton, für eine oder zwei Personen. Starten Sie mit dem PDF einer bestehenden Erklärung oder der des Vorjahres: Situation und Formulare werden übernommen, nie die Beträge."
+                },
+                "fill": {
+                    "title": "Ausfüllen",
+                    "text": "Einkommen, Vorsorge, Gesundheit, Familie, Abzüge, Vermögen und Schulden: kurze Schritte, mit den ausgefüllten Feldern und denen, die noch fehlen."
+                },
+                "file": {
+                    "title": "Einreichen",
+                    "text": "Exportieren Sie die Zusammenfassung zum Übertragen in die offizielle Software, mit Ihren nummerierten Belegen. Sobald die Erklärung als eingereicht markiert ist, sind ihre Beträge gesperrt und jede Korrektur wird protokolliert."
+                },
+                "follow": {
+                    "title": "Verfolgen",
+                    "text": "Veranlagung, Abweichungen von Ihrer Erklärung, Raten und Schlussrechnung: Jede Rate wird mit Ihren Zahlungen abgeglichen, bis das Dossier abgeschlossen ist."
+                }
+            },
+            "statusLabel": "Der Status jedes Dossiers",
+            "statuses": {
+                "inProgress": "In Arbeit",
+                "ready": "Bereit zum Übertragen",
+                "filed": "Eingereicht",
+                "assessed": "Veranlagt",
+                "settled": "Abgeschlossen"
+            },
+            "sourcesTitle": "Vorgeschlagen aus Ihren Daten",
+            "sourcesText": "Ihre Buchungen, Versicherungen und Ihr Vermögen liefern Vorschläge, Zeile für Zeile. Belege, die bereits einer Transaktion angehängt sind, ordnen Sie mit einem Klick der richtigen Zeile zu.",
+            "sources": {
+                "salaries": "Löhne",
+                "investments": "Anlagen und Dividenden",
+                "property": "Liegenschaften",
+                "debts": "Schulden und Zinsen",
+                "pillar3a": "Säule 3a",
+                "insurance": "Versicherungsprämien",
+                "medical": "Krankheitskosten und Rückerstattungen",
+                "childcare": "Kinderbetreuungskosten",
+                "donations": "Spenden",
+                "training": "Weiterbildung",
+                "commuting": "Arbeitsweg",
+                "alimony": "Geleistete Unterhaltsbeiträge"
+            },
+            "exportsTitle": "Was Sie mitnehmen",
+            "exports": {
+                "pdf": { "label": "PDF-Zusammenfassung", "value": "In der Reihenfolge des Formulars, zum Übertragen" },
+                "zip": { "label": "Belege (ZIP)", "value": "Nummerierte Belege, mit Inhaltsverzeichnis" },
+                "csv": { "label": "Tabelle (CSV)", "value": "Ein Betrag pro Zeile" },
+                "json": { "label": "Daten (JSON)", "value": "Vollständige Sicherung des Dossiers" }
+            },
+            "noteTitle": "Ein Arbeitsentwurf, keine offizielle Software.",
+            "limits": {
+                "noCalc": {
+                    "title": "Keine Steuerberechnung",
+                    "text": "Spend.Up zählt Ihre Beträge zusammen und vergleicht sie mit der erhaltenen Veranlagung. Die Berechnung bleibt Sache des Kantons."
+                },
+                "noSend": {
+                    "title": "Nichts wird übermittelt",
+                    "text": "Keine Übermittlung an die Steuerverwaltung: Sie übertragen selbst in die offizielle Software."
+                },
+                "noConsent": {
+                    "title": "Nichts ohne Ihre Zustimmung",
+                    "text": "Ein Vorschlag zählt erst, wenn er angenommen ist, und eine Ausgabe erst, wenn ihre Art bestätigt ist."
+                }
+            }
+        },
+        "calendar": {
+            "kicker": "Kalender",
+            "title": "Ihr Kalender,",
+            "titleAccent": "mit Ihren Finanzen am richtigen Tag.",
+            "text": "Ihre Termine und Fälligkeiten in einem einzigen Kalender, in der Tages-, Wochen-, Monats-, Jahres- oder Listenansicht. Sie wählen, was angezeigt wird.",
+            "points": {
+                "agenda": {
+                    "title": "Ihre Termine und Ihre Finanzen",
+                    "text": "Termine, Geburtstage und Ferien, neben Lohn, Miete und Steuerraten."
+                },
+                "reminders": {
+                    "title": "Erinnerungen im richtigen Moment",
+                    "text": "Vor einem Termin oder einer Fälligkeit, und eine Warnung, wenn der erwartete Saldo nicht reicht."
+                },
+                "together": {
+                    "title": "Gemeinsam",
+                    "text": "Laden Sie Ihre Freunde ein, teilen Sie einen Kalender oder führen Sie den der Familie."
+                },
+                "others": {
+                    "title": "Mit Ihren anderen Kalendern",
+                    "text": "Ein Abo-Link für Google Kalender oder Outlook, und Import oder Export von .ics-Dateien."
+                }
+            }
+        },
+        "trust": {
+            "kicker": "Ohne Bankverbindung",
+            "title": "Spend.Up verbindet sich nicht mit Ihrer Bank.",
+            "titleAccent": "Und das ist gewollt.",
+            "facts": {
+                "noCredentials": { "title": "Keine Bank-Zugangsdaten", "text": "Spend.Up kann Ihr Geld weder einsehen noch bewegen." },
+                "youChoose": { "title": "Sie bestimmen, was hineinkommt", "text": "Nichts gelangt ohne Ihren Import in Ihren Bereich." },
+                "allBanks": { "title": "Alle Banken", "text": "Ein CSV- oder Excel-Export genügt, ohne auf eine Partnerschaft zu warten." },
+                "twoFa": { "title": "2FA inklusive", "text": "Zwei-Faktor-Authentifizierung und Geräteverwaltung für jedes Konto." }
+            }
+        },
+        "anywhere": {
+            "kicker": "Überall verfügbar",
+            "title": "Im Web, auf dem Smartphone und auf Ihrem Computer.",
+            "text": "Ihre Daten bleiben von Gerät zu Gerät synchronisiert.",
+            "download": "Für Windows herunterladen",
+            "openWeb": "Web-App öffnen",
+            "platforms": {
+                "browser": { "label": "Browser", "value": "Chrome, Edge, Firefox, Safari" },
+                "phone": { "label": "Smartphone", "value": "iPhone und Android, über den Browser" },
+                "desktop": { "label": "Computer", "value": "Windows-App 10/11 · 64 Bit" }
+            }
+        },
+        "demo": {
+            "kicker": "Demo ausprobieren",
+            "title": "Entdecken Sie Spend.Up, bevor Sie ein Konto erstellen.",
+            "text": "Ein Beispielhaushalt ist bereits ausgefüllt: Konten, Transaktionen, Budgets, wiederkehrende Posten und Vermögen. Sie können Ihren eigenen Kontoauszug importieren. Nichts wird auf unseren Servern gespeichert.",
+            "points": {
+                "filled": {
+                    "title": "Ein bereits ausgefüllter Haushalt",
+                    "text": "Sacha hat Konten, Transaktionen, Freunde und Vermögen."
+                },
+                "edit": {
+                    "title": "Sie können ändern",
+                    "text": "Fügen Sie eine Ausgabe, ein Budget oder eine Datei hinzu: höchstens drei PDF."
+                },
+                "import": {
+                    "title": "Importieren Sie Ihren Kontoauszug",
+                    "text": "Eine CSV-Datei Ihrer Bank oder unser Beispielauszug. Die Datei wird in Ihrem Browser gelesen und nie an unsere Server gesendet."
+                },
+                "nothing": {
+                    "title": "Nichts wird gespeichert",
+                    "text": "Laden Sie die Seite neu oder setzen Sie zurück, um zum Ausgangsbeispiel zurückzukehren."
+                }
+            }
+        },
+        "final": {
+            "title": "Starten Sie einfach.",
+            "titleAccent": "Wachsen Sie in Ihrem Tempo.",
+            "textPricing": "Erstellen Sie Ihren Bereich kostenlos und unverbindlich.",
+            "text": "Erstellen Sie Ihren Bereich: Sie brauchen nur eine E-Mail-Adresse.",
+            "beta": "Beta-Version: Die Daten können in dieser Phase zurückgesetzt werden."
+        }
+    },
+    "features": {
+        "hero": {
+            "title": "Alles, was Sie brauchen, um",
+            "titleAccent": "Ihr Finanzleben zu steuern.",
+            "lead": "Vom ersten Budget bis zum Familienvermögen verknüpft Spend.Up jede Angabe zu einem klaren Überblick, in Schweizer Franken. Ohne sich je mit Ihrer Bank zu verbinden."
+        },
+        "visual": {
+            "label": "Konten, Karten, TWINT, Kontoauszüge, Belege, Abos, Lohn und Vermögen vereint in Spend.Up",
+            "account": "Privatkonto",
+            "card": "Kreditkarte",
+            "subscription": "Abo",
+            "subscriptionMeta": "18.90 CHF / Monat",
+            "receipt": "Beleg",
+            "receiptMeta": "rechnung-mai.pdf",
+            "salary": "Lohn",
+            "statement": "Importierter Auszug",
+            "statementMeta": "auszug.csv · 142 Zeilen",
+            "wealth": "Vermögen",
+            "wealthMeta": "Immobilien · Anlagen",
+            "netWorth": "Nettovermögen"
+        },
+        "sections": {
+            "daily": {
+                "kicker": "Im Alltag",
+                "title": "Verstehen Sie jede Bewegung Ihres Geldes.",
+                "lead": "Importieren Sie die Kontoauszüge aus Ihrem E-Banking: Spend.Up liest sie, Sie prüfen sie, dann ist alles geordnet. Banken, Karten, TWINT und Bargeld in einer einzigen Ansicht.",
+                "alt": "Liste der Spend.Up-Transaktionen mit Konto, Kategorie, Gegenpartei und Betrag",
+                "items": {
+                    "accounts": {
+                        "title": "Alle Ihre Konten",
+                        "text": "Bankkonten, Karten, TWINT und Bargeld, in Franken, Euro, Dollar oder Pfund."
+                    },
+                    "imports": {
+                        "title": "Import von Kontoauszügen",
+                        "text": "CSV- oder Excel-Dateien. Sie ordnen die Spalten einmal zu und behalten sie als Vorlage für Ihre Bank."
+                    },
+                    "review": {
+                        "title": "Prüfung vor der Bestätigung",
+                        "text": "Jede importierte Zeile lässt sich prüfen und korrigieren, bevor sie in Ihre Konten gelangt. Eine bereits importierte Zeile wird gemeldet."
+                    },
+                    "learning": {
+                        "title": "Erkennung, die dazulernt",
+                        "text": "Gegenparteien und Zahlungsmittel werden automatisch erkannt, dank Ihrer bisherigen Korrekturen."
+                    }
+                }
+            },
+            "organise": {
+                "kicker": "Ordnen",
+                "title": "Saubere, geordnete, verlässliche Daten.",
+                "lead": "Kategorien, Etiketten und Gegenparteien geben jeder Buchung ihren Platz. Ihre Belege bleiben gleich daneben abgelegt.",
+                "alt": "Spend.Up-Kategorienbaum: Lebensmittel, Wohnen, Freizeit, Lohn, Gesundheit",
+                "items": {
+                    "categories": { "title": "Kategorien", "text": "Ihr eigener Kategorienbaum, für Ausgaben wie für Einnahmen." },
+                    "tags": {
+                        "title": "Etiketten",
+                        "text": "Ein Projekt, eine Reise, eine Person: Markierungen quer durch die Kategorien."
+                    },
+                    "tiers": {
+                        "title": "Gegenparteien",
+                        "text": "Arbeitgeber, Geschäfte, Behörden und Angehörige, mit ihren Kontaktdaten."
+                    },
+                    "receipts": {
+                        "title": "PDF-Belege",
+                        "text": "Rechnungen, Quittungen und Verträge, an Ihre Buchungen angehängt und immer zur Hand."
+                    }
+                }
+            },
+            "plan": {
+                "kicker": "Planen",
+                "title": "Geben Sie Ihrem Budget eine Richtung.",
+                "lead": "Vom Verfolgen zum Vorausplanen: klare Limiten, bezifferte Projekte und die anstehenden Fälligkeiten im Blick.",
+                "alt": "Spend.Up-Budgets: Lebensmittel und Monatsbudget mit Fortschritt",
+                "items": {
+                    "budgets": {
+                        "title": "Monatsbudgets",
+                        "text": "Ein Budget pro Kategorie, mit dem verbleibenden Betrag. Eine Warnung meldet sich vor der Überschreitung."
+                    },
+                    "goals": {
+                        "title": "Sparziele",
+                        "text": "Ferien, Notgroschen oder grosse Anschaffung: Verfolgen Sie Ihren Fortschritt bei jedem Projekt."
+                    },
+                    "recurring": {
+                        "title": "Wiederkehrende Einnahmen und Ausgaben",
+                        "text": "Lohn, Miete, Kredite und Abos, mit ihren nächsten Fälligkeiten."
+                    },
+                    "calendar": {
+                        "title": "Im Kalender",
+                        "text": "Budgets, Ziele und Fälligkeiten erscheinen auch am richtigen Tag in Ihrem Kalender."
+                    }
+                }
+            },
+            "wealth": {
+                "kicker": "Vermögen",
+                "title": "Steuern Sie Ihr Vermögen als Ganzes.",
+                "lead": "Was Sie besitzen, was Sie schulden und was Sie vorbereiten, vereint in einem stets aktuellen Nettovermögen.",
+                "items": {
+                    "property": { "title": "Immobilien", "text": "Ihre Liegenschaften, ihre Hypotheken und die erhaltenen Mieten." },
+                    "investments": { "title": "Anlagen und Krypto", "text": "Portfolios, Positionen, Transaktionen und Dividenden." },
+                    "valuables": {
+                        "title": "Fahrzeuge und Wertgegenstände",
+                        "text": "Was in Ihrem Vermögen zählt, mit seinem Wert im Lauf der Zeit."
+                    },
+                    "debts": {
+                        "title": "Schulden und Darlehen",
+                        "text": "Kredite, Darlehen unter Privatpersonen und Rückzahlungen, bis alles beglichen ist."
+                    }
+                }
+            },
+            "tax": {
+                "kicker": "Steuern",
+                "title": "Bereiten Sie Ihre Steuererklärung vor, ohne bei null anzufangen.",
+                "lead": "Spend.Up bereitet einen Entwurf pro Jahr und Kanton vor, den Sie dann in die offizielle Steuererklärung übertragen. Nur die Beträge, die Sie bestätigen, kommen hinein.",
+                "items": {
+                    "yearly": {
+                        "title": "Eine Erklärung pro Jahr",
+                        "text": "Alle 26 Kantone, eine oder zwei Personen, und ein Status: in Arbeit, bereit zum Übertragen oder archiviert."
+                    },
+                    "guided": {
+                        "title": "Geführte Schritte",
+                        "text": "Situation, Einkommen, Abzüge, Vermögen und Schulden, mit den ausgefüllten Feldern und denen, die noch fehlen."
+                    },
+                    "proposals": {
+                        "title": "Vorschläge aus Ihren Daten",
+                        "text": "Löhne, Anlagen, Liegenschaften und Schulden, die bereits in Spend.Up sind, werden vorgeschlagen. Nichts wird ohne Ihre Zustimmung übernommen."
+                    },
+                    "files": {
+                        "title": "Formulare, Belege und PDF",
+                        "text": "Arbeitsstellen, Kinder, Liegenschaften und Institute als Formulare, angehängte Belege, importierter eCH-0196-Auszug, Entwurf als PDF exportiert."
+                    }
+                }
+            },
+            "calendar": {
+                "kicker": "Kalender",
+                "title": "Ihre Termine und Ihre Finanzen, an einem Ort.",
+                "lead": "Termine, Geburtstage und Ferien neben Lohn und Miete, in der Tages-, Wochen-, Monats-, Jahres- oder Listenansicht. Sie wählen Quelle für Quelle, was angezeigt wird.",
+                "items": {
+                    "events": {
+                        "title": "Termine und Wiederholungen",
+                        "text": "Eine Stunde, ein Tag oder mehrere Tage, wiederholt jede Woche, jeden Monat oder in Ihrem Rhythmus. Verschieben per Drag-and-drop."
+                    },
+                    "finances": {
+                        "title": "Ihre Finanzen am richtigen Tag",
+                        "text": "Wiederkehrende Einnahmen und Ausgaben, Steuerraten, Verträge, Schulden, Ziele und Budgets, mit dem erwarteten Saldo des Monats."
+                    },
+                    "reminders": {
+                        "title": "Erinnerungen",
+                        "text": "In der App oder per E-Mail, vor einem Termin oder einer Fälligkeit. Eine Warnung meldet sich, wenn der erwartete Saldo nicht reicht."
+                    },
+                    "budget": {
+                        "title": "Ein Budget pro Anlass",
+                        "text": "Ferien oder Hochzeit: geplantes und tatsächliches Budget, Posten, zugeordnete Ausgaben, unter Teilnehmenden geteilte Kosten und PDF-Bilanz."
+                    },
+                    "together": {
+                        "title": "Gemeinsam",
+                        "text": "Laden Sie Ihre Freunde ein und verfolgen Sie ihre Antworten, teilen Sie einen Kalender zum Lesen oder Bearbeiten, führen Sie den der Familie."
+                    },
+                    "others": {
+                        "title": "Mit Ihren anderen Kalendern",
+                        "text": "Ein Abo-Link für Google Kalender oder Outlook, Beträge auf Wunsch ausgeblendet, und Import oder Export von .ics-Dateien."
+                    }
+                }
+            },
+            "share": {
+                "kicker": "Teilen",
+                "title": "Gemeinsam verwalten, ohne alles zu vermischen.",
+                "lead": "Paar, Familie oder WG: Teilen Sie, was gemeinsam ist, und behalten Sie den Rest für sich.",
+                "items": {
+                    "friends": {
+                        "title": "Freunde",
+                        "text": "Fügen Sie Ihre Angehörigen hinzu und wählen Sie, wer Sie finden und Ihnen eine Anfrage senden kann."
+                    },
+                    "accounts": {
+                        "title": "Geteilte Konten",
+                        "text": "Nur zum Lesen oder zum Bearbeiten, nach Wahl. Sie bestimmen, welche Felder sichtbar sind, die IBAN eingeschlossen."
+                    },
+                    "expenses": {
+                        "title": "Ausgaben unter Freunden",
+                        "text": "Wer was vorgestreckt hat, wer wem wie viel schuldet, und die Rückzahlungen bis zum Ausgleich."
+                    },
+                    "household": {
+                        "title": "Haushalt",
+                        "text": "Bis zu 5 Personen, per Einladung, Link oder QR-Code. Familienkalender und geteilte Termine; alle behalten ihren eigenen Bereich."
+                    }
+                }
+            },
+            "security": {
+                "kicker": "Sicherheit",
+                "title": "Standardmässig geschützt. Von Ihnen kontrolliert.",
+                "leadPricing": "Spend.Up hat keinen Zugriff auf Ihre Bankkonten. Sicherheit ist in allen Abos enthalten, nie als Option verkauft.",
+                "lead": "Spend.Up hat keinen Zugriff auf Ihre Bankkonten. Sicherheit ist standardmässig enthalten, für alle.",
+                "alt": "Spend.Up-Sicherheitseinstellungen: Zwei-Faktor-Authentifizierung und verbundene Geräte",
+                "items": {
+                    "noCredentials": { "title": "Keine Bank-Zugangsdaten", "text": "Nichts gelangt ohne Ihren Import in Ihren Bereich." },
+                    "encrypted": {
+                        "title": "In Ihrem Browser verschlüsselt",
+                        "text": "Ihre IBAN und Nummern sind für alle unlesbar, selbst für uns."
+                    },
+                    "twoFa": {
+                        "title": "Zwei-Faktor-Authentifizierung",
+                        "text": "Ein Code zusätzlich zum Passwort, und die Liste Ihrer verbundenen Geräte."
+                    },
+                    "swiss": { "title": "In der Schweiz gehostet", "text": "Bei Infomaniak, unter dem Schweizer Datenschutzgesetz." }
+                }
+            }
+        },
+        "final": {
+            "title": "Entdecken Sie eine andere Art,",
+            "titleAccent": "Ihre Finanzen zu verwalten.",
+            "compare": "Abos vergleichen"
+        }
+    },
+    "pricing": {
+        "hero": {
+            "title": "Starten Sie kostenlos.",
+            "titleAccent": "Wachsen Sie in Ihrem Tempo.",
+            "lead": "Vier einfache Abos, in Schweizer Franken und unverbindlich. Sicherheit und Hosting in der Schweiz sind in jedem enthalten.",
+            "alt": "Abo-Seite von Spend.Up: aktuelles Abo, enthaltene Funktionen und Kontingente",
+            "caption": "Ihr Abo, seine Funktionen und Ihre Kontingente, in der App stets sichtbar."
+        },
+        "index": {
+            "plans": "Die Abos",
+            "compare": "Vergleichen",
+            "included": "Für alle inklusive",
+            "questions": "Fragen"
+        },
+        "plans": {
+            "title": "Vier Abos, unverbindlich.",
+            "text": "Zahlen Sie monatlich, oder jährlich mit drei Gratismonaten. Preise inkl. MWST.",
+            "billingLabel": "Abrechnungszeitraum",
+            "monthly": "Monatlich",
+            "yearly": "Jährlich",
+            "saving": "3 Monate gratis",
+            "popular": "Am häufigsten gewählt",
+            "free": "Gratis",
+            "forever": "für immer",
+            "currency": "Fr.",
+            "perMonth": "/Monat",
+            "billedYearly": "Fr. {amount} pro Jahr verrechnet",
+            "billedMonthly": "Monatlich verrechnet",
+            "decimal": "."
+        },
+        "planList": {
+            "free": {
+                "name": "Gratis",
+                "description": "Um Spend.Up kennenzulernen und die Finanzen im Alltag zu verfolgen.",
+                "cta": "Kostenlos starten",
+                "features": {
+                    "accounts": "Bis zu 3 Konten",
+                    "transactions": "Transaktionen, Kategorien und Gegenparteien",
+                    "receipts": "PDF-Belege (30 MB)",
+                    "sharing": "Ein Konto mit Freunden teilen",
+                    "calendar": "Kalender, Erinnerungen und Teilen",
+                    "budgets": "1 Budget und 3 wiederkehrende Posten"
+                }
+            },
+            "student": {
+                "name": "Studierende",
+                "description": "Alles aus Solo, zum reduzierten Preis. Studiennachweis jedes Jahr erforderlich.",
+                "lead": "Alles aus Solo, zum reduzierten Preis:",
+                "cta": "Studierende wählen"
+            },
+            "solo": {
+                "name": "Solo",
+                "description": "Für eine Person, im Alltag.",
+                "lead": "Alles aus Gratis, plus:",
+                "cta": "Solo wählen",
+                "features": {
+                    "accounts": "Bis zu 20 Konten",
+                    "receipts": "PDF-Belege (300 MB)",
+                    "budgets": "Budgets und wiederkehrende Posten",
+                    "imports": "Import von CSV- und Excel-Auszügen",
+                    "currencies": "Mehrere Währungen"
+                }
+            },
+            "family": {
+                "name": "Familie",
+                "description": "Eine zahlende Person und ein Haushalt mit bis zu 5 Personen, Inhaber inklusive.",
+                "lead": "Alles aus Solo, plus:",
+                "cta": "Familie wählen",
+                "features": {
+                    "household": "Ein Haushalt mit bis zu 5 Mitgliedern",
+                    "members": "Die Mitglieder profitieren vom Abo, ohne zu zahlen",
+                    "accounts": "Bis zu 50 Konten",
+                    "receipts": "PDF-Belege (10 GB)",
+                    "calendars": "Gemeinsame Familienkalender des Haushalts",
+                    "separate": "Die persönlichen Bereiche bleiben getrennt"
+                }
+            }
+        },
+        "compare": {
+            "title": "Funktionen und Kontingente, Abo für Abo.",
+            "text": "Studierende und Solo bieten genau dieselben Rechte: Nur der Preis ist anders.",
+            "feature": "Funktion",
+            "features": "Funktionen",
+            "quotas": "Kontingente",
+            "included": "Inklusive",
+            "limited": "Begrenzt",
+            "notIncluded": "Nicht enthalten",
+            "rows": {
+                "basics": "Konten, Transaktionen, Kategorien, Gegenparteien",
+                "receipts": "PDF-Belege",
+                "sharing": "Ein Konto mit Freunden teilen",
+                "calendar": "Kalender, Erinnerungen und Einladungen",
+                "calendarSharing": "Kalender teilen, Abo-Link und .ics-Dateien",
+                "vault": "Verschlüsselte IBAN und Nummern (Tresor)",
+                "budgets": "Budgets und wiederkehrende Posten",
+                "imports": "Import von Kontoauszügen (CSV, Excel)",
+                "currencies": "Mehrere Währungen",
+                "createHousehold": "Einen Haushalt erstellen und einladen",
+                "joinHousehold": "Einem Haushalt beitreten",
+                "familyCalendars": "Familienkalender (Mitglieder eines Haushalts)"
+            },
+            "quotaRows": {
+                "accounts": "Konten",
+                "storage": "Speicher für Belege",
+                "members": "Haushaltsmitglieder",
+                "uploads": "Hochgeladene Dateien pro Stunde"
+            },
+            "units": {
+                "mb": "MB",
+                "gb": "GB"
+            }
+        },
+        "included": {
+            "title": "Einfach heute. Flexibel morgen.",
+            "text": "Was Ihre Daten schützt, hängt nie vom gewählten Abo ab.",
+            "items": {
+                "noCommitment": { "title": "Unverbindlich", "text": "Sie wechseln das Abo oder kündigen, wann Sie wollen." },
+                "security": {
+                    "title": "Volle Sicherheit",
+                    "text": "Zwei-Faktor-Authentifizierung und Geräteverwaltung, schon im Gratis-Abo."
+                },
+                "encrypted": {
+                    "title": "In Ihrem Browser verschlüsselt",
+                    "text": "Ihre IBAN und Kontonummern sind für alle unlesbar, selbst für uns."
+                },
+                "swiss": {
+                    "title": "In der Schweiz gehostet",
+                    "text": "Alle Abos, bei Infomaniak, unter dem Schweizer Datenschutzgesetz."
+                }
+            }
+        },
+        "questions": {
+            "title": "Die Antworten vor der Wahl.",
+            "text": "Noch eine Frage? Schreiben Sie uns, wir antworten rasch.",
+            "contact": "Kontakt aufnehmen",
+            "items": {
+                "household": {
+                    "title": "Wer zahlt in einem Haushalt?",
+                    "text": "Nur der Inhaber des Haushalts braucht das Familien-Abo. Die Mitglieder treten mit ihrem eigenen Konto bei, auch einem kostenlosen, und profitieren von seinem Abo für die Ressourcen des Haushalts."
+                },
+                "student": {
+                    "title": "Wie funktioniert das Abo für Studierende?",
+                    "text": "Es bietet genau dieselben Rechte wie Solo, zum reduzierten Preis. Jedes Jahr ist ein Nachweis nötig: Studierendenausweis, Immatrikulationsbestätigung oder E-Mail-Adresse Ihrer Schule. Nach Ablauf wechselt das Abo zum Solo-Preis."
+                },
+                "friends": {
+                    "title": "Kostet das Teilen unter Freunden etwas?",
+                    "text": "Nein. Ein Konto mit einem Freund zu teilen, ist schon im Gratis-Abo enthalten. Das Familien-Abo vereint einen ganzen Haushalt unter einem Abo."
+                },
+                "calendar": {
+                    "title": "Ist der Kalender in allen Abos enthalten?",
+                    "text": "Ja. Termine, Erinnerungen, Einladungen, Teilen, Abo-Link und .ics-Dateien sind schon im Gratis-Abo enthalten. Familienkalender setzen einen Haushalt voraus: Nur sein Inhaber hat das Familien-Abo, die Mitglieder treten auch mit einem kostenlosen Konto bei."
+                },
+                "cancel": {
+                    "title": "Was passiert, wenn ich kündige?",
+                    "text": "Ihre Daten bleiben einsehbar. Die Funktionen der kostenpflichtigen Abos sind dann einfach nur noch lesbar."
+                }
+            }
+        },
+        "final": {
+            "title": "Ihr finanzieller Überblick",
+            "titleAccent": "beginnt heute.",
+            "text": "Erstellen Sie Ihren Bereich kostenlos. Keine Kreditkarte nötig."
+        }
+    },
+    "about": {
+        "hero": {
+            "title": "Das Finanzwerkzeug bauen,",
+            "titleAccent": "das ich mir gewünscht hätte.",
+            "lead": "Spend.Up entstand aus einem einfachen Bedürfnis: das ganze Finanzleben verstehen, ohne Dateien, Apps und Kompromisse zu häufen, und ohne die Bankzugänge irgendjemandem anzuvertrauen.",
+            "photoAlt": "Liam Santin, Gründer und Entwickler von Spend.Up",
+            "by": "Entwickelt von",
+            "role": "Gründer und Entwickler, in der Schweiz"
+        },
+        "sections": {
+            "why": {
+                "kicker": "Warum es Spend.Up gibt",
+                "title": "Eine bessere Entscheidung beginnt mit einem besseren Überblick.",
+                "lead": "Persönliche Finanzen sind mehr als eine Liste von Ausgaben. Sie verbinden Alltag, Projekte, Familie und Vermögen.",
+                "items": {
+                    "finding": {
+                        "title": "Die Feststellung",
+                        "text": "Konten, Verträge, Ziele und Besitz leben oft in getrennten Werkzeugen, die nie die ganze Geschichte erzählen."
+                    },
+                    "idea": {
+                        "title": "Die Idee",
+                        "text": "Ein finanzielles Logbuch, gespeist aus Ihren eigenen Kontoauszügen: einfach im Alltag, vollständig genug, um alles zu vereinen, und dauerhaft, weil es von keiner Bank abhängt."
+                    },
+                    "ambition": {
+                        "title": "Der Anspruch",
+                        "text": "Allen helfen, ihre Situation zu verstehen, die nächsten Schritte vorauszusehen und mit mehr Zuversicht zu entscheiden."
+                    }
+                }
+            },
+            "principles": {
+                "kicker": "Unsere Grundsätze",
+                "title": "Produktentscheide, die sich am Wesentlichen orientieren.",
+                "lead": "Vier Regeln entscheiden, was in Spend.Up kommt, und was nie hineinkommen wird.",
+                "items": {
+                    "simple": {
+                        "title": "Einfach machen, was es nicht ist",
+                        "text": "Verstreute Finanzdaten in klare und direkt nützliche Informationen verwandeln."
+                    },
+                    "control": {
+                        "title": "Ihnen die Kontrolle lassen",
+                        "text": "Spend.Up verbindet sich nie mit Ihrer Bank: Sie entscheiden, was Sie importieren, und wann."
+                    },
+                    "protect": {
+                        "title": "Standardmässig schützen",
+                        "textPricing": "Zwei-Faktor-Authentifizierung und Verschlüsselung Ihrer sensiblen Daten, in allen Abos.",
+                        "text": "Zwei-Faktor-Authentifizierung und Verschlüsselung Ihrer sensiblen Daten, für alle."
+                    },
+                    "grow": {
+                        "title": "Mit Ihren Bedürfnissen wachsen",
+                        "text": "Vom Monatsbudget bis zum Familienvermögen wächst die Plattform in Ihrem Tempo."
+                    }
+                }
+            },
+            "swiss": {
+                "kicker": "In der Schweiz verankert",
+                "title": "Lokal entworfen. Auf Dauer gedacht.",
+                "lead": "Spend.Up wird in der Schweiz entwickelt, und Ihre Daten werden hier gehostet. Diese Nähe prägt unsere Ansprüche an Vertraulichkeit, Zuverlässigkeit und Transparenz.",
+                "items": {
+                    "developed": {
+                        "title": "In der Schweiz entwickelt",
+                        "text": "Unabhängig in der Schweiz entworfen, entwickelt und gewartet."
+                    },
+                    "hosted": {
+                        "title": "Bei Infomaniak gehostet",
+                        "text": "Ihre Daten, Ihre Dokumente und die Backups bleiben in der Schweiz."
+                    },
+                    "law": { "title": "Unter Schweizer Recht", "text": "Bundesgesetz über den Datenschutz (revDSG)." },
+                    "encrypted": {
+                        "title": "In Ihrem Browser verschlüsselt",
+                        "text": "Ihre IBAN und Kontonummern sind für alle unlesbar, selbst für uns."
+                    }
+                }
+            },
+            "transparency": {
+                "kicker": "Transparenz",
+                "title": "Ein unabhängiges Projekt, noch in Bewegung.",
+                "lead": "Spend.Up ist in der Beta-Phase. Die Plattform entwickelt sich rasch weiter, dank Rückmeldungen, mit einer festen Priorität: nützlich, zuverlässig und ehrlich bleiben.",
+                "items": {
+                    "noBank": {
+                        "title": "Kein Zugriff auf Ihre Bank",
+                        "text": "Spend.Up wird Sie nie nach Ihren Bank-Zugangsdaten fragen."
+                    },
+                    "noResale": { "title": "Kein Datenverkauf", "text": "Ihre Daten dienen einzig dem Betrieb von Spend.Up." },
+                    "pricing": { "title": "Verständliche Preise", "text": "Einfache Abos, in Schweizer Franken, ohne versteckte Kosten." },
+                    "yours": {
+                        "title": "Ihre Daten bleiben Ihre",
+                        "text": "Sie können Ihr Konto und alle Ihre Daten jederzeit löschen."
+                    },
+                    "beta": {
+                        "title": "Eine offene Beta",
+                        "text": "Die Grenzen der Beta-Version werden klar genannt, ohne leere Versprechen."
+                    }
+                }
+            }
+        },
+        "final": {
+            "title": "Schaffen Sie sich einen klareren Überblick",
+            "titleAccent": "über Ihre Finanzen.",
+            "textPricing": "Testen Sie Spend.Up kostenlos und unverbindlich.",
+            "text": "Für den Start brauchen Sie nur eine E-Mail-Adresse.",
+            "offers": "Abos entdecken"
+        }
+    },
+    "contact": {
+        "kicker": "Kontakt",
+        "title": "Eine Frage?",
+        "titleAccent": "Reden wir darüber.",
+        "lead": "Support, Personendaten, Presse oder Partnerschaft: Schreiben Sie uns, eine Person aus dem Spend.Up-Team antwortet Ihnen direkt.",
+        "channels": {
+            "write": { "title": "Schreiben Sie uns", "text": "Eine Frage, eine Idee, eine Rückmeldung? Wir lesen jede Nachricht." },
+            "user": {
+                "title": "Bereits Nutzerin oder Nutzer?",
+                "text": "Geben Sie die E-Mail-Adresse Ihres Kontos an: So finden wir Ihren Bereich schneller.",
+                "link": "Anmelden"
+            },
+            "data": {
+                "title": "Ihre Personendaten",
+                "text": "Verschlüsselung, Hosting in der Schweiz und Ihre Rechte nach dem revDSG, einfach erklärt.",
+                "link": "Datenschutz"
+            },
+            "follow": { "title": "Folgen Sie uns", "text": "Neuigkeiten und Einblicke hinter die Kulissen von Spend.Up, auf Instagram." }
+        },
+        "copied": "Adresse kopiert",
+        "copy": "Adresse kopieren",
+        "swissTitle": "Ein Team und Daten in der Schweiz",
+        "swissText": "Hosting bei Infomaniak, in Genf",
+        "sent": {
+            "title": "Nachricht gesendet",
+            "before": "Danke, wir haben Ihre Nachricht erhalten. Wir antworten Ihnen an",
+            "after": ", in der Regel innert zwei Arbeitstagen.",
+            "again": "Eine weitere Nachricht schreiben"
+        },
+        "form": {
+            "title": "Nachricht senden",
+            "text": "Wir brauchen alle Felder, um Ihnen zu antworten.",
+            "subjectLegend": "Ihre Anfrage betrifft",
+            "name": "Vor- und Nachname",
+            "email": "E-Mail-Adresse",
+            "message": "Ihre Nachricht",
+            "consent": "Ich bin einverstanden, dass diese Angaben nur zur Beantwortung meiner Anfrage verwendet werden (siehe {link}).",
+            "consentLink": "Seite Datenschutz",
+            "website": "Website",
+            "send": "Nachricht senden",
+            "hint": "Ihre Nachricht erreicht uns direkt, ohne Ihr E-Mail-Programm zu öffnen.",
+            "sendError": "Das Senden hat nicht geklappt. Versuchen Sie es gleich nochmals oder schreiben Sie uns direkt.",
+            "openMail": "Nachricht in meinem E-Mail-Programm öffnen"
+        },
+        "subjects": {
+            "question": "Allgemeine Frage",
+            "support": "Hilfe zur Nutzung",
+            "import": "Import eines Kontoauszugs",
+            "data": "Meine Personendaten",
+            "partner": "Presse & Partnerschaften"
+        },
+        "errors": {
+            "nameRequired": "Geben Sie Ihren Namen an.",
+            "nameTooLong": "Höchstens {max} Zeichen.",
+            "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse an.",
+            "messageTooShort": "Ihre Nachricht muss mindestens {min} Zeichen lang sein.",
+            "messageTooLong": "Höchstens {max} Zeichen.",
+            "consentRequired": "Ihr Einverständnis ist nötig, damit wir Ihnen antworten können."
+        }
+    }
+}

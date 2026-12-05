@@ -8,6 +8,7 @@ import AnnounceBar from '@/components/frontpages/layout/AnnounceBar.vue';
 import Header from '@/components/frontpages/layout/Header.vue';
 import Footer from '@/components/frontpages/layout/Footer.vue';
 import LegalToc from '@/components/frontpages/legal/LegalToc.vue';
+import LegalLanguageNotice from '@/components/frontpages/legal/LegalLanguageNotice.vue';
 import { LEGAL_HOST, LEGAL_LAST_UPDATE, LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
 
 const operator = LEGAL_OPERATOR;
@@ -23,6 +24,7 @@ const host = LEGAL_HOST;
             <v-container class="max-width-1218">
                 <div class="legal-hero__icon"><BuildingIcon size="30" stroke-width="1.5" /></div>
                 <span class="legal-kicker">Qui édite Spend.Up</span>
+                <LegalLanguageNotice />
                 <h1 class="textPrimary">Mentions légales</h1>
                 <p class="text-medium-emphasis">L’éditeur du site et de l’application, son adresse et l’hébergeur du service.</p>
                 <div class="legal-hero__meta">

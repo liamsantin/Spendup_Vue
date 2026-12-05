@@ -3,27 +3,30 @@
  * Page Tarifs : même gabarit que Fonctionnalités et À propos (scss/frontpages/_page-blocks.scss).
  * Hero → 01 offres → 02 comparatif → 03 inclus pour tous → 04 questions → appel final.
  * Prix et quotas : catalogue décidé côté produit (le paiement n'est pas encore branché).
+ * Textes sous `landing.pricing` ; les prix restent ici.
  */
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { ArrowRightIcon, CheckIcon } from 'vue-tabler-icons';
 import AnnounceBar from '@/components/frontpages/layout/AnnounceBar.vue';
 import Header from '@/components/frontpages/layout/Header.vue';
 import Footer from '@/components/frontpages/layout/Footer.vue';
 import { APP_SCREENSHOTS_PATH } from '@/data/front-pages/spendup-additional-domains';
+import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+
+const { t } = useLandingI18n();
 
 type BillingPeriod = 'monthly' | 'yearly';
+type PlanCode = 'free' | 'student' | 'solo' | 'family';
 
-interface PricingPlan {
-    code: 'free' | 'student' | 'solo' | 'family';
-    name: string;
-    description: string;
+interface PlanConfig {
+    code: PlanCode;
     /** Prix TTC mensuel (CHF). 0 = gratuit. */
     priceMonthly: number;
     /** Prix TTC annuel (CHF), équivalent 9 mois (3 mois offerts). */
     priceYearly: number;
-    lead?: string;
-    features: string[];
-    cta: string;
+    /** Points listés : `[offre dont vient le texte, clé]` (Étudiant reprend ceux de Solo). */
+    features: Array<[PlanCode, string]>;
+    lead?: boolean;
     popular?: boolean;
 }
 
@@ -31,148 +34,111 @@ const billingPeriod = ref<BillingPeriod>('yearly');
 
 const subscriptionShot = `${APP_SCREENSHOTS_PATH}/subscription.webp`;
 
-const sectionIndex = [
-    { id: 'offres', number: '01', label: 'Les offres' },
-    { id: 'comparer', number: '02', label: 'Comparer' },
-    { id: 'inclus', number: '03', label: 'Inclus pour tous' },
-    { id: 'questions', number: '04', label: 'Questions' }
-];
+const sectionIndex = computed(() =>
+    [
+        { id: 'offres', number: '01', key: 'plans' },
+        { id: 'comparer', number: '02', key: 'compare' },
+        { id: 'inclus', number: '03', key: 'included' },
+        { id: 'questions', number: '04', key: 'questions' }
+    ].map((item) => ({ ...item, label: t(`landing.pricing.index.${item.key}`) }))
+);
 
-const plans: PricingPlan[] = [
+const soloFeatures: Array<[PlanCode, string]> = ['accounts', 'receipts', 'budgets', 'imports', 'currencies'].map((key) => ['solo', key]);
+
+const planConfigs: PlanConfig[] = [
     {
         code: 'free',
-        name: 'Gratuit',
-        description: 'Pour découvrir Spend.Up et suivre ses finances au quotidien.',
         priceMonthly: 0,
         priceYearly: 0,
-        features: [
-            'Jusqu’à 3 comptes',
-            'Transactions, catégories et tiers',
-            'Justificatifs PDF (30 Mo)',
-            'Partage d’un compte entre amis',
-            'Calendrier, rappels et partage',
-            '1 budget et 3 récurrences'
-        ],
-        cta: 'Commencer gratuitement'
+        features: ['accounts', 'transactions', 'receipts', 'sharing', 'calendar', 'budgets'].map((key) => ['free', key])
     },
-    {
-        code: 'student',
-        name: 'Étudiant',
-        description: 'Tout Solo, à tarif réduit. Justificatif étudiant demandé chaque année.',
-        priceMonthly: 3.9,
-        priceYearly: 35.1,
-        lead: 'Tout Solo, à tarif réduit :',
-        features: [
-            'Jusqu’à 20 comptes',
-            'Justificatifs PDF (300 Mo)',
-            'Budgets et récurrences',
-            'Imports de relevés CSV et Excel',
-            'Plusieurs devises'
-        ],
-        cta: 'Choisir Étudiant'
-    },
-    {
-        code: 'solo',
-        name: 'Solo',
-        description: 'Pour une personne, au quotidien.',
-        priceMonthly: 6.9,
-        priceYearly: 62.1,
-        lead: 'Tout Gratuit, plus :',
-        features: [
-            'Jusqu’à 20 comptes',
-            'Justificatifs PDF (300 Mo)',
-            'Budgets et récurrences',
-            'Imports de relevés CSV et Excel',
-            'Plusieurs devises'
-        ],
-        cta: 'Choisir Solo',
-        popular: true
-    },
+    { code: 'student', priceMonthly: 3.9, priceYearly: 35.1, lead: true, features: soloFeatures },
+    { code: 'solo', priceMonthly: 6.9, priceYearly: 62.1, lead: true, features: soloFeatures, popular: true },
     {
         code: 'family',
-        name: 'Famille',
-        description: 'Un payeur et un foyer jusqu’à 5 personnes, propriétaire compris.',
         priceMonthly: 15.9,
         priceYearly: 143.1,
-        lead: 'Tout Solo, plus :',
-        features: [
-            'Un foyer jusqu’à 5 membres',
-            'Les membres profitent du plan, sans payer',
-            'Jusqu’à 50 comptes',
-            'Justificatifs PDF (10 Go)',
-            'Calendriers Famille communs au foyer',
-            'Les espaces personnels restent séparés'
-        ],
-        cta: 'Choisir Famille'
+        lead: true,
+        features: ['household', 'members', 'accounts', 'receipts', 'calendars', 'separate'].map((key) => ['family', key])
     }
 ];
 
-type PlanCode = PricingPlan['code'];
+const plans = computed(() =>
+    planConfigs.map((plan) => {
+        const base = `landing.pricing.planList.${plan.code}`;
+        return {
+            ...plan,
+            name: t(`${base}.name`),
+            description: t(`${base}.description`),
+            lead: plan.lead ? t(`${base}.lead`) : undefined,
+            cta: t(`${base}.cta`),
+            features: plan.features.map(([code, key]) => t(`landing.pricing.planList.${code}.features.${key}`))
+        };
+    })
+);
+
 type CompareValue = boolean | 'limited';
 
-const comparisonRows: { label: string; values: Record<PlanCode, CompareValue> }[] = [
-    { label: 'Comptes, transactions, catégories, tiers', values: { free: true, student: true, solo: true, family: true } },
-    { label: 'Justificatifs PDF', values: { free: true, student: true, solo: true, family: true } },
-    { label: 'Partage d’un compte entre amis', values: { free: true, student: true, solo: true, family: true } },
-    { label: 'Calendrier, rappels et invitations', values: { free: true, student: true, solo: true, family: true } },
-    { label: 'Partage de calendriers, abonnement et fichiers .ics', values: { free: true, student: true, solo: true, family: true } },
-    { label: 'IBAN et numéros chiffrés (Coffre)', values: { free: true, student: true, solo: true, family: true } },
-    { label: 'Budgets et récurrences', values: { free: 'limited', student: true, solo: true, family: true } },
-    { label: 'Imports de relevés (CSV, Excel)', values: { free: false, student: true, solo: true, family: true } },
-    { label: 'Plusieurs devises', values: { free: false, student: true, solo: true, family: true } },
-    { label: 'Créer un foyer et y inviter', values: { free: false, student: false, solo: false, family: true } },
-    { label: 'Rejoindre un foyer', values: { free: true, student: true, solo: true, family: true } },
-    { label: 'Calendriers Famille (membres d’un foyer)', values: { free: true, student: true, solo: true, family: true } }
-];
+const comparisonRows = computed(() =>
+    (
+        [
+            ['basics', { free: true, student: true, solo: true, family: true }],
+            ['receipts', { free: true, student: true, solo: true, family: true }],
+            ['sharing', { free: true, student: true, solo: true, family: true }],
+            ['calendar', { free: true, student: true, solo: true, family: true }],
+            ['calendarSharing', { free: true, student: true, solo: true, family: true }],
+            ['vault', { free: true, student: true, solo: true, family: true }],
+            ['budgets', { free: 'limited', student: true, solo: true, family: true }],
+            ['imports', { free: false, student: true, solo: true, family: true }],
+            ['currencies', { free: false, student: true, solo: true, family: true }],
+            ['createHousehold', { free: false, student: false, solo: false, family: true }],
+            ['joinHousehold', { free: true, student: true, solo: true, family: true }],
+            ['familyCalendars', { free: true, student: true, solo: true, family: true }]
+        ] as Array<[string, Record<PlanCode, CompareValue>]>
+    ).map(([key, values]) => ({ key, label: t(`landing.pricing.compare.rows.${key}`), values }))
+);
 
-const quotaRows: { label: string; values: Record<PlanCode, string> }[] = [
-    { label: 'Comptes', values: { free: '3', student: '20', solo: '20', family: '50' } },
-    { label: 'Stockage des justificatifs', values: { free: '30 Mo', student: '300 Mo', solo: '300 Mo', family: '10 Go' } },
-    { label: 'Membres du foyer', values: { free: '–', student: '–', solo: '–', family: '5' } },
-    { label: 'Fichiers envoyés par heure', values: { free: '30', student: '60', solo: '60', family: '120' } }
-];
+const quotaRows = computed(() => {
+    const mb = t('landing.pricing.compare.units.mb');
+    const gb = t('landing.pricing.compare.units.gb');
+    return (
+        [
+            ['accounts', { free: '3', student: '20', solo: '20', family: '50' }],
+            ['storage', { free: `30 ${mb}`, student: `300 ${mb}`, solo: `300 ${mb}`, family: `10 ${gb}` }],
+            ['members', { free: '–', student: '–', solo: '–', family: '5' }],
+            ['uploads', { free: '30', student: '60', solo: '60', family: '120' }]
+        ] as Array<[string, Record<PlanCode, string>]>
+    ).map(([key, values]) => ({ key, label: t(`landing.pricing.compare.quotaRows.${key}`), values }));
+});
 
-const included = [
-    { title: 'Sans engagement', text: 'Vous changez d’offre ou résiliez quand vous le souhaitez.' },
-    { title: 'Sécurité complète', text: 'Double authentification et gestion des appareils, dès le Gratuit.' },
-    { title: 'Chiffré dans votre navigateur', text: 'Vos IBAN et numéros de compte sont illisibles pour tout le monde, même pour nous.' },
-    { title: 'Hébergé en Suisse', text: 'Toutes les offres, chez Infomaniak, sous la loi suisse sur la protection des données.' }
-];
+const included = computed(() =>
+    ['noCommitment', 'security', 'encrypted', 'swiss'].map((key) => ({
+        key,
+        title: t(`landing.pricing.included.items.${key}.title`),
+        text: t(`landing.pricing.included.items.${key}.text`)
+    }))
+);
 
-const questions = [
-    {
-        title: 'Qui paie dans un foyer ?',
-        text: 'Seul le propriétaire du foyer a besoin de l’offre Famille. Les membres le rejoignent avec leur propre compte, même gratuit, et profitent de son plan sur les ressources du foyer.'
-    },
-    {
-        title: 'Comment fonctionne l’offre Étudiant ?',
-        text: 'Elle donne exactement les mêmes droits que Solo, à prix réduit. Un justificatif est demandé chaque année : carte étudiante, certificat de scolarité ou adresse e-mail de votre école. À son expiration, l’abonnement passe au tarif Solo.'
-    },
-    {
-        title: 'Le partage entre amis est-il payant ?',
-        text: 'Non. Partager un compte avec un ami est inclus dès l’offre Gratuit. L’offre Famille sert à réunir un foyer entier sous un même plan.'
-    },
-    {
-        title: 'Le calendrier est-il inclus dans toutes les offres ?',
-        text: 'Oui. Événements, rappels, invitations, partage, lien d’abonnement et fichiers .ics sont inclus dès l’offre Gratuit. Les calendriers Famille demandent un foyer : seul son propriétaire a l’offre Famille, les membres le rejoignent même avec un compte gratuit.'
-    },
-    {
-        title: 'Que se passe-t-il si je résilie ?',
-        text: 'Vos données restent consultables. Les fonctionnalités des offres payantes passent simplement en lecture seule.'
-    }
-];
+const questions = computed(() =>
+    ['household', 'student', 'friends', 'calendar', 'cancel'].map((key) => ({
+        key,
+        title: t(`landing.pricing.questions.items.${key}.title`),
+        text: t(`landing.pricing.questions.items.${key}.text`)
+    }))
+);
 
+/** Montant à deux décimales, avec le séparateur de la langue (virgule en français, point ailleurs). */
 function formatChf(value: number): string {
-    return value.toFixed(2).replace('.', ',');
+    return value.toFixed(2).replace('.', t('landing.pricing.plans.decimal'));
 }
 
-function displayedPrice(plan: PricingPlan): string {
+function displayedPrice(plan: Pick<PlanConfig, 'priceMonthly' | 'priceYearly'>): string {
     if (plan.priceMonthly === 0) return '0';
     const monthlyPrice = billingPeriod.value === 'yearly' ? plan.priceYearly / 12 : plan.priceMonthly;
     return formatChf(monthlyPrice);
 }
 
-function yearlyTotal(plan: PricingPlan): string {
+function yearlyTotal(plan: Pick<PlanConfig, 'priceYearly'>): string {
     return formatChf(plan.priceYearly);
 }
 </script>
@@ -188,11 +154,11 @@ function yearlyTotal(plan: PricingPlan): string {
                     <div class="s-grid page-hero__grid">
                         <div class="page-hero__copy">
                             <h1 class="s-display su-hero-in">
-                                Commencez gratuitement. <span class="s-primary">Évoluez à votre rythme.</span>
+                                {{ t('landing.pricing.hero.title') }}
+                                <span class="s-primary">{{ t('landing.pricing.hero.titleAccent') }}</span>
                             </h1>
                             <p class="s-lead su-hero-in" style="--su-in-delay: 120ms">
-                                Quatre offres simples, en francs suisses et sans engagement. La sécurité et l’hébergement en Suisse sont
-                                inclus dans chacune.
+                                {{ t('landing.pricing.hero.lead') }}
                             </p>
                             <div class="s-actions su-hero-in" style="--su-in-delay: 180ms">
                                 <v-btn
@@ -202,11 +168,15 @@ function yearlyTotal(plan: PricingPlan): string {
                                     class="text-none"
                                     :href="$crossHref('app', '/auth?tab=register')"
                                 >
-                                    Commencer gratuitement
+                                    {{ t('landing.common.startFree') }}
                                     <ArrowRightIcon size="18" class="ms-3" />
                                 </v-btn>
                             </div>
-                            <ol class="page-hero__index su-hero-in" style="--su-in-delay: 240ms" aria-label="Sections de la page">
+                            <ol
+                                class="page-hero__index su-hero-in"
+                                style="--su-in-delay: 240ms"
+                                :aria-label="t('landing.common.sectionsLabel')"
+                            >
                                 <li v-for="item in sectionIndex" :key="item.id">
                                     <a :href="`#${item.id}`"
                                         ><b>{{ item.number }}</b> {{ item.label }}</a
@@ -218,12 +188,12 @@ function yearlyTotal(plan: PricingPlan): string {
                         <figure class="s-figure page-hero__visual su-hero-visual-in" style="--su-in-delay: 160ms">
                             <img
                                 :src="subscriptionShot"
-                                alt="Page Abonnement de Spend.Up : plan courant, fonctionnalités incluses et quotas"
+                                :alt="t('landing.pricing.hero.alt')"
                                 width="2160"
                                 height="1350"
                                 fetchpriority="high"
                             />
-                            <figcaption>Votre offre, ses fonctionnalités et vos quotas, toujours visibles dans l’application.</figcaption>
+                            <figcaption>{{ t('landing.pricing.hero.caption') }}</figcaption>
                         </figure>
                     </div>
                 </div>
@@ -234,10 +204,10 @@ function yearlyTotal(plan: PricingPlan): string {
                 <div class="s-container">
                     <div class="s-grid page-block__grid">
                         <div v-reveal class="page-block__intro">
-                            <span class="s-kicker"><b>01</b> Les offres</span>
-                            <h2 class="s-h2">Quatre offres, sans engagement.</h2>
-                            <p>Payez au mois, ou à l’année avec trois mois offerts. Les prix s’entendent TTC.</p>
-                            <div class="billing-switch" role="group" aria-label="Période de facturation">
+                            <span class="s-kicker"><b>01</b> {{ t('landing.pricing.index.plans') }}</span>
+                            <h2 class="s-h2">{{ t('landing.pricing.plans.title') }}</h2>
+                            <p>{{ t('landing.pricing.plans.text') }}</p>
+                            <div class="billing-switch" role="group" :aria-label="t('landing.pricing.plans.billingLabel')">
                                 <button
                                     type="button"
                                     class="billing-switch__option"
@@ -245,7 +215,7 @@ function yearlyTotal(plan: PricingPlan): string {
                                     :aria-pressed="billingPeriod === 'monthly'"
                                     @click="billingPeriod = 'monthly'"
                                 >
-                                    Mensuel
+                                    {{ t('landing.pricing.plans.monthly') }}
                                 </button>
                                 <button
                                     type="button"
@@ -254,8 +224,8 @@ function yearlyTotal(plan: PricingPlan): string {
                                     :aria-pressed="billingPeriod === 'yearly'"
                                     @click="billingPeriod = 'yearly'"
                                 >
-                                    Annuel
-                                    <span class="billing-switch__saving">3 mois offerts</span>
+                                    {{ t('landing.pricing.plans.yearly') }}
+                                    <span class="billing-switch__saving">{{ t('landing.pricing.plans.saving') }}</span>
                                 </button>
                             </div>
                         </div>
@@ -270,26 +240,26 @@ function yearlyTotal(plan: PricingPlan): string {
                                 >
                                     <div class="plan-card__header">
                                         <h3 class="plan-card__name">{{ plan.name }}</h3>
-                                        <span v-if="plan.popular" class="plan-card__badge">Le plus choisi</span>
+                                        <span v-if="plan.popular" class="plan-card__badge">{{ t('landing.pricing.plans.popular') }}</span>
                                     </div>
                                     <p class="plan-card__description">{{ plan.description }}</p>
 
                                     <div class="plan-card__price">
                                         <template v-if="plan.priceMonthly === 0">
-                                            <span class="plan-card__amount">Gratuit</span>
-                                            <span class="plan-card__price-note">pour toujours</span>
+                                            <span class="plan-card__amount">{{ t('landing.pricing.plans.free') }}</span>
+                                            <span class="plan-card__price-note">{{ t('landing.pricing.plans.forever') }}</span>
                                         </template>
                                         <template v-else>
                                             <div>
-                                                <span class="plan-card__currency">Fr.</span>
+                                                <span class="plan-card__currency">{{ t('landing.pricing.plans.currency') }}</span>
                                                 <span class="plan-card__amount">{{ displayedPrice(plan) }}</span>
-                                                <span class="plan-card__period">/mois</span>
+                                                <span class="plan-card__period">{{ t('landing.pricing.plans.perMonth') }}</span>
                                             </div>
                                             <span class="plan-card__price-note">
                                                 {{
                                                     billingPeriod === 'yearly'
-                                                        ? `Facturé ${yearlyTotal(plan)} Fr. par an`
-                                                        : 'Facturé chaque mois'
+                                                        ? t('landing.pricing.plans.billedYearly', { amount: yearlyTotal(plan) })
+                                                        : t('landing.pricing.plans.billedMonthly')
                                                 }}
                                             </span>
                                         </template>
@@ -326,9 +296,9 @@ function yearlyTotal(plan: PricingPlan): string {
                 <div class="s-container">
                     <div class="s-grid page-block__grid">
                         <div v-reveal class="page-block__intro">
-                            <span class="s-kicker"><b>02</b> Comparer</span>
-                            <h2 class="s-h2">Fonctionnalités et quotas, offre par offre.</h2>
-                            <p>Étudiant et Solo donnent exactement les mêmes droits : seul le prix change.</p>
+                            <span class="s-kicker"><b>02</b> {{ t('landing.pricing.index.compare') }}</span>
+                            <h2 class="s-h2">{{ t('landing.pricing.compare.title') }}</h2>
+                            <p>{{ t('landing.pricing.compare.text') }}</p>
                         </div>
 
                         <div v-reveal class="page-block__body">
@@ -337,7 +307,7 @@ function yearlyTotal(plan: PricingPlan): string {
                                     <thead>
                                         <tr>
                                             <th scope="col" class="compare-table__feature-col">
-                                                <span class="sr-only">Fonctionnalité</span>
+                                                <span class="sr-only">{{ t('landing.pricing.compare.feature') }}</span>
                                             </th>
                                             <th
                                                 v-for="plan in plans"
@@ -351,33 +321,37 @@ function yearlyTotal(plan: PricingPlan): string {
                                     </thead>
                                     <tbody>
                                         <tr class="compare-table__group">
-                                            <th scope="colgroup" :colspan="plans.length + 1">Fonctionnalités</th>
+                                            <th scope="colgroup" :colspan="plans.length + 1">
+                                                {{ t('landing.pricing.compare.features') }}
+                                            </th>
                                         </tr>
-                                        <tr v-for="row in comparisonRows" :key="row.label">
+                                        <tr v-for="row in comparisonRows" :key="row.key">
                                             <th scope="row">{{ row.label }}</th>
                                             <td
                                                 v-for="plan in plans"
-                                                :key="`${row.label}-${plan.code}`"
+                                                :key="`${row.key}-${plan.code}`"
                                                 :class="{ 'compare-table__plan--popular': plan.popular }"
                                             >
                                                 <template v-if="row.values[plan.code] === true">
                                                     <CheckIcon size="17" stroke-width="2.6" aria-hidden="true" />
-                                                    <span class="sr-only">Inclus</span>
+                                                    <span class="sr-only">{{ t('landing.pricing.compare.included') }}</span>
                                                 </template>
                                                 <span v-else-if="row.values[plan.code] === 'limited'" class="compare-table__limited">
-                                                    Limité
+                                                    {{ t('landing.pricing.compare.limited') }}
                                                 </span>
-                                                <span v-else class="compare-table__no">–<span class="sr-only"> Non inclus</span></span>
+                                                <span v-else class="compare-table__no"
+                                                    >–<span class="sr-only"> {{ t('landing.pricing.compare.notIncluded') }}</span></span
+                                                >
                                             </td>
                                         </tr>
                                         <tr class="compare-table__group">
-                                            <th scope="colgroup" :colspan="plans.length + 1">Quotas</th>
+                                            <th scope="colgroup" :colspan="plans.length + 1">{{ t('landing.pricing.compare.quotas') }}</th>
                                         </tr>
-                                        <tr v-for="row in quotaRows" :key="row.label">
+                                        <tr v-for="row in quotaRows" :key="row.key">
                                             <th scope="row">{{ row.label }}</th>
                                             <td
                                                 v-for="plan in plans"
-                                                :key="`${row.label}-${plan.code}`"
+                                                :key="`${row.key}-${plan.code}`"
                                                 class="compare-table__quota"
                                                 :class="{ 'compare-table__plan--popular': plan.popular }"
                                             >
@@ -397,17 +371,17 @@ function yearlyTotal(plan: PricingPlan): string {
                 <div class="s-container">
                     <div class="s-grid page-block__grid">
                         <div v-reveal class="page-block__intro">
-                            <span class="s-kicker"><b>03</b> Inclus pour tous</span>
-                            <h2 class="s-h2">Simple aujourd’hui. Flexible demain.</h2>
-                            <p>Ce qui protège vos données ne dépend jamais de l’offre choisie.</p>
+                            <span class="s-kicker"><b>03</b> {{ t('landing.pricing.index.included') }}</span>
+                            <h2 class="s-h2">{{ t('landing.pricing.included.title') }}</h2>
+                            <p>{{ t('landing.pricing.included.text') }}</p>
                             <RouterLink to="/protection-des-donnees" class="page-block__link">
-                                Protection des données <ArrowRightIcon size="14" />
+                                {{ t('landing.common.dataProtection') }} <ArrowRightIcon size="14" />
                             </RouterLink>
                         </div>
 
                         <div v-reveal class="page-block__body">
                             <ul class="page-block__list">
-                                <li v-for="item in included" :key="item.title">
+                                <li v-for="item in included" :key="item.key">
                                     <h3>{{ item.title }}</h3>
                                     <p>{{ item.text }}</p>
                                 </li>
@@ -422,15 +396,17 @@ function yearlyTotal(plan: PricingPlan): string {
                 <div class="s-container">
                     <div class="s-grid page-block__grid">
                         <div v-reveal class="page-block__intro">
-                            <span class="s-kicker"><b>04</b> Questions</span>
-                            <h2 class="s-h2">Les réponses avant de choisir.</h2>
-                            <p>Une autre question ? Écrivez-nous, nous répondons rapidement.</p>
-                            <RouterLink to="/contact" class="page-block__link">Nous contacter <ArrowRightIcon size="14" /></RouterLink>
+                            <span class="s-kicker"><b>04</b> {{ t('landing.pricing.index.questions') }}</span>
+                            <h2 class="s-h2">{{ t('landing.pricing.questions.title') }}</h2>
+                            <p>{{ t('landing.pricing.questions.text') }}</p>
+                            <RouterLink to="/contact" class="page-block__link"
+                                >{{ t('landing.pricing.questions.contact') }} <ArrowRightIcon size="14"
+                            /></RouterLink>
                         </div>
 
                         <div v-reveal class="page-block__body">
                             <ul class="page-block__list page-block__list--single">
-                                <li v-for="question in questions" :key="question.title">
+                                <li v-for="question in questions" :key="question.key">
                                     <h3>{{ question.title }}</h3>
                                     <p>{{ question.text }}</p>
                                 </li>
@@ -443,12 +419,14 @@ function yearlyTotal(plan: PricingPlan): string {
             <section class="page-final">
                 <div class="s-container">
                     <div v-reveal class="s-grid page-final__grid">
-                        <h2 class="page-final__title s-display">Votre vision financière <span>commence aujourd’hui.</span></h2>
+                        <h2 class="page-final__title s-display">
+                            {{ t('landing.pricing.final.title') }} <span>{{ t('landing.pricing.final.titleAccent') }}</span>
+                        </h2>
                         <div class="page-final__side">
-                            <p>Créez votre espace gratuitement. Aucune carte bancaire demandée.</p>
+                            <p>{{ t('landing.pricing.final.text') }}</p>
                             <div class="s-actions">
                                 <v-btn color="white" size="x-large" flat class="text-none" :href="$crossHref('app', '/auth?tab=register')">
-                                    Créer mon espace
+                                    {{ t('landing.common.createSpace') }}
                                     <ArrowRightIcon size="18" class="ms-3" />
                                 </v-btn>
                             </div>

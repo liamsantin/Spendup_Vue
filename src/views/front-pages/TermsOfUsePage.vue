@@ -4,6 +4,7 @@ import AnnounceBar from '@/components/frontpages/layout/AnnounceBar.vue';
 import Header from '@/components/frontpages/layout/Header.vue';
 import Footer from '@/components/frontpages/layout/Footer.vue';
 import LegalToc from '@/components/frontpages/legal/LegalToc.vue';
+import LegalLanguageNotice from '@/components/frontpages/legal/LegalLanguageNotice.vue';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { LEGAL_LAST_UPDATE, LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
 
@@ -19,6 +20,7 @@ const operator = LEGAL_OPERATOR;
             <v-container class="max-width-1218">
                 <div class="legal-hero__icon"><FileTextIcon size="30" stroke-width="1.5" /></div>
                 <span class="legal-kicker">Accès et utilisation de Spend.Up</span>
+                <LegalLanguageNotice />
                 <h1 class="textPrimary">Conditions d’utilisation</h1>
                 <p class="text-medium-emphasis">
                     Les règles essentielles pour utiliser Spend.Up de manière sûre, responsable et transparente.
