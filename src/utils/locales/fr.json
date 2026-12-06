@@ -3739,7 +3739,9 @@
                 "category": "Catégorie du foyer : le même classement pour tous les membres. Éteinte par défaut.",
                 "tier": "Tiers du foyer, en plus de vos tiers personnels.",
                 "rule": "La règle ne s'applique qu'aux comptes du foyer.",
-                "recurrence": "Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut."
+                "recurrence": "Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.",
+                "asset": "Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.",
+                "liability": "Crédit ou hypothèque du foyer, rattaché à un bien du foyer. Éteint par défaut."
             }
         },
         "plan": {
@@ -6229,6 +6231,10 @@
             "asOf": "au {date}",
             "since": "{delta} depuis le {date}",
             "noSnapshot": "Aucun snapshot pour comparer"
+        },
+        "household": {
+            "title": "Patrimoine du foyer",
+            "note": "Compté une fois, identique pour chaque membre. Absent de votre patrimoine personnel."
         },
         "figs": {
             "label": "Chiffres clés du patrimoine",

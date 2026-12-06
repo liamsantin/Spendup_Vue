@@ -1225,11 +1225,11 @@ export function pageOf<T>(items: T[], query: URLSearchParams, pageSizeDefault = 
 }
 
 export function netWorthOverview(): NetWorthOverview {
-    const accounts = db.accounts.filter((item) => item.isActive);
+    const accounts = db.accounts.filter((item) => item.isActive && !item.isFamily);
     const totalAccounts = roundMoney(accounts.reduce((sum, item) => sum + (item.currentBalance ?? 0), 0));
-    const assets = db.assets.filter((item) => item.isActive);
+    const assets = db.assets.filter((item) => item.isActive && !item.isFamily);
     const totalAssets = roundMoney(assets.reduce((sum, item) => sum + item.estimatedValue, 0));
-    const activeLiabilities = db.liabilities.filter((item) => item.status === 'active');
+    const activeLiabilities = db.liabilities.filter((item) => item.status === 'active' && !item.isFamily);
     const totalLiabilities = roundMoney(activeLiabilities.reduce((sum, item) => sum + item.remainingAmount, 0));
     const investments = roundMoney(
         accounts
@@ -1295,7 +1295,8 @@ export function netWorthOverview(): NetWorthOverview {
             periode: shiftYmd('2026-10-01', monthShift),
             netWorth: totalAccounts + totalAssets - totalLiabilities - 1200,
             delta: 1200
-        }
+        },
+        household: null
     };
 }
 

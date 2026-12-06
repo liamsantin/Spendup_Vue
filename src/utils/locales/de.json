@@ -3743,7 +3743,9 @@
                 "category": "Haushaltskategorie: dieselbe Einordnung für alle Mitglieder. Standardmässig aus.",
                 "tier": "Haushaltspartner, zusätzlich zu Ihren eigenen.",
                 "rule": "Die Regel gilt nur für Haushaltskonten.",
-                "recurrence": "Miete, Lohn oder Versicherung des Haushalts, auf einem Haushaltskonto. Standardmäßig aus."
+                "recurrence": "Miete, Lohn oder Versicherung des Haushalts, auf einem Haushaltskonto. Standardmäßig aus.",
+                "asset": "Vermögenswert oder Wohnung des Haushalts. Ein Sparkonto nur mit einem Haushaltskonto. Standardmäßig aus.",
+                "liability": "Kredit oder Hypothek des Haushalts, an einen Haushaltsvermögenswert gebunden. Standardmäßig aus."
             }
         },
         "plan": {
@@ -6249,6 +6251,10 @@
             "asOf": "per {date}",
             "since": "{delta} seit {date}",
             "noSnapshot": "Kein Snapshot zum Vergleichen"
+        },
+        "household": {
+            "title": "Vermögen des Haushalts",
+            "note": "Einmal gezählt, gleich für jedes Mitglied. Nicht in Ihrem persönlichen Vermögen."
         },
         "figs": {
             "label": "Kennzahlen des Vermögens",

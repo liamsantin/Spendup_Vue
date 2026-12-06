@@ -55,6 +55,12 @@ function negative(amount: number): string {
 const asOfLabel = computed(() => (overview.value?.asOf ? formatCalendarDate(overview.value.asOf, locale.value) : ''));
 const hero = computed(() => splitHeroAmount(overview.value?.netWorth ?? 0, currency.value, locale.value));
 
+const household = computed(() => overview.value?.household ?? null);
+const householdAmount = computed(() => {
+    const block = household.value;
+    if (!block) return '';
+    return formatNetWorthAmount(block.netWorth, block.currency, locale.value);
+});
 const lastSnapshot = computed(() => overview.value?.lastSnapshot ?? null);
 const deltaText = computed(() => {
     const last = lastSnapshot.value;
@@ -238,6 +244,12 @@ async function onRetry() {
                 </div>
             </section>
 
+            <section v-if="household" class="nw-household" :aria-label="t('netWorthPage.household.title')">
+                <p class="nw-household__label">{{ t('netWorthPage.household.title') }}</p>
+                <p class="nw-household__num">{{ householdAmount }} {{ household.currency }}</p>
+                <p class="nw-household__note">{{ t('netWorthPage.household.note') }}</p>
+            </section>
+
             <!-- ── devises exclues ── -->
             <AppAlert v-if="excludedText" type="warning">{{ excludedText }}</AppAlert>
 
@@ -360,6 +372,32 @@ async function onRetry() {
 </template>
 
 <style scoped>
+.nw-household {
+    margin: 8px 0 28px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line, rgba(0, 0, 0, 0.08));
+}
+
+.nw-household__label {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gray);
+}
+
+.nw-household__num {
+    margin: 4px 0 0;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.nw-household__note {
+    margin: 4px 0 0;
+    color: var(--gray);
+    font-size: 14px;
+}
+
 /* Page éditoriale : aucune carte, blocs séparés par l'espace (56 px) et les filets.
    La mise en page suit la largeur réelle du corps (conteneur) : la sidebar en mange une partie. */
 .nw {

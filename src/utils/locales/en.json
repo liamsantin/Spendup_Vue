@@ -3734,7 +3734,9 @@
                 "category": "Household category: the same classification for every member. Off by default.",
                 "tier": "Household counterparty, in addition to your own.",
                 "rule": "The rule applies only to household accounts.",
-                "recurrence": "Household rent, salary or insurance, on a household account. Off by default."
+                "recurrence": "Household rent, salary or insurance, on a household account. Off by default.",
+                "asset": "A household asset or home. Linked savings must use a household account. Off by default.",
+                "liability": "A household loan or mortgage, linked to a household asset. Off by default."
             }
         },
         "plan": {
@@ -6224,6 +6226,10 @@
             "asOf": "as of {date}",
             "since": "{delta} since {date}",
             "noSnapshot": "No snapshot to compare with yet"
+        },
+        "household": {
+            "title": "Household wealth",
+            "note": "Counted once, the same for every member. Left out of your personal wealth."
         },
         "figs": {
             "label": "Wealth key figures",

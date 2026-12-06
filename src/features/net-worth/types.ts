@@ -48,6 +48,23 @@ export type NetWorthOverview = {
     friendsBalance: NetWorthFriendsBalance;
     excluded: NetWorthExcluded[];
     lastSnapshot: NetWorthLastSnapshot | null;
+    /** Total du foyer, compté une fois. `null` sans foyer. Absent des anciens calculs. */
+    household?: NetWorthHousehold | null;
+};
+
+/** Bloc foyer de `GET /api/net-worth` : même montant pour chaque membre, hors du total personnel. */
+export type NetWorthHousehold = {
+    currency: string;
+    totalAccounts: number;
+    totalAssets: number;
+    totalLiabilities: number;
+    netWorth: number;
+    investments: number;
+    investmentsWithoutQuote: number;
+    accountsByType: NetWorthBucket[];
+    assetsByType: NetWorthBucket[];
+    liabilitiesByType: NetWorthBucket[];
+    excluded: NetWorthExcluded[];
 };
 
 /** Snapshot mensuel (`periode` = 1er du mois). `savingsRate` en %, `null` sans revenu. */

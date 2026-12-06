@@ -5,6 +5,7 @@ import type {
     NetWorthBucket,
     NetWorthEvolutionPoint,
     NetWorthExcluded,
+    NetWorthHousehold,
     NetWorthLastSnapshot,
     NetWorthOverview,
     NetWorthSnapshot,
@@ -111,7 +112,25 @@ export function normalizeOverview(raw: Partial<NetWorthOverview> | null | undefi
         liabilitiesByType: normalizeBuckets(source.liabilitiesByType),
         friendsBalance: { receivable: toNumber(friends.receivable), payable: toNumber(friends.payable) },
         excluded: normalizeExcluded(source.excluded),
-        lastSnapshot: normalizeLastSnapshot(source.lastSnapshot)
+        lastSnapshot: normalizeLastSnapshot(source.lastSnapshot),
+        household: normalizeHousehold(source.household)
+    };
+}
+
+function normalizeHousehold(raw: NetWorthHousehold | null | undefined): NetWorthHousehold | null {
+    if (!raw || typeof raw !== 'object') return null;
+    return {
+        currency: toText(raw.currency, userCurrency()),
+        totalAccounts: toNumber(raw.totalAccounts),
+        totalAssets: toNumber(raw.totalAssets),
+        totalLiabilities: toNumber(raw.totalLiabilities),
+        netWorth: toNumber(raw.netWorth),
+        investments: toNumber(raw.investments),
+        investmentsWithoutQuote: toNumber(raw.investmentsWithoutQuote),
+        accountsByType: normalizeBuckets(raw.accountsByType),
+        assetsByType: normalizeBuckets(raw.assetsByType),
+        liabilitiesByType: normalizeBuckets(raw.liabilitiesByType),
+        excluded: normalizeExcluded(raw.excluded)
     };
 }
 

@@ -9,6 +9,7 @@ import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { todayYmdInTimeZone } from '@/features/accounts/format';
 import { useAssetsStore } from '@/features/assets';
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
 import { formatLiabilityAmount } from '@/features/liabilities/format';
 import { useLiabilitiesStore } from '@/features/liabilities/stores/liabilities-store';
 import { formatPlannedAmount } from '@/features/recurring-payments/format';
@@ -69,7 +70,9 @@ const assetItems = computed(() => {
     const preferred = form.type === 'hypotheque' ? 'immobilier' : form.type === 'leasing' ? 'vehicule' : null;
     const items = assetsStore
         .allKnownItems()
-        .filter((asset) => asset.isActive || asset.publicId === currentId)
+        .filter(
+            (asset) => (form.family ? asset.isFamily === true : asset.isFamily !== true) && (asset.isActive || asset.publicId === currentId)
+        )
         .sort((a, b) => Number(b.type === preferred) - Number(a.type === preferred) || a.name.localeCompare(b.name))
         .map((asset) => ({ title: `${asset.name} · ${t(`assetsPage.types.${asset.type}`)}`, value: asset.publicId }));
     return [...none, ...items];
@@ -81,7 +84,11 @@ const expenseItems = computed(() => {
     const currentId = form.recurringExpensePublicId;
     const rank = (type: string) => (type === 'leasing' || type === 'credit' ? 0 : 1);
     const items = [...recurringStore.expenses]
-        .filter((expense) => expense.isActive || expense.publicId === currentId)
+        .filter(
+            (expense) =>
+                (form.family ? expense.isFamily === true : expense.isFamily !== true) &&
+                (expense.isActive || expense.publicId === currentId)
+        )
         .sort((a, b) => rank(a.expenseType) - rank(b.expenseType) || a.name.localeCompare(b.name))
         .map((expense) => ({
             title: `${expense.name} · ${formatPlannedAmount(expense.plannedAmount, expense.currency, locale.value)}`,
@@ -159,6 +166,12 @@ watch(
     }
 );
 
+function setFamilyShared(value: boolean) {
+    form.family = value;
+    if (!assetItems.value.some((item) => item.value === form.assetPublicId)) form.assetPublicId = '';
+    if (!expenseItems.value.some((item) => item.value === form.recurringExpensePublicId)) form.recurringExpensePublicId = '';
+}
+
 async function onSave() {
     if (isEdit.value && !canSave.value) return;
     localError.message = null;
@@ -198,6 +211,7 @@ async function onSave() {
             {{ localError.message }}
         </AppAlert>
 
+        <FamilyShareSwitch v-if="!isEdit" :model-value="form.family" kind="liability" @update:model-value="setFamilyShared" />
         <LiabilityForm
             :form="form"
             :is-edit="isEdit"

@@ -1645,6 +1645,7 @@ function createAsset(body: CreateAssetPayload) {
         isActive: true,
         lastValuationDate: null,
         isValueFromAccount: false,
+        isFamily: body.family === true,
         ...blankAssetDetails(),
         createdAt: stamp(),
         updatedAt: null

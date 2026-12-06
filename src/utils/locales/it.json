@@ -3743,7 +3743,9 @@
                 "category": "Categoria del nucleo: la stessa classificazione per tutti i membri. Spenta per impostazione predefinita.",
                 "tier": "Controparte del nucleo, oltre alle tue.",
                 "rule": "La regola si applica solo ai conti del nucleo.",
-                "recurrence": "Affitto, stipendio o assicurazione del nucleo, su un conto del nucleo. Spenta per default."
+                "recurrence": "Affitto, stipendio o assicurazione del nucleo, su un conto del nucleo. Spenta per default.",
+                "asset": "Bene o abitazione del nucleo. Un risparmio si collega solo a un conto del nucleo. Spento per default.",
+                "liability": "Credito o ipoteca del nucleo, collegato a un bene del nucleo. Spento per default."
             }
         },
         "plan": {
@@ -6249,6 +6251,10 @@
             "asOf": "al {date}",
             "since": "{delta} dal {date}",
             "noSnapshot": "Nessuno snapshot per il confronto"
+        },
+        "household": {
+            "title": "Patrimonio del nucleo",
+            "note": "Contato una volta, uguale per ogni membro. Assente dal patrimonio personale."
         },
         "figs": {
             "label": "Cifre chiave del patrimonio",

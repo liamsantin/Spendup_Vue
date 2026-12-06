@@ -533,7 +533,8 @@ function createLiability(body: unknown) {
         residualValue: (raw.residualValue as number | null) ?? null,
         recurringExpensePublicId: (raw.recurringExpensePublicId as string | null) ?? null,
         recurringExpenseName: null,
-        amortizationPerDue: (raw.amortizationPerDue as number | null) ?? null
+        amortizationPerDue: (raw.amortizationPerDue as number | null) ?? null,
+        isFamily: raw.family === true
     });
     demoDb().liabilities.unshift(created);
     return created;
