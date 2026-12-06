@@ -1283,6 +1283,7 @@
                 "remove": "Retirer"
             },
             "allExpenses": "Toutes les dépenses",
+            "familyCategoryHint": "Catégorie du foyer, ou aucune : l’enveloppe compte alors toutes les dépenses des comptes communs.",
             "createCategory": "Créer une catégorie",
             "createCategoryNamed": "Créer « {name} »",
             "pauseHint": "Plus d’alertes. Le progrès reste calculé si la période est en cours.",
@@ -2103,6 +2104,12 @@
         "seeTransactions": "Voir les dépenses du mois",
         "categoryTransactions": "Voir les dépenses « {name} » du mois",
         "notes": "À savoir"
+    },
+    "flowScope": {
+        "label": "Périmètre",
+        "visible": "Tout ce que je vois",
+        "personnel": "Personnel",
+        "foyer": "Foyer"
     },
     "spendingKinds": {
         "obligatoire": "Obligatoire",

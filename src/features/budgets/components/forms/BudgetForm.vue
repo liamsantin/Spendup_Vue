@@ -171,7 +171,7 @@ function onCategoryCreated(category: Category) {
             </div>
         </div>
 
-        <div v-if="!form.family" class="budget-form__row">
+        <div class="budget-form__row">
             <label for="budget-form-category" class="budget-form__label">{{ t('budgetsPage.form.fields.category') }}</label>
             <div class="budget-form__field">
                 <AppSelect
@@ -190,6 +190,7 @@ function onCategoryCreated(category: Category) {
                         categoryCreateOpen = true;
                     "
                 />
+                <p v-if="form.family" class="text-caption text-medium-emphasis mb-0 mt-1">{{ t('budgetsPage.form.familyCategoryHint') }}</p>
             </div>
         </div>
 
@@ -214,6 +215,7 @@ function onCategoryCreated(category: Category) {
             v-model="categoryCreateOpen"
             default-type="depense"
             :default-name="categoryCreateName"
+            :default-family="form.family === true"
             @saved="onCategoryCreated"
         />
     </div>

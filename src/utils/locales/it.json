@@ -1283,6 +1283,7 @@
                 "remove": "Rimuovi"
             },
             "allExpenses": "Tutte le spese",
+            "familyCategoryHint": "Categoria del nucleo, oppure nessuna: il budget conta allora tutte le spese dei conti comuni.",
             "createCategory": "Crea una categoria",
             "createCategoryNamed": "Crea «{name}»",
             "pauseHint": "Niente più avvisi. L'avanzamento resta calcolato se il periodo è in corso.",
@@ -2112,6 +2113,12 @@
         "seeTransactions": "Vedi le spese del mese",
         "categoryTransactions": "Vedi le spese «{name}» del mese",
         "notes": "Da sapere"
+    },
+    "flowScope": {
+        "label": "Perimetro",
+        "visible": "Tutto ciò che vedo",
+        "personnel": "Personale",
+        "foyer": "Nucleo"
     },
     "spendingKinds": {
         "obligatoire": "Necessario",

@@ -278,7 +278,16 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (path === '/api/tax-natures/suggest-from-rules' && method === 'GET')
         return ok({ taxNature: null, rulePublicId: null, ruleName: null });
     if (path === '/api/insights/month' && method === 'GET')
-        return ok(demoMonthInsights(db, query.get('month'), query.get('currency'), query.get('to')));
+        return ok(
+            demoMonthInsights(
+                db,
+                query.get('month'),
+                query.get('currency'),
+                query.get('to'),
+                db.settings.financialMonthStartDay,
+                query.get('scope')
+            )
+        );
     if (path === '/api/forecasts/year' && method === 'GET') return ok(demoYearForecast(db, query.get('year'), query.get('currency')));
     if (path === '/api/insurance/lamal-comparison/context' && method === 'GET')
         return ok(demoLamalContext(db, query.get('year') ? Number(query.get('year')) : null, query.get('child') === 'true'));
@@ -569,7 +578,7 @@ function listTransactions(query: URLSearchParams) {
         const { inScope, inCategory } = budgetMatchers(db, budget);
         const out = query.get('budgetScope') === 'out';
         // « out » : dépenses de la période qu'on peut ajouter à un budget personnel catégorisé
-        const canAdd = !budget.isFamily && !!budget.categoryPublicId;
+        const canAdd = !!budget.categoryPublicId;
         items = items.filter(
             (tx) =>
                 tx.type === 'depense' && inScope(tx) && (out ? canAdd && !inCategory(tx.categoryPublicId) : inCategory(tx.categoryPublicId))
@@ -1386,7 +1395,20 @@ function demoRollover(mode: BudgetRollover, current: Budget | null, periodStart:
     return { rollover: mode, rolloverSince: since, carriedAmount: current?.carriedAmount ?? 0 };
 }
 
+function assertBudgetCategory(family: boolean, categoryPublicId: string | null | undefined) {
+    if (!categoryPublicId) return;
+    const category = findCategory(categoryPublicId);
+    if (family && category.isFamily !== true) {
+        throw new AppError("Un budget du foyer ne peut être rattaché qu'à une catégorie du foyer.", 400);
+    }
+    if (!family && category.isFamily === true) {
+        throw new AppError('Un budget personnel ne peut pas être rattaché à une catégorie du foyer.', 400);
+    }
+}
+
 function createBudget(body: CreateBudgetPayload) {
+    const family = body.family === true && demoDb().family != null;
+    assertBudgetCategory(family, body.categoryPublicId);
     const bounds = periodBounds(body.periode, body.startDate);
     const created = {
         publicId: createPublicId(),
@@ -1405,7 +1427,7 @@ function createBudget(body: CreateBudgetPayload) {
         isCurrent: true,
         createdAt: stamp(),
         updatedAt: null,
-        isFamily: body.family === true && demoDb().family != null,
+        isFamily: family,
         ...demoRollover(body.rollover ?? 'aucun', null, bounds.periodStart)
     };
     demoDb().budgets.push(created);
@@ -1415,6 +1437,7 @@ function createBudget(body: CreateBudgetPayload) {
 
 function updateBudget(id: string, body: UpdateBudgetPayload) {
     const item = findBudget(id);
+    assertBudgetCategory(item.isFamily === true, body.categoryPublicId);
     const bounds = periodBounds(body.periode, body.startDate);
     item.name = body.name;
     item.limitAmount = body.limitAmount;

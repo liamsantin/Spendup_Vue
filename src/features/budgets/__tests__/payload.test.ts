@@ -90,12 +90,12 @@ describe('budgets payload', () => {
         }
     });
 
-    it('budget commun : family true, sans catégorie, unicité propre au foyer', () => {
+    it('budget commun : family true, catégorie conservée, unicité propre au foyer', () => {
         const result = buildCreateBudgetPayload(fields({ family: true, categoryPublicId: 'cat-1' }), { knownBudgets: [existing] });
         expect(result.ok).toBe(true);
         if (result.ok) {
             expect(result.payload.family).toBe(true);
-            expect(result.payload.categoryPublicId).toBeNull();
+            expect(result.payload.categoryPublicId).toBe('cat-1');
         }
         expect(buildCreateBudgetPayload(fields(), { knownBudgets: [existing] }).ok).toBe(false);
         const familyExisting = { ...existing, isFamily: true };

@@ -38,7 +38,7 @@ export type BudgetFormFields = {
     currency: BudgetCurrency | '';
     /** Report du reste d'une période sur la suivante (lot 3d). */
     rollover: BudgetRollover;
-    /** Budget commun du foyer (création seulement) : sans catégorie. */
+    /** Budget commun du foyer (création seulement). Catégorie du foyer, ou aucune. */
     family?: boolean;
 };
 
@@ -127,8 +127,8 @@ function commonFields(
         if (endDate < startDate) return fail('endDateBeforeStart', 'endDate');
     }
 
-    // budget commun : jamais de catégorie (P10)
-    const categoryPublicId = fields.family ? null : emptyToNull(fields.categoryPublicId);
+    // budget du foyer : catégorie du foyer, ou aucune (enveloppe). Le tri personnel / foyer est fait par l'écran.
+    const categoryPublicId = emptyToNull(fields.categoryPublicId);
     if (categoryPublicId && context.categoryTypes) {
         const type = context.categoryTypes.get(categoryPublicId);
         if (type && type !== 'depense' && type !== 'mixte') {

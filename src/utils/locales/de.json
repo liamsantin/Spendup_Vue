@@ -1283,6 +1283,7 @@
                 "remove": "Entfernen"
             },
             "allExpenses": "Alle Ausgaben",
+            "familyCategoryHint": "Kategorie des Haushalts, oder keine: das Budget zählt dann alle Ausgaben der gemeinsamen Konten.",
             "createCategory": "Kategorie erstellen",
             "createCategoryNamed": "«{name}» erstellen",
             "pauseHint": "Keine Warnungen mehr. Der Fortschritt wird weiterhin berechnet, wenn die Periode läuft.",
@@ -2112,6 +2113,12 @@
         "seeTransactions": "Ausgaben des Monats anzeigen",
         "categoryTransactions": "Ausgaben «{name}» des Monats anzeigen",
         "notes": "Gut zu wissen"
+    },
+    "flowScope": {
+        "label": "Umfang",
+        "visible": "Alles, was ich sehe",
+        "personnel": "Persönlich",
+        "foyer": "Haushalt"
     },
     "spendingKinds": {
         "obligatoire": "Notwendig",

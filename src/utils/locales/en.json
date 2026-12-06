@@ -1283,6 +1283,7 @@
                 "remove": "Remove"
             },
             "allExpenses": "All expenses",
+            "familyCategoryHint": "A household category, or none: the envelope then counts every expense on the shared accounts.",
             "createCategory": "Create a category",
             "createCategoryNamed": "Create “{name}”",
             "pauseHint": "No more alerts. Progress is still computed if the period is current.",
@@ -2103,6 +2104,12 @@
         "seeTransactions": "See this month’s expenses",
         "categoryTransactions": "See this month’s “{name}” expenses",
         "notes": "Good to know"
+    },
+    "flowScope": {
+        "label": "Scope",
+        "visible": "Everything I see",
+        "personnel": "Personal",
+        "foyer": "Household"
     },
     "spendingKinds": {
         "obligatoire": "Essential",

@@ -2,7 +2,8 @@ import { onMounted, ref, shallowRef, watch, type Ref } from 'vue';
 import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
 import type { RecurringExpense, RecurringIncome } from '@/features/recurring-payments/types';
 import { monthToDateRanges, ymd, type DateRange } from '@/features/dashboard/format';
-import { insightsApi, type MonthInsights } from '@/features/dashboard/insights';
+import { useFlowScope } from '@/features/dashboard/flow-scope';
+import { insightsApi, type MonthInsights, type MonthScope } from '@/features/dashboard/insights';
 import { financialMonthOf, financialMonthRange, normalizeStartDay, shiftMonthKey } from '@/features/dashboard/financial-month';
 import { userDashboardUpcomingDays } from '@/features/user-settings/display-preferences';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
@@ -11,8 +12,9 @@ import { todayInTimeZone } from '@/utils/helpers/today';
 const RECURRING_PAGE_SIZE = 200;
 
 /** Résumé d’une période du mois, calculé par l’API (`GET /api/insights/month`, sans pagination) ; `from` est le début du mois financier. */
-function loadPeriod(range: DateRange, currency: string): Promise<MonthInsights> {
-    return insightsApi.month(range.from.slice(0, 7), currency, range.to);
+function loadPeriod(range: DateRange, currency: string, scope: MonthScope): Promise<MonthInsights> {
+    const month = range.from.slice(0, 7);
+    return scope === 'visible' ? insightsApi.month(month, currency, range.to) : insightsApi.month(month, currency, range.to, scope);
 }
 
 /**
@@ -22,6 +24,7 @@ function loadPeriod(range: DateRange, currency: string): Promise<MonthInsights> 
  * @param currency Devise des chiffres (celle du compte principal).
  */
 export function useDashboardMonth(currency: Readonly<Ref<string>>) {
+    const { apiScope } = useFlowScope();
     // « Aujourd'hui » dans le fuseau des réglages, pas celui du navigateur ; mois selon le jour de début du mois financier.
     const settings = useUserSettingsStore().current;
     const todayYmd = todayInTimeZone(settings.timezone);
@@ -50,8 +53,8 @@ export function useDashboardMonth(currency: Readonly<Ref<string>>) {
         failed.value = false;
         const recurringQuery = { isActive: true, from: upcomingRange.from, to: upcomingRange.to, pageSize: RECURRING_PAGE_SIZE };
         const [cur, prev, exp, inc] = await Promise.allSettled([
-            loadPeriod(ranges.current, currency.value),
-            loadPeriod(ranges.previous, currency.value),
+            loadPeriod(ranges.current, currency.value, apiScope.value),
+            loadPeriod(ranges.previous, currency.value, apiScope.value),
             recurringExpensesApi.list(recurringQuery),
             recurringIncomesApi.list(recurringQuery)
         ]);
@@ -68,7 +71,7 @@ export function useDashboardMonth(currency: Readonly<Ref<string>>) {
     onMounted(() => {
         void load();
     });
-    watch(currency, () => void load());
+    watch([currency, apiScope], () => void load());
 
     return {
         today: todayYmd,

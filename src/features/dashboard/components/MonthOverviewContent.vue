@@ -16,6 +16,8 @@ import { monthKey, monthStart, shiftMonth, spendingSegments, type MonthFlows } f
 import { financialMonthRange, formatFinancialPeriod } from '@/features/dashboard/financial-month';
 import { groupExpensesByKind, monthTransactionsQuery, SPENDING_KIND_COLORS } from '@/features/dashboard/month-page';
 import { useMonthInsights } from '@/features/dashboard/composables/useMonthInsights';
+import { useFlowScope } from '@/features/dashboard/flow-scope';
+import FlowScopeFilter from '@/features/dashboard/components/FlowScopeFilter.vue';
 import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
@@ -35,7 +37,8 @@ const emit = defineEmits<{ 'update:month': [month: string] }>();
 const { t, locale } = useI18n();
 
 const current = computed(() => props.currentMonth ?? monthKey());
-const { data, loading, failed, reload } = useMonthInsights(toRef(props, 'month'), toRef(props, 'currency'));
+const { apiScope } = useFlowScope();
+const { data, loading, failed, reload } = useMonthInsights(toRef(props, 'month'), toRef(props, 'currency'), apiScope);
 
 /** « décembre 2026 », ou la période « 25 nov. – 24 déc. 2026 » quand le mois financier ne commence pas le 1er. */
 const monthTitle = computed(() => {
@@ -106,6 +109,7 @@ function transactionsLink(categoryPublicId?: string | null) {
             <button v-if="month !== current" type="button" class="su-link" @click="emit('update:month', current)">
                 {{ t('dashboard.remaining.current') }}
             </button>
+            <FlowScopeFilter />
         </nav>
 
         <div v-if="loading && !data" class="su-loading"><span class="su-spin" /></div>

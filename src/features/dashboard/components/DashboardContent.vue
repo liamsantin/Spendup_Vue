@@ -1,5 +1,6 @@
 <template>
     <div class="dash">
+        <FlowScopeFilter class="dash-scope" />
         <!-- ── en-tête éditorial : solde héros à gauche, chiffres clés du mois à droite ── -->
         <section class="su-g12 dash-top">
             <div class="dash-lead">
@@ -204,6 +205,7 @@ import {
     userDashboardUpcomingDays
 } from '@/features/user-settings/display-preferences';
 import MonthRemainingCard from '@/features/dashboard/components/MonthRemainingCard.vue';
+import FlowScopeFilter from '@/features/dashboard/components/FlowScopeFilter.vue';
 import { useDashboardMonth } from '@/features/dashboard/composables/useDashboardMonth';
 import { useDashboardOverview } from '@/features/dashboard/composables/useDashboardOverview';
 import type { MonthInsights } from '@/features/dashboard/insights';

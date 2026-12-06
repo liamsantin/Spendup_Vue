@@ -25,6 +25,8 @@ const props = defineProps<{
     defaultType?: CategoryType | null;
     /** Pré-remplit le nom (création rapide depuis un sélecteur). */
     defaultName?: string | null;
+    /** Création : interrupteur foyer déjà allumé (budget du foyer). */
+    defaultFamily?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -147,7 +149,7 @@ function resetForm() {
     form.parentPublicId = props.defaultParentPublicId?.trim() || '';
     form.taxNature = '';
     form.spendingKind = '';
-    form.family = false;
+    form.family = props.defaultFamily === true;
     suggestedTaxNature.value = null;
 }
 

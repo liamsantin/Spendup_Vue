@@ -989,8 +989,8 @@ export function budgetMatchers(db: DemoDb, budget: Budget) {
     const familyAccounts = new Set(db.accounts.filter((a) => a.isFamily).map((a) => a.publicId));
     const onFamilyAccount = (tx: DemoDb['transactions'][number]) => tx.movements.some((m) => familyAccounts.has(m.accountPublicId));
     const ids = budgetCategoryIds(db, budget.categoryPublicId);
-    // budget commun : toutes les dépenses des comptes communs ; budget personnel : hors comptes communs (comme l'API)
-    const inCategory = (categoryPublicId: string | null | undefined) => budget.isFamily || !ids || ids.has(categoryPublicId ?? '');
+    // comptes du foyer pour un budget commun, hors foyer pour un budget personnel ; catégorie (et enfants) ou toutes
+    const inCategory = (categoryPublicId: string | null | undefined) => !ids || ids.has(categoryPublicId ?? '');
     const inScope = (tx: DemoDb['transactions'][number]) =>
         (budget.isFamily ? onFamilyAccount(tx) : !onFamilyAccount(tx)) &&
         tx.currency === budget.currency &&
