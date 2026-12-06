@@ -5058,7 +5058,7 @@
             },
             "blocked": {
                 "notCreditor": "da saldare da parte della persona interessata",
-                "notFriend": "non tra i suoi amici"
+                "notFriend": "né un amico né un membro del nucleo"
             }
         },
         "goal": {
@@ -5897,7 +5897,7 @@
             "label": "Tipi di debiti",
             "liabilities": "Passivi",
             "loans": "Prestiti",
-            "shared": "Tra amici"
+            "shared": "Tra persone"
         },
         "subtitles": {
             "liabilities": "Crediti, ipoteche e carte: solo i passivi in corso entrano nel patrimonio netto.",
@@ -6291,12 +6291,12 @@
             "seeAccounts": "Tutti i conti",
             "seeInvestments": "Investimenti",
             "pretAccorde": "Prestiti concessi",
-            "dettePartagee": "Debiti tra amici",
+            "dettePartagee": "Debiti condivisi",
             "compteCredit": "Conti di credito",
             "emprunt": "Prestiti ricevuti"
         },
         "friends": {
-            "title": "Tra amici",
+            "title": "Debiti condivisi",
             "seeAll": "Vedi tutto",
             "receivable": "Mi devono",
             "payable": "Devo"
@@ -6399,7 +6399,7 @@
             "placeholders": {
                 "label": "Es. auto di Marco"
             },
-            "counterpartHint": "Una persona tra le sue controparti. Per un amico Spend.Up, usi la scheda Tra amici.",
+            "counterpartHint": "Una persona tra le sue controparti. Per un amico o un membro del nucleo, usi la scheda Tra persone.",
             "identityLockedHint": "Senso e controparte si modificano solo su un prestito in corso.",
             "remainingCreateHint": "Vuoto = l'importo iniziale.",
             "remainingEditHint": "Già rimborsato: {repaid}.",
@@ -6781,15 +6781,15 @@
         }
     },
     "sharedDebtsPage": {
-        "title": "Debiti tra amici",
-        "subtitle": "Ciò che i suoi amici le devono e ciò che lei deve loro.",
+        "title": "Debiti condivisi",
+        "subtitle": "Ciò che un amico o un membro del nucleo familiare le deve, e ciò che lei deve loro.",
         "createButton": "Nuovo debito",
-        "searchPlaceholder": "Cerca un amico o una descrizione",
+        "searchPlaceholder": "Cerca una persona o una descrizione",
         "figures": {
             "owedToMe": "Mi devono",
-            "owedToMeNote": "ancora da rimborsare dai suoi amici",
+            "owedToMeNote": "ancora da rimborsare",
             "iOwe": "Devo",
-            "iOweNote": "ancora da rimborsare ai suoi amici",
+            "iOweNote": "ancora da rimborsare",
             "otherCurrencies": "{count} debito aperto in un'altra valuta non è conteggiato in questi totali in {currency}. | {count} debiti aperti in altre valute non sono conteggiati in questi totali in {currency}."
         },
         "tabs": {
@@ -6818,7 +6818,7 @@
         },
         "empty": {
             "creditor": "Per il momento nessuno le deve denaro.",
-            "debtor": "Non deve nulla ai suoi amici.",
+            "debtor": "Per il momento non deve nulla.",
             "status": "Nessun debito con questo stato.",
             "filtered": "Nessun debito corrisponde a questa ricerca."
         },
@@ -6830,20 +6830,25 @@
         },
         "form": {
             "createTitle": "Nuovo debito",
-            "createSubtitle": "Ha pagato per un amico: le deve questa somma.",
+            "createSubtitle": "Ha pagato per un amico o un membro del nucleo: le deve questa somma.",
             "editTitle": "Modifica il debito",
             "editSubtitle": "Modificabile finché nulla è stato rimborsato.",
             "fields": {
-                "friend": "Amico",
+                "friend": "Debitore",
                 "transaction": "Spesa collegata",
                 "amount": "Importo",
                 "label": "Descrizione",
                 "currency": "Valuta",
                 "dueDate": "Scadenza"
             },
-            "friendSearch": "Cerca un amico",
-            "friendNoResults": "Nessun amico trovato",
-            "noFriends": "Aggiunga prima un amico per attribuirgli un debito.",
+            "kinds": {
+                "friend": "Amico",
+                "member": "Membro del nucleo",
+                "both": "Amico e membro del nucleo"
+            },
+            "friendSearch": "Cerca un amico o un membro",
+            "friendNoResults": "Nessun amico o membro trovato",
+            "noFriends": "Aggiunga un amico o un membro del nucleo per attribuirgli un debito.",
             "noTransaction": "Nessuna",
             "transactionSearch": "Cerca una spesa",
             "transactionNoResults": "Nessuna spesa trovata",
@@ -6852,7 +6857,7 @@
             "currencyFromTransactionHint": "Valuta della spesa collegata.",
             "currencyDefaultHint": "Predefinita: {currency}.",
             "errors": {
-                "friendRequired": "Scelga l'amico che le deve questa somma.",
+                "friendRequired": "Scelga la persona che le deve questa somma.",
                 "labelRequired": "Senza spesa collegata la descrizione è obbligatoria.",
                 "labelTooLong": "La descrizione supera 150 caratteri.",
                 "amountInvalid": "Importo non valido.",
@@ -6898,11 +6903,11 @@
         },
         "cancelModal": {
             "title": "Annullare questo debito?",
-            "body": "Il suo amico non le dovrà più nulla per questo debito. Resterà visibile come annullato."
+            "body": "Questa persona non le dovrà più nulla per questo debito. Resterà visibile come annullato."
         },
         "deleteModal": {
             "title": "Eliminare questo debito?",
-            "body": "Il debito scomparirà per lei e per il suo amico. Questa azione è definitiva."
+            "body": "Il debito scomparirà per lei e per l'altra persona. Questa azione è definitiva."
         },
         "errors": {
             "notFound": "Debito non trovato."

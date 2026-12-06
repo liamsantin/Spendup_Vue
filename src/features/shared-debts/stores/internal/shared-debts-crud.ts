@@ -23,7 +23,7 @@ export const SHARED_DEBT_EXPENSE_CANDIDATES_PAGE_SIZE = 100;
 function payloadErrorMessage(code: string): string {
     switch (code) {
         case 'friendRequired':
-            return 'Choisissez l’ami qui vous doit cette somme.';
+            return 'Choisissez la personne qui vous doit cette somme.';
         case 'labelRequired':
             return 'Le libellé est obligatoire sans transaction liée.';
         case 'labelTooLong':

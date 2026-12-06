@@ -1,16 +1,19 @@
 <script setup lang="ts">
 /**
- * Création (ami, transaction optionnelle, montant, libellé, devise, échéance)
- * ou édition (libellé, montant, échéance — tant que rien n’est remboursé) d’une dette entre amis.
+ * Création (débiteur, transaction optionnelle, montant, libellé, devise, échéance)
+ * ou édition (libellé, montant, échéance — tant que rien n’est remboursé) d’une dette entre deux personnes.
  */
 import { computed, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
-import { getFriendDisplayNameFromItem, useFriendsStore } from '@/features/friends';
+import { getFriendDisplayName, getFriendDisplayNameFromItem, useFriendsStore } from '@/features/friends';
 import { listAllFriends } from '@/features/friends/list-all';
 import type { FriendItem } from '@/features/friends/types';
+import { familyApi, useFamilyStore } from '@/features/family';
+import type { FamilyMember } from '@/features/family/types';
+import { buildDebtorChoices } from '@/features/shared-debts/debtors';
 import { useUserSettingsStore } from '@/features/user-settings';
 import { formatCalendarDate, formatSharedDebtAmount, isSharedDebtCurrency } from '@/features/shared-debts/format';
 import {
@@ -40,6 +43,7 @@ const emit = defineEmits<{
 const { t, locale } = useI18n();
 const store = useSharedDebtsStore();
 const friendsStore = useFriendsStore();
+const familyStore = useFamilyStore();
 const settings = useUserSettingsStore();
 
 const editDebt = ref<SharedDebt | null>(null);
@@ -68,12 +72,49 @@ async function loadAllFriends() {
     }
 }
 
-const friendItems = computed(() =>
-    (allFriends.value ?? friendsStore.friends).map((friend) => ({
-        title: getFriendDisplayNameFromItem(friend),
-        value: friend.user.publicId
+const householdMembers = ref<FamilyMember[]>([]);
+const householdLoading = ref(false);
+let householdRequestSeq = 0;
+
+async function loadHousehold() {
+    const seq = ++householdRequestSeq;
+    householdLoading.value = true;
+    try {
+        if (familyStore.loaded) {
+            if (seq === householdRequestSeq) householdMembers.value = familyStore.members.filter((member) => !member.isMe);
+            return;
+        }
+        const current = await familyApi.get();
+        if (!current) {
+            if (seq === householdRequestSeq) householdMembers.value = [];
+            return;
+        }
+        const list = await familyApi.members();
+        if (seq === householdRequestSeq) householdMembers.value = (list.members ?? []).filter((member) => !member.isMe);
+    } catch {
+        if (seq === householdRequestSeq) householdMembers.value = [];
+    } finally {
+        if (seq === householdRequestSeq) householdLoading.value = false;
+    }
+}
+
+const debtorItems = computed(() =>
+    buildDebtorChoices(
+        (allFriends.value ?? friendsStore.friends).map((friend) => ({
+            publicId: friend.user.publicId,
+            name: getFriendDisplayNameFromItem(friend)
+        })),
+        householdMembers.value.map((member) => ({
+            publicId: member.user.publicId,
+            name: getFriendDisplayName(member.user)
+        }))
+    ).map((choice) => ({
+        title: `${choice.name} · ${t(`sharedDebtsPage.form.kinds.${choice.kind}`)}`,
+        value: choice.publicId
     }))
 );
+
+const debtorsLoading = computed(() => friendsStore.loadingFriends || householdLoading.value);
 
 const transactionItems = computed(() =>
     store.expenseCandidates.map((tx) => ({
@@ -168,6 +209,7 @@ watch(
             void friendsStore.loadFriends().catch(() => undefined);
         }
         void loadAllFriends();
+        void loadHousehold();
         void store.loadExpenseCandidates().catch(() => undefined);
     }
 );
@@ -213,9 +255,9 @@ async function onSave() {
         <SharedDebtForm
             :form="form"
             :is-edit="isEdit"
-            :friend-items="friendItems"
+            :debtor-items="debtorItems"
             :transaction-items="transactionItems"
-            :friends-loading="friendsStore.loadingFriends"
+            :debtors-loading="debtorsLoading"
             :transactions-loading="store.expenseCandidatesLoading"
             :currency-locked="!!selectedTransaction"
             :field-errors="fieldErrors"

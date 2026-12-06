@@ -5054,7 +5054,7 @@
             },
             "blocked": {
                 "notCreditor": "à régler par la personne concernée",
-                "notFriend": "pas dans vos amis"
+                "notFriend": "pas un ami ni un membre du foyer"
             }
         },
         "goal": {
@@ -5877,7 +5877,7 @@
             "label": "Types de dettes",
             "liabilities": "Passifs",
             "loans": "Prêts",
-            "shared": "Entre amis"
+            "shared": "Entre personnes"
         },
         "subtitles": {
             "liabilities": "Crédits, hypothèques et cartes : seuls les passifs en cours entrent dans le patrimoine net.",
@@ -6271,12 +6271,12 @@
             "seeAccounts": "Tous les comptes",
             "seeInvestments": "Placements",
             "pretAccorde": "Prêts accordés",
-            "dettePartagee": "Dettes entre amis",
+            "dettePartagee": "Dettes partagées",
             "compteCredit": "Comptes de crédit",
             "emprunt": "Emprunts"
         },
         "friends": {
-            "title": "Entre amis",
+            "title": "Dettes partagées",
             "seeAll": "Tout voir",
             "receivable": "On me doit",
             "payable": "Je dois"
@@ -6379,7 +6379,7 @@
             "placeholders": {
                 "label": "Ex. voiture de Marc"
             },
-            "counterpartHint": "Une personne de vos tiers. Pour un ami Spend.Up, utilisez l’onglet entre amis.",
+            "counterpartHint": "Une personne de vos tiers. Pour un ami ou un membre du foyer, utilisez l’onglet Entre personnes.",
             "identityLockedHint": "Sens et contrepartie ne se modifient que sur un prêt en cours.",
             "remainingCreateHint": "Vide = le montant initial.",
             "remainingEditHint": "Déjà remboursé : {repaid}.",
@@ -6761,15 +6761,15 @@
         }
     },
     "sharedDebtsPage": {
-        "title": "Dettes entre amis",
-        "subtitle": "Ce que vos amis vous doivent, et ce que vous leur devez.",
+        "title": "Dettes partagées",
+        "subtitle": "Ce qu’un ami ou un membre de votre foyer vous doit, et ce que vous leur devez.",
         "createButton": "Nouvelle dette",
-        "searchPlaceholder": "Rechercher un ami ou un libellé",
+        "searchPlaceholder": "Rechercher une personne ou un libellé",
         "figures": {
             "owedToMe": "On me doit",
-            "owedToMeNote": "reste à rembourser par vos amis",
+            "owedToMeNote": "reste à rembourser",
             "iOwe": "Je dois",
-            "iOweNote": "reste à rembourser à vos amis",
+            "iOweNote": "reste à rembourser",
             "otherCurrencies": "{count} dette ouverte dans une autre devise n’est pas comptée dans ces totaux en {currency}. | {count} dettes ouvertes dans d’autres devises ne sont pas comptées dans ces totaux en {currency}."
         },
         "tabs": {
@@ -6798,7 +6798,7 @@
         },
         "empty": {
             "creditor": "Personne ne vous doit d’argent pour l’instant.",
-            "debtor": "Vous ne devez rien à vos amis.",
+            "debtor": "Vous ne devez rien pour l’instant.",
             "status": "Aucune dette avec ce statut.",
             "filtered": "Aucune dette ne correspond à cette recherche."
         },
@@ -6810,20 +6810,25 @@
         },
         "form": {
             "createTitle": "Nouvelle dette",
-            "createSubtitle": "Vous avez payé pour un ami : il vous doit cette somme.",
+            "createSubtitle": "Vous avez payé pour un ami ou un membre de votre foyer : il vous doit cette somme.",
             "editTitle": "Modifier la dette",
             "editSubtitle": "Modifiable tant que rien n’a été remboursé.",
             "fields": {
-                "friend": "Ami",
+                "friend": "Débiteur",
                 "transaction": "Dépense liée",
                 "amount": "Montant",
                 "label": "Libellé",
                 "currency": "Devise",
                 "dueDate": "Échéance"
             },
-            "friendSearch": "Rechercher un ami",
-            "friendNoResults": "Aucun ami trouvé",
-            "noFriends": "Ajoutez d’abord un ami pour lui attribuer une dette.",
+            "kinds": {
+                "friend": "Ami",
+                "member": "Membre du foyer",
+                "both": "Ami et membre du foyer"
+            },
+            "friendSearch": "Rechercher un ami ou un membre",
+            "friendNoResults": "Aucun ami ni membre trouvé",
+            "noFriends": "Ajoutez un ami, ou un membre à votre foyer, pour lui attribuer une dette.",
             "noTransaction": "Aucune",
             "transactionSearch": "Rechercher une dépense",
             "transactionNoResults": "Aucune dépense trouvée",
@@ -6832,7 +6837,7 @@
             "currencyFromTransactionHint": "Devise de la dépense liée.",
             "currencyDefaultHint": "Par défaut : {currency}.",
             "errors": {
-                "friendRequired": "Choisissez l’ami qui vous doit cette somme.",
+                "friendRequired": "Choisissez la personne qui vous doit cette somme.",
                 "labelRequired": "Le libellé est obligatoire sans dépense liée.",
                 "labelTooLong": "Le libellé dépasse 150 caractères.",
                 "amountInvalid": "Montant invalide.",
@@ -6878,11 +6883,11 @@
         },
         "cancelModal": {
             "title": "Annuler cette dette ?",
-            "body": "Votre ami ne vous devra plus rien pour cette dette. Elle restera visible comme annulée."
+            "body": "Cette personne ne vous devra plus rien pour cette dette. Elle restera visible comme annulée."
         },
         "deleteModal": {
             "title": "Supprimer cette dette ?",
-            "body": "La dette disparaîtra pour vous et pour votre ami. Cette action est définitive."
+            "body": "La dette disparaîtra pour vous et pour l’autre personne. Cette action est définitive."
         },
         "errors": {
             "notFound": "Dette introuvable."

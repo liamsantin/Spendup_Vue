@@ -5058,7 +5058,7 @@
             },
             "blocked": {
                 "notCreditor": "von der betroffenen Person zu begleichen",
-                "notFriend": "nicht in Ihren Freunden"
+                "notFriend": "weder Freund noch Haushaltsmitglied"
             }
         },
         "goal": {
@@ -5897,7 +5897,7 @@
             "label": "Arten von Schulden",
             "liabilities": "Verbindlichkeiten",
             "loans": "Darlehen",
-            "shared": "Unter Freunden"
+            "shared": "Unter Personen"
         },
         "subtitles": {
             "liabilities": "Kredite, Hypotheken und Karten: Nur laufende Verbindlichkeiten zählen zum Nettovermögen.",
@@ -6291,12 +6291,12 @@
             "seeAccounts": "Alle Konten",
             "seeInvestments": "Anlagen",
             "pretAccorde": "Gewährte Darlehen",
-            "dettePartagee": "Schulden unter Freunden",
+            "dettePartagee": "Geteilte Schulden",
             "compteCredit": "Kreditkonten",
             "emprunt": "Aufgenommene Darlehen"
         },
         "friends": {
-            "title": "Unter Freunden",
+            "title": "Geteilte Schulden",
             "seeAll": "Alle anzeigen",
             "receivable": "Man schuldet mir",
             "payable": "Ich schulde"
@@ -6399,7 +6399,7 @@
             "placeholders": {
                 "label": "Z. B. Auto von Marc"
             },
-            "counterpartHint": "Eine Person aus Ihren Kontakten. Für einen Spend.Up-Freund verwenden Sie den Tab «Unter Freunden».",
+            "counterpartHint": "Eine Person aus Ihren Kontakten. Für einen Freund oder ein Haushaltsmitglied verwenden Sie den Tab «Unter Personen».",
             "identityLockedHint": "Richtung und Gegenpartei können nur bei einem laufenden Darlehen geändert werden.",
             "remainingCreateHint": "Leer = der Anfangsbetrag.",
             "remainingEditHint": "Bereits zurückbezahlt: {repaid}.",
@@ -6781,15 +6781,15 @@
         }
     },
     "sharedDebtsPage": {
-        "title": "Schulden unter Freunden",
-        "subtitle": "Was Ihre Freunde Ihnen schulden und was Sie ihnen schulden.",
+        "title": "Geteilte Schulden",
+        "subtitle": "Was ein Freund oder ein Mitglied Ihres Haushalts Ihnen schuldet, und was Sie ihnen schulden.",
         "createButton": "Neue Schuld",
-        "searchPlaceholder": "Freund oder Bezeichnung suchen",
+        "searchPlaceholder": "Person oder Bezeichnung suchen",
         "figures": {
             "owedToMe": "Man schuldet mir",
-            "owedToMeNote": "von Ihren Freunden noch zurückzuzahlen",
+            "owedToMeNote": "noch zurückzuzahlen",
             "iOwe": "Ich schulde",
-            "iOweNote": "Ihren Freunden noch zurückzuzahlen",
+            "iOweNote": "noch zurückzuzahlen",
             "otherCurrencies": "{count} offene Schuld in einer anderen Währung ist in diesen Totalen in {currency} nicht enthalten. | {count} offene Schulden in anderen Währungen sind in diesen Totalen in {currency} nicht enthalten."
         },
         "tabs": {
@@ -6818,7 +6818,7 @@
         },
         "empty": {
             "creditor": "Derzeit schuldet Ihnen niemand Geld.",
-            "debtor": "Sie schulden Ihren Freunden nichts.",
+            "debtor": "Sie schulden derzeit nichts.",
             "status": "Keine Schuld mit diesem Status.",
             "filtered": "Keine Schuld entspricht dieser Suche."
         },
@@ -6830,20 +6830,25 @@
         },
         "form": {
             "createTitle": "Neue Schuld",
-            "createSubtitle": "Sie haben für einen Freund bezahlt: Er schuldet Ihnen diesen Betrag.",
+            "createSubtitle": "Sie haben für einen Freund oder ein Haushaltsmitglied bezahlt: Er schuldet Ihnen diesen Betrag.",
             "editTitle": "Schuld bearbeiten",
             "editSubtitle": "Bearbeitbar, solange nichts zurückbezahlt wurde.",
             "fields": {
-                "friend": "Freund",
+                "friend": "Schuldner",
                 "transaction": "Verknüpfte Ausgabe",
                 "amount": "Betrag",
                 "label": "Bezeichnung",
                 "currency": "Währung",
                 "dueDate": "Fälligkeit"
             },
-            "friendSearch": "Freund suchen",
-            "friendNoResults": "Kein Freund gefunden",
-            "noFriends": "Fügen Sie zuerst einen Freund hinzu, um ihm eine Schuld zuzuordnen.",
+            "kinds": {
+                "friend": "Freund",
+                "member": "Haushaltsmitglied",
+                "both": "Freund und Haushaltsmitglied"
+            },
+            "friendSearch": "Freund oder Mitglied suchen",
+            "friendNoResults": "Kein Freund oder Mitglied gefunden",
+            "noFriends": "Fügen Sie einen Freund oder ein Haushaltsmitglied hinzu, um ihm eine Schuld zuzuordnen.",
             "noTransaction": "Keine",
             "transactionSearch": "Ausgabe suchen",
             "transactionNoResults": "Keine Ausgabe gefunden",
@@ -6852,7 +6857,7 @@
             "currencyFromTransactionHint": "Währung der verknüpften Ausgabe.",
             "currencyDefaultHint": "Standard: {currency}.",
             "errors": {
-                "friendRequired": "Wählen Sie den Freund, der Ihnen diesen Betrag schuldet.",
+                "friendRequired": "Wählen Sie die Person, die Ihnen diesen Betrag schuldet.",
                 "labelRequired": "Ohne verknüpfte Ausgabe ist die Bezeichnung obligatorisch.",
                 "labelTooLong": "Die Bezeichnung ist länger als 150 Zeichen.",
                 "amountInvalid": "Ungültiger Betrag.",
@@ -6898,11 +6903,11 @@
         },
         "cancelModal": {
             "title": "Diese Schuld stornieren?",
-            "body": "Ihr Freund schuldet Ihnen für diese Schuld nichts mehr. Sie bleibt als storniert sichtbar."
+            "body": "Diese Person schuldet Ihnen für diese Schuld nichts mehr. Sie bleibt als storniert sichtbar."
         },
         "deleteModal": {
             "title": "Diese Schuld löschen?",
-            "body": "Die Schuld verschwindet für Sie und für Ihren Freund. Diese Aktion ist endgültig."
+            "body": "Die Schuld verschwindet für Sie und für die andere Person. Diese Aktion ist endgültig."
         },
         "errors": {
             "notFound": "Schuld nicht gefunden."

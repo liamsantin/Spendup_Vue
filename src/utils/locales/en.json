@@ -5049,7 +5049,7 @@
             },
             "blocked": {
                 "notCreditor": "to be settled by the person concerned",
-                "notFriend": "not in your friends"
+                "notFriend": "not a friend or a household member"
             }
         },
         "goal": {
@@ -5872,7 +5872,7 @@
             "label": "Kinds of debts",
             "liabilities": "Liabilities",
             "loans": "Loans",
-            "shared": "Between friends"
+            "shared": "Between people"
         },
         "subtitles": {
             "liabilities": "Loans, mortgages and cards: only ongoing liabilities count toward net worth.",
@@ -6266,12 +6266,12 @@
             "seeAccounts": "All accounts",
             "seeInvestments": "Investments",
             "pretAccorde": "Loans granted",
-            "dettePartagee": "Debts between friends",
+            "dettePartagee": "Shared debts",
             "compteCredit": "Credit accounts",
             "emprunt": "Borrowings"
         },
         "friends": {
-            "title": "Between friends",
+            "title": "Shared debts",
             "seeAll": "See all",
             "receivable": "Owed to me",
             "payable": "I owe"
@@ -6374,7 +6374,7 @@
             "placeholders": {
                 "label": "E.g. Marc’s car"
             },
-            "counterpartHint": "Someone from your payees. For a Spend.Up friend, use the friends tab.",
+            "counterpartHint": "Someone from your payees. For a friend or a household member, use the Between people tab.",
             "identityLockedHint": "Direction and counterpart only change on an ongoing loan.",
             "remainingCreateHint": "Empty = the initial amount.",
             "remainingEditHint": "Already repaid: {repaid}.",
@@ -6756,15 +6756,15 @@
         }
     },
     "sharedDebtsPage": {
-        "title": "Debts between friends",
-        "subtitle": "What your friends owe you, and what you owe them.",
+        "title": "Shared debts",
+        "subtitle": "What a friend or a member of your household owes you, and what you owe them.",
         "createButton": "New debt",
-        "searchPlaceholder": "Search a friend or a label",
+        "searchPlaceholder": "Search a person or a label",
         "figures": {
             "owedToMe": "Owed to me",
-            "owedToMeNote": "still to be repaid by your friends",
+            "owedToMeNote": "still to be repaid",
             "iOwe": "I owe",
-            "iOweNote": "still to be repaid to your friends",
+            "iOweNote": "still to be repaid",
             "otherCurrencies": "{count} open debt in another currency is not counted in these {currency} totals. | {count} open debts in other currencies are not counted in these {currency} totals."
         },
         "tabs": {
@@ -6793,7 +6793,7 @@
         },
         "empty": {
             "creditor": "Nobody owes you money right now.",
-            "debtor": "You don't owe your friends anything.",
+            "debtor": "You don't owe anything for now.",
             "status": "No debt with this status.",
             "filtered": "No debt matches this search."
         },
@@ -6805,20 +6805,25 @@
         },
         "form": {
             "createTitle": "New debt",
-            "createSubtitle": "You paid for a friend: they owe you this amount.",
+            "createSubtitle": "You paid for a friend or a member of your household: they owe you this amount.",
             "editTitle": "Edit debt",
             "editSubtitle": "Editable as long as nothing has been repaid.",
             "fields": {
-                "friend": "Friend",
+                "friend": "Debtor",
                 "transaction": "Linked expense",
                 "amount": "Amount",
                 "label": "Label",
                 "currency": "Currency",
                 "dueDate": "Due date"
             },
-            "friendSearch": "Search a friend",
-            "friendNoResults": "No friend found",
-            "noFriends": "Add a friend first to assign them a debt.",
+            "kinds": {
+                "friend": "Friend",
+                "member": "Household member",
+                "both": "Friend and household member"
+            },
+            "friendSearch": "Search a friend or a member",
+            "friendNoResults": "No friend or member found",
+            "noFriends": "Add a friend, or a member to your household, to assign them a debt.",
             "noTransaction": "None",
             "transactionSearch": "Search an expense",
             "transactionNoResults": "No expense found",
@@ -6827,7 +6832,7 @@
             "currencyFromTransactionHint": "Currency of the linked expense.",
             "currencyDefaultHint": "Default: {currency}.",
             "errors": {
-                "friendRequired": "Choose the friend who owes you this amount.",
+                "friendRequired": "Choose the person who owes you this amount.",
                 "labelRequired": "A label is required without a linked expense.",
                 "labelTooLong": "The label exceeds 150 characters.",
                 "amountInvalid": "Invalid amount.",
@@ -6873,11 +6878,11 @@
         },
         "cancelModal": {
             "title": "Cancel this debt?",
-            "body": "Your friend will no longer owe you anything for this debt. It will stay visible as canceled."
+            "body": "This person will no longer owe you anything for this debt. It will stay visible as canceled."
         },
         "deleteModal": {
             "title": "Delete this debt?",
-            "body": "The debt will disappear for you and your friend. This cannot be undone."
+            "body": "The debt will disappear for you and the other person. This cannot be undone."
         },
         "errors": {
             "notFound": "Debt not found."

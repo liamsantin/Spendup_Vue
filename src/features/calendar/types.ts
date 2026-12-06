@@ -465,7 +465,7 @@ export type CalendarSplitPerson = {
 /** Mode de part d'un invité dans le partage des frais. */
 export type CalendarSplitShareMode = 'equal' | 'percent' | 'fixed';
 
-/** Remboursement proposé ; `blockedReason` : `notCreditor` ou `notFriend` quand `canCreate` est faux. */
+/** Remboursement proposé ; `blockedReason` : `notCreditor` ou `notFriend` (ni ami ni membre du foyer) quand `canCreate` est faux. */
 export type CalendarSplitTransfer = {
     fromUserPublicId: string;
     fromName: string;
