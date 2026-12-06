@@ -3721,7 +3721,9 @@
             "moveTitle": "Share one of your accounts",
             "moveLabel": "Account",
             "move": "Share with household",
-            "moveHint": "It becomes a household account and only turns personal again if the household is dissolved. An account shared with a friend or linked to a goal, a recurring item or an asset is refused."
+            "moveHint": "It becomes a household account. Each recurrence that uses it is converted to the household or detached. An account shared with a friend, or linked to a goal or an asset, is refused.",
+            "convert": "Convert to the household",
+            "detach": "Detach"
         },
         "sharing": {
             "label": "Shared with the household “{family}”",
@@ -3731,7 +3733,8 @@
                 "goal": "Visible to every member; can only be linked to a shared account.",
                 "category": "Household category: the same classification for every member. Off by default.",
                 "tier": "Household counterparty, in addition to your own.",
-                "rule": "The rule applies only to household accounts."
+                "rule": "The rule applies only to household accounts.",
+                "recurrence": "Household rent, salary or insurance, on a household account. Off by default."
             }
         },
         "plan": {

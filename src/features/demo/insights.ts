@@ -163,32 +163,32 @@ export function demoMonthInsights(
         }
     }
 
-    if (token !== 'foyer') {
-        for (const expense of db.recurringExpenses) {
-            if (!expense.isActive) continue;
-            for (const due of db.expenseDues[expense.publicId] ?? []) {
-                if (!OPEN_EXPENSE.has(due.status) || due.transactionPublicId || !inMonth(due.scheduledAt)) continue;
-                flows.push({
-                    amount: Math.abs(due.plannedAmount),
-                    currency: expense.currency,
-                    isIncome: false,
-                    kind: kindOf(expense.categoryPublicId),
-                    planned: true
-                });
-            }
+    const plannedInScope = (item: { isFamily?: boolean }) =>
+        token === 'foyer' ? item.isFamily === true : token === 'personnel' ? item.isFamily !== true : true;
+    for (const expense of db.recurringExpenses) {
+        if (!expense.isActive || !plannedInScope(expense)) continue;
+        for (const due of db.expenseDues[expense.publicId] ?? []) {
+            if (!OPEN_EXPENSE.has(due.status) || due.transactionPublicId || !inMonth(due.scheduledAt)) continue;
+            flows.push({
+                amount: Math.abs(due.plannedAmount),
+                currency: expense.currency,
+                isIncome: false,
+                kind: kindOf(expense.categoryPublicId),
+                planned: true
+            });
         }
-        for (const income of db.recurringIncomes) {
-            if (!income.isActive) continue;
-            for (const due of db.incomeDues[income.publicId] ?? []) {
-                if (!OPEN_INCOME.has(due.status) || due.transactionPublicId || !inMonth(due.scheduledAt)) continue;
-                flows.push({
-                    amount: Math.abs(due.plannedAmount),
-                    currency: income.currency,
-                    isIncome: true,
-                    kind: 'nonClasse',
-                    planned: true
-                });
-            }
+    }
+    for (const income of db.recurringIncomes) {
+        if (!income.isActive || !plannedInScope(income)) continue;
+        for (const due of db.incomeDues[income.publicId] ?? []) {
+            if (!OPEN_INCOME.has(due.status) || due.transactionPublicId || !inMonth(due.scheduledAt)) continue;
+            flows.push({
+                amount: Math.abs(due.plannedAmount),
+                currency: income.currency,
+                isIncome: true,
+                kind: 'nonClasse',
+                planned: true
+            });
         }
     }
 
@@ -232,7 +232,7 @@ export function demoMonthInsights(
  * `GET /api/forecasts/year` du mode démo : le constaté et les échéances ouvertes de chaque mois (calcul de M1).
  * Approximation : pas de budget ni de moyenne pour les mois futurs, les échéances prévues sont regroupées en une ligne.
  */
-export function demoYearForecast(db: DemoDb, year: string | null, currency: string | null): YearForecast {
+export function demoYearForecast(db: DemoDb, year: string | null, currency: string | null, scope: string | null = null): YearForecast {
     const now = new Date();
     const target = year && /^\d{4}$/.test(year) ? Number(year) : now.getFullYear();
     if (target < 1900 || target > 2200) throw new AppError('Année invalide.', 400);
@@ -244,7 +244,7 @@ export function demoYearForecast(db: DemoDb, year: string | null, currency: stri
     const months: ForecastMonth[] = [];
     for (let m = 1; m <= 12; m++) {
         const key = `${target}-${String(m).padStart(2, '0')}`;
-        const insights = demoMonthInsights(db, key, main, null, 1);
+        const insights = demoMonthInsights(db, key, main, null, 1, scope);
         main = insights.currency;
         const lines: ForecastLine[] = [];
         const add = (partial: Partial<ForecastLine> & Pick<ForecastLine, 'direction' | 'amount' | 'source'>) =>

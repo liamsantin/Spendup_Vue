@@ -1,14 +1,14 @@
 import { computed, ref } from 'vue';
 import { useFamilyStore } from '@/features/family/stores/family-store';
 
-/** Périmètre de « Mon mois » et du tableau de bord. `visible` est le défaut, et le seul hors foyer. */
+/** Périmètre de « Mon mois », du tableau de bord et des prévisions. `visible` est le défaut, et le seul hors foyer. */
 export const FLOW_SCOPES = ['visible', 'personnel', 'foyer'] as const;
 export type FlowScope = (typeof FLOW_SCOPES)[number];
 
 const scope = ref<FlowScope>('visible');
 
 /**
- * Périmètre partagé par le tableau de bord et « Mon mois ». Sans foyer, l'API reste sur `visible`
+ * Périmètre partagé par le tableau de bord, « Mon mois » et les prévisions. Sans foyer, l'API reste sur `visible`
  * même si un choix précédent traîne.
  */
 export function useFlowScope() {

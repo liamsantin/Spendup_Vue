@@ -116,6 +116,8 @@ export type RecurringExpense = {
     lastPaidAmount?: number | null;
     /** Vrai si cette dernière échéance a été réglée plus cher que prévu. */
     priceIncreased?: boolean;
+    /** Charge du foyer : même lecture pour chaque membre. */
+    isFamily?: boolean;
 };
 
 /** À partir de combien d'échéances manquées d'affilée une charge est signalée (lot 3e). */
@@ -181,6 +183,7 @@ export type RecurringIncome = {
     createdAt: string;
     updatedAt: string | null;
     upcomingDues: RecurringDue[];
+    isFamily?: boolean;
 };
 
 export type RecurringTemplate = RecurringExpense | RecurringIncome;
@@ -230,6 +233,8 @@ export type CreateRecurringExpensePayload = {
     targetAccountPublicId: string | null;
     /** Tarifs datés : la liste remplace l'existante (vide = aucun). */
     priceChanges: RecurringPriceChange[];
+    /** Création d'une récurrence du foyer. Absent ou faux : personnelle. */
+    family?: boolean;
 };
 
 export type UpdateRecurringExpensePayload = CreateRecurringExpensePayload;
@@ -248,6 +253,8 @@ export type CreateRecurringIncomePayload = {
     tierPublicId: string | null;
     notes: string | null;
     paymentDay: number | null;
+    /** Création d'un revenu du foyer. Absent ou faux : personnel. */
+    family?: boolean;
 };
 
 export type UpdateRecurringIncomePayload = CreateRecurringIncomePayload;

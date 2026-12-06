@@ -3730,7 +3730,9 @@
             "moveTitle": "Metti in comune uno dei suoi conti",
             "moveLabel": "Conto",
             "move": "Metti in comune",
-            "moveHint": "Diventa un conto del nucleo familiare e torna personale solo allo scioglimento. Un conto condiviso con un amico o collegato a un obiettivo, una ricorrenza o un bene viene rifiutato."
+            "moveHint": "Diventa un conto del nucleo. Ogni ricorrenza che lo usa viene convertita o staccata. Un conto condiviso con un amico, o collegato a un obiettivo o a un bene, viene rifiutato.",
+            "convert": "Convertire nel nucleo",
+            "detach": "Staccare"
         },
         "sharing": {
             "label": "Comune al nucleo familiare «{family}»",
@@ -3740,7 +3742,8 @@
                 "goal": "Visibile a tutti i membri; collegabile solo a un conto comune.",
                 "category": "Categoria del nucleo: la stessa classificazione per tutti i membri. Spenta per impostazione predefinita.",
                 "tier": "Controparte del nucleo, oltre alle tue.",
-                "rule": "La regola si applica solo ai conti del nucleo."
+                "rule": "La regola si applica solo ai conti del nucleo.",
+                "recurrence": "Affitto, stipendio o assicurazione del nucleo, su un conto del nucleo. Spenta per default."
             }
         },
         "plan": {

@@ -230,7 +230,9 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     }
     const accountAction = match(path, '/api/accounts/:id/:action');
     if (accountAction && method === 'POST' && accountAction.action === 'primary') return ok(setPrimary(accountAction.id));
-    if (accountAction && method === 'POST' && accountAction.action === 'family') return ok(moveAccountToFamily(accountAction.id));
+    if (accountAction && method === 'POST' && accountAction.action === 'family') {
+        return ok(moveAccountToFamily(accountAction.id, body as { recurrences?: { publicId?: string; action?: string }[] } | null));
+    }
     if (accountAction && method === 'POST' && (accountAction.action === 'archive' || accountAction.action === 'restore')) {
         return ok(setActive(accountAction.id, accountAction.action === 'restore'));
     }
@@ -288,7 +290,9 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
                 query.get('scope')
             )
         );
-    if (path === '/api/forecasts/year' && method === 'GET') return ok(demoYearForecast(db, query.get('year'), query.get('currency')));
+    if (path === '/api/forecasts/year' && method === 'GET') {
+        return ok(demoYearForecast(db, query.get('year'), query.get('currency'), query.get('scope')));
+    }
     if (path === '/api/insurance/lamal-comparison/context' && method === 'GET')
         return ok(demoLamalContext(db, query.get('year') ? Number(query.get('year')) : null, query.get('child') === 'true'));
     if (path === '/api/insurance/lamal-comparison' && method === 'POST') return ok(demoLamalCompare(body as LamalComparisonRequest));
@@ -482,13 +486,31 @@ function createAccount(body: CreateAccountPayload) {
     return created;
 }
 
-/** Démo : met un compte en commun (mêmes refus principaux que l'API : sans foyer, compte principal, déjà commun). */
-function moveAccountToFamily(id: string) {
+/** Démo : met un compte en commun. Chaque récurrence qui le retient est convertie ou détachée. */
+function moveAccountToFamily(id: string, body: { recurrences?: { publicId?: string; action?: string }[] } | null) {
     const db = demoDb();
     const account = findAccount(id);
     if (!db.family) throw new AppError('Vous n’êtes membre d’aucun foyer.', 400);
     if (account.isFamily) throw new AppError('Ce compte est déjà un compte du foyer.', 400);
     if (account.isPrimary) throw new AppError('Impossible de mettre en commun le compte principal.', 400);
+    const holding = [
+        ...db.recurringExpenses.filter((item) => item.accountPublicId === id || item.targetAccountPublicId === id),
+        ...db.recurringIncomes.filter((item) => item.accountPublicId === id)
+    ];
+    const choices = new Map((body?.recurrences ?? []).map((choice) => [choice.publicId ?? '', (choice.action ?? '').toLowerCase()]));
+    const missing = holding.filter((item) => choices.get(item.publicId) !== 'convertir' && choices.get(item.publicId) !== 'detacher');
+    if (missing.length) {
+        throw new AppError(
+            'Ce compte est retenu par des récurrences. Pour chacune, choisissez de la convertir au foyer ou de la détacher : ' +
+                missing.map((item) => item.name).join(', ') +
+                '.',
+            400
+        );
+    }
+    for (const item of holding) {
+        if (choices.get(item.publicId) === 'convertir') item.isFamily = true;
+        else if (item.accountPublicId === id) item.accountPublicId = '';
+    }
     account.isFamily = true;
     account.familyCanManage = true;
     account.updatedAt = stamp();
@@ -955,9 +977,18 @@ function findExpense(id: string) {
     return item;
 }
 
+function assertRecurrenceAccount(family: boolean, accountPublicId: string) {
+    const account = demoDb().accounts.find((row) => row.publicId === accountPublicId);
+    if (!account) return;
+    if (family && !demoDb().family) throw new AppError('Vous n’êtes membre d’aucun foyer.', 400);
+    if (family && account.isFamily !== true) throw new AppError('Une récurrence du foyer exige un compte du foyer.', 400);
+    if (!family && account.isFamily === true) throw new AppError('Une récurrence personnelle ne peut pas viser un compte du foyer.', 400);
+}
+
 function createExpense(body: CreateRecurringExpensePayload) {
     const db = demoDb();
-    const created = expenseFromPayload(createPublicId(), body);
+    assertRecurrenceAccount(body.family === true && db.family != null, body.accountPublicId);
+    const created = expenseFromPayload(createPublicId(), { ...body, family: body.family === true && db.family != null });
     const dues = duesFromExpense(created);
     db.expenseDues[created.publicId] = dues;
     refreshExpenseUpcoming(created, dues);
@@ -967,7 +998,8 @@ function createExpense(body: CreateRecurringExpensePayload) {
 
 function updateExpense(id: string, body: CreateRecurringExpensePayload) {
     const current = findExpense(id);
-    const next = expenseFromPayload(id, body);
+    assertRecurrenceAccount(current.isFamily === true, body.accountPublicId);
+    const next = expenseFromPayload(id, { ...body, family: current.isFamily === true });
     next.createdAt = current.createdAt;
     next.updatedAt = stamp();
     // Un PUT sans fiche conserve la fiche existante (comme l'API) tant que la charge reste une assurance.
@@ -1011,7 +1043,9 @@ function findIncome(id: string) {
 
 function createIncome(body: CreateRecurringIncomePayload) {
     const db = demoDb();
-    const created = incomeFromPayload(createPublicId(), body);
+    const family = body.family === true && db.family != null;
+    assertRecurrenceAccount(family, body.accountPublicId);
+    const created = incomeFromPayload(createPublicId(), { ...body, family });
     const dues = duesFromIncome(created);
     db.incomeDues[created.publicId] = dues;
     refreshIncomeUpcoming(created, dues);
@@ -1021,7 +1055,8 @@ function createIncome(body: CreateRecurringIncomePayload) {
 
 function updateIncome(id: string, body: CreateRecurringIncomePayload) {
     const current = findIncome(id);
-    const next = incomeFromPayload(id, body);
+    assertRecurrenceAccount(current.isFamily === true, body.accountPublicId);
+    const next = incomeFromPayload(id, { ...body, family: current.isFamily === true });
     next.createdAt = current.createdAt;
     next.updatedAt = stamp();
     const dues = duesFromIncome(next);

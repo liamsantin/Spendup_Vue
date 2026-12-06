@@ -13,6 +13,7 @@ import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import { categorySelectItems } from '@/features/categories/payload';
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
 import RecurringTemplateForm, {
     type RecurringTemplateFormFieldErrors
 } from '@/features/recurring-payments/components/forms/RecurringTemplateForm.vue';
@@ -79,7 +80,9 @@ const pickingKind = computed(() => !isEdit.value && createStep.value === 'kind')
 const pickingType = computed(() => !isEdit.value && createStep.value === 'type');
 const pickingStart = computed(() => pickingKind.value || pickingType.value);
 
-const writableAccounts = computed(() => accountsStore.accounts.filter((item) => canWriteRecurringOnAccount(item)));
+const writableAccounts = computed(() =>
+    accountsStore.accounts.filter((item) => canWriteRecurringOnAccount(item) && (item.isFamily === true) === (form.family === true))
+);
 const accountItems = computed(() => {
     const items = writableAccounts.value.map((item) => ({ title: item.name, value: item.publicId }));
     const currentId = form.accountPublicId;
@@ -121,10 +124,11 @@ const categoryItems = computed(() => {
             : form.expenseType === 'virement'
               ? new Set(['transfert', 'mixte'])
               : new Set(['depense', 'mixte']);
-    const roots = categoriesStore.items.filter((item) => allowed.has(item.type));
+    const sameScope = (item: { isFamily?: boolean }) => (item.isFamily === true) === (form.family === true);
+    const roots = categoriesStore.items.filter((item) => allowed.has(item.type) && sameScope(item));
     const filtered = roots.map((root) => ({
         ...root,
-        children: (root.children ?? []).filter((child) => allowed.has(child.type))
+        children: (root.children ?? []).filter((child) => allowed.has(child.type) && sameScope(child))
     }));
     return categorySelectItems(filtered, { noneTitle: t('recurrencesPage.form.noCategory') });
 });
@@ -250,6 +254,7 @@ function fillFromExpense(item: RecurringExpense) {
     form.insurancePolicyNumber = insurance?.policyNumber ?? '';
     form.targetAccountPublicId = item.targetAccountPublicId ?? '';
     form.priceChanges = priceChangeRows(item.priceChanges);
+    form.family = item.isFamily === true;
 }
 
 function fillFromIncome(item: RecurringIncome) {
@@ -266,6 +271,19 @@ function fillFromIncome(item: RecurringIncome) {
     form.tierPublicId = item.tierPublicId ?? '';
     form.notes = item.notes ?? '';
     form.paymentDay = item.paymentDay == null ? '' : String(item.paymentDay);
+    form.family = item.isFamily === true;
+}
+
+function setFamilyShared(value: boolean) {
+    form.family = value;
+    if (!writableAccounts.value.some((item) => item.publicId === form.accountPublicId)) {
+        form.accountPublicId = writableAccounts.value[0]?.publicId ?? '';
+        form.paymentMethodPublicId = '';
+        form.targetAccountPublicId = '';
+    }
+    if (form.categoryPublicId && !categoryItems.value.some((item) => item.value === form.categoryPublicId)) {
+        form.categoryPublicId = '';
+    }
 }
 
 async function detectAccountLock(kind: RecurringKind, publicId: string) {
@@ -433,6 +451,7 @@ async function onSave() {
 
         <template #panel-template>
             <AppModalPanelScroll>
+                <FamilyShareSwitch v-if="!isEdit" :model-value="form.family" kind="recurrence" @update:model-value="setFamilyShared" />
                 <RecurringTemplateForm
                     section="template"
                     :form="form"

@@ -91,6 +91,8 @@ export type RecurringTemplateFormFields = {
     targetAccountPublicId: string;
     /** Tarifs datés (charges seulement). */
     priceChanges: RecurringPriceChangeRow[];
+    /** Création seulement : récurrence du foyer. */
+    family: boolean;
 };
 
 export type ConfirmDueFormFields = {
@@ -140,7 +142,8 @@ export function emptyRecurringForm(kind: RecurringKind, accountPublicId = ''): R
         insurancePremiumSubsidy: '',
         insurancePolicyNumber: '',
         targetAccountPublicId: '',
-        priceChanges: []
+        priceChanges: [],
+        family: false
     };
 }
 
@@ -270,7 +273,8 @@ function commonTemplateFields(
             paymentMethodPublicId: emptyToNull(fields.paymentMethodPublicId),
             categoryPublicId: emptyToNull(fields.categoryPublicId),
             tierPublicId: emptyToNull(fields.tierPublicId),
-            notes
+            notes,
+            ...(fields.family ? { family: true as const } : {})
         }
     };
 }

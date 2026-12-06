@@ -3730,7 +3730,9 @@
             "moveTitle": "Eines Ihrer Konten zum gemeinsamen Konto machen",
             "moveLabel": "Konto",
             "move": "Gemeinsam nutzen",
-            "moveHint": "Es wird ein Konto des Haushalts und wird erst bei der Auflösung wieder persönlich. Ein mit einem Freund geteiltes oder mit einem Sparziel, einer wiederkehrenden Zahlung oder einem Vermögenswert verknüpftes Konto wird abgelehnt."
+            "moveHint": "Es wird ein Haushaltskonto. Jede Wiederholung, die es verwendet, wird übernommen oder gelöst. Ein mit einem Freund geteiltes oder mit einem Sparziel oder einem Vermögenswert verknüpftes Konto wird abgelehnt.",
+            "convert": "In den Haushalt übernehmen",
+            "detach": "Lösen"
         },
         "sharing": {
             "label": "Gemeinsam im Haushalt «{family}»",
@@ -3740,7 +3742,8 @@
                 "goal": "Für alle Mitglieder sichtbar; nur mit einem gemeinsamen Konto verknüpfbar.",
                 "category": "Haushaltskategorie: dieselbe Einordnung für alle Mitglieder. Standardmässig aus.",
                 "tier": "Haushaltspartner, zusätzlich zu Ihren eigenen.",
-                "rule": "Die Regel gilt nur für Haushaltskonten."
+                "rule": "Die Regel gilt nur für Haushaltskonten.",
+                "recurrence": "Miete, Lohn oder Versicherung des Haushalts, auf einem Haushaltskonto. Standardmäßig aus."
             }
         },
         "plan": {

@@ -377,7 +377,8 @@ export function expenseFromPayload(publicId: string, body: CreateRecurringExpens
         files: [],
         insurance: body.expenseType === 'assurance' && body.insurance ? insuranceDetails(body.insurance) : null,
         targetAccountPublicId: body.expenseType === 'virement' ? body.targetAccountPublicId : null,
-        priceChanges: [...(body.priceChanges ?? [])].sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom))
+        priceChanges: [...(body.priceChanges ?? [])].sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom)),
+        isFamily: body.family === true
     };
 }
 
@@ -401,6 +402,7 @@ export function incomeFromPayload(publicId: string, body: CreateRecurringIncomeP
         paymentDay: body.paymentDay,
         createdAt: new Date().toISOString(),
         updatedAt: null,
-        upcomingDues: []
+        upcomingDues: [],
+        isFamily: body.family === true
     };
 }
