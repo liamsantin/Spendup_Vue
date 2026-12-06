@@ -6924,6 +6924,16 @@
             "person1": "Person 1",
             "person2": "Person 2"
         },
+        "joint": {
+            "label": "Gemeinsame Erklärung",
+            "hint": "Ein anderer Erwachsener des Haushalts muss annehmen. Vorher werden seine Konten nicht gelesen.",
+            "partner": "Zweite erwachsene Person",
+            "banner": "Ihnen wird eine gemeinsame Erklärung für {year} ({canton}) vorgeschlagen.",
+            "accept": "Annehmen",
+            "refuse": "Ablehnen",
+            "waiting": "Warten auf die andere erwachsene Person.",
+            "frozen": "Diese gemeinsame Erklärung ist eingefroren. Sie wird nicht kopiert."
+        },
         "importExisting": "Bestehende Steuererklärung importieren",
         "actions": {
             "open": "Öffnen",

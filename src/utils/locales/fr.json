@@ -6904,6 +6904,16 @@
             "person1": "Personne 1",
             "person2": "Personne 2"
         },
+        "joint": {
+            "label": "Déclaration commune",
+            "hint": "Un autre adulte du foyer doit accepter. Avant cela, ses comptes ne sont pas lus.",
+            "partner": "Second adulte",
+            "banner": "On vous propose une déclaration commune pour {year} ({canton}).",
+            "accept": "Accepter",
+            "refuse": "Refuser",
+            "waiting": "En attente de l’autre adulte.",
+            "frozen": "Cette déclaration commune est figée. Elle n’est pas recopiée."
+        },
         "importExisting": "Importer une déclaration existante",
         "actions": {
             "open": "Ouvrir",

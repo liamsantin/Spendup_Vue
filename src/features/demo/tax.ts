@@ -78,6 +78,8 @@ export type DemoTaxReturn = {
     corrections?: TaxCorrection[];
     civilStatus?: TaxCivilStatus | null;
     taxationMode?: TaxationMode;
+    joint?: string | null;
+    partnerPublicId?: string | null;
     /** Tranches d'impôt saisies. Absentes des démos plus anciennes. */
     installments?: DemoInstallment[];
     /** Documents de l'administration (décision, décomptes). */
@@ -383,7 +385,9 @@ function toResponse(tax: DemoTaxReturn): TaxReturn {
         civilStatus: tax.civilStatus ?? null,
         taxationMode: tax.taxationMode ?? 'ordinaire',
         profile: demoProfile(tax.canton, tax.year, isLocked(tax)),
-        federalProfile: demoProfile('CH', tax.year, isLocked(tax))
+        federalProfile: demoProfile('CH', tax.year, isLocked(tax)),
+        joint: tax.joint ?? null,
+        partnerPublicId: tax.partnerPublicId ?? null
     };
 }
 
@@ -434,7 +438,9 @@ function toListItem(tax: DemoTaxReturn): TaxReturnListItem {
         lineCount: CATALOGUE.length,
         checklistReceived: tax.checklist.map(toChecklistItem(tax)).filter((item) => item.received).length,
         checklistTotal: tax.checklist.length,
-        locked: isLocked(tax)
+        locked: isLocked(tax),
+        joint: tax.joint ?? null,
+        partnerPublicId: tax.partnerPublicId ?? null
     };
 }
 
@@ -962,11 +968,23 @@ function normalizeCanton(raw: string | null | undefined): string {
     return code;
 }
 
-function createReturn(body: { year: number; canton: string }) {
+function ensureJointOpen(tax: DemoTaxReturn): void {
+    if (tax.joint === 'refused' || tax.joint === 'frozen') invalid('Cette déclaration commune est figée.');
+}
+
+function answerJoint(tax: DemoTaxReturn, accept: boolean): TaxReturn {
+    if (tax.joint !== 'pending') invalid('Cette déclaration commune n’est plus ouverte.');
+    tax.joint = accept ? 'accepted' : 'refused';
+    tax.couple = accept;
+    return toResponse(tax);
+}
+
+function createReturn(body: { year: number; canton: string; joint?: boolean; partnerMemberPublicId?: string | null }) {
     const year = Number(body.year);
     const max = new Date().getFullYear() + 1;
     if (!Number.isInteger(year) || year < 2000 || year > max) invalid(`L'année fiscale doit être comprise entre 2000 et ${max}.`);
     if (store().some((item) => item.year === year)) invalid('Une déclaration existe déjà pour cette année.');
+    if (body.joint && !body.partnerMemberPublicId) invalid('La personne désignée doit être un adulte.');
     const tax: DemoTaxReturn = {
         publicId: createPublicId(),
         year,
@@ -981,7 +999,9 @@ function createReturn(body: { year: number; canton: string }) {
         entries: [],
         documents: [],
         checklist: [],
-        previousPublicId: null
+        previousPublicId: null,
+        joint: body.joint ? 'pending' : null,
+        partnerPublicId: body.joint ? (body.partnerMemberPublicId ?? null) : null
     };
     store().push(tax);
     return { declaration: toResponse(tax), suggestions: buildSuggestions(tax) };
@@ -1076,6 +1096,7 @@ function updateChecklistItem(tax: DemoTaxReturn, code: string, body: { complete?
 }
 
 function updateReturn(tax: DemoTaxReturn, body: UpdateTaxReturnPayload) {
+    ensureJointOpen(tax);
     if (!STATUSES.includes(body.status) && body.status !== tax.status)
         invalid('Statut invalide (enCours, preteARecopier, deposee, archivee).');
     if (['taxee', 'soldee', 'contestee'].includes(body.status) && body.status !== tax.status)
@@ -1107,6 +1128,7 @@ function updateReturn(tax: DemoTaxReturn, body: UpdateTaxReturnPayload) {
 }
 
 function upsertAmount(tax: DemoTaxReturn, code: string, body: UpsertTaxAmountPayload) {
+    ensureJointOpen(tax);
     ensureUnlocked(tax);
     const definition = findLine(code) ?? notFound('Ligne inconnue.');
     const person = parsePerson(body.person);
@@ -1788,7 +1810,12 @@ export function routeTax(method: string, path: string, body: unknown, query?: UR
         const items = [...store()].sort((a, b) => b.year - a.year).map(toListItem);
         return ok({ items, totalCount: items.length });
     }
-    if (path === '/api/tax-returns' && method === 'POST') return ok(createReturn(body as { year: number; canton: string }));
+    if (path === '/api/tax-returns' && method === 'POST')
+        return ok(createReturn(body as { year: number; canton: string; joint?: boolean; partnerMemberPublicId?: string | null }));
+    const acceptJoint = match(path, '/api/tax-returns/:id/accept');
+    if (acceptJoint && method === 'POST') return ok(answerJoint(findReturn(acceptJoint.id), true));
+    const refuseJoint = match(path, '/api/tax-returns/:id/refuse');
+    if (refuseJoint && method === 'POST') return ok(answerJoint(findReturn(refuseJoint.id), false));
 
     const detail = match(path, '/api/tax-returns/:id');
     if (detail && method === 'GET') return ok(toResponse(findReturn(detail.id)));

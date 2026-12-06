@@ -6899,6 +6899,16 @@
             "person1": "Person 1",
             "person2": "Person 2"
         },
+        "joint": {
+            "label": "Joint return",
+            "hint": "Another adult in the household must accept. Until then, their accounts are not read.",
+            "partner": "Second adult",
+            "banner": "You are invited to a joint return for {year} ({canton}).",
+            "accept": "Accept",
+            "refuse": "Decline",
+            "waiting": "Waiting for the other adult.",
+            "frozen": "This joint return is frozen. It is not copied."
+        },
         "importExisting": "Import an existing return",
         "actions": {
             "open": "Open",

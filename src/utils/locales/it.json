@@ -6924,6 +6924,16 @@
             "person1": "Persona 1",
             "person2": "Persona 2"
         },
+        "joint": {
+            "label": "Dichiarazione congiunta",
+            "hint": "Un altro adulto del nucleo deve accettare. Prima di allora i suoi conti non vengono letti.",
+            "partner": "Secondo adulto",
+            "banner": "Le viene proposta una dichiarazione congiunta per il {year} ({canton}).",
+            "accept": "Accetta",
+            "refuse": "Rifiuta",
+            "waiting": "In attesa dell'altro adulto.",
+            "frozen": "Questa dichiarazione congiunta è bloccata. Non viene ricopiata."
+        },
         "importExisting": "Importa una dichiarazione esistente",
         "actions": {
             "open": "Apri",

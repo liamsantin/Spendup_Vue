@@ -142,6 +142,10 @@ export interface TaxReturn {
     profile: TaxProfileInfo | null;
     /** Profil de l'impôt fédéral direct (`CH`). */
     federalProfile: TaxProfileInfo | null;
+    /** `pending`, `accepted`, `refused`, `frozen`, ou absent pour une déclaration personnelle. */
+    joint?: string | null;
+    /** Utilisateur désigné comme second adulte. */
+    partnerPublicId?: string | null;
 }
 
 /** Profil cantonal (ou fédéral) retenu pour une déclaration. */
@@ -191,6 +195,8 @@ export interface TaxReturnListItem {
     checklistTotal: number;
     /** Déposée (même archivée ensuite) : montants verrouillés. */
     locked: boolean;
+    joint?: string | null;
+    partnerPublicId?: string | null;
 }
 
 export interface TaxReturnListResult {

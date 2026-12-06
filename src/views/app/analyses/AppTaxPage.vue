@@ -59,6 +59,7 @@ import type { ReadLine, TotalCheck } from '@/features/tax/reader/types';
 import { buildTaxGroups, type TaxGroup } from '@/features/tax/steps';
 import { formatTaxDate, parseTaxAmount } from '@/features/tax/format';
 import { dismissGuided, isGuidedDismissed } from '@/features/tax/guided-totals';
+import { isAwaitingJoint, isJointFrozen } from '@/features/tax/joint';
 import { TAX_BASE, taxDetailPath, taxPublicIdFromPath } from '@/features/tax/paths';
 import type {
     TaxCompetence,
@@ -435,8 +436,15 @@ async function createReturn(payload: TaxCreatePayload) {
     saving.value = true;
     error.value = '';
     try {
-        const created = await taxApi.create(payload.year, payload.canton, payload.name);
-        const hasIdentity = Object.values(payload.person1).some(Boolean) || payload.couple;
+        const created = await taxApi.create(
+            payload.year,
+            payload.canton,
+            payload.name,
+            payload.joint && payload.partnerMemberPublicId
+                ? { joint: true, partnerMemberPublicId: payload.partnerMemberPublicId }
+                : undefined
+        );
+        const hasIdentity = !payload.joint && (Object.values(payload.person1).some(Boolean) || payload.couple);
         if (hasIdentity) {
             const base = created.declaration;
             await taxApi.update(base.publicId, {
@@ -454,6 +462,36 @@ async function createReturn(payload: TaxCreatePayload) {
         }
         creating.value = false;
         await router.push(taxDetailPath(created.declaration.publicId));
+    } catch (e) {
+        error.value = getErrorMessage(AppError.fromUnknown(e));
+    } finally {
+        saving.value = false;
+    }
+}
+
+const myPublicId = computed(() => auth.user?.publicId ?? null);
+const awaitingJoint = computed(
+    () => list.value.find((item) => isAwaitingJoint(item.joint, item.partnerPublicId, myPublicId.value)) ?? null
+);
+const detailAwaiting = computed(() =>
+    declaration.value ? isAwaitingJoint(declaration.value.joint, declaration.value.partnerPublicId, myPublicId.value) : false
+);
+const detailJointNote = computed(() => {
+    const joint = declaration.value?.joint;
+    if (!joint || detailAwaiting.value) return '';
+    if (isJointFrozen(joint)) return t('taxPage.joint.frozen');
+    if (joint === 'pending') return t('taxPage.joint.waiting');
+    return '';
+});
+
+async function answerJoint(publicId: string, accept: boolean) {
+    if (saving.value) return;
+    saving.value = true;
+    error.value = '';
+    try {
+        const detail = accept ? await taxApi.acceptJoint(publicId) : await taxApi.refuseJoint(publicId);
+        if (declaration.value?.publicId === publicId) apply(detail);
+        await refresh();
     } catch (e) {
         error.value = getErrorMessage(AppError.fromUnknown(e));
     } finally {
@@ -1315,6 +1353,15 @@ async function submitCorrection(payload: TaxCorrectPayload) {
         </template>
 
         <p v-if="error" class="tax-error" role="alert">{{ error }}</p>
+        <div v-if="awaitingJoint" class="tax-locked" role="status">
+            <p>{{ t('taxPage.joint.banner', { year: awaitingJoint.year, canton: awaitingJoint.canton }) }}</p>
+            <button type="button" class="su-btn su-btn--ink" :disabled="saving" @click="answerJoint(awaitingJoint.publicId, true)">
+                {{ t('taxPage.joint.accept') }}
+            </button>
+            <button type="button" class="su-btn" :disabled="saving" @click="answerJoint(awaitingJoint.publicId, false)">
+                {{ t('taxPage.joint.refuse') }}
+            </button>
+        </div>
 
         <TaxCreateModal v-model="creating" :saving="saving" :error="error" :default-canton="defaultCanton()" @submit="createReturn" />
         <TaxImportModal v-model="importing" :saving="saving" :error="error" :default-canton="defaultCanton()" @submit="importReturn" />
@@ -1426,6 +1473,16 @@ async function submitCorrection(payload: TaxCorrectPayload) {
         </template>
 
         <p v-if="error" class="tax-error" role="alert">{{ error }}</p>
+        <div v-if="detailAwaiting && declaration" class="tax-locked" role="status">
+            <p>{{ t('taxPage.joint.banner', { year: declaration.year, canton: declaration.canton }) }}</p>
+            <button type="button" class="su-btn su-btn--ink" :disabled="saving" @click="answerJoint(declaration.publicId, true)">
+                {{ t('taxPage.joint.accept') }}
+            </button>
+            <button type="button" class="su-btn" :disabled="saving" @click="answerJoint(declaration.publicId, false)">
+                {{ t('taxPage.joint.refuse') }}
+            </button>
+        </div>
+        <p v-else-if="detailJointNote" class="tax-locked" role="status">{{ detailJointNote }}</p>
         <p v-if="notice" class="tax-muted">{{ notice }}</p>
         <p v-if="lockedNotice" class="tax-locked" role="status">{{ lockedNotice }}</p>
         <p v-if="profileNotice" class="tax-muted tax-profile-note">{{ profileNotice }}</p>
