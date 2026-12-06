@@ -1318,6 +1318,7 @@ function createCategory(body: CreateCategoryPayload) {
         parentPublicId: body.parentPublicId?.trim() || null,
         taxNature: body.taxNature?.trim() || null,
         spendingKind: body.spendingKind || null,
+        isFamily: body.family === true,
         createdAt: stamp(),
         updatedAt: null,
         children: [] as ReturnType<typeof findCategory>['children']

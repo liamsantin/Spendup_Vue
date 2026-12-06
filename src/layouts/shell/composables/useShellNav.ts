@@ -129,6 +129,7 @@ export const SHELL_NAV_IDS = {
     network: 'network',
     friends: 'friends',
     household: 'household',
+    shares: 'shares',
     settings: 'settings',
     profile: 'profile',
     preferences: 'preferences',
@@ -243,6 +244,9 @@ export function idsFromPath(path: string): { openId: string | null; activeId: st
     }
     if (pathIs(path, NET_WORTH_PATHS.overview)) {
         return { openId: SHELL_NAV_IDS.wealth, activeId: SHELL_NAV_IDS.wealthOverview };
+    }
+    if (pathIs(path, '/app/partages')) {
+        return { openId: SHELL_NAV_IDS.network, activeId: SHELL_NAV_IDS.shares };
     }
     if (pathIs(path, '/app/friends')) {
         return { openId: SHELL_NAV_IDS.network, activeId: SHELL_NAV_IDS.friends };
@@ -362,7 +366,8 @@ export function useShellNav() {
 
     const networkLeaves = computed<NavLeaf[]>(() => [
         live(SHELL_NAV_IDS.friends, t('nav.items.friends'), FriendsNavIcon, '/app/friends'),
-        live(SHELL_NAV_IDS.household, t('nav.items.household'), HouseholdNavIcon, '/app/foyer')
+        live(SHELL_NAV_IDS.household, t('nav.items.household'), HouseholdNavIcon, '/app/foyer'),
+        live(SHELL_NAV_IDS.shares, t('nav.items.shares'), FriendsNavIcon, '/app/partages')
     ]);
 
     const settingsLeaves = computed<NavLeaf[]>(() => [

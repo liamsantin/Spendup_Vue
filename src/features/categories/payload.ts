@@ -41,6 +41,8 @@ export type CategoryFormFields = {
     taxNature?: string;
     /** Type de dépense ; vide = hérite de la racine (sinon non classé). */
     spendingKind?: SpendingKind | '';
+    /** Création seulement. Éteint par défaut. */
+    family: boolean;
 };
 
 export type BuildCategoryPayloadOk<T> = { ok: true; payload: T };
@@ -160,6 +162,7 @@ export function buildCreateCategoryPayload(
     if (common.parentPublicId) payload.parentPublicId = common.parentPublicId;
     if (common.taxNature) payload.taxNature = common.taxNature;
     if (common.spendingKind) payload.spendingKind = common.spendingKind;
+    if (fields.family) payload.family = true;
     return { ok: true, payload };
 }
 

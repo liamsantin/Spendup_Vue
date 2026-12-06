@@ -69,6 +69,7 @@
             "notifications": "Benachrichtigungen",
             "friends": "Freunde",
             "household": "Haushalt",
+            "shares": "Freigaben",
             "accounts": "Konten",
             "transactions": "Transaktionen",
             "month": "Mein Monat",
@@ -3549,6 +3550,21 @@
             "noBank": "Keine"
         }
     },
+    "sharesPage": {
+        "title": "Freigaben",
+        "subtitle": "Was Sie geteilt haben, und was Ihnen geöffnet wurde. Jeder Inhalt bleibt auf seiner Seite.",
+        "mine": "Was ich geteilt habe",
+        "theirs": "Mit mir geteilt",
+        "empty": "Keine Freigabe. Nichts hier fordert Sie auf, eine zu erstellen.",
+        "withdraw": "Zurücknehmen",
+        "revoke": "Widerrufen",
+        "leave": "Verlassen",
+        "confirmWithdraw": "Diese Freigabe zurücknehmen? Die anderen Mitglieder verlieren den Zugang. Der Haushalt bleibt.",
+        "withFamily": "Haushalt",
+        "familyClass": "Die Einordnung ist die des Haushalts.",
+        "withPerson": "Mit {name}",
+        "kinds": { "account": "Konto", "budget": "Budget", "goal": "Ziel", "friend": "Verliehenes Konto" }
+    },
     "familyPage": {
         "title": "Haushalt",
         "subtitle": "Die Menschen, mit denen Sie Ihren Alltag teilen: bis zu 5, Inhaber eingeschlossen.",
@@ -3714,7 +3730,10 @@
             "hint": {
                 "account": "Konto des Haushalts: Alle Mitglieder erfassen darauf Transaktionen. Nie Hauptkonto, in der Währung des Haushalts.",
                 "budget": "Umfasst alle Ausgaben der gemeinsamen Konten, ohne Kategorie.",
-                "goal": "Für alle Mitglieder sichtbar; nur mit einem gemeinsamen Konto verknüpfbar."
+                "goal": "Für alle Mitglieder sichtbar; nur mit einem gemeinsamen Konto verknüpfbar.",
+                "category": "Haushaltskategorie: dieselbe Einordnung für alle Mitglieder. Standardmässig aus.",
+                "tier": "Haushaltspartner, zusätzlich zu Ihren eigenen.",
+                "rule": "Die Regel gilt nur für Haushaltskonten."
             }
         },
         "plan": {

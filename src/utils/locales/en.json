@@ -69,6 +69,7 @@
             "notifications": "Notifications",
             "friends": "Friends",
             "household": "Household",
+            "shares": "Shares",
             "accounts": "Accounts",
             "transactions": "Transactions",
             "month": "My month",
@@ -3540,6 +3541,21 @@
             "noBank": "None"
         }
     },
+    "sharesPage": {
+        "title": "Shares",
+        "subtitle": "What you have shared, and what was opened to you. Each item is edited on its own page.",
+        "mine": "What I shared",
+        "theirs": "Shared with me",
+        "empty": "No shares. Nothing here asks you to create one.",
+        "withdraw": "Remove",
+        "revoke": "Revoke",
+        "leave": "Leave",
+        "confirmWithdraw": "Remove this share? Other members will lose access. The household stays.",
+        "withFamily": "Household",
+        "familyClass": "The classification is the household's.",
+        "withPerson": "With {name}",
+        "kinds": { "account": "Account", "budget": "Budget", "goal": "Goal", "friend": "Lent account" }
+    },
     "familyPage": {
         "title": "Household",
         "subtitle": "The people you share everyday life with: up to 5, owner included.",
@@ -3705,7 +3721,10 @@
             "hint": {
                 "account": "Household account: every member records transactions on it. Never primary, in the household currency.",
                 "budget": "Covers all expenses on shared accounts, without a category.",
-                "goal": "Visible to every member; can only be linked to a shared account."
+                "goal": "Visible to every member; can only be linked to a shared account.",
+                "category": "Household category: the same classification for every member. Off by default.",
+                "tier": "Household counterparty, in addition to your own.",
+                "rule": "The rule applies only to household accounts."
             }
         },
         "plan": {

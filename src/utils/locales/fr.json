@@ -69,6 +69,7 @@
             "notifications": "Notifications",
             "friends": "Amis",
             "household": "Foyer",
+            "shares": "Partages",
             "accounts": "Comptes",
             "transactions": "Transactions",
             "month": "Mon mois",
@@ -3540,6 +3541,26 @@
             "noBank": "Aucune"
         }
     },
+    "sharesPage": {
+        "title": "Partages",
+        "subtitle": "Ce que vous avez mis en commun, et ce qu'on vous a ouvert. Le contenu se modifie sur sa propre page.",
+        "mine": "Ce que j'ai partagé",
+        "theirs": "Partagé avec moi",
+        "empty": "Aucun partage. Rien ici ne vous invite à en créer un.",
+        "withdraw": "Retirer",
+        "revoke": "Révoquer",
+        "leave": "Quitter",
+        "confirmWithdraw": "Retirer ce partage ? Les autres membres n'y auront plus accès. Le foyer reste.",
+        "withFamily": "Foyer",
+        "familyClass": "Le classement est celui du ménage.",
+        "withPerson": "Avec {name}",
+        "kinds": {
+            "account": "Compte",
+            "budget": "Budget",
+            "goal": "Objectif",
+            "friend": "Compte prêté"
+        }
+    },
     "familyPage": {
         "title": "Foyer",
         "subtitle": "Les personnes avec qui vous partagez votre quotidien : jusqu'à 5, propriétaire compris.",
@@ -3698,14 +3719,17 @@
             "moveTitle": "Mettre un de vos comptes en commun",
             "moveLabel": "Compte",
             "move": "Mettre en commun",
-            "moveHint": "Il devient un compte du foyer et ne redevient personnel qu’à la dissolution. Un compte partagé à un ami ou lié à un objectif, une récurrence ou un bien est refusé."
+            "moveHint": "Il devient un compte du foyer. L'auteur ou un responsable peut le rendre personnel sans dissoudre le foyer. Un compte partagé à un ami ou lié à un objectif, une récurrence ou un bien est refusé."
         },
         "sharing": {
             "label": "Commun au foyer « {family} »",
             "hint": {
                 "account": "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer.",
                 "budget": "Porte sur toutes les dépenses des comptes communs, sans catégorie.",
-                "goal": "Visible par tous les membres ; rattachable à un compte commun seulement."
+                "goal": "Visible par tous les membres ; rattachable à un compte commun seulement.",
+                "category": "Catégorie du foyer : le même classement pour tous les membres. Éteinte par défaut.",
+                "tier": "Tiers du foyer, en plus de vos tiers personnels.",
+                "rule": "La règle ne s'applique qu'aux comptes du foyer."
             }
         },
         "plan": {

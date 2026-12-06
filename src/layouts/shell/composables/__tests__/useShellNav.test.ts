@@ -16,6 +16,10 @@ describe('idsFromPath', () => {
             openId: SHELL_NAV_IDS.network,
             activeId: SHELL_NAV_IDS.friends
         });
+        expect(idsFromPath('/app/partages')).toEqual({
+            openId: SHELL_NAV_IDS.network,
+            activeId: SHELL_NAV_IDS.shares
+        });
     });
 
     it('mappe les finances', () => {
