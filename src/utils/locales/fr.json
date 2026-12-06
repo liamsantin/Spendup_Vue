@@ -2595,6 +2595,11 @@
     "filesPage": {
         "title": "Fichiers",
         "subtitle": "Vos documents personnels, PDF et photos. Stockés de façon privée, accessibles uniquement depuis Spend.Up.",
+        "folder": {
+            "label": "Dossier",
+            "personal": "Mes fichiers",
+            "household": "Foyer"
+        },
         "loadMore": "Charger plus",
         "count": "{count} fichier | {count} fichier | {count} fichiers",
         "searchPlaceholder": "Rechercher un document…",
@@ -3519,6 +3524,7 @@
         },
         "templates": {
             "personal": "Mes modèles",
+            "household": "Modèles du foyer",
             "systemSection": "Modèles Spend.Up",
             "system": "Spend.Up",
             "systemReadOnly": "Modèle fourni par Spend.Up, en lecture seule",

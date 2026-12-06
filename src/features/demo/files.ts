@@ -32,7 +32,7 @@ export function readUploadedFile(body: unknown): File {
     throw new AppError('Fichier manquant.', 400);
 }
 
-export function uploadDemoFile(file: File, preferredId?: string | null): FileDto {
+export function uploadDemoFile(file: File, preferredId?: string | null, family = false): FileDto {
     const db = demoDb();
     if (db.files.length >= DEMO_FILE_MAX) {
         throw new AppError(FILE_QUOTA_EXCEEDED_MESSAGE, 400);
@@ -56,7 +56,9 @@ export function uploadDemoFile(file: File, preferredId?: string | null): FileDto
         updatedAt: null,
         contentLocation: 'online',
         syncExcluded: false,
-        localDevice: null
+        localDevice: null,
+        isFamily: family && demoDb().family != null,
+        canWithdraw: true
     };
     db.files.unshift(created);
     db.fileBlobs[created.publicId] = file;

@@ -6,7 +6,12 @@ import { FILE_PAGE_SIZE_DEFAULT, type FileDto, type FileUsage } from '@/features
 
 export const FILES_LIST_MAX_AGE_MS = 30_000;
 
-export const FILES_LIST_CACHE_KEY = 'list:all';
+export const FILES_LIST_CACHE_KEY = 'list:personnel';
+
+/** Clé de liste : le dossier du foyer ne se mélange pas aux fichiers personnels. */
+export function filesListKey(scope?: 'personnel' | 'foyer'): string {
+    return scope === 'foyer' ? 'list:foyer' : FILES_LIST_CACHE_KEY;
+}
 
 /** Page suivante d’après le nombre de fichiers chargés (voir `utils/helpers/paging`). */
 export function nextPageFromLoaded(loaded: number, pageSize: number): number {
@@ -102,16 +107,29 @@ export function createFilesState() {
 
     function upsertItem(file: FileDto) {
         remember(file);
+        const target = filesListKey(file.isFamily ? 'foyer' : 'personnel');
+        let placed = false;
         for (const key of [...itemsByListKey.keys()]) {
             const prev = itemsByListKey.get(key);
             if (!prev) continue;
             const existed = prev.items.some((item) => item.publicId === file.publicId);
+            if (key !== target) {
+                if (!existed) continue;
+                setList(
+                    key,
+                    prev.items.filter((item) => item.publicId !== file.publicId),
+                    {
+                        totalCount: Math.max(0, prev.totalCount - 1)
+                    }
+                );
+                continue;
+            }
             const without = prev.items.filter((item) => item.publicId !== file.publicId);
-            const nextTotal = existed ? prev.totalCount : prev.totalCount + 1;
-            setList(key, [...without, file], { totalCount: nextTotal });
+            setList(key, [...without, file], { totalCount: existed ? prev.totalCount : prev.totalCount + 1 });
+            placed = true;
         }
-        if (!itemsByListKey.size) {
-            setList(FILES_LIST_CACHE_KEY, [file], { page: 1, pageSize: FILE_PAGE_SIZE_DEFAULT, totalCount: 1 });
+        if (!placed) {
+            setList(target, [file], { page: 1, pageSize: FILE_PAGE_SIZE_DEFAULT, totalCount: 1 });
         }
     }
 

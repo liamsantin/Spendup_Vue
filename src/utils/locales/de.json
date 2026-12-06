@@ -2604,6 +2604,11 @@
     "filesPage": {
         "title": "Dateien",
         "subtitle": "Ihre persönlichen Dokumente, PDFs und Fotos. Privat gespeichert, nur über Spend.Up zugänglich.",
+        "folder": {
+            "label": "Ordner",
+            "personal": "Meine Dateien",
+            "household": "Haushalt"
+        },
         "loadMore": "Mehr laden",
         "count": "{count} Datei | {count} Datei | {count} Dateien",
         "searchPlaceholder": "Dokument suchen…",
@@ -3528,6 +3533,7 @@
         },
         "templates": {
             "personal": "Meine Vorlagen",
+            "household": "Haushaltsvorlagen",
             "systemSection": "Spend.Up-Vorlagen",
             "system": "Spend.Up",
             "systemReadOnly": "Von Spend.Up bereitgestellte Vorlage, schreibgeschützt",

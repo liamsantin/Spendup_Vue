@@ -2604,6 +2604,11 @@
     "filesPage": {
         "title": "File",
         "subtitle": "I suoi documenti personali, PDF e foto. Conservati in modo privato, accessibili solo da Spend.Up.",
+        "folder": {
+            "label": "Cartella",
+            "personal": "I miei file",
+            "household": "Nucleo"
+        },
         "loadMore": "Carica altro",
         "count": "{count} file | {count} file | {count} file",
         "searchPlaceholder": "Cerca un documento…",
@@ -3528,6 +3533,7 @@
         },
         "templates": {
             "personal": "I miei modelli",
+            "household": "Modelli del nucleo",
             "systemSection": "Modelli Spend.Up",
             "system": "Spend.Up",
             "systemReadOnly": "Modello fornito da Spend.Up, in sola lettura",

@@ -105,7 +105,7 @@ function onDoubleClick(event: MouseEvent) {
                     <DownloadIcon :size="16" stroke-width="1.6" />
                 </button>
                 <button
-                    v-if="syncable"
+                    v-if="syncable && !file.isFamily"
                     type="button"
                     class="su-orb"
                     :disabled="acting"
@@ -116,6 +116,7 @@ function onDoubleClick(event: MouseEvent) {
                     <CloudIcon :size="16" stroke-width="1.6" />
                 </button>
                 <button
+                    v-if="file.canWithdraw !== false"
                     type="button"
                     class="su-orb"
                     :disabled="acting"
@@ -125,6 +126,7 @@ function onDoubleClick(event: MouseEvent) {
                     <PencilIcon :size="16" stroke-width="1.6" />
                 </button>
                 <button
+                    v-if="file.canWithdraw !== false"
                     type="button"
                     class="su-orb su-orb--danger"
                     :disabled="acting"

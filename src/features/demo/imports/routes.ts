@@ -1400,7 +1400,9 @@ function saveAsTemplate(job: DemoImportJob, body: SaveImportAsTemplatePayload): 
         description: null,
         mapping,
         createdAt: now,
-        updatedAt: now
+        updatedAt: now,
+        isFamily:
+            demoDb().accounts.find((item) => item.publicId === job.import.accountPublicId)?.isFamily === true && demoDb().family != null
     };
     demoDb().importTemplates.push(template);
     return toTemplateResponse(template);
@@ -1439,7 +1441,8 @@ function routeTemplates(method: string, path: string, body: unknown, query: URLS
             description: null,
             mapping: structuredClone(mapping),
             createdAt: now,
-            updatedAt: now
+            updatedAt: now,
+            isFamily: request.family === true && db.family != null
         };
         db.importTemplates.push(template);
         return ok(toTemplateResponse(template));

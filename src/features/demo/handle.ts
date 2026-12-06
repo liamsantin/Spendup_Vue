@@ -713,12 +713,22 @@ function removeTransaction(id: string) {
 function dispatchFiles(method: string, path: string, query: URLSearchParams, body: unknown): DemoResult | null {
     if (path === '/api/files/usage' && method === 'GET') return ok(demoFileUsage());
     if (path === '/api/files/changes' && method === 'GET') {
-        return ok({ items: demoDb().files, deletedPublicIds: [], serverTime: new Date().toISOString() });
+        return ok({
+            items: demoDb().files.filter((file) => file.isFamily !== true),
+            deletedPublicIds: [],
+            serverTime: new Date().toISOString()
+        });
     }
-    if (path === '/api/files' && method === 'GET') return ok(pageOf(demoDb().files, query));
+    if (path === '/api/files' && method === 'GET') {
+        const foyer = query.get('scope') === 'foyer';
+        const items = demoDb().files.filter((file) => (foyer ? file.isFamily === true : file.isFamily !== true));
+        return ok(pageOf(items, query));
+    }
     if (path === '/api/files' && method === 'POST') {
-        const preferred = typeof FormData !== 'undefined' && body instanceof FormData ? body.get('publicId') : null;
-        return ok(uploadDemoFile(readUploadedFile(body), typeof preferred === 'string' ? preferred : null));
+        const form = typeof FormData !== 'undefined' && body instanceof FormData ? body : null;
+        const preferred = form ? form.get('publicId') : null;
+        const family = form?.get('family') === 'true';
+        return ok(uploadDemoFile(readUploadedFile(body), typeof preferred === 'string' ? preferred : null, family));
     }
     const content = match(path, '/api/files/:id/content');
     if (content && method === 'GET') return ok(demoFileContent(content.id));
