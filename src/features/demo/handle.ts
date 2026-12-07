@@ -13,6 +13,7 @@ import type {
 import type { CreatePaymentMethodPayload, UpdatePaymentMethodPayload } from '@/features/payment-methods/types';
 import type { CreateTierPayload, TierBankPayload, UpdateTierPayload } from '@/features/tiers/types';
 import type { Budget, BudgetRollover, CreateBudgetPayload, UpdateBudgetPayload } from '@/features/budgets/types';
+import type { CategorizationRule, CategorizationRuleSens } from '@/features/categorization-rules/types';
 import type { CreateCategoryPayload, UpdateCategoryPayload } from '@/features/categories/types';
 import type { CreateSavingsGoalPayload, UpdateSavingsGoalPayload } from '@/features/savings-goals/types';
 import type { CreateTransactionPayload, UpdateTransactionPayload } from '@/features/transactions/types';
@@ -365,7 +366,10 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     const assetResult = dispatchAsset(method, path, query, body);
     if (assetResult) return assetResult;
 
-    if (path === '/api/net-worth' && method === 'GET') return ok(netWorthOverview());
+    if (path === '/api/net-worth' && method === 'GET') {
+        if (query.get('scope') === 'foyer' && db.family == null) notFound('Foyer introuvable.');
+        return ok(netWorthOverview(query.get('scope')));
+    }
     if (path === '/api/net-worth/snapshots' && method === 'GET') return ok({ items: netWorthSnapshots() });
     if (path === '/api/net-worth/snapshots' && method === 'POST') {
         const current = netWorthSnapshots().at(-1) ?? null;
@@ -391,8 +395,14 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
         return noContent();
     }
 
-    // Règles de catégorisation : aucune dans la démo, la création demande un compte.
-    if (path === '/api/categorization-rules' && method === 'GET') return ok({ items: [], totalCount: 0 });
+    if (path === '/api/categorization-rules' && method === 'GET') return ok(listRules());
+    if (path === '/api/categorization-rules' && method === 'POST') return ok(createRule(body));
+    const ruleId = match(path, '/api/categorization-rules/:id');
+    if (ruleId && method === 'PUT') return ok(updateRule(ruleId.id, body));
+    if (ruleId && method === 'DELETE') {
+        removeRule(ruleId.id);
+        return noContent();
+    }
     if (path.startsWith('/api/categorization-rules')) locked();
 
     if (path === '/api/tags' && method === 'GET') return ok({ items: db.tags, totalCount: db.tags.length });
@@ -1146,6 +1156,56 @@ function bankFromPayload(bank: TierBankPayload | null) {
     return { bankPublicId: null, bankName: null, bic: bank.bic, iid: bank.iid, countryCode: 'CH' as const };
 }
 
+function listRules() {
+    const items = demoDb().categorizationRules;
+    return { items, totalCount: items.length };
+}
+
+function ruleFrom(body: unknown, current?: CategorizationRule): CategorizationRule {
+    const raw = body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
+    const name = String(raw.name ?? current?.name ?? '').trim();
+    const labelContains = String(raw.labelContains ?? current?.labelContains ?? '').trim();
+    if (!name || !labelContains) throw new AppError('Le nom et le texte sont requis.', 400);
+    const sens = raw.sens === 'debit' || raw.sens === 'credit' || raw.sens === 'tous' ? raw.sens : (current?.sens ?? 'tous');
+    return {
+        publicId: current?.publicId ?? createPublicId(),
+        name,
+        labelContains,
+        minAmount: raw.minAmount == null ? (current?.minAmount ?? null) : Number(raw.minAmount),
+        maxAmount: raw.maxAmount == null ? (current?.maxAmount ?? null) : Number(raw.maxAmount),
+        sens: sens as CategorizationRuleSens,
+        categoryPublicId: (raw.categoryPublicId as string | null | undefined) ?? current?.categoryPublicId ?? null,
+        tierPublicId: (raw.tierPublicId as string | null | undefined) ?? current?.tierPublicId ?? null,
+        taxNature: (raw.taxNature as string | null | undefined) ?? current?.taxNature ?? null,
+        priority: raw.priority == null ? (current?.priority ?? 0) : Number(raw.priority) || 0,
+        isActive: raw.isActive == null ? (current?.isActive ?? true) : raw.isActive !== false,
+        isFamily: current?.isFamily ?? (raw.family === true && demoDb().family != null),
+        createdAt: current?.createdAt ?? stamp(),
+        updatedAt: stamp()
+    };
+}
+
+function createRule(body: unknown) {
+    const created = ruleFrom(body);
+    demoDb().categorizationRules.unshift(created);
+    return created;
+}
+
+function updateRule(id: string, body: unknown) {
+    const rules = demoDb().categorizationRules;
+    const index = rules.findIndex((item) => item.publicId === id);
+    if (index < 0) notFound('Règle introuvable.');
+    const next = ruleFrom(body, rules[index]);
+    rules[index] = next;
+    return next;
+}
+
+function removeRule(id: string) {
+    const rules = demoDb().categorizationRules;
+    if (!rules.some((item) => item.publicId === id)) notFound('Règle introuvable.');
+    demoDb().categorizationRules = rules.filter((item) => item.publicId !== id);
+}
+
 function createTier(body: CreateTierPayload) {
     const created = {
         publicId: body.publicId?.trim() || createPublicId(),
@@ -1161,6 +1221,7 @@ function createTier(body: CreateTierPayload) {
         organization: body.organization,
         bank: bankFromPayload(body.bank),
         donationEligible: body.donationEligible === true,
+        isFamily: body.family === true && demoDb().family != null,
         createdAt: stamp(),
         updatedAt: null
     };

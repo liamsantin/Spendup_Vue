@@ -374,15 +374,15 @@ function counterpartOf(userPublicId: string) {
     const member = (demoDb().family?.members ?? []).some(
         (row) => row.status === 'active' && row.userPublicId === userPublicId && row.userPublicId !== DEMO_USER_PUBLIC_ID
     );
-    if (!person || person.status === 'blocked' || (!accepted && !member)) {
+    if (person?.status === 'blocked' || (!accepted && !member)) {
         throw new AppError("Vous ne pouvez partager une dépense qu'avec un ami ou un membre de votre foyer.", 400);
     }
     return {
-        publicId: person.userPublicId,
-        username: person.username,
-        firstName: person.firstName,
-        name: person.name,
-        profilePicture: person.profilePicture
+        publicId: userPublicId,
+        username: person?.username ?? null,
+        firstName: person?.firstName ?? null,
+        name: person?.name ?? null,
+        profilePicture: person?.profilePicture ?? null
     };
 }
 

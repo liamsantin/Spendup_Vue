@@ -66,6 +66,8 @@ export type Tier = {
     bank: TierBank | null;
     /** Organisme qui reçoit des dons déductibles (choix de la personne). */
     donationEligible?: boolean;
+    /** Tier du foyer. Absent ou faux : plan personnel. */
+    isFamily?: boolean;
     createdAt: string;
     updatedAt: string | null;
 };
@@ -108,6 +110,8 @@ export type TierWritePayload = {
 export type CreateTierPayload = TierWritePayload & {
     /** Identifiant public choisi par le client (GUID minuscule) pour chiffrer avant l’envoi ; absent : le serveur le génère. */
     publicId?: string;
+    /** `true` : tier du foyer, réservé à un responsable. */
+    family?: boolean;
 };
 export type UpdateTierPayload = TierWritePayload;
 
