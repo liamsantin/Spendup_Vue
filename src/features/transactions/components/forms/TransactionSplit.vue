@@ -27,6 +27,8 @@ import type { Transaction } from '@/features/transactions/types';
 const props = defineProps<{
     transaction: Transaction;
     disabled?: boolean;
+    /** Lignes lues sur un ticket joint (catégories à choisir) : proposées comme ventilation de départ. */
+    proposedRows?: SplitDraftRow[];
 }>();
 
 const emit = defineEmits<{
@@ -61,6 +63,14 @@ function categoryName(publicId: string): string {
 
 function startEdit() {
     rows.value = draftRows(splits.value, props.transaction.categoryPublicId);
+    error.value = null;
+    errorRow.value = null;
+    editing.value = true;
+}
+
+/** Ouvre la ventilation avec les lignes du ticket. */
+function startFromReceipt() {
+    rows.value = (props.proposedRows ?? []).map((row) => ({ ...row }));
     error.value = null;
     errorRow.value = null;
     editing.value = true;
@@ -152,6 +162,16 @@ watch(
                         @click="startEdit"
                     >
                         {{ t('transactionsPage.split.start') }}
+                    </button>
+                    <button
+                        v-if="proposedRows?.length"
+                        type="button"
+                        class="su-btn su-btn--ghost su-btn--sm"
+                        :disabled="busy"
+                        data-test="tx-split-from-receipt"
+                        @click="startFromReceipt"
+                    >
+                        {{ t('transactionsPage.split.fromReceipt', { count: proposedRows.length }) }}
                     </button>
                 </div>
             </template>

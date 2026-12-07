@@ -37,7 +37,7 @@ describe('OCR sur l’appareil', () => {
             return 'Summe 42.10\n02.12.2026';
         });
         await ok.read(image, 'de', '2026-12-05');
-        expect(ok.result.value).toEqual({ amount: 42.1, date: '2026-12-02' });
+        expect(ok.result.value).toMatchObject({ amount: 42.1, date: '2026-12-02' });
         expect(ok.reading.value).toBe(false);
 
         const empty = useReceiptReading(async () => 'illisible');

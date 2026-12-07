@@ -61,6 +61,10 @@ import type { RuleSeed } from '@/features/categorization-rules/payload';
 import { prepareUploadFile } from '@/features/files/validate-upload';
 import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
 import { useReceiptReading } from '@/features/ocr/useReceiptReading';
+import { transactionsApi } from '@/features/transactions/api';
+import { receiptMismatch, receiptPaymentMethod, receiptSplitRows } from '@/features/transactions/receipt-proposal';
+import type { ReceiptSuggestion } from '@/features/transactions/types';
+import type { ReceiptLine } from '@/features/ocr/receipt-parse';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -356,6 +360,10 @@ const form = reactive<TransactionFormFields>({
 
 /** Lecture d'une photo de ticket (OCR sur l'appareil) : montant et date proposés. */
 const receipt = useReceiptReading();
+/** Tier et catégorie proposés pour le commerçant lu (alias, règles, historique). */
+const receiptSuggestion = ref<ReceiptSuggestion | null>(null);
+/** Lignes du ticket à ventiler, gardées après « Appliquer » (la ventilation se fait sur la transaction enregistrée). */
+const receiptLines = ref<ReceiptLine[]>([]);
 
 const open = computed({
     get: () => props.modelValue,
@@ -455,6 +463,8 @@ let typeSetByReset = false;
 
 function resetForm() {
     receipt.clear();
+    receiptSuggestion.value = null;
+    receiptLines.value = [];
     typeSetByReset = false;
     localError.message = null;
     tierDeletedHint.value = false;
@@ -702,27 +712,79 @@ async function onUploadAttachment(picked: File) {
     }
 }
 
+// commerçant lu : tier et catégorie proposés par l'API (mêmes alias, règles et historique que l'import)
+watch(
+    () => receipt.result.value,
+    async (found) => {
+        receiptSuggestion.value = null;
+        if (!found) return;
+        receiptLines.value = found.lines;
+        if (!found.merchant || !form.accountPublicId || form.type !== 'depense') return;
+        try {
+            const suggestion = await transactionsApi.receiptSuggestion({
+                accountPublicId: form.accountPublicId,
+                merchant: found.merchant,
+                amount: found.amount
+            });
+            if (receipt.result.value === found) receiptSuggestion.value = suggestion;
+        } catch {
+            // une proposition qui échoue ne bloque rien : montant et date restent proposés
+        }
+    }
+);
+
+/** Valeurs du ticket à reprendre : tier, catégorie et moyen seulement si le champ est vide. */
+const receiptFill = computed(() => {
+    const suggestion = receiptSuggestion.value;
+    const tier = !form.tierPublicId && suggestion?.tierPublicId ? tiersStore.findByPublicId(suggestion.tierPublicId) : null;
+    const category =
+        !form.categoryPublicId && suggestion?.categoryPublicId ? categoriesStore.findByPublicId(suggestion.categoryPublicId) : null;
+    const method = form.paymentMethodPublicId
+        ? null
+        : receiptPaymentMethod(receipt.result.value?.paymentKind ?? null, paymentMethodsStore.allKnownItems(), form.accountPublicId);
+    return { tier: tier ?? null, category: category ?? null, method };
+});
+
+/** Justificatif ajouté à une transaction enregistrée : montant ou date qui ne concordent pas. */
+const receiptMismatchText = computed(() => {
+    const saved = isEdit.value ? editTransaction.value : null;
+    const diff = receiptMismatch(receipt.result.value, saved);
+    if (!diff) return null;
+    const parts: string[] = [];
+    if (diff.amount !== null) parts.push(t('transactionsPage.form.receipt.amount', { amount: formatAmountInput(diff.amount) }));
+    if (diff.date !== null) parts.push(t('transactionsPage.form.receipt.date', { date: receiptDate(diff.date) }));
+    return t('transactionsPage.form.receipt.mismatch', { values: parts.join(' · ') });
+});
+
+function receiptDate(value: string): string {
+    return new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
+}
+
 /** Libellé de la proposition lue sur le ticket. */
 const receiptProposal = computed(() => {
     const found = receipt.result.value;
     if (!found) return '';
     const parts: string[] = [];
     if (found.amount !== null) parts.push(t('transactionsPage.form.receipt.amount', { amount: formatAmountInput(found.amount) }));
-    if (found.date !== null) {
-        const date = new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium', timeZone: 'UTC' }).format(
-            new Date(`${found.date}T00:00:00Z`)
-        );
-        parts.push(t('transactionsPage.form.receipt.date', { date }));
-    }
+    if (found.date !== null) parts.push(t('transactionsPage.form.receipt.date', { date: receiptDate(found.date) }));
+    const fill = receiptFill.value;
+    if (fill.tier) parts.push(t('transactionsPage.form.receipt.tier', { name: fill.tier.name }));
+    else if (found.merchant) parts.push(t('transactionsPage.form.receipt.merchant', { name: found.merchant }));
+    if (fill.category) parts.push(t('transactionsPage.form.receipt.category', { name: fill.category.name }));
+    if (fill.method) parts.push(t('transactionsPage.form.receipt.paymentMethod', { name: fill.method.label }));
     return parts.join(' · ');
 });
 
-/** Reprend dans le formulaire le montant et la date lus sur le ticket. */
+/** Reprend dans le formulaire ce qui est lu sur le ticket (tier, catégorie et moyen seulement dans un champ vide). */
 function applyReceipt() {
     const found = receipt.result.value;
     if (!found) return;
+    const fill = receiptFill.value;
     if (found.amount !== null) form.amount = formatAmountInput(found.amount);
     if (found.date !== null) form.operationDate = found.date;
+    if (fill.tier) form.tierPublicId = fill.tier.publicId;
+    if (fill.category) form.categoryPublicId = fill.category.publicId;
+    if (fill.method) form.paymentMethodPublicId = fill.method.publicId;
     receipt.clear();
     activeTab.value = 'operation';
 }
@@ -833,6 +895,9 @@ function onOpenAttachment(file: TransactionFile) {
             @apply="applyReceipt"
             @dismiss="receipt.clear()"
         />
+        <AppAlert v-if="receiptMismatchText" type="warning" class="mb-4" data-test="tx-receipt-mismatch">
+            {{ receiptMismatchText }}
+        </AppAlert>
 
         <AppAlert v-if="sourceAccount?.isFamily" type="info" class="mb-4">
             {{ t('sharesPage.familyClass') }}
@@ -895,6 +960,7 @@ function onOpenAttachment(file: TransactionFile) {
                     v-if="isEdit && liveTransaction && form.type === 'depense' && liveTransaction.amount !== null && canEditFiles"
                     :transaction="liveTransaction"
                     :disabled="store.acting"
+                    :proposed-rows="receiptSplitRows(receiptLines, liveTransaction.amount)"
                     @changed="onSplitChanged"
                 />
                 <TransactionTaxNature
