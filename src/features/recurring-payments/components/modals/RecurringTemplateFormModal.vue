@@ -34,6 +34,15 @@ import { isDueSettled, isExpenseTemplate, todayLocalYmd } from '@/features/recur
 import { sanitizeTagPublicIds } from '@/features/tags/format';
 import { useTagsStore } from '@/features/tags/stores/tags-store';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
+import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
+import { useDocumentReading } from '@/features/ocr/useDocumentReading';
+import { formatIban } from '@/features/ocr/parse/iban';
+import { readBill, type BillReading } from '@/features/ocr/readers/bill';
+import { readPolicy, type PolicyReading } from '@/features/ocr/readers/insurance-policy';
+import { applyBillToForm, applyPolicyToForm, matchTier } from '@/features/recurring-payments/document-reading';
+import { emptyTierFormFields } from '@/features/tiers/payload';
+import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import {
     RECURRING_EXPENSE_FREQUENCIES,
     RECURRING_EXPENSE_SETTLED_DUE_STATUS,
@@ -63,7 +72,87 @@ const emit = defineEmits<{
     saved: [template: RecurringExpense | RecurringIncome];
 }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const tiersStore = useTiersStore();
+
+// --- Lecture d'un document (lot 4) : QR-facture / facture, ou police pour une assurance. Sur l'appareil seulement.
+type DocumentProposal = { kind: 'bill'; bill: BillReading } | { kind: 'policy'; policy: PolicyReading };
+const fileInput = ref<HTMLInputElement | null>(null);
+const documentReading = useDocumentReading<File, DocumentProposal>(async (file, signal) => {
+    if (form.expenseType === 'assurance') {
+        const policy = await readPolicy(file, { locale: locale.value, signal });
+        return policy ? { kind: 'policy', policy } : null;
+    }
+    const bill = await readBill(file, { locale: locale.value, signal });
+    return bill ? { kind: 'bill', bill } : null;
+});
+const canReadDocument = computed(() => !isEdit.value && resolvedKind.value === 'expense');
+const readLabel = computed(() =>
+    form.expenseType === 'assurance' ? t('recurrencesPage.form.read.policy') : t('recurrencesPage.form.read.bill')
+);
+
+function pickDocument() {
+    fileInput.value?.click();
+}
+
+function onDocumentPicked(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) void documentReading.read(file);
+}
+
+const documentProposalText = computed(() => {
+    const found = documentReading.result.value;
+    if (!found) return null;
+    const parts: string[] = [];
+    const money = (value: number, currency = 'CHF') => `${currency} ${value.toFixed(2)}`;
+    if (found.kind === 'bill') {
+        const bill = found.bill;
+        if (bill.creditorName) parts.push(bill.creditorName);
+        if (bill.amount !== null) parts.push(money(bill.amount, bill.currency ?? 'CHF'));
+        if (bill.dueDate) parts.push(t('recurrencesPage.form.read.due', { date: bill.dueDate }));
+        if (bill.reference) parts.push(t('recurrencesPage.form.read.reference', { reference: bill.reference }));
+        if (bill.iban) parts.push(formatIban(bill.iban));
+        const source = bill.source === 'qr' ? t('recurrencesPage.form.read.fromQr') : t('recurrencesPage.form.read.fromText');
+        return t('recurrencesPage.form.read.found', { values: parts.join(' · '), source });
+    }
+    const policy = found.policy;
+    if (policy.insurer) parts.push(policy.insurer);
+    if (policy.policyNumber) parts.push(policy.policyNumber);
+    if (policy.premium !== null) parts.push(money(policy.premium));
+    if (policy.endDate) parts.push(t('recurrencesPage.form.read.renewal', { date: policy.endDate }));
+    if (policy.deductible !== null) parts.push(t('recurrencesPage.form.read.deductible', { amount: policy.deductible.toFixed(2) }));
+    return t('recurrencesPage.form.read.found', { values: parts.join(' · '), source: t('recurrencesPage.form.read.fromText') });
+});
+
+/** Tiers du créancier ou de l'assureur : retrouvé par IBAN ou nom, sinon créé (avec son IBAN) au clic « Appliquer ». */
+async function tierFor(name: string | null, iban: string | null): Promise<string | null> {
+    if (!name && !iban) return null;
+    const known =
+        matchTier(await tiersStore.searchForPicker(name ?? ''), name, iban) ?? matchTier(await tiersStore.searchForPicker(''), name, iban);
+    if (known) return known.publicId;
+    if (!name) return null;
+    const created = await tiersStore.createTier({ ...emptyTierFormFields('company'), name, iban: iban ?? '' });
+    return created.publicId;
+}
+
+async function applyDocument() {
+    const found = documentReading.result.value;
+    if (!found) return;
+    try {
+        if (found.kind === 'bill') {
+            applyBillToForm(form, found.bill, await tierFor(found.bill.creditorName, found.bill.iban));
+        } else {
+            applyPolicyToForm(form, found.policy, await tierFor(found.policy.insurer, null), (months) =>
+                t('recurrencesPage.form.read.noticeNote', { months })
+            );
+        }
+        documentReading.clear();
+    } catch (e: unknown) {
+        localError.message = getErrorMessage(AppError.fromUnknown(e));
+    }
+}
 const accountsStore = useAccountsStore();
 const categoriesStore = useCategoriesStore();
 const paymentMethodsStore = usePaymentMethodsStore();
@@ -319,6 +408,7 @@ function pickType(pick: RecurringTypePick) {
 }
 
 async function resetForm() {
+    documentReading.clear();
     localError.message = null;
     clearFieldErrors();
     accountLocked.value = false;
@@ -451,6 +541,27 @@ async function onSave() {
 
         <template #panel-template>
             <AppModalPanelScroll>
+                <div v-if="canReadDocument" class="recurring-read-document">
+                    <DocumentReadButton :reading="documentReading.reading.value" :label="readLabel" @read="pickDocument" />
+                    <span class="recurring-read-document__hint">{{ t('recurrencesPage.form.read.hint') }}</span>
+                    <input
+                        ref="fileInput"
+                        type="file"
+                        accept="image/*,application/pdf"
+                        hidden
+                        :aria-label="readLabel"
+                        @change="onDocumentPicked"
+                    />
+                </div>
+                <ReadValueHint
+                    :reading="documentReading.reading.value"
+                    :found="documentProposalText"
+                    :failed="documentReading.failed.value"
+                    :reading-text="t('ocr.reading')"
+                    :nothing-text="t('recurrencesPage.form.read.nothing')"
+                    @apply="applyDocument"
+                    @dismiss="documentReading.clear()"
+                />
                 <FamilyShareSwitch v-if="!isEdit" :model-value="form.family" kind="recurrence" @update:model-value="setFamilyShared" />
                 <RecurringTemplateForm
                     section="template"
@@ -500,3 +611,18 @@ async function onSave() {
         </template>
     </AppModalTabs>
 </template>
+
+<style scoped lang="scss">
+.recurring-read-document {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+}
+
+.recurring-read-document__hint {
+    color: var(--gray);
+    font-size: 0.8125rem;
+}
+</style>

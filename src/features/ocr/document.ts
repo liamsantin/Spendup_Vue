@@ -4,7 +4,7 @@
  * Les lecteurs (impôts, factures, certificats…) reçoivent toujours le même format. Rien n'est envoyé ni conservé.
  */
 import { ocrLanguageFor, openOcrSession, type OcrSession, type OcrSessionFactory, type OcrWord } from './engine';
-import { extractPages, isPdf, openPdfDocument } from './pdf';
+import { extractPages, isPdf, openPdfDocument, renderPdfPage } from './pdf';
 import { prepareImage, prepareSource } from './prepare';
 import type { PageTokens, Token } from './types';
 
@@ -71,19 +71,10 @@ export async function readDocument(file: Blob, options: ReadDocumentOptions): Pr
             for (const page of pages) {
                 if (hasTextLayer(page)) continue;
                 throwIfAborted(options.signal);
-                const pdfPage = await pdf.getPage(page.page);
-                const base = pdfPage.getViewport({ scale: 1 });
-                const scale = Math.min(SCAN_DPI / 72, 4200 / Math.max(base.width, base.height));
-                const viewport = pdfPage.getViewport({ scale });
-                const rendered = document.createElement('canvas');
-                rendered.width = Math.floor(viewport.width);
-                rendered.height = Math.floor(viewport.height);
-                const context = rendered.getContext('2d');
-                if (!context) throw new Error('Canvas 2D indisponible');
-                await pdfPage.render({ canvas: rendered, canvasContext: context, viewport }).promise;
+                const { canvas: rendered, scale, height } = await renderPdfPage(await pdf.getPage(page.page), SCAN_DPI);
                 const prepared = prepareSource(rendered, rendered.width, rendered.height, 1);
                 const { words } = await (await ocr()).read(prepared.canvas);
-                page.tokens = wordsToTokens(words, scale, base.height);
+                page.tokens = wordsToTokens(words, scale, height);
                 source = 'ocr';
             }
             return { pages, source };
@@ -93,4 +84,26 @@ export async function readDocument(file: Blob, options: ReadDocumentOptions): Pr
     } finally {
         if (session) await (session as OcrSession).close();
     }
+}
+
+/** Lignes de texte d'une page, de haut en bas, mots triés de gauche à droite (tolérance : moitié de la hauteur). */
+export function pageLines(page: PageTokens): string[] {
+    const rows: { y: number; h: number; tokens: Token[] }[] = [];
+    for (const token of [...page.tokens].filter((t) => t.text.trim()).sort((a, b) => b.y - a.y)) {
+        const h = token.h ?? 10;
+        const row = rows.find((r) => Math.abs(r.y - token.y) <= Math.max(r.h, h) / 2);
+        if (row) row.tokens.push(token);
+        else rows.push({ y: token.y, h, tokens: [token] });
+    }
+    return rows.map((row) =>
+        row.tokens
+            .sort((a, b) => a.x - b.x)
+            .map((t) => t.text.trim())
+            .join(' ')
+    );
+}
+
+/** Lignes de tout le document, page après page. */
+export function documentLines(reading: DocumentReading): string[] {
+    return reading.pages.flatMap(pageLines);
 }

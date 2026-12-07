@@ -40,7 +40,7 @@ describe('catalogue du Coffre', () => {
             'ville:extended'
         ]);
         expect(columns('asset')).toEqual(['notes:extended']);
-        expect(columns('tier')).toEqual(['email:extended', 'phone:extended', 'website:extended', 'notes:extended']);
+        expect(columns('tier')).toEqual(['email:extended', 'phone:extended', 'website:extended', 'iban:extended', 'notes:extended']);
         expect(columns('tier_person')).toEqual(['first_name:extended', 'name:extended']);
         expect(columns('tier_company')).toEqual(['vat_number:extended', 'company_registration_number:extended']);
         expect(columns('file')).toEqual(['name_original:extended', 'description:extended']);

@@ -1010,6 +1010,9 @@ function createExpense(body: CreateRecurringExpensePayload) {
     assertRecurrenceAccount(body.family === true && db.family != null, body.accountPublicId);
     const created = expenseFromPayload(createPublicId(), { ...body, family: body.family === true && db.family != null });
     const dues = duesFromExpense(created);
+    // Facture lue : la référence de paiement va sur la première échéance (comme l'API).
+    const first = body.paymentReference ? dues.find((due) => due.scheduledAt === created.startDate) : undefined;
+    if (first) first.paymentReference = body.paymentReference;
     db.expenseDues[created.publicId] = dues;
     refreshExpenseUpcoming(created, dues);
     db.recurringExpenses.unshift(created);

@@ -7,6 +7,7 @@
 defineOptions({ name: 'RecurringDetail' });
 
 import { recurringAnnualAmount, recurringWatchAlerts } from '@/features/recurring-payments/watch';
+import { formatPaymentReference } from '@/features/ocr/parse/iban';
 import { computed, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CalendarEventIcon, CheckIcon, ChevronDownIcon, EyeIcon } from 'vue-tabler-icons';
@@ -463,6 +464,13 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
                                 <div class="recurring-due-row__meta">
                                     <p class="recurring-due-row__date">{{ formatCalendarDate(due.scheduledAt, locale) }}</p>
                                     <p class="recurring-due-row__sub">{{ statusLabel(due) }}</p>
+                                    <p v-if="due.paymentReference" class="recurring-due-row__sub" data-test="due-reference">
+                                        {{
+                                            t('recurrencesPage.form.read.reference', {
+                                                reference: formatPaymentReference(due.paymentReference)
+                                            })
+                                        }}
+                                    </p>
                                 </div>
                                 <div class="recurring-due-row__actions" @click.stop>
                                     <span class="recurring-due-row__figures">

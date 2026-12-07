@@ -12,6 +12,11 @@ function mod97(numeric: string): number {
 /** IBAN sans espaces, en majuscules. */
 export const normalizeIban = compact;
 
+/** IBAN par groupes de 4 (`CH44 3199 9123 0008 8901 2`), pour l'affichage. */
+export function formatIban(value: string): string {
+    return compact(value).replace(/(.{4})(?=.)/g, '$1 ');
+}
+
 /** IBAN valide (structure et clé modulo 97). Suisse et Liechtenstein : 21 caractères. */
 export function isValidIban(value: string): boolean {
     const iban = compact(value);
@@ -47,4 +52,11 @@ export function isValidScor(value: string): boolean {
     const ref = compact(value);
     if (!/^RF\d{2}[A-Z0-9]{1,21}$/.test(ref)) return false;
     return mod97(lettersToDigits(ref.slice(4) + ref.slice(0, 4))) === 1;
+}
+
+/** Référence de paiement pour l'affichage : QRR par groupes de 5 depuis la droite (`21 00000 …`), SCOR par groupes de 4. */
+export function formatPaymentReference(value: string): string {
+    const ref = compact(value);
+    if (/^\d{27}$/.test(ref)) return `${ref.slice(0, 2)} ${ref.slice(2).replace(/(.{5})(?=.)/g, '$1 ')}`;
+    return ref.replace(/(.{4})(?=.)/g, '$1 ');
 }

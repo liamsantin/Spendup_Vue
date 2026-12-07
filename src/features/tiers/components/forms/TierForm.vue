@@ -36,6 +36,7 @@ export type TierFormFieldErrors = {
     email?: string | null;
     phone?: string | null;
     website?: string | null;
+    iban?: string | null;
     notes?: string | null;
     roles?: string | null;
     'person.firstName'?: string | null;
@@ -416,6 +417,26 @@ function toggleRole(role: TierRole) {
                     :placeholder="t('tiersPage.form.placeholders.website')"
                     :error="!!fieldErrors.website"
                     :error-messages="fieldErrors.website || undefined"
+                />
+            </div>
+        </div>
+        <div class="tier-form__row">
+            <label class="tier-form__label" for="tier-form-iban">{{ t('tiersPage.form.fields.iban') }}</label>
+            <div class="tier-form__field">
+                <v-text-field
+                    id="tier-form-iban"
+                    v-model="form.iban"
+                    color="primary"
+                    variant="outlined"
+                    hide-details="auto"
+                    autocomplete="off"
+                    spellcheck="false"
+                    :maxlength="42"
+                    :placeholder="t('tiersPage.form.placeholders.iban')"
+                    :hint="t('tiersPage.form.fields.ibanHint')"
+                    :error="!!fieldErrors.iban"
+                    :error-messages="fieldErrors.iban || undefined"
+                    data-test="tier-iban"
                 />
             </div>
         </div>

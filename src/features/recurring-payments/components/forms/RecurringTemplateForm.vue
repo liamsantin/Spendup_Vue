@@ -38,6 +38,7 @@ const fieldId = useId();
 
 export type RecurringTemplateFormFieldErrors = {
     name?: string | null;
+    paymentReference?: string | null;
     expenseType?: string | null;
     incomeType?: string | null;
     expenseFrequency?: string | null;
@@ -126,7 +127,17 @@ const canCreatePaymentMethod = computed(() => {
 const startDateModel = computed({
     get: () => props.form.startDate || null,
     set: (value: string | null) => {
+        // Une seule échéance : la date de fin suit la date de début.
+        if (props.form.startDate && props.form.endDate === props.form.startDate) props.form.endDate = value || null;
         props.form.startDate = value ?? '';
+    }
+});
+
+/** Une seule échéance (facture) : la date de fin est la date de début. */
+const oneOffModel = computed({
+    get: () => !!props.form.startDate && props.form.endDate === props.form.startDate,
+    set: (value: boolean) => {
+        props.form.endDate = value ? props.form.startDate || null : null;
     }
 });
 
@@ -363,6 +374,33 @@ function openPaymentMethodCreate(name: string) {
                     :label="t('recurrencesPage.form.fields.endDate')"
                     :error="!!fieldErrors.endDate"
                     :error-messages="fieldErrors.endDate || undefined"
+                />
+                <v-checkbox
+                    v-if="isExpense"
+                    v-model="oneOffModel"
+                    color="primary"
+                    hide-details
+                    density="compact"
+                    :label="t('recurrencesPage.form.fields.oneOff')"
+                    data-test="rec-form-one-off"
+                />
+            </div>
+        </div>
+        <div v-if="showTemplate && isExpense && !isEdit && form.paymentReference" class="recurring-form__row">
+            <label :for="`${fieldId}-reference`" class="recurring-form__label">{{
+                t('recurrencesPage.form.fields.paymentReference')
+            }}</label>
+            <div class="recurring-form__field">
+                <v-text-field
+                    :id="`${fieldId}-reference`"
+                    v-model="form.paymentReference"
+                    color="primary"
+                    variant="outlined"
+                    hide-details="auto"
+                    spellcheck="false"
+                    :error="!!fieldErrors.paymentReference"
+                    :error-messages="fieldErrors.paymentReference || undefined"
+                    data-test="rec-form-reference"
                 />
             </div>
         </div>

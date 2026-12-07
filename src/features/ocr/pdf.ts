@@ -1,5 +1,5 @@
 /** pdf.js sur l'appareil : chargé à la demande, aucun envoi réseau. */
-import type { PDFDocumentProxy } from 'pdfjs-dist';
+import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
 import type { PageTokens } from './types';
 
 let pdfjsReady: Promise<typeof import('pdfjs-dist')> | null = null;
@@ -38,4 +38,20 @@ export async function isPdf(file: Blob): Promise<boolean> {
     if (file.type === 'application/pdf') return true;
     const head = new Uint8Array(await file.slice(0, 5).arrayBuffer());
     return String.fromCharCode(...head) === '%PDF-';
+}
+
+/** Page rendue en image (canevas), à `dpi` points par pouce, bornée à 4200 px de côté. */
+export async function renderPdfPage(page: PDFPageProxy, dpi = 300): Promise<{ canvas: HTMLCanvasElement; scale: number; height: number }> {
+    const base = page.getViewport({ scale: 1 });
+    const scale = Math.min(dpi / 72, 4200 / Math.max(base.width, base.height));
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Canvas 2D indisponible');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvas, canvasContext: context, viewport }).promise;
+    return { canvas, scale, height: base.height };
 }

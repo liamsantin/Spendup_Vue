@@ -1,3 +1,4 @@
+import { isValidQrr, isValidScor, normalizeIban } from '@/features/ocr/parse/iban';
 import { parseAccountAmount } from '@/features/accounts/format';
 import type { Account } from '@/features/accounts/types';
 import { sanitizeTagPublicIds, sameTagPublicIds } from '@/features/tags/format';
@@ -51,6 +52,7 @@ export type RecurringPayloadErrorCode =
     | 'paymentDateFuture'
     | 'targetRequired'
     | 'targetSame'
+    | 'referenceInvalid'
     | 'priceDateInvalid'
     | 'priceAmountInvalid'
     | 'priceDuplicate'
@@ -93,6 +95,8 @@ export type RecurringTemplateFormFields = {
     priceChanges: RecurringPriceChangeRow[];
     /** Création seulement : récurrence du foyer. */
     family: boolean;
+    /** Création seulement : référence de paiement de la facture lue (QRR ou SCOR), posée sur la première échéance. */
+    paymentReference: string;
 };
 
 export type ConfirmDueFormFields = {
@@ -143,7 +147,8 @@ export function emptyRecurringForm(kind: RecurringKind, accountPublicId = ''): R
         insurancePolicyNumber: '',
         targetAccountPublicId: '',
         priceChanges: [],
-        family: false
+        family: false,
+        paymentReference: ''
     };
 }
 
@@ -309,6 +314,11 @@ export function buildCreateExpensePayload(
         if (!insurance.ok) return insurance;
         payload.insurance = insurance.payload;
     }
+    const reference = (fields.paymentReference ?? '').trim();
+    if (reference) {
+        if (!isValidQrr(reference) && !isValidScor(reference)) return fail('referenceInvalid', 'paymentReference');
+        payload.paymentReference = normalizeIban(reference);
+    }
     return { ok: true, payload };
 }
 
@@ -316,7 +326,8 @@ export function buildUpdateExpensePayload(
     fields: RecurringTemplateFormFields,
     ctx: RecurringPayloadContext
 ): BuildRecurringPayloadResult<UpdateRecurringExpensePayload> {
-    return buildCreateExpensePayload(fields, ctx);
+    const built = buildCreateExpensePayload({ ...fields, paymentReference: '' }, ctx);
+    return built;
 }
 
 export function buildCreateIncomePayload(
