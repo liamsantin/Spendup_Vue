@@ -108,7 +108,7 @@ describe('lecteur de polices', () => {
                 `Prime annuelle (timbre compris) CHF ${amount(expected.annualPremium)}`,
                 'Délai de résiliation : 3 mois avant l’échéance'
             ];
-            expect(readPolicyText(lines), document.id).toEqual({
+            expect(readPolicyText(lines), document.id).toMatchObject({
                 insurer: expected.insurer,
                 policyNumber: expected.policyNumber,
                 premium: expected.annualPremium,

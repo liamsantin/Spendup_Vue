@@ -61,6 +61,8 @@ import type { RuleSeed } from '@/features/categorization-rules/payload';
 import { prepareUploadFile } from '@/features/files/validate-upload';
 import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
 import { useReceiptReading } from '@/features/ocr/useReceiptReading';
+import { useDocumentReading } from '@/features/ocr/useDocumentReading';
+import { readBenefitStatement, type BenefitStatementReading } from '@/features/ocr/readers/benefit-statement';
 import { transactionsApi } from '@/features/transactions/api';
 import { receiptMismatch, receiptPaymentMethod, receiptSplitRows } from '@/features/transactions/receipt-proposal';
 import type { ReceiptSuggestion } from '@/features/transactions/types';
@@ -360,6 +362,12 @@ const form = reactive<TransactionFormFields>({
 
 /** Lecture d'une photo de ticket (OCR sur l'appareil) : montant et date proposés. */
 const receipt = useReceiptReading();
+/** Décompte de prestations joint à un remboursement : montant, date, facture à relier, nature proposée. */
+const statement = useDocumentReading<File, BenefitStatementReading>((file, signal) =>
+    readBenefitStatement(file, { locale: locale.value, signal })
+);
+/** Montant facturé du décompte, gardé après « Appliquer » pour proposer la facture à relier. */
+const statementInvoiced = ref<number | null>(null);
 /** Tier et catégorie proposés pour le commerçant lu (alias, règles, historique). */
 const receiptSuggestion = ref<ReceiptSuggestion | null>(null);
 /** Lignes du ticket à ventiler, gardées après « Appliquer » (la ventilation se fait sur la transaction enregistrée). */
@@ -463,6 +471,8 @@ let typeSetByReset = false;
 
 function resetForm() {
     receipt.clear();
+    statement.clear();
+    statementInvoiced.value = null;
     receiptSuggestion.value = null;
     receiptLines.value = [];
     typeSetByReset = false;
@@ -704,7 +714,9 @@ async function onUploadAttachment(picked: File) {
             pendingFiles.value = [...pendingFiles.value, toTxFile(uploaded)];
         }
         // photo d'un ticket : montant et date lus sur l'appareil, proposés sans rien remplir d'office
-        if (check.kind !== 'pdf') void receipt.read(file, locale.value, todayForUser());
+        // remboursement : décompte de prestations (PDF ou photo) ; sinon photo d'un ticket
+        if (form.type === 'revenu') void statement.read(file);
+        else if (check.kind !== 'pdf') void receipt.read(file, locale.value, todayForUser());
     } catch (e: unknown) {
         localError.message = attachmentError(getErrorMessage(e));
     } finally {
@@ -861,6 +873,40 @@ async function onTaxNatureChange(payload: SetTransactionTaxNaturePayload) {
     }
 }
 
+/** Proposition lue sur le décompte de prestations. */
+const statementProposal = computed(() => {
+    const found = statement.result.value;
+    if (!found) return null;
+    const parts: string[] = [];
+    if (found.reimbursed !== null)
+        parts.push(t('transactionsPage.form.statement.reimbursed', { amount: formatAmountInput(found.reimbursed) }));
+    if (found.invoiced !== null) parts.push(t('transactionsPage.form.statement.invoiced', { amount: formatAmountInput(found.invoiced) }));
+    if (found.date !== null) parts.push(t('transactionsPage.form.receipt.date', { date: receiptDate(found.date) }));
+    if (statementSetsNature.value) parts.push(t('transactionsPage.form.statement.nature'));
+    return t('transactionsPage.form.statement.found', { values: parts.join(' · ') });
+});
+
+/** La nature « remboursement de frais médicaux » n'est proposée que sur un remboursement enregistré sans nature. */
+const statementSetsNature = computed(
+    () => isEdit.value && !!liveTransaction.value && canSetTaxNature.value && !liveTransaction.value.taxNature
+);
+
+/** Reprend le décompte : montant et date (nouvelle saisie), libellé vide, facture proposée et nature. */
+async function applyStatement() {
+    const found = statement.result.value;
+    if (!found) return;
+    if (!isEdit.value) {
+        if (found.reimbursed !== null) form.amount = formatAmountInput(found.reimbursed);
+        if (found.date !== null) form.operationDate = found.date;
+    }
+    if (!form.label.trim() && found.insurer) form.label = found.insurer;
+    statementInvoiced.value = found.invoiced;
+    const setNature = statementSetsNature.value;
+    statement.clear();
+    activeTab.value = 'operation';
+    if (setNature) await onTaxNatureChange({ taxNature: 'medicalReimbursement' });
+}
+
 /** La ventilation pose la catégorie de la plus grosse part : le formulaire la reprend, sinon l'enregistrer la retirerait. */
 function onSplitChanged(result: TransactionSplitResult) {
     form.categoryPublicId = result.categoryPublicId ?? '';
@@ -894,6 +940,15 @@ function onOpenAttachment(file: TransactionFile) {
             :nothing-text="t('transactionsPage.form.receipt.nothing')"
             @apply="applyReceipt"
             @dismiss="receipt.clear()"
+        />
+        <ReadValueHint
+            :reading="statement.reading.value"
+            :found="statementProposal"
+            :failed="statement.failed.value"
+            :reading-text="t('transactionsPage.form.statement.reading')"
+            :nothing-text="t('transactionsPage.form.statement.nothing')"
+            @apply="applyStatement"
+            @dismiss="statement.clear()"
         />
         <AppAlert v-if="receiptMismatchText" type="warning" class="mb-4" data-test="tx-receipt-mismatch">
             {{ receiptMismatchText }}
@@ -980,6 +1035,7 @@ function onOpenAttachment(file: TransactionFile) {
                     :public-id="liveTransaction.publicId"
                     :transaction-type="form.type"
                     :effective-nature="effectiveTaxNature"
+                    :statement-invoiced="statementInvoiced"
                     :disabled="store.acting || !canEditFiles"
                 />
                 <TransactionInternalTransfer

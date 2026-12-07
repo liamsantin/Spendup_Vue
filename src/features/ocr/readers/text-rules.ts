@@ -22,13 +22,16 @@ export function dateAfterLabel(lines: string[], labels: readonly string[]): stri
     return datesIn(lines[index])[0] ?? datesIn(lines[index + 1] ?? '')[0] ?? null;
 }
 
-/** Dernier montant de la ligne du libellé (colonne de droite), sinon de la suivante. */
-export function amountAfterLabel(lines: string[], labels: readonly string[]): number | null {
+/**
+ * Dernier montant de la ligne du libellé (colonne de droite), sinon de la suivante.
+ * @param max Plafond exclu (`MAX_AMOUNT` par défaut ; plus haut pour un avoir de prévoyance).
+ */
+export function amountAfterLabel(lines: string[], labels: readonly string[], max?: number): number | null {
     const index = findLabelLine(lines, labels);
     if (index < 0) return null;
-    const amounts = amountsInLine(lines[index]);
+    const amounts = amountsInLine(lines[index], max);
     if (amounts.length) return amounts[amounts.length - 1];
-    const next = amountsInLine(lines[index + 1] ?? '');
+    const next = amountsInLine(lines[index + 1] ?? '', max);
     return next.length ? next[next.length - 1] : null;
 }
 

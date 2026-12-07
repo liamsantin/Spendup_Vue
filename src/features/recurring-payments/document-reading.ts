@@ -42,8 +42,19 @@ export function applyPolicyToForm(
     form: RecurringTemplateFormFields,
     policy: PolicyReading,
     tierPublicId: string | null,
-    noticeNote: (months: number) => string
+    noticeNote: (months: number) => string,
+    modelNote: (model: NonNullable<PolicyReading['lamalModel']>) => string = (model) => model
 ): void {
+    // police LAMal : type « assurance de base » (comparateur de franchises et rappel du 30.11), modèle en note
+    if (policy.lamal && !form.insuranceType) form.insuranceType = 'healthBasic';
+    if (policy.lamalModel) {
+        const note = modelNote(policy.lamalModel);
+        if (!form.notes.includes(note))
+            form.notes = form.notes.trim()
+                ? `${form.notes.trim()}
+${note}`
+                : note;
+    }
     if (policy.insurer && !form.name.trim()) form.name = policy.insurer;
     if (policy.premium !== null) form.plannedAmount = amountInput(policy.premium);
     if (policy.frequency) form.expenseFrequency = policy.frequency;

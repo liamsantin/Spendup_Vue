@@ -1066,7 +1066,14 @@
                 "renewal": "échéance du contrat {date}",
                 "deductible": "franchise {amount}",
                 "nothing": "Rien de lisible : ni QR-facture, ni montant, ni échéance.",
-                "noticeNote": "Délai de résiliation : {months} mois"
+                "noticeNote": "Délai de résiliation : {months} mois",
+                "lamalModelNote": "Modèle LAMal : {model}",
+                "lamalModels": {
+                    "standard": "standard",
+                    "familyDoctor": "médecin de famille",
+                    "hmo": "HMO",
+                    "telmed": "Telmed"
+                }
             },
             "fields": {
                 "oneOff": "Une seule échéance (facture)",
@@ -1852,7 +1859,26 @@
         "lppProjectionLine": "Avoir LPP projeté à l’âge de référence : {capital} (salaire coordonné {salary}, intérêt minimal {interest} %, conversion à {conversion} %).",
         "pillar3aProjectionLine": "Capital 3a projeté à l’âge de référence : {capital} (versement de {contribution} par an, rendement de {rate} %).",
         "amountsTodayNote": "Montants en francs d’aujourd’hui, avec un renchérissement de {rate} % par an.",
-        "howLpp": "Avoir LPP actuel : projeté mois par mois avec les bonifications de vieillesse légales (7, 10, 15 puis 18 % du salaire coordonné selon l’âge) et l’intérêt minimal fixé par le Conseil fédéral, puis converti en rente. Seuils et taux viennent des paramètres légaux suisses de l’année."
+        "howLpp": "Avoir LPP actuel : projeté mois par mois avec les bonifications de vieillesse légales (7, 10, 15 puis 18 % du salaire coordonné selon l’âge) et l’intérêt minimal fixé par le Conseil fédéral, puis converti en rente. Seuils et taux viennent des paramètres légaux suisses de l’année.",
+        "read": {
+            "button": "Lire un document",
+            "hint": "Certificat LPP, attestation 3a ou estimation AVS, lu sur votre appareil.",
+            "found": "{document} : {values}.",
+            "nothing": "Aucune valeur de prévoyance lisible dans ce document.",
+            "kinds": {
+                "lpp": "Certificat LPP",
+                "pillar3a": "Attestation 3a",
+                "avs": "Estimation AVS"
+            },
+            "values": {
+                "avsMonthly": "rente mensuelle {amount}",
+                "pillar3aBalance": "avoir {amount}",
+                "lppPension": "rente projetée {amount}",
+                "lppCapital": "capital projeté {amount}",
+                "lppAssets": "avoir actuel {amount}",
+                "lppBuyIn": "rachat possible {amount}"
+            }
+        }
     },
     "compoundInterest": {
         "title": "Calculateur d’intérêts composés",
@@ -2860,7 +2886,8 @@
             "failed": "Action impossible pour le moment.",
             "reasons": {
                 "sameTier": "même bénéficiaire",
-                "sameAmount": "même montant"
+                "sameAmount": "même montant",
+                "statement": "selon le décompte"
             }
         },
         "taxNature": {
@@ -3142,6 +3169,14 @@
                 "savingsGoalCurrencyMismatch": "La devise de la transaction doit être celle de l’objectif.",
                 "savingsGoalAccountMismatch": "La transaction doit toucher le compte rattaché à l’objectif.",
                 "assetAlreadyLinked": "Cette transaction est déjà liée à un autre actif."
+            },
+            "statement": {
+                "reading": "Lecture du décompte sur votre appareil…",
+                "found": "Lu sur le décompte : {values}.",
+                "reimbursed": "remboursé {amount}",
+                "invoiced": "facturé {amount}",
+                "nature": "nature « remboursement de frais médicaux »",
+                "nothing": "Aucun décompte de prestations lisible dans ce fichier."
             }
         },
         "count": "{count} transaction | {count} transactions",

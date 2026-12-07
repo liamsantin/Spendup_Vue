@@ -55,7 +55,9 @@ describe('lecture appliquée à une charge', () => {
                 startDate: '2026-05-01',
                 endDate: '2029-05-01',
                 deductible: 300,
-                noticeMonths: 3
+                noticeMonths: 3,
+                lamal: false,
+                lamalModel: null
             },
             null,
             (months) => `Résiliation : ${months} mois`
@@ -70,5 +72,30 @@ describe('lecture appliquée à une charge', () => {
             insurancePolicyNumber: '12.345678.9',
             notes: 'Résiliation : 3 mois'
         });
+    });
+
+    it('police LAMal : type « assurance de base » et modèle en note', () => {
+        const form = emptyRecurringForm('expense', 'acc');
+        form.expenseType = 'assurance';
+        form.insuranceType = '';
+        applyPolicyToForm(
+            form,
+            {
+                insurer: 'Caisse Fictive',
+                policyNumber: null,
+                premium: 312.4,
+                frequency: 'mensuel',
+                startDate: null,
+                endDate: null,
+                deductible: 2500,
+                noticeMonths: null,
+                lamal: true,
+                lamalModel: 'telmed'
+            },
+            null,
+            (months) => `${months} mois`,
+            (model) => `Modèle ${model}`
+        );
+        expect(form).toMatchObject({ insuranceType: 'healthBasic', insuranceFranchise: '2500.00', notes: 'Modèle telmed' });
     });
 });

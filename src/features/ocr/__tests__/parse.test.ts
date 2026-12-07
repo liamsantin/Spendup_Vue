@@ -18,6 +18,7 @@ describe('montants suisses', () => {
         expect(amountsInLine("Total CHF 1'234.50")).toEqual([1234.5]);
         expect(amountsInLine('Summe 1 234,50 et 3.-')).toEqual([1234.5, 3]);
         expect(amountsInLine('N° 1234567.89')).toEqual([]);
+        expect(amountsInLine('Rente CHF 13"737.97', 1_000_000)).toEqual([13737.97]);
     });
 });
 

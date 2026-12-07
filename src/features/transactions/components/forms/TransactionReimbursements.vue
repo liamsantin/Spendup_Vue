@@ -4,11 +4,12 @@
  * charge ; un remboursement (revenu) propose les factures probables et se relie en un geste. Chaque geste est
  * enregistré tout de suite, à part du formulaire : il ne touche ni les montants ni les comptes.
  */
-import { onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { transactionsApi } from '@/features/transactions/api';
 import {
     suggestedLinkAmount,
+    withStatementInvoice,
     type ReimbursementCandidate,
     type ReimbursementLink,
     type TransactionReimbursements
@@ -22,6 +23,8 @@ const props = defineProps<{
     /** Nature fiscale effective : une facture n'est suivie ici que si c'est un frais médical. */
     effectiveNature: string | null;
     disabled?: boolean;
+    /** Montant facturé lu sur un décompte de prestations joint : la facture qui le porte est proposée en premier. */
+    statementInvoiced?: number | null;
 }>();
 
 const { t } = useI18n();
@@ -31,6 +34,7 @@ const candidates = ref<ReimbursementCandidate[]>([]);
 const busy = ref(false);
 const failed = ref(false);
 
+const orderedCandidates = computed(() => withStatementInvoice(candidates.value, props.statementInvoiced));
 const isInvoice = () => props.transactionType === 'depense';
 const isReimbursement = () => props.transactionType === 'revenu';
 
@@ -131,7 +135,7 @@ function visible(): boolean {
             <template v-if="candidates.length">
                 <p class="tx-reimb__hint">{{ t('transactionsPage.reimbursements.candidates') }}</p>
                 <ul class="tx-reimb__list" data-test="tx-reimbursements-candidates">
-                    <li v-for="item in candidates" :key="item.publicId">
+                    <li v-for="item in orderedCandidates" :key="item.publicId">
                         {{ item.label }} · {{ money(item.remaining) }}
                         <span v-for="reason in item.reasons" :key="reason" class="tx-reimb__reason">
                             {{ t(`transactionsPage.reimbursements.reasons.${reason}`) }}

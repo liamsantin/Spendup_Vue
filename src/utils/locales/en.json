@@ -1066,7 +1066,14 @@
                 "renewal": "contract renewal {date}",
                 "deductible": "deductible {amount}",
                 "nothing": "Nothing readable: no QR-bill, amount or due date.",
-                "noticeNote": "Notice period: {months} months"
+                "noticeNote": "Notice period: {months} months",
+                "lamalModelNote": "Basic insurance model: {model}",
+                "lamalModels": {
+                    "standard": "standard",
+                    "familyDoctor": "family doctor",
+                    "hmo": "HMO",
+                    "telmed": "Telmed"
+                }
             },
             "fields": {
                 "oneOff": "Single due date (bill)",
@@ -1852,7 +1859,26 @@
         "lppProjectionLine": "Projected pension fund savings at reference age: {capital} (coordinated salary {salary}, minimum interest {interest} %, conversion at {conversion} %).",
         "pillar3aProjectionLine": "Projected pillar 3a capital at reference age: {capital} (contribution of {contribution} per year, return of {rate} %).",
         "amountsTodayNote": "Amounts in today’s francs, with inflation of {rate} % per year.",
-        "howLpp": "Current pension fund savings: projected month by month with the legal retirement credits (7, 10, 15 then 18 % of the coordinated salary depending on age) and the minimum interest rate set by the Federal Council, then converted into a pension. Thresholds and rates come from the Swiss legal parameters of the year."
+        "howLpp": "Current pension fund savings: projected month by month with the legal retirement credits (7, 10, 15 then 18 % of the coordinated salary depending on age) and the minimum interest rate set by the Federal Council, then converted into a pension. Thresholds and rates come from the Swiss legal parameters of the year.",
+        "read": {
+            "button": "Read a document",
+            "hint": "BVG certificate, pillar 3a statement or AHV estimate, read on your device.",
+            "found": "{document}: {values}.",
+            "nothing": "No readable pension value in this document.",
+            "kinds": {
+                "lpp": "BVG certificate",
+                "pillar3a": "Pillar 3a statement",
+                "avs": "AHV estimate"
+            },
+            "values": {
+                "avsMonthly": "monthly pension {amount}",
+                "pillar3aBalance": "balance {amount}",
+                "lppPension": "projected pension {amount}",
+                "lppCapital": "projected capital {amount}",
+                "lppAssets": "current assets {amount}",
+                "lppBuyIn": "possible buy-in {amount}"
+            }
+        }
     },
     "compoundInterest": {
         "title": "Compound interest calculator",
@@ -2860,7 +2886,8 @@
             "failed": "Action not possible right now.",
             "reasons": {
                 "sameTier": "same payee",
-                "sameAmount": "same amount"
+                "sameAmount": "same amount",
+                "statement": "as on the statement"
             }
         },
         "taxNature": {
@@ -3142,6 +3169,14 @@
                 "savingsGoalCurrencyMismatch": "The transaction currency must match the goal.",
                 "savingsGoalAccountMismatch": "The transaction must touch the account linked to the goal.",
                 "assetAlreadyLinked": "This transaction is already linked to another asset."
+            },
+            "statement": {
+                "reading": "Reading the statement on your device…",
+                "found": "Read on the statement: {values}.",
+                "reimbursed": "reimbursed {amount}",
+                "invoiced": "invoiced {amount}",
+                "nature": "nature “medical reimbursement”",
+                "nothing": "No readable statement of benefits in this file."
             }
         },
         "count": "{count} transaction | {count} transactions",

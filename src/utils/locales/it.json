@@ -1066,7 +1066,14 @@
                 "renewal": "scadenza del contratto {date}",
                 "deductible": "franchigia {amount}",
                 "nothing": "Niente di leggibile: né QR-fattura, né importo, né scadenza.",
-                "noticeNote": "Termine di disdetta: {months} mesi"
+                "noticeNote": "Termine di disdetta: {months} mesi",
+                "lamalModelNote": "Modello LAMal: {model}",
+                "lamalModels": {
+                    "standard": "standard",
+                    "familyDoctor": "medico di famiglia",
+                    "hmo": "HMO",
+                    "telmed": "Telmed"
+                }
             },
             "fields": {
                 "oneOff": "Una sola scadenza (fattura)",
@@ -1852,7 +1859,26 @@
         "lppProjectionLine": "Avere LPP proiettato all’età di riferimento: {capital} (salario coordinato {salary}, interesse minimo {interest} %, conversione al {conversion} %).",
         "pillar3aProjectionLine": "Capitale 3a proiettato all’età di riferimento: {capital} (versamento di {contribution} all’anno, rendimento del {rate} %).",
         "amountsTodayNote": "Importi in franchi di oggi, con un rincaro del {rate} % all’anno.",
-        "howLpp": "Avere LPP attuale: proiettato mese per mese con gli accrediti di vecchiaia legali (7, 10, 15 poi 18 % del salario coordinato secondo l’età) e il tasso d’interesse minimo fissato dal Consiglio federale, poi convertito in rendita. Soglie e tassi provengono dai parametri legali svizzeri dell’anno."
+        "howLpp": "Avere LPP attuale: proiettato mese per mese con gli accrediti di vecchiaia legali (7, 10, 15 poi 18 % del salario coordinato secondo l’età) e il tasso d’interesse minimo fissato dal Consiglio federale, poi convertito in rendita. Soglie e tassi provengono dai parametri legali svizzeri dell’anno.",
+        "read": {
+            "button": "Leggere un documento",
+            "hint": "Certificato LPP, attestazione 3a o calcolo AVS, letto sul vostro dispositivo.",
+            "found": "{document}: {values}.",
+            "nothing": "Nessun valore previdenziale leggibile in questo documento.",
+            "kinds": {
+                "lpp": "Certificato LPP",
+                "pillar3a": "Attestazione 3a",
+                "avs": "Calcolo AVS"
+            },
+            "values": {
+                "avsMonthly": "rendita mensile {amount}",
+                "pillar3aBalance": "avere {amount}",
+                "lppPension": "rendita prevista {amount}",
+                "lppCapital": "capitale previsto {amount}",
+                "lppAssets": "avere attuale {amount}",
+                "lppBuyIn": "riscatto possibile {amount}"
+            }
+        }
     },
     "compoundInterest": {
         "title": "Calcolatore dell'interesse composto",
@@ -2869,7 +2895,8 @@
             "failed": "Azione impossibile per il momento.",
             "reasons": {
                 "sameTier": "stesso beneficiario",
-                "sameAmount": "stesso importo"
+                "sameAmount": "stesso importo",
+                "statement": "secondo il conteggio"
             }
         },
         "taxNature": {
@@ -3151,6 +3178,14 @@
                 "savingsGoalCurrencyMismatch": "La valuta della transazione deve essere quella dell'obiettivo.",
                 "savingsGoalAccountMismatch": "La transazione deve riguardare il conto collegato all'obiettivo.",
                 "assetAlreadyLinked": "Questa transazione è già collegata a un altro attivo."
+            },
+            "statement": {
+                "reading": "Lettura del conteggio sul vostro dispositivo…",
+                "found": "Letto sul conteggio: {values}.",
+                "reimbursed": "rimborsato {amount}",
+                "invoiced": "fatturato {amount}",
+                "nature": "natura «rimborso di spese mediche»",
+                "nothing": "Nessun conteggio delle prestazioni leggibile in questo file."
             }
         },
         "count": "{count} transazione | {count} transazioni",

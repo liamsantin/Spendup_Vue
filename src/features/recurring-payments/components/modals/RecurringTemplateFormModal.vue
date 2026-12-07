@@ -144,8 +144,12 @@ async function applyDocument() {
         if (found.kind === 'bill') {
             applyBillToForm(form, found.bill, await tierFor(found.bill.creditorName, found.bill.iban));
         } else {
-            applyPolicyToForm(form, found.policy, await tierFor(found.policy.insurer, null), (months) =>
-                t('recurrencesPage.form.read.noticeNote', { months })
+            applyPolicyToForm(
+                form,
+                found.policy,
+                await tierFor(found.policy.insurer, null),
+                (months) => t('recurrencesPage.form.read.noticeNote', { months }),
+                (model) => t('recurrencesPage.form.read.lamalModelNote', { model: t(`recurrencesPage.form.read.lamalModels.${model}`) })
             );
         }
         documentReading.clear();

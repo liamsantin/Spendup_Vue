@@ -15,14 +15,17 @@ export function parseAmountToken(raw: string): number | null {
     return Number.isFinite(value) ? value : null;
 }
 
-/** Montant dans une ligne : séparateur de milliers `'`, `’` ou espace ; décimales après `.` ou `,` ; `23.-`. */
-const AMOUNT_IN_LINE = /(?<![\d.,'’])(\d{1,3}(?:['’ ]\d{3})+|\d{1,6})(?:[.,](\d{2})|\.-)(?![\d])/g;
+/**
+ * Montant dans une ligne : séparateur de milliers `'`, `’` ou espace (et `"`, `‘` que l'OCR lit parfois à la place de
+ * l'apostrophe) ; décimales après `.` ou `,` ; `23.-`.
+ */
+const AMOUNT_IN_LINE = /(?<![\d.,'’"‘])(\d{1,3}(?:['’"‘ ]\d{3})+|\d{1,6})(?:[.,](\d{2})|\.-)(?![\d])/g;
 
 /** Montants d'une ligne de texte, au centime, entre 0 (exclu) et `max` (exclu). */
 export function amountsInLine(line: string, max = MAX_AMOUNT): number[] {
     const values: number[] = [];
     for (const match of line.matchAll(AMOUNT_IN_LINE)) {
-        const whole = Number(match[1].replace(/['’ ]/g, ''));
+        const whole = Number(match[1].replace(/['’"‘ ]/g, ''));
         const value = whole + (match[2] ? Number(match[2]) / 100 : 0);
         if (value > 0 && value < max) values.push(Math.round(value * 100) / 100);
     }

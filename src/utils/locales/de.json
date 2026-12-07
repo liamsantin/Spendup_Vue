@@ -1066,7 +1066,14 @@
                 "renewal": "Vertragsablauf {date}",
                 "deductible": "Selbstbehalt {amount}",
                 "nothing": "Nichts lesbar: weder QR-Rechnung noch Betrag noch Fälligkeit.",
-                "noticeNote": "Kündigungsfrist: {months} Monate"
+                "noticeNote": "Kündigungsfrist: {months} Monate",
+                "lamalModelNote": "KVG-Modell: {model}",
+                "lamalModels": {
+                    "standard": "Standard",
+                    "familyDoctor": "Hausarzt",
+                    "hmo": "HMO",
+                    "telmed": "Telmed"
+                }
             },
             "fields": {
                 "oneOff": "Nur eine Fälligkeit (Rechnung)",
@@ -1852,7 +1859,26 @@
         "lppProjectionLine": "Projiziertes BVG-Guthaben im Referenzalter: {capital} (koordinierter Lohn {salary}, Mindestzins {interest} %, Umwandlung zu {conversion} %).",
         "pillar3aProjectionLine": "Projiziertes 3a-Kapital im Referenzalter: {capital} (Einzahlung von {contribution} pro Jahr, Rendite von {rate} %).",
         "amountsTodayNote": "Beträge in heutigen Franken, mit einer Teuerung von {rate} % pro Jahr.",
-        "howLpp": "Heutiges BVG-Guthaben: Monat für Monat projiziert mit den gesetzlichen Altersgutschriften (je nach Alter 7, 10, 15 und 18 % des koordinierten Lohns) und dem vom Bundesrat festgelegten Mindestzins, dann in eine Rente umgewandelt. Schwellen und Sätze stammen aus den Schweizer gesetzlichen Parametern des Jahres."
+        "howLpp": "Heutiges BVG-Guthaben: Monat für Monat projiziert mit den gesetzlichen Altersgutschriften (je nach Alter 7, 10, 15 und 18 % des koordinierten Lohns) und dem vom Bundesrat festgelegten Mindestzins, dann in eine Rente umgewandelt. Schwellen und Sätze stammen aus den Schweizer gesetzlichen Parametern des Jahres.",
+        "read": {
+            "button": "Dokument lesen",
+            "hint": "Vorsorgeausweis, 3a-Bescheinigung oder AHV-Rentenvorausberechnung, auf Ihrem Gerät gelesen.",
+            "found": "{document}: {values}.",
+            "nothing": "Kein lesbarer Vorsorgewert in diesem Dokument.",
+            "kinds": {
+                "lpp": "Vorsorgeausweis",
+                "pillar3a": "3a-Bescheinigung",
+                "avs": "AHV-Vorausberechnung"
+            },
+            "values": {
+                "avsMonthly": "Monatsrente {amount}",
+                "pillar3aBalance": "Guthaben {amount}",
+                "lppPension": "projizierte Rente {amount}",
+                "lppCapital": "projiziertes Kapital {amount}",
+                "lppAssets": "aktuelles Guthaben {amount}",
+                "lppBuyIn": "möglicher Einkauf {amount}"
+            }
+        }
     },
     "compoundInterest": {
         "title": "Zinseszinsrechner",
@@ -2869,7 +2895,8 @@
             "failed": "Aktion derzeit nicht möglich.",
             "reasons": {
                 "sameTier": "gleicher Empfänger",
-                "sameAmount": "gleicher Betrag"
+                "sameAmount": "gleicher Betrag",
+                "statement": "laut Abrechnung"
             }
         },
         "taxNature": {
@@ -3151,6 +3178,14 @@
                 "savingsGoalCurrencyMismatch": "Die Währung der Transaktion muss der des Sparziels entsprechen.",
                 "savingsGoalAccountMismatch": "Die Transaktion muss das mit dem Sparziel verknüpfte Konto betreffen.",
                 "assetAlreadyLinked": "Diese Transaktion ist bereits mit einem anderen Vermögenswert verknüpft."
+            },
+            "statement": {
+                "reading": "Abrechnung wird auf Ihrem Gerät gelesen…",
+                "found": "Auf der Abrechnung gelesen: {values}.",
+                "reimbursed": "vergütet {amount}",
+                "invoiced": "in Rechnung gestellt {amount}",
+                "nature": "Art «Rückerstattung von Krankheitskosten»",
+                "nothing": "Keine lesbare Leistungsabrechnung in dieser Datei."
             }
         },
         "count": "{count} Transaktion | {count} Transaktionen",

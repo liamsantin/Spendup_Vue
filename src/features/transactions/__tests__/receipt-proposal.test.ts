@@ -41,3 +41,18 @@ describe('proposition d’un ticket', () => {
         expect(receiptSplitRows(lines.slice(0, 1), 3.2)).toEqual([]);
     });
 });
+
+describe('décompte de prestations', () => {
+    it('met en tête la facture du montant facturé, marquée « selon le décompte »', async () => {
+        const { withStatementInvoice } = await import('@/features/transactions/reimbursements');
+        const candidates = [
+            { publicId: 'A', label: 'Pharmacie', date: '2026-11-01', totalAmount: 50, remaining: 50, reasons: [] },
+            { publicId: 'B', label: 'Dr Exemple', date: '2026-10-20', totalAmount: 480, remaining: 480, reasons: ['sameTier'] }
+        ];
+        expect(withStatementInvoice(candidates, 480).map((c) => [c.publicId, c.reasons])).toEqual([
+            ['B', ['sameTier', 'statement']],
+            ['A', []]
+        ]);
+        expect(withStatementInvoice(candidates, null)).toBe(candidates);
+    });
+});

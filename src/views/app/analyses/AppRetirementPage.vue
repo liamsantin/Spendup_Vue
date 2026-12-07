@@ -26,6 +26,11 @@ import { parseTaxAmount } from '@/features/tax/format';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { vAnnounce } from '@/app/a11y/announcer';
+import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
+import { useDocumentReading } from '@/features/ocr/useDocumentReading';
+import { readPension, type PensionReading } from '@/features/ocr/readers/pension';
+import { applyPensionReading, pensionProposalValues } from '@/features/retirement/document-reading';
 
 const { t, locale } = useI18n();
 const settings = useUserSettingsStore();
@@ -59,6 +64,49 @@ const confirmingDelete = ref(false);
 const message = ref<{ kind: 'ok' | 'error'; text: string } | null>(null);
 
 const hide = computed(() => settings.current.hideSensitiveAmounts);
+
+// --- Lecture d'un certificat LPP, d'une attestation 3a ou d'une estimation AVS (lot 4) : sur l'appareil seulement.
+const pensionInput = ref<HTMLInputElement | null>(null);
+const pensionReading = useDocumentReading<File, PensionReading>((file, signal) => readPension(file, { locale: locale.value, signal }));
+
+function onPensionPicked(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) void pensionReading.read(file);
+}
+
+const pensionProposal = computed(() => {
+    const found = pensionReading.result.value;
+    if (!found) return null;
+    const values = pensionProposalValues(found)
+        .map((v) => t(`retirement.read.values.${v.key}`, { amount: money(v.amount) }))
+        .join(' · ');
+    return t('retirement.read.found', { document: t(`retirement.read.kinds.${found.kind}`), values });
+});
+
+function applyPension() {
+    const found = pensionReading.result.value;
+    if (!found) return;
+    const next = applyPensionReading(
+        {
+            avs: avsText.value,
+            lppMode: lppMode.value,
+            lppPension: lppPensionText.value,
+            lppCapital: lppCapitalText.value,
+            lppRate: lppRateText.value,
+            pillar3a: pillar3aText.value
+        },
+        found
+    );
+    avsText.value = next.avs;
+    lppMode.value = next.lppMode;
+    lppPensionText.value = next.lppPension;
+    lppCapitalText.value = next.lppCapital;
+    lppRateText.value = next.lppRate;
+    pillar3aText.value = next.pillar3a;
+    pensionReading.clear();
+}
 const currency = computed<Currency>(() => (result.value?.currency ?? settings.current.defaultCurrency) as Currency);
 
 /** Champ vide = 0, valeur illisible = NaN (refusée par la validation). */
@@ -293,6 +341,31 @@ const ageText = computed(() => {
                 <header class="su-section__head">
                     <h2>{{ t('retirement.stepPensions') }}</h2>
                 </header>
+                <div class="retire__read">
+                    <DocumentReadButton
+                        :reading="pensionReading.reading.value"
+                        :label="t('retirement.read.button')"
+                        @read="pensionInput?.click()"
+                    />
+                    <span class="retire__muted">{{ t('retirement.read.hint') }}</span>
+                    <input
+                        ref="pensionInput"
+                        type="file"
+                        accept="image/*,application/pdf"
+                        hidden
+                        :aria-label="t('retirement.read.button')"
+                        @change="onPensionPicked"
+                    />
+                </div>
+                <ReadValueHint
+                    :reading="pensionReading.reading.value"
+                    :found="pensionProposal"
+                    :failed="pensionReading.failed.value"
+                    :reading-text="t('ocr.reading')"
+                    :nothing-text="t('retirement.read.nothing')"
+                    @apply="applyPension"
+                    @dismiss="pensionReading.clear()"
+                />
                 <div class="retire__grid">
                     <div class="su-field">
                         <label for="retire-avs" class="su-field__label">{{ t('retirement.avsLabel') }}</label>
@@ -658,6 +731,18 @@ const ageText = computed(() => {
     color: var(--gray);
     font-size: 13px;
     line-height: 1.4;
+}
+
+.retire__read {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+}
+
+.retire__read .retire__muted {
+    margin: 0;
 }
 
 .retire__muted {

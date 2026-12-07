@@ -20,7 +20,33 @@ export interface PolicyReading {
     deductible: number | null;
     /** Délai de résiliation en mois. */
     noticeMonths: number | null;
+    /** Assurance obligatoire des soins (LAMal / KVG / LAMal). */
+    lamal: boolean;
+    /** Modèle d'assurance LAMal, s'il est nommé. */
+    lamalModel: LamalModel | null;
 }
+
+export type LamalModel = 'standard' | 'familyDoctor' | 'hmo' | 'telmed';
+
+const LAMAL_WORDS = [
+    'lamal',
+    'kvg',
+    'okp',
+    'assurance obligatoire des soins',
+    'assurance de base',
+    'assurance-maladie obligatoire',
+    'obligatorische krankenpflegeversicherung',
+    'grundversicherung',
+    'assicurazione obbligatoria delle cure',
+    'assicurazione di base'
+];
+
+const LAMAL_MODELS: { model: LamalModel; words: string[] }[] = [
+    { model: 'telmed', words: ['telmed', 'telemedecine', 'telmedizin', 'telemedicina', 'callmed', 'medcall'] },
+    { model: 'hmo', words: ['hmo', 'reseau de sante', 'gesundheitszentrum', 'rete sanitaria'] },
+    { model: 'familyDoctor', words: ['medecin de famille', 'hausarzt', 'medico di famiglia', 'family doctor'] },
+    { model: 'standard', words: ['modele standard', 'standardmodell', 'modello standard', 'libre choix du medecin', 'freie arztwahl'] }
+];
 
 const NUMBER_LABELS = [
     'numero de police',
@@ -94,7 +120,13 @@ export function readPolicyText(lines: string[]): PolicyReading {
     const number = valueAfterLabel(lines, NUMBER_LABELS)?.split(/\s{2,}|\s(?=[A-Za-z]{4,})/)[0] ?? null;
     const insurer = lines.find((line) => /[a-z]{3}/i.test(line) && !amountsInLine(line).length && !datesIn(line).length) ?? null;
 
+    const plain = normalizeText(lines.join(' '));
+    const lamal = LAMAL_WORDS.some((word) => new RegExp(`(^|[^a-z])${word}([^a-z]|$)`).test(plain));
+    const lamalModel = lamal ? (LAMAL_MODELS.find((m) => m.words.some((word) => plain.includes(word)))?.model ?? null) : null;
+
     return {
+        lamal,
+        lamalModel,
         insurer: insurer?.trim() ?? null,
         policyNumber: number && /\d/.test(number) ? number : null,
         premium,
