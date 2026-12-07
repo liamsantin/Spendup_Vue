@@ -3080,7 +3080,6 @@
                 "found": "Auf dem Beleg gelesen: {values}.",
                 "amount": "Betrag {amount}",
                 "date": "Datum {date}",
-                "apply": "Übernehmen",
                 "nothing": "Auf diesem Foto sind weder Betrag noch Datum lesbar."
             },
             "attachments": {
@@ -7115,12 +7114,7 @@
             "done": "{count} Zeile ausgefüllt. Ergänzen Sie die Details in jedem Schritt. | {count} Zeilen ausgefüllt. Ergänzen Sie die Details in jedem Schritt."
         },
         "zone": {
-            "show": "Im PDF anzeigen",
-            "title": "Betrag im PDF",
-            "loading": "PDF wird geöffnet…",
-            "unavailable": "Die Position dieses Betrags ist nicht bekannt (vor dieser Funktion gelesen): Öffnen Sie das PDF über die Belege.",
-            "page": "Seite {page}",
-            "close": "Schliessen"
+            "show": "Im PDF anzeigen"
         },
         "bundle": {
             "summaryFile": "Inhaltsverzeichnis",
@@ -7462,6 +7456,18 @@
             "split": "{verified} durch ein Total geprüft, {toCheck} zu prüfen.",
             "wrongForm": "Dieses PDF ist ein Formular {formCanton} {formYear}, die Steuererklärung ist {canton} {year}. Nichts gilt als geprüft.",
             "previousYear": "{count} Betrag sehr verschieden vom Vorjahr, wahrscheinlich falsch gelesen. | {count} Beträge sehr verschieden vom Vorjahr, wahrscheinlich falsch gelesen."
+        }
+    },
+    "ocr": {
+        "read": "Dokument lesen",
+        "reading": "Wird auf Ihrem Gerät gelesen…",
+        "apply": "Übernehmen",
+        "zone": {
+            "title": "Wert im Dokument",
+            "loading": "Dokument wird geöffnet…",
+            "unavailable": "Die Position dieses Werts ist nicht bekannt (vor dieser Funktion gelesen): Öffnen Sie das Dokument über die Belege.",
+            "page": "Seite {page}",
+            "close": "Schliessen"
         }
     }
 }

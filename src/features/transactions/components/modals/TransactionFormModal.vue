@@ -59,7 +59,8 @@ import type { FileDto } from '@/features/files/types';
 import RuleFormModal from '@/features/categorization-rules/components/RuleFormModal.vue';
 import type { RuleSeed } from '@/features/categorization-rules/payload';
 import { prepareUploadFile } from '@/features/files/validate-upload';
-import { useReceiptReading } from '@/features/files/ocr/useReceiptReading';
+import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
+import { useReceiptReading } from '@/features/ocr/useReceiptReading';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -823,20 +824,15 @@ function onOpenAttachment(file: TransactionFile) {
         <AppAlert v-if="localError.message" type="error" class="mb-4" closable @dismiss="localError.message = null">
             {{ localError.message }}
         </AppAlert>
-        <AppAlert v-if="receipt.reading.value" type="info" class="mb-4">
-            {{ t('transactionsPage.form.receipt.reading') }}
-        </AppAlert>
-        <AppAlert v-else-if="receipt.result.value" type="info" class="mb-4" closable @dismiss="receipt.clear()">
-            <span class="tx-form__receipt">
-                <span>{{ t('transactionsPage.form.receipt.found', { values: receiptProposal }) }}</span>
-                <button type="button" class="su-btn su-btn--ghost" @click="applyReceipt">
-                    {{ t('transactionsPage.form.receipt.apply') }}
-                </button>
-            </span>
-        </AppAlert>
-        <AppAlert v-else-if="receipt.failed.value" type="warning" class="mb-4" closable @dismiss="receipt.clear()">
-            {{ t('transactionsPage.form.receipt.nothing') }}
-        </AppAlert>
+        <ReadValueHint
+            :reading="receipt.reading.value"
+            :found="receipt.result.value ? t('transactionsPage.form.receipt.found', { values: receiptProposal }) : null"
+            :failed="receipt.failed.value"
+            :reading-text="t('transactionsPage.form.receipt.reading')"
+            :nothing-text="t('transactionsPage.form.receipt.nothing')"
+            @apply="applyReceipt"
+            @dismiss="receipt.clear()"
+        />
 
         <AppAlert v-if="sourceAccount?.isFamily" type="info" class="mb-4">
             {{ t('sharesPage.familyClass') }}
@@ -1043,11 +1039,5 @@ function onOpenAttachment(file: TransactionFile) {
 /* la toolbar porte déjà le filet 2 px : pas de second filet sous l'en-tête */
 .tx-form-modal .app-modal-base__header + .v-divider {
     display: none;
-}
-.tx-form__receipt {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
 }
 </style>

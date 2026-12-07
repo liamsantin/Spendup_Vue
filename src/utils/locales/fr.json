@@ -3071,7 +3071,6 @@
                 "found": "Lu sur le ticket : {values}.",
                 "amount": "montant {amount}",
                 "date": "date {date}",
-                "apply": "Appliquer",
                 "nothing": "Ni montant ni date lisibles sur cette photo."
             },
             "attachments": {
@@ -7095,12 +7094,7 @@
             "done": "{count} ligne remplie. Complétez le détail dans chaque étape. | {count} lignes remplies. Complétez le détail dans chaque étape."
         },
         "zone": {
-            "show": "Voir dans le PDF",
-            "title": "Montant dans le PDF",
-            "loading": "Ouverture du PDF…",
-            "unavailable": "La position de ce montant n'est pas connue (lecture faite avant cette fonction) : ouvrez le PDF depuis les pièces.",
-            "page": "Page {page}",
-            "close": "Fermer"
+            "show": "Voir dans le PDF"
         },
         "bundle": {
             "summaryFile": "Sommaire",
@@ -7434,6 +7428,18 @@
             "split": "{verified} vérifiés par un total, {toCheck} à vérifier.",
             "wrongForm": "Ce PDF est un formulaire {formCanton} {formYear}, la déclaration est {canton} {year}. Rien n’est considéré comme vérifié.",
             "previousYear": "{count} montant très différent de l’an dernier, probablement mal lu. | {count} montants très différents de l’an dernier, probablement mal lus."
+        }
+    },
+    "ocr": {
+        "read": "Lire le document",
+        "reading": "Lecture sur votre appareil…",
+        "apply": "Appliquer",
+        "zone": {
+            "title": "Valeur dans le document",
+            "loading": "Ouverture du document…",
+            "unavailable": "La position de cette valeur n'est pas connue (lecture faite avant cette fonction) : ouvrez le document depuis les pièces.",
+            "page": "Page {page}",
+            "close": "Fermer"
         }
     }
 }

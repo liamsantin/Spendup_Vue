@@ -1,3 +1,4 @@
+import { parseAmountToken } from '@/features/ocr/parse/amount';
 import type { TaxSuggestion } from '@/features/tax/types';
 import type {
     FormProfile,
@@ -12,7 +13,6 @@ import type {
     TotalRule
 } from './types';
 
-const AMOUNT = /^(?:\d{1,3}(?:[’']\d{3})+|\d+)(?:\.(?:\d{1,2}|-+))?$/;
 const NUMERIC = /^[\d’'.,\-C]+$/;
 /** Deux glyphes plus proches que cela (en points) appartiennent au même nombre. */
 const GLUE_GAP = 2.5;
@@ -30,12 +30,8 @@ function boxOf(page: number, code: Token, amount: Token): ReadBox {
     return { page, x, y: Math.min(code.y, amount.y), w: right - x, h };
 }
 
-export function parseAmount(raw: string): number | null {
-    if (!AMOUNT.test(raw)) return null;
-    const cleaned = raw.replace(/[’']/g, '').replace(/\.-+$/, '');
-    const value = Number(cleaned);
-    return Number.isFinite(value) ? value : null;
-}
+/** Montant d'un morceau de texte du formulaire (partagé avec les autres lecteurs). */
+export const parseAmount = parseAmountToken;
 
 /** Regroupe les morceaux d'une page en lignes visuelles et recolle les chiffres éclatés en glyphes séparés. */
 export function buildRows(tokens: Token[]): Token[][] {

@@ -1,24 +1,25 @@
 <script setup lang="ts">
 /**
- * Montre d'où vient un montant lu : la page du PDF, rendue sur l'appareil (pdf.js), avec la zone du code et du montant
- * en surbrillance. Le fichier vient de la bibliothèque (déchiffré par le Coffre au besoin) ; rien n'est envoyé.
+ * Montre d'où vient une valeur lue : la page du PDF, rendue sur l'appareil (pdf.js), avec sa zone en surbrillance.
+ * Commun à tous les lecteurs de documents. Le fichier vient de la bibliothèque (déchiffré par le Coffre au besoin) ;
+ * rien n'est envoyé.
  */
-defineOptions({ name: 'TaxPdfZoneModal' });
+defineOptions({ name: 'DocumentZoneModal' });
 
 import { nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { loadReadablePdf } from '@/features/files/content';
-import { openPdfDocument } from '@/features/tax/reader/pdf';
-import type { TaxReadBox } from '@/features/tax/types';
+import { openPdfDocument } from '@/features/ocr/pdf';
+import type { ReadBox } from '@/features/ocr/types';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 
 const open = defineModel<boolean>({ required: true });
 
 const props = defineProps<{
     filePublicId: string | null;
-    boxes: TaxReadBox[];
+    boxes: ReadBox[];
     title: string;
 }>();
 
@@ -57,7 +58,7 @@ async function render() {
     failure.value = '';
     pages.value = [];
     if (!props.filePublicId || !props.boxes.length) {
-        failure.value = t('taxPage.zone.unavailable');
+        failure.value = t('ocr.zone.unavailable');
         return;
     }
     loading.value = true;
@@ -107,7 +108,7 @@ async function render() {
         );
         if (current !== run) return;
         await nextTick();
-        document.querySelector('.tax-pdf-zone__mark')?.scrollIntoView({ block: 'center' });
+        document.querySelector('.document-zone__mark')?.scrollIntoView({ block: 'center' });
     } catch (e) {
         if (current === run) failure.value = getErrorMessage(AppError.fromUnknown(e));
     } finally {
@@ -128,17 +129,17 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <AppModalBase v-model="open" :title="t('taxPage.zone.title')" :subtitle="title" :max-width="800" scrollable mobile-layout="fullscreen">
-        <p v-if="loading" class="tax-muted">{{ t('taxPage.zone.loading') }}</p>
-        <p v-if="failure" class="tax-error" role="alert">{{ failure }}</p>
-        <div v-for="item in pages" :key="item.page" class="tax-pdf-zone">
-            <p class="tax-muted">{{ t('taxPage.zone.page', { page: item.page }) }}</p>
-            <div class="tax-pdf-zone__page" :style="{ width: `${item.width}px`, height: `${item.height}px` }">
-                <canvas ref="canvases" class="tax-pdf-zone__canvas" :style="{ width: `${item.width}px`, height: `${item.height}px` }" />
+    <AppModalBase v-model="open" :title="t('ocr.zone.title')" :subtitle="title" :max-width="800" scrollable mobile-layout="fullscreen">
+        <p v-if="loading" class="document-zone__muted">{{ t('ocr.zone.loading') }}</p>
+        <p v-if="failure" class="document-zone__error" role="alert">{{ failure }}</p>
+        <div v-for="item in pages" :key="item.page" class="document-zone">
+            <p class="document-zone__muted">{{ t('ocr.zone.page', { page: item.page }) }}</p>
+            <div class="document-zone__page" :style="{ width: `${item.width}px`, height: `${item.height}px` }">
+                <canvas ref="canvases" class="document-zone__canvas" :style="{ width: `${item.width}px`, height: `${item.height}px` }" />
                 <span
                     v-for="(zone, index) in item.zones"
                     :key="index"
-                    class="tax-pdf-zone__mark"
+                    class="document-zone__mark"
                     :style="{ left: `${zone.left}px`, top: `${zone.top}px`, width: `${zone.width}px`, height: `${zone.height}px` }"
                     aria-hidden="true"
                 />
@@ -146,7 +147,41 @@ onBeforeUnmount(() => {
         </div>
 
         <template #footer="{ close }">
-            <button type="button" class="su-btn su-btn--ink" @click="close">{{ t('taxPage.zone.close') }}</button>
+            <button type="button" class="su-btn su-btn--ink" @click="close">{{ t('ocr.zone.close') }}</button>
         </template>
     </AppModalBase>
 </template>
+
+<style scoped lang="scss">
+.document-zone {
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.document-zone__page {
+    position: relative;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.document-zone__canvas {
+    display: block;
+}
+
+.document-zone__mark {
+    position: absolute;
+    border: 2px solid var(--blue);
+    background: color-mix(in srgb, var(--blue) 18%, transparent);
+    pointer-events: none;
+}
+
+.document-zone__muted {
+    color: var(--gray);
+    margin: 0 0 16px;
+}
+
+.document-zone__error {
+    color: var(--danger);
+    margin: 0 0 16px;
+}
+</style>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ocrLanguageFor, ocrPaths, ocrWorkerOptions } from '@/features/files/ocr/ocr-engine';
-import { useReceiptReading } from '@/features/files/ocr/useReceiptReading';
+import { ocrLanguageFor, ocrPaths, ocrWorkerOptions } from '@/features/ocr/engine';
+import { useReceiptReading } from '@/features/ocr/useReceiptReading';
 
 describe('OCR sur l’appareil', () => {
     it('worker, moteur et modèles viennent de l’origine de la page, jamais d’un CDN', () => {

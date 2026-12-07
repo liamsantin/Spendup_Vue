@@ -34,7 +34,7 @@ import TaxFichesSection, { type TaxFicheDraft } from '@/features/tax/components/
 import TaxHeaderForm from '@/features/tax/components/TaxHeaderForm.vue';
 import TaxImportModal, { type TaxImportPayload } from '@/features/tax/components/TaxImportModal.vue';
 import TaxImportReview from '@/features/tax/components/TaxImportReview.vue';
-import TaxPdfZoneModal from '@/features/tax/components/TaxPdfZoneModal.vue';
+import DocumentZoneModal from '@/features/ocr/components/DocumentZoneModal.vue';
 import TaxLineRow from '@/features/tax/components/TaxLineRow.vue';
 import TaxAssessmentsSection from '@/features/tax/components/TaxAssessmentsSection.vue';
 import TaxInstallmentsSection from '@/features/tax/components/TaxInstallmentsSection.vue';
@@ -1681,7 +1681,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
 
     <TaxExportModal v-model="exportOpen" :saving="saving" :year="exportTarget?.year ?? 0" @choose="chooseExport" />
 
-    <TaxPdfZoneModal v-model="zoneOpen" :file-public-id="readFile" :boxes="zoneItem?.boxes ?? []" :title="zoneItem?.label ?? ''" />
+    <DocumentZoneModal v-model="zoneOpen" :file-public-id="readFile" :boxes="zoneItem?.boxes ?? []" :title="zoneItem?.label ?? ''" />
 
     <TaxFileModal v-model="fileOpen" :saving="saving" :error="error" :year="fileTarget?.year ?? 0" @submit="confirmFile" />
 

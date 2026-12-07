@@ -3071,7 +3071,6 @@
                 "found": "Read on the receipt: {values}.",
                 "amount": "amount {amount}",
                 "date": "date {date}",
-                "apply": "Apply",
                 "nothing": "No readable amount or date on this photo."
             },
             "attachments": {
@@ -7090,12 +7089,7 @@
             "done": "{count} line filled. Complete the detail in each step. | {count} lines filled. Complete the detail in each step."
         },
         "zone": {
-            "show": "Show in the PDF",
-            "title": "Amount in the PDF",
-            "loading": "Opening the PDF…",
-            "unavailable": "The position of this amount is not known (read before this feature): open the PDF from the documents.",
-            "page": "Page {page}",
-            "close": "Close"
+            "show": "Show in the PDF"
         },
         "bundle": {
             "summaryFile": "Summary",
@@ -7429,6 +7423,18 @@
             "split": "{verified} matched by a total, {toCheck} to check.",
             "wrongForm": "This PDF is a {formCanton} {formYear} form, the return is {canton} {year}. Nothing is treated as verified.",
             "previousYear": "{count} amount very different from last year, probably misread. | {count} amounts very different from last year, probably misread."
+        }
+    },
+    "ocr": {
+        "read": "Read the document",
+        "reading": "Reading on your device…",
+        "apply": "Apply",
+        "zone": {
+            "title": "Value in the document",
+            "loading": "Opening the document…",
+            "unavailable": "The position of this value is not known (read before this feature): open the document from the attachments.",
+            "page": "Page {page}",
+            "close": "Close"
         }
     }
 }

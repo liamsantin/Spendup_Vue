@@ -2,6 +2,8 @@
  * Lecture du montant total et de la date d'un ticket à partir du texte reconnu par l'OCR. Règles volontairement
  * simples : ce n'est qu'une proposition, que la personne applique ou non.
  */
+import { amountsInLine } from './parse/amount';
+import { datesIn } from './parse/date';
 
 export type ReceiptReading = {
     /** Montant total, en unités (23.5 pour « 23.50 »), ou `null`. */
@@ -48,25 +50,8 @@ const NOT_TOTAL_WORDS = [
     'change'
 ];
 
-/** Montant : `1'234.50`, `1 234,50`, `23.50`, `23,50`, `23.-` ; jamais au milieu d'un nombre plus long. */
-const AMOUNT = /(?<![\d.,'’])(\d{1,3}(?:['’ ]\d{3})+|\d{1,6})(?:[.,](\d{2})|\.-)(?![\d])/g;
-
-/** Plus grand montant proposé : un ticket au-delà est plus probablement une erreur de lecture (code-barres, numéro). */
-const MAX_AMOUNT = 100_000;
-
 function normalize(text: string): string {
     return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-}
-
-function amountsIn(line: string): number[] {
-    const values: number[] = [];
-    for (const match of line.matchAll(AMOUNT)) {
-        const whole = Number(match[1].replace(/['’ ]/g, ''));
-        const cents = match[2] ? Number(match[2]) : 0;
-        const value = whole + cents / 100;
-        if (value > 0 && value < MAX_AMOUNT) values.push(Math.round(value * 100) / 100);
-    }
-    return values;
 }
 
 function isTotalLine(line: string): boolean {
@@ -80,15 +65,11 @@ function isTotalLine(line: string): boolean {
  * `null` plutôt qu'un montant au hasard.
  */
 export function readTotal(text: string): number | null {
-    const totals = text.split(/\r?\n/).filter(isTotalLine).flatMap(amountsIn);
+    const totals = text
+        .split(/\r?\n/)
+        .filter(isTotalLine)
+        .flatMap((line) => amountsInLine(line));
     return totals.length ? Math.max(...totals) : null;
-}
-
-function isoDate(year: number, month: number, day: number): string | null {
-    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
-    const date = new Date(Date.UTC(year, month - 1, day));
-    if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
-    return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
 /**
@@ -98,18 +79,7 @@ function isoDate(year: number, month: number, day: number): string | null {
  */
 export function readDate(text: string, today: string): string | null {
     const floor = `${Number(today.slice(0, 4)) - 10}${today.slice(4)}`;
-    const candidates: string[] = [];
-    for (const match of text.matchAll(/(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)/g)) {
-        const value = isoDate(Number(match[1]), Number(match[2]), Number(match[3]));
-        if (value) candidates.push(value);
-    }
-    for (const match of text.matchAll(/(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/g)) {
-        const rawYear = Number(match[3]);
-        const year = match[3].length === 2 ? 2000 + rawYear : rawYear;
-        const value = isoDate(year, Number(match[2]), Number(match[1]));
-        if (value) candidates.push(value);
-    }
-    return candidates.find((value) => value <= today && value >= floor) ?? null;
+    return datesIn(text).find((value) => value <= today && value >= floor) ?? null;
 }
 
 /** Montant total et date lus dans le texte d'un ticket. */

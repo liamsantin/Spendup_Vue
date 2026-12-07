@@ -3080,7 +3080,6 @@
                 "found": "Letto sullo scontrino: {values}.",
                 "amount": "importo {amount}",
                 "date": "data {date}",
-                "apply": "Applica",
                 "nothing": "Né importo né data leggibili su questa foto."
             },
             "attachments": {
@@ -7115,12 +7114,7 @@
             "done": "{count} riga compilata. Completi il dettaglio in ogni passaggio. | {count} righe compilate. Completi il dettaglio in ogni passaggio."
         },
         "zone": {
-            "show": "Vedi nel PDF",
-            "title": "Importo nel PDF",
-            "loading": "Apertura del PDF…",
-            "unavailable": "La posizione di questo importo non è nota (lettura fatta prima di questa funzione): apra il PDF dai documenti.",
-            "page": "Pagina {page}",
-            "close": "Chiudi"
+            "show": "Vedi nel PDF"
         },
         "bundle": {
             "summaryFile": "Sommario",
@@ -7462,6 +7456,18 @@
             "split": "{verified} verificati da un totale, {toCheck} da verificare.",
             "wrongForm": "Questo PDF è un modulo {formCanton} {formYear}, la dichiarazione è {canton} {year}. Nulla è considerato verificato.",
             "previousYear": "{count} importo molto diverso dall'anno scorso, probabilmente letto male. | {count} importi molto diversi dall'anno scorso, probabilmente letti male."
+        }
+    },
+    "ocr": {
+        "read": "Leggi il documento",
+        "reading": "Lettura sul suo dispositivo…",
+        "apply": "Applica",
+        "zone": {
+            "title": "Valore nel documento",
+            "loading": "Apertura del documento…",
+            "unavailable": "La posizione di questo valore non è nota (lettura fatta prima di questa funzione): apra il documento dai documenti allegati.",
+            "page": "Pagina {page}",
+            "close": "Chiudi"
         }
     }
 }

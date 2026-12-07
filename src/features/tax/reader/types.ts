@@ -2,20 +2,8 @@ import type { TaxCheck, TaxReadBox, TaxSuggestion } from '@/features/tax/types';
 
 export type ReadBox = TaxReadBox;
 
-/** Morceau de texte positionné (coordonnées PDF : x vers la droite, y vers le haut). */
-export interface Token {
-    text: string;
-    x: number;
-    w: number;
-    y: number;
-    /** Hauteur du texte (points), quand pdf.js la donne. */
-    h?: number;
-}
-
-export interface PageTokens {
-    page: number;
-    tokens: Token[];
-}
+/** Texte positionné : format commun à toutes les lectures (couche texte PDF ou OCR). */
+export type { PageTokens, Token } from '@/features/ocr/types';
 
 export type ReaderPerson = '1' | '2';
 

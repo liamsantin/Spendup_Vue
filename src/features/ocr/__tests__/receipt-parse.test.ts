@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readDate, readReceipt, readTotal } from '@/features/files/ocr/receipt-parse';
+import { readDate, readReceipt, readTotal } from '@/features/ocr/receipt-parse';
 
 const TODAY = '2026-12-05';
 
