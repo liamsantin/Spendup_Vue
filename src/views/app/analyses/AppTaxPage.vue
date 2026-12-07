@@ -469,7 +469,7 @@ async function createReturn(payload: TaxCreatePayload) {
     }
 }
 
-const myPublicId = computed(() => auth.user?.publicId ?? null);
+const myPublicId = computed(() => auth.user?.userPublicId ?? null);
 const awaitingJoint = computed(
     () => list.value.find((item) => isAwaitingJoint(item.joint, item.partnerPublicId, myPublicId.value)) ?? null
 );
