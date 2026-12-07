@@ -81,7 +81,7 @@
                 "device": {
                     "where": "On your device",
                     "title": "Sensitive data encrypted",
-                    "textPricing": "IBANs, account numbers and licence plates, then notes and PDF documents depending on your plan: encrypted with AES-256 in your browser before anything is sent. The key is derived from your password and our servers never receive it in clear text.",
+                    "textPricing": "IBANs, account numbers, licence plates, addresses, notes and document names: encrypted with AES-256 in your browser before anything is sent, whatever your plan. The key is derived from your password and our servers never receive it in clear text.",
                     "text": "IBANs, account numbers, licence plates and other sensitive data: encrypted with AES-256 in your browser before anything is sent. The key is derived from your password and our servers never receive it in clear text."
                 },
                 "transit": {
@@ -126,7 +126,7 @@
             "text": "No bank connection to set up, no partnership to wait for: the files from your e-banking are enough.",
             "create": {
                 "title": "Create your space",
-                "textPricing": "An email address or your Google account is enough, and the free plan needs no credit card. With a password, your Vault is created along the way, with nothing to set up.",
+                "textPricing": "An email address or your Google account is enough, and the 30 days of Plus need no credit card. With a password, your Vault is created along the way, with nothing to set up.",
                 "text": "An email address or your Google account is enough. With a password, your Vault is created along the way, with nothing to set up."
             },
             "import": {
@@ -484,9 +484,9 @@
     },
     "pricing": {
         "hero": {
-            "title": "Start for free.",
-            "titleAccent": "Grow at your own pace.",
-            "lead": "Four simple plans, in Swiss francs and with no commitment. Security and hosting in Switzerland are included in each of them.",
+            "title": "30 days of Plus, on us.",
+            "titleAccent": "Then choose your plan.",
+            "lead": "Four plans in Swiss francs, with no commitment. Every new account gets Plus for 30 days, no credit card needed. Encryption of your sensitive data and hosting in Switzerland are included in every plan.",
             "alt": "Spend.Up Subscription page: current plan, included features and quotas",
             "caption": "Your plan, its features and your quotas, always visible in the app."
         },
@@ -498,11 +498,11 @@
         },
         "plans": {
             "title": "Four plans, no commitment.",
-            "text": "Pay monthly, or yearly with three months free. Prices include VAT.",
+            "text": "Pay monthly, or yearly and save up to 27%. Prices include VAT.",
             "billingLabel": "Billing period",
             "monthly": "Monthly",
             "yearly": "Yearly",
-            "saving": "3 months free",
+            "saving": "Up to −27%",
             "popular": "Most popular",
             "free": "Free",
             "forever": "forever",
@@ -514,95 +514,116 @@
         },
         "planList": {
             "free": {
-                "name": "Free",
-                "description": "To discover Spend.Up and track your finances day to day.",
+                "name": "Discover",
+                "description": "To take your first steps and record your finances day to day.",
                 "cta": "Get started for free",
                 "features": {
-                    "accounts": "Up to 3 accounts",
-                    "transactions": "Transactions, categories and counterparties",
-                    "receipts": "PDF receipts (30 MB)",
-                    "sharing": "Share an account with friends",
-                    "calendar": "Calendar, reminders and sharing",
-                    "budgets": "1 budget and 3 recurring items"
+                    "accounts": "2 accounts",
+                    "transactions": "Record transactions, categories and counterparties",
+                    "history": "6 months of history shown",
+                    "budgets": "1 budget, 1 goal and 5 recurring items",
+                    "sharing": "Sharing with friends and shared debts",
+                    "calendar": "Calendar and reminders",
+                    "vault": "Sensitive data encrypted (Vault)"
                 }
             },
             "student": {
-                "name": "Student",
-                "description": "Everything in Solo, at a reduced price. Proof of student status required every year.",
-                "lead": "Everything in Solo, at a reduced price:",
-                "cta": "Choose Student"
+                "name": "Youth",
+                "description": "Everything in Plus at a reduced price, for students and apprentices up to age 30. Proof required every year.",
+                "lead": "Everything in Plus, at a reduced price:",
+                "cta": "Choose Youth"
             },
-            "solo": {
-                "name": "Solo",
-                "description": "For one person, day to day.",
-                "lead": "Everything in Free, plus:",
-                "cta": "Choose Solo",
+            "plus": {
+                "name": "Plus",
+                "description": "Your whole Swiss financial life, for one person.",
+                "lead": "Everything in Discover, plus:",
+                "cta": "Choose Plus",
                 "features": {
-                    "accounts": "Up to 20 accounts",
-                    "receipts": "PDF receipts (300 MB)",
-                    "budgets": "Budgets and recurring items",
-                    "imports": "CSV and Excel statement imports",
-                    "currencies": "Multiple currencies"
+                    "accounts": "Unlimited accounts and history",
+                    "imports": "Statement imports and automatic rules",
+                    "budgets": "Unlimited budgets, goals and recurring items",
+                    "tax": "Taxes: return, pillar 3a, instalments",
+                    "wealth": "Net worth, forecasts and multiple currencies",
+                    "tools": "Swiss tools: health insurance, retirement, aid…",
+                    "receipts": "Receipts (2 GB)"
                 }
             },
             "family": {
                 "name": "Family",
-                "description": "One payer and a household of up to 5 people, owner included.",
-                "lead": "Everything in Solo, plus:",
+                "description": "One payer and a household of up to 5 people, each with full Plus rights.",
+                "lead": "Everything in Plus, for every member:",
                 "cta": "Choose Family",
                 "features": {
-                    "household": "A household of up to 5 members",
-                    "members": "Members benefit from the plan without paying",
-                    "accounts": "Up to 50 accounts",
-                    "receipts": "PDF receipts (10 GB)",
-                    "calendars": "Family calendars shared by the household",
+                    "household": "A household of up to 5 people",
+                    "members": "Every member gets full Plus rights",
+                    "shared": "Shared accounts and budget",
+                    "jointTax": "Joint tax return",
+                    "calendars": "Household calendars",
+                    "storage": "10 GB shared, plus 2 GB per member",
                     "separate": "Personal spaces stay separate"
                 }
             }
         },
         "compare": {
             "title": "Features and quotas, plan by plan.",
-            "text": "Student and Solo give exactly the same rights: only the price changes.",
+            "text": "Youth and Plus give exactly the same rights: only the price differs. Family gives Plus rights to every household member.",
             "feature": "Feature",
             "features": "Features",
             "quotas": "Quotas",
             "included": "Included",
             "limited": "Limited",
+            "preview": "Preview",
             "notIncluded": "Not included",
             "rows": {
                 "basics": "Accounts, transactions, categories, counterparties",
-                "receipts": "PDF receipts",
-                "sharing": "Share an account with friends",
-                "calendar": "Calendar, reminders and invitations",
-                "calendarSharing": "Calendar sharing, subscription and .ics files",
-                "vault": "Encrypted IBANs and numbers (Vault)",
-                "budgets": "Budgets and recurring items",
+                "history": "Full history",
                 "imports": "Statement imports (CSV, Excel)",
+                "rules": "Automatic categorisation rules",
+                "budgets": "Budgets, goals and recurring items",
+                "subscriptions": "Subscription detection and tracking",
+                "wealth": "Net worth and forecasts",
                 "currencies": "Multiple currencies",
-                "createHousehold": "Create a household and invite to it",
-                "joinHousehold": "Join a household",
-                "familyCalendars": "Family calendars (household members)"
+                "tax": "Taxes: return, pillar 3a, instalments",
+                "tools": "Swiss tools (tax provision, health insurance, repayment, compound interest, aid, retirement)",
+                "sharing": "Sharing with friends and shared debts",
+                "calendar": "Calendar, reminders and invitations",
+                "calendarSharing": "External calendars and publishing links",
+                "vault": "Sensitive data encrypted (Vault)",
+                "household": "Create or join a household",
+                "familyShared": "Shared accounts, budgets and calendars",
+                "jointTax": "Joint tax return"
             },
             "quotaRows": {
                 "accounts": "Accounts",
+                "history": "History shown",
                 "storage": "Receipt storage",
-                "members": "Household members",
-                "uploads": "Files uploaded per hour"
+                "files": "Number of receipts",
+                "members": "People in the household",
+                "uploads": "Files sent per hour"
             },
             "units": {
                 "mb": "MB",
-                "gb": "GB"
+                "gb": "GB",
+                "unlimited": "Unlimited",
+                "months": "{count} months",
+                "familyStorage": "{shared} GB shared + {member} GB per member"
             }
         },
         "included": {
             "title": "Simple today. Flexible tomorrow.",
             "text": "What protects your data never depends on the plan you choose.",
             "items": {
-                "noCommitment": { "title": "No commitment", "text": "Change plans or cancel whenever you like." },
-                "security": { "title": "Full security", "text": "Two-factor authentication and device management, from the Free plan." },
+                "noCommitment": {
+                    "title": "No commitment",
+                    "text": "Change plans or cancel whenever you like, in two clicks."
+                },
+                "security": {
+                    "title": "Full security",
+                    "text": "Two-factor authentication and device management, in every plan."
+                },
                 "encrypted": {
                     "title": "Encrypted in your browser",
-                    "text": "Your IBANs and account numbers are unreadable to everyone, even to us."
+                    "text": "IBANs, account numbers, AHV number, addresses, notes and document names: unreadable to everyone, even to us, in every plan. Changing plans never decrypts anything."
                 },
                 "swiss": {
                     "title": "Hosted in Switzerland",
@@ -615,32 +636,36 @@
             "text": "Another question? Write to us, we reply quickly.",
             "contact": "Contact us",
             "items": {
+                "trial": {
+                    "title": "How does the 30-day trial work?",
+                    "text": "Every new account gets all Plus features for 30 days, with no credit card. Then you choose your plan or move to Discover: nothing is deleted or decrypted, and whatever goes beyond Discover is set aside until you subscribe."
+                },
                 "household": {
                     "title": "Who pays in a household?",
-                    "text": "Only the household owner needs the Family plan. Members join with their own account, even a free one, and benefit from the owner's plan on the household's resources."
+                    "text": "Only the owner pays for the Family plan and invites up to 4 people. They join with their own account and get full Plus rights for as long as they belong to the household. Households are reserved for the Family plan."
                 },
                 "student": {
-                    "title": "How does the Student plan work?",
-                    "text": "It gives exactly the same rights as Solo, at a reduced price. Proof is requested every year: student card, certificate of enrolment or your school email address. When it expires, the subscription moves to the Solo price."
+                    "title": "Who can choose the Youth plan?",
+                    "text": "Students and apprentices up to age 30. It gives exactly the same rights as Plus, at a reduced price. Proof is required every year: student card, certificate of enrolment or apprenticeship contract. When it expires, the subscription moves to the Plus price, with 30 days’ notice."
+                },
+                "vault": {
+                    "title": "Does encryption depend on the plan?",
+                    "text": "No. The Vault encrypts your sensitive data in your browser in every plan, Discover included. Changing plans, cancelling or the end of the trial never decrypts anything."
                 },
                 "friends": {
                     "title": "Is sharing with friends paid?",
-                    "text": "No. Sharing an account with a friend is included from the Free plan. The Family plan brings a whole household together under one plan."
-                },
-                "calendar": {
-                    "title": "Is the calendar included in every plan?",
-                    "text": "Yes. Events, reminders, invitations, sharing, subscription links and .ics files are included from the Free plan. Family calendars require a household: only its owner has the Family plan, members join even with a free account."
+                    "text": "No. Sharing an account with a friend and tracking shared debts are included from Discover. The Family plan brings a whole household together under one subscription."
                 },
                 "cancel": {
                     "title": "What happens if I cancel?",
-                    "text": "Your data remains accessible. The features of the paid plans simply become read-only."
+                    "text": "Your data stays yours, encrypted as before. Nothing is deleted: whatever goes beyond Discover becomes read-only or is set aside until you come back."
                 }
             }
         },
         "final": {
             "title": "Your financial vision",
             "titleAccent": "starts today.",
-            "text": "Create your space for free. No credit card required."
+            "text": "Try Plus free for 30 days. No credit card required."
         }
     },
     "about": {

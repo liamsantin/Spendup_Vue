@@ -81,7 +81,7 @@
                 "device": {
                     "where": "Sul Suo dispositivo",
                     "title": "Dati sensibili cifrati",
-                    "textPricing": "IBAN, numeri di conto e targhe, poi note e documenti PDF a seconda del Suo abbonamento: cifrati con AES-256 nel Suo browser, prima di ogni invio. La chiave è derivata dalla Sua password e i nostri server non la ricevono mai in chiaro.",
+                    "textPricing": "IBAN, numeri di conto, targhe, indirizzi, note e nomi dei documenti: cifrati con AES-256 nel Suo browser, prima di ogni invio, qualunque sia il Suo abbonamento. La chiave è derivata dalla Sua password e i nostri server non la ricevono mai in chiaro.",
                     "text": "IBAN, numeri di conto, targhe e altri dati sensibili: cifrati con AES-256 nel Suo browser, prima di ogni invio. La chiave è derivata dalla Sua password e i nostri server non la ricevono mai in chiaro."
                 },
                 "transit": {
@@ -126,7 +126,7 @@
             "text": "Nessun collegamento bancario da configurare, nessuna partnership da aspettare: bastano i file del Suo e-banking.",
             "create": {
                 "title": "Crei il Suo spazio",
-                "textPricing": "Basta un indirizzo e-mail o il Suo account Google, e l’abbonamento gratuito non richiede alcuna carta di credito. Con una password, la Sua Cassaforte si crea strada facendo, senza impostazioni.",
+                "textPricing": "Basta un indirizzo e-mail o il Suo account Google, e i 30 giorni di Plus non richiedono alcuna carta di credito. Con una password, la Sua Cassaforte si crea strada facendo, senza impostazioni.",
                 "text": "Basta un indirizzo e-mail o il Suo account Google. Con una password, la Sua Cassaforte si crea strada facendo, senza impostazioni."
             },
             "import": {
@@ -499,9 +499,9 @@
     },
     "pricing": {
         "hero": {
-            "title": "Inizi gratuitamente.",
-            "titleAccent": "Cresca al Suo ritmo.",
-            "lead": "Quattro abbonamenti semplici, in franchi svizzeri e senza impegno. La sicurezza e l’hosting in Svizzera sono inclusi in ognuno.",
+            "title": "30 giorni di Plus, in regalo.",
+            "titleAccent": "Poi scelga il Suo abbonamento.",
+            "lead": "Quattro abbonamenti in franchi svizzeri, senza impegno. Ogni nuovo account usa Plus per 30 giorni, senza carta di credito. La cifratura dei Suoi dati sensibili e l’hosting in Svizzera sono inclusi in tutti gli abbonamenti.",
             "alt": "Pagina Abbonamento di Spend.Up: piano attuale, funzioni incluse e quote",
             "caption": "Il Suo abbonamento, le sue funzioni e le Sue quote, sempre visibili nell’applicazione."
         },
@@ -513,11 +513,11 @@
         },
         "plans": {
             "title": "Quattro abbonamenti, senza impegno.",
-            "text": "Paghi al mese, o all’anno con tre mesi in regalo. I prezzi includono l’IVA.",
+            "text": "Paghi al mese, o all’anno risparmiando fino al 27 %. I prezzi includono l’IVA.",
             "billingLabel": "Periodo di fatturazione",
             "monthly": "Mensile",
             "yearly": "Annuale",
-            "saving": "3 mesi in regalo",
+            "saving": "Fino a −27 %",
             "popular": "Il più scelto",
             "free": "Gratuito",
             "forever": "per sempre",
@@ -529,98 +529,116 @@
         },
         "planList": {
             "free": {
-                "name": "Gratuito",
-                "description": "Per scoprire Spend.Up e seguire le proprie finanze ogni giorno.",
+                "name": "Scoperta",
+                "description": "Per muovere i primi passi e registrare le proprie finanze ogni giorno.",
                 "cta": "Inizi gratuitamente",
                 "features": {
-                    "accounts": "Fino a 3 conti",
-                    "transactions": "Transazioni, categorie e controparti",
-                    "receipts": "Giustificativi PDF (30 MB)",
-                    "sharing": "Condivisione di un conto tra amici",
-                    "calendar": "Calendario, promemoria e condivisione",
-                    "budgets": "1 budget e 3 voci ricorrenti"
+                    "accounts": "2 conti",
+                    "transactions": "Registrazione di transazioni, categorie e controparti",
+                    "history": "6 mesi di cronologia visibili",
+                    "budgets": "1 budget, 1 obiettivo e 5 voci ricorrenti",
+                    "sharing": "Condivisione tra amici e debiti condivisi",
+                    "calendar": "Calendario e promemoria",
+                    "vault": "Dati sensibili cifrati (Cassaforte)"
                 }
             },
             "student": {
-                "name": "Studenti",
-                "description": "Tutto Solo, a prezzo ridotto. Attestato di studio richiesto ogni anno.",
-                "lead": "Tutto Solo, a prezzo ridotto:",
-                "cta": "Scegliere Studenti"
+                "name": "Giovani",
+                "description": "Tutto Plus a prezzo ridotto, per studenti e apprendisti fino a 30 anni. Giustificativo richiesto ogni anno.",
+                "lead": "Tutto Plus, a prezzo ridotto:",
+                "cta": "Scegliere Giovani"
             },
-            "solo": {
-                "name": "Solo",
-                "description": "Per una persona, ogni giorno.",
-                "lead": "Tutto Gratuito, più:",
-                "cta": "Scegliere Solo",
+            "plus": {
+                "name": "Plus",
+                "description": "Tutta la Sua vita finanziaria svizzera, per una persona.",
+                "lead": "Tutto Scoperta, più:",
+                "cta": "Scegliere Plus",
                 "features": {
-                    "accounts": "Fino a 20 conti",
-                    "receipts": "Giustificativi PDF (300 MB)",
-                    "budgets": "Budget e voci ricorrenti",
-                    "imports": "Importazione di estratti CSV ed Excel",
-                    "currencies": "Più valute"
+                    "accounts": "Conti e cronologia illimitati",
+                    "imports": "Importazione di estratti e regole automatiche",
+                    "budgets": "Budget, obiettivi e voci ricorrenti illimitati",
+                    "tax": "Imposte: dichiarazione, pilastro 3a, acconti",
+                    "wealth": "Patrimonio, previsioni e più valute",
+                    "tools": "Strumenti svizzeri: cassa malati, previdenza, aiuti…",
+                    "receipts": "Giustificativi (2 GB)"
                 }
             },
             "family": {
                 "name": "Famiglia",
-                "description": "Un pagante e un’economia domestica fino a 5 persone, titolare compreso.",
-                "lead": "Tutto Solo, più:",
+                "description": "Un pagante e un’economia domestica fino a 5 persone, ognuna con tutti i diritti Plus.",
+                "lead": "Tutto Plus, per ogni membro:",
                 "cta": "Scegliere Famiglia",
                 "features": {
-                    "household": "Un’economia domestica fino a 5 membri",
-                    "members": "I membri approfittano dell’abbonamento, senza pagare",
-                    "accounts": "Fino a 50 conti",
-                    "receipts": "Giustificativi PDF (10 GB)",
-                    "calendars": "Calendari Famiglia comuni all’economia domestica",
+                    "household": "Un’economia domestica fino a 5 persone",
+                    "members": "Ogni membro ha tutti i diritti Plus",
+                    "shared": "Conti e budget comuni",
+                    "jointTax": "Dichiarazione d’imposta comune",
+                    "calendars": "Calendari comuni all’economia domestica",
+                    "storage": "10 GB condivisi, più 2 GB per membro",
                     "separate": "Gli spazi personali restano separati"
                 }
             }
         },
         "compare": {
             "title": "Funzioni e quote, abbonamento per abbonamento.",
-            "text": "Studenti e Solo danno esattamente gli stessi diritti: cambia solo il prezzo.",
+            "text": "Giovani e Plus danno esattamente gli stessi diritti: cambia solo il prezzo. Famiglia dà i diritti Plus a ogni membro dell’economia domestica.",
             "feature": "Funzione",
             "features": "Funzioni",
             "quotas": "Quote",
             "included": "Incluso",
             "limited": "Limitato",
+            "preview": "Anteprima",
             "notIncluded": "Non incluso",
             "rows": {
                 "basics": "Conti, transazioni, categorie, controparti",
-                "receipts": "Giustificativi PDF",
-                "sharing": "Condivisione di un conto tra amici",
-                "calendar": "Calendario, promemoria e inviti",
-                "calendarSharing": "Condivisione di calendari, abbonamento e file .ics",
-                "vault": "IBAN e numeri cifrati (Cassaforte)",
-                "budgets": "Budget e voci ricorrenti",
+                "history": "Cronologia completa",
                 "imports": "Importazione di estratti (CSV, Excel)",
+                "rules": "Regole di categorizzazione automatiche",
+                "budgets": "Budget, obiettivi e voci ricorrenti",
+                "subscriptions": "Rilevamento e monitoraggio degli abbonamenti",
+                "wealth": "Patrimonio e previsioni",
                 "currencies": "Più valute",
-                "createHousehold": "Creare un’economia domestica e invitarvi",
-                "joinHousehold": "Unirsi a un’economia domestica",
-                "familyCalendars": "Calendari Famiglia (membri di un’economia domestica)"
+                "tax": "Imposte: dichiarazione, pilastro 3a, acconti",
+                "tools": "Strumenti svizzeri (accantonamento d’imposta, cassa malati, rimborso, interesse composto, aiuti, previdenza)",
+                "sharing": "Condivisione tra amici e debiti condivisi",
+                "calendar": "Calendario, promemoria e inviti",
+                "calendarSharing": "Calendari esterni e link di pubblicazione",
+                "vault": "Dati sensibili cifrati (Cassaforte)",
+                "household": "Creare o raggiungere un’economia domestica",
+                "familyShared": "Conti, budget e calendari comuni",
+                "jointTax": "Dichiarazione d’imposta comune"
             },
             "quotaRows": {
                 "accounts": "Conti",
+                "history": "Cronologia visibile",
                 "storage": "Spazio per i giustificativi",
-                "members": "Membri dell’economia domestica",
-                "uploads": "File caricati all’ora"
+                "files": "Numero di giustificativi",
+                "members": "Persone nell’economia domestica",
+                "uploads": "File inviati all’ora"
             },
             "units": {
                 "mb": "MB",
-                "gb": "GB"
+                "gb": "GB",
+                "unlimited": "Illimitato",
+                "months": "{count} mesi",
+                "familyStorage": "{shared} GB condivisi + {member} GB per membro"
             }
         },
         "included": {
             "title": "Semplice oggi. Flessibile domani.",
             "text": "Ciò che protegge i Suoi dati non dipende mai dall’abbonamento scelto.",
             "items": {
-                "noCommitment": { "title": "Senza impegno", "text": "Cambia abbonamento o disdice quando vuole." },
+                "noCommitment": {
+                    "title": "Senza impegno",
+                    "text": "Cambia abbonamento o disdice quando vuole, in due clic."
+                },
                 "security": {
                     "title": "Sicurezza completa",
-                    "text": "Autenticazione a due fattori e gestione dei dispositivi, già con Gratuito."
+                    "text": "Autenticazione a due fattori e gestione dei dispositivi, in tutti gli abbonamenti."
                 },
                 "encrypted": {
                     "title": "Cifrato nel Suo browser",
-                    "text": "I Suoi IBAN e numeri di conto sono illeggibili per tutti, persino per noi."
+                    "text": "IBAN, numeri di conto, numero AVS, indirizzi, note e nomi dei documenti: illeggibili per tutti, persino per noi, in tutti gli abbonamenti. Cambiare abbonamento non decifra mai nulla."
                 },
                 "swiss": {
                     "title": "Ospitato in Svizzera",
@@ -633,32 +651,36 @@
             "text": "Un’altra domanda? Ci scriva, rispondiamo rapidamente.",
             "contact": "Contattarci",
             "items": {
+                "trial": {
+                    "title": "Come funziona la prova di 30 giorni?",
+                    "text": "Ogni nuovo account usa tutte le funzioni di Plus per 30 giorni, senza carta di credito. Poi sceglie il Suo abbonamento o passa a Scoperta: nulla viene cancellato o decifrato, e ciò che va oltre Scoperta resta da parte fino al Suo abbonamento."
+                },
                 "household": {
                     "title": "Chi paga in un’economia domestica?",
-                    "text": "Solo il titolare dell’economia domestica ha bisogno dell’abbonamento Famiglia. I membri vi si uniscono con il proprio account, anche gratuito, e approfittano del suo abbonamento sulle risorse dell’economia domestica."
+                    "text": "Solo il titolare paga l’abbonamento Famiglia e invita fino a 4 persone. Queste si uniscono con il proprio account e ricevono tutti i diritti Plus finché ne fanno parte. L’economia domestica è riservata all’abbonamento Famiglia."
                 },
                 "student": {
-                    "title": "Come funziona l’abbonamento Studenti?",
-                    "text": "Dà esattamente gli stessi diritti di Solo, a prezzo ridotto. Ogni anno è richiesto un attestato: tessera studentesca, certificato d’iscrizione o indirizzo e-mail della Sua scuola. Alla scadenza, l’abbonamento passa al prezzo Solo."
+                    "title": "Chi può scegliere l’abbonamento Giovani?",
+                    "text": "Studenti e apprendisti fino a 30 anni. Dà esattamente gli stessi diritti di Plus, a prezzo ridotto. Ogni anno è richiesto un giustificativo: tessera studentesca, attestato d’iscrizione o contratto di tirocinio. Alla scadenza, l’abbonamento passa alla tariffa Plus, con un preavviso di 30 giorni."
+                },
+                "vault": {
+                    "title": "La cifratura dipende dall’abbonamento?",
+                    "text": "No. La Cassaforte cifra i Suoi dati sensibili nel Suo browser in tutti gli abbonamenti, Scoperta compreso. Un cambio di abbonamento, una disdetta o la fine della prova non decifrano mai nulla."
                 },
                 "friends": {
                     "title": "La condivisione tra amici è a pagamento?",
-                    "text": "No. Condividere un conto con un amico è incluso già con l’abbonamento Gratuito. L’abbonamento Famiglia serve a riunire un’intera economia domestica sotto un unico piano."
-                },
-                "calendar": {
-                    "title": "Il calendario è incluso in tutti gli abbonamenti?",
-                    "text": "Sì. Eventi, promemoria, inviti, condivisione, link di abbonamento e file .ics sono inclusi già con l’abbonamento Gratuito. I calendari Famiglia richiedono un’economia domestica: solo il titolare ha l’abbonamento Famiglia, i membri vi si uniscono anche con un account gratuito."
+                    "text": "No. Condividere un conto con un amico e seguire debiti condivisi è incluso da Scoperta. L’abbonamento Famiglia riunisce un’intera economia domestica sotto un solo abbonamento."
                 },
                 "cancel": {
                     "title": "Cosa succede se disdico?",
-                    "text": "I Suoi dati restano consultabili. Le funzioni degli abbonamenti a pagamento passano semplicemente in sola lettura."
+                    "text": "I Suoi dati restano Suoi, cifrati come prima. Nulla viene cancellato: ciò che va oltre Scoperta passa in sola lettura o resta da parte fino al Suo ritorno."
                 }
             }
         },
         "final": {
             "title": "La Sua visione finanziaria",
             "titleAccent": "inizia oggi.",
-            "text": "Crei il Suo spazio gratuitamente. Nessuna carta di credito richiesta."
+            "text": "Provi Plus gratuitamente per 30 giorni. Nessuna carta di credito richiesta."
         }
     },
     "about": {
