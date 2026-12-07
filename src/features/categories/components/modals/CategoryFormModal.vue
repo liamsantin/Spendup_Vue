@@ -25,6 +25,8 @@ const props = defineProps<{
     defaultType?: CategoryType | null;
     /** Pré-remplit le nom (création rapide depuis un sélecteur). */
     defaultName?: string | null;
+    /** Création : interrupteur foyer déjà allumé (budget du foyer). */
+    defaultFamily?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -61,7 +63,8 @@ const form = reactive<CategoryFormFields>({
     icone: '',
     parentPublicId: '',
     taxNature: '',
-    spendingKind: ''
+    spendingKind: '',
+    family: false
 });
 
 /** Nature proposée d'après le nom (création seulement) ; appliquée seulement sur geste. */
@@ -136,6 +139,7 @@ function resetForm() {
         form.parentPublicId = category.parentPublicId ?? '';
         form.taxNature = category.taxNature ?? '';
         form.spendingKind = category.spendingKind ?? '';
+        form.family = false;
         return;
     }
     form.name = props.defaultName?.trim() || '';
@@ -145,6 +149,7 @@ function resetForm() {
     form.parentPublicId = props.defaultParentPublicId?.trim() || '';
     form.taxNature = '';
     form.spendingKind = '';
+    form.family = props.defaultFamily === true;
     suggestedTaxNature.value = null;
 }
 

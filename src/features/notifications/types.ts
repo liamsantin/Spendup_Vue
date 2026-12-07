@@ -24,6 +24,7 @@ export type NotificationType =
     | 'sharedDebtSettled'
     | 'sharedDebtCanceled'
     | 'taxDeadline'
+    | 'taxJointInvite'
     | 'aidReminder'
     /** Échéance de charge réglée plus cher que prévu (lot 3e). */
     | 'recurringPriceIncrease'

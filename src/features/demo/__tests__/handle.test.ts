@@ -19,9 +19,14 @@ describe('handleDemoRequest', () => {
         expect(november.items.some((item) => item.label === 'Salaire octobre')).toBe(false);
     });
 
-    it('n’a aucune règle de catégorisation et réserve leur création à un compte', () => {
+    it('crée une règle du foyer et réserve leur application à un compte', () => {
         expect(handleDemoRequest('GET', '/api/categorization-rules')).toEqual({ items: [], totalCount: 0 });
-        expect(() => handleDemoRequest('POST', '/api/categorization-rules', { name: 'Migros' })).toThrow(/compte/);
+        const created = handleDemoRequest('POST', '/api/categorization-rules', {
+            name: 'Migros',
+            labelContains: 'migros',
+            family: true
+        }) as { name: string; isFamily: boolean };
+        expect(created).toMatchObject({ name: 'Migros', isFamily: true });
         expect(() => handleDemoRequest('POST', '/api/categorization-rules/apply', { dryRun: true })).toThrow(/compte/);
     });
 

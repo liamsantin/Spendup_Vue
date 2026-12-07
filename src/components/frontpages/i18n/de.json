@@ -81,7 +81,7 @@
                 "device": {
                     "where": "Auf Ihrem Gerät",
                     "title": "Sensible Daten verschlüsselt",
-                    "textPricing": "IBAN, Kontonummern und Kontrollschilder, je nach Abo auch Notizen und PDF-Dokumente: mit AES-256 in Ihrem Browser verschlüsselt, bevor etwas gesendet wird. Der Schlüssel wird aus Ihrem Passwort abgeleitet, und unsere Server erhalten ihn nie im Klartext.",
+                    "textPricing": "IBAN, Kontonummern, Kontrollschilder, Adressen, Notizen und Dokumentnamen: mit AES-256 in Ihrem Browser verschlüsselt, bevor etwas gesendet wird, in jedem Abo. Der Schlüssel wird aus Ihrem Passwort abgeleitet, und unsere Server erhalten ihn nie im Klartext.",
                     "text": "IBAN, Kontonummern, Kontrollschilder und andere sensible Daten: mit AES-256 in Ihrem Browser verschlüsselt, bevor etwas gesendet wird. Der Schlüssel wird aus Ihrem Passwort abgeleitet, und unsere Server erhalten ihn nie im Klartext."
                 },
                 "transit": {
@@ -126,7 +126,7 @@
             "text": "Keine Bankverbindung einzurichten, keine Partnerschaft abzuwarten: Die Dateien aus Ihrem E-Banking genügen.",
             "create": {
                 "title": "Erstellen Sie Ihren Bereich",
-                "textPricing": "Eine E-Mail-Adresse oder Ihr Google-Konto genügt, und das Gratis-Abo verlangt keine Kreditkarte. Mit einem Passwort entsteht Ihr Tresor gleich mit, ohne Einstellungen.",
+                "textPricing": "Eine E-Mail-Adresse oder Ihr Google-Konto genügt, und die 30 Tage Plus verlangen keine Kreditkarte. Mit einem Passwort entsteht Ihr Tresor gleich mit, ohne Einstellungen.",
                 "text": "Eine E-Mail-Adresse oder Ihr Google-Konto genügt. Mit einem Passwort entsteht Ihr Tresor gleich mit, ohne Einstellungen."
             },
             "import": {
@@ -499,9 +499,9 @@
     },
     "pricing": {
         "hero": {
-            "title": "Starten Sie kostenlos.",
-            "titleAccent": "Wachsen Sie in Ihrem Tempo.",
-            "lead": "Vier einfache Abos, in Schweizer Franken und unverbindlich. Sicherheit und Hosting in der Schweiz sind in jedem enthalten.",
+            "title": "30 Tage Plus, geschenkt.",
+            "titleAccent": "Dann wählen Sie Ihr Abo.",
+            "lead": "Vier Abos in Schweizer Franken, unverbindlich. Jedes neue Konto nutzt Plus 30 Tage lang, ohne Kreditkarte. Die Verschlüsselung Ihrer sensiblen Daten und das Hosting in der Schweiz sind in allen Abos enthalten.",
             "alt": "Abo-Seite von Spend.Up: aktuelles Abo, enthaltene Funktionen und Kontingente",
             "caption": "Ihr Abo, seine Funktionen und Ihre Kontingente, in der App stets sichtbar."
         },
@@ -513,11 +513,11 @@
         },
         "plans": {
             "title": "Vier Abos, unverbindlich.",
-            "text": "Zahlen Sie monatlich, oder jährlich mit drei Gratismonaten. Preise inkl. MWST.",
+            "text": "Zahlen Sie monatlich, oder jährlich und sparen Sie bis zu 27 %. Preise inkl. MWST.",
             "billingLabel": "Abrechnungszeitraum",
             "monthly": "Monatlich",
             "yearly": "Jährlich",
-            "saving": "3 Monate gratis",
+            "saving": "Bis zu −27 %",
             "popular": "Am häufigsten gewählt",
             "free": "Gratis",
             "forever": "für immer",
@@ -529,98 +529,116 @@
         },
         "planList": {
             "free": {
-                "name": "Gratis",
-                "description": "Um Spend.Up kennenzulernen und die Finanzen im Alltag zu verfolgen.",
+                "name": "Entdecken",
+                "description": "Für die ersten Schritte und die tägliche Erfassung Ihrer Finanzen.",
                 "cta": "Kostenlos starten",
                 "features": {
-                    "accounts": "Bis zu 3 Konten",
-                    "transactions": "Transaktionen, Kategorien und Gegenparteien",
-                    "receipts": "PDF-Belege (30 MB)",
-                    "sharing": "Ein Konto mit Freunden teilen",
-                    "calendar": "Kalender, Erinnerungen und Teilen",
-                    "budgets": "1 Budget und 3 wiederkehrende Posten"
+                    "accounts": "2 Konten",
+                    "transactions": "Transaktionen, Kategorien und Gegenparteien erfassen",
+                    "history": "6 Monate Verlauf sichtbar",
+                    "budgets": "1 Budget, 1 Sparziel und 5 wiederkehrende Posten",
+                    "sharing": "Teilen mit Freunden und geteilte Schulden",
+                    "calendar": "Kalender und Erinnerungen",
+                    "vault": "Sensible Daten verschlüsselt (Tresor)"
                 }
             },
             "student": {
-                "name": "Studierende",
-                "description": "Alles aus Solo, zum reduzierten Preis. Studiennachweis jedes Jahr erforderlich.",
-                "lead": "Alles aus Solo, zum reduzierten Preis:",
-                "cta": "Studierende wählen"
+                "name": "Ausbildung",
+                "description": "Alles aus Plus zum reduzierten Preis, für Studierende und Lernende bis 30 Jahre. Nachweis jedes Jahr erforderlich.",
+                "lead": "Alles aus Plus, zum reduzierten Preis:",
+                "cta": "Ausbildung wählen"
             },
-            "solo": {
-                "name": "Solo",
-                "description": "Für eine Person, im Alltag.",
-                "lead": "Alles aus Gratis, plus:",
-                "cta": "Solo wählen",
+            "plus": {
+                "name": "Plus",
+                "description": "Ihr ganzes Schweizer Finanzleben, für eine Person.",
+                "lead": "Alles aus Entdecken, plus:",
+                "cta": "Plus wählen",
                 "features": {
-                    "accounts": "Bis zu 20 Konten",
-                    "receipts": "PDF-Belege (300 MB)",
-                    "budgets": "Budgets und wiederkehrende Posten",
-                    "imports": "Import von CSV- und Excel-Auszügen",
-                    "currencies": "Mehrere Währungen"
+                    "accounts": "Unbegrenzte Konten und unbegrenzter Verlauf",
+                    "imports": "Kontoauszüge importieren, automatische Regeln",
+                    "budgets": "Unbegrenzte Budgets, Sparziele und wiederkehrende Posten",
+                    "tax": "Steuern: Erklärung, Säule 3a, Vorauszahlungen",
+                    "wealth": "Vermögen, Prognosen und mehrere Währungen",
+                    "tools": "Schweizer Tools: Krankenkasse, Vorsorge, Unterstützungen …",
+                    "receipts": "Belege (2 GB)"
                 }
             },
             "family": {
                 "name": "Familie",
-                "description": "Eine zahlende Person und ein Haushalt mit bis zu 5 Personen, Inhaber inklusive.",
-                "lead": "Alles aus Solo, plus:",
+                "description": "Eine zahlende Person und ein Haushalt mit bis zu 5 Personen, jede mit allen Plus-Rechten.",
+                "lead": "Alles aus Plus, für jedes Mitglied:",
                 "cta": "Familie wählen",
                 "features": {
-                    "household": "Ein Haushalt mit bis zu 5 Mitgliedern",
-                    "members": "Die Mitglieder profitieren vom Abo, ohne zu zahlen",
-                    "accounts": "Bis zu 50 Konten",
-                    "receipts": "PDF-Belege (10 GB)",
-                    "calendars": "Gemeinsame Familienkalender des Haushalts",
+                    "household": "Ein Haushalt mit bis zu 5 Personen",
+                    "members": "Jedes Mitglied hat alle Plus-Rechte",
+                    "shared": "Gemeinsame Konten und gemeinsames Budget",
+                    "jointTax": "Gemeinsame Steuererklärung",
+                    "calendars": "Gemeinsame Kalender des Haushalts",
+                    "storage": "10 GB gemeinsam, plus 2 GB pro Mitglied",
                     "separate": "Die persönlichen Bereiche bleiben getrennt"
                 }
             }
         },
         "compare": {
             "title": "Funktionen und Kontingente, Abo für Abo.",
-            "text": "Studierende und Solo bieten genau dieselben Rechte: Nur der Preis ist anders.",
+            "text": "Ausbildung und Plus geben genau die gleichen Rechte: Nur der Preis ist anders. Familie gibt jedem Mitglied des Haushalts die Plus-Rechte.",
             "feature": "Funktion",
             "features": "Funktionen",
             "quotas": "Kontingente",
             "included": "Inklusive",
             "limited": "Begrenzt",
+            "preview": "Vorschau",
             "notIncluded": "Nicht enthalten",
             "rows": {
                 "basics": "Konten, Transaktionen, Kategorien, Gegenparteien",
-                "receipts": "PDF-Belege",
-                "sharing": "Ein Konto mit Freunden teilen",
-                "calendar": "Kalender, Erinnerungen und Einladungen",
-                "calendarSharing": "Kalender teilen, Abo-Link und .ics-Dateien",
-                "vault": "Verschlüsselte IBAN und Nummern (Tresor)",
-                "budgets": "Budgets und wiederkehrende Posten",
+                "history": "Vollständiger Verlauf",
                 "imports": "Import von Kontoauszügen (CSV, Excel)",
+                "rules": "Automatische Kategorisierungsregeln",
+                "budgets": "Budgets, Sparziele und wiederkehrende Posten",
+                "subscriptions": "Erkennung und Überwachung von Abos",
+                "wealth": "Vermögen und Prognosen",
                 "currencies": "Mehrere Währungen",
-                "createHousehold": "Einen Haushalt erstellen und einladen",
-                "joinHousehold": "Einem Haushalt beitreten",
-                "familyCalendars": "Familienkalender (Mitglieder eines Haushalts)"
+                "tax": "Steuern: Erklärung, Säule 3a, Vorauszahlungen",
+                "tools": "Schweizer Tools (Steuerrückstellung, Krankenkasse, Rückzahlung, Zinseszins, Unterstützungen, Vorsorge)",
+                "sharing": "Teilen mit Freunden und geteilte Schulden",
+                "calendar": "Kalender, Erinnerungen und Einladungen",
+                "calendarSharing": "Externe Kalender und Veröffentlichungslinks",
+                "vault": "Sensible Daten verschlüsselt (Tresor)",
+                "household": "Haushalt gründen oder beitreten",
+                "familyShared": "Gemeinsame Konten, Budgets und Kalender",
+                "jointTax": "Gemeinsame Steuererklärung"
             },
             "quotaRows": {
                 "accounts": "Konten",
+                "history": "Sichtbarer Verlauf",
                 "storage": "Speicher für Belege",
-                "members": "Haushaltsmitglieder",
-                "uploads": "Hochgeladene Dateien pro Stunde"
+                "files": "Anzahl Belege",
+                "members": "Personen im Haushalt",
+                "uploads": "Gesendete Dateien pro Stunde"
             },
             "units": {
                 "mb": "MB",
-                "gb": "GB"
+                "gb": "GB",
+                "unlimited": "Unbegrenzt",
+                "months": "{count} Monate",
+                "familyStorage": "{shared} GB gemeinsam + {member} GB pro Mitglied"
             }
         },
         "included": {
             "title": "Einfach heute. Flexibel morgen.",
             "text": "Was Ihre Daten schützt, hängt nie vom gewählten Abo ab.",
             "items": {
-                "noCommitment": { "title": "Unverbindlich", "text": "Sie wechseln das Abo oder kündigen, wann Sie wollen." },
+                "noCommitment": {
+                    "title": "Unverbindlich",
+                    "text": "Sie wechseln das Abo oder kündigen, wann Sie wollen, mit zwei Klicks."
+                },
                 "security": {
                     "title": "Volle Sicherheit",
-                    "text": "Zwei-Faktor-Authentifizierung und Geräteverwaltung, schon im Gratis-Abo."
+                    "text": "Zwei-Faktor-Authentifizierung und Geräteverwaltung, in allen Abos."
                 },
                 "encrypted": {
                     "title": "In Ihrem Browser verschlüsselt",
-                    "text": "Ihre IBAN und Kontonummern sind für alle unlesbar, selbst für uns."
+                    "text": "IBAN, Kontonummern, AHV-Nummer, Adressen, Notizen und Dokumentnamen: für alle unlesbar, selbst für uns, in allen Abos. Ein Abowechsel entschlüsselt nie etwas."
                 },
                 "swiss": {
                     "title": "In der Schweiz gehostet",
@@ -633,32 +651,36 @@
             "text": "Noch eine Frage? Schreiben Sie uns, wir antworten rasch.",
             "contact": "Kontakt aufnehmen",
             "items": {
+                "trial": {
+                    "title": "Wie funktioniert der 30-Tage-Test?",
+                    "text": "Jedes neue Konto nutzt 30 Tage lang alle Funktionen von Plus, ohne Kreditkarte. Danach wählen Sie Ihr Abo oder wechseln zu Entdecken: Nichts wird gelöscht oder entschlüsselt, und was über Entdecken hinausgeht, bleibt bis zu Ihrem Abo beiseite."
+                },
                 "household": {
                     "title": "Wer zahlt in einem Haushalt?",
-                    "text": "Nur der Inhaber des Haushalts braucht das Familien-Abo. Die Mitglieder treten mit ihrem eigenen Konto bei, auch einem kostenlosen, und profitieren von seinem Abo für die Ressourcen des Haushalts."
+                    "text": "Nur die Inhaberin oder der Inhaber zahlt das Familien-Abo und lädt bis zu 4 Personen ein. Diese treten mit ihrem eigenen Konto bei und erhalten alle Plus-Rechte, solange sie dazugehören. Der Haushalt ist dem Familien-Abo vorbehalten."
                 },
                 "student": {
-                    "title": "Wie funktioniert das Abo für Studierende?",
-                    "text": "Es bietet genau dieselben Rechte wie Solo, zum reduzierten Preis. Jedes Jahr ist ein Nachweis nötig: Studierendenausweis, Immatrikulationsbestätigung oder E-Mail-Adresse Ihrer Schule. Nach Ablauf wechselt das Abo zum Solo-Preis."
+                    "title": "Wer kann das Abo Ausbildung wählen?",
+                    "text": "Studierende und Lernende bis 30 Jahre. Es gibt genau die gleichen Rechte wie Plus, zum reduzierten Preis. Jedes Jahr ist ein Nachweis nötig: Studierendenausweis, Immatrikulationsbestätigung oder Lehrvertrag. Läuft er ab, wechselt das Abo mit 30 Tagen Vorankündigung zum Plus-Tarif."
+                },
+                "vault": {
+                    "title": "Hängt die Verschlüsselung vom Abo ab?",
+                    "text": "Nein. Der Tresor verschlüsselt Ihre sensiblen Daten in Ihrem Browser, in allen Abos, auch in Entdecken. Ein Abowechsel, eine Kündigung oder das Ende des Tests entschlüsseln nie etwas."
                 },
                 "friends": {
-                    "title": "Kostet das Teilen unter Freunden etwas?",
-                    "text": "Nein. Ein Konto mit einem Freund zu teilen, ist schon im Gratis-Abo enthalten. Das Familien-Abo vereint einen ganzen Haushalt unter einem Abo."
-                },
-                "calendar": {
-                    "title": "Ist der Kalender in allen Abos enthalten?",
-                    "text": "Ja. Termine, Erinnerungen, Einladungen, Teilen, Abo-Link und .ics-Dateien sind schon im Gratis-Abo enthalten. Familienkalender setzen einen Haushalt voraus: Nur sein Inhaber hat das Familien-Abo, die Mitglieder treten auch mit einem kostenlosen Konto bei."
+                    "title": "Ist das Teilen mit Freunden kostenpflichtig?",
+                    "text": "Nein. Ein Konto mit Freunden teilen und geteilte Schulden verfolgen ist ab Entdecken enthalten. Das Familien-Abo vereint einen ganzen Haushalt unter einem Abo."
                 },
                 "cancel": {
                     "title": "Was passiert, wenn ich kündige?",
-                    "text": "Ihre Daten bleiben einsehbar. Die Funktionen der kostenpflichtigen Abos sind dann einfach nur noch lesbar."
+                    "text": "Ihre Daten bleiben Ihre, verschlüsselt wie zuvor. Nichts wird gelöscht: Was über Entdecken hinausgeht, wird schreibgeschützt oder bleibt beiseite, bis Sie zurückkommen."
                 }
             }
         },
         "final": {
             "title": "Ihr finanzieller Überblick",
             "titleAccent": "beginnt heute.",
-            "text": "Erstellen Sie Ihren Bereich kostenlos. Keine Kreditkarte nötig."
+            "text": "Testen Sie Plus 30 Tage kostenlos. Keine Kreditkarte nötig."
         }
     },
     "about": {

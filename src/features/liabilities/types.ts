@@ -47,6 +47,8 @@ export type Liability = {
      */
     recurringExpensePublicId: string | null;
     recurringExpenseName: string | null;
+    /** Passif du foyer. Absent : personnel. */
+    isFamily?: boolean;
 };
 
 export type LiabilitiesListResult = {
@@ -75,6 +77,7 @@ export type CreateLiabilityPayload = {
     residualValue: number | null;
     recurringExpensePublicId: string | null;
     amortizationPerDue: number | null;
+    family?: boolean;
 };
 
 export type UpdateLiabilityPayload = {

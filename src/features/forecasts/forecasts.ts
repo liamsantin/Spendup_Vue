@@ -38,9 +38,10 @@ export type YearForecast = {
 };
 
 export const forecastsApi = {
-    year(year: number, currency?: string | null) {
+    year(year: number, currency?: string | null, scope?: string | null) {
         const params = new URLSearchParams({ year: String(year) });
         if (currency) params.set('currency', currency);
+        if (scope && scope !== 'visible') params.set('scope', scope);
         return fetchWrapper.get(`/api/forecasts/year?${params}`) as Promise<YearForecast>;
     }
 };

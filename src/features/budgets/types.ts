@@ -23,7 +23,7 @@ export type Budget = {
     isCurrent: boolean;
     createdAt: string;
     updatedAt: string | null;
-    /** Budget commun du foyer : toutes les dépenses des comptes communs, sans catégorie. */
+    /** Budget commun du foyer. Sans catégorie : toutes les dépenses des comptes communs. */
     isFamily?: boolean;
     /** Mode de report (lot 3d) ; absent = `aucun`. */
     rollover?: BudgetRollover;
@@ -55,7 +55,7 @@ export type CreateBudgetPayload = {
     isActive?: boolean;
     categoryPublicId?: string | null;
     currency?: BudgetCurrency | null;
-    /** Budget commun du foyer actif (propriétaire ou admin), sans catégorie. */
+    /** Budget commun du foyer actif (propriétaire ou admin). */
     family?: boolean;
     rollover?: BudgetRollover;
 };

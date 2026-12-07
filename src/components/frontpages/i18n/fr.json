@@ -81,7 +81,7 @@
                 "device": {
                     "where": "Sur votre appareil",
                     "title": "Données sensibles chiffrées",
-                    "textPricing": "IBAN, numéros de compte et immatriculations, puis notes et documents PDF selon votre offre : chiffrés en AES-256 dans votre navigateur, avant tout envoi. La clé est dérivée de votre mot de passe et nos serveurs ne la reçoivent jamais en clair.",
+                    "textPricing": "IBAN, numéros de compte, immatriculations, adresses, notes et noms de documents : chiffrés en AES-256 dans votre navigateur, avant tout envoi, quelle que soit votre offre. La clé est dérivée de votre mot de passe et nos serveurs ne la reçoivent jamais en clair.",
                     "text": "IBAN, numéros de compte, immatriculations et autres données sensibles : chiffrés en AES-256 dans votre navigateur, avant tout envoi. La clé est dérivée de votre mot de passe et nos serveurs ne la reçoivent jamais en clair."
                 },
                 "transit": {
@@ -126,7 +126,7 @@
             "text": "Aucune connexion bancaire à configurer, aucun partenariat à attendre : les fichiers de votre e-banking suffisent.",
             "create": {
                 "title": "Créez votre espace",
-                "textPricing": "Une adresse e-mail ou votre compte Google suffit, et l’offre gratuite ne demande aucune carte bancaire. Avec un mot de passe, votre Coffre se crée au passage, sans réglage.",
+                "textPricing": "Une adresse e-mail ou votre compte Google suffit, et les 30 jours de Plus offerts ne demandent aucune carte bancaire. Avec un mot de passe, votre Coffre se crée au passage, sans réglage.",
                 "text": "Une adresse e-mail ou votre compte Google suffit. Avec un mot de passe, votre Coffre se crée au passage, sans réglage."
             },
             "import": {
@@ -493,9 +493,9 @@
     },
     "pricing": {
         "hero": {
-            "title": "Commencez gratuitement.",
-            "titleAccent": "Évoluez à votre rythme.",
-            "lead": "Quatre offres simples, en francs suisses et sans engagement. La sécurité et l’hébergement en Suisse sont inclus dans chacune.",
+            "title": "30 jours de Plus, offerts.",
+            "titleAccent": "Puis choisissez votre offre.",
+            "lead": "Quatre offres en francs suisses, sans engagement. Chaque nouveau compte profite de Plus pendant 30 jours, sans carte bancaire. Le chiffrement de vos données sensibles et l’hébergement en Suisse sont inclus dans toutes les offres.",
             "alt": "Page Abonnement de Spend.Up : plan courant, fonctionnalités incluses et quotas",
             "caption": "Votre offre, ses fonctionnalités et vos quotas, toujours visibles dans l’application."
         },
@@ -507,11 +507,11 @@
         },
         "plans": {
             "title": "Quatre offres, sans engagement.",
-            "text": "Payez au mois, ou à l’année avec trois mois offerts. Les prix s’entendent TTC.",
+            "text": "Payez au mois, ou à l’année et économisez jusqu’à 27 %. Les prix s’entendent TTC.",
             "billingLabel": "Période de facturation",
             "monthly": "Mensuel",
             "yearly": "Annuel",
-            "saving": "3 mois offerts",
+            "saving": "Jusqu’à −27 %",
             "popular": "Le plus choisi",
             "free": "Gratuit",
             "forever": "pour toujours",
@@ -523,95 +523,116 @@
         },
         "planList": {
             "free": {
-                "name": "Gratuit",
-                "description": "Pour découvrir Spend.Up et suivre ses finances au quotidien.",
+                "name": "Découverte",
+                "description": "Pour faire vos premiers pas et saisir vos finances au quotidien.",
                 "cta": "Commencer gratuitement",
                 "features": {
-                    "accounts": "Jusqu’à 3 comptes",
-                    "transactions": "Transactions, catégories et tiers",
-                    "receipts": "Justificatifs PDF (30 Mo)",
-                    "sharing": "Partage d’un compte entre amis",
-                    "calendar": "Calendrier, rappels et partage",
-                    "budgets": "1 budget et 3 récurrences"
+                    "accounts": "2 comptes",
+                    "transactions": "Saisie des transactions, catégories et tiers",
+                    "history": "6 mois d’historique affichés",
+                    "budgets": "1 budget, 1 objectif et 5 récurrences",
+                    "sharing": "Partage entre amis et dettes partagées",
+                    "calendar": "Calendrier et rappels",
+                    "vault": "Données sensibles chiffrées (Coffre)"
                 }
             },
             "student": {
-                "name": "Étudiant",
-                "description": "Tout Solo, à tarif réduit. Justificatif étudiant demandé chaque année.",
-                "lead": "Tout Solo, à tarif réduit :",
-                "cta": "Choisir Étudiant"
+                "name": "Jeunes",
+                "description": "Tout Plus, à tarif réduit, pour les étudiants et apprentis jusqu’à 30 ans. Justificatif demandé chaque année.",
+                "lead": "Tout Plus, à tarif réduit :",
+                "cta": "Choisir Jeunes"
             },
-            "solo": {
-                "name": "Solo",
-                "description": "Pour une personne, au quotidien.",
-                "lead": "Tout Gratuit, plus :",
-                "cta": "Choisir Solo",
+            "plus": {
+                "name": "Plus",
+                "description": "Toute votre vie financière suisse, pour une personne.",
+                "lead": "Tout Découverte, plus :",
+                "cta": "Choisir Plus",
                 "features": {
-                    "accounts": "Jusqu’à 20 comptes",
-                    "receipts": "Justificatifs PDF (300 Mo)",
-                    "budgets": "Budgets et récurrences",
-                    "imports": "Imports de relevés CSV et Excel",
-                    "currencies": "Plusieurs devises"
+                    "accounts": "Comptes et historique illimités",
+                    "imports": "Imports de relevés et règles automatiques",
+                    "budgets": "Budgets, objectifs et récurrences illimités",
+                    "tax": "Impôts : déclaration, 3a, acomptes",
+                    "wealth": "Patrimoine, prévisions et plusieurs devises",
+                    "tools": "Outils suisses : LAMal, retraite, aides…",
+                    "receipts": "Justificatifs (2 Go)"
                 }
             },
             "family": {
                 "name": "Famille",
-                "description": "Un payeur et un foyer jusqu’à 5 personnes, propriétaire compris.",
-                "lead": "Tout Solo, plus :",
+                "description": "Un payeur et un foyer jusqu’à 5 personnes, chacune avec les droits Plus.",
+                "lead": "Tout Plus, pour chaque membre :",
                 "cta": "Choisir Famille",
                 "features": {
-                    "household": "Un foyer jusqu’à 5 membres",
-                    "members": "Les membres profitent du plan, sans payer",
-                    "accounts": "Jusqu’à 50 comptes",
-                    "receipts": "Justificatifs PDF (10 Go)",
-                    "calendars": "Calendriers Famille communs au foyer",
+                    "household": "Un foyer jusqu’à 5 personnes",
+                    "members": "Chaque membre a tous les droits Plus",
+                    "shared": "Comptes et budget communs",
+                    "jointTax": "Déclaration d’impôt commune",
+                    "calendars": "Calendriers communs au foyer",
+                    "storage": "10 Go partagés, plus 2 Go par membre",
                     "separate": "Les espaces personnels restent séparés"
                 }
             }
         },
         "compare": {
             "title": "Fonctionnalités et quotas, offre par offre.",
-            "text": "Étudiant et Solo donnent exactement les mêmes droits : seul le prix change.",
+            "text": "Jeunes et Plus donnent exactement les mêmes droits : seul le prix change. Famille donne les droits Plus à chaque membre du foyer.",
             "feature": "Fonctionnalité",
             "features": "Fonctionnalités",
             "quotas": "Quotas",
             "included": "Inclus",
             "limited": "Limité",
+            "preview": "Aperçu",
             "notIncluded": "Non inclus",
             "rows": {
                 "basics": "Comptes, transactions, catégories, tiers",
-                "receipts": "Justificatifs PDF",
-                "sharing": "Partage d’un compte entre amis",
-                "calendar": "Calendrier, rappels et invitations",
-                "calendarSharing": "Partage de calendriers, abonnement et fichiers .ics",
-                "vault": "IBAN et numéros chiffrés (Coffre)",
-                "budgets": "Budgets et récurrences",
+                "history": "Historique complet",
                 "imports": "Imports de relevés (CSV, Excel)",
+                "rules": "Règles de catégorisation automatiques",
+                "budgets": "Budgets, objectifs et récurrences",
+                "subscriptions": "Détection et suivi des abonnements",
+                "wealth": "Patrimoine et prévisions",
                 "currencies": "Plusieurs devises",
-                "createHousehold": "Créer un foyer et y inviter",
-                "joinHousehold": "Rejoindre un foyer",
-                "familyCalendars": "Calendriers Famille (membres d’un foyer)"
+                "tax": "Impôts : déclaration, 3a, acomptes",
+                "tools": "Outils suisses (provision d’impôt, LAMal, remboursement, intérêts composés, aides, retraite)",
+                "sharing": "Partage entre amis et dettes partagées",
+                "calendar": "Calendrier, rappels et invitations",
+                "calendarSharing": "Calendriers externes et liens de publication",
+                "vault": "Données sensibles chiffrées (Coffre)",
+                "household": "Créer ou rejoindre un foyer",
+                "familyShared": "Comptes, budgets et calendriers communs",
+                "jointTax": "Déclaration d’impôt commune"
             },
             "quotaRows": {
                 "accounts": "Comptes",
+                "history": "Historique affiché",
                 "storage": "Stockage des justificatifs",
-                "members": "Membres du foyer",
+                "files": "Nombre de justificatifs",
+                "members": "Personnes dans le foyer",
                 "uploads": "Fichiers envoyés par heure"
             },
             "units": {
                 "mb": "Mo",
-                "gb": "Go"
+                "gb": "Go",
+                "unlimited": "Illimité",
+                "months": "{count} mois",
+                "familyStorage": "{shared} Go partagés + {member} Go par membre"
             }
         },
         "included": {
             "title": "Simple aujourd’hui. Flexible demain.",
             "text": "Ce qui protège vos données ne dépend jamais de l’offre choisie.",
             "items": {
-                "noCommitment": { "title": "Sans engagement", "text": "Vous changez d’offre ou résiliez quand vous le souhaitez." },
-                "security": { "title": "Sécurité complète", "text": "Double authentification et gestion des appareils, dès le Gratuit." },
+                "noCommitment": {
+                    "title": "Sans engagement",
+                    "text": "Vous changez d’offre ou résiliez quand vous le souhaitez, en deux clics."
+                },
+                "security": {
+                    "title": "Sécurité complète",
+                    "text": "Double authentification et gestion des appareils, dans toutes les offres."
+                },
                 "encrypted": {
                     "title": "Chiffré dans votre navigateur",
-                    "text": "Vos IBAN et numéros de compte sont illisibles pour tout le monde, même pour nous."
+                    "text": "IBAN, numéros de compte, numéro AVS, adresses, notes et noms de documents : illisibles pour tout le monde, même pour nous, dans toutes les offres. Changer d’offre ne déchiffre jamais rien."
                 },
                 "swiss": {
                     "title": "Hébergé en Suisse",
@@ -624,32 +645,36 @@
             "text": "Une autre question ? Écrivez-nous, nous répondons rapidement.",
             "contact": "Nous contacter",
             "items": {
+                "trial": {
+                    "title": "Comment fonctionne l’essai de 30 jours ?",
+                    "text": "Chaque nouveau compte profite de toutes les fonctions de Plus pendant 30 jours, sans carte bancaire. Ensuite, vous choisissez votre offre ou passez en Découverte : rien n’est supprimé ni déchiffré, et ce qui dépasse Découverte reste de côté jusqu’à votre abonnement."
+                },
                 "household": {
                     "title": "Qui paie dans un foyer ?",
-                    "text": "Seul le propriétaire du foyer a besoin de l’offre Famille. Les membres le rejoignent avec leur propre compte, même gratuit, et profitent de son plan sur les ressources du foyer."
+                    "text": "Seul le titulaire paie l’offre Famille et invite jusqu’à 4 personnes. Elles rejoignent le foyer avec leur propre compte et reçoivent tous les droits Plus tant qu’elles en font partie. Le foyer est réservé à l’offre Famille."
                 },
                 "student": {
-                    "title": "Comment fonctionne l’offre Étudiant ?",
-                    "text": "Elle donne exactement les mêmes droits que Solo, à prix réduit. Un justificatif est demandé chaque année : carte étudiante, certificat de scolarité ou adresse e-mail de votre école. À son expiration, l’abonnement passe au tarif Solo."
+                    "title": "Qui peut choisir l’offre Jeunes ?",
+                    "text": "Les étudiants et les apprentis jusqu’à 30 ans. Elle donne exactement les mêmes droits que Plus, à prix réduit. Un justificatif est demandé chaque année : carte d’étudiant, attestation d’inscription ou contrat d’apprentissage. À son expiration, l’abonnement passe au tarif Plus, avec un préavis de 30 jours."
+                },
+                "vault": {
+                    "title": "Le chiffrement dépend-il de l’offre ?",
+                    "text": "Non. Le Coffre chiffre vos données sensibles dans votre navigateur dans toutes les offres, Découverte comprise. Un changement d’offre, une résiliation ou la fin de l’essai ne déchiffrent jamais rien."
                 },
                 "friends": {
                     "title": "Le partage entre amis est-il payant ?",
-                    "text": "Non. Partager un compte avec un ami est inclus dès l’offre Gratuit. L’offre Famille sert à réunir un foyer entier sous un même plan."
-                },
-                "calendar": {
-                    "title": "Le calendrier est-il inclus dans toutes les offres ?",
-                    "text": "Oui. Événements, rappels, invitations, partage, lien d’abonnement et fichiers .ics sont inclus dès l’offre Gratuit. Les calendriers Famille demandent un foyer : seul son propriétaire a l’offre Famille, les membres le rejoignent même avec un compte gratuit."
+                    "text": "Non. Partager un compte avec un ami et suivre des dettes partagées sont inclus dès l’offre Découverte. L’offre Famille sert à réunir un foyer entier sous un même abonnement."
                 },
                 "cancel": {
                     "title": "Que se passe-t-il si je résilie ?",
-                    "text": "Vos données restent consultables. Les fonctionnalités des offres payantes passent simplement en lecture seule."
+                    "text": "Vos données restent à vous, chiffrées comme avant. Rien n’est supprimé : ce qui dépasse Découverte passe en lecture seule ou reste de côté jusqu’à votre retour."
                 }
             }
         },
         "final": {
             "title": "Votre vision financière",
             "titleAccent": "commence aujourd’hui.",
-            "text": "Créez votre espace gratuitement. Aucune carte bancaire demandée."
+            "text": "Essayez Plus gratuitement pendant 30 jours. Aucune carte bancaire demandée."
         }
     },
     "about": {

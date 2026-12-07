@@ -16,15 +16,15 @@ import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
 const { t } = useLandingI18n();
 
 type BillingPeriod = 'monthly' | 'yearly';
-type PlanCode = 'free' | 'student' | 'solo' | 'family';
+type PlanCode = 'free' | 'student' | 'plus' | 'family';
 
 interface PlanConfig {
     code: PlanCode;
     /** Prix TTC mensuel (CHF). 0 = gratuit. */
     priceMonthly: number;
-    /** Prix TTC annuel (CHF), équivalent 9 mois (3 mois offerts). */
+    /** Prix TTC annuel (CHF) : jusqu'à 27 % de moins que 12 mensualités. */
     priceYearly: number;
-    /** Points listés : `[offre dont vient le texte, clé]` (Étudiant reprend ceux de Solo). */
+    /** Points listés : `[offre dont vient le texte, clé]` (Jeunes reprend ceux de Plus). */
     features: Array<[PlanCode, string]>;
     lead?: boolean;
     popular?: boolean;
@@ -43,23 +43,27 @@ const sectionIndex = computed(() =>
     ].map((item) => ({ ...item, label: t(`landing.pricing.index.${item.key}`) }))
 );
 
-const soloFeatures: Array<[PlanCode, string]> = ['accounts', 'receipts', 'budgets', 'imports', 'currencies'].map((key) => ['solo', key]);
+const plusFeatures: Array<[PlanCode, string]> = ['accounts', 'imports', 'budgets', 'tax', 'wealth', 'tools', 'receipts'].map((key) => [
+    'plus',
+    key
+]);
 
+/** Grille du 2026-12-07 (`Spendup_Api/Docs/billing-plan.md`). */
 const planConfigs: PlanConfig[] = [
     {
         code: 'free',
         priceMonthly: 0,
         priceYearly: 0,
-        features: ['accounts', 'transactions', 'receipts', 'sharing', 'calendar', 'budgets'].map((key) => ['free', key])
+        features: ['accounts', 'transactions', 'history', 'budgets', 'sharing', 'calendar', 'vault'].map((key) => ['free', key])
     },
-    { code: 'student', priceMonthly: 3.9, priceYearly: 35.1, lead: true, features: soloFeatures },
-    { code: 'solo', priceMonthly: 6.9, priceYearly: 62.1, lead: true, features: soloFeatures, popular: true },
+    { code: 'student', priceMonthly: 2.9, priceYearly: 29, lead: true, features: plusFeatures },
+    { code: 'plus', priceMonthly: 7.9, priceYearly: 69, lead: true, features: plusFeatures, popular: true },
     {
         code: 'family',
-        priceMonthly: 15.9,
-        priceYearly: 143.1,
+        priceMonthly: 14.9,
+        priceYearly: 129,
         lead: true,
-        features: ['household', 'members', 'accounts', 'receipts', 'calendars', 'separate'].map((key) => ['family', key])
+        features: ['household', 'members', 'shared', 'jointTax', 'calendars', 'storage', 'separate'].map((key) => ['family', key])
     }
 ];
 
@@ -77,36 +81,59 @@ const plans = computed(() =>
     })
 );
 
-type CompareValue = boolean | 'limited';
+/** `limited` : inclus avec une limite ; `preview` : aperçu verrouillé (page visible, résultat réservé aux offres payantes). */
+type CompareValue = boolean | 'limited' | 'preview';
+
+const PAID: Record<PlanCode, CompareValue> = { free: false, student: true, plus: true, family: true };
+const ALL: Record<PlanCode, CompareValue> = { free: true, student: true, plus: true, family: true };
+const FAMILY_ONLY: Record<PlanCode, CompareValue> = { free: false, student: false, plus: false, family: true };
+const LIMITED_FREE: Record<PlanCode, CompareValue> = { ...PAID, free: 'limited' };
+const PREVIEW_FREE: Record<PlanCode, CompareValue> = { ...PAID, free: 'preview' };
 
 const comparisonRows = computed(() =>
     (
         [
-            ['basics', { free: true, student: true, solo: true, family: true }],
-            ['receipts', { free: true, student: true, solo: true, family: true }],
-            ['sharing', { free: true, student: true, solo: true, family: true }],
-            ['calendar', { free: true, student: true, solo: true, family: true }],
-            ['calendarSharing', { free: true, student: true, solo: true, family: true }],
-            ['vault', { free: true, student: true, solo: true, family: true }],
-            ['budgets', { free: 'limited', student: true, solo: true, family: true }],
-            ['imports', { free: false, student: true, solo: true, family: true }],
-            ['currencies', { free: false, student: true, solo: true, family: true }],
-            ['createHousehold', { free: false, student: false, solo: false, family: true }],
-            ['joinHousehold', { free: true, student: true, solo: true, family: true }],
-            ['familyCalendars', { free: true, student: true, solo: true, family: true }]
+            ['basics', ALL],
+            ['history', LIMITED_FREE],
+            ['imports', PAID],
+            ['rules', PAID],
+            ['budgets', LIMITED_FREE],
+            ['subscriptions', LIMITED_FREE],
+            ['wealth', PREVIEW_FREE],
+            ['currencies', PAID],
+            ['tax', PREVIEW_FREE],
+            ['tools', PREVIEW_FREE],
+            ['sharing', ALL],
+            ['calendar', ALL],
+            ['calendarSharing', LIMITED_FREE],
+            ['vault', ALL],
+            ['household', FAMILY_ONLY],
+            ['familyShared', FAMILY_ONLY],
+            ['jointTax', FAMILY_ONLY]
         ] as Array<[string, Record<PlanCode, CompareValue>]>
     ).map(([key, values]) => ({ key, label: t(`landing.pricing.compare.rows.${key}`), values }))
 );
 
 const quotaRows = computed(() => {
-    const mb = t('landing.pricing.compare.units.mb');
-    const gb = t('landing.pricing.compare.units.gb');
+    const units = (key: string, params?: Record<string, number>) => t(`landing.pricing.compare.units.${key}`, params ?? {});
+    const unlimited = units('unlimited');
+    const paidUnlimited = { student: unlimited, plus: unlimited, family: unlimited };
     return (
         [
-            ['accounts', { free: '3', student: '20', solo: '20', family: '50' }],
-            ['storage', { free: `30 ${mb}`, student: `300 ${mb}`, solo: `300 ${mb}`, family: `10 ${gb}` }],
-            ['members', { free: '–', student: '–', solo: '–', family: '5' }],
-            ['uploads', { free: '30', student: '60', solo: '60', family: '120' }]
+            ['accounts', { free: '2', ...paidUnlimited }],
+            ['history', { free: units('months', { count: 6 }), ...paidUnlimited }],
+            [
+                'storage',
+                {
+                    free: `50 ${units('mb')}`,
+                    student: `2 ${units('gb')}`,
+                    plus: `2 ${units('gb')}`,
+                    family: units('familyStorage', { shared: 10, member: 2 })
+                }
+            ],
+            ['files', { free: '20', ...paidUnlimited }],
+            ['members', { free: '–', student: '–', plus: '–', family: '5' }],
+            ['uploads', { free: '10', student: '60', plus: '60', family: '120' }]
         ] as Array<[string, Record<PlanCode, string>]>
     ).map(([key, values]) => ({ key, label: t(`landing.pricing.compare.quotaRows.${key}`), values }));
 });
@@ -120,7 +147,7 @@ const included = computed(() =>
 );
 
 const questions = computed(() =>
-    ['household', 'student', 'friends', 'calendar', 'cancel'].map((key) => ({
+    ['trial', 'household', 'student', 'vault', 'friends', 'cancel'].map((key) => ({
         key,
         title: t(`landing.pricing.questions.items.${key}.title`),
         text: t(`landing.pricing.questions.items.${key}.text`)
@@ -338,6 +365,9 @@ function yearlyTotal(plan: Pick<PlanConfig, 'priceYearly'>): string {
                                                 </template>
                                                 <span v-else-if="row.values[plan.code] === 'limited'" class="compare-table__limited">
                                                     {{ t('landing.pricing.compare.limited') }}
+                                                </span>
+                                                <span v-else-if="row.values[plan.code] === 'preview'" class="compare-table__limited">
+                                                    {{ t('landing.pricing.compare.preview') }}
                                                 </span>
                                                 <span v-else class="compare-table__no"
                                                     >–<span class="sr-only"> {{ t('landing.pricing.compare.notIncluded') }}</span></span

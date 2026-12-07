@@ -69,6 +69,7 @@
             "notifications": "Notifications",
             "friends": "Amis",
             "household": "Foyer",
+            "shares": "Partages",
             "accounts": "Comptes",
             "transactions": "Transactions",
             "month": "Mon mois",
@@ -1282,6 +1283,7 @@
                 "remove": "Retirer"
             },
             "allExpenses": "Toutes les dépenses",
+            "familyCategoryHint": "Catégorie du foyer, ou aucune : l’enveloppe compte alors toutes les dépenses des comptes communs.",
             "createCategory": "Créer une catégorie",
             "createCategoryNamed": "Créer « {name} »",
             "pauseHint": "Plus d’alertes. Le progrès reste calculé si la période est en cours.",
@@ -2103,6 +2105,12 @@
         "categoryTransactions": "Voir les dépenses « {name} » du mois",
         "notes": "À savoir"
     },
+    "flowScope": {
+        "label": "Périmètre",
+        "visible": "Tout ce que je vois",
+        "personnel": "Personnel",
+        "foyer": "Foyer"
+    },
     "spendingKinds": {
         "obligatoire": "Obligatoire",
         "plaisir": "Plaisir",
@@ -2587,6 +2595,11 @@
     "filesPage": {
         "title": "Fichiers",
         "subtitle": "Vos documents personnels, PDF et photos. Stockés de façon privée, accessibles uniquement depuis Spend.Up.",
+        "folder": {
+            "label": "Dossier",
+            "personal": "Mes fichiers",
+            "household": "Foyer"
+        },
         "loadMore": "Charger plus",
         "count": "{count} fichier | {count} fichier | {count} fichiers",
         "searchPlaceholder": "Rechercher un document…",
@@ -3511,6 +3524,7 @@
         },
         "templates": {
             "personal": "Mes modèles",
+            "household": "Modèles du foyer",
             "systemSection": "Modèles Spend.Up",
             "system": "Spend.Up",
             "systemReadOnly": "Modèle fourni par Spend.Up, en lecture seule",
@@ -3538,6 +3552,26 @@
                 "nameTooLong": "Le nom dépasse {max} caractères."
             },
             "noBank": "Aucune"
+        }
+    },
+    "sharesPage": {
+        "title": "Partages",
+        "subtitle": "Ce que vous avez mis en commun, et ce qu'on vous a ouvert. Le contenu se modifie sur sa propre page.",
+        "mine": "Ce que j'ai partagé",
+        "theirs": "Partagé avec moi",
+        "empty": "Aucun partage. Rien ici ne vous invite à en créer un.",
+        "withdraw": "Retirer",
+        "revoke": "Révoquer",
+        "leave": "Quitter",
+        "confirmWithdraw": "Retirer ce partage ? Les autres membres n'y auront plus accès. Le foyer reste.",
+        "withFamily": "Foyer",
+        "familyClass": "Le classement est celui du ménage.",
+        "withPerson": "Avec {name}",
+        "kinds": {
+            "account": "Compte",
+            "budget": "Budget",
+            "goal": "Objectif",
+            "friend": "Compte prêté"
         }
     },
     "familyPage": {
@@ -3698,14 +3732,22 @@
             "moveTitle": "Mettre un de vos comptes en commun",
             "moveLabel": "Compte",
             "move": "Mettre en commun",
-            "moveHint": "Il devient un compte du foyer et ne redevient personnel qu’à la dissolution. Un compte partagé à un ami ou lié à un objectif, une récurrence ou un bien est refusé."
+            "moveHint": "Il devient un compte du foyer. Chaque récurrence qui le retient est convertie au foyer ou détachée. Un compte partagé à un ami, ou lié à un objectif ou un bien, est refusé.",
+            "convert": "Convertir au foyer",
+            "detach": "Détacher"
         },
         "sharing": {
             "label": "Commun au foyer « {family} »",
             "hint": {
                 "account": "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer.",
                 "budget": "Porte sur toutes les dépenses des comptes communs, sans catégorie.",
-                "goal": "Visible par tous les membres ; rattachable à un compte commun seulement."
+                "goal": "Visible par tous les membres ; rattachable à un compte commun seulement.",
+                "category": "Catégorie du foyer : le même classement pour tous les membres. Éteinte par défaut.",
+                "tier": "Tiers du foyer, en plus de vos tiers personnels.",
+                "rule": "La règle ne s'applique qu'aux comptes du foyer.",
+                "recurrence": "Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.",
+                "asset": "Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.",
+                "liability": "Crédit ou hypothèque du foyer, rattaché à un bien du foyer. Éteint par défaut."
             }
         },
         "plan": {
@@ -5012,7 +5054,7 @@
             },
             "blocked": {
                 "notCreditor": "à régler par la personne concernée",
-                "notFriend": "pas dans vos amis"
+                "notFriend": "pas un ami ni un membre du foyer"
             }
         },
         "goal": {
@@ -5835,7 +5877,7 @@
             "label": "Types de dettes",
             "liabilities": "Passifs",
             "loans": "Prêts",
-            "shared": "Entre amis"
+            "shared": "Entre personnes"
         },
         "subtitles": {
             "liabilities": "Crédits, hypothèques et cartes : seuls les passifs en cours entrent dans le patrimoine net.",
@@ -6196,6 +6238,10 @@
             "since": "{delta} depuis le {date}",
             "noSnapshot": "Aucun snapshot pour comparer"
         },
+        "household": {
+            "title": "Patrimoine du foyer",
+            "note": "Compté une fois, identique pour chaque membre. Absent de votre patrimoine personnel."
+        },
         "figs": {
             "label": "Chiffres clés du patrimoine",
             "accounts": "Comptes",
@@ -6225,12 +6271,12 @@
             "seeAccounts": "Tous les comptes",
             "seeInvestments": "Placements",
             "pretAccorde": "Prêts accordés",
-            "dettePartagee": "Dettes entre amis",
+            "dettePartagee": "Dettes partagées",
             "compteCredit": "Comptes de crédit",
             "emprunt": "Emprunts"
         },
         "friends": {
-            "title": "Entre amis",
+            "title": "Dettes partagées",
             "seeAll": "Tout voir",
             "receivable": "On me doit",
             "payable": "Je dois"
@@ -6333,7 +6379,7 @@
             "placeholders": {
                 "label": "Ex. voiture de Marc"
             },
-            "counterpartHint": "Une personne de vos tiers. Pour un ami Spend.Up, utilisez l’onglet entre amis.",
+            "counterpartHint": "Une personne de vos tiers. Pour un ami ou un membre du foyer, utilisez l’onglet Entre personnes.",
             "identityLockedHint": "Sens et contrepartie ne se modifient que sur un prêt en cours.",
             "remainingCreateHint": "Vide = le montant initial.",
             "remainingEditHint": "Déjà remboursé : {repaid}.",
@@ -6715,15 +6761,15 @@
         }
     },
     "sharedDebtsPage": {
-        "title": "Dettes entre amis",
-        "subtitle": "Ce que vos amis vous doivent, et ce que vous leur devez.",
+        "title": "Dettes partagées",
+        "subtitle": "Ce qu’un ami ou un membre de votre foyer vous doit, et ce que vous leur devez.",
         "createButton": "Nouvelle dette",
-        "searchPlaceholder": "Rechercher un ami ou un libellé",
+        "searchPlaceholder": "Rechercher une personne ou un libellé",
         "figures": {
             "owedToMe": "On me doit",
-            "owedToMeNote": "reste à rembourser par vos amis",
+            "owedToMeNote": "reste à rembourser",
             "iOwe": "Je dois",
-            "iOweNote": "reste à rembourser à vos amis",
+            "iOweNote": "reste à rembourser",
             "otherCurrencies": "{count} dette ouverte dans une autre devise n’est pas comptée dans ces totaux en {currency}. | {count} dettes ouvertes dans d’autres devises ne sont pas comptées dans ces totaux en {currency}."
         },
         "tabs": {
@@ -6752,7 +6798,7 @@
         },
         "empty": {
             "creditor": "Personne ne vous doit d’argent pour l’instant.",
-            "debtor": "Vous ne devez rien à vos amis.",
+            "debtor": "Vous ne devez rien pour l’instant.",
             "status": "Aucune dette avec ce statut.",
             "filtered": "Aucune dette ne correspond à cette recherche."
         },
@@ -6764,20 +6810,25 @@
         },
         "form": {
             "createTitle": "Nouvelle dette",
-            "createSubtitle": "Vous avez payé pour un ami : il vous doit cette somme.",
+            "createSubtitle": "Vous avez payé pour un ami ou un membre de votre foyer : il vous doit cette somme.",
             "editTitle": "Modifier la dette",
             "editSubtitle": "Modifiable tant que rien n’a été remboursé.",
             "fields": {
-                "friend": "Ami",
+                "friend": "Débiteur",
                 "transaction": "Dépense liée",
                 "amount": "Montant",
                 "label": "Libellé",
                 "currency": "Devise",
                 "dueDate": "Échéance"
             },
-            "friendSearch": "Rechercher un ami",
-            "friendNoResults": "Aucun ami trouvé",
-            "noFriends": "Ajoutez d’abord un ami pour lui attribuer une dette.",
+            "kinds": {
+                "friend": "Ami",
+                "member": "Membre du foyer",
+                "both": "Ami et membre du foyer"
+            },
+            "friendSearch": "Rechercher un ami ou un membre",
+            "friendNoResults": "Aucun ami ni membre trouvé",
+            "noFriends": "Ajoutez un ami, ou un membre à votre foyer, pour lui attribuer une dette.",
             "noTransaction": "Aucune",
             "transactionSearch": "Rechercher une dépense",
             "transactionNoResults": "Aucune dépense trouvée",
@@ -6786,7 +6837,7 @@
             "currencyFromTransactionHint": "Devise de la dépense liée.",
             "currencyDefaultHint": "Par défaut : {currency}.",
             "errors": {
-                "friendRequired": "Choisissez l’ami qui vous doit cette somme.",
+                "friendRequired": "Choisissez la personne qui vous doit cette somme.",
                 "labelRequired": "Le libellé est obligatoire sans dépense liée.",
                 "labelTooLong": "Le libellé dépasse 150 caractères.",
                 "amountInvalid": "Montant invalide.",
@@ -6832,11 +6883,11 @@
         },
         "cancelModal": {
             "title": "Annuler cette dette ?",
-            "body": "Votre ami ne vous devra plus rien pour cette dette. Elle restera visible comme annulée."
+            "body": "Cette personne ne vous devra plus rien pour cette dette. Elle restera visible comme annulée."
         },
         "deleteModal": {
             "title": "Supprimer cette dette ?",
-            "body": "La dette disparaîtra pour vous et pour votre ami. Cette action est définitive."
+            "body": "La dette disparaîtra pour vous et pour l’autre personne. Cette action est définitive."
         },
         "errors": {
             "notFound": "Dette introuvable."
@@ -6852,6 +6903,16 @@
             "subtitle": "Choisissez l’année et le canton, puis indiquez qui déclare. Tout reste modifiable ensuite.",
             "person1": "Personne 1",
             "person2": "Personne 2"
+        },
+        "joint": {
+            "label": "Déclaration commune",
+            "hint": "Un autre adulte du foyer doit accepter. Avant cela, ses comptes ne sont pas lus.",
+            "partner": "Second adulte",
+            "banner": "On vous propose une déclaration commune pour {year} ({canton}).",
+            "accept": "Accepter",
+            "refuse": "Refuser",
+            "waiting": "En attente de l’autre adulte.",
+            "frozen": "Cette déclaration commune est figée. Elle n’est pas recopiée."
         },
         "importExisting": "Importer une déclaration existante",
         "actions": {

@@ -29,6 +29,7 @@ export const filesApi = {
             page: String(page),
             pageSize: String(clampPageSize(query.pageSize))
         });
+        if (query.scope === 'foyer') params.set('scope', 'foyer');
         return fetchWrapper.get(`/api/files?${params}`) as Promise<FileListDto>;
     },
 
@@ -54,9 +55,14 @@ export const filesApi = {
      * (pas de contrôle du contenu, pas de déduplication ; `kind` donne alors son type). `publicId` : identifiant choisi par le client (GUID minuscule) ; le nom du
      * fichier multipart peut alors déjà être chiffré (`enc:v1:`).
      */
-    upload(file: File, options: FetchFormOptions = {}, vault: { encrypted?: boolean; publicId?: string; kind?: FileKind } = {}) {
+    upload(
+        file: File,
+        options: FetchFormOptions = {},
+        vault: { encrypted?: boolean; publicId?: string; kind?: FileKind; family?: boolean } = {}
+    ) {
         const form = new FormData();
         form.append(FILE_UPLOAD_FIELD, file);
+        if (vault.family) form.append('family', 'true');
         if (vault.encrypted) form.append(FILE_UPLOAD_ENCRYPTED_FIELD, 'true');
         // contenu chiffré : le serveur ne peut pas le lire, le type est déclaré (`pdf` s'il manque)
         if (vault.encrypted && vault.kind) form.append(FILE_UPLOAD_KIND_FIELD, vault.kind);

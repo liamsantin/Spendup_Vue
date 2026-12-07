@@ -22,6 +22,7 @@ import {
     type SpendingKind
 } from '@/features/categories/types';
 import type { CategoryFormFields } from '@/features/categories/payload';
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
 
 export type CategoryFormFieldErrors = {
     name?: string | null;
@@ -234,6 +235,7 @@ function isPresetSelected(preset: string): boolean {
                 <p v-if="fieldErrors.icone" class="category-form__note category-form__note--error">{{ fieldErrors.icone }}</p>
             </div>
         </div>
+        <FamilyShareSwitch v-if="!isEdit" v-model="form.family" kind="category" />
     </div>
 </template>
 

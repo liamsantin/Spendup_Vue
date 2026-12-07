@@ -38,8 +38,10 @@ const props = withDefaults(
     defineProps<{
         search?: string | null;
         sort?: FileSort;
+        /** `foyer` : dossier du foyer. `personnel` : fichiers de la personne. */
+        scope?: 'personnel' | 'foyer';
     }>(),
-    { search: null, sort: FILE_SORT_DEFAULT }
+    { search: null, sort: FILE_SORT_DEFAULT, scope: 'personnel' }
 );
 
 const emit = defineEmits<{
@@ -106,6 +108,7 @@ async function loadDirectory(force = false) {
     try {
         await store.loadList({
             pageSize: filterSearch.value ? FILE_PAGE_SIZE_MAX : undefined,
+            scope: props.scope,
             force
         });
     } catch (e: unknown) {
@@ -137,6 +140,13 @@ onMounted(() => {
 onUnmounted(() => {
     document.removeEventListener('visibilitychange', onVisibilityChange);
 });
+
+watch(
+    () => props.scope,
+    () => {
+        void loadDirectory(true);
+    }
+);
 
 watch(filterSearch, async (search, previousSearch) => {
     if (search && store.hasMore) {
@@ -271,9 +281,13 @@ async function uploadFiles(list: FileList | File[]) {
         uploadingName.value = file.name;
         uploadProgress.value = 0;
         try {
-            await store.uploadFile(file, (percent) => {
-                uploadProgress.value = percent;
-            });
+            await store.uploadFile(
+                file,
+                (percent) => {
+                    uploadProgress.value = percent;
+                },
+                { family: props.scope === 'foyer' }
+            );
         } catch (e: unknown) {
             const err = AppError.fromUnknown(e);
             fail(file, isQuotaExceededMessage(err.message) ? t('filesPage.errors.quotaExceeded') : getErrorMessage(e));
@@ -370,7 +384,7 @@ function onDrop(event: DragEvent) {
 
         <FileUsageMeter v-if="store.usage" class="files-panel__usage" :usage="store.usage" />
 
-        <FileSyncPanel />
+        <FileSyncPanel v-if="scope !== 'foyer'" />
 
         <div class="files-panel__scroll">
             <div v-if="store.loading && !store.items.length" class="su-loading">

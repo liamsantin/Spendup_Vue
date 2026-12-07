@@ -315,6 +315,8 @@ export type ImportTemplate = {
     mapping: ImportMapping;
     createdAt: string | null;
     updatedAt: string | null;
+    /** Modèle du foyer : utilisable par qui importe sur un compte du foyer. */
+    isFamily?: boolean;
 };
 
 export type ImportTemplateList = {
@@ -328,6 +330,7 @@ export type CreateImportTemplatePayload = {
     mapping: ImportMapping;
     bankTierPublicId?: string | null;
     isActive?: boolean;
+    family?: boolean;
 };
 
 /** PUT = état complet (`sourceType` non modifiable). */

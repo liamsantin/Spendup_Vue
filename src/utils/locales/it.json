@@ -69,6 +69,7 @@
             "notifications": "Notifiche",
             "friends": "Amici",
             "household": "Nucleo familiare",
+            "shares": "Condivisioni",
             "accounts": "Conti",
             "transactions": "Transazioni",
             "month": "Il mio mese",
@@ -1282,6 +1283,7 @@
                 "remove": "Rimuovi"
             },
             "allExpenses": "Tutte le spese",
+            "familyCategoryHint": "Categoria del nucleo, oppure nessuna: il budget conta allora tutte le spese dei conti comuni.",
             "createCategory": "Crea una categoria",
             "createCategoryNamed": "Crea «{name}»",
             "pauseHint": "Niente più avvisi. L'avanzamento resta calcolato se il periodo è in corso.",
@@ -2112,6 +2114,12 @@
         "categoryTransactions": "Vedi le spese «{name}» del mese",
         "notes": "Da sapere"
     },
+    "flowScope": {
+        "label": "Perimetro",
+        "visible": "Tutto ciò che vedo",
+        "personnel": "Personale",
+        "foyer": "Nucleo"
+    },
     "spendingKinds": {
         "obligatoire": "Necessario",
         "plaisir": "Piacere",
@@ -2596,6 +2604,11 @@
     "filesPage": {
         "title": "File",
         "subtitle": "I suoi documenti personali, PDF e foto. Conservati in modo privato, accessibili solo da Spend.Up.",
+        "folder": {
+            "label": "Cartella",
+            "personal": "I miei file",
+            "household": "Nucleo"
+        },
         "loadMore": "Carica altro",
         "count": "{count} file | {count} file | {count} file",
         "searchPlaceholder": "Cerca un documento…",
@@ -3520,6 +3533,7 @@
         },
         "templates": {
             "personal": "I miei modelli",
+            "household": "Modelli del nucleo",
             "systemSection": "Modelli Spend.Up",
             "system": "Spend.Up",
             "systemReadOnly": "Modello fornito da Spend.Up, in sola lettura",
@@ -3548,6 +3562,21 @@
             },
             "noBank": "Nessuna"
         }
+    },
+    "sharesPage": {
+        "title": "Condivisioni",
+        "subtitle": "Ciò che hai messo in comune, e ciò che ti è stato aperto. Il contenuto si modifica sulla sua pagina.",
+        "mine": "Ciò che ho condiviso",
+        "theirs": "Condiviso con me",
+        "empty": "Nessuna condivisione. Niente qui invita a crearne una.",
+        "withdraw": "Ritirare",
+        "revoke": "Revocare",
+        "leave": "Lasciare",
+        "confirmWithdraw": "Ritirare questa condivisione? Gli altri membri non avranno più accesso. Il nucleo resta.",
+        "withFamily": "Nucleo",
+        "familyClass": "La classificazione è quella del nucleo.",
+        "withPerson": "Con {name}",
+        "kinds": { "account": "Conto", "budget": "Budget", "goal": "Obiettivo", "friend": "Conto prestato" }
     },
     "familyPage": {
         "title": "Nucleo familiare",
@@ -3707,14 +3736,22 @@
             "moveTitle": "Metti in comune uno dei suoi conti",
             "moveLabel": "Conto",
             "move": "Metti in comune",
-            "moveHint": "Diventa un conto del nucleo familiare e torna personale solo allo scioglimento. Un conto condiviso con un amico o collegato a un obiettivo, una ricorrenza o un bene viene rifiutato."
+            "moveHint": "Diventa un conto del nucleo. Ogni ricorrenza che lo usa viene convertita o staccata. Un conto condiviso con un amico, o collegato a un obiettivo o a un bene, viene rifiutato.",
+            "convert": "Convertire nel nucleo",
+            "detach": "Staccare"
         },
         "sharing": {
             "label": "Comune al nucleo familiare «{family}»",
             "hint": {
                 "account": "Conto del nucleo familiare: tutti i membri vi inseriscono transazioni. Mai principale, nella valuta del nucleo familiare.",
                 "budget": "Riguarda tutte le spese dei conti comuni, senza categoria.",
-                "goal": "Visibile a tutti i membri; collegabile solo a un conto comune."
+                "goal": "Visibile a tutti i membri; collegabile solo a un conto comune.",
+                "category": "Categoria del nucleo: la stessa classificazione per tutti i membri. Spenta per impostazione predefinita.",
+                "tier": "Controparte del nucleo, oltre alle tue.",
+                "rule": "La regola si applica solo ai conti del nucleo.",
+                "recurrence": "Affitto, stipendio o assicurazione del nucleo, su un conto del nucleo. Spenta per default.",
+                "asset": "Bene o abitazione del nucleo. Un risparmio si collega solo a un conto del nucleo. Spento per default.",
+                "liability": "Credito o ipoteca del nucleo, collegato a un bene del nucleo. Spento per default."
             }
         },
         "plan": {
@@ -5021,7 +5058,7 @@
             },
             "blocked": {
                 "notCreditor": "da saldare da parte della persona interessata",
-                "notFriend": "non tra i suoi amici"
+                "notFriend": "né un amico né un membro del nucleo"
             }
         },
         "goal": {
@@ -5860,7 +5897,7 @@
             "label": "Tipi di debiti",
             "liabilities": "Passivi",
             "loans": "Prestiti",
-            "shared": "Tra amici"
+            "shared": "Tra persone"
         },
         "subtitles": {
             "liabilities": "Crediti, ipoteche e carte: solo i passivi in corso entrano nel patrimonio netto.",
@@ -6221,6 +6258,10 @@
             "since": "{delta} dal {date}",
             "noSnapshot": "Nessuno snapshot per il confronto"
         },
+        "household": {
+            "title": "Patrimonio del nucleo",
+            "note": "Contato una volta, uguale per ogni membro. Assente dal patrimonio personale."
+        },
         "figs": {
             "label": "Cifre chiave del patrimonio",
             "accounts": "Conti",
@@ -6250,12 +6291,12 @@
             "seeAccounts": "Tutti i conti",
             "seeInvestments": "Investimenti",
             "pretAccorde": "Prestiti concessi",
-            "dettePartagee": "Debiti tra amici",
+            "dettePartagee": "Debiti condivisi",
             "compteCredit": "Conti di credito",
             "emprunt": "Prestiti ricevuti"
         },
         "friends": {
-            "title": "Tra amici",
+            "title": "Debiti condivisi",
             "seeAll": "Vedi tutto",
             "receivable": "Mi devono",
             "payable": "Devo"
@@ -6358,7 +6399,7 @@
             "placeholders": {
                 "label": "Es. auto di Marco"
             },
-            "counterpartHint": "Una persona tra le sue controparti. Per un amico Spend.Up, usi la scheda Tra amici.",
+            "counterpartHint": "Una persona tra le sue controparti. Per un amico o un membro del nucleo, usi la scheda Tra persone.",
             "identityLockedHint": "Senso e controparte si modificano solo su un prestito in corso.",
             "remainingCreateHint": "Vuoto = l'importo iniziale.",
             "remainingEditHint": "Già rimborsato: {repaid}.",
@@ -6740,15 +6781,15 @@
         }
     },
     "sharedDebtsPage": {
-        "title": "Debiti tra amici",
-        "subtitle": "Ciò che i suoi amici le devono e ciò che lei deve loro.",
+        "title": "Debiti condivisi",
+        "subtitle": "Ciò che un amico o un membro del nucleo familiare le deve, e ciò che lei deve loro.",
         "createButton": "Nuovo debito",
-        "searchPlaceholder": "Cerca un amico o una descrizione",
+        "searchPlaceholder": "Cerca una persona o una descrizione",
         "figures": {
             "owedToMe": "Mi devono",
-            "owedToMeNote": "ancora da rimborsare dai suoi amici",
+            "owedToMeNote": "ancora da rimborsare",
             "iOwe": "Devo",
-            "iOweNote": "ancora da rimborsare ai suoi amici",
+            "iOweNote": "ancora da rimborsare",
             "otherCurrencies": "{count} debito aperto in un'altra valuta non è conteggiato in questi totali in {currency}. | {count} debiti aperti in altre valute non sono conteggiati in questi totali in {currency}."
         },
         "tabs": {
@@ -6777,7 +6818,7 @@
         },
         "empty": {
             "creditor": "Per il momento nessuno le deve denaro.",
-            "debtor": "Non deve nulla ai suoi amici.",
+            "debtor": "Per il momento non deve nulla.",
             "status": "Nessun debito con questo stato.",
             "filtered": "Nessun debito corrisponde a questa ricerca."
         },
@@ -6789,20 +6830,25 @@
         },
         "form": {
             "createTitle": "Nuovo debito",
-            "createSubtitle": "Ha pagato per un amico: le deve questa somma.",
+            "createSubtitle": "Ha pagato per un amico o un membro del nucleo: le deve questa somma.",
             "editTitle": "Modifica il debito",
             "editSubtitle": "Modificabile finché nulla è stato rimborsato.",
             "fields": {
-                "friend": "Amico",
+                "friend": "Debitore",
                 "transaction": "Spesa collegata",
                 "amount": "Importo",
                 "label": "Descrizione",
                 "currency": "Valuta",
                 "dueDate": "Scadenza"
             },
-            "friendSearch": "Cerca un amico",
-            "friendNoResults": "Nessun amico trovato",
-            "noFriends": "Aggiunga prima un amico per attribuirgli un debito.",
+            "kinds": {
+                "friend": "Amico",
+                "member": "Membro del nucleo",
+                "both": "Amico e membro del nucleo"
+            },
+            "friendSearch": "Cerca un amico o un membro",
+            "friendNoResults": "Nessun amico o membro trovato",
+            "noFriends": "Aggiunga un amico o un membro del nucleo per attribuirgli un debito.",
             "noTransaction": "Nessuna",
             "transactionSearch": "Cerca una spesa",
             "transactionNoResults": "Nessuna spesa trovata",
@@ -6811,7 +6857,7 @@
             "currencyFromTransactionHint": "Valuta della spesa collegata.",
             "currencyDefaultHint": "Predefinita: {currency}.",
             "errors": {
-                "friendRequired": "Scelga l'amico che le deve questa somma.",
+                "friendRequired": "Scelga la persona che le deve questa somma.",
                 "labelRequired": "Senza spesa collegata la descrizione è obbligatoria.",
                 "labelTooLong": "La descrizione supera 150 caratteri.",
                 "amountInvalid": "Importo non valido.",
@@ -6857,11 +6903,11 @@
         },
         "cancelModal": {
             "title": "Annullare questo debito?",
-            "body": "Il suo amico non le dovrà più nulla per questo debito. Resterà visibile come annullato."
+            "body": "Questa persona non le dovrà più nulla per questo debito. Resterà visibile come annullato."
         },
         "deleteModal": {
             "title": "Eliminare questo debito?",
-            "body": "Il debito scomparirà per lei e per il suo amico. Questa azione è definitiva."
+            "body": "Il debito scomparirà per lei e per l'altra persona. Questa azione è definitiva."
         },
         "errors": {
             "notFound": "Debito non trovato."
@@ -6877,6 +6923,16 @@
             "subtitle": "Scelga l'anno e il Cantone, poi indichi chi dichiara. Tutto resta modificabile in seguito.",
             "person1": "Persona 1",
             "person2": "Persona 2"
+        },
+        "joint": {
+            "label": "Dichiarazione congiunta",
+            "hint": "Un altro adulto del nucleo deve accettare. Prima di allora i suoi conti non vengono letti.",
+            "partner": "Secondo adulto",
+            "banner": "Le viene proposta una dichiarazione congiunta per il {year} ({canton}).",
+            "accept": "Accetta",
+            "refuse": "Rifiuta",
+            "waiting": "In attesa dell'altro adulto.",
+            "frozen": "Questa dichiarazione congiunta è bloccata. Non viene ricopiata."
         },
         "importExisting": "Importa una dichiarazione esistente",
         "actions": {

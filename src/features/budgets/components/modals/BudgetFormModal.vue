@@ -55,10 +55,12 @@ const open = computed({
 
 const expenseCategoryItems = computed(() => {
     const allowed = new Set(['depense', 'mixte']);
-    const roots = categoriesStore.items.filter((item) => allowed.has(item.type));
+    const family = form.family === true;
+    const sameScope = (item: { isFamily?: boolean }) => (item.isFamily === true) === family;
+    const roots = categoriesStore.items.filter((item) => allowed.has(item.type) && sameScope(item));
     const filtered = roots.map((root) => ({
         ...root,
-        children: (root.children ?? []).filter((child) => allowed.has(child.type))
+        children: (root.children ?? []).filter((child) => allowed.has(child.type) && sameScope(child))
     }));
     return categorySelectItems(filtered, { noneTitle: t('budgetsPage.form.allExpenses') });
 });
@@ -74,10 +76,10 @@ const categoryTypes = computed(() => {
 const familyShared = computed({
     get: () => form.family === true,
     set: (value: boolean) => {
+        const wasFamily = form.family === true;
         form.family = value;
+        if (wasFamily !== value) form.categoryPublicId = '';
         if (!value) return;
-        // budget commun : sans catégorie, devise du foyer par défaut
-        form.categoryPublicId = '';
         const currency = sharing.currency.value;
         if (currency && isBudgetCurrency(currency)) form.currency = currency;
     }

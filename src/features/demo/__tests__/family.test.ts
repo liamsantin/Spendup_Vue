@@ -240,5 +240,38 @@ describe('ressources communes de la démo (phase 6)', () => {
         ).toBe(false);
         const personal = demoDb().accounts.find((a) => !a.isPrimary && a.isActive)!;
         expect(statusOf(() => call('POST', `/api/accounts/${personal.publicId}/family`))).toBe(400);
+        expect(call<{ household: unknown }>('GET', '/api/net-worth').household).toBeNull();
+        expect(statusOf(() => call('GET', '/api/net-worth?scope=foyer'))).toBe(404);
+    });
+
+    it('le patrimoine personnel exclut le compte du foyer, que le bloc foyer reprend', () => {
+        call('POST', '/api/accounts', { name: 'Commun', type: 'courant', initialBalance: 1000, family: true });
+        const worth = call<{ totalAccounts: number; household: { totalAccounts: number; netWorth: number } | null }>(
+            'GET',
+            '/api/net-worth'
+        );
+        const personal = call<{ totalAccounts: number }>('GET', '/api/net-worth?scope=personnel');
+        expect(worth.household?.totalAccounts).toBe(1000);
+        expect(personal.totalAccounts).toBe(worth.totalAccounts);
+        expect(worth.totalAccounts).not.toBe(worth.household?.totalAccounts);
+    });
+
+    it('une dette envers un membre qui n’est pas un ami est acceptée', () => {
+        demoDb().family?.members.push({
+            memberPublicId: 'FAMMNEW',
+            userPublicId: 'FRDNEW1',
+            role: 'membre',
+            status: 'active',
+            joinedVia: 'code',
+            joinedAt: '2026-04-01',
+            invitedById: null,
+            invitedAt: null
+        });
+        const debt = call<{ counterpart: { publicId: string } }>('POST', '/api/shared-debts', {
+            debtorUserPublicId: 'FRDNEW1',
+            label: 'Courses',
+            amount: 40
+        });
+        expect(debt.counterpart.publicId).toBe('FRDNEW1');
     });
 });

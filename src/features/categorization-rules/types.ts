@@ -19,6 +19,8 @@ export type CategorizationRule = {
     /** 0..1000. */
     priority: number;
     isActive: boolean;
+    /** Règle du foyer. Absent ou faux : plan personnel. */
+    isFamily?: boolean;
     createdAt: string;
     updatedAt: string;
 };
@@ -41,6 +43,8 @@ export type CategorizationRulePayload = {
     taxNature: string | null;
     priority: number;
     isActive: boolean;
+    /** `true` : règle du foyer, réservée à un responsable. */
+    family?: boolean;
 };
 
 /** Sans `rulePublicId` : toutes les règles actives. `dryRun` compte sans écrire. */

@@ -24,6 +24,10 @@ export type FileDto = {
     syncExcluded?: boolean;
     /** Poste qui détient le contenu quand il est `local_only`. */
     localDevice?: FileDeviceRef | null;
+    /** Fichier du dossier du foyer. */
+    isFamily?: boolean;
+    /** L'auteur ou un responsable peut retirer ou modifier un fichier du dossier. */
+    canWithdraw?: boolean;
 };
 
 export type FileContentLocation = 'online' | 'local_only';
@@ -63,6 +67,8 @@ export type FileListDto = {
 export type ListFilesQuery = {
     page?: number;
     pageSize?: number;
+    /** `foyer` : dossier du foyer. Absent : fichiers personnels. */
+    scope?: 'personnel' | 'foyer';
 };
 
 export type UpdateFileRequest = {

@@ -40,6 +40,11 @@ const AppRoutes: RouteRecordRaw = {
             component: () => import('@/views/app/friends/AppFriendsPage.vue')
         },
         {
+            name: 'AppShares',
+            path: 'partages',
+            component: () => import('@/views/app/partages/AppSharesPage.vue')
+        },
+        {
             name: 'AppFamily',
             path: 'foyer',
             component: () => import('@/views/app/foyer/AppFamilyPage.vue')

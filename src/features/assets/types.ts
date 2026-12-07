@@ -162,6 +162,8 @@ export type Asset = {
     realEstate: RealEstateResponse | null;
     createdAt: string;
     updatedAt: string | null;
+    /** Bien du foyer. Absent sur les réponses antérieures : traité comme personnel. */
+    isFamily?: boolean;
 };
 
 export type AssetsListResult = {
@@ -197,6 +199,8 @@ export type CreateAssetPayload = AssetDetailsPayload & {
     acquisitionPrice?: number | null;
     description?: string | null;
     notes?: string | null;
+    /** Création seulement. Éteint par défaut. */
+    family?: boolean;
 };
 
 /** PUT état complet : sans `type`, avec `currency` (égale à la devise stockée) et `isActive`. */

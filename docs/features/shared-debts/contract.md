@@ -6,17 +6,17 @@
 
 ## Boundaries
 
-| Couche   | Détail                                                                                                                                                         |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Route    | `/app/patrimoine/dettes/amis` (onglet « amis » de la page Dettes) ; `/app/patrimoine/dettes/amis/:publicId` ouvre la fiche. Query `role`, `status`, `q`.       |
-| Nav      | Sidebar **Patrimoine** → **Dettes** → onglet de module « amis »                                                                                                |
-| UI       | `SharedDebtsPanel` (pas de view propre) rendu par la page Dettes, qui appelle `openCreate()` (`defineExpose`)                                                  |
-| Store    | `useSharedDebtsStore` (state · crud · realtime · lifecycle)                                                                                                    |
-| API      | `sharedDebtsApi` via **`fetchWrapper`** ; dépenses candidates via `transactionsApi.list` (dans le store)                                                       |
-| Droits   | Le **créancier** crée et mute ; le **débiteur** lit seulement (aucun bouton d’action côté débiteur). Débiteur = ami **accepté**, non bloqué, différent de soi. |
-| Realtime | `sharedDebtChanged` (créancier **et** débiteur, acteur inclus)                                                                                                 |
+| Couche   | Détail                                                                                                                                                                                       |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Route    | `/app/patrimoine/dettes/amis` (onglet « amis » de la page Dettes) ; `/app/patrimoine/dettes/amis/:publicId` ouvre la fiche. Query `role`, `status`, `q`.                                     |
+| Nav      | Sidebar **Patrimoine** → **Dettes** → onglet de module « amis »                                                                                                                              |
+| UI       | `SharedDebtsPanel` (pas de view propre) rendu par la page Dettes, qui appelle `openCreate()` (`defineExpose`)                                                                                |
+| Store    | `useSharedDebtsStore` (state · crud · realtime · lifecycle)                                                                                                                                  |
+| API      | `sharedDebtsApi` via **`fetchWrapper`** ; dépenses candidates via `transactionsApi.list` (dans le store)                                                                                     |
+| Droits   | Le **créancier** crée et mute ; le **débiteur** lit seulement (aucun bouton d’action côté débiteur). Débiteur = ami **accepté** non bloqué, ou membre actif du même foyer, différent de soi. |
+| Realtime | `sharedDebtChanged` (créancier **et** débiteur, acteur inclus)                                                                                                                               |
 
-« J’ai payé pour deux » : le créancier crée une dette vers un ami, éventuellement rattachée à une de ses **dépenses**. Chemins : `sharedDebtDetailPath` / `sharedDebtPublicIdFromPath` dans `@/features/liabilities/paths`.
+« J’ai payé pour deux » : le créancier crée une dette vers un ami ou un membre du foyer, éventuellement rattachée à une de ses **dépenses**. Le choix du débiteur marque « Ami », « Membre du foyer » ou les deux. Chemins : `sharedDebtDetailPath` / `sharedDebtPublicIdFromPath` dans `@/features/liabilities/paths`.
 
 ## HTTP
 
@@ -42,7 +42,7 @@ Totaux de liste (`totalOwedToMe`, `totalIOwe`, `currency`) : jamais recalculés 
 
 ## Règles (front)
 
-- Création : ami obligatoire, montant > 0, libellé obligatoire **sans** transaction (max 150), échéance `yyyy-MM-dd` optionnelle. Avec transaction : devise = celle de la transaction, libellé vide → libellé de la transaction. Devise vide → `null` (settings).
+- Création : débiteur obligatoire (ami ou membre du foyer), montant > 0, libellé obligatoire **sans** transaction (max 150), échéance `yyyy-MM-dd` optionnelle. Avec transaction : devise = celle de la transaction, libellé vide → libellé de la transaction. Devise vide → `null` (settings).
 - Édition (`canEditSharedDebt`) : créancier, dette ouverte, `repaidAmount === 0`. Seuls libellé, montant, échéance.
 - Remboursement (`canSettleSharedDebt`) : montant ∈ ]0, restant] (vide = tout le restant), date ≤ aujourd’hui (fuseau settings).
 - Annulation (`canCancelSharedDebt`) : dette ouverte, avec confirmation. Suppression (`canDeleteSharedDebt`) : créancier, toujours, avec confirmation.

@@ -24,6 +24,8 @@ export type Category = {
     taxNature?: string | null;
     /** Type de dépense (obligatoire, plaisir, épargne), facultatif. */
     spendingKind?: SpendingKind | null;
+    /** Catégorie du foyer. Absente ou fausse : plan personnel. */
+    isFamily?: boolean;
 };
 
 export type CategoryList = {
@@ -43,6 +45,7 @@ export type CreateCategoryPayload = {
     parentPublicId?: string | null;
     taxNature?: string | null;
     spendingKind?: SpendingKind | null;
+    family?: boolean;
 };
 
 export type UpdateCategoryPayload = {

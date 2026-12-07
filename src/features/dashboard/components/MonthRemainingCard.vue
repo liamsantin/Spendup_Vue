@@ -14,6 +14,7 @@ import { DASHBOARD_MASKED_AMOUNT } from '@/features/dashboard/format';
 import { spendingSegments } from '@/features/dashboard/insights';
 import { MONTH_PATH, SPENDING_KIND_COLORS } from '@/features/dashboard/month-page';
 import { useMonthInsights } from '@/features/dashboard/composables/useMonthInsights';
+import { useFlowScope } from '@/features/dashboard/flow-scope';
 import { useFinancialMonth } from '@/features/dashboard/composables/useFinancialMonth';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
@@ -23,7 +24,8 @@ const { t, locale } = useI18n();
 
 // mois financier des réglages (jour de début), le mois civil par défaut
 const { currentMonth: month } = useFinancialMonth();
-const { data, loading, failed, reload } = useMonthInsights(month, toRef(props, 'currency'));
+const { apiScope } = useFlowScope();
+const { data, loading, failed, reload } = useMonthInsights(month, toRef(props, 'currency'), apiScope);
 
 function money(amount: number): string {
     if (props.hideAmounts) return DASHBOARD_MASKED_AMOUNT;

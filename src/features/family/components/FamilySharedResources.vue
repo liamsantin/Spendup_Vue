@@ -3,7 +3,7 @@
  * Section « En commun » de /app/foyer (phase 6) : soldes des comptes communs, budgets communs du mois, objectifs communs.
  * Propriétaire et admins : créer un compte, un budget ou un objectif commun, ou mettre en commun un de leurs comptes.
  */
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { bankPayloadFields } from '@/features/accounts/account-form-payload';
@@ -18,6 +18,7 @@ import { useFamilyStore } from '@/features/family/stores/family-store';
 import { savingsGoalsApi } from '@/features/savings-goals/api';
 import type { SavingsGoal } from '@/features/savings-goals/types';
 import { useNotificationsStore } from '@/features/notifications';
+import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 
@@ -38,6 +39,7 @@ const name = ref('');
 const amount = ref<string>('');
 /** Compte courant : banque obligatoire (API). Référentiel seulement : la banque est rattachée au propriétaire du foyer. */
 const bank = ref<BankChoice | null>(null);
+const holding = ref<{ publicId: string; name: string; action: 'convertir' | 'detacher' | '' }[]>([]);
 const moveId = ref<string | null>(null);
 
 const canManage = computed(() => store.family?.permissions.canManageResources === true);
@@ -129,10 +131,36 @@ async function create() {
     }
 }
 
+watch(moveId, async (id) => {
+    holding.value = [];
+    if (!id) return;
+    try {
+        const [expenses, incomes] = await Promise.all([
+            recurringExpensesApi.list({ accountPublicId: id, pageSize: 200 }),
+            recurringIncomesApi.list({ accountPublicId: id, pageSize: 200 })
+        ]);
+        holding.value = [...expenses.items, ...incomes.items].map((item) => ({
+            publicId: item.publicId,
+            name: item.name,
+            action: ''
+        }));
+    } catch {
+        holding.value = [];
+    }
+});
+
 async function move() {
     const id = moveId.value;
     if (!id) return;
-    if (await act(() => accountsApi.moveToFamily(id))) moveId.value = null;
+    if (holding.value.some((item) => !item.action)) return;
+    const recurrences = holding.value.map((item) => ({
+        publicId: item.publicId,
+        action: item.action as 'convertir' | 'detacher'
+    }));
+    if (await act(() => accountsApi.moveToFamily(id, recurrences))) {
+        moveId.value = null;
+        holding.value = [];
+    }
 }
 
 // Temps réel : un autre membre crée, modifie ou alimente une ressource commune → rechargement groupé.
@@ -256,10 +284,26 @@ onBeforeUnmount(() => {
                         :label="t('familyPage.shared.moveLabel')"
                         hide-details
                     />
-                    <button type="button" class="su-btn" :disabled="!moveId || busy" @click="move">
+                    <button type="button" class="su-btn" :disabled="!moveId || busy || holding.some((item) => !item.action)" @click="move">
                         {{ t('familyPage.shared.move') }}
                     </button>
                 </div>
+                <ul v-if="holding.length" class="family-shared__choices" data-test="family-shared-move-recurrences">
+                    <li v-for="item in holding" :key="item.publicId">
+                        <span>{{ item.name }}</span>
+                        <AppSelect
+                            v-model="item.action"
+                            :items="[
+                                { title: t('familyPage.shared.convert'), value: 'convertir' },
+                                { title: t('familyPage.shared.detach'), value: 'detacher' }
+                            ]"
+                            item-title="title"
+                            item-value="value"
+                            :label="item.name"
+                            hide-details
+                        />
+                    </li>
+                </ul>
                 <p class="family-shared__muted">{{ t('familyPage.shared.moveHint') }}</p>
             </div>
         </template>
@@ -325,6 +369,20 @@ onBeforeUnmount(() => {
     margin: 6px 0 0;
     color: var(--gray);
     font-size: 13px;
+}
+
+.family-shared__choices {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.family-shared__choices li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
 }
 
 .family-shared__error {

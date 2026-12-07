@@ -83,8 +83,15 @@ export function demoMonthInsights(
     month: string | null,
     currency: string | null,
     through: string | null = null,
-    startDay: number = db.settings.financialMonthStartDay
+    startDay: number = db.settings.financialMonthStartDay,
+    scope: string | null = null
 ): MonthInsights {
+    const token = scope?.trim().toLowerCase() || 'visible';
+    if (token !== 'visible' && token !== 'personnel' && token !== 'foyer') {
+        throw new AppError('Périmètre invalide (visible, personnel, foyer).', 400);
+    }
+    if (token === 'foyer' && !db.family) throw new AppError('Foyer introuvable.', 404);
+
     const now = new Date();
     const todayYmd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const key = month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month) ? month : financialMonthOf(todayYmd, startDay);
@@ -101,12 +108,17 @@ export function demoMonthInsights(
     const kindOf = (categoryPublicId: string | null | undefined): MonthSpendingKind =>
         (categoryPublicId && kinds.get(categoryPublicId)) || 'nonClasse';
     const accountType = new Map(db.accounts.map((a) => [a.publicId, a.type]));
+    const familyAccounts = new Set(db.accounts.filter((a) => a.isFamily).map((a) => a.publicId));
+    const onFamily = (tx: DemoDb['transactions'][number]) => tx.movements.some((m) => familyAccounts.has(m.accountPublicId));
     const inMonth = (date: string) => date >= from && date <= to;
 
     const flows: Flow[] = [];
     let savingsTransfers = 0;
     for (const tx of db.transactions) {
         if (!inMonth(tx.operationDate) || tx.amount == null) continue;
+        const family = onFamily(tx);
+        if (token === 'personnel' && family) continue;
+        if (token === 'foyer' && !family) continue;
         const amount = Math.abs(tx.amount);
         const counterpart = internalCounterpart(db, tx);
         if (counterpart) {
@@ -151,8 +163,10 @@ export function demoMonthInsights(
         }
     }
 
+    const plannedInScope = (item: { isFamily?: boolean }) =>
+        token === 'foyer' ? item.isFamily === true : token === 'personnel' ? item.isFamily !== true : true;
     for (const expense of db.recurringExpenses) {
-        if (!expense.isActive) continue;
+        if (!expense.isActive || !plannedInScope(expense)) continue;
         for (const due of db.expenseDues[expense.publicId] ?? []) {
             if (!OPEN_EXPENSE.has(due.status) || due.transactionPublicId || !inMonth(due.scheduledAt)) continue;
             flows.push({
@@ -165,7 +179,7 @@ export function demoMonthInsights(
         }
     }
     for (const income of db.recurringIncomes) {
-        if (!income.isActive) continue;
+        if (!income.isActive || !plannedInScope(income)) continue;
         for (const due of db.incomeDues[income.publicId] ?? []) {
             if (!OPEN_INCOME.has(due.status) || due.transactionPublicId || !inMonth(due.scheduledAt)) continue;
             flows.push({
@@ -218,7 +232,7 @@ export function demoMonthInsights(
  * `GET /api/forecasts/year` du mode démo : le constaté et les échéances ouvertes de chaque mois (calcul de M1).
  * Approximation : pas de budget ni de moyenne pour les mois futurs, les échéances prévues sont regroupées en une ligne.
  */
-export function demoYearForecast(db: DemoDb, year: string | null, currency: string | null): YearForecast {
+export function demoYearForecast(db: DemoDb, year: string | null, currency: string | null, scope: string | null = null): YearForecast {
     const now = new Date();
     const target = year && /^\d{4}$/.test(year) ? Number(year) : now.getFullYear();
     if (target < 1900 || target > 2200) throw new AppError('Année invalide.', 400);
@@ -230,7 +244,7 @@ export function demoYearForecast(db: DemoDb, year: string | null, currency: stri
     const months: ForecastMonth[] = [];
     for (let m = 1; m <= 12; m++) {
         const key = `${target}-${String(m).padStart(2, '0')}`;
-        const insights = demoMonthInsights(db, key, main, null, 1);
+        const insights = demoMonthInsights(db, key, main, null, 1, scope);
         main = insights.currency;
         const lines: ForecastLine[] = [];
         const add = (partial: Partial<ForecastLine> & Pick<ForecastLine, 'direction' | 'amount' | 'source'>) =>

@@ -185,7 +185,14 @@ const paymentMethodItems = computed(() => {
 
 // arbre complet filtré ici : le formulaire ne change plus la liste active du store (filtres de la page derrière)
 const categoryItems = computed(() => {
-    const roots = filterCategoryTreeByType(categoriesStore.tree, form.type);
+    const familyOnly = sourceAccount.value?.isFamily === true;
+    const scoped = categoriesStore.tree
+        .filter((item) => (item.isFamily === true) === familyOnly)
+        .map((item) => ({
+            ...item,
+            children: item.children.filter((child) => (child.isFamily === true) === familyOnly)
+        }));
+    const roots = filterCategoryTreeByType(scoped, form.type);
     const items = categorySelectItems(roots, { noneTitle: t('transactionsPage.form.noCategory') });
     const selected = form.categoryPublicId;
     if (selected && !items.some((item) => item.value === selected)) {
@@ -831,6 +838,9 @@ function onOpenAttachment(file: TransactionFile) {
             {{ t('transactionsPage.form.receipt.nothing') }}
         </AppAlert>
 
+        <AppAlert v-if="sourceAccount?.isFamily" type="info" class="mb-4">
+            {{ t('sharesPage.familyClass') }}
+        </AppAlert>
         <template #panel-operation>
             <AppModalPanelScroll>
                 <TransactionForm

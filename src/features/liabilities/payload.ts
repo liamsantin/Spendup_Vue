@@ -48,6 +48,8 @@ export type LiabilityFormFields = {
     amortizationPerDue: string;
     /** Édition : interrupteur « Annulé ». */
     cancel: boolean;
+    /** Création : passif du foyer. Ignoré à l'édition. */
+    family: boolean;
 };
 
 export type LiabilityRemainingAmountFields = {
@@ -95,7 +97,8 @@ export function emptyLiabilityFormFields(
         residualValue: '',
         recurringExpensePublicId: '',
         amortizationPerDue: '',
-        cancel: false
+        cancel: false,
+        family: false
     };
 }
 
@@ -114,7 +117,8 @@ export function liabilityToFormFields(liability: Liability): LiabilityFormFields
         residualValue: liability.residualValue == null ? '' : String(liability.residualValue),
         recurringExpensePublicId: liability.recurringExpensePublicId ?? '',
         amortizationPerDue: liability.amortizationPerDue == null ? '' : String(liability.amortizationPerDue),
-        cancel: liability.status === 'annule'
+        cancel: liability.status === 'annule',
+        family: false
     };
 }
 
@@ -240,7 +244,8 @@ export function buildCreateLiabilityPayload(fields: LiabilityFormFields): BuildL
             assetPublicId: common.assetPublicId,
             residualValue: common.residualValue,
             recurringExpensePublicId: common.recurringExpensePublicId,
-            amortizationPerDue: common.amortizationPerDue
+            amortizationPerDue: common.amortizationPerDue,
+            family: fields.family
         }
     };
 }

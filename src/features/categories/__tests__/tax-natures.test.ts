@@ -6,7 +6,7 @@ import type { Category } from '@/features/categories/types';
 import fr from '@/utils/locales/fr.json';
 import en from '@/utils/locales/en.json';
 
-const base = { name: 'Dentiste', type: 'depense' as const, color: null, icone: '', parentPublicId: '' };
+const base = { name: 'Dentiste', type: 'depense' as const, color: null, icone: '', parentPublicId: '', family: false };
 
 function category(taxNature: string | null): Category {
     return {

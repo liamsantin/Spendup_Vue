@@ -13,6 +13,7 @@ import type {
 import type { CreatePaymentMethodPayload, UpdatePaymentMethodPayload } from '@/features/payment-methods/types';
 import type { CreateTierPayload, TierBankPayload, UpdateTierPayload } from '@/features/tiers/types';
 import type { Budget, BudgetRollover, CreateBudgetPayload, UpdateBudgetPayload } from '@/features/budgets/types';
+import type { CategorizationRule, CategorizationRuleSens } from '@/features/categorization-rules/types';
 import type { CreateCategoryPayload, UpdateCategoryPayload } from '@/features/categories/types';
 import type { CreateSavingsGoalPayload, UpdateSavingsGoalPayload } from '@/features/savings-goals/types';
 import type { CreateTransactionPayload, UpdateTransactionPayload } from '@/features/transactions/types';
@@ -230,7 +231,9 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     }
     const accountAction = match(path, '/api/accounts/:id/:action');
     if (accountAction && method === 'POST' && accountAction.action === 'primary') return ok(setPrimary(accountAction.id));
-    if (accountAction && method === 'POST' && accountAction.action === 'family') return ok(moveAccountToFamily(accountAction.id));
+    if (accountAction && method === 'POST' && accountAction.action === 'family') {
+        return ok(moveAccountToFamily(accountAction.id, body as { recurrences?: { publicId?: string; action?: string }[] } | null));
+    }
     if (accountAction && method === 'POST' && (accountAction.action === 'archive' || accountAction.action === 'restore')) {
         return ok(setActive(accountAction.id, accountAction.action === 'restore'));
     }
@@ -278,8 +281,19 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (path === '/api/tax-natures/suggest-from-rules' && method === 'GET')
         return ok({ taxNature: null, rulePublicId: null, ruleName: null });
     if (path === '/api/insights/month' && method === 'GET')
-        return ok(demoMonthInsights(db, query.get('month'), query.get('currency'), query.get('to')));
-    if (path === '/api/forecasts/year' && method === 'GET') return ok(demoYearForecast(db, query.get('year'), query.get('currency')));
+        return ok(
+            demoMonthInsights(
+                db,
+                query.get('month'),
+                query.get('currency'),
+                query.get('to'),
+                db.settings.financialMonthStartDay,
+                query.get('scope')
+            )
+        );
+    if (path === '/api/forecasts/year' && method === 'GET') {
+        return ok(demoYearForecast(db, query.get('year'), query.get('currency'), query.get('scope')));
+    }
     if (path === '/api/insurance/lamal-comparison/context' && method === 'GET')
         return ok(demoLamalContext(db, query.get('year') ? Number(query.get('year')) : null, query.get('child') === 'true'));
     if (path === '/api/insurance/lamal-comparison' && method === 'POST') return ok(demoLamalCompare(body as LamalComparisonRequest));
@@ -352,7 +366,10 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     const assetResult = dispatchAsset(method, path, query, body);
     if (assetResult) return assetResult;
 
-    if (path === '/api/net-worth' && method === 'GET') return ok(netWorthOverview());
+    if (path === '/api/net-worth' && method === 'GET') {
+        if (query.get('scope') === 'foyer' && db.family == null) notFound('Foyer introuvable.');
+        return ok(netWorthOverview(query.get('scope')));
+    }
     if (path === '/api/net-worth/snapshots' && method === 'GET') return ok({ items: netWorthSnapshots() });
     if (path === '/api/net-worth/snapshots' && method === 'POST') {
         const current = netWorthSnapshots().at(-1) ?? null;
@@ -378,8 +395,14 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
         return noContent();
     }
 
-    // Règles de catégorisation : aucune dans la démo, la création demande un compte.
-    if (path === '/api/categorization-rules' && method === 'GET') return ok({ items: [], totalCount: 0 });
+    if (path === '/api/categorization-rules' && method === 'GET') return ok(listRules());
+    if (path === '/api/categorization-rules' && method === 'POST') return ok(createRule(body));
+    const ruleId = match(path, '/api/categorization-rules/:id');
+    if (ruleId && method === 'PUT') return ok(updateRule(ruleId.id, body));
+    if (ruleId && method === 'DELETE') {
+        removeRule(ruleId.id);
+        return noContent();
+    }
     if (path.startsWith('/api/categorization-rules')) locked();
 
     if (path === '/api/tags' && method === 'GET') return ok({ items: db.tags, totalCount: db.tags.length });
@@ -473,13 +496,31 @@ function createAccount(body: CreateAccountPayload) {
     return created;
 }
 
-/** Démo : met un compte en commun (mêmes refus principaux que l'API : sans foyer, compte principal, déjà commun). */
-function moveAccountToFamily(id: string) {
+/** Démo : met un compte en commun. Chaque récurrence qui le retient est convertie ou détachée. */
+function moveAccountToFamily(id: string, body: { recurrences?: { publicId?: string; action?: string }[] } | null) {
     const db = demoDb();
     const account = findAccount(id);
     if (!db.family) throw new AppError('Vous n’êtes membre d’aucun foyer.', 400);
     if (account.isFamily) throw new AppError('Ce compte est déjà un compte du foyer.', 400);
     if (account.isPrimary) throw new AppError('Impossible de mettre en commun le compte principal.', 400);
+    const holding = [
+        ...db.recurringExpenses.filter((item) => item.accountPublicId === id || item.targetAccountPublicId === id),
+        ...db.recurringIncomes.filter((item) => item.accountPublicId === id)
+    ];
+    const choices = new Map((body?.recurrences ?? []).map((choice) => [choice.publicId ?? '', (choice.action ?? '').toLowerCase()]));
+    const missing = holding.filter((item) => choices.get(item.publicId) !== 'convertir' && choices.get(item.publicId) !== 'detacher');
+    if (missing.length) {
+        throw new AppError(
+            'Ce compte est retenu par des récurrences. Pour chacune, choisissez de la convertir au foyer ou de la détacher : ' +
+                missing.map((item) => item.name).join(', ') +
+                '.',
+            400
+        );
+    }
+    for (const item of holding) {
+        if (choices.get(item.publicId) === 'convertir') item.isFamily = true;
+        else if (item.accountPublicId === id) item.accountPublicId = '';
+    }
     account.isFamily = true;
     account.familyCanManage = true;
     account.updatedAt = stamp();
@@ -569,7 +610,7 @@ function listTransactions(query: URLSearchParams) {
         const { inScope, inCategory } = budgetMatchers(db, budget);
         const out = query.get('budgetScope') === 'out';
         // « out » : dépenses de la période qu'on peut ajouter à un budget personnel catégorisé
-        const canAdd = !budget.isFamily && !!budget.categoryPublicId;
+        const canAdd = !!budget.categoryPublicId;
         items = items.filter(
             (tx) =>
                 tx.type === 'depense' && inScope(tx) && (out ? canAdd && !inCategory(tx.categoryPublicId) : inCategory(tx.categoryPublicId))
@@ -682,12 +723,22 @@ function removeTransaction(id: string) {
 function dispatchFiles(method: string, path: string, query: URLSearchParams, body: unknown): DemoResult | null {
     if (path === '/api/files/usage' && method === 'GET') return ok(demoFileUsage());
     if (path === '/api/files/changes' && method === 'GET') {
-        return ok({ items: demoDb().files, deletedPublicIds: [], serverTime: new Date().toISOString() });
+        return ok({
+            items: demoDb().files.filter((file) => file.isFamily !== true),
+            deletedPublicIds: [],
+            serverTime: new Date().toISOString()
+        });
     }
-    if (path === '/api/files' && method === 'GET') return ok(pageOf(demoDb().files, query));
+    if (path === '/api/files' && method === 'GET') {
+        const foyer = query.get('scope') === 'foyer';
+        const items = demoDb().files.filter((file) => (foyer ? file.isFamily === true : file.isFamily !== true));
+        return ok(pageOf(items, query));
+    }
     if (path === '/api/files' && method === 'POST') {
-        const preferred = typeof FormData !== 'undefined' && body instanceof FormData ? body.get('publicId') : null;
-        return ok(uploadDemoFile(readUploadedFile(body), typeof preferred === 'string' ? preferred : null));
+        const form = typeof FormData !== 'undefined' && body instanceof FormData ? body : null;
+        const preferred = form ? form.get('publicId') : null;
+        const family = form?.get('family') === 'true';
+        return ok(uploadDemoFile(readUploadedFile(body), typeof preferred === 'string' ? preferred : null, family));
     }
     const content = match(path, '/api/files/:id/content');
     if (content && method === 'GET') return ok(demoFileContent(content.id));
@@ -946,9 +997,18 @@ function findExpense(id: string) {
     return item;
 }
 
+function assertRecurrenceAccount(family: boolean, accountPublicId: string) {
+    const account = demoDb().accounts.find((row) => row.publicId === accountPublicId);
+    if (!account) return;
+    if (family && !demoDb().family) throw new AppError('Vous n’êtes membre d’aucun foyer.', 400);
+    if (family && account.isFamily !== true) throw new AppError('Une récurrence du foyer exige un compte du foyer.', 400);
+    if (!family && account.isFamily === true) throw new AppError('Une récurrence personnelle ne peut pas viser un compte du foyer.', 400);
+}
+
 function createExpense(body: CreateRecurringExpensePayload) {
     const db = demoDb();
-    const created = expenseFromPayload(createPublicId(), body);
+    assertRecurrenceAccount(body.family === true && db.family != null, body.accountPublicId);
+    const created = expenseFromPayload(createPublicId(), { ...body, family: body.family === true && db.family != null });
     const dues = duesFromExpense(created);
     db.expenseDues[created.publicId] = dues;
     refreshExpenseUpcoming(created, dues);
@@ -958,7 +1018,8 @@ function createExpense(body: CreateRecurringExpensePayload) {
 
 function updateExpense(id: string, body: CreateRecurringExpensePayload) {
     const current = findExpense(id);
-    const next = expenseFromPayload(id, body);
+    assertRecurrenceAccount(current.isFamily === true, body.accountPublicId);
+    const next = expenseFromPayload(id, { ...body, family: current.isFamily === true });
     next.createdAt = current.createdAt;
     next.updatedAt = stamp();
     // Un PUT sans fiche conserve la fiche existante (comme l'API) tant que la charge reste une assurance.
@@ -1002,7 +1063,9 @@ function findIncome(id: string) {
 
 function createIncome(body: CreateRecurringIncomePayload) {
     const db = demoDb();
-    const created = incomeFromPayload(createPublicId(), body);
+    const family = body.family === true && db.family != null;
+    assertRecurrenceAccount(family, body.accountPublicId);
+    const created = incomeFromPayload(createPublicId(), { ...body, family });
     const dues = duesFromIncome(created);
     db.incomeDues[created.publicId] = dues;
     refreshIncomeUpcoming(created, dues);
@@ -1012,7 +1075,8 @@ function createIncome(body: CreateRecurringIncomePayload) {
 
 function updateIncome(id: string, body: CreateRecurringIncomePayload) {
     const current = findIncome(id);
-    const next = incomeFromPayload(id, body);
+    assertRecurrenceAccount(current.isFamily === true, body.accountPublicId);
+    const next = incomeFromPayload(id, { ...body, family: current.isFamily === true });
     next.createdAt = current.createdAt;
     next.updatedAt = stamp();
     const dues = duesFromIncome(next);
@@ -1092,6 +1156,56 @@ function bankFromPayload(bank: TierBankPayload | null) {
     return { bankPublicId: null, bankName: null, bic: bank.bic, iid: bank.iid, countryCode: 'CH' as const };
 }
 
+function listRules() {
+    const items = demoDb().categorizationRules;
+    return { items, totalCount: items.length };
+}
+
+function ruleFrom(body: unknown, current?: CategorizationRule): CategorizationRule {
+    const raw = body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
+    const name = String(raw.name ?? current?.name ?? '').trim();
+    const labelContains = String(raw.labelContains ?? current?.labelContains ?? '').trim();
+    if (!name || !labelContains) throw new AppError('Le nom et le texte sont requis.', 400);
+    const sens = raw.sens === 'debit' || raw.sens === 'credit' || raw.sens === 'tous' ? raw.sens : (current?.sens ?? 'tous');
+    return {
+        publicId: current?.publicId ?? createPublicId(),
+        name,
+        labelContains,
+        minAmount: raw.minAmount == null ? (current?.minAmount ?? null) : Number(raw.minAmount),
+        maxAmount: raw.maxAmount == null ? (current?.maxAmount ?? null) : Number(raw.maxAmount),
+        sens: sens as CategorizationRuleSens,
+        categoryPublicId: (raw.categoryPublicId as string | null | undefined) ?? current?.categoryPublicId ?? null,
+        tierPublicId: (raw.tierPublicId as string | null | undefined) ?? current?.tierPublicId ?? null,
+        taxNature: (raw.taxNature as string | null | undefined) ?? current?.taxNature ?? null,
+        priority: raw.priority == null ? (current?.priority ?? 0) : Number(raw.priority) || 0,
+        isActive: raw.isActive == null ? (current?.isActive ?? true) : raw.isActive !== false,
+        isFamily: current?.isFamily ?? (raw.family === true && demoDb().family != null),
+        createdAt: current?.createdAt ?? stamp(),
+        updatedAt: stamp()
+    };
+}
+
+function createRule(body: unknown) {
+    const created = ruleFrom(body);
+    demoDb().categorizationRules.unshift(created);
+    return created;
+}
+
+function updateRule(id: string, body: unknown) {
+    const rules = demoDb().categorizationRules;
+    const index = rules.findIndex((item) => item.publicId === id);
+    if (index < 0) notFound('Règle introuvable.');
+    const next = ruleFrom(body, rules[index]);
+    rules[index] = next;
+    return next;
+}
+
+function removeRule(id: string) {
+    const rules = demoDb().categorizationRules;
+    if (!rules.some((item) => item.publicId === id)) notFound('Règle introuvable.');
+    demoDb().categorizationRules = rules.filter((item) => item.publicId !== id);
+}
+
 function createTier(body: CreateTierPayload) {
     const created = {
         publicId: body.publicId?.trim() || createPublicId(),
@@ -1107,6 +1221,7 @@ function createTier(body: CreateTierPayload) {
         organization: body.organization,
         bank: bankFromPayload(body.bank),
         donationEligible: body.donationEligible === true,
+        isFamily: body.family === true && demoDb().family != null,
         createdAt: stamp(),
         updatedAt: null
     };
@@ -1318,6 +1433,7 @@ function createCategory(body: CreateCategoryPayload) {
         parentPublicId: body.parentPublicId?.trim() || null,
         taxNature: body.taxNature?.trim() || null,
         spendingKind: body.spendingKind || null,
+        isFamily: body.family === true,
         createdAt: stamp(),
         updatedAt: null,
         children: [] as ReturnType<typeof findCategory>['children']
@@ -1385,7 +1501,20 @@ function demoRollover(mode: BudgetRollover, current: Budget | null, periodStart:
     return { rollover: mode, rolloverSince: since, carriedAmount: current?.carriedAmount ?? 0 };
 }
 
+function assertBudgetCategory(family: boolean, categoryPublicId: string | null | undefined) {
+    if (!categoryPublicId) return;
+    const category = findCategory(categoryPublicId);
+    if (family && category.isFamily !== true) {
+        throw new AppError("Un budget du foyer ne peut être rattaché qu'à une catégorie du foyer.", 400);
+    }
+    if (!family && category.isFamily === true) {
+        throw new AppError('Un budget personnel ne peut pas être rattaché à une catégorie du foyer.', 400);
+    }
+}
+
 function createBudget(body: CreateBudgetPayload) {
+    const family = body.family === true && demoDb().family != null;
+    assertBudgetCategory(family, body.categoryPublicId);
     const bounds = periodBounds(body.periode, body.startDate);
     const created = {
         publicId: createPublicId(),
@@ -1404,7 +1533,7 @@ function createBudget(body: CreateBudgetPayload) {
         isCurrent: true,
         createdAt: stamp(),
         updatedAt: null,
-        isFamily: body.family === true && demoDb().family != null,
+        isFamily: family,
         ...demoRollover(body.rollover ?? 'aucun', null, bounds.periodStart)
     };
     demoDb().budgets.push(created);
@@ -1414,6 +1543,7 @@ function createBudget(body: CreateBudgetPayload) {
 
 function updateBudget(id: string, body: UpdateBudgetPayload) {
     const item = findBudget(id);
+    assertBudgetCategory(item.isFamily === true, body.categoryPublicId);
     const bounds = periodBounds(body.periode, body.startDate);
     item.name = body.name;
     item.limitAmount = body.limitAmount;
@@ -1586,6 +1716,7 @@ function createAsset(body: CreateAssetPayload) {
         isActive: true,
         lastValuationDate: null,
         isValueFromAccount: false,
+        isFamily: body.family === true,
         ...blankAssetDetails(),
         createdAt: stamp(),
         updatedAt: null

@@ -347,7 +347,8 @@ export function createCategoriesCrud(state: CategoriesState) {
                             color: root.color ?? null,
                             icone: root.icone ?? '',
                             parentPublicId: '',
-                            spendingKind: (root.spendingKind ?? '') as SpendingKind | ''
+                            spendingKind: (root.spendingKind ?? '') as SpendingKind | '',
+                            family: false
                         },
                         treeRoots()
                     );
@@ -374,7 +375,8 @@ export function createCategoriesCrud(state: CategoriesState) {
                             icone: child.icone ?? '',
                             parentPublicId: parentPublicId ?? '',
                             taxNature: child.taxNature ?? '',
-                            spendingKind: (child.spendingKind ?? '') as SpendingKind | ''
+                            spendingKind: (child.spendingKind ?? '') as SpendingKind | '',
+                            family: false
                         },
                         treeRoots()
                     );

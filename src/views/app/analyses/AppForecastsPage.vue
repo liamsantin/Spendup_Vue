@@ -11,6 +11,8 @@ import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
 import { formatAccountBalance } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
 import { budgetDetailPath } from '@/features/budgets/paths';
+import FlowScopeFilter from '@/features/dashboard/components/FlowScopeFilter.vue';
+import { useFlowScope } from '@/features/dashboard/flow-scope';
 import { monthPageLocation } from '@/features/dashboard/month-page';
 import { DASHBOARD_MASKED_AMOUNT } from '@/features/dashboard/format';
 import {
@@ -34,6 +36,7 @@ const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const settings = useUserSettingsStore();
+const { apiScope } = useFlowScope();
 /** Mois constatés pris pour la moyenne des mois à venir (réglage `forecastAverageMonths`, appliqué par l'API). */
 const averageMonths = computed(() => userForecastAverageMonths());
 
@@ -53,7 +56,8 @@ async function load() {
     loading.value = true;
     failed.value = false;
     try {
-        const result = await forecastsApi.year(year.value, requestedCurrency.value);
+        const scope = apiScope.value;
+        const result = await forecastsApi.year(year.value, requestedCurrency.value, scope === 'visible' ? null : scope);
         if (ticket === seq) data.value = result;
     } catch {
         if (ticket === seq) {
@@ -65,7 +69,7 @@ async function load() {
     }
 }
 
-watch([year, requestedCurrency], () => {
+watch([year, requestedCurrency, apiScope], () => {
     openMonth.value = null;
     void load();
 });
@@ -142,6 +146,7 @@ function monthLink(month: ForecastMonth) {
 <template>
     <AppPageShell :title="t('forecastsPage.title')" :subtitle="t('forecastsPage.subtitle')">
         <div class="forecast">
+            <FlowScopeFilter />
             <nav class="forecast__nav" :aria-label="t('forecastsPage.title')">
                 <button
                     type="button"

@@ -24,6 +24,7 @@ import type { AppSortGroup } from '@/components/shared/dropdown-filter/sort-choi
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
 import FilePreview from '@/features/files/components/FilePreview.vue';
 import { FILE_SEARCH_MAX, FILE_SORT_DEFAULT, FilesDirectory, isFileSort, parseFileSort, useFilesStore } from '@/features/files';
+import { useFamilyStore } from '@/features/family/stores/family-store';
 import type { FileSort } from '@/features/files/format';
 import type { FileDto } from '@/features/files/types';
 
@@ -33,6 +34,8 @@ const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const store = useFilesStore();
+const familyStore = useFamilyStore();
+void familyStore.ensureFamily();
 const directoryRef = ref<{
     openPicker: () => void;
     openEdit: (file: FileDto) => void;
@@ -65,6 +68,7 @@ const listSort = computed({
 });
 
 const visibleCount = computed(() => directoryRef.value?.visibleCount ?? 0);
+const folder = computed<'personnel' | 'foyer'>(() => (queryString('folder') === 'foyer' && familyStore.hasFamily ? 'foyer' : 'personnel'));
 
 const sortCount = computed(() => (listSort.value === FILE_SORT_DEFAULT ? 0 : 1));
 
@@ -94,8 +98,10 @@ function patchQuery(patch: Record<string, string | undefined>) {
     const next: Record<string, string> = {};
     const q = 'q' in patch ? patch.q : queryString('q') || undefined;
     const sort = 'sort' in patch ? patch.sort : queryString('sort') || undefined;
+    const folder = 'folder' in patch ? patch.folder : queryString('folder') || undefined;
     if (q) next.q = q.slice(0, FILE_SEARCH_MAX);
     if (sort && isFileSort(sort) && sort !== FILE_SORT_DEFAULT) next.sort = sort;
+    if (folder === 'foyer') next.folder = 'foyer';
     const publicId = typeof route.params.publicId === 'string' ? route.params.publicId : '';
     void router.replace({ path: publicId ? `${FILES_PATH}/${publicId}` : FILES_PATH, query: next });
 }
@@ -155,11 +161,23 @@ watch(
                     <DownloadIcon :size="16" stroke-width="1.6" />
                     {{ t('filesPage.actions.download') }}
                 </button>
-                <button type="button" class="su-btn" :disabled="!previewFile || store.acting" @click="onPreviewEdit">
+                <button
+                    v-if="previewFile?.canWithdraw !== false"
+                    type="button"
+                    class="su-btn"
+                    :disabled="!previewFile || store.acting"
+                    @click="onPreviewEdit"
+                >
                     <PencilIcon :size="16" stroke-width="1.6" />
                     {{ t('filesPage.actions.edit') }}
                 </button>
-                <button type="button" class="su-btn su-btn--danger" :disabled="!previewFile || store.acting" @click="onPreviewDelete">
+                <button
+                    v-if="previewFile?.canWithdraw !== false"
+                    type="button"
+                    class="su-btn su-btn--danger"
+                    :disabled="!previewFile || store.acting"
+                    @click="onPreviewDelete"
+                >
                     <TrashIcon :size="16" stroke-width="1.6" />
                     {{ t('filesPage.actions.delete') }}
                 </button>
@@ -183,6 +201,31 @@ watch(
                         </AppDropdownFilter>
                     </template>
                     <template #bar>
+                        <div
+                            v-if="familyStore.hasFamily"
+                            class="files-page__folders"
+                            role="group"
+                            :aria-label="t('filesPage.folder.label')"
+                        >
+                            <button
+                                type="button"
+                                class="su-btn"
+                                :class="{ 'su-btn--ink': folder === 'personnel' }"
+                                :aria-pressed="folder === 'personnel'"
+                                @click="patchQuery({ folder: undefined })"
+                            >
+                                {{ t('filesPage.folder.personal') }}
+                            </button>
+                            <button
+                                type="button"
+                                class="su-btn"
+                                :class="{ 'su-btn--ink': folder === 'foyer' }"
+                                :aria-pressed="folder === 'foyer'"
+                                @click="patchQuery({ folder: 'foyer' })"
+                            >
+                                {{ t('filesPage.folder.household') }}
+                            </button>
+                        </div>
                         <AppBoardSearch
                             :model-value="search.input.value"
                             :maxlength="FILE_SEARCH_MAX"
@@ -219,7 +262,13 @@ watch(
                         </button>
                     </template>
 
-                    <FilesDirectory ref="directoryRef" :search="queryString('q') || null" :sort="listSort" @sort="listSort = $event" />
+                    <FilesDirectory
+                        ref="directoryRef"
+                        :search="queryString('q') || null"
+                        :sort="listSort"
+                        :scope="folder"
+                        @sort="listSort = $event"
+                    />
                 </AppBoard>
             </div>
         </AppPageShell>
@@ -251,5 +300,10 @@ watch(
 /* enveloppe neutre : le tableau garde sa mise en page d’origine */
 .files-page__board {
     display: contents;
+}
+
+.files-page__folders {
+    display: flex;
+    gap: 8px;
 }
 </style>

@@ -29,6 +29,9 @@ export type OtherCurrencyFlows = {
     plannedExpense: number;
 };
 
+/** Périmètre de `GET /api/insights/month`. Absent = `visible`. */
+export type MonthScope = 'visible' | 'personnel' | 'foyer';
+
 /** Réponse de `GET /api/insights/month` : constaté (transactions) et prévu (échéances ouvertes) séparés. */
 export type MonthInsights = {
     month: string;
@@ -52,10 +55,11 @@ export const insightsApi = {
      * Résumé du mois `YYYY-MM`, calculé côté serveur sans pagination. Le mois suit le mois financier de l'utilisateur
      * (du jour S au jour S-1 du mois suivant, voir `financial-month.ts`). `to` (`YYYY-MM-DD`, dans la période) limite le constaté et le prévu aux jours jusqu’à cette date.
      */
-    month(month: string, currency?: string | null, to?: string | null) {
+    month(month: string, currency?: string | null, to?: string | null, scope?: MonthScope | null) {
         const params = new URLSearchParams({ month });
         if (currency) params.set('currency', currency);
         if (to) params.set('to', to);
+        if (scope && scope !== 'visible') params.set('scope', scope);
         return fetchWrapper.get(`/api/insights/month?${params}`) as Promise<MonthInsights>;
     }
 };

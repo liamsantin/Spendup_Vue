@@ -8,6 +8,7 @@ import type { Account, AccountType, Currency } from '@/features/accounts/types';
 import type { Bank } from '@/features/banks/types';
 import type { Asset, AssetValuation, VehicleMaintenance, VehicleMileage } from '@/features/assets/types';
 import type { Budget } from '@/features/budgets/types';
+import type { CategorizationRule } from '@/features/categorization-rules/types';
 import type { Category, CategoryType } from '@/features/categories/types';
 import type { FileDto } from '@/features/files/types';
 import type { AppNotification } from '@/features/notifications/types';
@@ -39,7 +40,7 @@ import type { Tag } from '@/features/tags/types';
 import type { Tier } from '@/features/tiers/types';
 import type { Transaction, TransactionMovement, TransactionType } from '@/features/transactions/types';
 import { USER_SETTINGS_DEFAULTS, type UserSettings } from '@/features/user-settings/types';
-import type { NetWorthOverview, NetWorthSnapshot } from '@/features/net-worth/types';
+import type { NetWorthHousehold, NetWorthOverview, NetWorthSnapshot } from '@/features/net-worth/types';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
 import { seedDemoCalendarEvents, type DemoCalendarEvent } from '@/features/demo/calendar-events';
 
@@ -99,6 +100,8 @@ export type DemoDb = {
     paymentMethods: PaymentMethod[];
     tags: Tag[];
     tiers: Tier[];
+    /** Règles de catégorisation, personnelles ou du foyer. */
+    categorizationRules: CategorizationRule[];
     /** Alias d’import, clé = publicId du tier ou du moyen de paiement. */
     aliases: Record<string, Alias[]>;
     recurringExpenses: RecurringExpense[];
@@ -621,6 +624,7 @@ export function createDemoDb(): DemoDb {
                 updatedAt: null
             }
         ],
+        categorizationRules: [],
         tags: [
             {
                 publicId: 'TAGFOOD',
@@ -989,8 +993,8 @@ export function budgetMatchers(db: DemoDb, budget: Budget) {
     const familyAccounts = new Set(db.accounts.filter((a) => a.isFamily).map((a) => a.publicId));
     const onFamilyAccount = (tx: DemoDb['transactions'][number]) => tx.movements.some((m) => familyAccounts.has(m.accountPublicId));
     const ids = budgetCategoryIds(db, budget.categoryPublicId);
-    // budget commun : toutes les dépenses des comptes communs ; budget personnel : hors comptes communs (comme l'API)
-    const inCategory = (categoryPublicId: string | null | undefined) => budget.isFamily || !ids || ids.has(categoryPublicId ?? '');
+    // comptes du foyer pour un budget commun, hors foyer pour un budget personnel ; catégorie (et enfants) ou toutes
+    const inCategory = (categoryPublicId: string | null | undefined) => !ids || ids.has(categoryPublicId ?? '');
     const inScope = (tx: DemoDb['transactions'][number]) =>
         (budget.isFamily ? onFamilyAccount(tx) : !onFamilyAccount(tx)) &&
         tx.currency === budget.currency &&
@@ -1224,12 +1228,14 @@ export function pageOf<T>(items: T[], query: URLSearchParams, pageSizeDefault = 
     return { items: items.slice(start, start + pageSize), page, pageSize, totalCount: items.length };
 }
 
-export function netWorthOverview(): NetWorthOverview {
-    const accounts = db.accounts.filter((item) => item.isActive);
+function worthSlice(family: boolean) {
+    const accounts = db.accounts.filter((item) => item.isActive && (family ? item.isFamily === true : !item.isFamily));
     const totalAccounts = roundMoney(accounts.reduce((sum, item) => sum + (item.currentBalance ?? 0), 0));
-    const assets = db.assets.filter((item) => item.isActive);
+    const assets = db.assets.filter((item) => item.isActive && (family ? item.isFamily === true : !item.isFamily));
     const totalAssets = roundMoney(assets.reduce((sum, item) => sum + item.estimatedValue, 0));
-    const activeLiabilities = db.liabilities.filter((item) => item.status === 'active');
+    const activeLiabilities = db.liabilities.filter(
+        (item) => item.status === 'active' && (family ? item.isFamily === true : !item.isFamily)
+    );
     const totalLiabilities = roundMoney(activeLiabilities.reduce((sum, item) => sum + item.remainingAmount, 0));
     const investments = roundMoney(
         accounts
@@ -1237,65 +1243,110 @@ export function netWorthOverview(): NetWorthOverview {
             .reduce((sum, item) => sum + (item.currentBalance ?? 0), 0)
     );
     return {
-        currency: 'CHF',
-        asOf: new Date().toISOString().slice(0, 10),
         totalAccounts,
         totalAssets,
         totalLiabilities,
         netWorth: roundMoney(totalAccounts + totalAssets - totalLiabilities),
         investments,
-        investmentsWithoutQuote: 0,
+        accounts,
+        assets,
+        activeLiabilities
+    };
+}
+
+function worthBuckets(
+    slice: ReturnType<typeof worthSlice>
+): Pick<NetWorthOverview, 'accountsByType' | 'assetsByType' | 'liabilitiesByType'> {
+    return {
         accountsByType: [
             {
                 type: 'courant',
-                count: accounts.filter((a) => a.type === 'courant').length,
-                total: accounts.filter((a) => a.type === 'courant').reduce((s, a) => s + (a.currentBalance ?? 0), 0)
+                count: slice.accounts.filter((a) => a.type === 'courant').length,
+                total: slice.accounts.filter((a) => a.type === 'courant').reduce((s, a) => s + (a.currentBalance ?? 0), 0)
             },
             {
                 type: 'epargne',
-                count: accounts.filter((a) => a.type === 'epargne').length,
-                total: accounts.filter((a) => a.type === 'epargne').reduce((s, a) => s + (a.currentBalance ?? 0), 0)
+                count: slice.accounts.filter((a) => a.type === 'epargne').length,
+                total: slice.accounts.filter((a) => a.type === 'epargne').reduce((s, a) => s + (a.currentBalance ?? 0), 0)
             },
             {
                 type: 'cash',
-                count: accounts.filter((a) => a.type === 'cash').length,
-                total: accounts.filter((a) => a.type === 'cash').reduce((s, a) => s + (a.currentBalance ?? 0), 0)
+                count: slice.accounts.filter((a) => a.type === 'cash').length,
+                total: slice.accounts.filter((a) => a.type === 'cash').reduce((s, a) => s + (a.currentBalance ?? 0), 0)
             }
         ].filter((bucket) => bucket.count > 0),
-        assetsByType: [...new Map(assets.map((asset) => [asset.type, asset])).keys()].map((type) => ({
+        assetsByType: [...new Map(slice.assets.map((asset) => [asset.type, asset])).keys()].map((type) => ({
             type,
-            count: assets.filter((asset) => asset.type === type).length,
-            total: roundMoney(assets.filter((asset) => asset.type === type).reduce((sum, asset) => sum + asset.estimatedValue, 0))
+            count: slice.assets.filter((asset) => asset.type === type).length,
+            total: roundMoney(slice.assets.filter((asset) => asset.type === type).reduce((sum, asset) => sum + asset.estimatedValue, 0))
         })),
-        liabilitiesByType: [...new Set(activeLiabilities.map((item) => item.type))].map((type) => ({
+        liabilitiesByType: [...new Set(slice.activeLiabilities.map((item) => item.type))].map((type) => ({
             type,
-            count: activeLiabilities.filter((item) => item.type === type).length,
-            total: roundMoney(activeLiabilities.filter((item) => item.type === type).reduce((sum, item) => sum + item.remainingAmount, 0))
-        })),
-        friendsBalance: {
-            receivable: roundMoney(
-                db.sharedDebts
-                    .filter((item) => item.role === 'creditor' && item.status !== 'canceled')
-                    .reduce((sum, item) => sum + item.remainingAmount, 0) +
-                    db.personalLoans
-                        .filter((item) => item.direction === 'pret' && item.status === 'active')
-                        .reduce((sum, item) => sum + item.remainingAmount, 0)
-            ),
-            payable: roundMoney(
-                db.sharedDebts
-                    .filter((item) => item.role === 'debtor' && item.status !== 'canceled')
-                    .reduce((sum, item) => sum + item.remainingAmount, 0) +
-                    db.personalLoans
-                        .filter((item) => item.direction === 'emprunt' && item.status === 'active')
-                        .reduce((sum, item) => sum + item.remainingAmount, 0)
+            count: slice.activeLiabilities.filter((item) => item.type === type).length,
+            total: roundMoney(
+                slice.activeLiabilities.filter((item) => item.type === type).reduce((sum, item) => sum + item.remainingAmount, 0)
             )
-        },
+        }))
+    };
+}
+
+export function netWorthOverview(scope?: string | null): NetWorthOverview {
+    const personal = worthSlice(false);
+    const familySlice = worthSlice(true);
+    const household: NetWorthHousehold | null = db.family
+        ? {
+              currency: db.family.currency,
+              totalAccounts: familySlice.totalAccounts,
+              totalAssets: familySlice.totalAssets,
+              totalLiabilities: familySlice.totalLiabilities,
+              netWorth: familySlice.netWorth,
+              investments: familySlice.investments,
+              investmentsWithoutQuote: 0,
+              ...worthBuckets(familySlice),
+              excluded: []
+          }
+        : null;
+    const foyer = scope === 'foyer' && household != null;
+    const shown = foyer ? familySlice : personal;
+    return {
+        currency: foyer ? household!.currency : 'CHF',
+        asOf: new Date().toISOString().slice(0, 10),
+        totalAccounts: shown.totalAccounts,
+        totalAssets: shown.totalAssets,
+        totalLiabilities: shown.totalLiabilities,
+        netWorth: shown.netWorth,
+        investments: shown.investments,
+        investmentsWithoutQuote: 0,
+        ...worthBuckets(shown),
+        friendsBalance: foyer
+            ? { receivable: 0, payable: 0 }
+            : {
+                  receivable: roundMoney(
+                      db.sharedDebts
+                          .filter((item) => item.role === 'creditor' && item.status !== 'canceled')
+                          .reduce((sum, item) => sum + item.remainingAmount, 0) +
+                          db.personalLoans
+                              .filter((item) => item.direction === 'pret' && item.status === 'active')
+                              .reduce((sum, item) => sum + item.remainingAmount, 0)
+                  ),
+                  payable: roundMoney(
+                      db.sharedDebts
+                          .filter((item) => item.role === 'debtor' && item.status !== 'canceled')
+                          .reduce((sum, item) => sum + item.remainingAmount, 0) +
+                          db.personalLoans
+                              .filter((item) => item.direction === 'emprunt' && item.status === 'active')
+                              .reduce((sum, item) => sum + item.remainingAmount, 0)
+                  )
+              },
         excluded: [],
-        lastSnapshot: {
-            periode: shiftYmd('2026-10-01', monthShift),
-            netWorth: totalAccounts + totalAssets - totalLiabilities - 1200,
-            delta: 1200
-        }
+        lastSnapshot: foyer
+            ? null
+            : {
+                  periode: shiftYmd('2026-10-01', monthShift),
+                  netWorth: shown.netWorth - 1200,
+                  delta: 1200
+              },
+        household
     };
 }
 
