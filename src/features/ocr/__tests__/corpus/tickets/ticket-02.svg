@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="489" viewBox="0 0 400 489">
+  <defs></defs>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111">
+    <text x="200" y="40" font-size="18" font-weight="bold" text-anchor="middle">Kiosque Central</text>
+    <text x="200" y="62" font-size="12" text-anchor="middle">Rue des Tilleuls 80, 6900 Lugano</text>
+    <text x="30" y="95" font-size="13">Datum 18/04/2026  12:16</text>
+    <text x="30" y="130" font-size="13">Pain</text>
+    <text x="370" y="130" font-size="13" text-anchor="end">5,74</text>
+    <text x="30" y="152" font-size="13">Savon</text>
+    <text x="370" y="152" font-size="13" text-anchor="end">22,43</text>
+    <text x="30" y="174" font-size="13">Savon</text>
+    <text x="370" y="174" font-size="13" text-anchor="end">11,00</text>
+    <text x="30" y="196" font-size="13">Brot</text>
+    <text x="370" y="196" font-size="13" text-anchor="end">15,01</text>
+    <text x="30" y="218" font-size="13">Journal</text>
+    <text x="370" y="218" font-size="13" text-anchor="end">12,40</text>
+    <text x="30" y="240" font-size="13">Pommes</text>
+    <text x="370" y="240" font-size="13" text-anchor="end">12,96</text>
+    <text x="30" y="262" font-size="13">Brot</text>
+    <text x="370" y="262" font-size="13" text-anchor="end">13,36</text>
+    <text x="30" y="287" font-size="12">--------------------------------------------</text>
+    <text x="30" y="299" font-size="13">Zwischensumme</text>
+    <text x="370" y="299" font-size="13" text-anchor="end">92,90</text>
+    <text x="30" y="325" font-size="17" font-weight="bold">Summe CHF</text>
+    <text x="370" y="325" font-size="17" font-weight="bold" text-anchor="end">92,90</text>
+    <text x="30" y="353" font-size="12">MWST 8.1%</text>
+    <text x="370" y="353" font-size="12" text-anchor="end">6,97</text>
+    <text x="200" y="439" font-size="11" text-anchor="middle">N° 1858057853  Caisse 9</text>
+    <text x="200" y="459" font-size="12" text-anchor="middle">Merci de votre visite</text>
+    
+  </g>
+</svg>

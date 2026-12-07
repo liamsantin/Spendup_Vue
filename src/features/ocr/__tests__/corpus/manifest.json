@@ -1,0 +1,663 @@
+{
+    "generatedBy": "scripts/build-ocr-corpus.mjs",
+    "documents": [
+        {
+            "id": "ticket-01",
+            "kind": "tickets",
+            "file": "tickets/ticket-01.svg",
+            "expected": {
+                "amount": 53.45,
+                "date": "2026-07-23"
+            }
+        },
+        {
+            "id": "ticket-02",
+            "kind": "tickets",
+            "file": "tickets/ticket-02.svg",
+            "expected": {
+                "amount": 92.9,
+                "date": "2026-04-18"
+            }
+        },
+        {
+            "id": "ticket-03",
+            "kind": "tickets",
+            "file": "tickets/ticket-03.svg",
+            "expected": {
+                "amount": 28.35,
+                "date": "2026-06-14"
+            }
+        },
+        {
+            "id": "ticket-04",
+            "kind": "tickets",
+            "file": "tickets/ticket-04.svg",
+            "expected": {
+                "amount": 101.55,
+                "date": "2026-01-18"
+            }
+        },
+        {
+            "id": "ticket-05",
+            "kind": "tickets",
+            "file": "tickets/ticket-05.svg",
+            "expected": {
+                "amount": 56.59,
+                "date": "2026-05-21"
+            }
+        },
+        {
+            "id": "ticket-06",
+            "kind": "tickets",
+            "file": "tickets/ticket-06.svg",
+            "expected": {
+                "amount": 27.69,
+                "date": "2026-03-01"
+            }
+        },
+        {
+            "id": "ticket-07",
+            "kind": "tickets",
+            "file": "tickets/ticket-07.svg",
+            "expected": {
+                "amount": 1530.91,
+                "date": "2026-02-23"
+            }
+        },
+        {
+            "id": "ticket-08",
+            "kind": "tickets",
+            "file": "tickets/ticket-08.svg",
+            "expected": {
+                "amount": 21.74,
+                "date": "2026-09-03"
+            }
+        },
+        {
+            "id": "ticket-09",
+            "kind": "tickets",
+            "file": "tickets/ticket-09.svg",
+            "expected": {
+                "amount": 53.47,
+                "date": "2026-02-01"
+            }
+        },
+        {
+            "id": "ticket-10",
+            "kind": "tickets",
+            "file": "tickets/ticket-10.svg",
+            "expected": {
+                "amount": 91.96,
+                "date": "2026-05-25"
+            }
+        },
+        {
+            "id": "ticket-11",
+            "kind": "tickets",
+            "file": "tickets/ticket-11.svg",
+            "expected": {
+                "amount": 107.06,
+                "date": "2026-11-06"
+            }
+        },
+        {
+            "id": "ticket-12",
+            "kind": "tickets",
+            "file": "tickets/ticket-12.svg",
+            "expected": {
+                "amount": 42.1,
+                "date": "2026-10-14"
+            }
+        },
+        {
+            "id": "ticket-13",
+            "kind": "tickets",
+            "file": "tickets/ticket-13.svg",
+            "expected": {
+                "amount": 18.82,
+                "date": "2026-01-24"
+            }
+        },
+        {
+            "id": "ticket-14",
+            "kind": "tickets",
+            "file": "tickets/ticket-14.svg",
+            "expected": {
+                "amount": 1272.92,
+                "date": "2026-11-02"
+            }
+        },
+        {
+            "id": "ticket-15",
+            "kind": "tickets",
+            "file": "tickets/ticket-15.svg",
+            "expected": {
+                "amount": 52.22,
+                "date": "2026-07-19"
+            }
+        },
+        {
+            "id": "ticket-16",
+            "kind": "tickets",
+            "file": "tickets/ticket-16.svg",
+            "expected": {
+                "amount": 79.54,
+                "date": "2026-05-23"
+            }
+        },
+        {
+            "id": "ticket-17",
+            "kind": "tickets",
+            "file": "tickets/ticket-17.svg",
+            "expected": {
+                "amount": 67.23,
+                "date": "2026-11-09"
+            }
+        },
+        {
+            "id": "ticket-18",
+            "kind": "tickets",
+            "file": "tickets/ticket-18.svg",
+            "expected": {
+                "amount": 58.26,
+                "date": "2026-04-02"
+            }
+        },
+        {
+            "id": "ticket-19",
+            "kind": "tickets",
+            "file": "tickets/ticket-19.svg",
+            "expected": {
+                "amount": 43.24,
+                "date": "2026-05-26"
+            }
+        },
+        {
+            "id": "ticket-20",
+            "kind": "tickets",
+            "file": "tickets/ticket-20.svg",
+            "expected": {
+                "amount": 42.63,
+                "date": "2026-08-13"
+            }
+        },
+        {
+            "id": "qr-facture-01",
+            "kind": "qr-factures",
+            "file": "qr-factures/qr-facture-01.svg",
+            "expected": {
+                "payload": "SPC\r\n0200\r\n1\r\nCH5630632959518666222\r\nS\r\nTélécom Démo Sàrl\r\nRue du Marché\r\n31\r\n1950\r\nSion\r\nCH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n1578.09\r\nCHF\r\nS\r\nCamille Exemple\r\nRue de la Démo\r\n12\r\n2800\r\nDelémont\r\nCH\r\nQRR\r\n512011303939553016465031185\r\nFacture F-250805\r\nEPD\r\n//S1/10/F-250805/11/260503/40/0:30",
+                "iban": "CH5630632959518666222",
+                "creditorName": "Télécom Démo Sàrl",
+                "amount": 1578.09,
+                "currency": "CHF",
+                "referenceType": "QRR",
+                "reference": "512011303939553016465031185",
+                "message": "Facture F-250805",
+                "billInformation": "//S1/10/F-250805/11/260503/40/0:30",
+                "invoiceNumber": "F-250805",
+                "invoiceDate": "2026-05-03",
+                "paymentDays": 30,
+                "dueDate": "2026-06-02",
+                "dueDateSource": "S1"
+            }
+        },
+        {
+            "id": "qr-facture-02",
+            "kind": "qr-factures",
+            "file": "qr-factures/qr-facture-02.svg",
+            "expected": {
+                "payload": "SPC\r\n0200\r\n1\r\nCH4901525845770192738\r\nS\r\nÉnergie Fictive SA\r\nRue du Marché\r\n2\r\n1700\r\nFribourg\r\nCH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n1223.69\r\nCHF\r\nS\r\nCamille Exemple\r\nRue de la Démo\r\n12\r\n2800\r\nDelémont\r\nCH\r\nSCOR\r\nRF20FACT78953868\r\nFacture F-000234\r\nEPD\r\n//S1/10/F-000234/11/260704/40/0:10",
+                "iban": "CH4901525845770192738",
+                "creditorName": "Énergie Fictive SA",
+                "amount": 1223.69,
+                "currency": "CHF",
+                "referenceType": "SCOR",
+                "reference": "RF20FACT78953868",
+                "message": "Facture F-000234",
+                "billInformation": "//S1/10/F-000234/11/260704/40/0:10",
+                "invoiceNumber": "F-000234",
+                "invoiceDate": "2026-07-04",
+                "paymentDays": 10,
+                "dueDate": "2026-07-14",
+                "dueDateSource": "S1"
+            }
+        },
+        {
+            "id": "qr-facture-03",
+            "kind": "qr-factures",
+            "file": "qr-factures/qr-facture-03.svg",
+            "expected": {
+                "payload": "SPC\r\n0200\r\n1\r\nCH2130890701439651277\r\nS\r\nCabinet Modèle\r\nChemin du Verger\r\n25\r\n1950\r\nSion\r\nCH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n1713.12\r\nCHF\r\nS\r\nCamille Exemple\r\nRue de la Démo\r\n12\r\n2800\r\nDelémont\r\nCH\r\nQRR\r\n587631895993017780077161524\r\nFacture F-884228\r\nEPD\r\n//S1/10/F-884228/11/261109/40/0:10",
+                "iban": "CH2130890701439651277",
+                "creditorName": "Cabinet Modèle",
+                "amount": 1713.12,
+                "currency": "CHF",
+                "referenceType": "QRR",
+                "reference": "587631895993017780077161524",
+                "message": "Facture F-884228",
+                "billInformation": "//S1/10/F-884228/11/261109/40/0:10",
+                "invoiceNumber": "F-884228",
+                "invoiceDate": "2026-11-09",
+                "paymentDays": 10,
+                "dueDate": "2026-11-19",
+                "dueDateSource": "S1"
+            }
+        },
+        {
+            "id": "qr-facture-04",
+            "kind": "qr-factures",
+            "file": "qr-factures/qr-facture-04.svg",
+            "expected": {
+                "payload": "SPC\r\n0200\r\n1\r\nCH9603226194533383113\r\nS\r\nServices Exemple SA\r\nRue des Tilleuls\r\n7\r\n1700\r\nFribourg\r\nCH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n939.24\r\nCHF\r\nS\r\nCamille Exemple\r\nRue de la Démo\r\n12\r\n2800\r\nDelémont\r\nCH\r\nSCOR\r\nRF93FACT32851946\r\nFacture F-969351\r\nEPD\r\n//S1/10/F-969351/11/260819/40/0:10",
+                "iban": "CH9603226194533383113",
+                "creditorName": "Services Exemple SA",
+                "amount": 939.24,
+                "currency": "CHF",
+                "referenceType": "SCOR",
+                "reference": "RF93FACT32851946",
+                "message": "Facture F-969351",
+                "billInformation": "//S1/10/F-969351/11/260819/40/0:10",
+                "invoiceNumber": "F-969351",
+                "invoiceDate": "2026-08-19",
+                "paymentDays": 10,
+                "dueDate": "2026-08-29",
+                "dueDateSource": "S1"
+            }
+        },
+        {
+            "id": "qr-facture-05",
+            "kind": "qr-factures",
+            "file": "qr-factures/qr-facture-05.svg",
+            "expected": {
+                "payload": "SPC\r\n0200\r\n1\r\nCH6630923988256175393\r\nS\r\nCabinet Modèle\r\nRue des Tilleuls\r\n1\r\n6900\r\nLugano\r\nCH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n1390.72\r\nCHF\r\nS\r\nCamille Exemple\r\nRue de la Démo\r\n12\r\n2800\r\nDelémont\r\nCH\r\nQRR\r\n400583312582761469716255701\r\nFacture F-811667\r\nEPD\r\n//S1/10/F-811667/11/260103/40/0:10",
+                "iban": "CH6630923988256175393",
+                "creditorName": "Cabinet Modèle",
+                "amount": 1390.72,
+                "currency": "CHF",
+                "referenceType": "QRR",
+                "reference": "400583312582761469716255701",
+                "message": "Facture F-811667",
+                "billInformation": "//S1/10/F-811667/11/260103/40/0:10",
+                "invoiceNumber": "F-811667",
+                "invoiceDate": "2026-01-03",
+                "paymentDays": 10,
+                "dueDate": "2026-01-13",
+                "dueDateSource": "S1"
+            }
+        },
+        {
+            "id": "qr-facture-06",
+            "kind": "qr-factures",
+            "file": "qr-factures/qr-facture-06.svg",
+            "expected": {
+                "payload": "SPC\r\n0200\r\n1\r\nCH3205852356549641330\r\nS\r\nCabinet Modèle\r\nAvenue des Alpes\r\n55\r\n1700\r\nFribourg\r\nCH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nCHF\r\nS\r\nCamille Exemple\r\nRue de la Démo\r\n12\r\n2800\r\nDelémont\r\nCH\r\nSCOR\r\nRF23FACT91669156\r\nFacture F-444282\r\nEPD\r\n",
+                "iban": "CH3205852356549641330",
+                "creditorName": "Cabinet Modèle",
+                "amount": null,
+                "currency": "CHF",
+                "referenceType": "SCOR",
+                "reference": "RF23FACT91669156",
+                "message": "Facture F-444282",
+                "billInformation": null,
+                "invoiceNumber": null,
+                "invoiceDate": null,
+                "paymentDays": null,
+                "dueDate": "2026-10-28",
+                "dueDateSource": "texte"
+            }
+        },
+        {
+            "id": "qr-facture-07",
+            "kind": "qr-factures",
+            "file": "qr-factures/qr-facture-07.svg",
+            "expected": {
+                "payload": "SPC\r\n0200\r\n1\r\nCH2231416614725196596\r\nS\r\nÉnergie Fictive SA\r\nRue des Tilleuls\r\n9\r\n1950\r\nSion\r\nCH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n1679.60\r\nCHF\r\nS\r\nCamille Exemple\r\nRue de la Démo\r\n12\r\n2800\r\nDelémont\r\nCH\r\nQRR\r\n778915059335348014027347330\r\nFacture F-886740\r\nEPD\r\n",
+                "iban": "CH2231416614725196596",
+                "creditorName": "Énergie Fictive SA",
+                "amount": 1679.6,
+                "currency": "CHF",
+                "referenceType": "QRR",
+                "reference": "778915059335348014027347330",
+                "message": "Facture F-886740",
+                "billInformation": null,
+                "invoiceNumber": null,
+                "invoiceDate": null,
+                "paymentDays": null,
+                "dueDate": "2026-06-27",
+                "dueDateSource": "texte"
+            }
+        },
+        {
+            "id": "qr-facture-08",
+            "kind": "qr-factures",
+            "file": "qr-factures/qr-facture-08.svg",
+            "expected": {
+                "payload": "SPC\r\n0200\r\n1\r\nCH0802364708803353464\r\nS\r\nTélécom Démo Sàrl\r\nRue des Tilleuls\r\n39\r\n1003\r\nLausanne\r\nCH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n1587.58\r\nEUR\r\nS\r\nCamille Exemple\r\nRue de la Démo\r\n12\r\n2800\r\nDelémont\r\nCH\r\nSCOR\r\nRF39FACT43093208\r\nFacture F-557729\r\nEPD\r\n",
+                "iban": "CH0802364708803353464",
+                "creditorName": "Télécom Démo Sàrl",
+                "amount": 1587.58,
+                "currency": "EUR",
+                "referenceType": "SCOR",
+                "reference": "RF39FACT43093208",
+                "message": "Facture F-557729",
+                "billInformation": null,
+                "invoiceNumber": null,
+                "invoiceDate": null,
+                "paymentDays": null,
+                "dueDate": "2026-03-01",
+                "dueDateSource": "texte"
+            }
+        },
+        {
+            "id": "qr-facture-09",
+            "kind": "qr-factures",
+            "file": "qr-factures/qr-facture-09.svg",
+            "expected": {
+                "payload": "SPC\r\n0200\r\n1\r\nCH3330252412384746846\r\nS\r\nRégie Immobilière Fictive\r\nRue des Tilleuls\r\n27\r\n1003\r\nLausanne\r\nCH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n562.09\r\nCHF\r\nS\r\nCamille Exemple\r\nRue de la Démo\r\n12\r\n2800\r\nDelémont\r\nCH\r\nQRR\r\n287044065223037151874104038\r\nFacture F-577179\r\nEPD\r\n",
+                "iban": "CH3330252412384746846",
+                "creditorName": "Régie Immobilière Fictive",
+                "amount": 562.09,
+                "currency": "CHF",
+                "referenceType": "QRR",
+                "reference": "287044065223037151874104038",
+                "message": "Facture F-577179",
+                "billInformation": null,
+                "invoiceNumber": null,
+                "invoiceDate": null,
+                "paymentDays": null,
+                "dueDate": "2026-11-17",
+                "dueDateSource": "texte"
+            }
+        },
+        {
+            "id": "qr-facture-10",
+            "kind": "qr-factures",
+            "file": "qr-factures/qr-facture-10.svg",
+            "expected": {
+                "payload": "SPC\r\n0200\r\n1\r\nCH8302421133816250317\r\nS\r\nServices Exemple SA\r\nRue des Tilleuls\r\n24\r\n1700\r\nFribourg\r\nCH\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n292.04\r\nCHF\r\nS\r\nCamille Exemple\r\nRue de la Démo\r\n12\r\n2800\r\nDelémont\r\nCH\r\nSCOR\r\nRF57FACT46970168\r\nFacture F-809173\r\nEPD\r\n",
+                "iban": "CH8302421133816250317",
+                "creditorName": "Services Exemple SA",
+                "amount": 292.04,
+                "currency": "CHF",
+                "referenceType": "SCOR",
+                "reference": "RF57FACT46970168",
+                "message": "Facture F-809173",
+                "billInformation": null,
+                "invoiceNumber": null,
+                "invoiceDate": null,
+                "paymentDays": null,
+                "dueDate": "2026-06-13",
+                "dueDateSource": "texte"
+            }
+        },
+        {
+            "id": "certificat-salaire-01",
+            "kind": "certificats-salaire",
+            "file": "certificats-salaire/certificat-salaire-01.svg",
+            "expected": {
+                "employer": "Commune de Testville",
+                "swissdecCode": false,
+                "boxes": {
+                    "1": 125081.74,
+                    "3": 0,
+                    "7": 0,
+                    "8": 125081.74,
+                    "9": 8005.23,
+                    "11": 108320.79,
+                    "2.1": 0,
+                    "10.1": 8755.72,
+                    "10.2": 0,
+                    "13.1.1": 0
+                }
+            }
+        },
+        {
+            "id": "certificat-salaire-02",
+            "kind": "certificats-salaire",
+            "file": "certificats-salaire/certificat-salaire-02.svg",
+            "expected": {
+                "employer": "Imprimerie Modèle SA",
+                "swissdecCode": false,
+                "boxes": {
+                    "1": 45822.54,
+                    "3": 0,
+                    "7": 0,
+                    "8": 45822.54,
+                    "9": 2932.64,
+                    "11": 39224.1,
+                    "2.1": 0,
+                    "10.1": 3665.8,
+                    "10.2": 0,
+                    "13.1.1": 1677.27
+                }
+            }
+        },
+        {
+            "id": "certificat-salaire-03",
+            "kind": "certificats-salaire",
+            "file": "certificats-salaire/certificat-salaire-03.svg",
+            "expected": {
+                "employer": "Commune de Testville",
+                "swissdecCode": false,
+                "boxes": {
+                    "1": 127308.44,
+                    "3": 0,
+                    "7": 0,
+                    "8": 127308.44,
+                    "9": 8147.74,
+                    "11": 103781.93,
+                    "2.1": 0,
+                    "10.1": 7638.51,
+                    "10.2": 7740.26,
+                    "13.1.1": 0
+                }
+            }
+        },
+        {
+            "id": "certificat-salaire-04",
+            "kind": "certificats-salaire",
+            "file": "certificats-salaire/certificat-salaire-04.svg",
+            "expected": {
+                "employer": "Imprimerie Modèle SA",
+                "swissdecCode": false,
+                "boxes": {
+                    "1": 95545.91,
+                    "3": 0,
+                    "7": 0,
+                    "8": 95545.91,
+                    "9": 6114.94,
+                    "11": 83698.22,
+                    "2.1": 0,
+                    "10.1": 5732.75,
+                    "10.2": 0,
+                    "13.1.1": 3920.99
+                }
+            }
+        },
+        {
+            "id": "certificat-salaire-05",
+            "kind": "certificats-salaire",
+            "file": "certificats-salaire/certificat-salaire-05.svg",
+            "expected": {
+                "employer": "Imprimerie Modèle SA",
+                "swissdecCode": false,
+                "boxes": {
+                    "1": 132557.97,
+                    "3": 0,
+                    "7": 0,
+                    "8": 132557.97,
+                    "9": 8483.71,
+                    "11": 116120.78,
+                    "2.1": 0,
+                    "10.1": 7953.48,
+                    "10.2": 0,
+                    "13.1.1": 0
+                }
+            }
+        },
+        {
+            "id": "police-01",
+            "kind": "polices",
+            "file": "polices/police-01.svg",
+            "expected": {
+                "insurer": "Assurance Fictive SA",
+                "policyNumber": "83.868557.8",
+                "annualPremium": 735.34,
+                "start": "2026-07-01",
+                "end": "2030-07-01",
+                "deductible": 500
+            }
+        },
+        {
+            "id": "police-02",
+            "kind": "polices",
+            "file": "polices/police-02.svg",
+            "expected": {
+                "insurer": "Prévoyance Démo",
+                "policyNumber": "96.656175.4",
+                "annualPremium": 1287.4,
+                "start": "2026-10-01",
+                "end": "2028-10-01",
+                "deductible": 1000
+            }
+        },
+        {
+            "id": "police-03",
+            "kind": "polices",
+            "file": "polices/police-03.svg",
+            "expected": {
+                "insurer": "Caisse Maladie Exemple",
+                "policyNumber": "17.646048.1",
+                "annualPremium": 1614.03,
+                "start": "2026-04-01",
+                "end": "2027-04-01",
+                "deductible": 1000
+            }
+        },
+        {
+            "id": "police-04",
+            "kind": "polices",
+            "file": "polices/police-04.svg",
+            "expected": {
+                "insurer": "Assurance Fictive SA",
+                "policyNumber": "90.678479.4",
+                "annualPremium": 925.69,
+                "start": "2026-10-01",
+                "end": "2029-10-01",
+                "deductible": 200
+            }
+        },
+        {
+            "id": "police-05",
+            "kind": "polices",
+            "file": "polices/police-05.svg",
+            "expected": {
+                "insurer": "Prévoyance Démo",
+                "policyNumber": "65.655228.1",
+                "annualPremium": 1204.2,
+                "start": "2026-10-01",
+                "end": "2028-10-01",
+                "deductible": 1000
+            }
+        },
+        {
+            "id": "certificat-lpp-01",
+            "kind": "certificats-lpp",
+            "file": "certificats-lpp/certificat-lpp-01.svg",
+            "expected": {
+                "fund": "Caisse de pension Modèle",
+                "insuredSalary": 60473.56,
+                "retirementAssets": 336165.78,
+                "maxBuyIn": 46862.03,
+                "projectedPension": 11770.84,
+                "projectedCapital": 584313.68
+            }
+        },
+        {
+            "id": "certificat-lpp-02",
+            "kind": "certificats-lpp",
+            "file": "certificats-lpp/certificat-lpp-02.svg",
+            "expected": {
+                "fund": "Caisse de pension Démo",
+                "insuredSalary": 48707.77,
+                "retirementAssets": 262033,
+                "maxBuyIn": 65987.49,
+                "projectedPension": 9581.01,
+                "projectedCapital": 286266.97
+            }
+        },
+        {
+            "id": "certificat-lpp-03",
+            "kind": "certificats-lpp",
+            "file": "certificats-lpp/certificat-lpp-03.svg",
+            "expected": {
+                "fund": "Caisse de pension Modèle",
+                "insuredSalary": 33056.57,
+                "retirementAssets": 89273.14,
+                "maxBuyIn": 136370.19,
+                "projectedPension": 13737.97,
+                "projectedCapital": 753585.73
+            }
+        },
+        {
+            "id": "certificat-lpp-04",
+            "kind": "certificats-lpp",
+            "file": "certificats-lpp/certificat-lpp-04.svg",
+            "expected": {
+                "fund": "Caisse de pension Démo",
+                "insuredSalary": 81541.4,
+                "retirementAssets": 293673.82,
+                "maxBuyIn": 123433.37,
+                "projectedPension": 39739.45,
+                "projectedCapital": 446601.37
+            }
+        },
+        {
+            "id": "certificat-lpp-05",
+            "kind": "certificats-lpp",
+            "file": "certificats-lpp/certificat-lpp-05.svg",
+            "expected": {
+                "fund": "Caisse de pension Exemple",
+                "insuredSalary": 47093.53,
+                "retirementAssets": 62533.7,
+                "maxBuyIn": 12914.25,
+                "projectedPension": 17936.63,
+                "projectedCapital": 497509.31
+            }
+        },
+        {
+            "id": "decision-01",
+            "kind": "decisions",
+            "file": "decisions/decision-01.svg",
+            "expected": {
+                "taxableIncome": 61375.59,
+                "taxableWealth": 338194.95,
+                "cantonalTax": 18078.01,
+                "federalTax": 1773.28
+            }
+        },
+        {
+            "id": "decision-02",
+            "kind": "decisions",
+            "file": "decisions/decision-02.svg",
+            "expected": {
+                "taxableIncome": 136966.43,
+                "taxableWealth": 160705.23,
+                "cantonalTax": 8646.84,
+                "federalTax": 4810.34
+            }
+        },
+        {
+            "id": "decision-03",
+            "kind": "decisions",
+            "file": "decisions/decision-03.svg",
+            "expected": {
+                "taxableIncome": 84625.26,
+                "taxableWealth": 96367.45,
+                "cantonalTax": 19747.41,
+                "federalTax": 1353.63
+            }
+        }
+    ]
+}
