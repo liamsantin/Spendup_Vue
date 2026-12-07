@@ -13,6 +13,8 @@ export interface ImportTaxPdfParams {
     canton: string;
     name: string | null;
     t: ComposerTranslation;
+    /** Langue de l'interface : modèle OCR d'une déclaration scannée. */
+    locale?: string;
 }
 
 export interface ImportTaxPdfResult {
@@ -26,7 +28,7 @@ export interface ImportTaxPdfResult {
  * Crée une déclaration depuis un PDF : range le fichier, puis le lit sur l'appareil (aucun envoi réseau).
  * Un échec de lecture n'empêche jamais l'import : la déclaration reste créée, sans montant lu.
  */
-export async function importTaxPdf({ file, year, canton, name, t }: ImportTaxPdfParams): Promise<ImportTaxPdfResult> {
+export async function importTaxPdf({ file, year, canton, name, t, locale }: ImportTaxPdfParams): Promise<ImportTaxPdfResult> {
     let createdId = '';
     try {
         const created = await taxApi.create(year, canton, name);
@@ -40,7 +42,7 @@ export async function importTaxPdf({ file, year, canton, name, t }: ImportTaxPdf
         );
         let notice = t('taxPage.importFormatUnknown');
         try {
-            const report = await readTaxPdf(file, (target) => labels.get(target) ?? target);
+            const report = await readTaxPdf(file, (target) => labels.get(target) ?? target, { locale });
             if (report) {
                 // Une ligne qui se saisit séparément (canton / Confédération) reçoit le même montant des deux côtés.
                 const readCount = report.suggestions.length;

@@ -1,4 +1,4 @@
-import { extractPages, loadPdfjs } from '@/features/ocr/pdf';
+import { readDocument, type DocumentReading } from '@/features/ocr/document';
 import { readAssessmentPages, type AssessmentRead } from './assessment';
 import { readForm } from './engine';
 import { findProfile } from './profiles';
@@ -13,24 +13,30 @@ export function readPages(pages: PageTokens[], labelFor?: (target: string) => st
     return profile ? readForm(pages, profile, labelFor) : null;
 }
 
-/** Lit le PDF sur l'appareil (aucun envoi réseau) : rapport de lecture, ou `null` si le format n'est pas reconnu. */
-export async function readTaxPdf(file: File, labelFor?: (target: string) => string): Promise<ReadReport | null> {
-    const { getDocument } = await loadPdfjs();
-    const task = getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
-    try {
-        return readPages(await extractPages(await task.promise), labelFor);
-    } finally {
-        void task.destroy();
-    }
+/** Options d'une lecture : langue (modèle OCR d'une page scannée) et lecture déjà faite (tests). */
+export interface TaxReadOptions {
+    locale?: string;
+    read?: (file: Blob, locale: string) => Promise<DocumentReading>;
 }
 
-/** Lit une décision de taxation ou un décompte en PDF sur l'appareil (aucun envoi réseau) : `null` si rien n'est reconnu. */
-export async function readAssessmentPdf(file: Blob): Promise<AssessmentRead | null> {
-    const { getDocument } = await loadPdfjs();
-    const task = getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
-    try {
-        return readAssessmentPages(await extractPages(await task.promise));
-    } finally {
-        void task.destroy();
-    }
+function documentOf(file: Blob, options: TaxReadOptions): Promise<DocumentReading> {
+    const locale = options.locale ?? 'fr';
+    return options.read ? options.read(file, locale) : readDocument(file, { locale });
+}
+
+/**
+ * Lit la déclaration sur l'appareil (aucun envoi réseau) : couche texte du PDF, sinon OCR des pages scannées (lot 4,
+ * phase 5). Les montants lus avec une confiance faible restent « à vérifier ». `null` si le format n'est pas reconnu.
+ */
+export async function readTaxPdf(
+    file: Blob,
+    labelFor?: (target: string) => string,
+    options: TaxReadOptions = {}
+): Promise<ReadReport | null> {
+    return readPages((await documentOf(file, options)).pages, labelFor);
+}
+
+/** Lit une décision de taxation ou un décompte (PDF natif ou scanné) sur l'appareil : `null` si rien n'est reconnu. */
+export async function readAssessmentPdf(file: Blob, options: TaxReadOptions = {}): Promise<AssessmentRead | null> {
+    return readAssessmentPages((await documentOf(file, options)).pages);
 }

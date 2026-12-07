@@ -43,6 +43,9 @@ import TaxDocumentCandidates from '@/features/tax/components/TaxDocumentCandidat
 import TaxThemesSection from '@/features/tax/components/TaxThemesSection.vue';
 import TaxMedicalSection from '@/features/tax/components/TaxMedicalSection.vue';
 import TaxPillar3aSection from '@/features/tax/components/TaxPillar3aSection.vue';
+import TaxSalaryCertificateRead from '@/features/tax/components/TaxSalaryCertificateRead.vue';
+import TaxAttestationRead from '@/features/tax/components/TaxAttestationRead.vue';
+import { ATTESTATION_TARGETS } from '@/features/tax/attestation';
 import TaxReadProposals from '@/features/tax/components/TaxReadProposals.vue';
 import TaxReturnCard from '@/features/tax/components/TaxReturnCard.vue';
 import TaxSubtotals from '@/features/tax/components/TaxSubtotals.vue';
@@ -511,7 +514,8 @@ async function importReturn(payload: TaxImportPayload) {
         year: payload.year,
         canton: payload.canton,
         name: payload.name,
-        t
+        t,
+        locale: locale.value
     });
     saving.value = false;
     error.value = failure;
@@ -772,6 +776,21 @@ function acceptBody(item: TaxSuggestion): TaxAcceptBody {
         amount: item.amount,
         origin: fromPdf ? 'importee' : 'propositionAcceptee'
     };
+}
+
+/** Lignes que peut remplir une attestation lue (dons, garde, primes, intérêts). */
+const attestationCodes = new Set<string>(Object.values(ATTESTATION_TARGETS));
+
+/** Certificat de salaire ou attestation lus : ses propositions rejoignent les montants lus (une nouvelle lecture remplace l'ancienne). */
+function onCertificateRead(items: TaxSuggestion[]) {
+    if (!items.length) {
+        notice.value = t('taxPage.salaryCertificate.nothingToPropose');
+        return;
+    }
+    const keys = new Set(items.map(suggestionKey));
+    readItems.value = [...readItems.value.filter((item) => !keys.has(suggestionKey(item))), ...items];
+    suggestions.value = [...suggestions.value.filter((item) => !keys.has(suggestionKey(item))), ...items];
+    notice.value = t('taxPage.salaryCertificate.proposed', { count: items.length }, items.length);
 }
 
 async function acceptSuggestion(item: TaxSuggestion) {
@@ -1566,6 +1585,24 @@ async function submitCorrection(payload: TaxCorrectPayload) {
             @accept="acceptSuggestion"
             @accept-many="acceptMany"
             @show="zoneItem = $event"
+        />
+
+        <TaxSalaryCertificateRead
+            v-if="!declaration.locked && currentGroup?.lines.some((line) => line.code === 'income.employed')"
+            :person="person === '2' ? '2' : '1'"
+            :lines="declaration.sections.flatMap((section) => section.lines)"
+            :year="declaration.year"
+            :disabled="saving"
+            @read="onCertificateRead"
+        />
+
+        <TaxAttestationRead
+            v-if="!declaration.locked && currentGroup?.lines.some((line) => attestationCodes.has(line.code))"
+            :person="person === '2' ? '2' : '1'"
+            :lines="declaration.sections.flatMap((section) => section.lines)"
+            :year="declaration.year"
+            :disabled="saving"
+            @read="onCertificateRead"
         />
 
         <TaxPillar3aSection v-if="pillar3a && currentGroup?.lines.some((line) => line.code === 'deduction.pillar3a')" :data="pillar3a" />

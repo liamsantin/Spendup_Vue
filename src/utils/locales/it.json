@@ -1868,7 +1868,8 @@
             "kinds": {
                 "lpp": "Certificato LPP",
                 "pillar3a": "Attestazione 3a",
-                "avs": "Calcolo AVS"
+                "avs": "Calcolo AVS",
+                "salary": "Certificato di salario"
             },
             "values": {
                 "avsMonthly": "rendita mensile {amount}",
@@ -1876,7 +1877,8 @@
                 "lppPension": "rendita prevista {amount}",
                 "lppCapital": "capitale previsto {amount}",
                 "lppAssets": "avere attuale {amount}",
-                "lppBuyIn": "riscatto possibile {amount}"
+                "lppBuyIn": "riscatto possibile {amount}",
+                "salary": "salario lordo {amount}"
             }
         }
     },
@@ -7518,6 +7520,33 @@
             "split": "{verified} verificati da un totale, {toCheck} da verificare.",
             "wrongForm": "Questo PDF è un modulo {formCanton} {formYear}, la dichiarazione è {canton} {year}. Nulla è considerato verificato.",
             "previousYear": "{count} importo molto diverso dall'anno scorso, probabilmente letto male. | {count} importi molto diversi dall'anno scorso, probabilmente letti male."
+        },
+        "salaryCertificate": {
+            "button": "Leggere il certificato di salario",
+            "hint": "Modulo 11 (PDF, scansione o foto), letto cifra per cifra sul vostro dispositivo.",
+            "found": "Letto sul certificato: {values}.",
+            "box": "cifra {box} {amount}",
+            "nothing": "Nessun certificato di salario leggibile in questo file.",
+            "netMismatch": "Il salario netto (cifra 11) non corrisponde al lordo meno i contributi (cifre 8, 9 e 10): verificate gli importi.",
+            "netMissing": "Lordo o netto non trovato: i contributi non hanno potuto essere verificati.",
+            "fromOcr": "Letto da una scansione o una foto: verificate ogni importo.",
+            "otherYear": "Questo documento riguarda l’anno {year}.",
+            "origin": "Certificato di salario · cifra {box} {employer}",
+            "proposed": "{count} importo letto da verificare qui sotto. | {count} importi letti da verificare qui sotto.",
+            "nothingToPropose": "Niente da proporre: le cifre lette non corrispondono a nessuna riga di questa dichiarazione."
+        },
+        "attestation": {
+            "button": "Leggere un’attestazione",
+            "hint": "Donazione, spese di custodia, premi della cassa malati o interessi, letti sul vostro dispositivo.",
+            "found": "{kind}: {amount}.",
+            "nothing": "Nessuna attestazione riconosciuta in questo file.",
+            "origin": "{kind} {issuer}",
+            "kinds": {
+                "donation": "Attestazione di donazione",
+                "childcare": "Spese di custodia",
+                "healthPremiums": "Attestazione dei premi",
+                "debtInterest": "Attestazione degli interessi"
+            }
         }
     },
     "ocr": {

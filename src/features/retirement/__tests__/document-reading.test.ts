@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { applyPensionReading, pensionProposalValues, type RetirementDocumentFields } from '@/features/retirement/document-reading';
 
-const empty: RetirementDocumentFields = { avs: '', lppMode: 'pension', lppPension: '', lppCapital: '', lppRate: '', pillar3a: '' };
+const empty: RetirementDocumentFields = {
+    avs: '',
+    lppMode: 'pension',
+    lppPension: '',
+    lppCapital: '',
+    lppRate: '',
+    pillar3a: '',
+    salary: ''
+};
 const lpp = {
     kind: 'lpp' as const,
     fund: null,

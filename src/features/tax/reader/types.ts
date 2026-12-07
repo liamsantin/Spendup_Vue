@@ -103,6 +103,8 @@ export interface ReadLine {
     target: string | null;
     /** `verified` : la ligne entre dans un total imprimé qui recoupe. `toCheck` : sinon (total absent ou en écart). */
     check?: TaxCheck;
+    /** Lue sur un scan ou une photo avec une confiance faible de l'OCR : toujours « à vérifier ». */
+    doubtful?: boolean;
 }
 
 export type TotalStatus = 'ok' | 'mismatch' | 'missing';

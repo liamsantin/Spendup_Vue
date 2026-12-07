@@ -1868,7 +1868,8 @@
             "kinds": {
                 "lpp": "Certificat LPP",
                 "pillar3a": "Attestation 3a",
-                "avs": "Estimation AVS"
+                "avs": "Estimation AVS",
+                "salary": "Certificat de salaire"
             },
             "values": {
                 "avsMonthly": "rente mensuelle {amount}",
@@ -1876,7 +1877,8 @@
                 "lppPension": "rente projetée {amount}",
                 "lppCapital": "capital projeté {amount}",
                 "lppAssets": "avoir actuel {amount}",
-                "lppBuyIn": "rachat possible {amount}"
+                "lppBuyIn": "rachat possible {amount}",
+                "salary": "salaire brut {amount}"
             }
         }
     },
@@ -7490,6 +7492,33 @@
             "split": "{verified} vérifiés par un total, {toCheck} à vérifier.",
             "wrongForm": "Ce PDF est un formulaire {formCanton} {formYear}, la déclaration est {canton} {year}. Rien n’est considéré comme vérifié.",
             "previousYear": "{count} montant très différent de l’an dernier, probablement mal lu. | {count} montants très différents de l’an dernier, probablement mal lus."
+        },
+        "salaryCertificate": {
+            "button": "Lire le certificat de salaire",
+            "hint": "Formulaire 11 (PDF, scan ou photo), lu par cases sur votre appareil.",
+            "found": "Lu sur le certificat : {values}.",
+            "box": "case {box} {amount}",
+            "nothing": "Aucun certificat de salaire lisible dans ce fichier.",
+            "netMismatch": "Le salaire net (case 11) ne correspond pas au brut moins les cotisations (cases 8, 9 et 10) : relisez les montants.",
+            "netMissing": "Brut ou net introuvable : le contrôle des cotisations n’a pas pu être fait.",
+            "fromOcr": "Lu sur un scan ou une photo : vérifiez chaque montant.",
+            "otherYear": "Ce document concerne l’année {year}.",
+            "origin": "Certificat de salaire · case {box} {employer}",
+            "proposed": "{count} montant lu à vérifier ci-dessous. | {count} montants lus à vérifier ci-dessous.",
+            "nothingToPropose": "Rien à proposer : les cases lues ne correspondent à aucune ligne de cette déclaration."
+        },
+        "attestation": {
+            "button": "Lire une attestation",
+            "hint": "Don, frais de garde, primes d’assurance maladie ou intérêts, lus sur votre appareil.",
+            "found": "{kind} : {amount}.",
+            "nothing": "Aucune attestation reconnue dans ce fichier.",
+            "origin": "{kind} {issuer}",
+            "kinds": {
+                "donation": "Attestation de don",
+                "childcare": "Frais de garde",
+                "healthPremiums": "Attestation de primes",
+                "debtInterest": "Attestation d’intérêts"
+            }
         }
     },
     "ocr": {

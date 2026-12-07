@@ -29,8 +29,10 @@ import { vAnnounce } from '@/app/a11y/announcer';
 import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
 import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
 import { useDocumentReading } from '@/features/ocr/useDocumentReading';
-import { readPension, type PensionReading } from '@/features/ocr/readers/pension';
-import { applyPensionReading, pensionProposalValues } from '@/features/retirement/document-reading';
+import { documentLines, readDocument } from '@/features/ocr/document';
+import { readPensionText } from '@/features/ocr/readers/pension';
+import { readSalaryCertificateText } from '@/features/ocr/readers/salary-certificate';
+import { applyPensionReading, pensionProposalValues, type RetirementDocument } from '@/features/retirement/document-reading';
 
 const { t, locale } = useI18n();
 const settings = useUserSettingsStore();
@@ -67,7 +69,13 @@ const hide = computed(() => settings.current.hideSensitiveAmounts);
 
 // --- Lecture d'un certificat LPP, d'une attestation 3a ou d'une estimation AVS (lot 4) : sur l'appareil seulement.
 const pensionInput = ref<HTMLInputElement | null>(null);
-const pensionReading = useDocumentReading<File, PensionReading>((file, signal) => readPension(file, { locale: locale.value, signal }));
+const pensionReading = useDocumentReading<File, RetirementDocument>(async (file, signal) => {
+    const lines = documentLines(await readDocument(file, { locale: locale.value, signal }));
+    const pension = readPensionText(lines);
+    if (pension) return pension;
+    const gross = readSalaryCertificateText(lines)?.boxes['8'];
+    return gross ? { kind: 'salary', annualSalary: gross } : null;
+});
 
 function onPensionPicked(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -95,7 +103,8 @@ function applyPension() {
             lppPension: lppPensionText.value,
             lppCapital: lppCapitalText.value,
             lppRate: lppRateText.value,
-            pillar3a: pillar3aText.value
+            pillar3a: pillar3aText.value,
+            salary: salaryText.value
         },
         found
     );
@@ -105,6 +114,7 @@ function applyPension() {
     lppCapitalText.value = next.lppCapital;
     lppRateText.value = next.lppRate;
     pillar3aText.value = next.pillar3a;
+    salaryText.value = next.salary;
     pensionReading.clear();
 }
 const currency = computed<Currency>(() => (result.value?.currency ?? settings.current.defaultCurrency) as Currency);

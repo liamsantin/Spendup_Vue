@@ -1868,7 +1868,8 @@
             "kinds": {
                 "lpp": "Vorsorgeausweis",
                 "pillar3a": "3a-Bescheinigung",
-                "avs": "AHV-Vorausberechnung"
+                "avs": "AHV-Vorausberechnung",
+                "salary": "Lohnausweis"
             },
             "values": {
                 "avsMonthly": "Monatsrente {amount}",
@@ -1876,7 +1877,8 @@
                 "lppPension": "projizierte Rente {amount}",
                 "lppCapital": "projiziertes Kapital {amount}",
                 "lppAssets": "aktuelles Guthaben {amount}",
-                "lppBuyIn": "möglicher Einkauf {amount}"
+                "lppBuyIn": "möglicher Einkauf {amount}",
+                "salary": "Bruttolohn {amount}"
             }
         }
     },
@@ -7518,6 +7520,33 @@
             "split": "{verified} durch ein Total geprüft, {toCheck} zu prüfen.",
             "wrongForm": "Dieses PDF ist ein Formular {formCanton} {formYear}, die Steuererklärung ist {canton} {year}. Nichts gilt als geprüft.",
             "previousYear": "{count} Betrag sehr verschieden vom Vorjahr, wahrscheinlich falsch gelesen. | {count} Beträge sehr verschieden vom Vorjahr, wahrscheinlich falsch gelesen."
+        },
+        "salaryCertificate": {
+            "button": "Lohnausweis lesen",
+            "hint": "Formular 11 (PDF, Scan oder Foto), Ziffer für Ziffer auf Ihrem Gerät gelesen.",
+            "found": "Auf dem Lohnausweis gelesen: {values}.",
+            "box": "Ziffer {box} {amount}",
+            "nothing": "Kein lesbarer Lohnausweis in dieser Datei.",
+            "netMismatch": "Der Nettolohn (Ziffer 11) entspricht nicht dem Bruttolohn abzüglich Beiträge (Ziffern 8, 9 und 10): Beträge prüfen.",
+            "netMissing": "Brutto oder Netto nicht gefunden: die Beiträge konnten nicht geprüft werden.",
+            "fromOcr": "Von einem Scan oder Foto gelesen: jeden Betrag prüfen.",
+            "otherYear": "Dieses Dokument betrifft das Jahr {year}.",
+            "origin": "Lohnausweis · Ziffer {box} {employer}",
+            "proposed": "{count} gelesener Betrag unten zu prüfen. | {count} gelesene Beträge unten zu prüfen.",
+            "nothingToPropose": "Nichts vorzuschlagen: die gelesenen Ziffern entsprechen keiner Zeile dieser Steuererklärung."
+        },
+        "attestation": {
+            "button": "Bescheinigung lesen",
+            "hint": "Spende, Betreuungskosten, Krankenkassenprämien oder Zinsen, auf Ihrem Gerät gelesen.",
+            "found": "{kind}: {amount}.",
+            "nothing": "Keine erkannte Bescheinigung in dieser Datei.",
+            "origin": "{kind} {issuer}",
+            "kinds": {
+                "donation": "Spendenbescheinigung",
+                "childcare": "Betreuungskosten",
+                "healthPremiums": "Prämienbescheinigung",
+                "debtInterest": "Zinsbescheinigung"
+            }
         }
     },
     "ocr": {

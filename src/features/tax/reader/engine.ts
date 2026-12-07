@@ -39,7 +39,9 @@ export function buildRows(tokens: Token[]): Token[][] {
     const sorted = tokens.filter((t) => t.text.trim() !== '').sort((a, b) => b.y - a.y || a.x - b.x);
     for (const token of sorted) {
         const item = { ...token, text: token.text.trim() };
-        const row = rows.find((candidate) => Math.abs(candidate.y - token.y) <= ROW_TOLERANCE);
+        // Un scan (OCR, avec confiance) peut être légèrement penché : la tolérance suit alors la hauteur du texte.
+        const tolerance = token.confidence !== undefined ? Math.max(ROW_TOLERANCE, (token.h ?? 0) * 0.9) : ROW_TOLERANCE;
+        const row = rows.find((candidate) => Math.abs(candidate.y - token.y) <= tolerance);
         if (row) row.items.push(item);
         else rows.push({ y: token.y, items: [item] });
     }
@@ -60,6 +62,7 @@ interface Value {
     amount: number;
     page: number;
     box: ReadBox;
+    doubtful?: boolean;
 }
 
 interface Found {
@@ -68,6 +71,15 @@ interface Found {
     column: ReaderColumn;
     amount: number;
     box: ReadBox;
+    /** Lu par l'OCR avec une confiance faible (code ou montant) : jamais « vérifié ». */
+    doubtful?: boolean;
+}
+
+/** Confiance de l'OCR sous laquelle un code ou un montant est « à vérifier » (une couche texte de PDF n'en a pas). */
+const OCR_DOUBT = 80;
+
+function isDoubtful(...tokens: Token[]): boolean {
+    return tokens.some((token) => token.confidence !== undefined && token.confidence < OCR_DOUBT);
 }
 
 /** Le formulaire est-il celui de ce profil ? Toutes les expressions de détection doivent figurer dans le texte. */
@@ -111,7 +123,8 @@ function readPage(page: PageTokens, profile: FormProfile, known: Set<string>): F
                     person: match[2] === layout.persons.suffix ? '2' : '1',
                     column: 'amount',
                     amount: negative ? -value : value,
-                    box: boxOf(page.page, codeToken, last)
+                    box: boxOf(page.page, codeToken, last),
+                    doubtful: isDoubtful(codeToken, last)
                 });
                 return;
             }
@@ -125,7 +138,14 @@ function readPage(page: PageTokens, profile: FormProfile, known: Set<string>): F
                 const value = parseAmount(last.text);
                 if (value === null || value === 0) continue;
                 if (column.kind === 'wealth' && person2Re?.test(match[1])) {
-                    out.push({ code: match[1], person: '2', column: 'amount', amount: value, box: boxOf(page.page, codeToken, last) });
+                    out.push({
+                        code: match[1],
+                        person: '2',
+                        column: 'amount',
+                        amount: value,
+                        box: boxOf(page.page, codeToken, last),
+                        doubtful: isDoubtful(codeToken, last)
+                    });
                     continue;
                 }
                 out.push({
@@ -133,7 +153,8 @@ function readPage(page: PageTokens, profile: FormProfile, known: Set<string>): F
                     person: column.person ?? '1',
                     column: column.kind,
                     amount: value,
-                    box: boxOf(page.page, codeToken, last)
+                    box: boxOf(page.page, codeToken, last),
+                    doubtful: isDoubtful(codeToken, last)
                 });
             }
         });
@@ -152,7 +173,7 @@ export function readForm(pages: PageTokens[], profile: FormProfile, labelFor: (t
         if (profile.pages && !profile.pages.includes(page.page)) continue;
         for (const found of readPage(page, profile, known)) {
             const key = valueKey(found.code, found.person, found.column);
-            if (!values.has(key)) values.set(key, { amount: found.amount, page: page.page, box: found.box });
+            if (!values.has(key)) values.set(key, { amount: found.amount, page: page.page, box: found.box, doubtful: found.doubtful });
         }
     }
 
@@ -163,7 +184,18 @@ export function readForm(pages: PageTokens[], profile: FormProfile, labelFor: (t
         if (!line) continue;
         const amount = line.sign === -1 && value.amount > 0 ? -value.amount : value.amount;
         const target = column === 'wealth' ? (line.wealthTarget ?? null) : line.target;
-        lines.push({ code, person, column, label: line.label, section: line.section, amount, page: value.page, box: value.box, target });
+        lines.push({
+            code,
+            person,
+            column,
+            label: line.label,
+            section: line.section,
+            amount,
+            page: value.page,
+            box: value.box,
+            target,
+            ...(value.doubtful ? { doubtful: true } : {})
+        });
     }
     lines.sort((a, b) => a.code.localeCompare(b.code, 'en', { numeric: true }) || a.person.localeCompare(b.person));
 
@@ -221,7 +253,7 @@ export function readForm(pages: PageTokens[], profile: FormProfile, labelFor: (t
     });
     const isVerified = (line: ReadLine) => {
         const key = valueKey(line.code, line.person, line.column ?? 'amount');
-        return confirmed.has(key) && !contradicted.has(key);
+        return !line.doubtful && confirmed.has(key) && !contradicted.has(key);
     };
     for (const line of lines) line.check = isVerified(line) ? 'verified' : 'toCheck';
 

@@ -1868,7 +1868,8 @@
             "kinds": {
                 "lpp": "BVG certificate",
                 "pillar3a": "Pillar 3a statement",
-                "avs": "AHV estimate"
+                "avs": "AHV estimate",
+                "salary": "Salary certificate"
             },
             "values": {
                 "avsMonthly": "monthly pension {amount}",
@@ -1876,7 +1877,8 @@
                 "lppPension": "projected pension {amount}",
                 "lppCapital": "projected capital {amount}",
                 "lppAssets": "current assets {amount}",
-                "lppBuyIn": "possible buy-in {amount}"
+                "lppBuyIn": "possible buy-in {amount}",
+                "salary": "gross salary {amount}"
             }
         }
     },
@@ -7485,6 +7487,33 @@
             "split": "{verified} matched by a total, {toCheck} to check.",
             "wrongForm": "This PDF is a {formCanton} {formYear} form, the return is {canton} {year}. Nothing is treated as verified.",
             "previousYear": "{count} amount very different from last year, probably misread. | {count} amounts very different from last year, probably misread."
+        },
+        "salaryCertificate": {
+            "button": "Read the salary certificate",
+            "hint": "Form 11 (PDF, scan or photo), read box by box on your device.",
+            "found": "Read on the certificate: {values}.",
+            "box": "box {box} {amount}",
+            "nothing": "No readable salary certificate in this file.",
+            "netMismatch": "The net salary (box 11) does not match gross minus contributions (boxes 8, 9 and 10): check the amounts.",
+            "netMissing": "Gross or net not found: contributions could not be checked.",
+            "fromOcr": "Read from a scan or photo: check each amount.",
+            "otherYear": "This document is for {year}.",
+            "origin": "Salary certificate · box {box} {employer}",
+            "proposed": "{count} amount read to check below. | {count} amounts read to check below.",
+            "nothingToPropose": "Nothing to propose: the boxes read match no line of this return."
+        },
+        "attestation": {
+            "button": "Read a certificate",
+            "hint": "Donation, childcare, health insurance premiums or interest, read on your device.",
+            "found": "{kind}: {amount}.",
+            "nothing": "No recognised certificate in this file.",
+            "origin": "{kind} {issuer}",
+            "kinds": {
+                "donation": "Donation receipt",
+                "childcare": "Childcare costs",
+                "healthPremiums": "Premium statement",
+                "debtInterest": "Interest statement"
+            }
         }
     },
     "ocr": {
