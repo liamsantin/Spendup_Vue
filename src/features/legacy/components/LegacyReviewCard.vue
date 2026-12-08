@@ -72,7 +72,6 @@ async function markReviewed() {
             </div>
         </dl>
         <div class="legacy-review__actions">
-            <label :for="`${fieldId}-period`" class="legacy-review__label">{{ t('legacyPage.review.period') }}</label>
             <AppSelect
                 :id="`${fieldId}-period`"
                 v-model="period"
@@ -112,10 +111,6 @@ async function markReviewed() {
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-}
-
-.legacy-review__label {
-    font-size: 14px;
 }
 
 .legacy-review__select {

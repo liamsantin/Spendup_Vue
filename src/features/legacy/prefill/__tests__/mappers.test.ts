@@ -67,7 +67,14 @@ describe('comptes et positions', () => {
             section: 'accounts',
             entityType: 'account',
             title: 'Account 1',
-            snapshot: { v: 1, name: 'Account 1', institution: 'Institution 1', reference: 'CH00 0000 0000 0000 0000 0', amount: 100, currency: 'CHF' }
+            snapshot: {
+                v: 1,
+                name: 'Account 1',
+                institution: 'Institution 1',
+                reference: 'CH00 0000 0000 0000 0000 0',
+                amount: 100,
+                currency: 'CHF'
+            }
         });
         expect(proposals[1].snapshot.reference).toBeUndefined();
         expect(JSON.stringify(proposals)).not.toContain('enc:v1:');
@@ -81,7 +88,11 @@ describe('comptes et positions', () => {
         expect(positionEntityId('ACC2', 'INS')).not.toBe(id);
 
         const positions = [
-            { instrument: { publicId: 'INS', name: 'Instrument', symbol: 'SYM', isin: 'XX0000000000', currency: 'CHF' }, quantity: 3, marketValue: 30 },
+            {
+                instrument: { publicId: 'INS', name: 'Instrument', symbol: 'SYM', isin: 'XX0000000000', currency: 'CHF' },
+                quantity: 3,
+                marketValue: 30
+            },
             { instrument: { publicId: 'OLD', name: 'Closed', symbol: 'OLD', isin: null, currency: 'CHF' }, quantity: 0, marketValue: 0 }
         ] as unknown as Position[];
         const proposals = mapInvestmentPositions({ publicId: 'ACC', name: 'Account', institutionName: 'Institution' }, positions);
@@ -90,7 +101,13 @@ describe('comptes et positions', () => {
             entityType: 'investmentPosition',
             entityPublicId: id,
             section: 'accounts',
-            snapshot: { name: 'Instrument', institution: 'Institution', reference: 'XX0000000000', amount: 30, details: { account: 'Account', quantity: '3' } }
+            snapshot: {
+                name: 'Instrument',
+                institution: 'Institution',
+                reference: 'XX0000000000',
+                amount: 30,
+                details: { account: 'Account', quantity: '3' }
+            }
         });
     });
 });
@@ -99,19 +116,41 @@ describe('actifs', () => {
     it('range chaque actif dans sa partie ; un actif vendu n’est pas proposé', () => {
         const proposals = mapAssets([
             asset({ publicId: 'P3A', type: 'compteEpargne', savingsAccount: { savingsType: 'pilier3a' } as Asset['savingsAccount'] }),
-            asset({ publicId: 'SAV', type: 'compteEpargne', savingsAccount: { savingsType: 'epargneClassique' } as Asset['savingsAccount'] }),
-            asset({ publicId: 'CRY', type: 'crypto', crypto: { name: 'C', symbol: 'C', quantity: 1, platform: 'Platform', walletAddress: 'secret-like' } as Asset['crypto'] }),
+            asset({
+                publicId: 'SAV',
+                type: 'compteEpargne',
+                savingsAccount: { savingsType: 'epargneClassique' } as Asset['savingsAccount']
+            }),
+            asset({
+                publicId: 'CRY',
+                type: 'crypto',
+                crypto: { name: 'C', symbol: 'C', quantity: 1, platform: 'Platform', walletAddress: 'secret-like' } as Asset['crypto']
+            }),
             asset({
                 publicId: 'HOME',
                 type: 'immobilier',
-                realEstate: { details: { addressLine1: 'Street 1', postalCode: '1000', city: 'City' }, summary: null } as unknown as Asset['realEstate']
+                realEstate: {
+                    details: { addressLine1: 'Street 1', postalCode: '1000', city: 'City' },
+                    summary: null
+                } as unknown as Asset['realEstate']
             }),
             asset({ publicId: 'CAR', type: 'vehicule', vehicle: { brand: 'Brand', model: 'Model', plate: CIPHER } as Asset['vehicle'] }),
-            asset({ publicId: 'VAL', type: 'objetValeur', valuableItem: { storageLocation: 'Place', serialNumber: 'SN' } as Asset['valuableItem'] }),
+            asset({
+                publicId: 'VAL',
+                type: 'objetValeur',
+                valuableItem: { storageLocation: 'Place', serialNumber: 'SN' } as Asset['valuableItem']
+            }),
             asset({ publicId: 'SOLD', isActive: false })
         ]);
         const sectionOf = Object.fromEntries(proposals.map((p) => [p.entityPublicId, p.section]));
-        expect(sectionOf).toEqual({ P3A: 'pension', SAV: 'accounts', CRY: 'accounts', HOME: 'property', CAR: 'valuables', VAL: 'valuables' });
+        expect(sectionOf).toEqual({
+            P3A: 'pension',
+            SAV: 'accounts',
+            CRY: 'accounts',
+            HOME: 'property',
+            CAR: 'valuables',
+            VAL: 'valuables'
+        });
         const byId = Object.fromEntries(proposals.map((p) => [p.entityPublicId, p.snapshot]));
         expect(byId.P3A.details).toEqual({ pillar: '3a' });
         expect(byId.CRY).toMatchObject({ institution: 'Platform' });
@@ -126,8 +165,26 @@ describe('actifs', () => {
 describe('dettes', () => {
     it('passifs ouverts ; une hypothèque liée à un bien va en « immobilier »', () => {
         const liabilities = [
-            { publicId: 'L1', name: 'Mortgage', type: 'hypotheque', status: 'active', assetPublicId: 'HOME', lenderTierName: 'Lender', remainingAmount: 5, currency: 'CHF' },
-            { publicId: 'L2', name: 'Credit', type: 'credit', status: 'active', assetPublicId: null, lenderTierName: null, remainingAmount: 1, currency: 'CHF' },
+            {
+                publicId: 'L1',
+                name: 'Mortgage',
+                type: 'hypotheque',
+                status: 'active',
+                assetPublicId: 'HOME',
+                lenderTierName: 'Lender',
+                remainingAmount: 5,
+                currency: 'CHF'
+            },
+            {
+                publicId: 'L2',
+                name: 'Credit',
+                type: 'credit',
+                status: 'active',
+                assetPublicId: null,
+                lenderTierName: null,
+                remainingAmount: 1,
+                currency: 'CHF'
+            },
             { publicId: 'L3', name: 'Done', type: 'credit', status: 'rembourse', assetPublicId: null, remainingAmount: 0, currency: 'CHF' }
         ] as Liability[];
         const proposals = mapLiabilities(liabilities, new Set(['HOME']));
@@ -140,28 +197,84 @@ describe('dettes', () => {
 
     it('prêts et dettes partagées ouverts, avec leur sens', () => {
         const loans = [
-            { publicId: 'P1', direction: 'pret', label: null, counterpartName: 'Person', status: 'active', remainingAmount: 2, currency: 'CHF' },
-            { publicId: 'P2', direction: 'emprunt', label: 'Loan', counterpartName: 'Person', status: 'annule', remainingAmount: 0, currency: 'CHF' }
+            {
+                publicId: 'P1',
+                direction: 'pret',
+                label: null,
+                counterpartName: 'Person',
+                status: 'active',
+                remainingAmount: 2,
+                currency: 'CHF'
+            },
+            {
+                publicId: 'P2',
+                direction: 'emprunt',
+                label: 'Loan',
+                counterpartName: 'Person',
+                status: 'annule',
+                remainingAmount: 0,
+                currency: 'CHF'
+            }
         ] as PersonalLoan[];
         expect(mapPersonalLoans(loans)).toEqual([
-            expect.objectContaining({ entityType: 'personalLoan', entityPublicId: 'P1', title: 'Person', snapshot: expect.objectContaining({ details: { direction: 'lent' } }) })
+            expect.objectContaining({
+                entityType: 'personalLoan',
+                entityPublicId: 'P1',
+                title: 'Person',
+                snapshot: expect.objectContaining({ details: { direction: 'lent' } })
+            })
         ]);
         const debts = [
-            { publicId: 'D1', role: 'debtor', label: 'Debt', counterpart: { firstName: 'First', name: 'Last' }, status: 'aRembourser', remainingAmount: 3, currency: 'CHF', dueDate: null },
-            { publicId: 'D2', role: 'creditor', label: 'Closed', counterpart: {}, status: 'remboursee', remainingAmount: 0, currency: 'CHF' }
+            {
+                publicId: 'D1',
+                role: 'debtor',
+                label: 'Debt',
+                counterpart: { firstName: 'First', name: 'Last' },
+                status: 'aRembourser',
+                remainingAmount: 3,
+                currency: 'CHF',
+                dueDate: null
+            },
+            {
+                publicId: 'D2',
+                role: 'creditor',
+                label: 'Closed',
+                counterpart: {},
+                status: 'remboursee',
+                remainingAmount: 0,
+                currency: 'CHF'
+            }
         ] as unknown as SharedDebt[];
         expect(mapSharedDebts(debts)).toEqual([
-            expect.objectContaining({ entityPublicId: 'D1', section: 'debts', snapshot: expect.objectContaining({ institution: 'First Last', details: { direction: 'borrowed' } }) })
+            expect.objectContaining({
+                entityPublicId: 'D1',
+                section: 'debts',
+                snapshot: expect.objectContaining({ institution: 'First Last', details: { direction: 'borrowed' } })
+            })
         ]);
     });
 });
 
 describe('charges récurrentes', () => {
     const expense = (over: Partial<RecurringExpense>) =>
-        ({ publicId: 'R', name: 'Expense', expenseType: 'abonnement', isActive: true, plannedAmount: 9, currency: 'CHF', tierPublicId: 'T1', endDate: null, ...over }) as RecurringExpense;
+        ({
+            publicId: 'R',
+            name: 'Expense',
+            expenseType: 'abonnement',
+            isActive: true,
+            plannedAmount: 9,
+            currency: 'CHF',
+            tierPublicId: 'T1',
+            endDate: null,
+            ...over
+        }) as RecurringExpense;
     const tiers = new Map([['T1', 'Provider']]);
     const expenses = [
-        expense({ publicId: 'INS', expenseType: 'assurance', insurance: { policyNumber: 'POL-1', renewalDate: '2027-01-01' } as RecurringExpense['insurance'] }),
+        expense({
+            publicId: 'INS',
+            expenseType: 'assurance',
+            insurance: { policyNumber: 'POL-1', renewalDate: '2027-01-01' } as RecurringExpense['insurance']
+        }),
         expense({ publicId: 'LEA', expenseType: 'leasing' }),
         expense({ publicId: 'SUB' }),
         expense({ publicId: 'RENT', expenseType: 'loyer' }),
@@ -187,7 +300,18 @@ describe('charges récurrentes', () => {
 });
 
 describe('personnes et prévoyance', () => {
-    const tier = (over: Partial<Tier>) => ({ publicId: 'T', name: 'Tier', nature: 'company', roles: [], phone: null, email: null, company: null, organization: null, ...over }) as Tier;
+    const tier = (over: Partial<Tier>) =>
+        ({
+            publicId: 'T',
+            name: 'Tier',
+            nature: 'company',
+            roles: [],
+            phone: null,
+            email: null,
+            company: null,
+            organization: null,
+            ...over
+        }) as Tier;
 
     it('rôles de conseiller, et une personne de banque ou d’assurance (pas l’établissement)', () => {
         expect(isLegacyAdvisorTier(tier({ roles: ['medecin'], nature: 'person' }))).toBe(true);
@@ -195,13 +319,22 @@ describe('personnes et prévoyance', () => {
         expect(isLegacyAdvisorTier(tier({ roles: ['banque'] }))).toBe(false);
         expect(isLegacyAdvisorTier(tier({ roles: ['banque'], nature: 'person' }))).toBe(true);
         expect(isLegacyAdvisorTier(tier({ roles: ['fournisseur'] }))).toBe(false);
-        const proposals = mapTiers([tier({ publicId: 'T1', roles: ['contactPersonnel'], nature: 'person', phone: CIPHER, email: 'name@example.test' })]);
-        expect(proposals[0]).toMatchObject({ entityType: 'tier', section: 'people', snapshot: { details: { email: 'name@example.test' } } });
+        const proposals = mapTiers([
+            tier({ publicId: 'T1', roles: ['contactPersonnel'], nature: 'person', phone: CIPHER, email: 'name@example.test' })
+        ]);
+        expect(proposals[0]).toMatchObject({
+            entityType: 'tier',
+            section: 'people',
+            snapshot: { details: { email: 'name@example.test' } }
+        });
     });
 
     it('profil de prévoyance enregistré, sous un libellé fixe', () => {
         expect(mapRetirementProfile({ input: null, updatedAt: null }, 'Label')).toEqual([]);
-        const profile = { input: { avsMonthlyPension: 2000, lppCapital: 100000, lppAnnualPension: 0, pillar3aCapital: 0 }, updatedAt: null } as unknown as RetirementProfile;
+        const profile = {
+            input: { avsMonthlyPension: 2000, lppCapital: 100000, lppAnnualPension: 0, pillar3aCapital: 0 },
+            updatedAt: null
+        } as unknown as RetirementProfile;
         expect(mapRetirementProfile(profile, 'Label')).toEqual([
             expect.objectContaining({
                 entityType: 'retirementProfile',

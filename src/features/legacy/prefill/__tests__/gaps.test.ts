@@ -5,10 +5,22 @@ import { serializeLegacySnapshot, type LegacySnapshot } from '@/features/legacy/
 import type { LegacyEntityType, LegacyItem } from '@/features/legacy/types';
 
 function proposal(entityType: LegacyEntityType, id: string, snapshot: Omit<LegacySnapshot, 'v'>, suggested?: boolean): LegacyProposal {
-    return { section: 'accounts', entityType, entityPublicId: id, title: snapshot.name, snapshot: { v: 1, ...snapshot }, ...(suggested === false ? { suggested } : {}) };
+    return {
+        section: 'accounts',
+        entityType,
+        entityPublicId: id,
+        title: snapshot.name,
+        snapshot: { v: 1, ...snapshot },
+        ...(suggested === false ? { suggested } : {})
+    };
 }
 
-function item(publicId: string, entityType: LegacyEntityType | null, entityPublicId: string | null, snapshot: Omit<LegacySnapshot, 'v'> | string | null): LegacyItem {
+function item(
+    publicId: string,
+    entityType: LegacyEntityType | null,
+    entityPublicId: string | null,
+    snapshot: Omit<LegacySnapshot, 'v'> | string | null
+): LegacyItem {
     return {
         publicId,
         section: 'accounts',

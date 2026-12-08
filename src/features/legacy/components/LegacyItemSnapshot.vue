@@ -67,7 +67,11 @@ const rows = computed(() => {
     if (current.institution) list.push({ key: 'institution', label: t('legacyPage.snapshot.institution'), value: current.institution });
     if (current.reference) list.push({ key: 'reference', label: t('legacyPage.snapshot.reference'), value: current.reference });
     if (current.amount != null) {
-        list.push({ key: 'amount', label: t('legacyPage.snapshot.amount'), value: formatLegacyAmount(current.amount, current.currency, locale.value) });
+        list.push({
+            key: 'amount',
+            label: t('legacyPage.snapshot.amount'),
+            value: formatLegacyAmount(current.amount, current.currency, locale.value)
+        });
     }
     for (const [key, value] of Object.entries(current.details ?? {})) {
         list.push({ key, label: DETAIL_KEYS.has(key) ? t(`legacyPage.snapshot.details.${key}`) : key, value: detailValue(key, value) });

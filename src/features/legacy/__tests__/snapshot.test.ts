@@ -35,6 +35,10 @@ describe('copie datée d’une entité', () => {
         expect(parseLegacySnapshot('enc:d1:AAAA')).toBeNull();
         expect(parseLegacySnapshot('{')).toBeNull();
         expect(parseLegacySnapshot(JSON.stringify({ v: 2, name: 'x' }))).toBeNull();
-        expect(parseLegacySnapshot(JSON.stringify({ v: 1, name: 'x', amount: 'y', details: { a: 1, b: 'c' } }))).toEqual({ v: 1, name: 'x', details: { b: 'c' } });
+        expect(parseLegacySnapshot(JSON.stringify({ v: 1, name: 'x', amount: 'y', details: { a: 1, b: 'c' } }))).toEqual({
+            v: 1,
+            name: 'x',
+            details: { b: 'c' }
+        });
     });
 });

@@ -17,7 +17,13 @@ import {
 } from '@/features/legacy/payload';
 import { isLegacySection, sortLegacyItems } from '@/features/legacy/sections';
 import { LEGACY_SNAPSHOT_MAX } from '@/features/legacy/snapshot';
-import { LEGACY_REVIEW_MONTHS, type LegacyDossier, type LegacyEntityType, type LegacyItem, type LegacySection } from '@/features/legacy/types';
+import {
+    LEGACY_REVIEW_MONTHS,
+    type LegacyDossier,
+    type LegacyEntityType,
+    type LegacyItem,
+    type LegacySection
+} from '@/features/legacy/types';
 import { isValidPublicId } from '@/features/vault/public-id';
 import { AppError } from '@/utils/errors/app-error';
 
@@ -139,7 +145,11 @@ function updateDossier(input: Record<string, unknown>): Result {
 }
 
 /** Lien vers une entité : les deux champs ensemble, nature connue, identifiant conforme ; copie seulement avec un lien. */
-function linkFields(input: Record<string, unknown>): { entityType: LegacyEntityType | null; entityPublicId: string | null; snapshot: string | null } {
+function linkFields(input: Record<string, unknown>): {
+    entityType: LegacyEntityType | null;
+    entityPublicId: string | null;
+    snapshot: string | null;
+} {
     const type = input.entityType ?? null;
     const rawId = typeof input.entityPublicId === 'string' ? input.entityPublicId.trim() : input.entityPublicId;
     const id = rawId === '' ? null : (rawId ?? null);

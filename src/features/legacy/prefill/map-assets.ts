@@ -40,7 +40,8 @@ function snapshotOf(asset: Asset): LegacySnapshotInput {
         const locality = joined([details.postalCode, details.city], ' ');
         return { ...base, reference: joined([details.addressLine1, locality], ', ') };
     }
-    if (asset.vehicle) return { ...base, reference: asset.vehicle.plate, details: { model: joined([asset.vehicle.brand, asset.vehicle.model], ' ') } };
+    if (asset.vehicle)
+        return { ...base, reference: asset.vehicle.plate, details: { model: joined([asset.vehicle.brand, asset.vehicle.model], ' ') } };
     if (asset.valuableItem) {
         // Lieu de conservation comme référence (où trouver l'objet), jamais un numéro de série.
         return { ...base, reference: asset.valuableItem.storageLocation ?? null };
@@ -51,6 +52,8 @@ function snapshotOf(asset: Asset): LegacySnapshotInput {
 /** Actifs encore possédés (un actif vendu n'est plus proposé). */
 export function mapAssets(assets: readonly Asset[]): LegacyProposal[] {
     return compact(
-        assets.filter((asset) => asset.isActive !== false).map((asset) => legacyProposal('asset', asset.publicId, sectionOf(asset), snapshotOf(asset)))
+        assets
+            .filter((asset) => asset.isActive !== false)
+            .map((asset) => legacyProposal('asset', asset.publicId, sectionOf(asset), snapshotOf(asset)))
     );
 }

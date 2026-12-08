@@ -62,19 +62,29 @@ async function attempt<T>(read: () => Promise<T>): Promise<T | null> {
 const readAccounts = () =>
     attempt(async () => Promise.all(((await accountsApi.list())?.items ?? []).map((account) => decryptAccountFields(account))));
 const readAssets = () =>
-    attempt(async () => Promise.all(((await assetsApi.list({ active: true }))?.items ?? []).map((asset) => decryptAssetFields(normalizeAsset(asset)))));
+    attempt(async () =>
+        Promise.all(((await assetsApi.list({ active: true }))?.items ?? []).map((asset) => decryptAssetFields(normalizeAsset(asset))))
+    );
 const readTiers = () =>
-    attempt(async () => Promise.all((await allPages<Tier>((page) => tiersApi.list({ page, pageSize: TIER_PAGE_SIZE_MAX }))).map(decryptTierFields)));
+    attempt(async () =>
+        Promise.all((await allPages<Tier>((page) => tiersApi.list({ page, pageSize: TIER_PAGE_SIZE_MAX }))).map(decryptTierFields))
+    );
 const readRecurring = () =>
-    attempt(() => allPages<RecurringExpense>((page) => recurringExpensesApi.list({ isActive: true, page, pageSize: RECURRING_PAGE_SIZE_MAX })));
+    attempt(() =>
+        allPages<RecurringExpense>((page) => recurringExpensesApi.list({ isActive: true, page, pageSize: RECURRING_PAGE_SIZE_MAX }))
+    );
 const readFiles = () =>
-    attempt(async () => Promise.all((await allPages<FileDto>((page) => filesApi.list({ page, pageSize: FILE_PAGE_SIZE_MAX }))).map(decryptFileFields)));
+    attempt(async () =>
+        Promise.all((await allPages<FileDto>((page) => filesApi.list({ page, pageSize: FILE_PAGE_SIZE_MAX }))).map(decryptFileFields))
+    );
 
 async function readPositions(accounts: readonly Account[]): Promise<LegacyProposal[] | null> {
     const investing = accounts.filter((account) => account.type === 'investissement' && account.isActive !== false);
     return attempt(async () => {
         const lists = await Promise.all(
-            investing.map(async (account) => mapInvestmentPositions(account, ((await investmentsApi.positions(account.publicId))?.items ?? []) as Position[]))
+            investing.map(async (account) =>
+                mapInvestmentPositions(account, ((await investmentsApi.positions(account.publicId))?.items ?? []) as Position[])
+            )
         );
         return lists.flat();
     });
@@ -123,7 +133,11 @@ export async function loadLegacyEntities(labels: LegacyPrefillLabels): Promise<L
     add(['sharedDebt'], sharedDebts && mapSharedDebts(sharedDebts));
     add(
         ['insurance', 'leasing', 'recurringExpense'],
-        recurring && [...mapInsurances(recurring, tierNames), ...mapLeasings(recurring, tierNames), ...mapRecurringExpenses(recurring, tierNames)]
+        recurring && [
+            ...mapInsurances(recurring, tierNames),
+            ...mapLeasings(recurring, tierNames),
+            ...mapRecurringExpenses(recurring, tierNames)
+        ]
     );
     add(['retirementProfile'], retirement && mapRetirementProfile(retirement, labels.retirementProfile));
     add(['tier'], tiers && mapTiers(tiers));

@@ -33,7 +33,10 @@ const fileItems = computed(() => {
     const items = props.files.map((file) => ({ title: file.title, value: file.entityPublicId }));
     const current = props.modelValue?.entityType === 'file' ? props.modelValue : null;
     if (current && !items.some((item) => item.value === current.entityPublicId)) {
-        items.unshift({ title: parseLegacySnapshot(current.snapshot)?.name ?? t('legacyPage.link.unknownFile'), value: current.entityPublicId });
+        items.unshift({
+            title: parseLegacySnapshot(current.snapshot)?.name ?? t('legacyPage.link.unknownFile'),
+            value: current.entityPublicId
+        });
     }
     return [{ title: t('legacyPage.link.noFile'), value: NONE }, ...items];
 });

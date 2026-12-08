@@ -36,11 +36,20 @@ describe('dossier de la démo, phase 2 (API simulée)', () => {
         expect(errorOf(() => call('POST', '/api/legacy/items', { ...base, entityType: 'account' })).status).toBe(400);
         expect(errorOf(() => call('POST', '/api/legacy/items', { ...base, entityPublicId: 'X1' })).status).toBe(400);
         expect(errorOf(() => call('POST', '/api/legacy/items', { ...base, entityType: 'nope', entityPublicId: 'X1' })).status).toBe(400);
-        expect(errorOf(() => call('POST', '/api/legacy/items', { ...base, entityType: 'account', entityPublicId: 'a b' })).status).toBe(400);
-        expect(errorOf(() => call('POST', '/api/legacy/items', { ...base, entityType: 'account', entityPublicId: 'x'.repeat(37) })).status).toBe(400);
+        expect(errorOf(() => call('POST', '/api/legacy/items', { ...base, entityType: 'account', entityPublicId: 'a b' })).status).toBe(
+            400
+        );
+        expect(
+            errorOf(() => call('POST', '/api/legacy/items', { ...base, entityType: 'account', entityPublicId: 'x'.repeat(37) })).status
+        ).toBe(400);
         expect(errorOf(() => call('POST', '/api/legacy/items', { ...base, snapshot: '{}' })).status).toBe(400);
 
-        const created = call<LegacyItem>('POST', '/api/legacy/items', { ...base, entityType: 'account', entityPublicId: 'ACCCOUR', snapshot: 's1' });
+        const created = call<LegacyItem>('POST', '/api/legacy/items', {
+            ...base,
+            entityType: 'account',
+            entityPublicId: 'ACCCOUR',
+            snapshot: 's1'
+        });
         expect(created).toMatchObject({ entityType: 'account', entityPublicId: 'ACCCOUR', snapshot: 's1' });
         expect(created.snapshotAt).toBeTruthy();
         const plain = call<LegacyItem>('POST', '/api/legacy/items', { ...base, publicId: ID_B, section: 'wishes' });
@@ -66,7 +75,9 @@ describe('dossier de la démo, phase 2 (API simulée)', () => {
         const item = demoDb().legacyDossier!.items.find((entry) => entry.publicId === ID_A)!;
         item.snapshotAt = '2026-01-01T00:00:00.000Z';
         expect(call<LegacyItem>('PUT', `/api/legacy/items/${ID_A}`, { ...base, body: 'note' }).snapshotAt).toBe('2026-01-01T00:00:00.000Z');
-        expect(call<LegacyItem>('PUT', `/api/legacy/items/${ID_A}`, { ...base, snapshot: 's2' }).snapshotAt).not.toBe('2026-01-01T00:00:00.000Z');
+        expect(call<LegacyItem>('PUT', `/api/legacy/items/${ID_A}`, { ...base, snapshot: 's2' }).snapshotAt).not.toBe(
+            '2026-01-01T00:00:00.000Z'
+        );
     });
 
     it('revue : période 6, 12, 24 ou aucune ; échéance calculée ; 404 sans dossier', () => {
@@ -91,7 +102,9 @@ describe('dossier de la démo, phase 2 (API simulée)', () => {
     });
 
     it('échéance de fin de mois : dernier jour du mois visé', () => {
-        expect(legacyReviewDueAt({ createdAt: '2026-08-31T12:00:00.000Z', reviewedAt: null, reviewMonths: 6 })).toBe('2027-02-28T12:00:00.000Z');
+        expect(legacyReviewDueAt({ createdAt: '2026-08-31T12:00:00.000Z', reviewedAt: null, reviewMonths: 6 })).toBe(
+            '2027-02-28T12:00:00.000Z'
+        );
         expect(legacyReviewDueAt({ createdAt: '2026-08-31T12:00:00.000Z', reviewedAt: null, reviewMonths: null })).toBeNull();
     });
 });
@@ -115,7 +128,9 @@ describe('propositions et écarts sur les données de la démo', () => {
         const found = keys(catalog.proposals);
         const expected: string[] = [
             ...db.accounts.map((account) => legacyEntityKey('account', account.publicId)),
-            ...db.operations.map((operation) => legacyEntityKey('investmentPosition', positionEntityId(operation.accountPublicId, operation.instrument.publicId))),
+            ...db.operations.map((operation) =>
+                legacyEntityKey('investmentPosition', positionEntityId(operation.accountPublicId, operation.instrument.publicId))
+            ),
             ...db.assets.filter((asset) => asset.type === 'immobilier').map((asset) => legacyEntityKey('asset', asset.publicId)),
             ...db.liabilities.filter((l) => l.status === 'active').map((l) => legacyEntityKey('liability', l.publicId)),
             ...db.personalLoans.filter((l) => l.status === 'active').map((l) => legacyEntityKey('personalLoan', l.publicId)),
@@ -129,8 +144,19 @@ describe('propositions et écarts sur les données de la démo', () => {
             ...db.tiers.filter(isLegacyAdvisorTier).map((tier) => legacyEntityKey('tier', tier.publicId))
         ];
         // le jeu de démo contient au moins une entité de chaque sorte de O3
-        for (const prefix of ['account:', 'investmentPosition:', 'liability:', 'personalLoan:', 'insurance:', 'recurringExpense:', 'tier:']) {
-            expect(expected.some((key) => key.startsWith(prefix)), prefix).toBe(true);
+        for (const prefix of [
+            'account:',
+            'investmentPosition:',
+            'liability:',
+            'personalLoan:',
+            'insurance:',
+            'recurringExpense:',
+            'tier:'
+        ]) {
+            expect(
+                expected.some((key) => key.startsWith(prefix)),
+                prefix
+            ).toBe(true);
         }
         expect(db.assets.some((asset) => asset.type === 'immobilier')).toBe(true);
         expect(db.assets.some((asset) => asset.savingsAccount?.savingsType === 'pilier3a')).toBe(true);
@@ -158,7 +184,9 @@ describe('propositions et écarts sur les données de la démo', () => {
         const db = demoDb();
         db.accounts.find((entry) => entry.publicId === 'ACCCOUR')!.name = 'Renamed account';
         const leasing = db.liabilities.find((entry) => entry.publicId === 'LIALEAS')!;
-        leasing.lenderTierPublicId = db.tiers.find((tier) => tier.roles.includes('banque') && tier.publicId !== leasing.lenderTierPublicId)!.publicId;
+        leasing.lenderTierPublicId = db.tiers.find(
+            (tier) => tier.roles.includes('banque') && tier.publicId !== leasing.lenderTierPublicId
+        )!.publicId;
         db.personalLoans = db.personalLoans.filter((entry) => entry.publicId !== 'LOANMAR');
         await store.loadEntities(LABELS);
 

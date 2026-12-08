@@ -28,7 +28,8 @@ const { t, locale } = useI18n();
 function summary(proposal: LegacyProposal): string {
     const parts = [t(`legacyPage.entityTypes.${proposal.entityType}`)];
     if (proposal.snapshot.institution) parts.push(proposal.snapshot.institution);
-    if (proposal.snapshot.amount != null) parts.push(formatLegacyAmount(proposal.snapshot.amount, proposal.snapshot.currency, locale.value));
+    if (proposal.snapshot.amount != null)
+        parts.push(formatLegacyAmount(proposal.snapshot.amount, proposal.snapshot.currency, locale.value));
     return parts.join(' · ');
 }
 </script>

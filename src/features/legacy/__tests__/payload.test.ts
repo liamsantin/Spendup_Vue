@@ -72,15 +72,25 @@ describe('limites du dossier', () => {
     it('lien vers une entité : nature connue, identifiant conforme, copie bornée (illisible : telle quelle)', () => {
         const link = { entityType: 'account' as const, entityPublicId: ' ACC-1 ', snapshot: '{"v":1,"name":"x"}' };
         expect(buildLegacyItemPlain(fields({ link }))).toMatchObject({ ok: true, value: { link: { ...link, entityPublicId: 'ACC-1' } } });
-        expect(buildLegacyItemPlain(fields({ link: { ...link, entityType: 'nope' as never } }))).toEqual({ ok: false, code: 'linkInvalid', field: 'link' });
+        expect(buildLegacyItemPlain(fields({ link: { ...link, entityType: 'nope' as never } }))).toEqual({
+            ok: false,
+            code: 'linkInvalid',
+            field: 'link'
+        });
         expect(buildLegacyItemPlain(fields({ link: { ...link, entityPublicId: 'a/b' } }))).toMatchObject({ code: 'linkInvalid' });
         expect(buildLegacyItemPlain(fields({ link: { ...link, entityPublicId: 'x'.repeat(37) } }))).toMatchObject({ code: 'linkInvalid' });
         expect(buildLegacyItemPlain(fields({ link: { ...link, snapshot: 'x'.repeat(LEGACY_SNAPSHOT_MAX + 1) } }))).toMatchObject({
             code: 'snapshotTooLong'
         });
         const cipher = `enc:d1:${'A'.repeat(9000)}`;
-        expect(buildLegacyItemPlain(fields({ link: { ...link, snapshot: cipher } }))).toMatchObject({ ok: true, value: { link: { snapshot: cipher } } });
-        expect(buildLegacyItemPlain(fields({ link: { ...link, snapshot: '' } }))).toMatchObject({ ok: true, value: { link: { snapshot: null } } });
+        expect(buildLegacyItemPlain(fields({ link: { ...link, snapshot: cipher } }))).toMatchObject({
+            ok: true,
+            value: { link: { snapshot: cipher } }
+        });
+        expect(buildLegacyItemPlain(fields({ link: { ...link, snapshot: '' } }))).toMatchObject({
+            ok: true,
+            value: { link: { snapshot: null } }
+        });
     });
 
     it('la copie en clair, au pire, tient dans la limite chiffrée du serveur', () => {

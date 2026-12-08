@@ -16,8 +16,10 @@ const { t } = useI18n();
 
 const lines = computed(() => {
     const list: { key: string; text: string }[] = [];
-    if (props.counts.removed) list.push({ key: 'removed', text: t('legacyPage.gaps.removed', { count: props.counts.removed }, props.counts.removed) });
-    if (props.counts.renamed) list.push({ key: 'renamed', text: t('legacyPage.gaps.renamed', { count: props.counts.renamed }, props.counts.renamed) });
+    if (props.counts.removed)
+        list.push({ key: 'removed', text: t('legacyPage.gaps.removed', { count: props.counts.removed }, props.counts.removed) });
+    if (props.counts.renamed)
+        list.push({ key: 'renamed', text: t('legacyPage.gaps.renamed', { count: props.counts.renamed }, props.counts.renamed) });
     if (props.counts.institutionChanged) {
         list.push({
             key: 'institutionChanged',

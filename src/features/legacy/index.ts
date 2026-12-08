@@ -30,12 +30,7 @@ export {
     legacyItemToFields
 } from '@/features/legacy/payload';
 export type { LegacyItemFields, LegacyItemLink, LegacyItemPlain, LegacyPayloadErrorCode } from '@/features/legacy/payload';
-export {
-    LEGACY_SNAPSHOT_MAX,
-    buildLegacySnapshot,
-    parseLegacySnapshot,
-    serializeLegacySnapshot
-} from '@/features/legacy/snapshot';
+export { LEGACY_SNAPSHOT_MAX, buildLegacySnapshot, parseLegacySnapshot, serializeLegacySnapshot } from '@/features/legacy/snapshot';
 export type { LegacySnapshot, LegacySnapshotInput } from '@/features/legacy/snapshot';
 export { computeLegacyGaps } from '@/features/legacy/prefill/gaps';
 export type { LegacyGapKind, LegacyGaps, LegacyItemGap } from '@/features/legacy/prefill/gaps';

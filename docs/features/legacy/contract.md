@@ -1,21 +1,22 @@
 # Dossier pour les proches (chiffré dans le navigateur) — contrat front
 
 > Code : `src/features/legacy/`  
-> Statut : active (phase 1 de la roadmap Transmission : dossier du propriétaire seulement) · Relu : 2026-12-08  
+> Statut : active (phases 1 et 2 de la roadmap Transmission : dossier du propriétaire, pré-remplissage, écarts et revue) · Relu : 2026-12-08  
 > Voir aussi : `features/vault/contract.md`, `features/user-settings/contract.md`, `features/subscription/contract.md` · côté API : `Spendup_Api/Docs/Features/legacy/feature-legacy.md`, roadmap `Spendup_Api/Conception/Transmission/roadmap-transmission.md`
 
 ## Boundaries
 
-| Couche | Détail                                                                                                                                                                                   |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Route  | `/app/planning/dossier-proches` (nom `AppLegacy`) → `views/app/planning/dossier-proches/AppLegacyPage.vue` ; ouverte en démo (`OPEN_DEMO_PATHS`, nom `DemoAppLegacy`)                    |
-| Nav    | Section Planification, entrée `SHELL_NAV_IDS.legacy` (`nav.items.legacy`, icône `LegacyNavIcon`)                                                                                         |
-| Store  | `useLegacyStore` : accès (`unknown` · `noVault` · `locked` · `ready`), dossier déchiffré, clé du dossier en mémoire, offre requise, erreurs                                              |
-| API    | `legacyApi` (`/api/legacy/*`) → **`fetchWrapper`**                                                                                                                                       |
-| Crypto | `crypto.ts` (clé du dossier, `sealField` / `openField`, emballage par la DEK via le store du Coffre), `cipher.ts` (`isLegacyCipher`, sans dépendance), `stores/internal/legacy-codec.ts` |
-| Règles | `payload.ts` (limites, validation, textes vides → `null`), `sections.ts` (14 parties, icônes, tri, complétude, ordre), `secret-check.ts` (heuristique locale), `plan.ts`                 |
-| UI     | `LegacyDisclaimer`, `LegacyVaultRequired`, `LegacyDossierView`, `LegacySectionCard`, `LegacySecretWarning`, `modals/LegacyItemEditorModal`, `modals/LegacyIntroEditorModal`              |
-| Démo   | `src/features/demo/legacy.ts` (`routeLegacy`), données d'exemple `src/features/demo/legacy-seed.ts`, `DemoDb.legacyDossier`                                                              |
+| Couche          | Détail                                                                                                                                                                                                                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Route           | `/app/planning/dossier-proches` (nom `AppLegacy`) → `views/app/planning/dossier-proches/AppLegacyPage.vue` ; ouverte en démo (`OPEN_DEMO_PATHS`, nom `DemoAppLegacy`)                                                                                                                      |
+| Nav             | Section Planification, entrée `SHELL_NAV_IDS.legacy` (`nav.items.legacy`, icône `LegacyNavIcon`)                                                                                                                                                                                           |
+| Store           | `useLegacyStore` : accès (`unknown` · `noVault` · `locked` · `ready`), dossier déchiffré, clé du dossier en mémoire, offre requise, erreurs                                                                                                                                                |
+| API             | `legacyApi` (`/api/legacy/*`) → **`fetchWrapper`**                                                                                                                                                                                                                                         |
+| Crypto          | `crypto.ts` (clé du dossier, `sealField` / `openField`, emballage par la DEK via le store du Coffre), `cipher.ts` (`isLegacyCipher`, sans dépendance), `stores/internal/legacy-codec.ts`                                                                                                   |
+| Règles          | `payload.ts` (limites, validation, textes vides → `null`, lien), `snapshot.ts` (copie datée), `format.ts` (dates, montants, échéance), `sections.ts` (14 parties, icônes, tri, complétude, ordre), `secret-check.ts` (heuristique locale), `plan.ts`                                       |
+| Pré-remplissage | `prefill/loader.ts` (lecture des modules du compte), `prefill/map-*.ts` (entités → propositions, fonctions pures), `prefill/gaps.ts` (écarts), `stores/internal/legacy-prefill.ts`                                                                                                         |
+| UI              | `LegacyDisclaimer`, `LegacyVaultRequired`, `LegacyDossierView`, `LegacySectionCard`, `LegacySectionProposals`, `LegacyItemSnapshot`, `LegacyItemLinkField`, `LegacyGapsBanner`, `LegacyReviewCard`, `LegacySecretWarning`, `modals/LegacyItemEditorModal`, `modals/LegacyIntroEditorModal` |
+| Démo            | `src/features/demo/legacy.ts` (`routeLegacy`), données d'exemple `src/features/demo/legacy-seed.ts`, `DemoDb.legacyDossier`                                                                                                                                                                |
 
 Le serveur ne fait aucune cryptographie et refuse tout texte non nul qui n'est pas un `enc:d1:` bien formé (objectif O1). Les tables du dossier ne sont **pas** au catalogue du Coffre (`catalog.ts`) : la migration du Coffre ne les voit jamais.
 
@@ -23,28 +24,31 @@ Le serveur ne fait aucune cryptographie et refuse tout texte non nul qui n'est p
 
 Toutes les routes répondent 404 si le Coffre est désactivé côté serveur (`Vault:Enabled`).
 
-| Méthode | Endpoint                       | Corps                                            | Réponse / notes                                                                                    |
-| ------- | ------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| GET     | `/api/legacy/dossier`          | —                                                | `{ exists, dossier }` ; jamais 404 « pas de dossier », jamais soumis à l'offre                     |
-| POST    | `/api/legacy/dossier`          | `{ publicId, dkWrappedOwner, intro? }`           | `LegacyDossier` ; offre ; 400 sans Coffre ; 409 `CONFLICT` si un dossier existe ou `publicId` pris |
-| PUT     | `/api/legacy/dossier`          | `{ intro }` (`null` efface)                      | `LegacyDossier` ; offre ; 404 sans dossier                                                         |
-| DELETE  | `/api/legacy/dossier`          | `{ stepUp? }`                                    | 204 ; step-up (403 `STEP_UP_REQUIRED`) ; jamais soumis à l'offre ; suppression définitive          |
-| POST    | `/api/legacy/items`            | `{ publicId, section, title, body?, location? }` | `LegacyItem` ; offre ; ajouté en fin de partie ; 409 si `publicId` pris                            |
-| PUT     | `/api/legacy/items/{publicId}` | `{ section, title, body?, location? }`           | `LegacyItem` ; offre ; changement de partie → fin de la nouvelle partie                            |
-| DELETE  | `/api/legacy/items/{publicId}` | —                                                | 204 ; jamais soumis à l'offre                                                                      |
-| PUT     | `/api/legacy/items/order`      | `{ section, publicIds }`                         | `LegacyItem[]` de la partie ; 400 si `publicIds` n'est pas exactement l'ensemble de la partie      |
+| Méthode | Endpoint                       | Corps                                                                                                                | Réponse / notes                                                                                       |
+| ------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| GET     | `/api/legacy/dossier`          | —                                                                                                                    | `{ exists, dossier }` ; jamais 404 « pas de dossier », jamais soumis à l'offre                        |
+| POST    | `/api/legacy/dossier`          | `{ publicId, dkWrappedOwner, intro? }`                                                                               | `LegacyDossier` ; offre ; 400 sans Coffre ; 409 `CONFLICT` si un dossier existe ou `publicId` pris    |
+| PUT     | `/api/legacy/dossier`          | `{ intro }` (`null` efface)                                                                                          | `LegacyDossier` ; offre ; 404 sans dossier                                                            |
+| POST    | `/api/legacy/dossier/review`   | `{ reviewMonths: 6 \| 12 \| 24 \| null }`                                                                            | `LegacyDossier` ; relu maintenant, échéance recalculée ; 404 sans dossier ; jamais soumis à l'offre   |
+| DELETE  | `/api/legacy/dossier`          | `{ stepUp? }`                                                                                                        | 204 ; step-up (403 `STEP_UP_REQUIRED`) ; jamais soumis à l'offre ; suppression définitive             |
+| POST    | `/api/legacy/items`            | `{ publicId, section, title, body?, location?, entityType?, entityPublicId?, snapshot? }`                            | `LegacyItem` ; offre ; ajouté en fin de partie ; 409 si `publicId` pris ou entité déjà liée           |
+| PUT     | `/api/legacy/items/{publicId}` | `{ section, title, body?, location?, entityType?, entityPublicId?, snapshot? }` (état complet : lien absent = délié) | `LegacyItem` ; offre ; changement de partie → fin de la nouvelle partie ; 409 si entité liée ailleurs |
+| DELETE  | `/api/legacy/items/{publicId}` | —                                                                                                                    | 204 ; jamais soumis à l'offre                                                                         |
+| PUT     | `/api/legacy/items/order`      | `{ section, publicIds }`                                                                                             | `LegacyItem[]` de la partie ; 400 si `publicIds` n'est pas exactement l'ensemble de la partie         |
 
 Sections (ordre d'affichage = ordre de l'API) : `essentials, originals, accounts, pension, insurance, property, debts, contracts, valuables, digital, people, gifts, wishes, incapacity`. Au plus 500 éléments par dossier.
 
+Lien (phase 2) : `entityType` (liste fermée `LEGACY_ENTITY_TYPES` : `account`, `asset`, `investmentPosition`, `liability`, `personalLoan`, `sharedDebt`, `insurance`, `leasing`, `recurringExpense`, `contract`, `retirementProfile`, `tier`, `file`, `taxEntry`) et `entityPublicId` (1 à 36 `[A-Za-z0-9-]`, en clair) ensemble ou absents ; une entité liée au plus une fois par dossier. `snapshot` (chiffré) seulement avec un lien ; `snapshotAt` posé par le serveur quand la copie stockée change. `LegacyDossier` porte `reviewedAt`, `reviewMonths` (12 à la création) et `reviewDueAt` (calculé par le serveur).
+
 ## Modèle cryptographique
 
-| Élément            | Choix                                                                                                                                            |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Clé du dossier     | AES-256-GCM, 32 octets aléatoires tirés à la création, importée **non extractible** ; octets bruts mis à zéro après import                       |
-| Emballage          | `dkWrappedOwner` = `base64url(iv[12] ‖ chiffré ‖ tag[16])` par la DEK du Coffre, AAD `legacy_dossier:dk_wrapped_owner:<dossierPublicId>`         |
-| Champ              | `enc:d1:<base64url(iv ‖ chiffré ‖ tag)>`, AAD `table:colonne:publicId` (`legacyAad`) : `legacy_dossier:intro`, `legacy_item:title/body/location` |
-| `publicId`         | GUID minuscule tiré par le client avant la création (il est dans l'AAD) ; 409 → nouvel identifiant et rechiffrement (`withFreshPublicId`)        |
-| Limites (en clair) | titre ≤ 100 (obligatoire), emplacement ≤ 500, détail ≤ 2000, introduction ≤ 2000 : le chiffré tient toujours dans 512 / 8192 côté serveur        |
+| Élément            | Choix                                                                                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clé du dossier     | AES-256-GCM, 32 octets aléatoires tirés à la création, importée **non extractible** ; octets bruts mis à zéro après import                                |
+| Emballage          | `dkWrappedOwner` = `base64url(iv[12] ‖ chiffré ‖ tag[16])` par la DEK du Coffre, AAD `legacy_dossier:dk_wrapped_owner:<dossierPublicId>`                  |
+| Champ              | `enc:d1:<base64url(iv ‖ chiffré ‖ tag)>`, AAD `table:colonne:publicId` (`legacyAad`) : `legacy_dossier:intro`, `legacy_item:title/body/location/snapshot` |
+| `publicId`         | GUID minuscule tiré par le client avant la création (il est dans l'AAD) ; 409 → nouvel identifiant et rechiffrement (`withFreshPublicId`)                 |
+| Limites (en clair) | titre ≤ 100 (obligatoire), emplacement ≤ 500, détail ≤ 2000, introduction ≤ 2000 : le chiffré tient toujours dans 512 / 8192 côté serveur                 |
 
 `enc:d1:` (clé du dossier) ne se confond jamais avec `enc:v1:` (DEK). Un texte optionnel vide part à `null` (un clair vide donnerait un chiffré sous le minimum de 29 octets du serveur). La clé du dossier ne vit qu'en mémoire, dans le store ; `reset()` l'oublie (déconnexion : `auth-session.ts`). Changement de mot de passe ou récupération : la DEK ne change pas, rien à faire. Remise à zéro du Coffre (DEK neuve) : le serveur supprime le dossier. Désactivation du Coffre : refusée par le serveur tant qu'un dossier existe.
 
@@ -52,22 +56,37 @@ L'emballage passe par `useVaultStore().wrapKeyBytes(aad, bytes)` / `unwrapKeyByt
 
 ## Store (`useLegacyStore`)
 
-| Action                     | Comportement                                                                                                                                        |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `load()`                   | `vault.bootstrap()` puis `ensureReady()` → `ready`, `locked` ou `noVault` ; si `ready` : `GET`, déballage de la clé, déchiffrement ; ne lève jamais |
-| `createDossier(intro?)`    | tire la clé, l'emballe (Coffre fermé → accès `locked`, erreur `LEGACY_VAULT_LOCKED`), chiffre l'introduction (omise si vide), `POST`                |
-| `updateIntro(text)`        | `PUT /api/legacy/dossier`                                                                                                                           |
-| `createItem(fields)`       | validation locale, `publicId` client, champs chiffrés, `POST` ; réponse déchiffrée                                                                  |
-| `updateItem(id, fields)`   | état complet chiffré, `PUT` ; 404 → retiré localement                                                                                               |
-| `deleteItem(id)`           | `DELETE` (404 toléré)                                                                                                                               |
-| `moveItem(id, -1 \| 1)`    | ordre complet de la partie → `PUT /items/order`, rangs renvoyés appliqués                                                                           |
-| `deleteDossier()`          | `withStepUpRetry` → `DELETE` avec preuve ; clé et contenu oubliés ; step-up annulé → rien, sans message                                             |
-| `exportKey()`              | clé en mémoire, sinon `GET` + déballage ; `null` en démo ou si indisponible                                                                         |
-| `reset()` · `clearError()` | oubli complet (déconnexion) · efface le message                                                                                                     |
+| Action                      | Comportement                                                                                                                                        |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `load()`                    | `vault.bootstrap()` puis `ensureReady()` → `ready`, `locked` ou `noVault` ; si `ready` : `GET`, déballage de la clé, déchiffrement ; ne lève jamais |
+| `createDossier(intro?)`     | tire la clé, l'emballe (Coffre fermé → accès `locked`, erreur `LEGACY_VAULT_LOCKED`), chiffre l'introduction (omise si vide), `POST`                |
+| `updateIntro(text)`         | `PUT /api/legacy/dossier`                                                                                                                           |
+| `createItem(fields)`        | validation locale, `publicId` client, champs chiffrés, `POST` ; réponse déchiffrée                                                                  |
+| `updateItem(id, fields)`    | état complet chiffré, `PUT` ; 404 → retiré localement                                                                                               |
+| `deleteItem(id)`            | `DELETE` (404 toléré)                                                                                                                               |
+| `moveItem(id, -1 \| 1)`     | ordre complet de la partie → `PUT /items/order`, rangs renvoyés appliqués                                                                           |
+| `deleteDossier()`           | `withStepUpRetry` → `DELETE` avec preuve ; clé et contenu oubliés ; step-up annulé → rien, sans message                                             |
+| `loadEntities(labels)`      | lit les entités du compte (`loadLegacyEntities`) ; une source en échec est ignorée et sa nature reste hors de `loadedTypes` ; ne lève jamais        |
+| `addProposal(p)`            | `createItem` avec titre = nom de l'entité, lien et copie (`serializeLegacySnapshot`) ; 409 local si l'entité est déjà liée                          |
+| `dismissProposal(p)`        | écarte une proposition pour la session (rien n'est enregistré)                                                                                      |
+| `refreshItemSnapshot(id,p)` | nouvelle copie depuis l'entité actuelle ; titre remplacé seulement s'il valait encore l'ancien nom                                                  |
+| `reviewDossier(months)`     | `POST /dossier/review` ; dates et période du serveur ; jamais bloqué par l'offre                                                                    |
+| `exportKey()`               | clé en mémoire, sinon `GET` + déballage ; `null` en démo ou si indisponible                                                                         |
+| `reset()` · `clearError()`  | oubli complet (déconnexion) · efface le message                                                                                                     |
 
 Clé illisible (emballée par une autre DEK) : `keyUnreadable`, écritures refusées (`canWrite = false`), suppression du dossier toujours possible. Un champ qui ne s'ouvre pas garde sa valeur `enc:d1:` et s'affiche avec un cadenas, jamais en clair ; il repart tel quel à l'écriture.
 
+Copie inchangée : la valeur `enc:d1:` stockée repart telle quelle (`storedSnapshots`), pour que le serveur ne la redate pas. Getters de la phase 2 : `entitiesLoading`, `gaps` (`byItem`, `newProposals`, `counts`), `proposals`, `proposalsBySection`, `fileEntities`.
+
 Offre : réactive, décidée par le serveur. Un 403 `PLAN_REQUIRED` remplit `planRequired` (`legacyPlanRequirementFrom`, défaut `legacy.prepare` / `solo`) et la page affiche `<PlanUpsell>`. Lecture et suppressions ne sont jamais bloquées.
+
+## Pré-remplissage et écarts
+
+- **Sources** (`loader.ts`, API et déchiffrement du Coffre de chaque module) : comptes et positions de placement → « comptes » ; actifs (épargne, crypto → « comptes », 3a / 3b → « prévoyance », immobilier → « immobilier », véhicules et objets → « biens de valeur ») ; passifs (hypothèque d'un bien → « immobilier », sinon « dettes »), prêts entre personnes, dettes partagées → « dettes » ; charges actives : assurance → « assurances », leasing → « dettes », loyer → « immobilier », autres → « contrats » (virements exclus) ; profil de prévoyance → « prévoyance » (libellé fixe) ; tiers contact personnel, médecin, employeur, ou personne banque / assurance → « personnes » ; fichiers → « documents originaux », proposés seulement si leur type reconnu (index de contenu de l'appareil) est une pièce de référence.
+- **Absents** (pas d'API front) : `contract`, `taxEntry` (types acceptés par l'API, jamais proposés).
+- **Copie** (`LegacySnapshot` v1) : nom, établissement, référence, montant + devise, au plus 8 détails ; JSON ≤ 2000 caractères (détails puis référence sautent si besoin). Une valeur restée chiffrée (`enc:v1:` / `enc:d1:`) n'est jamais copiée. Position de placement : identifiant déterministe tiré du compte et de l'instrument (`positionEntityId`).
+- **Écarts** (`computeLegacyGaps`, à chaque ouverture de la page) : `removed` (entité absente d'une nature lue), `renamed` (sauf libellé fixe), `institutionChanged` ; nouvelles entités = propositions non liées. Bannière `LegacyGapsBanner`, pastilles et « Mettre à jour » par élément (`LegacyItemSnapshot`, seulement si l'entité existe encore).
+- **Lien vers un fichier** : dans l'éditeur (`LegacyItemLinkField`), parmi les fichiers de la bibliothèque, dans toute partie ; le fichier reste dans la bibliothèque. Un élément lié à une autre entité affiche ce lien et « Délier ».
 
 ## UI
 
@@ -75,23 +94,26 @@ Offre : réactive, décidée par le serveur. Un 403 `PLAN_REQUIRED` remplit `pla
 - États : sans Coffre (invitation à l'activer : `VaultSetupDialog` ou lien vers la carte Sécurité) · Coffre fermé (`vault.requestPhraseUnlock()`) · pas de dossier (bouton de création) · dossier (synthèse « x / 14 », introduction, 14 parties) · clé illisible.
 - Partie : nombre d'éléments, « remplie » dès un élément ; boutons natifs monter / descendre / modifier / supprimer, avec `aria-label`.
 - Éditeur : champs étiquetés (`useId`), erreurs `legacyPage.errors.<code>` ; avertissement **non bloquant** (`LegacySecretWarning`) quand un champ ressemble à un secret (`looksLikeSecret` : mot de passe / PIN suivi d'une valeur en fr/de/it/en, suite de 12 mots minuscules ou plus, IBAN valide, jeton long d'apparence aléatoire).
+- Revue (`LegacyReviewCard`) : dernière revue, prochaine échéance (alerte si dépassée), période 6 / 12 / 24 mois ou aucune, « Marquer comme revu ». Le rappel (notification + e-mail génériques) est envoyé par l'API.
 - Suppressions : `AppConfirmationModal` ; celle du dossier passe par le step-up.
 - i18n : `legacyPage.*` et `nav.items.legacy` dans les 4 locales (mêmes clés).
 
 ## Démo
 
-Pas de Coffre en démo (`/api/vault` → `exists: false`) : le store passe par un **codec identité** (textes en clair, aucune écriture sur l'appareil), accès toujours `ready`, `dkWrappedOwner = 'demo'`. Le simulateur reprend les règles de l'API (un dossier, GUID, 409, parties connues, titre obligatoire, 500 éléments, ordre exact, 404) ; les limites portent sur le texte en clair.
+Pas de Coffre en démo (`/api/vault` → `exists: false`) : le store passe par un **codec identité** (textes en clair, aucune écriture sur l'appareil), accès toujours `ready`, `dkWrappedOwner = 'demo'`. Le simulateur reprend les règles de l'API (un dossier, GUID, 409, parties connues, titre obligatoire, 500 éléments, ordre exact, 404 ; lien, unicité, date de copie, revue et échéance) ; les propositions se lisent sur les données de la démo ; les limites portent sur le texte en clair.
 
 ## Exports
 
-Export de compte (`useAccountExport`) : après le passage du Coffre, `account-export/legacy.ts` déchiffre les `enc:d1:` de `legacy_dossier.intro` et `legacy_item.title/body/location` (AAD depuis le `public_id` de chaque ligne) avec `exportKey()` ; illisible (pas de clé, autre clé, ligne sans `public_id`) → « Chiffré » (`vault.encrypted`). Le serveur retire `dk_wrapped_owner` de l'export.
+Export de compte (`useAccountExport`) : après le passage du Coffre, `account-export/legacy.ts` déchiffre les `enc:d1:` de `legacy_dossier.intro` et `legacy_item.title/body/location/snapshot` (AAD depuis le `public_id` de chaque ligne) avec `exportKey()` ; illisible (pas de clé, autre clé, ligne sans `public_id`) → « Chiffré » (`vault.encrypted`). Le serveur retire `dk_wrapped_owner` de l'export.
 
 ## Tests
 
-`src/features/legacy/__tests__/` : `crypto` (aller-retour, AAD table/colonne/`publicId`, préfixe, emballage par la DEK, mauvais `publicId`), `secret-check` (positifs et négatifs en 4 langues), `payload` (limites, parties, complétude, ordre, chemins, offre), `legacy-page` (mention, états sans Coffre / fermé / démo, avertissement de secret, titre vide) ; `stores/__tests__/legacy-store` (seuls des chiffrés partent, déchiffrement, Coffre fermé, sans Coffre, `PLAN_REQUIRED`, ordre, suppression avec step-up). Ailleurs : `vault/__tests__/vault-store-key-wrap`, `demo/__tests__/legacy`, `user-settings/account-export/__tests__/legacy-export`, `useAccountExport`, `useShellNav`, `legal-pages`.
+`src/features/legacy/__tests__/` : `crypto` (aller-retour, AAD table/colonne/`publicId`, préfixe, emballage par la DEK, mauvais `publicId`), `secret-check` (positifs et négatifs en 4 langues), `payload` (limites, parties, complétude, ordre, chemins, offre, lien), `snapshot` (copie bornée, jamais de chiffré), `legacy-page` (mention, états sans Coffre / fermé / démo, avertissement de secret, titre vide), `legacy-page-prefill` (démo : ajouter / écarter une proposition, écart puis « mettre à jour », entité disparue, revue, délier) ; `prefill/__tests__/mappers` et `gaps` ; `stores/__tests__/legacy-store` (seuls des chiffrés partent, déchiffrement, Coffre fermé, sans Coffre, `PLAN_REQUIRED`, ordre, suppression avec step-up) et `legacy-store-prefill` (copie chiffrée avec l'AAD, 409 local, copie inchangée renvoyée telle quelle, mise à jour, revue). O3 et O4 : `demo/__tests__/legacy-prefill`. Ailleurs : `vault/__tests__/vault-store-key-wrap`, `demo/__tests__/legacy`, `user-settings/account-export/__tests__/legacy-export`, `useAccountExport`, `useShellNav`, `legal-pages`.
 
-## Limites connues (phase 1)
+## Limites connues (phase 2)
 
-- Dossier du propriétaire seulement : pas de contacts, de demandes, de paires de clés, de pré-remplissage ni de vue imprimable (phases suivantes).
+- Dossier du propriétaire seulement : pas de contacts, de demandes, de paires de clés ni de vue imprimable (phases suivantes).
+- Propositions écartées pour la session seulement ; contrats et lignes fiscales de dons non proposés (pas d'API front).
+- Les fichiers sans type reconnu sur cet appareil restent liables depuis l'éditeur mais ne sont pas proposés.
 - L'heuristique de secret avertit sans bloquer ; elle peut manquer un secret ou signaler un faux positif.
-- Pas vérifié dans le navigateur contre l'API réelle à la livraison de la phase 1 (tests unitaires et démo seulement).
+- Pas vérifié dans le navigateur contre l'API réelle à la livraison des phases 1 et 2 (tests unitaires et démo seulement).

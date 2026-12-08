@@ -81,11 +81,12 @@ export function buildLegacySnapshot(input: LegacySnapshotInput): LegacySnapshot 
 export function serializeLegacySnapshot(snapshot: LegacySnapshot): string {
     let text = JSON.stringify(snapshot);
     if (text.length <= LEGACY_SNAPSHOT_MAX) return text;
-    const { details: _details, ...rest } = snapshot;
+    const rest: LegacySnapshot = { ...snapshot };
+    delete rest.details;
     text = JSON.stringify(rest);
     if (text.length <= LEGACY_SNAPSHOT_MAX) return text;
-    const { reference: _reference, ...minimal } = rest;
-    return JSON.stringify(minimal);
+    delete rest.reference;
+    return JSON.stringify(rest);
 }
 
 /** Copie lue d'un texte déchiffré ; `null` si absente, illisible (`enc:d1:`) ou mal formée. */
