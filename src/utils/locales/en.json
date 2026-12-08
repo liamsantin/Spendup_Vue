@@ -1073,7 +1073,15 @@
                     "familyDoctor": "family doctor",
                     "hmo": "HMO",
                     "telmed": "Telmed"
-                }
+                },
+                "lease": "Read the lease",
+                "rentIncrease": "Read a rent increase notice",
+                "rent": "rent {amount}",
+                "rentSplit": "net {net} + charges {charges}",
+                "newRent": "new rent {amount} from {date}",
+                "leaseStart": "lease start {date}",
+                "priceChangesFull": "The list of dated prices is full: remove one before adding the increase.",
+                "rentSplitNote": "Net rent {net}, charges {charges}"
             },
             "fields": {
                 "oneOff": "Single due date (bill)",
@@ -3314,8 +3322,8 @@
             "subtitle": "Nothing is written to the account before your final validation.",
             "account": "Target account",
             "pick": "Choose a file or drop it here",
-            "formats": ".csv (2 MB max.) or .xlsx (5 MB max.)",
-            "formatsDemo": ".csv (2 MB max.)",
+            "formats": ".csv (2 MB max.), .xlsx (5 MB max.) or .pdf statement (20 MB max.)",
+            "formatsDemo": ".csv (2 MB max.) or .pdf statement",
             "demo": {
                 "promise": "The file is read in your browser and never sent to our servers.",
                 "reload": "Reloading the page clears the import and its transactions, like the rest of the demo.",
@@ -3348,6 +3356,12 @@
                 "unsupported": "Unsupported format. Use a .csv or .xlsx file (OFX and CAMT are not accepted).",
                 "demoCsvOnly": "The demo reads CSV statements: export your statement as .csv from your e-banking.",
                 "tooLarge": "File too large ({max} max.)."
+            },
+            "pdf": {
+                "found": "No transaction read on the statement (on your device). | 1 transaction read on the statement, on your device: you review it before confirming. | {n} transactions read on the statement, on your device: you review them before confirming.",
+                "doubtful": "None to check. | 1 needs checking (sign or balance uncertain). | {n} need checking (sign or balance uncertain).",
+                "nothing": "No readable transaction in this PDF. Try your bank’s CSV or XLSX export.",
+                "templateHint": "PDF statement: read on your device, no template. The PDF is not sent, only the transactions read."
             }
         },
         "warnings": {
@@ -6136,6 +6150,16 @@
                 "unitPrice": "Unit price",
                 "totalAmount": "Total amount",
                 "notes": "Notes"
+            },
+            "read": {
+                "button": "Read a contract note or statement",
+                "hint": "Contract note or portfolio statement, read on your device.",
+                "nothing": "No readable trade or position in this document.",
+                "found": "Read on the document: {values}.",
+                "total": "net {amount}",
+                "positions": "no position | 1 position | position picked among {n} (choose the instrument first to read another one)",
+                "unknownInstrument": "instrument not found: create it with this ISIN",
+                "feesNote": "Fees read on the contract note: {amount}"
             }
         },
         "deleteModal": {
@@ -6277,7 +6301,22 @@
             "residualHint": "Amount due at the end of the contract to keep the vehicle.",
             "noRecurringExpense": "No recurring charge",
             "recurringExpenseHint": "The recurring charge that repays this liability. Each paid due date lowers the remaining amount.",
-            "amortizationHint": "The part of each instalment that reduces the principal. Empty: the whole instalment. 0: interest only, the balance does not move."
+            "amortizationHint": "The part of each instalment that reduces the principal. Empty: the whole instalment. 0: interest only, the balance does not move.",
+            "read": {
+                "button": "Read the contract",
+                "hint": "Loan or mortgage contract, read on your device.",
+                "nothing": "No readable amount, rate or maturity in this document.",
+                "found": "Read on the contract: {values}.",
+                "kinds": {
+                    "mortgage": "Mortgage",
+                    "loan": "Loan"
+                },
+                "rate": "rate {rate} %",
+                "end": "maturity {date}",
+                "tranches": "no tranche | 1 tranche | {n} tranches (average rate)",
+                "monthly": "monthly payment {amount}",
+                "amortization": "amortization {amount} per year"
+            }
         },
         "detail": {
             "asset": "Financed asset",

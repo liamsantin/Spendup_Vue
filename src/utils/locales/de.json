@@ -1073,7 +1073,15 @@
                     "familyDoctor": "Hausarzt",
                     "hmo": "HMO",
                     "telmed": "Telmed"
-                }
+                },
+                "lease": "Mietvertrag lesen",
+                "rentIncrease": "Mietzinserhöhung lesen",
+                "rent": "Miete {amount}",
+                "rentSplit": "netto {net} + Nebenkosten {charges}",
+                "newRent": "neue Miete {amount} ab {date}",
+                "leaseStart": "Mietbeginn {date}",
+                "priceChangesFull": "Die Liste der datierten Tarife ist voll: Entfernen Sie einen, bevor Sie die Erhöhung hinzufügen.",
+                "rentSplitNote": "Nettomiete {net}, Nebenkosten {charges}"
             },
             "fields": {
                 "oneOff": "Nur eine Fälligkeit (Rechnung)",
@@ -3323,8 +3331,8 @@
             "subtitle": "Vor Ihrer endgültigen Bestätigung wird nichts auf das Konto geschrieben.",
             "account": "Zielkonto",
             "pick": "Datei auswählen oder hier ablegen",
-            "formats": ".csv (max. 2 MB) oder .xlsx (max. 5 MB)",
-            "formatsDemo": ".csv (max. 2 MB)",
+            "formats": ".csv (max. 2 MB), .xlsx (max. 5 MB) oder Auszug als .pdf (max. 20 MB)",
+            "formatsDemo": ".csv (max. 2 MB) oder Auszug als .pdf",
             "demo": {
                 "promise": "Die Datei wird in Ihrem Browser gelesen und nie an unsere Server gesendet.",
                 "reload": "Wenn Sie die Seite neu laden, werden der Import und seine Transaktionen gelöscht, wie der Rest der Demo.",
@@ -3357,6 +3365,12 @@
                 "unsupported": "Format nicht unterstützt. Verwenden Sie eine .csv- oder .xlsx-Datei (OFX und CAMT werden nicht akzeptiert).",
                 "demoCsvOnly": "Die Demo liest Auszüge im CSV-Format: Exportieren Sie Ihren Auszug aus Ihrem E-Banking als .csv.",
                 "tooLarge": "Datei zu gross (maximal {max})."
+            },
+            "pdf": {
+                "found": "Keine Buchung im Auszug gelesen (auf Ihrem Gerät). | 1 Buchung im Auszug gelesen, auf Ihrem Gerät: Sie prüfen sie vor dem Bestätigen. | {n} Buchungen im Auszug gelesen, auf Ihrem Gerät: Sie prüfen sie vor dem Bestätigen.",
+                "doubtful": "Keine ist zu prüfen. | 1 ist zu prüfen (Vorzeichen oder Saldo unsicher). | {n} sind zu prüfen (Vorzeichen oder Saldo unsicher).",
+                "nothing": "In diesem PDF ist keine Buchung lesbar. Versuchen Sie den CSV- oder XLSX-Export Ihrer Bank.",
+                "templateHint": "PDF-Auszug: auf Ihrem Gerät gelesen, ohne Vorlage. Das PDF wird nicht gesendet, nur die gelesenen Buchungen."
             }
         },
         "warnings": {
@@ -6161,6 +6175,16 @@
                 "unitPrice": "Stückpreis",
                 "totalAmount": "Gesamtbetrag",
                 "notes": "Notizen"
+            },
+            "read": {
+                "button": "Abrechnung oder Auszug lesen",
+                "hint": "Börsenabrechnung oder Depotauszug, auf Ihrem Gerät gelesen.",
+                "nothing": "In diesem Dokument ist weder eine Transaktion noch eine Position lesbar.",
+                "found": "Im Dokument gelesen: {values}.",
+                "total": "netto {amount}",
+                "positions": "keine Position | 1 Position | Position aus {n} gewählt (wählen Sie zuerst das Instrument, um eine andere zu lesen)",
+                "unknownInstrument": "Instrument nicht gefunden: erfassen Sie es mit dieser ISIN",
+                "feesNote": "Gebühren laut Abrechnung: {amount}"
             }
         },
         "deleteModal": {
@@ -6302,7 +6326,22 @@
             "residualHint": "Am Vertragsende zu zahlender Betrag, um das Fahrzeug zu behalten.",
             "noRecurringExpense": "Keine wiederkehrende Ausgabe",
             "recurringExpenseHint": "Die wiederkehrende Ausgabe, die diese Verbindlichkeit zurückzahlt. Jede bezahlte Fälligkeit verringert die Restschuld.",
-            "amortizationHint": "Der Teil jeder Fälligkeit, der das Kapital verringert. Leer: die ganze Fälligkeit. 0: nur Zinsen, die Restschuld bleibt gleich."
+            "amortizationHint": "Der Teil jeder Fälligkeit, der das Kapital verringert. Leer: die ganze Fälligkeit. 0: nur Zinsen, die Restschuld bleibt gleich.",
+            "read": {
+                "button": "Vertrag lesen",
+                "hint": "Darlehens- oder Hypothekarvertrag, auf Ihrem Gerät gelesen.",
+                "nothing": "In diesem Dokument ist weder Betrag noch Zinssatz noch Fälligkeit lesbar.",
+                "found": "Im Vertrag gelesen: {values}.",
+                "kinds": {
+                    "mortgage": "Hypothek",
+                    "loan": "Kredit"
+                },
+                "rate": "Zinssatz {rate} %",
+                "end": "Fälligkeit {date}",
+                "tranches": "keine Tranche | 1 Tranche | {n} Tranchen (Durchschnittszins)",
+                "monthly": "Monatsrate {amount}",
+                "amortization": "Amortisation {amount} pro Jahr"
+            }
         },
         "detail": {
             "asset": "Finanzierter Vermögenswert",

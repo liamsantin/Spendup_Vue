@@ -40,7 +40,14 @@ import { useDocumentReading } from '@/features/ocr/useDocumentReading';
 import { formatIban } from '@/features/ocr/parse/iban';
 import { readBill, type BillReading } from '@/features/ocr/readers/bill';
 import { readPolicy, type PolicyReading } from '@/features/ocr/readers/insurance-policy';
-import { applyBillToForm, applyPolicyToForm, matchTier } from '@/features/recurring-payments/document-reading';
+import { readLease, type LeaseReading } from '@/features/ocr/readers/lease';
+import {
+    applyBillToForm,
+    applyLeaseToForm,
+    applyPolicyToForm,
+    applyRentChangeToForm,
+    matchTier
+} from '@/features/recurring-payments/document-reading';
 import { emptyTierFormFields } from '@/features/tiers/payload';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import {
@@ -75,10 +82,19 @@ const emit = defineEmits<{
 const { t, locale } = useI18n();
 const tiersStore = useTiersStore();
 
-// --- Lecture d'un document (lot 4) : QR-facture / facture, ou police pour une assurance. Sur l'appareil seulement.
-type DocumentProposal = { kind: 'bill'; bill: BillReading } | { kind: 'policy'; policy: PolicyReading };
+// --- Lecture d'un document (lot 4) : QR-facture / facture, police pour une assurance, bail ou avis de hausse pour un
+// loyer (en modification : avis de hausse seulement, qui ajoute un tarif daté). Sur l'appareil seulement.
+type DocumentProposal =
+    | { kind: 'bill'; bill: BillReading }
+    | { kind: 'policy'; policy: PolicyReading }
+    | { kind: 'lease'; lease: LeaseReading };
 const fileInput = ref<HTMLInputElement | null>(null);
 const documentReading = useDocumentReading<File, DocumentProposal>(async (file, signal) => {
+    if (form.expenseType === 'loyer') {
+        const lease = await readLease(file, { locale: locale.value, signal });
+        if (!lease || (isEdit.value && lease.kind !== 'increase')) return null;
+        return { kind: 'lease', lease };
+    }
     if (form.expenseType === 'assurance') {
         const policy = await readPolicy(file, { locale: locale.value, signal });
         return policy ? { kind: 'policy', policy } : null;
@@ -86,9 +102,15 @@ const documentReading = useDocumentReading<File, DocumentProposal>(async (file, 
     const bill = await readBill(file, { locale: locale.value, signal });
     return bill ? { kind: 'bill', bill } : null;
 });
-const canReadDocument = computed(() => !isEdit.value && resolvedKind.value === 'expense');
+const canReadDocument = computed(() => resolvedKind.value === 'expense' && (!isEdit.value || form.expenseType === 'loyer'));
 const readLabel = computed(() =>
-    form.expenseType === 'assurance' ? t('recurrencesPage.form.read.policy') : t('recurrencesPage.form.read.bill')
+    form.expenseType === 'loyer'
+        ? isEdit.value
+            ? t('recurrencesPage.form.read.rentIncrease')
+            : t('recurrencesPage.form.read.lease')
+        : form.expenseType === 'assurance'
+          ? t('recurrencesPage.form.read.policy')
+          : t('recurrencesPage.form.read.bill')
 );
 
 function pickDocument() {
@@ -117,6 +139,17 @@ const documentProposalText = computed(() => {
         const source = bill.source === 'qr' ? t('recurrencesPage.form.read.fromQr') : t('recurrencesPage.form.read.fromText');
         return t('recurrencesPage.form.read.found', { values: parts.join(' · '), source });
     }
+    if (found.kind === 'lease') {
+        const lease = found.lease;
+        if (lease.landlord) parts.push(lease.landlord);
+        if (lease.rent !== null) parts.push(t('recurrencesPage.form.read.rent', { amount: money(lease.rent) }));
+        if (lease.netRent !== null && lease.charges !== null)
+            parts.push(t('recurrencesPage.form.read.rentSplit', { net: money(lease.netRent), charges: money(lease.charges) }));
+        if (lease.newRent !== null && lease.effectiveFrom)
+            parts.push(t('recurrencesPage.form.read.newRent', { amount: money(lease.newRent), date: lease.effectiveFrom }));
+        if (lease.startDate && lease.kind === 'lease') parts.push(t('recurrencesPage.form.read.leaseStart', { date: lease.startDate }));
+        return t('recurrencesPage.form.read.found', { values: parts.join(' · '), source: t('recurrencesPage.form.read.fromText') });
+    }
     const policy = found.policy;
     if (policy.insurer) parts.push(policy.insurer);
     if (policy.policyNumber) parts.push(policy.policyNumber);
@@ -143,6 +176,21 @@ async function applyDocument() {
     try {
         if (found.kind === 'bill') {
             applyBillToForm(form, found.bill, await tierFor(found.bill.creditorName, found.bill.iban));
+        } else if (found.kind === 'lease') {
+            const lease = found.lease;
+            if (isEdit.value) {
+                if (lease.newRent === null || !lease.effectiveFrom) return;
+                if (!applyRentChangeToForm(form, lease.effectiveFrom, lease.newRent)) {
+                    localError.message = t('recurrencesPage.form.read.priceChangesFull');
+                    return;
+                }
+            } else {
+                applyLeaseToForm(form, lease, await tierFor(lease.landlord, null), {
+                    split: (net, charges) =>
+                        t('recurrencesPage.form.read.rentSplitNote', { net: net.toFixed(2), charges: charges.toFixed(2) }),
+                    notice: (months) => t('recurrencesPage.form.read.noticeNote', { months })
+                });
+            }
         } else {
             applyPolicyToForm(
                 form,

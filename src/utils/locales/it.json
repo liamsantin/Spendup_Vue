@@ -1073,7 +1073,15 @@
                     "familyDoctor": "medico di famiglia",
                     "hmo": "HMO",
                     "telmed": "Telmed"
-                }
+                },
+                "lease": "Leggere il contratto di locazione",
+                "rentIncrease": "Leggere un avviso di aumento",
+                "rent": "pigione {amount}",
+                "rentSplit": "netta {net} + spese {charges}",
+                "newRent": "nuova pigione {amount} dal {date}",
+                "leaseStart": "inizio della locazione {date}",
+                "priceChangesFull": "L’elenco delle tariffe datate è pieno: ne rimuova una prima di aggiungere l’aumento.",
+                "rentSplitNote": "Pigione netta {net}, spese {charges}"
             },
             "fields": {
                 "oneOff": "Una sola scadenza (fattura)",
@@ -3323,8 +3331,8 @@
             "subtitle": "Nulla viene scritto sul conto prima della sua convalida finale.",
             "account": "Conto di destinazione",
             "pick": "Scegli un file o rilascialo qui",
-            "formats": ".csv (max. 2 MB) o .xlsx (max. 5 MB)",
-            "formatsDemo": ".csv (max. 2 MB)",
+            "formats": ".csv (max. 2 MB), .xlsx (max. 5 MB) o estratto .pdf (max. 20 MB)",
+            "formatsDemo": ".csv (max. 2 MB) o estratto .pdf",
             "demo": {
                 "promise": "Il file viene letto nel suo browser e non viene mai inviato ai nostri server.",
                 "reload": "Ricaricare la pagina cancella l'importazione e le sue transazioni, come il resto della demo.",
@@ -3357,6 +3365,12 @@
                 "unsupported": "Formato non supportato. Usi un file .csv o .xlsx (OFX e CAMT non sono accettati).",
                 "demoCsvOnly": "La demo legge gli estratti in formato CSV: esporti il suo estratto in .csv dal suo e-banking.",
                 "tooLarge": "File troppo grande (massimo {max})."
+            },
+            "pdf": {
+                "found": "Nessuna operazione letta nell’estratto (sul suo dispositivo). | 1 operazione letta nell’estratto, sul suo dispositivo: la controlla prima di confermare. | {n} operazioni lette nell’estratto, sul suo dispositivo: le controlla prima di confermare.",
+                "doubtful": "Nessuna da verificare. | 1 è da verificare (segno o saldo incerto). | {n} sono da verificare (segno o saldo incerto).",
+                "nothing": "Nessuna operazione leggibile in questo PDF. Provi l’esportazione CSV o XLSX della sua banca.",
+                "templateHint": "Estratto PDF: letto sul suo dispositivo, senza modello. Il PDF non viene inviato, solo le operazioni lette."
             }
         },
         "warnings": {
@@ -6161,6 +6175,16 @@
                 "unitPrice": "Prezzo unitario",
                 "totalAmount": "Importo totale",
                 "notes": "Note"
+            },
+            "read": {
+                "button": "Leggere un avviso o un estratto",
+                "hint": "Avviso di esecuzione o estratto di deposito, letto sul suo dispositivo.",
+                "nothing": "Nessuna operazione né posizione leggibile in questo documento.",
+                "found": "Letto sul documento: {values}.",
+                "total": "netto {amount}",
+                "positions": "nessuna posizione | 1 posizione | posizione scelta fra {n} (scelga prima lo strumento per leggerne un’altra)",
+                "unknownInstrument": "strumento non trovato: lo crei con questo ISIN",
+                "feesNote": "Spese lette sull’avviso: {amount}"
             }
         },
         "deleteModal": {
@@ -6302,7 +6326,22 @@
             "residualHint": "Importo da pagare a fine contratto per tenere il veicolo.",
             "noRecurringExpense": "Nessuna spesa ricorrente",
             "recurringExpenseHint": "La spesa ricorrente che rimborsa questo passivo. Ogni scadenza pagata riduce il residuo.",
-            "amortizationHint": "La parte di ogni scadenza che riduce il capitale. Vuoto: tutta la scadenza. 0: solo interessi, il residuo non cambia."
+            "amortizationHint": "La parte di ogni scadenza che riduce il capitale. Vuoto: tutta la scadenza. 0: solo interessi, il residuo non cambia.",
+            "read": {
+                "button": "Leggere il contratto",
+                "hint": "Contratto di prestito o ipotecario, letto sul suo dispositivo.",
+                "nothing": "Nessun importo, tasso o scadenza leggibile in questo documento.",
+                "found": "Letto sul contratto: {values}.",
+                "kinds": {
+                    "mortgage": "Ipoteca",
+                    "loan": "Credito"
+                },
+                "rate": "tasso {rate} %",
+                "end": "scadenza {date}",
+                "tranches": "nessuna tranche | 1 tranche | {n} tranche (tasso medio)",
+                "monthly": "rata mensile {amount}",
+                "amortization": "ammortamento {amount} all’anno"
+            }
         },
         "detail": {
             "asset": "Attivo finanziato",

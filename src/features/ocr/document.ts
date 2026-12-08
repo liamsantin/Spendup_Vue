@@ -86,21 +86,29 @@ export async function readDocument(file: Blob, options: ReadDocumentOptions): Pr
     }
 }
 
-/** Lignes de texte d'une page, de haut en bas, mots triés de gauche à droite (tolérance : moitié de la hauteur). */
-export function pageLines(page: PageTokens): string[] {
-    const rows: { y: number; h: number; tokens: Token[] }[] = [];
+/** Ligne d'une page avec ses morceaux positionnés (de gauche à droite), pour les lecteurs qui lisent des colonnes. */
+export interface PageRow {
+    y: number;
+    h: number;
+    tokens: Token[];
+}
+
+/** Lignes d'une page, de haut en bas, morceaux triés de gauche à droite (tolérance : moitié de la hauteur). */
+export function pageRows(page: PageTokens): PageRow[] {
+    const rows: PageRow[] = [];
     for (const token of [...page.tokens].filter((t) => t.text.trim()).sort((a, b) => b.y - a.y)) {
         const h = token.h ?? 10;
         const row = rows.find((r) => Math.abs(r.y - token.y) <= Math.max(r.h, h) / 2);
         if (row) row.tokens.push(token);
         else rows.push({ y: token.y, h, tokens: [token] });
     }
-    return rows.map((row) =>
-        row.tokens
-            .sort((a, b) => a.x - b.x)
-            .map((t) => t.text.trim())
-            .join(' ')
-    );
+    for (const row of rows) row.tokens.sort((a, b) => a.x - b.x);
+    return rows;
+}
+
+/** Lignes de texte d'une page, de haut en bas, mots triés de gauche à droite. */
+export function pageLines(page: PageTokens): string[] {
+    return pageRows(page).map((row) => row.tokens.map((t) => t.text.trim()).join(' '));
 }
 
 /** Lignes de tout le document, page après page. */

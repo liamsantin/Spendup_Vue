@@ -1073,7 +1073,15 @@
                     "familyDoctor": "médecin de famille",
                     "hmo": "HMO",
                     "telmed": "Telmed"
-                }
+                },
+                "lease": "Lire le bail",
+                "rentIncrease": "Lire un avis de hausse",
+                "rent": "loyer {amount}",
+                "rentSplit": "net {net} + charges {charges}",
+                "newRent": "nouveau loyer {amount} dès le {date}",
+                "leaseStart": "début du bail {date}",
+                "priceChangesFull": "La liste des tarifs datés est pleine : retirez-en un avant d’ajouter la hausse.",
+                "rentSplitNote": "Loyer net {net}, charges {charges}"
             },
             "fields": {
                 "oneOff": "Une seule échéance (facture)",
@@ -3314,8 +3322,8 @@
             "subtitle": "Rien n’est écrit sur le compte avant votre validation finale.",
             "account": "Compte cible",
             "pick": "Choisir un fichier ou le déposer ici",
-            "formats": ".csv (2 Mo max.) ou .xlsx (5 Mo max.)",
-            "formatsDemo": ".csv (2 Mo max.)",
+            "formats": ".csv (2 Mo max.), .xlsx (5 Mo max.) ou relevé .pdf (20 Mo max.)",
+            "formatsDemo": ".csv (2 Mo max.) ou relevé .pdf",
             "demo": {
                 "promise": "Le fichier est lu dans votre navigateur et n’est jamais envoyé à nos serveurs.",
                 "reload": "Recharger la page efface l’import et ses transactions, comme le reste de la démo.",
@@ -3348,6 +3356,12 @@
                 "unsupported": "Format non pris en charge. Utilisez un fichier .csv ou .xlsx (OFX et CAMT ne sont pas acceptés).",
                 "demoCsvOnly": "La démo lit les relevés au format CSV : exportez votre relevé en .csv depuis votre e-banking.",
                 "tooLarge": "Fichier trop volumineux (maximum {max})."
+            },
+            "pdf": {
+                "found": "Aucune opération lue sur le relevé, sur votre appareil. | 1 opération lue sur le relevé, sur votre appareil : vous la revoyez avant de valider. | {n} opérations lues sur le relevé, sur votre appareil : vous les revoyez avant de valider.",
+                "doubtful": "Aucune à vérifier. | 1 est à vérifier (signe ou solde incertain). | {n} sont à vérifier (signe ou solde incertain).",
+                "nothing": "Aucune opération lisible dans ce PDF. Essayez l’export CSV ou XLSX de votre banque.",
+                "templateHint": "Relevé PDF : lu sur votre appareil, sans modèle. Le PDF n’est pas envoyé, seules les opérations lues le sont."
             }
         },
         "warnings": {
@@ -6141,6 +6155,16 @@
                 "unitPrice": "Prix unitaire",
                 "totalAmount": "Montant total",
                 "notes": "Notes"
+            },
+            "read": {
+                "button": "Lire un avis ou un relevé",
+                "hint": "Avis d’exécution ou relevé de portefeuille, lu sur votre appareil.",
+                "nothing": "Aucune opération ni position lisible dans ce document.",
+                "found": "Lu sur le document : {values}.",
+                "total": "net {amount}",
+                "positions": "aucune position | 1 position | position choisie parmi {n} (choisissez d’abord l’instrument pour en lire une autre)",
+                "unknownInstrument": "instrument introuvable : créez-le avec cet ISIN",
+                "feesNote": "Frais lus sur l’avis : {amount}"
             }
         },
         "deleteModal": {
@@ -6282,7 +6306,22 @@
             "residualHint": "Montant à payer en fin de contrat pour garder le véhicule.",
             "noRecurringExpense": "Aucune charge récurrente",
             "recurringExpenseHint": "La charge récurrente qui rembourse ce passif. Chaque échéance payée diminue le restant dû.",
-            "amortizationHint": "La part de chaque échéance qui réduit le capital. Vide : toute l'échéance. 0 : intérêts seuls, le restant dû ne bouge pas."
+            "amortizationHint": "La part de chaque échéance qui réduit le capital. Vide : toute l'échéance. 0 : intérêts seuls, le restant dû ne bouge pas.",
+            "read": {
+                "button": "Lire le contrat",
+                "hint": "Contrat de prêt ou contrat hypothécaire, lu sur votre appareil.",
+                "nothing": "Aucun montant, taux ni échéance lisible dans ce document.",
+                "found": "Lu sur le contrat : {values}.",
+                "kinds": {
+                    "mortgage": "Hypothèque",
+                    "loan": "Crédit"
+                },
+                "rate": "taux {rate} %",
+                "end": "échéance {date}",
+                "tranches": "aucune tranche | 1 tranche | {n} tranches (taux moyen)",
+                "monthly": "mensualité {amount}",
+                "amortization": "amortissement {amount} par an"
+            }
         },
         "detail": {
             "asset": "Actif financé",

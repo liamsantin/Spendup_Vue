@@ -7,6 +7,11 @@ export function normalizeText(text: string): string {
     return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
+/** Apostrophes typographiques ramenées à `'` (« l’hypothèque » → « l'hypothèque ») : les libellés sont écrits avec `'`. */
+export function plainApostrophes(lines: readonly string[]): string[] {
+    return lines.map((line) => line.replace(/[’‘`´]/g, "'"));
+}
+
 /** Index de la première ligne qui contient un des libellés (texte normalisé), ou -1. */
 export function findLabelLine(lines: string[], labels: readonly string[]): number {
     return lines.findIndex((line) => {
