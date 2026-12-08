@@ -62,6 +62,17 @@ lftp_header() {
     fi
 }
 
+# Le dossier distant doit déjà exister : il n'est jamais créé, pour ne pas déployer à côté du site
+# quand le secret est faux. En cas d'échec, on affiche où la connexion arrive et ce qu'on y voit.
+{ lftp_header; echo "cd \"$remote\""; } >"$work/check.lftp"
+if ! lftp -f "$work/check.lftp" >/dev/null 2>"$work/check.err"; then
+    echo "[$target] erreur lftp : $(tail -n1 "$work/check.err")" >&2
+    { lftp_header; echo 'set cmd:fail-exit no'; echo 'pwd'; echo 'cls -1 --classify'; echo 'cls -1 --classify /'; } >"$work/where.lftp"
+    echo "[$target] dossier de connexion, son contenu, puis celui de / :" >&2
+    lftp -f "$work/where.lftp" 2>&1 | sed 's/^/    /' >&2 || true
+    die "dossier distant de « $target » introuvable sur le serveur : corriger le secret DEPLOY_PATH_${target^^} (chemin vu par SFTP, ex. /sites/spendup.ch)"
+fi
+
 # Ancien manifeste : absent au premier envoi (ou illisible) → tout envoyer, ne rien supprimer.
 { lftp_header; echo "get \"$remote/$manifest\" -o \"$work/old\""; } >"$work/fetch.lftp"
 if ! lftp -f "$work/fetch.lftp" >/dev/null 2>&1 || [[ ! -f $work/old ]]; then
@@ -98,8 +109,8 @@ fi
 {
     lftp_header
     # Dossiers à créer (uniques), puis envois, puis suppressions, puis manifeste.
-    { echo .; xargs -r -d '\n' -n1 dirname <"$work/upload"; } | sort -u | while read -r d; do
-        [[ $d == . ]] && echo "mkdir -p -f \"$remote\"" || echo "mkdir -p -f \"$remote/$d\""
+    xargs -r -d '\n' -n1 dirname <"$work/upload" | sort -u | while read -r d; do
+        [[ $d == . ]] || echo "mkdir -p -f \"$remote/$d\""
     done
     while read -r f; do echo "put \"$local_dir/$f\" -o \"$remote/$f\""; done <"$work/upload"
     while read -r f; do echo "rm -f \"$remote/$f\""; done <"$work/removed"
