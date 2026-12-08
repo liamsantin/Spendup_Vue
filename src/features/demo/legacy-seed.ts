@@ -14,7 +14,20 @@ function seedItem(
     location: string | null,
     body: string | null
 ): LegacyItem {
-    return { publicId, section, title, body, location, sortOrder, createdAt: SEED_CREATED_AT, updatedAt: null };
+    return {
+        publicId,
+        section,
+        title,
+        body,
+        location,
+        sortOrder,
+        createdAt: SEED_CREATED_AT,
+        updatedAt: null,
+        entityType: null,
+        entityPublicId: null,
+        snapshot: null,
+        snapshotAt: null
+    };
 }
 
 /** Dossier d'exemple, cohérent avec la démo (banques, foyer de Sacha, Marc et Chloé). */
@@ -25,6 +38,8 @@ export function seedDemoLegacyDossier(): LegacyDossier {
         intro: 'Marc, Chloé : tout est rangé dans le classeur bleu du bureau. Commencez par la partie « L’essentiel ».',
         createdAt: SEED_CREATED_AT,
         updatedAt: null,
+        reviewedAt: null,
+        reviewMonths: 12,
         items: [
             seedItem(
                 '0b7f5f0e-1c55-4f7e-8a51-3a2e9d6b1f01',

@@ -588,6 +588,35 @@ export function createDemoDb(): DemoDb {
                 },
                 createdAt: NOW,
                 updatedAt: null
+            },
+            {
+                // Avoir 3a hors compte suivi (la démo n'a pas de compte 3a) : prévoyance proposée dans le dossier pour les proches.
+                publicId: 'ASTP3A1',
+                name: 'Pilier 3a Raiffeisen',
+                type: 'compteEpargne',
+                estimatedValue: 31400,
+                currency: 'CHF',
+                acquisitionDate: '2019-01-15',
+                acquisitionPrice: null,
+                description: null,
+                notes: null,
+                isActive: true,
+                lastValuationDate: '2026-10-31',
+                isValueFromAccount: false,
+                vehicle: null,
+                crypto: null,
+                valuableItem: null,
+                savingsAccount: {
+                    savingsType: 'pilier3a',
+                    accountPublicId: null,
+                    interestRate: 0.9,
+                    isBlocked: true,
+                    releaseDate: null
+                },
+                other: null,
+                realEstate: null,
+                createdAt: NOW,
+                updatedAt: null
             }
         ],
         paymentMethods: [

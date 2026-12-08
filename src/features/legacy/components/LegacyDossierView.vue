@@ -2,22 +2,26 @@
 /**
  * Dossier du propriétaire, Coffre ouvert (ou démo) : création s'il n'existe pas, sinon complétude, mot d'introduction,
  * les 14 parties et la suppression (confirmation puis step-up). Les écritures soumises à l'offre affichent l'offre
- * requise sur refus du serveur ; lecture et suppression ne le sont jamais.
+ * requise sur refus du serveur ; lecture et suppression ne le sont jamais. Phase 2 : revue périodique (jamais soumise à
+ * l'offre), entités du compte relues à chaque ouverture pour les propositions et les écarts.
  */
 defineOptions({ name: 'LegacyDossierView' });
 
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { LockIcon, PencilIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import PlanUpsell from '@/features/subscription/components/PlanUpsell.vue';
+import LegacyGapsBanner from '@/features/legacy/components/LegacyGapsBanner.vue';
+import LegacyReviewCard from '@/features/legacy/components/LegacyReviewCard.vue';
 import LegacySectionCard from '@/features/legacy/components/LegacySectionCard.vue';
 import LegacyItemEditorModal from '@/features/legacy/components/modals/LegacyItemEditorModal.vue';
 import LegacyIntroEditorModal from '@/features/legacy/components/modals/LegacyIntroEditorModal.vue';
 import { isLegacyCipher } from '@/features/legacy/cipher';
 import { itemsOfSection, LEGACY_SECTIONS } from '@/features/legacy/sections';
 import { useLegacyStore } from '@/features/legacy/stores/legacy-store';
+import type { LegacyProposal } from '@/features/legacy/prefill/types';
 import type { LegacyItem, LegacySection } from '@/features/legacy/types';
 
 const { t } = useI18n();
@@ -30,7 +34,13 @@ const introOpen = ref(false);
 const itemToDelete = ref<LegacyItem | null>(null);
 const confirmDossierDelete = ref(false);
 
-const sections = computed(() => LEGACY_SECTIONS.map((section) => ({ section, items: itemsOfSection(store.items, section) })));
+const sections = computed(() =>
+    LEGACY_SECTIONS.map((section) => ({
+        section,
+        items: itemsOfSection(store.items, section),
+        proposals: store.proposalsBySection.get(section) ?? []
+    }))
+);
 const progress = computed(() => Math.round((store.filledCount / store.sectionTotal) * 100));
 const intro = computed(() => store.dossier?.intro ?? null);
 const itemDeleteOpen = computed({
@@ -43,6 +53,37 @@ const itemToDeleteTitle = computed(() => {
     const title = itemToDelete.value?.title ?? '';
     return isLegacyCipher(title) ? t('legacyPage.locked') : title;
 });
+
+/** Entités du compte relues à chaque ouverture du dossier (propositions et écarts). */
+function loadEntities() {
+    if (store.hasDossier) void store.loadEntities({ retirementProfile: t('legacyPage.prefill.retirementProfile') });
+}
+
+onMounted(loadEntities);
+watch(
+    () => store.dossier?.publicId,
+    (id, previous) => {
+        if (id && id !== previous) loadEntities();
+    }
+);
+
+async function addProposal(proposal: LegacyProposal) {
+    try {
+        await store.addProposal(proposal);
+    } catch {
+        // erreur et offre requise exposées par le store
+    }
+}
+
+async function refreshItem(item: LegacyItem) {
+    const proposal = store.gaps.byItem[item.publicId]?.proposal;
+    if (!proposal) return;
+    try {
+        await store.refreshItemSnapshot(item.publicId, proposal);
+    } catch {
+        // erreur et offre requise exposées par le store
+    }
+}
 
 async function createDossier() {
     try {
@@ -148,6 +189,10 @@ async function deleteDossier() {
                 />
             </section>
 
+            <LegacyGapsBanner :counts="store.gaps.counts" :new-count="store.proposals.length" />
+
+            <LegacyReviewCard />
+
             <section class="su-section" data-test="legacy-intro">
                 <header class="su-section__head">
                     <div>
@@ -177,12 +222,17 @@ async function deleteDossier() {
                 :key="entry.section"
                 :section="entry.section"
                 :items="entry.items"
+                :proposals="entry.proposals"
+                :gaps="store.gaps.byItem"
                 :can-write="store.canWrite"
                 :acting="store.acting"
                 @add="openCreate"
                 @edit="openEdit"
                 @remove="itemToDelete = $event"
                 @move="move"
+                @add-proposal="addProposal"
+                @dismiss-proposal="store.dismissProposal"
+                @refresh="refreshItem"
             />
 
             <div class="legacy-dossier__danger">

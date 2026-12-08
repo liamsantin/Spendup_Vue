@@ -9,6 +9,8 @@ import {
     buildLegacyItemPlain,
     LEGACY_ITEMS_MAX,
     LEGACY_PAYLOAD_MESSAGES,
+    legacyItemLink,
+    legacyItemToFields,
     type LegacyItemFields,
     type LegacyItemPlain,
     type LegacyPayloadErrorCode
@@ -23,14 +25,19 @@ import {
     sortLegacyItems
 } from '@/features/legacy/sections';
 import { dossierKeyCodec, identityCodec, openDossier, openItem, type LegacyCodec } from '@/features/legacy/stores/internal/legacy-codec';
+import { createLegacyPrefill } from '@/features/legacy/stores/internal/legacy-prefill';
+import { legacyEntityKey, type LegacyProposal } from '@/features/legacy/prefill/types';
+import { parseLegacySnapshot, serializeLegacySnapshot } from '@/features/legacy/snapshot';
 import {
     LEGACY_DOSSIER_TABLE,
     LEGACY_INTRO_COLUMN,
     LEGACY_ITEM_TABLE,
+    LEGACY_SNAPSHOT_COLUMN,
     type LegacyAccess,
     type LegacyDossier,
     type LegacyDossierEnvelope,
-    type LegacyItem
+    type LegacyItem,
+    type LegacyReviewMonths
 } from '@/features/legacy/types';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { withFreshPublicId } from '@/features/vault/public-id';
@@ -66,6 +73,11 @@ export const useLegacyStore = defineStore('legacy', () => {
 
     let dossierKey: CryptoKey | null = null;
     let loadSeq = 0;
+    /**
+     * Copie telle que le serveur la garde (`enc:d1:`), par élément : renvoyée telle quelle quand la copie n'a pas changé,
+     * pour que le serveur ne la date pas à nouveau (il compare les valeurs stockées).
+     */
+    const storedSnapshots = new Map<string, string>();
 
     const hasDossier = computed(() => dossier.value != null);
     const items = computed<LegacyItem[]>(() => dossier.value?.items ?? []);
@@ -73,6 +85,7 @@ export const useLegacyStore = defineStore('legacy', () => {
     const filledCount = computed(() => filledSectionCount(items.value));
     const sectionTotal = LEGACY_SECTIONS.length;
     const canWrite = computed(() => access.value === 'ready' && hasDossier.value && !keyUnreadable.value);
+    const prefill = createLegacyPrefill(items);
 
     function codec(): LegacyCodec {
         return isDemoSession() ? identityCodec : dossierKeyCodec(dossierKey);
@@ -82,6 +95,15 @@ export const useLegacyStore = defineStore('legacy', () => {
         dossier.value = null;
         dossierKey = null;
         keyUnreadable.value = false;
+        storedSnapshots.clear();
+    }
+
+    /** Retient la copie chiffrée des éléments renvoyés par le serveur. */
+    function rememberStored(raw: readonly LegacyItem[]): void {
+        for (const item of raw) {
+            if (item.snapshot) storedSnapshots.set(item.publicId, item.snapshot);
+            else storedSnapshots.delete(item.publicId);
+        }
     }
 
     function requireDossier(): LegacyDossier {
@@ -109,6 +131,8 @@ export const useLegacyStore = defineStore('legacy', () => {
             forgetDossier();
             return;
         }
+        storedSnapshots.clear();
+        rememberStored(raw.items ?? []);
         if (isDemoSession()) {
             dossierKey = null;
             keyUnreadable.value = false;
@@ -176,13 +200,46 @@ export const useLegacyStore = defineStore('legacy', () => {
         return built.value;
     }
 
+    /** Copie à envoyer : la valeur stockée si la copie en clair n'a pas changé, sinon la nouvelle (chiffrée ensuite). */
+    function snapshotToSend(publicId: string, plain: LegacyItemPlain): string | null {
+        const snapshot = plain.link?.snapshot ?? null;
+        if (!snapshot) return null;
+        const previous = dossier.value?.items.find((entry) => entry.publicId === publicId);
+        const stored = storedSnapshots.get(publicId);
+        return stored && previous?.snapshot === snapshot ? stored : snapshot;
+    }
+
     async function sealItem(current: LegacyCodec, publicId: string, plain: LegacyItemPlain) {
-        const [title, body, location] = await Promise.all([
+        const [title, body, location, snapshot] = await Promise.all([
             current.seal(LEGACY_ITEM_TABLE, 'title', publicId, plain.title),
             current.seal(LEGACY_ITEM_TABLE, 'body', publicId, plain.body),
-            current.seal(LEGACY_ITEM_TABLE, 'location', publicId, plain.location)
+            current.seal(LEGACY_ITEM_TABLE, 'location', publicId, plain.location),
+            current.seal(LEGACY_ITEM_TABLE, LEGACY_SNAPSHOT_COLUMN, publicId, snapshotToSend(publicId, plain))
         ]);
-        return { section: plain.section, title: title ?? '', body, location };
+        return {
+            section: plain.section,
+            title: title ?? '',
+            body,
+            location,
+            entityType: plain.link?.entityType ?? null,
+            entityPublicId: plain.link?.entityPublicId ?? null,
+            snapshot: plain.link ? snapshot : null
+        };
+    }
+
+    /** Refuse localement un second élément lié à la même entité (le serveur répond 409). */
+    function assertLinkFree(plain: LegacyItemPlain, exceptPublicId?: string): void {
+        const link = plain.link;
+        if (!link) return;
+        const key = legacyEntityKey(link.entityType, link.entityPublicId);
+        const taken = requireDossier().items.some(
+            (entry) =>
+                entry.publicId !== exceptPublicId &&
+                entry.entityType != null &&
+                entry.entityPublicId != null &&
+                legacyEntityKey(entry.entityType, entry.entityPublicId) === key
+        );
+        if (taken) throw new AppError('Cette entité est déjà liée à un autre élément du dossier.', 409, 'CONFLICT');
     }
 
     /**
@@ -247,10 +304,12 @@ export const useLegacyStore = defineStore('legacy', () => {
             const current = requireDossier();
             if (current.items.length >= LEGACY_ITEMS_MAX) throw payloadError('itemsLimit');
             const plain = validItem(fields);
+            assertLinkFree(plain);
             const active = codec();
             const created = await withFreshPublicId(async (publicId) =>
                 legacyApi.createItem({ publicId, ...(await sealItem(active, publicId, plain)) })
             );
+            rememberStored([created]);
             const item = await openItem(active, created);
             setItems([...requireDossier().items, item]);
             return item;
@@ -262,9 +321,11 @@ export const useLegacyStore = defineStore('legacy', () => {
         return run(async () => {
             requireDossier();
             const plain = validItem(fields);
+            assertLinkFree(plain, publicId);
             const active = codec();
             try {
                 const updated = await legacyApi.updateItem(publicId, await sealItem(active, publicId, plain));
+                rememberStored([updated]);
                 const item = await openItem(active, updated);
                 setItems(requireDossier().items.map((entry) => (entry.publicId === publicId ? item : entry)));
                 return item;
@@ -310,6 +371,62 @@ export const useLegacyStore = defineStore('legacy', () => {
         });
     }
 
+    /**
+     * Ajoute un élément depuis une proposition (validée une par une, principe 6) : titre = nom de l'entité, lien et
+     * copie chiffrée.
+     */
+    function addProposal(proposal: LegacyProposal): Promise<LegacyItem> {
+        return createItem({
+            section: proposal.section,
+            title: proposal.title,
+            body: '',
+            location: '',
+            link: {
+                entityType: proposal.entityType,
+                entityPublicId: proposal.entityPublicId,
+                snapshot: serializeLegacySnapshot(proposal.snapshot)
+            }
+        });
+    }
+
+    /**
+     * Met à jour la copie d'un élément lié depuis l'entité actuelle ; le titre n'est remplacé que s'il vaut encore le nom
+     * de l'ancienne copie (un titre retouché par l'utilisateur reste).
+     */
+    function refreshItemSnapshot(publicId: string, proposal: LegacyProposal): Promise<LegacyItem> {
+        const item = dossier.value?.items.find((entry) => entry.publicId === publicId);
+        if (!item) return Promise.reject(new AppError('Élément introuvable.', 404));
+        const fields = legacyItemToFields(item);
+        const previous = parseLegacySnapshot(item.snapshot);
+        const link = legacyItemLink(item);
+        return updateItem(publicId, {
+            ...fields,
+            title: previous && item.title === previous.name ? proposal.title : fields.title,
+            link: {
+                entityType: link?.entityType ?? proposal.entityType,
+                entityPublicId: link?.entityPublicId ?? proposal.entityPublicId,
+                snapshot: serializeLegacySnapshot(proposal.snapshot)
+            }
+        });
+    }
+
+    /**
+     * Marque le dossier revu maintenant et fixe la période du rappel. Jamais soumis à l'offre.
+     * @param reviewMonths 6, 12, 24 ou `null` (pas de rappel).
+     */
+    function reviewDossier(reviewMonths: LegacyReviewMonths | null): Promise<void> {
+        return run(async () => {
+            requireDossier();
+            const reviewed = await legacyApi.reviewDossier({ reviewMonths });
+            dossier.value = {
+                ...requireDossier(),
+                reviewedAt: reviewed.reviewedAt ?? null,
+                reviewMonths: reviewed.reviewMonths ?? null,
+                reviewDueAt: reviewed.reviewDueAt ?? null
+            };
+        });
+    }
+
     /** Supprime le dossier et ses éléments (step-up : le dialogue s'ouvre si l'API l'exige). Jamais soumis à l'offre. */
     function deleteDossier(): Promise<void> {
         return run(async () => {
@@ -348,6 +465,7 @@ export const useLegacyStore = defineStore('legacy', () => {
         acting.value = false;
         error.value = null;
         planRequired.value = null;
+        prefill.resetPrefill();
     }
 
     return {
@@ -365,7 +483,17 @@ export const useLegacyStore = defineStore('legacy', () => {
         filledCount,
         sectionTotal,
         canWrite,
+        entitiesLoading: prefill.entitiesLoading,
+        gaps: prefill.gaps,
+        proposals: prefill.proposals,
+        proposalsBySection: prefill.proposalsBySection,
+        fileEntities: prefill.fileEntities,
         load,
+        loadEntities: prefill.loadEntities,
+        dismissProposal: prefill.dismissProposal,
+        addProposal,
+        refreshItemSnapshot,
+        reviewDossier,
         createDossier,
         updateIntro,
         createItem,

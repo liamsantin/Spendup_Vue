@@ -73,4 +73,21 @@ describe('export de compte : textes du dossier', () => {
         expect(noKey.stats).toEqual({ decrypted: 0, unreadable: 5 });
         expect(noKey.data.tables.legacy_item[0].location).toBe(LABEL);
     });
+
+    it('copie datée d’une entité liée : déchiffrée comme les autres textes de l’élément', async () => {
+        const dk = await newKey();
+        const data = await exportWith(dk);
+        const snapshot = JSON.stringify({ v: 1, name: 'Entité' });
+        data.tables.legacy_item[0] = {
+            ...data.tables.legacy_item[0],
+            entity_type: 'account',
+            entity_public_id: 'ACC1',
+            snapshot: await sealField(dk, 'legacy_item', 'snapshot', ITEM_ID, snapshot)
+        };
+        const { data: clear } = await decryptLegacyExport(data, dk, LABEL);
+        expect(clear.tables.legacy_item[0]).toMatchObject({ snapshot, entity_type: 'account', entity_public_id: 'ACC1' });
+
+        const noKey = await decryptLegacyExport(data, null, LABEL);
+        expect(noKey.data.tables.legacy_item[0].snapshot).toBe(LABEL);
+    });
 });

@@ -7802,7 +7802,8 @@
                 "section": "Partie",
                 "title": "Titre",
                 "location": "Où trouver l’original",
-                "body": "Texte"
+                "body": "Texte",
+                "link": "Lien"
             },
             "locationHint": "Lieu, classeur, personne ou étude qui garde l’original.",
             "bodyHint": "Ce que vos proches doivent savoir ou faire.",
@@ -7837,10 +7838,99 @@
             "bodyTooLong": "Le texte ne doit pas dépasser {max} caractères.",
             "locationTooLong": "Le lieu ne doit pas dépasser {max} caractères.",
             "introTooLong": "Le mot d’introduction ne doit pas dépasser {max} caractères.",
-            "itemsLimit": "Le dossier compte déjà {max} éléments, le maximum."
+            "itemsLimit": "Le dossier compte déjà {max} éléments, le maximum.",
+            "linkInvalid": "Ce lien n’est pas valable.",
+            "snapshotTooLong": "La copie de l’entité dépasse {max} caractères."
         },
         "plan": {
             "feature": "Préparer le dossier pour mes proches"
+        },
+        "entityTypes": {
+            "account": "Compte",
+            "asset": "Actif",
+            "investmentPosition": "Position de placement",
+            "liability": "Passif",
+            "personalLoan": "Prêt entre particuliers",
+            "sharedDebt": "Dette partagée",
+            "insurance": "Assurance",
+            "leasing": "Leasing",
+            "recurringExpense": "Charge récurrente",
+            "contract": "Contrat",
+            "retirementProfile": "Profil de prévoyance",
+            "tier": "Contact",
+            "file": "Fichier",
+            "taxEntry": "Ligne fiscale"
+        },
+        "snapshot": {
+            "asOf": "au {date}",
+            "institution": "Établissement",
+            "reference": "Référence",
+            "amount": "Montant indicatif",
+            "direction": {
+                "lent": "Prêté",
+                "borrowed": "Emprunté"
+            },
+            "details": {
+                "account": "Compte",
+                "symbol": "Symbole",
+                "quantity": "Quantité",
+                "pillar": "Pilier",
+                "model": "Modèle",
+                "endDate": "Fin prévue",
+                "renewalDate": "Échéance",
+                "dueDate": "Échéance",
+                "documentDate": "Date du document",
+                "direction": "Sens",
+                "phone": "Téléphone",
+                "email": "E-mail",
+                "avsMonthlyPension": "Rente AVS mensuelle estimée",
+                "lppCapital": "Avoir LPP",
+                "lppAnnualPension": "Rente LPP annuelle",
+                "pillar3aCapital": "Capital 3a"
+            }
+        },
+        "gaps": {
+            "title": "Votre compte a changé depuis la dernière mise à jour du dossier",
+            "removed": "{count} élément lié à une entité qui n’existe plus | {count} élément lié à une entité qui n’existe plus | {count} éléments liés à des entités qui n’existent plus",
+            "renamed": "{count} entité renommée | {count} entité renommée | {count} entités renommées",
+            "institutionChanged": "{count} entité a changé d’établissement | {count} entité a changé d’établissement | {count} entités ont changé d’établissement",
+            "new": "{count} nouvelle entité à reprendre | {count} nouvelle entité à reprendre | {count} nouvelles entités à reprendre",
+            "refresh": "Mettre à jour",
+            "kinds": {
+                "removed": "N’existe plus",
+                "renamed": "Renommé",
+                "institutionChanged": "Autre établissement"
+            }
+        },
+        "proposals": {
+            "title": "{count} proposition tirée de votre compte | {count} proposition tirée de votre compte | {count} propositions tirées de votre compte",
+            "addShort": "Ajouter",
+            "add": "Ajouter « {title} » au dossier",
+            "dismiss": "Écarter « {title} » pour cette fois"
+        },
+        "review": {
+            "title": "Revue du dossier",
+            "text": "Relisez votre dossier de temps en temps pour qu’il reste à jour. Nous vous le rappelons à la période choisie.",
+            "due": "Il est temps de relire votre dossier.",
+            "last": "Dernière revue",
+            "next": "Prochaine revue",
+            "never": "Pas encore revu",
+            "noReminder": "Pas de rappel",
+            "period": "Rappel",
+            "months": "tous les {count} mois | tous les {count} mois | tous les {count} mois",
+            "none": "Aucun rappel",
+            "mark": "Marquer comme revu"
+        },
+        "link": {
+            "file": "Fichier de la bibliothèque",
+            "fileHint": "Le fichier reste dans votre bibliothèque ; le dossier indique seulement qu’il existe.",
+            "noFile": "Aucun fichier",
+            "unknownFile": "Fichier lié",
+            "linkedTo": "Lié à : {type}",
+            "unlink": "Délier"
+        },
+        "prefill": {
+            "retirementProfile": "Prévoyance (AVS, LPP, 3a)"
         }
     }
 }

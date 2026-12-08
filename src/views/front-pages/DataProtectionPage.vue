@@ -212,7 +212,8 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Vos documents PDF et vos photos de justificatifs, contenu et nom du fichier</li>
                         <li class="mb-2">
                             Le contenu de votre dossier pour vos proches : il est chiffré sur votre appareil avec sa propre clé, elle-même
-                            protégée par la clé du Coffre, et nous ne pouvons pas le lire.
+                            protégée par la clé du Coffre, et nous ne pouvons pas le lire. Cela vaut aussi pour la copie datée des données
+                            de votre compte que vous choisissez d’y reprendre.
                         </li>
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">

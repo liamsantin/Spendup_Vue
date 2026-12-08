@@ -18,8 +18,50 @@ export type LegacySection =
     | 'incapacity';
 
 /**
- * Élément du dossier — `LegacyItem` de l'API. Côté serveur, `title`, `body` et `location` sont des valeurs `enc:d1:` ;
- * dans le store, ils sont déchiffrés (une valeur restée `enc:d1:` est illisible sur cet appareil).
+ * Nature de l'entité du compte liée à un élément — `LegacyEntityType` de l'API. `asset` couvre toute la hiérarchie des
+ * actifs (épargne, immobilier, crypto, véhicule, objet de valeur, autre) ; `file` est un fichier de la bibliothèque.
+ */
+export type LegacyEntityType =
+    | 'account'
+    | 'asset'
+    | 'investmentPosition'
+    | 'liability'
+    | 'personalLoan'
+    | 'sharedDebt'
+    | 'insurance'
+    | 'leasing'
+    | 'recurringExpense'
+    | 'contract'
+    | 'retirementProfile'
+    | 'tier'
+    | 'file'
+    | 'taxEntry';
+
+export const LEGACY_ENTITY_TYPES: readonly LegacyEntityType[] = [
+    'account',
+    'asset',
+    'investmentPosition',
+    'liability',
+    'personalLoan',
+    'sharedDebt',
+    'insurance',
+    'leasing',
+    'recurringExpense',
+    'contract',
+    'retirementProfile',
+    'tier',
+    'file',
+    'taxEntry'
+];
+
+/** Période de rappel de la revue, en mois (`null` : pas de rappel). */
+export type LegacyReviewMonths = 6 | 12 | 24;
+export const LEGACY_REVIEW_MONTHS: readonly LegacyReviewMonths[] = [6, 12, 24];
+
+/**
+ * Élément du dossier — `LegacyItem` de l'API. Côté serveur, `title`, `body`, `location` et `snapshot` sont des valeurs
+ * `enc:d1:` ; dans le store, ils sont déchiffrés (une valeur restée `enc:d1:` est illisible sur cet appareil).
+ * `snapshot` déchiffré est le JSON d'un `LegacySnapshot` (voir `snapshot.ts`).
  */
 export type LegacyItem = {
     publicId: string;
@@ -30,6 +72,14 @@ export type LegacyItem = {
     sortOrder: number;
     createdAt: string;
     updatedAt: string | null;
+    /** Entité du compte liée (avec `entityPublicId`), ou `null`. */
+    entityType?: LegacyEntityType | null;
+    /** Identifiant public de l'entité liée, en clair (le serveur la détient déjà). */
+    entityPublicId?: string | null;
+    /** Copie datée des champs utiles de l'entité liée (`enc:d1:` côté serveur). */
+    snapshot?: string | null;
+    /** Date de la copie, posée par le serveur quand elle change. */
+    snapshotAt?: string | null;
 };
 
 /** Dossier du propriétaire — `LegacyDossier` de l'API (éléments triés par partie puis `sortOrder`). */
@@ -41,6 +91,12 @@ export type LegacyDossier = {
     items: LegacyItem[];
     createdAt: string;
     updatedAt: string | null;
+    /** Dernière revue (`null` : jamais revu). */
+    reviewedAt?: string | null;
+    /** Période de rappel de la revue (`null` : pas de rappel). */
+    reviewMonths?: number | null;
+    /** Prochaine revue, calculée par le serveur : (`reviewedAt` ?? `createdAt`) + `reviewMonths` mois. */
+    reviewDueAt?: string | null;
 };
 
 /** `GET /api/legacy/dossier` : jamais 404 pour « pas de dossier ». */
@@ -66,8 +122,16 @@ export type DeleteLegacyDossierPayload = {
     stepUp?: StepUpProof;
 };
 
-/** `POST /api/legacy/items`. */
-export type CreateLegacyItemPayload = {
+/** Lien d'un élément vers une entité du compte (les deux à `null` ou les deux posés), et sa copie chiffrée. */
+export type LegacyItemLinkPayload = {
+    entityType?: LegacyEntityType | null;
+    entityPublicId?: string | null;
+    /** Autorisée seulement avec un lien. */
+    snapshot?: string | null;
+};
+
+/** `POST /api/legacy/items`. 409 `CONFLICT` si un autre élément du dossier lie déjà la même entité. */
+export type CreateLegacyItemPayload = LegacyItemLinkPayload & {
     publicId: string;
     section: LegacySection;
     title: string;
@@ -75,12 +139,17 @@ export type CreateLegacyItemPayload = {
     location?: string | null;
 };
 
-/** `PUT /api/legacy/items/{publicId}` : état complet. */
-export type UpdateLegacyItemPayload = {
+/** `PUT /api/legacy/items/{publicId}` : état complet (lien omis ou `null` : délié, copie effacée). */
+export type UpdateLegacyItemPayload = LegacyItemLinkPayload & {
     section: LegacySection;
     title: string;
     body?: string | null;
     location?: string | null;
+};
+
+/** `POST /api/legacy/dossier/review` : marque le dossier revu maintenant et fixe la période du rappel. */
+export type ReviewLegacyDossierPayload = {
+    reviewMonths: LegacyReviewMonths | null;
 };
 
 /** `PUT /api/legacy/items/order` : exactement les éléments de la partie, dans le nouvel ordre. */
@@ -97,5 +166,6 @@ export const LEGACY_DOSSIER_TABLE = 'legacy_dossier';
 export const LEGACY_ITEM_TABLE = 'legacy_item';
 export const LEGACY_INTRO_COLUMN = 'intro';
 export const LEGACY_DK_COLUMN = 'dk_wrapped_owner';
-export const LEGACY_ITEM_COLUMNS = ['title', 'body', 'location'] as const;
+export const LEGACY_SNAPSHOT_COLUMN = 'snapshot';
+export const LEGACY_ITEM_COLUMNS = ['title', 'body', 'location', 'snapshot'] as const;
 export type LegacyItemColumn = (typeof LEGACY_ITEM_COLUMNS)[number];

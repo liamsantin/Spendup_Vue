@@ -12,6 +12,7 @@ import {
     type LegacyItemFields
 } from '@/features/legacy/payload';
 import { isLegacyPath, LEGACY_PATHS } from '@/features/legacy/paths';
+import { LEGACY_SNAPSHOT_MAX } from '@/features/legacy/snapshot';
 import { LEGACY_PREPARE_FEATURE, legacyPlanRequirementFrom } from '@/features/legacy/plan';
 import {
     filledSectionCount,
@@ -64,15 +65,33 @@ describe('limites du dossier', () => {
         expect(buildLegacyItemPlain(fields({ section: 'nope' as LegacySection }))).toMatchObject({ code: 'sectionInvalid' });
         expect(buildLegacyItemPlain(fields({ title: '  Compte  ', body: '  ', location: ' Classeur ' }))).toEqual({
             ok: true,
-            value: { section: 'accounts', title: 'Compte', body: null, location: 'Classeur' }
+            value: { section: 'accounts', title: 'Compte', body: null, location: 'Classeur', link: null }
         });
+    });
+
+    it('lien vers une entité : nature connue, identifiant conforme, copie bornée (illisible : telle quelle)', () => {
+        const link = { entityType: 'account' as const, entityPublicId: ' ACC-1 ', snapshot: '{"v":1,"name":"x"}' };
+        expect(buildLegacyItemPlain(fields({ link }))).toMatchObject({ ok: true, value: { link: { ...link, entityPublicId: 'ACC-1' } } });
+        expect(buildLegacyItemPlain(fields({ link: { ...link, entityType: 'nope' as never } }))).toEqual({ ok: false, code: 'linkInvalid', field: 'link' });
+        expect(buildLegacyItemPlain(fields({ link: { ...link, entityPublicId: 'a/b' } }))).toMatchObject({ code: 'linkInvalid' });
+        expect(buildLegacyItemPlain(fields({ link: { ...link, entityPublicId: 'x'.repeat(37) } }))).toMatchObject({ code: 'linkInvalid' });
+        expect(buildLegacyItemPlain(fields({ link: { ...link, snapshot: 'x'.repeat(LEGACY_SNAPSHOT_MAX + 1) } }))).toMatchObject({
+            code: 'snapshotTooLong'
+        });
+        const cipher = `enc:d1:${'A'.repeat(9000)}`;
+        expect(buildLegacyItemPlain(fields({ link: { ...link, snapshot: cipher } }))).toMatchObject({ ok: true, value: { link: { snapshot: cipher } } });
+        expect(buildLegacyItemPlain(fields({ link: { ...link, snapshot: '' } }))).toMatchObject({ ok: true, value: { link: { snapshot: null } } });
+    });
+
+    it('la copie en clair, au pire, tient dans la limite chiffrée du serveur', () => {
+        expect(worstCipherLength(LEGACY_SNAPSHOT_MAX)).toBeLessThanOrEqual(8192);
     });
 
     it('une valeur illisible (enc:d1:) passe telle quelle, sans contrôle de longueur', () => {
         const cipher = `enc:d1:${'A'.repeat(600)}`;
         expect(buildLegacyItemPlain(fields({ title: cipher, body: cipher }))).toEqual({
             ok: true,
-            value: { section: 'accounts', title: cipher, body: cipher, location: null }
+            value: { section: 'accounts', title: cipher, body: cipher, location: null, link: null }
         });
     });
 
@@ -87,6 +106,10 @@ describe('limites du dossier', () => {
         expect(isLegacyItemDirty(saved, legacyItemToFields(saved))).toBe(false);
         expect(isLegacyItemDirty(saved, { ...legacyItemToFields(saved), section: 'pension' })).toBe(true);
         expect(isLegacyItemDirty(saved, { ...legacyItemToFields(saved), body: 'Nouveau' })).toBe(true);
+        const link = { entityType: 'file' as const, entityPublicId: 'F1', snapshot: null };
+        expect(isLegacyItemDirty(saved, { ...legacyItemToFields(saved), link })).toBe(true);
+        const linked = { ...saved, entityType: 'file' as const, entityPublicId: 'F1', snapshot: null };
+        expect(isLegacyItemDirty(linked, { ...legacyItemToFields(linked), link })).toBe(false);
     });
 });
 

@@ -1,7 +1,7 @@
 import { isLegacyCipher } from '@/features/legacy/cipher';
 import { openField, sealField } from '@/features/legacy/crypto';
 import type { LegacyDossier, LegacyItem } from '@/features/legacy/types';
-import { LEGACY_DOSSIER_TABLE, LEGACY_INTRO_COLUMN, LEGACY_ITEM_TABLE } from '@/features/legacy/types';
+import { LEGACY_DOSSIER_TABLE, LEGACY_INTRO_COLUMN, LEGACY_ITEM_TABLE, LEGACY_SNAPSHOT_COLUMN } from '@/features/legacy/types';
 import { AppError } from '@/utils/errors/app-error';
 
 /**
@@ -48,12 +48,22 @@ export function dossierKeyCodec(dk: CryptoKey | null): LegacyCodec {
 
 /** Élément tel que renvoyé par l'API → textes lisibles. */
 export async function openItem(codec: LegacyCodec, item: LegacyItem): Promise<LegacyItem> {
-    const [title, body, location] = await Promise.all([
+    const [title, body, location, snapshot] = await Promise.all([
         codec.open(LEGACY_ITEM_TABLE, 'title', item.publicId, item.title),
         codec.open(LEGACY_ITEM_TABLE, 'body', item.publicId, item.body ?? null),
-        codec.open(LEGACY_ITEM_TABLE, 'location', item.publicId, item.location ?? null)
+        codec.open(LEGACY_ITEM_TABLE, 'location', item.publicId, item.location ?? null),
+        codec.open(LEGACY_ITEM_TABLE, LEGACY_SNAPSHOT_COLUMN, item.publicId, item.snapshot ?? null)
     ]);
-    return { ...item, title: title ?? '', body, location };
+    return {
+        ...item,
+        title: title ?? '',
+        body,
+        location,
+        entityType: item.entityType ?? null,
+        entityPublicId: item.entityPublicId ?? null,
+        snapshot,
+        snapshotAt: item.snapshotAt ?? null
+    };
 }
 
 /** Dossier tel que renvoyé par l'API → textes lisibles. */

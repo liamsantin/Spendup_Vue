@@ -10,7 +10,7 @@ import type { DecryptStats } from '@/features/user-settings/account-export/decry
 /** Colonnes chiffrées par la clé du dossier, par table SQL. */
 export const LEGACY_EXPORT_COLUMNS: Readonly<Record<string, readonly string[]>> = {
     legacy_dossier: ['intro'],
-    legacy_item: ['title', 'body', 'location']
+    legacy_item: ['title', 'body', 'location', 'snapshot']
 };
 
 function publicIdOf(row: AccountExportRow): string | null {

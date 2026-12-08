@@ -7797,7 +7797,8 @@
                 "section": "Section",
                 "title": "Title",
                 "location": "Where to find the original",
-                "body": "Text"
+                "body": "Text",
+                "link": "Link"
             },
             "locationHint": "Place, binder, person or office that keeps the original.",
             "bodyHint": "What your loved ones need to know or do.",
@@ -7832,10 +7833,99 @@
             "bodyTooLong": "The text must not exceed {max} characters.",
             "locationTooLong": "The place must not exceed {max} characters.",
             "introTooLong": "The introduction must not exceed {max} characters.",
-            "itemsLimit": "The file already has {max} items, the maximum."
+            "itemsLimit": "The file already has {max} items, the maximum.",
+            "linkInvalid": "This link is not valid.",
+            "snapshotTooLong": "The entity copy exceeds {max} characters."
         },
         "plan": {
             "feature": "Prepare the file for my loved ones"
+        },
+        "entityTypes": {
+            "account": "Account",
+            "asset": "Asset",
+            "investmentPosition": "Investment position",
+            "liability": "Liability",
+            "personalLoan": "Personal loan",
+            "sharedDebt": "Shared debt",
+            "insurance": "Insurance",
+            "leasing": "Leasing",
+            "recurringExpense": "Recurring expense",
+            "contract": "Contract",
+            "retirementProfile": "Pension profile",
+            "tier": "Contact",
+            "file": "File",
+            "taxEntry": "Tax line"
+        },
+        "snapshot": {
+            "asOf": "as of {date}",
+            "institution": "Institution",
+            "reference": "Reference",
+            "amount": "Indicative amount",
+            "direction": {
+                "lent": "Lent",
+                "borrowed": "Borrowed"
+            },
+            "details": {
+                "account": "Account",
+                "symbol": "Symbol",
+                "quantity": "Quantity",
+                "pillar": "Pillar",
+                "model": "Model",
+                "endDate": "Planned end",
+                "renewalDate": "Renewal date",
+                "dueDate": "Due date",
+                "documentDate": "Document date",
+                "direction": "Direction",
+                "phone": "Phone",
+                "email": "Email",
+                "avsMonthlyPension": "Estimated monthly AHV pension",
+                "lppCapital": "BVG assets",
+                "lppAnnualPension": "Annual BVG pension",
+                "pillar3aCapital": "Pillar 3a capital"
+            }
+        },
+        "gaps": {
+            "title": "Your account has changed since the dossier was last updated",
+            "removed": "{count} item linked to an entity that no longer exists | {count} item linked to an entity that no longer exists | {count} items linked to entities that no longer exist",
+            "renamed": "{count} entity renamed | {count} entity renamed | {count} entities renamed",
+            "institutionChanged": "{count} entity changed institution | {count} entity changed institution | {count} entities changed institution",
+            "new": "{count} new entity to add | {count} new entity to add | {count} new entities to add",
+            "refresh": "Update",
+            "kinds": {
+                "removed": "No longer exists",
+                "renamed": "Renamed",
+                "institutionChanged": "Other institution"
+            }
+        },
+        "proposals": {
+            "title": "{count} suggestion from your account | {count} suggestion from your account | {count} suggestions from your account",
+            "addShort": "Add",
+            "add": "Add “{title}” to the dossier",
+            "dismiss": "Dismiss “{title}” for now"
+        },
+        "review": {
+            "title": "Dossier review",
+            "text": "Read your dossier again from time to time so it stays up to date. We remind you at the period you choose.",
+            "due": "It is time to review your dossier.",
+            "last": "Last review",
+            "next": "Next review",
+            "never": "Not reviewed yet",
+            "noReminder": "No reminder",
+            "period": "Reminder",
+            "months": "every {count} months | every {count} months | every {count} months",
+            "none": "No reminder",
+            "mark": "Mark as reviewed"
+        },
+        "link": {
+            "file": "Library file",
+            "fileHint": "The file stays in your library; the dossier only says that it exists.",
+            "noFile": "No file",
+            "unknownFile": "Linked file",
+            "linkedTo": "Linked to: {type}",
+            "unlink": "Unlink"
+        },
+        "prefill": {
+            "retirementProfile": "Pension (AHV, BVG, 3a)"
         }
     }
 }

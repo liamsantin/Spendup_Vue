@@ -24,10 +24,25 @@ export {
     buildLegacyIntro,
     buildLegacyItemPlain,
     emptyLegacyItemFields,
+    isLegacyEntityType,
     isLegacyItemDirty,
+    legacyItemLink,
     legacyItemToFields
 } from '@/features/legacy/payload';
-export type { LegacyItemFields, LegacyItemPlain, LegacyPayloadErrorCode } from '@/features/legacy/payload';
+export type { LegacyItemFields, LegacyItemLink, LegacyItemPlain, LegacyPayloadErrorCode } from '@/features/legacy/payload';
+export {
+    LEGACY_SNAPSHOT_MAX,
+    buildLegacySnapshot,
+    parseLegacySnapshot,
+    serializeLegacySnapshot
+} from '@/features/legacy/snapshot';
+export type { LegacySnapshot, LegacySnapshotInput } from '@/features/legacy/snapshot';
+export { computeLegacyGaps } from '@/features/legacy/prefill/gaps';
+export type { LegacyGapKind, LegacyGaps, LegacyItemGap } from '@/features/legacy/prefill/gaps';
+export { loadLegacyEntities } from '@/features/legacy/prefill/loader';
+export { legacyEntityKey } from '@/features/legacy/prefill/types';
+export type { LegacyEntityCatalog, LegacyPrefillLabels, LegacyProposal } from '@/features/legacy/prefill/types';
+export { formatLegacyAmount, formatLegacyDate, isLegacyDue } from '@/features/legacy/format';
 export { LEGACY_PLAN_CODE, LEGACY_PREPARE_FEATURE, legacyPlanRequirementFrom } from '@/features/legacy/plan';
 export type { LegacyPlanRequirement } from '@/features/legacy/plan';
 export {
@@ -41,15 +56,20 @@ export {
     sortLegacyItems
 } from '@/features/legacy/sections';
 export { LEGACY_BASE, LEGACY_PATHS, isLegacyPath } from '@/features/legacy/paths';
+export { LEGACY_ENTITY_TYPES, LEGACY_REVIEW_MONTHS } from '@/features/legacy/types';
 export type {
     CreateLegacyDossierPayload,
     CreateLegacyItemPayload,
     LegacyAccess,
     LegacyDossier,
     LegacyDossierEnvelope,
+    LegacyEntityType,
     LegacyItem,
+    LegacyItemLinkPayload,
+    LegacyReviewMonths,
     LegacySection,
     ReorderLegacyItemsPayload,
+    ReviewLegacyDossierPayload,
     UpdateLegacyDossierPayload,
     UpdateLegacyItemPayload
 } from '@/features/legacy/types';
@@ -58,3 +78,5 @@ export { default as LegacyDossierView } from '@/features/legacy/components/Legac
 export { default as LegacyVaultRequired } from '@/features/legacy/components/LegacyVaultRequired.vue';
 export { default as LegacySectionCard } from '@/features/legacy/components/LegacySectionCard.vue';
 export { default as LegacyItemEditorModal } from '@/features/legacy/components/modals/LegacyItemEditorModal.vue';
+export { default as LegacyReviewCard } from '@/features/legacy/components/LegacyReviewCard.vue';
+export { default as LegacyGapsBanner } from '@/features/legacy/components/LegacyGapsBanner.vue';

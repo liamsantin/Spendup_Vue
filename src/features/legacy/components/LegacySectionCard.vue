@@ -1,14 +1,19 @@
 <script setup lang="ts">
 /**
  * Une partie du dossier : complétude, éléments dans leur ordre, monter / descendre (boutons natifs, donc au clavier),
- * modifier, supprimer. Un texte resté chiffré (illisible sur cet appareil) s'affiche avec un cadenas.
+ * modifier, supprimer. Un texte resté chiffré (illisible sur cet appareil) s'affiche avec un cadenas. Phase 2 : copie
+ * de l'entité liée et ses écarts, propositions de la partie.
  */
 defineOptions({ name: 'LegacySectionCard' });
 
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ArrowDownIcon, ArrowUpIcon, LockIcon, PencilIcon, PlusIcon, TrashIcon } from 'vue-tabler-icons';
+import LegacyItemSnapshot from '@/features/legacy/components/LegacyItemSnapshot.vue';
+import LegacySectionProposals from '@/features/legacy/components/LegacySectionProposals.vue';
 import { isLegacyCipher } from '@/features/legacy/cipher';
+import type { LegacyItemGap } from '@/features/legacy/prefill/gaps';
+import type { LegacyProposal } from '@/features/legacy/prefill/types';
 import { LEGACY_SECTION_ICONS } from '@/features/legacy/sections';
 import type { LegacyItem, LegacySection } from '@/features/legacy/types';
 
@@ -17,6 +22,10 @@ const props = defineProps<{
     items: LegacyItem[];
     canWrite: boolean;
     acting: boolean;
+    /** Entités proposées pour cette partie. */
+    proposals?: LegacyProposal[];
+    /** Écarts par élément (`publicId`). */
+    gaps?: Record<string, LegacyItemGap>;
 }>();
 
 const emit = defineEmits<{
@@ -24,6 +33,9 @@ const emit = defineEmits<{
     edit: [item: LegacyItem];
     remove: [item: LegacyItem];
     move: [item: LegacyItem, direction: -1 | 1];
+    addProposal: [proposal: LegacyProposal];
+    dismissProposal: [proposal: LegacyProposal];
+    refresh: [item: LegacyItem];
 }>();
 
 const { t } = useI18n();
@@ -81,6 +93,13 @@ function titleOf(item: LegacyItem): string {
                         </template>
                         <template v-else>{{ item.body }}</template>
                     </p>
+                    <LegacyItemSnapshot
+                        :item="item"
+                        :gap="gaps?.[item.publicId] ?? null"
+                        :can-write="canWrite"
+                        :acting="acting"
+                        @refresh="emit('refresh', $event)"
+                    />
                 </div>
                 <div class="legacy-item__actions">
                     <button
@@ -134,6 +153,15 @@ function titleOf(item: LegacyItem): string {
             </li>
         </ol>
         <p v-else class="legacy-section__empty">{{ t('legacyPage.section.empty') }}</p>
+
+        <LegacySectionProposals
+            :section="section"
+            :proposals="proposals ?? []"
+            :can-write="canWrite"
+            :acting="acting"
+            @add="emit('addProposal', $event)"
+            @dismiss="emit('dismissProposal', $event)"
+        />
 
         <button
             v-if="canWrite"
@@ -196,6 +224,7 @@ function titleOf(item: LegacyItem): string {
 }
 
 .legacy-item__content {
+    flex: 1;
     min-width: 0;
 }
 

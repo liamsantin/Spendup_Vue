@@ -7,6 +7,7 @@ import type {
     LegacyDossierEnvelope,
     LegacyItem,
     ReorderLegacyItemsPayload,
+    ReviewLegacyDossierPayload,
     UpdateLegacyDossierPayload,
     UpdateLegacyItemPayload
 } from '@/features/legacy/types';
@@ -31,12 +32,20 @@ export const legacyApi = {
         return fetchWrapper.put('/api/legacy/dossier', body) as Promise<LegacyDossier>;
     },
 
+    /**
+     * Marque le dossier revu maintenant et fixe la période du rappel (6, 12, 24 mois ou `null`). Jamais soumis à l'offre :
+     * aucun contenu ne change, et une offre échue ne doit pas laisser l'utilisateur sous les rappels.
+     */
+    reviewDossier(body: ReviewLegacyDossierPayload) {
+        return fetchWrapper.post('/api/legacy/dossier/review', body) as Promise<LegacyDossier>;
+    },
+
     /** Supprime le dossier et ses éléments (step-up, 403 `STEP_UP_REQUIRED`). Jamais soumis à l'offre. */
     deleteDossier(stepUp?: StepUpProof) {
         return fetchWrapper.delete('/api/legacy/dossier', stepUp ? { stepUp } : {}) as Promise<void>;
     },
 
-    /** Ajoute un élément à la fin de sa partie (offre requise). */
+    /** Ajoute un élément à la fin de sa partie (offre requise) ; 409 si l'entité liée l'est déjà par un autre élément. */
     createItem(body: CreateLegacyItemPayload) {
         return fetchWrapper.post('/api/legacy/items', body) as Promise<LegacyItem>;
     },

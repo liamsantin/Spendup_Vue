@@ -7830,7 +7830,8 @@
                 "section": "Parte",
                 "title": "Titolo",
                 "location": "Dove trovare l’originale",
-                "body": "Testo"
+                "body": "Testo",
+                "link": "Collegamento"
             },
             "locationHint": "Luogo, classificatore, persona o studio che conserva l’originale.",
             "bodyHint": "Ciò che i vostri cari devono sapere o fare.",
@@ -7865,10 +7866,99 @@
             "bodyTooLong": "Il testo non deve superare {max} caratteri.",
             "locationTooLong": "Il luogo non deve superare {max} caratteri.",
             "introTooLong": "L’introduzione non deve superare {max} caratteri.",
-            "itemsLimit": "Il dossier conta già {max} elementi, il massimo."
+            "itemsLimit": "Il dossier conta già {max} elementi, il massimo.",
+            "linkInvalid": "Questo collegamento non è valido.",
+            "snapshotTooLong": "La copia della voce supera {max} caratteri."
         },
         "plan": {
             "feature": "Preparare il dossier per i miei cari"
+        },
+        "entityTypes": {
+            "account": "Conto",
+            "asset": "Bene patrimoniale",
+            "investmentPosition": "Posizione d’investimento",
+            "liability": "Passività",
+            "personalLoan": "Prestito tra privati",
+            "sharedDebt": "Debito condiviso",
+            "insurance": "Assicurazione",
+            "leasing": "Leasing",
+            "recurringExpense": "Spesa ricorrente",
+            "contract": "Contratto",
+            "retirementProfile": "Profilo previdenziale",
+            "tier": "Contatto",
+            "file": "File",
+            "taxEntry": "Voce fiscale"
+        },
+        "snapshot": {
+            "asOf": "al {date}",
+            "institution": "Istituto",
+            "reference": "Riferimento",
+            "amount": "Importo indicativo",
+            "direction": {
+                "lent": "Prestato",
+                "borrowed": "Preso in prestito"
+            },
+            "details": {
+                "account": "Conto",
+                "symbol": "Simbolo",
+                "quantity": "Quantità",
+                "pillar": "Pilastro",
+                "model": "Modello",
+                "endDate": "Fine prevista",
+                "renewalDate": "Scadenza",
+                "dueDate": "Scadenza",
+                "documentDate": "Data del documento",
+                "direction": "Senso",
+                "phone": "Telefono",
+                "email": "E-mail",
+                "avsMonthlyPension": "Rendita AVS mensile stimata",
+                "lppCapital": "Avere LPP",
+                "lppAnnualPension": "Rendita LPP annua",
+                "pillar3aCapital": "Capitale 3a"
+            }
+        },
+        "gaps": {
+            "title": "Il suo conto è cambiato dall’ultimo aggiornamento del dossier",
+            "removed": "{count} elemento collegato a una voce che non esiste più | {count} elemento collegato a una voce che non esiste più | {count} elementi collegati a voci che non esistono più",
+            "renamed": "{count} voce rinominata | {count} voce rinominata | {count} voci rinominate",
+            "institutionChanged": "{count} voce ha cambiato istituto | {count} voce ha cambiato istituto | {count} voci hanno cambiato istituto",
+            "new": "{count} nuova voce da riprendere | {count} nuova voce da riprendere | {count} nuove voci da riprendere",
+            "refresh": "Aggiorna",
+            "kinds": {
+                "removed": "Non esiste più",
+                "renamed": "Rinominato",
+                "institutionChanged": "Altro istituto"
+            }
+        },
+        "proposals": {
+            "title": "{count} proposta dal suo conto | {count} proposta dal suo conto | {count} proposte dal suo conto",
+            "addShort": "Aggiungi",
+            "add": "Aggiungi «{title}» al dossier",
+            "dismiss": "Scarta «{title}» per questa volta"
+        },
+        "review": {
+            "title": "Revisione del dossier",
+            "text": "Rilegga il dossier di tanto in tanto perché resti aggiornato. Glielo ricordiamo con la periodicità scelta.",
+            "due": "È ora di rileggere il dossier.",
+            "last": "Ultima revisione",
+            "next": "Prossima revisione",
+            "never": "Non ancora rivisto",
+            "noReminder": "Nessun promemoria",
+            "period": "Promemoria",
+            "months": "ogni {count} mesi | ogni {count} mesi | ogni {count} mesi",
+            "none": "Nessun promemoria",
+            "mark": "Segna come rivisto"
+        },
+        "link": {
+            "file": "File della biblioteca",
+            "fileHint": "Il file resta nella sua biblioteca; il dossier indica solo che esiste.",
+            "noFile": "Nessun file",
+            "unknownFile": "File collegato",
+            "linkedTo": "Collegato a: {type}",
+            "unlink": "Scollega"
+        },
+        "prefill": {
+            "retirementProfile": "Previdenza (AVS, LPP, 3a)"
         }
     }
 }

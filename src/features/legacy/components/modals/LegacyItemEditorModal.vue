@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * Création ou modification d'un élément du dossier. Les textes sont validés ici (limites en clair), puis chiffrés par
- * le store avant l'envoi. Un champ illisible sur cet appareil reste verrouillé et repart tel quel.
+ * le store avant l'envoi. Un champ illisible sur cet appareil reste verrouillé et repart tel quel. Le lien vers un
+ * fichier de la bibliothèque (ou vers l'entité déjà liée) se règle ici ; la copie de l'entité repart avec l'élément.
  */
 defineOptions({ name: 'LegacyItemEditorModal' });
 
@@ -11,6 +12,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import PlanUpsell from '@/features/subscription/components/PlanUpsell.vue';
+import LegacyItemLinkField from '@/features/legacy/components/LegacyItemLinkField.vue';
 import LegacySecretWarning from '@/features/legacy/components/LegacySecretWarning.vue';
 import { isLegacyCipher } from '@/features/legacy/cipher';
 import {
@@ -21,10 +23,12 @@ import {
     LEGACY_LOCATION_MAX,
     LEGACY_TITLE_MAX,
     legacyItemToFields,
+    type LegacyItemLink,
     type LegacyItemFields,
     type LegacyPayloadErrorCode
 } from '@/features/legacy/payload';
 import { LEGACY_SECTIONS } from '@/features/legacy/sections';
+import { LEGACY_SNAPSHOT_MAX } from '@/features/legacy/snapshot';
 import { secretHintsOf } from '@/features/legacy/secret-check';
 import { useLegacyStore } from '@/features/legacy/stores/legacy-store';
 import type { LegacyItem, LegacySection } from '@/features/legacy/types';
@@ -51,11 +55,12 @@ const store = useLegacyStore();
 const fieldId = useId();
 
 const form = reactive<LegacyItemFields>(emptyLegacyItemFields(props.section));
-const fieldErrors = reactive<Record<'section' | 'title' | 'body' | 'location', string | null>>({
+const fieldErrors = reactive<Record<'section' | 'title' | 'body' | 'location' | 'link', string | null>>({
     section: null,
     title: null,
     body: null,
-    location: null
+    location: null,
+    link: null
 });
 const localError = ref<string | null>(null);
 
@@ -73,14 +78,20 @@ const canSave = computed(() => !store.acting && (!props.item || isLegacyItemDirt
 const ERROR_MAX: Partial<Record<LegacyPayloadErrorCode, number>> = {
     titleTooLong: LEGACY_TITLE_MAX,
     bodyTooLong: LEGACY_BODY_MAX,
-    locationTooLong: LEGACY_LOCATION_MAX
+    locationTooLong: LEGACY_LOCATION_MAX,
+    snapshotTooLong: LEGACY_SNAPSHOT_MAX
 };
+
+function setLink(link: LegacyItemLink | null) {
+    form.link = link;
+}
 
 function resetErrors() {
     fieldErrors.section = null;
     fieldErrors.title = null;
     fieldErrors.body = null;
     fieldErrors.location = null;
+    fieldErrors.link = null;
     localError.value = null;
 }
 
@@ -229,6 +240,14 @@ async function onSave() {
                 />
             </div>
 
+            <div class="legacy-editor__row">
+                <span class="legacy-editor__label">{{ t('legacyPage.editor.fields.link') }}</span>
+                <div>
+                    <LegacyItemLinkField :model-value="form.link ?? null" :files="store.fileEntities" @update:model-value="setLink" />
+                    <p v-if="fieldErrors.link" class="legacy-editor__error" role="alert">{{ fieldErrors.link }}</p>
+                </div>
+            </div>
+
             <LegacySecretWarning :hints="hints" />
         </form>
 
@@ -255,6 +274,12 @@ async function onSave() {
     grid-template-columns: 170px minmax(0, 1fr);
     align-items: start;
     gap: 8px 16px;
+}
+
+.legacy-editor__error {
+    margin: 4px 0 0;
+    color: var(--danger);
+    font-size: 13px;
 }
 
 .legacy-editor__label {

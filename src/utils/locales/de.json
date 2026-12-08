@@ -7830,7 +7830,8 @@
                 "section": "Teil",
                 "title": "Titel",
                 "location": "Wo das Original liegt",
-                "body": "Text"
+                "body": "Text",
+                "link": "Verknüpfung"
             },
             "locationHint": "Ort, Ordner, Person oder Kanzlei, die das Original aufbewahrt.",
             "bodyHint": "Was Ihre Angehörigen wissen oder tun müssen.",
@@ -7865,10 +7866,99 @@
             "bodyTooLong": "Der Text darf höchstens {max} Zeichen lang sein.",
             "locationTooLong": "Der Ort darf höchstens {max} Zeichen lang sein.",
             "introTooLong": "Die Einleitung darf höchstens {max} Zeichen lang sein.",
-            "itemsLimit": "Das Dossier hat bereits {max} Einträge, das Maximum."
+            "itemsLimit": "Das Dossier hat bereits {max} Einträge, das Maximum.",
+            "linkInvalid": "Diese Verknüpfung ist ungültig.",
+            "snapshotTooLong": "Die Kopie des Eintrags überschreitet {max} Zeichen."
         },
         "plan": {
             "feature": "Das Dossier für meine Angehörigen vorbereiten"
+        },
+        "entityTypes": {
+            "account": "Konto",
+            "asset": "Vermögenswert",
+            "investmentPosition": "Anlageposition",
+            "liability": "Verbindlichkeit",
+            "personalLoan": "Privatdarlehen",
+            "sharedDebt": "Geteilte Schuld",
+            "insurance": "Versicherung",
+            "leasing": "Leasing",
+            "recurringExpense": "Wiederkehrende Ausgabe",
+            "contract": "Vertrag",
+            "retirementProfile": "Vorsorgeprofil",
+            "tier": "Kontakt",
+            "file": "Datei",
+            "taxEntry": "Steuerposition"
+        },
+        "snapshot": {
+            "asOf": "Stand {date}",
+            "institution": "Institut",
+            "reference": "Referenz",
+            "amount": "Richtbetrag",
+            "direction": {
+                "lent": "Verliehen",
+                "borrowed": "Geliehen"
+            },
+            "details": {
+                "account": "Konto",
+                "symbol": "Symbol",
+                "quantity": "Menge",
+                "pillar": "Säule",
+                "model": "Modell",
+                "endDate": "Geplantes Ende",
+                "renewalDate": "Ablaufdatum",
+                "dueDate": "Fälligkeit",
+                "documentDate": "Dokumentdatum",
+                "direction": "Richtung",
+                "phone": "Telefon",
+                "email": "E-Mail",
+                "avsMonthlyPension": "Geschätzte monatliche AHV-Rente",
+                "lppCapital": "BVG-Guthaben",
+                "lppAnnualPension": "Jährliche BVG-Rente",
+                "pillar3aCapital": "Kapital Säule 3a"
+            }
+        },
+        "gaps": {
+            "title": "Ihr Konto hat sich seit der letzten Aktualisierung des Dossiers geändert",
+            "removed": "{count} Element mit einem Eintrag, den es nicht mehr gibt | {count} Element mit einem Eintrag, den es nicht mehr gibt | {count} Elemente mit Einträgen, die es nicht mehr gibt",
+            "renamed": "{count} Eintrag umbenannt | {count} Eintrag umbenannt | {count} Einträge umbenannt",
+            "institutionChanged": "{count} Eintrag mit anderem Institut | {count} Eintrag mit anderem Institut | {count} Einträge mit anderem Institut",
+            "new": "{count} neuer Eintrag zum Übernehmen | {count} neuer Eintrag zum Übernehmen | {count} neue Einträge zum Übernehmen",
+            "refresh": "Aktualisieren",
+            "kinds": {
+                "removed": "Existiert nicht mehr",
+                "renamed": "Umbenannt",
+                "institutionChanged": "Anderes Institut"
+            }
+        },
+        "proposals": {
+            "title": "{count} Vorschlag aus Ihrem Konto | {count} Vorschlag aus Ihrem Konto | {count} Vorschläge aus Ihrem Konto",
+            "addShort": "Hinzufügen",
+            "add": "«{title}» zum Dossier hinzufügen",
+            "dismiss": "«{title}» vorerst ausblenden"
+        },
+        "review": {
+            "title": "Überprüfung des Dossiers",
+            "text": "Lesen Sie Ihr Dossier von Zeit zu Zeit durch, damit es aktuell bleibt. Wir erinnern Sie im gewählten Abstand daran.",
+            "due": "Es ist Zeit, Ihr Dossier zu überprüfen.",
+            "last": "Letzte Überprüfung",
+            "next": "Nächste Überprüfung",
+            "never": "Noch nicht überprüft",
+            "noReminder": "Keine Erinnerung",
+            "period": "Erinnerung",
+            "months": "alle {count} Monate | alle {count} Monate | alle {count} Monate",
+            "none": "Keine Erinnerung",
+            "mark": "Als überprüft markieren"
+        },
+        "link": {
+            "file": "Datei der Bibliothek",
+            "fileHint": "Die Datei bleibt in Ihrer Bibliothek; das Dossier hält nur fest, dass es sie gibt.",
+            "noFile": "Keine Datei",
+            "unknownFile": "Verknüpfte Datei",
+            "linkedTo": "Verknüpft mit: {type}",
+            "unlink": "Verknüpfung lösen"
+        },
+        "prefill": {
+            "retirementProfile": "Vorsorge (AHV, BVG, 3a)"
         }
     }
 }
