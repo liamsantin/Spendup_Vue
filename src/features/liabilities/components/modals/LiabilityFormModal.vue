@@ -27,6 +27,7 @@ import type { Liability } from '@/features/liabilities/types';
 import type { LoanReading } from '@/features/ocr/readers/loan-contract';
 import { useUserSettingsStore } from '@/features/user-settings';
 import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import DocumentDemoSample from '@/features/ocr/components/DocumentDemoSample.vue';
 import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
 import { readLoanContract } from '@/features/ocr/readers/loan-contract';
 import { useDocumentReading } from '@/features/ocr/useDocumentReading';
@@ -283,6 +284,7 @@ async function onSave() {
                 :label="t('liabilitiesPage.form.read.button')"
                 @read="pickDocument"
             />
+            <DocumentDemoSample kind="loan" :disabled="documentReading.reading.value" @pick="documentReading.read" />
             <span class="liability-read-document__hint">{{ t('liabilitiesPage.form.read.hint') }}</span>
             <input
                 ref="fileInput"

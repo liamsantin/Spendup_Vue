@@ -3330,7 +3330,8 @@
                 "sample": "Pas de relevé sous la main ?",
                 "useSample": "Utiliser le relevé d’exemple",
                 "downloadSample": "Télécharger",
-                "sampleName": "releve-exemple.csv"
+                "sampleName": "releve-exemple.csv",
+                "usePdfSample": "ou le relevé PDF d’exemple"
             },
             "clearFile": "Retirer le fichier",
             "template": "Modèle",
@@ -7570,6 +7571,11 @@
             "unavailable": "La position de cette valeur n'est pas connue (lecture faite avant cette fonction) : ouvrez le document depuis les pièces.",
             "page": "Page {page}",
             "close": "Fermer"
+        },
+        "demoSample": {
+            "use": "Essayer avec un document d’exemple",
+            "hint": "Démo : PDF d’exemple fabriqué dans l’onglet, lu sur votre appareil.",
+            "fileName": "document-exemple.pdf"
         }
     }
 }

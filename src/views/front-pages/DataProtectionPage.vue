@@ -102,8 +102,11 @@ const operator = LEGAL_OPERATOR;
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-6">
                         Une photo de justificatif est réduite sur votre appareil avant l’envoi, ce qui retire ses métadonnées, position GPS
-                        comprise. La lecture du montant et de la date d’une photo de ticket se fait aussi sur votre appareil : la photo
-                        n’est envoyée à personne pour cela.
+                        comprise. La lecture d’un document se fait aussi sur votre appareil : photo de ticket (montant et date), facture,
+                        police d’assurance, décompte de prestations, certificat de salaire ou de prévoyance, document fiscal, relevé de
+                        compte, de carte ou de portefeuille, contrat de prêt ou hypothécaire, avis d’exécution, bail ou avis de hausse de
+                        loyer. Ni la photo ni le document ne sont envoyés à personne pour cela. D’un relevé en PDF, seules les opérations
+                        lues, que vous revoyez avant de valider, sont envoyées : le PDF lui-même ne l’est pas.
                     </p>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Les personnes que vous mentionnez</h3>

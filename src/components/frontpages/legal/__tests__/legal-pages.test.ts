@@ -37,7 +37,21 @@ describe('pages légales', () => {
         const text = pages.dataProtection.replace(/\s+/g, ' ');
         expect(text).toContain('photos de justificatifs');
         expect(text).toContain('position GPS comprise');
-        expect(text).toContain('la photo n’est envoyée à personne pour cela');
+        expect(text).toContain('Ni la photo ni le document ne sont envoyés à personne pour cela');
+    });
+
+    it('annonce chaque type de document lu sur l’appareil, et le relevé PDF jamais envoyé (lot 4)', () => {
+        for (const kind of [
+            'facture',
+            'police d’assurance',
+            'certificat de salaire',
+            'relevé de compte',
+            'contrat de prêt',
+            'avis d’exécution',
+            'bail'
+        ])
+            expect(pages.dataProtection).toContain(kind);
+        expect(pages.dataProtection).toContain('le PDF lui-même ne l’est pas');
     });
 
     it('n’annonce que les destinataires réels, avec pays et garantie', () => {

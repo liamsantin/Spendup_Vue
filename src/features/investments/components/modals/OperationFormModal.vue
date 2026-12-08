@@ -36,6 +36,7 @@ import {
 } from '@/features/investments/document-reading';
 import type { Instrument } from '@/features/investments/types';
 import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import DocumentDemoSample from '@/features/ocr/components/DocumentDemoSample.vue';
 import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
 import { readSecurities } from '@/features/ocr/readers/securities';
 import { useDocumentReading } from '@/features/ocr/useDocumentReading';
@@ -300,6 +301,7 @@ async function onSave() {
                 :label="t('investmentsPage.operationForm.read.button')"
                 @read="pickDocument"
             />
+            <DocumentDemoSample kind="execution" :disabled="documentReading.reading.value" @pick="documentReading.read" />
             <span class="inv-read-document__hint">{{ t('investmentsPage.operationForm.read.hint') }}</span>
             <input
                 ref="fileInput"

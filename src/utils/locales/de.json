@@ -3339,7 +3339,8 @@
                 "sample": "Kein Auszug zur Hand?",
                 "useSample": "Beispielauszug verwenden",
                 "downloadSample": "Herunterladen",
-                "sampleName": "releve-exemple.csv"
+                "sampleName": "releve-exemple.csv",
+                "usePdfSample": "oder den Beispiel-Kontoauszug als PDF"
             },
             "clearFile": "Datei entfernen",
             "template": "Vorlage",
@@ -7598,6 +7599,11 @@
             "unavailable": "Die Position dieses Werts ist nicht bekannt (vor dieser Funktion gelesen): Öffnen Sie das Dokument über die Belege.",
             "page": "Seite {page}",
             "close": "Schliessen"
+        },
+        "demoSample": {
+            "use": "Mit einem Beispieldokument testen",
+            "hint": "Demo: Beispiel-PDF, im Tab erstellt und auf Ihrem Gerät gelesen.",
+            "fileName": "beispiel-dokument.pdf"
         }
     }
 }

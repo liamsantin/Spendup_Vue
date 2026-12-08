@@ -3330,7 +3330,8 @@
                 "sample": "No statement at hand?",
                 "useSample": "Use the sample statement",
                 "downloadSample": "Download",
-                "sampleName": "sample-statement.csv"
+                "sampleName": "sample-statement.csv",
+                "usePdfSample": "or the sample PDF statement"
             },
             "clearFile": "Remove file",
             "template": "Template",
@@ -7565,6 +7566,11 @@
             "unavailable": "The position of this value is not known (read before this feature): open the document from the attachments.",
             "page": "Page {page}",
             "close": "Close"
+        },
+        "demoSample": {
+            "use": "Try with a sample document",
+            "hint": "Demo: sample PDF built in this tab and read on your device.",
+            "fileName": "sample-document.pdf"
         }
     }
 }

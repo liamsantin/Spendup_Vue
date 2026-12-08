@@ -35,6 +35,7 @@ import { sanitizeTagPublicIds } from '@/features/tags/format';
 import { useTagsStore } from '@/features/tags/stores/tags-store';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import DocumentDemoSample from '@/features/ocr/components/DocumentDemoSample.vue';
 import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
 import { useDocumentReading } from '@/features/ocr/useDocumentReading';
 import { formatIban } from '@/features/ocr/parse/iban';
@@ -595,6 +596,12 @@ async function onSave() {
             <AppModalPanelScroll>
                 <div v-if="canReadDocument" class="recurring-read-document">
                     <DocumentReadButton :reading="documentReading.reading.value" :label="readLabel" @read="pickDocument" />
+                    <DocumentDemoSample
+                        v-if="form.expenseType === 'loyer'"
+                        :kind="isEdit ? 'rentIncrease' : 'lease'"
+                        :disabled="documentReading.reading.value"
+                        @pick="documentReading.read"
+                    />
                     <span class="recurring-read-document__hint">{{ t('recurrencesPage.form.read.hint') }}</span>
                     <input
                         ref="fileInput"

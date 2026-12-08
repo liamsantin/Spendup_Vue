@@ -204,6 +204,12 @@ async function useSample() {
     pick(demoSampleStatementFile(t('importsPage.upload.demo.sampleName')));
 }
 
+/** Démo : relevé PDF d'exemple (mêmes opérations), lu sur l'appareil comme un vrai (lot 4, principe 8). */
+async function usePdfSample() {
+    const { demoOcrSampleFile } = await import('@/features/demo/ocr-samples/documents');
+    pick(demoOcrSampleFile('statement', t('ocr.demoSample.fileName')));
+}
+
 async function downloadSample() {
     const { downloadDemoSampleStatement } = await import('@/features/demo/imports/sample');
     downloadDemoSampleStatement(t('importsPage.upload.demo.sampleName'));
@@ -317,6 +323,9 @@ async function onSubmit() {
                     {{ t('importsPage.upload.demo.sample') }}
                     <button type="button" class="su-link" :disabled="store.acting" @click="useSample">
                         {{ t('importsPage.upload.demo.useSample') }}
+                    </button>
+                    <button type="button" class="su-link" :disabled="store.acting" @click="usePdfSample">
+                        {{ t('importsPage.upload.demo.usePdfSample') }}
                     </button>
                     ·
                     <button type="button" class="su-link" @click="downloadSample">{{ t('importsPage.upload.demo.downloadSample') }}</button>

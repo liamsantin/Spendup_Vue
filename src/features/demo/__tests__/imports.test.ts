@@ -2,6 +2,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { handleDemoRequest } from '@/features/demo/handle';
 import { demoDb, localYmd, resetDemoDb } from '@/features/demo/db';
 import { demoSampleStatementFile, demoSampleStatementText } from '@/features/demo/imports/sample';
+import { demoOcrSamplePages } from '@/features/demo/ocr-samples/documents';
+import { pdfStatementImportFile } from '@/features/imports/pdf-statement';
+import { readStatementPages } from '@/features/ocr/readers/account-statement';
 import type {
     BulkUpdateImportLinesResult,
     CommitImportResult,
@@ -358,6 +361,19 @@ describe('import de relevés en démo', () => {
         expect(items.filter((item) => item.label === 'Café de la Gare')[1].duplicateOfLineNumber).not.toBeNull();
         // Le dernier solde du relevé suit les montants : l'aperçu peut le comparer.
         expect(created.analysis.columns.map((column) => column.field)).toContain('balance');
+    });
+
+    it('relevé PDF d’exemple : lu, converti en CSV et envoyé avec le mapping fixe, même revue (lot 4, phase 6)', async () => {
+        const reading = readStatementPages(demoOcrSamplePages('statement'));
+        const { file, mapping } = pdfStatementImportFile(reading, 'document-exemple.pdf');
+        const created = await upload(file, { mapping: JSON.stringify(mapping) });
+        expect(created).toMatchObject({ status: 'aValider', fileName: 'document-exemple.csv' });
+        const items = lines(created.publicId);
+        expect(items).toHaveLength(11);
+        expect(items.every((item) => item.status !== 'erreur')).toBe(true);
+        expect(items.filter((item) => item.label === 'MIGROS LAUSANNE').every((item) => item.tierPublicId === 'TIERMIG')).toBe(true);
+        expect(byLabel(items, 'Remboursement Camille').amount).toBe(45);
+        expect(items.filter((item) => item.label === 'Café de la Gare')[1].duplicateOfLineNumber).not.toBeNull();
     });
 
     it('fabrique un relevé d’exemple daté du passé récent', () => {

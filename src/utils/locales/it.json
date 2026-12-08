@@ -3339,7 +3339,8 @@
                 "sample": "Nessun estratto a portata di mano?",
                 "useSample": "Usa l'estratto di esempio",
                 "downloadSample": "Scarica",
-                "sampleName": "releve-exemple.csv"
+                "sampleName": "releve-exemple.csv",
+                "usePdfSample": "oppure l’estratto conto PDF di esempio"
             },
             "clearFile": "Rimuovi il file",
             "template": "Modello",
@@ -7598,6 +7599,11 @@
             "unavailable": "La posizione di questo valore non è nota (lettura fatta prima di questa funzione): apra il documento dai documenti allegati.",
             "page": "Pagina {page}",
             "close": "Chiudi"
+        },
+        "demoSample": {
+            "use": "Prova con un documento di esempio",
+            "hint": "Demo: PDF di esempio creato nella scheda e letto sul tuo dispositivo.",
+            "fileName": "documento-esempio.pdf"
         }
     }
 }
