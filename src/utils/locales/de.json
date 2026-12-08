@@ -7717,6 +7717,126 @@
         }
     },
     "legacyPage": {
+        "print": {
+            "title": "Für Ihre Angehörigen drucken",
+            "text": "Ein datiertes Dokument, auf diesem Gerät erstellt, das Sie zu Ihren Unterlagen legen oder selbst übergeben. Nichts wird an Spend.Up gesendet.",
+            "tips": {
+                "testament": "Bewahren Sie es bei Ihrem Testament oder Ihren anderen wichtigen Unterlagen auf.",
+                "notary": "Oder hinterlegen Sie es mit Ihren Verfügungen bei Ihrer Notarin oder Ihrem Notar.",
+                "relative": "Oder übergeben Sie es direkt einer Vertrauensperson.",
+                "aging": "Ein Ausdruck veraltet: Drucken Sie ihn nach jeder Überprüfung neu und vernichten Sie den alten."
+            },
+            "openDossier": "Dossier drucken",
+            "kitTitle": "Wiederherstellungskit des Tresors",
+            "kitText": "Ein separates Dokument, auf dem Sie Ihren Wiederherstellungscode von Hand notieren: Ohne ihn kann niemand, auch Spend.Up nicht, die Felder des Tresors wiederherstellen, wenn das Passwort verloren ist.",
+            "noRecovery": "Sie haben noch keinen Wiederherstellungscode: Erstellen Sie zuerst einen und drucken Sie dann das Kit.",
+            "openKit": "Wiederherstellungskit drucken",
+            "print": "Drucken / Als PDF speichern",
+            "close": "Schliessen",
+            "dossier": {
+                "label": "Druckvorschau des Dossiers",
+                "owner": "Dossier von {name}",
+                "asOf": "Stand am {date}",
+                "reviewed": "zuletzt überprüft am {date}",
+                "aging": "Dieses Dokument zeigt das Dossier an diesem Datum. Prüfen Sie, ob es eine neuere Fassung gibt.",
+                "copy": "Kopie",
+                "copyAsOf": "Angaben kopiert am {date}, beim Institut zu überprüfen.",
+                "location": "Wo das Original liegt:",
+                "noLocation": "nicht angegeben",
+                "emptyTitle": "Teile ohne Angaben",
+                "footer": "Dossier für meine Angehörigen · Spend.Up · Stand am {date} · dieses Dokument ist kein Testament."
+            },
+            "kit": {
+                "label": "Druckvorschau des Wiederherstellungskits",
+                "title": "Wiederherstellungskit des Spend.Up-Tresors",
+                "account": "Konto: {account}",
+                "printedAt": "Erstellt am {date}",
+                "what": "Der Tresor verschlüsselt bestimmte Felder auf Ihren Geräten. Spend.Up kann sie weder lesen noch wiederherstellen. Geht das Passwort verloren, lassen sie sich nur mit dem Wiederherstellungscode zurückgewinnen.",
+                "codeTitle": "Wiederherstellungscode",
+                "codeHint": "Von Hand zu notieren, 8 Gruppen zu 4 Zeichen. Spend.Up kennt diesen Code nicht und druckt ihn nie.",
+                "recoveryAt": "Code erstellt am {date}: Nur der neueste Code funktioniert.",
+                "noRecovery": "Beim Drucken bestand noch kein Wiederherstellungscode.",
+                "stepsTitle": "Den Tresor wiederherstellen",
+                "steps": {
+                    "signIn": "Beim oben angegebenen Spend.Up-Konto anmelden.",
+                    "restore": "Einstellungen › Sicherheit › Tresor öffnen, dann «Mit dem Code wiederherstellen».",
+                    "newPassword": "Den Wiederherstellungscode und das Passwort eingeben, das den Tresor künftig schützt."
+                },
+                "heirsTitle": "Für die Angehörigen",
+                "heirs": "Dieses Kit gibt keinen Zugang zum Konto. Nach einem Todesfall beantragen die Erben den Zugang zu den Daten schriftlich bei Spend.Up, mit einer Erbbescheinigung.",
+                "keepTitle": "Dieses Dokument aufbewahren",
+                "keep": "Bewahren Sie es sicher und getrennt vom Dossier für Ihre Angehörigen auf: bei Ihrem Testament oder bei Ihrer Notarin bzw. Ihrem Notar. Wer diesen Code und Zugang zum Konto hat, kann Ihren Tresor lesen.",
+                "renew": "Ein neuer Code macht den alten unbrauchbar: Erstellen Sie dann das Kit neu und vernichten Sie das alte."
+            }
+        },
+        "firstDays": {
+            "title": "Die ersten Tage",
+            "intro": "Allgemeine Liste, erstellt nach dem Inhalt dieses Dossiers. Sie ersetzt nicht die Auskünfte der Behörde, der Notarin bzw. des Notars oder der Institute.",
+            "source": "Quelle: {source}",
+            "see": "siehe: {sections}",
+            "items": {
+                "testament": {
+                    "title": "Testament einreichen",
+                    "text": "Jedes aufgefundene Testament ist nach dem Tod der zuständigen Behörde einzureichen, auch wenn es ungültig scheint.",
+                    "source": "Art. 556 ZGB"
+                },
+                "announce": {
+                    "title": "Den Todesfall melden",
+                    "text": "dem Zivilstandsamt (oft durch Spital oder Heim), danach Arbeitgeber, Kassen, Versicherungen und den zu benachrichtigenden Personen.",
+                    "source": "Art. 34 ZStV"
+                },
+                "heirCertificate": {
+                    "title": "Erbbescheinigung beantragen",
+                    "text": "Banken und Kassen verlangen sie, bevor sie Zugang zu den Vermögenswerten geben.",
+                    "source": "Art. 559 ZGB"
+                },
+                "repudiation": {
+                    "title": "Ausschlagungsfrist",
+                    "text": "Die Erben haben drei Monate, um die Erbschaft auszuschlagen, namentlich bei Schulden.",
+                    "source": "Art. 567 ZGB"
+                },
+                "noDisposal": {
+                    "title": "Nicht zu früh über das Vermögen verfügen",
+                    "text": "Sich erkundigen, bevor man verkauft, Geld abhebt oder Schulden des Nachlasses bezahlt; sonst kann die Erbschaft als angenommen gelten.",
+                    "source": "Art. 571 ZGB"
+                },
+                "banks": {
+                    "title": "Banken benachrichtigen",
+                    "text": "Den Todesfall den in diesem Dossier genannten Instituten melden; Vollmachten können erlöschen.",
+                    "source": "Bankpraxis"
+                },
+                "avs": {
+                    "title": "AHV-Hinterlassenenrenten",
+                    "text": "Sie werden nicht automatisch ausgerichtet: bei der Ausgleichskasse beantragen.",
+                    "source": "AHVG"
+                },
+                "pension": {
+                    "title": "Pensionskasse und 3. Säule",
+                    "text": "Den Todesfall der Pensionskasse und den Instituten der 3. Säule melden; die Begünstigten richten sich nach dem Reglement und der hinterlegten Klausel.",
+                    "source": "BVG, Art. 2 BVV 3"
+                },
+                "insurance": {
+                    "title": "Versicherungen benachrichtigen",
+                    "text": "Lebens-, Kranken-, Hausrat- und andere in diesem Dossier genannte Policen.",
+                    "source": "Versicherungsverträge"
+                },
+                "lease": {
+                    "title": "Mietvertrag",
+                    "text": "Die Erben können den Mietvertrag auf den nächsten gesetzlichen Termin kündigen, auch wenn er für längere Zeit abgeschlossen ist.",
+                    "source": "Art. 266i OR"
+                },
+                "contracts": {
+                    "title": "Verträge und Abonnemente",
+                    "text": "Die in diesem Dossier genannten Verträge unter Einhaltung der Fristen kündigen oder übernehmen.",
+                    "source": "Verträge"
+                },
+                "forgottenAssets": {
+                    "title": "Vergessene Vermögenswerte suchen",
+                    "text": "Freizügigkeitsguthaben bei der Zentralstelle 2. Säule, nachrichtenlose Konten beim Schweizerischen Bankenombudsman.",
+                    "source": "Zentralstelle 2. Säule, Schweizerischer Bankenombudsman"
+                }
+            }
+        },
         "title": "Dossier für meine Angehörigen",
         "subtitle": "Was Ihre Angehörigen wissen müssen und wo sie es finden, verschlüsselt auf Ihrem Gerät.",
         "disclaimer": {
