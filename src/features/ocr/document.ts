@@ -17,6 +17,8 @@ export interface DocumentReading {
     pages: PageTokens[];
     /** `text` : couche texte du PDF (exacte) ; `ocr` : au moins une page lue par OCR (à vérifier). */
     source: 'text' | 'ocr';
+    /** Avec `ocr: false` : au moins une page (scan, photo) aurait demandé l'OCR et reste vide. */
+    unread?: boolean;
 }
 
 export interface ReadDocumentOptions {
@@ -25,6 +27,8 @@ export interface ReadDocumentOptions {
     /** Session OCR (tesseract.js par défaut, remplacée dans les tests). */
     openSession?: OcrSessionFactory;
     signal?: AbortSignal;
+    /** `false` : couche texte seulement, sans charger le moteur OCR (analyse au dépôt). Vrai par défaut. */
+    ocr?: boolean;
 }
 
 /**
@@ -58,6 +62,7 @@ export async function readDocument(file: Blob, options: ReadDocumentOptions): Pr
     const ocr = async () => (session ??= await openSession(ocrLanguageFor(options.locale)));
     try {
         if (!(await isPdf(file))) {
+            if (options.ocr === false) return { pages: [{ page: 1, tokens: [] }], source: 'text', unread: true };
             const prepared = await prepareImage(file);
             throwIfAborted(options.signal);
             const { words } = await (await ocr()).read(prepared.canvas);
@@ -68,8 +73,13 @@ export async function readDocument(file: Blob, options: ReadDocumentOptions): Pr
         try {
             const pages = await extractPages(pdf);
             let source: DocumentReading['source'] = 'text';
+            let unread = false;
             for (const page of pages) {
                 if (hasTextLayer(page)) continue;
+                if (options.ocr === false) {
+                    unread = true;
+                    continue;
+                }
                 throwIfAborted(options.signal);
                 const { canvas: rendered, scale, height } = await renderPdfPage(await pdf.getPage(page.page), SCAN_DPI);
                 const prepared = prepareSource(rendered, rendered.width, rendered.height, 1);
@@ -77,7 +87,7 @@ export async function readDocument(file: Blob, options: ReadDocumentOptions): Pr
                 page.tokens = wordsToTokens(words, scale, height);
                 source = 'ocr';
             }
-            return { pages, source };
+            return unread ? { pages, source, unread } : { pages, source };
         } finally {
             void pdf.loadingTask.destroy();
         }

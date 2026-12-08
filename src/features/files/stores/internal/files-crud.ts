@@ -10,10 +10,20 @@ import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { generatePublicId, isConflictError } from '@/features/vault/public-id';
 import { useFileSyncStore } from '@/features/files/sync/sync-store';
 import { isTauri } from '@/utils/helpers/platform-helpers';
+import { useFileContentIndexStore } from '@/features/files/content-index/content-index-store';
 
 /** Store de synchro, seulement dans l'app de bureau (le navigateur n'a pas de dossier local). */
 function desktopSync() {
     return isTauri() ? useFileSyncStore() : null;
+}
+
+/** Le texte gardé sur l'appareil pour la recherche part avec le fichier (lot 4, D2) ; un échec n'arrête pas la suppression. */
+async function forgetIndexedContent(publicId: string): Promise<void> {
+    try {
+        await useFileContentIndexStore().remove(publicId);
+    } catch {
+        // index indisponible (pas de Pinia, IndexedDB refusée) : l'élagage de la liste le rattrapera
+    }
 }
 
 /** Options de suppression dans l'app de bureau. */
@@ -316,6 +326,8 @@ export function createFilesCrud(state: FilesState) {
             }
             await filesApi.remove(publicId);
             await sync?.forget(publicId).catch(() => undefined);
+            // le texte gardé pour la recherche part avec le fichier (lot 4, D2)
+            await forgetIndexedContent(publicId);
             removeItemLocal(publicId);
             touchHydratedListCaches();
             refreshUsage = true;
@@ -324,6 +336,7 @@ export function createFilesCrud(state: FilesState) {
             if (err.status === 404) {
                 rememberNotFound();
                 removeItemLocal(publicId);
+                await forgetIndexedContent(publicId);
                 invalidateAllLists();
             } else {
                 error.value = err.message;

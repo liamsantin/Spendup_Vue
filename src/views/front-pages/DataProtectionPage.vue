@@ -106,7 +106,9 @@ const operator = LEGAL_OPERATOR;
                         police d’assurance, décompte de prestations, certificat de salaire ou de prévoyance, document fiscal, relevé de
                         compte, de carte ou de portefeuille, contrat de prêt ou hypothécaire, avis d’exécution, bail ou avis de hausse de
                         loyer. Ni la photo ni le document ne sont envoyés à personne pour cela. D’un relevé en PDF, seules les opérations
-                        lues, que vous revoyez avant de valider, sont envoyées : le PDF lui-même ne l’est pas.
+                        lues, que vous revoyez avant de valider, sont envoyées : le PDF lui-même ne l’est pas. Pour reconnaître un document
+                        déposé et le retrouver par un mot qu’il contient, son texte est lu et gardé sur votre appareil seulement : jamais
+                        envoyé, chiffré s’il vient de votre Coffre, effacé avec le document et à la déconnexion.
                     </p>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Les personnes que vous mentionnez</h3>
@@ -364,6 +366,7 @@ const operator = LEGAL_OPERATOR;
                         </li>
                         <li class="mb-2">Vos préférences d’affichage</li>
                         <li class="mb-2">La clé de votre Coffre, non exportable, effacée à la déconnexion</li>
+                        <li class="mb-2">Le texte de vos documents lu pour la recherche, effacé à la déconnexion</li>
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Les polices et l’interface sont servies par Spend.Up : aucune page n’appelle un service tiers tant que vous ne

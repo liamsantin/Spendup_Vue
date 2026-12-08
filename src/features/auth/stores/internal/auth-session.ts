@@ -30,6 +30,7 @@ import { useSavingsGoalsStore } from '@/features/savings-goals/stores/savings-go
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import { useRecurringSuggestionsStore } from '@/features/recurring-payments/stores/recurring-suggestions-store';
 import { useFilesStore } from '@/features/files/stores/files-store';
+import { useFileContentIndexStore } from '@/features/files/content-index/content-index-store';
 import { useSubscriptionStore } from '@/features/subscription/stores/subscription-store';
 import { useAssetsStore } from '@/features/assets/stores/assets-store';
 import { useRealEstateStore } from '@/features/real-estate/stores/real-estate-store';
@@ -224,6 +225,8 @@ export function createAuthSession() {
         useBudgetsStore().reset();
         useSavingsGoalsStore().reset();
         useFilesStore().reset();
+        // texte des documents gardé pour la recherche : effacé à la déconnexion, comme la clé du Coffre (lot 4, D2)
+        void useFileContentIndexStore().clear();
         useSubscriptionStore().reset();
         useAssetsStore().reset();
         useRealEstateStore().reset();

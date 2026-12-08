@@ -2850,6 +2850,58 @@
             "sizeDesc": "Gross",
             "documentDateDesc": "Neu",
             "documentDateAsc": "Alt"
+        },
+        "content": {
+            "kinds": {
+                "qrBill": "QR-Rechnung",
+                "salaryCertificate": "Lohnausweis",
+                "taxDecision": "Steuern",
+                "taxAttestation": "Steuerbescheinigung",
+                "lppCertificate": "Vorsorgeausweis",
+                "pillar3a": "Säule 3a",
+                "avsEstimate": "AHV",
+                "insurancePolicy": "Versicherungspolice",
+                "benefitStatement": "Leistungsabrechnung",
+                "accountStatement": "Kontoauszug",
+                "securities": "Anlagen",
+                "loanContract": "Kreditvertrag",
+                "lease": "Mietvertrag",
+                "bill": "Rechnung",
+                "receipt": "Quittung"
+            },
+            "targets": {
+                "transaction": "In den Transaktionen erfassen",
+                "recurring": "In den wiederkehrenden Ausgaben erfassen",
+                "import": "Kontoauszug importieren",
+                "investment": "In den Anlagen erfassen",
+                "liability": "In den Schulden erfassen",
+                "retirement": "In der Vorsorge lesen",
+                "tax": "In den Steuern lesen"
+            },
+            "suggestion": {
+                "title": "Dokument erkannt: {kind}",
+                "reading": "Dokument wird auf Ihrem Gerät analysiert…",
+                "none": "Dokumenttyp nicht erkannt.",
+                "unread": "Der Text dieses Scans oder Fotos wurde noch nicht gelesen.",
+                "readOcr": "Text lesen",
+                "name": "Vorgeschlagener Name",
+                "date": "Dokumentdatum",
+                "folder": "Ordner",
+                "apply": "Name und Datum übernehmen",
+                "applied": "Name und Datum übernommen.",
+                "dismiss": "Ignorieren",
+                "hint": "Auf Ihrem Gerät gelesen; nichts wird gesendet. Der Text bleibt für die Suche bis zur Abmeldung auf diesem Gerät."
+            },
+            "folder": {
+                "label": "Ordner",
+                "all": "Alle Ordner"
+            },
+            "index": {
+                "prepare": "Suche im Inhalt vorbereiten ({n})",
+                "progress": "Dokumente werden auf Ihrem Gerät gelesen: {done} / {total}",
+                "cancel": "Stoppen",
+                "hint": "Der Text der PDF wird nur auf diesem Gerät gelesen und gespeichert, nie gesendet, und bei der Abmeldung gelöscht. Scans und Fotos werden auf Wunsch gelesen."
+            }
         }
     },
     "transactionsPage": {
@@ -4607,7 +4659,7 @@
             "unreadable": "{count} verschlüsselte Felder konnten auf diesem Gerät nicht gelesen werden und sind als «Verschlüsselt» markiert.",
             "documentsSkipped": "{count} Dokument(e) konnten nicht hinzugefügt werden: Der Grund steht in documents/index.csv.",
             "vaultLocked": "Ihr Tresor ist auf diesem Gerät gesperrt. Entsperren Sie ihn und starten Sie den Export erneut.",
-            "readme": "Export Ihrer Daten vom {date}\n\nDieser Ordner enthält:\n- donnees.json: alle Daten Ihres Kontos, Tabelle für Tabelle (technische Namen der Tabellen und Spalten).\n- transactions.csv: Ihre Transaktionen (Trennzeichen Semikolon).\n- documents/: Ihre PDF-Dateien, lesbar (auf Ihrem Gerät entschlüsselt, wenn sie in Ihrem Tresor liegen). documents/index.csv verbindet jedes PDF mit seiner Zeile der Tabelle «file» und nennt den Grund, wenn ein Dokument fehlt (Papierkorb, Datei auf einem anderen Computer, Tresor nicht lesbar).\n\nDie Felder Ihres Tresors wurden auf Ihrem Gerät entschlüsselt. Ein als «Verschlüsselt» markiertes Feld konnte mit dem Schlüssel dieses Geräts nicht gelesen werden.\nDaten, die andere Personen mit Ihnen teilen, sind nicht enthalten, ausser dem, was Sie selbst eingegeben haben.\n",
+            "readme": "Export Ihrer Daten vom {date}\n\nDieser Ordner enthält:\n- donnees.json: alle Daten Ihres Kontos, Tabelle für Tabelle (technische Namen der Tabellen und Spalten).\n- transactions.csv: Ihre Transaktionen (Trennzeichen Semikolon).\n- documents/: Ihre PDF-Dateien, lesbar (auf Ihrem Gerät entschlüsselt, wenn sie in Ihrem Tresor liegen). documents/index.csv verbindet jedes PDF mit seiner Zeile der Tabelle «file» und nennt den Grund, wenn ein Dokument fehlt (Papierkorb, Datei auf einem anderen Computer, Tresor nicht lesbar).\n- documents/recherche.json: der Text Ihrer Dokumente, auf diesem Gerät für die Suche gelesen und gespeichert (fehlt, wenn hier nichts gelesen wurde).\n\nDie Felder Ihres Tresors wurden auf Ihrem Gerät entschlüsselt. Ein als «Verschlüsselt» markiertes Feld konnte mit dem Schlüssel dieses Geräts nicht gelesen werden.\nDaten, die andere Personen mit Ihnen teilen, sind nicht enthalten, ausser dem, was Sie selbst eingegeben haben.\n",
             "documentIndex": {
                 "path": "Datei im Archiv",
                 "publicId": "Kennung",

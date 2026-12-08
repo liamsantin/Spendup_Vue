@@ -2850,6 +2850,58 @@
             "sizeDesc": "Pesanti",
             "documentDateDesc": "Recente",
             "documentDateAsc": "Vecchia"
+        },
+        "content": {
+            "kinds": {
+                "qrBill": "QR-fattura",
+                "salaryCertificate": "Certificato di salario",
+                "taxDecision": "Imposte",
+                "taxAttestation": "Attestazione fiscale",
+                "lppCertificate": "Certificato di previdenza",
+                "pillar3a": "Pilastro 3a",
+                "avsEstimate": "AVS",
+                "insurancePolicy": "Polizza assicurativa",
+                "benefitStatement": "Conteggio delle prestazioni",
+                "accountStatement": "Estratto conto",
+                "securities": "Investimenti",
+                "loanContract": "Contratto di credito",
+                "lease": "Contratto di locazione",
+                "bill": "Fattura",
+                "receipt": "Scontrino"
+            },
+            "targets": {
+                "transaction": "Registrare nelle transazioni",
+                "recurring": "Registrare nelle spese ricorrenti",
+                "import": "Importare l'estratto",
+                "investment": "Registrare negli investimenti",
+                "liability": "Registrare nei debiti",
+                "retirement": "Leggere nella previdenza",
+                "tax": "Leggere nelle imposte"
+            },
+            "suggestion": {
+                "title": "Documento riconosciuto: {kind}",
+                "reading": "Analisi del documento sul suo dispositivo…",
+                "none": "Tipo di documento non riconosciuto.",
+                "unread": "Il testo di questa scansione o foto non è ancora stato letto.",
+                "readOcr": "Leggere il testo",
+                "name": "Nome proposto",
+                "date": "Data del documento",
+                "folder": "Cartella",
+                "apply": "Applicare nome e data",
+                "applied": "Nome e data applicati.",
+                "dismiss": "Ignorare",
+                "hint": "Letto sul suo dispositivo; nulla viene inviato. Il testo resta su questo dispositivo per la ricerca, fino alla disconnessione."
+            },
+            "folder": {
+                "label": "Cartella",
+                "all": "Tutte le cartelle"
+            },
+            "index": {
+                "prepare": "Preparare la ricerca nel contenuto ({n})",
+                "progress": "Lettura dei documenti sul suo dispositivo: {done} / {total}",
+                "cancel": "Fermare",
+                "hint": "Il testo dei PDF è letto e conservato solo su questo dispositivo, mai inviato, e cancellato alla disconnessione. Scansioni e foto sono lette su richiesta."
+            }
         }
     },
     "transactionsPage": {
@@ -4607,7 +4659,7 @@
             "unreadable": "{count} campi cifrati non hanno potuto essere letti su questo dispositivo e sono contrassegnati «Cifrato».",
             "documentsSkipped": "{count} documento/i non hanno potuto essere aggiunti: il motivo figura in documents/index.csv.",
             "vaultLocked": "La sua Cassaforte è bloccata su questo dispositivo. La sblocchi, poi rilanci l’esportazione.",
-            "readme": "Esportazione dei suoi dati del {date}\n\nQuesta cartella contiene:\n- donnees.json: tutti i dati del suo conto, tabella per tabella (nomi tecnici di tabelle e colonne).\n- transactions.csv: le sue transazioni (separatore punto e virgola).\n- documents/: i suoi file PDF, leggibili (decifrati sul suo dispositivo se sono nella sua Cassaforte). documents/index.csv collega ogni PDF alla sua riga della tabella «file» e indica perché un documento manca (cestino, file conservato su un altro computer, Cassaforte illeggibile).\n\nI campi della sua Cassaforte sono stati decifrati sul suo dispositivo. Un campo contrassegnato «Cifrato» non ha potuto essere letto con la chiave di questo dispositivo.\nI dati che altre persone condividono con lei non sono inclusi, salvo ciò che ha inserito personalmente.\n",
+            "readme": "Esportazione dei suoi dati del {date}\n\nQuesta cartella contiene:\n- donnees.json: tutti i dati del suo conto, tabella per tabella (nomi tecnici di tabelle e colonne).\n- transactions.csv: le sue transazioni (separatore punto e virgola).\n- documents/: i suoi file PDF, leggibili (decifrati sul suo dispositivo se sono nella sua Cassaforte). documents/index.csv collega ogni PDF alla sua riga della tabella «file» e indica perché un documento manca (cestino, file conservato su un altro computer, Cassaforte illeggibile).\n- documents/recherche.json: il testo dei suoi documenti letto e conservato su questo dispositivo per la ricerca (assente se qui non è stato letto nulla).\n\nI campi della sua Cassaforte sono stati decifrati sul suo dispositivo. Un campo contrassegnato «Cifrato» non ha potuto essere letto con la chiave di questo dispositivo.\nI dati che altre persone condividono con lei non sono inclusi, salvo ciò che ha inserito personalmente.\n",
             "documentIndex": {
                 "path": "File nell’archivio",
                 "publicId": "Identificativo",

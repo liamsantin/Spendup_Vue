@@ -14,9 +14,21 @@ import {
     type ExportDocument
 } from '@/features/user-settings/account-export/documents';
 import { loadReadableFile } from '@/features/files/content';
+import { useFileContentIndexStore } from '@/features/files/content-index/content-index-store';
+import { contentIndexEntry } from '@/features/user-settings/account-export/content-index';
+import type { ZipEntry } from '@/features/user-settings/account-export/zip';
 import { getErrorMessage } from '@/utils/errors/app-error';
 
 const CANCELLED = 'STEP_UP_CANCELLED';
+
+/** Texte des documents gardé sur cet appareil ; vide si l'index est indisponible. */
+async function indexedContent() {
+    try {
+        return await useFileContentIndexStore().readableEntries();
+    } catch {
+        return [];
+    }
+}
 
 export type AccountExportState = 'idle' | 'vaultLocked' | 'done';
 
@@ -91,7 +103,7 @@ export function useAccountExport() {
                 t('vault.encrypted'),
                 (done, total) => (progress.value = { done, total })
             );
-            const extra = collected.documents.length
+            const extra: ZipEntry[] = collected.documents.length
                 ? [
                       ...collected.entries,
                       {
@@ -108,6 +120,9 @@ export function useAccountExport() {
                       }
                   ]
                 : [];
+            // texte gardé sur cet appareil pour la recherche (lot 4, D2) : il suit les fichiers dans l'export
+            const indexed = contentIndexEntry(await indexedContent());
+            if (indexed) extra.push(indexed);
             const zip = buildAccountExportZip(
                 data,
                 { readme: t('userSettings.accountExport.readme', { date: data.generatedAt.slice(0, 10) }) },

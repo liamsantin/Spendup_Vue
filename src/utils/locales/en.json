@@ -2841,6 +2841,58 @@
             "sizeDesc": "Largest",
             "documentDateDesc": "Newest",
             "documentDateAsc": "Oldest"
+        },
+        "content": {
+            "kinds": {
+                "qrBill": "QR-bill",
+                "salaryCertificate": "Salary certificate",
+                "taxDecision": "Taxes",
+                "taxAttestation": "Tax certificate",
+                "lppCertificate": "Pension fund certificate",
+                "pillar3a": "Pillar 3a",
+                "avsEstimate": "AHV/AVS",
+                "insurancePolicy": "Insurance policy",
+                "benefitStatement": "Benefit statement",
+                "accountStatement": "Account statement",
+                "securities": "Investments",
+                "loanContract": "Loan agreement",
+                "lease": "Lease",
+                "bill": "Bill",
+                "receipt": "Receipt"
+            },
+            "targets": {
+                "transaction": "Enter in transactions",
+                "recurring": "Enter in recurring expenses",
+                "import": "Import the statement",
+                "investment": "Enter in investments",
+                "liability": "Enter in debts",
+                "retirement": "Read in retirement",
+                "tax": "Read in taxes"
+            },
+            "suggestion": {
+                "title": "Document recognised: {kind}",
+                "reading": "Analysing the document on your device…",
+                "none": "Document type not recognised.",
+                "unread": "The text of this scan or photo has not been read yet.",
+                "readOcr": "Read the text",
+                "name": "Suggested name",
+                "date": "Document date",
+                "folder": "Folder",
+                "apply": "Apply name and date",
+                "applied": "Name and date applied.",
+                "dismiss": "Dismiss",
+                "hint": "Read on your device; nothing is sent. The text is kept on this device for search until you sign out."
+            },
+            "folder": {
+                "label": "Folder",
+                "all": "All folders"
+            },
+            "index": {
+                "prepare": "Prepare content search ({n})",
+                "progress": "Reading documents on your device: {done} / {total}",
+                "cancel": "Stop",
+                "hint": "PDF text is read and kept on this device only, never sent, and erased when you sign out. Scans and photos are read on request."
+            }
         }
     },
     "transactionsPage": {
@@ -4598,7 +4650,7 @@
             "unreadable": "{count} encrypted fields could not be read on this device and are marked “Encrypted”.",
             "documentsSkipped": "{count} document(s) could not be added: the reason is in documents/index.csv.",
             "vaultLocked": "Your Vault is locked on this device. Unlock it, then start the export again.",
-            "readme": "Export of your data from {date}\n\nThis folder contains:\n- donnees.json: all the data in your account, table by table (technical table and column names).\n- transactions.csv: your transactions (semicolon separator).\n- documents/: your PDF files, readable (decrypted on your device if they are in your Vault). documents/index.csv links each PDF to its row in the “file” table and explains why a document is missing (trash, file kept on another computer, Vault unreadable).\n\nThe fields of your Vault were decrypted on your device. A field marked “Encrypted” could not be read with this device’s key.\nData that other people share with you is not included, except what you entered yourself.\n",
+            "readme": "Export of your data from {date}\n\nThis folder contains:\n- donnees.json: all the data in your account, table by table (technical table and column names).\n- transactions.csv: your transactions (semicolon separator).\n- documents/: your PDF files, readable (decrypted on your device if they are in your Vault). documents/index.csv links each PDF to its row in the “file” table and explains why a document is missing (trash, file kept on another computer, Vault unreadable).\n- documents/recherche.json: the text of your documents read and kept on this device for search (absent if nothing was read here).\n\nThe fields of your Vault were decrypted on your device. A field marked “Encrypted” could not be read with this device’s key.\nData that other people share with you is not included, except what you entered yourself.\n",
             "documentIndex": {
                 "path": "File in the archive",
                 "publicId": "Identifier",

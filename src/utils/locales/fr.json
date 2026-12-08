@@ -2841,6 +2841,58 @@
             "sizeDesc": "Lourds",
             "documentDateDesc": "Récente",
             "documentDateAsc": "Ancienne"
+        },
+        "content": {
+            "kinds": {
+                "qrBill": "QR-facture",
+                "salaryCertificate": "Certificat de salaire",
+                "taxDecision": "Impôts",
+                "taxAttestation": "Attestation fiscale",
+                "lppCertificate": "Certificat de prévoyance",
+                "pillar3a": "Pilier 3a",
+                "avsEstimate": "AVS",
+                "insurancePolicy": "Police d'assurance",
+                "benefitStatement": "Décompte de prestations",
+                "accountStatement": "Relevé de compte",
+                "securities": "Placements",
+                "loanContract": "Contrat de crédit",
+                "lease": "Bail",
+                "bill": "Facture",
+                "receipt": "Ticket"
+            },
+            "targets": {
+                "transaction": "Saisir dans les transactions",
+                "recurring": "Saisir dans les charges récurrentes",
+                "import": "Importer le relevé",
+                "investment": "Saisir dans les placements",
+                "liability": "Saisir dans les dettes",
+                "retirement": "Lire dans la retraite",
+                "tax": "Lire dans les impôts"
+            },
+            "suggestion": {
+                "title": "Document reconnu : {kind}",
+                "reading": "Analyse du document sur votre appareil…",
+                "none": "Type de document non reconnu.",
+                "unread": "Le texte de ce scan ou de cette photo n'a pas encore été lu.",
+                "readOcr": "Lire le texte",
+                "name": "Nom proposé",
+                "date": "Date du document",
+                "folder": "Dossier",
+                "apply": "Appliquer le nom et la date",
+                "applied": "Nom et date appliqués.",
+                "dismiss": "Ignorer",
+                "hint": "Lu sur votre appareil ; rien n'est envoyé. Le texte est gardé sur cet appareil pour la recherche, jusqu'à la déconnexion."
+            },
+            "folder": {
+                "label": "Dossier",
+                "all": "Tous les dossiers"
+            },
+            "index": {
+                "prepare": "Préparer la recherche dans le contenu ({n})",
+                "progress": "Lecture des documents sur votre appareil : {done} / {total}",
+                "cancel": "Arrêter",
+                "hint": "Le texte des PDF est lu et gardé sur cet appareil seulement, jamais envoyé, et effacé à la déconnexion. Les scans et photos sont lus à la demande."
+            }
         }
     },
     "transactionsPage": {
@@ -4603,7 +4655,7 @@
             "unreadable": "{count} champ(s) chiffré(s) n’ont pas pu être lus sur cet appareil et sont marqués « Chiffré ».",
             "documentsSkipped": "{count} document(s) n’ont pas pu être ajoutés : la raison figure dans documents/index.csv.",
             "vaultLocked": "Votre Coffre est verrouillé sur cet appareil. Déverrouillez-le, puis relancez l’export.",
-            "readme": "Export de vos données du {date}\n\nCe dossier contient :\n- donnees.json : toutes les données de votre compte, table par table (noms techniques des tables et des colonnes).\n- transactions.csv : vos transactions (séparateur point-virgule).\n- documents/ : vos fichiers PDF, lisibles (déchiffrés sur votre appareil s’ils sont dans votre Coffre). documents/index.csv relie chaque PDF à sa ligne de la table « file » et indique pourquoi un document manque (corbeille, fichier gardé sur un autre poste, Coffre illisible).\n\nLes champs de votre Coffre ont été déchiffrés sur votre appareil. Un champ marqué « Chiffré » n’a pas pu être lu avec la clé de cet appareil.\nLes données que d’autres personnes partagent avec vous n’y figurent pas, sauf ce que vous y avez saisi vous-même.\n",
+            "readme": "Export de vos données du {date}\n\nCe dossier contient :\n- donnees.json : toutes les données de votre compte, table par table (noms techniques des tables et des colonnes).\n- transactions.csv : vos transactions (séparateur point-virgule).\n- documents/ : vos fichiers PDF, lisibles (déchiffrés sur votre appareil s’ils sont dans votre Coffre). documents/index.csv relie chaque PDF à sa ligne de la table « file » et indique pourquoi un document manque (corbeille, fichier gardé sur un autre poste, Coffre illisible).\n- documents/recherche.json : le texte de vos documents lu et gardé sur cet appareil pour la recherche (absent si rien n’a été lu ici).\n\nLes champs de votre Coffre ont été déchiffrés sur votre appareil. Un champ marqué « Chiffré » n’a pas pu être lu avec la clé de cet appareil.\nLes données que d’autres personnes partagent avec vous n’y figurent pas, sauf ce que vous y avez saisi vous-même.\n",
             "documentIndex": {
                 "path": "Fichier dans l’archive",
                 "publicId": "Identifiant",

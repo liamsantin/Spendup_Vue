@@ -73,3 +73,11 @@ Hors V1 : restore, fiscalité, autres mime types.
 - Upload : `FormData` + progression optionnelle. Après succès **ou** 400 quota → refetch usage. PATCH métadonnées : pas de refetch usage.
 - DELETE 204 → retrait de la ligne + refetch usage. 404 → message neutre + retrait local (pas de refetch usage). 400 fichier encore lié → message i18n, **la ligne reste**, pas de refetch usage.
 - `reset()` au logout (`clearSession`).
+
+## Contenu lu sur l'appareil (lot 4, phase 7, décision D2)
+
+- **Au dépôt** : le dernier fichier envoyé est analysé sur l'appareil (`content-index/analyze.ts`, couche texte d'un PDF seulement ; un scan ou une photo est lu par OCR sur clic « Lire le texte »). `ocr/classify.ts` reconnaît le type (15 types, libellés fr, de, it, en, pondérés, mots entiers) et propose dossier, nom (`type émetteur date.ext`) et date. `FileDocumentSuggestion` montre la proposition : « Appliquer » fait le PATCH habituel (la date déjà saisie est gardée), le lien ouvre l'écran du lecteur (`content-index/destinations.ts`). Rien sans clic.
+- **Dossiers** : le type reconnu sert de dossier (filtre de la liste). Il n'existe que dans l'index de l'appareil : aucune colonne ni endpoint.
+- **Index** (`content-index/index-db.ts`, `content-index-store.ts`) : IndexedDB `spendup-file-index`, par compte ; mémoire en démo. Texte réduit, numéros AVS, de carte et de compte masqués, coupé à 100 000 caractères. Fichier du Coffre : type et texte chiffrés ensemble (`vault.sealLocalText`, AAD `file:content_index:<publicId>`) ; Coffre fermé, rien n'est gardé ni lisible.
+- **Suit le fichier** : effacé à la suppression (`deleteFile`), élagué quand la liste complète d'un dossier ne contient plus le fichier, effacé à la déconnexion (`clearSession`), compris dans l'export de compte (`documents/recherche.json`). Jamais envoyé.
+- **Recherche** : `matchesFileSearch(file, q, foldedContent)` cherche chaque mot dans le nom, la description, la date ou le texte indexé. « Préparer la recherche dans le contenu » lit un à un les fichiers chargés pas encore indexés (couche texte, annulable).

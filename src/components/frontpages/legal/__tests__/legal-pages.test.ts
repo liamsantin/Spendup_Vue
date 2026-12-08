@@ -54,6 +54,13 @@ describe('pages légales', () => {
         expect(pages.dataProtection).toContain('le PDF lui-même ne l’est pas');
     });
 
+    it('annonce le texte gardé sur l’appareil pour la recherche, et quand il est effacé (lot 4, phase 7)', () => {
+        const text = pages.dataProtection.replace(/\s+/g, ' ');
+        expect(text).toContain('son texte est lu et gardé sur votre appareil seulement');
+        expect(text).toContain('chiffré s’il vient de votre Coffre, effacé avec le document et à la déconnexion');
+        expect(text).toContain('Le texte de vos documents lu pour la recherche, effacé à la déconnexion');
+    });
+
     it('n’annonce que les destinataires réels, avec pays et garantie', () => {
         expect(pages.dataProtection).not.toContain('Render');
         expect(pages.dataProtection).toContain('Infomaniak Network SA, en Suisse');
