@@ -113,6 +113,22 @@ describe('index de recherche sur l’appareil (lot 4, phase 7, D2)', () => {
         expect(index.progress).toBeNull();
     });
 
+    it('lire les scans et photos : seuls les fichiers indexés sans texte, par OCR', async () => {
+        const index = useFileContentIndexStore();
+        const { analyzeFile } = await import('@/features/files/content-index/analyze');
+        await index.put(file('text'), lease);
+        await index.put(file('scan'), analyzeLines([], true, 'text'));
+        expect(index.isUnread('scan')).toBe(true);
+        expect(index.isUnread('text')).toBe(false);
+        content.load.mockResolvedValue(new Blob(['%PDF']));
+        vi.mocked(analyzeFile).mockClear();
+        expect(await index.readUnread([file('text'), file('scan'), file('new')], 'fr')).toBe(1);
+        expect(content.load.mock.calls.map((call) => call[0])).toEqual(['scan']);
+        expect(vi.mocked(analyzeFile).mock.calls[0][1]).toMatchObject({ locale: 'fr', ocr: true });
+        expect(index.isUnread('scan')).toBe(false);
+        expect(index.entryOf('scan')?.kind).toBe('lease');
+    });
+
     it('export de compte : le texte lisible suit les fichiers', async () => {
         const index = useFileContentIndexStore();
         await index.put(file('f1'), lease);

@@ -2900,7 +2900,41 @@
                 "prepare": "Preparare la ricerca nel contenuto ({n})",
                 "progress": "Lettura dei documenti sul suo dispositivo: {done} / {total}",
                 "cancel": "Fermare",
-                "hint": "Il testo dei PDF è letto e conservato solo su questo dispositivo, mai inviato, e cancellato alla disconnessione. Scansioni e foto sono lette su richiesta."
+                "hint": "Il testo dei PDF è letto e conservato solo su questo dispositivo, mai inviato, e cancellato alla disconnessione. Scansioni e foto sono lette su richiesta.",
+                "ocr": "Leggere scansioni e foto ({n})",
+                "ocrHint": "Il testo di scansioni e foto è letto su questo dispositivo, un documento dopo l'altro; nulla viene inviato."
+            },
+            "attach": {
+                "open": {
+                    "transaction": "Collegare a una transazione esistente",
+                    "recurring": "Collegare a una spesa ricorrente esistente",
+                    "import": "Collegare a un conto",
+                    "investment": "Collegare a un conto d'investimento",
+                    "liability": "Collegare a un debito esistente",
+                    "retirement": "Collegare a una dichiarazione d'imposta",
+                    "tax": "Collegare a una dichiarazione d'imposta"
+                },
+                "label": {
+                    "transaction": "Transazione",
+                    "recurring": "Spesa ricorrente",
+                    "import": "Conto",
+                    "investment": "Conto",
+                    "liability": "Debito",
+                    "retirement": "Dichiarazione d'imposta",
+                    "tax": "Dichiarazione d'imposta"
+                },
+                "empty": {
+                    "transaction": "Nessuna transazione attorno alla data del documento.",
+                    "recurring": "Nessuna spesa ricorrente attiva.",
+                    "import": "Nessun conto suo.",
+                    "investment": "Nessun conto suo.",
+                    "liability": "Nessun debito registrato.",
+                    "retirement": "Nessuna dichiarazione d'imposta aperta.",
+                    "tax": "Nessuna dichiarazione d'imposta aperta."
+                },
+                "loading": "Caricamento…",
+                "submit": "Collegare",
+                "done": "Documento collegato a « {name} »."
             }
         }
     },

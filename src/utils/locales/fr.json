@@ -2891,7 +2891,41 @@
                 "prepare": "Préparer la recherche dans le contenu ({n})",
                 "progress": "Lecture des documents sur votre appareil : {done} / {total}",
                 "cancel": "Arrêter",
-                "hint": "Le texte des PDF est lu et gardé sur cet appareil seulement, jamais envoyé, et effacé à la déconnexion. Les scans et photos sont lus à la demande."
+                "hint": "Le texte des PDF est lu et gardé sur cet appareil seulement, jamais envoyé, et effacé à la déconnexion. Les scans et photos sont lus à la demande.",
+                "ocr": "Lire les scans et photos ({n})",
+                "ocrHint": "Le texte des scans et photos est lu sur cet appareil, un document après l'autre ; rien n'est envoyé."
+            },
+            "attach": {
+                "open": {
+                    "transaction": "Rattacher à une transaction existante",
+                    "recurring": "Rattacher à une charge récurrente existante",
+                    "import": "Rattacher à un compte",
+                    "investment": "Rattacher à un compte de placement",
+                    "liability": "Rattacher à une dette existante",
+                    "retirement": "Rattacher à une déclaration d'impôt",
+                    "tax": "Rattacher à une déclaration d'impôt"
+                },
+                "label": {
+                    "transaction": "Transaction",
+                    "recurring": "Charge récurrente",
+                    "import": "Compte",
+                    "investment": "Compte",
+                    "liability": "Dette",
+                    "retirement": "Déclaration d'impôt",
+                    "tax": "Déclaration d'impôt"
+                },
+                "empty": {
+                    "transaction": "Aucune transaction autour de la date du document.",
+                    "recurring": "Aucune charge récurrente active.",
+                    "import": "Aucun compte à vous.",
+                    "investment": "Aucun compte à vous.",
+                    "liability": "Aucune dette enregistrée.",
+                    "retirement": "Aucune déclaration d'impôt ouverte.",
+                    "tax": "Aucune déclaration d'impôt ouverte."
+                },
+                "loading": "Chargement…",
+                "submit": "Rattacher",
+                "done": "Document rattaché à « {name} »."
             }
         }
     },

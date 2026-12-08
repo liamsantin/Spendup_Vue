@@ -2891,7 +2891,41 @@
                 "prepare": "Prepare content search ({n})",
                 "progress": "Reading documents on your device: {done} / {total}",
                 "cancel": "Stop",
-                "hint": "PDF text is read and kept on this device only, never sent, and erased when you sign out. Scans and photos are read on request."
+                "hint": "PDF text is read and kept on this device only, never sent, and erased when you sign out. Scans and photos are read on request.",
+                "ocr": "Read scans and photos ({n})",
+                "ocrHint": "Scan and photo text is read on this device, one document at a time; nothing is sent."
+            },
+            "attach": {
+                "open": {
+                    "transaction": "Attach to an existing transaction",
+                    "recurring": "Attach to an existing recurring expense",
+                    "import": "Attach to an account",
+                    "investment": "Attach to an investment account",
+                    "liability": "Attach to an existing debt",
+                    "retirement": "Attach to a tax return",
+                    "tax": "Attach to a tax return"
+                },
+                "label": {
+                    "transaction": "Transaction",
+                    "recurring": "Recurring expense",
+                    "import": "Account",
+                    "investment": "Account",
+                    "liability": "Debt",
+                    "retirement": "Tax return",
+                    "tax": "Tax return"
+                },
+                "empty": {
+                    "transaction": "No transaction around the document date.",
+                    "recurring": "No active recurring expense.",
+                    "import": "No account of yours.",
+                    "investment": "No account of yours.",
+                    "liability": "No debt recorded.",
+                    "retirement": "No open tax return.",
+                    "tax": "No open tax return."
+                },
+                "loading": "Loading…",
+                "submit": "Attach",
+                "done": "Document attached to “{name}”."
             }
         }
     },

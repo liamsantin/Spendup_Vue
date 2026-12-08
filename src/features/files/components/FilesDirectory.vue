@@ -123,6 +123,8 @@ const folders = computed(() => {
 
 /** Fichiers chargés dont le contenu n'est pas encore lu sur cet appareil. */
 const unindexedCount = computed(() => store.items.filter((file) => !contentIndex.isIndexed(file.publicId)).length);
+/** Scans et photos chargés, indexés sans texte : lisibles par OCR sur demande. */
+const unreadCount = computed(() => store.items.filter((file) => contentIndex.isUnread(file.publicId)).length);
 
 const emptyCopy = computed(() => (filterSearch.value ? t('filesPage.empty.filtered') : t('filesPage.empty.list')));
 const hasSearched = ref(!!filterSearch.value);
@@ -211,6 +213,10 @@ function dismissSuggestion() {
 
 function prepareContentSearch() {
     void contentIndex.indexMissing(store.items, locale.value);
+}
+
+function readUnreadScans() {
+    void contentIndex.readUnread(store.items, locale.value);
 }
 
 watch(
@@ -490,15 +496,26 @@ function onDrop(event: DragEvent) {
                     {{ t('filesPage.content.index.cancel') }}
                 </button>
             </template>
-            <button
-                v-else-if="unindexedCount"
-                type="button"
-                class="su-link"
-                :title="t('filesPage.content.index.hint')"
-                @click="prepareContentSearch"
-            >
-                {{ t('filesPage.content.index.prepare', { n: unindexedCount }) }}
-            </button>
+            <template v-else>
+                <button
+                    v-if="unindexedCount"
+                    type="button"
+                    class="su-link"
+                    :title="t('filesPage.content.index.hint')"
+                    @click="prepareContentSearch"
+                >
+                    {{ t('filesPage.content.index.prepare', { n: unindexedCount }) }}
+                </button>
+                <button
+                    v-if="unreadCount"
+                    type="button"
+                    class="su-link"
+                    :title="t('filesPage.content.index.ocrHint')"
+                    @click="readUnreadScans"
+                >
+                    {{ t('filesPage.content.index.ocr', { n: unreadCount }) }}
+                </button>
+            </template>
         </div>
 
         <div class="files-panel__scroll">

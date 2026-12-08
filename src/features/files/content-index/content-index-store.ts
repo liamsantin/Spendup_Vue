@@ -178,6 +178,11 @@ export const useFileContentIndexStore = defineStore('fileContentIndex', () => {
         await deleteIndexRecords(gone.map((record) => record.id));
     }
 
+    /** Scan ou photo indexé sans texte : à lire par OCR. */
+    function isUnread(publicId: string): boolean {
+        return entries.value.get(publicId)?.unread === true;
+    }
+
     /**
      * Prépare la recherche dans les fichiers pas encore lus : un à un, couche texte seulement (pas d'OCR), annulable.
      * Un fichier illisible ici (Coffre fermé, contenu sur un autre poste) est passé.
@@ -186,7 +191,27 @@ export const useFileContentIndexStore = defineStore('fileContentIndex', () => {
     async function indexMissing(files: readonly FileDto[], locale: string): Promise<number> {
         if (progress.value) return 0;
         await load();
-        const todo = files.filter((file) => !isIndexed(file.publicId));
+        return run(
+            files.filter((file) => !isIndexed(file.publicId)),
+            { locale, ocr: false }
+        );
+    }
+
+    /**
+     * Lit par OCR les scans et photos déjà indexés sans texte, un à un et annulable (moteur chargé une fois). Plus
+     * lent que la couche texte : seulement sur demande.
+     * @returns Nombre de fichiers relus.
+     */
+    async function readUnread(files: readonly FileDto[], locale: string): Promise<number> {
+        if (progress.value) return 0;
+        await load();
+        return run(
+            files.filter((file) => isUnread(file.publicId)),
+            { locale, ocr: true }
+        );
+    }
+
+    async function run(todo: readonly FileDto[], options: Omit<AnalyzeOptions, 'signal'>): Promise<number> {
         const current = (controller = new AbortController());
         progress.value = { done: 0, total: todo.length };
         let added = 0;
@@ -197,7 +222,7 @@ export const useFileContentIndexStore = defineStore('fileContentIndex', () => {
                 try {
                     const blob = await loadReadableFile(file.publicId, { keep: false });
                     if (current.signal.aborted) break;
-                    await analyze(file, blob, { locale, signal: current.signal });
+                    await analyze(file, blob, { ...options, signal: current.signal });
                     added += 1;
                 } catch {
                     // fichier passé : il sera repris au prochain passage
@@ -242,7 +267,9 @@ export const useFileContentIndexStore = defineStore('fileContentIndex', () => {
         analyze,
         remove,
         prune,
+        isUnread,
         indexMissing,
+        readUnread,
         cancelIndexing,
         readableEntries,
         clear

@@ -5,11 +5,13 @@
  */
 defineOptions({ name: 'FileDocumentSuggestion' });
 
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { suggestedFileName } from '@/features/ocr/classify';
 import { kindOfExtension } from '@/features/files/kinds';
 import { DOCUMENT_TARGETS, TARGET_ROUTES } from '@/features/files/content-index/destinations';
+import { ATTACH_TARGETS, type AttachCandidate } from '@/features/files/content-index/attach-targets';
+import { getErrorMessage } from '@/utils/errors/app-error';
 import type { FileAnalysis } from '@/features/files/content-index/analyze';
 import type { FileFormFields } from '@/features/files/payload';
 import type { FileDto } from '@/features/files/types';
@@ -49,6 +51,57 @@ const changes = computed(
         !!proposed.value &&
         (proposed.value.nameOriginal !== props.file.nameOriginal || proposed.value.documentDate !== props.file.documentDate)
 );
+
+/* ── rattacher à un élément existant ── */
+const candidates = ref<AttachCandidate[] | null>(null);
+const selected = ref('');
+const loadingCandidates = ref(false);
+const attaching = ref(false);
+const attachedTo = ref<string | null>(null);
+const attachError = ref<string | null>(null);
+
+watch(
+    () => [props.file.publicId, target.value] as const,
+    () => {
+        candidates.value = null;
+        selected.value = '';
+        attachedTo.value = null;
+        attachError.value = null;
+    }
+);
+
+async function openAttach() {
+    if (!target.value || !guess.value) return;
+    loadingCandidates.value = true;
+    attachError.value = null;
+    try {
+        const items = await ATTACH_TARGETS[target.value].candidates(guess.value);
+        candidates.value = items;
+        selected.value = items[0]?.publicId ?? '';
+    } catch (e: unknown) {
+        attachError.value = getErrorMessage(e);
+    } finally {
+        loadingCandidates.value = false;
+    }
+}
+
+async function attach() {
+    if (!target.value || !selected.value) return;
+    attaching.value = true;
+    attachError.value = null;
+    try {
+        await ATTACH_TARGETS[target.value].attach(selected.value, props.file.publicId);
+        attachedTo.value = candidates.value?.find((item) => item.publicId === selected.value)?.label ?? '';
+    } catch (e: unknown) {
+        attachError.value = getErrorMessage(e);
+    } finally {
+        attaching.value = false;
+    }
+}
+
+function candidateText(item: AttachCandidate): string {
+    return item.hint ? `${item.label} — ${item.hint}` : item.label;
+}
 </script>
 
 <template>
@@ -76,6 +129,31 @@ const changes = computed(
                     {{ t(`filesPage.content.targets.${target}`) }}
                 </RouterLink>
                 <button type="button" class="su-link" @click="emit('dismiss')">{{ t('filesPage.content.suggestion.dismiss') }}</button>
+            </div>
+            <div v-if="target" class="file-suggestion__attach">
+                <p v-if="attachedTo !== null" class="file-suggestion__status">
+                    {{ t('filesPage.content.attach.done', { name: attachedTo }) }}
+                </p>
+                <button v-else-if="candidates === null" type="button" class="su-link" :disabled="loadingCandidates" @click="openAttach">
+                    {{ loadingCandidates ? t('filesPage.content.attach.loading') : t(`filesPage.content.attach.open.${target}`) }}
+                </button>
+                <p v-else-if="candidates.length === 0" class="file-suggestion__status">
+                    {{ t(`filesPage.content.attach.empty.${target}`) }}
+                </p>
+                <template v-else>
+                    <label class="file-suggestion__attach-field">
+                        <span>{{ t(`filesPage.content.attach.label.${target}`) }}</span>
+                        <select v-model="selected" class="su-input">
+                            <option v-for="item in candidates" :key="item.publicId" :value="item.publicId">
+                                {{ candidateText(item) }}
+                            </option>
+                        </select>
+                    </label>
+                    <button type="button" class="su-btn" :disabled="attaching || !selected" @click="attach">
+                        {{ t('filesPage.content.attach.submit') }}
+                    </button>
+                </template>
+                <p v-if="attachError" class="file-suggestion__error" role="alert">{{ attachError }}</p>
             </div>
         </template>
 
@@ -142,6 +220,31 @@ const changes = computed(
     align-items: center;
     gap: 8px 16px;
     margin-top: 8px;
+}
+
+.file-suggestion__attach {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px 16px;
+    margin-top: 12px;
+}
+
+.file-suggestion__attach-field {
+    display: flex;
+    flex: 1 1 280px;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.file-suggestion__error {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 13px;
+    color: var(--danger);
 }
 
 .file-suggestion__hint {

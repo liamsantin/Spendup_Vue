@@ -2900,7 +2900,41 @@
                 "prepare": "Suche im Inhalt vorbereiten ({n})",
                 "progress": "Dokumente werden auf Ihrem Gerät gelesen: {done} / {total}",
                 "cancel": "Stoppen",
-                "hint": "Der Text der PDF wird nur auf diesem Gerät gelesen und gespeichert, nie gesendet, und bei der Abmeldung gelöscht. Scans und Fotos werden auf Wunsch gelesen."
+                "hint": "Der Text der PDF wird nur auf diesem Gerät gelesen und gespeichert, nie gesendet, und bei der Abmeldung gelöscht. Scans und Fotos werden auf Wunsch gelesen.",
+                "ocr": "Scans und Fotos lesen ({n})",
+                "ocrHint": "Der Text der Scans und Fotos wird auf diesem Gerät gelesen, ein Dokument nach dem anderen; nichts wird gesendet."
+            },
+            "attach": {
+                "open": {
+                    "transaction": "Einer bestehenden Transaktion zuordnen",
+                    "recurring": "Einer bestehenden wiederkehrenden Ausgabe zuordnen",
+                    "import": "Einem Konto zuordnen",
+                    "investment": "Einem Anlagekonto zuordnen",
+                    "liability": "Einer bestehenden Schuld zuordnen",
+                    "retirement": "Einer Steuererklärung zuordnen",
+                    "tax": "Einer Steuererklärung zuordnen"
+                },
+                "label": {
+                    "transaction": "Transaktion",
+                    "recurring": "Wiederkehrende Ausgabe",
+                    "import": "Konto",
+                    "investment": "Konto",
+                    "liability": "Schuld",
+                    "retirement": "Steuererklärung",
+                    "tax": "Steuererklärung"
+                },
+                "empty": {
+                    "transaction": "Keine Transaktion um das Datum des Dokuments.",
+                    "recurring": "Keine aktive wiederkehrende Ausgabe.",
+                    "import": "Kein eigenes Konto.",
+                    "investment": "Kein eigenes Konto.",
+                    "liability": "Keine Schuld erfasst.",
+                    "retirement": "Keine offene Steuererklärung.",
+                    "tax": "Keine offene Steuererklärung."
+                },
+                "loading": "Wird geladen…",
+                "submit": "Zuordnen",
+                "done": "Dokument « {name} » zugeordnet."
             }
         }
     },
