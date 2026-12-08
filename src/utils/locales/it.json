@@ -7717,6 +7717,85 @@
         }
     },
     "legacyPage": {
+        "contacts": {
+            "title": "Persone di fiducia",
+            "text": "Le persone che potranno, in futuro, chiedere l’apertura del dossier. Oggi non ne vedono nulla: solo che esiste e le impostazioni che scegliete.",
+            "invite": "Invita una persona",
+            "empty": "Ancora nessuna persona di fiducia designata.",
+            "full": "Avete raggiunto il massimo di {max} persone.",
+            "sealPending": "Aprite la vostra Cassaforte su questo dispositivo per completare la preparazione dell’accesso delle persone che hanno accettato.",
+            "status": {
+                "invited": "Invito inviato",
+                "accepted": "Accettato"
+            },
+            "relations": {
+                "partner": "Coniuge o partner",
+                "child": "Figlio o figlia",
+                "parent": "Genitore",
+                "sibling": "Fratello o sorella",
+                "relative": "Altro familiare",
+                "friend": "Amico",
+                "advisor": "Consulente (notaio, fiduciaria)",
+                "other": "Altro"
+            },
+            "reasons": {
+                "death": "decesso",
+                "incapacity": "incapacità"
+            },
+            "days": "nessun giorno | {count} giorno | {count} giorni",
+            "waitShort": "termine di {count} giorni | termine di {count} giorno | termine di {count} giorni",
+            "sectionsCount": "{count} parti su {total}",
+            "expires": "Invito valido fino al {date}",
+            "fingerprint": "Impronta della sua chiave:",
+            "noKey": "ancora nessuna chiave",
+            "sealed": "Accesso preparato per la sua chiave attuale.",
+            "notSealed": "Accesso da preparare: aprite la vostra Cassaforte su questo dispositivo.",
+            "compareHint": "Confrontate ogni impronta con quella che la persona vede sul proprio schermo, a voce o di persona. Se sono diverse, rimuovete questa persona.",
+            "edit": "Modifica le impostazioni di {name}",
+            "revoke": {
+                "action": "Rimuovi {name}",
+                "title": "Rimuovere questa persona?",
+                "message": "{name} non potrà più chiedere l’apertura del vostro dossier e ne sarà informato.",
+                "confirm": "Rimuovi"
+            },
+            "editor": {
+                "inviteTitle": "Invita una persona",
+                "editTitle": "Impostazioni della persona",
+                "email": "Indirizzo e-mail",
+                "emailHint": "Riceve un’e-mail neutra, senza nulla del contenuto del vostro dossier.",
+                "emailInvalid": "Indirizzo e-mail non valido.",
+                "relation": "Legame con voi",
+                "sections": "Parti che potrà leggere",
+                "sectionsHint": "Solo dopo un’apertura, mai prima.",
+                "sectionsRequired": "Scegliete almeno una parte.",
+                "wait": "Termine prima dell’apertura",
+                "waitHint": "Il tempo di cui disponete per rifiutare una richiesta.",
+                "reasons": "Motivi di richiesta consentiti",
+                "reasonsRequired": "Scegliete almeno un motivo.",
+                "invite": "Invia l’invito"
+            }
+        },
+        "entrusted": {
+            "title": "Dossier che mi sono affidati",
+            "text": "Queste persone vi hanno designato come persona di fiducia. Non vedete né il contenuto né la chiave del loro dossier, solo che esiste e le vostre impostazioni.",
+            "from": "Dossier di {name}",
+            "status": {
+                "invited": "Invito ricevuto",
+                "accepted": "Accettato"
+            },
+            "accept": "Accetta",
+            "decline": "Rifiuta",
+            "sealed": "Accesso preparato per la vostra chiave.",
+            "notSealed": "In attesa: la persona deve aprire la sua Cassaforte per preparare il vostro accesso.",
+            "fingerprint": "Impronta della vostra chiave:",
+            "acceptHint": "Per accettare, la vostra Cassaforte deve essere aperta su questo dispositivo: viene creata una chiave personale, la cui impronta va confrontata con quella che vede la persona che vi ha designato.",
+            "leave": {
+                "action": "Ritirarmi",
+                "title": "Ritirarsi da questo dossier?",
+                "message": "{name} sarà informato che non siete più persona di fiducia per il suo dossier.",
+                "confirm": "Ritirarmi"
+            }
+        },
         "print": {
             "title": "Stampare per i vostri cari",
             "text": "Un documento datato, preparato su questo dispositivo, da riporre con i vostri documenti o da consegnare voi stessi. Nulla viene inviato a Spend.Up.",

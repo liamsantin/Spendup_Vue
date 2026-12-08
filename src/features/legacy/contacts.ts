@@ -1,0 +1,105 @@
+/**
+ * Proches de confiance (Transmission, phase 4) : types des routes `/api/legacy/contacts` et `/api/legacy/entrusted`,
+ * réglages par défaut et limites (mêmes valeurs que `LegacyContactRules` côté API).
+ *
+ * Une désignation refusée, quittée ou révoquée disparaît (la trace reste au journal de sécurité des deux parties) :
+ * seuls les statuts `invited` et `accepted` existent. Le proche ne reçoit jamais l'enveloppe ni le contenu du dossier.
+ */
+import { LEGACY_SECTIONS } from '@/features/legacy/sections';
+import type { LegacySection } from '@/features/legacy/types';
+
+export type LegacyContactStatus = 'invited' | 'accepted';
+
+export type LegacyRelation = 'partner' | 'child' | 'parent' | 'sibling' | 'relative' | 'friend' | 'advisor' | 'other';
+export const LEGACY_RELATIONS: readonly LegacyRelation[] = [
+    'partner',
+    'child',
+    'parent',
+    'sibling',
+    'relative',
+    'friend',
+    'advisor',
+    'other'
+];
+
+/** Délai d'attente avant une ouverture (phase 5), en jours. */
+export type LegacyWaitDays = 3 | 7 | 14 | 30;
+export const LEGACY_WAIT_DAYS: readonly LegacyWaitDays[] = [3, 7, 14, 30];
+export const LEGACY_DEFAULT_WAIT_DAYS: LegacyWaitDays = 7;
+export const LEGACY_CONTACTS_MAX = 10;
+export const LEGACY_CONTACT_TABLE = 'legacy_contact';
+export const LEGACY_CONTACT_ENVELOPE_COLUMN = 'dk_wrapped_contact';
+
+/** Réglages d'un proche : parties ouvertes, délai, motifs autorisés. */
+export type LegacyContactSettings = {
+    relation: LegacyRelation;
+    sections: LegacySection[];
+    waitDays: LegacyWaitDays;
+    mayRequestDeath: boolean;
+    mayRequestIncapacity: boolean;
+};
+
+/** Proche vu par le propriétaire — `GET /api/legacy/contacts`. */
+export type LegacyContact = LegacyContactSettings & {
+    publicId: string;
+    status: LegacyContactStatus;
+    /** Adresse saisie, tant que l'invitation n'est pas acceptée. */
+    inviteEmail: string | null;
+    /** Nom du proche, après acceptation. */
+    contactName: string | null;
+    invitedAt: string;
+    invitationExpiresAt: string | null;
+    acceptedAt: string | null;
+    /** Clé publique actuelle du proche (empreinte à comparer), après acceptation. */
+    contactPublicKey: string | null;
+    sealed: boolean;
+    sealedAt: string | null;
+};
+
+/** Dossier confié, vu par le proche — `GET /api/legacy/entrusted`. Existence et réglages seulement. */
+export type LegacyEntrusted = Omit<LegacyContactSettings, 'relation'> & {
+    publicId: string;
+    status: LegacyContactStatus;
+    ownerName: string;
+    relation: LegacyRelation;
+    invitedAt: string;
+    invitationExpiresAt: string | null;
+    acceptedAt: string | null;
+    sealed: boolean;
+};
+
+export type InviteLegacyContactPayload = LegacyContactSettings & { email: string };
+export type UpdateLegacyContactPayload = LegacyContactSettings;
+export type SealLegacyContactPayload = { dkWrappedContact: string; contactPublicKey: string };
+
+/** Réglages d'un nouveau proche : toutes les parties, 7 jours, les deux motifs. */
+export function defaultLegacyContactSettings(relation: LegacyRelation = 'relative'): LegacyContactSettings {
+    return {
+        relation,
+        sections: [...LEGACY_SECTIONS],
+        waitDays: LEGACY_DEFAULT_WAIT_DAYS,
+        mayRequestDeath: true,
+        mayRequestIncapacity: true
+    };
+}
+
+/** Réglages valides : au moins une partie et un motif, délai connu. */
+export function isValidLegacyContactSettings(settings: LegacyContactSettings): boolean {
+    return (
+        settings.sections.length > 0 &&
+        LEGACY_WAIT_DAYS.includes(settings.waitDays) &&
+        (settings.mayRequestDeath || settings.mayRequestIncapacity) &&
+        LEGACY_RELATIONS.includes(settings.relation)
+    );
+}
+
+/** AAD de l'enveloppe de la clé du dossier pour un proche. */
+export function contactEnvelopeAad(contactPublicId: string): string {
+    // Même forme que `legacyAad` (crypto.ts), sans l'importer : ce module reste sans dépendance vers les stores (démo).
+    return `${LEGACY_CONTACT_TABLE}:${LEGACY_CONTACT_ENVELOPE_COLUMN}:${contactPublicId}`;
+}
+
+/** Adresse plausible (le serveur valide la même forme). */
+export function isPlausibleEmail(value: string): boolean {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}

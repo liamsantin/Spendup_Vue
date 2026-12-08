@@ -1,6 +1,13 @@
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import type { StepUpProof } from '@/features/auth/types';
 import type {
+    InviteLegacyContactPayload,
+    LegacyContact,
+    LegacyEntrusted,
+    SealLegacyContactPayload,
+    UpdateLegacyContactPayload
+} from '@/features/legacy/contacts';
+import type {
     CreateLegacyDossierPayload,
     CreateLegacyItemPayload,
     LegacyDossier,
@@ -63,5 +70,53 @@ export const legacyApi = {
     /** Nouvel ordre d'une partie (offre requise) ; renvoie les éléments de la partie dans cet ordre. */
     reorderItems(body: ReorderLegacyItemsPayload) {
         return fetchWrapper.put('/api/legacy/items/order', body) as Promise<LegacyItem[]>;
+    },
+
+    /** Proches du dossier (propriétaire). Jamais soumis à l'offre. */
+    listContacts() {
+        return fetchWrapper.get('/api/legacy/contacts') as Promise<LegacyContact[]>;
+    },
+
+    /**
+     * Invite un proche par adresse (offre requise). Même réponse qu'un compte existe ou non ; 409 si l'adresse est déjà
+     * invitée, 400 au-delà de 10 proches ou pour sa propre adresse.
+     */
+    inviteContact(body: InviteLegacyContactPayload) {
+        return fetchWrapper.post('/api/legacy/contacts', body) as Promise<LegacyContact>;
+    },
+
+    /** Change les réglages d'un proche (offre requise). */
+    updateContact(publicId: string, body: UpdateLegacyContactPayload) {
+        return fetchWrapper.put(`/api/legacy/contacts/${encodeURIComponent(publicId)}`, body) as Promise<LegacyContact>;
+    },
+
+    /** Scelle la clé du dossier pour un proche accepté ; 409 si sa clé publique a changé entre-temps. Jamais soumis à l'offre. */
+    sealContact(publicId: string, body: SealLegacyContactPayload) {
+        return fetchWrapper.put(`/api/legacy/contacts/${encodeURIComponent(publicId)}/seal`, body) as Promise<LegacyContact>;
+    },
+
+    /** Révoque un proche ou retire une invitation. Jamais soumis à l'offre. */
+    revokeContact(publicId: string) {
+        return fetchWrapper.delete(`/api/legacy/contacts/${encodeURIComponent(publicId)}`) as Promise<void>;
+    },
+
+    /** Dossiers confiés à l'utilisateur (invitations à son adresse vérifiée et désignations acceptées). */
+    listEntrusted() {
+        return fetchWrapper.get('/api/legacy/entrusted') as Promise<LegacyEntrusted[]>;
+    },
+
+    /** Accepte une invitation (paire de clés du Coffre requise, 400 sinon). */
+    acceptEntrusted(publicId: string) {
+        return fetchWrapper.post(`/api/legacy/entrusted/${encodeURIComponent(publicId)}/accept`) as Promise<LegacyEntrusted>;
+    },
+
+    /** Refuse une invitation (la désignation disparaît, le propriétaire est prévenu). */
+    declineEntrusted(publicId: string) {
+        return fetchWrapper.post(`/api/legacy/entrusted/${encodeURIComponent(publicId)}/decline`) as Promise<void>;
+    },
+
+    /** Se retire d'un dossier accepté (le propriétaire est prévenu). */
+    leaveEntrusted(publicId: string) {
+        return fetchWrapper.post(`/api/legacy/entrusted/${encodeURIComponent(publicId)}/leave`) as Promise<void>;
     }
 };

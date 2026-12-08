@@ -117,6 +117,13 @@ describe('pages légales', () => {
         );
     });
 
+    it('annonce les proches de confiance, leur invitation et sa durée (roadmap Transmission, phase 4)', () => {
+        expect(pages.dataProtection).toContain('l’adresse e-mail que vous saisissez pour les inviter (effacée dès qu’ils acceptent)');
+        expect(pages.dataProtection).toContain('sa partie privée est chiffrée par la clé du Coffre');
+        expect(pages.dataProtection).toContain('avec votre nom et sans rien du contenu du dossier');
+        expect(pages.dataProtection).toContain('Invitation d’un proche de confiance qui n’a pas été acceptée : 30 jours');
+    });
+
     it('fixe le droit applicable, le for et la réserve de l’art. 100 CO dans les conditions', () => {
         expect(pages.terms).toContain('droit suisse');
         expect(pages.terms).toContain('Le for est');

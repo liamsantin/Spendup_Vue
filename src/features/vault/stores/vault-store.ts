@@ -25,6 +25,7 @@ import {
     type VaultKeys
 } from '@/features/vault/crypto';
 import { decryptFileBlob, encryptUploadFile } from '@/features/vault/file-content';
+import { generateKeyPair, importPrivateKey, privateKeyAad } from '@/features/vault/keypair';
 import { clearVaultKeys, loadVaultRecord, saveVaultKeys } from '@/features/vault/key-storage';
 import { runVaultMigration, type MigrationProgress } from '@/features/vault/migration';
 import { formatRecoveryCode, generateRecoveryCode } from '@/features/vault/recovery-code';
@@ -208,7 +209,63 @@ export const useVaultStore = defineStore('vault', () => {
      */
     async function bootstrap(): Promise<VaultStatus | null> {
         await ensureReady();
-        return ensureStatus();
+        const result = await ensureStatus();
+        void ensureKeyPair();
+        return result;
+    }
+
+    let keyPairRun: Promise<string | null> | null = null;
+
+    /**
+     * Paire de clés personnelle (Transmission, D4) : créée sur cet appareil si le Coffre est ouvert, actif et n'en a pas
+     * encore (Coffre neuf, ou existant à sa prochaine ouverture). Une seule exécution à la fois ; ne lance jamais.
+     * @returns La clé publique connue ou créée, ou `null` (Coffre fermé, absent, en désactivation, erreur réseau).
+     */
+    function ensureKeyPair(): Promise<string | null> {
+        keyPairRun ??= createKeyPairIfMissing().finally(() => {
+            keyPairRun = null;
+        });
+        return keyPairRun;
+    }
+
+    async function createKeyPairIfMissing(): Promise<string | null> {
+        try {
+            const userId = currentUserId();
+            const current = await ensureReady();
+            if (!userId || !current) return null;
+            const known = await ensureStatus();
+            if (!known?.exists || known.state === 'disabling' || known.locked) return null;
+            if (known.publicKey && known.privateKeyWrapped) return known.publicKey;
+            const { publicKey, privateKeyPkcs8 } = await generateKeyPair();
+            let privateKeyWrapped: string;
+            try {
+                privateKeyWrapped = await sealBytes(current.dek, privateKeyAad(userId), privateKeyPkcs8);
+            } finally {
+                privateKeyPkcs8.fill(0);
+            }
+            const next = await applyStatusResult(await vaultApi.setKeyPair({ publicKey, privateKeyWrapped }));
+            return next?.publicKey ?? publicKey;
+        } catch {
+            return null;
+        }
+    }
+
+    /**
+     * Clé privée personnelle, déballée par la DEK et importée non extractible (ouverture d'une enveloppe reçue).
+     * @returns La clé, ou `null` si le Coffre est fermé, sans paire, ou si l'emballage ne s'ouvre pas.
+     */
+    async function openPrivateKey(): Promise<CryptoKey | null> {
+        const userId = currentUserId();
+        const current = await ensureReady();
+        const wrapped = (await ensureStatus())?.privateKeyWrapped;
+        if (!userId || !current || !wrapped) return null;
+        const pkcs8 = await openBytes(current.dek, privateKeyAad(userId), wrapped);
+        if (!pkcs8) return null;
+        try {
+            return await importPrivateKey(pkcs8);
+        } catch {
+            return null;
+        }
     }
 
     function adoptKeys(userId: string, imported: VaultKeys, vaultId: string | null): Promise<void> {
@@ -256,6 +313,7 @@ export const useVaultStore = defineStore('vault', () => {
         const userId = currentUserId();
         if (!prepared || !userId) return;
         await adoptKeys(userId, prepared, vaultId);
+        void ensureKeyPair();
     }
 
     /** Abandonne les clés préparées (inscription refusée). */
@@ -287,6 +345,7 @@ export const useVaultStore = defineStore('vault', () => {
         try {
             const dekBytes = await unwrapDekWithSecret(secret, current, current.dekWrappedPassword);
             await adoptKeys(userId, await importVaultKeys(dekBytes), current.salt);
+            void ensureKeyPair();
             return 'unlocked';
         } catch {
             return 'failed';
@@ -555,6 +614,7 @@ export const useVaultStore = defineStore('vault', () => {
         const result = await vaultApi.create(setup, stepUp);
         await adoptKeys(userId, prepared, setup.salt);
         await applyStatusResult(result);
+        void ensureKeyPair();
         startBackgroundMigration();
     }
 
@@ -596,6 +656,7 @@ export const useVaultStore = defineStore('vault', () => {
         await clearVaultKeys();
         await adoptKeys(userId, prepared, setup.salt);
         await applyStatusResult(result);
+        void ensureKeyPair();
         startBackgroundMigration();
     }
 
@@ -683,6 +744,8 @@ export const useVaultStore = defineStore('vault', () => {
         openLocalText,
         wrapKeyBytes,
         unwrapKeyBytes,
+        ensureKeyPair,
+        openPrivateKey,
         runMigration,
         startBackgroundMigration,
         rewrapForPassword,

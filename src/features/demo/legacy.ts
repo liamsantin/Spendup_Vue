@@ -7,6 +7,7 @@
  * chiffré `enc:d1:`.
  */
 import { demoDb } from '@/features/demo/db';
+import { clearDemoLegacyContacts, routeLegacyContacts } from '@/features/demo/legacy-contacts';
 import {
     isLegacyEntityType,
     LEGACY_BODY_MAX,
@@ -272,6 +273,7 @@ export function routeLegacy(method: string, path: string, body: unknown): Result
         if (method === 'DELETE') {
             requireDossier();
             db().legacyDossier = null;
+            clearDemoLegacyContacts();
             return noContent();
         }
     }
@@ -282,5 +284,7 @@ export function routeLegacy(method: string, path: string, body: unknown): Result
         if (rest.length === 2 && method === 'PUT') return updateItem(rest[1], input);
         if (rest.length === 2 && method === 'DELETE') return deleteItem(rest[1]);
     }
+    const contacts = routeLegacyContacts(method, rest, input);
+    if (contacts) return contacts;
     return fail('Introuvable.', 404);
 }

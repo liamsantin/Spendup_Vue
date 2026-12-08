@@ -1,0 +1,97 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { demoDb, resetDemoDb } from '@/features/demo/db';
+import { handleDemoRequest } from '@/features/demo/handle';
+import { demoPublicKey } from '@/features/demo/legacy-contacts';
+import type { LegacyContact, LegacyEntrusted } from '@/features/legacy/contacts';
+import { AppError } from '@/utils/errors/app-error';
+
+const call = <T>(method: string, url: string, body?: unknown) => handleDemoRequest(method, url, body) as T;
+
+function statusOf(action: () => unknown): number {
+    try {
+        action();
+    } catch (e) {
+        return e instanceof AppError ? e.status : -1;
+    }
+    return 0;
+}
+
+const invite = (email: string, extra: Record<string, unknown> = {}) =>
+    call<LegacyContact>('POST', '/api/legacy/contacts', { email, relation: 'friend', ...extra });
+
+describe('proches de confiance de la démo (API simulée)', () => {
+    beforeEach(() => {
+        resetDemoDb();
+    });
+
+    it('liste : Marc accepté et scellé, Chloé invitée ; jamais d’enveloppe dans la réponse', () => {
+        const contacts = call<LegacyContact[]>('GET', '/api/legacy/contacts');
+        expect(contacts.map((c) => [c.contactName ?? c.inviteEmail, c.status, c.sealed])).toEqual([
+            ['Marc', 'accepted', true],
+            ['chloe@example.ch', 'invited', false]
+        ]);
+        expect(JSON.stringify(contacts)).not.toContain('envelope');
+    });
+
+    it('invitation : réglages par défaut, adresse normalisée, 409 en double, validations, 10 au plus', () => {
+        const created = invite(' Ami@Example.CH ');
+        expect(created).toMatchObject({ status: 'invited', inviteEmail: 'ami@example.ch', waitDays: 7, sealed: false });
+        expect(created.sections).toHaveLength(14);
+        expect(statusOf(() => invite('ami@example.ch'))).toBe(409);
+        expect(statusOf(() => invite('pas-une-adresse'))).toBe(400);
+        expect(statusOf(() => invite('a@example.ch', { relation: 'voisin' }))).toBe(400);
+        expect(statusOf(() => invite('a@example.ch', { sections: [] }))).toBe(400);
+        expect(statusOf(() => invite('a@example.ch', { waitDays: 5 }))).toBe(400);
+        expect(statusOf(() => invite('a@example.ch', { mayRequestDeath: false, mayRequestIncapacity: false }))).toBe(400);
+        for (let i = 0; i < 7; i++) invite(`f${i}@example.ch`);
+        expect(statusOf(() => invite('trop@example.ch'))).toBe(400);
+    });
+
+    it('réglages, scellement (accepté et clé actuelle seulement), révocation ; suppression du dossier', () => {
+        const [marc, chloe] = call<LegacyContact[]>('GET', '/api/legacy/contacts');
+        const updated = call<LegacyContact>('PUT', `/api/legacy/contacts/${marc.publicId}`, {
+            relation: 'partner',
+            sections: ['wishes', 'essentials'],
+            waitDays: 30,
+            mayRequestIncapacity: false
+        });
+        expect(updated).toMatchObject({ sections: ['essentials', 'wishes'], waitDays: 30, mayRequestIncapacity: false });
+
+        expect(
+            statusOf(() => call('PUT', `/api/legacy/contacts/${chloe.publicId}/seal`, { dkWrappedContact: 'demo', contactPublicKey: 'x' }))
+        ).toBe(400);
+        expect(
+            statusOf(() =>
+                call('PUT', `/api/legacy/contacts/${marc.publicId}/seal`, { dkWrappedContact: 'demo', contactPublicKey: demoPublicKey(2) })
+            )
+        ).toBe(409);
+        expect(
+            call<LegacyContact>('PUT', `/api/legacy/contacts/${marc.publicId}/seal`, {
+                dkWrappedContact: 'demo',
+                contactPublicKey: demoPublicKey(1)
+            }).sealed
+        ).toBe(true);
+
+        call('DELETE', `/api/legacy/contacts/${chloe.publicId}`);
+        expect(call<LegacyContact[]>('GET', '/api/legacy/contacts')).toHaveLength(1);
+        call('DELETE', '/api/legacy/dossier');
+        expect(demoDb().legacyContacts).toEqual([]);
+        expect(statusOf(() => invite('apres@example.ch'))).toBe(404);
+    });
+
+    it('dossiers confiés : accepter, puis se retirer ; refuser une invitation', () => {
+        const [helene] = call<LegacyEntrusted[]>('GET', '/api/legacy/entrusted');
+        expect(helene).toMatchObject({ ownerName: 'Hélène', status: 'invited' });
+        expect(JSON.stringify(helene)).not.toMatch(/envelope|dkWrapped/i);
+        expect(statusOf(() => call('POST', `/api/legacy/entrusted/${helene.publicId}/leave`))).toBe(404);
+
+        expect(call<LegacyEntrusted>('POST', `/api/legacy/entrusted/${helene.publicId}/accept`).status).toBe('accepted');
+        expect(statusOf(() => call('POST', `/api/legacy/entrusted/${helene.publicId}/decline`))).toBe(404);
+        call('POST', `/api/legacy/entrusted/${helene.publicId}/leave`);
+        expect(call<LegacyEntrusted[]>('GET', '/api/legacy/entrusted')).toEqual([]);
+
+        resetDemoDb();
+        call('POST', `/api/legacy/entrusted/${helene.publicId}/decline`);
+        expect(call<LegacyEntrusted[]>('GET', '/api/legacy/entrusted')).toEqual([]);
+    });
+});

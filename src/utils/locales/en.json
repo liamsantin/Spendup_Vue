@@ -7684,6 +7684,85 @@
         }
     },
     "legacyPage": {
+        "contacts": {
+            "title": "Trusted people",
+            "text": "The people who may, later, request that the file be opened. Today they see nothing of it: only that it exists and the settings you choose.",
+            "invite": "Invite someone",
+            "empty": "No trusted person designated yet.",
+            "full": "You have reached the maximum of {max} people.",
+            "sealPending": "Unlock your Vault on this device to finish preparing access for the people who accepted.",
+            "status": {
+                "invited": "Invitation sent",
+                "accepted": "Accepted"
+            },
+            "relations": {
+                "partner": "Spouse or partner",
+                "child": "Child",
+                "parent": "Parent",
+                "sibling": "Brother or sister",
+                "relative": "Other relative",
+                "friend": "Friend",
+                "advisor": "Advisor (notary, fiduciary)",
+                "other": "Other"
+            },
+            "reasons": {
+                "death": "death",
+                "incapacity": "incapacity"
+            },
+            "days": "no days | {count} day | {count} days",
+            "waitShort": "{count}-day wait | {count}-day wait | {count}-day wait",
+            "sectionsCount": "{count} of {total} parts",
+            "expires": "Invitation valid until {date}",
+            "fingerprint": "Key fingerprint:",
+            "noKey": "no key yet",
+            "sealed": "Access prepared for their current key.",
+            "notSealed": "Access to prepare: unlock your Vault on this device.",
+            "compareHint": "Compare each fingerprint with the one your trusted person sees on their own screen, by phone or in person. If they differ, remove that person.",
+            "edit": "Edit settings for {name}",
+            "revoke": {
+                "action": "Remove {name}",
+                "title": "Remove this person?",
+                "message": "{name} will no longer be able to request that your file be opened, and will be told.",
+                "confirm": "Remove"
+            },
+            "editor": {
+                "inviteTitle": "Invite someone",
+                "editTitle": "Person settings",
+                "email": "Email address",
+                "emailHint": "They receive a neutral email, with nothing from your file.",
+                "emailInvalid": "Invalid email address.",
+                "relation": "Relationship to you",
+                "sections": "Parts they will be able to read",
+                "sectionsHint": "Only after an opening, never before.",
+                "sectionsRequired": "Choose at least one part.",
+                "wait": "Wait before opening",
+                "waitHint": "The time you have to refuse a request.",
+                "reasons": "Allowed reasons for a request",
+                "reasonsRequired": "Choose at least one reason.",
+                "invite": "Send invitation"
+            }
+        },
+        "entrusted": {
+            "title": "Files entrusted to me",
+            "text": "These people named you as a trusted person. You see neither the content nor the key of their file, only that it exists and your settings.",
+            "from": "{name}’s file",
+            "status": {
+                "invited": "Invitation received",
+                "accepted": "Accepted"
+            },
+            "accept": "Accept",
+            "decline": "Decline",
+            "sealed": "Access prepared for your key.",
+            "notSealed": "Pending: the person must unlock their Vault to prepare your access.",
+            "fingerprint": "Your key fingerprint:",
+            "acceptHint": "Accepting requires your Vault to be unlocked on this device: a personal key is created there, and its fingerprint should be compared with the one seen by the person who named you.",
+            "leave": {
+                "action": "Step down",
+                "title": "Step down from this file?",
+                "message": "{name} will be told that you are no longer a trusted person for their file.",
+                "confirm": "Step down"
+            }
+        },
         "print": {
             "title": "Print for your loved ones",
             "text": "A dated document, prepared on this device, that you keep with your papers or hand over yourself. Nothing is sent to Spend.Up.",

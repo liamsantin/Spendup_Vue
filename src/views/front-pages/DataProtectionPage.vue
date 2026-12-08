@@ -125,6 +125,12 @@ const operator = LEGAL_OPERATOR;
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-6">
                         <li class="mb-2">Liste d’amis, demandes envoyées et reçues, utilisateurs bloqués</li>
                         <li class="mb-2">Ressources que vous choisissez de partager, et avec qui</li>
+                        <li class="mb-2">
+                            Proches de confiance de votre dossier pour vos proches : l’adresse e-mail que vous saisissez pour les inviter
+                            (effacée dès qu’ils acceptent), leur lien avec vous et les réglages que vous choisissez pour eux. Votre Coffre
+                            crée aussi une clé personnelle : sa partie publique est conservée en clair pour que vos proches puissent vous
+                            confier un accès, sa partie privée est chiffrée par la clé du Coffre.
+                        </li>
                     </ul>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Données techniques</h3>
@@ -312,9 +318,15 @@ const operator = LEGAL_OPERATOR;
                             garantissant un niveau de protection adéquat.
                         </li>
                     </ul>
-                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Lorsque vous partagez une ressource avec un ami, il voit ce que vous avez choisi de lui montrer. Les champs chiffrés
                         par le Coffre restent masqués pour lui.
+                    </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
+                        Si vous désignez des proches de confiance pour votre dossier, chacun reçoit un e-mail d’invitation à l’adresse que
+                        vous saisissez, avec votre nom et sans rien du contenu du dossier. Après avoir accepté, un proche voit seulement que
+                        le dossier existe et les réglages qui le concernent, jamais son contenu. Vous êtes prévenu quand il accepte, refuse
+                        ou se retire ; il est prévenu si vous le retirez.
                     </p>
                 </section>
 
@@ -336,6 +348,7 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Compteurs anti-abus des envois d’e-mails : 24 heures</li>
                         <li class="mb-2">Accès techniques à votre espace et journal de l’administration : 24 mois</li>
                         <li class="mb-2">Notifications lues : 30 jours</li>
+                        <li class="mb-2">Invitation d’un proche de confiance qui n’a pas été acceptée : 30 jours</li>
                         <li class="mb-2">
                             Messages envoyés à notre adresse de contact ou par la page Contact, et suivi de vos demandes : 2 ans après notre
                             dernière réponse

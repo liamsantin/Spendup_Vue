@@ -7717,6 +7717,85 @@
         }
     },
     "legacyPage": {
+        "contacts": {
+            "title": "Vertrauenspersonen",
+            "text": "Personen, die später die Öffnung des Dossiers beantragen können. Heute sehen sie nichts davon: nur, dass es existiert, und die von Ihnen gewählten Einstellungen.",
+            "invite": "Person einladen",
+            "empty": "Noch keine Vertrauensperson bestimmt.",
+            "full": "Sie haben das Maximum von {max} Personen erreicht.",
+            "sealPending": "Öffnen Sie Ihren Tresor auf diesem Gerät, um den Zugang Ihrer angenommenen Vertrauenspersonen fertig vorzubereiten.",
+            "status": {
+                "invited": "Einladung gesendet",
+                "accepted": "Angenommen"
+            },
+            "relations": {
+                "partner": "Ehe- oder Lebenspartner",
+                "child": "Kind",
+                "parent": "Elternteil",
+                "sibling": "Bruder oder Schwester",
+                "relative": "Anderes Familienmitglied",
+                "friend": "Freund",
+                "advisor": "Berater (Notar, Treuhand)",
+                "other": "Andere"
+            },
+            "reasons": {
+                "death": "Tod",
+                "incapacity": "Urteilsunfähigkeit"
+            },
+            "days": "keine Tage | {count} Tag | {count} Tage",
+            "waitShort": "Frist von {count} Tagen | Frist von {count} Tag | Frist von {count} Tagen",
+            "sectionsCount": "{count} von {total} Teilen",
+            "expires": "Einladung gültig bis {date}",
+            "fingerprint": "Fingerabdruck des Schlüssels:",
+            "noKey": "noch kein Schlüssel",
+            "sealed": "Zugang für den aktuellen Schlüssel vorbereitet.",
+            "notSealed": "Zugang vorzubereiten: Öffnen Sie Ihren Tresor auf diesem Gerät.",
+            "compareHint": "Vergleichen Sie jeden Fingerabdruck mit dem, den Ihre Vertrauensperson auf ihrem eigenen Bildschirm sieht – mündlich oder persönlich. Weichen sie ab, entfernen Sie diese Person.",
+            "edit": "Einstellungen von {name} ändern",
+            "revoke": {
+                "action": "{name} entfernen",
+                "title": "Diese Person entfernen?",
+                "message": "{name} kann die Öffnung Ihres Dossiers nicht mehr beantragen und wird darüber informiert.",
+                "confirm": "Entfernen"
+            },
+            "editor": {
+                "inviteTitle": "Person einladen",
+                "editTitle": "Einstellungen der Person",
+                "email": "E-Mail-Adresse",
+                "emailHint": "Sie erhält eine neutrale E-Mail, ohne Inhalt aus Ihrem Dossier.",
+                "emailInvalid": "Ungültige E-Mail-Adresse.",
+                "relation": "Beziehung zu Ihnen",
+                "sections": "Teile, die sie lesen kann",
+                "sectionsHint": "Erst nach einer Öffnung, nie vorher.",
+                "sectionsRequired": "Wählen Sie mindestens einen Teil.",
+                "wait": "Frist vor der Öffnung",
+                "waitHint": "Die Zeit, in der Sie einen Antrag ablehnen können.",
+                "reasons": "Erlaubte Antragsgründe",
+                "reasonsRequired": "Wählen Sie mindestens einen Grund.",
+                "invite": "Einladung senden"
+            }
+        },
+        "entrusted": {
+            "title": "Mir anvertraute Dossiers",
+            "text": "Diese Personen haben Sie als Vertrauensperson bestimmt. Sie sehen weder Inhalt noch Schlüssel ihres Dossiers, nur dass es existiert, und Ihre Einstellungen.",
+            "from": "Dossier von {name}",
+            "status": {
+                "invited": "Einladung erhalten",
+                "accepted": "Angenommen"
+            },
+            "accept": "Annehmen",
+            "decline": "Ablehnen",
+            "sealed": "Zugang für Ihren Schlüssel vorbereitet.",
+            "notSealed": "Ausstehend: Die Person muss ihren Tresor öffnen, um Ihren Zugang vorzubereiten.",
+            "fingerprint": "Fingerabdruck Ihres Schlüssels:",
+            "acceptHint": "Zum Annehmen muss Ihr Tresor auf diesem Gerät geöffnet sein: Dabei wird ein persönlicher Schlüssel erstellt, dessen Fingerabdruck Sie mit dem vergleichen, den die Person sieht, die Sie bestimmt hat.",
+            "leave": {
+                "action": "Mich zurückziehen",
+                "title": "Sich von diesem Dossier zurückziehen?",
+                "message": "{name} wird informiert, dass Sie keine Vertrauensperson für dieses Dossier mehr sind.",
+                "confirm": "Mich zurückziehen"
+            }
+        },
         "print": {
             "title": "Für Ihre Angehörigen drucken",
             "text": "Ein datiertes Dokument, auf diesem Gerät erstellt, das Sie zu Ihren Unterlagen legen oder selbst übergeben. Nichts wird an Spend.Up gesendet.",

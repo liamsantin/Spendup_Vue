@@ -7689,6 +7689,85 @@
         }
     },
     "legacyPage": {
+        "contacts": {
+            "title": "Proches de confiance",
+            "text": "Les personnes qui pourront, plus tard, demander l’ouverture du dossier. Aujourd’hui, elles n’en voient rien : seulement qu’il existe et les réglages que vous choisissez.",
+            "invite": "Inviter un proche",
+            "empty": "Aucun proche désigné pour le moment.",
+            "full": "Vous avez atteint le maximum de {max} proches.",
+            "sealPending": "Ouvrez votre Coffre sur cet appareil pour terminer la préparation de l’accès de vos proches acceptés.",
+            "status": {
+                "invited": "Invitation envoyée",
+                "accepted": "Accepté"
+            },
+            "relations": {
+                "partner": "Conjoint ou partenaire",
+                "child": "Enfant",
+                "parent": "Parent",
+                "sibling": "Frère ou sœur",
+                "relative": "Autre membre de la famille",
+                "friend": "Ami",
+                "advisor": "Conseiller (notaire, fiduciaire)",
+                "other": "Autre"
+            },
+            "reasons": {
+                "death": "décès",
+                "incapacity": "incapacité"
+            },
+            "days": "aucun jour | {count} jour | {count} jours",
+            "waitShort": "délai de {count} jours | délai de {count} jour | délai de {count} jours",
+            "sectionsCount": "{count} parties sur {total}",
+            "expires": "Invitation valable jusqu’au {date}",
+            "fingerprint": "Empreinte de sa clé :",
+            "noKey": "aucune clé pour le moment",
+            "sealed": "Accès préparé pour sa clé actuelle.",
+            "notSealed": "Accès à préparer : ouvrez votre Coffre sur cet appareil.",
+            "compareHint": "Comparez chaque empreinte avec celle que votre proche voit sur son propre écran, de vive voix ou en personne. Si elles diffèrent, retirez ce proche.",
+            "edit": "Modifier les réglages de {name}",
+            "revoke": {
+                "action": "Retirer {name}",
+                "title": "Retirer ce proche ?",
+                "message": "{name} ne pourra plus demander l’ouverture de votre dossier. Il ou elle en sera informé.",
+                "confirm": "Retirer"
+            },
+            "editor": {
+                "inviteTitle": "Inviter un proche",
+                "editTitle": "Réglages du proche",
+                "email": "Adresse e-mail",
+                "emailHint": "Un e-mail neutre lui est envoyé, sans rien du contenu de votre dossier.",
+                "emailInvalid": "Adresse e-mail invalide.",
+                "relation": "Lien avec vous",
+                "sections": "Parties qu’il ou elle pourra lire",
+                "sectionsHint": "Après une ouverture seulement, jamais avant.",
+                "sectionsRequired": "Choisissez au moins une partie.",
+                "wait": "Délai avant ouverture",
+                "waitHint": "Le temps dont vous disposez pour refuser une demande.",
+                "reasons": "Motifs de demande autorisés",
+                "reasonsRequired": "Choisissez au moins un motif.",
+                "invite": "Envoyer l’invitation"
+            }
+        },
+        "entrusted": {
+            "title": "Dossiers qui me sont confiés",
+            "text": "Des personnes vous ont désigné comme proche de confiance. Vous ne voyez ni le contenu ni la clé de leur dossier, seulement qu’il existe et vos réglages.",
+            "from": "Dossier de {name}",
+            "status": {
+                "invited": "Invitation reçue",
+                "accepted": "Accepté"
+            },
+            "accept": "Accepter",
+            "decline": "Refuser",
+            "sealed": "Accès préparé pour votre clé.",
+            "notSealed": "En attente : la personne doit ouvrir son Coffre pour préparer votre accès.",
+            "fingerprint": "Empreinte de votre clé :",
+            "acceptHint": "Accepter demande que votre Coffre soit ouvert sur cet appareil : une clé personnelle y est créée, et son empreinte est à comparer avec celle que voit la personne qui vous a désigné.",
+            "leave": {
+                "action": "Me retirer",
+                "title": "Vous retirer de ce dossier ?",
+                "message": "{name} sera informé que vous ne serez plus proche de confiance pour son dossier.",
+                "confirm": "Me retirer"
+            }
+        },
         "print": {
             "title": "Imprimer pour vos proches",
             "text": "Un document daté, préparé sur cet appareil, que vous rangez avec vos papiers ou confiez vous-même. Rien n’est envoyé à Spend.Up.",
