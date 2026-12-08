@@ -9,6 +9,7 @@ defineOptions({ name: 'TaxSalaryCertificateRead' });
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import DocumentCapture from '@/features/ocr/components/DocumentCapture.vue';
 import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
 import { useDocumentReading } from '@/features/ocr/useDocumentReading';
 import { readSalaryCertificate, type SalaryCertificateReading } from '@/features/ocr/readers/salary-certificate';
@@ -83,6 +84,7 @@ function apply() {
                 :label="t('taxPage.salaryCertificate.button')"
                 @read="input?.click()"
             />
+            <DocumentCapture :disabled="disabled || certificate.reading.value" @pick="(file) => void certificate.read(file)" />
             <span class="tax-salary-read__hint">{{ t('taxPage.salaryCertificate.hint') }}</span>
             <input
                 ref="input"

@@ -61,6 +61,13 @@ describe('pages légales', () => {
         expect(text).toContain('Le texte de vos documents lu pour la recherche, effacé à la déconnexion');
     });
 
+    it('annonce la prise de vue sur l’appareil et le moteur du système dans l’app de bureau (lot 4, phase 8)', () => {
+        expect(pages.dataProtection).toContain('Une page photographiée avec la caméra pour être lue est redressée sur votre appareil');
+        expect(pages.dataProtection).toContain(
+            'la reconnaissance de texte du système d’exploitation, qui travaille elle aussi sur l’appareil'
+        );
+    });
+
     it('n’annonce que les destinataires réels, avec pays et garantie', () => {
         expect(pages.dataProtection).not.toContain('Render');
         expect(pages.dataProtection).toContain('Infomaniak Network SA, en Suisse');

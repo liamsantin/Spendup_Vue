@@ -7657,6 +7657,29 @@
             "use": "Try with a sample document",
             "hint": "Demo: sample PDF built in this tab and read on your device.",
             "fileName": "sample-document.pdf"
+        },
+        "capture": {
+            "open": "Photograph the document",
+            "hint": "Guided capture: edges found, page straightened, several pages possible.",
+            "title": "Photograph the document",
+            "privacy": "Photos stay on this device: they are neither sent nor kept.",
+            "starting": "Opening the camera…",
+            "noCamera": "Camera unavailable: choose a photo of the document.",
+            "aim": "Frame the whole page on a contrasting background.",
+            "found": "Edges found: take the photo.",
+            "take": "Take the photo",
+            "choose": "Choose a photo",
+            "adjust": "Move the corners onto the page edges (drag, or arrow keys).",
+            "corner": "Corner {n}",
+            "addPage": "Add the page",
+            "retake": "Retake",
+            "page": "Page {n}",
+            "remove": "Remove",
+            "cancel": "Cancel",
+            "finish": "Read the document ({n} p.)",
+            "unreadable": "This photo cannot be opened on this device.",
+            "cropFailed": "The page could not be straightened: move the corners and try again.",
+            "fileName": "photographed-document"
         }
     }
 }

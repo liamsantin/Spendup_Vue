@@ -5,8 +5,10 @@
  * langue sont servis par Spend.Up (`ocr/…`, plugin `ocrAssets`), et les trois chemins sont toujours donnés : sans eux,
  * tesseract.js irait les chercher sur un CDN. La CSP (`connect-src`, `script-src`) bloquerait de toute façon une autre
  * adresse. Aucun cache : les modèles ne sont pas copiés dans le stockage du navigateur.
+ * Dans l'app de bureau, le moteur du système le remplace quand il lit la langue voulue (`native.ts`, phase 8).
  */
 import type Tesseract from 'tesseract.js';
+import { openNativeOcrSession } from './native';
 
 export type OcrLanguage = 'fra' | 'deu' | 'ita' | 'eng';
 
@@ -83,7 +85,7 @@ export function wordsOf(blocks: Tesseract.Block[] | null | undefined): OcrWord[]
 }
 
 /** Ouvre une session tesseract.js, chargée à la demande (le moteur ne pèse rien au démarrage). */
-export const openOcrSession: OcrSessionFactory = async (language) => {
+export const openTesseractSession: OcrSessionFactory = async (language) => {
     const { createWorker, OEM } = await import('tesseract.js');
     const options = ocrWorkerOptions(ocrPaths(import.meta.env.BASE_URL, window.location.href));
     const worker = await createWorker(language, OEM.LSTM_ONLY, options);
@@ -96,6 +98,38 @@ export const openOcrSession: OcrSessionFactory = async (language) => {
             await worker.terminate();
         }
     };
+};
+
+/**
+ * Session qui passe sur `fallback` si `primary` échoue : la page en cours est relue, les suivantes aussi. Une seule
+ * bascule ; une erreur du second moteur remonte.
+ */
+export function withFallback(primary: OcrSession, language: OcrLanguage, fallback: OcrSessionFactory): OcrSession {
+    let current = primary;
+    let switched = false;
+    return {
+        async read(image) {
+            try {
+                return await current.read(image);
+            } catch (error) {
+                if (switched) throw error;
+                switched = true;
+                await primary.close().catch(() => undefined);
+                current = await fallback(language);
+                return current.read(image);
+            }
+        },
+        close: () => current.close()
+    };
+}
+
+/**
+ * Ouvre une session de lecture : le moteur du système dans l'app de bureau quand il lit cette langue (phase 8),
+ * sinon tesseract.js. Un échec du moteur du système bascule sur tesseract.js.
+ */
+export const openOcrSession: OcrSessionFactory = async (language) => {
+    const native = await openNativeOcrSession(language).catch(() => null);
+    return native ? withFallback(native, language, openTesseractSession) : openTesseractSession(language);
 };
 
 /** Lecture du texte d'une image. Injectable pour les tests (jsdom n'a ni worker ni WebAssembly). */

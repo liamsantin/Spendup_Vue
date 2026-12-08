@@ -108,7 +108,10 @@ const operator = LEGAL_OPERATOR;
                         loyer. Ni la photo ni le document ne sont envoyés à personne pour cela. D’un relevé en PDF, seules les opérations
                         lues, que vous revoyez avant de valider, sont envoyées : le PDF lui-même ne l’est pas. Pour reconnaître un document
                         déposé et le retrouver par un mot qu’il contient, son texte est lu et gardé sur votre appareil seulement : jamais
-                        envoyé, chiffré s’il vient de votre Coffre, effacé avec le document et à la déconnexion.
+                        envoyé, chiffré s’il vient de votre Coffre, effacé avec le document et à la déconnexion. Une page photographiée avec
+                        la caméra pour être lue est redressée sur votre appareil et n’est gardée que si vous l’ajoutez vous-même à vos
+                        documents. Dans l’app de bureau, la lecture peut passer par la reconnaissance de texte du système d’exploitation,
+                        qui travaille elle aussi sur l’appareil.
                     </p>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Les personnes que vous mentionnez</h3>

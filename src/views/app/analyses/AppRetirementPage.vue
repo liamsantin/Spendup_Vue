@@ -27,6 +27,7 @@ import { useUserSettingsStore } from '@/features/user-settings/stores/user-setti
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { vAnnounce } from '@/app/a11y/announcer';
 import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import DocumentCapture from '@/features/ocr/components/DocumentCapture.vue';
 import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
 import { useDocumentReading } from '@/features/ocr/useDocumentReading';
 import { documentLines, readDocument } from '@/features/ocr/document';
@@ -357,6 +358,7 @@ const ageText = computed(() => {
                         :label="t('retirement.read.button')"
                         @read="pensionInput?.click()"
                     />
+                    <DocumentCapture :disabled="pensionReading.reading.value" @pick="(file) => void pensionReading.read(file)" />
                     <span class="retire__muted">{{ t('retirement.read.hint') }}</span>
                     <input
                         ref="pensionInput"

@@ -7690,6 +7690,29 @@
             "use": "Mit einem Beispieldokument testen",
             "hint": "Demo: Beispiel-PDF, im Tab erstellt und auf Ihrem Gerät gelesen.",
             "fileName": "beispiel-dokument.pdf"
+        },
+        "capture": {
+            "open": "Dokument fotografieren",
+            "hint": "Geführte Aufnahme: Ränder erkannt, Seite begradigt, mehrere Seiten möglich.",
+            "title": "Dokument fotografieren",
+            "privacy": "Die Fotos bleiben auf diesem Gerät: Sie werden weder gesendet noch gespeichert.",
+            "starting": "Kamera wird geöffnet…",
+            "noCamera": "Kamera nicht verfügbar: Wählen Sie ein Foto des Dokuments.",
+            "aim": "Erfassen Sie die ganze Seite auf einem kontrastreichen Hintergrund.",
+            "found": "Ränder erkannt: Foto aufnehmen.",
+            "take": "Foto aufnehmen",
+            "choose": "Foto wählen",
+            "adjust": "Passen Sie die Ecken an die Seitenränder an (ziehen oder Pfeiltasten).",
+            "corner": "Ecke {n}",
+            "addPage": "Seite hinzufügen",
+            "retake": "Neu aufnehmen",
+            "page": "Seite {n}",
+            "remove": "Entfernen",
+            "cancel": "Abbrechen",
+            "finish": "Dokument lesen ({n} S.)",
+            "unreadable": "Dieses Foto kann auf diesem Gerät nicht geöffnet werden.",
+            "cropFailed": "Die Seite konnte nicht begradigt werden: Verschieben Sie die Ecken und versuchen Sie es erneut.",
+            "fileName": "fotografiertes-dokument"
         }
     }
 }

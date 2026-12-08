@@ -35,6 +35,7 @@ import { sanitizeTagPublicIds } from '@/features/tags/format';
 import { useTagsStore } from '@/features/tags/stores/tags-store';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import DocumentCapture from '@/features/ocr/components/DocumentCapture.vue';
 import DocumentDemoSample from '@/features/ocr/components/DocumentDemoSample.vue';
 import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
 import { useDocumentReading } from '@/features/ocr/useDocumentReading';
@@ -602,6 +603,7 @@ async function onSave() {
                         :disabled="documentReading.reading.value"
                         @pick="documentReading.read"
                     />
+                    <DocumentCapture :disabled="documentReading.reading.value" @pick="documentReading.read" />
                     <span class="recurring-read-document__hint">{{ t('recurrencesPage.form.read.hint') }}</span>
                     <input
                         ref="fileInput"

@@ -7690,6 +7690,29 @@
             "use": "Prova con un documento di esempio",
             "hint": "Demo: PDF di esempio creato nella scheda e letto sul tuo dispositivo.",
             "fileName": "documento-esempio.pdf"
+        },
+        "capture": {
+            "open": "Fotografare il documento",
+            "hint": "Scatto guidato: bordi individuati, pagina raddrizzata, più pagine possibili.",
+            "title": "Fotografare il documento",
+            "privacy": "Le foto restano su questo dispositivo: non vengono né inviate né conservate.",
+            "starting": "Apertura della fotocamera…",
+            "noCamera": "Fotocamera non disponibile: scelga una foto del documento.",
+            "aim": "Inquadri la pagina intera su uno sfondo contrastato.",
+            "found": "Bordi individuati: scatti la foto.",
+            "take": "Scattare la foto",
+            "choose": "Scegliere una foto",
+            "adjust": "Regoli gli angoli sui bordi della pagina (trascinare o frecce della tastiera).",
+            "corner": "Angolo {n}",
+            "addPage": "Aggiungere la pagina",
+            "retake": "Rifare",
+            "page": "Pagina {n}",
+            "remove": "Togliere",
+            "cancel": "Annullare",
+            "finish": "Leggere il documento ({n} p.)",
+            "unreadable": "Questa foto non può essere aperta su questo dispositivo.",
+            "cropFailed": "Non è stato possibile raddrizzare la pagina: sposti gli angoli e riprovi.",
+            "fileName": "documento-fotografato"
         }
     }
 }

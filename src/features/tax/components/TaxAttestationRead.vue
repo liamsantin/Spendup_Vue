@@ -9,6 +9,7 @@ defineOptions({ name: 'TaxAttestationRead' });
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import DocumentCapture from '@/features/ocr/components/DocumentCapture.vue';
 import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
 import { useDocumentReading } from '@/features/ocr/useDocumentReading';
 import { readAttestation, type AttestationReading } from '@/features/ocr/readers/tax-attestation';
@@ -75,6 +76,7 @@ function apply() {
                 :label="t('taxPage.attestation.button')"
                 @read="input?.click()"
             />
+            <DocumentCapture :disabled="disabled || attestation.reading.value" @pick="(file) => void attestation.read(file)" />
             <span class="tax-attestation-read__hint">{{ t('taxPage.attestation.hint') }}</span>
             <input
                 ref="input"

@@ -7662,6 +7662,29 @@
             "use": "Essayer avec un document d’exemple",
             "hint": "Démo : PDF d’exemple fabriqué dans l’onglet, lu sur votre appareil.",
             "fileName": "document-exemple.pdf"
+        },
+        "capture": {
+            "open": "Photographier le document",
+            "hint": "Prise de vue guidée : bords repérés, page redressée, plusieurs pages possibles.",
+            "title": "Photographier le document",
+            "privacy": "Les photos restent sur cet appareil : elles ne sont ni envoyées ni gardées.",
+            "starting": "Ouverture de la caméra…",
+            "noCamera": "Caméra indisponible : choisissez une photo du document.",
+            "aim": "Cadrez la page entière sur un fond contrasté.",
+            "found": "Bords repérés : prenez la photo.",
+            "take": "Prendre la photo",
+            "choose": "Choisir une photo",
+            "adjust": "Ajustez les coins sur les bords de la page (glisser, ou flèches du clavier).",
+            "corner": "Coin {n}",
+            "addPage": "Ajouter la page",
+            "retake": "Reprendre",
+            "page": "Page {n}",
+            "remove": "Retirer",
+            "cancel": "Annuler",
+            "finish": "Lire le document ({n} p.)",
+            "unreadable": "Cette photo ne peut pas être ouverte sur cet appareil.",
+            "cropFailed": "La page n'a pas pu être redressée : déplacez les coins et réessayez.",
+            "fileName": "document-photographie"
         }
     }
 }
