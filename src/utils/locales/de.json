@@ -109,7 +109,8 @@
             "security": "Sicherheit",
             "subscription": "Abonnement",
             "account": "Konto",
-            "transparency": "Transparenz"
+            "transparency": "Transparenz",
+            "legacy": "Dossier für meine Angehörigen"
         },
         "shortcuts": "Verknüpfungen",
         "subCaptions": {
@@ -7713,6 +7714,161 @@
             "unreadable": "Dieses Foto kann auf diesem Gerät nicht geöffnet werden.",
             "cropFailed": "Die Seite konnte nicht begradigt werden: Verschieben Sie die Ecken und versuchen Sie es erneut.",
             "fileName": "fotografiertes-dokument"
+        }
+    },
+    "legacyPage": {
+        "title": "Dossier für meine Angehörigen",
+        "subtitle": "Was Ihre Angehörigen wissen müssen und wo sie es finden, verschlüsselt auf Ihrem Gerät.",
+        "disclaimer": {
+            "title": "Dieses Dossier ist kein Testament",
+            "text": "Es zeigt, wo Ihre Unterlagen liegen und was Ihre Angehörigen tun müssen. Es ersetzt weder ein Testament noch einen Vorsorgeauftrag noch eine Patientenverfügung: Gültig sind nur die in gesetzlicher Form erstellten Originale. Notieren Sie keine Passwörter, PIN-Codes oder Wiederherstellungsphrasen."
+        },
+        "vault": {
+            "noVaultTitle": "Aktivieren Sie zuerst den Tresor",
+            "noVaultText": "Das Dossier wird auf Ihrem Gerät mit einem eigenen Schlüssel verschlüsselt, der durch den Schlüssel Ihres Tresors geschützt ist. Der Tresor ist kostenlos.",
+            "activate": "Tresor aktivieren",
+            "securityLink": "Sicherheitseinstellungen",
+            "lockedTitle": "Tresor auf diesem Gerät geschlossen",
+            "lockedText": "Öffnen Sie Ihren Tresor, um das Dossier zu lesen und zu bearbeiten.",
+            "unlock": "Tresor öffnen"
+        },
+        "start": {
+            "title": "Ihr Dossier vorbereiten",
+            "text": "Vierzehn Teile führen Sie: das Wichtigste, Originaldokumente, Konten, Vorsorge, Versicherungen und mehr. Gehen Sie in Ihrem Tempo vor.",
+            "create": "Mein Dossier erstellen",
+            "encrypted": "Der Inhalt wird verschlüsselt, bevor er Ihr Gerät verlässt: Wir können ihn nicht lesen."
+        },
+        "keyUnreadable": "Der Schlüssel dieses Dossiers lässt sich mit dem Tresor dieses Geräts nicht öffnen: Der Inhalt ist hier unlesbar und kann nicht bearbeitet werden. Sie können ihn noch löschen.",
+        "summary": {
+            "completeness": "{filled} / {total} Teile ausgefüllt",
+            "items": "{count} Eintrag | {count} Eintrag | {count} Einträge"
+        },
+        "intro": {
+            "title": "Einleitung",
+            "empty": "Noch keine Einleitung.",
+            "add": "Einleitung schreiben",
+            "edit": "Einleitung bearbeiten",
+            "label": "Einleitung",
+            "hint": "Ein paar Zeilen zum Lesen zuerst: wo anfangen, wen anrufen."
+        },
+        "section": {
+            "filled": "Ausgefüllt",
+            "toFill": "Zu ergänzen",
+            "add": "Hinzufügen",
+            "count": "{count} Eintrag | {count} Eintrag | {count} Einträge",
+            "empty": "Noch nichts."
+        },
+        "sections": {
+            "essentials": {
+                "label": "Das Wichtigste",
+                "hint": "Hinweise, die zuerst zu lesen sind, und die Person, die zuerst anzurufen ist."
+            },
+            "originals": {
+                "label": "Originaldokumente",
+                "hint": "Testament, Erbvertrag, Ehevertrag, Vorsorgeauftrag, Patientenverfügung: wo sie liegen und bei wem."
+            },
+            "accounts": {
+                "label": "Konten und Anlagen",
+                "hint": "Institute, Kontoarten, Referenzen, Inhaber und Vollmachten."
+            },
+            "pension": {
+                "label": "Vorsorge",
+                "hint": "AHV (Ausgleichskasse), BVG (Kasse, Versichertennummer), Säule 3a und 3b, und wo die Begünstigtenklausel liegt."
+            },
+            "insurance": {
+                "label": "Versicherungen",
+                "hint": "Gesellschaften, Arten, Policennummern, Fälligkeiten, Berater."
+            },
+            "property": {
+                "label": "Immobilien und Wohnen",
+                "hint": "Liegenschaften, Hypotheken, Mietvertrag, Schlüssel, Bankschliessfach."
+            },
+            "debts": {
+                "label": "Schulden und Forderungen",
+                "hint": "Kredite, Leasing, private Darlehen in beide Richtungen."
+            },
+            "contracts": {
+                "label": "Verträge und Abonnemente",
+                "hint": "Zu kündigen oder zu übernehmen, mit Kündigungsfristen."
+            },
+            "valuables": {
+                "label": "Wertgegenstände",
+                "hint": "Fahrzeuge, Gegenstände, Krypto (wo die Wiederherstellungsphrase liegt, nie die Phrase selbst)."
+            },
+            "digital": {
+                "label": "Digitales Leben",
+                "hint": "Online-Konten und was damit geschehen soll; Passwortmanager und sein Notfallzugang."
+            },
+            "people": {
+                "label": "Personen und Berater",
+                "hint": "Zu benachrichtigen: Familie, Arbeitgeber, Freunde; Notar, Treuhänder, Bankberater, Arzt."
+            },
+            "gifts": {
+                "label": "Gemachte Schenkungen",
+                "hint": "Datum, Empfänger, Betrag und Beleg."
+            },
+            "wishes": {
+                "label": "Wünsche",
+                "hint": "Bestattung, Organspende (Verweis auf das offizielle Register), Haustiere, persönliche Gegenstände."
+            },
+            "incapacity": {
+                "label": "Urteilsunfähigkeit",
+                "hint": "Vorsorgebeauftragte Person, Patientenverfügung, Hausarzt, was weiterlaufen muss."
+            }
+        },
+        "item": {
+            "edit": "«{title}» bearbeiten",
+            "delete": "«{title}» löschen",
+            "moveUp": "«{title}» nach oben",
+            "moveDown": "«{title}» nach unten",
+            "location": "Wo das Original liegt: {location}"
+        },
+        "editor": {
+            "createTitle": "Neuer Eintrag",
+            "editTitle": "Eintrag bearbeiten",
+            "fields": {
+                "section": "Teil",
+                "title": "Titel",
+                "location": "Wo das Original liegt",
+                "body": "Text"
+            },
+            "locationHint": "Ort, Ordner, Person oder Kanzlei, die das Original aufbewahrt.",
+            "bodyHint": "Was Ihre Angehörigen wissen oder tun müssen.",
+            "save": "Speichern"
+        },
+        "secret": {
+            "title": "Dieser Text sieht nach einem Geheimnis aus",
+            "text": "Das Dossier darf keine Zugangsgeheimnisse enthalten. Geben Sie stattdessen an, wo es aufbewahrt wird, oder verweisen Sie auf den Notfallzugang Ihres Passwortmanagers.",
+            "hints": {
+                "password": "ein Passwort oder ein PIN-Code",
+                "recoveryPhrase": "eine Wiederherstellungsphrase",
+                "iban": "eine IBAN",
+                "token": "ein Zugangsschlüssel oder Token"
+            }
+        },
+        "locked": "Auf diesem Gerät unlesbar",
+        "deleteItem": {
+            "title": "Diesen Eintrag löschen?",
+            "message": "«{title}» wird endgültig gelöscht.",
+            "confirm": "Löschen"
+        },
+        "deleteDossier": {
+            "action": "Dossier löschen",
+            "title": "Das ganze Dossier löschen?",
+            "message": "Das Dossier und alle Einträge werden endgültig gelöscht. Dies kann nicht rückgängig gemacht werden.",
+            "confirm": "Dossier löschen"
+        },
+        "errors": {
+            "sectionInvalid": "Wählen Sie einen Teil.",
+            "titleRequired": "Der Titel ist obligatorisch.",
+            "titleTooLong": "Der Titel darf höchstens {max} Zeichen lang sein.",
+            "bodyTooLong": "Der Text darf höchstens {max} Zeichen lang sein.",
+            "locationTooLong": "Der Ort darf höchstens {max} Zeichen lang sein.",
+            "introTooLong": "Die Einleitung darf höchstens {max} Zeichen lang sein.",
+            "itemsLimit": "Das Dossier hat bereits {max} Einträge, das Maximum."
+        },
+        "plan": {
+            "feature": "Das Dossier für meine Angehörigen vorbereiten"
         }
     }
 }

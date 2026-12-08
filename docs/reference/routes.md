@@ -59,6 +59,7 @@
 | `/app/friends`                                 | friends (Tabs Shell)                           |
 | `/app/planning/budgets/:publicId?`             | budgets                                        |
 | `/app/planning/objectifs/:publicId?`           | savings-goals                                  |
+| `/app/planning/dossier-proches`                | legacy (dossier chiffré, ouvert en démo)       |
 | `/app/patrimoine`                              | net-worth (vue d’ensemble, snapshots)          |
 | `/app/patrimoine/actifs/:publicId?`            | assets (véhicules, crypto, objets, épargne…)   |
 | `/app/patrimoine/immobilier/:publicId?`        | real-estate (liste des biens, fiche)           |

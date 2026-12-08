@@ -210,6 +210,10 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Les adresses de vos biens immobiliers et le lieu de rangement de vos objets de valeur</li>
                         <li class="mb-2">Les noms et coordonnées de vos tiers, numéros de TVA et IDE compris</li>
                         <li class="mb-2">Vos documents PDF et vos photos de justificatifs, contenu et nom du fichier</li>
+                        <li class="mb-2">
+                            Le contenu de votre dossier pour vos proches : il est chiffré sur votre appareil avec sa propre clé, elle-même
+                            protégée par la clé du Coffre, et nous ne pouvons pas le lire.
+                        </li>
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Les montants, dates, libellés et catégories ne sont pas chiffrés par le Coffre : ils servent aux calculs, aux

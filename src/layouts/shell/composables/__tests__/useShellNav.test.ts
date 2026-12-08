@@ -152,6 +152,18 @@ describe('idsFromPath', () => {
         });
     });
 
+    it('mappe le dossier pour les proches (app et démo)', () => {
+        expect(idsFromPath('/app/planning/dossier-proches')).toEqual({
+            openId: SHELL_NAV_IDS.planning,
+            activeId: SHELL_NAV_IDS.legacy
+        });
+        expect(idsFromPath('/demo/planning/dossier-proches')).toEqual({
+            openId: SHELL_NAV_IDS.planning,
+            activeId: SHELL_NAV_IDS.legacy
+        });
+        expect(SHELL_NAV_IDS.legacy).toBe('legacy');
+    });
+
     it('mappe les pages paramètres', () => {
         expect(idsFromPath(SETTINGS_PATHS.account)).toEqual({
             openId: SHELL_NAV_IDS.settings,

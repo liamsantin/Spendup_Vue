@@ -46,6 +46,7 @@ export { MagicWandIcon as RulesNavIcon } from '@solar-icons/vue/linear/magic-wan
 export { DocumentTextIcon as ContractsNavIcon } from '@solar-icons/vue/linear/document-text';
 export { PieChart2Icon as BudgetsNavIcon } from '@solar-icons/vue/linear/pie-chart-2';
 export { TargetIcon as GoalsNavIcon } from '@solar-icons/vue/linear/target';
+export { BookBookmarkIcon as LegacyNavIcon } from '@solar-icons/vue/linear/book-bookmark';
 export { ScaleIcon as WealthOverviewNavIcon } from '@solar-icons/vue/linear/scale';
 export { CaseMinimalisticIcon as AssetsNavIcon } from '@solar-icons/vue/linear/case-minimalistic';
 export { Chart2Icon as InvestmentsNavIcon } from '@solar-icons/vue/linear/chart-2';

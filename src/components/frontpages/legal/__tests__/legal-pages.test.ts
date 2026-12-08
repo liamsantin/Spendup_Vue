@@ -105,6 +105,12 @@ describe('pages légales', () => {
         expect(pages.dataProtection).toContain('un export par heure');
     });
 
+    it('annonce le chiffrement du dossier pour les proches (roadmap Transmission, phase 1)', () => {
+        expect(pages.dataProtection).toContain(
+            'Le contenu de votre dossier pour vos proches : il est chiffré sur votre appareil avec sa propre clé, elle-même protégée par la clé du Coffre, et nous ne pouvons pas le lire.'
+        );
+    });
+
     it('fixe le droit applicable, le for et la réserve de l’art. 100 CO dans les conditions', () => {
         expect(pages.terms).toContain('droit suisse');
         expect(pages.terms).toContain('Le for est');

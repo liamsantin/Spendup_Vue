@@ -48,6 +48,7 @@
 | Personal loans | [`features/personal-loans/contract.md`](features/personal-loans/contract.md)             |
 | Shared debts   | [`features/shared-debts/contract.md`](features/shared-debts/contract.md)                 |
 | Net worth      | [`features/net-worth/contract.md`](features/net-worth/contract.md)                       |
+| Legacy         | [`features/legacy/contract.md`](features/legacy/contract.md)                             |
 
 ## Règles d’évolution
 

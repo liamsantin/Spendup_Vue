@@ -2,7 +2,7 @@
 
 > Code : `src/features/vault/`  
 > Statut : active (étapes 5b, 5c et 5c bis : `publicId` client, version en chaîne) · Relu : 2026-11-09  
-> Voir aussi : `features/auth/contract.md`, `features/user-settings/contract.md`, `features/accounts/contract.md`, `features/tiers/contract.md`, `features/assets/contract.md`, `features/files/contract.md` · côté API : `Spendup_Api/Docs/Features/security/feature-vault.md`, `Docs/security/cartographie-chiffrement.md`
+> Voir aussi : `features/legacy/contract.md`, `features/auth/contract.md`, `features/user-settings/contract.md`, `features/accounts/contract.md`, `features/tiers/contract.md`, `features/assets/contract.md`, `features/files/contract.md` · côté API : `Spendup_Api/Docs/Features/security/feature-vault.md`, `Docs/security/cartographie-chiffrement.md`
 
 ## Boundaries
 
@@ -31,6 +31,8 @@ Le serveur ne fait aucune cryptographie. Le front chiffre des champs listés au 
 | Code de récupération | 8 × 4 caractères (alphabet sans 0/O/1/I/L), 130 bits, montré une fois ; normalisé (majuscules, sans tirets) avant PBKDF2               |
 
 Les octets de la DEK ne sont en mémoire que le temps d’un (dé)ballage, puis mis à zéro. Une DEK non extractible ne peut pas être ré-emballée depuis l’appareil : tout ré-emballage part d’un emballage serveur et d’un secret saisi.
+
+**Emballage de clés tierces** : `wrapKeyBytes(aad, bytes)` / `unwrapKeyBytes(aad, wrapped)` (store) emballent des octets bruts avec la DEK, au même format que l’emballage de la DEK (`base64url(iv ‖ chiffré ‖ tag)`, sans préfixe), sous l’AAD donnée ; `null` si le Coffre est fermé ou si l’emballage ne s’ouvre pas (jamais d’exception). Primitives `sealBytes` / `openBytes` dans `crypto.ts`. Seul usage : la clé du dossier pour les proches (`features/legacy/contract.md`, AAD `legacy_dossier:dk_wrapped_owner:<publicId>`) ; ses tables (`enc:d1:`) ne sont **pas** au catalogue.
 
 ## Catalogue (`catalog.ts`)
 
@@ -89,7 +91,7 @@ CSV des tiers et des fichiers : valeurs déchiffrées quand le Coffre est ouvert
 
 ## Tests
 
-`src/features/vault/__tests__/` : `crypto`, `recovery-code`, `recovery-rewrap` (dérivation par code, ré-emballage), `catalog` (AAD, périmètres), `migration` et `migration-tables` (multi-tables, changement d’offre, désactivation, 409), `file-content`, `vault-store`, `vault-store-lifecycle` (phrase, secours, remise à zéro, désactivation). `public-id` (format, relance sur 409). Par écran : `accounts`, `tiers`, `files` `__tests__/vault-fields.test.ts`.
+`src/features/vault/__tests__/` : `crypto`, `recovery-code`, `recovery-rewrap` (dérivation par code, ré-emballage), `catalog` (AAD, périmètres), `migration` et `migration-tables` (multi-tables, changement d’offre, désactivation, 409), `file-content`, `vault-store`, `vault-store-lifecycle` (phrase, secours, remise à zéro, désactivation), `vault-store-key-wrap` (emballage de clés tierces). `public-id` (format, relance sur 409). Par écran : `accounts`, `tiers`, `files` `__tests__/vault-fields.test.ts`.
 
 ## Limites connues (5c)
 

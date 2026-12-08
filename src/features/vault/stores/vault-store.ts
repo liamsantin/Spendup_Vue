@@ -15,7 +15,9 @@ import {
     ibanFingerprint,
     importVaultKeys,
     isCipher,
+    openBytes,
     rewrapDek,
+    sealBytes,
     unwrapDekWithRecoveryCode,
     unwrapDekWithSecret,
     VaultCryptoError,
@@ -431,6 +433,35 @@ export const useVaultStore = defineStore('vault', () => {
     }
 
     /**
+     * Emballe les octets bruts d'une clé tierce par la DEK (AES-GCM, AAD donnée) : `base64url(iv || chiffré || tag)`.
+     * Hors catalogue : la clé emballée appartient à un autre module (clé du dossier pour les proches), jamais migrée.
+     * L'état serveur est relu s'il est ancien : des clés d'un Coffre remis à zéro ailleurs n'emballent plus rien.
+     * @param aad AAD liée à la ligne qui garde l'emballage (`table:colonne:publicId`).
+     * @param bytes Octets de la clé (non modifiés ; à effacer par l'appelant).
+     * @returns L'emballage, ou `null` si le Coffre est fermé sur cet appareil.
+     */
+    async function wrapKeyBytes(aad: string, bytes: Uint8Array): Promise<string | null> {
+        if (!(await ensureReady())) return null;
+        await ensureStatus();
+        const current = keys.value;
+        if (!current) return null;
+        return sealBytes(current.dek, aad, bytes);
+    }
+
+    /**
+     * Déballe les octets d'une clé emballée par `wrapKeyBytes`. Ne lance jamais.
+     * @param aad AAD utilisée à l'emballage.
+     * @param wrapped Emballage reçu du serveur.
+     * @returns Les octets (à importer puis effacer), ou `null` si le Coffre est fermé ou si l'emballage ne s'ouvre pas
+     * avec cette DEK (autre Coffre, AAD différente, contenu altéré).
+     */
+    async function unwrapKeyBytes(aad: string, wrapped: string): Promise<Uint8Array<ArrayBuffer> | null> {
+        const current = await ensureReady();
+        if (!current) return null;
+        return openBytes(current.dek, aad, wrapped);
+    }
+
+    /**
      * Migration silencieuse en arrière-plan si des éléments restent et que le Coffre est ouvert.
      * Une seule exécution à la fois ; les erreurs réseau sont gardées dans `migration.error`.
      */
@@ -650,6 +681,8 @@ export const useVaultStore = defineStore('vault', () => {
         decryptFile,
         sealLocalText,
         openLocalText,
+        wrapKeyBytes,
+        unwrapKeyBytes,
         runMigration,
         startBackgroundMigration,
         rewrapForPassword,

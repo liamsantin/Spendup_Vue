@@ -165,6 +165,11 @@ const AppRoutes: RouteRecordRaw = {
             component: () => import('@/views/app/planning/objectifs/AppSavingsGoalsPage.vue')
         },
         {
+            name: 'AppLegacy',
+            path: 'planning/dossier-proches',
+            component: () => import('@/views/app/planning/dossier-proches/AppLegacyPage.vue')
+        },
+        {
             name: 'AppWealthOverview',
             path: 'patrimoine',
             component: () => import('@/views/app/patrimoine/AppWealthOverviewPage.vue')

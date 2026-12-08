@@ -12,7 +12,8 @@ const mocks = vi.hoisted(() => ({
     downloadZip: vi.fn(),
     loadPdf: vi.fn(),
     demo: { active: false },
-    stepUp: vi.fn()
+    stepUp: vi.fn(),
+    legacyKey: vi.fn()
 }));
 
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
@@ -27,6 +28,7 @@ vi.mock('@/features/vault/stores/vault-store', () => ({
         decrypt: mocks.decrypt
     })
 }));
+vi.mock('@/features/legacy/stores/legacy-store', () => ({ useLegacyStore: () => ({ exportKey: mocks.legacyKey }) }));
 // Mock complet : le vrai module tire la synchro de l'app de bureau, et avec elle l'i18n.
 vi.mock('@/features/files/content', () => ({
     FileContentElsewhereError: class extends Error {
@@ -44,6 +46,7 @@ vi.mock('@/features/user-settings/account-export/bundle', async (importOriginal)
 }));
 
 import { useAccountExport } from '@/features/user-settings/composables/useAccountExport';
+import { generateDossierKeyBytes, importDossierKey, sealField } from '@/features/legacy/crypto';
 
 type State = ReturnType<typeof useAccountExport>;
 
@@ -93,6 +96,7 @@ describe('useAccountExport', () => {
         mocks.ensureReady.mockResolvedValue({ dek: {} });
         mocks.decrypt.mockResolvedValue({ ok: true, value: 'CH93' });
         mocks.loadPdf.mockResolvedValue(new Blob(['%PDF-1.7']));
+        mocks.legacyKey.mockResolvedValue(null);
     });
 
     it('demande l’export avec step-up, déchiffre et télécharge le ZIP', async () => {
@@ -165,6 +169,29 @@ describe('useAccountExport', () => {
 
         expect(state.error.value).toBeNull();
         expect(mocks.downloadZip).not.toHaveBeenCalled();
+    });
+    it('textes du dossier (enc:d1:) : déchiffrés avec la clé du dossier, comptés avec ceux du Coffre', async () => {
+        const dk = await importDossierKey(generateDossierKeyBytes());
+        const itemId = '0b7f5f0e-1c55-4f7e-8a51-3a2e9d6b1f01';
+        const title = await sealField(dk, 'legacy_item', 'title', itemId, 'Titre');
+        const body = await sealField(dk, 'legacy_item', 'body', 'ffffffff-1c55-4f7e-8a51-3a2e9d6b1f01', 'Autre');
+        mocks.exportAccount.mockResolvedValue({
+            ...sample,
+            tables: { ...sample.tables, legacy_item: [{ public_id: itemId, title, body }] }
+        });
+        mocks.legacyKey.mockResolvedValue(dk);
+        const state = mountComposable();
+        await state.run();
+
+        expect(mocks.legacyKey).toHaveBeenCalledOnce();
+        expect(state.stats.value).toEqual({ decrypted: 2, unreadable: 1 });
+        expect(state.state.value).toBe('done');
+    });
+
+    it('sans texte du dossier : la clé du dossier n’est pas demandée', async () => {
+        const state = mountComposable();
+        await state.run();
+        expect(mocks.legacyKey).not.toHaveBeenCalled();
     });
 
     it('mode démo : export local, sans API ni Coffre', async () => {

@@ -109,7 +109,8 @@
             "security": "Sicurezza",
             "subscription": "Abbonamento",
             "account": "Account",
-            "transparency": "Trasparenza"
+            "transparency": "Trasparenza",
+            "legacy": "Dossier per i miei cari"
         },
         "shortcuts": "Scorciatoie",
         "subCaptions": {
@@ -7713,6 +7714,161 @@
             "unreadable": "Questa foto non può essere aperta su questo dispositivo.",
             "cropFailed": "Non è stato possibile raddrizzare la pagina: sposti gli angoli e riprovi.",
             "fileName": "documento-fotografato"
+        }
+    },
+    "legacyPage": {
+        "title": "Dossier per i miei cari",
+        "subtitle": "Ciò che i vostri cari dovranno sapere e dove trovarlo, cifrato sul vostro dispositivo.",
+        "disclaimer": {
+            "title": "Questo dossier non è un testamento",
+            "text": "Indica dove si trovano i vostri documenti e cosa dovranno fare i vostri cari. Non sostituisce né un testamento, né un mandato precauzionale, né direttive anticipate: fanno fede solo gli originali redatti nelle forme legali. Non annotate password, codici PIN o frasi di recupero."
+        },
+        "vault": {
+            "noVaultTitle": "Attivate prima la Cassaforte",
+            "noVaultText": "Il dossier è cifrato sul vostro dispositivo con una chiave propria, protetta da quella della vostra Cassaforte. La Cassaforte è gratuita.",
+            "activate": "Attivare la Cassaforte",
+            "securityLink": "Impostazioni di sicurezza",
+            "lockedTitle": "Cassaforte chiusa su questo dispositivo",
+            "lockedText": "Aprite la vostra Cassaforte per leggere e modificare il dossier.",
+            "unlock": "Aprire la Cassaforte"
+        },
+        "start": {
+            "title": "Preparare il vostro dossier",
+            "text": "Quattordici parti vi guidano: l’essenziale, i documenti originali, i conti, la previdenza, le assicurazioni e il resto. Procedete al vostro ritmo.",
+            "create": "Creare il mio dossier",
+            "encrypted": "Il contenuto è cifrato prima di lasciare il vostro dispositivo: non possiamo leggerlo."
+        },
+        "keyUnreadable": "La chiave di questo dossier non si apre con la Cassaforte di questo dispositivo: il contenuto è illeggibile qui e non può essere modificato. Potete ancora eliminarlo.",
+        "summary": {
+            "completeness": "{filled} / {total} parti compilate",
+            "items": "{count} elemento | {count} elemento | {count} elementi"
+        },
+        "intro": {
+            "title": "Introduzione",
+            "empty": "Nessuna introduzione per ora.",
+            "add": "Scrivere un’introduzione",
+            "edit": "Modificare l’introduzione",
+            "label": "Introduzione",
+            "hint": "Qualche riga da leggere per prima: da dove cominciare, chi chiamare."
+        },
+        "section": {
+            "filled": "Compilata",
+            "toFill": "Da completare",
+            "add": "Aggiungere",
+            "count": "{count} elemento | {count} elemento | {count} elementi",
+            "empty": "Ancora niente."
+        },
+        "sections": {
+            "essentials": {
+                "label": "L’essenziale",
+                "hint": "Le istruzioni da leggere per prime e la persona da chiamare per prima."
+            },
+            "originals": {
+                "label": "Documenti originali",
+                "hint": "Testamento, contratto successorio, contratto di matrimonio, mandato precauzionale, direttive anticipate: dove sono, presso chi."
+            },
+            "accounts": {
+                "label": "Conti e investimenti",
+                "hint": "Istituti, tipi di conto, riferimenti, titolari e procure."
+            },
+            "pension": {
+                "label": "Previdenza",
+                "hint": "AVS (cassa di compensazione), LPP (cassa, numero d’assicurato), pilastro 3a e 3b, e dove si trova la clausola beneficiaria."
+            },
+            "insurance": {
+                "label": "Assicurazioni",
+                "hint": "Compagnie, tipi, numeri di polizza, scadenze, agenti."
+            },
+            "property": {
+                "label": "Immobili e alloggio",
+                "hint": "Beni, ipoteche, contratto di locazione, chiavi, cassetta di sicurezza."
+            },
+            "debts": {
+                "label": "Debiti e crediti",
+                "hint": "Crediti, leasing, prestiti tra privati nei due sensi."
+            },
+            "contracts": {
+                "label": "Contratti e abbonamenti",
+                "hint": "Da disdire o da riprendere, con i termini di disdetta."
+            },
+            "valuables": {
+                "label": "Oggetti di valore",
+                "hint": "Veicoli, oggetti, cripto (dove è riposta la frase di recupero, mai la frase stessa)."
+            },
+            "digital": {
+                "label": "Vita digitale",
+                "hint": "Account online e cosa desiderate farne; gestore di password e il suo accesso d’emergenza."
+            },
+            "people": {
+                "label": "Persone e consulenti",
+                "hint": "Da avvisare: famiglia, datore di lavoro, amici; notaio, fiduciario, consulente bancario, medico."
+            },
+            "gifts": {
+                "label": "Donazioni fatte",
+                "hint": "Data, beneficiario, importo e giustificativo."
+            },
+            "wishes": {
+                "label": "Volontà",
+                "hint": "Funerale, donazione di organi (rinvio al registro ufficiale), animali, oggetti personali."
+            },
+            "incapacity": {
+                "label": "Incapacità",
+                "hint": "Mandatario, direttive anticipate, medico curante, ciò che deve continuare."
+            }
+        },
+        "item": {
+            "edit": "Modificare «{title}»",
+            "delete": "Eliminare «{title}»",
+            "moveUp": "Spostare «{title}» in alto",
+            "moveDown": "Spostare «{title}» in basso",
+            "location": "Dove trovare l’originale: {location}"
+        },
+        "editor": {
+            "createTitle": "Nuovo elemento",
+            "editTitle": "Modificare l’elemento",
+            "fields": {
+                "section": "Parte",
+                "title": "Titolo",
+                "location": "Dove trovare l’originale",
+                "body": "Testo"
+            },
+            "locationHint": "Luogo, classificatore, persona o studio che conserva l’originale.",
+            "bodyHint": "Ciò che i vostri cari devono sapere o fare.",
+            "save": "Salvare"
+        },
+        "secret": {
+            "title": "Questo testo sembra un segreto",
+            "text": "Il dossier non deve contenere alcun segreto d’accesso. Indicate piuttosto dove è riposto, o rinviate all’accesso d’emergenza del vostro gestore di password.",
+            "hints": {
+                "password": "una password o un codice PIN",
+                "recoveryPhrase": "una frase di recupero",
+                "iban": "un IBAN",
+                "token": "una chiave o un token d’accesso"
+            }
+        },
+        "locked": "Illeggibile su questo dispositivo",
+        "deleteItem": {
+            "title": "Eliminare questo elemento?",
+            "message": "«{title}» sarà eliminato definitivamente.",
+            "confirm": "Eliminare"
+        },
+        "deleteDossier": {
+            "action": "Eliminare il dossier",
+            "title": "Eliminare tutto il dossier?",
+            "message": "Il dossier e tutti i suoi elementi saranno eliminati definitivamente. Questa azione non può essere annullata.",
+            "confirm": "Eliminare il dossier"
+        },
+        "errors": {
+            "sectionInvalid": "Scegliete una parte.",
+            "titleRequired": "Il titolo è obbligatorio.",
+            "titleTooLong": "Il titolo non deve superare {max} caratteri.",
+            "bodyTooLong": "Il testo non deve superare {max} caratteri.",
+            "locationTooLong": "Il luogo non deve superare {max} caratteri.",
+            "introTooLong": "L’introduzione non deve superare {max} caratteri.",
+            "itemsLimit": "Il dossier conta già {max} elementi, il massimo."
+        },
+        "plan": {
+            "feature": "Preparare il dossier per i miei cari"
         }
     }
 }

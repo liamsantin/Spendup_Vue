@@ -1,4 +1,6 @@
 import { seedDemoFamily, type DemoFamily } from '@/features/demo/family';
+import { seedDemoLegacyDossier } from '@/features/demo/legacy-seed';
+import type { LegacyDossier } from '@/features/legacy/types';
 import type { Alias } from '@/features/aliases/types';
 import type { ImportTemplate } from '@/features/imports/types';
 import type { DemoImportJob } from '@/features/demo/imports/routes';
@@ -133,6 +135,8 @@ export type DemoDb = {
     importFiles: Record<string, Uint8Array>;
     /** Événements d'agenda saisis, posés autour du mois courant (pas décalés avec le reste). */
     calendarEvents: DemoCalendarEvent[];
+    /** Dossier pour les proches de Sacha, en clair (codec identité de la démo) ; `null` après sa suppression. */
+    legacyDossier: LegacyDossier | null;
 };
 
 const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -903,6 +907,7 @@ export function createDemoDb(): DemoDb {
         ...recurring,
         friendsDirectory,
         family: seedDemoFamily(),
+        legacyDossier: seedDemoLegacyDossier(),
         ...wealth,
         files: [],
         fileBlobs: {},
@@ -1148,7 +1153,8 @@ export function slideDemoDb(source: DemoDb, now?: Date): DemoDb {
         'importTemplates',
         'importFiles',
         'calendarEvents',
-        'family'
+        'family',
+        'legacyDossier'
     ]);
     const slid: Record<string, unknown> = { ...source };
     for (const key of Object.keys(slid)) {

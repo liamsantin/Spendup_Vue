@@ -25,6 +25,7 @@ import { mortgageRemainingFor, routeWealth } from '@/features/demo/wealth';
 import { routeTax } from '@/features/demo/tax';
 import { routeCalendar } from '@/features/demo/calendar';
 import { routeFamily } from '@/features/demo/family';
+import { routeLegacy } from '@/features/demo/legacy';
 import { routeImports } from '@/features/demo/imports/routes';
 import { routeReimbursements } from '@/features/demo/reimbursements';
 import { buildInternalTransfer, detectInternalTransfers, linkInternalTransfer, unlinkInternalTransfer } from '@/features/demo/flows';
@@ -208,6 +209,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (calendar) return calendar;
     const family = routeFamily(method, path, body);
     if (family) return family;
+    const legacy = routeLegacy(method, path, body);
+    if (legacy) return legacy;
     const imports = routeImports(method, path, body, query);
     if (imports) return imports;
     const wealth = routeWealth(method, path, query, body);

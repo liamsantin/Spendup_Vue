@@ -6,6 +6,7 @@ import { demoActive } from '@/features/demo/session';
 import { BUDGETS_PATHS } from '@/features/budgets/paths';
 import { IMPORTS_PATHS } from '@/features/imports/paths';
 import { SAVINGS_GOALS_PATHS } from '@/features/savings-goals/paths';
+import { LEGACY_PATHS } from '@/features/legacy/paths';
 import { NET_WORTH_PATHS } from '@/features/net-worth/paths';
 import { ASSETS_PATHS } from '@/features/assets/paths';
 import { REAL_ESTATE_PATHS } from '@/features/real-estate/paths';
@@ -47,6 +48,7 @@ import {
     FriendsNavIcon,
     GestionNavIcon,
     GoalsNavIcon,
+    LegacyNavIcon,
     HouseholdNavIcon,
     ImportNavIcon,
     NetworkNavIcon,
@@ -111,6 +113,7 @@ export const SHELL_NAV_IDS = {
     planning: 'planning',
     budgets: 'budgets',
     goals: 'goals',
+    legacy: 'legacy',
     wealth: 'wealth',
     wealthOverview: 'wealth-overview',
     assets: 'assets',
@@ -202,6 +205,9 @@ export function idsFromPath(path: string): { openId: string | null; activeId: st
     }
     if (pathIs(path, SAVINGS_GOALS_PATHS.list)) {
         return { openId: SHELL_NAV_IDS.planning, activeId: SHELL_NAV_IDS.goals };
+    }
+    if (pathIs(path, LEGACY_PATHS.dossier)) {
+        return { openId: SHELL_NAV_IDS.planning, activeId: SHELL_NAV_IDS.legacy };
     }
     if (pathIs(path, FORECASTS_PATH)) {
         return { openId: SHELL_NAV_IDS.planning, activeId: SHELL_NAV_IDS.forecasts };
@@ -343,7 +349,8 @@ export function useShellNav() {
         live(SHELL_NAV_IDS.budgets, t('nav.items.budgets'), BudgetsNavIcon, BUDGETS_PATHS.list),
         live(SHELL_NAV_IDS.goals, t('nav.items.goals'), GoalsNavIcon, SAVINGS_GOALS_PATHS.list),
         live(SHELL_NAV_IDS.forecasts, t('nav.items.forecasts'), ForecastsNavIcon, FORECASTS_PATH),
-        live(SHELL_NAV_IDS.tax, t('nav.items.tax'), TaxNavIcon, TAX_BASE)
+        live(SHELL_NAV_IDS.tax, t('nav.items.tax'), TaxNavIcon, TAX_BASE),
+        live(SHELL_NAV_IDS.legacy, t('nav.items.legacy'), LegacyNavIcon, LEGACY_PATHS.dossier)
     ]);
 
     /* Calculateurs ponctuels : on les ouvre quand on en a besoin, hors du suivi quotidien. */

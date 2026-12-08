@@ -27,6 +27,7 @@ import { useImportsStore } from '@/features/imports/stores/imports-store';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { useBudgetsStore } from '@/features/budgets/stores/budgets-store';
 import { useSavingsGoalsStore } from '@/features/savings-goals/stores/savings-goals-store';
+import { useLegacyStore } from '@/features/legacy/stores/legacy-store';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import { useRecurringSuggestionsStore } from '@/features/recurring-payments/stores/recurring-suggestions-store';
 import { useFilesStore } from '@/features/files/stores/files-store';
@@ -224,6 +225,8 @@ export function createAuthSession() {
         useRecurringSuggestionsStore().reset();
         useBudgetsStore().reset();
         useSavingsGoalsStore().reset();
+        // dossier pour les proches : contenu déchiffré et clé du dossier oubliés avec la session
+        useLegacyStore().reset();
         useFilesStore().reset();
         // texte des documents gardé pour la recherche : effacé à la déconnexion, comme la clé du Coffre (lot 4, D2)
         void useFileContentIndexStore().clear();

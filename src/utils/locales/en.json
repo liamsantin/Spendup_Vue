@@ -109,7 +109,8 @@
             "security": "Security",
             "subscription": "Subscription",
             "account": "Account",
-            "transparency": "Transparency"
+            "transparency": "Transparency",
+            "legacy": "File for my loved ones"
         },
         "shortcuts": "Shortcuts",
         "subCaptions": {
@@ -7680,6 +7681,161 @@
             "unreadable": "This photo cannot be opened on this device.",
             "cropFailed": "The page could not be straightened: move the corners and try again.",
             "fileName": "photographed-document"
+        }
+    },
+    "legacyPage": {
+        "title": "File for my loved ones",
+        "subtitle": "What your loved ones will need to know and where to find it, encrypted on your device.",
+        "disclaimer": {
+            "title": "This file is not a will",
+            "text": "It shows where your documents are and what your loved ones will need to do. It does not replace a will, a lasting power of attorney or an advance directive: only originals made in the legal form are valid. Do not write down any password, PIN or recovery phrase."
+        },
+        "vault": {
+            "noVaultTitle": "Activate the Vault first",
+            "noVaultText": "The file is encrypted on your device with its own key, protected by your Vault key. The Vault is free.",
+            "activate": "Activate the Vault",
+            "securityLink": "Security settings",
+            "lockedTitle": "Vault locked on this device",
+            "lockedText": "Open your Vault to read and edit the file.",
+            "unlock": "Open the Vault"
+        },
+        "start": {
+            "title": "Prepare your file",
+            "text": "Fourteen sections guide you: essentials, original documents, accounts, pensions, insurance and more. Go at your own pace.",
+            "create": "Create my file",
+            "encrypted": "The content is encrypted before it leaves your device: we cannot read it."
+        },
+        "keyUnreadable": "The key of this file does not open with the Vault on this device: its content is unreadable here and cannot be edited. You can still delete it.",
+        "summary": {
+            "completeness": "{filled} / {total} sections filled",
+            "items": "{count} item | {count} item | {count} items"
+        },
+        "intro": {
+            "title": "Introduction",
+            "empty": "No introduction yet.",
+            "add": "Write an introduction",
+            "edit": "Edit the introduction",
+            "label": "Introduction",
+            "hint": "A few lines to read first: where to start, whom to call."
+        },
+        "section": {
+            "filled": "Filled",
+            "toFill": "To complete",
+            "add": "Add",
+            "count": "{count} item | {count} item | {count} items",
+            "empty": "Nothing yet."
+        },
+        "sections": {
+            "essentials": {
+                "label": "Essentials",
+                "hint": "Instructions to read first and the person to call first."
+            },
+            "originals": {
+                "label": "Original documents",
+                "hint": "Will, inheritance contract, marriage contract, lasting power of attorney, advance directive: where they are and who holds them."
+            },
+            "accounts": {
+                "label": "Accounts and investments",
+                "hint": "Institutions, account types, references, holders and powers of attorney."
+            },
+            "pension": {
+                "label": "Pensions",
+                "hint": "AHV/AVS (compensation office), BVG/LPP (fund, insured number), pillar 3a and 3b, and where the beneficiary clause is."
+            },
+            "insurance": {
+                "label": "Insurance",
+                "hint": "Companies, types, policy numbers, renewal dates, agents."
+            },
+            "property": {
+                "label": "Property and housing",
+                "hint": "Properties, mortgages, lease, keys, safe deposit box."
+            },
+            "debts": {
+                "label": "Debts and receivables",
+                "hint": "Loans, leasing, private loans in both directions."
+            },
+            "contracts": {
+                "label": "Contracts and subscriptions",
+                "hint": "To cancel or take over, with notice periods."
+            },
+            "valuables": {
+                "label": "Valuables",
+                "hint": "Vehicles, objects, crypto (where the recovery phrase is kept, never the phrase itself)."
+            },
+            "digital": {
+                "label": "Digital life",
+                "hint": "Online accounts and what you want done with them; password manager and its emergency access."
+            },
+            "people": {
+                "label": "People and advisers",
+                "hint": "To notify: family, employer, friends; notary, fiduciary, bank adviser, doctor."
+            },
+            "gifts": {
+                "label": "Gifts made",
+                "hint": "Date, recipient, amount and supporting document."
+            },
+            "wishes": {
+                "label": "Wishes",
+                "hint": "Funeral, organ donation (refer to the official register), pets, personal belongings."
+            },
+            "incapacity": {
+                "label": "Incapacity",
+                "hint": "Attorney, advance directive, family doctor, what must continue."
+            }
+        },
+        "item": {
+            "edit": "Edit “{title}”",
+            "delete": "Delete “{title}”",
+            "moveUp": "Move “{title}” up",
+            "moveDown": "Move “{title}” down",
+            "location": "Where to find the original: {location}"
+        },
+        "editor": {
+            "createTitle": "New item",
+            "editTitle": "Edit item",
+            "fields": {
+                "section": "Section",
+                "title": "Title",
+                "location": "Where to find the original",
+                "body": "Text"
+            },
+            "locationHint": "Place, binder, person or office that keeps the original.",
+            "bodyHint": "What your loved ones need to know or do.",
+            "save": "Save"
+        },
+        "secret": {
+            "title": "This text looks like a secret",
+            "text": "The file must not contain any access secret. Say where it is kept instead, or refer to the emergency access of your password manager.",
+            "hints": {
+                "password": "a password or PIN",
+                "recoveryPhrase": "a recovery phrase",
+                "iban": "an IBAN",
+                "token": "an access key or token"
+            }
+        },
+        "locked": "Unreadable on this device",
+        "deleteItem": {
+            "title": "Delete this item?",
+            "message": "“{title}” will be permanently deleted.",
+            "confirm": "Delete"
+        },
+        "deleteDossier": {
+            "action": "Delete the file",
+            "title": "Delete the whole file?",
+            "message": "The file and all its items will be permanently deleted. This cannot be undone.",
+            "confirm": "Delete the file"
+        },
+        "errors": {
+            "sectionInvalid": "Choose a section.",
+            "titleRequired": "The title is required.",
+            "titleTooLong": "The title must not exceed {max} characters.",
+            "bodyTooLong": "The text must not exceed {max} characters.",
+            "locationTooLong": "The place must not exceed {max} characters.",
+            "introTooLong": "The introduction must not exceed {max} characters.",
+            "itemsLimit": "The file already has {max} items, the maximum."
+        },
+        "plan": {
+            "feature": "Prepare the file for my loved ones"
         }
     }
 }
