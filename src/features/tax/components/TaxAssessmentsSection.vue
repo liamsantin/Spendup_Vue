@@ -252,7 +252,7 @@ async function readPdf(event: Event) {
     error.value = '';
     readNotes.value = [];
     try {
-        const read = await readAssessmentPdf(file);
+        const read = await readAssessmentPdf(file, { locale: locale.value });
         if (!read) {
             readNotes.value = [{ text: t('taxPage.assessments.read.unknown'), warn: true }];
             return;
@@ -431,7 +431,7 @@ watch(() => props.publicId, load);
                 <input
                     ref="pdfInput"
                     type="file"
-                    accept="application/pdf,.pdf"
+                    accept="application/pdf,.pdf,image/*"
                     :aria-label="t('taxPage.assessments.read.button')"
                     class="d-none"
                     data-test="tax-assessment-pdf-input"

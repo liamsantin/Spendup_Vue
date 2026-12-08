@@ -51,6 +51,8 @@ export type RecurringDue = {
     status: string;
     transactionPublicId: string | null;
     notes: string | null;
+    /** Référence de paiement de la facture (QRR ou SCOR, compacte), ou absente. */
+    paymentReference?: string | null;
 };
 
 /** Ligne de la vue Échéances : une échéance et le modèle qui la porte. */
@@ -235,6 +237,8 @@ export type CreateRecurringExpensePayload = {
     priceChanges: RecurringPriceChange[];
     /** Création d'une récurrence du foyer. Absent ou faux : personnelle. */
     family?: boolean;
+    /** Création seulement : référence de paiement (QRR ou SCOR) posée sur la première échéance. */
+    paymentReference?: string;
 };
 
 export type UpdateRecurringExpensePayload = CreateRecurringExpensePayload;

@@ -56,6 +56,8 @@ export type Tier = {
     phone: string | null;
     /** Toujours une URL absolue `https://…` ou `http://…` en réponse. */
     website: string | null;
+    /** IBAN compact (créancier d'une QR-facture), ou `null`. */
+    iban?: string | null;
     notes: string | null;
     /** Ordre stable (ordre de l’énumération). */
     roles: TierRole[];
@@ -96,6 +98,8 @@ export type TierWritePayload = {
     email: string | null;
     phone: string | null;
     website: string | null;
+    /** IBAN (clé contrôlée par l'API), ou `null`. */
+    iban?: string | null;
     notes: string | null;
     roles: TierRole[];
     person: TierPersonPayload | null;

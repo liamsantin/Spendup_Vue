@@ -179,3 +179,9 @@ export const TRANSACTION_FILES_MAX = 5;
 export const FILE_ALREADY_LINKED_MESSAGE = 'Fichier déjà lié.';
 export const TRANSACTION_MAX_FILES_MESSAGE = 'Une transaction accepte au plus 5 fichiers.';
 export const TRANSACTION_ASSET_ALREADY_LINKED_MESSAGE = 'Cette transaction est déjà liée à un autre actif.';
+
+/** Commerçant lu sur un ticket, pour proposer tier et catégorie. */
+export type ReceiptSuggestionPayload = { accountPublicId: string; merchant: string; amount: number | null };
+
+/** Tier et catégorie proposés (ou `null`). */
+export type ReceiptSuggestion = { tierPublicId: string | null; categoryPublicId: string | null };

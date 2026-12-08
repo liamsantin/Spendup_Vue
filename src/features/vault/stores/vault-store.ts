@@ -37,6 +37,9 @@ export type VaultUnlockOutcome = 'unlocked' | 'absent' | 'already' | 'failed' | 
 /** Au-delà, l’état serveur est relu avant de chiffrer : un autre appareil a pu remettre le Coffre à zéro ou le désactiver. */
 export const VAULT_STATUS_MAX_AGE_MS = 5 * 60_000;
 
+/** Colonne (AAD seulement, hors catalogue) du texte d'un fichier gardé sur l'appareil pour la recherche. */
+const LOCAL_TEXT_COLUMN = 'content_index';
+
 /** Étapes de la désactivation, pour l’affichage. */
 export type VaultDisableStep = 'idle' | 'disabling' | 'decrypting' | 'deleting' | 'done';
 
@@ -409,6 +412,25 @@ export const useVaultStore = defineStore('vault', () => {
     }
 
     /**
+     * Chiffre un texte gardé seulement sur l'appareil pour un fichier du Coffre (index de recherche, lot 4 D2), lié à
+     * `file:content_index:<publicId>`. Aucune colonne serveur : pas de passage par le catalogue.
+     * @returns Le chiffré, ou `null` si le Coffre est fermé (le texte n'est alors pas gardé).
+     */
+    async function sealLocalText(publicId: string, plaintext: string): Promise<string | null> {
+        const current = await ensureReady();
+        if (!current) return null;
+        return encryptField(current.dek, 'file', LOCAL_TEXT_COLUMN, publicId, plaintext);
+    }
+
+    /** Déchiffre un texte de `sealLocalText` ; `null` si le Coffre est fermé ou la clé différente. */
+    async function openLocalText(publicId: string, sealed: string): Promise<string | null> {
+        const current = await ensureReady();
+        if (!current) return null;
+        const result = await decryptField(current.dek, 'file', LOCAL_TEXT_COLUMN, publicId, sealed);
+        return result.ok ? result.value : null;
+    }
+
+    /**
      * Migration silencieuse en arrière-plan si des éléments restent et que le Coffre est ouvert.
      * Une seule exécution à la fois ; les erreurs réseau sont gardées dans `migration.error`.
      */
@@ -626,6 +648,8 @@ export const useVaultStore = defineStore('vault', () => {
         fingerprint,
         encryptFile,
         decryptFile,
+        sealLocalText,
+        openLocalText,
         runMigration,
         startBackgroundMigration,
         rewrapForPassword,

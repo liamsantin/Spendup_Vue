@@ -21,6 +21,7 @@
         "allow-oauth-loopback-wait",
         "allow-oauth-loopback-cancel",
         "allow-google-exchange-code",
-        "allow-local-files"
+        "allow-local-files",
+        "allow-native-ocr"
     ]
 }

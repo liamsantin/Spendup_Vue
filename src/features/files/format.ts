@@ -1,4 +1,4 @@
-import { matchesSearchTokens } from '@/utils/helpers/text-search';
+import { foldSearchText, matchesSearchTokens } from '@/utils/helpers/text-search';
 import {
     FILE_LINKED_MESSAGE_PREFIX,
     FILE_QUOTA_EXCEEDED_MESSAGE,
@@ -50,10 +50,20 @@ export function fileSearchHaystack(file: FileDto): string {
     return [file.nameOriginal, file.description ?? '', file.documentDate ?? ''].join(' ');
 }
 
-export function matchesFileSearch(file: FileDto, needle: string): boolean {
+/**
+ * Chaque mot cherché figure dans le nom, la description, la date ou, s'il est indexé sur l'appareil, le contenu du
+ * document (lot 4, D2).
+ * @param foldedContent Texte du document déjà passé par `foldSearchText` (index local), ou `null`.
+ */
+export function matchesFileSearch(file: FileDto, needle: string, foldedContent: string | null = null): boolean {
     const term = needle.trim().slice(0, FILE_SEARCH_MAX);
     if (!term) return true;
-    return matchesSearchTokens(fileSearchHaystack(file), term);
+    if (!foldedContent) return matchesSearchTokens(fileSearchHaystack(file), term);
+    const hay = foldSearchText(fileSearchHaystack(file));
+    return foldSearchText(term)
+        .split(/\s+/)
+        .filter(Boolean)
+        .every((token) => hay.includes(token) || foldedContent.includes(token));
 }
 
 function createdStamp(file: FileDto): number {

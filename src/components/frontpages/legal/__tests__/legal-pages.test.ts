@@ -37,7 +37,35 @@ describe('pages légales', () => {
         const text = pages.dataProtection.replace(/\s+/g, ' ');
         expect(text).toContain('photos de justificatifs');
         expect(text).toContain('position GPS comprise');
-        expect(text).toContain('la photo n’est envoyée à personne pour cela');
+        expect(text).toContain('Ni la photo ni le document ne sont envoyés à personne pour cela');
+    });
+
+    it('annonce chaque type de document lu sur l’appareil, et le relevé PDF jamais envoyé (lot 4)', () => {
+        for (const kind of [
+            'facture',
+            'police d’assurance',
+            'certificat de salaire',
+            'relevé de compte',
+            'contrat de prêt',
+            'avis d’exécution',
+            'bail'
+        ])
+            expect(pages.dataProtection).toContain(kind);
+        expect(pages.dataProtection).toContain('le PDF lui-même ne l’est pas');
+    });
+
+    it('annonce le texte gardé sur l’appareil pour la recherche, et quand il est effacé (lot 4, phase 7)', () => {
+        const text = pages.dataProtection.replace(/\s+/g, ' ');
+        expect(text).toContain('son texte est lu et gardé sur votre appareil seulement');
+        expect(text).toContain('chiffré s’il vient de votre Coffre, effacé avec le document et à la déconnexion');
+        expect(text).toContain('Le texte de vos documents lu pour la recherche, effacé à la déconnexion');
+    });
+
+    it('annonce la prise de vue sur l’appareil et le moteur du système dans l’app de bureau (lot 4, phase 8)', () => {
+        expect(pages.dataProtection).toContain('Une page photographiée avec la caméra pour être lue est redressée sur votre appareil');
+        expect(pages.dataProtection).toContain(
+            'la reconnaissance de texte du système d’exploitation, qui travaille elle aussi sur l’appareil'
+        );
     });
 
     it('n’annonce que les destinataires réels, avec pays et garantie', () => {

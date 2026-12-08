@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" height="760" viewBox="0 0 794 760">
+  <defs><filter id="scan"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"/><feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.55  0 0 0 0 0.52  0 0 0 0.18 0"/><feBlend in="SourceGraphic" mode="multiply"/></filter></defs>
+  <rect width="100%" height="100%" fill="#f4f2ec"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111" transform="rotate(0.53 397 380)" filter="url(#scan)">
+    <text x="60" y="60" font-size="20" font-weight="bold">Certificat de salaire</text>
+    <text x="60" y="84" font-size="13">Formulaire 11 — Année 2026</text>
+    <text x="60" y="120" font-size="13">Période du 01.01.2026 au 31.12.2026</text>
+    <text x="480" y="120" font-size="13">Camille Exemple</text>
+    <text x="480" y="138" font-size="13">Rue de la Démo 12</text>
+    <text x="480" y="156" font-size="13">2800 Delémont</text>
+    <text x="60" y="210" font-size="13" font-weight="bold">1.</text>
+    <text x="120" y="210" font-size="13">Salaire / Rente</text>
+    <text x="734" y="210" font-size="13" text-anchor="end">95'545.91</text>
+    <text x="60" y="240" font-size="13" font-weight="bold">2.1</text>
+    <text x="120" y="240" font-size="13">Prestations salariales accessoires : pension et logement</text>
+    <text x="734" y="240" font-size="13" text-anchor="end"></text>
+    <text x="60" y="270" font-size="13" font-weight="bold">3.</text>
+    <text x="120" y="270" font-size="13">Prestations non périodiques</text>
+    <text x="734" y="270" font-size="13" text-anchor="end"></text>
+    <text x="60" y="300" font-size="13" font-weight="bold">7.</text>
+    <text x="120" y="300" font-size="13">Autres prestations</text>
+    <text x="734" y="300" font-size="13" text-anchor="end"></text>
+    <text x="60" y="330" font-size="13" font-weight="bold">8.</text>
+    <text x="120" y="330" font-size="13">Salaire brut total / Rente</text>
+    <text x="734" y="330" font-size="13" text-anchor="end">95'545.91</text>
+    <text x="60" y="360" font-size="13" font-weight="bold">9.</text>
+    <text x="120" y="360" font-size="13">Cotisations AVS/AI/APG/AC/AANP</text>
+    <text x="734" y="360" font-size="13" text-anchor="end">6'114.94</text>
+    <text x="60" y="390" font-size="13" font-weight="bold">10.1</text>
+    <text x="120" y="390" font-size="13">Prévoyance professionnelle 2e pilier : cotisations ordinaires</text>
+    <text x="734" y="390" font-size="13" text-anchor="end">5'732.75</text>
+    <text x="60" y="420" font-size="13" font-weight="bold">10.2</text>
+    <text x="120" y="420" font-size="13">Prévoyance professionnelle 2e pilier : rachats</text>
+    <text x="734" y="420" font-size="13" text-anchor="end"></text>
+    <text x="60" y="450" font-size="13" font-weight="bold">11.</text>
+    <text x="120" y="450" font-size="13">Salaire net</text>
+    <text x="734" y="450" font-size="13" text-anchor="end">83'698.22</text>
+    <text x="60" y="480" font-size="13" font-weight="bold">13.1.1</text>
+    <text x="120" y="480" font-size="13">Frais effectifs : voyage, repas, nuitées</text>
+    <text x="734" y="480" font-size="13" text-anchor="end">3'920.99</text>
+    <text x="60" y="540" font-size="13" font-weight="bold">15. Observations</text>
+    <text x="120" y="562" font-size="12">Gratification incluse au chiffre 1.</text>
+    <text x="60" y="640" font-size="12">Employeur : Imprimerie Modèle SA, Bahnhofstrasse 44, 1003 Lausanne</text>
+    <text x="60" y="662" font-size="12">Lieu et date : Lausanne, 15.01.2027</text>
+    
+  </g>
+</svg>

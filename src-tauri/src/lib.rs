@@ -1,4 +1,5 @@
 mod local_files;
+mod native_ocr;
 
 use std::io::{Read, Write};
 use std::net::TcpListener;
@@ -380,7 +381,9 @@ pub fn run() {
             local_files::local_files_delete,
             local_files::local_files_purge_trash,
             local_files::local_files_read_index,
-            local_files::local_files_write_index
+            local_files::local_files_write_index,
+            native_ocr::ocr_native_info,
+            native_ocr::ocr_native_read
         ])
         .setup(|app| {
             #[cfg(any(windows, target_os = "linux"))]

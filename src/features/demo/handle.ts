@@ -244,6 +244,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (path === '/api/transactions' && method === 'POST') return ok(createTransaction(body as CreateTransactionPayload));
     const reimbursements = routeReimbursements(method, path, body);
     if (reimbursements) return reimbursements;
+    if (path === '/api/transactions/receipt-suggestion' && method === 'POST')
+        return ok(receiptSuggestion(body as { merchant?: string; amount?: number | null }));
     if (path === '/api/transactions/internal-transfers/detect' && method === 'POST') {
         const linked = detectInternalTransfers(demoDb());
         refreshBudgets(demoDb());
@@ -1010,6 +1012,9 @@ function createExpense(body: CreateRecurringExpensePayload) {
     assertRecurrenceAccount(body.family === true && db.family != null, body.accountPublicId);
     const created = expenseFromPayload(createPublicId(), { ...body, family: body.family === true && db.family != null });
     const dues = duesFromExpense(created);
+    // Facture lue : la référence de paiement va sur la première échéance (comme l'API).
+    const first = body.paymentReference ? dues.find((due) => due.scheduledAt === created.startDate) : undefined;
+    if (first) first.paymentReference = body.paymentReference;
     db.expenseDues[created.publicId] = dues;
     refreshExpenseUpcoming(created, dues);
     db.recurringExpenses.unshift(created);
@@ -1362,6 +1367,31 @@ function listBanks(query: URLSearchParams) {
         return bank.name.toLowerCase().includes(q) || (bank.bic ?? '').toLowerCase().includes(q) || bank.iid.includes(q);
     });
     return pageOf(items, query);
+}
+
+/** Ticket lu (démo) : alias ou nom du tier dans le commerçant, règle « contient », sinon dernière catégorie du tier. */
+function receiptSuggestion(body: { merchant?: string; amount?: number | null }) {
+    const db = demoDb();
+    const plain = (value: string) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const merchant = plain(body.merchant ?? '');
+    if (!merchant.trim()) return { tierPublicId: null, categoryPublicId: null };
+    const amount = body.amount == null ? null : Math.abs(body.amount);
+    const rule = db.categorizationRules.find(
+        (r) =>
+            r.isActive &&
+            r.sens !== 'credit' &&
+            merchant.includes(plain(r.labelContains)) &&
+            (amount === null || ((r.minAmount ?? 0) <= amount && amount <= (r.maxAmount ?? Infinity)))
+    );
+    const tier =
+        db.tiers.find((t) => (db.aliases[t.publicId] ?? []).some((a) => a.isActive && merchant.includes(plain(a.value)))) ??
+        db.tiers.find((t) => merchant.includes(plain(t.name))) ??
+        null;
+    const tierPublicId = tier?.publicId ?? rule?.tierPublicId ?? null;
+    const lastOfTier = tierPublicId
+        ? db.transactions.find((tx) => tx.tierPublicId === tierPublicId && tx.categoryPublicId && tx.type === 'depense')
+        : undefined;
+    return { tierPublicId, categoryPublicId: rule?.categoryPublicId ?? lastOfTier?.categoryPublicId ?? null };
 }
 
 function resolveBank(ibanRaw: string) {

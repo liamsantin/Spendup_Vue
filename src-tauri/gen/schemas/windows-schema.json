@@ -357,6 +357,12 @@
           "markdownDescription": "Allow the synced documents folder commands (scoped to <root>/<account>/, PDF names only)"
         },
         {
+          "description": "Allow reading image text with the operating system engine (on-device, grayscale pixels only)",
+          "type": "string",
+          "const": "allow-native-ocr",
+          "markdownDescription": "Allow reading image text with the operating system engine (on-device, grayscale pixels only)"
+        },
+        {
           "description": "Allow cancelling a pending Google OAuth loopback wait",
           "type": "string",
           "const": "allow-oauth-loopback-cancel",

@@ -37,6 +37,8 @@ function payloadErrorMessage(code: string): string {
             return 'Le numéro de téléphone dépasse 50 caractères.';
         case 'websiteInvalid':
             return 'Le site web doit être une URL http(s) valide.';
+        case 'ibanInvalid':
+            return 'L’IBAN est invalide (clé de contrôle fausse).';
         case 'notesTooLong':
             return 'Les notes dépassent 4000 caractères.';
         case 'rolesInvalid':

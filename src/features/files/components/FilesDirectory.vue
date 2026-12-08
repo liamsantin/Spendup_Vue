@@ -31,6 +31,11 @@ import { useFileSyncStore } from '@/features/files/sync/sync-store';
 import { downloadCsv } from '@/utils/helpers/csv';
 import { sensitiveExportValue } from '@/features/vault/display';
 import { vAnnounce } from '@/app/a11y/announcer';
+import FileDocumentSuggestion from '@/features/files/components/FileDocumentSuggestion.vue';
+import { useFileContentIndexStore } from '@/features/files/content-index/content-index-store';
+import type { FileAnalysis } from '@/features/files/content-index/analyze';
+import type { FileFormFields } from '@/features/files/payload';
+import { DOCUMENT_KINDS, type DocumentKind } from '@/features/ocr/classify';
 
 const FILES_PATH = '/app/gestion/files';
 
@@ -48,11 +53,19 @@ const emit = defineEmits<{
     sort: [value: FileSort];
 }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const store = useFilesStore();
 const fileSync = useFileSyncStore();
+const contentIndex = useFileContentIndexStore();
+
+/** Proposition pour le dernier fichier déposé (lot 4, phase 7). */
+type Suggestion = { file: FileDto; blob: Blob; analysis: FileAnalysis | null; reading: boolean; applied: boolean };
+const suggestion = ref<Suggestion | null>(null);
+let suggestionController: AbortController | null = null;
+/** Dossier affiché : type de document reconnu par l'index de l'appareil ; vide = tous. */
+const folder = ref<DocumentKind | ''>('');
 
 const fileInputRef = ref<HTMLInputElement | null>(null);
 const dragging = ref(false);
@@ -93,9 +106,25 @@ const previewId = computed(() => {
 
 const visibleItems = computed(() => {
     const needle = filterSearch.value;
-    const items = needle ? store.items.filter((file) => matchesFileSearch(file, needle)) : store.items;
+    const kind = folder.value;
+    const items = store.items.filter(
+        (file) =>
+            (!kind || contentIndex.entryOf(file.publicId)?.kind === kind) &&
+            (!needle || matchesFileSearch(file, needle, contentIndex.foldedTextOf(file.publicId)))
+    );
     return sortFiles(items, listSort.value);
 });
+
+/** Dossiers présents : types reconnus parmi les fichiers chargés, dans l'ordre du classement. */
+const folders = computed(() => {
+    const present = new Set(store.items.map((file) => contentIndex.entryOf(file.publicId)?.kind));
+    return DOCUMENT_KINDS.filter((kind) => present.has(kind));
+});
+
+/** Fichiers chargés dont le contenu n'est pas encore lu sur cet appareil. */
+const unindexedCount = computed(() => store.items.filter((file) => !contentIndex.isIndexed(file.publicId)).length);
+/** Scans et photos chargés, indexés sans texte : lisibles par OCR sur demande. */
+const unreadCount = computed(() => store.items.filter((file) => contentIndex.isUnread(file.publicId)).length);
 
 const emptyCopy = computed(() => (filterSearch.value ? t('filesPage.empty.filtered') : t('filesPage.empty.list')));
 const hasSearched = ref(!!filterSearch.value);
@@ -111,6 +140,8 @@ async function loadDirectory(force = false) {
             scope: props.scope,
             force
         });
+        // liste complète du dossier : l'index oublie les fichiers supprimés ailleurs
+        if (!store.hasMore) void contentIndex.prune(new Set(store.items.map((file) => file.publicId)), props.scope === 'foyer');
     } catch (e: unknown) {
         localError.value = getErrorMessage(e);
     }
@@ -123,6 +154,7 @@ function onVisibilityChange() {
 
 onMounted(() => {
     document.addEventListener('visibilitychange', onVisibilityChange);
+    void contentIndex.load().catch(() => undefined);
     void store.loadUsage();
     void loadDirectory()
         .then(async () => {
@@ -139,7 +171,53 @@ onMounted(() => {
 
 onUnmounted(() => {
     document.removeEventListener('visibilitychange', onVisibilityChange);
+    suggestionController?.abort();
+    contentIndex.cancelIndexing();
 });
+
+/**
+ * Analyse sur l'appareil un fichier qui vient d'être déposé et propose type, dossier, nom et date.
+ * @param ocr Lire aussi un scan ou une photo (moteur OCR chargé), sur demande.
+ */
+async function suggestFor(file: FileDto, blob: Blob, ocr = false) {
+    suggestionController?.abort();
+    const controller = (suggestionController = new AbortController());
+    const previous = suggestion.value?.file.publicId === file.publicId ? suggestion.value.analysis : null;
+    suggestion.value = { file, blob, analysis: previous, reading: true, applied: false };
+    let analysis: FileAnalysis;
+    try {
+        analysis = await contentIndex.analyze(file, blob, { locale: locale.value, ocr, signal: controller.signal });
+    } catch {
+        analysis = { guess: null, text: '', unread: false, source: 'text' };
+    }
+    if (controller.signal.aborted || suggestion.value?.file.publicId !== file.publicId) return;
+    suggestion.value = { ...suggestion.value, analysis, reading: false };
+}
+
+async function applySuggestion(fields: FileFormFields) {
+    const current = suggestion.value;
+    if (!current) return;
+    localError.value = null;
+    try {
+        const updated = await store.updateFile(current.file.publicId, fields);
+        if (suggestion.value?.file.publicId === updated.publicId) suggestion.value = { ...suggestion.value, file: updated, applied: true };
+    } catch (e: unknown) {
+        localError.value = getErrorMessage(e);
+    }
+}
+
+function dismissSuggestion() {
+    suggestionController?.abort();
+    suggestion.value = null;
+}
+
+function prepareContentSearch() {
+    void contentIndex.indexMissing(store.items, locale.value);
+}
+
+function readUnreadScans() {
+    void contentIndex.readUnread(store.items, locale.value);
+}
 
 watch(
     () => props.scope,
@@ -238,6 +316,7 @@ async function confirmDelete(alsoOnline = true) {
     try {
         await store.deleteFile(id, { alsoOnline });
         deleteTarget.value = null;
+        if (suggestion.value?.file.publicId === id) dismissSuggestion();
         if (previewId.value === id) {
             void router.replace({ path: FILES_PATH, query: route.query });
         }
@@ -266,6 +345,7 @@ async function uploadFiles(list: FileList | File[]) {
     // un fichier refusé n'arrête pas les suivants ; chaque refus est nommé dans le message final
     const failures: string[] = [];
     const fail = (file: File, message: string) => failures.push(`${file.name} : ${message}`);
+    let lastUploaded: { file: FileDto; blob: Blob } | null = null;
     for (const picked of files) {
         const check = await prepareUploadFile(picked);
         if (!check.ok) {
@@ -281,13 +361,14 @@ async function uploadFiles(list: FileList | File[]) {
         uploadingName.value = file.name;
         uploadProgress.value = 0;
         try {
-            await store.uploadFile(
+            const created = await store.uploadFile(
                 file,
                 (percent) => {
                     uploadProgress.value = percent;
                 },
                 { family: props.scope === 'foyer' }
             );
+            lastUploaded = { file: created, blob: file };
         } catch (e: unknown) {
             const err = AppError.fromUnknown(e);
             fail(file, isQuotaExceededMessage(err.message) ? t('filesPage.errors.quotaExceeded') : getErrorMessage(e));
@@ -297,6 +378,7 @@ async function uploadFiles(list: FileList | File[]) {
         }
     }
     localError.value = failures.length ? failures.join(' · ') : null;
+    if (lastUploaded) void suggestFor(lastUploaded.file, lastUploaded.blob);
 }
 
 function onFileSelected(event: Event) {
@@ -382,9 +464,59 @@ function onDrop(event: DragEvent) {
             </div>
         </div>
 
+        <FileDocumentSuggestion
+            v-if="suggestion"
+            :file="suggestion.file"
+            :analysis="suggestion.analysis"
+            :reading="suggestion.reading"
+            :applied="suggestion.applied"
+            :acting="store.acting"
+            @apply="applySuggestion"
+            @read-ocr="suggestFor(suggestion.file, suggestion.blob, true)"
+            @dismiss="dismissSuggestion"
+        />
+
         <FileUsageMeter v-if="store.usage" class="files-panel__usage" :usage="store.usage" />
 
         <FileSyncPanel v-if="scope !== 'foyer'" />
+
+        <div v-if="store.items.length" class="files-content">
+            <label v-if="folders.length" class="files-content__folder">
+                <span>{{ t('filesPage.content.folder.label') }}</span>
+                <select v-model="folder" class="su-input">
+                    <option value="">{{ t('filesPage.content.folder.all') }}</option>
+                    <option v-for="kind in folders" :key="kind" :value="kind">{{ t(`filesPage.content.kinds.${kind}`) }}</option>
+                </select>
+            </label>
+            <template v-if="contentIndex.progress">
+                <span v-announce.once class="files-content__status">
+                    {{ t('filesPage.content.index.progress', contentIndex.progress) }}
+                </span>
+                <button type="button" class="su-link" @click="contentIndex.cancelIndexing()">
+                    {{ t('filesPage.content.index.cancel') }}
+                </button>
+            </template>
+            <template v-else>
+                <button
+                    v-if="unindexedCount"
+                    type="button"
+                    class="su-link"
+                    :title="t('filesPage.content.index.hint')"
+                    @click="prepareContentSearch"
+                >
+                    {{ t('filesPage.content.index.prepare', { n: unindexedCount }) }}
+                </button>
+                <button
+                    v-if="unreadCount"
+                    type="button"
+                    class="su-link"
+                    :title="t('filesPage.content.index.ocrHint')"
+                    @click="readUnreadScans"
+                >
+                    {{ t('filesPage.content.index.ocr', { n: unreadCount }) }}
+                </button>
+            </template>
+        </div>
 
         <div class="files-panel__scroll">
             <div v-if="store.loading && !store.items.length" class="su-loading">
@@ -545,6 +677,28 @@ function onDrop(event: DragEvent) {
 .files-panel :deep(.file-usage) {
     flex: none;
     margin: 0 0 24px;
+}
+
+/* ── dossiers et recherche dans le contenu (index de l'appareil) ── */
+.files-content {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.files-content__folder {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.files-content__status {
+    font-variant-numeric: tabular-nums;
 }
 
 .files-panel__scroll {

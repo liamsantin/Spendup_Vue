@@ -16,9 +16,12 @@ import { fileSizeParts } from '@/features/files/format';
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
 import { canWriteTransactions } from '@/features/transactions/rights';
 import { validateImportFile } from '@/features/imports/format';
+import { IMPORT_PDF_ACCEPT, IMPORT_PDF_MAX_BYTES, isPdfFileName, pdfStatementImportFile } from '@/features/imports/pdf-statement';
+import { readStatement } from '@/features/ocr/readers/account-statement';
+import { useDocumentReading } from '@/features/ocr/useDocumentReading';
 import { selectableTemplates } from '@/features/imports/mapping';
 import { useImportsStore } from '@/features/imports/stores/imports-store';
-import { IMPORT_ACCEPT, IMPORT_ACCEPT_DEMO, type Import, type ImportSourceType } from '@/features/imports/types';
+import { IMPORT_ACCEPT, IMPORT_ACCEPT_DEMO, type Import, type ImportMapping, type ImportSourceType } from '@/features/imports/types';
 import { demoActive } from '@/features/demo/session';
 
 const props = defineProps<{
@@ -31,7 +34,7 @@ const emit = defineEmits<{
     created: [item: Import];
 }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const store = useImportsStore();
 const accountsStore = useAccountsStore();
 const paymentMethodsStore = usePaymentMethodsStore();
@@ -47,6 +50,24 @@ const dragging = ref(false);
 const inputRef = ref<HTMLInputElement | null>(null);
 /** Erreur de fichier : annoncée à son apparition et reliée au bouton du fichier (WCAG 3.3.1). */
 const fileErrorId = useId();
+
+/**
+ * Relevé PDF (lot 4, phase 6) : lu sur l'appareil, ses opérations deviennent un CSV en mémoire envoyé avec un mapping
+ * fixe. Le PDF n'est jamais envoyé ; les lignes passent par la même revue qu'un CSV.
+ */
+type PdfStatementImport = { file: File; mapping: ImportMapping; count: number; doubtful: number };
+const pdfReading = useDocumentReading<File, PdfStatementImport>(async (pdf, signal) => {
+    const statement = await readStatement(pdf, { locale: locale.value, signal });
+    if (!statement) return null;
+    const { file: csv, mapping } = pdfStatementImportFile(statement, pdf.name);
+    return { file: csv, mapping, count: statement.rows.length, doubtful: statement.rows.filter((row) => row.doubtful).length };
+});
+const isPdf = computed(() => !!file.value && isPdfFileName(file.value.name));
+const accept = computed(() => `${demoActive.value ? IMPORT_ACCEPT_DEMO : IMPORT_ACCEPT},${IMPORT_PDF_ACCEPT}`);
+
+watch(pdfReading.failed, (failed) => {
+    if (failed && isPdf.value) fileError.value = t('importsPage.upload.pdf.nothing');
+});
 
 const open = computed({
     get: () => props.modelValue,
@@ -78,7 +99,14 @@ const fileSizeLabel = computed(() => {
     return t(`filesPage.size.${parts.unit}`, { n: parts.n });
 });
 
-const canSubmit = computed(() => !!file.value && !fileError.value && !!accountPublicId.value && !store.acting);
+const canSubmit = computed(
+    () =>
+        !!file.value &&
+        !fileError.value &&
+        !!accountPublicId.value &&
+        !store.acting &&
+        (!isPdf.value || (!!pdfReading.result.value && !pdfReading.reading.value))
+);
 
 function resetForm() {
     const preferred = props.defaultAccountPublicId?.trim();
@@ -127,6 +155,19 @@ function fileErrorText(code: string, maxBytes?: number): string {
 
 function pick(next: File | null) {
     localError.value = null;
+    pdfReading.clear();
+    if (next && isPdfFileName(next.name)) {
+        file.value = next;
+        sourceType.value = null;
+        templatePublicId.value = '';
+        if (next.size === 0) fileError.value = t('importsPage.upload.errors.empty');
+        else if (next.size > IMPORT_PDF_MAX_BYTES) fileError.value = fileErrorText('tooLarge', IMPORT_PDF_MAX_BYTES);
+        else {
+            fileError.value = null;
+            void pdfReading.read(next);
+        }
+        return;
+    }
     const check = validateImportFile(next, { csvOnly: demoActive.value });
     file.value = next;
     if (!check.ok) {
@@ -163,6 +204,12 @@ async function useSample() {
     pick(demoSampleStatementFile(t('importsPage.upload.demo.sampleName')));
 }
 
+/** Démo : relevé PDF d'exemple (mêmes opérations), lu sur l'appareil comme un vrai (lot 4, principe 8). */
+async function usePdfSample() {
+    const { demoOcrSampleFile } = await import('@/features/demo/ocr-samples/documents');
+    pick(demoOcrSampleFile('statement', t('ocr.demoSample.fileName')));
+}
+
 async function downloadSample() {
     const { downloadDemoSampleStatement } = await import('@/features/demo/imports/sample');
     downloadDemoSampleStatement(t('importsPage.upload.demo.sampleName'));
@@ -172,10 +219,13 @@ async function onSubmit() {
     if (!canSubmit.value || !file.value) return;
     localError.value = null;
     try {
+        const pdf = isPdf.value ? pdfReading.result.value : null;
+        if (isPdf.value && !pdf) return;
         const created = await store.uploadImport({
-            file: file.value,
+            file: pdf ? pdf.file : file.value,
+            mapping: pdf ? pdf.mapping : null,
             accountPublicId: accountPublicId.value,
-            importTemplatePublicId: templatePublicId.value || null,
+            importTemplatePublicId: pdf ? null : templatePublicId.value || null,
             paymentMethodPublicId: paymentMethodPublicId.value || null
         });
         emit('created', created);
@@ -251,11 +301,18 @@ async function onSubmit() {
                     aria-hidden="true"
                     type="file"
                     class="d-none"
-                    :accept="demoActive ? IMPORT_ACCEPT_DEMO : IMPORT_ACCEPT"
+                    :accept="accept"
                     @change="onFileSelected"
                 />
             </div>
             <p v-if="fileError" :id="fileErrorId" v-announce="'assertive'" class="import-upload__error">{{ fileError }}</p>
+            <AppAlert v-if="isPdf && pdfReading.reading.value" type="info">{{ t('ocr.reading') }}</AppAlert>
+            <AppAlert v-else-if="isPdf && pdfReading.result.value" type="info">
+                {{ t('importsPage.upload.pdf.found', { n: pdfReading.result.value.count }, pdfReading.result.value.count) }}
+                <template v-if="pdfReading.result.value.doubtful">
+                    {{ t('importsPage.upload.pdf.doubtful', { n: pdfReading.result.value.doubtful }, pdfReading.result.value.doubtful) }}
+                </template>
+            </AppAlert>
 
             <div v-if="demoActive" class="import-upload__demo">
                 <p class="import-upload__promise">
@@ -267,6 +324,9 @@ async function onSubmit() {
                     <button type="button" class="su-link" :disabled="store.acting" @click="useSample">
                         {{ t('importsPage.upload.demo.useSample') }}
                     </button>
+                    <button type="button" class="su-link" :disabled="store.acting" @click="usePdfSample">
+                        {{ t('importsPage.upload.demo.usePdfSample') }}
+                    </button>
                     ·
                     <button type="button" class="su-link" @click="downloadSample">{{ t('importsPage.upload.demo.downloadSample') }}</button>
                 </p>
@@ -277,7 +337,13 @@ async function onSubmit() {
                 :items="templateItems"
                 :label="t('importsPage.upload.template')"
                 :disabled="store.acting || !sourceType"
-                :hint="sourceType ? t('importsPage.upload.templateHint') : t('importsPage.upload.templateNeedsFile')"
+                :hint="
+                    isPdf
+                        ? t('importsPage.upload.pdf.templateHint')
+                        : sourceType
+                          ? t('importsPage.upload.templateHint')
+                          : t('importsPage.upload.templateNeedsFile')
+                "
                 persistent-hint
                 float-label
                 searchable

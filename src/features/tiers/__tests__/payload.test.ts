@@ -55,6 +55,7 @@ describe('tier payload', () => {
                 email: 'contact@migros.ch',
                 phone: '+41 58 570 00 00',
                 website: 'https://migros.ch/',
+                iban: null,
                 notes: null,
                 roles: ['fournisseur'],
                 person: null,
@@ -208,5 +209,25 @@ describe('tier payload : volet banque', () => {
             tier({ bank: { bankPublicId: null, bankName: null, bic: 'REVOLT21', iid: null, countryCode: null } })
         );
         expect(form.bank).toMatchObject({ enabled: true, mode: 'custom', bic: 'REVOLT21', iid: '' });
+    });
+});
+
+describe('IBAN du tiers', () => {
+    it('contrôle la clé, envoie l’IBAN compact et le montre par groupes', () => {
+        const base = {
+            ...emptyTierFormFields('company'),
+            name: 'Garage du Test',
+            company: { legalName: '', vatNumber: '', companyRegistrationNumber: '' }
+        };
+        expect(buildCreateTierPayload({ ...base, iban: 'ch44 3199 9123 0008 8901 2' })).toMatchObject({
+            ok: true,
+            payload: { iban: 'CH4431999123000889012' }
+        });
+        expect(buildCreateTierPayload({ ...base, iban: 'CH44 3199 9123 0008 8901 3' })).toMatchObject({
+            ok: false,
+            code: 'ibanInvalid',
+            field: 'iban'
+        });
+        expect(buildCreateTierPayload({ ...base, iban: '' })).toMatchObject({ ok: true, payload: { iban: null } });
     });
 });

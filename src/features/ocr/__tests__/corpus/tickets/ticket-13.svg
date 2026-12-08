@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="379" viewBox="0 0 400 379">
+  <defs></defs>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g font-family="Courier New, monospace" fill="#111">
+    <text x="200" y="40" font-size="18" font-weight="bold" text-anchor="middle">Pharmacie Exemple</text>
+    <text x="200" y="62" font-size="12" text-anchor="middle">Rue du Marché 79, 8001 Zürich</text>
+    <text x="30" y="95" font-size="13">Date 24.01.26  17:07</text>
+    <text x="30" y="130" font-size="13">Lait 1l</text>
+    <text x="370" y="130" font-size="13" text-anchor="end">3.17</text>
+    <text x="30" y="152" font-size="13">Lait 1l</text>
+    <text x="370" y="152" font-size="13" text-anchor="end">15.65</text>
+    <text x="30" y="177" font-size="12">--------------------------------------------</text>
+    <text x="30" y="189" font-size="13">Sous-total</text>
+    <text x="370" y="189" font-size="13" text-anchor="end">18.82</text>
+    <text x="30" y="215" font-size="17" font-weight="bold">TOTAL CHF</text>
+    <text x="370" y="215" font-size="17" font-weight="bold" text-anchor="end">18.82</text>
+    <text x="30" y="243" font-size="12">TVA 8.1%</text>
+    <text x="370" y="243" font-size="12" text-anchor="end">1.41</text>
+    <text x="200" y="329" font-size="11" text-anchor="middle">N° 8738343933  Caisse 7</text>
+    <text x="200" y="349" font-size="12" text-anchor="middle">Merci de votre visite</text>
+    
+  </g>
+</svg>

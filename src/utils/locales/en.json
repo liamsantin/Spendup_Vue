@@ -1054,7 +1054,38 @@
             "createPaymentMethod": "New payment method",
             "createCategory": "New category",
             "createTag": "New tag",
+            "read": {
+                "bill": "Read a bill",
+                "policy": "Read the policy",
+                "hint": "Photo, PDF or screenshot: read on your device, nothing is sent.",
+                "found": "Read on the document ({source}): {values}.",
+                "fromQr": "QR code, exact",
+                "fromText": "text, to check",
+                "due": "due {date}",
+                "reference": "ref. {reference}",
+                "renewal": "contract renewal {date}",
+                "deductible": "deductible {amount}",
+                "nothing": "Nothing readable: no QR-bill, amount or due date.",
+                "noticeNote": "Notice period: {months} months",
+                "lamalModelNote": "Basic insurance model: {model}",
+                "lamalModels": {
+                    "standard": "standard",
+                    "familyDoctor": "family doctor",
+                    "hmo": "HMO",
+                    "telmed": "Telmed"
+                },
+                "lease": "Read the lease",
+                "rentIncrease": "Read a rent increase notice",
+                "rent": "rent {amount}",
+                "rentSplit": "net {net} + charges {charges}",
+                "newRent": "new rent {amount} from {date}",
+                "leaseStart": "lease start {date}",
+                "priceChangesFull": "The list of dated prices is full: remove one before adding the increase.",
+                "rentSplitNote": "Net rent {net}, charges {charges}"
+            },
             "fields": {
+                "oneOff": "Single due date (bill)",
+                "paymentReference": "Payment reference",
                 "targetAccount": "Credited account",
                 "priceChanges": "Price changes",
                 "isActive": "Active",
@@ -1088,6 +1119,7 @@
                 "deductibleUnknown": "Specify the type to know whether premiums are deductible."
             },
             "errors": {
+                "referenceInvalid": "The payment reference is invalid (27-digit QRR or RF reference).",
                 "targetRequired": "Choose the credited account.",
                 "targetSame": "The credited account must differ from the debited account.",
                 "priceDateInvalid": "A price change falls after the start date (and no later than the end date).",
@@ -1835,7 +1867,28 @@
         "lppProjectionLine": "Projected pension fund savings at reference age: {capital} (coordinated salary {salary}, minimum interest {interest} %, conversion at {conversion} %).",
         "pillar3aProjectionLine": "Projected pillar 3a capital at reference age: {capital} (contribution of {contribution} per year, return of {rate} %).",
         "amountsTodayNote": "Amounts in today’s francs, with inflation of {rate} % per year.",
-        "howLpp": "Current pension fund savings: projected month by month with the legal retirement credits (7, 10, 15 then 18 % of the coordinated salary depending on age) and the minimum interest rate set by the Federal Council, then converted into a pension. Thresholds and rates come from the Swiss legal parameters of the year."
+        "howLpp": "Current pension fund savings: projected month by month with the legal retirement credits (7, 10, 15 then 18 % of the coordinated salary depending on age) and the minimum interest rate set by the Federal Council, then converted into a pension. Thresholds and rates come from the Swiss legal parameters of the year.",
+        "read": {
+            "button": "Read a document",
+            "hint": "BVG certificate, pillar 3a statement or AHV estimate, read on your device.",
+            "found": "{document}: {values}.",
+            "nothing": "No readable pension value in this document.",
+            "kinds": {
+                "lpp": "BVG certificate",
+                "pillar3a": "Pillar 3a statement",
+                "avs": "AHV estimate",
+                "salary": "Salary certificate"
+            },
+            "values": {
+                "avsMonthly": "monthly pension {amount}",
+                "pillar3aBalance": "balance {amount}",
+                "lppPension": "projected pension {amount}",
+                "lppCapital": "projected capital {amount}",
+                "lppAssets": "current assets {amount}",
+                "lppBuyIn": "possible buy-in {amount}",
+                "salary": "gross salary {amount}"
+            }
+        }
     },
     "compoundInterest": {
         "title": "Compound interest calculator",
@@ -2495,6 +2548,8 @@
                 "email": "Email",
                 "phone": "Phone",
                 "website": "Website",
+                "iban": "IBAN",
+                "ibanHint": "Used to recognise this creditor on a QR-bill.",
                 "notes": "Notes",
                 "firstName": "First name",
                 "lastName": "Last name",
@@ -2524,6 +2579,7 @@
                 "email": "contact@example.ch",
                 "phone": "+41 58 570 00 00",
                 "website": "example.ch",
+                "iban": "CH44 3199 9123 0008 8901 2",
                 "notes": "Useful information, opening hours, customer reference…",
                 "birthDate": "Birth date",
                 "vatNumber": "CHE-123.456.789 VAT",
@@ -2542,6 +2598,7 @@
                 "phoneInvalid": "Phone accepts digits, spaces, + - . ( ) and at least 3 digits.",
                 "phoneTooLong": "The phone number exceeds 50 characters.",
                 "websiteInvalid": "The website must be a valid http(s) URL (e.g. migros.ch).",
+                "ibanInvalid": "The IBAN is invalid (wrong check digits).",
                 "notesTooLong": "Notes exceed 4000 characters.",
                 "rolesInvalid": "A role is unknown.",
                 "rolesDuplicate": "A role is duplicated.",
@@ -2784,6 +2841,92 @@
             "sizeDesc": "Largest",
             "documentDateDesc": "Newest",
             "documentDateAsc": "Oldest"
+        },
+        "content": {
+            "kinds": {
+                "qrBill": "QR-bill",
+                "salaryCertificate": "Salary certificate",
+                "taxDecision": "Taxes",
+                "taxAttestation": "Tax certificate",
+                "lppCertificate": "Pension fund certificate",
+                "pillar3a": "Pillar 3a",
+                "avsEstimate": "AHV/AVS",
+                "insurancePolicy": "Insurance policy",
+                "benefitStatement": "Benefit statement",
+                "accountStatement": "Account statement",
+                "securities": "Investments",
+                "loanContract": "Loan agreement",
+                "lease": "Lease",
+                "bill": "Bill",
+                "receipt": "Receipt"
+            },
+            "targets": {
+                "transaction": "Enter in transactions",
+                "recurring": "Enter in recurring expenses",
+                "import": "Import the statement",
+                "investment": "Enter in investments",
+                "liability": "Enter in debts",
+                "retirement": "Read in retirement",
+                "tax": "Read in taxes"
+            },
+            "suggestion": {
+                "title": "Document recognised: {kind}",
+                "reading": "Analysing the document on your device…",
+                "none": "Document type not recognised.",
+                "unread": "The text of this scan or photo has not been read yet.",
+                "readOcr": "Read the text",
+                "name": "Suggested name",
+                "date": "Document date",
+                "folder": "Folder",
+                "apply": "Apply name and date",
+                "applied": "Name and date applied.",
+                "dismiss": "Dismiss",
+                "hint": "Read on your device; nothing is sent. The text is kept on this device for search until you sign out."
+            },
+            "folder": {
+                "label": "Folder",
+                "all": "All folders"
+            },
+            "index": {
+                "prepare": "Prepare content search ({n})",
+                "progress": "Reading documents on your device: {done} / {total}",
+                "cancel": "Stop",
+                "hint": "PDF text is read and kept on this device only, never sent, and erased when you sign out. Scans and photos are read on request.",
+                "ocr": "Read scans and photos ({n})",
+                "ocrHint": "Scan and photo text is read on this device, one document at a time; nothing is sent."
+            },
+            "attach": {
+                "open": {
+                    "transaction": "Attach to an existing transaction",
+                    "recurring": "Attach to an existing recurring expense",
+                    "import": "Attach to an account",
+                    "investment": "Attach to an investment account",
+                    "liability": "Attach to an existing debt",
+                    "retirement": "Attach to a tax return",
+                    "tax": "Attach to a tax return"
+                },
+                "label": {
+                    "transaction": "Transaction",
+                    "recurring": "Recurring expense",
+                    "import": "Account",
+                    "investment": "Account",
+                    "liability": "Debt",
+                    "retirement": "Tax return",
+                    "tax": "Tax return"
+                },
+                "empty": {
+                    "transaction": "No transaction around the document date.",
+                    "recurring": "No active recurring expense.",
+                    "import": "No account of yours.",
+                    "investment": "No account of yours.",
+                    "liability": "No debt recorded.",
+                    "retirement": "No open tax return.",
+                    "tax": "No open tax return."
+                },
+                "loading": "Loading…",
+                "submit": "Attach",
+                "done": "Document attached to “{name}”."
+            }
         }
     },
     "transactionsPage": {
@@ -2791,6 +2934,7 @@
             "title": "Split",
             "intro": "An expense that mixes several things (groceries and pharmacy) can be spread over several categories. Each part counts in its own category in My month, budgets and forecasts.",
             "start": "Split across categories",
+            "fromReceipt": "Split as on the receipt ({count} lines)",
             "edit": "Edit the split",
             "clear": "Remove the split",
             "keptHint": "The transaction keeps the category of the largest part. Changing its amount or category removes the split.",
@@ -2838,7 +2982,8 @@
             "failed": "Action not possible right now.",
             "reasons": {
                 "sameTier": "same payee",
-                "sameAmount": "same amount"
+                "sameAmount": "same amount",
+                "statement": "as on the statement"
             }
         },
         "taxNature": {
@@ -3068,10 +3213,14 @@
             },
             "receipt": {
                 "reading": "Reading the receipt on your device…",
+                "tier": "payee {name}",
+                "merchant": "merchant {name}",
+                "category": "category {name}",
+                "paymentMethod": "payment method {name}",
+                "mismatch": "The receipt does not match the saved transaction: {values}.",
                 "found": "Read on the receipt: {values}.",
                 "amount": "amount {amount}",
                 "date": "date {date}",
-                "apply": "Apply",
                 "nothing": "No readable amount or date on this photo."
             },
             "attachments": {
@@ -3116,6 +3265,14 @@
                 "savingsGoalCurrencyMismatch": "The transaction currency must match the goal.",
                 "savingsGoalAccountMismatch": "The transaction must touch the account linked to the goal.",
                 "assetAlreadyLinked": "This transaction is already linked to another asset."
+            },
+            "statement": {
+                "reading": "Reading the statement on your device…",
+                "found": "Read on the statement: {values}.",
+                "reimbursed": "reimbursed {amount}",
+                "invoiced": "invoiced {amount}",
+                "nature": "nature “medical reimbursement”",
+                "nothing": "No readable statement of benefits in this file."
             }
         },
         "count": "{count} transaction | {count} transactions",
@@ -3251,15 +3408,16 @@
             "subtitle": "Nothing is written to the account before your final validation.",
             "account": "Target account",
             "pick": "Choose a file or drop it here",
-            "formats": ".csv (2 MB max.) or .xlsx (5 MB max.)",
-            "formatsDemo": ".csv (2 MB max.)",
+            "formats": ".csv (2 MB max.), .xlsx (5 MB max.) or .pdf statement (20 MB max.)",
+            "formatsDemo": ".csv (2 MB max.) or .pdf statement",
             "demo": {
                 "promise": "The file is read in your browser and never sent to our servers.",
                 "reload": "Reloading the page clears the import and its transactions, like the rest of the demo.",
                 "sample": "No statement at hand?",
                 "useSample": "Use the sample statement",
                 "downloadSample": "Download",
-                "sampleName": "sample-statement.csv"
+                "sampleName": "sample-statement.csv",
+                "usePdfSample": "or the sample PDF statement"
             },
             "clearFile": "Remove file",
             "template": "Template",
@@ -3285,6 +3443,12 @@
                 "unsupported": "Unsupported format. Use a .csv or .xlsx file (OFX and CAMT are not accepted).",
                 "demoCsvOnly": "The demo reads CSV statements: export your statement as .csv from your e-banking.",
                 "tooLarge": "File too large ({max} max.)."
+            },
+            "pdf": {
+                "found": "No transaction read on the statement (on your device). | 1 transaction read on the statement, on your device: you review it before confirming. | {n} transactions read on the statement, on your device: you review them before confirming.",
+                "doubtful": "None to check. | 1 needs checking (sign or balance uncertain). | {n} need checking (sign or balance uncertain).",
+                "nothing": "No readable transaction in this PDF. Try your bank’s CSV or XLSX export.",
+                "templateHint": "PDF statement: read on your device, no template. The PDF is not sent, only the transactions read."
             }
         },
         "warnings": {
@@ -4520,7 +4684,7 @@
             "unreadable": "{count} encrypted fields could not be read on this device and are marked “Encrypted”.",
             "documentsSkipped": "{count} document(s) could not be added: the reason is in documents/index.csv.",
             "vaultLocked": "Your Vault is locked on this device. Unlock it, then start the export again.",
-            "readme": "Export of your data from {date}\n\nThis folder contains:\n- donnees.json: all the data in your account, table by table (technical table and column names).\n- transactions.csv: your transactions (semicolon separator).\n- documents/: your PDF files, readable (decrypted on your device if they are in your Vault). documents/index.csv links each PDF to its row in the “file” table and explains why a document is missing (trash, file kept on another computer, Vault unreadable).\n\nThe fields of your Vault were decrypted on your device. A field marked “Encrypted” could not be read with this device’s key.\nData that other people share with you is not included, except what you entered yourself.\n",
+            "readme": "Export of your data from {date}\n\nThis folder contains:\n- donnees.json: all the data in your account, table by table (technical table and column names).\n- transactions.csv: your transactions (semicolon separator).\n- documents/: your PDF files, readable (decrypted on your device if they are in your Vault). documents/index.csv links each PDF to its row in the “file” table and explains why a document is missing (trash, file kept on another computer, Vault unreadable).\n- documents/recherche.json: the text of your documents read and kept on this device for search (absent if nothing was read here).\n\nThe fields of your Vault were decrypted on your device. A field marked “Encrypted” could not be read with this device’s key.\nData that other people share with you is not included, except what you entered yourself.\n",
             "documentIndex": {
                 "path": "File in the archive",
                 "publicId": "Identifier",
@@ -6073,6 +6237,16 @@
                 "unitPrice": "Unit price",
                 "totalAmount": "Total amount",
                 "notes": "Notes"
+            },
+            "read": {
+                "button": "Read a contract note or statement",
+                "hint": "Contract note or portfolio statement, read on your device.",
+                "nothing": "No readable trade or position in this document.",
+                "found": "Read on the document: {values}.",
+                "total": "net {amount}",
+                "positions": "no position | 1 position | position picked among {n} (choose the instrument first to read another one)",
+                "unknownInstrument": "instrument not found: create it with this ISIN",
+                "feesNote": "Fees read on the contract note: {amount}"
             }
         },
         "deleteModal": {
@@ -6214,7 +6388,22 @@
             "residualHint": "Amount due at the end of the contract to keep the vehicle.",
             "noRecurringExpense": "No recurring charge",
             "recurringExpenseHint": "The recurring charge that repays this liability. Each paid due date lowers the remaining amount.",
-            "amortizationHint": "The part of each instalment that reduces the principal. Empty: the whole instalment. 0: interest only, the balance does not move."
+            "amortizationHint": "The part of each instalment that reduces the principal. Empty: the whole instalment. 0: interest only, the balance does not move.",
+            "read": {
+                "button": "Read the contract",
+                "hint": "Loan or mortgage contract, read on your device.",
+                "nothing": "No readable amount, rate or maturity in this document.",
+                "found": "Read on the contract: {values}.",
+                "kinds": {
+                    "mortgage": "Mortgage",
+                    "loan": "Loan"
+                },
+                "rate": "rate {rate} %",
+                "end": "maturity {date}",
+                "tranches": "no tranche | 1 tranche | {n} tranches (average rate)",
+                "monthly": "monthly payment {amount}",
+                "amortization": "amortization {amount} per year"
+            }
         },
         "detail": {
             "asset": "Financed asset",
@@ -7090,12 +7279,7 @@
             "done": "{count} line filled. Complete the detail in each step. | {count} lines filled. Complete the detail in each step."
         },
         "zone": {
-            "show": "Show in the PDF",
-            "title": "Amount in the PDF",
-            "loading": "Opening the PDF…",
-            "unavailable": "The position of this amount is not known (read before this feature): open the PDF from the documents.",
-            "page": "Page {page}",
-            "close": "Close"
+            "show": "Show in the PDF"
         },
         "bundle": {
             "summaryFile": "Summary",
@@ -7429,6 +7613,73 @@
             "split": "{verified} matched by a total, {toCheck} to check.",
             "wrongForm": "This PDF is a {formCanton} {formYear} form, the return is {canton} {year}. Nothing is treated as verified.",
             "previousYear": "{count} amount very different from last year, probably misread. | {count} amounts very different from last year, probably misread."
+        },
+        "salaryCertificate": {
+            "button": "Read the salary certificate",
+            "hint": "Form 11 (PDF, scan or photo), read box by box on your device.",
+            "found": "Read on the certificate: {values}.",
+            "box": "box {box} {amount}",
+            "nothing": "No readable salary certificate in this file.",
+            "netMismatch": "The net salary (box 11) does not match gross minus contributions (boxes 8, 9 and 10): check the amounts.",
+            "netMissing": "Gross or net not found: contributions could not be checked.",
+            "fromOcr": "Read from a scan or photo: check each amount.",
+            "otherYear": "This document is for {year}.",
+            "origin": "Salary certificate · box {box} {employer}",
+            "proposed": "{count} amount read to check below. | {count} amounts read to check below.",
+            "nothingToPropose": "Nothing to propose: the boxes read match no line of this return."
+        },
+        "attestation": {
+            "button": "Read a certificate",
+            "hint": "Donation, childcare, health insurance premiums or interest, read on your device.",
+            "found": "{kind}: {amount}.",
+            "nothing": "No recognised certificate in this file.",
+            "origin": "{kind} {issuer}",
+            "kinds": {
+                "donation": "Donation receipt",
+                "childcare": "Childcare costs",
+                "healthPremiums": "Premium statement",
+                "debtInterest": "Interest statement"
+            }
+        }
+    },
+    "ocr": {
+        "read": "Read the document",
+        "reading": "Reading on your device…",
+        "apply": "Apply",
+        "zone": {
+            "title": "Value in the document",
+            "loading": "Opening the document…",
+            "unavailable": "The position of this value is not known (read before this feature): open the document from the attachments.",
+            "page": "Page {page}",
+            "close": "Close"
+        },
+        "demoSample": {
+            "use": "Try with a sample document",
+            "hint": "Demo: sample PDF built in this tab and read on your device.",
+            "fileName": "sample-document.pdf"
+        },
+        "capture": {
+            "open": "Photograph the document",
+            "hint": "Guided capture: edges found, page straightened, several pages possible.",
+            "title": "Photograph the document",
+            "privacy": "Photos stay on this device: they are neither sent nor kept.",
+            "starting": "Opening the camera…",
+            "noCamera": "Camera unavailable: choose a photo of the document.",
+            "aim": "Frame the whole page on a contrasting background.",
+            "found": "Edges found: take the photo.",
+            "take": "Take the photo",
+            "choose": "Choose a photo",
+            "adjust": "Move the corners onto the page edges (drag, or arrow keys).",
+            "corner": "Corner {n}",
+            "addPage": "Add the page",
+            "retake": "Retake",
+            "page": "Page {n}",
+            "remove": "Remove",
+            "cancel": "Cancel",
+            "finish": "Read the document ({n} p.)",
+            "unreadable": "This photo cannot be opened on this device.",
+            "cropFailed": "The page could not be straightened: move the corners and try again.",
+            "fileName": "photographed-document"
         }
     }
 }

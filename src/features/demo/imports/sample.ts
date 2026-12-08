@@ -23,19 +23,29 @@ const ROWS: readonly SampleRow[] = [
 
 const OPENING_BALANCE = 3200;
 
-function dmy(date: Date): string {
+export function dmy(date: Date): string {
     const [year, month, day] = localYmd(date).split('-');
     return `${day}.${month}.${year}`;
 }
 
+/** Opérations du relevé d'exemple, datées depuis `today`, avec le solde après chacune. */
+export function demoSampleStatementRows(today: Date = new Date()): { date: Date; label: string; amount: number; balance: number }[] {
+    let balance = OPENING_BALANCE;
+    return ROWS.map((row) => {
+        balance = Math.round((balance + row.amount) * 100) / 100;
+        const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - row.daysAgo);
+        return { date, label: row.label, amount: row.amount, balance };
+    });
+}
+
+/** Solde avant la première opération du relevé d'exemple. */
+export const DEMO_SAMPLE_OPENING_BALANCE = OPENING_BALANCE;
+
 /** Texte CSV du relevé d'exemple (`;`, dates `dd.MM.yyyy`, solde après chaque opération). */
 export function demoSampleStatementText(today: Date = new Date()): string {
-    let balance = OPENING_BALANCE;
     const lines = ['Relevé de compte — exemple Spend.Up', '', 'Date;Libellé;Montant;Solde'];
-    for (const row of ROWS) {
-        const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - row.daysAgo);
-        balance = Math.round((balance + row.amount) * 100) / 100;
-        lines.push(`${dmy(date)};${row.label};${row.amount.toFixed(2)};${balance.toFixed(2)}`);
+    for (const row of demoSampleStatementRows(today)) {
+        lines.push(`${dmy(row.date)};${row.label};${row.amount.toFixed(2)};${row.balance.toFixed(2)}`);
     }
     return lines.join('\r\n') + '\r\n';
 }

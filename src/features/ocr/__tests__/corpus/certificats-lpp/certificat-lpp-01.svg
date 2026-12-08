@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" height="460" viewBox="0 0 794 460">
+  <defs></defs>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#111">
+    <text x="60" y="70" font-size="20" font-weight="bold">Caisse de pension Modèle</text>
+    <text x="60" y="130" font-size="18" font-weight="bold">Certificat de prévoyance au 01.01.2027</text>
+    <text x="480" y="170" font-size="14">Camille Exemple</text>
+    <text x="60" y="240" font-size="14">Salaire assuré</text>
+    <text x="734" y="240" font-size="14" text-anchor="end">CHF 60'473.56</text>
+    <text x="60" y="270" font-size="14">Avoir de vieillesse au 31.12.2026</text>
+    <text x="734" y="270" font-size="14" text-anchor="end">CHF 336'165.78</text>
+    <text x="60" y="300" font-size="14">Rachat maximal possible</text>
+    <text x="734" y="300" font-size="14" text-anchor="end">CHF 46'862.03</text>
+    <text x="60" y="330" font-size="14">Rente de vieillesse projetée à 65 ans</text>
+    <text x="734" y="330" font-size="14" text-anchor="end">CHF 11'770.84</text>
+    <text x="60" y="360" font-size="14">Capital de vieillesse projeté à 65 ans</text>
+    <text x="734" y="360" font-size="14" text-anchor="end">CHF 584'313.68</text>
+    
+  </g>
+</svg>

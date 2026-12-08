@@ -137,7 +137,7 @@ export const OCR_LANGUAGES = ['fra', 'deu', 'ita', 'eng'] as const;
 /** Variantes du moteur, toutes en LSTM seul : le worker choisit selon le SIMD de l'appareil. */
 const OCR_CORE_FILES = ['tesseract-core-lstm.wasm.js', 'tesseract-core-simd-lstm.wasm.js', 'tesseract-core-relaxedsimd-lstm.wasm.js'];
 
-/** Fichiers servis sous `ocr/` : chemin servi → lecture (modèles décompressés, servis sans `.gz`). */
+/** Fichiers servis sous `ocr/` (moteur OCR, modèles, lecteur de codes) : chemin servi → lecture (modèles décompressés, servis sans `.gz`). */
 async function ocrAssetMap(): Promise<Map<string, () => Promise<Buffer>>> {
     const { gunzipSync } = await import('node:zlib');
     const root = process.cwd();
@@ -146,6 +146,8 @@ async function ocrAssetMap(): Promise<Map<string, () => Promise<Buffer>>> {
     for (const file of OCR_CORE_FILES) {
         map.set(`ocr/core/${file}`, () => readFile(resolve(root, 'node_modules/tesseract.js-core', file)));
     }
+    // Lecture des QR et codes 2D dans une image fixe (zxing-wasm) : même règle, servi par Spend.Up.
+    map.set('ocr/codes/zxing_reader.wasm', () => readFile(resolve(root, 'node_modules/zxing-wasm/dist/reader/zxing_reader.wasm')));
     for (const lang of OCR_LANGUAGES) {
         map.set(`ocr/lang/${lang}.traineddata`, async () =>
             gunzipSync(await readFile(resolve(root, `node_modules/@tesseract.js-data/${lang}/4.0.0_best_int/${lang}.traineddata.gz`)))
@@ -170,7 +172,10 @@ export function ocrAssets(enabled = true): Plugin {
                 if (!path.startsWith('ocr/')) return next();
                 const read = (await load()).get(path);
                 if (!read) return next();
-                res.setHeader('Content-Type', path.endsWith('.js') ? 'text/javascript' : 'application/octet-stream');
+                res.setHeader(
+                    'Content-Type',
+                    path.endsWith('.js') ? 'text/javascript' : path.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream'
+                );
                 res.end(await read());
             });
         },

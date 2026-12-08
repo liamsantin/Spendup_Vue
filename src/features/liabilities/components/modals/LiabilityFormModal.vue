@@ -24,7 +24,18 @@ import {
     type LiabilityPayloadErrorCode
 } from '@/features/liabilities/payload';
 import type { Liability } from '@/features/liabilities/types';
+import type { LoanReading } from '@/features/ocr/readers/loan-contract';
 import { useUserSettingsStore } from '@/features/user-settings';
+import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import DocumentCapture from '@/features/ocr/components/DocumentCapture.vue';
+import DocumentDemoSample from '@/features/ocr/components/DocumentDemoSample.vue';
+import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
+import { readLoanContract } from '@/features/ocr/readers/loan-contract';
+import { useDocumentReading } from '@/features/ocr/useDocumentReading';
+import { applyLoanToForm } from '@/features/liabilities/document-reading';
+import { matchTier } from '@/features/recurring-payments/document-reading';
+import { emptyTierFormFields } from '@/features/tiers/payload';
+import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import LiabilityForm, { type LiabilityFormFieldErrors } from '@/features/liabilities/components/forms/LiabilityForm.vue';
 
 const props = defineProps<{
@@ -42,6 +53,7 @@ const store = useLiabilitiesStore();
 const assetsStore = useAssetsStore();
 const recurringStore = useRecurringPaymentsStore();
 const settings = useUserSettingsStore();
+const tiersStore = useTiersStore();
 
 const isEditSession = ref(false);
 const editTarget = ref<Liability | null>(null);
@@ -120,6 +132,61 @@ const modalTitle = computed(() => {
     return liveLiability.value?.name || t('liabilitiesPage.form.editTitle');
 });
 
+// --- Lecture d'un contrat de prêt ou d'un contrat hypothécaire (lot 4, phase 6), sur l'appareil seulement.
+const fileInput = ref<HTMLInputElement | null>(null);
+const documentReading = useDocumentReading<File, LoanReading>((file, signal) => readLoanContract(file, { locale: locale.value, signal }));
+
+function pickDocument() {
+    fileInput.value?.click();
+}
+
+function onDocumentPicked(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) void documentReading.read(file);
+}
+
+const documentProposalText = computed(() => {
+    const loan = documentReading.result.value;
+    if (!loan) return null;
+    const currency = form.currency || settings.current.defaultCurrency;
+    const parts: string[] = [t(`liabilitiesPage.form.read.kinds.${loan.kind}`)];
+    if (loan.lender) parts.push(loan.lender);
+    if (loan.amount !== null) parts.push(formatLiabilityAmount(loan.amount, currency, locale.value));
+    if (loan.interestRate !== null) parts.push(t('liabilitiesPage.form.read.rate', { rate: loan.interestRate }));
+    if (loan.endDate) parts.push(t('liabilitiesPage.form.read.end', { date: loan.endDate }));
+    if (loan.tranches.length > 1) parts.push(t('liabilitiesPage.form.read.tranches', { n: loan.tranches.length }, loan.tranches.length));
+    if (loan.monthlyPayment !== null)
+        parts.push(t('liabilitiesPage.form.read.monthly', { amount: formatLiabilityAmount(loan.monthlyPayment, currency, locale.value) }));
+    if (loan.yearlyAmortization !== null)
+        parts.push(
+            t('liabilitiesPage.form.read.amortization', { amount: formatLiabilityAmount(loan.yearlyAmortization, currency, locale.value) })
+        );
+    return t('liabilitiesPage.form.read.found', { values: parts.join(' · ') });
+});
+
+/** Prêteur : retrouvé par nom, sinon créé au clic « Appliquer ». */
+async function lenderTierFor(name: string | null): Promise<string | null> {
+    if (!name) return null;
+    const known =
+        matchTier(await tiersStore.searchForPicker(name), name, null) ?? matchTier(await tiersStore.searchForPicker(''), name, null);
+    if (known) return known.publicId;
+    const created = await tiersStore.createTier({ ...emptyTierFormFields('company'), name });
+    return created.publicId;
+}
+
+async function applyDocument() {
+    const loan = documentReading.result.value;
+    if (!loan) return;
+    try {
+        applyLoanToForm(form, loan, await lenderTierFor(loan.lender));
+        documentReading.clear();
+    } catch (e: unknown) {
+        localError.message = getErrorMessage(AppError.fromUnknown(e));
+    }
+}
+
 function clearFieldErrors() {
     for (const key of Object.keys(fieldErrors) as (keyof LiabilityFormFieldErrors)[]) fieldErrors[key] = null;
 }
@@ -156,6 +223,7 @@ watch(
         if (!value) return;
         isEditSession.value = !!props.liability;
         editTarget.value = props.liability ?? null;
+        documentReading.clear();
         resetForm();
         if (!assetsStore.initialized) {
             void assetsStore.loadList({ active: true }).catch(() => undefined);
@@ -211,6 +279,33 @@ async function onSave() {
             {{ localError.message }}
         </AppAlert>
 
+        <div v-if="!isEdit" class="liability-read-document">
+            <DocumentReadButton
+                :reading="documentReading.reading.value"
+                :label="t('liabilitiesPage.form.read.button')"
+                @read="pickDocument"
+            />
+            <DocumentDemoSample kind="loan" :disabled="documentReading.reading.value" @pick="documentReading.read" />
+            <DocumentCapture :disabled="documentReading.reading.value" @pick="documentReading.read" />
+            <span class="liability-read-document__hint">{{ t('liabilitiesPage.form.read.hint') }}</span>
+            <input
+                ref="fileInput"
+                type="file"
+                accept="image/*,application/pdf"
+                hidden
+                :aria-label="t('liabilitiesPage.form.read.button')"
+                @change="onDocumentPicked"
+            />
+        </div>
+        <ReadValueHint
+            :reading="documentReading.reading.value"
+            :found="documentProposalText"
+            :failed="documentReading.failed.value"
+            :reading-text="t('ocr.reading')"
+            :nothing-text="t('liabilitiesPage.form.read.nothing')"
+            @apply="applyDocument"
+            @dismiss="documentReading.clear()"
+        />
         <FamilyShareSwitch v-if="!isEdit" :model-value="form.family" kind="liability" @update:model-value="setFamilyShared" />
         <LiabilityForm
             :form="form"
@@ -232,3 +327,18 @@ async function onSave() {
         </template>
     </AppModalBase>
 </template>
+
+<style scoped>
+.liability-read-document {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+}
+
+.liability-read-document__hint {
+    color: var(--gray);
+    font-size: 13px;
+}
+</style>

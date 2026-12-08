@@ -120,8 +120,8 @@ export function parseSwissAmount(raw: string): number | null {
         text = text.slice(0, -1);
     }
     text = text.replace(/[.,]-+$/, '');
-    if (!/^\d{1,3}(?:['’   ]\d{3})*(?:[.,]\d{1,2})?$|^\d+(?:[.,]\d{1,2})?$/.test(text)) return null;
-    const value = Number(text.replace(/['’   ]/g, '').replace(',', '.'));
+    if (!/^\d{1,3}(?:['’"°   ]\d{3})*(?:[.,]\d{1,2})?$|^\d+(?:[.,]\d{1,2})?$/.test(text)) return null;
+    const value = Number(text.replace(/['’"°   ]/g, '').replace(',', '.'));
     if (!Number.isFinite(value)) return null;
     return negative ? -value : value;
 }
@@ -159,14 +159,16 @@ export function readAssessmentPages(pages: PageTokens[]): AssessmentRead | null 
     let issuedAt: string | null = null;
     let paymentDueDate: string | null = null;
 
-    for (const { row, text } of lines) {
+    for (const [index, { row, text }] of lines.entries()) {
         const date = findDate(text);
         if (date && DUE.test(text)) paymentDueDate ??= date;
         else if (date && ISSUED.test(text)) issuedAt ??= date;
 
         const field = FIELD_PATTERNS.find(([, pattern]) => pattern.test(text))?.[0];
         if (!field) continue;
-        const raw = rightmostAmount(row);
+        // Scan penché : le montant d'un libellé tombe parfois seul sur la ligne visuelle suivante.
+        const next = lines[index + 1]?.row;
+        const raw = rightmostAmount(row) ?? (next?.length === 1 ? rightmostAmount(next) : null);
         if (raw === null) continue;
         let value = raw;
         if ((field === 'balance' || field === 'interest') && value > 0 && IN_FAVOUR.test(text)) value = -value;

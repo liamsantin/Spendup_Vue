@@ -3,6 +3,7 @@ import type { DetectInternalTransfersResult, TransactionInternalTransfer } from 
 import type { LinkReimbursementPayload, ReimbursementCandidate, TransactionReimbursements } from '@/features/transactions/reimbursements';
 import type { SetTransactionSplitPayload, TransactionSplitResult } from '@/features/transactions/split';
 import type { SetTransactionTaxNaturePayload, TransactionTaxNatureResult } from '@/features/transactions/tax-nature';
+import type { ReceiptSuggestion, ReceiptSuggestionPayload } from '@/features/transactions/types';
 import {
     TRANSACTION_PAGE_SIZE_DEFAULT,
     TRANSACTION_PAGE_SIZE_MAX,
@@ -136,6 +137,11 @@ export const transactionsApi = {
         return fetchWrapper.delete(
             `/api/transactions/${encodeURIComponent(txPublicId)}/internal-transfer`
         ) as Promise<TransactionInternalTransfer>;
+    },
+
+    /** Tier et catégorie proposés pour le commerçant lu sur un ticket (alias, règles, historique). */
+    receiptSuggestion(body: ReceiptSuggestionPayload) {
+        return fetchWrapper.post('/api/transactions/receipt-suggestion', body) as Promise<ReceiptSuggestion>;
     },
 
     detectInternalTransfers() {

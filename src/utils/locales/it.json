@@ -1054,7 +1054,38 @@
             "createPaymentMethod": "Nuovo mezzo di pagamento",
             "createCategory": "Nuova categoria",
             "createTag": "Nuovo tag",
+            "read": {
+                "bill": "Leggi una fattura",
+                "policy": "Leggi la polizza",
+                "hint": "Foto, PDF o screenshot: letto sul suo dispositivo, nulla viene inviato.",
+                "found": "Letto sul documento ({source}): {values}.",
+                "fromQr": "codice QR, esatto",
+                "fromText": "testo, da verificare",
+                "due": "scadenza {date}",
+                "reference": "rif. {reference}",
+                "renewal": "scadenza del contratto {date}",
+                "deductible": "franchigia {amount}",
+                "nothing": "Niente di leggibile: né QR-fattura, né importo, né scadenza.",
+                "noticeNote": "Termine di disdetta: {months} mesi",
+                "lamalModelNote": "Modello LAMal: {model}",
+                "lamalModels": {
+                    "standard": "standard",
+                    "familyDoctor": "medico di famiglia",
+                    "hmo": "HMO",
+                    "telmed": "Telmed"
+                },
+                "lease": "Leggere il contratto di locazione",
+                "rentIncrease": "Leggere un avviso di aumento",
+                "rent": "pigione {amount}",
+                "rentSplit": "netta {net} + spese {charges}",
+                "newRent": "nuova pigione {amount} dal {date}",
+                "leaseStart": "inizio della locazione {date}",
+                "priceChangesFull": "L’elenco delle tariffe datate è pieno: ne rimuova una prima di aggiungere l’aumento.",
+                "rentSplitNote": "Pigione netta {net}, spese {charges}"
+            },
             "fields": {
+                "oneOff": "Una sola scadenza (fattura)",
+                "paymentReference": "Riferimento di pagamento",
                 "targetAccount": "Conto accreditato",
                 "priceChanges": "Variazioni di prezzo",
                 "isActive": "Attivo",
@@ -1088,6 +1119,7 @@
                 "deductibleUnknown": "Specifichi il tipo per sapere se i premi sono deducibili."
             },
             "errors": {
+                "referenceInvalid": "Il riferimento di pagamento non è valido (QRR a 27 cifre o riferimento RF).",
                 "targetRequired": "Scegli il conto accreditato.",
                 "targetSame": "Il conto accreditato deve essere diverso dal conto addebitato.",
                 "priceDateInvalid": "Una variazione di prezzo cade dopo la data di inizio (e al più alla data di fine).",
@@ -1835,7 +1867,28 @@
         "lppProjectionLine": "Avere LPP proiettato all’età di riferimento: {capital} (salario coordinato {salary}, interesse minimo {interest} %, conversione al {conversion} %).",
         "pillar3aProjectionLine": "Capitale 3a proiettato all’età di riferimento: {capital} (versamento di {contribution} all’anno, rendimento del {rate} %).",
         "amountsTodayNote": "Importi in franchi di oggi, con un rincaro del {rate} % all’anno.",
-        "howLpp": "Avere LPP attuale: proiettato mese per mese con gli accrediti di vecchiaia legali (7, 10, 15 poi 18 % del salario coordinato secondo l’età) e il tasso d’interesse minimo fissato dal Consiglio federale, poi convertito in rendita. Soglie e tassi provengono dai parametri legali svizzeri dell’anno."
+        "howLpp": "Avere LPP attuale: proiettato mese per mese con gli accrediti di vecchiaia legali (7, 10, 15 poi 18 % del salario coordinato secondo l’età) e il tasso d’interesse minimo fissato dal Consiglio federale, poi convertito in rendita. Soglie e tassi provengono dai parametri legali svizzeri dell’anno.",
+        "read": {
+            "button": "Leggere un documento",
+            "hint": "Certificato LPP, attestazione 3a o calcolo AVS, letto sul vostro dispositivo.",
+            "found": "{document}: {values}.",
+            "nothing": "Nessun valore previdenziale leggibile in questo documento.",
+            "kinds": {
+                "lpp": "Certificato LPP",
+                "pillar3a": "Attestazione 3a",
+                "avs": "Calcolo AVS",
+                "salary": "Certificato di salario"
+            },
+            "values": {
+                "avsMonthly": "rendita mensile {amount}",
+                "pillar3aBalance": "avere {amount}",
+                "lppPension": "rendita prevista {amount}",
+                "lppCapital": "capitale previsto {amount}",
+                "lppAssets": "avere attuale {amount}",
+                "lppBuyIn": "riscatto possibile {amount}",
+                "salary": "salario lordo {amount}"
+            }
+        }
     },
     "compoundInterest": {
         "title": "Calcolatore dell'interesse composto",
@@ -2504,6 +2557,8 @@
                 "email": "E-mail",
                 "phone": "Telefono",
                 "website": "Sito web",
+                "iban": "IBAN",
+                "ibanHint": "Serve a riconoscere questo creditore su una QR-fattura.",
                 "notes": "Note",
                 "firstName": "Nome",
                 "lastName": "Cognome",
@@ -2533,6 +2588,7 @@
                 "email": "contatto@esempio.ch",
                 "phone": "+41 58 570 00 00",
                 "website": "esempio.ch",
+                "iban": "CH44 3199 9123 0008 8901 2",
                 "notes": "Informazioni utili, orari, riferimento cliente…",
                 "birthDate": "Data di nascita",
                 "vatNumber": "CHE-123.456.789 IVA",
@@ -2551,6 +2607,7 @@
                 "phoneInvalid": "Il telefono accetta cifre, spazi, + - . ( ) e almeno 3 cifre.",
                 "phoneTooLong": "Il numero di telefono supera 50 caratteri.",
                 "websiteInvalid": "Il sito web deve essere un URL http(s) valido (es. migros.ch).",
+                "ibanInvalid": "L’IBAN non è valido (cifra di controllo errata).",
                 "notesTooLong": "Le note superano 4000 caratteri.",
                 "rolesInvalid": "Un ruolo è sconosciuto.",
                 "rolesDuplicate": "Un ruolo è presente due volte.",
@@ -2793,6 +2850,92 @@
             "sizeDesc": "Pesanti",
             "documentDateDesc": "Recente",
             "documentDateAsc": "Vecchia"
+        },
+        "content": {
+            "kinds": {
+                "qrBill": "QR-fattura",
+                "salaryCertificate": "Certificato di salario",
+                "taxDecision": "Imposte",
+                "taxAttestation": "Attestazione fiscale",
+                "lppCertificate": "Certificato di previdenza",
+                "pillar3a": "Pilastro 3a",
+                "avsEstimate": "AVS",
+                "insurancePolicy": "Polizza assicurativa",
+                "benefitStatement": "Conteggio delle prestazioni",
+                "accountStatement": "Estratto conto",
+                "securities": "Investimenti",
+                "loanContract": "Contratto di credito",
+                "lease": "Contratto di locazione",
+                "bill": "Fattura",
+                "receipt": "Scontrino"
+            },
+            "targets": {
+                "transaction": "Registrare nelle transazioni",
+                "recurring": "Registrare nelle spese ricorrenti",
+                "import": "Importare l'estratto",
+                "investment": "Registrare negli investimenti",
+                "liability": "Registrare nei debiti",
+                "retirement": "Leggere nella previdenza",
+                "tax": "Leggere nelle imposte"
+            },
+            "suggestion": {
+                "title": "Documento riconosciuto: {kind}",
+                "reading": "Analisi del documento sul suo dispositivo…",
+                "none": "Tipo di documento non riconosciuto.",
+                "unread": "Il testo di questa scansione o foto non è ancora stato letto.",
+                "readOcr": "Leggere il testo",
+                "name": "Nome proposto",
+                "date": "Data del documento",
+                "folder": "Cartella",
+                "apply": "Applicare nome e data",
+                "applied": "Nome e data applicati.",
+                "dismiss": "Ignorare",
+                "hint": "Letto sul suo dispositivo; nulla viene inviato. Il testo resta su questo dispositivo per la ricerca, fino alla disconnessione."
+            },
+            "folder": {
+                "label": "Cartella",
+                "all": "Tutte le cartelle"
+            },
+            "index": {
+                "prepare": "Preparare la ricerca nel contenuto ({n})",
+                "progress": "Lettura dei documenti sul suo dispositivo: {done} / {total}",
+                "cancel": "Fermare",
+                "hint": "Il testo dei PDF è letto e conservato solo su questo dispositivo, mai inviato, e cancellato alla disconnessione. Scansioni e foto sono lette su richiesta.",
+                "ocr": "Leggere scansioni e foto ({n})",
+                "ocrHint": "Il testo di scansioni e foto è letto su questo dispositivo, un documento dopo l'altro; nulla viene inviato."
+            },
+            "attach": {
+                "open": {
+                    "transaction": "Collegare a una transazione esistente",
+                    "recurring": "Collegare a una spesa ricorrente esistente",
+                    "import": "Collegare a un conto",
+                    "investment": "Collegare a un conto d'investimento",
+                    "liability": "Collegare a un debito esistente",
+                    "retirement": "Collegare a una dichiarazione d'imposta",
+                    "tax": "Collegare a una dichiarazione d'imposta"
+                },
+                "label": {
+                    "transaction": "Transazione",
+                    "recurring": "Spesa ricorrente",
+                    "import": "Conto",
+                    "investment": "Conto",
+                    "liability": "Debito",
+                    "retirement": "Dichiarazione d'imposta",
+                    "tax": "Dichiarazione d'imposta"
+                },
+                "empty": {
+                    "transaction": "Nessuna transazione attorno alla data del documento.",
+                    "recurring": "Nessuna spesa ricorrente attiva.",
+                    "import": "Nessun conto suo.",
+                    "investment": "Nessun conto suo.",
+                    "liability": "Nessun debito registrato.",
+                    "retirement": "Nessuna dichiarazione d'imposta aperta.",
+                    "tax": "Nessuna dichiarazione d'imposta aperta."
+                },
+                "loading": "Caricamento…",
+                "submit": "Collegare",
+                "done": "Documento collegato a « {name} »."
+            }
         }
     },
     "transactionsPage": {
@@ -2800,6 +2943,7 @@
             "title": "Ripartizione",
             "intro": "Una spesa che mescola più voci (spesa e farmacia) può essere ripartita su più categorie. Ogni parte conta nella sua categoria per Il mio mese, i budget e le previsioni.",
             "start": "Ripartire su più categorie",
+            "fromReceipt": "Ripartire come sullo scontrino ({count} righe)",
             "edit": "Modifica la ripartizione",
             "clear": "Rimuovi la ripartizione",
             "keptHint": "La transazione mantiene la categoria della parte più grande. Cambiarne l’importo o la categoria rimuove la ripartizione.",
@@ -2847,7 +2991,8 @@
             "failed": "Azione impossibile per il momento.",
             "reasons": {
                 "sameTier": "stesso beneficiario",
-                "sameAmount": "stesso importo"
+                "sameAmount": "stesso importo",
+                "statement": "secondo il conteggio"
             }
         },
         "taxNature": {
@@ -3077,10 +3222,14 @@
             },
             "receipt": {
                 "reading": "Lettura dello scontrino sul suo dispositivo…",
+                "tier": "terzo {name}",
+                "merchant": "esercente {name}",
+                "category": "categoria {name}",
+                "paymentMethod": "mezzo {name}",
+                "mismatch": "Il giustificativo non corrisponde alla transazione registrata: {values}.",
                 "found": "Letto sullo scontrino: {values}.",
                 "amount": "importo {amount}",
                 "date": "data {date}",
-                "apply": "Applica",
                 "nothing": "Né importo né data leggibili su questa foto."
             },
             "attachments": {
@@ -3125,6 +3274,14 @@
                 "savingsGoalCurrencyMismatch": "La valuta della transazione deve essere quella dell'obiettivo.",
                 "savingsGoalAccountMismatch": "La transazione deve riguardare il conto collegato all'obiettivo.",
                 "assetAlreadyLinked": "Questa transazione è già collegata a un altro attivo."
+            },
+            "statement": {
+                "reading": "Lettura del conteggio sul vostro dispositivo…",
+                "found": "Letto sul conteggio: {values}.",
+                "reimbursed": "rimborsato {amount}",
+                "invoiced": "fatturato {amount}",
+                "nature": "natura «rimborso di spese mediche»",
+                "nothing": "Nessun conteggio delle prestazioni leggibile in questo file."
             }
         },
         "count": "{count} transazione | {count} transazioni",
@@ -3260,15 +3417,16 @@
             "subtitle": "Nulla viene scritto sul conto prima della sua convalida finale.",
             "account": "Conto di destinazione",
             "pick": "Scegli un file o rilascialo qui",
-            "formats": ".csv (max. 2 MB) o .xlsx (max. 5 MB)",
-            "formatsDemo": ".csv (max. 2 MB)",
+            "formats": ".csv (max. 2 MB), .xlsx (max. 5 MB) o estratto .pdf (max. 20 MB)",
+            "formatsDemo": ".csv (max. 2 MB) o estratto .pdf",
             "demo": {
                 "promise": "Il file viene letto nel suo browser e non viene mai inviato ai nostri server.",
                 "reload": "Ricaricare la pagina cancella l'importazione e le sue transazioni, come il resto della demo.",
                 "sample": "Nessun estratto a portata di mano?",
                 "useSample": "Usa l'estratto di esempio",
                 "downloadSample": "Scarica",
-                "sampleName": "releve-exemple.csv"
+                "sampleName": "releve-exemple.csv",
+                "usePdfSample": "oppure l’estratto conto PDF di esempio"
             },
             "clearFile": "Rimuovi il file",
             "template": "Modello",
@@ -3294,6 +3452,12 @@
                 "unsupported": "Formato non supportato. Usi un file .csv o .xlsx (OFX e CAMT non sono accettati).",
                 "demoCsvOnly": "La demo legge gli estratti in formato CSV: esporti il suo estratto in .csv dal suo e-banking.",
                 "tooLarge": "File troppo grande (massimo {max})."
+            },
+            "pdf": {
+                "found": "Nessuna operazione letta nell’estratto (sul suo dispositivo). | 1 operazione letta nell’estratto, sul suo dispositivo: la controlla prima di confermare. | {n} operazioni lette nell’estratto, sul suo dispositivo: le controlla prima di confermare.",
+                "doubtful": "Nessuna da verificare. | 1 è da verificare (segno o saldo incerto). | {n} sono da verificare (segno o saldo incerto).",
+                "nothing": "Nessuna operazione leggibile in questo PDF. Provi l’esportazione CSV o XLSX della sua banca.",
+                "templateHint": "Estratto PDF: letto sul suo dispositivo, senza modello. Il PDF non viene inviato, solo le operazioni lette."
             }
         },
         "warnings": {
@@ -4529,7 +4693,7 @@
             "unreadable": "{count} campi cifrati non hanno potuto essere letti su questo dispositivo e sono contrassegnati «Cifrato».",
             "documentsSkipped": "{count} documento/i non hanno potuto essere aggiunti: il motivo figura in documents/index.csv.",
             "vaultLocked": "La sua Cassaforte è bloccata su questo dispositivo. La sblocchi, poi rilanci l’esportazione.",
-            "readme": "Esportazione dei suoi dati del {date}\n\nQuesta cartella contiene:\n- donnees.json: tutti i dati del suo conto, tabella per tabella (nomi tecnici di tabelle e colonne).\n- transactions.csv: le sue transazioni (separatore punto e virgola).\n- documents/: i suoi file PDF, leggibili (decifrati sul suo dispositivo se sono nella sua Cassaforte). documents/index.csv collega ogni PDF alla sua riga della tabella «file» e indica perché un documento manca (cestino, file conservato su un altro computer, Cassaforte illeggibile).\n\nI campi della sua Cassaforte sono stati decifrati sul suo dispositivo. Un campo contrassegnato «Cifrato» non ha potuto essere letto con la chiave di questo dispositivo.\nI dati che altre persone condividono con lei non sono inclusi, salvo ciò che ha inserito personalmente.\n",
+            "readme": "Esportazione dei suoi dati del {date}\n\nQuesta cartella contiene:\n- donnees.json: tutti i dati del suo conto, tabella per tabella (nomi tecnici di tabelle e colonne).\n- transactions.csv: le sue transazioni (separatore punto e virgola).\n- documents/: i suoi file PDF, leggibili (decifrati sul suo dispositivo se sono nella sua Cassaforte). documents/index.csv collega ogni PDF alla sua riga della tabella «file» e indica perché un documento manca (cestino, file conservato su un altro computer, Cassaforte illeggibile).\n- documents/recherche.json: il testo dei suoi documenti letto e conservato su questo dispositivo per la ricerca (assente se qui non è stato letto nulla).\n\nI campi della sua Cassaforte sono stati decifrati sul suo dispositivo. Un campo contrassegnato «Cifrato» non ha potuto essere letto con la chiave di questo dispositivo.\nI dati che altre persone condividono con lei non sono inclusi, salvo ciò che ha inserito personalmente.\n",
             "documentIndex": {
                 "path": "File nell’archivio",
                 "publicId": "Identificativo",
@@ -6098,6 +6262,16 @@
                 "unitPrice": "Prezzo unitario",
                 "totalAmount": "Importo totale",
                 "notes": "Note"
+            },
+            "read": {
+                "button": "Leggere un avviso o un estratto",
+                "hint": "Avviso di esecuzione o estratto di deposito, letto sul suo dispositivo.",
+                "nothing": "Nessuna operazione né posizione leggibile in questo documento.",
+                "found": "Letto sul documento: {values}.",
+                "total": "netto {amount}",
+                "positions": "nessuna posizione | 1 posizione | posizione scelta fra {n} (scelga prima lo strumento per leggerne un’altra)",
+                "unknownInstrument": "strumento non trovato: lo crei con questo ISIN",
+                "feesNote": "Spese lette sull’avviso: {amount}"
             }
         },
         "deleteModal": {
@@ -6239,7 +6413,22 @@
             "residualHint": "Importo da pagare a fine contratto per tenere il veicolo.",
             "noRecurringExpense": "Nessuna spesa ricorrente",
             "recurringExpenseHint": "La spesa ricorrente che rimborsa questo passivo. Ogni scadenza pagata riduce il residuo.",
-            "amortizationHint": "La parte di ogni scadenza che riduce il capitale. Vuoto: tutta la scadenza. 0: solo interessi, il residuo non cambia."
+            "amortizationHint": "La parte di ogni scadenza che riduce il capitale. Vuoto: tutta la scadenza. 0: solo interessi, il residuo non cambia.",
+            "read": {
+                "button": "Leggere il contratto",
+                "hint": "Contratto di prestito o ipotecario, letto sul suo dispositivo.",
+                "nothing": "Nessun importo, tasso o scadenza leggibile in questo documento.",
+                "found": "Letto sul contratto: {values}.",
+                "kinds": {
+                    "mortgage": "Ipoteca",
+                    "loan": "Credito"
+                },
+                "rate": "tasso {rate} %",
+                "end": "scadenza {date}",
+                "tranches": "nessuna tranche | 1 tranche | {n} tranche (tasso medio)",
+                "monthly": "rata mensile {amount}",
+                "amortization": "ammortamento {amount} all’anno"
+            }
         },
         "detail": {
             "asset": "Attivo finanziato",
@@ -7115,12 +7304,7 @@
             "done": "{count} riga compilata. Completi il dettaglio in ogni passaggio. | {count} righe compilate. Completi il dettaglio in ogni passaggio."
         },
         "zone": {
-            "show": "Vedi nel PDF",
-            "title": "Importo nel PDF",
-            "loading": "Apertura del PDF…",
-            "unavailable": "La posizione di questo importo non è nota (lettura fatta prima di questa funzione): apra il PDF dai documenti.",
-            "page": "Pagina {page}",
-            "close": "Chiudi"
+            "show": "Vedi nel PDF"
         },
         "bundle": {
             "summaryFile": "Sommario",
@@ -7462,6 +7646,73 @@
             "split": "{verified} verificati da un totale, {toCheck} da verificare.",
             "wrongForm": "Questo PDF è un modulo {formCanton} {formYear}, la dichiarazione è {canton} {year}. Nulla è considerato verificato.",
             "previousYear": "{count} importo molto diverso dall'anno scorso, probabilmente letto male. | {count} importi molto diversi dall'anno scorso, probabilmente letti male."
+        },
+        "salaryCertificate": {
+            "button": "Leggere il certificato di salario",
+            "hint": "Modulo 11 (PDF, scansione o foto), letto cifra per cifra sul vostro dispositivo.",
+            "found": "Letto sul certificato: {values}.",
+            "box": "cifra {box} {amount}",
+            "nothing": "Nessun certificato di salario leggibile in questo file.",
+            "netMismatch": "Il salario netto (cifra 11) non corrisponde al lordo meno i contributi (cifre 8, 9 e 10): verificate gli importi.",
+            "netMissing": "Lordo o netto non trovato: i contributi non hanno potuto essere verificati.",
+            "fromOcr": "Letto da una scansione o una foto: verificate ogni importo.",
+            "otherYear": "Questo documento riguarda l’anno {year}.",
+            "origin": "Certificato di salario · cifra {box} {employer}",
+            "proposed": "{count} importo letto da verificare qui sotto. | {count} importi letti da verificare qui sotto.",
+            "nothingToPropose": "Niente da proporre: le cifre lette non corrispondono a nessuna riga di questa dichiarazione."
+        },
+        "attestation": {
+            "button": "Leggere un’attestazione",
+            "hint": "Donazione, spese di custodia, premi della cassa malati o interessi, letti sul vostro dispositivo.",
+            "found": "{kind}: {amount}.",
+            "nothing": "Nessuna attestazione riconosciuta in questo file.",
+            "origin": "{kind} {issuer}",
+            "kinds": {
+                "donation": "Attestazione di donazione",
+                "childcare": "Spese di custodia",
+                "healthPremiums": "Attestazione dei premi",
+                "debtInterest": "Attestazione degli interessi"
+            }
+        }
+    },
+    "ocr": {
+        "read": "Leggi il documento",
+        "reading": "Lettura sul suo dispositivo…",
+        "apply": "Applica",
+        "zone": {
+            "title": "Valore nel documento",
+            "loading": "Apertura del documento…",
+            "unavailable": "La posizione di questo valore non è nota (lettura fatta prima di questa funzione): apra il documento dai documenti allegati.",
+            "page": "Pagina {page}",
+            "close": "Chiudi"
+        },
+        "demoSample": {
+            "use": "Prova con un documento di esempio",
+            "hint": "Demo: PDF di esempio creato nella scheda e letto sul tuo dispositivo.",
+            "fileName": "documento-esempio.pdf"
+        },
+        "capture": {
+            "open": "Fotografare il documento",
+            "hint": "Scatto guidato: bordi individuati, pagina raddrizzata, più pagine possibili.",
+            "title": "Fotografare il documento",
+            "privacy": "Le foto restano su questo dispositivo: non vengono né inviate né conservate.",
+            "starting": "Apertura della fotocamera…",
+            "noCamera": "Fotocamera non disponibile: scelga una foto del documento.",
+            "aim": "Inquadri la pagina intera su uno sfondo contrastato.",
+            "found": "Bordi individuati: scatti la foto.",
+            "take": "Scattare la foto",
+            "choose": "Scegliere una foto",
+            "adjust": "Regoli gli angoli sui bordi della pagina (trascinare o frecce della tastiera).",
+            "corner": "Angolo {n}",
+            "addPage": "Aggiungere la pagina",
+            "retake": "Rifare",
+            "page": "Pagina {n}",
+            "remove": "Togliere",
+            "cancel": "Annullare",
+            "finish": "Leggere il documento ({n} p.)",
+            "unreadable": "Questa foto non può essere aperta su questo dispositivo.",
+            "cropFailed": "Non è stato possibile raddrizzare la pagina: sposti gli angoli e riprovi.",
+            "fileName": "documento-fotografato"
         }
     }
 }

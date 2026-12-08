@@ -861,6 +861,7 @@ export function createDemoDb(): DemoDb {
                 email: null,
                 phone: null,
                 website: null,
+                iban: 'CH9300762011623852957',
                 notes: null,
                 roles: ['bailleur'],
                 person: null,
