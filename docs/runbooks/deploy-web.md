@@ -1,75 +1,65 @@
-# Runbook — déploiement web automatique
+# Runbook — déploiement web
 
 > Relu : 2026-12-08
 
-Chaque push sur **`master`** déploie les trois sites par SFTP sur l’hébergement Infomaniak. On peut aussi le lancer à la main : GitHub → Actions → **Deploy** → _Run workflow_ (case « Simulation » pour voir le plan sans rien écrire).
+`npm run deploy` construit les trois sites puis les envoie par SFTP sur l’hébergement Infomaniak, **depuis le poste** (plus de déploiement par GitHub).
 
-| Élément  | Fichier                                                                 |
-| -------- | ----------------------------------------------------------------------- |
-| Workflow | `.github/workflows/deploy.yml`                                          |
-| Envoi    | `scripts/deploy-sftp.sh` (lftp en SFTP)                                 |
-| CI       | `.github/workflows/ci.yml`, appelée en premier (audit + qualité, build) |
+| Élément | Fichier                                                                           |
+| ------- | --------------------------------------------------------------------------------- |
+| Script  | `scripts/deploy.mjs` (Node, SFTP par `ssh2`, aucun outil à installer)             |
+| Accès   | `.env.deploy.local`, non versionné ; modèle versionné : `.env.deploy.example`     |
+| Builds  | `.env`, `.env.<cible>`, `.env.<cible>.local` du poste, comme pour `npm run build` |
+
+## Commandes
+
+| Commande                       | Effet                                                                   |
+| ------------------------------ | ----------------------------------------------------------------------- |
+| `npm run deploy`               | Build puis envoi de landing, demo et app                                |
+| `npm run deploy -- demo app`   | Seulement ces cibles                                                    |
+| `npm run deploy -- --dry-run`  | Build puis plan (fichiers à envoyer et à supprimer), rien n’est écrit   |
+| `npm run deploy -- --no-build` | Envoie `dist/<cible>` tel quel                                          |
+| `npm run deploy -- --force`    | Autorise une branche autre que `master` ou des changements non commités |
+
+Avant : `npm run validate` (la CI GitHub continue de tourner sur les push, mais ne bloque plus le déploiement).
 
 ## Déroulé
 
-1. **CI** (`ci.yml` réutilisée) : audit npm, typecheck, lint, format, tests, build. Un échec arrête tout.
-2. Recréation des `.env` à partir des secrets `ENV_*` (les `.env` locaux ne sont pas versionnés). Si `VITE_API_BASE_URL` (https) manque pour une cible, un avertissement s’affiche mais le déploiement continue : le build vise alors `http://localhost:5124`, et l’app ne joint pas l’API.
-3. `npm run build:landing`, `build:demo`, `build:app` → `dist/landing`, `dist/demo`, `dist/app` (avec leur `.htaccess` CSP).
-4. Envoi de chaque cible dans son dossier distant, landing puis demo puis app.
+1. Contrôles : branche `master` et arbre propre (sauf `--force`), `.env.deploy.local` complet, chemins distants valides.
+2. Pour chaque cible : avertissement si `VITE_API_BASE_URL` n’est pas en https (le build viserait `http://localhost:5124`), puis `npm run build:<cible>` → `dist/<cible>` (avec son `.htaccess` CSP).
+3. Connexion SFTP, empreinte du serveur vérifiée, puis envoi landing, demo, app.
 
 Garanties :
 
-- **Seuls les fichiers modifiés partent.** Un manifeste `.deploy-manifest` (sha256 + chemin) est déposé dans chaque dossier distant et comparé au build suivant.
-- **Les points d’entrée partent en dernier** (`*.html`, `.htaccess`, `_headers`) : les nouvelles ressources sont déjà en ligne quand `index.html` change.
-- **Suppressions limitées** : seuls les fichiers listés dans l’ancien manifeste (donc envoyés par le workflow) et absents du nouveau build sont supprimés, jamais hors du dossier de la cible. Aucun dossier n’est supprimé.
-- **Un seul déploiement à la fois** (`concurrency: deploy-production`, sans annulation). Plusieurs push rapprochés : seul le dernier en attente part.
-- Le job utilise l’environnement GitHub **`production`** : on peut y ajouter une approbation manuelle (Settings → Environments → production → _Required reviewers_).
+- **Seuls les fichiers modifiés partent.** Un manifeste `.deploy-manifest` (sha256 + chemin) est déposé dans chaque dossier distant et comparé au build suivant (même format qu’avec l’ancien workflow : pas de renvoi complet).
+- **Les points d’entrée partent en dernier** (`*.html`, `.htaccess`, `_headers`) : les nouvelles ressources sont en ligne quand `index.html` change.
+- **Suppressions limitées** : seuls les fichiers de l’ancien manifeste absents du nouveau build sont supprimés, jamais hors du dossier de la cible. Aucun dossier n’est supprimé.
+- **Le dossier distant n’est jamais créé** : s’il manque, le script s’arrête et liste le dossier parent.
+- Le serveur est reconnu par son empreinte (`DEPLOY_HOST_FINGERPRINT`) : sans elle, ou si elle change, aucune connexion.
 
-## Secrets à créer
+## Mise en place (une fois)
 
-GitHub → dépôt `Spendup_Vue` → Settings → Secrets and variables → Actions (ou dans l’environnement `production`). **À saisir dans GitHub uniquement**, jamais dans le dépôt ni dans un chat.
+1. Copier `.env.deploy.example` en `.env.deploy.local` et le compléter : hôte, utilisateur, mot de passe (ou `DEPLOY_SSH_KEY_PATH`), dossiers. **Ce fichier reste sur le poste** : jamais dans le dépôt ni dans un chat.
+2. Laisser `DEPLOY_HOST_FINGERPRINT` vide et lancer `npm run deploy -- --dry-run --no-build` : le script affiche l’empreinte présentée par le serveur et s’arrête. La vérifier (`ssh-keyscan -p 22 <hôte> | ssh-keygen -lf -` donne la même valeur), puis la recopier.
+3. Relancer en `--dry-run` : vérifier les dossiers et le nombre de fichiers par cible.
+4. `npm run deploy`.
 
-| Secret                | Obligatoire         | Contenu                                                                                                                                     |
-| --------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DEPLOY_HOST`         | oui                 | Serveur SFTP (Manager Infomaniak → Hébergement → FTP / SSH)                                                                                 |
-| `DEPLOY_USER`         | oui                 | Utilisateur FTP/SSH                                                                                                                         |
-| `DEPLOY_PASSWORD`     | l’un des deux       | Mot de passe de cet utilisateur                                                                                                             |
-| `DEPLOY_SSH_KEY`      | l’un des deux       | Clé privée (OpenSSH, sans phrase de passe) dont la clé publique est autorisée sur l’hébergement ; prioritaire                               |
-| `DEPLOY_PORT`         | non                 | Port SFTP, 22 par défaut                                                                                                                    |
-| `DEPLOY_KNOWN_HOSTS`  | non, recommandé     | Ligne(s) `known_hosts` du serveur (`ssh-keyscan <hôte>` depuis un poste de confiance). Sans elle : relevé à la volée, avec un avertissement |
-| `DEPLOY_PATH_LANDING` | oui                 | `sites/spendup.ch`                                                                                                                          |
-| `DEPLOY_PATH_DEMO`    | oui                 | `sites/demo.spendup.ch`                                                                                                                     |
-| `DEPLOY_PATH_APP`     | oui                 | `sites/app.spendup.ch`                                                                                                                      |
-| `ENV_WEB`             | oui                 | Contenu du `.env` utilisé pour les builds web (au minimum `VITE_API_BASE_URL` de prod)                                                      |
-| `ENV_LANDING`         | si utilisé en local | Contenu de `.env.landing.local`                                                                                                             |
-| `ENV_DEMO`            | si utilisé en local | Contenu de `.env.demo.local`                                                                                                                |
-| `ENV_APP`             | si utilisé en local | Contenu de `.env.app.local`                                                                                                                 |
+Les dossiers sont relatifs au dossier de connexion SFTP (`sites/spendup.ch`, `sites/demo.spendup.ch`, `sites/app.spendup.ch`) ; un chemin absolu est aussi accepté. Le script refuse un chemin vide, `.`, `~` ou contenant `..`.
 
-Les chemins sont absolus, vus depuis la racine de l’utilisateur SFTP ; le script refuse un chemin vide, relatif, `/` ou contenant `..`.
-
-Pour `ENV_*` : copier le contenu des fichiers qui servent aujourd’hui au dépôt manuel. Les valeurs `VITE_*` finissent dans le bundle public, mais **retirer de `ENV_WEB` tout ce qui n’est pas `VITE_*`** et `VITE_GOOGLE_DESKTOP_CLIENT_SECRET` (secret de l’app de bureau, lu côté Rust, inutile au web).
-
-## Premier déploiement
-
-1. Créer les secrets ci-dessus.
-2. Actions → Deploy → _Run workflow_ sur `master`, **Simulation cochée** : vérifier dans le journal les dossiers et le nombre de fichiers par cible.
-3. Relancer sans simulation. Sans manifeste distant, tout est envoyé et **rien n’est supprimé** : les anciens fichiers du dépôt manuel (vieux `assets/*.js` hachés) restent sur le serveur, sans gêne. Les supprimer à la main si on veut un dossier propre.
-4. Vérifier spendup.ch, demo.spendup.ch, app.spendup.ch (connexion, en-têtes CSP).
-
-Ne plus déposer à la main ensuite : un fichier envoyé hors workflow n’est pas dans le manifeste (il n’est jamais supprimé, mais il peut être écrasé).
+Les valeurs `VITE_*` des `.env` finissent dans le bundle public : n’y mettre aucun secret serveur.
 
 ## En cas d’échec
 
-| Symptôme                                         | Piste                                                                                     |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Job `ci` rouge                                   | Rien n’est déployé. Corriger comme dans [`validate-and-ship.md`](validate-and-ship.md).   |
-| Avertissement `VITE_API_BASE_URL (https) absent` | Compléter `ENV_WEB` ou `ENV_<CIBLE>`.                                                     |
-| `Host key verification failed`                   | Clé d’hôte changée : vérifier puis mettre à jour `DEPLOY_KNOWN_HOSTS`.                    |
-| `Login failed` / `Access failed`                 | Utilisateur, mot de passe ou clé ; vérifier que SSH/SFTP est activé sur l’hébergement.    |
-| Échec en cours d’envoi                           | Relancer : l’ancien manifeste est toujours en place, les fichiers déjà envoyés repartent. |
+| Symptôme                                       | Piste                                                                                     |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `DEPLOY_HOST_FINGERPRINT manquant`             | Premier lancement : vérifier l’empreinte affichée, la recopier dans `.env.deploy.local`.  |
+| `empreinte du serveur inattendue`              | Clé du serveur changée : vérifier auprès d’Infomaniak avant de mettre l’empreinte à jour. |
+| `All configured authentication methods failed` | Utilisateur, mot de passe ou clé ; vérifier que SSH/SFTP est activé sur l’hébergement.    |
+| `dossier distant … introuvable`                | Corriger `DEPLOY_PATH_<CIBLE>` d’après la liste affichée.                                 |
+| `branche … : le déploiement part de master`    | Passer sur `master`, ou `--force` en connaissance de cause.                               |
+| Échec en cours d’envoi                         | Relancer : l’ancien manifeste est toujours en place, les fichiers déjà envoyés repartent. |
 
-Retour arrière : revert sur `master` (le push redéploie la version précédente), ou _Run workflow_ sur un commit antérieur via une branche.
+Retour arrière : `git checkout <commit antérieur>` puis `npm run deploy -- --force`, et revenir sur `master`.
 
 ## Release web + desktop Windows
 
-Le MSI (`public/downloads/`) est versionné : après `npm run tauri:publish-msi` et le commit, le push sur `master` le met en ligne sur spendup.ch (détail : [`tauri-desktop.md`](tauri-desktop.md)).
+Le MSI (`public/downloads/`) est versionné : après `npm run tauri:publish-msi` et le commit sur `master`, `npm run deploy` le met en ligne sur spendup.ch (détail : [`tauri-desktop.md`](tauri-desktop.md)).

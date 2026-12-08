@@ -37,7 +37,7 @@ Si le MSI est déjà à jour et que tu ne changes que le front web :
 
 ```bash
 npm run validate
-# puis push sur master : le web se déploie tout seul (deploy-web.md)
+# puis, sur master : npm run deploy (deploy-web.md)
 ```
 
 Si le build Tauri vient d’être fait sans le script :
