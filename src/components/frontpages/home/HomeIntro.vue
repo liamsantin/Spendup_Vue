@@ -11,8 +11,11 @@
  * puis reviendrait, ce qui ferait sauter la mise en page). Le sous-titre reprend la typo exacte du h1 ;
  * au départ, il reprend aussi sa largeur : ses retours à la ligne sont alors identiques.
  */
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import SwissFlag from '@/components/frontpages/shared/SwissFlag.vue';
+import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+
+const { t } = useLandingI18n();
 
 const STORAGE_KEY = 'su-home-intro-seen';
 const HTML_CLASS = 'su-intro-active';
@@ -44,12 +47,18 @@ const MARK = [
     { ch: 'p', at: 2860 }
 ];
 
-/** Titre découpé en mots : une ligne pendant l'intro, chaque mot glisse ensuite vers sa place dans le h1. */
-const WORDS = [
-    ...['La', 'future', 'plateforme', 'de', 'gestion financière'].map((text) => ({ text, accent: false })),
+/**
+ * Titre du h1 découpé en mots : une ligne pendant l'intro, chaque mot glisse ensuite vers sa place dans le h1.
+ * Les espaces insécables restent dans un même mot (« gestion financière » ne se coupe pas dans le h1).
+ */
+const WORDS = computed(() => [
+    ...t('landing.home.hero.titleLead')
+        .split(' ')
+        .filter(Boolean)
+        .map((text) => ({ text, accent: false })),
     // un seul bloc : isolé, « 100 % » n'est pas espacé comme dans le h1 (décalage de ~10 px)
-    { text: '100 % Suisse.', accent: true }
-];
+    { text: t('landing.home.hero.titleAccent'), accent: true }
+]);
 
 const visible = ref(false);
 const leaving = ref(false);

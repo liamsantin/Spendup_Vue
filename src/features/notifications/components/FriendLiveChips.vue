@@ -12,6 +12,12 @@ function chipLabel(title: string, subtitle: string | null, message: string | nul
     return text.length > 48 ? `${text.slice(0, 45)}…` : text;
 }
 
+function onFocusOut(event: FocusEvent) {
+    const next = event.relatedTarget;
+    if (next instanceof Node && (event.currentTarget as HTMLElement).contains(next)) return;
+    store.releaseLiveFriendChips();
+}
+
 async function onChipClick(key: string, notificationId: number) {
     const chip = store.liveFriendChips.find((c) => c.key === key);
     store.dismissLiveFriendChip(key);
@@ -32,7 +38,16 @@ async function onChipClick(key: string, notificationId: number) {
 </script>
 
 <template>
-    <div v-if="store.liveFriendChips.length" class="friend-live-chips" aria-live="polite">
+    <!-- zone live toujours présente (sinon la 1re notification n'est pas lue) ; survol / focus = pas de retrait automatique -->
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- pause du retrait automatique, pas une action -->
+    <div
+        class="friend-live-chips"
+        aria-live="polite"
+        @mouseenter="store.holdLiveFriendChips()"
+        @mouseleave="store.releaseLiveFriendChips()"
+        @focusin="store.holdLiveFriendChips()"
+        @focusout="onFocusOut"
+    >
         <AppChip
             v-for="chip in store.liveFriendChips"
             :key="chip.key"

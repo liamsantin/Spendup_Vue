@@ -17,7 +17,9 @@ export type SavingsGoal = {
     targetAmount: number;
     /** Argent déjà de côté avant Spend.Up — seul montant saisi par le client. */
     openingAmount: number;
-    /** Somme des transactions rattachées (validee/rapprochee, même devise, mouvement sur le compte). */
+    /** Rendement annuel supposé en % (projection d’épargne), `null` si non renseigné. */
+    expectedReturnRate: number | null;
+    /** Somme des transactions rattachées (validee, même devise, mouvement sur le compte). */
     contributedAmount: number;
     /** `openingAmount` + `contributedAmount`. */
     currentAmount: number;
@@ -34,6 +36,8 @@ export type SavingsGoal = {
     contributions: SavingsGoalContribution[];
     createdAt: string;
     updatedAt: string | null;
+    /** Objectif commun du foyer. */
+    isFamily?: boolean;
 };
 
 export type SavingsGoalList = {
@@ -53,6 +57,9 @@ export type CreateSavingsGoalPayload = {
     targetDate?: string | null;
     accountPublicId?: string | null;
     currency?: SavingsGoalCurrency | null;
+    expectedReturnRate?: number | null;
+    /** Objectif commun du foyer actif (propriétaire ou admin) ; compte éventuel : un compte du foyer. */
+    family?: boolean;
 };
 
 export type UpdateSavingsGoalPayload = {
@@ -63,6 +70,7 @@ export type UpdateSavingsGoalPayload = {
     accountPublicId: string | null;
     currency: SavingsGoalCurrency;
     status: SavingsGoalStatus | null;
+    expectedReturnRate?: number | null;
 };
 
 export const SAVINGS_GOAL_STATUSES: SavingsGoalStatus[] = ['active', 'atteint', 'abandonne'];

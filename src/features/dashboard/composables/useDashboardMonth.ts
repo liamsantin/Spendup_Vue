@@ -1,77 +1,66 @@
-import { onMounted, ref, shallowRef } from 'vue';
+import { onMounted, ref, shallowRef, watch, type Ref } from 'vue';
 import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
 import type { RecurringExpense, RecurringIncome } from '@/features/recurring-payments/types';
-import { transactionsApi } from '@/features/transactions/api';
-import { TRANSACTION_PAGE_SIZE_MAX, type Transaction } from '@/features/transactions/types';
-import { DASHBOARD_UPCOMING_DAYS, monthToDateRanges, ymd, type DateRange } from '@/features/dashboard/format';
+import { monthToDateRanges, ymd, type DateRange } from '@/features/dashboard/format';
+import { useFlowScope } from '@/features/dashboard/flow-scope';
+import { insightsApi, type MonthInsights, type MonthScope } from '@/features/dashboard/insights';
+import { financialMonthOf, financialMonthRange, normalizeStartDay, shiftMonthKey } from '@/features/dashboard/financial-month';
+import { userDashboardUpcomingDays } from '@/features/user-settings/display-preferences';
+import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import { todayInTimeZone } from '@/utils/helpers/today';
 
-/** Garde-fou : 10 pages de 200 transactions par période. */
-const MAX_PAGES = 10;
 const RECURRING_PAGE_SIZE = 200;
 
-export type LoadedTransactions = {
-    items: Transaction[];
-    /** Le garde-fou a coupé le chargement : des transactions de la période manquent, les totaux sont partiels. */
-    truncated: boolean;
-};
-
-/**
- * Charge toutes les transactions d’une période, dans la limite de `maxPages` pages.
- * @param list Appel de liste (injecté pour les tests).
- */
-export async function loadAllTransactions(
-    range: DateRange,
-    list: typeof transactionsApi.list = transactionsApi.list,
-    maxPages = MAX_PAGES
-): Promise<LoadedTransactions> {
-    const items: Transaction[] = [];
-    let total = 0;
-    for (let page = 1; page <= maxPages; page += 1) {
-        const result = await list({ from: range.from, to: range.to, page, pageSize: TRANSACTION_PAGE_SIZE_MAX });
-        const batch = Array.isArray(result?.items) ? result.items : [];
-        items.push(...batch);
-        total = result?.totalCount ?? 0;
-        if (!batch.length || items.length >= total) return { items, truncated: false };
-    }
-    return { items, truncated: items.length < total };
+/** Résumé d’une période du mois, calculé par l’API (`GET /api/insights/month`, sans pagination) ; `from` est le début du mois financier. */
+function loadPeriod(range: DateRange, currency: string, scope: MonthScope): Promise<MonthInsights> {
+    const month = range.from.slice(0, 7);
+    return scope === 'visible' ? insightsApi.month(month, currency, range.to) : insightsApi.month(month, currency, range.to, scope);
 }
 
 /**
- * Chiffres du mois pour le tableau de bord : transactions du mois en cours et de la même période
- * du mois précédent, et modèles récurrents actifs dont l’échéance tombe dans les 30 prochains jours.
- * Appels directs à l’API : la liste active des stores (page Transactions, Récurrences) n’est pas touchée.
+ * Chiffres du mois pour le tableau de bord : résumé du mois en cours (mois financier des réglages) jusqu’à aujourd’hui
+ * et de la même période du mois précédent (calculés côté serveur, sans troncature), et modèles récurrents actifs dont l’échéance
+ * tombe dans l'horizon des réglages (`dashboardUpcomingDays`, 30 jours par défaut). Rechargé quand la devise du résumé change.
+ * @param currency Devise des chiffres (celle du compte principal).
  */
-export function useDashboardMonth() {
-    const ranges = monthToDateRanges();
-    const today = new Date();
+export function useDashboardMonth(currency: Readonly<Ref<string>>) {
+    const { apiScope } = useFlowScope();
+    // « Aujourd'hui » dans le fuseau des réglages, pas celui du navigateur ; mois selon le jour de début du mois financier.
+    const settings = useUserSettingsStore().current;
+    const todayYmd = todayInTimeZone(settings.timezone);
+    const startDay = normalizeStartDay(settings.financialMonthStartDay);
+    const ranges = monthToDateRanges(todayYmd, startDay);
+    const month = financialMonthOf(todayYmd, startDay);
+    /** Mois financier complet en cours et précédent (libellés « 25 nov. – 24 déc. » quand S ≠ 1). */
+    const periods = { current: financialMonthRange(month, startDay), previous: financialMonthRange(shiftMonthKey(month, -1), startDay) };
+    const [y, m, d] = todayYmd.split('-').map(Number);
     const upcomingRange: DateRange = {
-        from: ymd(today),
-        to: ymd(new Date(today.getFullYear(), today.getMonth(), today.getDate() + DASHBOARD_UPCOMING_DAYS))
+        from: todayYmd,
+        to: ymd(new Date(y, m - 1, d + userDashboardUpcomingDays()))
     };
 
     const loading = ref(true);
     const failed = ref(false);
-    /** Plus de transactions que le garde-fou n’en charge : les chiffres affichés sont partiels. */
-    const truncated = ref(false);
-    const current = shallowRef<Transaction[]>([]);
-    const previous = shallowRef<Transaction[]>([]);
+    const current = shallowRef<MonthInsights | null>(null);
+    const previous = shallowRef<MonthInsights | null>(null);
     const expenses = shallowRef<RecurringExpense[]>([]);
     const incomes = shallowRef<RecurringIncome[]>([]);
+    let seq = 0;
 
     async function load() {
+        const ticket = ++seq;
         loading.value = true;
         failed.value = false;
-        truncated.value = false;
         const recurringQuery = { isActive: true, from: upcomingRange.from, to: upcomingRange.to, pageSize: RECURRING_PAGE_SIZE };
         const [cur, prev, exp, inc] = await Promise.allSettled([
-            loadAllTransactions(ranges.current),
-            loadAllTransactions(ranges.previous),
+            loadPeriod(ranges.current, currency.value, apiScope.value),
+            loadPeriod(ranges.previous, currency.value, apiScope.value),
             recurringExpensesApi.list(recurringQuery),
             recurringIncomesApi.list(recurringQuery)
         ]);
-        current.value = cur.status === 'fulfilled' ? cur.value.items : [];
-        previous.value = prev.status === 'fulfilled' ? prev.value.items : [];
-        truncated.value = [cur, prev].some((result) => result.status === 'fulfilled' && result.value.truncated);
+        if (ticket !== seq) return;
+        current.value = cur.status === 'fulfilled' ? cur.value : null;
+        previous.value = prev.status === 'fulfilled' ? prev.value : null;
         expenses.value = exp.status === 'fulfilled' && Array.isArray(exp.value?.items) ? exp.value.items : [];
         incomes.value = inc.status === 'fulfilled' && Array.isArray(inc.value?.items) ? inc.value.items : [];
         // un seul chargement en échec suffit : sans cela, « Revenus 0.00 » s'affichait comme un vrai chiffre
@@ -82,6 +71,20 @@ export function useDashboardMonth() {
     onMounted(() => {
         void load();
     });
+    watch([currency, apiScope], () => void load());
 
-    return { ranges, upcomingRange, loading, failed, truncated, current, previous, expenses, incomes, reload: load };
+    return {
+        today: todayYmd,
+        startDay,
+        periods,
+        ranges,
+        upcomingRange,
+        loading,
+        failed,
+        current,
+        previous,
+        expenses,
+        incomes,
+        reload: load
+    };
 }

@@ -1,3 +1,4 @@
+import { formatIban, isValidIban, normalizeIban } from '@/features/ocr/parse/iban';
 import { isValidBic, isValidIid, normalizeBic, normalizeIid } from '@/features/banks/format';
 import {
     emptyToNull,
@@ -46,6 +47,7 @@ export type TierPayloadErrorCode =
     | 'phoneInvalid'
     | 'phoneTooLong'
     | 'websiteInvalid'
+    | 'ibanInvalid'
     | 'notesTooLong'
     | 'rolesInvalid'
     | 'rolesDuplicate'
@@ -83,11 +85,13 @@ export type TierFormFields = {
     email: string;
     phone: string;
     website: string;
+    iban: string;
     notes: string;
     roles: TierRole[];
     person: { firstName: string; lastName: string; birthDate: string | null };
     company: { legalName: string; vatNumber: string; companyRegistrationNumber: string };
     organization: { officialName: string; organizationType: string };
+    donationEligible: boolean;
     bank: TierBankFormFields;
 };
 
@@ -106,11 +110,13 @@ export function emptyTierFormFields(nature: TierNature = 'company'): TierFormFie
         email: '',
         phone: '',
         website: '',
+        iban: '',
         notes: '',
         roles: [],
         person: { firstName: '', lastName: '', birthDate: null },
         company: { legalName: '', vatNumber: '', companyRegistrationNumber: '' },
         organization: { officialName: '', organizationType: '' },
+        donationEligible: false,
         bank: emptyTierBankFormFields()
     };
 }
@@ -139,6 +145,7 @@ export function tierToFormFields(tier: Tier): TierFormFields {
         email: tier.email ?? '',
         phone: tier.phone ?? '',
         website: tier.website ?? '',
+        iban: tier.iban ? formatIban(tier.iban) : '',
         notes: tier.notes ?? '',
         roles: normalizeRoles(tier.roles),
         person: {
@@ -155,6 +162,7 @@ export function tierToFormFields(tier: Tier): TierFormFields {
             officialName: tier.organization?.officialName ?? '',
             organizationType: tier.organization?.organizationType ?? ''
         },
+        donationEligible: tier.donationEligible === true,
         bank: tierBankToFormFields(tier)
     };
 }
@@ -264,6 +272,10 @@ export function buildTierPayload(fields: TierFormFields, context: TierPayloadCon
     const website = websiteRaw ? normalizeWebsite(websiteRaw) : null;
     if (websiteRaw && !website) return fail('websiteInvalid', 'website');
 
+    const ibanRaw = emptyToNull(fields.iban);
+    if (ibanRaw && !isValidIban(ibanRaw)) return fail('ibanInvalid', 'iban');
+    const iban = ibanRaw ? normalizeIban(ibanRaw) : null;
+
     const notes = emptyToNull(fields.notes);
     if (notes && notes.length > TIER_NOTES_MAX) return fail('notesTooLong', 'notes');
 
@@ -286,11 +298,13 @@ export function buildTierPayload(fields: TierFormFields, context: TierPayloadCon
             email,
             phone,
             website,
+            iban,
             notes,
             roles,
             person: panel.person,
             company: panel.company,
             organization: panel.organization,
+            donationEligible: fields.nature === 'organization' && fields.donationEligible,
             bank: bank.bank
         }
     };
@@ -329,11 +343,13 @@ export function isTierFormDirty(tier: Tier, fields: TierFormFields): boolean {
     if (normalizeEmail(fields.email) !== normalizeEmail(tier.email)) return true;
     if (!sameNullable(fields.phone, tier.phone)) return true;
     if (!sameNullable(fields.website, tier.website)) return true;
+    if ((emptyToNull(fields.iban) ? normalizeIban(fields.iban) : null) !== (tier.iban ?? null)) return true;
     if (!sameNullable(fields.notes, tier.notes)) return true;
     const formRoles = normalizeRoles(fields.roles);
     const tierRoles = normalizeRoles(tier.roles);
     if (formRoles.length !== tierRoles.length || formRoles.some((role, i) => role !== tierRoles[i])) return true;
     if (isTierBankDirty(tier, fields.bank)) return true;
+    if ((tier.donationEligible === true) !== (fields.nature === 'organization' && fields.donationEligible)) return true;
     switch (fields.nature) {
         case 'person':
             return (

@@ -1,18 +1,21 @@
 <script setup lang="ts">
 /**
- * Champs du formulaire de dette entre amis. `form` est détenu par le parent.
- * Création : ami, transaction optionnelle, montant, libellé, devise, échéance.
- * Édition : libellé, montant, échéance seulement (ami / transaction / devise figés).
+ * Champs du formulaire de dette entre deux personnes. `form` est détenu par le parent.
+ * Création : débiteur (ami ou membre du foyer), transaction optionnelle, montant, libellé, devise, échéance.
+ * Édition : libellé, montant, échéance seulement (débiteur / transaction / devise figés).
  */
 /* eslint-disable vue/no-mutating-props -- formulaire réactif partagé, détenu par le parent */
 defineOptions({ name: 'SharedDebtForm' });
 
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { SHARED_DEBT_CURRENCIES, SHARED_DEBT_LABEL_MAX } from '@/features/shared-debts/types';
 import type { SharedDebtFormFields } from '@/features/shared-debts/payload';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 export type SharedDebtFormFieldErrors = {
     debtorUserPublicId?: string | null;
@@ -29,9 +32,9 @@ const props = withDefaults(
     defineProps<{
         form: SharedDebtFormFields;
         isEdit: boolean;
-        friendItems: SharedDebtFormSelectItem[];
+        debtorItems: SharedDebtFormSelectItem[];
         transactionItems: SharedDebtFormSelectItem[];
-        friendsLoading?: boolean;
+        debtorsLoading?: boolean;
         transactionsLoading?: boolean;
         /** Devise imposée par la transaction liée. */
         currencyLocked?: boolean;
@@ -39,7 +42,7 @@ const props = withDefaults(
         currencyHint?: string | null;
     }>(),
     {
-        friendsLoading: false,
+        debtorsLoading: false,
         transactionsLoading: false,
         currencyLocked: false,
         fieldErrors: () => ({}),
@@ -69,17 +72,17 @@ const dueDateModel = computed({
                 <AppSelect
                     id="shared-debt-form-friend"
                     v-model="form.debtorUserPublicId"
-                    :items="friendItems"
+                    :items="debtorItems"
                     :label="t('sharedDebtsPage.form.fields.friend')"
                     searchable
                     :search-placeholder="t('sharedDebtsPage.form.friendSearch')"
                     :no-results-label="t('sharedDebtsPage.form.friendNoResults')"
-                    :disabled="friendsLoading"
+                    :disabled="debtorsLoading"
                     hide-details="auto"
                     :error="!!fieldErrors.debtorUserPublicId"
                     :error-messages="fieldErrors.debtorUserPublicId || undefined"
                 />
-                <p v-if="!friendsLoading && !friendItems.length" class="shared-debt-form__hint">
+                <p v-if="!debtorsLoading && !debtorItems.length" class="shared-debt-form__hint">
                     {{ t('sharedDebtsPage.form.noFriends') }}
                 </p>
             </div>
@@ -144,7 +147,7 @@ const dueDateModel = computed({
         </div>
 
         <div class="shared-debt-form__row">
-            <label class="shared-debt-form__label">{{ t('sharedDebtsPage.form.fields.currency') }}</label>
+            <label for="shared-debt-form-currency" class="shared-debt-form__label">{{ t('sharedDebtsPage.form.fields.currency') }}</label>
             <div class="shared-debt-form__field">
                 <AppSelect
                     id="shared-debt-form-currency"
@@ -161,9 +164,14 @@ const dueDateModel = computed({
         </div>
 
         <div class="shared-debt-form__row">
-            <label class="shared-debt-form__label">{{ t('sharedDebtsPage.form.fields.dueDate') }}</label>
+            <label :for="`${fieldId}-due-date`" class="shared-debt-form__label">{{ t('sharedDebtsPage.form.fields.dueDate') }}</label>
             <div class="shared-debt-form__field">
-                <AppDatePicker v-model="dueDateModel" :label="t('sharedDebtsPage.form.fields.dueDate')" clearable />
+                <AppDatePicker
+                    :id="`${fieldId}-due-date`"
+                    v-model="dueDateModel"
+                    :label="t('sharedDebtsPage.form.fields.dueDate')"
+                    clearable
+                />
                 <p v-if="fieldErrors.dueDate" class="shared-debt-form__hint shared-debt-form__hint--error">{{ fieldErrors.dueDate }}</p>
             </div>
         </div>

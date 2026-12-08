@@ -36,6 +36,7 @@ function onActivate(event: MouseEvent) {
 
 <template>
     <!-- Ligne su-person : carré 36 px teinté, nom 700 (+ « Inactif » en gris), sous-ligne grise, actions à droite. -->
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- ligne cliquable à la souris ; au clavier, le bouton Modifier -->
     <div
         class="su-person import-template-row"
         :class="{ 'is-system': template.isSystem, 'is-inactive': !template.isActive }"

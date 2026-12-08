@@ -40,11 +40,11 @@ describe('format immobilier', () => {
     });
 
     it('ramène une charge au mois selon sa périodicité', () => {
-        expect(monthlyEquivalentOf(1200, 'annuelle')).toBe(100);
-        expect(monthlyEquivalentOf(300, 'trimestrielle')).toBe(100);
-        expect(monthlyEquivalentOf(600, 'semestrielle')).toBe(100);
-        expect(monthlyEquivalentOf(100, 'mensuelle')).toBe(100);
-        expect(monthlyEquivalentOf(5000, 'ponctuelle')).toBe(0);
+        expect(monthlyEquivalentOf(1200, 'annuel')).toBe(100);
+        expect(monthlyEquivalentOf(300, 'trimestriel')).toBe(100);
+        expect(monthlyEquivalentOf(600, 'semestriel')).toBe(100);
+        expect(monthlyEquivalentOf(100, 'mensuel')).toBe(100);
+        expect(monthlyEquivalentOf(5000, 'ponctuel')).toBe(0);
     });
 
     it('somme les charges en cours et trie en cours d’abord', () => {

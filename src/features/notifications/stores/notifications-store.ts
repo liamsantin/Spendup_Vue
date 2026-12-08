@@ -1,4 +1,6 @@
 import { defineStore } from 'pinia';
+import { watch } from 'vue';
+import { i18n } from '@/plugins/i18n';
 import {
     createNotificationsState,
     createNotificationsNative,
@@ -24,6 +26,13 @@ export const useNotificationsStore = defineStore('notifications', () => {
         fetchUnreadCount: inbox.fetchUnreadCount,
         loadInbox: inbox.loadInbox
     });
+    // Les textes sont traduits par l'API à la lecture (Accept-Language) : un changement de langue recharge l'inbox déjà affichée.
+    watch(
+        () => i18n.global.locale.value,
+        () => {
+            if (state.inboxLoaded.value) void inbox.loadInbox({ page: 1, append: false });
+        }
+    );
     const lifecycle = createNotificationsLifecycle(state, {
         clearLiveFriendChips: native.clearLiveFriendChips,
         fetchUnreadCount: inbox.fetchUnreadCount,
@@ -72,6 +81,8 @@ export const useNotificationsStore = defineStore('notifications', () => {
         dispatchLocalAccountChanged: hub.dispatchLocalAccountChanged,
         dismissLiveFriendChip: native.dismissLiveFriendChip,
         dismissLiveFriendChipsByNotificationId: native.dismissLiveFriendChipsByNotificationId,
+        holdLiveFriendChips: native.holdLiveFriendChips,
+        releaseLiveFriendChips: native.releaseLiveFriendChips,
         fetchUnreadCount: inbox.fetchUnreadCount,
         loadInbox: inbox.loadInbox,
         openInbox: inbox.openInbox,

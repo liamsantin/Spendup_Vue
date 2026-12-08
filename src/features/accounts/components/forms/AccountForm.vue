@@ -56,6 +56,8 @@ const props = withDefaults(
         /** Banque obligatoire (compte courant ou d’épargne) : pas d’option « Aucune ». */
         bankRequired?: boolean;
         bankNotice?: AccountBankNotice | null;
+        /** Compte commun : référentiel seulement (la banque est rattachée au propriétaire du foyer). */
+        bankRegistryOnly?: boolean;
         fieldErrors?: AccountFormFieldErrors;
         typeItems: { title: string; value: AccountType }[];
         currencyItems: { title: string; value: Currency }[];
@@ -66,6 +68,7 @@ const props = withDefaults(
         bankLockedName: undefined,
         bankRequired: false,
         bankNotice: null,
+        bankRegistryOnly: false,
         fieldErrors: () => ({})
     }
 );
@@ -243,6 +246,7 @@ function selectSwatch(value: string) {
                     v-model="form.bank"
                     :label="t('comptesPage.form.fields.bank')"
                     :allow-none="!bankRequired"
+                    :show-my-banks="!bankRegistryOnly"
                     :none-label="t('comptesPage.form.noBank')"
                     :placeholder="t('comptesPage.form.bankPlaceholder')"
                     :error-messages="fieldErrors.bank || undefined"

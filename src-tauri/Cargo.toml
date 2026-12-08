@@ -25,3 +25,7 @@ reqwest = { version = "0.12", default-features = false, features = ["json", "rus
 
 [target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
 tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+
+# Moteur de lecture du système (lot 4, phase 8) : même version que celle tirée par Tauri.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Foundation", "Foundation_Collections", "Globalization", "Graphics_Imaging", "Media_Ocr", "Storage_Streams"] }

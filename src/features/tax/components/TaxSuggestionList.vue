@@ -30,6 +30,7 @@ const money = useTaxMoney();
                 <p class="tax-fiche__title">
                     {{ item.label }}
                     <small v-if="item.competence !== 'both'">{{ t(`taxPage.${item.competence}`) }}</small>
+                    <small v-if="item.person === '1+2'" data-test="tax-suggestion-both">{{ t('taxPage.persons.both') }}</small>
                 </p>
                 <p class="tax-fiche__detail">{{ item.originLabel }}</p>
             </div>

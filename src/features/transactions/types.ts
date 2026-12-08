@@ -1,7 +1,9 @@
+import type { TransactionSort } from '@/features/transactions/format';
+import type { TransactionSplitPart } from '@/features/transactions/split';
 import type { TransactionTaxNatureStatus } from '@/features/transactions/tax-nature';
 
 export type TransactionType = 'depense' | 'revenu' | 'transfert';
-export type TransactionStatus = 'validee' | 'rapprochee';
+export type TransactionStatus = 'validee';
 export type TransactionSource = 'manuelle' | 'recurrence' | 'import';
 export type MovementSens = 'debit' | 'credit';
 
@@ -69,6 +71,12 @@ export type Transaction = {
     taxNature?: string | null;
     /** `confirmee`, `ecartee`, ou `null` : la suggestion de la catégorie s'applique. */
     taxNatureStatus?: TransactionTaxNatureStatus | null;
+    /** Enfant gardé, pour la nature « garde ». */
+    taxBeneficiary?: string | null;
+    /** Autre jambe du virement interne relié : la transaction n'est alors ni une dépense ni un revenu. */
+    internalTransferPublicId?: string | null;
+    /** Ventilation **du lecteur** sur plusieurs catégories (dépense seulement) ; vide sinon. `categoryPublicId` est alors la plus grosse part. */
+    splits?: TransactionSplitPart[];
 };
 
 export type TransactionList = {
@@ -96,6 +104,16 @@ export type ListTransactionsQuery = {
      * le compte, la catégorie, les tags, le tiers, le moyen de paiement ou les justificatifs.
      */
     search?: string;
+    /** Bornes de montant (valeur absolue, incluses), filtrées par le serveur avant la pagination. */
+    minAmount?: number | null;
+    maxAmount?: number | null;
+    paymentMethodPublicId?: string;
+    /** Budget (période courante) : `in` = dépenses comptées, `out` = dépenses modifiables à y ajouter. Filtré par le serveur. */
+    budgetPublicId?: string;
+    budgetScope?: 'in' | 'out';
+    savingsGoalPublicId?: string;
+    /** Tri serveur, pour que les pages chargées soient les premières dans cet ordre. */
+    sort?: TransactionSort;
     page?: number;
     pageSize?: number;
 };
@@ -161,3 +179,9 @@ export const TRANSACTION_FILES_MAX = 5;
 export const FILE_ALREADY_LINKED_MESSAGE = 'Fichier déjà lié.';
 export const TRANSACTION_MAX_FILES_MESSAGE = 'Une transaction accepte au plus 5 fichiers.';
 export const TRANSACTION_ASSET_ALREADY_LINKED_MESSAGE = 'Cette transaction est déjà liée à un autre actif.';
+
+/** Commerçant lu sur un ticket, pour proposer tier et catégorie. */
+export type ReceiptSuggestionPayload = { accountPublicId: string; merchant: string; amount: number | null };
+
+/** Tier et catégorie proposés (ou `null`). */
+export type ReceiptSuggestion = { tierPublicId: string | null; categoryPublicId: string | null };

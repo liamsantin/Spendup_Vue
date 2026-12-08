@@ -16,7 +16,7 @@ const FEATURES = {
     sharing: { code: 'accountSharing', name: 'Partage de comptes', description: 'Inviter des co-détenteurs sur vos comptes.' },
     tiers: { code: 'tiers', name: 'Annuaire de tiers', description: 'Contreparties personnelles rattachées aux transactions.' },
     budgets: { code: 'budgets', name: 'Budgets', description: 'Enveloppes et alertes budgétaires.' },
-    household: { code: 'household', name: 'Foyer', description: 'Un espace commun pour toute la famille.' },
+    household: { code: 'family.create', name: 'Créer un foyer', description: 'Créer un foyer et y inviter jusqu’à 4 personnes.' },
     exports: { code: 'exports', name: 'Exports', description: 'Export CSV / PDF des relevés.' }
 } as const;
 
@@ -28,7 +28,7 @@ const PLAN_DEFS: MockPlanDef[] = [
         features: [FEATURES.accounts, FEATURES.tiers],
         quotas: [
             { code: 'accounts', name: 'Comptes', unit: 'compte', limit: 3 },
-            { code: 'familyMembers', name: 'Membres du foyer', unit: 'membre', limit: 0 },
+            { code: 'family.members', name: 'Membres du foyer', unit: 'membre', limit: 0 },
             { code: 'sharedAccounts', name: 'Comptes partagés', unit: 'compte', limit: 1 }
         ]
     },
@@ -39,7 +39,7 @@ const PLAN_DEFS: MockPlanDef[] = [
         features: [FEATURES.accounts, FEATURES.tiers, FEATURES.sharing, FEATURES.budgets, FEATURES.exports],
         quotas: [
             { code: 'accounts', name: 'Comptes', unit: 'compte', limit: null },
-            { code: 'familyMembers', name: 'Membres du foyer', unit: 'membre', limit: 0 },
+            { code: 'family.members', name: 'Membres du foyer', unit: 'membre', limit: 0 },
             { code: 'sharedAccounts', name: 'Comptes partagés', unit: 'compte', limit: 5 }
         ]
     },
@@ -50,7 +50,7 @@ const PLAN_DEFS: MockPlanDef[] = [
         features: [FEATURES.accounts, FEATURES.tiers, FEATURES.sharing, FEATURES.budgets, FEATURES.exports, FEATURES.household],
         quotas: [
             { code: 'accounts', name: 'Comptes', unit: 'compte', limit: null },
-            { code: 'familyMembers', name: 'Membres du foyer', unit: 'membre', limit: 5 },
+            { code: 'family.members', name: 'Membres du foyer', unit: 'membre', limit: 5 },
             { code: 'sharedAccounts', name: 'Comptes partagés', unit: 'compte', limit: null }
         ]
     }
@@ -68,7 +68,7 @@ function initialState(): MockState {
         startedAt: '2026-01-15T09:00:00Z',
         usage: [
             { code: 'accounts', used: 2 },
-            { code: 'familyMembers', used: 0 },
+            { code: 'family.members', used: 0 },
             { code: 'sharedAccounts', used: 1 }
         ]
     };

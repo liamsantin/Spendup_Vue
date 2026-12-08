@@ -61,6 +61,7 @@ function form(partial: Partial<CategoryFormFields> = {}): CategoryFormFields {
         color: '#2A9D8F',
         icone: 'home',
         parentPublicId: '',
+        family: false,
         ...partial
     };
 }

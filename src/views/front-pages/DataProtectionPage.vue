@@ -9,10 +9,13 @@ import AnnounceBar from '@/components/frontpages/layout/AnnounceBar.vue';
 import Header from '@/components/frontpages/layout/Header.vue';
 import Footer from '@/components/frontpages/layout/Footer.vue';
 import LegalToc from '@/components/frontpages/legal/LegalToc.vue';
+import LegalLanguageNotice from '@/components/frontpages/legal/LegalLanguageNotice.vue';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import { LEGAL_LAST_UPDATE, LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
 
 const showPricing = isPricingPageEnabled();
+const operator = LEGAL_OPERATOR;
 </script>
 
 <template>
@@ -24,6 +27,7 @@ const showPricing = isPricingPageEnabled();
             <v-container class="max-width-1218">
                 <div class="legal-hero__icon"><LockIcon size="30" stroke-width="1.5" /></div>
                 <span class="legal-kicker">Vos données, vos droits</span>
+                <LegalLanguageNotice />
                 <h1 class="textPrimary">Protection des données</h1>
                 <p class="text-medium-emphasis">
                     Ce que Spend.Up conserve, où vos données sont hébergées, comment elles sont chiffrées et ce que vous pouvez en faire.
@@ -36,7 +40,7 @@ const showPricing = isPricingPageEnabled();
             </v-container>
         </section>
 
-        <main class="legal-main">
+        <div class="legal-main">
             <v-container class="max-width-1218 data-protection-body">
                 <LegalToc />
                 <div class="legal-intro">
@@ -51,13 +55,16 @@ const showPricing = isPricingPageEnabled();
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">1. Responsable du traitement</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Le responsable du traitement est l’entité qui exploite la plateforme Spend.Up. Cette page explique comment vos
-                        données personnelles sont collectées, utilisées, protégées et conservées.
+                        Le responsable du traitement est l’éditeur de Spend.Up : {{ operator.name }}, {{ operator.street }},
+                        {{ operator.postalCode }} {{ operator.city }}, {{ operator.country }}. Pour toute question sur vos données, écrivez
+                        à <a :href="`mailto:${operator.email}`">{{ operator.email }}</a> ou depuis la page
+                        <RouterLink to="/contact">Contact</RouterLink>.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Nous traitons vos données conformément à la loi fédérale sur la protection des données (nLPD) et, lorsqu’il
-                        s’applique, au Règlement général sur la protection des données (RGPD). Pour toute question, écrivez-nous depuis la
-                        page <RouterLink to="/contact">Contact</RouterLink>.
+                        Cette page explique comment vos données personnelles sont collectées, utilisées, protégées et conservées. Nous les
+                        traitons conformément à la loi fédérale sur la protection des données (nLPD) et, lorsqu’il s’applique, au Règlement
+                        général sur la protection des données (RGPD). Voir aussi les
+                        <RouterLink to="/mentions-legales">Mentions légales</RouterLink>.
                     </p>
                 </section>
 
@@ -91,8 +98,28 @@ const showPricing = isPricingPageEnabled();
                         <li class="mb-2">Patrimoine : biens immobiliers, véhicules, placements, cryptomonnaies et objets de valeur</li>
                         <li class="mb-2">Dettes, prêts entre particuliers et dépenses partagées</li>
                         <li class="mb-2">Tiers que vous enregistrez, avec leurs coordonnées</li>
-                        <li class="mb-2">Documents PDF et relevés que vous importez</li>
+                        <li class="mb-2">Documents PDF, photos de justificatifs et relevés que vous importez</li>
                     </ul>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-6">
+                        Une photo de justificatif est réduite sur votre appareil avant l’envoi, ce qui retire ses métadonnées, position GPS
+                        comprise. La lecture d’un document se fait aussi sur votre appareil : photo de ticket (montant et date), facture,
+                        police d’assurance, décompte de prestations, certificat de salaire ou de prévoyance, document fiscal, relevé de
+                        compte, de carte ou de portefeuille, contrat de prêt ou hypothécaire, avis d’exécution, bail ou avis de hausse de
+                        loyer. Ni la photo ni le document ne sont envoyés à personne pour cela. D’un relevé en PDF, seules les opérations
+                        lues, que vous revoyez avant de valider, sont envoyées : le PDF lui-même ne l’est pas. Pour reconnaître un document
+                        déposé et le retrouver par un mot qu’il contient, son texte est lu et gardé sur votre appareil seulement : jamais
+                        envoyé, chiffré s’il vient de votre Coffre, effacé avec le document et à la déconnexion. Une page photographiée avec
+                        la caméra pour être lue est redressée sur votre appareil et n’est gardée que si vous l’ajoutez vous-même à vos
+                        documents. Dans l’app de bureau, la lecture peut passer par la reconnaissance de texte du système d’exploitation,
+                        qui travaille elle aussi sur l’appareil.
+                    </p>
+
+                    <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Les personnes que vous mentionnez</h3>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-6">
+                        Vos tiers, les membres de votre foyer ou les personnes avec qui vous partagez une dépense peuvent figurer dans vos
+                        données. Vous les saisissez sous votre responsabilité, pour votre propre usage. Spend.Up ne contacte jamais ces
+                        personnes, sauf celles que vous invitez vous-même à rejoindre l’application.
+                    </p>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Vos relations dans Spend.Up</h3>
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-6">
@@ -117,13 +144,13 @@ const showPricing = isPricingPageEnabled();
                     </p>
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">
                         <li class="mb-2">Le serveur de l’application et sa base de données</li>
-                        <li class="mb-2">Vos documents PDF et vos imports</li>
+                        <li class="mb-2">Vos documents PDF, vos photos de justificatifs et vos imports</li>
                         <li class="mb-2">Les sauvegardes</li>
                         <li class="mb-2">Les e-mails que nous vous envoyons</li>
+                        <li class="mb-2">Le site et les fichiers de l’interface, polices comprises</li>
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Les fichiers de l’interface du site sont distribués par Render. Votre navigateur les télécharge, puis échange vos
-                        données directement avec nos serveurs en Suisse : vos données financières ne transitent pas par Render.
+                        La seule exception est la connexion avec Google, si vous la choisissez (voir la section 7).
                     </p>
                 </section>
 
@@ -182,7 +209,12 @@ const showPricing = isPricingPageEnabled();
                         <li class="mb-2">Vos notes et descriptions</li>
                         <li class="mb-2">Les adresses de vos biens immobiliers et le lieu de rangement de vos objets de valeur</li>
                         <li class="mb-2">Les noms et coordonnées de vos tiers, numéros de TVA et IDE compris</li>
-                        <li class="mb-2">Vos documents PDF, contenu et nom du fichier</li>
+                        <li class="mb-2">Vos documents PDF et vos photos de justificatifs, contenu et nom du fichier</li>
+                        <li class="mb-2">
+                            Le contenu de votre dossier pour vos proches : il est chiffré sur votre appareil avec sa propre clé, elle-même
+                            protégée par la clé du Coffre, et nous ne pouvons pas le lire. Cela vaut aussi pour la copie datée des données
+                            de votre compte que vous choisissez d’y reprendre.
+                        </li>
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Les montants, dates, libellés et catégories ne sont pas chiffrés par le Coffre : ils servent aux calculs, aux
@@ -190,12 +222,12 @@ const showPricing = isPricingPageEnabled();
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-6">
                         Si vous vous connectez uniquement avec Google, le Coffre s’active dès que vous définissez une phrase de Coffre ou un
-                        mot de passe, dans Réglages, Sécurité. Les champs du Coffre ne sont jamais partagés avec vos amis.
+                        mot de passe, dans Paramètres, Sécurité. Les champs du Coffre ne sont jamais partagés avec vos amis.
                     </p>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Code de récupération</h3>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Dans Réglages, Sécurité, vous pouvez générer un code de récupération. Il est affiché une seule fois : conservez-le
+                        Dans Paramètres, Sécurité, vous pouvez générer un code de récupération. Il est affiché une seule fois : conservez-le
                         en lieu sûr. En cas d’oubli du mot de passe, il permet de rouvrir votre Coffre.
                     </p>
                     <AppAlert type="warning" class="text-body-2 mb-0">
@@ -223,8 +255,8 @@ const showPricing = isPricingPageEnabled();
                         <li class="mb-2">Les champs chiffrés par le Coffre restent illisibles, même pendant cet accès.</li>
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Vous retrouvez chaque accès dans Réglages, Sécurité, Accès techniques. Le registre de transparence, au même endroit,
-                        publie aussi les visites de la console d’administration.
+                        Vous retrouvez chaque accès dans Paramètres, Sécurité, Accès techniques. Le registre de transparence, au même
+                        endroit, publie aussi les visites de la console d’administration.
                     </p>
                 </section>
 
@@ -236,10 +268,19 @@ const showPricing = isPricingPageEnabled();
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">
                         <li class="mb-2">Fournir les fonctionnalités de Spend.Up et gérer votre compte</li>
                         <li class="mb-2">Calculer vos soldes, budgets, statistiques et alertes</li>
+                        <li class="mb-2">
+                            Vous rappeler les aides auxquelles vous pourriez avoir droit : subsides d’assurance maladie, calculés à partir
+                            de vos revenus et de vos primes LAMal, et allocations familiales
+                        </li>
                         <li class="mb-2">Sécuriser votre compte et prévenir les accès frauduleux</li>
                         <li class="mb-2">Répondre à vos demandes d’assistance</li>
                         <li class="mb-2">Respecter nos obligations légales</li>
                     </ul>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        Ces rappels sont calculés automatiquement, sur nos serveurs, avec vos seules données. Ce sont des indications, pas
+                        une décision : seul votre canton détermine vos droits. Vous pouvez les couper dans Paramètres, Notifications, en
+                        désactivant les alertes financières.
+                    </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Ces traitements reposent sur l’exécution de notre contrat avec vous, sur nos obligations légales, sur notre intérêt
                         légitime à sécuriser le service et, lorsqu’il est requis, sur votre consentement. Vos données ne sont jamais
@@ -256,11 +297,19 @@ const showPricing = isPricingPageEnabled();
                         strictement nécessaires au service :
                     </p>
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">
-                        <li class="mb-2">Infomaniak, en Suisse : hébergement, stockage des fichiers, sauvegardes et envoi des e-mails</li>
-                        <li class="mb-2">Render : distribution des fichiers de l’interface du site</li>
                         <li class="mb-2">
-                            Google, uniquement si vous choisissez de vous connecter avec Google : nous recevons alors votre nom, votre
-                            adresse e-mail et votre photo de profil
+                            <strong>Infomaniak Network SA, en Suisse</strong> : hébergement du site et de l’application, base de données,
+                            stockage des fichiers, sauvegardes et envoi des e-mails, dans ses centres de données en Suisse. Si vous cliquez
+                            sur « Se connecter avec Infomaniak », la page de connexion d’Infomaniak s’ouvre dans une fenêtre ; si vous vous
+                            connectez, Infomaniak nous transmet votre identifiant Infomaniak, votre nom et votre adresse e-mail, avec
+                            l’indication qu’elle a été vérifiée. Nous ne recevons pas votre mot de passe Infomaniak.
+                        </li>
+                        <li class="mb-2">
+                            <strong>Google LLC, aux États-Unis</strong>, uniquement si vous cliquez sur « Continuer avec Google ». Le module
+                            de connexion de Google n’est chargé qu’à ce moment : Google reçoit alors votre adresse IP et les informations de
+                            votre navigateur. Si vous vous connectez, Google nous transmet votre nom, votre adresse e-mail et votre photo de
+                            profil. Google LLC est certifiée selon le Swiss-U.S. Data Privacy Framework, que la Suisse reconnaît comme
+                            garantissant un niveau de protection adéquat.
                         </li>
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
@@ -274,20 +323,33 @@ const showPricing = isPricingPageEnabled();
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">8. Conservation</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Vos données sont conservées tant que votre compte existe, puis supprimées. Quelques règles précises s’ajoutent :
+                        Vos données financières sont conservées tant que votre compte existe, puis supprimées. Les données techniques sont
+                        effacées automatiquement, chaque jour, une fois leur durée écoulée :
                     </p>
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">
+                        <li class="mb-2">Tentatives de connexion (adresse e-mail, IP, navigateur) : 90 jours</li>
+                        <li class="mb-2">Sessions de connexion : 90 jours après leur fin ; une session ouverte n’est jamais effacée</li>
+                        <li class="mb-2">Appareils connectés : après 13 mois sans connexion</li>
+                        <li class="mb-2">Journal d’accès et de sécurité de votre compte : 12 mois</li>
+                        <li class="mb-2">Historique technique des modifications : 12 mois</li>
+                        <li class="mb-2">Liens de vérification et de réinitialisation : 7 jours après leur expiration</li>
+                        <li class="mb-2">Compteurs anti-abus des envois d’e-mails : 24 heures</li>
+                        <li class="mb-2">Accès techniques à votre espace et journal de l’administration : 24 mois</li>
+                        <li class="mb-2">Notifications lues : 30 jours</li>
                         <li class="mb-2">
-                            Le fichier et les données brutes d’un import sont supprimés dès que l’import est validé, annulé ou supprimé.
-                        </li>
-                        <li class="mb-2">Un import jamais validé expire après 30 jours.</li>
-                        <li class="mb-2">
-                            Les sauvegardes quotidiennes sont gardées 30 jours et les sauvegardes mensuelles 12 mois, puis effacées.
+                            Messages envoyés à notre adresse de contact ou par la page Contact, et suivi de vos demandes : 2 ans après notre
+                            dernière réponse
                         </li>
                         <li class="mb-2">
-                            Les journaux de sécurité sont conservés pour une durée limitée, le temps nécessaire à la protection des comptes.
+                            Fichier et données brutes d’un import : supprimés dès que l’import est validé, annulé ou supprimé ; un import
+                            jamais validé expire après 30 jours
                         </li>
+                        <li class="mb-2">Journaux du serveur : 90 jours</li>
+                        <li class="mb-2">Sauvegardes : les quotidiennes sont gardées 30 jours et les mensuelles 12 mois, puis effacées</li>
                     </ul>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        L’historique des corrections d’une déclaration d’impôts est gardé aussi longtemps que la déclaration elle-même.
+                    </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Spend.Up est en version bêta : pendant cette phase, les données peuvent être réinitialisées.
                     </p>
@@ -299,13 +361,25 @@ const showPricing = isPricingPageEnabled();
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">9. Cookies et stockage local</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Spend.Up n’utilise aucun cookie publicitaire ni aucun outil de mesure d’audience. Votre navigateur conserve
-                        seulement ce qui est nécessaire au fonctionnement :
+                        seulement ce qui est nécessaire au fonctionnement, sans consentement à donner :
                     </p>
-                    <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-0">
-                        <li class="mb-2">Votre session de connexion, effacée à la fermeture de l’onglet</li>
+                    <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">
+                        <li class="mb-2">
+                            Les cookies de session : un jeton d’accès valable 15 minutes, un jeton de renouvellement valable jusqu’à 30
+                            jours et un jeton anti-falsification. Ils sont effacés à la déconnexion.
+                        </li>
+                        <li class="mb-2">
+                            Un identifiant d’appareil, gardé dans le navigateur, pour reconnaître vos appareils et vous alerter d’une
+                            connexion inhabituelle
+                        </li>
                         <li class="mb-2">Vos préférences d’affichage</li>
                         <li class="mb-2">La clé de votre Coffre, non exportable, effacée à la déconnexion</li>
+                        <li class="mb-2">Le texte de vos documents lu pour la recherche, effacé à la déconnexion</li>
                     </ul>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
+                        Les polices et l’interface sont servies par Spend.Up : aucune page n’appelle un service tiers tant que vous ne
+                        cliquez pas sur « Continuer avec Google » ou « Se connecter avec Infomaniak ».
+                    </p>
                 </section>
 
                 <v-divider class="my-10" />
@@ -333,13 +407,18 @@ const showPricing = isPricingPageEnabled();
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">
                         <li class="mb-2">Obtenir une copie des données qui vous concernent</li>
                         <li class="mb-2">Corriger des informations inexactes, directement dans l’application</li>
-                        <li class="mb-2">Recevoir vos données dans un format réutilisable</li>
+                        <li class="mb-2">
+                            Recevoir vos données dans un format réutilisable : téléchargement direct dans Paramètres, Confidentialité («
+                            Exporter mes données », un export par heure), ou sur demande
+                        </li>
                         <li class="mb-2">Vous opposer à un traitement ou demander sa limitation</li>
                         <li class="mb-2">Supprimer votre compte et vos données</li>
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Pour exercer ces droits, écrivez-nous depuis la page <RouterLink to="/contact">Contact</RouterLink>. Vous pouvez
-                        aussi vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT).
+                        Pour exercer ces droits, écrivez à <a :href="`mailto:${operator.email}`">{{ operator.email }}</a> depuis l’adresse
+                        de votre compte, ou depuis la page <RouterLink to="/contact">Contact</RouterLink>. La réponse est gratuite et vous
+                        parvient dans les 30 jours. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la
+                        transparence (PFPDT).
                     </p>
                 </section>
 
@@ -348,8 +427,8 @@ const showPricing = isPricingPageEnabled();
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">12. Suppression du compte</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Vous pouvez supprimer votre compte vous-même, dans Réglages, Compte. La suppression est définitive : votre compte et
-                        toutes les données associées sont effacés.
+                        Vous pouvez supprimer votre compte vous-même, dans Paramètres, Compte. La suppression est définitive : votre compte
+                        et toutes les données associées sont effacés.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Une copie peut subsister dans les sauvegardes chiffrées jusqu’à leur expiration, au plus tard 12 mois après.
@@ -364,9 +443,10 @@ const showPricing = isPricingPageEnabled();
                         Cette page évolue avec le service et la réglementation. La date de sa dernière mise à jour figure ci-dessous.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Pour toute question sur vos données, écrivez-nous depuis la page <RouterLink to="/contact">Contact</RouterLink>.
+                        Pour toute question sur vos données, écrivez à <a :href="`mailto:${operator.email}`">{{ operator.email }}</a> ou
+                        depuis la page <RouterLink to="/contact">Contact</RouterLink>.
                     </p>
-                    <p class="text-body-1 font-weight-bold textPrimary mb-0">Dernière mise à jour : novembre 2026</p>
+                    <p class="text-body-1 font-weight-bold textPrimary mb-0">Dernière mise à jour : {{ LEGAL_LAST_UPDATE }}</p>
                 </section>
 
                 <div class="d-flex flex-wrap ga-3 mt-12">
@@ -374,7 +454,7 @@ const showPricing = isPricingPageEnabled();
                     <v-btn variant="outlined" color="primary" class="text-none" to="/">Retour à l’accueil</v-btn>
                 </div>
             </v-container>
-        </main>
+        </div>
 
         <Footer />
     </div>

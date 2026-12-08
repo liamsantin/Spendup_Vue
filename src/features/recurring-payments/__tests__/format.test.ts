@@ -111,9 +111,9 @@ describe('recurring presentation helpers', () => {
     it('ramène une fréquence à un équivalent mensuel', async () => {
         const { recurringMonthlyFactor } = await import('@/features/recurring-payments/format');
         expect(recurringMonthlyFactor('mensuel')).toBe(1);
-        expect(recurringMonthlyFactor('mensuelle')).toBe(1);
+        expect(recurringMonthlyFactor('mensuel')).toBe(1);
         expect(recurringMonthlyFactor('annuel')).toBeCloseTo(1 / 12);
-        expect(recurringMonthlyFactor('trimestrielle')).toBeCloseTo(1 / 3);
+        expect(recurringMonthlyFactor('trimestriel')).toBeCloseTo(1 / 3);
         expect(recurringMonthlyFactor('hebdomadaire')).toBeCloseTo(52 / 12);
         expect(recurringMonthlyFactor(undefined)).toBe(1);
     });

@@ -4,7 +4,6 @@ import { csrfHeaderRecord } from '@/features/auth/csrf';
 import { createApiAxios, getApiBaseUrl, isAuthCookieMode } from '@/utils/helpers/axios-helpers';
 import { AppError, unwrapSpendupEnvelope } from '@/utils/errors/app-error';
 import { isDemoSession } from '@/features/demo/session';
-import { handleDemoRequest } from '@/features/demo/handle';
 
 /**
  * Client Axios pour les API domaine authentifiées.
@@ -56,6 +55,8 @@ function request(method: Method) {
 
 async function send(method: Method, url: string, body?: unknown, extra: SendOptions = {}): Promise<unknown> {
     if (isDemoSession()) {
+        // Moteur démo (~130 ko) chargé à la demande : absent du bundle initial.
+        const { handleDemoRequest } = await import('@/features/demo/handle');
         return handleDemoRequest(method, url, body);
     }
     const { binary = false, ...axiosExtra } = extra;

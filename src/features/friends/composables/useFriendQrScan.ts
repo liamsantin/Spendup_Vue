@@ -1,7 +1,14 @@
 import { nextTick, onBeforeUnmount, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Html5Qrcode } from 'html5-qrcode';
+import type { Html5Qrcode } from 'html5-qrcode';
 import { parseFriendQrPayload } from '@/features/friends/qr';
+
+/** html5-qrcode (~360 ko) chargé au premier démarrage de la caméra : absent du bundle initial. */
+let html5QrcodeClass: typeof Html5Qrcode | null = null;
+async function loadHtml5Qrcode(): Promise<typeof Html5Qrcode> {
+    html5QrcodeClass ??= (await import('html5-qrcode')).Html5Qrcode;
+    return html5QrcodeClass;
+}
 
 /**
  * Scan caméra d’un QR ami (html5-qrcode) avec gestion permission / gestes.
@@ -90,7 +97,8 @@ export function useFriendQrScan(options: {
             throw new Error('Scanner element missing');
         }
         scannerHost.value.innerHTML = '';
-        const instance = new Html5Qrcode(scannerElementId);
+        const Scanner = await loadHtml5Qrcode();
+        const instance = new Scanner(scannerElementId);
         scanner = instance;
         await instance.start(
             config,
@@ -166,6 +174,9 @@ export function useFriendQrScan(options: {
             if (generation !== startGeneration) return;
 
             await stopScanner();
+            if (generation !== startGeneration) return;
+
+            await loadHtml5Qrcode();
             if (generation !== startGeneration) return;
 
             // 2) Démarrer le scan avec le device déjà autorisé (évite un 2e prompt).

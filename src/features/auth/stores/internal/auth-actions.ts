@@ -1,6 +1,6 @@
 import { router } from '@/router';
 import { authApi } from '@/features/auth/api';
-import type { AuthSession, StepUpProof } from '@/features/auth/types';
+import type { AuthSession, InfomaniakCodeProof, StepUpProof } from '@/features/auth/types';
 import { rememberCsrfToken } from '@/features/auth/csrf';
 import { sanitizeReturnUrl } from '@/features/auth/safe-return-url';
 import { clearStoredTokens } from '@/features/auth/session-storage';
@@ -9,6 +9,7 @@ import { APP_HOME_ROUTE, type AuthSessionState } from '@/features/auth/stores/in
 import type { AuthLogout } from '@/features/auth/stores/internal/auth-logout';
 import type { AuthProfile } from '@/features/auth/stores/internal/auth-profile';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
+import { resolveHomePagePath } from '@/features/user-settings/home-page';
 import type { VaultWrapRequest } from '@/features/vault/types';
 
 function t(key: string) {
@@ -87,13 +88,14 @@ export function createAuthActions(session: AuthSessionState, deps: ActionsDeps) 
     }
 
     /**
-     * Navigue vers `returnUrl` sanitisé (ou l’accueil app). Un lien conservé pour un autre compte
-     * (re-login forcé de A, puis connexion de B dans le même onglet) est ignoré.
+     * Navigue vers `returnUrl` sanitisé, sinon vers la page d'accueil des réglages (`homePage`, tableau de bord par défaut).
+     * Un lien conservé pour un autre compte (re-login forcé de A, puis connexion de B dans le même onglet) est ignoré.
      */
     async function navigateAfterLogin() {
         const owner = returnUrlOwner.value;
         const sameAccount = !owner || owner === session.user.value?.userPublicId;
-        const target = sameAccount ? sanitizeReturnUrl(returnUrl.value, APP_HOME_ROUTE) : APP_HOME_ROUTE;
+        const home = returnUrl.value && sameAccount ? APP_HOME_ROUTE : await resolveHomePagePath();
+        const target = sameAccount ? sanitizeReturnUrl(returnUrl.value, home) : home;
         returnUrl.value = null;
         returnUrlOwner.value = null;
         await router.push(target);
@@ -138,7 +140,22 @@ export function createAuthActions(session: AuthSessionState, deps: ActionsDeps) 
      * @param idToken Jeton d’identité Google.
      */
     async function loginWithGoogle(idToken: string) {
-        const authSession = await authApi.google(idToken);
+        await finishExternalLogin(await authApi.google(idToken));
+    }
+
+    /**
+     * Connexion via Infomaniak : le code est échangé par l’API.
+     * @param proof Code d’autorisation, vérificateur PKCE, adresse de retour et nonce.
+     */
+    async function loginWithInfomaniak(proof: InfomaniakCodeProof) {
+        await finishExternalLogin(await authApi.infomaniak(proof));
+    }
+
+    /**
+     * Suite commune d’une connexion par fournisseur externe (pas de mot de passe saisi).
+     * @param authSession Session ou challenge 2FA renvoyé par l’API.
+     */
+    async function finishExternalLogin(authSession: AuthSession) {
         const outcome = await applySession(authSession);
         if (outcome === '2fa') {
             await router.push('/auth/two-step');
@@ -189,23 +206,26 @@ export function createAuthActions(session: AuthSessionState, deps: ActionsDeps) 
     }
 
     /**
-     * Confirme l’e-mail d’inscription puis login auto si mot de passe en mémoire.
+     * Confirme l’e-mail d’inscription puis connecte. Le mot de passe du compte est exigé par l’API (il lie la
+     * confirmation à celui qui l’a posé, revue de code A1.2) : celui saisi, sinon celui gardé en mémoire depuis
+     * l’inscription.
      * @param email E-mail à confirmer.
      * @param code Code de vérification.
+     * @param typedPassword Mot de passe saisi à la confirmation (obligatoire si aucun n’est en mémoire).
      */
-    async function confirmEmail(email: string, code: string) {
-        await authApi.confirmEmail({ email, code });
-        const password = pendingPassword.value;
+    async function confirmEmail(email: string, code: string, typedPassword?: string) {
+        const password = typedPassword || pendingPassword.value;
         if (!password) {
-            clearPendingRegistration();
-            await goToLogin(t('auth.notices.emailConfirmed'));
-            return;
+            throw new Error(t('auth.confirmEmail.errors.passwordRequired'));
         }
+        await authApi.confirmEmail({ email, code, password });
         try {
+            // garder le mot de passe pour `retryPendingLogin` si la connexion échoue après la confirmation
+            setPendingPassword(password);
             await login(email, password);
             clearPendingRegistration();
         } catch (e: unknown) {
-            // E-mail déjà confirmé : garder le mot de passe pour `retryPendingLogin` (UI).
+            // E-mail déjà confirmé : le mot de passe reste en mémoire pour `retryPendingLogin` (UI).
             setPendingEmail(null);
             throw e;
         }
@@ -297,9 +317,9 @@ export function createAuthActions(session: AuthSessionState, deps: ActionsDeps) 
      * Désactive la 2FA.
      * @param code Code TOTP.
      */
-    async function disableTwoFactor(code: string) {
+    async function disableTwoFactor(code: string, stepUp?: StepUpProof) {
         const token = await requireAccessToken();
-        await authApi.disable2fa(token, code);
+        await authApi.disable2fa(token, code, stepUp);
         await fetchMe();
     }
 
@@ -366,6 +386,7 @@ export function createAuthActions(session: AuthSessionState, deps: ActionsDeps) 
         navigateAfterLogin,
         login,
         loginWithGoogle,
+        loginWithInfomaniak,
         register,
         confirmEmail,
         retryPendingLogin,

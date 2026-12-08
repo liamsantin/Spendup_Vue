@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="445" viewBox="0 0 400 445">
+  <defs><filter id="scan"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"/><feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.55  0 0 0 0 0.52  0 0 0 0.18 0"/><feBlend in="SourceGraphic" mode="multiply"/></filter></defs>
+  <rect width="100%" height="100%" fill="#f4f2ec"/>
+  <g font-family="Courier New, monospace" fill="#111" transform="rotate(-0.50 200 222.5)" filter="url(#scan)">
+    <text x="200" y="40" font-size="18" font-weight="bold" text-anchor="middle">Kiosque Central</text>
+    <text x="200" y="62" font-size="12" text-anchor="middle">Via Cantonale 15, 6900 Lugano</text>
+    <text x="30" y="95" font-size="13">Date 21/05/2026  13:58</text>
+    <text x="30" y="130" font-size="13">Savon</text>
+    <text x="370" y="130" font-size="13" text-anchor="end">1.93</text>
+    <text x="30" y="152" font-size="13">Savon</text>
+    <text x="370" y="152" font-size="13" text-anchor="end">24.36</text>
+    <text x="30" y="174" font-size="13">Pain</text>
+    <text x="370" y="174" font-size="13" text-anchor="end">5.65</text>
+    <text x="30" y="196" font-size="13">Brot</text>
+    <text x="370" y="196" font-size="13" text-anchor="end">21.85</text>
+    <text x="30" y="218" font-size="13">Brot</text>
+    <text x="370" y="218" font-size="13" text-anchor="end">2.80</text>
+    <text x="30" y="243" font-size="12">--------------------------------------------</text>
+    <text x="30" y="255" font-size="13">Sous-total</text>
+    <text x="370" y="255" font-size="13" text-anchor="end">56.59</text>
+    <text x="30" y="281" font-size="17" font-weight="bold">TOTAL CHF</text>
+    <text x="370" y="281" font-size="17" font-weight="bold" text-anchor="end">56.59</text>
+    <text x="30" y="309" font-size="12">TVA 8.1%</text>
+    <text x="370" y="309" font-size="12" text-anchor="end">4.24</text>
+    <text x="200" y="395" font-size="11" text-anchor="middle">N° 7290411028  Caisse 3</text>
+    <text x="200" y="415" font-size="12" text-anchor="middle">Merci de votre visite</text>
+    
+  </g>
+</svg>

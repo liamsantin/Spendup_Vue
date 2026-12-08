@@ -61,6 +61,7 @@ function onEdit() {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- double-clic = raccourci souris du bouton Modifier -->
     <article
         class="account-block"
         :data-account-id="account.publicId"
@@ -97,10 +98,13 @@ function onEdit() {
             {{ cipherLabel }}
         </p>
 
-        <p v-if="account.isPrimary || !account.isActive || !account.isOwned" class="account-block__tags">
+        <p v-if="account.isPrimary || !account.isActive || !account.isOwned || account.isFamily" class="account-block__tags">
+            <span v-if="account.isFamily" class="su-chip" style="--chip-color: var(--green)" data-test="account-family-chip">{{
+                t('comptesPage.badges.family')
+            }}</span>
             <span v-if="account.isPrimary" class="su-chip" style="--chip-color: var(--blue)">{{ t('comptesPage.badges.primary') }}</span>
             <span v-if="!account.isActive" class="su-chip" style="--chip-color: var(--gray)">{{ t('comptesPage.badges.archived') }}</span>
-            <span v-if="!account.isOwned" class="su-chip" style="--chip-color: var(--violet)">{{ roleLabel }}</span>
+            <span v-if="!account.isOwned && !account.isFamily" class="su-chip" style="--chip-color: var(--violet)">{{ roleLabel }}</span>
         </p>
 
         <div class="account-block__actions">

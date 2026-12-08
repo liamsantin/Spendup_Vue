@@ -5,6 +5,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import PreferencesPrivacyCard from '@/features/user-settings/components/preferences/PreferencesPrivacyCard.vue';
+import AccountExportCard from '@/features/user-settings/components/preferences/AccountExportCard.vue';
 
 const store = useUserSettingsStore();
 const { draft, isDirty, draftReady, saving } = storeToRefs(store);
@@ -68,7 +69,10 @@ defineExpose({
         <div v-if="loading" class="d-flex justify-center py-6">
             <span class="su-spin" />
         </div>
-        <PreferencesPrivacyCard v-else v-model="draft" />
+        <template v-else>
+            <PreferencesPrivacyCard v-model="draft" />
+            <AccountExportCard class="mt-6" />
+        </template>
     </div>
 </template>
 

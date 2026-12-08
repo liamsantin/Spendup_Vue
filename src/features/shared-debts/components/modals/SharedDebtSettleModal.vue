@@ -3,7 +3,7 @@
  * Remboursement (partiel ou total) d’une dette entre amis, côté créancier.
  * Montant prérempli = reste dû, date = aujourd’hui (fuseau des settings).
  */
-import { computed, reactive, watch } from 'vue';
+import { computed, reactive, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
@@ -20,6 +20,9 @@ import {
 } from '@/features/shared-debts/payload';
 import { useSharedDebtsStore } from '@/features/shared-debts/stores/shared-debts-store';
 import type { SharedDebt } from '@/features/shared-debts/types';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const props = defineProps<{
     modelValue: boolean;
@@ -144,9 +147,14 @@ async function onSettle() {
                 </div>
             </div>
             <div class="shared-debt-settle__row">
-                <label class="shared-debt-settle__label">{{ t('sharedDebtsPage.settle.fields.date') }}</label>
+                <label :for="`${fieldId}-date`" class="shared-debt-settle__label">{{ t('sharedDebtsPage.settle.fields.date') }}</label>
                 <div class="shared-debt-settle__field">
-                    <AppDatePicker v-model="dateModel" :label="t('sharedDebtsPage.settle.fields.date')" :max="today" />
+                    <AppDatePicker
+                        :id="`${fieldId}-date`"
+                        v-model="dateModel"
+                        :label="t('sharedDebtsPage.settle.fields.date')"
+                        :max="today"
+                    />
                     <p v-if="fieldErrors.date" class="shared-debt-settle__hint shared-debt-settle__hint--error">{{ fieldErrors.date }}</p>
                 </div>
             </div>

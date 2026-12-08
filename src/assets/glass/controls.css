@@ -11,7 +11,7 @@
     height: 40px;
     padding: 0 0 0 2px;
     border: 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--field-line);
     border-radius: 0;
     background: transparent;
     box-shadow: none;
@@ -210,7 +210,8 @@
     transform: none;
 }
 
-.su-btn:disabled {
+.su-btn:disabled,
+.su-btn[aria-disabled='true'] {
     opacity: 0.45;
     cursor: default;
 }
@@ -432,4 +433,32 @@
 
 .su-alert {
     margin: 0 0 16px;
+}
+
+/* titre de carte cliquable : vrai bouton (clavier, lecteur d'écran) ; la carte entière reste cliquable à la souris */
+.su-card-open {
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    white-space: inherit;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.su-card-open:disabled {
+    cursor: default;
+}
+
+.su-card-open:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
 }

@@ -32,6 +32,7 @@
 - L’API expose toujours l’auteur sur chaque relevé (null si inconnu / soft-deleted).
 - UI : afficher l’auteur **uniquement** si le compte est partagé (`!isOwned` ou partage accepté côté owner).
 - Viewer avec `balance` dans `hiddenFields` : onglet relevés masqué (API → 404).
+- `computedBalance` : solde calculé à la date du relevé ; l'écart affiché est `computedBalance − balance` (`snapshotBalanceDiff`), le solde du jour ne sert qu'en repli.
 - `snapshotAt` en UTC (`…Z`), pas dans le futur (sélecteur borné à aujourd’hui). Aujourd’hui → `now.toISOString()` ; jour passé → midi UTC (`…T12:00:00.000Z`).
 
 ## Champs masqués (viewer)

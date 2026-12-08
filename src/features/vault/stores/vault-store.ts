@@ -15,14 +15,16 @@ import {
     ibanFingerprint,
     importVaultKeys,
     isCipher,
+    openBytes,
     rewrapDek,
+    sealBytes,
     unwrapDekWithRecoveryCode,
     unwrapDekWithSecret,
     VaultCryptoError,
     wrapDek,
     type VaultKeys
 } from '@/features/vault/crypto';
-import { decryptPdfBlob, encryptPdfFile } from '@/features/vault/file-content';
+import { decryptFileBlob, encryptUploadFile } from '@/features/vault/file-content';
 import { clearVaultKeys, loadVaultRecord, saveVaultKeys } from '@/features/vault/key-storage';
 import { runVaultMigration, type MigrationProgress } from '@/features/vault/migration';
 import { formatRecoveryCode, generateRecoveryCode } from '@/features/vault/recovery-code';
@@ -36,6 +38,9 @@ export type VaultUnlockOutcome = 'unlocked' | 'absent' | 'already' | 'failed' | 
 
 /** Au-delà, l’état serveur est relu avant de chiffrer : un autre appareil a pu remettre le Coffre à zéro ou le désactiver. */
 export const VAULT_STATUS_MAX_AGE_MS = 5 * 60_000;
+
+/** Colonne (AAD seulement, hors catalogue) du texte d'un fichier gardé sur l'appareil pour la recherche. */
+const LOCAL_TEXT_COLUMN = 'content_index';
 
 /** Étapes de la désactivation, pour l’affichage. */
 export type VaultDisableStep = 'idle' | 'disabling' | 'decrypting' | 'deleting' | 'done';
@@ -383,29 +388,77 @@ export const useVaultStore = defineStore('vault', () => {
     }
 
     /**
-     * Chiffre un PDF avant `POST /api/files` si le périmètre étendu est ouvert, sinon `null` (envoi en clair).
+     * Chiffre un PDF ou une photo avant `POST /api/files` si le périmètre étendu est ouvert, sinon `null` (envoi en clair).
      * Le fichier renvoyé porte le nom réel déjà chiffré (`enc:v1:`, AAD `file:name_original:<publicId>`)
      * et un contenu lié à `file:content:<publicId>`.
-     * @param file PDF choisi par l’utilisateur.
+     * @param file Fichier choisi par l’utilisateur (photo déjà réduite).
      * @param publicId Identifiant public choisi par le client pour ce fichier.
      */
-    async function encryptPdf(file: File, publicId: string): Promise<File | null> {
+    async function encryptFile(file: File, publicId: string): Promise<File | null> {
         if (!(await canEncrypt('file', 'name_original'))) return null;
         const current = keys.value;
         if (!current) return null;
         const sentName = await encryptField(current.dek, 'file', 'name_original', publicId, file.name);
-        return encryptPdfFile(current.dek, file, publicId, sentName);
+        return encryptUploadFile(current.dek, file, publicId, sentName);
     }
 
     /**
-     * Déchiffre un contenu téléchargé si nécessaire ; un PDF en clair est renvoyé tel quel.
+     * Déchiffre un contenu téléchargé si nécessaire ; un PDF ou une photo en clair est renvoyé tel quel.
      * @param blob Contenu renvoyé par l’API.
      * @param publicId Identifiant public du fichier (AAD du contenu, avec repli sur l’AAD historique).
-     * @returns Le PDF lisible, ou `null` si chiffré et indéchiffrable sur cet appareil.
+     * @returns Le contenu lisible (type MIME du contenu), ou `null` si chiffré et indéchiffrable sur cet appareil.
      */
-    async function decryptPdf(blob: Blob, publicId: string): Promise<Blob | null> {
+    async function decryptFile(blob: Blob, publicId: string): Promise<Blob | null> {
         const current = await ensureReady();
-        return decryptPdfBlob(current?.dek ?? null, blob, publicId);
+        return decryptFileBlob(current?.dek ?? null, blob, publicId);
+    }
+
+    /**
+     * Chiffre un texte gardé seulement sur l'appareil pour un fichier du Coffre (index de recherche, lot 4 D2), lié à
+     * `file:content_index:<publicId>`. Aucune colonne serveur : pas de passage par le catalogue.
+     * @returns Le chiffré, ou `null` si le Coffre est fermé (le texte n'est alors pas gardé).
+     */
+    async function sealLocalText(publicId: string, plaintext: string): Promise<string | null> {
+        const current = await ensureReady();
+        if (!current) return null;
+        return encryptField(current.dek, 'file', LOCAL_TEXT_COLUMN, publicId, plaintext);
+    }
+
+    /** Déchiffre un texte de `sealLocalText` ; `null` si le Coffre est fermé ou la clé différente. */
+    async function openLocalText(publicId: string, sealed: string): Promise<string | null> {
+        const current = await ensureReady();
+        if (!current) return null;
+        const result = await decryptField(current.dek, 'file', LOCAL_TEXT_COLUMN, publicId, sealed);
+        return result.ok ? result.value : null;
+    }
+
+    /**
+     * Emballe les octets bruts d'une clé tierce par la DEK (AES-GCM, AAD donnée) : `base64url(iv || chiffré || tag)`.
+     * Hors catalogue : la clé emballée appartient à un autre module (clé du dossier pour les proches), jamais migrée.
+     * L'état serveur est relu s'il est ancien : des clés d'un Coffre remis à zéro ailleurs n'emballent plus rien.
+     * @param aad AAD liée à la ligne qui garde l'emballage (`table:colonne:publicId`).
+     * @param bytes Octets de la clé (non modifiés ; à effacer par l'appelant).
+     * @returns L'emballage, ou `null` si le Coffre est fermé sur cet appareil.
+     */
+    async function wrapKeyBytes(aad: string, bytes: Uint8Array): Promise<string | null> {
+        if (!(await ensureReady())) return null;
+        await ensureStatus();
+        const current = keys.value;
+        if (!current) return null;
+        return sealBytes(current.dek, aad, bytes);
+    }
+
+    /**
+     * Déballe les octets d'une clé emballée par `wrapKeyBytes`. Ne lance jamais.
+     * @param aad AAD utilisée à l'emballage.
+     * @param wrapped Emballage reçu du serveur.
+     * @returns Les octets (à importer puis effacer), ou `null` si le Coffre est fermé ou si l'emballage ne s'ouvre pas
+     * avec cette DEK (autre Coffre, AAD différente, contenu altéré).
+     */
+    async function unwrapKeyBytes(aad: string, wrapped: string): Promise<Uint8Array<ArrayBuffer> | null> {
+        const current = await ensureReady();
+        if (!current) return null;
+        return openBytes(current.dek, aad, wrapped);
     }
 
     /**
@@ -624,8 +677,12 @@ export const useVaultStore = defineStore('vault', () => {
         encrypt,
         decrypt,
         fingerprint,
-        encryptPdf,
-        decryptPdf,
+        encryptFile,
+        decryptFile,
+        sealLocalText,
+        openLocalText,
+        wrapKeyBytes,
+        unwrapKeyBytes,
         runMigration,
         startBackgroundMigration,
         rewrapForPassword,

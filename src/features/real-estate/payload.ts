@@ -221,7 +221,7 @@ export function emptyChargeFormFields(): RealEstateChargeFormFields {
         name: '',
         chargeType: 'other',
         amount: '',
-        periodicity: 'mensuelle',
+        periodicity: 'mensuel',
         startDate: null,
         endDate: null,
         unitPublicId: '',

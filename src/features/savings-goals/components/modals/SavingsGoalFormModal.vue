@@ -19,6 +19,9 @@ import {
 import type { SavingsGoal } from '@/features/savings-goals/types';
 import { useUserSettingsStore } from '@/features/user-settings';
 import SavingsGoalForm, { type SavingsGoalFormFieldErrors } from '@/features/savings-goals/components/forms/SavingsGoalForm.vue';
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
+import { useFamilySharing } from '@/features/family/sharing';
+import { isSavingsGoalCurrency } from '@/features/savings-goals/format';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -34,6 +37,7 @@ const { t, locale } = useI18n();
 const store = useSavingsGoalsStore();
 const accountsStore = useAccountsStore();
 const settings = useUserSettingsStore();
+const sharing = useFamilySharing();
 
 const isEditSession = ref(false);
 const editGoal = ref<SavingsGoal | null>(null);
@@ -55,7 +59,22 @@ const liveGoal = computed(() => {
     return store.findByPublicId(id) ?? editGoal.value;
 });
 
-const linkableAccounts = computed(() => accountsStore.accounts.filter((item) => canLinkSavingsGoalAccount(item)));
+/** Objectif commun : comptes communs actifs ; objectif personnel : ses comptes personnels (l'API refuse le mélange). */
+const linkableAccounts = computed(() =>
+    accountsStore.accounts.filter((item) =>
+        form.family ? item.isFamily === true && item.isActive : canLinkSavingsGoalAccount(item) && !item.isFamily
+    )
+);
+
+const familyShared = computed({
+    get: () => form.family === true,
+    set: (value: boolean) => {
+        form.family = value;
+        form.accountPublicId = '';
+        const currency = sharing.currency.value;
+        if (value && currency && isSavingsGoalCurrency(currency)) form.currency = currency;
+    }
+});
 
 const allowedAccountIds = computed(() => {
     const ids = new Set(linkableAccounts.value.map((item) => item.publicId));
@@ -113,6 +132,7 @@ function clearFieldErrors() {
     fieldErrors.name = null;
     fieldErrors.targetAmount = null;
     fieldErrors.openingAmount = null;
+    fieldErrors.expectedReturnRate = null;
     fieldErrors.targetDate = null;
     fieldErrors.accountPublicId = null;
     fieldErrors.currency = null;
@@ -207,6 +227,8 @@ async function onSave() {
         <AppAlert v-if="localError.message" type="error" class="mb-4" closable @dismiss="localError.message = null">
             {{ localError.message }}
         </AppAlert>
+
+        <FamilyShareSwitch v-if="!isEdit" v-model="familyShared" kind="goal" />
 
         <SavingsGoalForm
             :form="form"

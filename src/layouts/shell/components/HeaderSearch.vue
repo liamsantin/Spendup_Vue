@@ -1,7 +1,7 @@
 <script setup lang="ts">
 defineOptions({ name: 'HeaderSearch' });
 
-import { computed, nextTick, onBeforeUnmount, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, onUnmounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import {
@@ -39,6 +39,7 @@ const FRIEND_SEARCH_PAGE_SIZE = 5;
 const FRIEND_SEARCH_DEBOUNCE_MS = 300;
 
 const { t } = useI18n();
+const panelId = useId();
 const router = useRouter();
 const friendsStore = useFriendsStore();
 
@@ -208,6 +209,7 @@ onUnmounted(() => {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- délégation des touches du champ de recherche -->
     <div ref="root" class="hsearch" :class="{ 'is-open': panelOpen }" @keydown="onKeydown">
         <label class="hsearch__field">
             <SearchIcon class="hsearch__icon" :size="18" stroke-width="1.7" aria-hidden="true" />
@@ -219,8 +221,7 @@ onUnmounted(() => {
                 :placeholder="t('header.search.placeholder')"
                 :aria-label="t('header.search.placeholder')"
                 autocomplete="off"
-                aria-haspopup="listbox"
-                :aria-expanded="panelOpen"
+                :aria-controls="panelId"
                 @focus="panelOpen = true"
             />
             <button v-if="query" type="button" class="su-orb hsearch__clear" :aria-label="t('header.search.clear')" @click="clearQuery">
@@ -228,7 +229,8 @@ onUnmounted(() => {
             </button>
         </label>
 
-        <div v-show="panelOpen" class="hsearch__panel">
+        <!-- panneau de boutons (pas une listbox) : relié au champ par aria-controls -->
+        <div v-show="panelOpen" :id="panelId" class="hsearch__panel">
             <div v-if="!hasResults" class="hsearch__empty">
                 <template v-if="trimmedQuery.length > 0 && trimmedQuery.length < FRIEND_SEARCH_MIN">
                     {{ t('header.search.friendsHint') }}
@@ -294,9 +296,11 @@ onUnmounted(() => {
 <style scoped>
 .hsearch {
     position: relative;
-    flex: 1 1 320px;
+    /* champ sans bordure : sa largeur se voit à l'écart avec « + Nouveau », on la garde
+       proche du texte pour que le bouton paraisse collé à la recherche */
+    flex: 0 1 280px;
     min-width: 0;
-    max-width: 440px;
+    max-width: 280px;
 }
 
 .hsearch__field {

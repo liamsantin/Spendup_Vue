@@ -1,0 +1,852 @@
+{
+    "common": {
+        "startFree": "Inizi gratuitamente",
+        "tryDemo": "Provi la demo",
+        "tryInDemo": "Provi nella demo",
+        "seeFeatures": "Scopra le funzioni",
+        "seeDetail": "Vedere i dettagli",
+        "seePricing": "Vedere i prezzi",
+        "createSpace": "Creare il mio spazio",
+        "dataProtection": "Protezione dei dati",
+        "sectionsLabel": "Sezioni della pagina",
+        "onlyEmail": "Le basta un indirizzo e-mail.",
+        "startFreeNoCommitment": "Inizi gratuitamente, senza impegno."
+    },
+    "languages": {
+        "label": "Lingua del sito",
+        "legalNotice": "Questo testo giuridico è disponibile solo in francese."
+    },
+    "nav": {
+        "home": "Home",
+        "features": "Funzioni",
+        "pricing": "Prezzi",
+        "about": "Chi siamo",
+        "contact": "Contatto",
+        "menuLabel": "Menu principale"
+    },
+    "header": {
+        "demo": "Demo",
+        "login": "Accedi",
+        "register": "Crea un account",
+        "openMenu": "Apri il menu",
+        "closeMenu": "Chiudi il menu",
+        "openSideMenu": "Apri il menu laterale"
+    },
+    "announce": {
+        "badge": "Novità",
+        "text": "Spend.Up — piattaforma di gestione delle finanze personali (progetto sperimentale)"
+    },
+    "footer": {
+        "claim": "Tutta la Sua vita finanziaria,",
+        "claimAccent": "in un unico posto.",
+        "instagramNewTab": "(Instagram, nuova scheda)",
+        "instagramLabel": "Spend.Up su Instagram (nuova scheda)",
+        "writeUs": "Ci scriva",
+        "product": "Prodotto",
+        "legal": "Note legali",
+        "register": "Crea un account",
+        "login": "Accedi",
+        "terms": "Condizioni d’uso",
+        "legalNotice": "Colophon",
+        "rights": "© {year} Spend.Up · Tutti i diritti riservati · Sviluppato in Svizzera"
+    },
+    "home": {
+        "hero": {
+            "titleLead": "La futura piattaforma per le Sue finanze,",
+            "titleAccent": "100 % svizzera.",
+            "lead": "Spend.Up riunisce tutta la Sua vita finanziaria in un unico posto: conti, budget, obiettivi e patrimonio. Senza mai accedere ai Suoi conti bancari.",
+            "note": "Senza collegamento bancario · Web, smartphone e Windows",
+            "desktopAlt": "Dashboard di Spend.Up: saldo visibile, entrate e uscite del mese, spese per categoria e conti",
+            "phoneAlt": "La stessa dashboard sullo smartphone"
+        },
+        "swiss": {
+            "kicker": "Hosting",
+            "title": "I Suoi dati restano in Svizzera,",
+            "titleAccent": "presso Infomaniak.",
+            "text": "Assolutamente tutto, senza eccezioni.",
+            "facts": {
+                "hosted": { "label": "Cosa viene ospitato", "value": "Conti, transazioni, documenti e backup" },
+                "host": { "label": "L’hosting", "value": "Infomaniak, indipendente, fondata a Ginevra nel 1994" },
+                "law": { "label": "Il quadro legale", "value": "Legge federale sulla protezione dei dati (nLPD)" },
+                "abroad": { "label": "All’estero", "value": "Nessuna copia, nessun cloud di terzi" }
+            }
+        },
+        "encryption": {
+            "kicker": "Crittografia",
+            "title": "I Suoi dati sensibili,",
+            "titleAccent": "illeggibili persino per noi.",
+            "text": "Le Sue informazioni più sensibili sono cifrate nel Suo browser, con una chiave che i nostri server non possiedono. Nessuno a parte Lei può leggerle, nemmeno un amministratore.",
+            "link": "Tutto sulla protezione dei dati",
+            "layers": {
+                "device": {
+                    "where": "Sul Suo dispositivo",
+                    "title": "Dati sensibili cifrati",
+                    "textPricing": "IBAN, numeri di conto, targhe, indirizzi, note e nomi dei documenti: cifrati con AES-256 nel Suo browser, prima di ogni invio, qualunque sia il Suo abbonamento. La chiave è derivata dalla Sua password e i nostri server non la ricevono mai in chiaro.",
+                    "text": "IBAN, numeri di conto, targhe e altri dati sensibili: cifrati con AES-256 nel Suo browser, prima di ogni invio. La chiave è derivata dalla Sua password e i nostri server non la ricevono mai in chiaro."
+                },
+                "transit": {
+                    "where": "Tra Lei e noi",
+                    "title": "Connessione cifrata",
+                    "text": "Tutti gli scambi con i nostri server passano da una connessione HTTPS cifrata. I Suoi dati sensibili, già cifrati sul Suo dispositivo, viaggiano così sotto due livelli di protezione."
+                },
+                "servers": {
+                    "where": "Sui nostri server",
+                    "title": "Banca dati cifrata",
+                    "text": "L’intera banca dati è cifrata a riposo, sul disco, nei centri di calcolo di Infomaniak in Svizzera. Un disco copiato o rubato resterebbe illeggibile."
+                },
+                "backups": {
+                    "where": "Nei backup",
+                    "title": "Backup cifrati",
+                    "text": "Ogni backup è cifrato prima di essere salvato. I Suoi dati sensibili vi sono copiati così come sono, sempre cifrati con la Sua chiave."
+                }
+            }
+        },
+        "benefits": {
+            "kicker": "Cosa ne ricava",
+            "title": "Una visione chiara, oggi e per il futuro.",
+            "see": {
+                "title": "Vedere chiaro",
+                "text": "Ogni spesa ordinata per categoria, conto e controparte.",
+                "alt": "Le transazioni di Spend.Up sullo smartphone, ordinate per giorno"
+            },
+            "plan": {
+                "title": "Anticipare",
+                "text": "Affitto, stipendio, abbonamenti: le Sue scadenze prima della fine del mese.",
+                "alt": "Le prossime scadenze in Spend.Up sullo smartphone"
+            },
+            "build": {
+                "title": "Costruire",
+                "text": "Budget e obiettivi che avanzano a ogni importazione.",
+                "alt": "I budget di Spend.Up sullo smartphone con il loro avanzamento"
+            }
+        },
+        "steps": {
+            "kicker": "Come funziona",
+            "title": "Pronto in tre passi.",
+            "text": "Nessun collegamento bancario da configurare, nessuna partnership da aspettare: bastano i file del Suo e-banking.",
+            "create": {
+                "title": "Crei il Suo spazio",
+                "textPricing": "Basta un indirizzo e-mail o il Suo account Google, e i 30 giorni di Plus non richiedono alcuna carta di credito. Con una password, la Sua Cassaforte si crea strada facendo, senza impostazioni.",
+                "text": "Basta un indirizzo e-mail o il Suo account Google. Con una password, la Sua Cassaforte si crea strada facendo, senza impostazioni."
+            },
+            "import": {
+                "title": "Importi i Suoi estratti conto",
+                "text": "Esporti un file CSV o Excel dal Suo e-banking, associ le colonne una volta sola e le tenga come modello per le importazioni successive. Rilegge ogni riga prima di confermarla."
+            },
+            "drive": {
+                "title": "Gestisca",
+                "text": "Budget, obiettivi di risparmio, pagamenti ricorrenti e patrimonio, in un unico posto. Un avviso La informa quando un budget si avvicina al limite."
+            }
+        },
+        "tax": {
+            "kicker": "Imposte",
+            "title": "La Sua dichiarazione d’imposta,",
+            "titleAccent": "preparata tutto l’anno.",
+            "text": "Ciò che già segue in Spend.Up diventa una bozza di dichiarazione, per anno e per tutti i 26 cantoni. Conferma ogni importo, poi lo ricopia nel software ufficiale.",
+            "phases": {
+                "prepare": {
+                    "title": "Preparare",
+                    "text": "Una dichiarazione per anno e per cantone, per una o due persone. Riparta dal PDF di una dichiarazione esistente o da quella dell’anno scorso: situazione e schede vengono riprese, mai gli importi."
+                },
+                "fill": {
+                    "title": "Compilare",
+                    "text": "Redditi, previdenza, salute, famiglia, deduzioni, sostanza e debiti: passi brevi, con le caselle già compilate e quelle ancora da completare."
+                },
+                "file": {
+                    "title": "Inoltrare",
+                    "text": "Esporti il riepilogo da ricopiare nel software ufficiale, con i giustificativi numerati. Una volta segnata come inoltrata, gli importi della dichiarazione sono bloccati e ogni correzione viene registrata."
+                },
+                "follow": {
+                    "title": "Seguire",
+                    "text": "Decisione di tassazione, differenze rispetto a quanto dichiarato, acconti e saldo: ogni rata viene abbinata ai Suoi pagamenti, fino alla chiusura della pratica."
+                }
+            },
+            "statusLabel": "Lo stato di ogni pratica",
+            "statuses": {
+                "inProgress": "In corso",
+                "ready": "Pronta da ricopiare",
+                "filed": "Inoltrata",
+                "assessed": "Tassata",
+                "settled": "Saldata"
+            },
+            "sourcesTitle": "Proposto a partire dai Suoi dati",
+            "sourcesText": "Le Sue operazioni, le Sue assicurazioni e il Suo patrimonio alimentano proposte, riga per riga. I documenti già allegati a una transazione si archiviano con un clic sulla riga giusta.",
+            "sources": {
+                "salaries": "Stipendi",
+                "investments": "Investimenti e dividendi",
+                "property": "Immobili",
+                "debts": "Debiti e interessi",
+                "pillar3a": "Pilastro 3a",
+                "insurance": "Premi assicurativi",
+                "medical": "Spese mediche e rimborsi",
+                "childcare": "Spese di custodia",
+                "donations": "Donazioni",
+                "training": "Formazione",
+                "commuting": "Tragitto casa-lavoro",
+                "alimony": "Alimenti versati"
+            },
+            "exportsTitle": "Cosa porta con sé",
+            "exports": {
+                "pdf": { "label": "Riepilogo PDF", "value": "Nell’ordine del modulo, da ricopiare" },
+                "zip": { "label": "Giustificativi (ZIP)", "value": "Documenti numerati, con un sommario" },
+                "csv": { "label": "Foglio di calcolo (CSV)", "value": "Un importo per riga" },
+                "json": { "label": "Dati (JSON)", "value": "Copia completa della pratica" }
+            },
+            "noteTitle": "Una bozza di lavoro, non un software ufficiale.",
+            "limits": {
+                "noCalc": {
+                    "title": "Nessuna imposta calcolata",
+                    "text": "Spend.Up somma i Suoi importi e li confronta con la decisione ricevuta. Il calcolo resta quello del cantone."
+                },
+                "noSend": {
+                    "title": "Nulla viene trasmesso",
+                    "text": "Nessun invio all’amministrazione: ricopia Lei stesso nel software ufficiale."
+                },
+                "noConsent": {
+                    "title": "Nulla senza il Suo consenso",
+                    "text": "Una proposta conta solo una volta accettata, e una spesa solo una volta confermata la sua natura."
+                }
+            }
+        },
+        "calendar": {
+            "kicker": "Calendario",
+            "title": "La Sua agenda,",
+            "titleAccent": "con le Sue finanze al giorno giusto.",
+            "text": "I Suoi eventi e le Sue scadenze in un unico calendario, in vista giorno, settimana, mese, anno o elenco. Sceglie Lei cosa mostrare.",
+            "points": {
+                "agenda": {
+                    "title": "La Sua agenda e le Sue finanze",
+                    "text": "Appuntamenti, compleanni e vacanze, accanto a stipendio, affitto e acconti d’imposta."
+                },
+                "reminders": {
+                    "title": "Promemoria al momento giusto",
+                    "text": "Prima di un evento o di una scadenza, e un avviso quando il saldo previsto non basta."
+                },
+                "together": {
+                    "title": "Insieme",
+                    "text": "Inviti i Suoi amici, condivida un calendario o tenga quello della famiglia."
+                },
+                "others": {
+                    "title": "Con le Sue altre agende",
+                    "text": "Un link di abbonamento per Google Calendar o Outlook, e l’importazione o l’esportazione di file .ics."
+                }
+            }
+        },
+        "trust": {
+            "kicker": "Senza collegamento bancario",
+            "title": "Spend.Up non si collega alla Sua banca.",
+            "titleAccent": "Ed è voluto.",
+            "facts": {
+                "noCredentials": {
+                    "title": "Nessuna credenziale bancaria",
+                    "text": "Spend.Up non può né consultare né spostare il Suo denaro."
+                },
+                "youChoose": { "title": "Sceglie Lei cosa entra", "text": "Nulla arriva nel Suo spazio senza la Sua importazione." },
+                "allBanks": { "title": "Tutte le banche", "text": "Basta un’esportazione CSV o Excel, senza partnership da aspettare." },
+                "twoFa": { "title": "2FA inclusa", "text": "Autenticazione a due fattori e gestione dei dispositivi per ogni account." }
+            }
+        },
+        "anywhere": {
+            "kicker": "Disponibile ovunque",
+            "title": "Sul web, sullo smartphone e sul Suo computer.",
+            "text": "I Suoi dati restano sincronizzati da un dispositivo all’altro.",
+            "download": "Scarica per Windows",
+            "openWeb": "Apri l’applicazione web",
+            "platforms": {
+                "browser": { "label": "Browser", "value": "Chrome, Edge, Firefox, Safari" },
+                "phone": { "label": "Smartphone", "value": "iPhone e Android, dal browser" },
+                "desktop": { "label": "Computer", "value": "Applicazione Windows 10/11 · 64 bit" }
+            }
+        },
+        "demo": {
+            "kicker": "Provi la demo",
+            "title": "Esplori Spend.Up prima di creare un account.",
+            "text": "Un’economia domestica di esempio è già compilata: conti, transazioni, budget, voci ricorrenti e patrimonio. Può importarvi il Suo estratto conto. Nulla viene salvato sui nostri server.",
+            "points": {
+                "filled": { "title": "Un’economia domestica già compilata", "text": "Sacha ha conti, transazioni, amici e un patrimonio." },
+                "edit": { "title": "Può modificare", "text": "Aggiunga una spesa, un budget o un file: al massimo tre PDF." },
+                "import": {
+                    "title": "Importi il Suo estratto conto",
+                    "text": "Un CSV della Sua banca, o il nostro estratto di esempio. Il file viene letto nel Suo browser e non viene mai inviato ai nostri server."
+                },
+                "nothing": {
+                    "title": "Nulla viene conservato",
+                    "text": "Ricarichi la pagina o reimposti per ritrovare l’esempio di partenza."
+                }
+            }
+        },
+        "final": {
+            "title": "Inizi in modo semplice.",
+            "titleAccent": "Cresca al Suo ritmo.",
+            "textPricing": "Crei il Suo spazio gratuitamente, senza impegno.",
+            "text": "Crei il Suo spazio: Le basta un indirizzo e-mail.",
+            "beta": "Versione beta: i dati possono essere reimpostati durante questa fase."
+        }
+    },
+    "features": {
+        "hero": {
+            "title": "Tutto ciò che serve per gestire",
+            "titleAccent": "la Sua vita finanziaria.",
+            "lead": "Dal primo budget al patrimonio di famiglia, Spend.Up collega ogni dato per darLe una visione chiara, in franchi svizzeri. Senza mai collegarsi alla Sua banca."
+        },
+        "visual": {
+            "label": "Conti, carte, TWINT, estratti conto, giustificativi, abbonamenti, stipendio e patrimonio riuniti in Spend.Up",
+            "account": "Conto corrente",
+            "card": "Carta di credito",
+            "subscription": "Abbonamento",
+            "subscriptionMeta": "18.90 CHF / mese",
+            "receipt": "Giustificativo",
+            "receiptMeta": "fattura-maggio.pdf",
+            "salary": "Stipendio",
+            "statement": "Estratto importato",
+            "statementMeta": "estratto.csv · 142 righe",
+            "wealth": "Patrimonio",
+            "wealthMeta": "Immobili · Investimenti",
+            "netWorth": "Patrimonio netto"
+        },
+        "sections": {
+            "daily": {
+                "kicker": "Ogni giorno",
+                "title": "Capisca ogni movimento del Suo denaro.",
+                "lead": "Importi gli estratti conto del Suo e-banking: Spend.Up li legge, Lei li rilegge, poi tutto è classificato. Banche, carte, TWINT e contanti si ritrovano in un’unica vista.",
+                "alt": "Elenco delle transazioni di Spend.Up con conto, categoria, controparte e importo",
+                "items": {
+                    "accounts": {
+                        "title": "Tutti i Suoi conti",
+                        "text": "Conti bancari, carte, TWINT e contanti, in franchi svizzeri, euro, dollari o sterline."
+                    },
+                    "imports": {
+                        "title": "Importazione degli estratti",
+                        "text": "File CSV o Excel. Associa le colonne una volta sola e le tiene come modello per la Sua banca."
+                    },
+                    "review": {
+                        "title": "Verifica prima della conferma",
+                        "text": "Ogni riga importata si verifica e si corregge prima di entrare nei Suoi conti. Una riga già importata viene segnalata."
+                    },
+                    "learning": {
+                        "title": "Un riconoscimento che impara",
+                        "text": "Controparti e mezzi di pagamento vengono riconosciuti automaticamente, grazie alle correzioni che ha già fatto."
+                    }
+                }
+            },
+            "organise": {
+                "kicker": "Organizzare",
+                "title": "Dati puliti, classificati, affidabili.",
+                "lead": "Categorie, etichette e controparti danno a ogni operazione il suo posto. I Suoi giustificativi restano archiviati accanto.",
+                "alt": "Albero delle categorie di Spend.Up: alimentari, alloggio, tempo libero, stipendio, salute",
+                "items": {
+                    "categories": { "title": "Categorie", "text": "Il Suo albero di categorie, per le spese come per le entrate." },
+                    "tags": {
+                        "title": "Etichette",
+                        "text": "Un progetto, un viaggio, una persona: riferimenti trasversali alle categorie."
+                    },
+                    "tiers": {
+                        "title": "Controparti",
+                        "text": "Datore di lavoro, negozi, amministrazioni e persone vicine, con i loro recapiti."
+                    },
+                    "receipts": {
+                        "title": "Giustificativi PDF",
+                        "text": "Fatture, ricevute e contratti allegati alle Sue operazioni, sempre a portata di mano."
+                    }
+                }
+            },
+            "plan": {
+                "kicker": "Pianificare",
+                "title": "Dia una direzione al Suo budget.",
+                "lead": "Passi dal monitoraggio all’anticipazione: limiti chiari, progetti quantificati e le prossime scadenze sotto gli occhi.",
+                "alt": "Budget di Spend.Up: alimentari e budget mensile con avanzamento",
+                "items": {
+                    "budgets": {
+                        "title": "Budget mensili",
+                        "text": "Un budget per categoria, con quanto resta da spendere. Un avviso La informa prima del superamento."
+                    },
+                    "goals": {
+                        "title": "Obiettivi di risparmio",
+                        "text": "Vacanze, fondo d’emergenza o acquisto importante: segua i Suoi progressi verso ogni progetto."
+                    },
+                    "recurring": {
+                        "title": "Entrate e spese ricorrenti",
+                        "text": "Stipendio, affitto, crediti e abbonamenti, con le loro prossime scadenze."
+                    },
+                    "calendar": {
+                        "title": "Nel calendario",
+                        "text": "Budget, obiettivi e scadenze compaiono anche al giorno giusto nel Suo calendario."
+                    }
+                }
+            },
+            "wealth": {
+                "kicker": "Patrimonio",
+                "title": "Gestisca il Suo patrimonio nel suo insieme.",
+                "lead": "Ciò che possiede, ciò che deve e ciò che sta preparando, riuniti in un patrimonio netto sempre aggiornato.",
+                "items": {
+                    "property": { "title": "Immobili", "text": "I Suoi beni, le loro ipoteche e gli affitti incassati." },
+                    "investments": { "title": "Investimenti e cripto", "text": "Portafogli, posizioni, operazioni e dividendi." },
+                    "valuables": {
+                        "title": "Veicoli e oggetti di valore",
+                        "text": "Ciò che conta nel Suo patrimonio, con il suo valore nel tempo."
+                    },
+                    "debts": { "title": "Debiti e prestiti", "text": "Crediti, prestiti tra privati e rimborsi, fino al saldo." }
+                }
+            },
+            "tax": {
+                "kicker": "Imposte",
+                "title": "Prepari la Sua dichiarazione, senza ripartire da zero.",
+                "lead": "Spend.Up prepara una bozza per anno e per cantone, che ricopia poi nella dichiarazione ufficiale. Vi figurano solo gli importi che conferma.",
+                "items": {
+                    "yearly": {
+                        "title": "Una dichiarazione per anno",
+                        "text": "I 26 cantoni, una o due persone, e uno stato: in corso, pronta da ricopiare o archiviata."
+                    },
+                    "guided": {
+                        "title": "Passi guidati",
+                        "text": "Situazione, redditi, deduzioni, sostanza e debiti, con le caselle già compilate e quelle ancora da completare."
+                    },
+                    "proposals": {
+                        "title": "Proposte tratte dai Suoi dati",
+                        "text": "Stipendi, investimenti, immobili e debiti già presenti in Spend.Up vengono proposti. Nulla viene ripreso senza il Suo consenso."
+                    },
+                    "files": {
+                        "title": "Schede, documenti e PDF",
+                        "text": "Impieghi, figli, immobili e istituti in schede, giustificativi allegati, estratto eCH-0196 importato, bozza esportata in PDF."
+                    }
+                }
+            },
+            "calendar": {
+                "kicker": "Calendario",
+                "title": "La Sua agenda e le Sue finanze, in un unico posto.",
+                "lead": "Appuntamenti, compleanni e vacanze accanto a stipendio e affitto, in vista giorno, settimana, mese, anno o elenco. Sceglie Lei cosa mostrare, fonte per fonte.",
+                "items": {
+                    "events": {
+                        "title": "Eventi e ripetizioni",
+                        "text": "Un’ora, una giornata o più giorni, ripetuti ogni settimana, ogni mese o al Suo ritmo. Trascini per spostarli."
+                    },
+                    "finances": {
+                        "title": "Le Sue finanze al giorno giusto",
+                        "text": "Entrate e spese ricorrenti, acconti d’imposta, contratti, debiti, obiettivi e budget, con il saldo previsto del mese."
+                    },
+                    "reminders": {
+                        "title": "Promemoria",
+                        "text": "Nell’applicazione o per e-mail, prima di un evento o di una scadenza. Un avviso La informa se il saldo previsto non basta."
+                    },
+                    "budget": {
+                        "title": "Un budget per evento",
+                        "text": "Vacanze o matrimonio: budget previsto e reale, voci, spese collegate, costi condivisi tra i partecipanti e bilancio in PDF."
+                    },
+                    "together": {
+                        "title": "Insieme",
+                        "text": "Inviti i Suoi amici e segua le loro risposte, condivida un calendario in lettura o in modifica, tenga quello della famiglia."
+                    },
+                    "others": {
+                        "title": "Con le Sue altre agende",
+                        "text": "Un link di abbonamento per Google Calendar o Outlook, con gli importi nascosti se lo desidera, e l’importazione o l’esportazione di file .ics."
+                    }
+                }
+            },
+            "share": {
+                "kicker": "Condividere",
+                "title": "Gestire insieme, senza mescolare tutto.",
+                "lead": "Coppia, famiglia o coinquilini: condivida ciò che è comune, e tenga il resto per sé.",
+                "items": {
+                    "friends": {
+                        "title": "Amici",
+                        "text": "Aggiunga le persone vicine e scelga chi può trovarLa e inviarLe una richiesta."
+                    },
+                    "accounts": {
+                        "title": "Conti condivisi",
+                        "text": "In sola lettura o in modifica, a scelta. Decide Lei quali campi sono visibili, IBAN compreso."
+                    },
+                    "expenses": {
+                        "title": "Spese tra amici",
+                        "text": "Chi ha anticipato cosa, chi deve quanto a chi, e i rimborsi fino al saldo."
+                    },
+                    "household": {
+                        "title": "Economia domestica",
+                        "text": "Fino a 5 persone, tramite invito, link o codice QR. Calendari Famiglia e agende condivise; ognuno mantiene il proprio spazio."
+                    }
+                }
+            },
+            "security": {
+                "kicker": "Sicurezza",
+                "title": "Protetto di default. Controllato da Lei.",
+                "leadPricing": "Spend.Up non ha alcun accesso ai Suoi conti bancari. La sicurezza è inclusa in tutti gli abbonamenti, mai venduta come opzione.",
+                "lead": "Spend.Up non ha alcun accesso ai Suoi conti bancari. La sicurezza è inclusa di default, per tutti.",
+                "alt": "Impostazioni di sicurezza di Spend.Up: autenticazione a due fattori e dispositivi collegati",
+                "items": {
+                    "noCredentials": {
+                        "title": "Nessuna credenziale bancaria",
+                        "text": "Nulla entra nel Suo spazio senza la Sua importazione."
+                    },
+                    "encrypted": {
+                        "title": "Cifrato nel Suo browser",
+                        "text": "I Suoi IBAN e numeri sono illeggibili per tutti, persino per noi."
+                    },
+                    "twoFa": {
+                        "title": "Autenticazione a due fattori",
+                        "text": "Un codice oltre alla password, e l’elenco dei Suoi dispositivi collegati."
+                    },
+                    "swiss": {
+                        "title": "Ospitato in Svizzera",
+                        "text": "Presso Infomaniak, secondo la legge svizzera sulla protezione dei dati."
+                    }
+                }
+            }
+        },
+        "final": {
+            "title": "Scopra un altro modo",
+            "titleAccent": "di gestire le Sue finanze.",
+            "compare": "Confrontare gli abbonamenti"
+        }
+    },
+    "pricing": {
+        "hero": {
+            "title": "30 giorni di Plus, in regalo.",
+            "titleAccent": "Poi scelga il Suo abbonamento.",
+            "lead": "Quattro abbonamenti in franchi svizzeri, senza impegno. Ogni nuovo account usa Plus per 30 giorni, senza carta di credito. La cifratura dei Suoi dati sensibili e l’hosting in Svizzera sono inclusi in tutti gli abbonamenti.",
+            "alt": "Pagina Abbonamento di Spend.Up: piano attuale, funzioni incluse e quote",
+            "caption": "Il Suo abbonamento, le sue funzioni e le Sue quote, sempre visibili nell’applicazione."
+        },
+        "index": {
+            "plans": "Gli abbonamenti",
+            "compare": "Confrontare",
+            "included": "Incluso per tutti",
+            "questions": "Domande"
+        },
+        "plans": {
+            "title": "Quattro abbonamenti, senza impegno.",
+            "text": "Paghi al mese, o all’anno risparmiando fino al 27 %. I prezzi includono l’IVA.",
+            "billingLabel": "Periodo di fatturazione",
+            "monthly": "Mensile",
+            "yearly": "Annuale",
+            "saving": "Fino a −27 %",
+            "popular": "Il più scelto",
+            "free": "Gratuito",
+            "forever": "per sempre",
+            "currency": "fr.",
+            "perMonth": "/mese",
+            "billedYearly": "Fatturato fr. {amount} all’anno",
+            "billedMonthly": "Fatturato ogni mese",
+            "decimal": "."
+        },
+        "planList": {
+            "free": {
+                "name": "Scoperta",
+                "description": "Per muovere i primi passi e registrare le proprie finanze ogni giorno.",
+                "cta": "Inizi gratuitamente",
+                "features": {
+                    "accounts": "2 conti",
+                    "transactions": "Registrazione di transazioni, categorie e controparti",
+                    "history": "6 mesi di cronologia visibili",
+                    "budgets": "1 budget, 1 obiettivo e 5 voci ricorrenti",
+                    "sharing": "Condivisione tra amici e debiti condivisi",
+                    "calendar": "Calendario e promemoria",
+                    "vault": "Dati sensibili cifrati (Cassaforte)"
+                }
+            },
+            "student": {
+                "name": "Giovani",
+                "description": "Tutto Plus a prezzo ridotto, per studenti e apprendisti fino a 30 anni. Giustificativo richiesto ogni anno.",
+                "lead": "Tutto Plus, a prezzo ridotto:",
+                "cta": "Scegliere Giovani"
+            },
+            "plus": {
+                "name": "Plus",
+                "description": "Tutta la Sua vita finanziaria svizzera, per una persona.",
+                "lead": "Tutto Scoperta, più:",
+                "cta": "Scegliere Plus",
+                "features": {
+                    "accounts": "Conti e cronologia illimitati",
+                    "imports": "Importazione di estratti e regole automatiche",
+                    "budgets": "Budget, obiettivi e voci ricorrenti illimitati",
+                    "tax": "Imposte: dichiarazione, pilastro 3a, acconti",
+                    "wealth": "Patrimonio, previsioni e più valute",
+                    "tools": "Strumenti svizzeri: cassa malati, previdenza, aiuti…",
+                    "receipts": "Giustificativi (2 GB)"
+                }
+            },
+            "family": {
+                "name": "Famiglia",
+                "description": "Un pagante e un’economia domestica fino a 5 persone, ognuna con tutti i diritti Plus.",
+                "lead": "Tutto Plus, per ogni membro:",
+                "cta": "Scegliere Famiglia",
+                "features": {
+                    "household": "Un’economia domestica fino a 5 persone",
+                    "members": "Ogni membro ha tutti i diritti Plus",
+                    "shared": "Conti e budget comuni",
+                    "jointTax": "Dichiarazione d’imposta comune",
+                    "calendars": "Calendari comuni all’economia domestica",
+                    "storage": "10 GB condivisi, più 2 GB per membro",
+                    "separate": "Gli spazi personali restano separati"
+                }
+            }
+        },
+        "compare": {
+            "title": "Funzioni e quote, abbonamento per abbonamento.",
+            "text": "Giovani e Plus danno esattamente gli stessi diritti: cambia solo il prezzo. Famiglia dà i diritti Plus a ogni membro dell’economia domestica.",
+            "feature": "Funzione",
+            "features": "Funzioni",
+            "quotas": "Quote",
+            "included": "Incluso",
+            "limited": "Limitato",
+            "preview": "Anteprima",
+            "notIncluded": "Non incluso",
+            "rows": {
+                "basics": "Conti, transazioni, categorie, controparti",
+                "history": "Cronologia completa",
+                "imports": "Importazione di estratti (CSV, Excel)",
+                "rules": "Regole di categorizzazione automatiche",
+                "budgets": "Budget, obiettivi e voci ricorrenti",
+                "subscriptions": "Rilevamento e monitoraggio degli abbonamenti",
+                "wealth": "Patrimonio e previsioni",
+                "currencies": "Più valute",
+                "tax": "Imposte: dichiarazione, pilastro 3a, acconti",
+                "tools": "Strumenti svizzeri (accantonamento d’imposta, cassa malati, rimborso, interesse composto, aiuti, previdenza)",
+                "sharing": "Condivisione tra amici e debiti condivisi",
+                "calendar": "Calendario, promemoria e inviti",
+                "calendarSharing": "Calendari esterni e link di pubblicazione",
+                "vault": "Dati sensibili cifrati (Cassaforte)",
+                "household": "Creare o raggiungere un’economia domestica",
+                "familyShared": "Conti, budget e calendari comuni",
+                "jointTax": "Dichiarazione d’imposta comune"
+            },
+            "quotaRows": {
+                "accounts": "Conti",
+                "history": "Cronologia visibile",
+                "storage": "Spazio per i giustificativi",
+                "files": "Numero di giustificativi",
+                "members": "Persone nell’economia domestica",
+                "uploads": "File inviati all’ora"
+            },
+            "units": {
+                "mb": "MB",
+                "gb": "GB",
+                "unlimited": "Illimitato",
+                "months": "{count} mesi",
+                "familyStorage": "{shared} GB condivisi + {member} GB per membro"
+            }
+        },
+        "included": {
+            "title": "Semplice oggi. Flessibile domani.",
+            "text": "Ciò che protegge i Suoi dati non dipende mai dall’abbonamento scelto.",
+            "items": {
+                "noCommitment": {
+                    "title": "Senza impegno",
+                    "text": "Cambia abbonamento o disdice quando vuole, in due clic."
+                },
+                "security": {
+                    "title": "Sicurezza completa",
+                    "text": "Autenticazione a due fattori e gestione dei dispositivi, in tutti gli abbonamenti."
+                },
+                "encrypted": {
+                    "title": "Cifrato nel Suo browser",
+                    "text": "IBAN, numeri di conto, numero AVS, indirizzi, note e nomi dei documenti: illeggibili per tutti, persino per noi, in tutti gli abbonamenti. Cambiare abbonamento non decifra mai nulla."
+                },
+                "swiss": {
+                    "title": "Ospitato in Svizzera",
+                    "text": "Tutti gli abbonamenti, presso Infomaniak, secondo la legge svizzera sulla protezione dei dati."
+                }
+            }
+        },
+        "questions": {
+            "title": "Le risposte prima di scegliere.",
+            "text": "Un’altra domanda? Ci scriva, rispondiamo rapidamente.",
+            "contact": "Contattarci",
+            "items": {
+                "trial": {
+                    "title": "Come funziona la prova di 30 giorni?",
+                    "text": "Ogni nuovo account usa tutte le funzioni di Plus per 30 giorni, senza carta di credito. Poi sceglie il Suo abbonamento o passa a Scoperta: nulla viene cancellato o decifrato, e ciò che va oltre Scoperta resta da parte fino al Suo abbonamento."
+                },
+                "household": {
+                    "title": "Chi paga in un’economia domestica?",
+                    "text": "Solo il titolare paga l’abbonamento Famiglia e invita fino a 4 persone. Queste si uniscono con il proprio account e ricevono tutti i diritti Plus finché ne fanno parte. L’economia domestica è riservata all’abbonamento Famiglia."
+                },
+                "student": {
+                    "title": "Chi può scegliere l’abbonamento Giovani?",
+                    "text": "Studenti e apprendisti fino a 30 anni. Dà esattamente gli stessi diritti di Plus, a prezzo ridotto. Ogni anno è richiesto un giustificativo: tessera studentesca, attestato d’iscrizione o contratto di tirocinio. Alla scadenza, l’abbonamento passa alla tariffa Plus, con un preavviso di 30 giorni."
+                },
+                "vault": {
+                    "title": "La cifratura dipende dall’abbonamento?",
+                    "text": "No. La Cassaforte cifra i Suoi dati sensibili nel Suo browser in tutti gli abbonamenti, Scoperta compreso. Un cambio di abbonamento, una disdetta o la fine della prova non decifrano mai nulla."
+                },
+                "friends": {
+                    "title": "La condivisione tra amici è a pagamento?",
+                    "text": "No. Condividere un conto con un amico e seguire debiti condivisi è incluso da Scoperta. L’abbonamento Famiglia riunisce un’intera economia domestica sotto un solo abbonamento."
+                },
+                "cancel": {
+                    "title": "Cosa succede se disdico?",
+                    "text": "I Suoi dati restano Suoi, cifrati come prima. Nulla viene cancellato: ciò che va oltre Scoperta passa in sola lettura o resta da parte fino al Suo ritorno."
+                }
+            }
+        },
+        "final": {
+            "title": "La Sua visione finanziaria",
+            "titleAccent": "inizia oggi.",
+            "text": "Provi Plus gratuitamente per 30 giorni. Nessuna carta di credito richiesta."
+        }
+    },
+    "about": {
+        "hero": {
+            "title": "Costruire lo strumento finanziario",
+            "titleAccent": "che avrei voluto avere.",
+            "lead": "Spend.Up è nato da un bisogno semplice: capire tutta la propria vita finanziaria senza moltiplicare file, applicazioni e compromessi, e senza affidare a nessuno i propri accessi bancari.",
+            "photoAlt": "Liam Santin, fondatore e sviluppatore di Spend.Up",
+            "by": "Sviluppato da",
+            "role": "Fondatore e sviluppatore, in Svizzera"
+        },
+        "sections": {
+            "why": {
+                "kicker": "Perché esiste Spend.Up",
+                "title": "Una decisione migliore inizia da una visione migliore.",
+                "lead": "Le finanze personali non si riducono a un elenco di spese. Collegano la quotidianità, i progetti, la famiglia e il patrimonio.",
+                "items": {
+                    "finding": {
+                        "title": "La constatazione",
+                        "text": "Conti, contratti, obiettivi e beni vivono spesso in strumenti separati, che non raccontano mai tutta la storia."
+                    },
+                    "idea": {
+                        "title": "L’idea",
+                        "text": "Un diario di bordo finanziario alimentato dai Suoi estratti conto: semplice ogni giorno, abbastanza completo da riunire tutto, e duraturo perché non dipende da nessuna banca."
+                    },
+                    "ambition": {
+                        "title": "L’ambizione",
+                        "text": "Aiutare ognuno a capire la propria situazione, anticipare i prossimi passi e decidere con più fiducia."
+                    }
+                }
+            },
+            "principles": {
+                "kicker": "I nostri principi",
+                "title": "Scelte di prodotto guidate dall’essenziale.",
+                "lead": "Quattro regole decidono cosa entra in Spend.Up, e cosa non vi entrerà mai.",
+                "items": {
+                    "simple": {
+                        "title": "Rendere semplice ciò che non lo è",
+                        "text": "Trasformare dati finanziari sparsi in informazioni chiare e direttamente utili."
+                    },
+                    "control": {
+                        "title": "LasciarLe il controllo",
+                        "text": "Spend.Up non si collega mai alla Sua banca: decide Lei cosa importare, e quando."
+                    },
+                    "protect": {
+                        "title": "Proteggere di default",
+                        "textPricing": "Autenticazione a due fattori e cifratura dei Suoi dati sensibili, in tutti gli abbonamenti.",
+                        "text": "Autenticazione a due fattori e cifratura dei Suoi dati sensibili, per tutti."
+                    },
+                    "grow": {
+                        "title": "Evolvere con le Sue esigenze",
+                        "text": "Dal budget del mese al patrimonio di famiglia, la piattaforma cresce al Suo ritmo."
+                    }
+                }
+            },
+            "swiss": {
+                "kicker": "Radicato in Svizzera",
+                "title": "Ideato localmente. Pensato per durare.",
+                "lead": "Spend.Up è sviluppato in Svizzera e i Suoi dati vi sono ospitati. Questa vicinanza guida le nostre esigenze di riservatezza, affidabilità e trasparenza.",
+                "items": {
+                    "developed": {
+                        "title": "Sviluppato in Svizzera",
+                        "text": "Ideato, sviluppato e mantenuto in Svizzera, in modo indipendente."
+                    },
+                    "hosted": {
+                        "title": "Ospitato presso Infomaniak",
+                        "text": "I Suoi dati, i Suoi documenti e i backup restano in Svizzera."
+                    },
+                    "law": { "title": "Secondo il diritto svizzero", "text": "Legge federale sulla protezione dei dati (nLPD)." },
+                    "encrypted": {
+                        "title": "Cifrato nel Suo browser",
+                        "text": "I Suoi IBAN e numeri di conto sono illeggibili per tutti, persino per noi."
+                    }
+                }
+            },
+            "transparency": {
+                "kicker": "Trasparenza",
+                "title": "Un progetto indipendente, ancora in movimento.",
+                "lead": "Spend.Up è in versione beta. La piattaforma evolve rapidamente, grazie ai riscontri, con una priorità costante: restare utile, affidabile e onesta.",
+                "items": {
+                    "noBank": {
+                        "title": "Nessun accesso alla Sua banca",
+                        "text": "Spend.Up non Le chiederà mai le Sue credenziali bancarie."
+                    },
+                    "noResale": {
+                        "title": "Nessuna rivendita di dati",
+                        "text": "I Suoi dati servono unicamente a far funzionare Spend.Up."
+                    },
+                    "pricing": { "title": "Prezzi chiari", "text": "Abbonamenti semplici, in franchi svizzeri, senza costi nascosti." },
+                    "yours": {
+                        "title": "I Suoi dati restano Suoi",
+                        "text": "Può eliminare il Suo account e tutti i Suoi dati in qualsiasi momento."
+                    },
+                    "beta": {
+                        "title": "Una beta dichiarata",
+                        "text": "I limiti della versione beta sono annunciati chiaramente, senza promesse a vuoto."
+                    }
+                }
+            }
+        },
+        "final": {
+            "title": "Costruisca una visione più chiara",
+            "titleAccent": "delle Sue finanze.",
+            "textPricing": "Provi Spend.Up gratuitamente, senza impegno.",
+            "text": "Per iniziare Le basta un indirizzo e-mail.",
+            "offers": "Scoprire gli abbonamenti"
+        }
+    },
+    "contact": {
+        "kicker": "Contatto",
+        "title": "Una domanda?",
+        "titleAccent": "Parliamone.",
+        "lead": "Supporto, dati personali, stampa o partnership: ci scriva, una persona del team Spend.Up Le risponde direttamente.",
+        "channels": {
+            "write": { "title": "Ci scriva", "text": "Una domanda, un’idea, un riscontro? Leggiamo ogni messaggio." },
+            "user": {
+                "title": "Già utente?",
+                "text": "Indichi l’indirizzo e-mail del Suo account: ritroveremo più in fretta il Suo spazio.",
+                "link": "Accedi"
+            },
+            "data": {
+                "title": "I Suoi dati personali",
+                "text": "Cifratura, hosting in Svizzera e i Suoi diritti secondo la nLPD, spiegati in modo semplice.",
+                "link": "Protezione dei dati"
+            },
+            "follow": { "title": "Ci segua", "text": "Le novità e il dietro le quinte di Spend.Up, su Instagram." }
+        },
+        "copied": "Indirizzo copiato",
+        "copy": "Copia l’indirizzo",
+        "swissTitle": "Un team e dati in Svizzera",
+        "swissText": "Hosting presso Infomaniak, a Ginevra",
+        "sent": {
+            "title": "Messaggio inviato",
+            "before": "Grazie, abbiamo ricevuto il Suo messaggio. Le risponderemo all’indirizzo",
+            "after": ", di solito entro due giorni lavorativi.",
+            "again": "Scrivere un altro messaggio"
+        },
+        "form": {
+            "title": "Inviare un messaggio",
+            "text": "Tutti i campi sono necessari per risponderLe.",
+            "subjectLegend": "La Sua richiesta riguarda",
+            "name": "Nome e cognome",
+            "email": "Indirizzo e-mail",
+            "message": "Il Suo messaggio",
+            "consent": "Accetto che queste informazioni siano utilizzate unicamente per rispondere alla mia richiesta (vedi la {link}).",
+            "consentLink": "pagina Protezione dei dati",
+            "website": "Sito web",
+            "send": "Inviare il messaggio",
+            "hint": "Il Suo messaggio ci arriva direttamente, senza aprire il Suo programma di posta.",
+            "sendError": "L’invio non è riuscito. Riprovi tra un istante o ci scriva direttamente.",
+            "openMail": "Aprire il messaggio nel mio programma di posta"
+        },
+        "subjects": {
+            "question": "Domanda generale",
+            "support": "Aiuto all’utilizzo",
+            "import": "Importazione di un estratto",
+            "data": "I miei dati personali",
+            "partner": "Stampa e partnership"
+        },
+        "errors": {
+            "nameRequired": "Indichi il Suo nome.",
+            "nameTooLong": "Al massimo {max} caratteri.",
+            "emailInvalid": "Indichi un indirizzo e-mail valido.",
+            "messageTooShort": "Il Suo messaggio deve contare almeno {min} caratteri.",
+            "messageTooLong": "Al massimo {max} caratteri.",
+            "consentRequired": "Il Suo consenso è necessario affinché possiamo risponderLe."
+        }
+    }
+}

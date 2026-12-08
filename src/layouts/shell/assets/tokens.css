@@ -17,6 +17,8 @@
     --ink: #0b0c10;
     --gray: #686b75;
     --line: #ebecef;
+    /* bordure des champs de saisie : ≥ 3:1 sur --bg et --soft (WCAG 1.4.11) */
+    --field-line: #82858e;
     --soft: #f4f5f8;
     --blue: #5d87ff;
     --blue-ink: #2f5bd9;
@@ -132,9 +134,10 @@
     --ink: #eef0f4;
     --gray: #a6aab5;
     --line: #353842;
+    --field-line: #767a85;
     --blue-ink: #9db6ff;
     --violet-ink: #b6a8ff;
-    --blue-btn: #4b74ec;
+    --blue-btn: #3d63e0; /* blanc dessus : 5.17:1 */
     --blue-soft: rgba(93, 135, 255, 0.16);
     --danger: #ff8a80;
     --danger-line: #5a3233;

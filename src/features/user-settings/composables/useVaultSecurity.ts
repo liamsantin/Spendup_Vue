@@ -2,6 +2,7 @@ import { computed, onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAuthStore } from '@/features/auth/stores/auth-store';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 /**
  * Carte « Coffre » de la page Sécurité : état du Coffre, périmètre couvert, rappel du code de récupération.
@@ -20,7 +21,7 @@ export function useVaultSecurity() {
     const restoreOpen = ref(false);
     const resetOpen = ref(false);
 
-    const dateFormatter = computed(() => new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }));
+    const dateFormatter = computed(() => new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium' }));
 
     /**
      * Formate une date ISO pour l’UI ; renvoie la chaîne brute si invalide.

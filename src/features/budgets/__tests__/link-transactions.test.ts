@@ -98,6 +98,10 @@ describe('budgets link-transactions', () => {
         expect(isTransactionCountedInBudget(tx({ categoryPublicId: 'cat-other' }), budget(), ids)).toBe(false);
         expect(isTransactionCountedInBudget(tx({ type: 'revenu' }), budget(), ids)).toBe(false);
         expect(isTransactionCountedInBudget(tx({ operationDate: '2026-08-31' }), budget(), ids)).toBe(false);
+        // une jambe de virement interne n'est pas une dépense, comme côté API
+        expect(isTransactionCountedInBudget(tx({ categoryPublicId: 'cat-market', internalTransferPublicId: 'tx-2' }), budget(), ids)).toBe(
+            false
+        );
     });
 
     it('propose les dépenses de la fenêtre pas encore liées', () => {
@@ -117,5 +121,20 @@ describe('budgets link-transactions', () => {
             isTransactionUnlinkableFromBudget(tx({ categoryPublicId: 'cat-food' }), budget({ categoryPublicId: null }), null, owner)
         ).toBe(false);
         expect(isTransactionUnlinkableFromBudget(tx({ categoryPublicId: 'cat-food', amount: null }), budget(), ids, owner)).toBe(false);
+    });
+
+    it('compte une dépense ventilée dès qu’une part est dans le budget, sans proposer de la retirer', () => {
+        const ids = new Set(['cat-food']);
+        const split = tx({
+            categoryPublicId: 'cat-home',
+            splits: [
+                { categoryPublicId: 'cat-home', amount: 60, note: null },
+                { categoryPublicId: 'cat-food', amount: 40, note: null }
+            ]
+        });
+        expect(isTransactionCountedInBudget(split, budget(), ids)).toBe(true);
+        expect(isTransactionCountedInBudget({ ...split, splits: [split.splits![0]!, split.splits![0]!] }, budget(), ids)).toBe(false);
+        expect(isTransactionLinkableToBudget(split, budget(), ids, owner)).toBe(false);
+        expect(isTransactionUnlinkableFromBudget(split, budget(), ids, owner)).toBe(false);
     });
 });

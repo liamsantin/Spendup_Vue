@@ -1,3 +1,5 @@
+import { recurringAmountAt } from '@/features/recurring-payments/price-changes';
+import { computeExpenseWatch } from '@/features/recurring-payments/watch';
 import {
     insuranceTaxNature,
     type CreateRecurringExpensePayload,
@@ -156,7 +158,7 @@ const INCOMES: IncomeDraft[] = [
         publicId: 'RINSAL1',
         name: 'Salaire',
         incomeType: 'salaire',
-        frequency: 'mensuelle',
+        frequency: 'mensuel',
         plannedAmount: 6200,
         day: 1,
         every: 1,
@@ -170,7 +172,7 @@ const INCOMES: IncomeDraft[] = [
         publicId: 'RINALL1',
         name: 'Allocations familiales',
         incomeType: 'allocation',
-        frequency: 'mensuelle',
+        frequency: 'mensuel',
         plannedAmount: 322,
         day: 10,
         every: 1,
@@ -309,13 +311,44 @@ export function seedRecurringHousehold(): {
         incomeDues[draft.publicId] = dues;
         return incomeFrom(draft, dues);
     });
+    recurringExpenses.push(seedQrBill(expenseDues));
     return { recurringExpenses, recurringIncomes, expenseDues, incomeDues };
+}
+
+/** QR-facture lue (lot 4) : charge à une seule échéance, référence SCOR sur l'échéance. */
+function seedQrBill(expenseDues: Record<string, RecurringDue[]>): RecurringExpense {
+    const today = todayYmd();
+    const due = new Date();
+    due.setDate(due.getDate() + 20);
+    const dueDate = todayYmd(due);
+    const draft: ExpenseDraft = {
+        publicId: 'REXQRBL',
+        name: 'Décompte de charges',
+        expenseType: 'loyer',
+        frequency: 'mensuel',
+        plannedAmount: 248.6,
+        day: due.getDate(),
+        every: 1,
+        anchor: dueDate.slice(0, 7),
+        accountPublicId: 'ACCCOUR',
+        paymentMethodPublicId: null,
+        categoryPublicId: 'CATLOYR',
+        tierPublicId: 'TIERREG',
+        tagPublicIds: ['TAGHOME'],
+        notes: 'Facture n° 2026-0412'
+    };
+    const dues = duesFor(draft.publicId, draft.plannedAmount, [dueDate], 'payee', 'prevue', today);
+    dues[0].paymentReference = 'RF18539007547034';
+    expenseDues[draft.publicId] = dues;
+    return { ...expenseFrom(draft, dues), startDate: dueDate, endDate: dueDate };
 }
 
 export function refreshExpenseUpcoming(expense: RecurringExpense, dues: RecurringDue[]) {
     const today = todayYmd();
     expense.nextDueDate = nextOpen(dues, today);
     expense.upcomingDues = dues.filter((due) => due.scheduledAt >= today).slice(0, 3);
+    // suivi (lot 3e) : coût annualisé, échéances manquées, hausse de tarif
+    Object.assign(expense, computeExpenseWatch(expense, dues, today));
 }
 
 export function refreshIncomeUpcoming(income: RecurringIncome, dues: RecurringDue[]) {
@@ -334,7 +367,13 @@ function everyMonths(frequency: string): number {
 export function duesFromExpense(expense: RecurringExpense): RecurringDue[] {
     const day = Number(expense.startDate.slice(8, 10)) || 1;
     const anchor = expense.startDate.slice(0, 7);
-    return duesFor(expense.publicId, expense.plannedAmount, datesFor(anchor, everyMonths(expense.frequency), day), 'payee', 'prevue');
+    // tarifs datés (lot 3c) : chaque échéance prend le montant en vigueur à sa date, comme l'API
+    return duesFor(expense.publicId, expense.plannedAmount, datesFor(anchor, everyMonths(expense.frequency), day), 'payee', 'prevue').map(
+        (due) => {
+            const amount = recurringAmountAt(expense.plannedAmount, expense.priceChanges, due.scheduledAt);
+            return { ...due, plannedAmount: amount, actualAmount: due.actualAmount === null ? null : amount };
+        }
+    );
 }
 
 export function duesFromIncome(income: RecurringIncome): RecurringDue[] {
@@ -365,7 +404,10 @@ export function expenseFromPayload(publicId: string, body: CreateRecurringExpens
         updatedAt: null,
         upcomingDues: [],
         files: [],
-        insurance: body.expenseType === 'assurance' && body.insurance ? insuranceDetails(body.insurance) : null
+        insurance: body.expenseType === 'assurance' && body.insurance ? insuranceDetails(body.insurance) : null,
+        targetAccountPublicId: body.expenseType === 'virement' ? body.targetAccountPublicId : null,
+        priceChanges: [...(body.priceChanges ?? [])].sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom)),
+        isFamily: body.family === true
     };
 }
 
@@ -389,6 +431,7 @@ export function incomeFromPayload(publicId: string, body: CreateRecurringIncomeP
         paymentDay: body.paymentDay,
         createdAt: new Date().toISOString(),
         updatedAt: null,
-        upcomingDues: []
+        upcomingDues: [],
+        isFamily: body.family === true
     };
 }

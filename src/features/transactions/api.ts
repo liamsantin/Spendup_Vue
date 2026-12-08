@@ -1,6 +1,9 @@
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
+import type { DetectInternalTransfersResult, TransactionInternalTransfer } from '@/features/transactions/internal-transfers';
 import type { LinkReimbursementPayload, ReimbursementCandidate, TransactionReimbursements } from '@/features/transactions/reimbursements';
+import type { SetTransactionSplitPayload, TransactionSplitResult } from '@/features/transactions/split';
 import type { SetTransactionTaxNaturePayload, TransactionTaxNatureResult } from '@/features/transactions/tax-nature';
+import type { ReceiptSuggestion, ReceiptSuggestionPayload } from '@/features/transactions/types';
 import {
     TRANSACTION_PAGE_SIZE_DEFAULT,
     TRANSACTION_PAGE_SIZE_MAX,
@@ -46,6 +49,18 @@ export const transactionsApi = {
         if (to) params.set('to', to);
         const search = query.search?.trim().slice(0, TRANSACTION_SEARCH_MAX);
         if (search) params.set('search', search);
+        if (query.minAmount != null && Number.isFinite(query.minAmount)) params.set('minAmount', String(query.minAmount));
+        if (query.maxAmount != null && Number.isFinite(query.maxAmount)) params.set('maxAmount', String(query.maxAmount));
+        const paymentMethodPublicId = query.paymentMethodPublicId?.trim();
+        if (paymentMethodPublicId) params.set('paymentMethodPublicId', paymentMethodPublicId);
+        const budgetPublicId = query.budgetPublicId?.trim();
+        if (budgetPublicId) {
+            params.set('budgetPublicId', budgetPublicId);
+            if (query.budgetScope === 'out') params.set('budgetScope', 'out');
+        }
+        const savingsGoalPublicId = query.savingsGoalPublicId?.trim();
+        if (savingsGoalPublicId) params.set('savingsGoalPublicId', savingsGoalPublicId);
+        if (query.sort && query.sort !== 'dateDesc') params.set('sort', query.sort);
         return fetchWrapper.get(`/api/transactions?${params}`) as Promise<TransactionList>;
     },
 
@@ -73,6 +88,16 @@ export const transactionsApi = {
         ) as Promise<TransactionTaxNatureResult>;
     },
 
+    /** Ventile une dépense sur plusieurs catégories (remplace la ventilation du lecteur). */
+    setSplit(txPublicId: string, body: SetTransactionSplitPayload) {
+        return fetchWrapper.put(`/api/transactions/${encodeURIComponent(txPublicId)}/split`, body) as Promise<TransactionSplitResult>;
+    },
+
+    /** Retire la ventilation du lecteur ; la transaction garde la catégorie de la plus grosse part. */
+    clearSplit(txPublicId: string) {
+        return fetchWrapper.delete(`/api/transactions/${encodeURIComponent(txPublicId)}/split`) as Promise<TransactionSplitResult>;
+    },
+
     reimbursements(txPublicId: string) {
         return fetchWrapper.get(`/api/transactions/${encodeURIComponent(txPublicId)}/reimbursements`) as Promise<TransactionReimbursements>;
     },
@@ -94,6 +119,33 @@ export const transactionsApi = {
         return fetchWrapper.delete(
             `/api/transactions/${encodeURIComponent(txPublicId)}/reimbursements/${encodeURIComponent(invoicePublicId)}`
         ) as Promise<TransactionReimbursements>;
+    },
+
+    internalTransfer(txPublicId: string) {
+        return fetchWrapper.get(
+            `/api/transactions/${encodeURIComponent(txPublicId)}/internal-transfer`
+        ) as Promise<TransactionInternalTransfer>;
+    },
+
+    linkInternalTransfer(txPublicId: string, counterpartPublicId: string) {
+        return fetchWrapper.post(`/api/transactions/${encodeURIComponent(txPublicId)}/internal-transfer`, {
+            counterpartPublicId
+        }) as Promise<TransactionInternalTransfer>;
+    },
+
+    unlinkInternalTransfer(txPublicId: string) {
+        return fetchWrapper.delete(
+            `/api/transactions/${encodeURIComponent(txPublicId)}/internal-transfer`
+        ) as Promise<TransactionInternalTransfer>;
+    },
+
+    /** Tier et catégorie proposés pour le commerçant lu sur un ticket (alias, règles, historique). */
+    receiptSuggestion(body: ReceiptSuggestionPayload) {
+        return fetchWrapper.post('/api/transactions/receipt-suggestion', body) as Promise<ReceiptSuggestion>;
+    },
+
+    detectInternalTransfers() {
+        return fetchWrapper.post('/api/transactions/internal-transfers/detect', {}) as Promise<DetectInternalTransfersResult>;
     },
 
     attachFile(txPublicId: string, filePublicId: string) {

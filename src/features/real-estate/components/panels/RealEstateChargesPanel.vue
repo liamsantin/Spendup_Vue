@@ -84,7 +84,7 @@ watch(
                         <span class="is-sub">{{ t(`realEstatePage.periodicities.${charge.periodicity}`) }}</span>
                     </td>
                     <td class="is-num">
-                        {{ charge.periodicity === 'ponctuelle' ? empty : money(charge.monthlyEquivalent, charge.currency) }}
+                        {{ charge.periodicity === 'ponctuel' ? empty : money(charge.monthlyEquivalent, charge.currency) }}
                     </td>
                     <td>{{ formatRealEstatePeriod(charge.startDate, charge.endDate, locale) || empty }}</td>
                     <td>{{ unitNameOf(units, charge.unitPublicId) ?? t('realEstatePage.form.wholeProperty') }}</td>

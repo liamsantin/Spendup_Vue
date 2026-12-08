@@ -4,12 +4,21 @@ import {
     isAccountShareNotificationType,
     isBudgetAlertNotificationType,
     isFriendNotificationType,
+    isPriorityNotificationType,
     isSafeAppNotificationPath,
     isSavingsGoalReachedNotificationType,
     isSecurityNotificationType,
     resolveNotificationLink
 } from '@/features/notifications/link';
 import { getFriendshipPublicId, normalizeAppNotification, parseNotificationMetadata } from '@/features/notifications/normalize';
+
+describe('rappel d’aide', () => {
+    it('garde le lien vers le catalogue avec son thème', () => {
+        const notification = { type: 'aidReminder', metadata: { key: 'aid:health:2026', theme: 'health' } };
+        expect(resolveNotificationLink('/app/planning/aides?theme=health', notification)).toBe('/app/planning/aides?theme=health');
+        expect(resolveNotificationLink('/app/planning/aides?theme=family', notification)).toBe('/app/planning/aides?theme=family');
+    });
+});
 
 describe('resolveNotificationLink', () => {
     it('mappe /security* vers /app/parametres/securite', () => {
@@ -358,5 +367,7 @@ describe('notification type helpers', () => {
         expect(isBudgetAlertNotificationType('accountShareInvite')).toBe(false);
         expect(isSavingsGoalReachedNotificationType('savingsGoalReached')).toBe(true);
         expect(isSavingsGoalReachedNotificationType('budgetAlert')).toBe(false);
+        expect(isPriorityNotificationType('eventBalanceWarning')).toBe(true);
+        expect(isPriorityNotificationType('eventReminder')).toBe(false);
     });
 });

@@ -71,7 +71,7 @@ const insurance: RealEstateCharge = {
     name: 'Assurance',
     chargeType: 'assuranceBatiment',
     amount: 1200,
-    periodicity: 'annuelle',
+    periodicity: 'annuel',
     startDate: null,
     endDate: null,
     unitPublicId: null,

@@ -110,7 +110,15 @@ function submit() {
             <div class="tax-form__row">
                 <label class="tax-form__label" for="tax-import-file">{{ t('taxPage.importFile') }}</label>
                 <div class="tax-form__field">
-                    <input ref="inputRef" class="tax-import-file" type="file" accept="application/pdf,.pdf" @change="onFile" />
+                    <input
+                        ref="inputRef"
+                        tabindex="-1"
+                        aria-hidden="true"
+                        class="tax-import-file"
+                        type="file"
+                        accept="application/pdf,.pdf"
+                        @change="onFile"
+                    />
                     <button id="tax-import-file" type="button" class="su-btn" :disabled="saving" @click="inputRef?.click()">
                         <UploadIcon :size="16" stroke-width="1.6" />
                         {{ fileLabel || t('taxPage.chooseFile') }}

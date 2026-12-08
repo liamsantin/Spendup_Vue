@@ -1,0 +1,361 @@
+/**
+ * Lecteur de relevés de compte et de carte en PDF (lot 4, 4.5) : une ligne par opération (date, libellé, montant signé,
+ * solde quand il est imprimé). Texte du PDF, sinon OCR. Les lignes ne sont qu'une proposition : elles passent par la
+ * même revue qu'un import CSV ou XLSX (doublons, règles, annulation) avant toute écriture.
+ *
+ * Lecture par colonnes : l'en-tête (Date, Débit, Crédit, Montant, Solde) donne la position de chaque colonne ; un
+ * montant est rangé dans la colonne la plus proche. Sans en-tête, le signe vient du montant lui-même (`-`, `CR`), de
+ * l'écart entre deux soldes, ou, pour un relevé de carte, d'une dépense par défaut.
+ */
+import { pageRows, readDocument, type PageRow, type ReadDocumentOptions } from '../document';
+import { datesIn } from '../parse/date';
+import type { PageTokens, Token } from '../types';
+import { normalizeText } from './text-rules';
+
+export interface StatementRow {
+    /** Date de l'opération (`AAAA-MM-JJ`). */
+    date: string;
+    label: string;
+    /** Montant signé : négatif = sortie, positif = entrée. */
+    amount: number;
+    /** Solde après l'opération, s'il est imprimé. */
+    balance: number | null;
+    /** Signe deviné, solde incohérent ou texte lu avec doute par l'OCR. */
+    doubtful: boolean;
+}
+
+export interface StatementReading {
+    rows: StatementRow[];
+    /** Relevé de carte de crédit (un montant sans signe est une dépense). */
+    card: boolean;
+    /** Au moins une ligne lue par OCR. */
+    source: 'text' | 'ocr';
+}
+
+/** Confiance OCR sous laquelle une ligne est « à vérifier ». */
+const DOUBT_CONFIDENCE = 80;
+/** Plus grand montant d'une ligne de relevé (un solde peut dépasser le plafond des montants proposés ailleurs). */
+const MAX_STATEMENT_AMOUNT = 100_000_000;
+const MAX_LABEL = 200;
+/** Lignes de suite d'un libellé (détail sous la ligne datée). */
+const MAX_CONTINUATION = 2;
+
+const DATE_HEADER = ['date', 'datum', 'data'];
+const DEBIT_HEADER = ['debit', 'belastung', 'lastschrift', 'soll', 'addebito', 'dare', 'withdrawal'];
+const CREDIT_HEADER = ['credit', 'gutschrift', 'haben', 'accredito', 'avere', 'deposit'];
+const AMOUNT_HEADER = ['montant', 'betrag', 'importo', 'amount'];
+const BALANCE_HEADER = ['solde', 'saldo', 'balance'];
+
+const CARD_WORDS = ['carte de credit', 'kreditkarte', 'carta di credito', 'credit card', 'releve de carte', 'kartenabrechnung'];
+
+/** Lignes datées qui ne sont pas des opérations : reports, totaux, soldes d'ouverture et de clôture. */
+const SKIP_LABELS = [
+    'solde reporte',
+    'report de solde',
+    'solde precedent',
+    'ancien solde',
+    'nouveau solde',
+    'solde final',
+    'solde initial',
+    'solde au',
+    'saldovortrag',
+    'ubertrag',
+    'alter saldo',
+    'neuer saldo',
+    'saldo per',
+    'saldo al',
+    'saldo riportato',
+    'riporto',
+    'nuovo saldo',
+    'opening balance',
+    'closing balance',
+    'previous balance',
+    'new balance',
+    'total',
+    'totaux',
+    'summe',
+    'totale'
+];
+
+/** Montant d'un morceau de texte, avec son signe : `-12.50`, `12.50-`, `1'234.50`, `CHF 12.50`. */
+const SIGNED_AMOUNT = /^([-−+]?)(?:CHF|EUR|USD|GBP)?\s?([-−+]?)(\d{1,3}(?:['’ ]\d{3})+|\d+)[.,](\d{2})(-?)$/;
+
+interface Amount {
+    value: number;
+    /** `-1`, `1`, ou `0` si le texte ne dit rien. */
+    sign: -1 | 0 | 1;
+    center: number;
+}
+
+interface Columns {
+    date: number | null;
+    debit: number | null;
+    credit: number | null;
+    amount: number | null;
+    balance: number | null;
+}
+
+function parseSignedAmount(text: string): { value: number; sign: -1 | 0 | 1 } | null {
+    const match = SIGNED_AMOUNT.exec(text.trim());
+    if (!match) return null;
+    const value = Number(match[3].replace(/['’ ]/g, '')) + Number(match[4]) / 100;
+    if (!(value > 0) || value >= MAX_STATEMENT_AMOUNT) return null;
+    const minus = /[-−]/.test(match[1] + match[2]) || match[5] === '-';
+    const plus = match[1] === '+' || match[2] === '+';
+    return { value: Math.round(value * 100) / 100, sign: minus ? -1 : plus ? 1 : 0 };
+}
+
+const center = (token: Pick<Token, 'x' | 'w'>) => token.x + token.w / 2;
+
+/**
+ * Morceaux voisins réunis quand ils forment un montant (`1` + `234.50`, `CHF` + `12.50`, `12.50` + `-`) : une couche
+ * texte ou l'OCR coupe parfois un montant à l'espace des milliers.
+ */
+function mergeAmountTokens(tokens: Token[]): Token[] {
+    const merged: Token[] = [];
+    for (const token of tokens) {
+        const previous = merged[merged.length - 1];
+        if (previous) {
+            const gap = token.x - (previous.x + previous.w);
+            const height = Math.max(previous.h ?? 10, token.h ?? 10);
+            const joined = `${previous.text.trim()} ${token.text.trim()}`;
+            const tight = `${previous.text.trim()}${token.text.trim()}`;
+            const candidate = parseSignedAmount(joined) ? joined : parseSignedAmount(tight) ? tight : null;
+            if (gap <= height && candidate && !parseSignedAmount(previous.text)) {
+                merged[merged.length - 1] = {
+                    ...previous,
+                    text: candidate,
+                    w: token.x + token.w - previous.x,
+                    confidence: Math.min(previous.confidence ?? 100, token.confidence ?? 100)
+                };
+                continue;
+            }
+            // « 12.50 » puis « - » ou « CR » : signe imprimé à droite du montant
+            if (gap <= height && parseSignedAmount(previous.text) && /^(-|CR|Cr|cr)$/.test(token.text.trim())) {
+                merged[merged.length - 1] = { ...previous, text: `${previous.text.trim()}-`, w: token.x + token.w - previous.x };
+                continue;
+            }
+        }
+        merged.push({ ...token });
+    }
+    return merged;
+}
+
+function headerColumn(tokens: Token[], labels: readonly string[]): number | null {
+    const token = tokens.find((t) => {
+        const text = normalizeText(t.text).replace(/[^a-z]/g, '');
+        return labels.some((label) => text === label || text.startsWith(label));
+    });
+    return token ? center(token) : null;
+}
+
+/** En-tête d'un tableau d'opérations : une date et au moins une colonne de montant. */
+function readHeader(row: PageRow): Columns | null {
+    // un en-tête ne porte ni montant ni date (sinon c'est une ligne de texte qui cite ces mots)
+    if (row.tokens.some((t) => parseSignedAmount(t.text) || datesIn(t.text).length)) return null;
+    const columns: Columns = {
+        date: headerColumn(row.tokens, DATE_HEADER),
+        debit: headerColumn(row.tokens, DEBIT_HEADER),
+        credit: headerColumn(row.tokens, CREDIT_HEADER),
+        amount: headerColumn(row.tokens, AMOUNT_HEADER),
+        balance: headerColumn(row.tokens, BALANCE_HEADER)
+    };
+    if (columns.date === null) return null;
+    if (columns.debit === null && columns.credit === null && columns.amount === null) return null;
+    return columns;
+}
+
+type Slot = 'debit' | 'credit' | 'amount' | 'balance';
+
+/** Colonne la plus proche d'un montant, parmi celles de l'en-tête. */
+function nearestSlot(columns: Columns, x: number): Slot | null {
+    let best: Slot | null = null;
+    let distance = Infinity;
+    for (const slot of ['debit', 'credit', 'amount', 'balance'] as const) {
+        const column = columns[slot];
+        if (column === null) continue;
+        const d = Math.abs(column - x);
+        if (d < distance) {
+            distance = d;
+            best = slot;
+        }
+    }
+    return best;
+}
+
+/** Numéro de carte ou de compte long masqué : seuls les quatre derniers chiffres restent (section 3). */
+export function maskLongNumbers(text: string): string {
+    return text.replace(/(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)/g, (digits) => `**** ${digits.replace(/\D/g, '').slice(-4)}`);
+}
+
+function cleanLabel(text: string): string {
+    return maskLongNumbers(text.replace(/\s+/g, ' ').trim()).slice(0, MAX_LABEL);
+}
+
+interface Draft {
+    date: string;
+    labelParts: string[];
+    amounts: Amount[];
+    columns: Columns | null;
+    labelX: number;
+    doubtful: boolean;
+    continuation: number;
+    skip: boolean;
+}
+
+/** Ligne datée → brouillon d'opération (montants encore sans colonne), ou `null`. */
+function readDatedRow(row: PageRow, columns: Columns | null): Draft | null {
+    const tokens = mergeAmountTokens(row.tokens);
+    const first = tokens[0];
+    const date = first ? datesIn(first.text)[0] : undefined;
+    if (!first || !date || first.text.replace(/[\d./-]/g, '').trim()) return null;
+
+    const labelParts: string[] = [];
+    const amounts: Amount[] = [];
+    let labelX = Infinity;
+    for (const token of tokens.slice(1)) {
+        const text = token.text.trim();
+        const amount = parseSignedAmount(text);
+        if (amount) {
+            amounts.push({ ...amount, center: center(token) });
+            continue;
+        }
+        // date de valeur ou de comptabilisation : ignorée
+        if (datesIn(text).length && !text.replace(/[\d./-]/g, '').trim()) continue;
+        labelParts.push(text);
+        labelX = Math.min(labelX, token.x);
+    }
+    if (!amounts.length) return null;
+    const label = normalizeText(labelParts.join(' '));
+    return {
+        date,
+        labelParts,
+        amounts,
+        columns,
+        labelX,
+        doubtful: tokens.some((t) => t.confidence !== undefined && t.confidence < DOUBT_CONFIDENCE),
+        continuation: 0,
+        skip: !labelParts.length || SKIP_LABELS.some((word) => label.startsWith(word) || label === word)
+    };
+}
+
+/** Montant signé et solde d'un brouillon. `previousBalance` sert à deviner le signe d'un montant qui n'en a pas. */
+function settle(draft: Draft, card: boolean, previousBalance: number | null): { amount: number; balance: number | null; guessed: boolean } {
+    let movement: Amount | null = null;
+    let slot: Slot | null = null;
+    let balance: number | null = null;
+
+    if (draft.columns) {
+        for (const amount of draft.amounts) {
+            const nearest = nearestSlot(draft.columns, amount.center);
+            if (nearest === 'balance') balance = amount.sign === -1 ? -amount.value : amount.value;
+            else if (!movement) {
+                movement = amount;
+                slot = nearest;
+            }
+        }
+    }
+    if (!movement) {
+        // sans en-tête : avec deux montants ou plus, le dernier est le solde
+        const amounts = draft.amounts;
+        movement = amounts[0];
+        if (amounts.length >= 2) {
+            const last = amounts[amounts.length - 1];
+            balance = last.sign === -1 ? -last.value : last.value;
+        }
+    }
+
+    if (slot === 'debit') return { amount: -movement.value, balance, guessed: false };
+    if (slot === 'credit') return { amount: movement.value, balance, guessed: false };
+
+    if (card) {
+        // relevé de carte : un montant sans signe est un achat ; « - » ou « CR » marque un crédit (remboursement, paiement)
+        return { amount: movement.sign === -1 ? movement.value : -movement.value, balance, guessed: false };
+    }
+    if (movement.sign !== 0) return { amount: movement.sign * movement.value, balance, guessed: false };
+    if (balance !== null && previousBalance !== null) {
+        const delta = Math.round((balance - previousBalance) * 100) / 100;
+        if (Math.abs(Math.abs(delta) - movement.value) < 0.005) return { amount: delta, balance, guessed: false };
+    }
+    return { amount: -movement.value, balance, guessed: true };
+}
+
+/** Solde d'une ligne de report ou d'ouverture (dernier montant), pour deviner le signe de la ligne suivante. */
+function draftBalance(draft: Draft): number | null {
+    const last = draft.amounts[draft.amounts.length - 1];
+    return last ? (last.sign === -1 ? -last.value : last.value) : null;
+}
+
+/** Opérations lues dans les pages d'un relevé. */
+export function readStatementPages(pages: PageTokens[]): StatementReading {
+    const plain = normalizeText(pages.flatMap((p) => p.tokens.map((t) => t.text)).join(' '));
+    const card = CARD_WORDS.some((word) => plain.includes(word));
+    const source = pages.some((p) => p.tokens.some((t) => t.confidence !== undefined)) ? 'ocr' : 'text';
+
+    const rows: StatementRow[] = [];
+    let columns: Columns | null = null;
+    let previousBalance: number | null = null;
+
+    for (const page of pages) {
+        let current: Draft | null = null;
+        const flush = () => {
+            if (!current) return;
+            if (current.skip) {
+                previousBalance = draftBalance(current) ?? previousBalance;
+            } else {
+                const settled = settle(current, card, previousBalance);
+                let doubtful = current.doubtful || settled.guessed;
+                if (settled.balance !== null && previousBalance !== null) {
+                    // contrôle de cohérence : ancien solde + montant = nouveau solde (le signe d'une carte peut être inversé)
+                    const expected = Math.round((previousBalance + settled.amount) * 100) / 100;
+                    const reversed = Math.round((previousBalance - settled.amount) * 100) / 100;
+                    if (Math.abs(expected - settled.balance) >= 0.005 && !(card && Math.abs(reversed - settled.balance) < 0.005))
+                        doubtful = true;
+                }
+                rows.push({
+                    date: current.date,
+                    label: cleanLabel(current.labelParts.join(' ')),
+                    amount: settled.amount,
+                    balance: settled.balance,
+                    doubtful
+                });
+                if (settled.balance !== null) previousBalance = settled.balance;
+            }
+            current = null;
+        };
+
+        for (const row of pageRows(page)) {
+            const header = readHeader(row);
+            if (header) {
+                flush();
+                columns = header;
+                continue;
+            }
+            const dated = readDatedRow(row, columns);
+            if (dated) {
+                flush();
+                current = dated;
+                continue;
+            }
+            // ligne de suite : sans date ni montant, décalée sous le libellé de l'opération en cours
+            const draft = current as Draft | null;
+            const text = row.tokens.map((t) => t.text.trim()).join(' ');
+            const hasAmount = mergeAmountTokens(row.tokens).some((t) => parseSignedAmount(t.text));
+            if (draft && !draft.skip && !hasAmount && draft.continuation < MAX_CONTINUATION && row.tokens[0].x >= draft.labelX - 2) {
+                draft.labelParts.push(text);
+                draft.continuation += 1;
+                continue;
+            }
+            flush();
+        }
+        flush();
+    }
+    return { rows, card, source };
+}
+
+/** Lit un relevé sur l'appareil ; `null` si aucune opération n'est trouvée. */
+export async function readStatement(file: Blob, options: ReadDocumentOptions): Promise<StatementReading | null> {
+    const reading = await readDocument(file, options);
+    const statement = readStatementPages(reading.pages);
+    return statement.rows.length ? { ...statement, source: reading.source } : null;
+}

@@ -29,6 +29,7 @@ import {
 } from '@/features/assets/format';
 import { useAssetsStore } from '@/features/assets/stores/assets-store';
 import { isCipher } from '@/features/vault/crypto';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     assetPublicId: string;
@@ -145,7 +146,7 @@ const facts = computed<AssetFact[]>(() => {
             add(
                 'interest',
                 field('interestRate'),
-                new Intl.NumberFormat(locale.value || 'fr-CH', { maximumFractionDigits: 2 }).format(savings.interestRate)
+                new Intl.NumberFormat(resolveFormatLocale(locale.value), { maximumFractionDigits: 2 }).format(savings.interestRate)
             );
         }
         if (savings.isBlocked) add('blocked', field('isBlocked'), t('common.yes'));

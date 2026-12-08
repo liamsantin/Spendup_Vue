@@ -6,6 +6,7 @@
 import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
+import { vAnnounce } from '@/app/a11y/announcer';
 
 /** En dessous, la migration reste invisible. */
 const VISIBLE_FROM = 10;
@@ -24,7 +25,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div v-if="visible" class="vault-migration" role="status" aria-live="polite" data-test="vault-migration-banner">
+    <div v-if="visible" v-announce class="vault-migration" data-test="vault-migration-banner">
         <span class="vault-migration__text">{{
             t('vault.migration.progress', { done: vault.migration.done, total: vault.migration.total })
         }}</span>

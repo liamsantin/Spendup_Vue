@@ -518,6 +518,51 @@
     line-height: 1.4;
 }
 
+/* ── champ natif (input, select, textarea) aligné sur AppSelect ── */
+.su-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--raise);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+textarea.su-input {
+    padding: 10px 12px;
+}
+
+.su-input::placeholder {
+    color: var(--gray);
+}
+
+.su-input:hover:not(:disabled) {
+    border-color: var(--gray);
+}
+
+.su-input:focus,
+.su-input:focus-visible {
+    outline: none;
+    border-color: var(--ink);
+}
+
+.su-input[aria-invalid='true'] {
+    border-color: rgb(var(--v-theme-error));
+}
+
+.su-input:disabled {
+    background: var(--soft);
+    color: var(--gray);
+}
+
 /* ── ligne interrupteur : libellé + explication | interrupteur à droite ── */
 .su-switch-row {
     display: flex;

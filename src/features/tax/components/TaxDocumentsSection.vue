@@ -2,13 +2,16 @@
 /** Justificatifs de l'étape ouverte : liste, rattachement à une ligne, envoi ou choix dans la bibliothèque. */
 defineOptions({ name: 'TaxDocumentsSection' });
 
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { displayFileName } from '@/features/files/file-name-display';
 import type { FileDto } from '@/features/files/types';
 import type { TaxDocumentLink, TaxLine } from '@/features/tax/types';
 import AttachmentActions from '@/features/transactions/components/forms/AttachmentActions.vue';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const attachLine = defineModel<string>('attachLine', { required: true });
 
@@ -49,9 +52,15 @@ const lineItems = computed(() => props.lines.map((line) => ({ title: line.label,
             </button>
         </article>
         <div v-if="showLinePicker" class="tax-form__row">
-            <label class="tax-form__label">{{ t('taxPage.attachLine') }}</label>
+            <label :for="`${fieldId}-attach-line`" class="tax-form__label">{{ t('taxPage.attachLine') }}</label>
             <div class="tax-form__field">
-                <AppSelect v-model="attachLine" :items="lineItems" :label="t('taxPage.line')" hide-details="auto" />
+                <AppSelect
+                    :id="`${fieldId}-attach-line`"
+                    v-model="attachLine"
+                    :items="lineItems"
+                    :label="t('taxPage.line')"
+                    hide-details="auto"
+                />
             </div>
         </div>
         <div class="tax-form__actions">

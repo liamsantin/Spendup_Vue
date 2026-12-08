@@ -6,6 +6,8 @@
  */
 defineOptions({ name: 'RecurringDetail' });
 
+import { recurringAnnualAmount, recurringWatchAlerts } from '@/features/recurring-payments/watch';
+import { formatPaymentReference } from '@/features/ocr/parse/iban';
 import { computed, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CalendarEventIcon, CheckIcon, ChevronDownIcon, EyeIcon } from 'vue-tabler-icons';
@@ -28,6 +30,7 @@ import {
     isDueSettled,
     isExpenseTemplate
 } from '@/features/recurring-payments/format';
+import { LAMAL_COMPARISON_PATH } from '@/features/insurance/lamal';
 import { groupTransactionsWithFiles, listAllLinkedTransactions } from '@/features/recurring-payments/linked-transaction-files';
 import type { RecurringDetailTab } from '@/features/recurring-payments/paths';
 import { canConfirmRecurringOnAccount } from '@/features/recurring-payments/rights';
@@ -41,6 +44,7 @@ import TransactionFormModal from '@/features/transactions/components/modals/Tran
 import { transactionsApi } from '@/features/transactions/api';
 import { formatSignedAmountDelta, recurrenceAmountVariance } from '@/features/transactions/format';
 import { TRANSACTION_FILES_MAX, type Transaction } from '@/features/transactions/types';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     kind: RecurringKind;
@@ -75,6 +79,9 @@ const template = computed(() => {
     return store.getDetail(props.kind, props.publicId);
 });
 const expense = computed(() => (template.value && isExpenseTemplate(template.value) ? template.value : null));
+const isBasicHealthInsurance = computed(
+    () => expense.value?.expenseType === 'assurance' && expense.value.insurance?.insuranceType === 'healthBasic'
+);
 const income = computed(() => (template.value && !isExpenseTemplate(template.value) ? template.value : null));
 
 const dues = computed(() => {
@@ -165,7 +172,7 @@ const figures = computed(() => {
     ];
 });
 
-/** Caractéristiques : type, compte, période, jour de paiement (revenu), état. */
+/** Caractéristiques : type, compte (et compte crédité d'un virement), tarifs datés, période, jour de paiement (revenu), état. */
 const facts = computed(() => {
     const current = template.value;
     if (!current) return [];
@@ -178,6 +185,39 @@ const facts = computed(() => {
         list.push({ id: 'type', label: field('incomeType'), value: t(`recurrencesPage.incomeTypes.${income.value.incomeType}`) });
     }
     list.push({ id: 'account', label: field('account'), value: account.value?.name ?? t('recurrencesPage.unknownAccount') });
+    const targetId = expense.value?.targetAccountPublicId;
+    if (targetId) {
+        const target = accountsStore.accounts.find((item) => item.publicId === targetId);
+        list.push({ id: 'target', label: field('targetAccount'), value: target?.name ?? t('recurrencesPage.unknownAccount') });
+    }
+    // tarifs datés (lot 3c) : chacun, dans l'ordre
+    for (const change of expense.value?.priceChanges ?? []) {
+        list.push({
+            id: `price-${change.effectiveFrom}`,
+            label: t('recurrencesPage.detail.priceFrom', { date: formatCalendarDate(change.effectiveFrom, locale.value) }),
+            value: formatPlannedAmount(change.amount, current.currency, locale.value)
+        });
+    }
+    // suivi (lot 3e) : coût sur un an, puis hausse de tarif et échéances non vues
+    if (expense.value) {
+        list.push({
+            id: 'annual',
+            label: t('recurrencesPage.watch.annual'),
+            value: formatPlannedAmount(recurringAnnualAmount(expense.value), current.currency, locale.value)
+        });
+        for (const alert of recurringWatchAlerts(expense.value)) {
+            list.push({
+                id: `watch-${alert.kind}`,
+                label: t('recurrencesPage.watch.title'),
+                value:
+                    alert.kind === 'priceIncrease'
+                        ? t('recurrencesPage.watch.priceIncrease', {
+                              amount: formatPlannedAmount(alert.paid, current.currency, locale.value)
+                          })
+                        : t('recurrencesPage.watch.missed', { count: alert.count }, alert.count)
+            });
+        }
+    }
     list.push({ id: 'start', label: field('startDate'), value: formatCalendarDate(current.startDate, locale.value) });
     if (current.endDate) list.push({ id: 'end', label: field('endDate'), value: formatCalendarDate(current.endDate, locale.value) });
     if (income.value?.paymentDay != null) list.push({ id: 'day', label: field('paymentDay'), value: String(income.value.paymentDay) });
@@ -282,7 +322,7 @@ function statusLabel(due: RecurringDue) {
 }
 
 function dueAmount(due: RecurringDue) {
-    const currency = template.value?.currency ?? 'CHF';
+    const currency = template.value?.currency ?? userCurrency();
     return formatPlannedAmount(due.actualAmount ?? due.plannedAmount, currency, locale.value);
 }
 
@@ -294,7 +334,7 @@ function dueVariance(due: RecurringDue) {
 function dueDeltaLabel(due: RecurringDue) {
     const variance = dueVariance(due);
     if (!variance) return '';
-    return formatSignedAmountDelta(variance.delta, template.value?.currency ?? 'CHF', locale.value);
+    return formatSignedAmountDelta(variance.delta, template.value?.currency ?? userCurrency(), locale.value);
 }
 
 async function onSkip() {
@@ -377,6 +417,10 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
                 </div>
 
                 <p v-if="template.notes" class="recurring-detail__notes">{{ template.notes }}</p>
+
+                <p v-if="isBasicHealthInsurance" class="recurring-detail__notes">
+                    <RouterLink :to="LAMAL_COMPARISON_PATH" class="su-link">{{ t('recurrencesPage.detail.compareLamal') }}</RouterLink>
+                </p>
             </div>
 
             <!-- ── Échéances ── -->
@@ -402,6 +446,7 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
                             />
                         </button>
                         <div v-show="groupOpen[group.key]" class="recurring-dues-group__list">
+                            <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- ligne cliquable à la souris ; au clavier, le bouton Voir la transaction -->
                             <div
                                 v-for="due in group.items"
                                 :key="due.publicId"
@@ -419,6 +464,13 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
                                 <div class="recurring-due-row__meta">
                                     <p class="recurring-due-row__date">{{ formatCalendarDate(due.scheduledAt, locale) }}</p>
                                     <p class="recurring-due-row__sub">{{ statusLabel(due) }}</p>
+                                    <p v-if="due.paymentReference" class="recurring-due-row__sub" data-test="due-reference">
+                                        {{
+                                            t('recurrencesPage.form.read.reference', {
+                                                reference: formatPaymentReference(due.paymentReference)
+                                            })
+                                        }}
+                                    </p>
                                 </div>
                                 <div class="recurring-due-row__actions" @click.stop>
                                     <span class="recurring-due-row__figures">

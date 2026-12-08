@@ -1,7 +1,7 @@
 import { createVuetify } from 'vuetify';
 import 'vuetify/styles';
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg';
-import { en, fr } from 'vuetify/locale';
+import { de, en, fr, it } from 'vuetify/locale';
 import { DEFAULT_LOCALE } from '@/plugins/i18n';
 
 import { BLUE_THEME, AQUA_THEME, PURPLE_THEME, GREEN_THEME, CYAN_THEME, ORANGE_THEME } from '@/theme/LightTheme';
@@ -18,7 +18,7 @@ import {
  * Icônes Vuetify en SVG inline (aliases) — pas de webfont `@mdi/font` (~1 Mo+).
  * Composants / directives auto-importés via `vite-plugin-vuetify`.
  */
-export default createVuetify({
+const vuetify = createVuetify({
     icons: {
         defaultSet: 'mdi',
         aliases,
@@ -28,13 +28,16 @@ export default createVuetify({
     locale: {
         locale: DEFAULT_LOCALE,
         fallback: 'en',
-        messages: { fr, en }
+        messages: { fr, en, 'de-CH': de, 'it-CH': it }
     },
 
+    // Locales de format par défaut (la région des réglages les remplace : `applyVuetifyDateLocale`).
     date: {
         locale: {
-            fr: 'fr-FR',
-            en: 'en-US'
+            fr: 'fr-CH',
+            en: 'en-US',
+            'de-CH': 'de-CH',
+            'it-CH': 'it-CH'
         }
     },
 
@@ -83,3 +86,14 @@ export default createVuetify({
         }
     }
 });
+
+export default vuetify;
+
+/**
+ * Locale de format complète des réglages (`fr-CH`, `de-CH`…) pour les dates Vuetify (sélecteur de dates) :
+ * remplace la locale associée à la langue de l'interface (prise en compte par les sélecteurs à leur création).
+ */
+export function applyVuetifyDateLocale(appLocale: string, formatLocale: string): void {
+    vuetify.date.options.locale[appLocale] = formatLocale;
+    vuetify.date.instance.locale = formatLocale;
+}

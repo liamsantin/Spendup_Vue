@@ -199,7 +199,11 @@ async function apply(due: ImportLineRecurringDue | null) {
 .import-due-menu__item:hover,
 .import-due-menu__item:focus-visible {
     background: var(--soft);
-    outline: none;
+}
+
+.import-due-menu__item:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .import-due-menu__item.is-current {

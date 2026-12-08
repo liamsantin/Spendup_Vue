@@ -1,4 +1,4 @@
-import { formatAccountBalance } from '@/features/accounts/format';
+import { formatAccountBalance, withAmountSign } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
 import {
     SHARED_DEBT_CURRENCIES,
@@ -13,6 +13,7 @@ import {
     type SharedDebtStatus
 } from '@/features/shared-debts/types';
 import { matchesSearchTokens } from '@/utils/helpers/text-search';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -84,7 +85,7 @@ export function formatCalendarDate(value: string | null | undefined, locale?: st
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
     if (!match) return value;
     const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 /**
@@ -98,7 +99,7 @@ export function formatTimestampDay(value: string | null | undefined, locale?: st
     if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return formatCalendarDate(trimmed, locale);
     const date = new Date(trimmed);
     if (Number.isNaN(date.getTime())) return formatCalendarDate(trimmed, locale);
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 export function formatSharedDebtAmount(amount: number, currency: string, locale?: string): string {
@@ -112,7 +113,7 @@ export function formatSharedDebtAmount(amount: number, currency: string, locale?
 export function formatSignedSharedDebtAmount(amount: number, role: SharedDebtRole, currency: string, locale?: string): string {
     const base = formatSharedDebtAmount(Math.abs(amount), currency, locale);
     if (amount === 0) return base;
-    return role === 'creditor' ? `+${base}` : `−${base}`;
+    return withAmountSign(role === 'creditor' ? '+' : '−', base);
 }
 
 export function matchesSharedDebtSearch(

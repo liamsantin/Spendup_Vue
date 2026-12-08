@@ -4,6 +4,8 @@ on:
     push:
         branches: [main, master, develop]
     pull_request:
+    # Réutilisé par deploy.yml : le déploiement ne part que si la CI passe.
+    workflow_call:
 
 concurrency:
     group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -26,6 +28,10 @@ jobs:
 
             - name: Install
               run: npm ci
+
+            # Une vulnérabilité npm haute ou critique (dépendances de prod et de dev) fait échouer la CI.
+            - name: Audit des dépendances
+              run: npm audit --audit-level=high
 
             - name: Typecheck
               run: npm run typecheck

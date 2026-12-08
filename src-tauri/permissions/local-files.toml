@@ -2,6 +2,7 @@
 identifier = "allow-local-files"
 description = "Allow the synced documents folder commands (scoped to <root>/<account>/, PDF names only)"
 commands.allow = [
+    "local_files_bind_session",
     "local_files_get_root",
     "local_files_pick_root",
     "local_files_set_root",

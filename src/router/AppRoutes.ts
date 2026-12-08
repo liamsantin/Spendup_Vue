@@ -40,14 +40,39 @@ const AppRoutes: RouteRecordRaw = {
             component: () => import('@/views/app/friends/AppFriendsPage.vue')
         },
         {
+            name: 'AppShares',
+            path: 'partages',
+            component: () => import('@/views/app/partages/AppSharesPage.vue')
+        },
+        {
+            name: 'AppFamily',
+            path: 'foyer',
+            component: () => import('@/views/app/foyer/AppFamilyPage.vue')
+        },
+        {
+            name: 'AppFamilyJoin',
+            path: 'foyer/rejoindre/:code',
+            component: () => import('@/views/app/foyer/AppFamilyJoinPage.vue')
+        },
+        {
             name: 'AppComptes',
             path: 'finances/comptes',
             component: () => import('@/views/app/finances/comptes/AppComptesPage.vue')
         },
         {
+            name: 'AppAccountDetail',
+            path: 'finances/comptes/:publicId',
+            component: () => import('@/views/app/finances/comptes/AppAccountDetailPage.vue')
+        },
+        {
             name: 'AppTransactions',
             path: 'finances/transactions',
             component: () => import('@/views/app/finances/transactions/AppTransactionsPage.vue')
+        },
+        {
+            name: 'AppMonth',
+            path: 'finances/mois',
+            component: () => import('@/views/app/finances/mois/AppMonthPage.vue')
         },
         {
             name: 'AppPaymentMethods',
@@ -120,6 +145,11 @@ const AppRoutes: RouteRecordRaw = {
             component: () => import('@/views/app/gestion/tags/AppTagsPage.vue')
         },
         {
+            name: 'AppCategorizationRules',
+            path: 'gestion/regles',
+            component: () => import('@/views/app/gestion/regles/AppRulesPage.vue')
+        },
+        {
             name: 'AppTiers',
             path: 'gestion/tiers/:publicId?',
             component: () => import('@/views/app/gestion/tiers/AppTiersPage.vue')
@@ -133,6 +163,11 @@ const AppRoutes: RouteRecordRaw = {
             name: 'AppSavingsGoals',
             path: 'planning/objectifs/:publicId?',
             component: () => import('@/views/app/planning/objectifs/AppSavingsGoalsPage.vue')
+        },
+        {
+            name: 'AppLegacy',
+            path: 'planning/dossier-proches',
+            component: () => import('@/views/app/planning/dossier-proches/AppLegacyPage.vue')
         },
         {
             name: 'AppWealthOverview',
@@ -170,8 +205,43 @@ const AppRoutes: RouteRecordRaw = {
             component: () => import('@/views/app/patrimoine/dettes/AppDebtsPage.vue')
         },
         {
+            name: 'AppForecasts',
+            path: 'planning/previsions',
+            component: () => import('@/views/app/analyses/AppForecastsPage.vue')
+        },
+        {
+            name: 'AppTaxProvision',
+            path: 'planning/provision-impots',
+            component: () => import('@/views/app/analyses/AppTaxProvisionPage.vue')
+        },
+        {
+            name: 'AppLamalComparison',
+            path: 'planning/comparateur-lamal',
+            component: () => import('@/views/app/analyses/AppLamalComparisonPage.vue')
+        },
+        {
+            name: 'AppRepaymentSimulator',
+            path: 'planning/simulateur-remboursement',
+            component: () => import('@/views/app/analyses/AppRepaymentSimulatorPage.vue')
+        },
+        {
+            name: 'AppAids',
+            path: 'planning/aides',
+            component: () => import('@/views/app/analyses/AppAidsPage.vue')
+        },
+        {
+            name: 'AppCompoundInterest',
+            path: 'planning/interets-composes',
+            component: () => import('@/views/app/analyses/AppCompoundInterestPage.vue')
+        },
+        {
+            name: 'AppRetirement',
+            path: 'planning/retraite',
+            component: () => import('@/views/app/analyses/AppRetirementPage.vue')
+        },
+        {
             name: 'AppTax',
-            path: 'analyses/impots/:publicId?',
+            path: 'planning/impots/:publicId?',
             component: () => import('@/views/app/analyses/AppTaxPage.vue')
         },
         {
@@ -187,6 +257,11 @@ const AppRoutes: RouteRecordRaw = {
             name: 'AppSettingsPreferences',
             path: 'parametres/preferences',
             component: () => import('@/views/app/parametres/preferences/AppSettingsPreferencesPage.vue')
+        },
+        {
+            name: 'AppSettingsCalendar',
+            path: 'parametres/calendrier',
+            component: () => import('@/views/app/parametres/calendrier/AppSettingsCalendarPage.vue')
         },
         {
             name: 'AppSettingsNotifications',

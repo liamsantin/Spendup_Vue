@@ -31,7 +31,7 @@ export type ChargeType =
     | 'ordures'
     | 'other';
 
-export type ChargePeriodicity = 'ponctuelle' | 'mensuelle' | 'trimestrielle' | 'semestrielle' | 'annuelle';
+export type ChargePeriodicity = 'ponctuel' | 'mensuel' | 'trimestriel' | 'semestriel' | 'annuel';
 
 export type RealEstateMaintenanceType =
     | 'peinture'
@@ -285,7 +285,7 @@ export const CHARGE_TYPES: ChargeType[] = [
     'other'
 ];
 
-export const CHARGE_PERIODICITIES: ChargePeriodicity[] = ['ponctuelle', 'mensuelle', 'trimestrielle', 'semestrielle', 'annuelle'];
+export const CHARGE_PERIODICITIES: ChargePeriodicity[] = ['ponctuel', 'mensuel', 'trimestriel', 'semestriel', 'annuel'];
 
 export const REAL_ESTATE_MAINTENANCE_TYPES: RealEstateMaintenanceType[] = [
     'peinture',

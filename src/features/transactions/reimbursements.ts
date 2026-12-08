@@ -31,6 +31,20 @@ export type ReimbursementCandidate = {
     reasons: string[];
 };
 
+/**
+ * Factures candidates avec le montant facturé lu sur un décompte de prestations : celle qui le porte passe en tête,
+ * marquée `statement`.
+ */
+export function withStatementInvoice(candidates: ReimbursementCandidate[], invoiced: number | null | undefined): ReimbursementCandidate[] {
+    if (invoiced == null) return candidates;
+    const cents = Math.round(invoiced * 100);
+    const matches = (c: ReimbursementCandidate) => Math.round(c.totalAmount * 100) === cents;
+    return [
+        ...candidates.filter(matches).map((c) => ({ ...c, reasons: [...c.reasons, 'statement'] })),
+        ...candidates.filter((c) => !matches(c))
+    ];
+}
+
 export type LinkReimbursementPayload = {
     invoicePublicId: string;
     amount: number;

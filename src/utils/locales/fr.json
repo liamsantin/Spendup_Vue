@@ -20,6 +20,9 @@
         "open": "Ouvrir",
         "refresh": "Actualiser",
         "more": "Plus d’actions",
+        "actions": "Actions",
+        "chartData": "Voir les données du graphique",
+        "otpDigit": "Chiffre {n} sur {total}",
         "skipToContent": "Aller au contenu",
         "reset": "Réinitialiser",
         "minAmount": "Montant min.",
@@ -45,27 +48,31 @@
         "menu": "Menu",
         "closeMenu": "Fermer le menu",
         "toggleMenu": "Ouvrir ou fermer le menu",
+        "moveUp": "Monter « {label} »",
+        "moveDown": "Descendre « {label} »",
         "headers": {
             "general": "Général",
             "friends": "Amis",
             "finances": "Finances",
             "recurrences": "Récurrences",
-            "gestion": "Gestion",
+            "gestion": "Référentiels",
             "planning": "Planification",
             "wealth": "Patrimoine",
-            "analytics": "Analyses",
+            "tools": "Outils",
             "network": "Réseau",
-            "settings": "Paramètres",
-            "upcoming": "À venir"
+            "settings": "Paramètres"
         },
         "items": {
+            "rules": "Règles",
             "dashboard": "Tableau de bord",
             "calendar": "Calendrier",
             "notifications": "Notifications",
             "friends": "Amis",
             "household": "Foyer",
+            "shares": "Partages",
             "accounts": "Comptes",
             "transactions": "Transactions",
+            "month": "Mon mois",
             "banks": "Banques",
             "paymentMethods": "Moyens de paiement",
             "import": "Import",
@@ -87,15 +94,23 @@
             "realEstate": "Immobilier",
             "debts": "Dettes",
             "forecasts": "Prévisions",
-            "tax": "Fiscalité",
+            "taxProvision": "Provision d'impôts",
+            "lamal": "Comparateur LAMal",
+            "repayment": "Calculateur de remboursement",
+            "compoundInterest": "Calculateur d’intérêts composés",
+            "aids": "Catalogue des aides",
+            "retirement": "Simulateur retraite",
+            "tax": "Impôts",
             "profile": "Profil",
             "preferences": "Préférences",
+            "calendarSettings": "Calendrier",
             "notificationSettings": "Notifications",
             "privacy": "Confidentialité",
             "security": "Sécurité",
             "subscription": "Abonnement",
             "account": "Compte",
-            "transparency": "Transparence"
+            "transparency": "Transparence",
+            "legacy": "Dossier pour mes proches"
         },
         "shortcuts": "Raccourcis",
         "subCaptions": {
@@ -197,6 +212,7 @@
             "title": "Profil utilisateur",
             "fallbackName": "Utilisateur",
             "logout": "Se déconnecter",
+            "backHome": "Revenir à l'accueil",
             "menu": {
                 "preferences": {
                     "title": "Mon compte",
@@ -274,6 +290,15 @@
         }
     },
     "dashboard": {
+        "financialMonth": {
+            "title": "Chiffres de la période {month}",
+            "income": "Revenus ({month})",
+            "expense": "Dépenses ({month})",
+            "spendingSubtitle": "Période {month}, jusqu’à aujourd’hui.",
+            "ledeMonth": "Voici le bilan de la période {month} jusqu’à aujourd’hui.",
+            "ledePositive": "Sur la période {month}, vous avez gagné {amount} de plus que vous n’avez dépensé.",
+            "ledeNegative": "Sur la période {month}, vos dépenses dépassent vos revenus de {amount}."
+        },
         "pageTitle": "Tableau de bord",
         "subtitle": "Vos comptes, vos dépenses du mois et ce qui arrive.",
         "breadcrumbs": {
@@ -318,6 +343,14 @@
             "monthLabel": "Budget en cours · {month}",
             "summary": "{spent} dépensé sur {limit} · reste {remaining}"
         },
+        "calendar": {
+            "title": "Prochains événements",
+            "empty": "Rien d’agendé dans les {days} prochains jours.",
+            "allDay": "Journée entière",
+            "failed": "Le calendrier n’a pas pu être chargé.",
+            "risk": "Solde projeté négatif dès le {date}",
+            "riskBelow": "Solde projeté sous {amount} dès le {date}"
+        },
         "savingsGoals": {
             "title": "Objectifs d’épargne",
             "subtitle": "Versement initial et transactions liées.",
@@ -342,8 +375,28 @@
             "upcomingHint": "aucune échéance | {count} échéance | {count} échéances",
             "vsPrevious": "{change} vs {month}",
             "noComparison": "Pas de comparaison possible",
-            "loadFailed": "Les chiffres du mois n’ont pas pu être chargés : les montants affichés sont incomplets.",
-            "truncated": "Ce mois compte trop de transactions pour être chargé en entier : les montants affichés sont partiels."
+            "loadFailed": "Les chiffres du mois n’ont pas pu être chargés : les montants affichés sont incomplets."
+        },
+        "remaining": {
+            "title": "Reste à dépenser",
+            "previous": "Mois précédent",
+            "next": "Mois suivant",
+            "current": "Revenir au mois en cours",
+            "income": "Revenus",
+            "expense": "Sorties",
+            "savingsRate": "Taux d’épargne",
+            "noSavingsRate": "—",
+            "actual": "Constaté",
+            "planned": "Prévu",
+            "plannedLine": "Encore prévu ce mois : {income} de revenus, {expense} de sorties.",
+            "projected": "Solde prévu en fin de mois : {amount}",
+            "savingsTransfers": "Viré vers l’épargne : {amount} (non compté dans les sorties)",
+            "hidden": "{count} opération d’un compte partagé masqué non comptée | {count} opérations d’un compte partagé masqué non comptées",
+            "otherCurrencies": "Autres devises, non additionnées : {list}",
+            "empty": "Aucune opération ce mois-ci.",
+            "loadFailed": "Le reste à dépenser n’a pas pu être calculé.",
+            "breakdown": "Répartition des sorties",
+            "seeMonth": "Voir le détail du mois"
         },
         "spending": {
             "title": "Dépenses par catégorie",
@@ -391,7 +444,8 @@
         },
         "badges": {
             "primary": "Principal",
-            "archived": "Archivé"
+            "archived": "Archivé",
+            "family": "Foyer"
         },
         "list": {
             "accountNumber": "N° {number}",
@@ -568,12 +622,12 @@
             "empty": "Aucun relevé pour l’instant.",
             "emptyHint": "Ajoutez le solde affiché dans votre banque pour suivre les écarts.",
             "latestDeclared": "Dernier solde déclaré",
-            "diff": "Écart avec le solde calculé",
+            "diff": "Écart avec le solde calculé à cette date",
             "diffShort": "Écart",
             "matched": "À jour",
             "mismatch": "Écart détecté",
             "summaryTitle": "Synthèse",
-            "summarySubtitle": "Dernier solde déclaré et écart avec le solde calculé.",
+            "summarySubtitle": "Dernier solde déclaré et écart avec le solde calculé à sa date.",
             "history": "Historique",
             "loadMore": "Charger plus",
             "createdBy": "Par {name}",
@@ -610,6 +664,7 @@
             "inbox": "Boîte de réception"
         },
         "unread": "Non lu",
+        "priority": "Prioritaire",
         "unreadCount": "{count} non lues",
         "loadMore": "Charger plus",
         "clearAllModal": {
@@ -723,6 +778,14 @@
         }
     },
     "recurrencesPage": {
+        "watch": {
+            "title": "À surveiller",
+            "yearly": "Aucun abonnement / an | Un abonnement / an | {count} abonnements / an",
+            "annual": "Coût sur un an",
+            "priceIncrease": "Hausse de tarif : dernière échéance réglée {amount}",
+            "missed": "Non vu depuis {count} échéance | Non vu depuis {count} échéance | Non vu depuis {count} échéances",
+            "none": "Rien à signaler."
+        },
         "insuranceTypes": {
             "healthBasic": "Assurance maladie de base",
             "healthSupplementary": "Assurance maladie complémentaire",
@@ -857,18 +920,20 @@
             "noNextDue": "Pas d’échéance à venir"
         },
         "detail": {
+            "priceFrom": "Tarif dès le {date}",
             "nextDue": "Prochaine échéance",
             "backToList": "Retour aux récurrences",
             "title": "Récurrence",
             "subtitle": "Échéances générées. Confirmez pour créer une transaction.",
             "duesTitle": "Échéances",
             "duesEmpty": "Aucune échéance matérialisée.",
+            "compareLamal": "Comparer les franchises LAMal",
             "duesExisting": "Transactions existantes",
             "duesUpcoming": "Transactions à venir",
-            "filesTitle": "Justificatifs PDF",
+            "filesTitle": "Justificatifs",
             "filesOnTemplate": "Sur la récurrence",
             "filesOnTransactions": "Sur les transactions",
-            "filesOnTransactionsEmpty": "Aucun PDF lié aux transactions de cette récurrence.",
+            "filesOnTransactionsEmpty": "Aucun justificatif lié aux transactions de cette récurrence.",
             "tabs": {
                 "label": "Sections de la récurrence",
                 "informations": "Informations",
@@ -902,6 +967,7 @@
             "transactionGone": "La transaction n’existe plus. L’échéance a peut-être été rouverte."
         },
         "expenseTypes": {
+            "virement": "Virement permanent",
             "leasing": "Leasing",
             "assurance": "Assurance",
             "credit": "Crédit",
@@ -936,19 +1002,17 @@
         },
         "incomeFrequencies": {
             "hebdomadaire": "Hebdomadaire",
-            "mensuelle": "Mensuelle",
-            "trimestrielle": "Trimestrielle",
-            "semestrielle": "Semestrielle",
-            "annuelle": "Annuelle"
+            "mensuel": "Mensuelle",
+            "trimestriel": "Trimestrielle",
+            "semestriel": "Semestrielle",
+            "annuel": "Annuelle"
         },
         "dueStatuses": {
             "prevue": "Prévue",
-            "generee": "Générée",
             "payee": "Payée",
             "enRetard": "En retard",
             "canceled": "Annulée",
             "prevu": "Prévu",
-            "pending": "En attente",
             "encaisse": "Encaissé",
             "partiel": "Partiel",
             "annule": "Annulé",
@@ -966,6 +1030,12 @@
             "noPaymentMethod": "Aucun moyen de paiement"
         },
         "form": {
+            "transferHint": "Un autre de tes comptes, dans la même devise. Chaque échéance confirmée crée un virement ; il ne compte pas comme une dépense.",
+            "priceChangesHint": "Hausse de loyer ou de prime : à partir de la date indiquée, chaque échéance prend le nouveau montant.",
+            "priceFrom": "À partir du",
+            "priceAmount": "Nouveau montant",
+            "priceRemove": "Retirer ce tarif",
+            "priceAdd": "Ajouter un changement de tarif",
             "createExpenseTitle": "Nouvelle charge récurrente",
             "createIncomeTitle": "Nouveau revenu récurrent",
             "editExpenseTitle": "Modifier la charge",
@@ -985,7 +1055,40 @@
             "createPaymentMethod": "Nouveau moyen de paiement",
             "createCategory": "Nouvelle catégorie",
             "createTag": "Nouveau tag",
+            "read": {
+                "bill": "Lire une facture",
+                "policy": "Lire la police",
+                "hint": "Photo, PDF ou capture : lu sur votre appareil, rien n’est envoyé.",
+                "found": "Lu sur le document ({source}) : {values}.",
+                "fromQr": "QR-code, exact",
+                "fromText": "texte, à vérifier",
+                "due": "échéance {date}",
+                "reference": "réf. {reference}",
+                "renewal": "échéance du contrat {date}",
+                "deductible": "franchise {amount}",
+                "nothing": "Rien de lisible : ni QR-facture, ni montant, ni échéance.",
+                "noticeNote": "Délai de résiliation : {months} mois",
+                "lamalModelNote": "Modèle LAMal : {model}",
+                "lamalModels": {
+                    "standard": "standard",
+                    "familyDoctor": "médecin de famille",
+                    "hmo": "HMO",
+                    "telmed": "Telmed"
+                },
+                "lease": "Lire le bail",
+                "rentIncrease": "Lire un avis de hausse",
+                "rent": "loyer {amount}",
+                "rentSplit": "net {net} + charges {charges}",
+                "newRent": "nouveau loyer {amount} dès le {date}",
+                "leaseStart": "début du bail {date}",
+                "priceChangesFull": "La liste des tarifs datés est pleine : retirez-en un avant d’ajouter la hausse.",
+                "rentSplitNote": "Loyer net {net}, charges {charges}"
+            },
             "fields": {
+                "oneOff": "Une seule échéance (facture)",
+                "paymentReference": "Référence de paiement",
+                "targetAccount": "Compte crédité",
+                "priceChanges": "Évolution du tarif",
                 "isActive": "Actif",
                 "account": "Compte",
                 "name": "Nom",
@@ -1017,6 +1120,13 @@
                 "deductibleUnknown": "Précisez le type pour savoir si les primes sont déductibles."
             },
             "errors": {
+                "referenceInvalid": "La référence de paiement est invalide (QRR à 27 chiffres ou référence RF).",
+                "targetRequired": "Choisis le compte crédité.",
+                "targetSame": "Le compte crédité doit être différent du compte débité.",
+                "priceDateInvalid": "Un changement de tarif tombe après la date de début (et au plus à la date de fin).",
+                "priceAmountInvalid": "Chaque nouveau tarif doit être un montant positif.",
+                "priceDuplicate": "Deux changements de tarif ont la même date.",
+                "priceTooMany": "24 changements de tarif au plus.",
                 "nameRequired": "Le nom est obligatoire.",
                 "nameTooLong": "Le nom est trop long.",
                 "typeInvalid": "Type invalide.",
@@ -1075,6 +1185,7 @@
         "subnav": "Vues des récurrences"
     },
     "budgetsPage": {
+        "rollovers": { "aucun": "Aucun report", "reliquat": "Reporter le reste", "integral": "Reporter le reste et le dépassement" },
         "title": "Budgets",
         "subtitle": "Enveloppes récurrentes, suivi de la période en cours et alertes.",
         "hero": {
@@ -1082,6 +1193,7 @@
             "daysLeft": "{count} jour restant | {count} jour restant | {count} jours restants"
         },
         "overview": {
+            "carried": "Report",
             "spent": "Dépensé",
             "budget": "Budget",
             "remaining": "Reste",
@@ -1119,6 +1231,7 @@
             "spentOf": "{spent} / {limit}",
             "remaining": "Reste {amount}",
             "overBy": "Dépassé de {amount}",
+            "nearLimit": "Reste {amount} · seuil d’alerte atteint",
             "window": "{start} → {end}"
         },
         "empty": {
@@ -1146,6 +1259,7 @@
             "allCategories": "Toutes les catégories"
         },
         "detail": {
+            "rolloverSince": "{mode}, depuis le {date}",
             "tabs": {
                 "transactions": "Transactions",
                 "label": "Sections du budget",
@@ -1185,6 +1299,11 @@
             "notFound": "Budget introuvable."
         },
         "form": {
+            "rolloverHints": {
+                "aucun": "Chaque période repart de la limite.",
+                "reliquat": "Ce qui reste à la fin d’une période s’ajoute à la suivante. Un dépassement n’est pas reporté.",
+                "integral": "Le reste s’ajoute à la période suivante, un dépassement s’en déduit."
+            },
             "createTitle": "Nouveau budget",
             "editTitle": "Modifier le budget",
             "subtitle": "Une enveloppe récurrente. Le consommé est calculé à chaque lecture.",
@@ -1197,12 +1316,14 @@
                 "remove": "Retirer"
             },
             "allExpenses": "Toutes les dépenses",
+            "familyCategoryHint": "Catégorie du foyer, ou aucune : l’enveloppe compte alors toutes les dépenses des comptes communs.",
             "createCategory": "Créer une catégorie",
             "createCategoryNamed": "Créer « {name} »",
             "pauseHint": "Plus d’alertes. Le progrès reste calculé si la période est en cours.",
             "currencyLockedHint": "La devise d’un budget ne peut pas être modifiée.",
             "currencyDefaultHint": "Vide = devise des paramètres ({currency}).",
             "fields": {
+                "rollover": "Report",
                 "name": "Nom",
                 "limitAmount": "Montant limite",
                 "periode": "Période",
@@ -1213,6 +1334,7 @@
                 "isActive": "Actif"
             },
             "errors": {
+                "rolloverInvalid": "Report invalide.",
                 "nameRequired": "Le nom du budget est obligatoire.",
                 "nameTooLong": "Le nom du budget dépasse 150 caractères.",
                 "amountInvalid": "La limite du budget est invalide.",
@@ -1291,7 +1413,8 @@
             "tabs": {
                 "transactions": "Transactions",
                 "label": "Sections de l’objectif",
-                "informations": "Informations"
+                "informations": "Informations",
+                "projection": "Projection"
             },
             "figs": {
                 "saved": "Épargné",
@@ -1338,6 +1461,7 @@
             "accountHint": "Compte actif dont vous êtes propriétaire. Sans compte, aucune transaction ne peut être liée.",
             "abandonHint": "Un objectif abandonné le reste, même si le montant couvre la cible. Pas de notification.",
             "openingAmountHint": "Argent déjà de côté avant Spend.Up. Il s’ajoute aux contributions, il ne les remplace pas.",
+            "expectedReturnRateHint": "Facultatif. Sert à la projection d’épargne (hypothèse, pas une promesse). Entre -100 et 100.",
             "progressHint": "Contributions : {contributed} · Suivi : {current}",
             "projectedOn": "Atteinte estimée le {date}",
             "detachAccountHint": "Détacher le compte retire toutes les transactions liées à cet objectif.",
@@ -1359,7 +1483,8 @@
                 "targetDate": "Échéance",
                 "account": "Compte lié",
                 "currency": "Devise",
-                "abandon": "Abandonner"
+                "abandon": "Abandonner",
+                "expectedReturnRate": "Rendement supposé (%)"
             },
             "errors": {
                 "nameRequired": "Le nom de l’objectif est obligatoire.",
@@ -1371,8 +1496,34 @@
                 "targetDateInvalid": "La date d’échéance est invalide.",
                 "currencyInvalid": "Devise non supportée (CHF, EUR, USD, GBP).",
                 "currencyLocked": "La devise d’un objectif d’épargne ne peut pas être modifiée.",
-                "accountInvalid": "Le compte lié doit être un compte actif dont vous êtes propriétaire."
+                "accountInvalid": "Le compte lié doit être un compte actif dont vous êtes propriétaire.",
+                "expectedReturnRateInvalid": "Le rendement annuel doit être compris entre -100 et 100 %."
             }
+        },
+        "projection": {
+            "title": "Projection d’épargne",
+            "intro": "Si vous continuez à épargner chaque mois, voici ce que votre objectif vaudrait, en partant de {start} déjà épargnés.",
+            "monthlyLabel": "Versement mensuel",
+            "monthlyHintHistory": "Rythme du dernier mois (versements liés à l’objectif). Modifiez-le pour tester un autre montant. | Rythme des {months} derniers mois (versements liés à l’objectif). Modifiez-le pour tester un autre montant.",
+            "monthlyHint": "Montant versé à chaque fin de mois.",
+            "rateLabel": "Rendement annuel supposé (%)",
+            "rateHint": "Une hypothèse de votre part, pas une promesse. Laissez vide pour 0 %.",
+            "yearsLabel": "Horizon",
+            "yearsOption": "{n} an | {n} ans",
+            "invalid": "Saisissez un versement positif ou nul, et un rendement entre -100 et 100 %.",
+            "valueAfter": "Valeur dans {n} an | Valeur dans {n} ans",
+            "contributed": "Total versé (départ compris)",
+            "interest": "Intérêts",
+            "summary": "Dans {horizon} : valeur projetée {value}, dont {contributed} versés.",
+            "yearColumn": "Année",
+            "chartLabel": "Courbe de la valeur projetée et du total versé",
+            "legendValue": "Valeur projetée",
+            "legendContributed": "Total versé",
+            "today": "Aujourd’hui",
+            "axisYear": "{n} an | {n} ans",
+            "disclaimer": "Hypothèse : sans frais, impôts ni inflation, versements en fin de mois. Ce n’est ni une prévision ni un conseil en placement.",
+            "openCalculator": "Ouvrir dans le calculateur d’intérêts composés",
+            "loadFailed": "La projection n’a pas pu être calculée."
         }
     },
     "tagsPage": {
@@ -1430,6 +1581,595 @@
                 "colorInvalid": "La couleur doit être un code hexadécimal (#RGB ou #RRGGBB)."
             }
         }
+    },
+    "rulesPage": {
+        "title": "Règles",
+        "subtitle": "Rangez automatiquement les transactions qui se ressemblent : à l’import, puis d’un clic sur l’existant.",
+        "searchPlaceholder": "Rechercher une règle",
+        "count": "{count} règle | {count} règle | {count} règles",
+        "sens": {
+            "tous": "Dépenses et revenus",
+            "debit": "Dépenses",
+            "credit": "Revenus"
+        },
+        "empty": {
+            "list": "Aucune règle pour l’instant. Créez-en une, par exemple « MIGROS » rangé en Courses.",
+            "filtered": "Aucune règle ne correspond à cette recherche."
+        },
+        "actions": {
+            "create": "Ajouter",
+            "edit": "Modifier",
+            "delete": "Supprimer",
+            "apply": "Appliquer aux transactions existantes",
+            "applyAll": "Appliquer",
+            "search": "Rechercher",
+            "clearSearch": "Effacer la recherche"
+        },
+        "list": {
+            "contains": "Libellé contient « {text} »",
+            "between": "de {min} à {max}",
+            "from": "dès {min}",
+            "upTo": "jusqu’à {max}",
+            "priority": "Priorité {priority}",
+            "inactive": "Désactivée",
+            "category": "Catégorie",
+            "tier": "Tier",
+            "nothing": "Rien à poser"
+        },
+        "form": {
+            "createTitle": "Nouvelle règle",
+            "editTitle": "Modifier la règle",
+            "subtitle": "Quand le libellé contient ce texte, la règle pose ce que vous choisissez. Elle s’applique aux prochains imports.",
+            "when": "Quand",
+            "then": "Alors",
+            "settings": "Réglages",
+            "labelContains": "Le libellé contient",
+            "labelHint": "Casse, accents et ponctuation ignorés.",
+            "sens": "Sur",
+            "minAmount": "Montant minimal",
+            "maxAmount": "Montant maximal",
+            "category": "Catégorie",
+            "noCategory": "Ne pas changer",
+            "categorySearch": "Rechercher une catégorie",
+            "tier": "Tier",
+            "taxNature": "Nature fiscale",
+            "noTaxNature": "Ne pas changer",
+            "taxNatureHint": "Confirmée sur les transactions de vos propres comptes.",
+            "name": "Nom de la règle",
+            "priority": "Priorité",
+            "priorityHint": "De 0 à 1000. La plus haute l’emporte ; à égalité, le texte le plus long.",
+            "isActive": "Règle active",
+            "errors": {
+                "nameRequired": "Le nom est obligatoire.",
+                "nameTooLong": "Le nom est trop long.",
+                "labelRequired": "Saisissez au moins 2 lettres ou chiffres.",
+                "labelTooLong": "Le texte est trop long.",
+                "amountInvalid": "Montant invalide (ex. 120 ou 49.90).",
+                "amountOrder": "Le montant minimal dépasse le montant maximal.",
+                "actionRequired": "Choisissez au moins une catégorie, un tier ou une nature fiscale.",
+                "priorityInvalid": "Priorité entre 0 et 1000."
+            }
+        },
+        "applyModal": {
+            "title": "Appliquer les règles aux transactions existantes",
+            "titleOne": "Appliquer « {name} »",
+            "subtitle": "Seules vos propres transactions sont concernées. Par défaut, seuls les champs vides sont remplis.",
+            "overwrite": "Remplacer aussi la catégorie, le tier ou la nature déjà posés",
+            "matched": "Aucune transaction reconnue. | {count} transaction reconnue. | {count} transactions reconnues.",
+            "toUpdate": "Aucune à modifier. | {count} à modifier. | {count} à modifier.",
+            "samples": "Transactions modifiées (les plus récentes)",
+            "confirm": "Appliquer | Modifier {count} transaction | Modifier {count} transactions",
+            "done": "Aucune transaction modifiée. | {count} transaction modifiée. | {count} transactions modifiées."
+        },
+        "deleteModal": {
+            "title": "Supprimer cette règle ?",
+            "body": "Les transactions déjà rangées gardent leur catégorie, leur tier et leur nature fiscale."
+        },
+        "errors": {
+            "notFound": "Règle introuvable."
+        }
+    },
+    "taxProvision": {
+        "title": "Provision d'impôts",
+        "subtitle": "Combien mettre de côté chaque mois pour vos impôts.",
+        "pageSubtitle": "Une estimation de ce qu'il faut mettre de côté chaque mois pour payer vos impôts.",
+        "howTitle": "Comment c'est établi",
+        "howDecision": "La base est le total d'impôt (cantonal et fédéral) de votre dernière décision de taxation, tel que l'administration l'a notifié.",
+        "howMonthly": "La provision mensuelle est cette base divisée par 12. Le restant de l'année est la base moins les tranches déjà payées.",
+        "howTyped": "Sans décision, vous pouvez saisir vous-même un montant annuel d'impôts : il sert de base tant qu'aucune décision n'est enregistrée.",
+        "howNever": "Spendup ne calcule aucun impôt : seuls les montants que vous saisissez ou que l'administration a notifiés sont utilisés.",
+        "seeReturn": "Voir la déclaration {year}",
+        "goToTax": "Enregistrer une décision de taxation",
+        "perMonth": "par mois",
+        "basisDecision": "Estimation fondée sur votre dernière taxation ({year}) : {amount} par an.",
+        "basisTyped": "Estimation fondée sur le montant annuel que vous avez saisi : {amount} par an.",
+        "paid": "Part de l'année déjà payée",
+        "paidRemaining": "Déjà payé : {paid} · Restant : {remaining}",
+        "none": "Aucune décision de taxation enregistrée. Saisissez un montant annuel d'impôts pour obtenir une provision mensuelle.",
+        "referenceLabel": "Montant annuel d'impôts (CHF)",
+        "referencePlaceholder": "Ex. 9 711",
+        "save": "Enregistrer",
+        "clear": "Effacer",
+        "invalid": "Saisissez un montant positif.",
+        "saveFailed": "L'opération a échoué. Réessayez.",
+        "loadFailed": "La provision n'a pas pu être chargée.",
+        "estimateNote": "Estimation, non contractuelle : ce n'est pas un impôt calculé ni un montant fixé par l'administration.",
+        "note": "Provision d'impôts estimée : {amount} par mois (non incluse dans les totaux).",
+        "noteLink": "Voir ma provision"
+    },
+    "lamalComparison": {
+        "title": "Comparateur LAMal",
+        "subtitle": "Quelle franchise coûte le moins sur l'année, selon vos frais de santé prévus.",
+        "intro": "À l'automne, quand votre assureur annonce les primes de l'année suivante, comparez les franchises avant de choisir. Il vous faut la prime mensuelle de chaque franchise, que vous trouvez dans la lettre de votre assureur ou sur Priminfo.",
+        "priminfoLink": "Ouvrir Priminfo (primes officielles)",
+        "stepCosts": "1. Vos frais de santé de l'année",
+        "stepPremiums": "2. Les primes de vos devis",
+        "stepResult": "3. Le résultat",
+        "fallback": "Les montants légaux de {year} sont utilisés : l'année demandée n'est pas encore au catalogue.",
+        "fromInsurance": "Prime et franchise actuelles reprises de « {name} ».",
+        "seeInsurance": "Voir l'assurance",
+        "noInsurance": "Aucune assurance maladie de base enregistrée : saisissez les primes de vos devis.",
+        "expectedLabel": "Frais de santé prévus à votre charge sur l'année, primes exclues (CHF)",
+        "expectedPlaceholder": "Ex. 1 000",
+        "expectedHint": "Repris de vos frais médicaux {year}, remboursements déduits. Modifiez-les si votre situation change.",
+        "expectedHintNone": "Aucun frais médical confirmé l'an dernier : choisissez un repère ou saisissez une estimation.",
+        "presetsLabel": "Repères",
+        "presetLow": "Peu de frais",
+        "presetMedium": "Frais moyens",
+        "presetHigh": "Frais élevés",
+        "quotesHint": "Saisissez la prime mensuelle de chaque devis. Une franchise sans prime n'est pas comparée.",
+        "colFranchise": "Franchise",
+        "colMine": "Ma franchise",
+        "colPremiumInput": "Prime par mois (CHF)",
+        "colCost": "Coût estimé (an)",
+        "colMax": "Coût maximal (an)",
+        "colSaving": "Écart vs ma franchise",
+        "franchise": "Franchise {amount}",
+        "premiumPlaceholder": "Prime",
+        "premiumFor": "Prime mensuelle, franchise {amount}",
+        "currentNone": "Ma franchise actuelle n'est pas dans la liste",
+        "currentTag": "actuelle",
+        "cheapestTag": "la moins chère",
+        "invalid": "Saisissez des montants positifs.",
+        "loadFailed": "Le comparateur n'a pas pu être chargé.",
+        "waiting": "Saisissez au moins une prime pour voir le résultat.",
+        "recommended": "Franchise la moins chère : {amount} CHF",
+        "saving": "{amount} d'économie par an par rapport à votre franchise actuelle",
+        "alreadyBest": "c'est déjà votre franchise actuelle ou une franchise aussi chère",
+        "incomplete": "Une seule prime saisie : ajoutez-en d'autres pour comparer.",
+        "worstCase": "Avec cette franchise, de très gros frais vous coûteraient jusqu'à {amount} par an (primes comprises).",
+        "formula": "Quote-part : {rate} % des frais au-delà de la franchise, plafonnée à {max} par an.",
+        "howTitle": "Comment c'est calculé",
+        "howCost": "Coût de l'année = 12 primes + vos frais jusqu'à la franchise + la quote-part. Le coût maximal suppose des frais très élevés.",
+        "howNotCounted": "Ne sont pas comptés : la contribution hospitalière journalière et la quote-part majorée de certains médicaments.",
+        "profileLabel": "Pour qui comparer",
+        "profileAdult": "Adulte",
+        "profileChild": "Enfant",
+        "childHint": "Pour un enfant, les franchises vont de 0 à 600 CHF et la quote-part est plafonnée à 350 CHF par an. Une comparaison par enfant : enregistrez-la pour l'enfant concerné.",
+        "save": "Enregistrer cette comparaison",
+        "saveUpdate": "Mettre à jour la comparaison enregistrée",
+        "deleteSaved": "Supprimer la comparaison enregistrée",
+        "saveHint": "L'enregistrement garde vos frais prévus et vos primes pour l'année, afin de les retrouver. Il ne change rien chez votre assureur.",
+        "savedOn": "Comparaison enregistrée le {date} : vos primes et vos frais prévus sont repris à l'ouverture.",
+        "savedOk": "Comparaison enregistrée.",
+        "deletedOk": "Comparaison supprimée.",
+        "saveFailed": "L'enregistrement a échoué.",
+        "howQuotes": "Les primes sont celles de vos devis, que vous saisissez vous-même. Les franchises et la quote-part sont les montants légaux de l'année.",
+        "howChange": "Spendup ne change rien chez votre assureur : annoncez-lui la nouvelle franchise, puis mettez à jour votre fiche d'assurance.",
+        "estimateNote": "Estimation, non contractuelle : seuls votre assureur et vos devis font foi."
+    },
+    "retirement": {
+        "title": "Simulateur retraite",
+        "subtitle": "Vos rentes AVS, LPP et 3a projetées face à votre train de vie actuel.",
+        "intro": "Saisissez les chiffres de vos documents officiels : l’extrait de compte AVS, le certificat de votre caisse de pension et vos avoirs de 3e pilier a. Le simulateur compare le total à vos dépenses mensuelles et indique ce qui manque, le cas échéant.",
+        "estimateNote": "Estimation sans valeur légale : les caisses AVS et LPP font foi. Ce n’est pas un conseil en prévoyance.",
+        "stepPerson": "1. Vous",
+        "stepPensions": "2. Vos rentes et avoirs connus",
+        "stepResult": "3. Le résultat",
+        "stepSave": "4. Enregistrer ma saisie",
+        "optionsTitle": "Options (facultatives)",
+        "birthYearLabel": "Année de naissance",
+        "genderLabel": "Sexe",
+        "gender": {
+            "female": "Femme",
+            "male": "Homme"
+        },
+        "genderHint": "Utilisé uniquement pour l’âge de référence AVS.",
+        "avsLabel": "Rente AVS mensuelle estimée",
+        "avsHint": "Montant mensuel de votre extrait de compte AVS. La 13e rente est ajoutée au calcul (× 13 / 12).",
+        "lppModeLabel": "Votre certificat LPP indique",
+        "lppMode": {
+            "pension": "Une rente annuelle projetée",
+            "capital": "Un capital projeté",
+            "current": "Seulement mon avoir actuel"
+        },
+        "lppPensionLabel": "Rente LPP annuelle projetée",
+        "lppPensionHint": "Rente annuelle à l’âge de la retraite, selon votre certificat. Laissez vide si vous n’avez pas de LPP.",
+        "lppCapitalLabel": "Capital LPP projeté",
+        "lppCapitalHint": "Avoir de vieillesse projeté à la retraite, selon votre certificat.",
+        "lppRateLabel": "Taux de conversion de votre caisse (%)",
+        "lppRateHint": "Celui de votre caisse, qui peut différer du minimum légal.",
+        "pillar3aLabel": "Capital 3e pilier a",
+        "pillar3aHint": "Total de vos avoirs 3a, actuel ou projeté. Laissez vide si vous n’en avez pas.",
+        "pillar3aUseBalance": "Reprendre le solde de mes comptes 3a : {amount}",
+        "pillar3aOtherCurrency": "Un compte 3a dans une autre devise n’est pas compté. | {count} comptes 3a dans une autre devise ne sont pas comptés.",
+        "spreadLabel": "Répartition du capital (années)",
+        "spreadHint": "Le capital 3a est réparti sur cette durée (20 ans par défaut). Elle sert aussi à calculer le capital manquant.",
+        "expensesLabel": "Dépenses mensuelles",
+        "expensesPlaceholder": "Moyenne de vos dépenses",
+        "expensesHint": "Laissez vide pour utiliser la moyenne de vos dépenses constatées (jusqu’à 12 mois).",
+        "returnLabel": "Rendement annuel supposé de l’épargne (%)",
+        "returnHint": "Pour calculer l’épargne mensuelle à ajouter. Une hypothèse, pas une promesse. Laissez vide pour 0 %.",
+        "issue": "Vérifiez vos chiffres : année de naissance plausible, montants positifs, taux de conversion renseigné si vous saisissez un capital LPP.",
+        "simulateFailed": "Le calcul a échoué. Réessayez dans un instant.",
+        "waiting": "Indiquez au moins votre année de naissance pour voir le résultat.",
+        "referenceAge": "Âge de référence AVS : {age}.",
+        "ageYears": "{years} ans",
+        "ageWithMonths": "{years} ans et {months} mois",
+        "alreadyRetired": "Vous avez déjà atteint cet âge.",
+        "warning": {
+            "avsAboveMax": "La rente AVS saisie dépasse le maximum de l’année ({max} par mois) : vérifiez-la, ou saisissez les chiffres d’une seule personne.",
+            "avsBelowMin": "La rente AVS saisie est sous le minimum d’une rente complète ({min} par mois) : possible en cas de lacunes de cotisation, à vérifier sur l’extrait.",
+            "lppRateBelowMinimum": "Le taux de conversion saisi est sous le minimum légal de {rate} %, qui ne vaut que pour la part obligatoire : c’est le taux de votre caisse qui compte.",
+            "noExpenses": "Aucune dépense n’est connue : saisissez vos dépenses mensuelles pour calculer l’écart.",
+            "lppBelowEntryThreshold": "Votre salaire est sous le seuil d’entrée LPP de l’année : aucune bonification obligatoire n’est projetée.",
+            "pillar3aContributionCapped": "Le versement 3a dépasse le maximum déductible : il est limité à {contribution} par an."
+        },
+        "totalMonthly": "Rente totale estimée",
+        "totalNote": "Par mois, AVS + LPP + 3e pilier a réparti.",
+        "monthlyExpenses": "Dépenses mensuelles",
+        "expensesSource": {
+            "input": "Montant que vous avez saisi.",
+            "average": "Moyenne de vos dépenses sur {months} mois.",
+            "none": "Aucune dépense connue."
+        },
+        "shortfall": "Manque par mois",
+        "surplus": "Marge par mois",
+        "coverage": "Vos rentes couvrent {share} % de vos dépenses.",
+        "breakdownTitle": "Détail par mois",
+        "rowAvs": "AVS (13e rente comprise)",
+        "rowLpp": "Caisse de pension (LPP)",
+        "rowPillar3a": "3e pilier a, réparti sur {years} ans",
+        "savingsTitle": "Pour combler l’écart",
+        "savingsCapital": "Il faudrait réunir environ {capital} pour couvrir le manque sur {years} ans.",
+        "savingsMonthly": "Soit environ {amount} à mettre de côté chaque mois pendant {months} mois, avec un rendement supposé de {rate} %.",
+        "saveHint": "Un seul profil est conservé : l’enregistrer remplace le précédent.",
+        "save": "Enregistrer",
+        "update": "Mettre à jour",
+        "delete": "Supprimer",
+        "deleteConfirm": "Confirmer la suppression",
+        "cancel": "Annuler",
+        "savedOk": "Saisie enregistrée.",
+        "deletedOk": "Saisie supprimée.",
+        "saveFailed": "L’enregistrement a échoué.",
+        "howTitle": "Comment c’est calculé",
+        "howTotal": "Rente totale par mois = AVS × 13 / 12, plus la rente LPP divisée par 12 (ou capital × taux de conversion), plus le capital 3e pilier a projeté, réparti sur la durée choisie.",
+        "howExpenses": "Les dépenses sont la moyenne de vos mois écoulés (jusqu’à 12, à partir du premier mois avec des dépenses), sauf si vous en saisissez.",
+        "howSavings": "Capital manquant = écart mensuel × 12 × années de répartition. L’épargne mensuelle est un versement constant jusqu’à l’âge de référence, au rendement supposé.",
+        "howNotCounted": "Non pris en compte : calcul de la rente AVS depuis vos années de cotisation, couple, retraite anticipée ou ajournée, rachats LPP, part surobligatoire, impôt sur les prestations en capital.",
+        "salaryLabel": "Salaire annuel brut (AVS)",
+        "salaryHint": "Facultatif. Sert à projeter votre avoir LPP obligatoire et à plafonner vos versements 3a. Laissez vide si vous ne le connaissez pas.",
+        "lppCurrentCapitalLabel": "Avoir de vieillesse actuel",
+        "lppCurrentCapitalHint": "Avoir LPP d’aujourd’hui, selon votre certificat. Il est projeté jusqu’à l’âge de référence au minimum légal, avec votre salaire.",
+        "lppRateCurrentHint": "Celui de votre caisse. Laissez vide pour le minimum légal de la part obligatoire.",
+        "pillar3aContributionLabel": "Versement 3a par an",
+        "pillar3aContributionHint": "Facultatif. Versé chaque année jusqu’à la retraite, au plus le maximum déductible de l’année.",
+        "pillar3aReturnLabel": "Rendement annuel supposé du 3a (%)",
+        "pillar3aReturnHint": "Compte 3a ou titres 3a : une hypothèse, pas une promesse. Laissez vide pour 0 %.",
+        "inflationLabel": "Renchérissement annuel supposé (%)",
+        "inflationHint": "Les montants sont alors exprimés en francs d’aujourd’hui. Laissez vide pour 0 %.",
+        "limitsTitle": "Limites de cette estimation",
+        "limit": {
+            "inflationNotIncluded": "Sans renchérissement saisi, les montants futurs ne sont pas ramenés en francs d’aujourd’hui.",
+            "capitalTaxNotIncluded": "Le 3a est versé en capital : l’impôt sur ce retrait, cantonal, n’est pas déduit.",
+            "lppMandatoryMinimum": "L’avoir LPP est projeté au minimum légal (part obligatoire) : votre caisse peut faire davantage.",
+            "lppCreditsNotProjected": "Sans salaire, seuls les intérêts de votre avoir LPP sont projetés, pas les bonifications futures."
+        },
+        "lppProjectionLine": "Avoir LPP projeté à l’âge de référence : {capital} (salaire coordonné {salary}, intérêt minimal {interest} %, conversion à {conversion} %).",
+        "pillar3aProjectionLine": "Capital 3a projeté à l’âge de référence : {capital} (versement de {contribution} par an, rendement de {rate} %).",
+        "amountsTodayNote": "Montants en francs d’aujourd’hui, avec un renchérissement de {rate} % par an.",
+        "howLpp": "Avoir LPP actuel : projeté mois par mois avec les bonifications de vieillesse légales (7, 10, 15 puis 18 % du salaire coordonné selon l’âge) et l’intérêt minimal fixé par le Conseil fédéral, puis converti en rente. Seuils et taux viennent des paramètres légaux suisses de l’année.",
+        "read": {
+            "button": "Lire un document",
+            "hint": "Certificat LPP, attestation 3a ou estimation AVS, lu sur votre appareil.",
+            "found": "{document} : {values}.",
+            "nothing": "Aucune valeur de prévoyance lisible dans ce document.",
+            "kinds": {
+                "lpp": "Certificat LPP",
+                "pillar3a": "Attestation 3a",
+                "avs": "Estimation AVS",
+                "salary": "Certificat de salaire"
+            },
+            "values": {
+                "avsMonthly": "rente mensuelle {amount}",
+                "pillar3aBalance": "avoir {amount}",
+                "lppPension": "rente projetée {amount}",
+                "lppCapital": "capital projeté {amount}",
+                "lppAssets": "avoir actuel {amount}",
+                "lppBuyIn": "rachat possible {amount}",
+                "salary": "salaire brut {amount}"
+            }
+        }
+    },
+    "compoundInterest": {
+        "title": "Calculateur d’intérêts composés",
+        "subtitle": "Ce que vaut une épargne régulière au fil des années, avec rendement, frais et inflation.",
+        "intro": "Indiquez un capital de départ, un versement régulier, un rendement supposé et une durée. Le résultat se met à jour pendant la saisie.",
+        "savedPick": "Reprendre un calcul enregistré",
+        "savedNone": "Nouveau calcul",
+        "savedHint": "Les paramètres du calcul choisi sont repris. Modifiez-les, puis mettez le calcul à jour.",
+        "stepInputs": "1. Vos chiffres",
+        "stepResult": "2. Le résultat",
+        "stepSave": "3. Enregistrer ce calcul",
+        "optionsTitle": "Options (facultatives)",
+        "initialLabel": "Capital de départ",
+        "contributionLabel": "Versement régulier",
+        "frequencyLabel": "Fréquence des versements",
+        "frequency": {
+            "monthly": "Chaque mois",
+            "quarterly": "Chaque trimestre",
+            "yearly": "Chaque année"
+        },
+        "timingLabel": "Moment du versement",
+        "timing": {
+            "end": "En fin de période",
+            "start": "Au début de la période"
+        },
+        "rateLabel": "Rendement annuel supposé (%)",
+        "rateHint": "Une hypothèse de votre part, pas une promesse. Laissez vide pour 0 %.",
+        "yearsLabel": "Durée (années)",
+        "yearsHint": "De 1 à 50 ans.",
+        "goalTitle": "Objectif à atteindre",
+        "goalLabel": "Montant visé",
+        "goalHint": "Laissez la durée ou le versement de côté : un bouton calcule la valeur qui manque.",
+        "goalSolveContribution": "Trouver le versement",
+        "goalSolveYears": "Trouver la durée",
+        "goalContribution": "Pour atteindre {target} en {years}, il faut verser {amount} par période de versement.",
+        "goalYears": "Avec ces versements, {target} sont atteints en {duration}.",
+        "goalReached": "Le capital de départ atteint déjà {target} : aucun versement n’est nécessaire.",
+        "goalUnreachable": "Objectif inatteignable avec ces paramètres (rendement trop faible, versement nul ou durée de plus de 50 ans).",
+        "goalInvalid": "Saisissez un montant visé valide, supérieur à 0.",
+        "durationMonths": "{years} et {months} mois",
+        "durationMonthsOnly": "{months} mois",
+        "growthLabel": "Hausse annuelle des versements (%)",
+        "growthHint": "Pour des versements qui suivent votre salaire. Laissez vide pour des versements constants.",
+        "compoundingLabel": "Capitalisation des intérêts",
+        "compounding": {
+            "daily": "Chaque jour",
+            "monthly": "Chaque mois",
+            "quarterly": "Chaque trimestre",
+            "yearly": "Chaque année"
+        },
+        "feeLabel": "Frais annuels (%)",
+        "feeHint": "Retranchés du rendement (gestion, courtage…). Laissez vide si aucun.",
+        "inflationLabel": "Inflation annuelle supposée (%)",
+        "inflationHint": "Sert à afficher la valeur en pouvoir d’achat d’aujourd’hui. Laissez vide pour l’ignorer.",
+        "issue": {
+            "empty": "Saisissez un capital de départ ou un versement.",
+            "amount": "Les montants doivent être compris entre 0 et 1 000 000 000.",
+            "rate": "Le rendement doit être compris entre -100 et 100 %.",
+            "years": "La durée doit être un nombre entier d’années, de 1 à 50.",
+            "growth": "La hausse des versements doit être comprise entre 0 et 100 %.",
+            "fee": "Les frais doivent être compris entre 0 et 20 %.",
+            "inflation": "L’inflation doit être comprise entre 0 et 100 %.",
+            "overflow": "Le résultat dépasse les limites du calcul : réduisez le rendement ou la durée."
+        },
+        "waiting": "Saisissez les chiffres pour voir le résultat.",
+        "years": "{n} an | {n} ans",
+        "finalValue": "Valeur finale",
+        "finalValueNote": "Dans {years}",
+        "totalContributed": "Total versé (départ compris)",
+        "totalInterest": "Intérêts gagnés",
+        "interestShare": "{share} % de la valeur finale",
+        "realValue": "Valeur en pouvoir d’achat d’aujourd’hui",
+        "realValueNote": "Après {inflation} % d’inflation par an.",
+        "feeCost": "Coût des frais",
+        "feeCostNote": "Ce que les frais retirent de la valeur finale.",
+        "scenariosTitle": "Et si le rendement était différent ?",
+        "scenarioRate": "Rendement",
+        "scenarioFinal": "Valeur finale",
+        "scenarioInterest": "Intérêts",
+        "scenarioCurrent": "votre hypothèse",
+        "tableTitle": "Année par année",
+        "colYear": "Année",
+        "colContributed": "Total versé",
+        "colYearInterest": "Intérêts de l’année",
+        "colValue": "Valeur",
+        "colReal": "Valeur réelle",
+        "nameLabel": "Nom du calcul",
+        "namePlaceholder": "Ex. Retraite, études des enfants",
+        "saveHint": "Seuls les paramètres sont enregistrés : le résultat est recalculé à l’ouverture.",
+        "save": "Enregistrer",
+        "update": "Mettre à jour",
+        "delete": "Supprimer",
+        "deleteConfirm": "Confirmer la suppression",
+        "cancel": "Annuler",
+        "savedOk": "Calcul enregistré.",
+        "updatedOk": "Calcul mis à jour.",
+        "deletedOk": "Calcul supprimé.",
+        "nameRequired": "Donnez un nom au calcul pour l’enregistrer.",
+        "saveFailed": "Le calcul n’a pas pu être enregistré.",
+        "loadFailed": "Vos calculs enregistrés n’ont pas pu être chargés.",
+        "howTitle": "Comment c’est calculé",
+        "howMonthly": "Le calcul avance mois par mois : le taux net est le rendement moins les frais, et les intérêts de chaque mois s’ajoutent à la valeur selon la capitalisation choisie.",
+        "howContribution": "Un versement « en fin de période » s’ajoute après les intérêts du mois, « au début » avant. Les versements trimestriels tombent aux mois 3, 6, 9, 12 (ou 1, 4, 7, 10), les annuels au mois 12 (ou 1).",
+        "howNotCounted": "Ne sont pas comptés : impôts sur les gains, frais d’entrée, rendements variables et retraits.",
+        "estimateNote": "Hypothèse, pas une promesse : aucun rendement n’est garanti. Ce n’est ni une prévision ni un conseil en placement."
+    },
+    "aids": {
+        "title": "Catalogue des aides suisses",
+        "subtitle": "Les aides de la Confédération et des cantons, pour savoir à quoi vous pourriez avoir droit.",
+        "intro": "Ce catalogue vous oriente vers les organismes qui décident. Il ne dit jamais que vous avez droit à une aide : les conditions complètes, les montants et les délais sont sur la page officielle de chaque organisme.",
+        "stepFilters": "1. Ce que vous cherchez",
+        "stepResults": "2. Les aides",
+        "cantonLabel": "Canton",
+        "cantonFederal": "Confédération seulement",
+        "cantonAll": "Tous les cantons du catalogue",
+        "cantonHint": "Votre canton est préchoisi quand il figure au catalogue.",
+        "cantonNotCovered": "Les aides de votre canton ({canton}) ne sont pas encore au catalogue : seules les aides fédérales s’affichent. Choisissez un canton dans la liste pour voir ses aides.",
+        "themeLabel": "Thème",
+        "themeAll": "Tous les thèmes",
+        "searchLabel": "Recherche",
+        "searchPlaceholder": "Ex. allocations, bourse, AVS",
+        "count": "{n} aide | {n} aides",
+        "empty": "Aucune aide ne correspond à ces critères.",
+        "federal": "Confédération",
+        "conditionsTitle": "Conditions indicatives",
+        "organizationLabel": "Organisme",
+        "amountsTitle": "Montants fédéraux",
+        "amountsHint": "Montants légaux de {year}, issus de l’OFAS et de l’OFSP.",
+        "official": "Voir la page officielle",
+        "verifiedAt": "Page relue le {date}",
+        "fallback": "Le catalogue de {requested} n’est pas encore publié : contenu de {year}.",
+        "legalFailed": "Les montants fédéraux n’ont pas pu être chargés.",
+        "coverageNote": "Les 26 cantons figurent au catalogue, mais pas toutes les aides : une aide dont la page officielle n’a pas pu être confirmée n’est pas listée. Le logement n’est pas encore couvert.",
+        "howTitle": "Comment lire ce catalogue",
+        "howOrientation": "Une aide listée ici n’est ni une promesse ni un droit : l’organisme examine votre situation et décide.",
+        "howCantonal": "Les montants et seuils cantonaux changent chaque année, ils ne sont donc pas recopiés ici : suivez le lien officiel.",
+        "howVerified": "Chaque lien est relu à la date indiquée. Si une page a changé ou disparu, signalez-le nous.",
+        "themes": {
+            "health": "Santé",
+            "family": "Famille",
+            "housing": "Logement",
+            "education": "Formation",
+            "unemployment": "Chômage",
+            "retirementDisability": "Retraite et invalidité",
+            "social": "Aide sociale",
+            "energy": "Énergie"
+        },
+        "cantons": {
+            "JU": "Jura",
+            "VD": "Vaud",
+            "NE": "Neuchâtel",
+            "FR": "Fribourg",
+            "GE": "Genève",
+            "BE": "Berne",
+            "VS": "Valais",
+            "TI": "Tessin",
+            "ZH": "Zurich",
+            "LU": "Lucerne",
+            "UR": "Uri",
+            "SZ": "Schwytz",
+            "OW": "Obwald",
+            "NW": "Nidwald",
+            "GL": "Glaris",
+            "ZG": "Zoug",
+            "SO": "Soleure",
+            "BS": "Bâle-Ville",
+            "BL": "Bâle-Campagne",
+            "SH": "Schaffhouse",
+            "AR": "Appenzell Rhodes-Extérieures",
+            "AI": "Appenzell Rhodes-Intérieures",
+            "SG": "Saint-Gall",
+            "GR": "Grisons",
+            "AG": "Argovie",
+            "TG": "Thurgovie"
+        },
+        "amounts": {
+            "avsPensionMin": "Rente AVS complète minimale",
+            "avsPensionMax": "Rente AVS complète maximale",
+            "avsCoupleCap": "Plafond des deux rentes d’un couple",
+            "familyAllowanceChildMin": "Allocation pour enfant, minimum fédéral",
+            "familyAllowanceTrainingMin": "Allocation de formation, minimum fédéral",
+            "lamalOrdinaryFranchise": "Franchise ordinaire LAMal",
+            "lamalOptionalFranchises": "Franchises à option LAMal",
+            "lamalQuotePartRate": "Quote-part LAMal",
+            "lamalQuotePartMaxAdult": "Plafond annuel de la quote-part, adulte"
+        }
+    },
+    "repaymentSimulator": {
+        "title": "Calculateur de remboursement",
+        "subtitle": "En combien de mois une dette est remboursée, et ce que les intérêts coûtent.",
+        "intro": "Indiquez le capital restant dû, le taux annuel et la mensualité que vous pouvez payer. Le résultat se met à jour pendant la saisie.",
+        "fromDebt": "Reprendre une dette",
+        "fromDebtNone": "Saisie libre",
+        "fromDebtHint": "Capital restant, taux et mensualité estimée (part de capital + intérêts du premier mois) sont repris de la dette choisie. Ajustez-les si besoin.",
+        "stepInputs": "1. Vos chiffres",
+        "stepResult": "2. Le résultat",
+        "principalLabel": "Capital restant dû",
+        "rateLabel": "Taux annuel (%)",
+        "rateHint": "0 pour un prêt sans intérêt.",
+        "paymentLabel": "Mensualité",
+        "invalid": "Saisissez un capital et une mensualité positifs, et un taux entre 0 et 100 %.",
+        "waiting": "Saisissez le capital et la mensualité pour voir le résultat.",
+        "loadFailed": "La liste de vos dettes n'a pas pu être chargée : saisissez les chiffres à la main.",
+        "duration": "{duration} pour tout rembourser",
+        "years": "{n} an | {n} ans",
+        "months": "{n} mois | {n} mois",
+        "totalPaid": "Total remboursé",
+        "totalInterest": "Coût des intérêts",
+        "interestShare": "{share} % du total remboursé",
+        "lastPayment": "Dernière mensualité",
+        "firstInterest": "Intérêts du premier mois",
+        "neverRepaid": "Cette mensualité ne couvre pas les intérêts du premier mois ({interest}) : la dette ne diminuerait jamais.",
+        "neverRepaidHint": "Il faut payer plus de {minimum} par mois pour commencer à rembourser le capital.",
+        "tooLong": "À ce rythme, le remboursement dépasse 100 ans. Augmentez la mensualité.",
+        "howTitle": "Comment c'est calculé",
+        "howMonthly": "Chaque mois : intérêts = restant dû × taux annuel ÷ 12, puis la mensualité réduit le restant dû. Les paiements ont lieu en fin de mois.",
+        "howLast": "La dernière mensualité est réduite à ce qu'il reste à payer.",
+        "howNotCounted": "Ne sont pas comptés : frais de dossier, assurances, taux variable et remboursements anticipés.",
+        "estimateNote": "Estimation : seul le plan de votre prêteur fait foi.",
+        "scheduleTitle": "Tableau d’amortissement",
+        "scheduleMonthly": "Voir le détail mois par mois",
+        "colYear": "Année",
+        "colMonth": "Mois",
+        "colPayment": "Versé",
+        "colInterest": "Intérêts",
+        "colPrincipal": "Capital remboursé",
+        "colBalance": "Restant dû",
+        "simulate": "Simuler un remboursement"
+    },
+    "forecastsPage": {
+        "title": "Prévisions",
+        "subtitle": "Votre année, mois par mois : le réel pour les mois passés, le prévu pour les mois à venir.",
+        "previous": "Année précédente",
+        "next": "Année suivante",
+        "current": "Année en cours",
+        "currency": "Devise",
+        "currencyNote": "Les montants sont calculés dans une seule devise à la fois, sans conversion : les autres devises ne sont pas additionnées.",
+        "loadFailed": "Impossible de charger les prévisions.",
+        "empty": "Rien à afficher pour cette année : ajoutez des transactions, des charges ou des revenus récurrents.",
+        "cumulative": "Cumul depuis janvier",
+        "cumulativeShort": "Cumul",
+        "cumulativeHint": "Somme des restes de chaque mois ; ce n’est pas le solde de vos comptes.",
+        "estimateNote": "Estimation : les mois à venir reposent sur vos récurrences, vos budgets et votre dernier mois. | Estimation : les mois à venir reposent sur vos récurrences, vos budgets et la moyenne de vos {months} derniers mois.",
+        "month": "Mois",
+        "phase": { "passe": "Réel", "courant": "En cours", "futur": "Prévu" },
+        "plannedShare": "dont {share} prévu",
+        "source": { "constate": "constaté", "recurrence": "récurrence", "budget": "budget", "moyenne": "moyenne {months} mois" },
+        "incomeLine": "Revenus",
+        "uncategorized": "Sans catégorie",
+        "monthEmpty": "Rien pour ce mois.",
+        "seeMonth": "Voir le détail du mois"
+    },
+    "monthPage": {
+        "title": "Mon mois",
+        "subtitle": "Ce qui est entré, ce qui est sorti et ce qu’il reste à dépenser, mois par mois.",
+        "total": "Total",
+        "balance": "Reste",
+        "count": "{count} opération | {count} opérations",
+        "plannedEmpty": "Rien de prévu d’ici la fin du mois.",
+        "totalHint": "Constaté + prévu : le solde attendu en fin de mois.",
+        "byKind": "Sorties par type de dépense",
+        "byKindHint": "Sorties constatées, regroupées selon le type de leur catégorie.",
+        "uncategorized": "Sans catégorie",
+        "unclassifiedHint": "Ces catégories n’ont pas encore de type de dépense.",
+        "classify": "Classer mes catégories",
+        "seeTransactions": "Voir les dépenses du mois",
+        "categoryTransactions": "Voir les dépenses « {name} » du mois",
+        "notes": "À savoir"
+    },
+    "flowScope": {
+        "label": "Périmètre",
+        "visible": "Tout ce que je vois",
+        "personnel": "Personnel",
+        "foyer": "Foyer"
+    },
+    "spendingKinds": {
+        "obligatoire": "Obligatoire",
+        "plaisir": "Plaisir",
+        "epargne": "Épargne",
+        "nonClasse": "Non classé"
     },
     "taxNatures": {
         "none": "Aucune",
@@ -1583,9 +2323,12 @@
                 "parent": "Parent",
                 "color": "Couleur",
                 "icone": "Icône",
-                "taxNature": "Nature fiscale"
+                "taxNature": "Nature fiscale",
+                "spendingKind": "Type de dépense"
             },
             "taxNatureHint": "Facultatif. Sert à préparer votre déclaration d’impôts ; ne change rien d’autre.",
+            "spendingKindHint": "Sert à la répartition du mois au tableau de bord. Sans choix, une sous-catégorie reprend celui de sa catégorie parente.",
+            "spendingKindNone": "Non précisé",
             "taxNatureSuggestion": "Suggestion : {nature}.",
             "taxNatureUse": "Utiliser",
             "errors": {
@@ -1806,6 +2549,8 @@
                 "email": "E-mail",
                 "phone": "Téléphone",
                 "website": "Site web",
+                "iban": "IBAN",
+                "ibanHint": "Sert à reconnaître ce créancier sur une QR-facture.",
                 "notes": "Notes",
                 "firstName": "Prénom",
                 "lastName": "Nom de famille",
@@ -1815,6 +2560,9 @@
                 "companyRegistrationNumber": "Numéro d’entreprise (IDE)",
                 "officialName": "Nom officiel",
                 "organizationType": "Type d’organisation",
+                "donationEligible": "Dons",
+                "donationEligibleLabel": "Cet organisme reçoit des dons déductibles",
+                "donationEligibleHint": "Vos paiements à cet organisme sont proposés comme dons, et un reçu est attendu dès 100 CHF par an.",
                 "isBank": "Ce tiers est une banque",
                 "bank": "Établissement",
                 "bic": "BIC",
@@ -1832,6 +2580,7 @@
                 "email": "contact@exemple.ch",
                 "phone": "+41 58 570 00 00",
                 "website": "exemple.ch",
+                "iban": "CH44 3199 9123 0008 8901 2",
                 "notes": "Informations utiles, horaires, référence client…",
                 "birthDate": "Date de naissance",
                 "vatNumber": "CHE-123.456.789 TVA",
@@ -1850,6 +2599,7 @@
                 "phoneInvalid": "Le téléphone accepte chiffres, espaces, + - . ( ) et au moins 3 chiffres.",
                 "phoneTooLong": "Le numéro de téléphone dépasse 50 caractères.",
                 "websiteInvalid": "Le site web doit être une URL http(s) valide (ex. migros.ch).",
+                "ibanInvalid": "L’IBAN est invalide (clé de contrôle fausse).",
                 "notesTooLong": "Les notes dépassent 4000 caractères.",
                 "rolesInvalid": "Un rôle est inconnu.",
                 "rolesDuplicate": "Un rôle est présent en double.",
@@ -1902,11 +2652,16 @@
     },
     "filesPage": {
         "title": "Fichiers",
-        "subtitle": "Vos documents PDF personnels. Stockés de façon privée, accessibles uniquement depuis Spend.Up.",
+        "subtitle": "Vos documents personnels, PDF et photos. Stockés de façon privée, accessibles uniquement depuis Spend.Up.",
+        "folder": {
+            "label": "Dossier",
+            "personal": "Mes fichiers",
+            "household": "Foyer"
+        },
         "loadMore": "Charger plus",
         "count": "{count} fichier | {count} fichier | {count} fichiers",
         "searchPlaceholder": "Rechercher un document…",
-        "uploadHint": "PDF uniquement, 10 Mo maximum.",
+        "uploadHint": "PDF ou photo (JPEG, PNG, HEIC), 10 Mo maximum. Les photos sont réduites sur votre appareil avant l’envoi.",
         "usage": {
             "usedOfQuota": "{used} / {quota}",
             "usedUnlimited": "{used}",
@@ -1916,15 +2671,15 @@
             "unique": "{count} fichier unique | {count} fichier unique | {count} fichiers uniques"
         },
         "drop": {
-            "title": "Déposer le PDF ici",
+            "title": "Déposer le fichier ici",
             "body": "Un fichier à la fois, 10 Mo maximum."
         },
         "empty": {
-            "list": "Aucun document pour l’instant. Ajoutez un PDF pour le conserver ici.",
+            "list": "Aucun document pour l’instant. Ajoutez un PDF ou une photo pour le conserver ici.",
             "filtered": "Aucun document ne correspond à cette recherche."
         },
         "actions": {
-            "upload": "Ajouter un PDF",
+            "upload": "Ajouter un fichier",
             "create": "Ajouter",
             "export": "Exporter",
             "search": "Rechercher",
@@ -1964,7 +2719,7 @@
         },
         "preview": {
             "title": "Aperçu",
-            "unavailable": "Impossible d’afficher ce PDF.",
+            "unavailable": "Impossible d’afficher ce document.",
             "pageOf": "Page {current} sur {total}",
             "zoomOut": "Zoom arrière",
             "zoomIn": "Zoom avant",
@@ -1990,11 +2745,11 @@
             },
             "prompt": {
                 "title": "Synchroniser vos documents en ligne ?",
-                "body": "Vos PDF restent dans un dossier de cet ordinateur, sans limite. La synchro en copie les plus anciens en ligne, dans la limite de votre quota, pour les retrouver sur vos autres appareils.",
+                "body": "Vos documents restent dans un dossier de cet ordinateur, sans limite. La synchro en copie les plus anciens en ligne, dans la limite de votre quota, pour les retrouver sur vos autres appareils.",
                 "enable": "Activer la synchro",
                 "later": "Plus tard"
             },
-            "vaultAdvice": "Vos PDF ne sont pas chiffrés : ils sont lisibles dans le dossier de cet ordinateur et en ligne. Conseillé : activez le Coffre pour les chiffrer avec votre mot de passe.",
+            "vaultAdvice": "Vos documents ne sont pas chiffrés : ils sont lisibles dans le dossier de cet ordinateur et en ligne. Conseillé : activez le Coffre pour les chiffrer avec votre mot de passe.",
             "panel": {
                 "disabled": "Synchro en ligne désactivée",
                 "upToDate": "Synchro à jour",
@@ -2034,7 +2789,7 @@
             },
             "settings": {
                 "title": "Documents sur cet ordinateur",
-                "subtitle": "Vos PDF sont rangés dans un dossier de cet ordinateur, sans limite de taille. Les documents supprimés depuis un autre appareil sont gardés {days} jours dans le sous-dossier .corbeille.",
+                "subtitle": "Vos documents sont rangés dans un dossier de cet ordinateur, sans limite de taille. Les documents supprimés depuis un autre appareil sont gardés {days} jours dans le sous-dossier .corbeille.",
                 "folder": "Dossier des documents",
                 "change": "Changer…",
                 "moving": "Déplacement…",
@@ -2048,13 +2803,15 @@
         },
         "errors": {
             "notFound": "Ce fichier n’est plus disponible.",
-            "required": "Fichier PDF requis.",
+            "required": "Fichier requis.",
             "tooLarge": "Le fichier dépasse 10 Mo.",
             "notPdf": "Seuls les fichiers PDF sont acceptés.",
             "quotaExceeded": "Quota de stockage dépassé.",
             "linkedToTransactions": "Ce fichier est encore lié à une transaction, une récurrence ou un actif. Déliez-le d’abord.",
             "nameRequired": "Le nom du fichier est obligatoire.",
-            "documentDateInvalid": "La date du document est invalide."
+            "documentDateInvalid": "La date du document est invalide.",
+            "unsupported": "Seuls les PDF et les photos (JPEG, PNG, HEIC) sont acceptés.",
+            "unreadable": "Cette photo n’a pas pu être lue sur cet appareil."
         },
         "form": {
             "editTitle": "Modifier le fichier",
@@ -2085,9 +2842,136 @@
             "sizeDesc": "Lourds",
             "documentDateDesc": "Récente",
             "documentDateAsc": "Ancienne"
+        },
+        "content": {
+            "kinds": {
+                "qrBill": "QR-facture",
+                "salaryCertificate": "Certificat de salaire",
+                "taxDecision": "Impôts",
+                "taxAttestation": "Attestation fiscale",
+                "lppCertificate": "Certificat de prévoyance",
+                "pillar3a": "Pilier 3a",
+                "avsEstimate": "AVS",
+                "insurancePolicy": "Police d'assurance",
+                "benefitStatement": "Décompte de prestations",
+                "accountStatement": "Relevé de compte",
+                "securities": "Placements",
+                "loanContract": "Contrat de crédit",
+                "lease": "Bail",
+                "bill": "Facture",
+                "receipt": "Ticket"
+            },
+            "targets": {
+                "transaction": "Saisir dans les transactions",
+                "recurring": "Saisir dans les charges récurrentes",
+                "import": "Importer le relevé",
+                "investment": "Saisir dans les placements",
+                "liability": "Saisir dans les dettes",
+                "retirement": "Lire dans la retraite",
+                "tax": "Lire dans les impôts"
+            },
+            "suggestion": {
+                "title": "Document reconnu : {kind}",
+                "reading": "Analyse du document sur votre appareil…",
+                "none": "Type de document non reconnu.",
+                "unread": "Le texte de ce scan ou de cette photo n'a pas encore été lu.",
+                "readOcr": "Lire le texte",
+                "name": "Nom proposé",
+                "date": "Date du document",
+                "folder": "Dossier",
+                "apply": "Appliquer le nom et la date",
+                "applied": "Nom et date appliqués.",
+                "dismiss": "Ignorer",
+                "hint": "Lu sur votre appareil ; rien n'est envoyé. Le texte est gardé sur cet appareil pour la recherche, jusqu'à la déconnexion."
+            },
+            "folder": {
+                "label": "Dossier",
+                "all": "Tous les dossiers"
+            },
+            "index": {
+                "prepare": "Préparer la recherche dans le contenu ({n})",
+                "progress": "Lecture des documents sur votre appareil : {done} / {total}",
+                "cancel": "Arrêter",
+                "hint": "Le texte des PDF est lu et gardé sur cet appareil seulement, jamais envoyé, et effacé à la déconnexion. Les scans et photos sont lus à la demande.",
+                "ocr": "Lire les scans et photos ({n})",
+                "ocrHint": "Le texte des scans et photos est lu sur cet appareil, un document après l'autre ; rien n'est envoyé."
+            },
+            "attach": {
+                "open": {
+                    "transaction": "Rattacher à une transaction existante",
+                    "recurring": "Rattacher à une charge récurrente existante",
+                    "import": "Rattacher à un compte",
+                    "investment": "Rattacher à un compte de placement",
+                    "liability": "Rattacher à une dette existante",
+                    "retirement": "Rattacher à une déclaration d'impôt",
+                    "tax": "Rattacher à une déclaration d'impôt"
+                },
+                "label": {
+                    "transaction": "Transaction",
+                    "recurring": "Charge récurrente",
+                    "import": "Compte",
+                    "investment": "Compte",
+                    "liability": "Dette",
+                    "retirement": "Déclaration d'impôt",
+                    "tax": "Déclaration d'impôt"
+                },
+                "empty": {
+                    "transaction": "Aucune transaction autour de la date du document.",
+                    "recurring": "Aucune charge récurrente active.",
+                    "import": "Aucun compte à vous.",
+                    "investment": "Aucun compte à vous.",
+                    "liability": "Aucune dette enregistrée.",
+                    "retirement": "Aucune déclaration d'impôt ouverte.",
+                    "tax": "Aucune déclaration d'impôt ouverte."
+                },
+                "loading": "Chargement…",
+                "submit": "Rattacher",
+                "done": "Document rattaché à « {name} »."
+            }
         }
     },
     "transactionsPage": {
+        "split": {
+            "title": "Ventilation",
+            "intro": "Une dépense qui mélange plusieurs postes (courses et pharmacie) peut être répartie sur plusieurs catégories. Chaque part compte dans sa catégorie pour Mon mois, les budgets et les prévisions.",
+            "start": "Ventiler sur plusieurs catégories",
+            "fromReceipt": "Ventiler selon le ticket ({count} lignes)",
+            "edit": "Modifier la ventilation",
+            "clear": "Retirer la ventilation",
+            "keptHint": "La transaction garde la catégorie de la plus grosse part. Changer son montant ou sa catégorie retire la ventilation.",
+            "category": "Catégorie",
+            "pickCategory": "Choisir une catégorie",
+            "unknownCategory": "Catégorie supprimée",
+            "amount": "Montant",
+            "note": "Précision",
+            "fill": "Reste",
+            "removePart": "Retirer cette part",
+            "addPart": "Ajouter une part",
+            "remaining": "Reste à répartir : {amount}",
+            "balanced": "Le montant est entièrement réparti.",
+            "save": "Enregistrer la ventilation",
+            "errors": {
+                "tooFew": "Il faut au moins deux parts.",
+                "tooMany": "{max} parts au plus.",
+                "category": "Choisis une catégorie pour chaque part.",
+                "amount": "Chaque part doit avoir un montant positif (deux décimales au plus).",
+                "note": "La précision d’une part dépasse {note} caractères.",
+                "sum": "La somme des parts doit être égale au montant de la transaction."
+            }
+        },
+        "internalTransfer": {
+            "title": "Virement interne",
+            "linked": "Relié à {leg}.",
+            "linkedHint": "Les deux opérations ne comptent ni comme dépense ni comme revenu.",
+            "unlink": "Défaire le virement",
+            "link": "Relier",
+            "candidates": "Opération correspondante probable sur un autre de vos comptes :",
+            "failed": "Action impossible pour le moment.",
+            "detect": "Repérer les virements internes",
+            "detectHint": "Relie les dépenses et revenus de même montant passés entre vos comptes à quelques jours d'écart.",
+            "detected": "Aucun virement interne relié | 1 virement interne relié | {count} virements internes reliés",
+            "noneDetected": "Aucun nouveau virement interne trouvé."
+        },
         "reimbursements": {
             "title": "Remboursements",
             "invoiceSummary": "Remboursé : {reimbursed} · À charge : {net}",
@@ -2099,11 +2983,20 @@
             "failed": "Action impossible pour le moment.",
             "reasons": {
                 "sameTier": "même bénéficiaire",
-                "sameAmount": "même montant"
+                "sameAmount": "même montant",
+                "statement": "selon le décompte"
             }
         },
         "taxNature": {
             "title": "Nature fiscale",
+            "beneficiary": "Enfant concerné",
+            "beneficiaryHint": "Prénom de l’enfant gardé",
+            "beneficiarySave": "Enregistrer l’enfant",
+            "ruleSource": "Suggestion : votre règle « {name} ».",
+            "tierSource": {
+                "eligible": "Suggestion : cet organisme reçoit des dons déductibles.",
+                "history": "Suggestion : la nature que vous avez le plus souvent confirmée pour ce tiers."
+            },
             "noneHint": "Aucune nature. Facultatif : sert à préparer votre déclaration d’impôts.",
             "choose": "Choisir une nature",
             "change": "Changer",
@@ -2138,6 +3031,7 @@
         },
         "searchPlaceholder": "Rechercher…",
         "actions": {
+            "createRule": "Créer une règle",
             "sort": "Trier",
             "filter": "Filtre",
             "create": "Ajouter",
@@ -2316,12 +3210,24 @@
                 "tier": "Ma contrepartie",
                 "savingsGoal": "Objectif d’épargne",
                 "asset": "Actif",
-                "attachments": "Justificatifs PDF"
+                "attachments": "Justificatifs"
+            },
+            "receipt": {
+                "reading": "Lecture du ticket sur votre appareil…",
+                "tier": "tiers {name}",
+                "merchant": "commerçant {name}",
+                "category": "catégorie {name}",
+                "paymentMethod": "moyen {name}",
+                "mismatch": "Le justificatif ne concorde pas avec la transaction enregistrée : {values}.",
+                "found": "Lu sur le ticket : {values}.",
+                "amount": "montant {amount}",
+                "date": "date {date}",
+                "nothing": "Ni montant ni date lisibles sur cette photo."
             },
             "attachments": {
-                "hint": "PDF uniquement, {max} maximum. Détacher ne supprime pas le fichier de votre bibliothèque.",
+                "hint": "PDF ou photo, {max} maximum. Détacher ne supprime pas le fichier de votre bibliothèque.",
                 "empty": "Aucun justificatif.",
-                "upload": "Uploader un PDF",
+                "upload": "Ajouter un PDF ou une photo",
                 "uploading": "Envoi…",
                 "pick": "Choisir dans Fichiers",
                 "detach": "Détacher",
@@ -2332,7 +3238,7 @@
                 "maxFiles": "{max} fichiers au plus.",
                 "choose": "Choisir",
                 "chooseTitle": "Choisir un fichier",
-                "chooseSubtitle": "Tous les PDF de votre bibliothèque. Cochez-en un ou plusieurs.",
+                "chooseSubtitle": "Tous les fichiers de votre bibliothèque. Cochez-en un ou plusieurs.",
                 "chooseNoMatch": "Aucun fichier ne correspond à la recherche.",
                 "chooseSelected": "Aucun fichier sélectionné | {count} fichier sélectionné | {count} fichiers sélectionnés",
                 "chooseConfirm": "Ajouter | Ajouter {count} fichier | Ajouter {count} fichiers"
@@ -2360,6 +3266,14 @@
                 "savingsGoalCurrencyMismatch": "La devise de la transaction doit être celle de l’objectif.",
                 "savingsGoalAccountMismatch": "La transaction doit toucher le compte rattaché à l’objectif.",
                 "assetAlreadyLinked": "Cette transaction est déjà liée à un autre actif."
+            },
+            "statement": {
+                "reading": "Lecture du décompte sur votre appareil…",
+                "found": "Lu sur le décompte : {values}.",
+                "reimbursed": "remboursé {amount}",
+                "invoiced": "facturé {amount}",
+                "nature": "nature « remboursement de frais médicaux »",
+                "nothing": "Aucun décompte de prestations lisible dans ce fichier."
             }
         },
         "count": "{count} transaction | {count} transactions",
@@ -2495,15 +3409,16 @@
             "subtitle": "Rien n’est écrit sur le compte avant votre validation finale.",
             "account": "Compte cible",
             "pick": "Choisir un fichier ou le déposer ici",
-            "formats": ".csv (2 Mo max.) ou .xlsx (5 Mo max.)",
-            "formatsDemo": ".csv (2 Mo max.)",
+            "formats": ".csv (2 Mo max.), .xlsx (5 Mo max.) ou relevé .pdf (20 Mo max.)",
+            "formatsDemo": ".csv (2 Mo max.) ou relevé .pdf",
             "demo": {
                 "promise": "Le fichier est lu dans votre navigateur et n’est jamais envoyé à nos serveurs.",
                 "reload": "Recharger la page efface l’import et ses transactions, comme le reste de la démo.",
                 "sample": "Pas de relevé sous la main ?",
                 "useSample": "Utiliser le relevé d’exemple",
                 "downloadSample": "Télécharger",
-                "sampleName": "releve-exemple.csv"
+                "sampleName": "releve-exemple.csv",
+                "usePdfSample": "ou le relevé PDF d’exemple"
             },
             "clearFile": "Retirer le fichier",
             "template": "Modèle",
@@ -2529,6 +3444,12 @@
                 "unsupported": "Format non pris en charge. Utilisez un fichier .csv ou .xlsx (OFX et CAMT ne sont pas acceptés).",
                 "demoCsvOnly": "La démo lit les relevés au format CSV : exportez votre relevé en .csv depuis votre e-banking.",
                 "tooLarge": "Fichier trop volumineux (maximum {max})."
+            },
+            "pdf": {
+                "found": "Aucune opération lue sur le relevé, sur votre appareil. | 1 opération lue sur le relevé, sur votre appareil : vous la revoyez avant de valider. | {n} opérations lues sur le relevé, sur votre appareil : vous les revoyez avant de valider.",
+                "doubtful": "Aucune à vérifier. | 1 est à vérifier (signe ou solde incertain). | {n} sont à vérifier (signe ou solde incertain).",
+                "nothing": "Aucune opération lisible dans ce PDF. Essayez l’export CSV ou XLSX de votre banque.",
+                "templateHint": "Relevé PDF : lu sur votre appareil, sans modèle. Le PDF n’est pas envoyé, seules les opérations lues le sont."
             }
         },
         "warnings": {
@@ -2674,6 +3595,7 @@
                 "edit": "Corriger"
             },
             "edit": {
+                "ruleHint": "Posée par la règle « {name} ».",
                 "amountHint": "Négatif = dépense, positif = revenu ({currency}).",
                 "noCategory": "Aucune catégorie",
                 "noCategoryAction": "Laisser sans catégorie",
@@ -2761,11 +3683,13 @@
             "templateSaved": "Modèle enregistré. Il sera proposé au prochain import.",
             "entitiesCreated": "{list} | {list} créé | {list} créés",
             "recurrencesDetected": "Aucune récurrence détectée | 1 récurrence détectée dans ton historique | {count} récurrences détectées dans ton historique",
+            "internalTransfersLinked": "Aucun virement interne reconnu | 1 virement interne reconnu : il ne compte ni comme dépense ni comme revenu | {count} virements internes reconnus : ils ne comptent ni comme dépenses ni comme revenus",
             "recurrencesTitle": "Aucune récurrence à suivre | 1 récurrence à suivre ? | {count} récurrences à suivre ?",
             "recurrencesHint": "Ces opérations reviennent régulièrement sur ce compte. Crée la récurrence pour anticiper les prochaines échéances."
         },
         "templates": {
             "personal": "Mes modèles",
+            "household": "Modèles du foyer",
             "systemSection": "Modèles Spend.Up",
             "system": "Spend.Up",
             "systemReadOnly": "Modèle fourni par Spend.Up, en lecture seule",
@@ -2793,6 +3717,214 @@
                 "nameTooLong": "Le nom dépasse {max} caractères."
             },
             "noBank": "Aucune"
+        }
+    },
+    "sharesPage": {
+        "title": "Partages",
+        "subtitle": "Ce que vous avez mis en commun, et ce qu'on vous a ouvert. Le contenu se modifie sur sa propre page.",
+        "mine": "Ce que j'ai partagé",
+        "theirs": "Partagé avec moi",
+        "empty": "Aucun partage. Rien ici ne vous invite à en créer un.",
+        "withdraw": "Retirer",
+        "revoke": "Révoquer",
+        "leave": "Quitter",
+        "confirmWithdraw": "Retirer ce partage ? Les autres membres n'y auront plus accès. Le foyer reste.",
+        "withFamily": "Foyer",
+        "familyClass": "Le classement est celui du ménage.",
+        "withPerson": "Avec {name}",
+        "kinds": {
+            "account": "Compte",
+            "budget": "Budget",
+            "goal": "Objectif",
+            "friend": "Compte prêté"
+        }
+    },
+    "familyPage": {
+        "title": "Foyer",
+        "subtitle": "Les personnes avec qui vous partagez votre quotidien : jusqu'à 5, propriétaire compris.",
+        "roles": {
+            "chef": "Propriétaire",
+            "admin": "Admin",
+            "membre": "Membre"
+        },
+        "fields": {
+            "name": "Nom du foyer",
+            "namePlaceholder": "Ex. Famille Martin",
+            "description": "Description (facultatif)",
+            "currency": "Devise"
+        },
+        "actions": {
+            "accept": "Rejoindre",
+            "decline": "Refuser",
+            "edit": "Modifier",
+            "promote": "Nommer admin",
+            "demote": "Retirer admin",
+            "remove": "Exclure",
+            "cancelInvitation": "Annuler",
+            "leave": "Quitter le foyer",
+            "transfer": "Transférer",
+            "dissolve": "Dissoudre le foyer"
+        },
+        "received": {
+            "title": "Invitations reçues",
+            "subtitle": "On vous propose de rejoindre un foyer.",
+            "line": "{family} · propriétaire {owner} · {count} membre(s) · {date}"
+        },
+        "create": {
+            "title": "Créer mon foyer",
+            "subtitle": "Vous en serez le propriétaire.",
+            "hint": "Vous pourrez ensuite inviter vos amis ou partager un code.",
+            "submit": "Créer le foyer"
+        },
+        "join": {
+            "title": "Rejoindre un foyer",
+            "subtitle": "Avec le code ou le lien reçu d'un membre.",
+            "codeLabel": "Code d'invitation",
+            "codePlaceholder": "ABCD-EFGH",
+            "hint": "8 caractères ; tirets et espaces ignorés.",
+            "submit": "Voir le foyer",
+            "pageTitle": "Rejoindre un foyer",
+            "pageSubtitle": "Code {code}",
+            "invalid": "Ce code n'ouvre aucun foyer : il est inconnu, désactivé ou expiré.",
+            "previewLine": "Propriétaire {owner} · {count} / {max} membres",
+            "confirmHint": "En rejoignant, les responsables du foyer en sont avertis. Vos comptes et transactions restent privés.",
+            "alreadyInFamily": "Vous êtes déjà dans « {name} ». Quittez-le d'abord pour rejoindre un autre foyer.",
+            "full": "Ce foyer est complet.",
+            "confirm": "Rejoindre",
+            "back": "Retour au foyer"
+        },
+        "facts": {
+            "members": "Places",
+            "seats": "{used} / {max}",
+            "owner": "Propriétaire",
+            "myRole": "Mon rôle"
+        },
+        "members": {
+            "title": "Membres",
+            "subtitle": "Nom, rôle et date d'arrivée : rien d'autre n'est visible.",
+            "line": "{role} · depuis le {date}",
+            "me": "Vous"
+        },
+        "pending": {
+            "title": "En attente",
+            "line": "Invité le {date}"
+        },
+        "invite": {
+            "title": "Inviter",
+            "subtitle": "Encore {count} place(s), invitations en attente comprises.",
+            "full": "Le foyer est complet : 5 personnes, invitations en attente comprises.",
+            "friendTitle": "Un ami",
+            "friend": "Ami",
+            "send": "Inviter",
+            "noFriends": "Aucun ami à inviter.",
+            "addFriends": "Ajouter des amis"
+        },
+        "code": {
+            "title": "Code, lien ou QR",
+            "hint": "Toute personne qui a le code entre directement : partagez-le seulement avec vos proches.",
+            "inactive": "Le code est désactivé.",
+            "expired": "Le code a expiré.",
+            "duration": "Valable",
+            "days": "{count} jour | {count} jour | {count} jours",
+            "activate": "Activer le code",
+            "expires": "Expire le {date}",
+            "copy": "Copier le lien",
+            "copied": "Lien copié",
+            "regenerate": "Nouveau code",
+            "deactivate": "Désactiver",
+            "qrAlt": "QR du lien d'invitation"
+        },
+        "danger": {
+            "title": "Zone sensible",
+            "leaveHint": "Vos partages avec le foyer cessent ; vous pourrez revenir avec une nouvelle invitation.",
+            "ownerHint": "Pour quitter le foyer, transférez d’abord la propriété ou dissolvez-le.",
+            "transferTitle": "Transférer la propriété",
+            "transferHint": "Le nouveau propriétaire obtient tous les droits ; vous devenez admin et pouvez ensuite quitter le foyer.",
+            "transferAlone": "Aucun autre membre : invitez quelqu’un avant de transférer, ou dissolvez le foyer.",
+            "newOwner": "Nouveau propriétaire",
+            "dissolveTitle": "Dissoudre le foyer",
+            "dissolveHint": "Tous les membres en sortent et en sont avertis ; les calendriers Famille deviennent vos calendriers personnels."
+        },
+        "confirm": {
+            "removeTitle": "Exclure ce membre ?",
+            "removeBody": "{name} quitte le foyer et en est averti.",
+            "leaveTitle": "Quitter le foyer ?",
+            "leaveBody": "Vous quittez « {name} ».",
+            "transferTitle": "Transférer la propriété ?",
+            "transferBody": "{name} devient propriétaire du foyer. Vous restez admin.",
+            "dissolveTitle": "Dissoudre le foyer ?",
+            "dissolveBody": "« {name} » est dissous pour tous ses membres. Cette action est définitive."
+        },
+        "edit": {
+            "title": "Modifier le foyer",
+            "save": "Enregistrer"
+        },
+        "banner": {
+            "one": "Vous êtes invité à rejoindre « {family} ».",
+            "many": "Vous avez {count} invitations à rejoindre un foyer.",
+            "open": "Voir"
+        },
+        "shared": {
+            "title": "En commun",
+            "subtitle": "Comptes, budgets et objectifs du foyer, visibles par tous les membres.",
+            "loading": "Chargement…",
+            "emptyManager": "Rien en commun pour l’instant : créez un compte, un budget ou un objectif commun ci-dessous.",
+            "emptyMember": "Rien en commun pour l’instant. Le propriétaire et les admins créent les comptes, budgets et objectifs communs.",
+            "accounts": "Comptes communs",
+            "budgets": "Budgets du mois",
+            "goals": "Objectifs communs",
+            "total": "Total",
+            "createTitle": "Créer en commun",
+            "kind": "Type",
+            "kinds": {
+                "account": "Compte",
+                "budget": "Budget mensuel",
+                "goal": "Objectif d’épargne"
+            },
+            "name": "Nom",
+            "amount": {
+                "account": "Solde initial ({currency})",
+                "budget": "Plafond ({currency})",
+                "goal": "Montant visé ({currency})"
+            },
+            "hint": {
+                "account": "Compte courant dans la devise du foyer. Tous les membres y saisissent des transactions.",
+                "budget": "Porte sur toutes les dépenses des comptes communs, quel que soit le membre qui les saisit.",
+                "goal": "Visible par tous ; rattachez-le ensuite à un compte commun pour suivre les versements."
+            },
+            "create": "Créer",
+            "bank": "Banque",
+            "moveTitle": "Mettre un de vos comptes en commun",
+            "moveLabel": "Compte",
+            "move": "Mettre en commun",
+            "moveHint": "Il devient un compte du foyer. Chaque récurrence qui le retient est convertie au foyer ou détachée. Un compte partagé à un ami, ou lié à un objectif ou un bien, est refusé.",
+            "convert": "Convertir au foyer",
+            "detach": "Détacher"
+        },
+        "sharing": {
+            "label": "Commun au foyer « {family} »",
+            "hint": {
+                "account": "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer.",
+                "budget": "Porte sur toutes les dépenses des comptes communs, sans catégorie.",
+                "goal": "Visible par tous les membres ; rattachable à un compte commun seulement.",
+                "category": "Catégorie du foyer : le même classement pour tous les membres. Éteinte par défaut.",
+                "tier": "Tiers du foyer, en plus de vos tiers personnels.",
+                "rule": "La règle ne s'applique qu'aux comptes du foyer.",
+                "recurrence": "Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.",
+                "asset": "Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.",
+                "liability": "Crédit ou hypothèque du foyer, rattaché à un bien du foyer. Éteint par défaut."
+            }
+        },
+        "plan": {
+            "createFeature": "Créer un foyer",
+            "grace": {
+                "title": "Offre Famille arrêtée",
+                "body": "Le propriétaire n’a plus l’offre Famille : le foyer n’accepte plus de nouveaux membres. Lecture seule dès le {readOnly}, dissolution le {dissolves} sans reprise de l’offre."
+            },
+            "readOnly": {
+                "title": "Foyer en lecture seule",
+                "body": "Le propriétaire n’a plus l’offre Famille : vous pouvez consulter, quitter, transférer ou dissoudre le foyer. Dissolution le {dissolves} sans reprise de l’offre."
+            }
         }
     },
     "friendsPage": {
@@ -2985,8 +4117,11 @@
             "unlinkGoogle": "Dissocier Google",
             "success": {
                 "usernameUpdated": "Nom d’utilisateur mis à jour.",
-                "googleUnlinked": "Compte Google dissocié."
-            }
+                "googleUnlinked": "Compte Google dissocié.",
+                "infomaniakUnlinked": "Compte Infomaniak dissocié."
+            },
+            "infomaniakLinked": "Votre compte Infomaniak est associé à ce compte.",
+            "unlinkInfomaniak": "Dissocier Infomaniak"
         },
         "danger": {
             "title": "Zone danger",
@@ -3007,7 +4142,7 @@
             },
             "errors": {
                 "invalidUsername": "Le nom d’utilisateur doit faire 3–30 caractères ([a-z0-9._-]).",
-                "invalidPassword": "Le mot de passe doit contenir au moins 8 caractères, une lettre et un chiffre.",
+                "invalidPassword": "Le mot de passe doit contenir au moins 8 caractères, une lettre, un chiffre et un caractère spécial.",
                 "passwordMismatch": "La confirmation ne correspond pas au mot de passe.",
                 "passwordFailedAfterUsername": "Le nom d’utilisateur « {username} » est enregistré, mais le mot de passe n’a pas été créé : {error} Réessayez pour créer le mot de passe."
             },
@@ -3030,7 +4165,8 @@
                 "invalidEmail": "Saisissez une adresse e-mail valide.",
                 "confirmGoogle": "Confirmez avec Google pour continuer.",
                 "currentPasswordRequired": "Le mot de passe actuel est requis."
-            }
+            },
+            "infomaniakHint": "Compte Infomaniak : définissez d’abord un mot de passe (Identifiants) pour pouvoir changer d’adresse e-mail."
         },
         "passwordModal": {
             "changeTitle": "Modifier le mot de passe",
@@ -3045,7 +4181,7 @@
             "errors": {
                 "currentRequired": "Saisissez votre mot de passe actuel.",
                 "currentIncorrect": "Mot de passe actuel incorrect.",
-                "invalidNew": "Le nouveau mot de passe doit contenir au moins 8 caractères, une lettre et un chiffre.",
+                "invalidNew": "Le nouveau mot de passe doit contenir au moins 8 caractères, une lettre, un chiffre et un caractère spécial.",
                 "mismatch": "La confirmation ne correspond pas au nouveau mot de passe.",
                 "vaultPhraseRequired": "Saisissez votre phrase de Coffre.",
                 "vaultPhraseIncorrect": "Phrase de Coffre incorrecte."
@@ -3089,10 +4225,22 @@
             "errors": {
                 "confirmGoogleFirst": "Confirmez d’abord votre compte Google, puis cliquez sur Supprimer définitivement.",
                 "passwordRequired": "Saisissez votre mot de passe pour confirmer."
-            }
+            },
+            "infomaniakHint": "Compte Infomaniak : après le clic, confirmez votre identité avec Infomaniak."
         },
         "leaveConfirm": "Vous avez des modifications non enregistrées. Voulez-vous vraiment quitter cette page ?",
-        "googleSignIn": "Se connecter avec Google"
+        "googleSignIn": "Se connecter avec Google",
+        "unlinkInfomaniakModal": {
+            "title": "Dissocier le compte Infomaniak",
+            "subtitle": "Votre mot de passe actuel est requis pour confirmer cette action.",
+            "fields": {
+                "currentPassword": "Mot de passe actuel"
+            },
+            "confirm": "Dissocier Infomaniak",
+            "errors": {
+                "currentRequired": "Saisissez votre mot de passe actuel."
+            }
+        }
     },
     "vault": {
         "unreadable": "Illisible",
@@ -3259,7 +4407,6 @@
                     "type": "Type",
                     "browser": "Navigateur",
                     "os": "Système",
-                    "location": "Localisation",
                     "ip": "Adresse IP",
                     "lastActive": "Dernière activité",
                     "firstSeen": "Première connexion",
@@ -3517,6 +4664,7 @@
             "profilePictureVisibility": "Visibilité de la photo",
             "friendRequestsFrom": "Demandes d’amis",
             "discoverableInSearch": "Visible dans la recherche",
+            "discoverableInSearchHint": "Désactivé par défaut. Activez-le pour que d’autres personnes puissent vous trouver et vous envoyer une demande d’ami.",
             "visibility": {
                 "public": "Public",
                 "friends": "Amis",
@@ -3527,6 +4675,35 @@
                 "friendsOfFriends": "Amis d’amis",
                 "friends": "Amis uniquement",
                 "nobody": "Personne"
+            }
+        },
+        "accountExport": {
+            "title": "Exporter mes données",
+            "subtitle": "Téléchargez une copie de toutes les données de votre compte, dans un format lisible par d’autres programmes.",
+            "contentJson": "donnees.json : toutes vos données, table par table.",
+            "contentCsv": "transactions.csv : vos transactions, à ouvrir dans un tableur.",
+            "contentFiles": "documents/ : vos fichiers PDF et vos photos, avec un index (documents/index.csv).",
+            "limit": "Votre identité vous sera demandée. Un export par heure au plus. Les champs de votre Coffre sont déchiffrés sur cet appareil.",
+            "button": "Télécharger mes données",
+            "progress": "Documents {done}/{total}…",
+            "done": "Export téléchargé.",
+            "unreadable": "{count} champ(s) chiffré(s) n’ont pas pu être lus sur cet appareil et sont marqués « Chiffré ».",
+            "documentsSkipped": "{count} document(s) n’ont pas pu être ajoutés : la raison figure dans documents/index.csv.",
+            "vaultLocked": "Votre Coffre est verrouillé sur cet appareil. Déverrouillez-le, puis relancez l’export.",
+            "readme": "Export de vos données du {date}\n\nCe dossier contient :\n- donnees.json : toutes les données de votre compte, table par table (noms techniques des tables et des colonnes).\n- transactions.csv : vos transactions (séparateur point-virgule).\n- documents/ : vos fichiers PDF, lisibles (déchiffrés sur votre appareil s’ils sont dans votre Coffre). documents/index.csv relie chaque PDF à sa ligne de la table « file » et indique pourquoi un document manque (corbeille, fichier gardé sur un autre poste, Coffre illisible).\n- documents/recherche.json : le texte de vos documents lu et gardé sur cet appareil pour la recherche (absent si rien n’a été lu ici).\n\nLes champs de votre Coffre ont été déchiffrés sur votre appareil. Un champ marqué « Chiffré » n’a pas pu être lu avec la clé de cet appareil.\nLes données que d’autres personnes partagent avec vous n’y figurent pas, sauf ce que vous y avez saisi vous-même.\n",
+            "documentIndex": {
+                "path": "Fichier dans l’archive",
+                "publicId": "Identifiant",
+                "name": "Nom",
+                "status": "État"
+            },
+            "documentStatus": {
+                "included": "Inclus",
+                "notActive": "Non inclus : dans la corbeille ou archivé",
+                "elsewhere": "Non inclus : gardé seulement sur « {device} »",
+                "locked": "Non inclus : chiffré par le Coffre, illisible sur cet appareil",
+                "missing": "Non inclus : contenu introuvable sur le serveur",
+                "error": "Non inclus : chargement impossible, relancez l’export plus tard"
             }
         },
         "notifications": {
@@ -3541,9 +4718,16 @@
             "pushSecurityAlerts": "Alertes de sécurité (in-app)",
             "pushFriendRequest": "Demandes d’amis (in-app)",
             "pushFinancialAlerts": "Alertes financières (in-app)",
+            "emailCalendar": "Calendrier : invitations, modifications, annulations (e-mail)",
+            "pushCalendar": "Calendrier : invitations, modifications, annulations, rappels (in-app)",
             "digestFrequency": "Fréquence du résumé",
+            "quietHours": "Heures calmes",
+            "quietHoursStart": "Début",
+            "quietHoursEnd": "Fin",
+            "quietHoursHint": "Pendant ces heures, ni bandeau ni notification système (les alertes de sécurité passent). Les notifications restent dans la boîte.",
+            "quietHoursSame": "Le début et la fin doivent être différents.",
             "digest": {
-                "off": "Désactivé",
+                "none": "Désactivé",
                 "daily": "Quotidien",
                 "weekly": "Hebdomadaire"
             }
@@ -3557,21 +4741,29 @@
             "firstDayOfWeek": "Premier jour de la semaine",
             "locales": {
                 "frCH": "Français (Suisse)",
-                "enUS": "English (US)"
+                "enUS": "English (US)",
+                "deCH": "Deutsch (Schweiz)",
+                "itCH": "Italiano (Svizzera)"
             },
             "firstDay": {
-                "0": "Dimanche",
                 "1": "Lundi",
                 "2": "Mardi",
                 "3": "Mercredi",
                 "4": "Jeudi",
                 "5": "Vendredi",
-                "6": "Samedi"
+                "6": "Samedi",
+                "7": "Dimanche"
             }
         },
         "themeColors": {
             "title": "Couleurs du thème",
-            "subtitle": "Choisissez une couleur prédéfinie pour le mode jour et le mode nuit.",
+            "subtitle": "Choisissez le mode d’affichage et une couleur prédéfinie pour le mode jour et le mode nuit.",
+            "mode": "Mode d’affichage",
+            "modes": {
+                "light": "Clair",
+                "dark": "Sombre",
+                "system": "Selon le système"
+            },
             "day": "Couleur du thème (jour)",
             "night": "Couleur du thème (nuit)"
         },
@@ -3581,11 +4773,107 @@
             "defaultView": "Vue par défaut",
             "showBalance": "Afficher le solde",
             "hideSensitiveAmounts": "Masquer les montants sensibles",
+            "widgets": "Widgets affichés",
+            "widgetNames": {
+                "remaining": "Reste du mois",
+                "recent": "Transactions récentes",
+                "spending": "Dépenses par catégorie",
+                "upcoming": "Prochaines échéances",
+                "calendar": "Calendrier",
+                "accounts": "Comptes",
+                "budgets": "Budgets",
+                "savings-goals": "Objectifs d’épargne"
+            },
+            "dashboardItemCount": "Éléments par liste",
+            "dashboardItemCountHint": "Transactions récentes, catégories, échéances, comptes et calendrier. Entre {min} et {max}.",
+            "dashboardUpcomingDays": "Horizon des échéances",
+            "dashboardUpcomingDaysHint": "Jours couverts par « Prochaines échéances » et le total à venir. Entre {min} et {max} jours.",
+            "homePage": "Page d’accueil",
+            "homePageHint": "Page ouverte après la connexion.",
+            "homePages": {
+                "dashboard": "Tableau de bord",
+                "calendar": "Calendrier",
+                "transactions": "Transactions",
+                "accounts": "Comptes",
+                "budgets": "Budgets",
+                "recurring": "Échéances"
+            },
             "views": {
                 "overview": "Vue d’ensemble",
                 "budget": "Budget",
                 "transactions": "Transactions"
             }
+        },
+        "planning": {
+            "title": "Alertes et calculs",
+            "subtitle": "Seuils des alertes, échéances proches, moyennes des prévisions et début du mois.",
+            "budgetAlertThreshold": "Seuil d’alerte des budgets",
+            "budgetAlertThresholdHint": "Un budget est signalé dès que ce pourcentage est consommé. Entre {min} et {max} %.",
+            "lowBalanceThreshold": "Solde plancher",
+            "lowBalanceThresholdHint": "Un solde projeté sous ce montant ({currency}) est signalé. 0 : dès qu’il passe sous zéro.",
+            "dueSoonDays": "Échéance proche",
+            "dueSoonDaysHint": "Jours avant une échéance pour la signaler comme proche. Entre {min} et {max} jours.",
+            "forecastAverageMonths": "Moyenne des prévisions",
+            "forecastAverageMonthsHint": "Mois écoulés pris pour estimer les mois à venir. Entre {min} et {max} mois.",
+            "financialMonthStartDay": "Début du mois financier",
+            "financialMonthStartDayHint": "Jour où commence votre mois (ex. jour du salaire), pour la vue Mois et le tableau de bord. 1 : mois civil. Entre {min} et {max}.",
+            "overdueGraceDays": "Jours de grâce",
+            "overdueGraceDaysHint": "Jours après la date prévue avant qu’une échéance récurrente non réglée passe « en retard ». 0 : dès le lendemain. Entre {min} et {max} jours.",
+            "reminderHour": "Heure d’envoi des rappels",
+            "reminderHourHint": "Heure locale des rappels d’échéance, du récapitulatif et des bilans d’événement. Entre {min} et {max} h.",
+            "compoundScenarioSpread": "Scénarios des intérêts composés",
+            "compoundScenarioSpreadHint": "Écart de rendement des scénarios pessimiste et optimiste. Entre {min} et {max} points.",
+            "pillar3aSpreadYears": "Consommation du 3e pilier",
+            "pillar3aSpreadYearsHint": "Années sur lesquelles le capital 3a est réparti par défaut dans le simulateur retraite. Entre {min} et {max} ans.",
+            "advanced": "Avancé : rapprochement à l’import",
+            "advancedHint": "Tolérances pour relier une ligne de relevé à une échéance récurrente. Les valeurs par défaut conviennent à la plupart des relevés.",
+            "importDateWindowDays": "Écart de dates",
+            "importDateWindowDaysHint": "Jours d’écart admis entre la ligne et l’échéance. Entre {min} et {max} jours.",
+            "importAmountTolerancePercent": "Écart de montant",
+            "importAmountTolerancePercentHint": "Écart admis par rapport au montant prévu (au moins 1.00). Entre {min} et {max} %.",
+            "outOfRange": "Valeur attendue entre {min} et {max}.",
+            "units": {
+                "percent": "%",
+                "days": "jours",
+                "months": "mois",
+                "hour": "h",
+                "years": "ans",
+                "points": "points"
+            }
+        },
+        "display": {
+            "title": "Affichage et listes",
+            "subtitle": "Montants, listes et messages.",
+            "showCents": "Afficher les centimes",
+            "showCentsHint": "Sinon, les montants affichés sont arrondis à l’unité (la saisie et les exports gardent les centimes).",
+            "rememberListFilters": "Garder les filtres des listes",
+            "rememberListFiltersHint": "Filtres, tri et éléments inactifs retrouvés en revenant sur la liste, pendant la session.",
+            "listPageSize": "Éléments par page",
+            "listPageSizeHint": "Transactions chargées à la fois. Entre {min} et {max}.",
+            "messageDurationPercent": "Durée des messages",
+            "messageDurationPercentHint": "Durée d’affichage des messages et du délai d’annulation, en % de la durée normale. Entre {min} et {max} %.",
+            "netWorthChartMonths": "Période du patrimoine",
+            "netWorthChartMonthsHint": "Mois affichés par défaut dans l’évolution du patrimoine. Entre {min} et {max} mois."
+        },
+        "entry": {
+            "title": "Saisie",
+            "subtitle": "Valeurs proposées pour une nouvelle transaction.",
+            "none": "Aucune",
+            "category": "Catégorie d’une dépense",
+            "paymentMethod": "Moyen de paiement",
+            "paymentMethodHint": "Proposé seulement sur le compte de ce moyen de paiement.",
+            "budgetPeriod": "Période d’un nouveau budget",
+            "budgetPeriods": {
+                "hebdomadaire": "Hebdomadaire",
+                "mensuel": "Mensuel",
+                "trimestriel": "Trimestriel",
+                "annuel": "Annuel"
+            }
+        },
+        "modules": {
+            "title": "Modules visibles",
+            "subtitle": "Sections affichées dans le menu. Une section masquée reste accessible par son adresse.",
+            "alwaysVisible": "Toujours visible"
         }
     },
     "auth": {
@@ -3611,7 +4899,7 @@
             "tabLogin": "Connexion",
             "tabRegister": "Inscription",
             "brandEyebrow": "Finance personnelle, enfin claire",
-            "assurance": "2FA, contrôle des appareils et export de vos données.",
+            "assurance": "2FA, contrôle des appareils et données hébergées en Suisse.",
             "newHere": "Nouveau sur Spend.Up ?",
             "createAccount": "Créer un compte",
             "alreadyHaveAccount": "Déjà un compte ?",
@@ -3659,14 +4947,14 @@
             "email": "Email",
             "password": "Mot de passe",
             "confirmPassword": "Confirmation du mot de passe",
-            "passwordHint": "8 caractères minimum, dont une lettre et un chiffre.",
+            "passwordHint": "8 caractères minimum, dont une lettre, un chiffre et un caractère spécial.",
             "submit": "Créer un compte",
             "or": "ou",
             "errors": {
                 "identifier": "Saisissez un nom d’utilisateur ou un e-mail.",
                 "email": "Saisissez une adresse e-mail valide.",
                 "username": "Le nom d’utilisateur doit faire 3–30 caractères ([a-z0-9._-]).",
-                "password": "Le mot de passe doit contenir au moins 8 caractères, une lettre et un chiffre.",
+                "password": "Le mot de passe doit contenir au moins 8 caractères, une lettre, un chiffre et un caractère spécial.",
                 "mismatch": "La confirmation ne correspond pas au mot de passe.",
                 "terms": "Vous devez accepter les conditions générales d’utilisation pour créer un compte."
             },
@@ -3680,9 +4968,8 @@
             "otpLabel": "Saisissez votre code à 6 chiffres",
             "recoveryLabel": "Code de récupération",
             "submit": "Vérifier",
-            "useRecovery": "Utiliser un code de récupération ?",
-            "useOtp": "Revenir au code à 6 chiffres ?",
-            "clickHere": "Cliquez ici",
+            "useRecovery": "Utiliser un code de récupération",
+            "useOtp": "Revenir au code à 6 chiffres",
             "problem": "Un problème ?",
             "backToLogin": "Retour à la connexion",
             "errors": {
@@ -3700,10 +4987,13 @@
             "backToRegister": "Retour à l’inscription",
             "backToLogin": "Retour à la connexion",
             "resendSuccess": "Si un compte existe pour cet e-mail, un nouveau code a été envoyé.",
+            "passwordLabel": "Mot de passe du compte",
+            "passwordHint": "Le mot de passe choisi à l’inscription, pour confirmer que c’est bien vous.",
             "retryLogin": "Réessayer la connexion",
             "errors": {
                 "missingEmail": "E-mail manquant. Reprenez l’inscription.",
-                "otp": "Saisissez le code à 6 chiffres."
+                "otp": "Saisissez le code à 6 chiffres.",
+                "passwordRequired": "Saisissez le mot de passe du compte."
             }
         },
         "confirmEmailChange": {
@@ -3779,11 +5069,30 @@
             "fields": {
                 "password": "Mot de passe actuel",
                 "otp": "Code d’authentification",
-                "google": "Confirmez avec votre compte Google"
+                "google": "Confirmez avec votre compte Google",
+                "infomaniak": "Confirmez avec votre compte Infomaniak"
             },
             "errors": {
                 "incomplete": "Complétez la vérification demandée."
-            }
+            },
+            "infomaniakConfirm": "Confirmer avec Infomaniak",
+            "infomaniakReady": "Compte Infomaniak confirmé."
+        },
+        "infomaniak": {
+            "signIn": "Se connecter avec Infomaniak",
+            "signUp": "S’inscrire avec Infomaniak",
+            "waiting": "Finalisez la connexion dans la fenêtre Infomaniak…",
+            "popupBlocked": "La fenêtre de connexion Infomaniak a été bloquée. Autorisez les fenêtres pour ce site, puis réessayez.",
+            "timeout": "La connexion Infomaniak a expiré. Réessayez.",
+            "inProgress": "Une connexion Infomaniak est déjà en cours.",
+            "failed": "La connexion Infomaniak a échoué. Réessayez.",
+            "unavailable": "La confirmation avec Infomaniak n’est pas disponible ici. Utilisez le navigateur web.",
+            "finalizingSubtitle": "Finalisation de votre connexion Infomaniak.",
+            "callbackRelaying": "Connexion Infomaniak en cours…",
+            "callbackDone": "Connexion transmise. Vous pouvez fermer cette fenêtre."
+        },
+        "external": {
+            "legalNotice": "En continuant avec Google ou Infomaniak, vous acceptez nos {terms} et notre {privacy}."
         }
     },
     "banksPage": {
@@ -3878,13 +5187,160 @@
         }
     },
     "calendarPage": {
+        "split": {
+            "title": "Partage des frais",
+            "alone": "Invitez des participants pour partager les frais.",
+            "figures": "payé {paid} · part {share}",
+            "role": "Rôle",
+            "formerGuest": "Ancien invité",
+            "settled": "Réglé",
+            "transfers": "Remboursements",
+            "owes": "{from} doit {amount} à {to}",
+            "balanced": "Tout le monde est quitte.",
+            "dueDate": "Échéance (facultative)",
+            "createDebts": "Créer la dette | Créer les {count} dettes",
+            "debts": "Dettes créées",
+            "debtLine": "{from} : {amount} (remboursé {repaid})",
+            "report": "Télécharger le bilan (PDF)",
+            "share": "Part",
+            "shareValue": "Valeur de la part",
+            "shareModes": {
+                "equal": "Part égale",
+                "percent": "Pourcentage",
+                "fixed": "Montant fixe"
+            },
+            "exceeded": "Les parts choisies dépassent le total : elles sont réduites en proportion et les autres ne paient rien.",
+            "roles": {
+                "organisateur": "Organisateur",
+                "participant": "Participant",
+                "payeur": "Payeur seulement",
+                "beneficiaire": "Bénéficiaire",
+                "observateur": "Observateur"
+            },
+            "blocked": {
+                "notCreditor": "à régler par la personne concernée",
+                "notFriend": "pas un ami ni un membre du foyer"
+            }
+        },
+        "goal": {
+            "title": "Objectif d'épargne",
+            "monthly": "Il reste {amount} par mois à mettre de côté d'ici le {date}.",
+            "unlink": "Retirer le lien",
+            "suggestion": "Épargner {amount} d'ici le {date}, soit {monthly} par mois.",
+            "create": "Créer l'objectif",
+            "started": "L'événement a commencé : plus d'objectif à créer.",
+            "existing": "Lier un objectif existant",
+            "link": "Lier"
+        },
+        "guests": {
+            "title": "Invités",
+            "summary": "{accepted} oui · {maybe} peut-être · {pending} en attente",
+            "respond": "Votre réponse",
+            "empty": "Aucun invité.",
+            "unknown": "Invité",
+            "remove": "Retirer",
+            "pick": "Inviter un ami ou un proche",
+            "noFriends": "Aucun ami disponible.",
+            "addFriends": "Ajouter des amis",
+            "message": "Message (facultatif)",
+            "invite": "Inviter",
+            "status": {
+                "invite": "En attente",
+                "accepte": "Accepté",
+                "peutEtre": "Peut-être",
+                "refuse": "Refusé"
+            },
+            "answer": {
+                "accepte": "Accepter",
+                "peutEtre": "Peut-être",
+                "refuse": "Refuser"
+            }
+        },
+        "invitations": {
+            "title": "Vous avez une invitation | Vous avez {count} invitations",
+            "from": "de {name}",
+            "open": "Voir"
+        },
+        "sharing": {
+            "title": "Partage",
+            "hint": "Partagez un calendrier avec un ami ou avec votre famille, et gérez les calendriers qu'on vous partage. Les calendriers Famille sont visibles de tous les membres.",
+            "none": "Partagé avec personne.",
+            "friend": "Ami",
+            "level": "Niveau",
+            "share": "Partager",
+            "revoke": "Retirer",
+            "received": "Partagés avec moi",
+            "visible": "Afficher",
+            "leave": "Quitter",
+            "family": "Famille « {name} »",
+            "familyNone": "Non partagé",
+            "viaFamily": "Via la famille",
+            "familyCalendars": "Calendriers Famille",
+            "familyHint": "Visibles et modifiables par tous les membres de « {name} ».",
+            "familyEmpty": "Aucun calendrier Famille.",
+            "noFamily": "Vous n'avez pas de foyer : les calendriers Famille et le partage à la famille en ont besoin.",
+            "openFamily": "Créer ou rejoindre un foyer",
+            "familyNewName": "Nom du calendrier",
+            "familyCreate": "Créer",
+            "permissions": {
+                "freeBusy": "Libre / occupé",
+                "read": "Lecture",
+                "write": "Écriture",
+                "manage": "Gestion"
+            }
+        },
         "title": "Calendrier",
-        "previous": "Mois précédent",
-        "next": "Mois suivant",
+        "previous": "Période précédente",
+        "next": "Période suivante",
         "today": "Aujourd’hui",
+        "views": {
+            "label": "Vue du calendrier",
+            "day": "Jour",
+            "week": "Semaine",
+            "month": "Mois",
+            "agenda": "Agenda",
+            "year": "Année"
+        },
+        "year": {
+            "totalOut": "Sorties de l’année",
+            "totalIn": "Entrées",
+            "byCount": "Intensité selon le nombre d’éléments (aucun montant).",
+            "less": "Moins",
+            "more": "Plus",
+            "otherCurrencies": "Montants en {list} non additionnés.",
+            "empty": "Aucun élément cette année.",
+            "openMonth": "Ouvrir le mois",
+            "items": "aucun élément | 1 élément | {n} éléments",
+            "out": "{amount} sortant",
+            "in": "{amount} entrant"
+        },
+        "allDayShort": "Journée",
+        "quick": {
+            "label": "Création rapide",
+            "placeholder": "Ajouter un titre",
+            "create": "Créer",
+            "more": "Plus d’options"
+        },
+        "drag": {
+            "resizeStart": "Modifier l’heure de début",
+            "resizeEnd": "Modifier l’heure de fin",
+            "forbidden": "Vous ne pouvez pas modifier cet événement.",
+            "failed": "Impossible d’enregistrer le nouvel horaire. Réessayez."
+        },
+        "agenda": {
+            "empty": "Rien de prévu jusqu’au {date}.",
+            "loadMore": "Afficher la suite",
+            "until": "Agenda affiché jusqu’au {date}."
+        },
         "selectedDay": "Jour sélectionné",
+        "viewDay": "Voir tout le jour",
         "emptyDay": "Rien de prévu ce jour-là.",
-        "notConnected": "Le calendrier n’affiche pas encore vos récurrences, échéances et objectifs.",
+        "dayCount": "aucun élément | {n} élément | {n} éléments",
+        "loadError": "Impossible de charger le calendrier. Réessayez dans un instant.",
+        "allDay": "Journée entière",
+        "canceled": "Annulé",
+        "sharedBy": "Partagé par {name}",
+        "otherCurrencies": "Montants en {currencies} non comptés dans le bilan.",
         "monthSummary": "Bilan du mois",
         "inflows": "Entrées prévues",
         "outflows": "Sorties prévues",
@@ -3893,10 +5349,348 @@
         "more": "+{count} autres",
         "eventCount": "aucun événement | {count} événement | {count} événements",
         "kinds": {
+            "event": "Événement",
             "income": "Revenu",
             "expense": "Charge",
             "due": "Échéance",
             "goal": "Objectif"
+        },
+        "layers": {
+            "title": "Couches",
+            "events": "Événements"
+        },
+        "sources": {
+            "recurringExpense": "Dépense récurrente",
+            "recurringIncome": "Revenu récurrent",
+            "savingsGoal": "Objectif d’épargne",
+            "sharedDebt": "Dette partagée",
+            "personalLoan": "Prêt entre proches",
+            "liability": "Dette",
+            "taxInstallment": "Acompte d’impôt",
+            "realEstate": "Immobilier",
+            "budget": "Budgets",
+            "contract": "Contrats et assurances",
+            "lamal": "Assurance maladie (LAMal)",
+            "transactions": "Transactions"
+        },
+        "budget": {
+            "title": "Budget",
+            "empty": "Aucun budget pour cet événement.",
+            "add": "Ajouter un budget",
+            "edit": "Modifier",
+            "type": "Type d’événement",
+            "planned": "Budget prévu",
+            "remaining": "Il reste {amount}",
+            "exceeded": "Dépassé de {amount}",
+            "nearlyReached": "Presque atteint : il reste {amount}",
+            "expenses": "Dépenses rattachées",
+            "noExpenses": "Aucune dépense rattachée.",
+            "suggestions": "Suggestions sur la période",
+            "attach": "Rattacher",
+            "detach": "Détacher",
+            "remove": "Supprimer le budget",
+            "txBudget": {
+                "title": "Budget d’un événement",
+                "attach": "Rattacher",
+                "detach": "Détacher",
+                "attached": "Rattachée",
+                "inLine": "Poste : {line}",
+                "failed": "L'action n'a pas abouti. Réessayez."
+            },
+            "lines": {
+                "title": "Postes",
+                "hint": "Répartissez le budget par poste (transport, logement, repas…) pour suivre le prévu et le réel de chacun.",
+                "label": "Poste",
+                "amount": "Prévu",
+                "category": "Catégorie du poste",
+                "noCategory": "Sans classement automatique",
+                "add": "Ajouter un poste",
+                "save": "Enregistrer",
+                "edit": "Modifier",
+                "remove": "Supprimer",
+                "cancel": "Annuler",
+                "spent": "{spent} / {planned}",
+                "unassigned": "Hors poste : {amount}",
+                "exceedPlanned": "La somme des postes ({amount}) dépasse le budget prévu.",
+                "line": "Poste de la dépense",
+                "none": "Hors poste"
+            },
+            "types": {
+                "vacances": "Vacances",
+                "demenagement": "Déménagement",
+                "naissance": "Naissance",
+                "mariage": "Mariage",
+                "achatImportant": "Achat important",
+                "projet": "Projet",
+                "other": "Autre"
+            },
+            "createHint": "Facultatif. Postes, dépenses et partage des frais se règlent ensuite dans l'événement."
+        },
+        "filters": "Filtres",
+        "closeDay": "Fermer le détail du jour",
+        "newSources": {
+            "text": "Nouvelle source disponible : {names}. | Nouvelles sources disponibles : {names}.",
+            "show": "Afficher",
+            "ignore": "Ignorer"
+        },
+        "firstOpen": {
+            "title": "Que voulez-vous voir dans votre calendrier ?",
+            "hint": "Choisissez un point de départ. Vous pourrez tout ajuster source par source dans les réglages.",
+            "minimal": "Seulement vos événements. Aucune échéance des autres modules.",
+            "equilibre": "Vos événements, les revenus et les échéances importantes (dépenses récurrentes dès 50 CHF).",
+            "complet": "Tout : récurrences, impôts, dettes, objectifs et le total des transactions de chaque jour.",
+            "confirm": "Valider ce choix",
+            "later": "Plus tard",
+            "error": "Impossible d’enregistrer ce choix."
+        },
+        "status": { "paid": "Payé", "upcoming": "À venir", "overdue": "En retard" },
+        "projectedBalance": "Solde projeté en fin de journée",
+        "openSource": "Ouvrir dans le module",
+        "openNote": "Ouvrir la note",
+        "markPaid": "Marquer comme payé",
+        "payError": "Échéance introuvable : ouvrez le module pour la régler.",
+        "addNote": "Ajouter une note, un rappel ou des invités",
+        "newEvent": "Nouvel événement",
+        "settings": {
+            "ics": {
+                "title": "Importer et exporter",
+                "hint": "Échangez vos événements avec Google Agenda, Outlook ou Apple Calendrier au format .ics.",
+                "exportTitle": "Exporter un calendrier",
+                "calendar": "Calendrier",
+                "export": "Télécharger (.ics)",
+                "importTitle": "Importer un fichier .ics",
+                "importHint": "Les événements déjà importés sont ignorés. 1 Mo et 500 événements au plus ; les rappels, participants et occurrences modifiées ne sont pas repris.",
+                "target": "Calendrier cible",
+                "file": "Fichier .ics",
+                "import": "Importer",
+                "created": "Aucun événement importé. | 1 événement importé. | {n} événements importés.",
+                "skipped": "aucun ignoré | 1 événement déjà présent, ignoré. | {n} événements déjà présents, ignorés.",
+                "errors": "aucune erreur | 1 événement non lu : | {n} événements non lus :",
+                "tooBig": "Le fichier est vide ou dépasse 1 Mo.",
+                "noCalendar": "Aucun calendrier à importer ou exporter.",
+                "error": "Opération impossible."
+            },
+            "feeds": {
+                "title": "Flux d’abonnement",
+                "hint": "Affichez votre calendrier Spendup dans Google Agenda, Outlook ou Apple Calendrier. L’adresse d’un flux est secrète : toute personne qui la connaît voit son contenu. Révoquez-la en cas de doute.",
+                "name": "Nom du flux",
+                "namePlaceholder": "Nom (ex. Téléphone)",
+                "showAmounts": "Afficher les montants",
+                "create": "Créer un flux",
+                "limit": "Au plus {n} flux actifs : révoquez-en un pour en créer un autre.",
+                "empty": "Aucun flux actif.",
+                "createdAt": "Créé le {date}",
+                "lastUsed": "lu le {date}",
+                "neverUsed": "jamais lu",
+                "withAmounts": "montants affichés",
+                "onceWarning": "Copiez cette adresse maintenant : elle ne sera plus affichée.",
+                "url": "Adresse du flux",
+                "copy": "Copier",
+                "copied": "Copié",
+                "copyError": "Copie impossible : sélectionnez l’adresse et copiez-la à la main.",
+                "openApp": "Ouvrir dans l’application de calendrier",
+                "howTo": "ou collez l’adresse dans « Ajouter un calendrier depuis une URL ».",
+                "done": "J’ai copié l’adresse",
+                "revoke": "Révoquer",
+                "revokeTitle": "Révoquer ce flux ?",
+                "revokeBody": "« {name} » cessera de se mettre à jour dans les applications abonnées. Cette action est définitive.",
+                "sourcesTitle": "Sources incluses",
+                "sourcesHint": "Vos événements sont toujours inclus. Cochez les éléments financiers à ajouter aux flux ; les montants n’apparaissent que dans les flux qui les affichent.",
+                "error": "Enregistrement impossible."
+            },
+            "subscriptions": {
+                "title": "Abonnements à d’autres calendriers",
+                "hint": "Affichez dans Spendup les jours fériés de votre canton ou un calendrier externe (agenda pro, vacances scolaires…). Ces calendriers sont en lecture seule et se mettent à jour tout seuls.",
+                "kind": "Type",
+                "kindHolidays": "Jours fériés d’un canton",
+                "kindIcs": "Calendrier externe (.ics)",
+                "canton": "Canton",
+                "url": "Adresse du calendrier",
+                "refresh": "Actualisation",
+                "name": "Nom",
+                "namePlaceholder": "Nom (facultatif)",
+                "create": "S’abonner",
+                "holidaysHint": "Calculés par Spendup, sans aucun appel à un service extérieur. Les fêtes propres à une commune ne sont pas incluses.",
+                "icsHint": "Collez l’adresse publique ou secrète d’un calendrier (Google, Outlook, Apple, école…). Spendup la récupère depuis ses serveurs ; elle est chiffrée et n’est plus affichée ensuite.",
+                "limit": "Au plus {n} abonnements.",
+                "empty": "Aucun abonnement.",
+                "holidaysOf": "Jours fériés {canton}",
+                "events": "aucun événement | 1 événement | {n} événements",
+                "lastSync": "actualisé le {date}",
+                "failed": "Dernière actualisation en échec : {error}",
+                "enabled": "Actif",
+                "refreshNow": "Actualiser",
+                "delete": "Se désabonner",
+                "deleteTitle": "Se désabonner ?",
+                "deleteBody": "Le calendrier « {name} » et ses événements disparaîtront de Spendup.",
+                "everyHours": "toutes les heures | toutes les heures | toutes les {n} heures",
+                "everyDays": "chaque jour | chaque jour | tous les {n} jours",
+                "weekly": "chaque semaine",
+                "error": "L’abonnement n’a pas pu être enregistré."
+            },
+            "hiddenTitle": "Éléments masqués",
+            "hiddenHint": "Ces éléments n’apparaissent plus dans votre calendrier. Les réafficher ne modifie pas leur module d’origine.",
+            "hiddenEmpty": "Aucun élément masqué.",
+            "show": "Réafficher",
+            "sourceEnabled": "Afficher dans le calendrier",
+            "sourcesTitle": "Sources du calendrier",
+            "sourcesHint": "Choisissez ce que les autres modules affichent dans votre calendrier. Chaque réglage s’applique tout de suite.",
+            "profile": "Profil de départ",
+            "profileHint": "Choisir un profil remplace les réglages par source.",
+            "profiles": { "minimal": "Minimal", "equilibre": "Équilibré", "complet": "Complet" },
+            "displayMode": "Affichage",
+            "displayModes": { "detailed": "Détaillé", "dailyTotal": "Total par jour", "markerOnly": "Marqueur seul" },
+            "reminderSource": { "label": "Rappel", "none": "Aucun rappel", "days": "Le jour même | La veille | {n} jours avant" },
+            "sourceFilters": {
+                "accounts": "Comptes",
+                "allAccounts": "Tous les comptes",
+                "categories": "Catégories",
+                "allCategories": "Toutes les catégories"
+            },
+            "minAmount": "Montant minimum",
+            "customized": "Personnalisé",
+            "sourceSaveError": "Impossible d’enregistrer ce réglage.",
+            "open": "Réglages du calendrier",
+            "title": "Calendrier",
+            "subtitle": "Affichage, création, finance, invitations, partage et notifications.",
+            "display": "Affichage",
+            "displayHint": "La vue à l’ouverture, la semaine et la plage horaire de la grille.",
+            "defaultView": "Vue par défaut",
+            "weekStartsOn": "La semaine commence le",
+            "dayStart": "Début de la plage",
+            "dayEnd": "Fin de la plage",
+            "showWeekends": "Afficher les week-ends",
+            "showWeekNumbers": "Numéros de semaine",
+            "use24HourClock": "Format 24 heures",
+            "finance": "Finance",
+            "notifications": "Notifications",
+            "notificationsHint": "Résumé de vos journées ou de vos semaines.",
+            "social": "Social",
+            "socialHint": "Qui peut vous inviter et comment s'affichent les invitations.",
+            "invitesFromLabel": "Qui peut m'inviter",
+            "invitesFromHint": "Les membres de votre famille peuvent toujours vous inviter, sauf « Personne ».",
+            "invitesFrom": {
+                "nobody": "Personne",
+                "friends": "Mes amis",
+                "everyone": "Tout le monde"
+            },
+            "autoAcceptFamily": "Accepter d'office les invitations de la famille",
+            "autoAcceptFamilyHint": "L'événement s'ajoute directement à votre agenda.",
+            "showDeclined": "Garder les invitations refusées",
+            "showDeclinedHint": "Elles restent visibles dans l'agenda.",
+            "digestLabel": "Résumé du calendrier",
+            "digestHint": "Envoyé à 7 h : événements et échéances à payer de la journée, ou des 7 jours le premier jour de la semaine.",
+            "digest": {
+                "none": "Aucun",
+                "daily": "Chaque jour",
+                "weekly": "Chaque semaine"
+            },
+            "channelsHint": "Les rappels et le résumé arrivent dans l’application et par e-mail selon vos réglages de notifications.",
+            "channelsLink": "Gérer les canaux",
+            "financeHint": "Les montants des sources financières dans le calendrier.",
+            "discreetMode": "Mode discret",
+            "projectedBalance": "Solde projeté",
+            "referenceAccount": "Compte de référence",
+            "referenceAccountHint": "Le solde projeté ne tient compte que de ce compte.",
+            "allAccounts": "Tous les comptes",
+            "projectedBalanceHint": "Affiche, sous chaque jour du mois, le solde estimé de vos comptes (charges, revenus et impôts à venir). Un solde sous votre solde plancher (Préférences, 0 par défaut) est signalé.",
+            "discreetModeHint": "Masque tous les montants (utile en présentant votre écran). Rien n’est envoyé par le serveur.",
+            "creation": "Création",
+            "creationHint": "Valeurs proposées pour un nouvel événement. Ce qui est saisi l’emporte.",
+            "defaultCalendar": "Calendrier par défaut",
+            "firstCalendar": "Le premier calendrier",
+            "duration": "Durée par défaut",
+            "minutes": "{count} min",
+            "visibilityLabel": "Visibilité par défaut",
+            "visibility": {
+                "prive": "Privé",
+                "famille": "Famille",
+                "partage": "Partagé"
+            },
+            "reminder": "Rappel par défaut",
+            "reminderNone": "Aucun rappel",
+            "timezone": "Fuseau horaire",
+            "timezoneHint": "Utilisé quand un événement n’en précise pas. Le second fuseau s’affiche à côté des heures.",
+            "secondTimezone": "Second fuseau",
+            "noSecondTimezone": "Aucun",
+            "invalidRange": "La fin de la plage doit être après le début.",
+            "weekNumber": "Semaine {week}"
+        },
+        "form": {
+            "exportIcs": "Exporter (.ics)",
+            "createTitle": "Nouvel événement",
+            "editTitle": "Modifier l’événement",
+            "delete": "Supprimer",
+            "fields": {
+                "title": "Titre",
+                "calendar": "Calendrier",
+                "allDay": "Journée entière",
+                "start": "Début",
+                "startTime": "Heure de début",
+                "end": "Fin",
+                "endTime": "Heure de fin",
+                "repeat": "Répétition",
+                "repeatEnd": "Fin de la répétition",
+                "lieu": "Lieu",
+                "description": "Description",
+                "reminders": "Rappels"
+            },
+            "repeat": {
+                "none": "Ne se répète pas",
+                "daily": "Chaque jour",
+                "weekdays": "Du lundi au vendredi",
+                "weekly": "Chaque semaine, le {day}",
+                "monthly": "Chaque mois, le {day}",
+                "yearly": "Chaque année, le {date}",
+                "custom": "Répétition personnalisée"
+            },
+            "repeatEnd": {
+                "never": "Jamais",
+                "until": "Jusqu’au",
+                "count": "Après un nombre de fois"
+            },
+            "repeatCountSuffix": "fois",
+            "reminders": {
+                "add": "Ajouter un rappel",
+                "atStart": "Au début",
+                "minutes": "{count} min avant",
+                "hours": "{count} h avant",
+                "days": "1 jour avant | {count} jours avant",
+                "weeks": "1 semaine avant | {count} semaines avant",
+                "remove": "Retirer le rappel « {label} »"
+            },
+            "lockedHint": "Le calendrier et le type (horaire ou journée entière) ne changent plus après la création.",
+            "remindersHint": "Les rappels valent pour toute la série.",
+            "customRuleHint": "Cette répétition vient d’un import : elle est gardée telle quelle.",
+            "errors": {
+                "budgetInvalid": "Saisissez un montant positif.",
+                "titleRequired": "Le titre est obligatoire.",
+                "titleTooLong": "200 caractères au plus.",
+                "startRequired": "Choisissez la date de début.",
+                "timeInvalid": "Heure invalide.",
+                "endBeforeStart": "La fin précède le début.",
+                "lieuTooLong": "255 caractères au plus.",
+                "descriptionTooLong": "4000 caractères au plus.",
+                "tooManyReminders": "5 rappels au plus.",
+                "repeatUntilRequired": "Choisissez le dernier jour.",
+                "repeatUntilBeforeStart": "La répétition s’arrête avant le début.",
+                "repeatCountInvalid": "Entre 1 et 999 fois.",
+                "conflict": "L’événement a changé entre-temps. Fermez puis rouvrez-le pour partir de la dernière version.",
+                "notFound": "Cet événement n’existe plus.",
+                "loadFailed": "Impossible d’ouvrir l’événement. Réessayez dans un instant."
+            }
+        },
+        "scope": {
+            "saveTitle": "Modifier un événement récurrent",
+            "deleteTitle": "Supprimer un événement récurrent",
+            "occurrence": "Cet événement",
+            "following": "Cet événement et les suivants",
+            "series": "Tous les événements",
+            "occurrenceLocked": "La répétition a changé : elle ne s’applique pas à un seul événement."
+        },
+        "deleteConfirm": {
+            "title": "Supprimer l’événement ?",
+            "message": "« {title} » sera retiré du calendrier."
         }
     },
     "assetsPage": {
@@ -4146,7 +5940,7 @@
             "attachments": {
                 "onAsset": "Sur l’actif",
                 "onTransactions": "Sur les transactions",
-                "empty": "Aucun PDF sur les transactions liées à cet actif."
+                "empty": "Aucun justificatif sur les transactions liées à cet actif."
             },
             "sold": "Cédé",
             "boughtFor": "acheté le {date} pour {amount}",
@@ -4248,7 +6042,7 @@
             "label": "Types de dettes",
             "liabilities": "Passifs",
             "loans": "Prêts",
-            "shared": "Entre amis"
+            "shared": "Entre personnes"
         },
         "subtitles": {
             "liabilities": "Crédits, hypothèques et cartes : seuls les passifs en cours entrent dans le patrimoine net.",
@@ -4449,6 +6243,16 @@
                 "unitPrice": "Prix unitaire",
                 "totalAmount": "Montant total",
                 "notes": "Notes"
+            },
+            "read": {
+                "button": "Lire un avis ou un relevé",
+                "hint": "Avis d’exécution ou relevé de portefeuille, lu sur votre appareil.",
+                "nothing": "Aucune opération ni position lisible dans ce document.",
+                "found": "Lu sur le document : {values}.",
+                "total": "net {amount}",
+                "positions": "aucune position | 1 position | position choisie parmi {n} (choisissez d’abord l’instrument pour en lire une autre)",
+                "unknownInstrument": "instrument introuvable : créez-le avec cet ISIN",
+                "feesNote": "Frais lus sur l’avis : {amount}"
             }
         },
         "deleteModal": {
@@ -4590,7 +6394,22 @@
             "residualHint": "Montant à payer en fin de contrat pour garder le véhicule.",
             "noRecurringExpense": "Aucune charge récurrente",
             "recurringExpenseHint": "La charge récurrente qui rembourse ce passif. Chaque échéance payée diminue le restant dû.",
-            "amortizationHint": "La part de chaque échéance qui réduit le capital. Vide : toute l'échéance. 0 : intérêts seuls, le restant dû ne bouge pas."
+            "amortizationHint": "La part de chaque échéance qui réduit le capital. Vide : toute l'échéance. 0 : intérêts seuls, le restant dû ne bouge pas.",
+            "read": {
+                "button": "Lire le contrat",
+                "hint": "Contrat de prêt ou contrat hypothécaire, lu sur votre appareil.",
+                "nothing": "Aucun montant, taux ni échéance lisible dans ce document.",
+                "found": "Lu sur le contrat : {values}.",
+                "kinds": {
+                    "mortgage": "Hypothèque",
+                    "loan": "Crédit"
+                },
+                "rate": "taux {rate} %",
+                "end": "échéance {date}",
+                "tranches": "aucune tranche | 1 tranche | {n} tranches (taux moyen)",
+                "monthly": "mensualité {amount}",
+                "amortization": "amortissement {amount} par an"
+            }
         },
         "detail": {
             "asset": "Actif financé",
@@ -4608,6 +6427,10 @@
             "asOf": "au {date}",
             "since": "{delta} depuis le {date}",
             "noSnapshot": "Aucun snapshot pour comparer"
+        },
+        "household": {
+            "title": "Patrimoine du foyer",
+            "note": "Compté une fois, identique pour chaque membre. Absent de votre patrimoine personnel."
         },
         "figs": {
             "label": "Chiffres clés du patrimoine",
@@ -4638,18 +6461,22 @@
             "seeAccounts": "Tous les comptes",
             "seeInvestments": "Placements",
             "pretAccorde": "Prêts accordés",
-            "dettePartagee": "Dettes entre amis",
+            "dettePartagee": "Dettes partagées",
             "compteCredit": "Comptes de crédit",
             "emprunt": "Emprunts"
         },
         "friends": {
-            "title": "Entre amis",
+            "title": "Dettes partagées",
             "seeAll": "Tout voir",
             "receivable": "On me doit",
             "payable": "Je dois"
         },
         "evolution": {
             "title": "Évolution",
+            "summary": "Patrimoine net : {from} en {fromMonth}, {to} en {toMonth}.",
+            "summarySingle": "Patrimoine net : {to} en {toMonth}.",
+            "month": "Mois",
+            "value": "Patrimoine net",
             "chartLabel": "Courbe d’évolution du patrimoine net",
             "today": "aujourd’hui",
             "empty": "Aucun snapshot pour l’instant",
@@ -4742,7 +6569,7 @@
             "placeholders": {
                 "label": "Ex. voiture de Marc"
             },
-            "counterpartHint": "Une personne de vos tiers. Pour un ami Spend.Up, utilisez l’onglet entre amis.",
+            "counterpartHint": "Une personne de vos tiers. Pour un ami ou un membre du foyer, utilisez l’onglet Entre personnes.",
             "identityLockedHint": "Sens et contrepartie ne se modifient que sur un prêt en cours.",
             "remainingCreateHint": "Vide = le montant initial.",
             "remainingEditHint": "Déjà remboursé : {repaid}.",
@@ -4911,7 +6738,7 @@
             "open": "Ouvrir {name}",
             "unlink": "Délier",
             "deleteTitle": "Délier ce document ?",
-            "deleteBody": "Le document est retiré du bien. Le fichier PDF reste dans vos fichiers.",
+            "deleteBody": "Le document est retiré du bien. Le fichier reste dans vos fichiers.",
             "columns": {
                 "name": "Document",
                 "type": "Type",
@@ -4967,11 +6794,11 @@
             "other": "Autre"
         },
         "periodicities": {
-            "ponctuelle": "Ponctuelle",
-            "mensuelle": "Mensuelle",
-            "trimestrielle": "Trimestrielle",
-            "semestrielle": "Semestrielle",
-            "annuelle": "Annuelle"
+            "ponctuel": "Ponctuelle",
+            "mensuel": "Mensuelle",
+            "trimestriel": "Trimestrielle",
+            "semestriel": "Semestrielle",
+            "annuel": "Annuelle"
         },
         "maintenanceTypes": {
             "peinture": "Peinture",
@@ -5031,7 +6858,7 @@
                 "cost": "Coût",
                 "nextMaintenanceDate": "Prochaine échéance",
                 "provider": "Prestataire",
-                "file": "Fichier PDF",
+                "file": "Fichier",
                 "documentType": "Type de document",
                 "documentName": "Nom affiché",
                 "documentDate": "Date du document",
@@ -5062,11 +6889,11 @@
             "document": {
                 "createTitle": "Nouveau document",
                 "editTitle": "Modifier le document",
-                "subtitle": "Un PDF de vos fichiers, classé avec le bien.",
+                "subtitle": "Un PDF ou une photo de vos fichiers, classé avec le bien.",
                 "noFile": "Choisir un fichier",
-                "upload": "Téléverser un PDF",
+                "upload": "Téléverser un fichier",
                 "uploading": "Téléversement… {percent} %",
-                "fileHint": "Choisissez un PDF existant ou téléversez-en un (10 Mo au plus).",
+                "fileHint": "Choisissez un fichier existant ou téléversez un PDF ou une photo (10 Mo au plus).",
                 "fileLockedHint": "Pour changer de fichier, déliez ce document puis ajoutez-en un nouveau.",
                 "nameHint": "Vide : nom du fichier.",
                 "dateHint": "Vide : date du fichier."
@@ -5110,7 +6937,7 @@
                 "costInvalid": "Coût invalide.",
                 "costNegative": "Le coût ne peut pas être négatif.",
                 "documentTypeInvalid": "Choisissez un type de document.",
-                "fileRequired": "Choisissez ou téléversez un PDF.",
+                "fileRequired": "Choisissez ou téléversez un fichier.",
                 "documentDateInvalid": "Date du document invalide.",
                 "tenantRequired": "Le locataire est obligatoire.",
                 "rentInvalid": "Loyer invalide.",
@@ -5124,15 +6951,15 @@
         }
     },
     "sharedDebtsPage": {
-        "title": "Dettes entre amis",
-        "subtitle": "Ce que vos amis vous doivent, et ce que vous leur devez.",
+        "title": "Dettes partagées",
+        "subtitle": "Ce qu’un ami ou un membre de votre foyer vous doit, et ce que vous leur devez.",
         "createButton": "Nouvelle dette",
-        "searchPlaceholder": "Rechercher un ami ou un libellé",
+        "searchPlaceholder": "Rechercher une personne ou un libellé",
         "figures": {
             "owedToMe": "On me doit",
-            "owedToMeNote": "reste à rembourser par vos amis",
+            "owedToMeNote": "reste à rembourser",
             "iOwe": "Je dois",
-            "iOweNote": "reste à rembourser à vos amis",
+            "iOweNote": "reste à rembourser",
             "otherCurrencies": "{count} dette ouverte dans une autre devise n’est pas comptée dans ces totaux en {currency}. | {count} dettes ouvertes dans d’autres devises ne sont pas comptées dans ces totaux en {currency}."
         },
         "tabs": {
@@ -5161,7 +6988,7 @@
         },
         "empty": {
             "creditor": "Personne ne vous doit d’argent pour l’instant.",
-            "debtor": "Vous ne devez rien à vos amis.",
+            "debtor": "Vous ne devez rien pour l’instant.",
             "status": "Aucune dette avec ce statut.",
             "filtered": "Aucune dette ne correspond à cette recherche."
         },
@@ -5173,20 +7000,25 @@
         },
         "form": {
             "createTitle": "Nouvelle dette",
-            "createSubtitle": "Vous avez payé pour un ami : il vous doit cette somme.",
+            "createSubtitle": "Vous avez payé pour un ami ou un membre de votre foyer : il vous doit cette somme.",
             "editTitle": "Modifier la dette",
             "editSubtitle": "Modifiable tant que rien n’a été remboursé.",
             "fields": {
-                "friend": "Ami",
+                "friend": "Débiteur",
                 "transaction": "Dépense liée",
                 "amount": "Montant",
                 "label": "Libellé",
                 "currency": "Devise",
                 "dueDate": "Échéance"
             },
-            "friendSearch": "Rechercher un ami",
-            "friendNoResults": "Aucun ami trouvé",
-            "noFriends": "Ajoutez d’abord un ami pour lui attribuer une dette.",
+            "kinds": {
+                "friend": "Ami",
+                "member": "Membre du foyer",
+                "both": "Ami et membre du foyer"
+            },
+            "friendSearch": "Rechercher un ami ou un membre",
+            "friendNoResults": "Aucun ami ni membre trouvé",
+            "noFriends": "Ajoutez un ami, ou un membre à votre foyer, pour lui attribuer une dette.",
             "noTransaction": "Aucune",
             "transactionSearch": "Rechercher une dépense",
             "transactionNoResults": "Aucune dépense trouvée",
@@ -5195,7 +7027,7 @@
             "currencyFromTransactionHint": "Devise de la dépense liée.",
             "currencyDefaultHint": "Par défaut : {currency}.",
             "errors": {
-                "friendRequired": "Choisissez l’ami qui vous doit cette somme.",
+                "friendRequired": "Choisissez la personne qui vous doit cette somme.",
                 "labelRequired": "Le libellé est obligatoire sans dépense liée.",
                 "labelTooLong": "Le libellé dépasse 150 caractères.",
                 "amountInvalid": "Montant invalide.",
@@ -5241,11 +7073,11 @@
         },
         "cancelModal": {
             "title": "Annuler cette dette ?",
-            "body": "Votre ami ne vous devra plus rien pour cette dette. Elle restera visible comme annulée."
+            "body": "Cette personne ne vous devra plus rien pour cette dette. Elle restera visible comme annulée."
         },
         "deleteModal": {
             "title": "Supprimer cette dette ?",
-            "body": "La dette disparaîtra pour vous et pour votre ami. Cette action est définitive."
+            "body": "La dette disparaîtra pour vous et pour l’autre personne. Cette action est définitive."
         },
         "errors": {
             "notFound": "Dette introuvable."
@@ -5261,6 +7093,16 @@
             "subtitle": "Choisissez l’année et le canton, puis indiquez qui déclare. Tout reste modifiable ensuite.",
             "person1": "Personne 1",
             "person2": "Personne 2"
+        },
+        "joint": {
+            "label": "Déclaration commune",
+            "hint": "Un autre adulte du foyer doit accepter. Avant cela, ses comptes ne sont pas lus.",
+            "partner": "Second adulte",
+            "banner": "On vous propose une déclaration commune pour {year} ({canton}).",
+            "accept": "Accepter",
+            "refuse": "Refuser",
+            "waiting": "En attente de l’autre adulte.",
+            "frozen": "Cette déclaration commune est figée. Elle n’est pas recopiée."
         },
         "importExisting": "Importer une déclaration existante",
         "actions": {
@@ -5378,6 +7220,8 @@
         },
         "themes": {
             "title": "Totaux de l’année {year}",
+            "receiptExpected": "reçu attendu",
+            "noBeneficiary": "Sans enfant indiqué",
             "hint": "Information seulement : les plafonds du canton ne sont pas appliqués. Seules les natures confirmées sur une transaction comptent.",
             "total": "{amount}",
             "empty": "Aucune dépense confirmée pour ce thème.",
@@ -5408,7 +7252,8 @@
             "none": "Aucun versement repéré cette année (virement vers un compte 3a, ou nature « 3e pilier a » confirmée sur une transaction).",
             "limit": "plafond {max}, reste {remaining}",
             "limitPercent": "{percent} % du revenu",
-            "noLimit": "Plafond non affiché : le profil du canton n'a pas encore été relu.",
+            "noLimit": "Plafond non affiché : cette année n'est pas encore au catalogue des paramètres légaux.",
+            "federalLimits": "Plafonds fédéraux (OPP 3), les mêmes dans tous les cantons. Celui qui s'applique dépend de votre affiliation à une caisse de pension.",
             "certificate": "Le montant déductible est celui de l'attestation annuelle de la fondation : comparez-le au versé.",
             "appliesTo": {
                 "employeeWithPillar2": "Avec 2e pilier",
@@ -5440,12 +7285,7 @@
             "done": "{count} ligne remplie. Complétez le détail dans chaque étape. | {count} lignes remplies. Complétez le détail dans chaque étape."
         },
         "zone": {
-            "show": "Voir dans le PDF",
-            "title": "Montant dans le PDF",
-            "loading": "Ouverture du PDF…",
-            "unavailable": "La position de ce montant n'est pas connue (lecture faite avant cette fonction) : ouvrez le PDF depuis les pièces.",
-            "page": "Page {page}",
-            "close": "Fermer"
+            "show": "Voir dans le PDF"
         },
         "bundle": {
             "summaryFile": "Sommaire",
@@ -5546,7 +7386,32 @@
             "invalid": "Indiquez la date du document.",
             "contest": "Faire une réclamation",
             "settle": "Marquer comme soldé",
-            "reopen": "Rouvrir"
+            "reopen": "Rouvrir",
+            "installmentsLabel": "Acomptes déduits",
+            "installmentsHint": "Laissé vide : la somme des tranches payées saisies.",
+            "read": {
+                "button": "Lire le PDF de la décision",
+                "reading": "Lecture…",
+                "hint": "Le PDF (original de l'administration, pas un scan) est lu sur votre appareil : rien n'est envoyé pour la lecture. Seules les cases vides sont remplies ; relisez avant d'enregistrer.",
+                "unknown": "Aucune décision ni montant reconnu dans ce PDF (un scan ou une photo n'est pas lu). Saisissez les montants à la main.",
+                "failed": "Ce PDF n'a pas pu être lu. Saisissez les montants à la main.",
+                "filled": "Cases remplies depuis le PDF : {count}.",
+                "checkOk": "Contrôle : impôt + intérêts − acomptes correspond au solde lu.",
+                "checkMismatch": "Contrôle : impôt + intérêts − acomptes ne correspond pas au solde lu. Vérifiez ces montants.",
+                "ambiguous": "Lu plusieurs fois avec des montants différents, à vérifier : {fields}.",
+                "otherYear": "Ce document concerne la période fiscale {year}, pas celle de ce dossier.",
+                "noCompetence": "Impôt cantonal ou fédéral : non reconnu, choisissez-le.",
+                "review": "Comparez chaque case avec le document, puis enregistrez.",
+                "notStored": "Le PDF n'a pas pu être rangé dans vos fichiers : joignez-le plus tard si besoin.",
+                "field": {
+                    "taxableIncome": "revenu imposable",
+                    "taxableWealth": "fortune imposable",
+                    "totalTax": "impôt total",
+                    "installmentsPaid": "acomptes",
+                    "interest": "intérêts",
+                    "balance": "solde"
+                }
+            }
         },
         "installments": {
             "step": "Paiements",
@@ -5754,6 +7619,318 @@
             "split": "{verified} vérifiés par un total, {toCheck} à vérifier.",
             "wrongForm": "Ce PDF est un formulaire {formCanton} {formYear}, la déclaration est {canton} {year}. Rien n’est considéré comme vérifié.",
             "previousYear": "{count} montant très différent de l’an dernier, probablement mal lu. | {count} montants très différents de l’an dernier, probablement mal lus."
+        },
+        "salaryCertificate": {
+            "button": "Lire le certificat de salaire",
+            "hint": "Formulaire 11 (PDF, scan ou photo), lu par cases sur votre appareil.",
+            "found": "Lu sur le certificat : {values}.",
+            "box": "case {box} {amount}",
+            "nothing": "Aucun certificat de salaire lisible dans ce fichier.",
+            "netMismatch": "Le salaire net (case 11) ne correspond pas au brut moins les cotisations (cases 8, 9 et 10) : relisez les montants.",
+            "netMissing": "Brut ou net introuvable : le contrôle des cotisations n’a pas pu être fait.",
+            "fromOcr": "Lu sur un scan ou une photo : vérifiez chaque montant.",
+            "otherYear": "Ce document concerne l’année {year}.",
+            "origin": "Certificat de salaire · case {box} {employer}",
+            "proposed": "{count} montant lu à vérifier ci-dessous. | {count} montants lus à vérifier ci-dessous.",
+            "nothingToPropose": "Rien à proposer : les cases lues ne correspondent à aucune ligne de cette déclaration."
+        },
+        "attestation": {
+            "button": "Lire une attestation",
+            "hint": "Don, frais de garde, primes d’assurance maladie ou intérêts, lus sur votre appareil.",
+            "found": "{kind} : {amount}.",
+            "nothing": "Aucune attestation reconnue dans ce fichier.",
+            "origin": "{kind} {issuer}",
+            "kinds": {
+                "donation": "Attestation de don",
+                "childcare": "Frais de garde",
+                "healthPremiums": "Attestation de primes",
+                "debtInterest": "Attestation d’intérêts"
+            }
+        }
+    },
+    "ocr": {
+        "read": "Lire le document",
+        "reading": "Lecture sur votre appareil…",
+        "apply": "Appliquer",
+        "zone": {
+            "title": "Valeur dans le document",
+            "loading": "Ouverture du document…",
+            "unavailable": "La position de cette valeur n'est pas connue (lecture faite avant cette fonction) : ouvrez le document depuis les pièces.",
+            "page": "Page {page}",
+            "close": "Fermer"
+        },
+        "demoSample": {
+            "use": "Essayer avec un document d’exemple",
+            "hint": "Démo : PDF d’exemple fabriqué dans l’onglet, lu sur votre appareil.",
+            "fileName": "document-exemple.pdf"
+        },
+        "capture": {
+            "open": "Photographier le document",
+            "hint": "Prise de vue guidée : bords repérés, page redressée, plusieurs pages possibles.",
+            "title": "Photographier le document",
+            "privacy": "Les photos restent sur cet appareil : elles ne sont ni envoyées ni gardées.",
+            "starting": "Ouverture de la caméra…",
+            "noCamera": "Caméra indisponible : choisissez une photo du document.",
+            "aim": "Cadrez la page entière sur un fond contrasté.",
+            "found": "Bords repérés : prenez la photo.",
+            "take": "Prendre la photo",
+            "choose": "Choisir une photo",
+            "adjust": "Ajustez les coins sur les bords de la page (glisser, ou flèches du clavier).",
+            "corner": "Coin {n}",
+            "addPage": "Ajouter la page",
+            "retake": "Reprendre",
+            "page": "Page {n}",
+            "remove": "Retirer",
+            "cancel": "Annuler",
+            "finish": "Lire le document ({n} p.)",
+            "unreadable": "Cette photo ne peut pas être ouverte sur cet appareil.",
+            "cropFailed": "La page n'a pas pu être redressée : déplacez les coins et réessayez.",
+            "fileName": "document-photographie"
+        }
+    },
+    "legacyPage": {
+        "title": "Dossier pour mes proches",
+        "subtitle": "Ce que vos proches devront savoir et où le trouver, chiffré sur votre appareil.",
+        "disclaimer": {
+            "title": "Ce dossier n’est pas un testament",
+            "text": "Il indique où se trouvent vos documents et ce que vos proches devront faire. Il ne remplace ni un testament, ni un mandat pour cause d’inaptitude, ni des directives anticipées : seuls les originaux établis dans les formes légales font foi. N’y notez aucun mot de passe, code PIN ou phrase de récupération."
+        },
+        "vault": {
+            "noVaultTitle": "Activez d’abord le Coffre",
+            "noVaultText": "Le dossier est chiffré sur votre appareil avec sa propre clé, protégée par celle de votre Coffre. Le Coffre est gratuit.",
+            "activate": "Activer le Coffre",
+            "securityLink": "Paramètres de sécurité",
+            "lockedTitle": "Coffre fermé sur cet appareil",
+            "lockedText": "Ouvrez votre Coffre pour lire et modifier le dossier.",
+            "unlock": "Ouvrir le Coffre"
+        },
+        "start": {
+            "title": "Préparer votre dossier",
+            "text": "Quatorze parties vous guident : l’essentiel, les documents originaux, les comptes, la prévoyance, les assurances et le reste. Vous pouvez avancer à votre rythme.",
+            "create": "Créer mon dossier",
+            "encrypted": "Le contenu est chiffré avant de quitter votre appareil : nous ne pouvons pas le lire."
+        },
+        "keyUnreadable": "La clé de ce dossier ne s’ouvre pas avec le Coffre de cet appareil : son contenu est illisible ici et ne peut pas être modifié. Vous pouvez encore le supprimer.",
+        "summary": {
+            "completeness": "{filled} / {total} parties remplies",
+            "items": "{count} élément | {count} élément | {count} éléments"
+        },
+        "intro": {
+            "title": "Mot d’introduction",
+            "empty": "Aucun mot d’introduction pour l’instant.",
+            "add": "Écrire un mot",
+            "edit": "Modifier le mot",
+            "label": "Mot d’introduction",
+            "hint": "Quelques lignes à lire en premier : par où commencer, qui appeler."
+        },
+        "section": {
+            "filled": "Remplie",
+            "toFill": "À compléter",
+            "add": "Ajouter",
+            "count": "{count} élément | {count} élément | {count} éléments",
+            "empty": "Rien pour l’instant."
+        },
+        "sections": {
+            "essentials": {
+                "label": "L’essentiel",
+                "hint": "Les consignes à lire d’abord et la personne à appeler en premier."
+            },
+            "originals": {
+                "label": "Documents originaux",
+                "hint": "Testament, pacte successoral, contrat de mariage, mandat pour cause d’inaptitude, directives anticipées : où ils sont, chez qui."
+            },
+            "accounts": {
+                "label": "Comptes et placements",
+                "hint": "Établissements, types de comptes, références, titulaires et procurations."
+            },
+            "pension": {
+                "label": "Prévoyance",
+                "hint": "AVS (caisse de compensation), LPP (caisse, numéro d’assuré), 3a et 3b, et où est la clause bénéficiaire."
+            },
+            "insurance": {
+                "label": "Assurances",
+                "hint": "Compagnies, types, numéros de police, échéances, agents."
+            },
+            "property": {
+                "label": "Immobilier et logement",
+                "hint": "Biens, hypothèques, bail, clés, coffre bancaire."
+            },
+            "debts": {
+                "label": "Dettes et créances",
+                "hint": "Crédits, leasing, prêts entre particuliers dans les deux sens."
+            },
+            "contracts": {
+                "label": "Contrats et abonnements",
+                "hint": "À résilier ou à reprendre, avec les délais de résiliation."
+            },
+            "valuables": {
+                "label": "Biens de valeur",
+                "hint": "Véhicules, objets, cryptomonnaies (où est rangée la phrase de récupération, jamais la phrase elle-même)."
+            },
+            "digital": {
+                "label": "Vie numérique",
+                "hint": "Comptes en ligne et ce que vous souhaitez en faire ; gestionnaire de mots de passe et son accès d’urgence."
+            },
+            "people": {
+                "label": "Personnes et conseillers",
+                "hint": "À prévenir : famille, employeur, amis ; notaire, fiduciaire, conseiller bancaire, médecin."
+            },
+            "gifts": {
+                "label": "Donations faites",
+                "hint": "Date, bénéficiaire, montant et pièce justificative."
+            },
+            "wishes": {
+                "label": "Volontés",
+                "hint": "Obsèques, dons d’organes (renvoi au registre officiel), animaux, objets personnels."
+            },
+            "incapacity": {
+                "label": "Incapacité",
+                "hint": "Mandataire, directives anticipées, médecin traitant, ce qui doit continuer."
+            }
+        },
+        "item": {
+            "edit": "Modifier « {title} »",
+            "delete": "Supprimer « {title} »",
+            "moveUp": "Monter « {title} »",
+            "moveDown": "Descendre « {title} »",
+            "location": "Où trouver l’original : {location}"
+        },
+        "editor": {
+            "createTitle": "Nouvel élément",
+            "editTitle": "Modifier l’élément",
+            "fields": {
+                "section": "Partie",
+                "title": "Titre",
+                "location": "Où trouver l’original",
+                "body": "Texte",
+                "link": "Lien"
+            },
+            "locationHint": "Lieu, classeur, personne ou étude qui garde l’original.",
+            "bodyHint": "Ce que vos proches doivent savoir ou faire.",
+            "save": "Enregistrer"
+        },
+        "secret": {
+            "title": "Ce texte ressemble à un secret",
+            "text": "Le dossier ne doit contenir aucun secret d’accès. Indiquez plutôt où il est rangé, ou renvoyez à l’accès d’urgence de votre gestionnaire de mots de passe.",
+            "hints": {
+                "password": "un mot de passe ou un code PIN",
+                "recoveryPhrase": "une phrase de récupération",
+                "iban": "un IBAN",
+                "token": "une clé ou un jeton d’accès"
+            }
+        },
+        "locked": "Illisible sur cet appareil",
+        "deleteItem": {
+            "title": "Supprimer cet élément ?",
+            "message": "« {title} » sera supprimé définitivement.",
+            "confirm": "Supprimer"
+        },
+        "deleteDossier": {
+            "action": "Supprimer le dossier",
+            "title": "Supprimer tout le dossier ?",
+            "message": "Le dossier et tous ses éléments seront supprimés définitivement. Cette action ne peut pas être annulée.",
+            "confirm": "Supprimer le dossier"
+        },
+        "errors": {
+            "sectionInvalid": "Choisissez une partie.",
+            "titleRequired": "Le titre est obligatoire.",
+            "titleTooLong": "Le titre ne doit pas dépasser {max} caractères.",
+            "bodyTooLong": "Le texte ne doit pas dépasser {max} caractères.",
+            "locationTooLong": "Le lieu ne doit pas dépasser {max} caractères.",
+            "introTooLong": "Le mot d’introduction ne doit pas dépasser {max} caractères.",
+            "itemsLimit": "Le dossier compte déjà {max} éléments, le maximum.",
+            "linkInvalid": "Ce lien n’est pas valable.",
+            "snapshotTooLong": "La copie de l’entité dépasse {max} caractères."
+        },
+        "plan": {
+            "feature": "Préparer le dossier pour mes proches"
+        },
+        "entityTypes": {
+            "account": "Compte",
+            "asset": "Actif",
+            "investmentPosition": "Position de placement",
+            "liability": "Passif",
+            "personalLoan": "Prêt entre particuliers",
+            "sharedDebt": "Dette partagée",
+            "insurance": "Assurance",
+            "leasing": "Leasing",
+            "recurringExpense": "Charge récurrente",
+            "contract": "Contrat",
+            "retirementProfile": "Profil de prévoyance",
+            "tier": "Contact",
+            "file": "Fichier",
+            "taxEntry": "Ligne fiscale"
+        },
+        "snapshot": {
+            "asOf": "au {date}",
+            "institution": "Établissement",
+            "reference": "Référence",
+            "amount": "Montant indicatif",
+            "direction": {
+                "lent": "Prêté",
+                "borrowed": "Emprunté"
+            },
+            "details": {
+                "account": "Compte",
+                "symbol": "Symbole",
+                "quantity": "Quantité",
+                "pillar": "Pilier",
+                "model": "Modèle",
+                "endDate": "Fin prévue",
+                "renewalDate": "Échéance",
+                "dueDate": "Échéance",
+                "documentDate": "Date du document",
+                "direction": "Sens",
+                "phone": "Téléphone",
+                "email": "E-mail",
+                "avsMonthlyPension": "Rente AVS mensuelle estimée",
+                "lppCapital": "Avoir LPP",
+                "lppAnnualPension": "Rente LPP annuelle",
+                "pillar3aCapital": "Capital 3a"
+            }
+        },
+        "gaps": {
+            "title": "Votre compte a changé depuis la dernière mise à jour du dossier",
+            "removed": "{count} élément lié à une entité qui n’existe plus | {count} élément lié à une entité qui n’existe plus | {count} éléments liés à des entités qui n’existent plus",
+            "renamed": "{count} entité renommée | {count} entité renommée | {count} entités renommées",
+            "institutionChanged": "{count} entité a changé d’établissement | {count} entité a changé d’établissement | {count} entités ont changé d’établissement",
+            "new": "{count} nouvelle entité à reprendre | {count} nouvelle entité à reprendre | {count} nouvelles entités à reprendre",
+            "refresh": "Mettre à jour",
+            "kinds": {
+                "removed": "N’existe plus",
+                "renamed": "Renommé",
+                "institutionChanged": "Autre établissement"
+            }
+        },
+        "proposals": {
+            "title": "{count} proposition tirée de votre compte | {count} proposition tirée de votre compte | {count} propositions tirées de votre compte",
+            "addShort": "Ajouter",
+            "add": "Ajouter « {title} » au dossier",
+            "dismiss": "Écarter « {title} » pour cette fois"
+        },
+        "review": {
+            "title": "Revue du dossier",
+            "text": "Relisez votre dossier de temps en temps pour qu’il reste à jour. Nous vous le rappelons à la période choisie.",
+            "due": "Il est temps de relire votre dossier.",
+            "last": "Dernière revue",
+            "next": "Prochaine revue",
+            "never": "Pas encore revu",
+            "noReminder": "Pas de rappel",
+            "period": "Rappel",
+            "months": "tous les {count} mois | tous les {count} mois | tous les {count} mois",
+            "none": "Aucun rappel",
+            "mark": "Marquer comme revu"
+        },
+        "link": {
+            "file": "Fichier de la bibliothèque",
+            "fileHint": "Le fichier reste dans votre bibliothèque ; le dossier indique seulement qu’il existe.",
+            "noFile": "Aucun fichier",
+            "unknownFile": "Fichier lié",
+            "linkedTo": "Lié à : {type}",
+            "unlink": "Délier"
+        },
+        "prefill": {
+            "retirementProfile": "Prévoyance (AVS, LPP, 3a)"
         }
     }
 }

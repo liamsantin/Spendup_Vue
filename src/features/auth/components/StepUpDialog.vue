@@ -6,6 +6,8 @@ import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import OtpDigitsInput from '@/components/auth/OtpDigitsInput.vue';
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton.vue';
+import InfomaniakSignInButton from '@/components/auth/InfomaniakSignInButton.vue';
+import type { InfomaniakCodeProof } from '@/features/auth/types';
 import { useStepUpStore } from '@/features/auth/stores/step-up-store';
 
 const { t } = useI18n();
@@ -15,17 +17,22 @@ const { open, details } = storeToRefs(store);
 const password = ref('');
 const otp = ref('');
 const googleIdToken = ref<string | null>(null);
+const infomaniakProof = ref<InfomaniakCodeProof | null>(null);
 const localError = ref<string | null>(null);
 
 const needsPassword = computed(() => !!details.value?.requiresPassword);
 const needsOtp = computed(() => !!details.value?.requiresOtp);
 const needsGoogle = computed(() => !!details.value?.requiresGoogleIdToken);
+const needsInfomaniak = computed(() => !!details.value?.requiresInfomaniak);
+/** Compte lié à plusieurs fournisseurs : un seul suffit. */
+const needsExternal = computed(() => needsGoogle.value || needsInfomaniak.value);
+const externalDone = computed(() => !!googleIdToken.value || !!infomaniakProof.value);
 
 const canSubmit = computed(() => {
     if (needsPassword.value && !password.value) return false;
     if (needsOtp.value && otp.value.replace(/\D/g, '').length < 6) return false;
-    if (needsGoogle.value && !googleIdToken.value) return false;
-    return needsPassword.value || needsOtp.value || needsGoogle.value;
+    if (needsExternal.value && !externalDone.value) return false;
+    return needsPassword.value || needsOtp.value || needsExternal.value;
 });
 
 watch(open, (value) => {
@@ -33,12 +40,20 @@ watch(open, (value) => {
     password.value = '';
     otp.value = '';
     googleIdToken.value = null;
+    infomaniakProof.value = null;
     localError.value = null;
 });
 
 function onGoogleCredential(idToken: string) {
     googleIdToken.value = idToken;
     localError.value = null;
+}
+
+/** Le code Infomaniak expire vite : envoi immédiat s'il ne manque rien d'autre. */
+function onInfomaniakCode(proof: InfomaniakCodeProof) {
+    infomaniakProof.value = proof;
+    localError.value = null;
+    if (canSubmit.value) submit();
 }
 
 function submit() {
@@ -50,7 +65,8 @@ function submit() {
     store.confirm({
         ...(needsPassword.value ? { password: password.value } : {}),
         ...(needsOtp.value ? { otp: otp.value.replace(/\D/g, '').slice(0, 6) } : {}),
-        ...(needsGoogle.value && googleIdToken.value ? { googleIdToken: googleIdToken.value } : {})
+        ...(needsGoogle.value && googleIdToken.value ? { googleIdToken: googleIdToken.value } : {}),
+        ...(needsInfomaniak.value && infomaniakProof.value ? { infomaniak: infomaniakProof.value } : {})
     });
 }
 
@@ -93,6 +109,12 @@ function onOpenChange(value: boolean) {
             <div class="text-subtitle-1 text-medium-emphasis mb-3">{{ t('auth.stepUp.fields.google') }}</div>
             <GoogleSignInButton :label="t('auth.stepUp.googleConfirm')" @credential="onGoogleCredential" />
             <div v-if="googleIdToken" class="step-up__ready">{{ t('auth.stepUp.googleReady') }}</div>
+        </div>
+
+        <div v-if="needsInfomaniak" class="mb-2">
+            <div class="text-subtitle-1 text-medium-emphasis mb-3">{{ t('auth.stepUp.fields.infomaniak') }}</div>
+            <InfomaniakSignInButton :label="t('auth.stepUp.infomaniakConfirm')" show-unavailable @code="onInfomaniakCode" />
+            <div v-if="infomaniakProof" class="step-up__ready">{{ t('auth.stepUp.infomaniakReady') }}</div>
         </div>
 
         <template #footer="{ close }">

@@ -72,6 +72,7 @@ const birthDateModel = computed({
                 <v-text-field
                     id="account-first-name"
                     v-model="firstName"
+                    autocomplete="given-name"
                     color="primary"
                     variant="outlined"
                     hide-details
@@ -80,13 +81,22 @@ const birthDateModel = computed({
             </div>
             <div class="su-field">
                 <label class="su-field__label" for="account-name">{{ t('accounts.personal.fields.name') }}</label>
-                <v-text-field id="account-name" v-model="name" color="primary" variant="outlined" hide-details :disabled="loading" />
+                <v-text-field
+                    id="account-name"
+                    v-model="name"
+                    autocomplete="family-name"
+                    color="primary"
+                    variant="outlined"
+                    hide-details
+                    :disabled="loading"
+                />
             </div>
             <div class="su-field">
                 <label class="su-field__label" for="account-phone">{{ t('accounts.personal.fields.phone') }}</label>
                 <v-text-field
                     id="account-phone"
                     v-model="phone"
+                    autocomplete="tel"
                     color="primary"
                     variant="outlined"
                     type="tel"
@@ -107,7 +117,15 @@ const birthDateModel = computed({
             </div>
             <div class="su-field">
                 <label class="su-field__label" for="account-street">{{ t('accounts.personal.fields.street') }}</label>
-                <v-text-field id="account-street" v-model="street" color="primary" variant="outlined" hide-details :disabled="loading" />
+                <v-text-field
+                    id="account-street"
+                    v-model="street"
+                    autocomplete="address-line1"
+                    color="primary"
+                    variant="outlined"
+                    hide-details
+                    :disabled="loading"
+                />
             </div>
             <div class="su-field">
                 <label class="su-field__label" for="account-street-number">{{ t('accounts.personal.fields.streetNumber') }}</label>

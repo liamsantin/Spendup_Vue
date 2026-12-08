@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAuthStore, isValidUsername, normalizeUsername } from '@/features/auth';
 import AuthLegalLink from '@/components/auth/AuthLegalLink.vue';
 import AuthPasswordField from '@/components/auth/AuthPasswordField.vue';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const authStore = useAuthStore();
 const { t } = useI18n();
@@ -64,7 +67,12 @@ async function onSubmit() {
         error.value = t('auth.register.errors.username');
         return;
     }
-    if (password.value.length < 8 || !/[A-Za-z]/.test(password.value) || !/\d/.test(password.value)) {
+    if (
+        password.value.length < 8 ||
+        !/[A-Za-z]/.test(password.value) ||
+        !/\d/.test(password.value) ||
+        !/[^A-Za-z0-9]/.test(password.value)
+    ) {
         error.value = t('auth.register.errors.password');
         return;
     }
@@ -100,12 +108,13 @@ onMounted(() => {
     <div class="auth-form">
         <v-form v-model="formValid" @submit.prevent="onSubmit">
             <div class="auth-field">
-                <label class="auth-field__label">
+                <label :for="`${fieldId}-username`" class="auth-field__label">
                     <span :class="{ 'text-primary': !isEmailMode && !!identifierTrimmed }">{{ t('auth.register.username') }}</span>
                     <span class="auth-label-sep"> / </span>
                     <span :class="{ 'text-primary': isEmailMode && !!identifierTrimmed }">{{ t('auth.register.email') }}</span>
                 </label>
                 <VTextField
+                    :id="`${fieldId}-username`"
                     v-model="identifier"
                     :rules="identifierRules"
                     :placeholder="t('auth.login.identifierPlaceholder')"

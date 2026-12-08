@@ -34,7 +34,7 @@ import TaxFichesSection, { type TaxFicheDraft } from '@/features/tax/components/
 import TaxHeaderForm from '@/features/tax/components/TaxHeaderForm.vue';
 import TaxImportModal, { type TaxImportPayload } from '@/features/tax/components/TaxImportModal.vue';
 import TaxImportReview from '@/features/tax/components/TaxImportReview.vue';
-import TaxPdfZoneModal from '@/features/tax/components/TaxPdfZoneModal.vue';
+import DocumentZoneModal from '@/features/ocr/components/DocumentZoneModal.vue';
 import TaxLineRow from '@/features/tax/components/TaxLineRow.vue';
 import TaxAssessmentsSection from '@/features/tax/components/TaxAssessmentsSection.vue';
 import TaxInstallmentsSection from '@/features/tax/components/TaxInstallmentsSection.vue';
@@ -43,6 +43,9 @@ import TaxDocumentCandidates from '@/features/tax/components/TaxDocumentCandidat
 import TaxThemesSection from '@/features/tax/components/TaxThemesSection.vue';
 import TaxMedicalSection from '@/features/tax/components/TaxMedicalSection.vue';
 import TaxPillar3aSection from '@/features/tax/components/TaxPillar3aSection.vue';
+import TaxSalaryCertificateRead from '@/features/tax/components/TaxSalaryCertificateRead.vue';
+import TaxAttestationRead from '@/features/tax/components/TaxAttestationRead.vue';
+import { ATTESTATION_TARGETS } from '@/features/tax/attestation';
 import TaxReadProposals from '@/features/tax/components/TaxReadProposals.vue';
 import TaxReturnCard from '@/features/tax/components/TaxReturnCard.vue';
 import TaxSubtotals from '@/features/tax/components/TaxSubtotals.vue';
@@ -59,6 +62,7 @@ import type { ReadLine, TotalCheck } from '@/features/tax/reader/types';
 import { buildTaxGroups, type TaxGroup } from '@/features/tax/steps';
 import { formatTaxDate, parseTaxAmount } from '@/features/tax/format';
 import { dismissGuided, isGuidedDismissed } from '@/features/tax/guided-totals';
+import { isAwaitingJoint, isJointFrozen } from '@/features/tax/joint';
 import { TAX_BASE, taxDetailPath, taxPublicIdFromPath } from '@/features/tax/paths';
 import type {
     TaxCompetence,
@@ -79,7 +83,7 @@ import type {
 import { isQuotaExceededMessage, wouldExceedQuota } from '@/features/files/format';
 import { useFilesStore } from '@/features/files/stores/files-store';
 import type { FileDto } from '@/features/files/types';
-import { validatePdfFile } from '@/features/files/validate-upload';
+import { prepareUploadFile } from '@/features/files/validate-upload';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 
 const { t, te, locale } = useI18n();
@@ -273,6 +277,12 @@ function stepTitle(item: { number: number; label: string }): string {
     return `${item.number} ${item.label}`;
 }
 
+/** Nom de l'onglet : commence par le texte visible (WCAG 2.5.3), puis le titre long et l'état. */
+function stepAriaLabel(item: { id: string; number: number; label: string; long: string }): string {
+    const long = item.long !== item.label ? ` (${item.long})` : '';
+    return `${stepTitle(item)}${long}, ${isStepDone(item.id) ? t('taxPage.stepDone') : t('taxPage.stepOpen')}`;
+}
+
 const currentStep = computed(() => steps.value.find((item) => item.id === step.value) ?? steps.value[0]);
 
 const ficheKinds = computed((): TaxEntryKind[] => {
@@ -429,8 +439,15 @@ async function createReturn(payload: TaxCreatePayload) {
     saving.value = true;
     error.value = '';
     try {
-        const created = await taxApi.create(payload.year, payload.canton, payload.name);
-        const hasIdentity = Object.values(payload.person1).some(Boolean) || payload.couple;
+        const created = await taxApi.create(
+            payload.year,
+            payload.canton,
+            payload.name,
+            payload.joint && payload.partnerMemberPublicId
+                ? { joint: true, partnerMemberPublicId: payload.partnerMemberPublicId }
+                : undefined
+        );
+        const hasIdentity = !payload.joint && (Object.values(payload.person1).some(Boolean) || payload.couple);
         if (hasIdentity) {
             const base = created.declaration;
             await taxApi.update(base.publicId, {
@@ -455,6 +472,36 @@ async function createReturn(payload: TaxCreatePayload) {
     }
 }
 
+const myPublicId = computed(() => auth.user?.userPublicId ?? null);
+const awaitingJoint = computed(
+    () => list.value.find((item) => isAwaitingJoint(item.joint, item.partnerPublicId, myPublicId.value)) ?? null
+);
+const detailAwaiting = computed(() =>
+    declaration.value ? isAwaitingJoint(declaration.value.joint, declaration.value.partnerPublicId, myPublicId.value) : false
+);
+const detailJointNote = computed(() => {
+    const joint = declaration.value?.joint;
+    if (!joint || detailAwaiting.value) return '';
+    if (isJointFrozen(joint)) return t('taxPage.joint.frozen');
+    if (joint === 'pending') return t('taxPage.joint.waiting');
+    return '';
+});
+
+async function answerJoint(publicId: string, accept: boolean) {
+    if (saving.value) return;
+    saving.value = true;
+    error.value = '';
+    try {
+        const detail = accept ? await taxApi.acceptJoint(publicId) : await taxApi.refuseJoint(publicId);
+        if (declaration.value?.publicId === publicId) apply(detail);
+        await refresh();
+    } catch (e) {
+        error.value = getErrorMessage(AppError.fromUnknown(e));
+    } finally {
+        saving.value = false;
+    }
+}
+
 async function importReturn(payload: TaxImportPayload) {
     if (!payload.file) {
         error.value = t('taxPage.importFileRequired');
@@ -467,7 +514,8 @@ async function importReturn(payload: TaxImportPayload) {
         year: payload.year,
         canton: payload.canton,
         name: payload.name,
-        t
+        t,
+        locale: locale.value
     });
     saving.value = false;
     error.value = failure;
@@ -730,6 +778,21 @@ function acceptBody(item: TaxSuggestion): TaxAcceptBody {
     };
 }
 
+/** Lignes que peut remplir une attestation lue (dons, garde, primes, intérêts). */
+const attestationCodes = new Set<string>(Object.values(ATTESTATION_TARGETS));
+
+/** Certificat de salaire ou attestation lus : ses propositions rejoignent les montants lus (une nouvelle lecture remplace l'ancienne). */
+function onCertificateRead(items: TaxSuggestion[]) {
+    if (!items.length) {
+        notice.value = t('taxPage.salaryCertificate.nothingToPropose');
+        return;
+    }
+    const keys = new Set(items.map(suggestionKey));
+    readItems.value = [...readItems.value.filter((item) => !keys.has(suggestionKey(item))), ...items];
+    suggestions.value = [...suggestions.value.filter((item) => !keys.has(suggestionKey(item))), ...items];
+    notice.value = t('taxPage.salaryCertificate.proposed', { count: items.length }, items.length);
+}
+
 async function acceptSuggestion(item: TaxSuggestion) {
     const current = declaration.value;
     if (!current) return;
@@ -791,12 +854,13 @@ async function attachFile(filePublicId: string) {
     await loadReminders(current.publicId);
 }
 
-async function onAttachUpload(file: File) {
-    const valid = await validatePdfFile(file);
+async function onAttachUpload(picked: File) {
+    const valid = await prepareUploadFile(picked);
     if (!valid.ok) {
         error.value = t(`filesPage.errors.${valid.code}`);
         return;
     }
+    const file = valid.file;
     if (filesStore.usage && wouldExceedQuota(filesStore.usage, file.size)) {
         error.value = t('filesPage.errors.quotaExceeded');
         return;
@@ -1308,6 +1372,15 @@ async function submitCorrection(payload: TaxCorrectPayload) {
         </template>
 
         <p v-if="error" class="tax-error" role="alert">{{ error }}</p>
+        <div v-if="awaitingJoint" class="tax-locked" role="status">
+            <p>{{ t('taxPage.joint.banner', { year: awaitingJoint.year, canton: awaitingJoint.canton }) }}</p>
+            <button type="button" class="su-btn su-btn--ink" :disabled="saving" @click="answerJoint(awaitingJoint.publicId, true)">
+                {{ t('taxPage.joint.accept') }}
+            </button>
+            <button type="button" class="su-btn" :disabled="saving" @click="answerJoint(awaitingJoint.publicId, false)">
+                {{ t('taxPage.joint.refuse') }}
+            </button>
+        </div>
 
         <TaxCreateModal v-model="creating" :saving="saving" :error="error" :default-canton="defaultCanton()" @submit="createReturn" />
         <TaxImportModal v-model="importing" :saving="saving" :error="error" :default-canton="defaultCanton()" @submit="importReturn" />
@@ -1347,7 +1420,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
                     :class="{ 'is-active': step === item.id, 'is-done': isStepDone(item.id) }"
                     :aria-pressed="step === item.id"
                     :title="item.long"
-                    :aria-label="`${item.number} ${item.long}, ${isStepDone(item.id) ? t('taxPage.stepDone') : t('taxPage.stepOpen')}`"
+                    :aria-label="stepAriaLabel(item)"
                     @click="step = item.id"
                 >
                     <span class="su-tab__label" :data-label="stepTitle(item)">{{ stepTitle(item) }}</span>
@@ -1419,6 +1492,16 @@ async function submitCorrection(payload: TaxCorrectPayload) {
         </template>
 
         <p v-if="error" class="tax-error" role="alert">{{ error }}</p>
+        <div v-if="detailAwaiting && declaration" class="tax-locked" role="status">
+            <p>{{ t('taxPage.joint.banner', { year: declaration.year, canton: declaration.canton }) }}</p>
+            <button type="button" class="su-btn su-btn--ink" :disabled="saving" @click="answerJoint(declaration.publicId, true)">
+                {{ t('taxPage.joint.accept') }}
+            </button>
+            <button type="button" class="su-btn" :disabled="saving" @click="answerJoint(declaration.publicId, false)">
+                {{ t('taxPage.joint.refuse') }}
+            </button>
+        </div>
+        <p v-else-if="detailJointNote" class="tax-locked" role="status">{{ detailJointNote }}</p>
         <p v-if="notice" class="tax-muted">{{ notice }}</p>
         <p v-if="lockedNotice" class="tax-locked" role="status">{{ lockedNotice }}</p>
         <p v-if="profileNotice" class="tax-muted tax-profile-note">{{ profileNotice }}</p>
@@ -1504,6 +1587,24 @@ async function submitCorrection(payload: TaxCorrectPayload) {
             @show="zoneItem = $event"
         />
 
+        <TaxSalaryCertificateRead
+            v-if="!declaration.locked && currentGroup?.lines.some((line) => line.code === 'income.employed')"
+            :person="person === '2' ? '2' : '1'"
+            :lines="declaration.sections.flatMap((section) => section.lines)"
+            :year="declaration.year"
+            :disabled="saving"
+            @read="onCertificateRead"
+        />
+
+        <TaxAttestationRead
+            v-if="!declaration.locked && currentGroup?.lines.some((line) => attestationCodes.has(line.code))"
+            :person="person === '2' ? '2' : '1'"
+            :lines="declaration.sections.flatMap((section) => section.lines)"
+            :year="declaration.year"
+            :disabled="saving"
+            @read="onCertificateRead"
+        />
+
         <TaxPillar3aSection v-if="pillar3a && currentGroup?.lines.some((line) => line.code === 'deduction.pillar3a')" :data="pillar3a" />
 
         <TaxThemesSection
@@ -1536,6 +1637,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
             v-if="step === PAYMENTS"
             :public-id="declaration.publicId"
             :filed="declaration.locked"
+            :year="declaration.year"
             :lines="paymentLines"
             @changed="reloadDeclaration"
         />
@@ -1616,7 +1718,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
 
     <TaxExportModal v-model="exportOpen" :saving="saving" :year="exportTarget?.year ?? 0" @choose="chooseExport" />
 
-    <TaxPdfZoneModal v-model="zoneOpen" :file-public-id="readFile" :boxes="zoneItem?.boxes ?? []" :title="zoneItem?.label ?? ''" />
+    <DocumentZoneModal v-model="zoneOpen" :file-public-id="readFile" :boxes="zoneItem?.boxes ?? []" :title="zoneItem?.label ?? ''" />
 
     <TaxFileModal v-model="fileOpen" :saving="saving" :error="error" :year="fileTarget?.year ?? 0" @submit="confirmFile" />
 

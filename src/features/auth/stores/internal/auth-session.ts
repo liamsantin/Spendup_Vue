@@ -16,6 +16,7 @@ import {
 import { useUserSettingsStore } from '@/features/user-settings';
 import { useStepUpStore } from '@/features/auth/stores/step-up-store';
 import { useNotificationsStore } from '@/features/notifications/stores/notifications-store';
+import { stopNotificationsHub } from '@/features/notifications/hub';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
@@ -26,9 +27,11 @@ import { useImportsStore } from '@/features/imports/stores/imports-store';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { useBudgetsStore } from '@/features/budgets/stores/budgets-store';
 import { useSavingsGoalsStore } from '@/features/savings-goals/stores/savings-goals-store';
+import { useLegacyStore } from '@/features/legacy/stores/legacy-store';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import { useRecurringSuggestionsStore } from '@/features/recurring-payments/stores/recurring-suggestions-store';
 import { useFilesStore } from '@/features/files/stores/files-store';
+import { useFileContentIndexStore } from '@/features/files/content-index/content-index-store';
 import { useSubscriptionStore } from '@/features/subscription/stores/subscription-store';
 import { useAssetsStore } from '@/features/assets/stores/assets-store';
 import { useRealEstateStore } from '@/features/real-estate/stores/real-estate-store';
@@ -45,7 +48,6 @@ import { clearCsrfToken, rememberCsrfToken } from '@/features/auth/csrf';
 import { isAuthCookieMode } from '@/utils/helpers/axios-helpers';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { clearDemoSession, isDemoSession, markDemoSession } from '@/features/demo/session';
-import { resetDemoDb } from '@/features/demo/db';
 import { demoMe } from '@/features/demo/user';
 
 export const APP_HOME_ROUTE = '/app';
@@ -204,8 +206,10 @@ export function createAuthSession() {
         clearCsrfToken();
         bootstrapDone = false;
         bootstrapInFlight = null;
+        const wasDemo = isDemoSession();
         clearDemoSession();
-        resetDemoDb();
+        // La base démo n'existe que si la démo a servi : on ne charge le moteur que dans ce cas.
+        if (wasDemo) void import('@/features/demo/db').then((m) => m.resetDemoDb());
         useStepUpStore().reset();
         useUserSettingsStore().reset();
         useNotificationsStore().reset();
@@ -221,7 +225,11 @@ export function createAuthSession() {
         useRecurringSuggestionsStore().reset();
         useBudgetsStore().reset();
         useSavingsGoalsStore().reset();
+        // dossier pour les proches : contenu déchiffré et clé du dossier oubliés avec la session
+        useLegacyStore().reset();
         useFilesStore().reset();
+        // texte des documents gardé pour la recherche : effacé à la déconnexion, comme la clé du Coffre (lot 4, D2)
+        void useFileContentIndexStore().clear();
         useSubscriptionStore().reset();
         useAssetsStore().reset();
         useRealEstateStore().reset();
@@ -280,6 +288,9 @@ export function createAuthSession() {
      */
     /** Session locale « Sacha », sans jeton persistant et sans appel réseau. */
     function enterDemo() {
+        // Passage d'une session réelle à la démo : la connexion SignalR ouverte se reconnecterait avec le jeton
+        // « demo » (négociation en 401). On la coupe avant de changer de jeton.
+        if (!isDemoSession()) void stopNotificationsHub();
         markDemoSession();
         accessToken.value = 'demo';
         refreshToken.value = null;

@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAuthStore } from '@/features/auth';
 import { Form } from 'vee-validate';
 import AuthPasswordField from '@/components/auth/AuthPasswordField.vue';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const authStore = useAuthStore();
 const { t } = useI18n();
@@ -44,7 +47,7 @@ function validate(_values: Record<string, unknown>, { setErrors }: { setErrors: 
 
         <Form v-slot="{ errors, isSubmitting }" @submit="validate">
             <div class="auth-field">
-                <label class="auth-field__label">
+                <label :for="`${fieldId}-username`" class="auth-field__label">
                     <span :class="{ 'text-primary': !!identifierTrimmed && !identifierTrimmed.includes('@') }">{{
                         t('auth.login.username')
                     }}</span>
@@ -52,6 +55,7 @@ function validate(_values: Record<string, unknown>, { setErrors }: { setErrors: 
                     <span :class="{ 'text-primary': identifierTrimmed.includes('@') }">{{ t('auth.login.email') }}</span>
                 </label>
                 <VTextField
+                    :id="`${fieldId}-username`"
                     v-model="identifier"
                     :rules="identifierRules"
                     :placeholder="t('auth.login.identifierPlaceholder')"

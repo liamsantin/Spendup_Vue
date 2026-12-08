@@ -345,6 +345,45 @@ export async function decryptField(dek: CryptoKey, table: string, column: string
     }
 }
 
+/**
+ * Scelle des octets avec une clé AES-GCM et une AAD : `base64url(iv[12] || chiffré || tag[16])`, sans préfixe
+ * (même forme que les DEK emballées). Sert à emballer une clé tierce par la DEK, ou à chiffrer avec une autre clé
+ * que la DEK (dossier pour les proches).
+ * @param key Clé AES-GCM 256.
+ * @param aad AAD en clair (encodée en UTF-8).
+ * @param bytes Octets à sceller (non modifiés).
+ */
+export async function sealBytes(key: CryptoKey, aad: string, bytes: Uint8Array): Promise<string> {
+    const iv = randomBytes(IV_BYTES);
+    const sealed = new Uint8Array(
+        await subtle().encrypt({ name: 'AES-GCM', iv, tagLength: TAG_BITS, additionalData: encoder.encode(aad) }, key, asBuffer(bytes))
+    );
+    return toBase64Url(concat(iv, sealed));
+}
+
+/**
+ * Ouvre des octets scellés par `sealBytes`. Ne lance jamais : `null` si le format, la clé ou l’AAD ne
+ * correspondent pas, ou si le contenu est vide (charge utile minimale de 29 octets, comme côté serveur).
+ * @param key Clé AES-GCM 256.
+ * @param aad AAD attendue.
+ * @param sealed base64url de `iv || chiffré || tag`.
+ */
+export async function openBytes(key: CryptoKey, aad: string, sealed: string): Promise<Uint8Array<ArrayBuffer> | null> {
+    if (!isBase64Url(sealed)) return null;
+    try {
+        const bytes = fromBase64Url(sealed);
+        if (bytes.length < IV_BYTES + TAG_BITS / 8 + 1) return null;
+        const plain = await subtle().decrypt(
+            { name: 'AES-GCM', iv: asBuffer(bytes.subarray(0, IV_BYTES)), tagLength: TAG_BITS, additionalData: encoder.encode(aad) },
+            key,
+            asBuffer(bytes.subarray(IV_BYTES))
+        );
+        return new Uint8Array(plain);
+    } catch {
+        return null;
+    }
+}
+
 /** IBAN normalisé pour l’empreinte : majuscules, sans espaces. */
 export function normalizeIbanForFingerprint(iban: string): string {
     return iban.replace(/\s+/g, '').toUpperCase();

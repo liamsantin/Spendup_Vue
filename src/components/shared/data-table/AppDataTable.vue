@@ -1,7 +1,10 @@
 <script setup lang="ts">
 /**
- * Tableau de liste : en-tête collé au défilement, deux flèches de tri par colonne.
+ * Tableau de liste : une seule `<table>` (en-tête collant), deux flèches de tri par colonne.
+ * Accessibilité : `<caption>`, `scope="col"` et `aria-sort` sur l'en-tête trié (WCAG 1.3.1, 4.1.2).
  */
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useDisplay } from 'vuetify';
 import { ChevronDownIcon, ChevronUpIcon } from 'vue-tabler-icons';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
@@ -23,6 +26,8 @@ export type AppDataTableSort = {
 
 const props = defineProps<{
     columns: AppDataTableColumn[];
+    /** Intitulé du tableau, lu par les lecteurs d'écran (`<caption>` masqué visuellement). */
+    caption?: string;
     sortKey?: string | null;
     sortDirection?: 'asc' | 'desc' | null;
     sortAscLabel?: string;
@@ -35,6 +40,8 @@ const emit = defineEmits<{
     sort: [value: AppDataTableSort];
 }>();
 
+const { t } = useI18n();
+
 function onSort(key: string, direction: 'asc' | 'desc') {
     emit('sort', { key, direction });
 }
@@ -45,80 +52,91 @@ function toggleSort(column: AppDataTableColumn) {
     onSort(column.key, direction);
 }
 
+function ariaSort(column: AppDataTableColumn): 'ascending' | 'descending' | 'none' | undefined {
+    if (!column.sortable) return undefined;
+    if (props.sortKey !== column.key || !props.sortDirection) return 'none';
+    return props.sortDirection === 'asc' ? 'ascending' : 'descending';
+}
+
 const { smAndDown } = useDisplay();
+
+/** Bureau : perfect-scrollbar ; mobile : défilement natif. Une seule table dans les deux cas. */
+const scroller = computed(() =>
+    smAndDown.value
+        ? { is: 'div', attrs: { class: 'app-data-table__scroll app-data-table__scroll--native' } }
+        : { is: 'PerfectScrollbar', attrs: { class: 'app-data-table__scroll', options: PERFECT_SCROLLBAR_OPTIONS } }
+);
 </script>
 
 <template>
     <div class="app-data-table" :style="endWidth ? { '--app-data-table-end': endWidth } : undefined">
-        <table class="app-data-table__head">
-            <colgroup>
-                <col v-for="column in columns" :key="column.key" :style="{ width: column.width }" />
-                <col v-if="$slots['head-end']" class="app-data-table__end-col" />
-            </colgroup>
-            <thead>
-                <tr>
-                    <th
-                        v-for="column in columns"
-                        :key="column.key"
-                        :class="{ 'is-sortable': column.sortable, 'is-right': column.align === 'right' }"
-                    >
-                        <span class="app-data-table__head-cell">
-                            <span v-if="column.sortable" class="app-data-table__arrows">
-                                <button
-                                    type="button"
-                                    class="app-data-table__arrow"
-                                    :class="{ 'is-active': sortKey === column.key && sortDirection === 'asc' }"
-                                    :aria-label="`${column.label}, ${sortAscLabel || 'asc'}`"
-                                    :aria-pressed="sortKey === column.key && sortDirection === 'asc'"
-                                    @click="onSort(column.key, 'asc')"
-                                >
-                                    <ChevronUpIcon :size="10" stroke-width="2.4" />
+        <component
+            :is="scroller.is"
+            v-bind="scroller.attrs"
+            :role="caption ? 'region' : undefined"
+            :aria-label="caption || undefined"
+            :tabindex="caption ? 0 : undefined"
+        >
+            <table class="app-data-table__table">
+                <caption v-if="caption" class="d-sr-only">
+                    {{
+                        caption
+                    }}
+                </caption>
+                <colgroup>
+                    <col v-for="column in columns" :key="column.key" :style="{ width: column.width }" />
+                    <col v-if="$slots['head-end']" class="app-data-table__end-col" />
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th
+                            v-for="column in columns"
+                            :key="column.key"
+                            scope="col"
+                            :aria-sort="ariaSort(column)"
+                            :class="{ 'is-sortable': column.sortable, 'is-right': column.align === 'right' }"
+                        >
+                            <span class="app-data-table__head-cell">
+                                <!-- Raccourcis souris : le bouton du libellé porte la même action au clavier et pour les lecteurs d'écran. -->
+                                <span v-if="column.sortable" class="app-data-table__arrows" aria-hidden="true">
+                                    <button
+                                        type="button"
+                                        tabindex="-1"
+                                        class="app-data-table__arrow"
+                                        :class="{ 'is-active': sortKey === column.key && sortDirection === 'asc' }"
+                                        :title="`${column.label}, ${sortAscLabel || 'asc'}`"
+                                        @click="onSort(column.key, 'asc')"
+                                    >
+                                        <ChevronUpIcon :size="10" stroke-width="2.4" />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        tabindex="-1"
+                                        class="app-data-table__arrow"
+                                        :class="{ 'is-active': sortKey === column.key && sortDirection === 'desc' }"
+                                        :title="`${column.label}, ${sortDescLabel || 'desc'}`"
+                                        @click="onSort(column.key, 'desc')"
+                                    >
+                                        <ChevronDownIcon :size="10" stroke-width="2.4" />
+                                    </button>
+                                </span>
+                                <button v-if="column.sortable" type="button" class="app-data-table__label" @click="toggleSort(column)">
+                                    {{ column.label }}
                                 </button>
-                                <button
-                                    type="button"
-                                    class="app-data-table__arrow"
-                                    :class="{ 'is-active': sortKey === column.key && sortDirection === 'desc' }"
-                                    :aria-label="`${column.label}, ${sortDescLabel || 'desc'}`"
-                                    :aria-pressed="sortKey === column.key && sortDirection === 'desc'"
-                                    @click="onSort(column.key, 'desc')"
-                                >
-                                    <ChevronDownIcon :size="10" stroke-width="2.4" />
-                                </button>
+                                <span v-else class="app-data-table__label">{{ column.label }}</span>
                             </span>
-                            <button v-if="column.sortable" type="button" class="app-data-table__label" @click="toggleSort(column)">
-                                {{ column.label }}
-                            </button>
-                            <span v-else class="app-data-table__label">{{ column.label }}</span>
-                        </span>
-                    </th>
-                    <th v-if="$slots['head-end']" class="app-data-table__end">
-                        <slot name="head-end" />
-                    </th>
-                </tr>
-            </thead>
-        </table>
-        <PerfectScrollbar v-if="!smAndDown" class="app-data-table__scroll" :options="PERFECT_SCROLLBAR_OPTIONS">
-            <table class="app-data-table__rows">
-                <colgroup>
-                    <col v-for="column in columns" :key="column.key" :style="{ width: column.width }" />
-                    <col v-if="$slots['head-end']" class="app-data-table__end-col" />
-                </colgroup>
+                        </th>
+                        <th v-if="$slots['head-end']" scope="col" class="app-data-table__end">
+                            <span class="d-sr-only">{{ t('common.actions') }}</span>
+                            <slot name="head-end" />
+                        </th>
+                    </tr>
+                </thead>
                 <tbody>
                     <slot />
                 </tbody>
             </table>
-        </PerfectScrollbar>
-        <div v-else class="app-data-table__scroll app-data-table__scroll--native">
-            <table class="app-data-table__rows">
-                <colgroup>
-                    <col v-for="column in columns" :key="column.key" :style="{ width: column.width }" />
-                    <col v-if="$slots['head-end']" class="app-data-table__end-col" />
-                </colgroup>
-                <tbody>
-                    <slot />
-                </tbody>
-            </table>
-        </div>
+        </component>
     </div>
 </template>
 
@@ -132,17 +150,6 @@ const { smAndDown } = useDisplay();
     min-height: 0;
     height: 100%;
     font-variant-numeric: tabular-nums;
-}
-
-.app-data-table__head {
-    flex: none;
-    margin-bottom: 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.app-data-table table.app-data-table__head {
-    width: calc(100% - 14px);
-    border-spacing: 0;
 }
 
 .app-data-table__scroll {
@@ -166,9 +173,14 @@ const { smAndDown } = useDisplay();
     text-align: left;
 }
 
+/* en-tête collant : fond opaque, filet en ombre (une bordure collapse ne suit pas le `sticky`) */
 .app-data-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     padding: 0 8px 10px;
-    background: transparent;
+    background: var(--app-data-table-head-bg, var(--bg));
+    box-shadow: inset 0 -1px 0 var(--line);
     font-size: 12.5px;
     font-weight: 400;
     color: var(--gray);
@@ -191,6 +203,16 @@ button.app-data-table__label {
 }
 
 button.app-data-table__label:hover {
+    color: var(--ink);
+}
+
+button.app-data-table__label:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.app-data-table th[aria-sort='ascending'] .app-data-table__label,
+.app-data-table th[aria-sort='descending'] .app-data-table__label {
     color: var(--ink);
 }
 
@@ -240,7 +262,7 @@ button.app-data-table__label:hover {
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--line);
+    color: var(--field-line);
     cursor: pointer;
     line-height: 0;
 }

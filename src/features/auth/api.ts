@@ -4,12 +4,14 @@ import { getDeviceInfo } from '@/features/auth/device';
 import { normalizeAuthDevices } from '@/features/auth/normalizeDevices';
 import type {
     AccessLogPage,
+    AccountExport,
     ApiResponse,
     AuthSession,
     AuthTokens,
     Me,
     RegisterResult,
     StepUpProof,
+    InfomaniakCodeProof,
     SupportCode,
     SupportCodeStatus,
     TransparencyReport,
@@ -54,10 +56,12 @@ function normalizeMe(raw: Me | null | undefined): Me {
     const source = raw as Me & Record<string, unknown>;
     const hasPassword = pickBool(source, 'hasPassword', 'has_password', 'HasPassword');
     const hasGoogle = pickBool(source, 'hasGoogle', 'has_google', 'HasGoogle', 'googleLinked', 'google_linked', 'GoogleLinked');
+    const hasInfomaniak = pickBool(source, 'hasInfomaniak', 'has_infomaniak', 'HasInfomaniak');
     return {
         ...raw,
         ...(hasPassword !== undefined ? { hasPassword } : {}),
-        ...(hasGoogle !== undefined ? { hasGoogle } : {})
+        ...(hasGoogle !== undefined ? { hasGoogle } : {}),
+        ...(hasInfomaniak !== undefined ? { hasInfomaniak } : {})
     };
 }
 
@@ -145,7 +149,7 @@ export const authApi = {
         return authHttp.post<RegisterResult>('/api/auth/register', payload);
     },
 
-    confirmEmail(payload: { email: string; code: string }) {
+    confirmEmail(payload: { email: string; code: string; password: string }) {
         return authHttp.post<null>('/api/auth/confirm-email', payload);
     },
 
@@ -159,6 +163,11 @@ export const authApi = {
 
     google(idToken: string) {
         return authHttp.post<AuthSession>('/api/auth/google', { idToken, ...getDeviceInfo() });
+    },
+
+    /** Connexion Infomaniak : l'API échange le code (secret côté serveur) et ouvre la session. */
+    infomaniak(proof: InfomaniakCodeProof) {
+        return authHttp.post<AuthSession>('/api/auth/infomaniak', { ...proof, ...getDeviceInfo() });
     },
 
     verify2fa(twoFactorToken: string, code: string) {
@@ -380,11 +389,30 @@ export const authApi = {
         );
     },
 
+    unlinkInfomaniak(accessToken: string | null | undefined, currentPassword: string, stepUp?: StepUpProof) {
+        return authHttp.post<null>(
+            '/api/auth/infomaniak/unlink',
+            {
+                currentPassword,
+                ...(stepUp ? { stepUp } : {})
+            },
+            accessToken
+        );
+    },
+
     deleteAccount(
         accessToken: string | null | undefined,
         payload: { currentPassword?: string; googleIdToken?: string; stepUp?: StepUpProof }
     ) {
         return authHttp.delete<null>('/api/auth/account', payload, accessToken);
+    },
+
+    /**
+     * Export des données du compte (art. 28 LPD). Preuve de propriété exigée (`STEP_UP_REQUIRED`), un export par heure.
+     * Les champs du Coffre arrivent chiffrés (`enc:v1:`).
+     */
+    exportAccount(accessToken: string | null | undefined, stepUp?: StepUpProof) {
+        return authHttp.post<AccountExport>('/api/auth/me/export', stepUp ? { stepUp } : {}, accessToken);
     },
 
     /** Le serveur demande une preuve de propriété (`STEP_UP_REQUIRED`) avant de poser un second facteur. */
@@ -396,8 +424,8 @@ export const authApi = {
         return authHttp.post<null>('/api/auth/2fa/enable', { code }, accessToken);
     },
 
-    disable2fa(accessToken: string | null | undefined, code: string) {
-        return authHttp.post<null>('/api/auth/2fa/disable', { code }, accessToken);
+    disable2fa(accessToken: string | null | undefined, code: string, stepUp?: StepUpProof) {
+        return authHttp.post<null>('/api/auth/2fa/disable', { code, stepUp }, accessToken);
     },
 
     /** État du code d’assistance courant (sans le code). */

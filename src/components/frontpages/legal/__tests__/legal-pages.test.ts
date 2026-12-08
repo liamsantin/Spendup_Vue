@@ -1,0 +1,126 @@
+/**
+ * Garde-fous des pages légales (roadmap Conformité, phase 4) : l'éditeur est identifié partout, les destinataires
+ * annoncés correspondent à `sous-traitants.md`, la date de mise à jour vient d'une seule constante.
+ */
+import { describe, expect, it } from 'vitest';
+import dataProtection from '@/views/front-pages/DataProtectionPage.vue?raw';
+import terms from '@/views/front-pages/TermsOfUsePage.vue?raw';
+import legalNotice from '@/views/front-pages/LegalNoticePage.vue?raw';
+import footer from '@/components/frontpages/layout/Footer.vue?raw';
+import routes from '@/router/FrontPagesRoutes.ts?raw';
+import { LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
+
+/** Le formatage replie les phrases sur plusieurs lignes : on compare le texte, espaces normalisés. */
+const flat = (source: string) => source.replace(/\s+/g, ' ');
+const pages = { dataProtection: flat(dataProtection), terms: flat(terms), legalNotice: flat(legalNotice) };
+
+describe('pages légales', () => {
+    it('identifie l’éditeur avec un nom, une adresse postale et une adresse de contact', () => {
+        expect(LEGAL_OPERATOR.name).not.toBe('');
+        expect(LEGAL_OPERATOR.street).not.toBe('');
+        expect(LEGAL_OPERATOR.postalCode).toMatch(/^\d{4}$/);
+        expect(LEGAL_OPERATOR.email).toBe('contact@spendup.ch');
+    });
+
+    it.each(Object.entries(pages))('%s reprend l’éditeur et la date commune', (_, source) => {
+        expect(source).toContain('LEGAL_OPERATOR');
+        expect(source).toContain('LEGAL_LAST_UPDATE');
+        expect(source).not.toMatch(/Dernière mise à jour : [a-zé]+ \d{4}/);
+    });
+
+    it('rend les mentions légales accessibles depuis le pied de page', () => {
+        expect(routes).toContain("path: 'mentions-legales'");
+        expect(footer).toContain("to: '/mentions-legales'");
+    });
+
+    it('annonce les photos de justificatifs, réduites et lues sur l’appareil', () => {
+        const text = pages.dataProtection.replace(/\s+/g, ' ');
+        expect(text).toContain('photos de justificatifs');
+        expect(text).toContain('position GPS comprise');
+        expect(text).toContain('Ni la photo ni le document ne sont envoyés à personne pour cela');
+    });
+
+    it('annonce chaque type de document lu sur l’appareil, et le relevé PDF jamais envoyé (lot 4)', () => {
+        for (const kind of [
+            'facture',
+            'police d’assurance',
+            'certificat de salaire',
+            'relevé de compte',
+            'contrat de prêt',
+            'avis d’exécution',
+            'bail'
+        ])
+            expect(pages.dataProtection).toContain(kind);
+        expect(pages.dataProtection).toContain('le PDF lui-même ne l’est pas');
+    });
+
+    it('annonce le texte gardé sur l’appareil pour la recherche, et quand il est effacé (lot 4, phase 7)', () => {
+        const text = pages.dataProtection.replace(/\s+/g, ' ');
+        expect(text).toContain('son texte est lu et gardé sur votre appareil seulement');
+        expect(text).toContain('chiffré s’il vient de votre Coffre, effacé avec le document et à la déconnexion');
+        expect(text).toContain('Le texte de vos documents lu pour la recherche, effacé à la déconnexion');
+    });
+
+    it('annonce la prise de vue sur l’appareil et le moteur du système dans l’app de bureau (lot 4, phase 8)', () => {
+        expect(pages.dataProtection).toContain('Une page photographiée avec la caméra pour être lue est redressée sur votre appareil');
+        expect(pages.dataProtection).toContain(
+            'la reconnaissance de texte du système d’exploitation, qui travaille elle aussi sur l’appareil'
+        );
+    });
+
+    it('n’annonce que les destinataires réels, avec pays et garantie', () => {
+        expect(pages.dataProtection).not.toContain('Render');
+        expect(pages.dataProtection).toContain('Infomaniak Network SA, en Suisse');
+        expect(pages.dataProtection).toContain('Google LLC, aux États-Unis');
+        expect(pages.dataProtection).toContain('Data Privacy Framework');
+    });
+
+    it('décrit la connexion Infomaniak : déclenchée au clic, données transmises, pas de mot de passe', () => {
+        expect(pages.dataProtection).toContain('Se connecter avec Infomaniak');
+        expect(pages.dataProtection).toContain('Infomaniak nous transmet votre identifiant Infomaniak');
+        expect(pages.dataProtection).toContain('Nous ne recevons pas votre mot de passe Infomaniak');
+        expect(pages.terms).toContain('ou avec Google ou Infomaniak');
+    });
+
+    it('chiffre les durées de conservation des journaux', () => {
+        expect(pages.dataProtection).not.toContain('pour une durée limitée');
+        for (const duration of ['90 jours', '13 mois', '12 mois', '24 mois', '24 heures']) {
+            expect(pages.dataProtection).toContain(duration);
+        }
+    });
+
+    it('annonce la durée de conservation des messages et des demandes (décision du 2026-12-03)', () => {
+        expect(pages.dataProtection).toContain('2 ans après notre');
+        expect(pages.dataProtection).toContain('dernière réponse');
+    });
+
+    it('décrit le cookie de session tel qu’il est', () => {
+        expect(pages.dataProtection).not.toContain('effacée à la fermeture de l’onglet');
+        expect(pages.dataProtection).toContain('jusqu’à');
+        expect(pages.dataProtection).toContain('Un identifiant d’appareil');
+    });
+
+    it('annonce l’export en libre-service là où il existe (roadmap Conformité, phase 7)', () => {
+        expect(pages.dataProtection).toContain('téléchargement direct dans Paramètres, Confidentialité');
+        expect(pages.dataProtection).toContain('un export par heure');
+    });
+
+    it('annonce le chiffrement du dossier pour les proches (roadmap Transmission, phase 1)', () => {
+        expect(pages.dataProtection).toContain(
+            'Le contenu de votre dossier pour vos proches : il est chiffré sur votre appareil avec sa propre clé, elle-même protégée par la clé du Coffre, et nous ne pouvons pas le lire.'
+        );
+    });
+
+    it('annonce que la copie datée des données reprises dans le dossier est chiffrée (roadmap Transmission, phase 2)', () => {
+        expect(pages.dataProtection).toContain(
+            'Cela vaut aussi pour la copie datée des données de votre compte que vous choisissez d’y reprendre.'
+        );
+    });
+
+    it('fixe le droit applicable, le for et la réserve de l’art. 100 CO dans les conditions', () => {
+        expect(pages.terms).toContain('droit suisse');
+        expect(pages.terms).toContain('Le for est');
+        expect(pages.terms).toContain('art. 100 du Code des obligations');
+        expect(pages.terms).toContain('30 jours avant');
+    });
+});

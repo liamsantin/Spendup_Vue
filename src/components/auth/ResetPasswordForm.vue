@@ -5,7 +5,7 @@
  * ré-emballe avec le nouveau mot de passe (`vaultWrap`). Sans code, l’utilisateur confirme explicitement
  * que les champs du Coffre seront perdus avant l’envoi sans `vaultWrap`.
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '@/features/auth';
@@ -17,6 +17,9 @@ import type { VaultResetParams, VaultWrapRequest } from '@/features/vault/types'
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppCheckbox from '@/components/shared/checkbox/AppCheckbox.vue';
 import AuthPasswordField from '@/components/auth/AuthPasswordField.vue';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const route = useRoute();
 const router = useRouter();
@@ -155,8 +158,8 @@ async function submit() {
         <template v-if="showManualToken">
             <AppAlert type="info" class="mb-4">{{ t('auth.resetPassword.manualTokenHint') }}</AppAlert>
             <div class="auth-field">
-                <label class="auth-field__label">{{ t('auth.resetPassword.token') }}</label>
-                <VTextField v-model="token" :rules="tokenRules" hide-details="auto" autocomplete="off" />
+                <label :for="`${fieldId}-token`" class="auth-field__label">{{ t('auth.resetPassword.token') }}</label>
+                <VTextField :id="`${fieldId}-token`" v-model="token" :rules="tokenRules" hide-details="auto" autocomplete="off" />
             </div>
         </template>
 
@@ -177,8 +180,9 @@ async function submit() {
         <template v-if="vaultExists">
             <template v-if="vaultHasRecovery">
                 <div class="auth-field" data-test="reset-vault-recovery">
-                    <label class="auth-field__label">{{ t('auth.resetPassword.vault.codeLabel') }}</label>
+                    <label :for="`${fieldId}-code-label`" class="auth-field__label">{{ t('auth.resetPassword.vault.codeLabel') }}</label>
                     <VTextField
+                        :id="`${fieldId}-code-label`"
                         v-model="recoveryCode"
                         :placeholder="t('auth.resetPassword.vault.codePlaceholder')"
                         hide-details="auto"

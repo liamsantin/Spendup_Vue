@@ -4,7 +4,7 @@
  * Achat / vente / dépôt / retrait : quantité + prix (total auto = q × p, modifiable) ; dividende / frais : total seul.
  * `transactionPublicId` (jambe cash) n'a pas encore de sélecteur : `null` à la création, conservé tel quel en modification.
  */
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, reactive, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
@@ -27,6 +27,23 @@ import { useInstrumentsStore } from '@/features/investments/stores/instruments-s
 import { useInvestmentsStore } from '@/features/investments/stores/investments-store';
 import { OPERATION_NOTES_MAX, OPERATION_TYPES, type InstrumentCurrency, type InvestmentOperation } from '@/features/investments/types';
 import InstrumentPicker from '@/features/investments/components/forms/InstrumentPicker.vue';
+import {
+    applyOperationToForm,
+    matchInstrumentByIsin,
+    operationProposal,
+    pickPortfolioPosition,
+    type OperationProposal
+} from '@/features/investments/document-reading';
+import type { Instrument } from '@/features/investments/types';
+import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import DocumentCapture from '@/features/ocr/components/DocumentCapture.vue';
+import DocumentDemoSample from '@/features/ocr/components/DocumentDemoSample.vue';
+import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
+import { readSecurities } from '@/features/ocr/readers/securities';
+import { useDocumentReading } from '@/features/ocr/useDocumentReading';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 type FieldErrors = Partial<Record<keyof OperationFormFields, string | null>>;
 
@@ -52,7 +69,7 @@ const emit = defineEmits<{
     saved: [operation: InvestmentOperation];
 }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const store = useInvestmentsStore();
 const instruments = useInstrumentsStore();
 const settings = useUserSettingsStore();
@@ -94,6 +111,75 @@ const dateModel = computed({
     }
 });
 
+// --- Lecture d'un avis d'exécution ou d'un relevé de portefeuille (lot 4, phase 6), sur l'appareil seulement.
+type DocumentProposal = { proposal: OperationProposal; instrument: Instrument | null; positions: number };
+const fileInput = ref<HTMLInputElement | null>(null);
+
+/** Instruments connus pour ces ISIN : la première page de la liste, puis une recherche par ISIN manquant (10 au plus). */
+async function knownInstruments(isins: readonly string[]): Promise<Instrument[]> {
+    const known = await instruments.searchForPicker('').catch(() => [] as Instrument[]);
+    for (const isin of isins.filter((value) => !matchInstrumentByIsin(known, value)).slice(0, 10)) {
+        known.push(...(await instruments.searchForPicker(isin).catch(() => [] as Instrument[])));
+    }
+    return known;
+}
+
+const documentReading = useDocumentReading<File, DocumentProposal>(async (file, signal) => {
+    const reading = await readSecurities(file, { locale: locale.value, signal });
+    if (!reading) return null;
+    const isins = reading.kind === 'execution' ? (reading.isin ? [reading.isin] : []) : reading.positions.map((p) => p.isin);
+    const known = await knownInstruments(isins);
+    const selectedIsin = form.instrumentPublicId ? (instruments.findByPublicId(form.instrumentPublicId)?.isin ?? null) : null;
+    const position = reading.kind === 'portfolio' ? pickPortfolioPosition(reading, known, selectedIsin) : null;
+    const proposal = operationProposal(reading, position);
+    if (!proposal) return null;
+    return {
+        proposal,
+        instrument: matchInstrumentByIsin(known, proposal.isin),
+        positions: reading.kind === 'portfolio' ? reading.positions.length : 1
+    };
+});
+
+function pickDocument() {
+    fileInput.value?.click();
+}
+
+function onDocumentPicked(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) void documentReading.read(file);
+}
+
+const documentProposalText = computed(() => {
+    const found = documentReading.result.value;
+    if (!found) return null;
+    const { proposal } = found;
+    const currency = proposal.currency ?? '';
+    const parts: string[] = [t(`investmentsPage.operationTypes.${proposal.type}`)];
+    if (proposal.name) parts.push(proposal.name);
+    if (proposal.isin) parts.push(proposal.isin);
+    if (proposal.quantity !== null && proposal.price !== null)
+        parts.push(`${proposal.quantity} × ${currency} ${proposal.price}`.replace(/\s+/g, ' '));
+    else if (proposal.quantity !== null) parts.push(String(proposal.quantity));
+    if (proposal.total !== null)
+        parts.push(t('investmentsPage.operationForm.read.total', { amount: `${currency} ${proposal.total.toFixed(2)}`.trim() }));
+    if (proposal.date) parts.push(proposal.date);
+    if (found.positions > 1) parts.push(t('investmentsPage.operationForm.read.positions', { n: found.positions }, found.positions));
+    if (!found.instrument) parts.push(t('investmentsPage.operationForm.read.unknownInstrument'));
+    return t('investmentsPage.operationForm.read.found', { values: parts.join(' · ') });
+});
+
+function applyDocument() {
+    const found = documentReading.result.value;
+    if (!found) return;
+    const totalSet = applyOperationToForm(form, found.proposal, found.instrument?.publicId ?? null, today.value, (fees) =>
+        t('investmentsPage.operationForm.read.feesNote', { amount: fees.toFixed(2) })
+    );
+    totalTouched.value = totalSet;
+    documentReading.clear();
+}
+
 function clearErrors() {
     localError.message = null;
     for (const key of Object.keys(fieldErrors) as (keyof OperationFormFields)[]) fieldErrors[key] = null;
@@ -130,7 +216,9 @@ function resetForm() {
 watch(
     () => props.modelValue,
     (value) => {
-        if (value) resetForm();
+        if (!value) return;
+        documentReading.clear();
+        resetForm();
     },
     { immediate: true }
 );
@@ -208,11 +296,42 @@ async function onSave() {
             {{ localError.message }}
         </AppAlert>
 
+        <div v-if="!isEdit" class="inv-read-document">
+            <DocumentReadButton
+                :reading="documentReading.reading.value"
+                :label="t('investmentsPage.operationForm.read.button')"
+                @read="pickDocument"
+            />
+            <DocumentDemoSample kind="execution" :disabled="documentReading.reading.value" @pick="documentReading.read" />
+            <DocumentCapture :disabled="documentReading.reading.value" @pick="documentReading.read" />
+            <span class="inv-read-document__hint">{{ t('investmentsPage.operationForm.read.hint') }}</span>
+            <input
+                ref="fileInput"
+                type="file"
+                accept="image/*,application/pdf"
+                hidden
+                :aria-label="t('investmentsPage.operationForm.read.button')"
+                @change="onDocumentPicked"
+            />
+        </div>
+        <ReadValueHint
+            :reading="documentReading.reading.value"
+            :found="documentProposalText"
+            :failed="documentReading.failed.value"
+            :reading-text="t('ocr.reading')"
+            :nothing-text="t('investmentsPage.operationForm.read.nothing')"
+            @apply="applyDocument"
+            @dismiss="documentReading.clear()"
+        />
+
         <div class="inv-form">
             <div class="inv-form__row">
-                <label class="inv-form__label">{{ t('investmentsPage.operationForm.fields.instrument') }} *</label>
+                <label :for="`${fieldId}-instrument`" class="inv-form__label"
+                    >{{ t('investmentsPage.operationForm.fields.instrument') }} *</label
+                >
                 <div class="inv-form__field">
                     <InstrumentPicker
+                        :id="`${fieldId}-instrument`"
                         v-model="form.instrumentPublicId"
                         :label="t('investmentsPage.operationForm.fields.instrument')"
                         :fallback-label="fallbackInstrumentLabel"
@@ -223,9 +342,10 @@ async function onSave() {
             </div>
 
             <div class="inv-form__row">
-                <label class="inv-form__label">{{ t('investmentsPage.operationForm.fields.type') }} *</label>
+                <label :for="`${fieldId}-type`" class="inv-form__label">{{ t('investmentsPage.operationForm.fields.type') }} *</label>
                 <div class="inv-form__field">
                     <AppSelect
+                        :id="`${fieldId}-type`"
                         :model-value="form.type"
                         :items="typeItems"
                         :label="t('investmentsPage.operationForm.fields.type')"
@@ -238,9 +358,10 @@ async function onSave() {
             </div>
 
             <div class="inv-form__row">
-                <label class="inv-form__label">{{ t('investmentsPage.operationForm.fields.date') }} *</label>
+                <label :for="`${fieldId}-date`" class="inv-form__label">{{ t('investmentsPage.operationForm.fields.date') }} *</label>
                 <div class="inv-form__field">
                     <AppDatePicker
+                        :id="`${fieldId}-date`"
                         v-model="dateModel"
                         :label="t('investmentsPage.operationForm.fields.date')"
                         :max="today"
@@ -350,6 +471,19 @@ async function onSave() {
 </template>
 
 <style scoped>
+.inv-read-document {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+}
+
+.inv-read-document__hint {
+    color: var(--gray);
+    font-size: 13px;
+}
+
 /* grille libellé 170 px | champ (cf. formulaire objectif d'épargne) */
 .inv-form {
     display: flex;

@@ -18,7 +18,7 @@ const lightBase = {
         textPrimary: '#0B0C10',
         textSecondary: '#686B75',
         borderColor: '#ebecef',
-        inputBorder: '#ebecef',
+        inputBorder: '#82858e',
         containerBg: '#ffffff',
         background: '#ffffff',
         hoverColor: '#f4f5f8',

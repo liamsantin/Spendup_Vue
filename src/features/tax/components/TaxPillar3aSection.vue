@@ -1,10 +1,11 @@
 <script setup lang="ts">
-/** « 3a de l'année » : versé, plafonds du canton (profil relu) et restant. Information seulement, jamais une déduction calculée. */
+/** « 3a de l'année » : versé, plafonds (profil relu du canton, sinon plafonds fédéraux) et restant. Information seulement, jamais une déduction calculée. */
 defineOptions({ name: 'TaxPillar3aSection' });
 
 import { useI18n } from 'vue-i18n';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import type { TaxPillar3a } from '@/features/tax/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 defineProps<{
     data: TaxPillar3a;
@@ -14,7 +15,7 @@ const { t, locale } = useI18n();
 const money = useTaxMoney();
 
 function dateLabel(value: string): string {
-    return new Intl.DateTimeFormat(locale.value).format(new Date(`${value}T00:00:00`));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value)).format(new Date(`${value}T00:00:00`));
 }
 </script>
 
@@ -42,6 +43,9 @@ function dateLabel(value: string): string {
             </li>
         </ul>
         <p v-else class="tax-muted">{{ t('taxPage.pillar3a.noLimit') }}</p>
+        <p v-if="data.limitsAvailable && data.limitsOrigin === 'federal'" class="tax-muted" data-test="tax-pillar3a-federal">
+            {{ t('taxPage.pillar3a.federalLimits') }}
+        </p>
         <p class="tax-muted">{{ t('taxPage.pillar3a.certificate') }}</p>
     </section>
 </template>

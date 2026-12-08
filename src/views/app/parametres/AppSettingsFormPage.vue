@@ -69,6 +69,11 @@ const cancelDisabled = computed(() => !!props.loading || !props.dirty);
     min-width: 0;
 }
 
+/* Le champ garde sa hauteur quand la note voisine, plus longue, rend la ligne de la grille plus haute. */
+.settings-form-page :deep(.su-field > .v-input) {
+    flex: 0 0 auto;
+}
+
 .settings-form-page :deep(.su-field__label) {
     display: block;
     margin: 0 0 8px;

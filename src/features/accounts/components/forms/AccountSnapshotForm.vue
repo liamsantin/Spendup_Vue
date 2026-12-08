@@ -9,7 +9,8 @@ defineOptions({ name: 'AccountSnapshotForm' });
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
-import { todayYmd } from '@/features/accounts/format';
+import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import { useTodayYmd } from '@/utils/helpers/today';
 
 export type AccountSnapshotFormFields = {
     balance: number;
@@ -24,12 +25,14 @@ const props = defineProps<{
 
 const { t } = useI18n();
 
-const maxSnapshotDate = computed(() => todayYmd());
+const settings = useUserSettingsStore();
+/** Pas de relevé dans le futur : « aujourd'hui » dans le fuseau des réglages. */
+const maxSnapshotDate = useTodayYmd(() => settings.current.timezone);
 
 const snapshotAtModel = computed({
     get: () => props.form.snapshotAt || null,
     set: (value: string | null) => {
-        props.form.snapshotAt = value ?? todayYmd();
+        props.form.snapshotAt = value ?? maxSnapshotDate.value;
     }
 });
 </script>

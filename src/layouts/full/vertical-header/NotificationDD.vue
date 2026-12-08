@@ -8,6 +8,7 @@ import { resolveNotificationLink, useNotificationsStore } from '@/features/notif
 import type { AppNotification } from '@/features/notifications';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 import { useHeaderMenuOverlay } from './useHeaderMenuOverlay';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const router = useRouter();
@@ -16,10 +17,14 @@ const { scrim, opacity } = useHeaderMenuOverlay();
 const menuOpen = ref(false);
 
 const unreadLabel = computed(() => t('header.notifications.newCount', { count: notifications.unreadCount }));
+/** Le nom reprend le nombre affiché sur la pastille (WCAG 2.5.3). */
+const bellLabel = computed(() =>
+    notifications.hasUnread ? `${t('header.notifications.title')}, ${unreadLabel.value}` : t('header.notifications.title')
+);
 
 function formatCreatedAt(iso: string): string {
     try {
-        return new Intl.DateTimeFormat(locale.value || undefined, {
+        return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), {
             dateStyle: 'short',
             timeStyle: 'short'
         }).format(new Date(iso));
@@ -87,7 +92,7 @@ async function onItemClick(item: AppNotification) {
 <template>
     <v-menu :model-value="menuOpen" :close-on-content-click="false" :scrim="scrim" :opacity="opacity" @update:model-value="onMenuUpdate">
         <template #activator="{ props }">
-            <button type="button" class="su-orb" v-bind="props" :aria-label="t('header.notifications.title')">
+            <button type="button" class="su-orb" v-bind="props" :aria-label="bellLabel">
                 <v-badge class="header-notif-badge" :content="notifications.badgeContent" :model-value="notifications.hasUnread">
                     <BellRingingIcon stroke-width="1.5" :size="20" />
                 </v-badge>

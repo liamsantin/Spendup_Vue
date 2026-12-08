@@ -1,3 +1,4 @@
+import { FILE_KIND_MIME, kindOfMime } from '@/features/files/kinds';
 import { FILE_QUOTA_EXCEEDED_MESSAGE, type FileDto, type FileUsage, type UpdateFileRequest } from '@/features/files/types';
 import { AppError } from '@/utils/errors/app-error';
 import { createPublicId, demoDb } from '@/features/demo/db';
@@ -31,18 +32,19 @@ export function readUploadedFile(body: unknown): File {
     throw new AppError('Fichier manquant.', 400);
 }
 
-export function uploadDemoFile(file: File, preferredId?: string | null): FileDto {
+export function uploadDemoFile(file: File, preferredId?: string | null, family = false): FileDto {
     const db = demoDb();
     if (db.files.length >= DEMO_FILE_MAX) {
         throw new AppError(FILE_QUOTA_EXCEEDED_MESSAGE, 400);
     }
     const name = file.name?.trim() || 'document.pdf';
-    const extension = name.includes('.') ? (name.split('.').pop() ?? 'pdf') : 'pdf';
+    // comme l'API : le type vient du contenu (photo déjà réduite en JPEG par le navigateur), pas du nom
+    const extension = kindOfMime(file.type) ?? 'pdf';
     const created: FileDto = {
         publicId: preferredId?.trim() || createPublicId(),
         nameOriginal: name,
         extension,
-        mimeType: file.type || 'application/pdf',
+        mimeType: FILE_KIND_MIME[extension],
         sizeBytes: file.size,
         sha256Hash: 'ab'.repeat(32),
         source: 'upload',
@@ -54,7 +56,9 @@ export function uploadDemoFile(file: File, preferredId?: string | null): FileDto
         updatedAt: null,
         contentLocation: 'online',
         syncExcluded: false,
-        localDevice: null
+        localDevice: null,
+        isFamily: family && demoDb().family != null,
+        canWithdraw: true
     };
     db.files.unshift(created);
     db.fileBlobs[created.publicId] = file;
@@ -78,7 +82,6 @@ export function updateDemoFile(publicId: string, body: UpdateFileRequest): FileD
     const file = findDemoFile(publicId);
     if (body.nameOriginal?.trim()) {
         file.nameOriginal = body.nameOriginal.trim();
-        file.extension = file.nameOriginal.includes('.') ? (file.nameOriginal.split('.').pop() ?? file.extension) : file.extension;
     }
     if (body.description !== undefined) file.description = body.description;
     if (body.clearDocumentDate) file.documentDate = null;

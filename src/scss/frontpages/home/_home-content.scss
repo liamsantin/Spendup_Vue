@@ -758,6 +758,12 @@ $tax-rule: #cfcfca; // filet un peu plus soutenu que $hairline, lisible sur le f
     }
 }
 
+// 06 Calendrier : même composition que la démo, avec un lien vers le détail ---------------
+.home-calendar .demo__copy .s-actions {
+    align-items: center;
+    gap: 28px;
+}
+
 // Appel final -------------------------------------------------------------------------
 .home-final {
     padding: clamp(96px, 12vw, 176px) 0;

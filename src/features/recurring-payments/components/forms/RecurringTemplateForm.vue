@@ -5,8 +5,9 @@
 /* eslint-disable vue/no-mutating-props -- shared reactive form owned by parent */
 defineOptions({ name: 'RecurringTemplateForm' });
 
-import { computed, ref, watch } from 'vue';
+import { computed, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { PlusIcon, TrashIcon } from 'vue-tabler-icons';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
@@ -20,6 +21,7 @@ import type { RecurringTemplateFormFields } from '@/features/recurring-payments/
 import {
     DEDUCTIBLE_INSURANCE_TYPES,
     INSURANCE_TYPES,
+    RECURRING_PRICE_CHANGES_MAX,
     RECURRING_EXPENSE_NAME_MAX,
     RECURRING_INCOME_NAME_MAX,
     RECURRING_NOTES_MAX,
@@ -31,8 +33,12 @@ import {
 import TagPicker from '@/features/tags/components/forms/TagPicker.vue';
 import TierPicker from '@/features/tiers/components/forms/TierPicker.vue';
 
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
+
 export type RecurringTemplateFormFieldErrors = {
     name?: string | null;
+    paymentReference?: string | null;
     expenseType?: string | null;
     incomeType?: string | null;
     expenseFrequency?: string | null;
@@ -47,6 +53,8 @@ export type RecurringTemplateFormFieldErrors = {
     insuranceGrossPremium?: string | null;
     insurancePremiumSubsidy?: string | null;
     insurancePolicyNumber?: string | null;
+    targetAccountPublicId?: string | null;
+    priceChanges?: string | null;
 };
 
 const props = withDefaults(
@@ -85,6 +93,27 @@ const categoryDefaultType = computed<CategoryType>(() => (isExpense.value ? 'dep
 const showTemplate = computed(() => props.section === 'all' || props.section === 'template');
 const showClassification = computed(() => props.section === 'all' || props.section === 'classification');
 
+/** Virement permanent : compte crédité parmi les autres comptes de même devise. */
+const isTransfer = computed(() => isExpense.value && props.form.expenseType === 'virement');
+const targetAccountItems = computed(() => {
+    const source = accountsStore.accounts.find((item) => item.publicId === props.form.accountPublicId);
+    return props.accountItems.filter((item) => {
+        if (item.value === props.form.accountPublicId) return false;
+        const account = accountsStore.accounts.find((row) => row.publicId === item.value);
+        return !source || !account || account.currency === source.currency;
+    });
+});
+
+function addPriceChange() {
+    if (props.form.priceChanges.length >= RECURRING_PRICE_CHANGES_MAX) return;
+    props.form.priceChanges.push({ effectiveFrom: '', amount: '' });
+}
+
+function onPriceAmountInput(index: number, value: string) {
+    const row = props.form.priceChanges[index];
+    if (row) row.amount = value.replace(/[^\d.,]/g, '');
+}
+
 const categoryCreateOpen = ref(false);
 const categoryCreateName = ref('');
 const paymentMethodCreateOpen = ref(false);
@@ -98,7 +127,17 @@ const canCreatePaymentMethod = computed(() => {
 const startDateModel = computed({
     get: () => props.form.startDate || null,
     set: (value: string | null) => {
+        // Une seule échéance : la date de fin suit la date de début.
+        if (props.form.startDate && props.form.endDate === props.form.startDate) props.form.endDate = value || null;
         props.form.startDate = value ?? '';
+    }
+});
+
+/** Une seule échéance (facture) : la date de fin est la date de début. */
+const oneOffModel = computed({
+    get: () => !!props.form.startDate && props.form.endDate === props.form.startDate,
+    set: (value: boolean) => {
+        props.form.endDate = value ? props.form.startDate || null : null;
     }
 });
 
@@ -189,6 +228,25 @@ function openPaymentMethodCreate(name: string) {
                     hide-details="auto"
                     :error="!!fieldErrors.accountPublicId"
                     :error-messages="fieldErrors.accountPublicId || undefined"
+                />
+            </div>
+        </div>
+        <div v-if="showTemplate && isTransfer" class="recurring-form__row">
+            <label class="recurring-form__label" for="rec-form-target-account"
+                >{{ t('recurrencesPage.form.fields.targetAccount') }} *</label
+            >
+            <div class="recurring-form__field">
+                <AppSelect
+                    id="rec-form-target-account"
+                    v-model="form.targetAccountPublicId"
+                    :items="targetAccountItems"
+                    :disabled="accountLocked"
+                    :label="t('recurrencesPage.form.fields.targetAccount')"
+                    :hint="t('recurrencesPage.form.transferHint')"
+                    persistent-hint
+                    hide-details="auto"
+                    :error="!!fieldErrors.targetAccountPublicId"
+                    :error-messages="fieldErrors.targetAccountPublicId || undefined"
                 />
             </div>
         </div>
@@ -294,9 +352,10 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showTemplate" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.startDate') }} *</label>
+            <label :for="`${fieldId}-start-date`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.startDate') }} *</label>
             <div class="recurring-form__field">
                 <AppDatePicker
+                    :id="`${fieldId}-start-date`"
                     v-model="startDateModel"
                     :label="t('recurrencesPage.form.fields.startDate')"
                     :error="!!fieldErrors.startDate"
@@ -305,9 +364,10 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showTemplate" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.endDate') }}</label>
+            <label :for="`${fieldId}-end-date`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.endDate') }}</label>
             <div class="recurring-form__field">
                 <AppDatePicker
+                    :id="`${fieldId}-end-date`"
                     v-model="endDateModel"
                     clearable
                     :min="form.startDate || undefined"
@@ -315,6 +375,76 @@ function openPaymentMethodCreate(name: string) {
                     :error="!!fieldErrors.endDate"
                     :error-messages="fieldErrors.endDate || undefined"
                 />
+                <v-checkbox
+                    v-if="isExpense"
+                    v-model="oneOffModel"
+                    color="primary"
+                    hide-details
+                    density="compact"
+                    :label="t('recurrencesPage.form.fields.oneOff')"
+                    data-test="rec-form-one-off"
+                />
+            </div>
+        </div>
+        <div v-if="showTemplate && isExpense && !isEdit && form.paymentReference" class="recurring-form__row">
+            <label :for="`${fieldId}-reference`" class="recurring-form__label">{{
+                t('recurrencesPage.form.fields.paymentReference')
+            }}</label>
+            <div class="recurring-form__field">
+                <v-text-field
+                    :id="`${fieldId}-reference`"
+                    v-model="form.paymentReference"
+                    color="primary"
+                    variant="outlined"
+                    hide-details="auto"
+                    spellcheck="false"
+                    :error="!!fieldErrors.paymentReference"
+                    :error-messages="fieldErrors.paymentReference || undefined"
+                    data-test="rec-form-reference"
+                />
+            </div>
+        </div>
+        <div v-if="showTemplate && isExpense" class="recurring-form__row">
+            <span class="recurring-form__label">{{ t('recurrencesPage.form.fields.priceChanges') }}</span>
+            <div class="recurring-form__field recurring-form__prices" data-test="rec-form-prices">
+                <p class="text-caption text-medium-emphasis mb-0">{{ t('recurrencesPage.form.priceChangesHint') }}</p>
+                <div v-for="(row, index) in form.priceChanges" :key="index" class="recurring-form__price">
+                    <AppDatePicker
+                        v-model="row.effectiveFrom"
+                        :min="form.startDate || undefined"
+                        :max="form.endDate || undefined"
+                        :label="t('recurrencesPage.form.priceFrom')"
+                    />
+                    <v-text-field
+                        :model-value="row.amount"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                        inputmode="decimal"
+                        :label="t('recurrencesPage.form.priceAmount')"
+                        @update:model-value="onPriceAmountInput(index, $event)"
+                    />
+                    <button
+                        type="button"
+                        class="su-orb su-orb--danger"
+                        :aria-label="t('recurrencesPage.form.priceRemove')"
+                        @click="form.priceChanges.splice(index, 1)"
+                    >
+                        <TrashIcon :size="16" stroke-width="1.6" />
+                    </button>
+                </div>
+                <p v-if="fieldErrors.priceChanges" class="text-caption text-error mb-0" role="alert">{{ fieldErrors.priceChanges }}</p>
+                <div>
+                    <button
+                        type="button"
+                        class="su-btn su-btn--ghost su-btn--sm"
+                        :disabled="form.priceChanges.length >= RECURRING_PRICE_CHANGES_MAX"
+                        @click="addPriceChange"
+                    >
+                        <PlusIcon :size="16" stroke-width="1.6" />
+                        {{ t('recurrencesPage.form.priceAdd') }}
+                    </button>
+                </div>
             </div>
         </div>
         <template v-if="showTemplate && showInsurance">
@@ -403,16 +533,26 @@ function openPaymentMethodCreate(name: string) {
                 </div>
             </div>
             <div class="recurring-form__row">
-                <label class="recurring-form__label">{{ t('recurrencesPage.form.insurance.renewalDate') }}</label>
+                <label :for="`${fieldId}-renewal-date`" class="recurring-form__label">{{
+                    t('recurrencesPage.form.insurance.renewalDate')
+                }}</label>
                 <div class="recurring-form__field">
-                    <AppDatePicker v-model="insuranceRenewalModel" clearable :label="t('recurrencesPage.form.insurance.renewalDate')" />
+                    <AppDatePicker
+                        :id="`${fieldId}-renewal-date`"
+                        v-model="insuranceRenewalModel"
+                        clearable
+                        :label="t('recurrencesPage.form.insurance.renewalDate')"
+                    />
                 </div>
             </div>
         </template>
         <div v-if="showClassification" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.paymentMethod') }}</label>
+            <label :for="`${fieldId}-payment-method`" class="recurring-form__label">{{
+                t('recurrencesPage.form.fields.paymentMethod')
+            }}</label>
             <div class="recurring-form__field">
                 <AppSelect
+                    :id="`${fieldId}-payment-method`"
                     v-model="form.paymentMethodPublicId"
                     :items="paymentMethodItems"
                     searchable
@@ -427,9 +567,10 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showClassification" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.category') }}</label>
+            <label :for="`${fieldId}-category`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.category') }}</label>
             <div class="recurring-form__field">
                 <AppSelect
+                    :id="`${fieldId}-category`"
                     v-model="form.categoryPublicId"
                     :items="categoryItems"
                     searchable
@@ -442,15 +583,15 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showClassification && isExpense" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.tags') }}</label>
+            <label :for="`${fieldId}-tags`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.tags') }}</label>
             <div class="recurring-form__field">
-                <TagPicker v-model="form.tagPublicIds" />
+                <TagPicker :id="`${fieldId}-tags`" v-model="form.tagPublicIds" />
             </div>
         </div>
         <div v-if="showClassification" class="recurring-form__row">
-            <label class="recurring-form__label">{{ t('recurrencesPage.form.fields.tier') }}</label>
+            <label :for="`${fieldId}-tier`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.tier') }}</label>
             <div class="recurring-form__field">
-                <TierPicker v-model="form.tierPublicId" />
+                <TierPicker :id="`${fieldId}-tier`" v-model="form.tierPublicId" />
             </div>
         </div>
         <div v-if="showClassification" class="recurring-form__row">
@@ -489,6 +630,19 @@ function openPaymentMethodCreate(name: string) {
 </template>
 
 <style scoped>
+.recurring-form__prices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.recurring-form__price {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+}
+
 /* Formulaire de fenêtre modale (maquette 04) : libellé à gauche sur 170 px | champ carré. */
 .recurring-form {
     display: flex;

@@ -134,6 +134,39 @@ $red: #d0021b;
 }
 
 // Trois colonnes de liens : produit, entreprise, légal
+// Langue du site : quatre boutons carrés, la langue courante en noir
+.footer-languages {
+    display: flex;
+    gap: 6px;
+
+    &__option {
+        min-width: 44px;
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid $ink;
+        background: $white;
+        color: $ink;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition:
+            background-color 0.15s ease,
+            color 0.15s ease;
+
+        &:hover,
+        &:focus-visible {
+            background: rgba(17, 17, 17, 0.06);
+        }
+
+        &--active,
+        &--active:hover {
+            background: $ink;
+            color: $white;
+        }
+    }
+}
+
 .footer-columns {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -68,7 +68,11 @@ const emit = defineEmits<{
 .app-choice-list__item:hover,
 .app-choice-list__item:focus-visible {
     background: var(--soft);
-    outline: none;
+}
+
+.app-choice-list__item:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .app-choice-list__item.is-active {

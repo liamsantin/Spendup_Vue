@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 const props = withDefaults(
     defineProps<{
@@ -7,11 +8,14 @@ const props = withDefaults(
         /** Classe optionnelle sur le conteneur (compat / styles ciblés). */
         fieldClass?: string;
         disabled?: boolean;
+        /** Id du libellé visible qui nomme le groupe des 6 cases (WCAG 1.3.1). */
+        labelledby?: string;
     }>(),
     {
         modelValue: '',
         fieldClass: '',
-        disabled: false
+        disabled: false,
+        labelledby: undefined
     }
 );
 
@@ -19,6 +23,8 @@ const emit = defineEmits<{
     'update:modelValue': [value: string];
     complete: [value: string];
 }>();
+
+const { t } = useI18n();
 
 const digits = ref(['', '', '', '', '', '']);
 const inputRefs = ref<(HTMLInputElement | null)[]>([]);
@@ -87,13 +93,20 @@ function onPaste(event: ClipboardEvent) {
 </script>
 
 <template>
-    <div class="d-flex justify-space-between gap-3 mb-2 verification" :class="fieldClass" @paste="onPaste">
+    <div
+        class="d-flex justify-space-between gap-3 mb-2 verification"
+        :class="fieldClass"
+        role="group"
+        :aria-labelledby="labelledby"
+        @paste="onPaste"
+    >
         <VTextField
             v-for="(_, i) in digits"
             :key="i"
             :ref="(el) => setInputRef(el, i)"
             :model-value="digits[i]"
             maxlength="1"
+            :aria-label="t('common.otpDigit', { n: i + 1, total: digits.length })"
             inputmode="numeric"
             autocomplete="one-time-code"
             hide-details

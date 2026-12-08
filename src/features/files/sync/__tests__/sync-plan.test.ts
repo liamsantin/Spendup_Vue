@@ -113,6 +113,8 @@ describe('localFileName', () => {
     it('garde un nom lisible sans caractères interdits, avec un suffixe unique', () => {
         expect(localFileName(id, 'Relevé UBS: mars/2026.pdf', false)).toBe('Relevé UBS mars 2026__0f8e5a2c.pdf');
         expect(localFileName(id, '..pdf', false)).toBe('document__0f8e5a2c.pdf');
+        expect(localFileName(id, 'Ticket Migros.jpg', false, 'jpg')).toBe('Ticket Migros__0f8e5a2c.jpg');
+        expect(localFileName(id, 'Ticket.jpg', true, 'jpg')).toBe(`${id}.spdf`);
         expect(localFileName(id, '.cache', false)).toBe('cache__0f8e5a2c.pdf');
     });
 });

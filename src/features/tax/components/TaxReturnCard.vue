@@ -52,7 +52,8 @@ function onActivate(event: MouseEvent) {
 </script>
 
 <template>
-    <article class="tax-card" role="button" tabindex="0" @click="onActivate" @keydown.enter.prevent="emit('open')">
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- carte cliquable à la souris ; au clavier, le bouton du titre -->
+    <article class="tax-card" @click="onActivate">
         <div class="tax-card__head">
             <p class="tax-card__kicker">{{ item.canton }}</p>
             <div class="tax-card__actions" @click.stop>
@@ -129,7 +130,11 @@ function onActivate(event: MouseEvent) {
                 </v-menu>
             </div>
         </div>
-        <h3 class="tax-card__name">{{ item.name?.trim() ? `${item.name.trim()} · ${item.year}` : item.year }}</h3>
+        <h3 class="tax-card__name">
+            <button type="button" class="su-card-open" @click="emit('open')">
+                {{ item.name?.trim() ? `${item.name.trim()} · ${item.year}` : item.year }}
+            </button>
+        </h3>
         <p class="tax-card__sub">{{ t(`taxPage.statuses.${item.status}`) }}</p>
         <div
             class="su-gauge tax-card__gauge"

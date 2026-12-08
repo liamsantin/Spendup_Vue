@@ -37,7 +37,7 @@ Si le MSI est déjà à jour et que tu ne changes que le front web :
 
 ```bash
 npm run validate
-# puis déployer le web comme d’habitude
+# puis push sur master : le web se déploie tout seul (deploy-web.md)
 ```
 
 Si le build Tauri vient d’être fait sans le script :
@@ -91,6 +91,7 @@ npm run tauri:sync-msi
 - Icônes : `src-tauri/icons/` (remplacer par branding produit avant release store).
 - Prod : l’origine WebView Tauri doit aussi figurer dans `Cors:AllowedOrigins` (souvent `http://tauri.localhost` — vérifier l’origine réelle).
 - Deep links : `spendup://app/friends` (ou `spendup:///app/friends`) → route `/app/friends` si session OK ; 2ᵉ instance Windows/Linux forwardée via single-instance + focus fenêtre.
+- Lecture de documents (lot 4, phase 8) : `src-tauri/src/native_ocr.rs` sert `Windows.Media.Ocr` (commandes `ocr_native_info`, `ocr_native_read`, permission `allow-native-ocr`). Une langue n'est lue par le moteur du système que si son pack de langue Windows est installé ; sinon, et hors Windows, tesseract.js. Test réel à la main : `cargo test --lib native_ocr -- --ignored --nocapture` avec `NATIVE_OCR_SAMPLE` (pixels gris bruts) et `NATIVE_OCR_SIZE` (`<largeur>x<hauteur>`).
 - CSP : `app.security.csp` (prod) et `devCsp` (HMR) dans `src-tauri/tauri.conf.json` — alignées sur `src/security/csp.ts`, avec `ipc:` / `asset:` requis par Tauri.
 - MSI non signé : SmartScreen peut afficher « Éditeur inconnu » au premier lancement.
 - Preview MSI : voir [Tester le téléchargement en local](#tester-le-téléchargement-en-local-preview-vs-dev) — `preview` = `dist/`, pas `public/`.

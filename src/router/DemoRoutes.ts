@@ -1,13 +1,20 @@
 import type { RouteRecordRaw } from 'vue-router';
 import AppRoutes from './AppRoutes';
+import { DEMO_PREFIX } from '@/features/demo/session';
 
 /** Pages ouvrables dans la démo. Le reste affiche une invitation à créer un compte. */
 const OPEN_DEMO_PATHS = new Set([
     '',
     'calendrier',
+    'parametres/calendrier',
     'friends',
+    'foyer',
+    'foyer/rejoindre/:code',
     'finances/comptes',
+    'finances/comptes/:publicId',
     'finances/transactions',
+    'finances/mois',
+    'planning/previsions',
     'finances/imports',
     'finances/imports/modeles',
     'finances/imports/:publicId',
@@ -24,6 +31,7 @@ const OPEN_DEMO_PATHS = new Set([
     'gestion/tiers/:publicId?',
     'planning/budgets/:publicId?',
     'planning/objectifs/:publicId?',
+    'planning/dossier-proches',
     'patrimoine',
     'patrimoine/actifs/:publicId?',
     'patrimoine/immobilier/:publicId?',
@@ -31,7 +39,7 @@ const OPEN_DEMO_PATHS = new Set([
     'patrimoine/dettes/prets/:publicId?',
     'patrimoine/dettes/amis/:publicId?',
     'patrimoine/dettes/:publicId?',
-    'analyses/impots/:publicId?'
+    'planning/impots/:publicId?'
 ]);
 
 function toDemoChild(child: RouteRecordRaw): RouteRecordRaw {
@@ -47,9 +55,9 @@ function toDemoChild(child: RouteRecordRaw): RouteRecordRaw {
     };
 }
 
-/** Même shell que `/app`, préfixe `/demo`. */
+/** Même shell que `/app`, préfixe `/demo` (aucun préfixe sur demo.spendup.ch). */
 const DemoRoutes: RouteRecordRaw = {
-    path: '/demo',
+    path: DEMO_PREFIX || '/',
     meta: { requiresAuth: true, demo: true },
     component: () => import('@/layouts/full/FullLayout.vue'),
     children: (AppRoutes.children ?? []).map(toDemoChild)

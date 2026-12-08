@@ -1,11 +1,13 @@
 <template>
     <a class="skip-link" href="#main-content">{{ t('common.skipToContent') }}</a>
     <RouterView />
+    <AppAnnouncer />
 </template>
 
 <script setup lang="ts">
 import { RouterView } from 'vue-router';
 import { useI18n } from 'vue-i18n';
+import AppAnnouncer from '@/components/shared/a11y/AppAnnouncer.vue';
 
 const { t } = useI18n();
 </script>

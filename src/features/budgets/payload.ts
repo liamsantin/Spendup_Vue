@@ -2,9 +2,11 @@ import { parseAccountAmount } from '@/features/accounts/format';
 import { emptyToNull, isBudgetCurrency, isBudgetPeriode, isDuplicateBudgetScope, isValidYmd } from '@/features/budgets/format';
 import {
     BUDGET_NAME_MAX,
+    BUDGET_ROLLOVERS,
     type Budget,
     type BudgetCurrency,
     type BudgetPeriode,
+    type BudgetRollover,
     type CreateBudgetPayload,
     type UpdateBudgetPayload
 } from '@/features/budgets/types';
@@ -22,7 +24,8 @@ export type BudgetPayloadErrorCode =
     | 'currencyInvalid'
     | 'currencyLocked'
     | 'scopeDuplicate'
-    | 'categoryTypeInvalid';
+    | 'categoryTypeInvalid'
+    | 'rolloverInvalid';
 
 export type BudgetFormFields = {
     name: string;
@@ -33,6 +36,10 @@ export type BudgetFormFields = {
     isActive: boolean;
     categoryPublicId: string;
     currency: BudgetCurrency | '';
+    /** Report du reste d'une période sur la suivante (lot 3d). */
+    rollover: BudgetRollover;
+    /** Budget commun du foyer (création seulement). Catégorie du foyer, ou aucune. */
+    family?: boolean;
 };
 
 export type BuildBudgetPayloadOk<T> = { ok: true; payload: T };
@@ -40,7 +47,7 @@ export type BuildBudgetPayloadFail = { ok: false; code: BudgetPayloadErrorCode; 
 export type BuildBudgetPayloadResult<T> = BuildBudgetPayloadOk<T> | BuildBudgetPayloadFail;
 
 export type BudgetPayloadContext = {
-    knownBudgets?: readonly Pick<Budget, 'publicId' | 'periode' | 'startDate' | 'categoryPublicId'>[];
+    knownBudgets?: readonly (Pick<Budget, 'publicId' | 'periode' | 'startDate' | 'categoryPublicId'> & Pick<Partial<Budget>, 'isFamily'>)[];
     excludePublicId?: string | null;
     /** Devise figée à la création — obligatoire en PUT. */
     lockedCurrency?: BudgetCurrency | null;
@@ -63,7 +70,9 @@ export function emptyBudgetFormFields(
         endDate: null,
         isActive: true,
         categoryPublicId: '',
-        currency: defaults.currency ?? ''
+        currency: defaults.currency ?? '',
+        rollover: 'aucun',
+        family: false
     };
 }
 
@@ -76,7 +85,9 @@ export function budgetToFormFields(budget: Budget): BudgetFormFields {
         endDate: budget.endDate,
         isActive: budget.isActive,
         categoryPublicId: budget.categoryPublicId ?? '',
-        currency: budget.currency
+        currency: budget.currency,
+        rollover: budget.rollover ?? 'aucun',
+        family: budget.isFamily === true
     };
 }
 
@@ -94,6 +105,7 @@ function commonFields(
           endDate: string | null;
           isActive: boolean;
           categoryPublicId: string | null;
+          rollover: BudgetRollover;
       } {
     const name = fields.name.trim();
     if (!name) return fail('nameRequired', 'name');
@@ -115,6 +127,7 @@ function commonFields(
         if (endDate < startDate) return fail('endDateBeforeStart', 'endDate');
     }
 
+    // budget du foyer : catégorie du foyer, ou aucune (enveloppe). Le tri personnel / foyer est fait par l'écran.
     const categoryPublicId = emptyToNull(fields.categoryPublicId);
     if (categoryPublicId && context.categoryTypes) {
         const type = context.categoryTypes.get(categoryPublicId);
@@ -123,7 +136,12 @@ function commonFields(
         }
     }
 
-    if (isDuplicateBudgetScope(fields.periode, startDate, categoryPublicId, context.knownBudgets ?? [], context.excludePublicId)) {
+    const rollover = fields.rollover ?? 'aucun';
+    if (!BUDGET_ROLLOVERS.includes(rollover)) return fail('rolloverInvalid', 'rollover');
+
+    // unicité par périmètre : budgets personnels d'un côté, budgets du foyer de l'autre
+    const known = (context.knownBudgets ?? []).filter((b) => (b.isFamily === true) === (fields.family === true));
+    if (isDuplicateBudgetScope(fields.periode, startDate, categoryPublicId, known, context.excludePublicId)) {
         return fail('scopeDuplicate', 'periode');
     }
 
@@ -135,7 +153,8 @@ function commonFields(
         startDate,
         endDate,
         isActive: fields.isActive !== false,
-        categoryPublicId
+        categoryPublicId,
+        rollover
     };
 }
 
@@ -163,7 +182,9 @@ export function buildCreateBudgetPayload(
             endDate: common.endDate,
             isActive: common.isActive,
             categoryPublicId: common.categoryPublicId,
-            currency
+            currency,
+            rollover: common.rollover,
+            ...(fields.family ? { family: true } : {})
         }
     };
 }
@@ -190,7 +211,8 @@ export function buildUpdateBudgetPayload(
             endDate: common.endDate,
             isActive: common.isActive,
             categoryPublicId: common.categoryPublicId,
-            currency: locked
+            currency: locked,
+            rollover: common.rollover
         }
     };
 }
@@ -204,5 +226,6 @@ export function isBudgetFormDirty(budget: Budget, fields: BudgetFormFields): boo
     if (emptyToNull(fields.endDate) !== emptyToNull(budget.endDate)) return true;
     if (fields.isActive !== budget.isActive) return true;
     if (emptyToNull(fields.categoryPublicId) !== emptyToNull(budget.categoryPublicId)) return true;
+    if ((fields.rollover ?? 'aucun') !== (budget.rollover ?? 'aucun')) return true;
     return false;
 }

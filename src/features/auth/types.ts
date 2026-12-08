@@ -6,11 +6,35 @@ export type ApiResponse<T> = {
     details?: unknown;
 };
 
+/** Une ligne de l'export de compte : colonnes sous leur nom SQL. */
+export type AccountExportRow = Record<string, unknown>;
+
+/**
+ * Export de compte (`POST /api/auth/me/export`, art. 28 LPD) : tables et colonnes sous leur nom SQL, champs du Coffre
+ * encore chiffrés (`enc:v1:`).
+ */
+export type AccountExport = {
+    format: string;
+    version: number;
+    generatedAt: string;
+    user: AccountExportRow;
+    tables: Record<string, AccountExportRow[]>;
+};
+
+/** Code d'autorisation Infomaniak (flux par code avec PKCE), échangé par l'API. */
+export type InfomaniakCodeProof = {
+    code: string;
+    codeVerifier: string;
+    redirectUri: string;
+    nonce: string;
+};
+
 /** Preuve fraîche pour actions sensibles (P1 step-up). */
 export type StepUpProof = {
     password?: string;
     otp?: string;
     googleIdToken?: string;
+    infomaniak?: InfomaniakCodeProof;
 };
 
 export type StepUpRequiredDetails = {
@@ -18,6 +42,8 @@ export type StepUpRequiredDetails = {
     requiresOtp: boolean;
     requiresGoogleIdToken: boolean;
     acceptedMethods: string[];
+    /** Compte lié à Infomaniak sans mot de passe : un code Infomaniak suffit (ou le jeton Google si demandé aussi). */
+    requiresInfomaniak?: boolean;
 };
 
 export type AuthSession = {
@@ -72,6 +98,8 @@ export type Me = {
     hasPassword?: boolean | null;
     /** Compte lié à Google (GIS). */
     hasGoogle?: boolean | null;
+    /** Compte lié à Infomaniak (OpenID Connect). */
+    hasInfomaniak?: boolean | null;
 };
 
 /** Corps soft de `PUT /api/auth/profile` — `null` = vider le champ. Photo hors scope. */
@@ -210,9 +238,6 @@ export type AuthDevice = {
     browser?: string | null;
     os?: string | null;
     ipAddress?: string | null;
-    country?: string | null;
-    city?: string | null;
-    region?: string | null;
     createdAt?: string | null;
     firstSeenAt?: string | null;
     lastSeenAt?: string | null;

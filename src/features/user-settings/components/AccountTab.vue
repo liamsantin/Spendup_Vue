@@ -68,11 +68,13 @@ const emailChange = useAccountEmailChange({ accountSuccess, accountError });
 const passwordChange = useAccountPasswordChange({ accountSuccess, accountError });
 const deletion = useAccountDeletion();
 const unlinkGoogle = useAccountUnlinkGoogle({ accountSuccess, accountError });
+const unlinkInfomaniak = useAccountUnlinkGoogle({ accountSuccess, accountError }, 'infomaniak');
 
 const displayUsername = computed(() => username.value || '—');
 const displayEmail = computed(() => emailChange.currentEmail || '—');
 const showAccountPasswordField = computed(() => !!username.value.trim());
 const canUnlinkGoogle = computed(() => auth.user?.hasGoogle === true && auth.user?.hasPassword === true);
+const canUnlinkInfomaniak = computed(() => auth.user?.hasInfomaniak === true && auth.user?.hasPassword === true);
 
 defineExpose({
     saveProfile: profile.requestSaveProfile,
@@ -131,12 +133,14 @@ defineExpose({
                 :pending-email="emailChange.pendingEmail"
                 :show-password-field="showAccountPasswordField"
                 :can-unlink-google="canUnlinkGoogle"
+                :can-unlink-infomaniak="canUnlinkInfomaniak"
                 :success="accountSuccess"
                 :error="accountError"
                 @edit-username="usernameChange.openUsernameModal"
                 @edit-email="emailChange.openEmailModal"
                 @edit-password="passwordChange.openPasswordModal"
                 @unlink-google="unlinkGoogle.openUnlinkGoogleModal"
+                @unlink-infomaniak="unlinkInfomaniak.openUnlinkGoogleModal"
                 @confirm-pending-email="
                     router.push({ path: '/auth/confirm-email-change', query: { email: emailChange.pendingEmail, from: 'app' } })
                 "
@@ -176,6 +180,7 @@ defineExpose({
             :saving="emailChange.emailSaving"
             :show-email-password="emailChange.showEmailPassword"
             :show-email-google="emailChange.showEmailGoogle"
+            :show-email-infomaniak-hint="emailChange.showEmailInfomaniakHint"
             :can-submit="emailChange.canSubmitEmailChange"
             @submit="emailChange.submitEmailChange"
             @google-credential="emailChange.onEmailGoogleCredential"
@@ -200,6 +205,15 @@ defineExpose({
             v-model:error="unlinkGoogle.unlinkGoogleError"
             :saving="unlinkGoogle.unlinkGoogleSaving"
             @submit="unlinkGoogle.submitUnlinkGoogle"
+        />
+
+        <UnlinkGoogleModal
+            v-model:open="unlinkInfomaniak.unlinkGoogleOpen"
+            v-model:password="unlinkInfomaniak.unlinkGooglePassword"
+            v-model:error="unlinkInfomaniak.unlinkGoogleError"
+            provider="infomaniak"
+            :saving="unlinkInfomaniak.unlinkGoogleSaving"
+            @submit="unlinkInfomaniak.submitUnlinkGoogle"
         />
 
         <AppConfirmationModal
@@ -232,6 +246,7 @@ defineExpose({
             :saving="deletion.deleteSaving"
             :show-delete-google="deletion.showDeleteGoogle"
             :show-delete-password="deletion.showDeletePassword"
+            :confirm-with-infomaniak="deletion.confirmWithInfomaniak"
             :can-submit="deletion.canSubmitDelete"
             @submit="deletion.submitDeleteAccount"
             @google-credential="deletion.onDeleteGoogleCredential"

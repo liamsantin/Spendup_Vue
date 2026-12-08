@@ -1,6 +1,14 @@
 import { computed, ref } from 'vue';
 import { createResourceCache } from '@/utils/helpers/resource-cache';
-import { involvedAccountPublicIds, matchesTransactionSearch, normalizeTransaction, sortTransactions } from '@/features/transactions/format';
+import { amountInFilterRange } from '@/components/shared/dropdown-filter/amount-range';
+import {
+    involvedAccountPublicIds,
+    isTransactionSort,
+    matchesTransactionSearch,
+    normalizeTransaction,
+    sortTransactions,
+    type TransactionSort
+} from '@/features/transactions/format';
 import { withoutTagPublicId } from '@/features/tags/format';
 import {
     TRANSACTION_PAGE_SIZE_DEFAULT,
@@ -23,6 +31,15 @@ export type TransactionsListQuery = {
     type: TransactionType | null;
     from: string | null;
     to: string | null;
+    minAmount: number | null;
+    maxAmount: number | null;
+    paymentMethodPublicId: string | null;
+    budgetPublicId: string | null;
+    /** `in` ou `out` ; null hors filtre budget. */
+    budgetScope: 'in' | 'out' | null;
+    savingsGoalPublicId: string | null;
+    /** null = tri par défaut (date décroissante). */
+    sort: TransactionSort | null;
     /** Recherche serveur normalisée (trim, tronquée à 100). */
     search: string | null;
 };
@@ -38,8 +55,19 @@ export const EMPTY_LIST_QUERY: TransactionsListQuery = {
     type: null,
     from: null,
     to: null,
+    minAmount: null,
+    maxAmount: null,
+    paymentMethodPublicId: null,
+    budgetPublicId: null,
+    budgetScope: null,
+    savingsGoalPublicId: null,
+    sort: null,
     search: null
 };
+
+function finiteOrNull(value: number | null | undefined): number | null {
+    return value != null && Number.isFinite(value) ? value : null;
+}
 
 export function normalizeListQuery(query: ListTransactionsQuery = {}): TransactionsListQuery {
     return {
@@ -53,6 +81,13 @@ export function normalizeListQuery(query: ListTransactionsQuery = {}): Transacti
         type: query.type ?? null,
         from: query.from?.trim() || null,
         to: query.to?.trim() || null,
+        minAmount: finiteOrNull(query.minAmount),
+        maxAmount: finiteOrNull(query.maxAmount),
+        paymentMethodPublicId: query.paymentMethodPublicId?.trim() || null,
+        budgetPublicId: query.budgetPublicId?.trim() || null,
+        budgetScope: query.budgetPublicId?.trim() ? (query.budgetScope === 'out' ? 'out' : 'in') : null,
+        savingsGoalPublicId: query.savingsGoalPublicId?.trim() || null,
+        sort: query.sort && query.sort !== 'dateDesc' ? query.sort : null,
         search: query.search?.trim().slice(0, TRANSACTION_SEARCH_MAX) || null
     };
 }
@@ -68,8 +103,33 @@ export function listCacheKey(query: TransactionsListQuery): string {
     const recInc = query.recurringIncomePublicId || 'all';
     const asset = query.assetPublicId || 'all';
     const type = query.type || 'all';
+    const min = query.minAmount ?? '-';
+    const max = query.maxAmount ?? '-';
+    const method = query.paymentMethodPublicId || 'all';
+    const budget = query.budgetPublicId ? `${query.budgetPublicId}~${query.budgetScope ?? 'in'}` : 'all';
+    const goal = query.savingsGoalPublicId || 'all';
+    const sort = query.sort || 'dateDesc';
     // `search` en dernier : il peut contenir des « : » (reconstitué par `parseListCacheKey`).
-    return `list:${account}:${from}:${to}:${category}:${tag}:${tier}:${recExp}:${recInc}:${asset}:${type}:${query.search ?? ''}`;
+    return `list:${account}:${from}:${to}:${category}:${tag}:${tier}:${recExp}:${recInc}:${asset}:${type}:${min}:${max}:${method}:${budget}:${goal}:${sort}:${query.search ?? ''}`;
+}
+
+/** Filtres serveur ajoutés par C-F4, à repasser tels quels à l’API (chargement, « Charger plus », rechargements). */
+export function serverListFilters(query: TransactionsListQuery): ListTransactionsQuery {
+    return {
+        minAmount: query.minAmount ?? undefined,
+        maxAmount: query.maxAmount ?? undefined,
+        paymentMethodPublicId: query.paymentMethodPublicId ?? undefined,
+        budgetPublicId: query.budgetPublicId ?? undefined,
+        budgetScope: query.budgetScope ?? undefined,
+        savingsGoalPublicId: query.savingsGoalPublicId ?? undefined,
+        sort: query.sort ?? undefined
+    };
+}
+
+function amountPart(raw: string | undefined): number | null {
+    if (!raw || raw === '-') return null;
+    const value = Number(raw);
+    return Number.isFinite(value) ? value : null;
 }
 
 export function parseListCacheKey(key: string): TransactionsListQuery {
@@ -85,7 +145,14 @@ export function parseListCacheKey(key: string): TransactionsListQuery {
         recurringIncomePublicId: !parts[8] || parts[8] === 'all' ? null : parts[8],
         assetPublicId: !parts[9] || parts[9] === 'all' ? null : parts[9],
         type: !parts[10] || parts[10] === 'all' ? null : (parts[10] as TransactionType),
-        search: parts.slice(11).join(':') || null
+        minAmount: amountPart(parts[11]),
+        maxAmount: amountPart(parts[12]),
+        paymentMethodPublicId: !parts[13] || parts[13] === 'all' ? null : parts[13],
+        budgetPublicId: !parts[14] || parts[14] === 'all' ? null : (parts[14].split('~')[0] ?? null),
+        budgetScope: !parts[14] || parts[14] === 'all' ? null : parts[14].split('~')[1] === 'out' ? 'out' : 'in',
+        savingsGoalPublicId: !parts[15] || parts[15] === 'all' ? null : parts[15],
+        sort: parts[16] && parts[16] !== 'dateDesc' && isTransactionSort(parts[16]) ? parts[16] : null,
+        search: parts.slice(17).join(':') || null
     };
 }
 
@@ -108,6 +175,12 @@ function queryMatchesTransaction(query: TransactionsListQuery, tx: Transaction):
     if (query.recurringIncomePublicId && tx.recurringIncomePublicId !== query.recurringIncomePublicId) return false;
     if (query.assetPublicId && tx.assetPublicId !== query.assetPublicId) return false;
     if (query.type && tx.type !== query.type) return false;
+    if (query.paymentMethodPublicId && tx.paymentMethodPublicId !== query.paymentMethodPublicId) return false;
+    if (query.savingsGoalPublicId && tx.savingsGoalPublicId !== query.savingsGoalPublicId) return false;
+    if ((query.minAmount != null || query.maxAmount != null) && !amountInFilterRange(tx.amount, query.minAmount, query.maxAmount)) {
+        return false;
+    }
+    // le budget n’est pas vérifié ici (période et périmètre côté serveur) : la liste filtre l’affichage (`TransactionsTimeline`)
     // `search` n’est pas vérifié ici : le serveur cherche aussi dans les noms liés (tiers, catégorie, tags…),
     // qu’on ne connaît pas toujours localement. Voir `upsertItem`.
     return true;

@@ -177,6 +177,8 @@ export type AssetFormFields = {
     savingsAccount: SavingsAccountFormFields;
     other: OtherFormFields;
     realEstate: RealEstateFormFields;
+    /** Création : bien du foyer. Ignoré à l'édition. */
+    family: boolean;
 };
 
 export type AssetPayloadContext = {
@@ -270,7 +272,8 @@ export function emptyAssetFormFields(defaults: { type?: AssetType | ''; currency
         valuableItem: emptyValuableItemFormFields(),
         savingsAccount: emptySavingsAccountFormFields(),
         other: emptyOtherFormFields(),
-        realEstate: emptyRealEstateFormFields()
+        realEstate: emptyRealEstateFormFields(),
+        family: false
     };
 }
 
@@ -652,6 +655,7 @@ export function buildCreateAssetPayload(
             acquisitionPrice: common.acquisitionPrice,
             description: common.description,
             notes: common.notes,
+            family: fields.family,
             ...details.value
         }
     };

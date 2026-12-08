@@ -8,3 +8,7 @@ _template
 src-tauri/target
 src-tauri/gen
 public/downloads
+# Généré par l’API (npm run sync:demo-fixtures)
+src/features/demo/fixtures
+# Généré par scripts/build-ocr-corpus.mjs
+src/features/ocr/__tests__/corpus

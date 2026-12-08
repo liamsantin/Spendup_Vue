@@ -10,10 +10,11 @@ import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { useAuthStore } from '@/features/auth';
-import { formatAccountBalance, formatSnapshotDate } from '@/features/accounts/format';
+import { formatAccountBalance, formatSnapshotDate, snapshotBalanceDiff, withAmountSign } from '@/features/accounts/format';
 import { canManageShares, canRestoreAccount, isSharedAccount } from '@/features/accounts/rights';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import type { Account, AccountBalanceSnapshot } from '@/features/accounts/types';
+import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import AccountSnapshotAddModal from '@/features/accounts/components/modals/AccountSnapshotAddModal.vue';
 import AccountBalanceSnapshotItem from '@/features/accounts/components/panels/AccountBalanceSnapshotItem.vue';
 
@@ -26,6 +27,7 @@ const { t, locale } = useI18n();
 const { smAndDown } = useDisplay();
 const store = useAccountsStore();
 const auth = useAuthStore();
+const settings = useUserSettingsStore();
 
 const formOpen = ref(false);
 const editTarget = ref<AccountBalanceSnapshot | null>(null);
@@ -53,10 +55,7 @@ const latestSnapshot = computed(() => store.balanceSnapshots[0] ?? null);
 const showAuthors = computed(() => isSharedAccount(props.account, store.shares));
 const canRestore = computed(() => canRestoreAccount(props.account));
 
-const balanceDiff = computed(() => {
-    if (!latestSnapshot.value || props.account.currentBalance == null) return null;
-    return props.account.currentBalance - latestSnapshot.value.balance;
-});
+const balanceDiff = computed(() => snapshotBalanceDiff(latestSnapshot.value, props.account.currentBalance));
 
 const isMatched = computed(() => balanceDiff.value !== null && Math.abs(balanceDiff.value) < 0.005);
 
@@ -79,7 +78,7 @@ const diffTone = computed(() => {
 });
 
 function formatDate(value: string) {
-    return formatSnapshotDate(value, locale.value);
+    return formatSnapshotDate(value, locale.value, settings.current.timezone);
 }
 
 function authorLabel(snapshot: AccountBalanceSnapshot) {
@@ -243,7 +242,9 @@ async function onLoadMore() {
                                 {{ formatAccountBalance(0, account.currency, locale) }}
                             </template>
                             <template v-else>
-                                {{ balanceDiff >= 0 ? '+' : '' }}{{ formatAccountBalance(balanceDiff, account.currency, locale) }}
+                                {{
+                                    withAmountSign(balanceDiff >= 0 ? '+' : '', formatAccountBalance(balanceDiff, account.currency, locale))
+                                }}
                             </template>
                         </p>
                         <p class="su-fig__note">{{ t('comptesPage.snapshots.diff') }}</p>

@@ -39,6 +39,8 @@ import type {
     UpsertTaxEntryPayload
 } from '@/features/tax/types';
 import { createPublicId, demoDb } from '@/features/demo/db';
+import { demoLegalParameters } from '@/features/demo/legal-parameters';
+import type { TaxProvision } from '@/features/tax/provision';
 
 type TaxBucket = 'income' | 'deduction' | 'asset' | 'liability' | 'none';
 
@@ -76,6 +78,8 @@ export type DemoTaxReturn = {
     corrections?: TaxCorrection[];
     civilStatus?: TaxCivilStatus | null;
     taxationMode?: TaxationMode;
+    joint?: string | null;
+    partnerPublicId?: string | null;
     /** Tranches d'impôt saisies. Absentes des démos plus anciennes. */
     installments?: DemoInstallment[];
     /** Documents de l'administration (décision, décomptes). */
@@ -381,7 +385,9 @@ function toResponse(tax: DemoTaxReturn): TaxReturn {
         civilStatus: tax.civilStatus ?? null,
         taxationMode: tax.taxationMode ?? 'ordinaire',
         profile: demoProfile(tax.canton, tax.year, isLocked(tax)),
-        federalProfile: demoProfile('CH', tax.year, isLocked(tax))
+        federalProfile: demoProfile('CH', tax.year, isLocked(tax)),
+        joint: tax.joint ?? null,
+        partnerPublicId: tax.partnerPublicId ?? null
     };
 }
 
@@ -432,25 +438,10 @@ function toListItem(tax: DemoTaxReturn): TaxReturnListItem {
         lineCount: CATALOGUE.length,
         checklistReceived: tax.checklist.map(toChecklistItem(tax)).filter((item) => item.received).length,
         checklistTotal: tax.checklist.length,
-        locked: isLocked(tax)
+        locked: isLocked(tax),
+        joint: tax.joint ?? null,
+        partnerPublicId: tax.partnerPublicId ?? null
     };
-}
-
-function annualFactor(frequency: string): number | null {
-    switch (frequency) {
-        case 'hebdomadaire':
-            return 52;
-        case 'mensuelle':
-            return 12;
-        case 'trimestrielle':
-            return 4;
-        case 'semestrielle':
-            return 2;
-        case 'annuelle':
-            return 1;
-        default:
-            return null;
-    }
 }
 
 function incomeCode(type: string): string | null {
@@ -475,6 +466,75 @@ function incomeCode(type: string): string | null {
         default:
             return null;
     }
+}
+
+/** Nombre d'échéances d'une série tombant dans l'année, entre sa date de début et sa date de fin (comme l'API). */
+function duesInYear(startDate: string, endDate: string | null, frequency: string, year: number): number {
+    const months: Record<string, number> = { mensuel: 1, trimestriel: 3, semestriel: 6, annuel: 12 };
+    const from = `${year}-01-01`;
+    const to = endDate && endDate < `${year}-12-31` ? endDate : `${year}-12-31`;
+    const start = new Date(`${startDate}T00:00:00Z`);
+    let count = 0;
+    for (let i = 0; i < 2000; i++) {
+        const date = new Date(start);
+        if (frequency === 'hebdomadaire') date.setUTCDate(start.getUTCDate() + 7 * i);
+        else if (months[frequency]) date.setUTCMonth(start.getUTCMonth() + months[frequency] * i);
+        else return 0;
+        const iso = date.toISOString().slice(0, 10);
+        if (iso > to) break;
+        if (iso >= from) count++;
+    }
+    return count;
+}
+
+/** Lignes communes d'un couple (fortune, dettes et ce qui en découle, charges du ménage) : « 1+2 », comme l'API. */
+const SHARED_LINES = new Set([
+    'income.securities',
+    'income.property',
+    'deduction.debtInterest',
+    'deduction.insurance',
+    'deduction.healthGross',
+    'deduction.healthReimbursed',
+    'deduction.donations',
+    'deduction.politicalContributions',
+    'deduction.childcare',
+    'liability.debts'
+]);
+
+/** Plafonds 3a fédéraux du catalogue légal de démo ; aucun si l'année n'y figure pas (pas de repli sur une autre année). */
+function pillar3aFederalLimits(year: number, paid: number): TaxPillar3a['limits'] {
+    let legal;
+    try {
+        legal = demoLegalParameters(year);
+    } catch {
+        return [];
+    }
+    if (legal.isFallback) return [];
+    const find = (key: string) => legal.items.find((item) => item.key === key);
+    const withLpp = find('pillar3aMaxWithLpp');
+    const withoutLpp = find('pillar3aMaxWithoutLpp');
+    const rate = find('pillar3aRateWithoutLpp');
+    if (withLpp?.value == null || withoutLpp?.value == null) return [];
+    return [
+        {
+            appliesTo: 'employeeWithPillar2',
+            maxAmount: withLpp.value,
+            percentOfIncome: null,
+            remaining: Math.max(0, withLpp.value - paid),
+            sourceUrl: withLpp.source
+        },
+        {
+            appliesTo: 'withoutPillar2',
+            maxAmount: withoutLpp.value,
+            percentOfIncome: rate?.value ?? null,
+            remaining: Math.max(0, withoutLpp.value - paid),
+            sourceUrl: withoutLpp.source
+        }
+    ];
+}
+
+function suggestionPerson(code: string, couple: boolean): TaxPerson {
+    return couple && (code.startsWith('asset.') || SHARED_LINES.has(code)) ? '1+2' : '1';
 }
 
 function suggestionSource(code: string): TaxSuggestionSource {
@@ -583,11 +643,13 @@ function buildReminders(tax: DemoTaxReturn): TaxReminder[] {
     for (const [line, info] of [...totals.entries()].sort(([a], [b]) => a.localeCompare(b))) {
         if (!filed.has(line)) items.push({ code: 'missingDocument', count: 0, amount: info.amount, line, label: info.label });
     }
-    // Échéances saisies : tranches non payées dans les 7 jours ou en retard de 30 jours au plus.
+    // Échéances saisies : tranches non payées dans le délai « échéance proche » des réglages (7 jours par défaut)
+    // ou en retard de 30 jours au plus.
     const today = todayYmd();
     const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+    const dueSoon = day(db.settings.dueSoonDays);
     for (const installment of toInstallments(tax).items) {
-        if (installment.status === 'paid' || installment.dueDate > day(7) || installment.dueDate < day(-30)) continue;
+        if (installment.status === 'paid' || installment.dueDate > dueSoon || installment.dueDate < day(-30)) continue;
         items.push({
             code: installment.dueDate < today ? 'deadlineOverdue' : 'deadlineSoon',
             count: 0,
@@ -617,6 +679,34 @@ const THEME_LINES: Record<string, { line: string; document: string | null }> = {
     pillar2BuyIn: { line: 'deduction.pillar2BuyIn', document: 'Attestation de rachat dans le 2e pilier' }
 };
 
+/** Seuil annuel par organisme éligible à partir duquel un reçu est attendu (même repère que l'API : 100 CHF). */
+const DONATION_RECEIPT_THRESHOLD = 100;
+
+function tierOf(publicId: string | null | undefined) {
+    return publicId ? demoDb().tiers.find((row) => row.publicId === publicId) : undefined;
+}
+
+/** Vrai si le tiers est éligible aux dons et que ses dons de l'année (lignes données) atteignent le seuil. */
+function donationReceiptExpected(
+    rows: { tierPublicId?: string | null; taxNature?: string | null; amount?: number | null }[],
+    tierPublicId: string | null | undefined
+): boolean {
+    if (!tierPublicId || !tierOf(tierPublicId)?.donationEligible) return false;
+    const total = rows
+        .filter((item) => item.taxNature === 'donation' && item.tierPublicId === tierPublicId)
+        .reduce((sum, item) => sum + (item.amount ?? 0), 0);
+    return total >= DONATION_RECEIPT_THRESHOLD;
+}
+
+/** Garde de l'année par enfant : ordre alphabétique, dépenses sans enfant indiqué en dernier. */
+function childcareByBeneficiary(rows: { beneficiary?: string | null; amount: number }[]): { name: string | null; total: number }[] {
+    const totals = new Map<string | null, number>();
+    for (const row of rows) totals.set(row.beneficiary ?? null, (totals.get(row.beneficiary ?? null) ?? 0) + row.amount);
+    return [...totals.entries()]
+        .map(([name, total]) => ({ name, total }))
+        .sort((a, b) => (a.name === null ? 1 : b.name === null ? -1 : a.name.localeCompare(b.name)));
+}
+
 /** Thèmes de déduction de la démo : dépenses de l'année dont la nature est confirmée. */
 function buildThemes(tax: DemoTaxReturn): TaxThemes {
     const rows = demoDb().transactions.filter(
@@ -632,7 +722,10 @@ function buildThemes(tax: DemoTaxReturn): TaxThemes {
                     transactionPublicId: item.publicId,
                     label: item.label,
                     date: item.operationDate,
-                    amount: item.amount ?? 0
+                    amount: item.amount ?? 0,
+                    tierName: tierOf(item.tierPublicId)?.name ?? null,
+                    receiptExpected: nature === 'donation' && donationReceiptExpected(rows, item.tierPublicId),
+                    beneficiary: item.taxBeneficiary ?? null
                 }))
                 .sort((a, b) => a.date.localeCompare(b.date));
             return {
@@ -640,7 +733,8 @@ function buildThemes(tax: DemoTaxReturn): TaxThemes {
                 line: info.line,
                 total: transactions.reduce((sum, item) => sum + item.amount, 0),
                 transactions,
-                documentExpected: info.document
+                documentExpected: info.document,
+                beneficiaries: nature === 'childcare' ? childcareByBeneficiary(transactions) : null
             };
         })
     };
@@ -692,7 +786,7 @@ function buildMedical(tax: DemoTaxReturn): TaxMedical {
     };
 }
 
-/** « 3a de l'année » de la démo : transactions de l'année dont la nature 3a est confirmée. Pas de plafond (profil non relu). */
+/** « 3a de l'année » de la démo : transactions de l'année dont la nature 3a est confirmée ; plafonds fédéraux du catalogue légal de démo. */
 function buildPillar3a(tax: DemoTaxReturn): TaxPillar3a {
     const contributions: TaxPillar3a['contributions'] = demoDb()
         .transactions.filter(
@@ -711,21 +805,25 @@ function buildPillar3a(tax: DemoTaxReturn): TaxPillar3a {
             basis: 'nature' as const
         }))
         .sort((a, b) => a.date.localeCompare(b.date));
+    const paid = contributions.reduce((sum, item) => sum + item.amount, 0);
+    const limits = pillar3aFederalLimits(tax.year, paid);
     return {
         year: tax.year,
         canton: tax.canton,
         currency: 'CHF',
-        paid: contributions.reduce((sum, item) => sum + item.amount, 0),
-        limitsAvailable: false,
-        limits: [],
-        contributions
+        paid,
+        limitsAvailable: limits.length > 0,
+        limits,
+        contributions,
+        limitsOrigin: limits.length > 0 ? 'federal' : null
     };
 }
 
 /** Propositions pour les cases vides, tirées du foyer de démo (revenus récurrents, dettes, actifs). */
 function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
     const db = demoDb();
-    const taken = new Set(tax.amounts.filter((item) => item.person === '1').map((item) => `${item.code}|${item.competence}`));
+    // Une case remplie pour une personne suffit : proposer une autre personne doublerait le montant.
+    const taken = new Set(tax.amounts.map((item) => `${item.code}|${item.competence}`));
     const sums = new Map<string, number>();
     const contributors = new Map<string, TaxSuggestionSourceItem[]>();
     const add = (code: string, amount: number, from: TaxSuggestionSourceItem) => {
@@ -734,23 +832,23 @@ function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
     };
 
     for (const income of db.recurringIncomes) {
-        const factor = annualFactor(String(income.frequency));
         const code = incomeCode(String(income.incomeType));
-        if (!income.isActive || income.currency !== 'CHF' || factor === null || code === null) continue;
-        add(code, round(income.plannedAmount * factor), { publicId: income.publicId, name: income.name });
+        const ended = income.endDate != null && income.endDate >= `${tax.year}-01-01`;
+        if ((!income.isActive && !ended) || income.currency !== 'CHF' || code === null) continue;
+        const count = duesInYear(income.startDate, income.endDate, String(income.frequency), tax.year);
+        if (count > 0) add(code, round(income.plannedAmount * count), { publicId: income.publicId, name: income.name });
     }
 
-    const liabilities = db.liabilities.filter((item) => item.currency === 'CHF' && item.status !== 'annule' && item.status !== 'rembourse');
+    // Un leasing n'est pas une dette ; une carte n'a pas d'intérêts estimés.
+    const liabilities = db.liabilities.filter(
+        (item) => item.currency === 'CHF' && item.status !== 'annule' && item.status !== 'rembourse' && item.type !== 'leasing'
+    );
     for (const item of liabilities.filter((row) => row.remainingAmount > 0)) {
         add('liability.debts', item.remainingAmount, { publicId: item.publicId, name: item.name });
     }
-    const interestSources = liabilities
-        .filter((item) => item.interestRate && item.interestRate > 0)
-        .map((item) => ({ publicId: item.publicId, name: item.name }));
-    const interest = liabilities.reduce(
-        (sum, item) => sum + (item.interestRate && item.interestRate > 0 ? round((item.remainingAmount * item.interestRate) / 100) : 0),
-        0
-    );
+    const withInterest = liabilities.filter((item) => item.type !== 'carteCredit' && item.interestRate && item.interestRate > 0);
+    const interestSources = withInterest.map((item) => ({ publicId: item.publicId, name: item.name }));
+    const interest = withInterest.reduce((sum, item) => sum + round((item.remainingAmount * (item.interestRate ?? 0)) / 100), 0);
 
     const assets = db.assets.filter((item) => item.isActive && item.currency === 'CHF');
     for (const item of assets.filter((row) => row.type === 'immobilier' && row.estimatedValue > 0)) {
@@ -763,7 +861,8 @@ function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
     const origins: Record<string, string> = {
         'asset.property': 'Valeur estimée des immeubles, pas la valeur fiscale. À vérifier.',
         'asset.crypto': 'Valeur estimée des cryptomonnaies. À vérifier.',
-        'liability.debts': 'Capital restant des dettes. À vérifier au 31 décembre.'
+        'liability.debts':
+            'Restant dû au 31 décembre (mensualités payées déduites) et comptes crédit débiteurs ; les leasings n’en font pas partie. À vérifier avec les attestations.'
     };
     const items: TaxSuggestion[] = [];
     const offer = (
@@ -778,7 +877,7 @@ function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
         items.push({
             code: definition.code,
             label: definition.label,
-            person: '1',
+            person: suggestionPerson(definition.code, tax.couple),
             competence,
             amount: round(amount),
             currency: 'CHF',
@@ -794,7 +893,8 @@ function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
                 definition,
                 'both',
                 amount,
-                origins[code] ?? 'Revenu récurrent annualisé. À vérifier.',
+                origins[code] ??
+                    'Revenu récurrent : échéances de l’année, entre sa date de début et sa date de fin. À vérifier avec le certificat.',
                 suggestionSource(code),
                 contributors.get(code) ?? []
             );
@@ -802,7 +902,8 @@ function buildSuggestions(tax: DemoTaxReturn): TaxSuggestion[] {
     }
     const debtInterest = findLine('deduction.debtInterest');
     if (debtInterest && interest > 0) {
-        const origin = 'Intérêts estimés : capital restant × taux. À vérifier.';
+        const origin =
+            'Intérêts estimés : capital restant moyen de l’année × taux, au prorata de la période. À vérifier avec les attestations.';
         offer(debtInterest, 'cantonal', interest, origin, 'liability', interestSources);
         offer(debtInterest, 'federal', interest, origin, 'liability', interestSources);
     }
@@ -867,11 +968,23 @@ function normalizeCanton(raw: string | null | undefined): string {
     return code;
 }
 
-function createReturn(body: { year: number; canton: string }) {
+function ensureJointOpen(tax: DemoTaxReturn): void {
+    if (tax.joint === 'refused' || tax.joint === 'frozen') invalid('Cette déclaration commune est figée.');
+}
+
+function answerJoint(tax: DemoTaxReturn, accept: boolean): TaxReturn {
+    if (tax.joint !== 'pending') invalid('Cette déclaration commune n’est plus ouverte.');
+    tax.joint = accept ? 'accepted' : 'refused';
+    tax.couple = accept;
+    return toResponse(tax);
+}
+
+function createReturn(body: { year: number; canton: string; joint?: boolean; partnerMemberPublicId?: string | null }) {
     const year = Number(body.year);
     const max = new Date().getFullYear() + 1;
     if (!Number.isInteger(year) || year < 2000 || year > max) invalid(`L'année fiscale doit être comprise entre 2000 et ${max}.`);
     if (store().some((item) => item.year === year)) invalid('Une déclaration existe déjà pour cette année.');
+    if (body.joint && !body.partnerMemberPublicId) invalid('La personne désignée doit être un adulte.');
     const tax: DemoTaxReturn = {
         publicId: createPublicId(),
         year,
@@ -886,7 +999,9 @@ function createReturn(body: { year: number; canton: string }) {
         entries: [],
         documents: [],
         checklist: [],
-        previousPublicId: null
+        previousPublicId: null,
+        joint: body.joint ? 'pending' : null,
+        partnerPublicId: body.joint ? (body.partnerMemberPublicId ?? null) : null
     };
     store().push(tax);
     return { declaration: toResponse(tax), suggestions: buildSuggestions(tax) };
@@ -981,6 +1096,7 @@ function updateChecklistItem(tax: DemoTaxReturn, code: string, body: { complete?
 }
 
 function updateReturn(tax: DemoTaxReturn, body: UpdateTaxReturnPayload) {
+    ensureJointOpen(tax);
     if (!STATUSES.includes(body.status) && body.status !== tax.status)
         invalid('Statut invalide (enCours, preteARecopier, deposee, archivee).');
     if (['taxee', 'soldee', 'contestee'].includes(body.status) && body.status !== tax.status)
@@ -1012,6 +1128,7 @@ function updateReturn(tax: DemoTaxReturn, body: UpdateTaxReturnPayload) {
 }
 
 function upsertAmount(tax: DemoTaxReturn, code: string, body: UpsertTaxAmountPayload) {
+    ensureJointOpen(tax);
     ensureUnlocked(tax);
     const definition = findLine(code) ?? notFound('Ligne inconnue.');
     const person = parsePerson(body.person);
@@ -1617,14 +1734,88 @@ function routeAssessments(method: string, path: string, body: unknown): TaxResul
 }
 
 /** Routes `/api/tax-returns`. `null` si le chemin n’est pas concerné. */
+/**
+ * `GET /api/tax-returns/provision` de la démo : mêmes règles que l'API. Dossier de l'année la plus récente qui a une décision ;
+ * par ressort, le document le plus récent (jamais le décompte intermédiaire) ; provision = total / 12.
+ */
+export function demoTaxProvision(): TaxProvision {
+    const saved = demoDb().taxProvisionReference;
+    const reference = saved && saved > 0 ? saved : null;
+    const candidates = store()
+        .map((tax) => ({
+            tax,
+            documents: assessmentsOf(tax).filter((a) => a.kind !== 'intermediateStatement' && a.totalTax !== null)
+        }))
+        .filter((c) => c.documents.length > 0)
+        .sort((a, b) => b.tax.year - a.tax.year);
+    const chosen = candidates[0];
+    if (!chosen) {
+        return reference === null
+            ? {
+                  source: 'none',
+                  referenceYear: null,
+                  returnPublicId: null,
+                  annualAmount: null,
+                  monthlyAmount: null,
+                  paid: 0,
+                  remaining: 0,
+                  reference,
+                  currency: 'CHF'
+              }
+            : {
+                  source: 'saisie',
+                  referenceYear: null,
+                  returnPublicId: null,
+                  annualAmount: reference,
+                  monthlyAmount: round(reference / 12),
+                  paid: 0,
+                  remaining: reference,
+                  reference,
+                  currency: 'CHF'
+              };
+    }
+    const latest = new Map<string, DemoAssessment>();
+    for (const document of chosen.documents) {
+        const current = latest.get(document.competence);
+        if (!current || document.issuedAt >= current.issuedAt) latest.set(document.competence, document);
+    }
+    const annual = round([...latest.values()].reduce((sum, document) => sum + (document.totalTax ?? 0), 0));
+    const paid = toInstallments(chosen.tax).paid;
+    return {
+        source: 'decision',
+        referenceYear: chosen.tax.year,
+        returnPublicId: chosen.tax.publicId,
+        annualAmount: annual,
+        monthlyAmount: round(annual / 12),
+        paid,
+        remaining: Math.max(0, round(annual - paid)),
+        reference,
+        currency: 'CHF'
+    };
+}
+
 export function routeTax(method: string, path: string, body: unknown, query?: URLSearchParams): TaxResult {
     if (!path.startsWith('/api/tax-returns')) return null;
+
+    if (path === '/api/tax-returns/provision' && method === 'GET') return ok(demoTaxProvision());
+    if (path === '/api/tax-returns/provision/reference' && method === 'PUT') {
+        const amount = (body as { amount?: number | null } | undefined)?.amount ?? null;
+        if (amount !== null && (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0))
+            invalid('Le montant ne peut pas être négatif.');
+        demoDb().taxProvisionReference = amount !== null && amount > 0 ? round(amount) : null;
+        return ok(demoTaxProvision());
+    }
 
     if (path === '/api/tax-returns' && method === 'GET') {
         const items = [...store()].sort((a, b) => b.year - a.year).map(toListItem);
         return ok({ items, totalCount: items.length });
     }
-    if (path === '/api/tax-returns' && method === 'POST') return ok(createReturn(body as { year: number; canton: string }));
+    if (path === '/api/tax-returns' && method === 'POST')
+        return ok(createReturn(body as { year: number; canton: string; joint?: boolean; partnerMemberPublicId?: string | null }));
+    const acceptJoint = match(path, '/api/tax-returns/:id/accept');
+    if (acceptJoint && method === 'POST') return ok(answerJoint(findReturn(acceptJoint.id), true));
+    const refuseJoint = match(path, '/api/tax-returns/:id/refuse');
+    if (refuseJoint && method === 'POST') return ok(answerJoint(findReturn(refuseJoint.id), false));
 
     const detail = match(path, '/api/tax-returns/:id');
     if (detail && method === 'GET') return ok(toResponse(findReturn(detail.id)));

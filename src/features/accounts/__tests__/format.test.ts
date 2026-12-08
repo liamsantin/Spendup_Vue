@@ -10,6 +10,7 @@ import {
     isValidIbanFormat,
     normalizeAccountColor,
     parseAccountAmount,
+    snapshotBalanceDiff,
     resolveAccountBalanceDisplay,
     safeAccountColor,
     isLightAccountColor,
@@ -73,6 +74,19 @@ describe('snapshot date helpers', () => {
         const lateEvening = new Date(2026, 7, 26, 23, 45, 0);
         expect(snapshotIsoToYmd(ymdToSnapshotIso('2026-08-26', lateEvening))).toBe('2026-08-26');
         expect(formatSnapshotDate(ymdToSnapshotIso('2026-08-26', justAfterMidnight), 'en-GB')).toMatch(/26/);
+    });
+
+    it('suit le fuseau des réglages plutôt que celui du navigateur', () => {
+        // 23:30 UTC le 25 août = 26 août à Zurich, encore 25 août à New York.
+        const now = new Date('2026-08-25T23:30:00.000Z');
+        expect(ymdToSnapshotIso('2026-08-26', now, 'Europe/Zurich')).toBe(now.toISOString());
+        expect(ymdToSnapshotIso('2026-08-26', now, 'America/New_York')).toBe(now.toISOString());
+        expect(ymdToSnapshotIso('2026-08-25', now, 'Europe/Zurich')).toBe('2026-08-25T12:00:00.000Z');
+        expect(ymdToSnapshotIso('2026-08-25', now, 'America/New_York')).toBe(now.toISOString());
+        expect(snapshotIsoToYmd(now.toISOString(), now, 'Europe/Zurich')).toBe('2026-08-26');
+        expect(snapshotIsoToYmd(now.toISOString(), now, 'America/New_York')).toBe('2026-08-25');
+        expect(snapshotAtForUpdate('2026-08-26', now.toISOString(), now, 'Europe/Zurich')).toBe(now.toISOString());
+        expect(formatSnapshotDate(now.toISOString(), 'en-GB', 'America/New_York')).toMatch(/25/);
     });
 
     it('todayYmd reflète la date locale fournie', () => {
@@ -212,5 +226,15 @@ describe('hidden fields helpers', () => {
         expect(isValidIbanFormat('1234')).toBe(false);
         expect(isValidIbanFormat('CH00X')).toBe(false);
         expect(isValidIbanFormat('CH9300762011623852958')).toBe(false);
+    });
+});
+
+describe('snapshotBalanceDiff', () => {
+    it('compare le relevé au solde calculé à sa date, sinon au solde du jour', () => {
+        expect(snapshotBalanceDiff({ balance: 900, computedBalance: 900 }, 850)).toBe(0);
+        expect(snapshotBalanceDiff({ balance: 900, computedBalance: 910 }, 850)).toBe(10);
+        expect(snapshotBalanceDiff({ balance: 900, computedBalance: null }, 850)).toBe(-50);
+        expect(snapshotBalanceDiff({ balance: 900 }, null)).toBeNull();
+        expect(snapshotBalanceDiff(null, 850)).toBeNull();
     });
 });

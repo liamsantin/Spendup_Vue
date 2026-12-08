@@ -34,20 +34,16 @@ import {
 } from '@/features/transactions/format';
 import { downloadCsv } from '@/utils/helpers/csv';
 import { amountSignOf, signedTransactionAmount } from '@/features/transactions/composables/useTransactionRowDisplay';
+import { withAmountSign } from '@/features/accounts/format';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
-import {
-    TRANSACTION_PAGE_SIZE_DEFAULT,
-    TRANSACTION_PAGE_SIZE_MAX,
-    TRANSACTION_SEARCH_MAX,
-    TRANSACTION_TYPES,
-    type Transaction,
-    type TransactionType
-} from '@/features/transactions/types';
+import { TRANSACTION_SEARCH_MAX, TRANSACTION_TYPES, type Transaction, type TransactionType } from '@/features/transactions/types';
 import { TIER_PAGE_SIZE_MAX } from '@/features/tiers/types';
 import { tierSearchHaystack } from '@/features/tiers/format';
 import { usePaymentMethodsStore } from '@/features/payment-methods';
 import TransactionListItem from '@/features/transactions/components/list/TransactionListItem.vue';
 import TransactionFormModal from '@/features/transactions/components/modals/TransactionFormModal.vue';
+import { vAnnounce } from '@/app/a11y/announcer';
+import { resolveFormatLocale, userCurrency, userListPageSize, userMessageDuration } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     /** Si défini, force le filtre compte (fiche compte) et ignore la query. */
@@ -165,7 +161,7 @@ function filterValue(name: keyof TransactionsLockedFilters): string | null {
     return isolateFilters.value ? null : queryString(name);
 }
 const filterAccountId = computed(() => props.lockedAccountPublicId?.trim() || filterValue('account'));
-/** Objectif d’épargne imposé par une fiche : filtré côté client, sur les transactions du compte lié. */
+/** Objectif d’épargne imposé par une fiche : filtré par le serveur (C-F4). */
 const filterSavingsGoalId = computed(() => props.lockedFilters?.savingsGoal?.trim() || null);
 const filterAssetId = computed(() => props.lockedAssetPublicId?.trim() || null);
 const filterFrom = computed(() => filterValue('from'));
@@ -199,14 +195,6 @@ const envelopeScope = computed(() => {
 });
 const envelopeLinkedCategoryIds = computed(() =>
     envelopeBudget.value ? budgetLinkedCategoryIds(envelopeBudget.value, categoriesStore.items) : null
-);
-const needsClientFullScan = computed(
-    () =>
-        filterMinAmount.value != null ||
-        filterMaxAmount.value != null ||
-        !!filterPaymentMethodId.value ||
-        !!filterBudgetId.value ||
-        !!filterSavingsGoalId.value
 );
 const groupByDate = computed(() => listSort.value === 'dateDesc' || listSort.value === 'dateAsc');
 
@@ -286,7 +274,7 @@ function calendarDate(ymd: string): Date | null {
 }
 
 function formatSignedTotal(value: number, currency: string): string {
-    return `${amountSignOf(value)}${resolveTransactionAmountDisplay(Math.abs(value), currency, locale.value).text}`;
+    return withAmountSign(amountSignOf(value), resolveTransactionAmountDisplay(Math.abs(value), currency, locale.value).text);
 }
 
 /** Total d'un jour : somme des montants signés connus ; `null` si aucun montant n'est lisible. */
@@ -314,13 +302,13 @@ const dateGroups = computed(() => {
         }
         map.get(key)!.push(item);
     }
-    const dayFormat = new Intl.DateTimeFormat(locale.value, { day: 'numeric', timeZone: 'UTC' });
-    const weekdayFormat = new Intl.DateTimeFormat(locale.value, { weekday: 'long', timeZone: 'UTC' });
+    const dayFormat = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { day: 'numeric', timeZone: 'UTC' });
+    const weekdayFormat = new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { weekday: 'long', timeZone: 'UTC' });
     return order.map((date) => {
         const items = map.get(date)!;
         const parsed = calendarDate(date);
         const total = sumSigned(items);
-        const currency = items[0]?.currency ?? 'CHF';
+        const currency = items[0]?.currency ?? userCurrency();
         return {
             date,
             label: formatOperationDate(date, locale.value),
@@ -360,7 +348,9 @@ const summary = computed<TransactionsSummary | null>(() => {
         const parsed = calendarDate(`${items[0]!.operationDate.slice(0, 7)}-01`);
         if (parsed) {
             monthLabel = capitalize(
-                new Intl.DateTimeFormat(locale.value, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(parsed)
+                new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+                    parsed
+                )
             );
         }
     }
@@ -424,7 +414,7 @@ function showAddUndo(publicId: string, previousCategoryPublicId: string, label: 
     addUndoTimer = setTimeout(() => {
         addUndoTimer = null;
         addUndo.value = null;
-    }, ADD_UNDO_MS);
+    }, userMessageDuration(ADD_UNDO_MS));
 }
 
 async function onEnvelopeAction(transaction: Transaction) {
@@ -482,7 +472,15 @@ async function loadTimeline(force = false) {
                 from: filterFrom.value ?? undefined,
                 to: filterTo.value ?? undefined,
                 search: filterSearch.value ?? undefined,
-                pageSize: needsClientFullScan.value ? TRANSACTION_PAGE_SIZE_MAX : TRANSACTION_PAGE_SIZE_DEFAULT,
+                // montant, moyen de paiement, budget et objectif sont filtrés par le serveur avant la pagination (C-F4)
+                minAmount: filterMinAmount.value,
+                maxAmount: filterMaxAmount.value,
+                paymentMethodPublicId: filterPaymentMethodId.value ?? undefined,
+                budgetPublicId: filterBudgetId.value ?? undefined,
+                budgetScope: filterBudgetId.value ? envelopeScope.value : undefined,
+                savingsGoalPublicId: filterSavingsGoalId.value ?? undefined,
+                sort: listSort.value,
+                pageSize: userListPageSize(),
                 force
             }),
             categoriesStore.loadList({ force }).catch(() => undefined),
@@ -491,12 +489,6 @@ async function loadTimeline(force = false) {
             paymentMethodsStore.loadList({ force }).catch(() => undefined),
             assetsStore.loadList().catch(() => undefined)
         ]);
-        if (needsClientFullScan.value) {
-            let guard = 0;
-            while (store.hasMore && guard++ < 30) {
-                await store.loadMore();
-            }
-        }
     } catch (e: unknown) {
         const err = AppError.fromUnknown(e);
         if (err.status === 404) {
@@ -769,8 +761,8 @@ async function confirmDelete() {
         />
 
         <Teleport to="body">
-            <div v-if="addUndo" class="budget-add-toast" role="status">
-                <p class="budget-add-toast__text">{{ t('transactionsPage.envelope.addedToast', { name: addUndo.label }) }}</p>
+            <div v-if="addUndo" class="budget-add-toast">
+                <p v-announce class="budget-add-toast__text">{{ t('transactionsPage.envelope.addedToast', { name: addUndo.label }) }}</p>
                 <button type="button" class="su-btn su-btn--sm budget-add-toast__undo" :disabled="store.acting" @click="undoAddToBudget">
                     {{ t('common.cancel') }}
                 </button>

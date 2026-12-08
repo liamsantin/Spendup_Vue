@@ -1,18 +1,29 @@
+import { uploadKindOf } from '@/features/files/kinds';
 import { AppError } from '@/utils/errors/app-error';
 import { filesApi } from '@/features/files/api';
 import { isQuotaExceededMessage } from '@/features/files/format';
 import { buildUpdateFileRequest, type FileFormFields } from '@/features/files/payload';
 import { FILE_PAGE_SIZE_DEFAULT, type FileDto, type ListFilesQuery } from '@/features/files/types';
-import { FILES_LIST_CACHE_KEY, nextPageFromLoaded, type FilesState } from '@/features/files/stores/internal/files-state';
+import { filesListKey, nextPageFromLoaded, type FilesState } from '@/features/files/stores/internal/files-state';
 import { decryptFileFields, encryptFileUpdate } from '@/features/files/vault-fields';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { generatePublicId, isConflictError } from '@/features/vault/public-id';
 import { useFileSyncStore } from '@/features/files/sync/sync-store';
 import { isTauri } from '@/utils/helpers/platform-helpers';
+import { useFileContentIndexStore } from '@/features/files/content-index/content-index-store';
 
 /** Store de synchro, seulement dans l'app de bureau (le navigateur n'a pas de dossier local). */
 function desktopSync() {
     return isTauri() ? useFileSyncStore() : null;
+}
+
+/** Le texte gardé sur l'appareil pour la recherche part avec le fichier (lot 4, D2) ; un échec n'arrête pas la suppression. */
+async function forgetIndexedContent(publicId: string): Promise<void> {
+    try {
+        await useFileContentIndexStore().remove(publicId);
+    } catch {
+        // index indisponible (pas de Pinia, IndexedDB refusée) : l'élagage de la liste le rattrapera
+    }
 }
 
 /** Options de suppression dans l'app de bureau. */
@@ -46,6 +57,7 @@ export function createFilesCrud(state: FilesState) {
     const {
         items,
         itemsByListKey,
+        activeListKey,
         pageSize,
         totalCount,
         loading,
@@ -77,7 +89,7 @@ export function createFilesCrud(state: FilesState) {
     }
 
     async function loadList(query: ListFilesQuery & { force?: boolean } = {}) {
-        const key = FILES_LIST_CACHE_KEY;
+        const key = filesListKey(query.scope);
         const requestId = ++listRequestSeq;
         const force = !!query.force;
         // Un loadMore en vol est supplanté (sa réponse sera ignorée via le seq) : libérer le verrou.
@@ -94,7 +106,8 @@ export function createFilesCrud(state: FilesState) {
                     try {
                         const result = await filesApi.list({
                             page: 1,
-                            pageSize: query.pageSize ?? FILE_PAGE_SIZE_DEFAULT
+                            pageSize: query.pageSize ?? FILE_PAGE_SIZE_DEFAULT,
+                            ...(query.scope === 'foyer' ? { scope: 'foyer' as const } : {})
                         });
                         if (requestId !== listRequestSeq) return;
                         const nextItems = await prepareFiles(Array.isArray(result?.items) ? result.items : []);
@@ -144,7 +157,7 @@ export function createFilesCrud(state: FilesState) {
     async function loadMore() {
         if (loading.value || loadingMore.value) return;
         if (items.value.length >= totalCount.value) return;
-        const key = FILES_LIST_CACHE_KEY;
+        const key = activeListKey.value;
         const requestId = ++listRequestSeq;
         loadingMore.value = true;
         clearError();
@@ -154,7 +167,8 @@ export function createFilesCrud(state: FilesState) {
             const nextPage = nextPageFromLoaded(prev.length, size);
             const result = await filesApi.list({
                 page: nextPage,
-                pageSize: size
+                pageSize: size,
+                ...(key === 'list:foyer' ? { scope: 'foyer' as const } : {})
             });
             if (requestId !== listRequestSeq) return;
             const incoming = await prepareFiles(Array.isArray(result?.items) ? result.items : []);
@@ -209,11 +223,11 @@ export function createFilesCrud(state: FilesState) {
     const UPLOAD_ID_RETRIES = 3;
 
     /**
-     * Périmètre étendu ouvert : le client choisit le `publicId`, chiffre le PDF (AAD `file:content:<publicId>`)
+     * Périmètre étendu ouvert : le client choisit le `publicId`, chiffre le fichier (PDF ou photo, type déclaré) (AAD `file:content:<publicId>`)
      * et son nom (`file:name_original:<publicId>`), puis envoie tout en un seul `POST` avec `encrypted=true`.
      * Un 409 `CONFLICT` sur l’identifiant fait retirer un identifiant et rechiffrer. Sinon : upload en clair.
      */
-    async function uploadWithVault(file: File, onProgress?: (percent: number) => void): Promise<FileDto> {
+    async function uploadWithVault(file: File, onProgress?: (percent: number) => void, family = false): Promise<FileDto> {
         const progress = {
             onUploadProgress: (event: { loaded: number; total?: number }) => {
                 if (!onProgress || !event.total) return;
@@ -221,27 +235,31 @@ export function createFilesCrud(state: FilesState) {
             }
         };
         const vault = useVaultStore();
+        const kind = await uploadKindOf(file);
         for (let attempt = 0; ; attempt += 1) {
             const publicId = generatePublicId();
-            const sealed = await vault.encryptPdf(file, publicId);
-            if (!sealed) {
-                return decryptFileFields(await filesApi.upload(file, progress));
+            const sealed = await vault.encryptFile(file, publicId);
+            if (!sealed || family) {
+                return decryptFileFields(await filesApi.upload(file, progress, { family }));
             }
             try {
-                return await decryptFileFields(await filesApi.upload(sealed, progress, { encrypted: true, publicId }));
+                return await decryptFileFields(await filesApi.upload(sealed, progress, { encrypted: true, publicId, kind }));
             } catch (e: unknown) {
                 if (!isConflictError(e) || attempt >= UPLOAD_ID_RETRIES) throw e;
             }
         }
     }
 
-    async function uploadFile(file: File, onProgress?: (percent: number) => void) {
+    async function uploadFile(file: File, onProgress?: (percent: number) => void, options: { family?: boolean } = {}) {
         beginActing();
         clearError();
         let refreshUsage = false;
         try {
             const sync = desktopSync();
-            const created = sync?.ready ? await sync.addFile(file) : await uploadWithVault(file, onProgress);
+            const created =
+                !options.family && sync?.ready
+                    ? await sync.addFile(file)
+                    : await uploadWithVault(file, onProgress, options.family === true);
             upsertItem(created);
             touchHydratedListCaches();
             refreshUsage = true;
@@ -308,6 +326,8 @@ export function createFilesCrud(state: FilesState) {
             }
             await filesApi.remove(publicId);
             await sync?.forget(publicId).catch(() => undefined);
+            // le texte gardé pour la recherche part avec le fichier (lot 4, D2)
+            await forgetIndexedContent(publicId);
             removeItemLocal(publicId);
             touchHydratedListCaches();
             refreshUsage = true;
@@ -316,6 +336,7 @@ export function createFilesCrud(state: FilesState) {
             if (err.status === 404) {
                 rememberNotFound();
                 removeItemLocal(publicId);
+                await forgetIndexedContent(publicId);
                 invalidateAllLists();
             } else {
                 error.value = err.message;

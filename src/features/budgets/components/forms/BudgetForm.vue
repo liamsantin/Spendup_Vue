@@ -5,15 +5,18 @@
 /* eslint-disable vue/no-mutating-props -- shared reactive form owned by parent */
 defineOptions({ name: 'BudgetForm' });
 
-import { computed, ref } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import CategoryFormModal from '@/features/categories/components/modals/CategoryFormModal.vue';
 import type { Category } from '@/features/categories/types';
-import { BUDGET_CURRENCIES, BUDGET_NAME_MAX, BUDGET_PERIODES } from '@/features/budgets/types';
+import { BUDGET_CURRENCIES, BUDGET_NAME_MAX, BUDGET_PERIODES, BUDGET_ROLLOVERS } from '@/features/budgets/types';
 import type { BudgetFormFields } from '@/features/budgets/payload';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 export type BudgetFormFieldErrors = {
     name?: string | null;
@@ -23,6 +26,7 @@ export type BudgetFormFieldErrors = {
     endDate?: string | null;
     categoryPublicId?: string | null;
     currency?: string | null;
+    rollover?: string | null;
 };
 
 const props = withDefaults(
@@ -44,6 +48,8 @@ const props = withDefaults(
 const { t } = useI18n();
 
 const periodeItems = computed(() => BUDGET_PERIODES.map((value) => ({ title: t(`budgetsPage.periodes.${value}`), value })));
+const rolloverItems = computed(() => BUDGET_ROLLOVERS.map((value) => ({ title: t(`budgetsPage.rollovers.${value}`), value })));
+const rolloverHint = computed(() => t(`budgetsPage.form.rolloverHints.${props.form.rollover ?? 'aucun'}`));
 const currencyItems = computed(() => BUDGET_CURRENCIES.map((value) => ({ title: value, value })));
 
 const categoryCreateOpen = ref(false);
@@ -113,7 +119,7 @@ function onCategoryCreated(category: Category) {
         </div>
 
         <div class="budget-form__row">
-            <label class="budget-form__label">{{ t('budgetsPage.form.fields.periode') }} *</label>
+            <label for="budget-form-periode" class="budget-form__label">{{ t('budgetsPage.form.fields.periode') }} *</label>
             <div class="budget-form__field">
                 <AppSelect
                     id="budget-form-periode"
@@ -128,17 +134,34 @@ function onCategoryCreated(category: Category) {
         </div>
 
         <div class="budget-form__row">
-            <label class="budget-form__label">{{ t('budgetsPage.form.fields.startDate') }} *</label>
+            <label for="budget-form-rollover" class="budget-form__label">{{ t('budgetsPage.form.fields.rollover') }}</label>
             <div class="budget-form__field">
-                <AppDatePicker v-model="startDateModel" :label="t('budgetsPage.form.fields.startDate')" />
+                <AppSelect
+                    id="budget-form-rollover"
+                    v-model="form.rollover"
+                    :items="rolloverItems"
+                    :label="t('budgetsPage.form.fields.rollover')"
+                    hide-details="auto"
+                    :error="!!fieldErrors.rollover"
+                    :error-messages="fieldErrors.rollover || undefined"
+                />
+                <p class="text-caption text-medium-emphasis mb-0 mt-1">{{ rolloverHint }}</p>
+            </div>
+        </div>
+
+        <div class="budget-form__row">
+            <label :for="`${fieldId}-start-date`" class="budget-form__label">{{ t('budgetsPage.form.fields.startDate') }} *</label>
+            <div class="budget-form__field">
+                <AppDatePicker :id="`${fieldId}-start-date`" v-model="startDateModel" :label="t('budgetsPage.form.fields.startDate')" />
                 <p v-if="fieldErrors.startDate" class="text-caption text-error mt-1 mb-0">{{ fieldErrors.startDate }}</p>
             </div>
         </div>
 
         <div class="budget-form__row">
-            <label class="budget-form__label">{{ t('budgetsPage.form.fields.endDate') }}</label>
+            <label :for="`${fieldId}-end-date`" class="budget-form__label">{{ t('budgetsPage.form.fields.endDate') }}</label>
             <div class="budget-form__field">
                 <AppDatePicker
+                    :id="`${fieldId}-end-date`"
                     v-model="endDateModel"
                     :label="t('budgetsPage.form.fields.endDate')"
                     :min="form.startDate || undefined"
@@ -149,7 +172,7 @@ function onCategoryCreated(category: Category) {
         </div>
 
         <div class="budget-form__row">
-            <label class="budget-form__label">{{ t('budgetsPage.form.fields.category') }}</label>
+            <label for="budget-form-category" class="budget-form__label">{{ t('budgetsPage.form.fields.category') }}</label>
             <div class="budget-form__field">
                 <AppSelect
                     id="budget-form-category"
@@ -167,11 +190,12 @@ function onCategoryCreated(category: Category) {
                         categoryCreateOpen = true;
                     "
                 />
+                <p v-if="form.family" class="text-caption text-medium-emphasis mb-0 mt-1">{{ t('budgetsPage.form.familyCategoryHint') }}</p>
             </div>
         </div>
 
         <div class="budget-form__row">
-            <label class="budget-form__label">{{ t('budgetsPage.form.fields.currency') }}</label>
+            <label for="budget-form-currency" class="budget-form__label">{{ t('budgetsPage.form.fields.currency') }}</label>
             <div class="budget-form__field">
                 <AppSelect
                     id="budget-form-currency"
@@ -191,6 +215,7 @@ function onCategoryCreated(category: Category) {
             v-model="categoryCreateOpen"
             default-type="depense"
             :default-name="categoryCreateName"
+            :default-family="form.family === true"
             @saved="onCategoryCreated"
         />
     </div>

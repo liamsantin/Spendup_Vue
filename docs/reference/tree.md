@@ -25,9 +25,10 @@ src/
 │   ├── transactions/    # journal, pièces PDF (stores/internal/)
 │   ├── imports/         # imports de relevés CSV / XLSX, modèles (stores/internal/)
 │   ├── savings-goals/   # objectifs d’épargne perso (stores/internal/)
+│   ├── legacy/          # dossier pour les proches chiffré (clé du dossier, stores/internal/ codec)
 │   └── user-settings/   # composables account/security
 ├── views/
-│   ├── app/             # dashboard, finances/…, gestion/…, planning/budgets, planning/objectifs, notifications, friends, parametres/…
+│   ├── app/             # dashboard, finances/…, gestion/…, planning/budgets, planning/objectifs, planning/dossier-proches, notifications, friends, parametres/…
 │   ├── front-pages/
 │   ├── authentication/
 │   └── dev/             # showcase /components (dev only)
@@ -39,5 +40,3 @@ src/
 ├── router/ · plugins/ · scss/ · theme/ · test/ · types/ · utils/ · data/ · assets/
 └── security/            # CSP front
 ```
-
-Références lecture seule à la racine repo : `_template/modernize/`, `_template/old-application/`.

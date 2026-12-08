@@ -9,6 +9,9 @@ import {
     isSharedDebtNotificationType
 } from '@/features/notifications/link';
 import { showNativeNotification } from '@/features/notifications/native-notify';
+import { isQuietHour } from '@/features/user-settings/planning';
+import { userMessageDuration } from '@/features/user-settings/display-preferences';
+import { zonedParts } from '@/utils/helpers/zoned-time';
 import type { AppNotification } from '@/features/notifications/types';
 import type { NotificationsState } from '@/features/notifications/stores/internal/notifications-state';
 
@@ -24,18 +27,31 @@ export function createNotificationsNative(state: NotificationsState) {
     const liveChipTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
     /**
-     * Gate prefs push (`pushNotifications` + sous-préférences).
+     * Gate prefs push (`pushNotifications` + sous-préférences) et heures calmes (`quietHoursStart` / `quietHoursEnd`,
+     * heure du fuseau des réglages ; les alertes de sécurité passent toujours).
      * Chips live in-app + notifications OS (Tauri). N’affecte pas l’inbox / badge / listes amis.
      */
     function shouldShowLiveChip(type: string): boolean {
         const settings = useUserSettingsStore().current;
         if (!settings.pushNotifications) return false;
+        if (
+            !isSecurityNotificationType(type) &&
+            isQuietHour(zonedParts(Date.now()).hour, settings.quietHoursStart, settings.quietHoursEnd)
+        ) {
+            return false;
+        }
         if (isSecurityNotificationType(type) && !settings.pushSecurityAlerts) return false;
         if (isFriendNotificationType(type) && !settings.pushFriendRequest) return false;
         if (isAccountShareNotificationType(type) && !settings.pushFinancialAlerts) return false;
         if (isBudgetAlertNotificationType(type) && !settings.pushFinancialAlerts) return false;
         if (isSavingsGoalReachedNotificationType(type) && !settings.pushFinancialAlerts) return false;
         if (isSharedDebtNotificationType(type) && !settings.pushFinancialAlerts) return false;
+        if (
+            (type === 'aidReminder' || type === 'recurringPriceIncrease' || type === 'paymentMethodExpiring') &&
+            !settings.pushFinancialAlerts
+        )
+            return false;
+        if ((type.startsWith('event') || type.startsWith('calendar')) && !settings.pushCalendar) return false;
         // Types finance futurs — coupe le chip / OS notify si désactivé.
         if (type.toLowerCase().includes('financial') && !settings.pushFinancialAlerts) return false;
         return true;
@@ -89,8 +105,29 @@ export function createNotificationsNative(state: NotificationsState) {
 
         const key = `${notification.id}-${Date.now()}`;
         liveFriendChips.value = [...liveFriendChips.value, { key, notification }];
-        const timer = setTimeout(() => dismissLiveFriendChip(key), LIVE_CHIP_DISMISS_MS);
-        liveChipTimers.set(key, timer);
+        if (!liveChipsHeld) armLiveChipTimer(key);
+    }
+
+    let liveChipsHeld = false;
+
+    function armLiveChipTimer(key: string) {
+        liveChipTimers.set(
+            key,
+            setTimeout(() => dismissLiveFriendChip(key), userMessageDuration(LIVE_CHIP_DISMISS_MS))
+        );
+    }
+
+    /** Suspend le retrait automatique tant que le pointeur ou le focus est sur les chips (WCAG 2.2.1). */
+    function holdLiveFriendChips() {
+        liveChipsHeld = true;
+        liveChipTimers.forEach((timer) => clearTimeout(timer));
+        liveChipTimers.clear();
+    }
+
+    /** Relance le délai complet de chaque chip restant. */
+    function releaseLiveFriendChips() {
+        liveChipsHeld = false;
+        liveFriendChips.value.forEach((chip) => armLiveChipTimer(chip.key));
     }
 
     return {
@@ -99,7 +136,9 @@ export function createNotificationsNative(state: NotificationsState) {
         dismissLiveFriendChip,
         dismissLiveFriendChipsByNotificationId,
         clearLiveFriendChips,
-        pushLiveFriendChip
+        pushLiveFriendChip,
+        holdLiveFriendChips,
+        releaseLiveFriendChips
     };
 }
 

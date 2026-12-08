@@ -2,20 +2,8 @@ import type { TaxCheck, TaxReadBox, TaxSuggestion } from '@/features/tax/types';
 
 export type ReadBox = TaxReadBox;
 
-/** Morceau de texte positionné (coordonnées PDF : x vers la droite, y vers le haut). */
-export interface Token {
-    text: string;
-    x: number;
-    w: number;
-    y: number;
-    /** Hauteur du texte (points), quand pdf.js la donne. */
-    h?: number;
-}
-
-export interface PageTokens {
-    page: number;
-    tokens: Token[];
-}
+/** Texte positionné : format commun à toutes les lectures (couche texte PDF ou OCR). */
+export type { PageTokens, Token } from '@/features/ocr/types';
 
 export type ReaderPerson = '1' | '2';
 
@@ -115,6 +103,8 @@ export interface ReadLine {
     target: string | null;
     /** `verified` : la ligne entre dans un total imprimé qui recoupe. `toCheck` : sinon (total absent ou en écart). */
     check?: TaxCheck;
+    /** Lue sur un scan ou une photo avec une confiance faible de l'OCR : toujours « à vérifier ». */
+    doubtful?: boolean;
 }
 
 export type TotalStatus = 'ok' | 'mismatch' | 'missing';

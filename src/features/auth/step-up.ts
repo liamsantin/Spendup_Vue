@@ -16,6 +16,7 @@ export function parseStepUpDetails(raw: unknown): StepUpRequiredDetails | null {
         requiresPassword: source.requiresPassword === true,
         requiresOtp: source.requiresOtp === true,
         requiresGoogleIdToken: source.requiresGoogleIdToken === true,
+        ...(source.requiresInfomaniak === true ? { requiresInfomaniak: true } : {}),
         acceptedMethods: Array.isArray(source.acceptedMethods)
             ? source.acceptedMethods.filter((item): item is string => typeof item === 'string')
             : []

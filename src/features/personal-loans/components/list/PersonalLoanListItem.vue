@@ -52,14 +52,12 @@ function onActivate(event: MouseEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- carte cliquable à la souris ; au clavier, le bouton du titre -->
     <article
         class="loan-card"
         :class="{ 'loan-card--editable': !acting, 'is-annule': canceled }"
         :data-personal-loan-id="loan.publicId"
-        role="button"
-        tabindex="0"
         @click="onActivate"
-        @keydown.enter.prevent="emit('open', loan)"
     >
         <div class="loan-card__head">
             <p class="loan-card__direction" :class="{ 'is-lent': loan.direction === 'pret' }">
@@ -90,7 +88,9 @@ function onActivate(event: MouseEvent) {
                 </v-menu>
             </div>
         </div>
-        <h3 class="loan-card__name">{{ counterpart }}</h3>
+        <h3 class="loan-card__name">
+            <button type="button" class="su-card-open" @click="emit('open', loan)">{{ counterpart }}</button>
+        </h3>
         <p class="loan-card__sub">{{ labelText || t('personalLoansPage.list.noLabel') }}</p>
         <div class="su-gauge loan-card__gauge" role="img" :aria-label="percentText">
             <span class="su-gauge__fill su-gauge__fill--blue" :style="{ width: `${barWidth}%` }" />
@@ -135,9 +135,14 @@ function onActivate(event: MouseEvent) {
     border-color: var(--ink);
 }
 
-.loan-card:focus-visible {
+.loan-card:has(.su-card-open:focus-visible) {
     outline: 2px solid var(--ink);
     outline-offset: 4px;
+}
+
+/* la carte porte le contour : pas de second cadre sur le titre */
+.loan-card .su-card-open:focus-visible {
+    outline: none;
 }
 
 .loan-card.is-annule > :not(.loan-card__head):not(.loan-card__status) {

@@ -56,6 +56,8 @@ export type Tier = {
     phone: string | null;
     /** Toujours une URL absolue `https://…` ou `http://…` en réponse. */
     website: string | null;
+    /** IBAN compact (créancier d'une QR-facture), ou `null`. */
+    iban?: string | null;
     notes: string | null;
     /** Ordre stable (ordre de l’énumération). */
     roles: TierRole[];
@@ -64,6 +66,10 @@ export type Tier = {
     organization: TierOrganizationPayload | null;
     /** `null` si le tier n’est pas une banque. Un tier banque porte toujours le rôle `banque`. */
     bank: TierBank | null;
+    /** Organisme qui reçoit des dons déductibles (choix de la personne). */
+    donationEligible?: boolean;
+    /** Tier du foyer. Absent ou faux : plan personnel. */
+    isFamily?: boolean;
     createdAt: string;
     updatedAt: string | null;
 };
@@ -92,6 +98,8 @@ export type TierWritePayload = {
     email: string | null;
     phone: string | null;
     website: string | null;
+    /** IBAN (clé contrôlée par l'API), ou `null`. */
+    iban?: string | null;
     notes: string | null;
     roles: TierRole[];
     person: TierPersonPayload | null;
@@ -99,11 +107,15 @@ export type TierWritePayload = {
     organization: TierOrganizationPayload | null;
     /** PUT = état complet : `null` retire le volet (`400` si le tier est la banque d’un compte). */
     bank: TierBankPayload | null;
+    /** Organisme éligible aux dons (organisation seulement ; absent = inchangé). */
+    donationEligible?: boolean;
 };
 
 export type CreateTierPayload = TierWritePayload & {
     /** Identifiant public choisi par le client (GUID minuscule) pour chiffrer avant l’envoi ; absent : le serveur le génère. */
     publicId?: string;
+    /** `true` : tier du foyer, réservé à un responsable. */
+    family?: boolean;
 };
 export type UpdateTierPayload = TierWritePayload;
 

@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { getOrCreateDeviceId, useAuthStore, type AuthDevice } from '@/features/auth';
 import { resolveIsCurrentDevice } from '@/features/auth/device-current';
 import { withStepUpRetry } from '@/features/auth/step-up';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 type DeviceDetailRow = { label: string; value: string };
 
@@ -35,14 +36,6 @@ const KNOWN_RAW_KEYS = new Set([
     'lastIpAddress',
     'IpAddress',
     'ip',
-    'country',
-    'last_country',
-    'lastCountry',
-    'Country',
-    'city',
-    'City',
-    'region',
-    'Region',
     'createdAt',
     'created_at',
     'CreatedAt',
@@ -73,8 +66,6 @@ const KNOWN_RAW_KEYS = new Set([
     'TrustedUntil',
     'lastIpAddress',
     'last_ip_address',
-    'lastCountry',
-    'last_country',
     'is_hidden',
     'isHidden',
     'IsHidden'
@@ -108,7 +99,7 @@ export function useSecurityDevices(options: { onSuccess: (message: string) => vo
 
     const dateFormatter = computed(
         () =>
-            new Intl.DateTimeFormat(locale.value, {
+            new Intl.DateTimeFormat(resolveFormatLocale(locale.value), {
                 dateStyle: 'medium',
                 timeStyle: 'short'
             })
@@ -176,12 +167,10 @@ export function useSecurityDevices(options: { onSuccess: (message: string) => vo
      * @param device Appareil source.
      */
     function deviceDetailRows(device: AuthDevice): DeviceDetailRow[] {
-        const location = [device.city, device.region, device.country].filter(Boolean).join(', ') || null;
         const rows: Array<{ label: string; value: string | null | undefined }> = [
             { label: t('security.devices.details.rows.type'), value: device.deviceType },
             { label: t('security.devices.details.rows.browser'), value: device.browser },
             { label: t('security.devices.details.rows.os'), value: device.os },
-            { label: t('security.devices.details.rows.location'), value: location },
             { label: t('security.devices.details.rows.ip'), value: device.ipAddress },
             { label: t('security.devices.details.rows.lastActive'), value: formatDeviceDate(device.lastSeenAt || device.lastActiveAt) },
             { label: t('security.devices.details.rows.firstSeen'), value: formatDeviceDate(device.firstSeenAt || device.createdAt) },

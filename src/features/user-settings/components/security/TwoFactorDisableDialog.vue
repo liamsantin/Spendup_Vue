@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAuthStore } from '@/features/auth';
+import { withStepUpRetry } from '@/features/auth/step-up';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import OtpDigitsInput from '@/components/auth/OtpDigitsInput.vue';
@@ -48,7 +49,7 @@ async function disable(submittedCode?: string) {
     if (loading.value) return;
     loading.value = true;
     try {
-        await auth.disableTwoFactor(otp);
+        await withStepUpRetry((stepUp) => auth.disableTwoFactor(otp, stepUp));
         open.value = false;
         emit('disabled');
     } catch (e: unknown) {

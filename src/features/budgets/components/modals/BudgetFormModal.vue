@@ -21,6 +21,9 @@ import { categorySelectItems } from '@/features/categories/payload';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import { useUserSettingsStore } from '@/features/user-settings';
 import BudgetForm, { type BudgetFormFieldErrors } from '@/features/budgets/components/forms/BudgetForm.vue';
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
+import { useFamilySharing } from '@/features/family/sharing';
+import { isBudgetCurrency } from '@/features/budgets/format';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -36,6 +39,7 @@ const { t } = useI18n();
 const store = useBudgetsStore();
 const categoriesStore = useCategoriesStore();
 const settings = useUserSettingsStore();
+const sharing = useFamilySharing();
 
 const isEdit = ref(false);
 const editBudget = ref<Budget | null>(null);
@@ -51,10 +55,12 @@ const open = computed({
 
 const expenseCategoryItems = computed(() => {
     const allowed = new Set(['depense', 'mixte']);
-    const roots = categoriesStore.items.filter((item) => allowed.has(item.type));
+    const family = form.family === true;
+    const sameScope = (item: { isFamily?: boolean }) => (item.isFamily === true) === family;
+    const roots = categoriesStore.items.filter((item) => allowed.has(item.type) && sameScope(item));
     const filtered = roots.map((root) => ({
         ...root,
-        children: (root.children ?? []).filter((child) => allowed.has(child.type))
+        children: (root.children ?? []).filter((child) => allowed.has(child.type) && sameScope(child))
     }));
     return categorySelectItems(filtered, { noneTitle: t('budgetsPage.form.allExpenses') });
 });
@@ -65,6 +71,18 @@ const categoryTypes = computed(() => {
         map.set(item.publicId, item.type);
     }
     return map;
+});
+
+const familyShared = computed({
+    get: () => form.family === true,
+    set: (value: boolean) => {
+        const wasFamily = form.family === true;
+        form.family = value;
+        if (wasFamily !== value) form.categoryPublicId = '';
+        if (!value) return;
+        const currency = sharing.currency.value;
+        if (currency && isBudgetCurrency(currency)) form.currency = currency;
+    }
 });
 
 const currencyHint = computed(() => {
@@ -85,6 +103,7 @@ function clearFieldErrors() {
     fieldErrors.endDate = null;
     fieldErrors.categoryPublicId = null;
     fieldErrors.currency = null;
+    fieldErrors.rollover = null;
 }
 
 function payloadErrorText(code: BudgetPayloadErrorCode): string {
@@ -112,6 +131,7 @@ function resetForm() {
         form,
         emptyBudgetFormFields({
             currency: settings.current.defaultCurrency,
+            periode: settings.current.defaultBudgetPeriod,
             startDate: todayLocalYmd()
         })
     );
@@ -179,6 +199,8 @@ async function onSave() {
         <AppAlert v-if="localError.message" type="error" class="mb-4" closable @dismiss="localError.message = null">
             {{ localError.message }}
         </AppAlert>
+
+        <FamilyShareSwitch v-if="!isEdit" v-model="familyShared" kind="budget" />
 
         <BudgetForm
             :form="form"

@@ -12,6 +12,7 @@
 @use './layout/horizontal';
 @use './layout/dark';
 @use './layout/customizer';
+@use './layout/a11y';
 
 @use './theme/themeColors';
 
@@ -41,4 +42,5 @@
 @use 'frontpages/swiss';
 
 @use './pages/authentication';
+@use './pages/calendar';
 @use './pages/tax';

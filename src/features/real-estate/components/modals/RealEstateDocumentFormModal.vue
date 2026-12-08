@@ -15,8 +15,8 @@ import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { fileSizeParts } from '@/features/files/format';
 import { useFilesStore } from '@/features/files/stores/files-store';
-import { FILE_PDF_MIME } from '@/features/files/types';
-import { validatePdfFile } from '@/features/files/validate-upload';
+import { FILE_UPLOAD_ACCEPT } from '@/features/files/kinds';
+import { prepareUploadFile } from '@/features/files/validate-upload';
 import { useRealEstateForm } from '@/features/real-estate/composables/useRealEstateForm';
 import {
     buildCreateDocumentPayload,
@@ -67,12 +67,10 @@ function sizeLabel(bytes: number) {
     return t(`filesPage.size.${parts.unit}`, { n: parts.n });
 }
 
-/** Bibliothèque : PDF seulement (le seul format accepté par `/api/files`). */
+/** Bibliothèque : tous les fichiers (PDF et photos, les seuls formats acceptés par `/api/files`). */
 const fileItems = computed(() => {
     const none = { title: t('realEstatePage.form.document.noFile'), value: '' };
-    const list = filesStore.items
-        .filter((file) => !file.mimeType || file.mimeType === FILE_PDF_MIME)
-        .map((file) => ({ title: `${file.nameOriginal} · ${sizeLabel(file.sizeBytes)}`, value: file.publicId }));
+    const list = filesStore.items.map((file) => ({ title: `${file.nameOriginal} · ${sizeLabel(file.sizeBytes)}`, value: file.publicId }));
     return [none, ...list];
 });
 
@@ -102,7 +100,7 @@ async function onFileSelected(event: Event) {
     input.value = '';
     if (!file) return;
     fieldErrors.filePublicId = null;
-    const check = await validatePdfFile(file);
+    const check = await prepareUploadFile(file);
     if (!check.ok) {
         fieldErrors.filePublicId = t(`filesPage.errors.${check.code}`);
         return;
@@ -110,7 +108,7 @@ async function onFileSelected(event: Event) {
     uploading.value = true;
     uploadProgress.value = 0;
     try {
-        const created = await filesStore.uploadFile(file, (percent) => {
+        const created = await filesStore.uploadFile(check.file, (percent) => {
             uploadProgress.value = percent;
         });
         form.filePublicId = created.publicId;
@@ -184,9 +182,11 @@ async function onSave() {
                     />
                     <input
                         ref="inputRef"
+                        tabindex="-1"
+                        aria-hidden="true"
                         class="re-doc-picker__input"
                         type="file"
-                        :accept="`${FILE_PDF_MIME},.pdf`"
+                        :accept="FILE_UPLOAD_ACCEPT"
                         @change="onFileSelected"
                     />
                     <button type="button" class="su-btn" :disabled="busy" @click="inputRef?.click()">

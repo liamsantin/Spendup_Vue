@@ -36,6 +36,7 @@ export type TierFormFieldErrors = {
     email?: string | null;
     phone?: string | null;
     website?: string | null;
+    iban?: string | null;
     notes?: string | null;
     roles?: string | null;
     'person.firstName'?: string | null;
@@ -345,6 +346,20 @@ function toggleRole(role: TierRole) {
                         />
                     </div>
                 </div>
+                <div class="tier-form__row">
+                    <span class="tier-form__label">{{ t('tiersPage.form.fields.donationEligible') }}</span>
+                    <div class="tier-form__field">
+                        <v-checkbox
+                            v-model="form.donationEligible"
+                            color="primary"
+                            hide-details
+                            density="compact"
+                            :label="t('tiersPage.form.fields.donationEligibleLabel')"
+                            data-test="tier-donation-eligible"
+                        />
+                        <p class="tier-form__hint">{{ t('tiersPage.form.fields.donationEligibleHint') }}</p>
+                    </div>
+                </div>
             </template>
         </template>
 
@@ -405,6 +420,26 @@ function toggleRole(role: TierRole) {
                 />
             </div>
         </div>
+        <div class="tier-form__row">
+            <label class="tier-form__label" for="tier-form-iban">{{ t('tiersPage.form.fields.iban') }}</label>
+            <div class="tier-form__field">
+                <v-text-field
+                    id="tier-form-iban"
+                    v-model="form.iban"
+                    color="primary"
+                    variant="outlined"
+                    hide-details="auto"
+                    autocomplete="off"
+                    spellcheck="false"
+                    :maxlength="42"
+                    :placeholder="t('tiersPage.form.placeholders.iban')"
+                    :hint="t('tiersPage.form.fields.ibanHint')"
+                    :error="!!fieldErrors.iban"
+                    :error-messages="fieldErrors.iban || undefined"
+                    data-test="tier-iban"
+                />
+            </div>
+        </div>
         <div class="tier-form__row tier-form__row--top">
             <label class="tier-form__label" for="tier-form-notes">{{ t('tiersPage.form.fields.notes') }}</label>
             <div class="tier-form__field">
@@ -462,7 +497,13 @@ function toggleRole(role: TierRole) {
     align-items: start;
 }
 
-.tier-form__row--top .tier-form__label {
+.tier-form__hint {
+    margin: 4px 0 0;
+    color: var(--ink-3, inherit);
+    font-size: 0.875rem;
+}
+
+.tier-form__label {
     padding-top: 10px;
 }
 

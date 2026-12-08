@@ -1,7 +1,8 @@
 import { defineStore } from 'pinia';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { withStepUpRetry } from '@/features/auth/step-up';
 import { userSettingsApi } from '@/features/user-settings/api';
+import { setDisplayPreferences } from '@/features/user-settings/display-preferences';
 import {
     applyUserSettingsToRuntime,
     cloneSettings,
@@ -10,7 +11,8 @@ import {
     normalizeSecuritySettings,
     settingsEqual
 } from '@/features/user-settings/mappers';
-import { USER_SETTINGS_DEFAULTS, type UserSettings } from '@/features/user-settings/types';
+import { normalizePlanningSettings, withSettingsDefaults } from '@/features/user-settings/planning';
+import { PLANNING_SETTING_KEYS, USER_SETTINGS_DEFAULTS, type UserSettings, type UserSettingsPatch } from '@/features/user-settings/types';
 
 export const useUserSettingsStore = defineStore('user-settings', () => {
     const settings = ref<UserSettings | null>(null);
@@ -25,6 +27,18 @@ export const useUserSettingsStore = defineStore('user-settings', () => {
     let loadPromise: Promise<void> | null = null;
 
     const current = computed(() => settings.value ?? USER_SETTINGS_DEFAULTS);
+
+    // Devise, locale, fuseau, masquage, premier jour de semaine et seuils de planification lus hors composant
+    // (formats, sélecteur de dates, alertes) : copie tenue à jour ici.
+    watch(
+        () => {
+            const { locale, defaultCurrency, hideSensitiveAmounts, showCents, firstDayOfWeek, timezone } = current.value;
+            const planning = Object.fromEntries(PLANNING_SETTING_KEYS.map((key) => [key, current.value[key]]));
+            return { locale, defaultCurrency, hideSensitiveAmounts, showCents, firstDayOfWeek, timezone, ...planning };
+        },
+        (value) => setDisplayPreferences(value),
+        { immediate: true, flush: 'sync' }
+    );
 
     const isDirty = computed(() => {
         if (!baseline.value) return false;
@@ -67,7 +81,7 @@ export const useUserSettingsStore = defineStore('user-settings', () => {
             error.value = null;
             try {
                 const result = await userSettingsApi.get();
-                settings.value = cloneSettings({ ...USER_SETTINGS_DEFAULTS, ...result });
+                settings.value = withSettingsDefaults(result);
                 loaded.value = true;
                 applyUserSettingsToRuntime(settings.value);
                 if (force || !baseline.value || !isDirty.value) {
@@ -87,7 +101,7 @@ export const useUserSettingsStore = defineStore('user-settings', () => {
     }
 
     async function applySavedResult(result: UserSettings) {
-        settings.value = cloneSettings({ ...USER_SETTINGS_DEFAULTS, ...result });
+        settings.value = withSettingsDefaults(result);
         loaded.value = true;
         applyUserSettingsToRuntime(settings.value);
         hydrateDraft(settings.value);
@@ -102,7 +116,7 @@ export const useUserSettingsStore = defineStore('user-settings', () => {
         saving.value = true;
         error.value = null;
         try {
-            const payload = normalizeSecuritySettings(next);
+            const payload = normalizeSecuritySettings(normalizePlanningSettings(next));
             const result = await withStepUpRetry((stepUp) => userSettingsApi.put(payload, stepUp));
             return await applySavedResult(result);
         } catch (e: unknown) {
@@ -117,7 +131,7 @@ export const useUserSettingsStore = defineStore('user-settings', () => {
     async function saveDraft() {
         if (saving.value || !isDirty.value || !baseline.value) return settings.value;
 
-        const payload = normalizeSecuritySettings(cloneSettings(draft.value));
+        const payload = normalizeSecuritySettings(normalizePlanningSettings(cloneSettings(draft.value)));
         const patch = diffSettings(payload, baseline.value);
 
         if (isEmptySettingsPatch(patch)) {
@@ -136,6 +150,29 @@ export const useUserSettingsStore = defineStore('user-settings', () => {
         } finally {
             saving.value = false;
         }
+    }
+
+    /**
+     * PATCH direct de quelques champs, hors du brouillon des Préférences (ex. ordre du menu réglé depuis la barre latérale).
+     * Un brouillon en cours garde ses autres modifications : seuls les champs envoyés y sont remplacés.
+     */
+    async function patchSettings(patch: UserSettingsPatch) {
+        if (isEmptySettingsPatch(patch)) return settings.value;
+        const result = await withStepUpRetry((stepUp) => userSettingsApi.patch(patch, stepUp));
+        const wasDirty = isDirty.value;
+        settings.value = withSettingsDefaults(result);
+        loaded.value = true;
+        if (!baseline.value || !wasDirty) {
+            hydrateDraft(settings.value);
+        } else {
+            const saved = settings.value;
+            const picked = Object.fromEntries(
+                Object.keys(patch).map((key) => [key, saved[key as keyof UserSettings]])
+            ) as UserSettingsPatch;
+            draft.value = cloneSettings({ ...draft.value, ...picked });
+            baseline.value = cloneSettings({ ...baseline.value, ...picked });
+        }
+        return settings.value;
     }
 
     function isSameAs(other: UserSettings) {
@@ -160,6 +197,7 @@ export const useUserSettingsStore = defineStore('user-settings', () => {
         ensureLoaded,
         save,
         saveDraft,
+        patchSettings,
         isSameAs
     };
 });

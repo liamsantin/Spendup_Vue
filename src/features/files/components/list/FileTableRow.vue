@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { CloudIcon, DownloadIcon, EyeIcon, PdfIcon, PencilIcon, TrashIcon } from 'vue-tabler-icons';
+import { CloudIcon, DownloadIcon, EyeIcon, PdfIcon, PencilIcon, PhotoIcon, TrashIcon } from 'vue-tabler-icons';
+import { isImageFile } from '@/features/files/kinds';
 import FileSyncBadge from '@/features/files/components/sync/FileSyncBadge.vue';
 import { useFileSyncStore } from '@/features/files/sync/sync-store';
 import { fileSizeParts, formatDocumentDate, formatInstant } from '@/features/files/format';
@@ -67,7 +68,8 @@ function onDoubleClick(event: MouseEvent) {
         <td>
             <div class="app-data-table__name">
                 <span class="su-tile su-tile--rose file-table__tile" aria-hidden="true">
-                    <PdfIcon :size="18" stroke-width="1.7" />
+                    <PhotoIcon v-if="isImageFile(file)" :size="18" stroke-width="1.7" />
+                    <PdfIcon v-else :size="18" stroke-width="1.7" />
                 </span>
                 <span class="app-data-table__identity">
                     <span class="app-data-table__title">{{ nameLabel }}</span>
@@ -103,7 +105,7 @@ function onDoubleClick(event: MouseEvent) {
                     <DownloadIcon :size="16" stroke-width="1.6" />
                 </button>
                 <button
-                    v-if="syncable"
+                    v-if="syncable && !file.isFamily"
                     type="button"
                     class="su-orb"
                     :disabled="acting"
@@ -114,6 +116,7 @@ function onDoubleClick(event: MouseEvent) {
                     <CloudIcon :size="16" stroke-width="1.6" />
                 </button>
                 <button
+                    v-if="file.canWithdraw !== false"
                     type="button"
                     class="su-orb"
                     :disabled="acting"
@@ -123,6 +126,7 @@ function onDoubleClick(event: MouseEvent) {
                     <PencilIcon :size="16" stroke-width="1.6" />
                 </button>
                 <button
+                    v-if="file.canWithdraw !== false"
                     type="button"
                     class="su-orb su-orb--danger"
                     :disabled="acting"

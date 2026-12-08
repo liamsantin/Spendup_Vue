@@ -4,9 +4,10 @@
  * ou nature choisie / écartée. Chaque geste est enregistré tout de suite (route dédiée), à part du
  * formulaire : il ne touche ni le montant ni les mouvements.
  */
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import { taxNaturesApi } from '@/features/categories/api';
 import { taxNatureCodesForType } from '@/features/categories/tax-natures';
 import { resolveTaxNature, type SetTransactionTaxNaturePayload, type TransactionTaxNatureStatus } from '@/features/transactions/tax-nature';
 import type { TransactionType } from '@/features/transactions/types';
@@ -14,8 +15,14 @@ import type { TransactionType } from '@/features/transactions/types';
 const props = defineProps<{
     taxNature: string | null | undefined;
     taxNatureStatus: TransactionTaxNatureStatus | null | undefined;
+    /** Enfant gardé déjà enregistré (nature « garde »). */
+    taxBeneficiary?: string | null;
     /** Nature par défaut de la catégorie choisie dans le formulaire. */
     categoryNature: string | null | undefined;
+    /** Tiers de la transaction : sert à suggérer une nature quand ni geste ni catégorie n'en donnent. */
+    tierPublicId?: string | null;
+    /** Transaction enregistrée : une règle de catégorisation qui la reconnaît peut proposer sa nature. */
+    transactionPublicId?: string | null;
     transactionType: TransactionType;
     disabled?: boolean;
 }>();
@@ -27,10 +34,62 @@ const emit = defineEmits<{
 const { t } = useI18n();
 const choosing = ref(false);
 const chosen = ref('');
+const beneficiary = ref(props.taxBeneficiary ?? '');
+watch(
+    () => props.taxBeneficiary,
+    (value) => {
+        beneficiary.value = value ?? '';
+    }
+);
+
+/** Suggestion hors catégorie : la règle qui reconnaît la transaction, sinon le tiers. */
+const extraSuggestion = ref<{ code: string; hint: string } | null>(null);
 
 const effective = computed(() =>
     resolveTaxNature({ taxNature: props.taxNature, taxNatureStatus: props.taxNatureStatus }, props.categoryNature)
 );
+
+async function ruleSuggestion(transactionPublicId: string | null | undefined) {
+    if (!transactionPublicId) return null;
+    const result = await taxNaturesApi.suggestFromRules(transactionPublicId);
+    return result.taxNature
+        ? { code: result.taxNature, hint: t('transactionsPage.taxNature.ruleSource', { name: result.ruleName ?? '' }) }
+        : null;
+}
+
+async function tierSuggestion(tierPublicId: string | null | undefined, type: TransactionType) {
+    if (!tierPublicId) return null;
+    const result = await taxNaturesApi.suggestForTier(tierPublicId, type);
+    return result.taxNature && result.source
+        ? { code: result.taxNature, hint: t(`transactionsPage.taxNature.tierSource.${result.source}`) }
+        : null;
+}
+
+/**
+ * Suggestion de la règle, sinon du tiers : seulement sans nature ni suggestion de la catégorie ; une erreur réseau la
+ * laisse simplement absente. Une réponse dépassée par un changement plus récent est ignorée.
+ */
+let suggestionRequest = 0;
+watch(
+    () => [props.transactionPublicId, props.tierPublicId, props.transactionType, effective.value.state] as const,
+    async ([transactionPublicId, tierPublicId, type, state]) => {
+        const request = ++suggestionRequest;
+        extraSuggestion.value = null;
+        if (state !== 'none' || type === 'transfert') return;
+        let found: { code: string; hint: string } | null = null;
+        try {
+            found = (await ruleSuggestion(transactionPublicId)) ?? (await tierSuggestion(tierPublicId, type));
+        } catch {
+            found = null;
+        }
+        if (request === suggestionRequest) extraSuggestion.value = found;
+    },
+    { immediate: true }
+);
+
+function confirmExtraSuggestion() {
+    if (extraSuggestion.value) emit('change', { taxNature: extraSuggestion.value.code });
+}
 
 const label = computed(() => (effective.value.code ? t(`taxNatures.${effective.value.code}`) : null));
 
@@ -58,6 +117,12 @@ function pick(value: unknown) {
     choosing.value = false;
 }
 
+const isChildcare = computed(() => effective.value.state === 'confirmed' && effective.value.code === 'childcare');
+
+function saveBeneficiary() {
+    emit('change', { taxNature: 'childcare', beneficiary: beneficiary.value.trim() || null });
+}
+
 function dismiss() {
     emit('change', { taxNature: null, dismissed: true });
     choosing.value = false;
@@ -79,7 +144,36 @@ function reset() {
         </div>
 
         <p v-if="label" class="tx-tax-nature__value">{{ label }}</p>
+        <div v-else-if="extraSuggestion" class="tx-tax-nature__choose" data-test="tx-tax-tier-suggestion">
+            <p class="tx-tax-nature__value">{{ t(`taxNatures.${extraSuggestion.code}`) }}</p>
+            <p class="tx-tax-nature__hint">{{ extraSuggestion.hint }}</p>
+            <div class="tx-tax-nature__actions">
+                <button type="button" class="su-btn su-btn--ink su-btn--sm" :disabled="disabled" @click="confirmExtraSuggestion">
+                    {{ t('transactionsPage.taxNature.confirm') }}
+                </button>
+            </div>
+        </div>
         <p v-else class="tx-tax-nature__hint">{{ t('transactionsPage.taxNature.noneHint') }}</p>
+
+        <div v-if="isChildcare" class="tx-tax-nature__choose" data-test="tx-tax-beneficiary">
+            <v-text-field
+                v-model="beneficiary"
+                color="primary"
+                variant="outlined"
+                density="compact"
+                hide-details
+                maxlength="100"
+                :label="t('transactionsPage.taxNature.beneficiary')"
+                :placeholder="t('transactionsPage.taxNature.beneficiaryHint')"
+                :disabled="disabled"
+                @keydown.enter.prevent="saveBeneficiary"
+            />
+            <div class="tx-tax-nature__actions">
+                <button type="button" class="su-btn su-btn--ink su-btn--sm" :disabled="disabled" @click="saveBeneficiary">
+                    {{ t('transactionsPage.taxNature.beneficiarySave') }}
+                </button>
+            </div>
+        </div>
 
         <div v-if="choosing" class="tx-tax-nature__choose">
             <AppSelect

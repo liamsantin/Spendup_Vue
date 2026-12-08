@@ -55,14 +55,28 @@ describe('tier payload', () => {
                 email: 'contact@migros.ch',
                 phone: '+41 58 570 00 00',
                 website: 'https://migros.ch/',
+                iban: null,
                 notes: null,
                 roles: ['fournisseur'],
                 person: null,
                 company: { legalName: 'Migros-Genossenschafts-Bund', vatNumber: 'CHE-105.821.212', companyRegistrationNumber: null },
                 organization: null,
-                bank: null
+                bank: null,
+                donationEligible: false
             });
         }
+    });
+
+    it('n’envoie l’éligibilité aux dons que pour une organisation', () => {
+        const org = fields({
+            nature: 'organization',
+            donationEligible: true,
+            organization: { officialName: 'Croix-Rouge', organizationType: 'association' }
+        });
+        const eligible = buildUpdateTierPayload(org, { now });
+        expect(eligible.ok && eligible.payload.donationEligible).toBe(true);
+        const company = buildUpdateTierPayload({ ...org, nature: 'company' }, { now });
+        expect(company.ok && company.payload.donationEligible).toBe(false);
     });
 
     it('ignore les volets non concernés par la nature et remet les champs vides à null', () => {
@@ -195,5 +209,25 @@ describe('tier payload : volet banque', () => {
             tier({ bank: { bankPublicId: null, bankName: null, bic: 'REVOLT21', iid: null, countryCode: null } })
         );
         expect(form.bank).toMatchObject({ enabled: true, mode: 'custom', bic: 'REVOLT21', iid: '' });
+    });
+});
+
+describe('IBAN du tiers', () => {
+    it('contrôle la clé, envoie l’IBAN compact et le montre par groupes', () => {
+        const base = {
+            ...emptyTierFormFields('company'),
+            name: 'Garage du Test',
+            company: { legalName: '', vatNumber: '', companyRegistrationNumber: '' }
+        };
+        expect(buildCreateTierPayload({ ...base, iban: 'ch44 3199 9123 0008 8901 2' })).toMatchObject({
+            ok: true,
+            payload: { iban: 'CH4431999123000889012' }
+        });
+        expect(buildCreateTierPayload({ ...base, iban: 'CH44 3199 9123 0008 8901 3' })).toMatchObject({
+            ok: false,
+            code: 'ibanInvalid',
+            field: 'iban'
+        });
+        expect(buildCreateTierPayload({ ...base, iban: '' })).toMatchObject({ ok: true, payload: { iban: null } });
     });
 });

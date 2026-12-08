@@ -1,0 +1,182 @@
+// Calendrier : tons des occurrences, partagés par la grille et les listes du panneau.
+// Événement saisi : couleur de son calendrier (`--event-color`), sarcelle sinon ; revenu bleu, charge noir,
+// échéance ambre, épargne violet.
+
+.cal-tone--event {
+    --tone: var(--event-color, var(--t-teal-ink));
+    --tone-ink: var(--ink);
+}
+
+.cal-tone--income {
+    --tone: var(--blue);
+    --tone-ink: var(--blue-ink);
+}
+
+.cal-tone--expense {
+    --tone: var(--ink);
+    --tone-ink: var(--ink);
+}
+
+.cal-tone--due {
+    --tone: var(--t-amber-ink);
+    --tone-ink: var(--t-amber-ink);
+}
+
+.cal-tone--goal {
+    --tone: var(--violet);
+    --tone-ink: var(--violet-ink);
+}
+
+[class*='cal-tone--'] .su-sq,
+.su-sq[class*='cal-tone--'] {
+    --sq-color: var(--tone);
+}
+
+.cal-is-canceled {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+// Listes du panneau latéral (jour sélectionné, prochaines échéances) : filets fins, pas de carte.
+.cal-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cal-list__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+
+    &:first-child {
+        border-top: 0;
+        padding-top: 0;
+    }
+}
+
+.cal-list__row {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+}
+
+.cal-list__row--action {
+    cursor: pointer;
+
+    &:hover .cal-list__title {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+    }
+}
+
+.cal-list__note {
+    flex: none;
+    padding: 4px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    opacity: 0.55;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        opacity: 1;
+    }
+}
+
+.cal-list__note--on {
+    opacity: 1;
+}
+
+.cal-list__sq {
+    flex: none;
+}
+
+// titre et montant sur la 1re ligne, la méta dessous (toute la largeur) : les titres ne sont plus coupés par le montant
+.cal-list__main {
+    display: contents;
+}
+
+.cal-list__sq {
+    grid-row: 1;
+    grid-column: 1;
+}
+
+.cal-list__title {
+    grid-row: 1;
+    grid-column: 2;
+}
+
+.cal-list__amount {
+    grid-row: 1;
+    grid-column: 3;
+}
+
+.cal-list__meta {
+    grid-row: 2;
+    grid-column: 2 / -1;
+}
+
+.cal-list__title,
+.cal-list__meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cal-list__title {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.cal-list__meta {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.cal-list__amount {
+    flex: none;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.cal-side__empty {
+    margin: 0;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.cal-list__meta--overdue {
+    color: var(--red, #dc2626);
+}
+
+// Statut de règlement d'une échéance (pastilles du mois, puces de la semaine) : payé estompé, en retard en rouge.
+.cal-pay--paid {
+    opacity: 0.55;
+}
+
+.cal-pay--overdue {
+    --tone-ink: var(--red, #dc2626);
+    color: var(--red, #dc2626);
+}

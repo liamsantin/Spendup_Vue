@@ -1,0 +1,14 @@
+.legal-notice-body {
+    max-width: 800px !important;
+}
+
+.lh-lg {
+    line-height: 1.65;
+}
+
+// Même corps et même couleur que les paragraphes des pages légales
+.legal-address {
+    font-style: normal;
+    font-size: var(--s-fs-body) !important;
+    line-height: 1.7 !important;
+}

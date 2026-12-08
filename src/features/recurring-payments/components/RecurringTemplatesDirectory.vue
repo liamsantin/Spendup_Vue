@@ -41,6 +41,8 @@ import type {
     RecurringKind
 } from '@/features/recurring-payments/types';
 import { RECURRING_PAGE_SIZE_DEFAULT, RECURRING_PAGE_SIZE_MAX } from '@/features/recurring-payments/types';
+import { userCurrency } from '@/features/user-settings/display-preferences';
+import { recurringAnnualAmount, recurringWatchAlerts } from '@/features/recurring-payments/watch';
 
 const props = withDefaults(
     defineProps<{
@@ -154,7 +156,7 @@ const figs = computed(() => {
     return natures.map((nature) => {
         const rows = items.value.filter((item) => item.isActive && recurringNature(item) === nature);
         const total = rows.reduce((sum, item) => sum + item.plannedAmount * recurringMonthlyFactor(item.frequency), 0);
-        const currency = rows[0]?.currency ?? 'CHF';
+        const currency = rows[0]?.currency ?? userCurrency();
         return {
             key: nature,
             label: labels[nature],
@@ -162,6 +164,34 @@ const figs = computed(() => {
             tone: nature === 'incomes' ? 'su-pos' : ''
         };
     });
+});
+
+/**
+ * Abonnements (lot 3e) : coût sur un an des abonnements actifs affichés, et charges à surveiller (hausse de tarif, échéances
+ * non vues d'affilée). Absent de la liste des revenus.
+ */
+const watchPanel = computed(() => {
+    if (listingKind.value === 'income') return null;
+    const subscriptions = items.value.filter((item) => item.isActive && recurringNature(item) === 'subscriptions') as RecurringExpense[];
+    const flagged = items.value
+        .map((item) => ({ item, alerts: recurringWatchAlerts(item) }))
+        .filter((row) => row.alerts.length > 0)
+        .map(({ item, alerts }) => ({
+            key: item.publicId,
+            item,
+            lines: alerts.map((alert) =>
+                alert.kind === 'priceIncrease'
+                    ? t('recurrencesPage.watch.priceIncrease', { amount: formatPlannedAmount(alert.paid, item.currency, locale.value) })
+                    : t('recurrencesPage.watch.missed', { count: alert.count }, alert.count)
+            )
+        }));
+    if (!subscriptions.length && !flagged.length) return null;
+    const yearly = subscriptions.reduce((sum, item) => sum + recurringAnnualAmount(item), 0);
+    return {
+        count: subscriptions.length,
+        yearly: formatPlannedAmount(yearly, subscriptions[0]?.currency ?? userCurrency(), locale.value),
+        flagged
+    };
 });
 
 /** Panneau latéral : les 5 prochaines échéances des récurrences actives affichées. */
@@ -412,6 +442,29 @@ function loadMore() {
                         <p class="recurring-aside__note">{{ t('recurrencesPage.figs.note') }}</p>
                     </section>
 
+                    <section v-if="watchPanel" class="recurring-aside__block">
+                        <h2 class="recurring-aside__title">{{ t('recurrencesPage.watch.title') }}</h2>
+                        <dl class="recurring-aside__figs">
+                            <div class="recurring-aside__fig">
+                                <dt>{{ t('recurrencesPage.watch.yearly', { count: watchPanel.count }, watchPanel.count) }}</dt>
+                                <dd>{{ watchPanel.yearly }}</dd>
+                            </div>
+                        </dl>
+                        <ul v-if="watchPanel.flagged.length" class="recurring-aside__dues">
+                            <li v-for="row in watchPanel.flagged" :key="row.key">
+                                <button
+                                    type="button"
+                                    class="recurring-aside__due recurring-aside__due--watch"
+                                    @click="openDetail(row.item)"
+                                >
+                                    <span class="recurring-aside__name">{{ row.item.name }}</span>
+                                    <span v-for="line in row.lines" :key="line" class="recurring-aside__note">{{ line }}</span>
+                                </button>
+                            </li>
+                        </ul>
+                        <p v-else class="recurring-aside__note">{{ t('recurrencesPage.watch.none') }}</p>
+                    </section>
+
                     <section class="recurring-aside__block recurring-aside__block--dues">
                         <h2 class="recurring-aside__title">{{ t('recurrencesPage.aside.nextTitle') }}</h2>
                         <p v-if="!nextDues.length" class="recurring-aside__note">{{ t('recurrencesPage.aside.none') }}</p>
@@ -582,6 +635,16 @@ function loadMore() {
     font-size: 13.5px;
     text-align: left;
     cursor: pointer;
+}
+
+/* charge à surveiller : nom puis une ligne par signal */
+.recurring-aside__due--watch {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+}
+
+.recurring-aside__due--watch .recurring-aside__note {
+    margin: 0;
 }
 
 .recurring-aside__dues li:first-child .recurring-aside__due {

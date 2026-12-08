@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import PdfViewer from '@/features/files/components/PdfViewer.vue';
 import { useFileContentUrl } from '@/features/files/composables/useFileContentUrl';
+import { isImageKind, kindOfMime } from '@/features/files/kinds';
 import { getErrorMessage } from '@/utils/errors/app-error';
 
 const props = defineProps<{
@@ -15,7 +16,8 @@ const { t } = useI18n();
 const { objectUrl, blob, loading, error, load, reset } = useFileContentUrl();
 
 const title = computed(() => props.nameOriginal || t('filesPage.preview.title'));
-/** Jamais l’URL API : le JWT ne sort pas, pdf.js lit seulement le PDF déchiffré en mémoire. */
+/** Jamais l’URL API : le JWT ne sort pas, pdf.js lit seulement le PDF déchiffré en mémoire ; une photo passe par une URL `blob:`. */
+const isImage = computed(() => isImageKind(kindOfMime(blob.value?.type)));
 
 watch(
     () => props.publicId,
@@ -56,6 +58,9 @@ defineExpose({ download });
         <div v-if="loading" class="file-reader__state">
             <span class="su-spin" />
         </div>
+        <div v-else-if="blob && isImage && objectUrl" class="file-reader__image">
+            <img :src="objectUrl" :alt="title" />
+        </div>
         <PdfViewer v-else-if="blob" :file="blob" :title="title" />
         <p v-else class="file-reader__state">{{ t('filesPage.preview.unavailable') }}</p>
     </div>
@@ -73,6 +78,21 @@ defineExpose({ download });
     background: var(--bg);
     border: 1px solid var(--line);
     overflow: hidden;
+}
+
+.file-reader__image {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+}
+
+.file-reader__image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
 }
 
 .file-reader__alert {

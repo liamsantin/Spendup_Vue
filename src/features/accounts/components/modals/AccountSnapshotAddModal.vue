@@ -7,10 +7,12 @@ import { useDisplay } from 'vuetify';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
-import { parseAccountAmount, snapshotAtForUpdate, snapshotIsoToYmd, todayYmd, ymdToSnapshotIso } from '@/features/accounts/format';
+import { parseAccountAmount, snapshotAtForUpdate, snapshotIsoToYmd, ymdToSnapshotIso } from '@/features/accounts/format';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import type { AccountBalanceSnapshot, CreateBalanceSnapshotPayload, UpdateBalanceSnapshotPayload } from '@/features/accounts/types';
 import AccountSnapshotForm from '@/features/accounts/components/forms/AccountSnapshotForm.vue';
+import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import { todayInTimeZone } from '@/utils/helpers/today';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -24,6 +26,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const settings = useUserSettingsStore();
 const { smAndDown } = useDisplay();
 const store = useAccountsStore();
 
@@ -41,7 +44,7 @@ type SnapshotFormModel = {
 function emptyForm(): SnapshotFormModel {
     return {
         balance: 0,
-        snapshotAt: todayYmd(),
+        snapshotAt: todayInTimeZone(settings.current.timezone),
         note: ''
     };
 }
@@ -49,7 +52,7 @@ function emptyForm(): SnapshotFormModel {
 function formFromSnapshot(snapshot: AccountBalanceSnapshot): SnapshotFormModel {
     return {
         balance: snapshot.balance,
-        snapshotAt: snapshotIsoToYmd(snapshot.snapshotAt),
+        snapshotAt: snapshotIsoToYmd(snapshot.snapshotAt, new Date(), settings.current.timezone),
         note: snapshot.note ?? ''
     };
 }
@@ -97,14 +100,19 @@ async function submit() {
         if (isEdit.value && editSnapshot.value) {
             const payload: UpdateBalanceSnapshotPayload = {
                 balance,
-                snapshotAt: snapshotAtForUpdate(form.value.snapshotAt, editSnapshot.value.snapshotAt),
+                snapshotAt: snapshotAtForUpdate(
+                    form.value.snapshotAt,
+                    editSnapshot.value.snapshotAt,
+                    new Date(),
+                    settings.current.timezone
+                ),
                 note
             };
             await store.updateBalanceSnapshot(props.accountPublicId, editSnapshot.value.publicId, payload);
         } else {
             const payload: CreateBalanceSnapshotPayload = {
                 balance,
-                snapshotAt: ymdToSnapshotIso(form.value.snapshotAt),
+                snapshotAt: ymdToSnapshotIso(form.value.snapshotAt, new Date(), settings.current.timezone),
                 note
             };
             await store.createBalanceSnapshot(props.accountPublicId, payload);

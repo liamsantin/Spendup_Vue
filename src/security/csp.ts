@@ -1,7 +1,7 @@
 /**
  * Politiques CSP Spend.Up (SPA Vue).
  * - Dev : Report-Only (HMR Vite nécessite unsafe-eval / ws).
- * - Prod : enforce (build hashé + Google GIS + fonts).
+ * - Prod : enforce (build hashé + Google GIS). Polices servies par Spend.Up (`@fontsource/inter-tight`).
  * - Desktop Tauri : miroir dans `src-tauri/tauri.conf.json` (`app.security.csp` + `devCsp`)
  *   avec en plus `ipc:` / `http://ipc.localhost` et `asset:` / `http://asset.localhost`.
  *   Tauri ajoute nonces/hashes script au build.
@@ -12,8 +12,11 @@ const SHARED = [
     // Aucune image externe : avatars du catalogue (même site), photos chargées en `blob:`, QR en `data:`.
     // Une adresse d'image ne peut donc pas emporter de texte vers un autre site.
     "img-src 'self' data: blob:",
-    "font-src 'self' https://fonts.gstatic.com data:",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' data:",
+    // Workers : pdf.js et l'OCR des tickets (servis par Spend.Up), conversion HEIC (worker `blob:` de heic2any).
+    // Un worker reste soumis à `connect-src` : il ne peut rien envoyer ailleurs que la page.
+    "worker-src 'self' blob:",
+    "style-src 'self' 'unsafe-inline'",
     "frame-src 'self' blob: https://accounts.google.com",
     "base-uri 'self'",
     "form-action 'self'",
@@ -49,7 +52,7 @@ export function buildProdConnectSrc(apiBaseUrl?: string | null): string {
 /** Dev / HMR — ne pas enforce (casse Vite). */
 export const CSP_DEV_REPORT_ONLY = [
     ...SHARED,
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com",
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://accounts.google.com",
     "connect-src 'self' http: https: ws: wss:"
 ].join('; ');
 
@@ -59,7 +62,8 @@ export const CSP_DEV_REPORT_ONLY = [
  * Passer `VITE_API_BASE_URL` au build pour autoriser l’API distante + SignalR.
  */
 export function buildCspProdEnforce(apiBaseUrl?: string | null): string {
-    return [...SHARED, "script-src 'self' https://accounts.google.com", buildProdConnectSrc(apiBaseUrl)].join('; ');
+    // `wasm-unsafe-eval` : compilation du moteur OCR (WebAssembly servi par Spend.Up) ; n'autorise pas `eval`.
+    return [...SHARED, "script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com", buildProdConnectSrc(apiBaseUrl)].join('; ');
 }
 
 /** Défaut build local (localhost API) — surchargé au build via `buildCspProdEnforce`. */

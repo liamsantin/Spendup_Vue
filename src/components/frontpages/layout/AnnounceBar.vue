@@ -2,6 +2,9 @@
 import shape from '@/assets/images/front-pages/background/transparent-elilpse.png';
 import { XIcon } from 'vue-tabler-icons';
 import { ref } from 'vue';
+import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+
+const { t } = useLandingI18n();
 
 /** Passe à `true` pour afficher la barre d’annonce sur toutes les pages qui l’incluent. */
 const showAnnounceBar = false;
@@ -19,9 +22,9 @@ const hideOfferBar = () => {
         class="bg-primary py-2 offerbar d-sm-flex justify-center gap-4 align-center position-relative px-4 overflow-hidden"
     >
         <div class="d-flex ga-sm-4 ga-2 align-center">
-            <v-btn class="white-btn" size="small" to="/auth?tab=register">Nouveau</v-btn>
+            <v-btn class="white-btn" size="small" :href="$crossHref('app', '/auth?tab=register')">{{ t('landing.announce.badge') }}</v-btn>
             <p class="text-13 font-weight-medium position-relative z-1 pr-md-0 pr-5">
-                Spend.Up — plateforme de gestion financière personnelle (projet expérimental)
+                {{ t('landing.announce.text') }}
             </p>
         </div>
 

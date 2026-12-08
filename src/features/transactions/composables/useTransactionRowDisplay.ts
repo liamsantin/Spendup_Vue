@@ -1,6 +1,7 @@
 import { computed, type Component, type Ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAuthStore } from '@/features/auth';
+import { sensitiveAmountsHidden } from '@/features/accounts/format';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { resolveCategoryIcon } from '@/features/categories/icons';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
@@ -98,7 +99,8 @@ export function useTransactionRowDisplay(transaction: Ref<Transaction>, statemen
         return resolveTransactionAmountDisplay(Math.abs(raw), currency, locale.value);
     });
 
-    const amountSign = computed(() => (hidden.value ? '' : amountSignOf(signedAmount.value)));
+    // Montant masqué (champ caché ou réglage « masquer les montants ») : pas de signe non plus.
+    const amountSign = computed(() => (hidden.value || sensitiveAmountsHidden() ? '' : amountSignOf(signedAmount.value)));
 
     const amountText = computed(() => `${amountSign.value}${amountDisplay.value.text}`);
 
@@ -159,7 +161,12 @@ export function useTransactionRowDisplay(transaction: Ref<Transaction>, statemen
         return name ? t('transactionsPage.list.createdBy', { name }) : t('transactionsPage.list.createdByUnknown');
     });
 
-    const categoryLabel = computed(() => category.value?.name ?? null);
+    /** Dépense ventilée : la catégorie principale, suivie du nombre d'autres parts (« Courses +1 »). */
+    const categoryLabel = computed(() => {
+        const name = category.value?.name ?? null;
+        const others = (transaction.value.splits?.length ?? 0) - 1;
+        return name && others > 0 ? `${name} +${others}` : name;
+    });
 
     /** Contrepartie personnelle : `null` sur un compte partagé ≠ « sans contrepartie », juste « aucune à moi ». */
     const tierLabel = computed(() => {

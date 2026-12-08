@@ -150,6 +150,7 @@ function pickNature(nature: TierNature) {
         email: form.email,
         phone: form.phone,
         website: form.website,
+        iban: form.iban,
         notes: form.notes,
         bank: { ...form.bank }
     };
@@ -158,6 +159,7 @@ function pickNature(nature: TierNature) {
     form.email = kept.email;
     form.phone = kept.phone;
     form.website = kept.website;
+    form.iban = kept.iban;
     form.notes = kept.notes;
     createStep.value = 'form';
 }

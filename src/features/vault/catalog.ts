@@ -41,7 +41,7 @@ export const VAULT_CATALOG: Readonly<Record<VaultTableName, readonly VaultFieldS
     crypto_asset: [core('wallet_address')],
     valuable_item_asset: [core('serial_number'), extended('storage_location')],
     real_estate_asset: [extended('address_line1'), extended('address_line2'), extended('postal_code'), extended('ville')],
-    tier: [extended('email'), extended('phone'), extended('website'), extended('notes', { long: true })],
+    tier: [extended('email'), extended('phone'), extended('website'), extended('iban'), extended('notes', { long: true })],
     tier_person: [extended('first_name'), extended('name')],
     tier_company: [extended('vat_number'), extended('company_registration_number')],
     file: [extended('name_original'), extended('description', { long: true })],

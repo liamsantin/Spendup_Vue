@@ -19,6 +19,7 @@ import { transactionFormFieldsWithTier } from '@/features/transactions/link-asse
 import { TIER_NATURE_ICONS, tierNatureTileClass } from '@/features/tiers/natureUi';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { isCipher } from '@/features/vault/crypto';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 export type TierDetailTab = 'informations' | 'transactions' | 'attachments';
 
@@ -57,7 +58,7 @@ function readable(value: string | null | undefined): string | null {
 function formatDate(ymd: string): string {
     const date = new Date(`${ymd}T00:00:00`);
     if (Number.isNaN(date.getTime())) return ymd;
-    return new Intl.DateTimeFormat(locale.value || 'fr-CH', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 }
 
 function collect(entries: [id: string, label: string, value: string | null | undefined, href?: string][]): Fact[] {

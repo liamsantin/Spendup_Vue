@@ -62,7 +62,8 @@ describe('liabilities payload', () => {
                 assetPublicId: null,
                 residualValue: null,
                 recurringExpensePublicId: null,
-                amortizationPerDue: null
+                amortizationPerDue: null,
+                family: false
             }
         });
     });

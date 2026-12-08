@@ -25,5 +25,6 @@
 | `liabilities`    | `features/liabilities/stores/liabilities-store.ts`       | Passifs (crédits, hypothèques…)                    | mémoire                               |
 | `personal-loans` | `features/personal-loans/stores/personal-loans-store.ts` | Prêts entre personnes (tiers)                      | mémoire                               |
 | `shared-debts`   | `features/shared-debts/stores/shared-debts-store.ts`     | Dettes entre amis (créancier / débiteur)           | mémoire                               |
+| `legacy`         | `features/legacy/stores/legacy-store.ts`                 | Dossier pour les proches chiffré (clé du dossier)  | mémoire (clé jamais persistée)        |
 | `net-worth`      | `features/net-worth/stores/net-worth-store.ts`           | Patrimoine net du jour + snapshots mensuels        | mémoire (cache 30 s)                  |
 | `subscription`   | `features/subscription/stores/subscription-store.ts`     | Abonnement, plans, sélecteur de plan               | mémoire (API mockée)                  |

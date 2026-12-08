@@ -533,7 +533,11 @@ function confirmBulk() {
 .import-review__bulk-item:hover:not(:disabled),
 .import-review__bulk-item:focus-visible {
     background: var(--soft);
-    outline: none;
+}
+
+.import-review__bulk-item:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .import-review__bulk-item:disabled {

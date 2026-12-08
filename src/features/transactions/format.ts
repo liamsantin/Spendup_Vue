@@ -1,10 +1,11 @@
-import { formatAccountBalance } from '@/features/accounts/format';
+import { formatAccountBalance, withAmountSign } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
 import { sanitizeTagPublicIds } from '@/features/tags/format';
 import { matchesSearchTokens } from '@/utils/helpers/text-search';
 import { todayInTimeZone } from '@/utils/helpers/today';
 import type { MovementSens, Transaction, TransactionFile, TransactionMovement, TransactionType } from '@/features/transactions/types';
 import { TRANSACTION_FILES_MAX } from '@/features/transactions/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -52,7 +53,7 @@ export function formatOperationDate(value: string, locale?: string): string {
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
     if (match) {
         const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12));
-        return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
+        return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
     }
     return value;
 }
@@ -219,7 +220,7 @@ export function recurrenceAmountVariance(
 
 export function formatSignedAmountDelta(delta: number, currency: string, locale?: string): string {
     const formatted = formatAccountBalance(Math.abs(delta), currency as Currency, locale);
-    return delta > 0 ? `+${formatted}` : `−${formatted}`;
+    return withAmountSign(delta > 0 ? '+' : '−', formatted);
 }
 
 function readDuePlannedAmount(transaction: Transaction): number | null {

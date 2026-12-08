@@ -13,6 +13,7 @@ import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import { categorySelectItems } from '@/features/categories/payload';
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
 import RecurringTemplateForm, {
     type RecurringTemplateFormFieldErrors
 } from '@/features/recurring-payments/components/forms/RecurringTemplateForm.vue';
@@ -23,6 +24,7 @@ import {
     buildUpdateIncomePayload,
     emptyRecurringForm,
     isExpenseFormDirty,
+    priceChangeRows,
     isIncomeFormDirty,
     type RecurringPayloadErrorCode,
     type RecurringTemplateFormFields
@@ -32,6 +34,24 @@ import { isDueSettled, isExpenseTemplate, todayLocalYmd } from '@/features/recur
 import { sanitizeTagPublicIds } from '@/features/tags/format';
 import { useTagsStore } from '@/features/tags/stores/tags-store';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
+import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
+import DocumentCapture from '@/features/ocr/components/DocumentCapture.vue';
+import DocumentDemoSample from '@/features/ocr/components/DocumentDemoSample.vue';
+import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
+import { useDocumentReading } from '@/features/ocr/useDocumentReading';
+import { formatIban } from '@/features/ocr/parse/iban';
+import { readBill, type BillReading } from '@/features/ocr/readers/bill';
+import { readPolicy, type PolicyReading } from '@/features/ocr/readers/insurance-policy';
+import { readLease, type LeaseReading } from '@/features/ocr/readers/lease';
+import {
+    applyBillToForm,
+    applyLeaseToForm,
+    applyPolicyToForm,
+    applyRentChangeToForm,
+    matchTier
+} from '@/features/recurring-payments/document-reading';
+import { emptyTierFormFields } from '@/features/tiers/payload';
+import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import {
     RECURRING_EXPENSE_FREQUENCIES,
     RECURRING_EXPENSE_SETTLED_DUE_STATUS,
@@ -61,7 +81,132 @@ const emit = defineEmits<{
     saved: [template: RecurringExpense | RecurringIncome];
 }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const tiersStore = useTiersStore();
+
+// --- Lecture d'un document (lot 4) : QR-facture / facture, police pour une assurance, bail ou avis de hausse pour un
+// loyer (en modification : avis de hausse seulement, qui ajoute un tarif daté). Sur l'appareil seulement.
+type DocumentProposal =
+    | { kind: 'bill'; bill: BillReading }
+    | { kind: 'policy'; policy: PolicyReading }
+    | { kind: 'lease'; lease: LeaseReading };
+const fileInput = ref<HTMLInputElement | null>(null);
+const documentReading = useDocumentReading<File, DocumentProposal>(async (file, signal) => {
+    if (form.expenseType === 'loyer') {
+        const lease = await readLease(file, { locale: locale.value, signal });
+        if (!lease || (isEdit.value && lease.kind !== 'increase')) return null;
+        return { kind: 'lease', lease };
+    }
+    if (form.expenseType === 'assurance') {
+        const policy = await readPolicy(file, { locale: locale.value, signal });
+        return policy ? { kind: 'policy', policy } : null;
+    }
+    const bill = await readBill(file, { locale: locale.value, signal });
+    return bill ? { kind: 'bill', bill } : null;
+});
+const canReadDocument = computed(() => resolvedKind.value === 'expense' && (!isEdit.value || form.expenseType === 'loyer'));
+const readLabel = computed(() =>
+    form.expenseType === 'loyer'
+        ? isEdit.value
+            ? t('recurrencesPage.form.read.rentIncrease')
+            : t('recurrencesPage.form.read.lease')
+        : form.expenseType === 'assurance'
+          ? t('recurrencesPage.form.read.policy')
+          : t('recurrencesPage.form.read.bill')
+);
+
+function pickDocument() {
+    fileInput.value?.click();
+}
+
+function onDocumentPicked(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) void documentReading.read(file);
+}
+
+const documentProposalText = computed(() => {
+    const found = documentReading.result.value;
+    if (!found) return null;
+    const parts: string[] = [];
+    const money = (value: number, currency = 'CHF') => `${currency} ${value.toFixed(2)}`;
+    if (found.kind === 'bill') {
+        const bill = found.bill;
+        if (bill.creditorName) parts.push(bill.creditorName);
+        if (bill.amount !== null) parts.push(money(bill.amount, bill.currency ?? 'CHF'));
+        if (bill.dueDate) parts.push(t('recurrencesPage.form.read.due', { date: bill.dueDate }));
+        if (bill.reference) parts.push(t('recurrencesPage.form.read.reference', { reference: bill.reference }));
+        if (bill.iban) parts.push(formatIban(bill.iban));
+        const source = bill.source === 'qr' ? t('recurrencesPage.form.read.fromQr') : t('recurrencesPage.form.read.fromText');
+        return t('recurrencesPage.form.read.found', { values: parts.join(' · '), source });
+    }
+    if (found.kind === 'lease') {
+        const lease = found.lease;
+        if (lease.landlord) parts.push(lease.landlord);
+        if (lease.rent !== null) parts.push(t('recurrencesPage.form.read.rent', { amount: money(lease.rent) }));
+        if (lease.netRent !== null && lease.charges !== null)
+            parts.push(t('recurrencesPage.form.read.rentSplit', { net: money(lease.netRent), charges: money(lease.charges) }));
+        if (lease.newRent !== null && lease.effectiveFrom)
+            parts.push(t('recurrencesPage.form.read.newRent', { amount: money(lease.newRent), date: lease.effectiveFrom }));
+        if (lease.startDate && lease.kind === 'lease') parts.push(t('recurrencesPage.form.read.leaseStart', { date: lease.startDate }));
+        return t('recurrencesPage.form.read.found', { values: parts.join(' · '), source: t('recurrencesPage.form.read.fromText') });
+    }
+    const policy = found.policy;
+    if (policy.insurer) parts.push(policy.insurer);
+    if (policy.policyNumber) parts.push(policy.policyNumber);
+    if (policy.premium !== null) parts.push(money(policy.premium));
+    if (policy.endDate) parts.push(t('recurrencesPage.form.read.renewal', { date: policy.endDate }));
+    if (policy.deductible !== null) parts.push(t('recurrencesPage.form.read.deductible', { amount: policy.deductible.toFixed(2) }));
+    return t('recurrencesPage.form.read.found', { values: parts.join(' · '), source: t('recurrencesPage.form.read.fromText') });
+});
+
+/** Tiers du créancier ou de l'assureur : retrouvé par IBAN ou nom, sinon créé (avec son IBAN) au clic « Appliquer ». */
+async function tierFor(name: string | null, iban: string | null): Promise<string | null> {
+    if (!name && !iban) return null;
+    const known =
+        matchTier(await tiersStore.searchForPicker(name ?? ''), name, iban) ?? matchTier(await tiersStore.searchForPicker(''), name, iban);
+    if (known) return known.publicId;
+    if (!name) return null;
+    const created = await tiersStore.createTier({ ...emptyTierFormFields('company'), name, iban: iban ?? '' });
+    return created.publicId;
+}
+
+async function applyDocument() {
+    const found = documentReading.result.value;
+    if (!found) return;
+    try {
+        if (found.kind === 'bill') {
+            applyBillToForm(form, found.bill, await tierFor(found.bill.creditorName, found.bill.iban));
+        } else if (found.kind === 'lease') {
+            const lease = found.lease;
+            if (isEdit.value) {
+                if (lease.newRent === null || !lease.effectiveFrom) return;
+                if (!applyRentChangeToForm(form, lease.effectiveFrom, lease.newRent)) {
+                    localError.message = t('recurrencesPage.form.read.priceChangesFull');
+                    return;
+                }
+            } else {
+                applyLeaseToForm(form, lease, await tierFor(lease.landlord, null), {
+                    split: (net, charges) =>
+                        t('recurrencesPage.form.read.rentSplitNote', { net: net.toFixed(2), charges: charges.toFixed(2) }),
+                    notice: (months) => t('recurrencesPage.form.read.noticeNote', { months })
+                });
+            }
+        } else {
+            applyPolicyToForm(
+                form,
+                found.policy,
+                await tierFor(found.policy.insurer, null),
+                (months) => t('recurrencesPage.form.read.noticeNote', { months }),
+                (model) => t('recurrencesPage.form.read.lamalModelNote', { model: t(`recurrencesPage.form.read.lamalModels.${model}`) })
+            );
+        }
+        documentReading.clear();
+    } catch (e: unknown) {
+        localError.message = getErrorMessage(AppError.fromUnknown(e));
+    }
+}
 const accountsStore = useAccountsStore();
 const categoriesStore = useCategoriesStore();
 const paymentMethodsStore = usePaymentMethodsStore();
@@ -78,7 +223,9 @@ const pickingKind = computed(() => !isEdit.value && createStep.value === 'kind')
 const pickingType = computed(() => !isEdit.value && createStep.value === 'type');
 const pickingStart = computed(() => pickingKind.value || pickingType.value);
 
-const writableAccounts = computed(() => accountsStore.accounts.filter((item) => canWriteRecurringOnAccount(item)));
+const writableAccounts = computed(() =>
+    accountsStore.accounts.filter((item) => canWriteRecurringOnAccount(item) && (item.isFamily === true) === (form.family === true))
+);
 const accountItems = computed(() => {
     const items = writableAccounts.value.map((item) => ({ title: item.name, value: item.publicId }));
     const currentId = form.accountPublicId;
@@ -113,11 +260,18 @@ const paymentMethodItems = computed(() => {
 });
 
 const categoryItems = computed(() => {
-    const allowed = resolvedKind.value === 'expense' ? new Set(['depense', 'mixte']) : new Set(['revenu', 'mixte']);
-    const roots = categoriesStore.items.filter((item) => allowed.has(item.type));
+    // un virement permanent crée des virements : catégories de virement (ou mixtes)
+    const allowed =
+        resolvedKind.value === 'income'
+            ? new Set(['revenu', 'mixte'])
+            : form.expenseType === 'virement'
+              ? new Set(['transfert', 'mixte'])
+              : new Set(['depense', 'mixte']);
+    const sameScope = (item: { isFamily?: boolean }) => (item.isFamily === true) === (form.family === true);
+    const roots = categoriesStore.items.filter((item) => allowed.has(item.type) && sameScope(item));
     const filtered = roots.map((root) => ({
         ...root,
-        children: (root.children ?? []).filter((child) => allowed.has(child.type))
+        children: (root.children ?? []).filter((child) => allowed.has(child.type) && sameScope(child))
     }));
     return categorySelectItems(filtered, { noneTitle: t('recurrencesPage.form.noCategory') });
 });
@@ -131,6 +285,19 @@ const unsubscribeTagDeleted = tagsStore.subscribeToDeleted((publicId) => {
     if (!form.tagPublicIds.includes(publicId)) return;
     form.tagPublicIds = form.tagPublicIds.filter((id) => id !== publicId);
 });
+
+// passer de « virement » à une autre charge (ou l'inverse) change les catégories possibles : une catégorie devenue
+// incompatible est retirée, l'API la refuserait
+watch(
+    () => form.expenseType,
+    () => {
+        const known = categoriesStore.items.length > 0;
+        if (known && form.categoryPublicId && !categoryItems.value.some((item) => item.value === form.categoryPublicId)) {
+            form.categoryPublicId = '';
+        }
+        if (form.expenseType !== 'virement') form.targetAccountPublicId = '';
+    }
+);
 
 onUnmounted(() => {
     unsubscribeTagDeleted();
@@ -203,6 +370,8 @@ function clearFieldErrors() {
     fieldErrors.insuranceGrossPremium = null;
     fieldErrors.insurancePremiumSubsidy = null;
     fieldErrors.insurancePolicyNumber = null;
+    fieldErrors.targetAccountPublicId = null;
+    fieldErrors.priceChanges = null;
 }
 
 function fillFromExpense(item: RecurringExpense) {
@@ -226,6 +395,9 @@ function fillFromExpense(item: RecurringExpense) {
     form.insuranceGrossPremium = insurance?.grossPremium == null ? '' : String(insurance.grossPremium);
     form.insurancePremiumSubsidy = insurance?.premiumSubsidy == null ? '' : String(insurance.premiumSubsidy);
     form.insurancePolicyNumber = insurance?.policyNumber ?? '';
+    form.targetAccountPublicId = item.targetAccountPublicId ?? '';
+    form.priceChanges = priceChangeRows(item.priceChanges);
+    form.family = item.isFamily === true;
 }
 
 function fillFromIncome(item: RecurringIncome) {
@@ -242,6 +414,19 @@ function fillFromIncome(item: RecurringIncome) {
     form.tierPublicId = item.tierPublicId ?? '';
     form.notes = item.notes ?? '';
     form.paymentDay = item.paymentDay == null ? '' : String(item.paymentDay);
+    form.family = item.isFamily === true;
+}
+
+function setFamilyShared(value: boolean) {
+    form.family = value;
+    if (!writableAccounts.value.some((item) => item.publicId === form.accountPublicId)) {
+        form.accountPublicId = writableAccounts.value[0]?.publicId ?? '';
+        form.paymentMethodPublicId = '';
+        form.targetAccountPublicId = '';
+    }
+    if (form.categoryPublicId && !categoryItems.value.some((item) => item.value === form.categoryPublicId)) {
+        form.categoryPublicId = '';
+    }
 }
 
 async function detectAccountLock(kind: RecurringKind, publicId: string) {
@@ -277,6 +462,7 @@ function pickType(pick: RecurringTypePick) {
 }
 
 async function resetForm() {
+    documentReading.clear();
     localError.message = null;
     clearFieldErrors();
     accountLocked.value = false;
@@ -409,6 +595,35 @@ async function onSave() {
 
         <template #panel-template>
             <AppModalPanelScroll>
+                <div v-if="canReadDocument" class="recurring-read-document">
+                    <DocumentReadButton :reading="documentReading.reading.value" :label="readLabel" @read="pickDocument" />
+                    <DocumentDemoSample
+                        v-if="form.expenseType === 'loyer'"
+                        :kind="isEdit ? 'rentIncrease' : 'lease'"
+                        :disabled="documentReading.reading.value"
+                        @pick="documentReading.read"
+                    />
+                    <DocumentCapture :disabled="documentReading.reading.value" @pick="documentReading.read" />
+                    <span class="recurring-read-document__hint">{{ t('recurrencesPage.form.read.hint') }}</span>
+                    <input
+                        ref="fileInput"
+                        type="file"
+                        accept="image/*,application/pdf"
+                        hidden
+                        :aria-label="readLabel"
+                        @change="onDocumentPicked"
+                    />
+                </div>
+                <ReadValueHint
+                    :reading="documentReading.reading.value"
+                    :found="documentProposalText"
+                    :failed="documentReading.failed.value"
+                    :reading-text="t('ocr.reading')"
+                    :nothing-text="t('recurrencesPage.form.read.nothing')"
+                    @apply="applyDocument"
+                    @dismiss="documentReading.clear()"
+                />
+                <FamilyShareSwitch v-if="!isEdit" :model-value="form.family" kind="recurrence" @update:model-value="setFamilyShared" />
                 <RecurringTemplateForm
                     section="template"
                     :form="form"
@@ -457,3 +672,18 @@ async function onSave() {
         </template>
     </AppModalTabs>
 </template>
+
+<style scoped lang="scss">
+.recurring-read-document {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+}
+
+.recurring-read-document__hint {
+    color: var(--gray);
+    font-size: 0.8125rem;
+}
+</style>

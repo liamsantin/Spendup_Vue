@@ -10,6 +10,7 @@ import { useI18n } from 'vue-i18n';
 import { scopeMismatch, type ReadScope } from '@/features/tax/read-checks';
 import type { ReadLine, TotalCheck } from '@/features/tax/reader/types';
 import type { TaxSuggestion } from '@/features/tax/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     profileLabel: string;
@@ -38,7 +39,7 @@ const toCheckCount = computed(() => props.items.length - verifiedCount.value);
 const anomalies = computed(() => props.items.filter((item) => item.previousAmount != null).length);
 
 function money(value: number) {
-    return new Intl.NumberFormat(locale.value, { style: 'currency', currency: 'CHF' }).format(value);
+    return new Intl.NumberFormat(resolveFormatLocale(locale.value), { style: 'currency', currency: 'CHF' }).format(value);
 }
 </script>
 

@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
+import { useRememberedListState } from '@/features/user-settings/remembered-list-state';
 import { FileExportIcon, PlusIcon } from 'vue-tabler-icons';
 import AppBoard from '@/components/shared/board/AppBoard.vue';
 import AppBoardSearch from '@/components/shared/board/AppBoardSearch.vue';
@@ -29,6 +30,8 @@ const store = usePaymentMethodsStore();
 const accountsStore = useAccountsStore();
 const walletRef = ref<{ openCreate: () => void; exportCsv: () => void; visibleCount: number } | null>(null);
 const showInactive = ref(true);
+/** Filtres, tri et « inactifs affichés » gardés pour la session si le réglage `rememberListFilters` est actif. */
+useRememberedListState('paymentMethods', showInactive);
 
 const canCreate = computed(() => accountsStore.accounts.some((a) => canWritePaymentMethods(a)));
 

@@ -16,6 +16,7 @@ defineProps<{
     error: string | null;
     showDeleteGoogle: boolean;
     showDeletePassword: boolean;
+    confirmWithInfomaniak?: boolean;
     canSubmit: boolean;
 }>();
 
@@ -47,6 +48,10 @@ const { t } = useI18n();
             </AppAlert>
             <p class="text-body-1 mb-4">
                 {{ t('accounts.deleteModal.body') }}
+            </p>
+
+            <p v-if="confirmWithInfomaniak && !googleIdToken" class="text-subtitle-2 text-medium-emphasis mb-4">
+                {{ t('accounts.deleteModal.infomaniakHint') }}
             </p>
 
             <template v-if="showDeleteGoogle">

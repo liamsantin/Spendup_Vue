@@ -33,7 +33,8 @@ const deleteOpen = computed({
     }
 });
 
-const personal = computed(() => store.templates.filter((item) => !item.isSystem));
+const personal = computed(() => store.templates.filter((item) => !item.isSystem && item.isFamily !== true));
+const household = computed(() => store.templates.filter((item) => !item.isSystem && item.isFamily === true));
 const system = computed(() => store.templates.filter((item) => item.isSystem));
 
 function bankName(template: ImportTemplate): string | null {
@@ -97,6 +98,23 @@ async function confirmDelete() {
                 <div v-else class="import-templates__list">
                     <ImportTemplateListItem
                         v-for="template in personal"
+                        :key="template.publicId"
+                        :template="template"
+                        :bank-name="bankName(template)"
+                        :acting="store.acting"
+                        @edit="editTarget = $event"
+                        @delete="deleteTarget = $event"
+                        @toggle-active="toggleActive"
+                    />
+                </div>
+            </section>
+            <section v-if="household.length" class="su-section import-templates__section">
+                <header class="su-section__head">
+                    <h2>{{ t('importsPage.templates.household') }}</h2>
+                </header>
+                <div class="import-templates__list">
+                    <ImportTemplateListItem
+                        v-for="template in household"
                         :key="template.publicId"
                         :template="template"
                         :bank-name="bankName(template)"

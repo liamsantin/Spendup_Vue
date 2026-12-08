@@ -5,6 +5,7 @@ import type { PersonalLoan } from '@/features/personal-loans/types';
 import type { SharedDebt } from '@/features/shared-debts/types';
 import { AppError } from '@/utils/errors/app-error';
 import { createPublicId, demoDb, pageOf } from '@/features/demo/db';
+import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
 
 function round(value: number): number {
     return Math.round(value * 100) / 100;
@@ -200,7 +201,7 @@ export function seedWealth(): {
                     name: 'Charges PPE',
                     chargeType: 'ppe',
                     amount: 280,
-                    periodicity: 'mensuelle',
+                    periodicity: 'mensuel',
                     startDate: '2024-01-01',
                     endDate: null,
                     unitPublicId: 'UNIT001',
@@ -367,15 +368,21 @@ function tierName(id: string | null): string | null {
     return demoDb().tiers.find((item) => item.publicId === id)?.name ?? null;
 }
 
-function friendOf(userPublicId: string) {
-    const friend = demoDb().friendsDirectory.find((item) => item.userPublicId === userPublicId);
-    if (!friend) notFound('Ami introuvable.');
+function counterpartOf(userPublicId: string) {
+    const person = demoDb().friendsDirectory.find((item) => item.userPublicId === userPublicId);
+    const accepted = person?.status === 'accepted';
+    const member = (demoDb().family?.members ?? []).some(
+        (row) => row.status === 'active' && row.userPublicId === userPublicId && row.userPublicId !== DEMO_USER_PUBLIC_ID
+    );
+    if (person?.status === 'blocked' || (!accepted && !member)) {
+        throw new AppError("Vous ne pouvez partager une dépense qu'avec un ami ou un membre de votre foyer.", 400);
+    }
     return {
-        publicId: friend.userPublicId,
-        username: friend.username,
-        firstName: friend.firstName,
-        name: friend.name,
-        profilePicture: friend.profilePicture
+        publicId: userPublicId,
+        username: person?.username ?? null,
+        firstName: person?.firstName ?? null,
+        name: person?.name ?? null,
+        profilePicture: person?.profilePicture ?? null
     };
 }
 
@@ -533,7 +540,8 @@ function createLiability(body: unknown) {
         residualValue: (raw.residualValue as number | null) ?? null,
         recurringExpensePublicId: (raw.recurringExpensePublicId as string | null) ?? null,
         recurringExpenseName: null,
-        amortizationPerDue: (raw.amortizationPerDue as number | null) ?? null
+        amortizationPerDue: (raw.amortizationPerDue as number | null) ?? null,
+        isFamily: raw.family === true
     });
     demoDb().liabilities.unshift(created);
     return created;
@@ -643,7 +651,7 @@ function createShared(body: unknown) {
     const created: SharedDebt = refreshShared({
         publicId: newId(),
         role: 'creditor',
-        counterpart: friendOf(String(raw.debtorUserPublicId ?? '')),
+        counterpart: counterpartOf(String(raw.debtorUserPublicId ?? '')),
         label: String(raw.label ?? 'Dette'),
         amount,
         repaidAmount: 0,
@@ -808,7 +816,7 @@ function createEstate(assetId: string, resource: string, body: unknown) {
         currency: 'CHF',
         tierName: tierName((raw.tierPublicId as string | null) ?? null),
         providerTierName: tierName((raw.providerTierPublicId as string | null) ?? null),
-        monthlyEquivalent: raw.periodicity === 'mensuelle' ? Number(raw.amount) || 0 : 0,
+        monthlyEquivalent: raw.periodicity === 'mensuel' ? Number(raw.amount) || 0 : 0,
         isCurrent: true,
         isOccupied: false,
         createdAt: stamp(),

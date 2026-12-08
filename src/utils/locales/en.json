@@ -20,6 +20,9 @@
         "open": "Open",
         "refresh": "Refresh",
         "more": "More actions",
+        "actions": "Actions",
+        "chartData": "Show chart data",
+        "otpDigit": "Digit {n} of {total}",
         "skipToContent": "Skip to content",
         "reset": "Reset",
         "minAmount": "Min. amount",
@@ -45,27 +48,31 @@
         "menu": "Menu",
         "closeMenu": "Close menu",
         "toggleMenu": "Open or close the menu",
+        "moveUp": "Move “{label}” up",
+        "moveDown": "Move “{label}” down",
         "headers": {
             "general": "General",
             "friends": "Friends",
             "finances": "Finances",
             "recurrences": "Recurring",
-            "gestion": "Management",
+            "gestion": "Reference data",
             "planning": "Planning",
             "wealth": "Wealth",
-            "analytics": "Analytics",
+            "tools": "Tools",
             "network": "Network",
-            "settings": "Settings",
-            "upcoming": "Coming up"
+            "settings": "Settings"
         },
         "items": {
+            "rules": "Rules",
             "dashboard": "Dashboard",
             "calendar": "Calendar",
             "notifications": "Notifications",
             "friends": "Friends",
             "household": "Household",
+            "shares": "Shares",
             "accounts": "Accounts",
             "transactions": "Transactions",
+            "month": "My month",
             "banks": "Banks",
             "paymentMethods": "Payment methods",
             "import": "Import",
@@ -87,15 +94,23 @@
             "realEstate": "Real estate",
             "debts": "Debts",
             "forecasts": "Forecasts",
+            "taxProvision": "Tax provision",
+            "lamal": "LAMal comparison",
+            "repayment": "Repayment calculator",
+            "compoundInterest": "Compound interest calculator",
+            "aids": "Aid catalogue",
+            "retirement": "Retirement simulator",
             "tax": "Tax",
             "profile": "Profile",
             "preferences": "Preferences",
+            "calendarSettings": "Calendar",
             "notificationSettings": "Notifications",
             "privacy": "Privacy",
             "security": "Security",
             "subscription": "Subscription",
             "account": "Account",
-            "transparency": "Transparency"
+            "transparency": "Transparency",
+            "legacy": "File for my loved ones"
         },
         "shortcuts": "Shortcuts",
         "subCaptions": {
@@ -197,6 +212,7 @@
             "title": "User profile",
             "fallbackName": "User",
             "logout": "Sign out",
+            "backHome": "Back to home",
             "menu": {
                 "preferences": {
                     "title": "My account",
@@ -274,6 +290,15 @@
         }
     },
     "dashboard": {
+        "financialMonth": {
+            "title": "Figures for {month}",
+            "income": "Income ({month})",
+            "expense": "Spending ({month})",
+            "spendingSubtitle": "{month}, so far.",
+            "ledeMonth": "Here’s your summary for {month} so far.",
+            "ledePositive": "Over {month}, you earned {amount} more than you spent.",
+            "ledeNegative": "Over {month}, your spending exceeds your income by {amount}."
+        },
         "pageTitle": "Dashboard",
         "subtitle": "Your accounts, this month’s spending and what’s coming.",
         "breadcrumbs": {
@@ -318,6 +343,14 @@
             "monthLabel": "Current budget · {month}",
             "summary": "{spent} spent of {limit} · {remaining} left"
         },
+        "calendar": {
+            "title": "Upcoming events",
+            "empty": "Nothing scheduled in the next {days} days.",
+            "allDay": "All day",
+            "failed": "The calendar could not be loaded.",
+            "risk": "Projected balance negative from {date}",
+            "riskBelow": "Projected balance below {amount} from {date}"
+        },
         "savingsGoals": {
             "title": "Savings goals",
             "subtitle": "Opening amount plus linked transactions.",
@@ -342,8 +375,28 @@
             "upcomingHint": "nothing due | {count} payment due | {count} payments due",
             "vsPrevious": "{change} vs {month}",
             "noComparison": "No comparison available",
-            "loadFailed": "This month’s figures could not be loaded: the amounts shown are incomplete.",
-            "truncated": "This month has too many transactions to load in full: the amounts shown are partial."
+            "loadFailed": "This month’s figures could not be loaded: the amounts shown are incomplete."
+        },
+        "remaining": {
+            "title": "Left to spend",
+            "previous": "Previous month",
+            "next": "Next month",
+            "current": "Back to current month",
+            "income": "Income",
+            "expense": "Outgoings",
+            "savingsRate": "Savings rate",
+            "noSavingsRate": "—",
+            "actual": "Actual",
+            "planned": "Planned",
+            "plannedLine": "Still planned this month: {income} income, {expense} outgoings.",
+            "projected": "Projected end-of-month balance: {amount}",
+            "savingsTransfers": "Moved to savings: {amount} (not counted as outgoings)",
+            "hidden": "{count} transaction from a hidden shared account not counted | {count} transactions from a hidden shared account not counted",
+            "otherCurrencies": "Other currencies, not added up: {list}",
+            "empty": "No transactions this month.",
+            "loadFailed": "Left to spend could not be calculated.",
+            "breakdown": "Outgoings breakdown",
+            "seeMonth": "See month details"
         },
         "spending": {
             "title": "Spending by category",
@@ -391,7 +444,8 @@
         },
         "badges": {
             "primary": "Primary",
-            "archived": "Archived"
+            "archived": "Archived",
+            "family": "Household"
         },
         "list": {
             "accountNumber": "No. {number}",
@@ -568,12 +622,12 @@
             "empty": "No snapshots yet.",
             "emptyHint": "Add the balance shown by your bank to track discrepancies.",
             "latestDeclared": "Last declared balance",
-            "diff": "Difference from calculated balance",
+            "diff": "Difference from the balance calculated on that date",
             "diffShort": "Difference",
             "matched": "Up to date",
             "mismatch": "Difference found",
             "summaryTitle": "Summary",
-            "summarySubtitle": "Last declared balance and difference from the calculated balance.",
+            "summarySubtitle": "Last declared balance and difference from the balance calculated on its date.",
             "history": "History",
             "loadMore": "Load more",
             "createdBy": "By {name}",
@@ -610,6 +664,7 @@
             "inbox": "Inbox"
         },
         "unread": "Unread",
+        "priority": "Priority",
         "unreadCount": "{count} unread",
         "loadMore": "Load more",
         "clearAllModal": {
@@ -723,6 +778,14 @@
         }
     },
     "recurrencesPage": {
+        "watch": {
+            "title": "To watch",
+            "yearly": "No subscriptions / year | One subscription / year | {count} subscriptions / year",
+            "annual": "Cost over a year",
+            "priceIncrease": "Price increase: last payment was {amount}",
+            "missed": "Not seen for {count} payment | Not seen for {count} payment | Not seen for {count} payments",
+            "none": "Nothing to report."
+        },
         "insuranceTypes": {
             "healthBasic": "Basic health insurance",
             "healthSupplementary": "Supplementary health insurance",
@@ -857,18 +920,20 @@
             "noNextDue": "No upcoming due"
         },
         "detail": {
+            "priceFrom": "Price from {date}",
             "nextDue": "Next due date",
             "backToList": "Back to recurrences",
             "title": "Recurring",
             "subtitle": "Generated dues. Confirm to create a transaction.",
             "duesTitle": "Dues",
             "duesEmpty": "No dues materialized yet.",
+            "compareLamal": "Compare LAMal deductibles",
             "duesExisting": "Existing transactions",
             "duesUpcoming": "Upcoming transactions",
-            "filesTitle": "PDF attachments",
+            "filesTitle": "Receipts",
             "filesOnTemplate": "On the recurrence",
             "filesOnTransactions": "On transactions",
-            "filesOnTransactionsEmpty": "No PDFs linked to this recurrence’s transactions.",
+            "filesOnTransactionsEmpty": "No receipts linked to this recurrence’s transactions.",
             "tabs": {
                 "label": "Recurrence sections",
                 "informations": "Information",
@@ -902,6 +967,7 @@
             "transactionGone": "The transaction no longer exists. The due may have been reopened."
         },
         "expenseTypes": {
+            "virement": "Standing transfer",
             "leasing": "Leasing",
             "assurance": "Insurance",
             "credit": "Loan",
@@ -936,19 +1002,17 @@
         },
         "incomeFrequencies": {
             "hebdomadaire": "Weekly",
-            "mensuelle": "Monthly",
-            "trimestrielle": "Quarterly",
-            "semestrielle": "Biannual",
-            "annuelle": "Yearly"
+            "mensuel": "Monthly",
+            "trimestriel": "Quarterly",
+            "semestriel": "Biannual",
+            "annuel": "Yearly"
         },
         "dueStatuses": {
             "prevue": "Scheduled",
-            "generee": "Generated",
             "payee": "Paid",
             "enRetard": "Overdue",
             "canceled": "Cancelled",
             "prevu": "Scheduled",
-            "pending": "Pending",
             "encaisse": "Received",
             "partiel": "Partial",
             "annule": "Cancelled",
@@ -966,6 +1030,12 @@
             "noPaymentMethod": "No payment method"
         },
         "form": {
+            "transferHint": "Another of your accounts, in the same currency. Each confirmed due creates a transfer; it does not count as an expense.",
+            "priceChangesHint": "Rent or premium increase: from the given date, each due uses the new amount.",
+            "priceFrom": "From",
+            "priceAmount": "New amount",
+            "priceRemove": "Remove this price",
+            "priceAdd": "Add a price change",
             "createExpenseTitle": "New recurring expense",
             "createIncomeTitle": "New recurring income",
             "editExpenseTitle": "Edit recurring expense",
@@ -985,7 +1055,40 @@
             "createPaymentMethod": "New payment method",
             "createCategory": "New category",
             "createTag": "New tag",
+            "read": {
+                "bill": "Read a bill",
+                "policy": "Read the policy",
+                "hint": "Photo, PDF or screenshot: read on your device, nothing is sent.",
+                "found": "Read on the document ({source}): {values}.",
+                "fromQr": "QR code, exact",
+                "fromText": "text, to check",
+                "due": "due {date}",
+                "reference": "ref. {reference}",
+                "renewal": "contract renewal {date}",
+                "deductible": "deductible {amount}",
+                "nothing": "Nothing readable: no QR-bill, amount or due date.",
+                "noticeNote": "Notice period: {months} months",
+                "lamalModelNote": "Basic insurance model: {model}",
+                "lamalModels": {
+                    "standard": "standard",
+                    "familyDoctor": "family doctor",
+                    "hmo": "HMO",
+                    "telmed": "Telmed"
+                },
+                "lease": "Read the lease",
+                "rentIncrease": "Read a rent increase notice",
+                "rent": "rent {amount}",
+                "rentSplit": "net {net} + charges {charges}",
+                "newRent": "new rent {amount} from {date}",
+                "leaseStart": "lease start {date}",
+                "priceChangesFull": "The list of dated prices is full: remove one before adding the increase.",
+                "rentSplitNote": "Net rent {net}, charges {charges}"
+            },
             "fields": {
+                "oneOff": "Single due date (bill)",
+                "paymentReference": "Payment reference",
+                "targetAccount": "Credited account",
+                "priceChanges": "Price changes",
                 "isActive": "Active",
                 "account": "Account",
                 "name": "Name",
@@ -1017,6 +1120,13 @@
                 "deductibleUnknown": "Specify the type to know whether premiums are deductible."
             },
             "errors": {
+                "referenceInvalid": "The payment reference is invalid (27-digit QRR or RF reference).",
+                "targetRequired": "Choose the credited account.",
+                "targetSame": "The credited account must differ from the debited account.",
+                "priceDateInvalid": "A price change falls after the start date (and no later than the end date).",
+                "priceAmountInvalid": "Each new price must be a positive amount.",
+                "priceDuplicate": "Two price changes have the same date.",
+                "priceTooMany": "24 price changes at most.",
                 "nameRequired": "Name is required.",
                 "nameTooLong": "Name is too long.",
                 "typeInvalid": "Invalid type.",
@@ -1075,6 +1185,7 @@
         "subnav": "Recurrence views"
     },
     "budgetsPage": {
+        "rollovers": { "aucun": "No rollover", "reliquat": "Roll over what's left", "integral": "Roll over what's left and overspending" },
         "title": "Budgets",
         "subtitle": "Recurring envelopes, current-period tracking and alerts.",
         "hero": {
@@ -1082,6 +1193,7 @@
             "daysLeft": "{count} day left | {count} day left | {count} days left"
         },
         "overview": {
+            "carried": "Rollover",
             "spent": "Spent",
             "budget": "Budget",
             "remaining": "Left",
@@ -1119,6 +1231,7 @@
             "spentOf": "{spent} / {limit}",
             "remaining": "{amount} left",
             "overBy": "Over by {amount}",
+            "nearLimit": "{amount} left · alert threshold reached",
             "window": "{start} → {end}"
         },
         "empty": {
@@ -1146,6 +1259,7 @@
             "allCategories": "All categories"
         },
         "detail": {
+            "rolloverSince": "{mode}, since {date}",
             "tabs": {
                 "transactions": "Transactions",
                 "label": "Budget sections",
@@ -1185,6 +1299,11 @@
             "notFound": "Budget not found."
         },
         "form": {
+            "rolloverHints": {
+                "aucun": "Each period starts again from the limit.",
+                "reliquat": "What's left at the end of a period is added to the next one. Overspending is not carried over.",
+                "integral": "What's left is added to the next period, overspending is taken off it."
+            },
             "createTitle": "New budget",
             "editTitle": "Edit budget",
             "subtitle": "A recurring envelope. Spent is computed on every read.",
@@ -1197,12 +1316,14 @@
                 "remove": "Remove"
             },
             "allExpenses": "All expenses",
+            "familyCategoryHint": "A household category, or none: the envelope then counts every expense on the shared accounts.",
             "createCategory": "Create a category",
             "createCategoryNamed": "Create “{name}”",
             "pauseHint": "No more alerts. Progress is still computed if the period is current.",
             "currencyLockedHint": "A budget’s currency cannot be changed.",
             "currencyDefaultHint": "Empty = settings currency ({currency}).",
             "fields": {
+                "rollover": "Rollover",
                 "name": "Name",
                 "limitAmount": "Limit amount",
                 "periode": "Period",
@@ -1213,6 +1334,7 @@
                 "isActive": "Active"
             },
             "errors": {
+                "rolloverInvalid": "Invalid rollover.",
                 "nameRequired": "Budget name is required.",
                 "nameTooLong": "Budget name exceeds 150 characters.",
                 "amountInvalid": "Budget limit is invalid.",
@@ -1291,7 +1413,8 @@
             "tabs": {
                 "transactions": "Transactions",
                 "label": "Goal sections",
-                "informations": "Information"
+                "informations": "Information",
+                "projection": "Projection"
             },
             "figs": {
                 "saved": "Saved",
@@ -1338,6 +1461,7 @@
             "accountHint": "Active account you own. Without an account, no transaction can be linked.",
             "abandonHint": "An abandoned goal stays abandoned, even if the amount covers the target. No notification.",
             "openingAmountHint": "Money already set aside before Spend.Up. It adds to contributions; it does not replace them.",
+            "expectedReturnRateHint": "Optional. Used for the savings projection (an assumption, not a promise). Between -100 and 100.",
             "progressHint": "Contributions: {contributed} · Tracked: {current}",
             "projectedOn": "Estimated reach date {date}",
             "detachAccountHint": "Detaching the account unlinks every transaction attached to this goal.",
@@ -1359,7 +1483,8 @@
                 "targetDate": "Due date",
                 "account": "Linked account",
                 "currency": "Currency",
-                "abandon": "Abandon"
+                "abandon": "Abandon",
+                "expectedReturnRate": "Assumed return (%)"
             },
             "errors": {
                 "nameRequired": "Goal name is required.",
@@ -1371,8 +1496,34 @@
                 "targetDateInvalid": "Due date is invalid.",
                 "currencyInvalid": "Unsupported currency (CHF, EUR, USD, GBP).",
                 "currencyLocked": "A savings goal’s currency cannot be changed.",
-                "accountInvalid": "The linked account must be an active account you own."
+                "accountInvalid": "The linked account must be an active account you own.",
+                "expectedReturnRateInvalid": "The annual return must be between -100 and 100%."
             }
+        },
+        "projection": {
+            "title": "Savings projection",
+            "intro": "If you keep saving every month, here is what this goal would be worth, starting from the {start} already saved.",
+            "monthlyLabel": "Monthly contribution",
+            "monthlyHintHistory": "Pace of the last month (contributions linked to the goal). Change it to try another amount. | Pace of the last {months} months (contributions linked to the goal). Change it to try another amount.",
+            "monthlyHint": "Amount paid at the end of each month.",
+            "rateLabel": "Assumed annual return (%)",
+            "rateHint": "Your own assumption, not a promise. Leave empty for 0%.",
+            "yearsLabel": "Horizon",
+            "yearsOption": "{n} year | {n} years",
+            "invalid": "Enter a contribution of zero or more, and a return between -100 and 100%.",
+            "valueAfter": "Value in {n} year | Value in {n} years",
+            "contributed": "Total contributed (start included)",
+            "interest": "Interest",
+            "summary": "In {horizon}: projected value {value}, including {contributed} contributed.",
+            "yearColumn": "Year",
+            "chartLabel": "Curve of the projected value and the total contributed",
+            "legendValue": "Projected value",
+            "legendContributed": "Total contributed",
+            "today": "Today",
+            "axisYear": "{n} yr | {n} yrs",
+            "disclaimer": "Assumption: no fees, taxes or inflation, contributions at month end. This is neither a forecast nor investment advice.",
+            "openCalculator": "Open in the compound interest calculator",
+            "loadFailed": "The projection could not be calculated."
         }
     },
     "tagsPage": {
@@ -1430,6 +1581,595 @@
                 "colorInvalid": "Color must be a hex code (#RGB or #RRGGBB)."
             }
         }
+    },
+    "rulesPage": {
+        "title": "Rules",
+        "subtitle": "File similar transactions automatically: on import, then in one click on existing ones.",
+        "searchPlaceholder": "Search a rule",
+        "count": "{count} rule | {count} rule | {count} rules",
+        "sens": {
+            "tous": "Expenses and income",
+            "debit": "Expenses",
+            "credit": "Income"
+        },
+        "empty": {
+            "list": "No rules yet. Create one, for example “MIGROS” filed under Groceries.",
+            "filtered": "No rule matches this search."
+        },
+        "actions": {
+            "create": "Add",
+            "edit": "Edit",
+            "delete": "Delete",
+            "apply": "Apply to existing transactions",
+            "applyAll": "Apply",
+            "search": "Search",
+            "clearSearch": "Clear search"
+        },
+        "list": {
+            "contains": "Label contains “{text}”",
+            "between": "from {min} to {max}",
+            "from": "from {min}",
+            "upTo": "up to {max}",
+            "priority": "Priority {priority}",
+            "inactive": "Disabled",
+            "category": "Category",
+            "tier": "Payee",
+            "nothing": "Nothing to set"
+        },
+        "form": {
+            "createTitle": "New rule",
+            "editTitle": "Edit rule",
+            "subtitle": "When the label contains this text, the rule sets what you choose. It applies to the next imports.",
+            "when": "When",
+            "then": "Then",
+            "settings": "Settings",
+            "labelContains": "Label contains",
+            "labelHint": "Case, accents and punctuation are ignored.",
+            "sens": "On",
+            "minAmount": "Minimum amount",
+            "maxAmount": "Maximum amount",
+            "category": "Category",
+            "noCategory": "Leave unchanged",
+            "categorySearch": "Search a category",
+            "tier": "Payee",
+            "taxNature": "Tax nature",
+            "noTaxNature": "Leave unchanged",
+            "taxNatureHint": "Confirmed on transactions of your own accounts.",
+            "name": "Rule name",
+            "priority": "Priority",
+            "priorityHint": "From 0 to 1000. The highest wins; on a tie, the longest text.",
+            "isActive": "Rule enabled",
+            "errors": {
+                "nameRequired": "The name is required.",
+                "nameTooLong": "The name is too long.",
+                "labelRequired": "Enter at least 2 letters or digits.",
+                "labelTooLong": "The text is too long.",
+                "amountInvalid": "Invalid amount (e.g. 120 or 49.90).",
+                "amountOrder": "The minimum amount exceeds the maximum amount.",
+                "actionRequired": "Choose at least a category, a payee or a tax nature.",
+                "priorityInvalid": "Priority between 0 and 1000."
+            }
+        },
+        "applyModal": {
+            "title": "Apply rules to existing transactions",
+            "titleOne": "Apply “{name}”",
+            "subtitle": "Only your own transactions are affected. By default, only empty fields are filled.",
+            "overwrite": "Also replace a category, payee or tax nature already set",
+            "matched": "No transaction recognised. | {count} transaction recognised. | {count} transactions recognised.",
+            "toUpdate": "None to change. | {count} to change. | {count} to change.",
+            "samples": "Transactions changed (most recent)",
+            "confirm": "Apply | Change {count} transaction | Change {count} transactions",
+            "done": "No transaction changed. | {count} transaction changed. | {count} transactions changed."
+        },
+        "deleteModal": {
+            "title": "Delete this rule?",
+            "body": "Transactions already filed keep their category, payee and tax nature."
+        },
+        "errors": {
+            "notFound": "Rule not found."
+        }
+    },
+    "taxProvision": {
+        "title": "Tax provision",
+        "subtitle": "How much to set aside each month for your taxes.",
+        "pageSubtitle": "An estimate of what to set aside each month to pay your taxes.",
+        "howTitle": "How it is established",
+        "howDecision": "The base is the total tax (cantonal and federal) of your latest assessment, as notified by the authority.",
+        "howMonthly": "The monthly provision is that base divided by 12. What remains for the year is the base minus the installments already paid.",
+        "howTyped": "Without an assessment, you can enter a yearly tax amount yourself: it is used as the base until an assessment is recorded.",
+        "howNever": "Spendup does not calculate any tax: only amounts you enter or that the authority notified are used.",
+        "seeReturn": "See the {year} return",
+        "goToTax": "Record a tax assessment",
+        "perMonth": "per month",
+        "basisDecision": "Estimate based on your latest assessment ({year}): {amount} a year.",
+        "basisTyped": "Estimate based on the yearly amount you entered: {amount} a year.",
+        "paid": "Share of the year already paid",
+        "paidRemaining": "Already paid: {paid} · Remaining: {remaining}",
+        "none": "No tax assessment recorded. Enter a yearly tax amount to get a monthly provision.",
+        "referenceLabel": "Yearly tax amount (CHF)",
+        "referencePlaceholder": "E.g. 9,711",
+        "save": "Save",
+        "clear": "Clear",
+        "invalid": "Enter a positive amount.",
+        "saveFailed": "The operation failed. Try again.",
+        "loadFailed": "The provision could not be loaded.",
+        "estimateNote": "Estimate, not binding: this is neither a calculated tax nor an amount set by the authority.",
+        "note": "Estimated tax provision: {amount} per month (not included in the totals).",
+        "noteLink": "See my provision"
+    },
+    "lamalComparison": {
+        "title": "LAMal comparison",
+        "subtitle": "Which deductible costs the least over the year, given your expected health costs.",
+        "intro": "In autumn, when your insurer announces next year's premiums, compare deductibles before choosing. You need the monthly premium for each deductible, found in your insurer's letter or on Priminfo.",
+        "priminfoLink": "Open Priminfo (official premiums)",
+        "stepCosts": "1. Your health costs for the year",
+        "stepPremiums": "2. The premiums from your quotes",
+        "stepResult": "3. The result",
+        "fallback": "{year} legal amounts are used: the requested year is not in the catalogue yet.",
+        "fromInsurance": "Current premium and deductible taken from \"{name}\".",
+        "seeInsurance": "See the insurance",
+        "noInsurance": "No basic health insurance recorded: enter the premiums from your quotes.",
+        "expectedLabel": "Expected out-of-pocket health costs for the year, premiums excluded (CHF)",
+        "expectedPlaceholder": "E.g. 1,000",
+        "expectedHint": "Taken from your {year} medical expenses, net of reimbursements. Edit them if your situation changes.",
+        "expectedHintNone": "No confirmed medical expense last year: pick a preset or enter an estimate.",
+        "presetsLabel": "Presets",
+        "presetLow": "Few costs",
+        "presetMedium": "Average costs",
+        "presetHigh": "High costs",
+        "quotesHint": "Enter the monthly premium from each quote. A deductible without a premium is not compared.",
+        "colFranchise": "Deductible",
+        "colMine": "My deductible",
+        "colPremiumInput": "Premium per month (CHF)",
+        "colCost": "Estimated cost (year)",
+        "colMax": "Maximum cost (year)",
+        "colSaving": "Gap vs mine",
+        "franchise": "Deductible {amount}",
+        "premiumPlaceholder": "Premium",
+        "premiumFor": "Monthly premium, deductible {amount}",
+        "currentNone": "My current deductible is not in the list",
+        "currentTag": "current",
+        "cheapestTag": "cheapest",
+        "invalid": "Enter positive amounts.",
+        "loadFailed": "The comparison tool could not be loaded.",
+        "waiting": "Enter at least one premium to see the result.",
+        "recommended": "Cheapest deductible: CHF {amount}",
+        "saving": "{amount} saved per year compared with your current deductible",
+        "alreadyBest": "this is already your current deductible or one that costs as much",
+        "incomplete": "Only one premium entered: add more to compare.",
+        "worstCase": "With this deductible, very high costs would cost you up to {amount} per year (premiums included).",
+        "formula": "Cost sharing: {rate}% of costs above the deductible, capped at {max} per year.",
+        "howTitle": "How it is calculated",
+        "howCost": "Cost for the year = 12 premiums + your costs up to the deductible + cost sharing. The maximum cost assumes very high costs.",
+        "howNotCounted": "Not counted: the daily hospital contribution and the higher cost sharing on some medicines.",
+        "profileLabel": "Who to compare for",
+        "profileAdult": "Adult",
+        "profileChild": "Child",
+        "childHint": "For a child, deductibles range from 0 to 600 CHF and cost-sharing is capped at 350 CHF a year. One comparison per child: save it for the child concerned.",
+        "save": "Save this comparison",
+        "saveUpdate": "Update the saved comparison",
+        "deleteSaved": "Delete the saved comparison",
+        "saveHint": "Saving keeps your expected costs and premiums for the year so you can come back to them. It changes nothing at your insurer.",
+        "savedOn": "Comparison saved on {date}: your premiums and expected costs are restored when you open the page.",
+        "savedOk": "Comparison saved.",
+        "deletedOk": "Comparison deleted.",
+        "saveFailed": "Saving failed.",
+        "howQuotes": "Premiums are those of your quotes, entered by you. Deductibles and cost sharing are the legal amounts of the year.",
+        "howChange": "Spendup changes nothing at your insurer: tell them the new deductible, then update your insurance record.",
+        "estimateNote": "Estimate, not contractual: only your insurer and your quotes are binding."
+    },
+    "retirement": {
+        "title": "Retirement simulator",
+        "subtitle": "Your projected AVS, pension fund and pillar 3a pensions against your current lifestyle.",
+        "intro": "Enter the figures from your official documents: your AVS account statement, your pension fund certificate and your pillar 3a savings. The simulator compares the total with your monthly spending and shows what is missing, if anything.",
+        "estimateNote": "Estimate with no legal value: the AVS and pension fund offices prevail. This is not pension advice.",
+        "stepPerson": "1. You",
+        "stepPensions": "2. Your known pensions and savings",
+        "stepResult": "3. The result",
+        "stepSave": "4. Save my entries",
+        "optionsTitle": "Options (optional)",
+        "birthYearLabel": "Year of birth",
+        "genderLabel": "Sex",
+        "gender": {
+            "female": "Woman",
+            "male": "Man"
+        },
+        "genderHint": "Used only for the AVS reference age.",
+        "avsLabel": "Estimated monthly AVS pension",
+        "avsHint": "Monthly amount from your AVS account statement. The 13th pension is added to the calculation (× 13 / 12).",
+        "lppModeLabel": "Your pension fund certificate shows",
+        "lppMode": {
+            "pension": "A projected annual pension",
+            "capital": "A projected capital",
+            "current": "Only my current savings"
+        },
+        "lppPensionLabel": "Projected annual pension fund pension",
+        "lppPensionHint": "Annual pension at retirement age, per your certificate. Leave empty if you have no pension fund.",
+        "lppCapitalLabel": "Projected pension fund capital",
+        "lppCapitalHint": "Projected retirement savings at retirement, per your certificate.",
+        "lppRateLabel": "Your fund’s conversion rate (%)",
+        "lppRateHint": "Your fund’s own rate, which may differ from the legal minimum.",
+        "pillar3aLabel": "Pillar 3a capital",
+        "pillar3aHint": "Total of your 3a savings, current or projected. Leave empty if you have none.",
+        "pillar3aUseBalance": "Use the balance of my 3a accounts: {amount}",
+        "pillar3aOtherCurrency": "One 3a account in another currency is not counted. | {count} 3a accounts in another currency are not counted.",
+        "spreadLabel": "Capital spread (years)",
+        "spreadHint": "The 3a capital is spread over this period (20 years by default). It also sets the capital needed to fill a gap.",
+        "expensesLabel": "Monthly spending",
+        "expensesPlaceholder": "Average of your spending",
+        "expensesHint": "Leave empty to use the average of your recorded spending (up to 12 months).",
+        "returnLabel": "Assumed yearly return on savings (%)",
+        "returnHint": "Used to work out the monthly savings to add. An assumption, not a promise. Leave empty for 0 %.",
+        "issue": "Check your figures: a plausible year of birth, positive amounts, and a conversion rate if you enter a pension fund capital.",
+        "simulateFailed": "The calculation failed. Please try again in a moment.",
+        "waiting": "Enter at least your year of birth to see the result.",
+        "referenceAge": "AVS reference age: {age}.",
+        "ageYears": "{years} years",
+        "ageWithMonths": "{years} years and {months} months",
+        "alreadyRetired": "You have already reached this age.",
+        "warning": {
+            "avsAboveMax": "The AVS pension entered is above this year’s maximum ({max} per month): please check it, or enter the figures of a single person.",
+            "avsBelowMin": "The AVS pension entered is below the minimum for a full pension ({min} per month): possible with contribution gaps, check it against your statement.",
+            "lppRateBelowMinimum": "The conversion rate entered is below the legal minimum of {rate} %, which only applies to the mandatory part: your fund’s own rate is what counts.",
+            "noExpenses": "No spending is known: enter your monthly spending to work out the gap.",
+            "lppBelowEntryThreshold": "Your salary is below this year’s LPP entry threshold: no mandatory retirement credits are projected.",
+            "pillar3aContributionCapped": "The pillar 3a contribution exceeds the deductible maximum: it is capped at {contribution} per year."
+        },
+        "totalMonthly": "Estimated total pension",
+        "totalNote": "Per month, AVS + pension fund + spread pillar 3a.",
+        "monthlyExpenses": "Monthly spending",
+        "expensesSource": {
+            "input": "The amount you entered.",
+            "average": "Average of your spending over {months} months.",
+            "none": "No spending known."
+        },
+        "shortfall": "Monthly shortfall",
+        "surplus": "Monthly margin",
+        "coverage": "Your pensions cover {share} % of your spending.",
+        "breakdownTitle": "Monthly breakdown",
+        "rowAvs": "AVS (13th pension included)",
+        "rowLpp": "Pension fund",
+        "rowPillar3a": "Pillar 3a, spread over {years} years",
+        "savingsTitle": "To fill the gap",
+        "savingsCapital": "You would need about {capital} to cover the shortfall over {years} years.",
+        "savingsMonthly": "That is about {amount} to set aside each month for {months} months, at an assumed return of {rate} %.",
+        "saveHint": "Only one profile is kept: saving replaces the previous one.",
+        "save": "Save",
+        "update": "Update",
+        "delete": "Delete",
+        "deleteConfirm": "Confirm deletion",
+        "cancel": "Cancel",
+        "savedOk": "Entries saved.",
+        "deletedOk": "Entries deleted.",
+        "saveFailed": "Saving failed.",
+        "howTitle": "How it is calculated",
+        "howTotal": "Total monthly pension = AVS × 13 / 12, plus the pension fund pension divided by 12 (or capital × conversion rate), plus the projected pillar 3a capital spread over the chosen period.",
+        "howExpenses": "Spending is the average of your past months (up to 12, from the first month with spending), unless you enter an amount.",
+        "howSavings": "Capital needed = monthly gap × 12 × spread years. Monthly savings is a constant payment until the reference age, at the assumed return.",
+        "howNotCounted": "Not included: AVS pension from your contribution years, couples, early or deferred retirement, pension fund buy-ins, extra-mandatory part, tax on lump-sum benefits.",
+        "salaryLabel": "Gross annual salary (AVS)",
+        "salaryHint": "Optional. Used to project your mandatory pension fund savings and to cap your pillar 3a contributions. Leave empty if you don’t know it.",
+        "lppCurrentCapitalLabel": "Current retirement savings",
+        "lppCurrentCapitalHint": "Today’s pension fund savings, from your certificate. They are projected to the reference age at the legal minimum, with your salary.",
+        "lppRateCurrentHint": "Your fund’s rate. Leave empty for the legal minimum of the mandatory part.",
+        "pillar3aContributionLabel": "Pillar 3a contribution per year",
+        "pillar3aContributionHint": "Optional. Paid every year until retirement, at most the deductible maximum of the year.",
+        "pillar3aReturnLabel": "Assumed annual pillar 3a return (%)",
+        "pillar3aReturnHint": "3a account or 3a securities: an assumption, not a promise. Leave empty for 0 %.",
+        "inflationLabel": "Assumed annual inflation (%)",
+        "inflationHint": "Amounts are then shown in today’s francs. Leave empty for 0 %.",
+        "limitsTitle": "Limits of this estimate",
+        "limit": {
+            "inflationNotIncluded": "Without inflation, future amounts are not converted into today’s francs.",
+            "capitalTaxNotIncluded": "Pillar 3a is paid out as a lump sum: the cantonal tax on this withdrawal is not deducted.",
+            "lppMandatoryMinimum": "Pension fund savings are projected at the legal minimum (mandatory part): your fund may do more.",
+            "lppCreditsNotProjected": "Without a salary, only the interest on your pension fund savings is projected, not future retirement credits."
+        },
+        "lppProjectionLine": "Projected pension fund savings at reference age: {capital} (coordinated salary {salary}, minimum interest {interest} %, conversion at {conversion} %).",
+        "pillar3aProjectionLine": "Projected pillar 3a capital at reference age: {capital} (contribution of {contribution} per year, return of {rate} %).",
+        "amountsTodayNote": "Amounts in today’s francs, with inflation of {rate} % per year.",
+        "howLpp": "Current pension fund savings: projected month by month with the legal retirement credits (7, 10, 15 then 18 % of the coordinated salary depending on age) and the minimum interest rate set by the Federal Council, then converted into a pension. Thresholds and rates come from the Swiss legal parameters of the year.",
+        "read": {
+            "button": "Read a document",
+            "hint": "BVG certificate, pillar 3a statement or AHV estimate, read on your device.",
+            "found": "{document}: {values}.",
+            "nothing": "No readable pension value in this document.",
+            "kinds": {
+                "lpp": "BVG certificate",
+                "pillar3a": "Pillar 3a statement",
+                "avs": "AHV estimate",
+                "salary": "Salary certificate"
+            },
+            "values": {
+                "avsMonthly": "monthly pension {amount}",
+                "pillar3aBalance": "balance {amount}",
+                "lppPension": "projected pension {amount}",
+                "lppCapital": "projected capital {amount}",
+                "lppAssets": "current assets {amount}",
+                "lppBuyIn": "possible buy-in {amount}",
+                "salary": "gross salary {amount}"
+            }
+        }
+    },
+    "compoundInterest": {
+        "title": "Compound interest calculator",
+        "subtitle": "What regular savings are worth over the years, with return, fees and inflation.",
+        "intro": "Enter a starting amount, a regular contribution, an assumed return and a duration. The result updates as you type.",
+        "savedPick": "Open a saved calculation",
+        "savedNone": "New calculation",
+        "savedHint": "The chosen calculation's settings are loaded. Change them, then update the calculation.",
+        "stepInputs": "1. Your figures",
+        "stepResult": "2. The result",
+        "stepSave": "3. Save this calculation",
+        "optionsTitle": "Options (optional)",
+        "initialLabel": "Starting amount",
+        "contributionLabel": "Regular contribution",
+        "frequencyLabel": "Contribution frequency",
+        "frequency": {
+            "monthly": "Every month",
+            "quarterly": "Every quarter",
+            "yearly": "Every year"
+        },
+        "timingLabel": "When the contribution is paid",
+        "timing": {
+            "end": "At the end of the period",
+            "start": "At the start of the period"
+        },
+        "rateLabel": "Assumed annual return (%)",
+        "rateHint": "Your own assumption, not a promise. Leave empty for 0%.",
+        "yearsLabel": "Duration (years)",
+        "yearsHint": "From 1 to 50 years.",
+        "goalTitle": "Goal to reach",
+        "goalLabel": "Target amount",
+        "goalHint": "Leave the duration or the contribution aside: a button works out the missing value.",
+        "goalSolveContribution": "Find the contribution",
+        "goalSolveYears": "Find the duration",
+        "goalContribution": "To reach {target} in {years}, contribute {amount} each contribution period.",
+        "goalYears": "With these contributions, {target} is reached in {duration}.",
+        "goalReached": "The starting capital already reaches {target}: no contribution is needed.",
+        "goalUnreachable": "The goal cannot be reached with these settings (return too low, no contribution, or more than 50 years).",
+        "goalInvalid": "Enter a valid target amount above 0.",
+        "durationMonths": "{years} and {months} months",
+        "durationMonthsOnly": "{months} months",
+        "growthLabel": "Yearly increase of contributions (%)",
+        "growthHint": "For contributions that follow your salary. Leave empty for constant contributions.",
+        "compoundingLabel": "Interest compounding",
+        "compounding": {
+            "daily": "Daily",
+            "monthly": "Monthly",
+            "quarterly": "Quarterly",
+            "yearly": "Yearly"
+        },
+        "feeLabel": "Annual fees (%)",
+        "feeHint": "Deducted from the return (management, brokerage…). Leave empty if none.",
+        "inflationLabel": "Assumed annual inflation (%)",
+        "inflationHint": "Used to show the value in today's purchasing power. Leave empty to ignore it.",
+        "issue": {
+            "empty": "Enter a starting amount or a contribution.",
+            "amount": "Amounts must be between 0 and 1,000,000,000.",
+            "rate": "The return must be between -100 and 100%.",
+            "years": "The duration must be a whole number of years, from 1 to 50.",
+            "growth": "The increase of contributions must be between 0 and 100%.",
+            "fee": "Fees must be between 0 and 20%.",
+            "inflation": "Inflation must be between 0 and 100%.",
+            "overflow": "The result exceeds the limits of the calculation: reduce the return or the duration."
+        },
+        "waiting": "Enter the figures to see the result.",
+        "years": "{n} year | {n} years",
+        "finalValue": "Final value",
+        "finalValueNote": "In {years}",
+        "totalContributed": "Total contributed (start included)",
+        "totalInterest": "Interest earned",
+        "interestShare": "{share}% of the final value",
+        "realValue": "Value in today's purchasing power",
+        "realValueNote": "After {inflation}% inflation per year.",
+        "feeCost": "Cost of fees",
+        "feeCostNote": "What fees take off the final value.",
+        "scenariosTitle": "What if the return were different?",
+        "scenarioRate": "Return",
+        "scenarioFinal": "Final value",
+        "scenarioInterest": "Interest",
+        "scenarioCurrent": "your assumption",
+        "tableTitle": "Year by year",
+        "colYear": "Year",
+        "colContributed": "Total contributed",
+        "colYearInterest": "Interest of the year",
+        "colValue": "Value",
+        "colReal": "Real value",
+        "nameLabel": "Calculation name",
+        "namePlaceholder": "E.g. Retirement, children's studies",
+        "saveHint": "Only the settings are saved: the result is recalculated when you open it.",
+        "save": "Save",
+        "update": "Update",
+        "delete": "Delete",
+        "deleteConfirm": "Confirm deletion",
+        "cancel": "Cancel",
+        "savedOk": "Calculation saved.",
+        "updatedOk": "Calculation updated.",
+        "deletedOk": "Calculation deleted.",
+        "nameRequired": "Give the calculation a name to save it.",
+        "saveFailed": "The calculation could not be saved.",
+        "loadFailed": "Your saved calculations could not be loaded.",
+        "howTitle": "How it is calculated",
+        "howMonthly": "The calculation moves month by month: the net rate is the return minus fees, and each month's interest is added to the value according to the chosen compounding.",
+        "howContribution": "A contribution \"at the end of the period\" is added after the month's interest, \"at the start\" before it. Quarterly contributions fall in months 3, 6, 9, 12 (or 1, 4, 7, 10), yearly ones in month 12 (or 1).",
+        "howNotCounted": "Not counted: taxes on gains, entry fees, variable returns and withdrawals.",
+        "estimateNote": "An assumption, not a promise: no return is guaranteed. This is neither a forecast nor investment advice."
+    },
+    "aids": {
+        "title": "Swiss aid catalogue",
+        "subtitle": "Federal and cantonal aid, to know what you might be entitled to.",
+        "intro": "This catalogue points you to the bodies that decide. It never says you are entitled to an aid: full conditions, amounts and deadlines are on each body’s official page.",
+        "stepFilters": "1. What you are looking for",
+        "stepResults": "2. The aid",
+        "cantonLabel": "Canton",
+        "cantonFederal": "Confederation only",
+        "cantonAll": "All cantons in the catalogue",
+        "cantonHint": "Your canton is preselected when it is in the catalogue.",
+        "cantonNotCovered": "Aid from your canton ({canton}) is not in the catalogue yet: only federal aid is shown. Pick a canton from the list to see its aid.",
+        "themeLabel": "Theme",
+        "themeAll": "All themes",
+        "searchLabel": "Search",
+        "searchPlaceholder": "E.g. allowances, grant, AVS",
+        "count": "{n} aid | {n} aids",
+        "empty": "No aid matches these criteria.",
+        "federal": "Confederation",
+        "conditionsTitle": "Indicative conditions",
+        "organizationLabel": "Body",
+        "amountsTitle": "Federal amounts",
+        "amountsHint": "Legal amounts for {year}, from the FSIO and the FOPH.",
+        "official": "Open the official page",
+        "verifiedAt": "Page checked on {date}",
+        "fallback": "The {requested} catalogue is not published yet: showing {year} content.",
+        "legalFailed": "The federal amounts could not be loaded.",
+        "coverageNote": "All 26 cantons are in the catalogue, but not every aid: an aid whose official page could not be confirmed is not listed. Housing is not covered yet.",
+        "howTitle": "How to read this catalogue",
+        "howOrientation": "An aid listed here is neither a promise nor an entitlement: the body reviews your situation and decides.",
+        "howCantonal": "Cantonal amounts and thresholds change every year, so they are not copied here: follow the official link.",
+        "howVerified": "Each link is checked on the date shown. If a page has changed or disappeared, let us know.",
+        "themes": {
+            "health": "Health",
+            "family": "Family",
+            "housing": "Housing",
+            "education": "Education",
+            "unemployment": "Unemployment",
+            "retirementDisability": "Retirement and disability",
+            "social": "Social assistance",
+            "energy": "Energy"
+        },
+        "cantons": {
+            "JU": "Jura",
+            "VD": "Vaud",
+            "NE": "Neuchâtel",
+            "FR": "Fribourg",
+            "GE": "Geneva",
+            "BE": "Bern",
+            "VS": "Valais",
+            "TI": "Ticino",
+            "ZH": "Zurich",
+            "LU": "Lucerne",
+            "UR": "Uri",
+            "SZ": "Schwyz",
+            "OW": "Obwalden",
+            "NW": "Nidwalden",
+            "GL": "Glarus",
+            "ZG": "Zug",
+            "SO": "Solothurn",
+            "BS": "Basel-Stadt",
+            "BL": "Basel-Landschaft",
+            "SH": "Schaffhausen",
+            "AR": "Appenzell Ausserrhoden",
+            "AI": "Appenzell Innerrhoden",
+            "SG": "St. Gallen",
+            "GR": "Graubünden",
+            "AG": "Aargau",
+            "TG": "Thurgau"
+        },
+        "amounts": {
+            "avsPensionMin": "Minimum full AVS pension",
+            "avsPensionMax": "Maximum full AVS pension",
+            "avsCoupleCap": "Ceiling for a couple’s two pensions",
+            "familyAllowanceChildMin": "Child allowance, federal minimum",
+            "familyAllowanceTrainingMin": "Training allowance, federal minimum",
+            "lamalOrdinaryFranchise": "Ordinary LAMal deductible",
+            "lamalOptionalFranchises": "Optional LAMal deductibles",
+            "lamalQuotePartRate": "LAMal co-payment",
+            "lamalQuotePartMaxAdult": "Annual co-payment ceiling, adult"
+        }
+    },
+    "repaymentSimulator": {
+        "title": "Repayment calculator",
+        "subtitle": "How many months a debt takes to repay, and what the interest costs.",
+        "intro": "Enter the remaining principal, the annual rate and the monthly payment you can afford. The result updates as you type.",
+        "fromDebt": "Use one of your debts",
+        "fromDebtNone": "Free entry",
+        "fromDebtHint": "Remaining principal, rate and estimated payment (principal part + first month's interest) are taken from the chosen debt. Adjust them if needed.",
+        "stepInputs": "1. Your figures",
+        "stepResult": "2. The result",
+        "principalLabel": "Remaining principal",
+        "rateLabel": "Annual rate (%)",
+        "rateHint": "0 for an interest-free loan.",
+        "paymentLabel": "Monthly payment",
+        "invalid": "Enter a positive principal and payment, and a rate between 0 and 100%.",
+        "waiting": "Enter the principal and the payment to see the result.",
+        "loadFailed": "Your debts could not be loaded: enter the figures by hand.",
+        "duration": "{duration} to repay everything",
+        "years": "{n} year | {n} years",
+        "months": "{n} month | {n} months",
+        "totalPaid": "Total repaid",
+        "totalInterest": "Cost of interest",
+        "interestShare": "{share}% of the total repaid",
+        "lastPayment": "Last payment",
+        "firstInterest": "First month's interest",
+        "neverRepaid": "This payment does not cover the first month's interest ({interest}): the debt would never go down.",
+        "neverRepaidHint": "You need to pay more than {minimum} per month to start repaying the principal.",
+        "tooLong": "At this pace, repayment takes more than 100 years. Increase the monthly payment.",
+        "howTitle": "How it is calculated",
+        "howMonthly": "Each month: interest = remaining balance × annual rate ÷ 12, then the payment reduces the balance. Payments are made at month end.",
+        "howLast": "The last payment is reduced to what is left to pay.",
+        "howNotCounted": "Not counted: arrangement fees, insurance, variable rates and early repayments.",
+        "estimateNote": "Estimate: only your lender's plan is binding.",
+        "scheduleTitle": "Amortization schedule",
+        "scheduleMonthly": "Show the month-by-month detail",
+        "colYear": "Year",
+        "colMonth": "Month",
+        "colPayment": "Paid",
+        "colInterest": "Interest",
+        "colPrincipal": "Principal repaid",
+        "colBalance": "Remaining",
+        "simulate": "Simulate a repayment"
+    },
+    "forecastsPage": {
+        "title": "Forecasts",
+        "subtitle": "Your year, month by month: actuals for past months, forecasts for the months ahead.",
+        "previous": "Previous year",
+        "next": "Next year",
+        "current": "Current year",
+        "currency": "Currency",
+        "currencyNote": "Amounts are calculated in one currency at a time, without conversion: other currencies are not added together.",
+        "loadFailed": "Could not load the forecasts.",
+        "empty": "Nothing to show for this year: add transactions, recurring expenses or recurring income.",
+        "cumulative": "Running total since January",
+        "cumulativeShort": "Total",
+        "cumulativeHint": "Sum of each month’s remainder; this is not your account balance.",
+        "estimateNote": "Estimate: coming months rely on your recurring items, your budgets and your last month. | Estimate: coming months rely on your recurring items, your budgets and the average of your last {months} months.",
+        "month": "Month",
+        "phase": { "passe": "Actual", "courant": "Current", "futur": "Forecast" },
+        "plannedShare": "{share} forecast",
+        "source": { "constate": "actual", "recurrence": "recurring", "budget": "budget", "moyenne": "{months}-month average" },
+        "incomeLine": "Income",
+        "uncategorized": "Uncategorized",
+        "monthEmpty": "Nothing for this month.",
+        "seeMonth": "See month details"
+    },
+    "monthPage": {
+        "title": "My month",
+        "subtitle": "What came in, what went out and what is left to spend, month by month.",
+        "total": "Total",
+        "balance": "Left",
+        "count": "{count} transaction | {count} transactions",
+        "plannedEmpty": "Nothing planned before the end of the month.",
+        "totalHint": "Actual + planned: the expected end-of-month balance.",
+        "byKind": "Outgoings by spending type",
+        "byKindHint": "Actual outgoings, grouped by the type of their category.",
+        "uncategorized": "Uncategorised",
+        "unclassifiedHint": "These categories have no spending type yet.",
+        "classify": "Classify my categories",
+        "seeTransactions": "See this month’s expenses",
+        "categoryTransactions": "See this month’s “{name}” expenses",
+        "notes": "Good to know"
+    },
+    "flowScope": {
+        "label": "Scope",
+        "visible": "Everything I see",
+        "personnel": "Personal",
+        "foyer": "Household"
+    },
+    "spendingKinds": {
+        "obligatoire": "Essential",
+        "plaisir": "Lifestyle",
+        "epargne": "Savings",
+        "nonClasse": "Unclassified"
     },
     "taxNatures": {
         "none": "None",
@@ -1583,9 +2323,12 @@
                 "parent": "Parent",
                 "color": "Color",
                 "icone": "Icon",
-                "taxNature": "Tax nature"
+                "taxNature": "Tax nature",
+                "spendingKind": "Spending type"
             },
             "taxNatureHint": "Optional. Used to prepare your tax return; changes nothing else.",
+            "spendingKindHint": "Used for the monthly breakdown on the dashboard. Left empty, a subcategory uses its parent’s type.",
+            "spendingKindNone": "Not set",
             "taxNatureSuggestion": "Suggestion: {nature}.",
             "taxNatureUse": "Use",
             "errors": {
@@ -1806,6 +2549,8 @@
                 "email": "Email",
                 "phone": "Phone",
                 "website": "Website",
+                "iban": "IBAN",
+                "ibanHint": "Used to recognise this creditor on a QR-bill.",
                 "notes": "Notes",
                 "firstName": "First name",
                 "lastName": "Last name",
@@ -1815,6 +2560,9 @@
                 "companyRegistrationNumber": "Company registration number",
                 "officialName": "Official name",
                 "organizationType": "Organization type",
+                "donationEligible": "Donations",
+                "donationEligibleLabel": "This organisation receives deductible donations",
+                "donationEligibleHint": "Your payments to this organisation are suggested as donations, and a receipt is expected from CHF 100 per year.",
                 "isBank": "This counterparty is a bank",
                 "bank": "Institution",
                 "bic": "BIC",
@@ -1832,6 +2580,7 @@
                 "email": "contact@example.ch",
                 "phone": "+41 58 570 00 00",
                 "website": "example.ch",
+                "iban": "CH44 3199 9123 0008 8901 2",
                 "notes": "Useful information, opening hours, customer reference…",
                 "birthDate": "Birth date",
                 "vatNumber": "CHE-123.456.789 VAT",
@@ -1850,6 +2599,7 @@
                 "phoneInvalid": "Phone accepts digits, spaces, + - . ( ) and at least 3 digits.",
                 "phoneTooLong": "The phone number exceeds 50 characters.",
                 "websiteInvalid": "The website must be a valid http(s) URL (e.g. migros.ch).",
+                "ibanInvalid": "The IBAN is invalid (wrong check digits).",
                 "notesTooLong": "Notes exceed 4000 characters.",
                 "rolesInvalid": "A role is unknown.",
                 "rolesDuplicate": "A role is duplicated.",
@@ -1902,11 +2652,16 @@
     },
     "filesPage": {
         "title": "Files",
-        "subtitle": "Your personal PDF documents. Stored privately and only accessible from Spend.Up.",
+        "subtitle": "Your personal documents, PDFs and photos. Stored privately and only accessible from Spend.Up.",
+        "folder": {
+            "label": "Folder",
+            "personal": "My files",
+            "household": "Household"
+        },
         "loadMore": "Load more",
         "count": "{count} file | {count} file | {count} files",
         "searchPlaceholder": "Search a document…",
-        "uploadHint": "PDF only, 10 MB max.",
+        "uploadHint": "PDF or photo (JPEG, PNG, HEIC), 10 MB max. Photos are downsized on your device before upload.",
         "usage": {
             "usedOfQuota": "{used} / {quota}",
             "usedUnlimited": "{used}",
@@ -1916,15 +2671,15 @@
             "unique": "{count} unique file | {count} unique file | {count} unique files"
         },
         "drop": {
-            "title": "Drop the PDF here",
+            "title": "Drop the file here",
             "body": "One file at a time, 10 MB max."
         },
         "empty": {
-            "list": "No documents yet. Add a PDF to keep it here.",
+            "list": "No documents yet. Add a PDF or a photo to keep it here.",
             "filtered": "No document matches this search."
         },
         "actions": {
-            "upload": "Add a PDF",
+            "upload": "Add a file",
             "create": "Add",
             "export": "Export",
             "search": "Search",
@@ -1964,7 +2719,7 @@
         },
         "preview": {
             "title": "Preview",
-            "unavailable": "This PDF cannot be displayed.",
+            "unavailable": "This document cannot be displayed.",
             "pageOf": "Page {current} of {total}",
             "zoomOut": "Zoom out",
             "zoomIn": "Zoom in",
@@ -1990,11 +2745,11 @@
             },
             "prompt": {
                 "title": "Sync your documents online?",
-                "body": "Your PDFs stay in a folder on this computer, with no limit. Sync copies the oldest ones online, within your quota, so you can reach them from your other devices.",
+                "body": "Your documents stay in a folder on this computer, with no limit. Sync copies the oldest ones online, within your quota, so you can reach them from your other devices.",
                 "enable": "Turn on sync",
                 "later": "Later"
             },
-            "vaultAdvice": "Your PDFs are not encrypted: they are readable in this computer's folder and online. Recommended: turn on the Vault to encrypt them with your password.",
+            "vaultAdvice": "Your documents are not encrypted: they are readable in this computer's folder and online. Recommended: turn on the Vault to encrypt them with your password.",
             "panel": {
                 "disabled": "Online sync is off",
                 "upToDate": "Sync up to date",
@@ -2034,7 +2789,7 @@
             },
             "settings": {
                 "title": "Documents on this computer",
-                "subtitle": "Your PDFs are kept in a folder on this computer, with no size limit. Documents deleted from another device are kept {days} days in the .corbeille subfolder.",
+                "subtitle": "Your documents are kept in a folder on this computer, with no size limit. Documents deleted from another device are kept {days} days in the .corbeille subfolder.",
                 "folder": "Documents folder",
                 "change": "Change…",
                 "moving": "Moving…",
@@ -2048,13 +2803,15 @@
         },
         "errors": {
             "notFound": "This file is no longer available.",
-            "required": "A PDF file is required.",
+            "required": "A file is required.",
             "tooLarge": "The file exceeds 10 MB.",
             "notPdf": "Only PDF files are accepted.",
             "quotaExceeded": "Storage quota exceeded.",
             "linkedToTransactions": "This file is still linked to a transaction, a recurrence or an asset. Detach it first.",
             "nameRequired": "The file name is required.",
-            "documentDateInvalid": "The document date is invalid."
+            "documentDateInvalid": "The document date is invalid.",
+            "unsupported": "Only PDFs and photos (JPEG, PNG, HEIC) are accepted.",
+            "unreadable": "This photo could not be read on this device."
         },
         "form": {
             "editTitle": "Edit file",
@@ -2085,9 +2842,136 @@
             "sizeDesc": "Largest",
             "documentDateDesc": "Newest",
             "documentDateAsc": "Oldest"
+        },
+        "content": {
+            "kinds": {
+                "qrBill": "QR-bill",
+                "salaryCertificate": "Salary certificate",
+                "taxDecision": "Taxes",
+                "taxAttestation": "Tax certificate",
+                "lppCertificate": "Pension fund certificate",
+                "pillar3a": "Pillar 3a",
+                "avsEstimate": "AHV/AVS",
+                "insurancePolicy": "Insurance policy",
+                "benefitStatement": "Benefit statement",
+                "accountStatement": "Account statement",
+                "securities": "Investments",
+                "loanContract": "Loan agreement",
+                "lease": "Lease",
+                "bill": "Bill",
+                "receipt": "Receipt"
+            },
+            "targets": {
+                "transaction": "Enter in transactions",
+                "recurring": "Enter in recurring expenses",
+                "import": "Import the statement",
+                "investment": "Enter in investments",
+                "liability": "Enter in debts",
+                "retirement": "Read in retirement",
+                "tax": "Read in taxes"
+            },
+            "suggestion": {
+                "title": "Document recognised: {kind}",
+                "reading": "Analysing the document on your device…",
+                "none": "Document type not recognised.",
+                "unread": "The text of this scan or photo has not been read yet.",
+                "readOcr": "Read the text",
+                "name": "Suggested name",
+                "date": "Document date",
+                "folder": "Folder",
+                "apply": "Apply name and date",
+                "applied": "Name and date applied.",
+                "dismiss": "Dismiss",
+                "hint": "Read on your device; nothing is sent. The text is kept on this device for search until you sign out."
+            },
+            "folder": {
+                "label": "Folder",
+                "all": "All folders"
+            },
+            "index": {
+                "prepare": "Prepare content search ({n})",
+                "progress": "Reading documents on your device: {done} / {total}",
+                "cancel": "Stop",
+                "hint": "PDF text is read and kept on this device only, never sent, and erased when you sign out. Scans and photos are read on request.",
+                "ocr": "Read scans and photos ({n})",
+                "ocrHint": "Scan and photo text is read on this device, one document at a time; nothing is sent."
+            },
+            "attach": {
+                "open": {
+                    "transaction": "Attach to an existing transaction",
+                    "recurring": "Attach to an existing recurring expense",
+                    "import": "Attach to an account",
+                    "investment": "Attach to an investment account",
+                    "liability": "Attach to an existing debt",
+                    "retirement": "Attach to a tax return",
+                    "tax": "Attach to a tax return"
+                },
+                "label": {
+                    "transaction": "Transaction",
+                    "recurring": "Recurring expense",
+                    "import": "Account",
+                    "investment": "Account",
+                    "liability": "Debt",
+                    "retirement": "Tax return",
+                    "tax": "Tax return"
+                },
+                "empty": {
+                    "transaction": "No transaction around the document date.",
+                    "recurring": "No active recurring expense.",
+                    "import": "No account of yours.",
+                    "investment": "No account of yours.",
+                    "liability": "No debt recorded.",
+                    "retirement": "No open tax return.",
+                    "tax": "No open tax return."
+                },
+                "loading": "Loading…",
+                "submit": "Attach",
+                "done": "Document attached to “{name}”."
+            }
         }
     },
     "transactionsPage": {
+        "split": {
+            "title": "Split",
+            "intro": "An expense that mixes several things (groceries and pharmacy) can be spread over several categories. Each part counts in its own category in My month, budgets and forecasts.",
+            "start": "Split across categories",
+            "fromReceipt": "Split as on the receipt ({count} lines)",
+            "edit": "Edit the split",
+            "clear": "Remove the split",
+            "keptHint": "The transaction keeps the category of the largest part. Changing its amount or category removes the split.",
+            "category": "Category",
+            "pickCategory": "Choose a category",
+            "unknownCategory": "Deleted category",
+            "amount": "Amount",
+            "note": "Note",
+            "fill": "Remainder",
+            "removePart": "Remove this part",
+            "addPart": "Add a part",
+            "remaining": "Left to allocate: {amount}",
+            "balanced": "The amount is fully allocated.",
+            "save": "Save the split",
+            "errors": {
+                "tooFew": "At least two parts are needed.",
+                "tooMany": "{max} parts at most.",
+                "category": "Choose a category for each part.",
+                "amount": "Each part needs a positive amount (two decimals at most).",
+                "note": "A part’s note is longer than {note} characters.",
+                "sum": "The parts must add up to the transaction amount."
+            }
+        },
+        "internalTransfer": {
+            "title": "Internal transfer",
+            "linked": "Linked to {leg}.",
+            "linkedHint": "Neither transaction counts as an expense or as income.",
+            "unlink": "Undo the transfer",
+            "link": "Link",
+            "candidates": "Likely matching transaction on another of your accounts:",
+            "failed": "Action not possible right now.",
+            "detect": "Find internal transfers",
+            "detectHint": "Links expenses and income of the same amount moved between your accounts a few days apart.",
+            "detected": "No internal transfer linked | 1 internal transfer linked | {count} internal transfers linked",
+            "noneDetected": "No new internal transfer found."
+        },
         "reimbursements": {
             "title": "Reimbursements",
             "invoiceSummary": "Reimbursed: {reimbursed} · Out of pocket: {net}",
@@ -2099,11 +2983,20 @@
             "failed": "Action not possible right now.",
             "reasons": {
                 "sameTier": "same payee",
-                "sameAmount": "same amount"
+                "sameAmount": "same amount",
+                "statement": "as on the statement"
             }
         },
         "taxNature": {
             "title": "Tax nature",
+            "beneficiary": "Child concerned",
+            "beneficiaryHint": "First name of the child",
+            "beneficiarySave": "Save child",
+            "ruleSource": "Suggestion: your rule “{name}”.",
+            "tierSource": {
+                "eligible": "Suggestion: this organisation receives deductible donations.",
+                "history": "Suggestion: the nature you confirmed most often for this counterparty."
+            },
             "noneHint": "No nature. Optional: used to prepare your tax return.",
             "choose": "Choose a nature",
             "change": "Change",
@@ -2138,6 +3031,7 @@
         },
         "searchPlaceholder": "Search…",
         "actions": {
+            "createRule": "Create a rule",
             "sort": "Sort",
             "filter": "Filter",
             "create": "Add",
@@ -2316,12 +3210,24 @@
                 "tier": "My counterparty",
                 "savingsGoal": "Savings goal",
                 "asset": "Asset",
-                "attachments": "PDF receipts"
+                "attachments": "Receipts"
+            },
+            "receipt": {
+                "reading": "Reading the receipt on your device…",
+                "tier": "payee {name}",
+                "merchant": "merchant {name}",
+                "category": "category {name}",
+                "paymentMethod": "payment method {name}",
+                "mismatch": "The receipt does not match the saved transaction: {values}.",
+                "found": "Read on the receipt: {values}.",
+                "amount": "amount {amount}",
+                "date": "date {date}",
+                "nothing": "No readable amount or date on this photo."
             },
             "attachments": {
-                "hint": "PDF only, {max} max. Detaching does not delete the file from your library.",
+                "hint": "PDF or photo, {max} max. Detaching does not delete the file from your library.",
                 "empty": "No receipts yet.",
-                "upload": "Upload a PDF",
+                "upload": "Upload a PDF or a photo",
                 "uploading": "Uploading…",
                 "pick": "Choose from Files",
                 "detach": "Detach",
@@ -2332,7 +3238,7 @@
                 "maxFiles": "{max} files at most.",
                 "choose": "Choose",
                 "chooseTitle": "Choose a file",
-                "chooseSubtitle": "All the PDFs in your library. Tick one or more.",
+                "chooseSubtitle": "All the files in your library. Tick one or more.",
                 "chooseNoMatch": "No file matches the search.",
                 "chooseSelected": "No file selected | {count} file selected | {count} files selected",
                 "chooseConfirm": "Add | Add {count} file | Add {count} files"
@@ -2360,6 +3266,14 @@
                 "savingsGoalCurrencyMismatch": "The transaction currency must match the goal.",
                 "savingsGoalAccountMismatch": "The transaction must touch the account linked to the goal.",
                 "assetAlreadyLinked": "This transaction is already linked to another asset."
+            },
+            "statement": {
+                "reading": "Reading the statement on your device…",
+                "found": "Read on the statement: {values}.",
+                "reimbursed": "reimbursed {amount}",
+                "invoiced": "invoiced {amount}",
+                "nature": "nature “medical reimbursement”",
+                "nothing": "No readable statement of benefits in this file."
             }
         },
         "count": "{count} transaction | {count} transactions",
@@ -2495,15 +3409,16 @@
             "subtitle": "Nothing is written to the account before your final validation.",
             "account": "Target account",
             "pick": "Choose a file or drop it here",
-            "formats": ".csv (2 MB max.) or .xlsx (5 MB max.)",
-            "formatsDemo": ".csv (2 MB max.)",
+            "formats": ".csv (2 MB max.), .xlsx (5 MB max.) or .pdf statement (20 MB max.)",
+            "formatsDemo": ".csv (2 MB max.) or .pdf statement",
             "demo": {
                 "promise": "The file is read in your browser and never sent to our servers.",
                 "reload": "Reloading the page clears the import and its transactions, like the rest of the demo.",
                 "sample": "No statement at hand?",
                 "useSample": "Use the sample statement",
                 "downloadSample": "Download",
-                "sampleName": "sample-statement.csv"
+                "sampleName": "sample-statement.csv",
+                "usePdfSample": "or the sample PDF statement"
             },
             "clearFile": "Remove file",
             "template": "Template",
@@ -2529,6 +3444,12 @@
                 "unsupported": "Unsupported format. Use a .csv or .xlsx file (OFX and CAMT are not accepted).",
                 "demoCsvOnly": "The demo reads CSV statements: export your statement as .csv from your e-banking.",
                 "tooLarge": "File too large ({max} max.)."
+            },
+            "pdf": {
+                "found": "No transaction read on the statement (on your device). | 1 transaction read on the statement, on your device: you review it before confirming. | {n} transactions read on the statement, on your device: you review them before confirming.",
+                "doubtful": "None to check. | 1 needs checking (sign or balance uncertain). | {n} need checking (sign or balance uncertain).",
+                "nothing": "No readable transaction in this PDF. Try your bank’s CSV or XLSX export.",
+                "templateHint": "PDF statement: read on your device, no template. The PDF is not sent, only the transactions read."
             }
         },
         "warnings": {
@@ -2674,6 +3595,7 @@
                 "edit": "Correct"
             },
             "edit": {
+                "ruleHint": "Set by the rule “{name}”.",
                 "amountHint": "Negative = expense, positive = income ({currency}).",
                 "noCategory": "No category",
                 "noCategoryAction": "Leave without category",
@@ -2761,11 +3683,13 @@
             "templateSaved": "Template saved. It will be offered on the next import.",
             "entitiesCreated": "{list} | {list} created | {list} created",
             "recurrencesDetected": "No recurrence detected | 1 recurrence detected in your history | {count} recurrences detected in your history",
+            "internalTransfersLinked": "No internal transfer recognised | 1 internal transfer recognised: it counts neither as an expense nor as income | {count} internal transfers recognised: they count neither as expenses nor as income",
             "recurrencesTitle": "No recurrence to track | Track 1 recurrence? | Track {count} recurrences?",
             "recurrencesHint": "These transactions come back regularly on this account. Create the recurrence to anticipate upcoming dues."
         },
         "templates": {
             "personal": "My templates",
+            "household": "Household templates",
             "systemSection": "Spend.Up templates",
             "system": "Spend.Up",
             "systemReadOnly": "Template provided by Spend.Up, read-only",
@@ -2793,6 +3717,209 @@
                 "nameTooLong": "The name exceeds {max} characters."
             },
             "noBank": "None"
+        }
+    },
+    "sharesPage": {
+        "title": "Shares",
+        "subtitle": "What you have shared, and what was opened to you. Each item is edited on its own page.",
+        "mine": "What I shared",
+        "theirs": "Shared with me",
+        "empty": "No shares. Nothing here asks you to create one.",
+        "withdraw": "Remove",
+        "revoke": "Revoke",
+        "leave": "Leave",
+        "confirmWithdraw": "Remove this share? Other members will lose access. The household stays.",
+        "withFamily": "Household",
+        "familyClass": "The classification is the household's.",
+        "withPerson": "With {name}",
+        "kinds": { "account": "Account", "budget": "Budget", "goal": "Goal", "friend": "Lent account" }
+    },
+    "familyPage": {
+        "title": "Household",
+        "subtitle": "The people you share everyday life with: up to 5, owner included.",
+        "roles": {
+            "chef": "Owner",
+            "admin": "Admin",
+            "membre": "Member"
+        },
+        "fields": {
+            "name": "Household name",
+            "namePlaceholder": "E.g. The Martins",
+            "description": "Description (optional)",
+            "currency": "Currency"
+        },
+        "actions": {
+            "accept": "Join",
+            "decline": "Decline",
+            "edit": "Edit",
+            "promote": "Make admin",
+            "demote": "Remove admin",
+            "remove": "Remove",
+            "cancelInvitation": "Cancel",
+            "leave": "Leave household",
+            "transfer": "Transfer",
+            "dissolve": "Dissolve household"
+        },
+        "received": {
+            "title": "Invitations",
+            "subtitle": "You have been invited to join a household.",
+            "line": "{family} · owner {owner} · {count} member(s) · {date}"
+        },
+        "create": {
+            "title": "Create my household",
+            "subtitle": "You will be its owner.",
+            "hint": "You can then invite friends or share a code.",
+            "submit": "Create household"
+        },
+        "join": {
+            "title": "Join a household",
+            "subtitle": "With the code or link a member sent you.",
+            "codeLabel": "Invitation code",
+            "codePlaceholder": "ABCD-EFGH",
+            "hint": "8 characters; dashes and spaces are ignored.",
+            "submit": "See household",
+            "pageTitle": "Join a household",
+            "pageSubtitle": "Code {code}",
+            "invalid": "This code opens no household: it is unknown, turned off or expired.",
+            "previewLine": "Owner {owner} · {count} / {max} members",
+            "confirmHint": "When you join, the household managers are told. Your accounts and transactions stay private.",
+            "alreadyInFamily": "You are already in “{name}”. Leave it first to join another household.",
+            "full": "This household is full.",
+            "confirm": "Join",
+            "back": "Back to household"
+        },
+        "facts": {
+            "members": "Seats",
+            "seats": "{used} / {max}",
+            "owner": "Owner",
+            "myRole": "My role"
+        },
+        "members": {
+            "title": "Members",
+            "subtitle": "Name, role and arrival date: nothing else is visible.",
+            "line": "{role} · since {date}",
+            "me": "You"
+        },
+        "pending": {
+            "title": "Pending",
+            "line": "Invited on {date}"
+        },
+        "invite": {
+            "title": "Invite",
+            "subtitle": "{count} seat(s) left, pending invitations included.",
+            "full": "The household is full: 5 people, pending invitations included.",
+            "friendTitle": "A friend",
+            "friend": "Friend",
+            "send": "Invite",
+            "noFriends": "No friend to invite.",
+            "addFriends": "Add friends"
+        },
+        "code": {
+            "title": "Code, link or QR",
+            "hint": "Anyone with the code joins directly: only share it with people close to you.",
+            "inactive": "The code is turned off.",
+            "expired": "The code has expired.",
+            "duration": "Valid for",
+            "days": "{count} day | {count} day | {count} days",
+            "activate": "Turn on code",
+            "expires": "Expires on {date}",
+            "copy": "Copy link",
+            "copied": "Link copied",
+            "regenerate": "New code",
+            "deactivate": "Turn off",
+            "qrAlt": "Invitation link QR"
+        },
+        "danger": {
+            "title": "Sensitive actions",
+            "leaveHint": "Your shares with the household stop; you can come back with a new invitation.",
+            "ownerHint": "To leave the household, first transfer ownership or dissolve it.",
+            "transferTitle": "Transfer ownership",
+            "transferHint": "The new owner gets every right; you become an admin and can then leave the household.",
+            "transferAlone": "No other member: invite someone before transferring, or dissolve the household.",
+            "newOwner": "New owner",
+            "dissolveTitle": "Dissolve household",
+            "dissolveHint": "Every member leaves and is told; family calendars become your personal calendars."
+        },
+        "confirm": {
+            "removeTitle": "Remove this member?",
+            "removeBody": "{name} leaves the household and is told.",
+            "leaveTitle": "Leave household?",
+            "leaveBody": "You are leaving “{name}”.",
+            "transferTitle": "Transfer ownership?",
+            "transferBody": "{name} becomes the household owner. You stay an admin.",
+            "dissolveTitle": "Dissolve household?",
+            "dissolveBody": "“{name}” is dissolved for all its members. This cannot be undone."
+        },
+        "edit": {
+            "title": "Edit household",
+            "save": "Save"
+        },
+        "banner": {
+            "one": "You are invited to join “{family}”.",
+            "many": "You have {count} invitations to join a household.",
+            "open": "See"
+        },
+        "shared": {
+            "title": "Shared",
+            "subtitle": "Household accounts, budgets and goals, visible to every member.",
+            "loading": "Loading…",
+            "emptyManager": "Nothing shared yet: create a shared account, budget or goal below.",
+            "emptyMember": "Nothing shared yet. The owner and admins create shared accounts, budgets and goals.",
+            "accounts": "Shared accounts",
+            "budgets": "This month’s budgets",
+            "goals": "Shared goals",
+            "total": "Total",
+            "createTitle": "Create shared",
+            "kind": "Type",
+            "kinds": {
+                "account": "Account",
+                "budget": "Monthly budget",
+                "goal": "Savings goal"
+            },
+            "name": "Name",
+            "amount": {
+                "account": "Opening balance ({currency})",
+                "budget": "Limit ({currency})",
+                "goal": "Target ({currency})"
+            },
+            "hint": {
+                "account": "Current account in the household currency. Every member can add transactions.",
+                "budget": "Covers every expense on the shared accounts, whoever enters it.",
+                "goal": "Visible to everyone; link it to a shared account to track contributions."
+            },
+            "create": "Create",
+            "bank": "Bank",
+            "moveTitle": "Share one of your accounts",
+            "moveLabel": "Account",
+            "move": "Share with household",
+            "moveHint": "It becomes a household account. Each recurrence that uses it is converted to the household or detached. An account shared with a friend, or linked to a goal or an asset, is refused.",
+            "convert": "Convert to the household",
+            "detach": "Detach"
+        },
+        "sharing": {
+            "label": "Shared with the household “{family}”",
+            "hint": {
+                "account": "Household account: every member records transactions on it. Never primary, in the household currency.",
+                "budget": "Covers all expenses on shared accounts, without a category.",
+                "goal": "Visible to every member; can only be linked to a shared account.",
+                "category": "Household category: the same classification for every member. Off by default.",
+                "tier": "Household counterparty, in addition to your own.",
+                "rule": "The rule applies only to household accounts.",
+                "recurrence": "Household rent, salary or insurance, on a household account. Off by default.",
+                "asset": "A household asset or home. Linked savings must use a household account. Off by default.",
+                "liability": "A household loan or mortgage, linked to a household asset. Off by default."
+            }
+        },
+        "plan": {
+            "createFeature": "Create a household",
+            "grace": {
+                "title": "Family plan ended",
+                "body": "The owner no longer has the Family plan: the household no longer accepts new members. Read-only from {readOnly}, dissolved on {dissolves} unless the plan is renewed."
+            },
+            "readOnly": {
+                "title": "Household is read-only",
+                "body": "The owner no longer has the Family plan: you can view, leave, transfer or dissolve the household. Dissolved on {dissolves} unless the plan is renewed."
+            }
         }
     },
     "friendsPage": {
@@ -2985,8 +4112,11 @@
             "unlinkGoogle": "Unlink Google",
             "success": {
                 "usernameUpdated": "Username updated.",
-                "googleUnlinked": "Google account unlinked."
-            }
+                "googleUnlinked": "Google account unlinked.",
+                "infomaniakUnlinked": "Infomaniak account unlinked."
+            },
+            "infomaniakLinked": "Your Infomaniak account is linked to this account.",
+            "unlinkInfomaniak": "Unlink Infomaniak"
         },
         "danger": {
             "title": "Danger zone",
@@ -3007,7 +4137,7 @@
             },
             "errors": {
                 "invalidUsername": "Username must be 3–30 characters ([a-z0-9._-]).",
-                "invalidPassword": "Password must be at least 8 characters and include a letter and a digit.",
+                "invalidPassword": "Password must be at least 8 characters and include a letter, a digit and a special character.",
                 "passwordMismatch": "Confirmation does not match the password.",
                 "passwordFailedAfterUsername": "Username “{username}” is saved, but the password was not created: {error} Try again to create the password."
             },
@@ -3030,7 +4160,8 @@
                 "invalidEmail": "Enter a valid email address.",
                 "confirmGoogle": "Confirm with Google to continue.",
                 "currentPasswordRequired": "Current password is required."
-            }
+            },
+            "infomaniakHint": "Infomaniak account: set a password first (Credentials) to change your email address."
         },
         "passwordModal": {
             "changeTitle": "Change password",
@@ -3045,7 +4176,7 @@
             "errors": {
                 "currentRequired": "Enter your current password.",
                 "currentIncorrect": "Current password is incorrect.",
-                "invalidNew": "New password must be at least 8 characters and include a letter and a digit.",
+                "invalidNew": "New password must be at least 8 characters and include a letter, a digit and a special character.",
                 "mismatch": "Confirmation does not match the new password.",
                 "vaultPhraseRequired": "Enter your vault phrase.",
                 "vaultPhraseIncorrect": "Incorrect vault phrase."
@@ -3089,10 +4220,22 @@
             "errors": {
                 "confirmGoogleFirst": "First confirm your Google account, then click Delete permanently.",
                 "passwordRequired": "Enter your password to confirm."
-            }
+            },
+            "infomaniakHint": "Infomaniak account: after clicking, confirm your identity with Infomaniak."
         },
         "leaveConfirm": "You have unsaved changes. Do you really want to leave this page?",
-        "googleSignIn": "Sign in with Google"
+        "googleSignIn": "Sign in with Google",
+        "unlinkInfomaniakModal": {
+            "title": "Unlink the Infomaniak account",
+            "subtitle": "Your current password is required to confirm this action.",
+            "fields": {
+                "currentPassword": "Current password"
+            },
+            "confirm": "Unlink Infomaniak",
+            "errors": {
+                "currentRequired": "Enter your current password."
+            }
+        }
     },
     "vault": {
         "unreadable": "Unreadable",
@@ -3259,7 +4402,6 @@
                     "type": "Type",
                     "browser": "Browser",
                     "os": "System",
-                    "location": "Location",
                     "ip": "IP address",
                     "lastActive": "Last activity",
                     "firstSeen": "First sign-in",
@@ -3517,6 +4659,7 @@
             "profilePictureVisibility": "Profile picture visibility",
             "friendRequestsFrom": "Friend requests from",
             "discoverableInSearch": "Discoverable in search",
+            "discoverableInSearchHint": "Off by default. Turn it on so that other people can find you and send you a friend request.",
             "visibility": {
                 "public": "Public",
                 "friends": "Friends",
@@ -3527,6 +4670,35 @@
                 "friendsOfFriends": "Friends of friends",
                 "friends": "Friends only",
                 "nobody": "Nobody"
+            }
+        },
+        "accountExport": {
+            "title": "Export my data",
+            "subtitle": "Download a copy of all the data in your account, in a format other programs can read.",
+            "contentJson": "donnees.json: all your data, table by table.",
+            "contentCsv": "transactions.csv: your transactions, to open in a spreadsheet.",
+            "contentFiles": "documents/: your PDF files and photos, with an index (documents/index.csv).",
+            "limit": "You will be asked to confirm your identity. At most one export per hour. The fields of your Vault are decrypted on this device.",
+            "button": "Download my data",
+            "progress": "Documents {done}/{total}…",
+            "done": "Export downloaded.",
+            "unreadable": "{count} encrypted fields could not be read on this device and are marked “Encrypted”.",
+            "documentsSkipped": "{count} document(s) could not be added: the reason is in documents/index.csv.",
+            "vaultLocked": "Your Vault is locked on this device. Unlock it, then start the export again.",
+            "readme": "Export of your data from {date}\n\nThis folder contains:\n- donnees.json: all the data in your account, table by table (technical table and column names).\n- transactions.csv: your transactions (semicolon separator).\n- documents/: your PDF files, readable (decrypted on your device if they are in your Vault). documents/index.csv links each PDF to its row in the “file” table and explains why a document is missing (trash, file kept on another computer, Vault unreadable).\n- documents/recherche.json: the text of your documents read and kept on this device for search (absent if nothing was read here).\n\nThe fields of your Vault were decrypted on your device. A field marked “Encrypted” could not be read with this device’s key.\nData that other people share with you is not included, except what you entered yourself.\n",
+            "documentIndex": {
+                "path": "File in the archive",
+                "publicId": "Identifier",
+                "name": "Name",
+                "status": "Status"
+            },
+            "documentStatus": {
+                "included": "Included",
+                "notActive": "Not included: in the trash or archived",
+                "elsewhere": "Not included: kept only on “{device}”",
+                "locked": "Not included: encrypted by the Vault, unreadable on this device",
+                "missing": "Not included: content not found on the server",
+                "error": "Not included: could not be loaded, run the export again later"
             }
         },
         "notifications": {
@@ -3541,9 +4713,16 @@
             "pushSecurityAlerts": "Security alerts (in-app)",
             "pushFriendRequest": "Friend requests (in-app)",
             "pushFinancialAlerts": "Financial alerts (in-app)",
+            "emailCalendar": "Calendar: invitations, changes, cancellations (email)",
+            "pushCalendar": "Calendar: invitations, changes, cancellations, reminders (in-app)",
             "digestFrequency": "Digest frequency",
+            "quietHours": "Quiet hours",
+            "quietHoursStart": "Start",
+            "quietHoursEnd": "End",
+            "quietHoursHint": "During these hours, no banner or system notification (security alerts still show). Notifications stay in the inbox.",
+            "quietHoursSame": "Start and end must differ.",
             "digest": {
-                "off": "Off",
+                "none": "Off",
                 "daily": "Daily",
                 "weekly": "Weekly"
             }
@@ -3557,21 +4736,29 @@
             "firstDayOfWeek": "First day of week",
             "locales": {
                 "frCH": "French (Switzerland)",
-                "enUS": "English (US)"
+                "enUS": "English (US)",
+                "deCH": "Deutsch (Schweiz)",
+                "itCH": "Italiano (Svizzera)"
             },
             "firstDay": {
-                "0": "Sunday",
                 "1": "Monday",
                 "2": "Tuesday",
                 "3": "Wednesday",
                 "4": "Thursday",
                 "5": "Friday",
-                "6": "Saturday"
+                "6": "Saturday",
+                "7": "Sunday"
             }
         },
         "themeColors": {
             "title": "Theme colors",
-            "subtitle": "Pick a predefined color for day and night modes.",
+            "subtitle": "Pick the display mode and a predefined color for day and night modes.",
+            "mode": "Display mode",
+            "modes": {
+                "light": "Light",
+                "dark": "Dark",
+                "system": "Follow system"
+            },
             "day": "Theme color (day)",
             "night": "Theme color (night)"
         },
@@ -3581,11 +4768,107 @@
             "defaultView": "Default view",
             "showBalance": "Show balance",
             "hideSensitiveAmounts": "Hide sensitive amounts",
+            "widgets": "Widgets shown",
+            "widgetNames": {
+                "remaining": "Rest of the month",
+                "recent": "Recent transactions",
+                "spending": "Spending by category",
+                "upcoming": "Upcoming",
+                "calendar": "Calendar",
+                "accounts": "Accounts",
+                "budgets": "Budgets",
+                "savings-goals": "Savings goals"
+            },
+            "dashboardItemCount": "Items per list",
+            "dashboardItemCountHint": "Recent transactions, categories, due items, accounts and calendar. Between {min} and {max}.",
+            "dashboardUpcomingDays": "Upcoming horizon",
+            "dashboardUpcomingDaysHint": "Days covered by “Upcoming” and the upcoming total. Between {min} and {max} days.",
+            "homePage": "Home page",
+            "homePageHint": "Page opened after signing in.",
+            "homePages": {
+                "dashboard": "Dashboard",
+                "calendar": "Calendar",
+                "transactions": "Transactions",
+                "accounts": "Accounts",
+                "budgets": "Budgets",
+                "recurring": "Due items"
+            },
             "views": {
                 "overview": "Overview",
                 "budget": "Budget",
                 "transactions": "Transactions"
             }
+        },
+        "planning": {
+            "title": "Alerts and calculations",
+            "subtitle": "Alert thresholds, upcoming due dates, forecast averages and start of the month.",
+            "budgetAlertThreshold": "Budget alert threshold",
+            "budgetAlertThresholdHint": "A budget is flagged once this percentage is used. Between {min} and {max} %.",
+            "lowBalanceThreshold": "Minimum balance",
+            "lowBalanceThresholdHint": "A projected balance below this amount ({currency}) is flagged. 0: as soon as it goes below zero.",
+            "dueSoonDays": "Due soon",
+            "dueSoonDaysHint": "Days before a due date to flag it as due soon. Between {min} and {max} days.",
+            "forecastAverageMonths": "Forecast average",
+            "forecastAverageMonthsHint": "Past months used to estimate the coming months. Between {min} and {max} months.",
+            "financialMonthStartDay": "Start of the financial month",
+            "financialMonthStartDayHint": "Day your month starts (e.g. payday), for the Month view and the dashboard. 1: calendar month. Between {min} and {max}.",
+            "overdueGraceDays": "Grace days",
+            "overdueGraceDaysHint": "Days after the due date before an unpaid recurring item becomes “overdue”. 0: from the next day. Between {min} and {max} days.",
+            "reminderHour": "Reminder time",
+            "reminderHourHint": "Local hour for due-date reminders, the digest and event reports. Between {min} and {max}.",
+            "compoundScenarioSpread": "Compound interest scenarios",
+            "compoundScenarioSpreadHint": "Return gap of the pessimistic and optimistic scenarios. Between {min} and {max} points.",
+            "pillar3aSpreadYears": "Pillar 3a drawdown",
+            "pillar3aSpreadYearsHint": "Years over which pillar 3a capital is spread by default in the retirement simulator. Between {min} and {max} years.",
+            "advanced": "Advanced: import matching",
+            "advancedHint": "Tolerances for linking a statement line to a recurring item. The defaults suit most statements.",
+            "importDateWindowDays": "Date gap",
+            "importDateWindowDaysHint": "Days allowed between the line and the due date. Between {min} and {max} days.",
+            "importAmountTolerancePercent": "Amount gap",
+            "importAmountTolerancePercentHint": "Difference allowed from the planned amount (at least 1.00). Between {min} and {max} %.",
+            "outOfRange": "Expected a value between {min} and {max}.",
+            "units": {
+                "percent": "%",
+                "days": "days",
+                "months": "months",
+                "hour": "h",
+                "years": "years",
+                "points": "points"
+            }
+        },
+        "display": {
+            "title": "Display and lists",
+            "subtitle": "Amounts, lists and messages.",
+            "showCents": "Show cents",
+            "showCentsHint": "Otherwise amounts shown are rounded to the unit (entry and exports keep cents).",
+            "rememberListFilters": "Keep list filters",
+            "rememberListFiltersHint": "Filters, sorting and inactive items restored when returning to the list, during the session.",
+            "listPageSize": "Items per page",
+            "listPageSizeHint": "Transactions loaded at a time. Between {min} and {max}.",
+            "messageDurationPercent": "Message duration",
+            "messageDurationPercentHint": "Display time of messages and of the undo delay, in % of the normal duration. Between {min} and {max} %.",
+            "netWorthChartMonths": "Net worth period",
+            "netWorthChartMonthsHint": "Months shown by default in the net worth trend. Between {min} and {max} months."
+        },
+        "entry": {
+            "title": "Entry",
+            "subtitle": "Values suggested for a new transaction.",
+            "none": "None",
+            "category": "Expense category",
+            "paymentMethod": "Payment method",
+            "paymentMethodHint": "Suggested only on the account of this payment method.",
+            "budgetPeriod": "Period of a new budget",
+            "budgetPeriods": {
+                "hebdomadaire": "Weekly",
+                "mensuel": "Monthly",
+                "trimestriel": "Quarterly",
+                "annuel": "Yearly"
+            }
+        },
+        "modules": {
+            "title": "Visible modules",
+            "subtitle": "Sections shown in the menu. A hidden section stays reachable by its address.",
+            "alwaysVisible": "Always visible"
         }
     },
     "auth": {
@@ -3611,7 +4894,7 @@
             "tabLogin": "Sign in",
             "tabRegister": "Sign up",
             "brandEyebrow": "Personal finance, finally clear",
-            "assurance": "2FA, device control, and data export built in.",
+            "assurance": "2FA, device control, and data hosted in Switzerland.",
             "newHere": "New to Spend.Up?",
             "createAccount": "Create an account",
             "alreadyHaveAccount": "Already have an account?",
@@ -3659,14 +4942,14 @@
             "email": "Email",
             "password": "Password",
             "confirmPassword": "Confirm password",
-            "passwordHint": "At least 8 characters, including a letter and a digit.",
+            "passwordHint": "At least 8 characters, including a letter, a digit and a special character.",
             "submit": "Create account",
             "or": "or",
             "errors": {
                 "identifier": "Enter a username or email.",
                 "email": "Enter a valid email address.",
                 "username": "Username must be 3–30 characters ([a-z0-9._-]).",
-                "password": "Password must be at least 8 characters, with a letter and a digit.",
+                "password": "Password must be at least 8 characters, with a letter, a digit and a special character.",
                 "mismatch": "Password confirmation does not match.",
                 "terms": "You must accept the terms of use to create an account."
             },
@@ -3680,9 +4963,8 @@
             "otpLabel": "Enter your 6-digit code",
             "recoveryLabel": "Recovery code",
             "submit": "Verify",
-            "useRecovery": "Use a recovery code?",
-            "useOtp": "Back to the 6-digit code?",
-            "clickHere": "Click here",
+            "useRecovery": "Use a recovery code",
+            "useOtp": "Back to the 6-digit code",
             "problem": "Having trouble?",
             "backToLogin": "Back to sign in",
             "errors": {
@@ -3700,10 +4982,13 @@
             "backToRegister": "Back to registration",
             "backToLogin": "Back to sign in",
             "resendSuccess": "If an account exists for this email, a new code was sent.",
+            "passwordLabel": "Account password",
+            "passwordHint": "The password you chose when signing up, to confirm it is you.",
             "retryLogin": "Retry sign in",
             "errors": {
                 "missingEmail": "Email missing. Start registration again.",
-                "otp": "Enter the 6-digit code."
+                "otp": "Enter the 6-digit code.",
+                "passwordRequired": "Enter the account password."
             }
         },
         "confirmEmailChange": {
@@ -3779,11 +5064,30 @@
             "fields": {
                 "password": "Current password",
                 "otp": "Authenticator code",
-                "google": "Confirm with your Google account"
+                "google": "Confirm with your Google account",
+                "infomaniak": "Confirm with your Infomaniak account"
             },
             "errors": {
                 "incomplete": "Complete the requested verification."
-            }
+            },
+            "infomaniakConfirm": "Confirm with Infomaniak",
+            "infomaniakReady": "Infomaniak account confirmed."
+        },
+        "infomaniak": {
+            "signIn": "Sign in with Infomaniak",
+            "signUp": "Sign up with Infomaniak",
+            "waiting": "Finish signing in in the Infomaniak window…",
+            "popupBlocked": "The Infomaniak sign-in window was blocked. Allow pop-ups for this site, then try again.",
+            "timeout": "The Infomaniak sign-in timed out. Try again.",
+            "inProgress": "An Infomaniak sign-in is already in progress.",
+            "failed": "The Infomaniak sign-in failed. Try again.",
+            "unavailable": "Confirming with Infomaniak is not available here. Use the web browser.",
+            "finalizingSubtitle": "Finishing your Infomaniak sign-in.",
+            "callbackRelaying": "Signing in with Infomaniak…",
+            "callbackDone": "Sign-in sent. You can close this window."
+        },
+        "external": {
+            "legalNotice": "By continuing with Google or Infomaniak, you accept our {terms} and our {privacy}."
         }
     },
     "banksPage": {
@@ -3878,13 +5182,160 @@
         }
     },
     "calendarPage": {
+        "split": {
+            "title": "Cost sharing",
+            "alone": "Invite participants to share the costs.",
+            "figures": "paid {paid} · share {share}",
+            "role": "Role",
+            "formerGuest": "Former guest",
+            "settled": "Settled",
+            "transfers": "Repayments",
+            "owes": "{from} owes {amount} to {to}",
+            "balanced": "Everyone is even.",
+            "dueDate": "Due date (optional)",
+            "createDebts": "Create the debt | Create the {count} debts",
+            "debts": "Debts created",
+            "debtLine": "{from}: {amount} (repaid {repaid})",
+            "report": "Download the report (PDF)",
+            "share": "Share",
+            "shareValue": "Share value",
+            "shareModes": {
+                "equal": "Equal share",
+                "percent": "Percentage",
+                "fixed": "Fixed amount"
+            },
+            "exceeded": "The chosen shares exceed the total: they are scaled down and the others pay nothing.",
+            "roles": {
+                "organisateur": "Organizer",
+                "participant": "Participant",
+                "payeur": "Payer only",
+                "beneficiaire": "Beneficiary",
+                "observateur": "Observer"
+            },
+            "blocked": {
+                "notCreditor": "to be settled by the person concerned",
+                "notFriend": "not a friend or a household member"
+            }
+        },
+        "goal": {
+            "title": "Savings goal",
+            "monthly": "{amount} a month left to put aside by {date}.",
+            "unlink": "Unlink",
+            "suggestion": "Save {amount} by {date}, i.e. {monthly} a month.",
+            "create": "Create the goal",
+            "started": "The event has started: no goal to create.",
+            "existing": "Link an existing goal",
+            "link": "Link"
+        },
+        "guests": {
+            "title": "Guests",
+            "summary": "{accepted} yes · {maybe} maybe · {pending} pending",
+            "respond": "Your answer",
+            "empty": "No guests.",
+            "unknown": "Guest",
+            "remove": "Remove",
+            "pick": "Invite a friend or relative",
+            "noFriends": "No friends available.",
+            "addFriends": "Add friends",
+            "message": "Message (optional)",
+            "invite": "Invite",
+            "status": {
+                "invite": "Pending",
+                "accepte": "Accepted",
+                "peutEtre": "Maybe",
+                "refuse": "Declined"
+            },
+            "answer": {
+                "accepte": "Accept",
+                "peutEtre": "Maybe",
+                "refuse": "Decline"
+            }
+        },
+        "invitations": {
+            "title": "You have an invitation | You have {count} invitations",
+            "from": "from {name}",
+            "open": "View"
+        },
+        "sharing": {
+            "title": "Sharing",
+            "hint": "Share a calendar with a friend or with your family, and manage calendars shared with you. Family calendars are visible to every member.",
+            "none": "Not shared.",
+            "friend": "Friend",
+            "level": "Level",
+            "share": "Share",
+            "revoke": "Remove",
+            "received": "Shared with me",
+            "visible": "Show",
+            "leave": "Leave",
+            "family": "Family “{name}”",
+            "familyNone": "Not shared",
+            "viaFamily": "Through the family",
+            "familyCalendars": "Family calendars",
+            "familyHint": "Visible and editable by every member of “{name}”.",
+            "familyEmpty": "No family calendar.",
+            "noFamily": "You have no household: family calendars and sharing with family need one.",
+            "openFamily": "Create or join a household",
+            "familyNewName": "Calendar name",
+            "familyCreate": "Create",
+            "permissions": {
+                "freeBusy": "Free / busy",
+                "read": "Read",
+                "write": "Write",
+                "manage": "Manage"
+            }
+        },
         "title": "Calendar",
-        "previous": "Previous month",
-        "next": "Next month",
+        "previous": "Previous period",
+        "next": "Next period",
         "today": "Today",
+        "views": {
+            "label": "Calendar view",
+            "day": "Day",
+            "week": "Week",
+            "month": "Month",
+            "agenda": "Agenda",
+            "year": "Year"
+        },
+        "year": {
+            "totalOut": "Outgoing this year",
+            "totalIn": "Incoming",
+            "byCount": "Intensity by number of items (no amounts).",
+            "less": "Less",
+            "more": "More",
+            "otherCurrencies": "Amounts in {list} not added up.",
+            "empty": "Nothing this year.",
+            "openMonth": "Open the month",
+            "items": "no item | 1 item | {n} items",
+            "out": "{amount} out",
+            "in": "{amount} in"
+        },
+        "allDayShort": "All day",
+        "quick": {
+            "label": "Quick create",
+            "placeholder": "Add a title",
+            "create": "Create",
+            "more": "More options"
+        },
+        "drag": {
+            "resizeStart": "Change the start time",
+            "resizeEnd": "Change the end time",
+            "forbidden": "You cannot edit this event.",
+            "failed": "The new time could not be saved. Try again."
+        },
+        "agenda": {
+            "empty": "Nothing planned until {date}.",
+            "loadMore": "Show more",
+            "until": "Agenda shown until {date}."
+        },
         "selectedDay": "Selected day",
+        "viewDay": "See the whole day",
         "emptyDay": "Nothing planned that day.",
-        "notConnected": "The calendar does not show your recurring items, dues and goals yet.",
+        "dayCount": "no items | {n} item | {n} items",
+        "loadError": "The calendar could not be loaded. Try again in a moment.",
+        "allDay": "All day",
+        "canceled": "Canceled",
+        "sharedBy": "Shared by {name}",
+        "otherCurrencies": "Amounts in {currencies} are not included in the summary.",
         "monthSummary": "Month summary",
         "inflows": "Planned income",
         "outflows": "Planned outgoings",
@@ -3893,10 +5344,348 @@
         "more": "+{count} more",
         "eventCount": "no event | {count} event | {count} events",
         "kinds": {
+            "event": "Event",
             "income": "Income",
             "expense": "Charge",
             "due": "Due",
             "goal": "Goal"
+        },
+        "layers": {
+            "title": "Layers",
+            "events": "Events"
+        },
+        "sources": {
+            "recurringExpense": "Recurring expense",
+            "recurringIncome": "Recurring income",
+            "savingsGoal": "Savings goal",
+            "sharedDebt": "Shared debt",
+            "personalLoan": "Personal loan",
+            "liability": "Debt",
+            "taxInstallment": "Tax instalment",
+            "realEstate": "Real estate",
+            "budget": "Budgets",
+            "contract": "Contracts & insurance",
+            "lamal": "Health insurance (LAMal)",
+            "transactions": "Transactions"
+        },
+        "budget": {
+            "title": "Budget",
+            "empty": "No budget for this event.",
+            "add": "Add a budget",
+            "edit": "Edit",
+            "type": "Event type",
+            "planned": "Planned budget",
+            "remaining": "{amount} left",
+            "exceeded": "Over by {amount}",
+            "nearlyReached": "Nearly reached: {amount} left",
+            "expenses": "Linked expenses",
+            "noExpenses": "No expense linked.",
+            "suggestions": "Suggestions for the period",
+            "attach": "Link",
+            "detach": "Unlink",
+            "remove": "Remove budget",
+            "txBudget": {
+                "title": "Event budget",
+                "attach": "Attach",
+                "detach": "Detach",
+                "attached": "Attached",
+                "inLine": "Line: {line}",
+                "failed": "The action failed. Try again."
+            },
+            "lines": {
+                "title": "Budget lines",
+                "hint": "Split the budget into lines (transport, lodging, meals…) to track planned and actual spending for each.",
+                "label": "Line",
+                "amount": "Planned",
+                "category": "Line category",
+                "noCategory": "No automatic sorting",
+                "add": "Add a line",
+                "save": "Save",
+                "edit": "Edit",
+                "remove": "Remove",
+                "cancel": "Cancel",
+                "spent": "{spent} / {planned}",
+                "unassigned": "Unassigned: {amount}",
+                "exceedPlanned": "The lines add up to {amount}, more than the planned budget.",
+                "line": "Expense line",
+                "none": "Unassigned"
+            },
+            "types": {
+                "vacances": "Holiday",
+                "demenagement": "Move",
+                "naissance": "Birth",
+                "mariage": "Wedding",
+                "achatImportant": "Major purchase",
+                "projet": "Project",
+                "other": "Other"
+            },
+            "createHint": "Optional. Lines, expenses and cost sharing are set later in the event."
+        },
+        "filters": "Filters",
+        "closeDay": "Close day details",
+        "newSources": {
+            "text": "New source available: {names}. | New sources available: {names}.",
+            "show": "Show",
+            "ignore": "Dismiss"
+        },
+        "firstOpen": {
+            "title": "What do you want to see in your calendar?",
+            "hint": "Pick a starting point. You can fine-tune every source in the settings.",
+            "minimal": "Only your events. No due dates from other modules.",
+            "equilibre": "Your events, income and the important due dates (recurring expenses from CHF 50).",
+            "complet": "Everything: recurring items, taxes, debts, goals and each day’s transaction totals.",
+            "confirm": "Confirm",
+            "later": "Later",
+            "error": "Could not save this choice."
+        },
+        "status": { "paid": "Paid", "upcoming": "Upcoming", "overdue": "Overdue" },
+        "projectedBalance": "Projected end-of-day balance",
+        "openSource": "Open in module",
+        "openNote": "Open note",
+        "markPaid": "Mark as paid",
+        "payError": "Due not found: open the module to settle it.",
+        "addNote": "Add a note, reminder or guests",
+        "newEvent": "New event",
+        "settings": {
+            "ics": {
+                "title": "Import and export",
+                "hint": "Exchange your events with Google Calendar, Outlook or Apple Calendar in .ics format.",
+                "exportTitle": "Export a calendar",
+                "calendar": "Calendar",
+                "export": "Download (.ics)",
+                "importTitle": "Import an .ics file",
+                "importHint": "Events already imported are skipped. 1 MB and 500 events at most; reminders, attendees and modified occurrences are not imported.",
+                "target": "Target calendar",
+                "file": ".ics file",
+                "import": "Import",
+                "created": "No event imported. | 1 event imported. | {n} events imported.",
+                "skipped": "none skipped | 1 event already there, skipped. | {n} events already there, skipped.",
+                "errors": "no error | 1 event could not be read: | {n} events could not be read:",
+                "tooBig": "The file is empty or larger than 1 MB.",
+                "noCalendar": "No calendar to import or export.",
+                "error": "Operation failed."
+            },
+            "feeds": {
+                "title": "Subscription feeds",
+                "hint": "Show your Spendup calendar in Google Calendar, Outlook or Apple Calendar. A feed address is secret: anyone who has it can see its content. Revoke it if in doubt.",
+                "name": "Feed name",
+                "namePlaceholder": "Name (e.g. Phone)",
+                "showAmounts": "Show amounts",
+                "create": "Create a feed",
+                "limit": "At most {n} active feeds: revoke one to create another.",
+                "empty": "No active feed.",
+                "createdAt": "Created on {date}",
+                "lastUsed": "read on {date}",
+                "neverUsed": "never read",
+                "withAmounts": "amounts shown",
+                "onceWarning": "Copy this address now: it will not be shown again.",
+                "url": "Feed address",
+                "copy": "Copy",
+                "copied": "Copied",
+                "copyError": "Copy failed: select the address and copy it by hand.",
+                "openApp": "Open in the calendar app",
+                "howTo": "or paste the address into “Add calendar from URL”.",
+                "done": "I copied the address",
+                "revoke": "Revoke",
+                "revokeTitle": "Revoke this feed?",
+                "revokeBody": "“{name}” will stop updating in subscribed apps. This cannot be undone.",
+                "sourcesTitle": "Included sources",
+                "sourcesHint": "Your events are always included. Tick the financial items to add to feeds; amounts only appear in feeds that show them.",
+                "error": "Could not save."
+            },
+            "subscriptions": {
+                "title": "Subscriptions to other calendars",
+                "hint": "Show your canton’s public holidays or an external calendar (work, school holidays…) in Spendup. These calendars are read-only and update automatically.",
+                "kind": "Type",
+                "kindHolidays": "Public holidays of a canton",
+                "kindIcs": "External calendar (.ics)",
+                "canton": "Canton",
+                "url": "Calendar address",
+                "refresh": "Refresh",
+                "name": "Name",
+                "namePlaceholder": "Name (optional)",
+                "create": "Subscribe",
+                "holidaysHint": "Computed by Spendup, without calling any outside service. Holidays specific to a municipality are not included.",
+                "icsHint": "Paste the public or secret address of a calendar (Google, Outlook, Apple, school…). Spendup fetches it from its servers; it is encrypted and no longer shown afterwards.",
+                "limit": "At most {n} subscriptions.",
+                "empty": "No subscriptions.",
+                "holidaysOf": "Public holidays {canton}",
+                "events": "no events | 1 event | {n} events",
+                "lastSync": "refreshed on {date}",
+                "failed": "Last refresh failed: {error}",
+                "enabled": "Active",
+                "refreshNow": "Refresh",
+                "delete": "Unsubscribe",
+                "deleteTitle": "Unsubscribe?",
+                "deleteBody": "The calendar “{name}” and its events will disappear from Spendup.",
+                "everyHours": "every hour | every hour | every {n} hours",
+                "everyDays": "every day | every day | every {n} days",
+                "weekly": "every week",
+                "error": "The subscription could not be saved."
+            },
+            "hiddenTitle": "Hidden items",
+            "hiddenHint": "These items no longer appear in your calendar. Showing them again does not change their original module.",
+            "hiddenEmpty": "No hidden items.",
+            "show": "Show again",
+            "sourceEnabled": "Show in calendar",
+            "sourcesTitle": "Calendar sources",
+            "sourcesHint": "Choose what other modules show in your calendar. Each setting applies immediately.",
+            "profile": "Starting profile",
+            "profileHint": "Choosing a profile replaces the per-source settings.",
+            "profiles": { "minimal": "Minimal", "equilibre": "Balanced", "complet": "Complete" },
+            "displayMode": "Display",
+            "displayModes": { "detailed": "Detailed", "dailyTotal": "Daily total", "markerOnly": "Marker only" },
+            "reminderSource": { "label": "Reminder", "none": "No reminder", "days": "Same day | 1 day before | {n} days before" },
+            "sourceFilters": {
+                "accounts": "Accounts",
+                "allAccounts": "All accounts",
+                "categories": "Categories",
+                "allCategories": "All categories"
+            },
+            "minAmount": "Minimum amount",
+            "customized": "Customized",
+            "sourceSaveError": "Could not save this setting.",
+            "open": "Calendar settings",
+            "title": "Calendar",
+            "subtitle": "Display, creation, finance, invitations, sharing and notifications.",
+            "display": "Display",
+            "displayHint": "The view on open, the week and the hours shown on the grid.",
+            "defaultView": "Default view",
+            "weekStartsOn": "Week starts on",
+            "dayStart": "Range starts",
+            "dayEnd": "Range ends",
+            "showWeekends": "Show weekends",
+            "showWeekNumbers": "Week numbers",
+            "use24HourClock": "24-hour clock",
+            "finance": "Finance",
+            "notifications": "Notifications",
+            "notificationsHint": "A summary of your days or weeks.",
+            "social": "Social",
+            "socialHint": "Who can invite you and how invitations are shown.",
+            "invitesFromLabel": "Who can invite me",
+            "invitesFromHint": "Family members can always invite you, unless set to “Nobody”.",
+            "invitesFrom": {
+                "nobody": "Nobody",
+                "friends": "My friends",
+                "everyone": "Everyone"
+            },
+            "autoAcceptFamily": "Auto-accept family invitations",
+            "autoAcceptFamilyHint": "The event goes straight into your calendar.",
+            "showDeclined": "Keep declined invitations",
+            "showDeclinedHint": "They stay visible in the calendar.",
+            "digestLabel": "Calendar summary",
+            "digestHint": "Sent at 7 am: events and payments due today, or for the next 7 days on the first day of the week.",
+            "digest": {
+                "none": "None",
+                "daily": "Every day",
+                "weekly": "Every week"
+            },
+            "channelsHint": "Reminders and the summary arrive in the app and by email according to your notification settings.",
+            "channelsLink": "Manage channels",
+            "financeHint": "Amounts from the financial sources in the calendar.",
+            "discreetMode": "Discreet mode",
+            "projectedBalance": "Projected balance",
+            "referenceAccount": "Reference account",
+            "referenceAccountHint": "The projected balance only counts this account.",
+            "allAccounts": "All accounts",
+            "projectedBalanceHint": "Shows the estimated balance of your accounts under each day of the month (upcoming expenses, income and taxes). A balance below your minimum balance (Preferences, 0 by default) is flagged.",
+            "discreetModeHint": "Hides every amount (handy when sharing your screen). The server sends none.",
+            "creation": "Creation",
+            "creationHint": "Values offered for a new event. What you type always wins.",
+            "defaultCalendar": "Default calendar",
+            "firstCalendar": "The first calendar",
+            "duration": "Default duration",
+            "minutes": "{count} min",
+            "visibilityLabel": "Default visibility",
+            "visibility": {
+                "prive": "Private",
+                "famille": "Family",
+                "partage": "Shared"
+            },
+            "reminder": "Default reminder",
+            "reminderNone": "No reminder",
+            "timezone": "Time zone",
+            "timezoneHint": "Used when an event does not set one. The second time zone is shown next to the hours.",
+            "secondTimezone": "Second time zone",
+            "noSecondTimezone": "None",
+            "invalidRange": "The range must end after it starts.",
+            "weekNumber": "Week {week}"
+        },
+        "form": {
+            "exportIcs": "Export (.ics)",
+            "createTitle": "New event",
+            "editTitle": "Edit event",
+            "delete": "Delete",
+            "fields": {
+                "title": "Title",
+                "calendar": "Calendar",
+                "allDay": "All day",
+                "start": "Start",
+                "startTime": "Start time",
+                "end": "End",
+                "endTime": "End time",
+                "repeat": "Repeat",
+                "repeatEnd": "Ends",
+                "lieu": "Location",
+                "description": "Description",
+                "reminders": "Reminders"
+            },
+            "repeat": {
+                "none": "Does not repeat",
+                "daily": "Every day",
+                "weekdays": "Monday to Friday",
+                "weekly": "Every week on {day}",
+                "monthly": "Every month on day {day}",
+                "yearly": "Every year on {date}",
+                "custom": "Custom repeat"
+            },
+            "repeatEnd": {
+                "never": "Never",
+                "until": "On",
+                "count": "After a number of times"
+            },
+            "repeatCountSuffix": "times",
+            "reminders": {
+                "add": "Add a reminder",
+                "atStart": "At start",
+                "minutes": "{count} min before",
+                "hours": "{count} h before",
+                "days": "1 day before | {count} days before",
+                "weeks": "1 week before | {count} weeks before",
+                "remove": "Remove reminder “{label}”"
+            },
+            "lockedHint": "The calendar and the type (timed or all day) cannot change after creation.",
+            "remindersHint": "Reminders apply to the whole series.",
+            "customRuleHint": "This repeat rule comes from an import and is kept as is.",
+            "errors": {
+                "budgetInvalid": "Enter a positive amount.",
+                "titleRequired": "A title is required.",
+                "titleTooLong": "200 characters at most.",
+                "startRequired": "Pick a start date.",
+                "timeInvalid": "Invalid time.",
+                "endBeforeStart": "The end is before the start.",
+                "lieuTooLong": "255 characters at most.",
+                "descriptionTooLong": "4000 characters at most.",
+                "tooManyReminders": "5 reminders at most.",
+                "repeatUntilRequired": "Pick the last day.",
+                "repeatUntilBeforeStart": "The repeat ends before the start.",
+                "repeatCountInvalid": "Between 1 and 999 times.",
+                "conflict": "This event changed in the meantime. Close and reopen it to start from the latest version.",
+                "notFound": "This event no longer exists.",
+                "loadFailed": "The event could not be opened. Try again in a moment."
+            }
+        },
+        "scope": {
+            "saveTitle": "Edit a recurring event",
+            "deleteTitle": "Delete a recurring event",
+            "occurrence": "This event",
+            "following": "This and following events",
+            "series": "All events",
+            "occurrenceLocked": "The repeat changed, so it cannot apply to a single event."
+        },
+        "deleteConfirm": {
+            "title": "Delete this event?",
+            "message": "“{title}” will be removed from the calendar."
         }
     },
     "assetsPage": {
@@ -4146,7 +5935,7 @@
             "attachments": {
                 "onAsset": "On the asset",
                 "onTransactions": "On the transactions",
-                "empty": "No PDF on the transactions linked to this asset."
+                "empty": "No receipts on the transactions linked to this asset."
             },
             "sold": "Sold",
             "boughtFor": "bought on {date} for {amount}",
@@ -4248,7 +6037,7 @@
             "label": "Kinds of debts",
             "liabilities": "Liabilities",
             "loans": "Loans",
-            "shared": "Between friends"
+            "shared": "Between people"
         },
         "subtitles": {
             "liabilities": "Loans, mortgages and cards: only ongoing liabilities count toward net worth.",
@@ -4449,6 +6238,16 @@
                 "unitPrice": "Unit price",
                 "totalAmount": "Total amount",
                 "notes": "Notes"
+            },
+            "read": {
+                "button": "Read a contract note or statement",
+                "hint": "Contract note or portfolio statement, read on your device.",
+                "nothing": "No readable trade or position in this document.",
+                "found": "Read on the document: {values}.",
+                "total": "net {amount}",
+                "positions": "no position | 1 position | position picked among {n} (choose the instrument first to read another one)",
+                "unknownInstrument": "instrument not found: create it with this ISIN",
+                "feesNote": "Fees read on the contract note: {amount}"
             }
         },
         "deleteModal": {
@@ -4590,7 +6389,22 @@
             "residualHint": "Amount due at the end of the contract to keep the vehicle.",
             "noRecurringExpense": "No recurring charge",
             "recurringExpenseHint": "The recurring charge that repays this liability. Each paid due date lowers the remaining amount.",
-            "amortizationHint": "The part of each instalment that reduces the principal. Empty: the whole instalment. 0: interest only, the balance does not move."
+            "amortizationHint": "The part of each instalment that reduces the principal. Empty: the whole instalment. 0: interest only, the balance does not move.",
+            "read": {
+                "button": "Read the contract",
+                "hint": "Loan or mortgage contract, read on your device.",
+                "nothing": "No readable amount, rate or maturity in this document.",
+                "found": "Read on the contract: {values}.",
+                "kinds": {
+                    "mortgage": "Mortgage",
+                    "loan": "Loan"
+                },
+                "rate": "rate {rate} %",
+                "end": "maturity {date}",
+                "tranches": "no tranche | 1 tranche | {n} tranches (average rate)",
+                "monthly": "monthly payment {amount}",
+                "amortization": "amortization {amount} per year"
+            }
         },
         "detail": {
             "asset": "Financed asset",
@@ -4608,6 +6422,10 @@
             "asOf": "as of {date}",
             "since": "{delta} since {date}",
             "noSnapshot": "No snapshot to compare with yet"
+        },
+        "household": {
+            "title": "Household wealth",
+            "note": "Counted once, the same for every member. Left out of your personal wealth."
         },
         "figs": {
             "label": "Wealth key figures",
@@ -4638,18 +6456,22 @@
             "seeAccounts": "All accounts",
             "seeInvestments": "Investments",
             "pretAccorde": "Loans granted",
-            "dettePartagee": "Debts between friends",
+            "dettePartagee": "Shared debts",
             "compteCredit": "Credit accounts",
             "emprunt": "Borrowings"
         },
         "friends": {
-            "title": "Between friends",
+            "title": "Shared debts",
             "seeAll": "See all",
             "receivable": "Owed to me",
             "payable": "I owe"
         },
         "evolution": {
             "title": "Evolution",
+            "summary": "Net worth: {from} in {fromMonth}, {to} in {toMonth}.",
+            "summarySingle": "Net worth: {to} in {toMonth}.",
+            "month": "Month",
+            "value": "Net worth",
             "chartLabel": "Net worth evolution chart",
             "today": "today",
             "empty": "No snapshot yet",
@@ -4742,7 +6564,7 @@
             "placeholders": {
                 "label": "E.g. Marc’s car"
             },
-            "counterpartHint": "Someone from your payees. For a Spend.Up friend, use the friends tab.",
+            "counterpartHint": "Someone from your payees. For a friend or a household member, use the Between people tab.",
             "identityLockedHint": "Direction and counterpart only change on an ongoing loan.",
             "remainingCreateHint": "Empty = the initial amount.",
             "remainingEditHint": "Already repaid: {repaid}.",
@@ -4911,7 +6733,7 @@
             "open": "Open {name}",
             "unlink": "Unlink",
             "deleteTitle": "Unlink this document?",
-            "deleteBody": "The document is removed from the property. The PDF file stays in your files.",
+            "deleteBody": "The document is removed from the property. The file stays in your files.",
             "columns": {
                 "name": "Document",
                 "type": "Type",
@@ -4967,11 +6789,11 @@
             "other": "Other"
         },
         "periodicities": {
-            "ponctuelle": "One-off",
-            "mensuelle": "Monthly",
-            "trimestrielle": "Quarterly",
-            "semestrielle": "Half-yearly",
-            "annuelle": "Yearly"
+            "ponctuel": "One-off",
+            "mensuel": "Monthly",
+            "trimestriel": "Quarterly",
+            "semestriel": "Half-yearly",
+            "annuel": "Yearly"
         },
         "maintenanceTypes": {
             "peinture": "Painting",
@@ -5031,7 +6853,7 @@
                 "cost": "Cost",
                 "nextMaintenanceDate": "Next due",
                 "provider": "Contractor",
-                "file": "PDF file",
+                "file": "File",
                 "documentType": "Document type",
                 "documentName": "Display name",
                 "documentDate": "Document date",
@@ -5062,11 +6884,11 @@
             "document": {
                 "createTitle": "New document",
                 "editTitle": "Edit document",
-                "subtitle": "A PDF from your files, filed with the property.",
+                "subtitle": "A PDF or photo from your files, filed with the property.",
                 "noFile": "Choose a file",
-                "upload": "Upload a PDF",
+                "upload": "Upload a file",
                 "uploading": "Uploading… {percent}%",
-                "fileHint": "Pick an existing PDF or upload one (10 MB max).",
+                "fileHint": "Pick an existing file or upload a PDF or photo (10 MB max).",
                 "fileLockedHint": "To change the file, unlink this document and add a new one.",
                 "nameHint": "Empty: file name.",
                 "dateHint": "Empty: file date."
@@ -5110,7 +6932,7 @@
                 "costInvalid": "Invalid cost.",
                 "costNegative": "The cost cannot be negative.",
                 "documentTypeInvalid": "Choose a document type.",
-                "fileRequired": "Pick or upload a PDF.",
+                "fileRequired": "Pick or upload a file.",
                 "documentDateInvalid": "Invalid document date.",
                 "tenantRequired": "The tenant is required.",
                 "rentInvalid": "Invalid rent.",
@@ -5124,15 +6946,15 @@
         }
     },
     "sharedDebtsPage": {
-        "title": "Debts between friends",
-        "subtitle": "What your friends owe you, and what you owe them.",
+        "title": "Shared debts",
+        "subtitle": "What a friend or a member of your household owes you, and what you owe them.",
         "createButton": "New debt",
-        "searchPlaceholder": "Search a friend or a label",
+        "searchPlaceholder": "Search a person or a label",
         "figures": {
             "owedToMe": "Owed to me",
-            "owedToMeNote": "still to be repaid by your friends",
+            "owedToMeNote": "still to be repaid",
             "iOwe": "I owe",
-            "iOweNote": "still to be repaid to your friends",
+            "iOweNote": "still to be repaid",
             "otherCurrencies": "{count} open debt in another currency is not counted in these {currency} totals. | {count} open debts in other currencies are not counted in these {currency} totals."
         },
         "tabs": {
@@ -5161,7 +6983,7 @@
         },
         "empty": {
             "creditor": "Nobody owes you money right now.",
-            "debtor": "You don't owe your friends anything.",
+            "debtor": "You don't owe anything for now.",
             "status": "No debt with this status.",
             "filtered": "No debt matches this search."
         },
@@ -5173,20 +6995,25 @@
         },
         "form": {
             "createTitle": "New debt",
-            "createSubtitle": "You paid for a friend: they owe you this amount.",
+            "createSubtitle": "You paid for a friend or a member of your household: they owe you this amount.",
             "editTitle": "Edit debt",
             "editSubtitle": "Editable as long as nothing has been repaid.",
             "fields": {
-                "friend": "Friend",
+                "friend": "Debtor",
                 "transaction": "Linked expense",
                 "amount": "Amount",
                 "label": "Label",
                 "currency": "Currency",
                 "dueDate": "Due date"
             },
-            "friendSearch": "Search a friend",
-            "friendNoResults": "No friend found",
-            "noFriends": "Add a friend first to assign them a debt.",
+            "kinds": {
+                "friend": "Friend",
+                "member": "Household member",
+                "both": "Friend and household member"
+            },
+            "friendSearch": "Search a friend or a member",
+            "friendNoResults": "No friend or member found",
+            "noFriends": "Add a friend, or a member to your household, to assign them a debt.",
             "noTransaction": "None",
             "transactionSearch": "Search an expense",
             "transactionNoResults": "No expense found",
@@ -5195,7 +7022,7 @@
             "currencyFromTransactionHint": "Currency of the linked expense.",
             "currencyDefaultHint": "Default: {currency}.",
             "errors": {
-                "friendRequired": "Choose the friend who owes you this amount.",
+                "friendRequired": "Choose the person who owes you this amount.",
                 "labelRequired": "A label is required without a linked expense.",
                 "labelTooLong": "The label exceeds 150 characters.",
                 "amountInvalid": "Invalid amount.",
@@ -5241,11 +7068,11 @@
         },
         "cancelModal": {
             "title": "Cancel this debt?",
-            "body": "Your friend will no longer owe you anything for this debt. It will stay visible as canceled."
+            "body": "This person will no longer owe you anything for this debt. It will stay visible as canceled."
         },
         "deleteModal": {
             "title": "Delete this debt?",
-            "body": "The debt will disappear for you and your friend. This cannot be undone."
+            "body": "The debt will disappear for you and the other person. This cannot be undone."
         },
         "errors": {
             "notFound": "Debt not found."
@@ -5261,6 +7088,16 @@
             "subtitle": "Pick the year and canton, then say who is filing. You can change everything later.",
             "person1": "Person 1",
             "person2": "Person 2"
+        },
+        "joint": {
+            "label": "Joint return",
+            "hint": "Another adult in the household must accept. Until then, their accounts are not read.",
+            "partner": "Second adult",
+            "banner": "You are invited to a joint return for {year} ({canton}).",
+            "accept": "Accept",
+            "refuse": "Decline",
+            "waiting": "Waiting for the other adult.",
+            "frozen": "This joint return is frozen. It is not copied."
         },
         "importExisting": "Import an existing return",
         "actions": {
@@ -5378,6 +7215,8 @@
         },
         "themes": {
             "title": "Totals for the year {year}",
+            "receiptExpected": "receipt expected",
+            "noBeneficiary": "No child specified",
             "hint": "For information only: canton limits are not applied. Only natures confirmed on a transaction count.",
             "total": "{amount}",
             "empty": "No confirmed expense for this theme.",
@@ -5408,7 +7247,8 @@
             "none": "No contribution found this year (transfer to a 3a account, or the “Pillar 3a” nature confirmed on a transaction).",
             "limit": "limit {max}, {remaining} left",
             "limitPercent": "{percent}% of income",
-            "noLimit": "Limit not shown: the canton profile has not been reviewed yet.",
+            "noLimit": "Limit not shown: this year is not in the legal parameters catalogue yet.",
+            "federalLimits": "Federal limits (OPP 3), the same in every canton. Which one applies depends on whether you belong to a pension fund.",
             "certificate": "The deductible amount is the one on the foundation's annual certificate: compare it with what was paid.",
             "appliesTo": {
                 "employeeWithPillar2": "With 2nd pillar",
@@ -5440,12 +7280,7 @@
             "done": "{count} line filled. Complete the detail in each step. | {count} lines filled. Complete the detail in each step."
         },
         "zone": {
-            "show": "Show in the PDF",
-            "title": "Amount in the PDF",
-            "loading": "Opening the PDF…",
-            "unavailable": "The position of this amount is not known (read before this feature): open the PDF from the documents.",
-            "page": "Page {page}",
-            "close": "Close"
+            "show": "Show in the PDF"
         },
         "bundle": {
             "summaryFile": "Summary",
@@ -5546,7 +7381,32 @@
             "invalid": "Enter the document date.",
             "contest": "File an objection",
             "settle": "Mark as settled",
-            "reopen": "Reopen"
+            "reopen": "Reopen",
+            "installmentsLabel": "Instalments deducted",
+            "installmentsHint": "Left empty: the total of the paid instalments you entered.",
+            "read": {
+                "button": "Read the assessment PDF",
+                "reading": "Reading…",
+                "hint": "The PDF (the tax office's original, not a scan) is read on your device: nothing is sent for reading. Only empty fields are filled; check before saving.",
+                "unknown": "No assessment or amount was recognised in this PDF (scans and photos are not read). Enter the amounts by hand.",
+                "failed": "This PDF could not be read. Enter the amounts by hand.",
+                "filled": "Fields filled from the PDF: {count}.",
+                "checkOk": "Check: tax + interest − instalments matches the balance read.",
+                "checkMismatch": "Check: tax + interest − instalments does not match the balance read. Verify these amounts.",
+                "ambiguous": "Read several times with different amounts, to check: {fields}.",
+                "otherYear": "This document is for tax period {year}, not this return's.",
+                "noCompetence": "Cantonal or federal tax: not recognised, please choose.",
+                "review": "Compare each field with the document, then save.",
+                "notStored": "The PDF could not be stored in your files: attach it later if needed.",
+                "field": {
+                    "taxableIncome": "taxable income",
+                    "taxableWealth": "taxable wealth",
+                    "totalTax": "total tax",
+                    "installmentsPaid": "instalments",
+                    "interest": "interest",
+                    "balance": "balance"
+                }
+            }
         },
         "installments": {
             "step": "Payments",
@@ -5754,6 +7614,318 @@
             "split": "{verified} matched by a total, {toCheck} to check.",
             "wrongForm": "This PDF is a {formCanton} {formYear} form, the return is {canton} {year}. Nothing is treated as verified.",
             "previousYear": "{count} amount very different from last year, probably misread. | {count} amounts very different from last year, probably misread."
+        },
+        "salaryCertificate": {
+            "button": "Read the salary certificate",
+            "hint": "Form 11 (PDF, scan or photo), read box by box on your device.",
+            "found": "Read on the certificate: {values}.",
+            "box": "box {box} {amount}",
+            "nothing": "No readable salary certificate in this file.",
+            "netMismatch": "The net salary (box 11) does not match gross minus contributions (boxes 8, 9 and 10): check the amounts.",
+            "netMissing": "Gross or net not found: contributions could not be checked.",
+            "fromOcr": "Read from a scan or photo: check each amount.",
+            "otherYear": "This document is for {year}.",
+            "origin": "Salary certificate · box {box} {employer}",
+            "proposed": "{count} amount read to check below. | {count} amounts read to check below.",
+            "nothingToPropose": "Nothing to propose: the boxes read match no line of this return."
+        },
+        "attestation": {
+            "button": "Read a certificate",
+            "hint": "Donation, childcare, health insurance premiums or interest, read on your device.",
+            "found": "{kind}: {amount}.",
+            "nothing": "No recognised certificate in this file.",
+            "origin": "{kind} {issuer}",
+            "kinds": {
+                "donation": "Donation receipt",
+                "childcare": "Childcare costs",
+                "healthPremiums": "Premium statement",
+                "debtInterest": "Interest statement"
+            }
+        }
+    },
+    "ocr": {
+        "read": "Read the document",
+        "reading": "Reading on your device…",
+        "apply": "Apply",
+        "zone": {
+            "title": "Value in the document",
+            "loading": "Opening the document…",
+            "unavailable": "The position of this value is not known (read before this feature): open the document from the attachments.",
+            "page": "Page {page}",
+            "close": "Close"
+        },
+        "demoSample": {
+            "use": "Try with a sample document",
+            "hint": "Demo: sample PDF built in this tab and read on your device.",
+            "fileName": "sample-document.pdf"
+        },
+        "capture": {
+            "open": "Photograph the document",
+            "hint": "Guided capture: edges found, page straightened, several pages possible.",
+            "title": "Photograph the document",
+            "privacy": "Photos stay on this device: they are neither sent nor kept.",
+            "starting": "Opening the camera…",
+            "noCamera": "Camera unavailable: choose a photo of the document.",
+            "aim": "Frame the whole page on a contrasting background.",
+            "found": "Edges found: take the photo.",
+            "take": "Take the photo",
+            "choose": "Choose a photo",
+            "adjust": "Move the corners onto the page edges (drag, or arrow keys).",
+            "corner": "Corner {n}",
+            "addPage": "Add the page",
+            "retake": "Retake",
+            "page": "Page {n}",
+            "remove": "Remove",
+            "cancel": "Cancel",
+            "finish": "Read the document ({n} p.)",
+            "unreadable": "This photo cannot be opened on this device.",
+            "cropFailed": "The page could not be straightened: move the corners and try again.",
+            "fileName": "photographed-document"
+        }
+    },
+    "legacyPage": {
+        "title": "File for my loved ones",
+        "subtitle": "What your loved ones will need to know and where to find it, encrypted on your device.",
+        "disclaimer": {
+            "title": "This file is not a will",
+            "text": "It shows where your documents are and what your loved ones will need to do. It does not replace a will, a lasting power of attorney or an advance directive: only originals made in the legal form are valid. Do not write down any password, PIN or recovery phrase."
+        },
+        "vault": {
+            "noVaultTitle": "Activate the Vault first",
+            "noVaultText": "The file is encrypted on your device with its own key, protected by your Vault key. The Vault is free.",
+            "activate": "Activate the Vault",
+            "securityLink": "Security settings",
+            "lockedTitle": "Vault locked on this device",
+            "lockedText": "Open your Vault to read and edit the file.",
+            "unlock": "Open the Vault"
+        },
+        "start": {
+            "title": "Prepare your file",
+            "text": "Fourteen sections guide you: essentials, original documents, accounts, pensions, insurance and more. Go at your own pace.",
+            "create": "Create my file",
+            "encrypted": "The content is encrypted before it leaves your device: we cannot read it."
+        },
+        "keyUnreadable": "The key of this file does not open with the Vault on this device: its content is unreadable here and cannot be edited. You can still delete it.",
+        "summary": {
+            "completeness": "{filled} / {total} sections filled",
+            "items": "{count} item | {count} item | {count} items"
+        },
+        "intro": {
+            "title": "Introduction",
+            "empty": "No introduction yet.",
+            "add": "Write an introduction",
+            "edit": "Edit the introduction",
+            "label": "Introduction",
+            "hint": "A few lines to read first: where to start, whom to call."
+        },
+        "section": {
+            "filled": "Filled",
+            "toFill": "To complete",
+            "add": "Add",
+            "count": "{count} item | {count} item | {count} items",
+            "empty": "Nothing yet."
+        },
+        "sections": {
+            "essentials": {
+                "label": "Essentials",
+                "hint": "Instructions to read first and the person to call first."
+            },
+            "originals": {
+                "label": "Original documents",
+                "hint": "Will, inheritance contract, marriage contract, lasting power of attorney, advance directive: where they are and who holds them."
+            },
+            "accounts": {
+                "label": "Accounts and investments",
+                "hint": "Institutions, account types, references, holders and powers of attorney."
+            },
+            "pension": {
+                "label": "Pensions",
+                "hint": "AHV/AVS (compensation office), BVG/LPP (fund, insured number), pillar 3a and 3b, and where the beneficiary clause is."
+            },
+            "insurance": {
+                "label": "Insurance",
+                "hint": "Companies, types, policy numbers, renewal dates, agents."
+            },
+            "property": {
+                "label": "Property and housing",
+                "hint": "Properties, mortgages, lease, keys, safe deposit box."
+            },
+            "debts": {
+                "label": "Debts and receivables",
+                "hint": "Loans, leasing, private loans in both directions."
+            },
+            "contracts": {
+                "label": "Contracts and subscriptions",
+                "hint": "To cancel or take over, with notice periods."
+            },
+            "valuables": {
+                "label": "Valuables",
+                "hint": "Vehicles, objects, crypto (where the recovery phrase is kept, never the phrase itself)."
+            },
+            "digital": {
+                "label": "Digital life",
+                "hint": "Online accounts and what you want done with them; password manager and its emergency access."
+            },
+            "people": {
+                "label": "People and advisers",
+                "hint": "To notify: family, employer, friends; notary, fiduciary, bank adviser, doctor."
+            },
+            "gifts": {
+                "label": "Gifts made",
+                "hint": "Date, recipient, amount and supporting document."
+            },
+            "wishes": {
+                "label": "Wishes",
+                "hint": "Funeral, organ donation (refer to the official register), pets, personal belongings."
+            },
+            "incapacity": {
+                "label": "Incapacity",
+                "hint": "Attorney, advance directive, family doctor, what must continue."
+            }
+        },
+        "item": {
+            "edit": "Edit “{title}”",
+            "delete": "Delete “{title}”",
+            "moveUp": "Move “{title}” up",
+            "moveDown": "Move “{title}” down",
+            "location": "Where to find the original: {location}"
+        },
+        "editor": {
+            "createTitle": "New item",
+            "editTitle": "Edit item",
+            "fields": {
+                "section": "Section",
+                "title": "Title",
+                "location": "Where to find the original",
+                "body": "Text",
+                "link": "Link"
+            },
+            "locationHint": "Place, binder, person or office that keeps the original.",
+            "bodyHint": "What your loved ones need to know or do.",
+            "save": "Save"
+        },
+        "secret": {
+            "title": "This text looks like a secret",
+            "text": "The file must not contain any access secret. Say where it is kept instead, or refer to the emergency access of your password manager.",
+            "hints": {
+                "password": "a password or PIN",
+                "recoveryPhrase": "a recovery phrase",
+                "iban": "an IBAN",
+                "token": "an access key or token"
+            }
+        },
+        "locked": "Unreadable on this device",
+        "deleteItem": {
+            "title": "Delete this item?",
+            "message": "“{title}” will be permanently deleted.",
+            "confirm": "Delete"
+        },
+        "deleteDossier": {
+            "action": "Delete the file",
+            "title": "Delete the whole file?",
+            "message": "The file and all its items will be permanently deleted. This cannot be undone.",
+            "confirm": "Delete the file"
+        },
+        "errors": {
+            "sectionInvalid": "Choose a section.",
+            "titleRequired": "The title is required.",
+            "titleTooLong": "The title must not exceed {max} characters.",
+            "bodyTooLong": "The text must not exceed {max} characters.",
+            "locationTooLong": "The place must not exceed {max} characters.",
+            "introTooLong": "The introduction must not exceed {max} characters.",
+            "itemsLimit": "The file already has {max} items, the maximum.",
+            "linkInvalid": "This link is not valid.",
+            "snapshotTooLong": "The entity copy exceeds {max} characters."
+        },
+        "plan": {
+            "feature": "Prepare the file for my loved ones"
+        },
+        "entityTypes": {
+            "account": "Account",
+            "asset": "Asset",
+            "investmentPosition": "Investment position",
+            "liability": "Liability",
+            "personalLoan": "Personal loan",
+            "sharedDebt": "Shared debt",
+            "insurance": "Insurance",
+            "leasing": "Leasing",
+            "recurringExpense": "Recurring expense",
+            "contract": "Contract",
+            "retirementProfile": "Pension profile",
+            "tier": "Contact",
+            "file": "File",
+            "taxEntry": "Tax line"
+        },
+        "snapshot": {
+            "asOf": "as of {date}",
+            "institution": "Institution",
+            "reference": "Reference",
+            "amount": "Indicative amount",
+            "direction": {
+                "lent": "Lent",
+                "borrowed": "Borrowed"
+            },
+            "details": {
+                "account": "Account",
+                "symbol": "Symbol",
+                "quantity": "Quantity",
+                "pillar": "Pillar",
+                "model": "Model",
+                "endDate": "Planned end",
+                "renewalDate": "Renewal date",
+                "dueDate": "Due date",
+                "documentDate": "Document date",
+                "direction": "Direction",
+                "phone": "Phone",
+                "email": "Email",
+                "avsMonthlyPension": "Estimated monthly AHV pension",
+                "lppCapital": "BVG assets",
+                "lppAnnualPension": "Annual BVG pension",
+                "pillar3aCapital": "Pillar 3a capital"
+            }
+        },
+        "gaps": {
+            "title": "Your account has changed since the dossier was last updated",
+            "removed": "{count} item linked to an entity that no longer exists | {count} item linked to an entity that no longer exists | {count} items linked to entities that no longer exist",
+            "renamed": "{count} entity renamed | {count} entity renamed | {count} entities renamed",
+            "institutionChanged": "{count} entity changed institution | {count} entity changed institution | {count} entities changed institution",
+            "new": "{count} new entity to add | {count} new entity to add | {count} new entities to add",
+            "refresh": "Update",
+            "kinds": {
+                "removed": "No longer exists",
+                "renamed": "Renamed",
+                "institutionChanged": "Other institution"
+            }
+        },
+        "proposals": {
+            "title": "{count} suggestion from your account | {count} suggestion from your account | {count} suggestions from your account",
+            "addShort": "Add",
+            "add": "Add “{title}” to the dossier",
+            "dismiss": "Dismiss “{title}” for now"
+        },
+        "review": {
+            "title": "Dossier review",
+            "text": "Read your dossier again from time to time so it stays up to date. We remind you at the period you choose.",
+            "due": "It is time to review your dossier.",
+            "last": "Last review",
+            "next": "Next review",
+            "never": "Not reviewed yet",
+            "noReminder": "No reminder",
+            "period": "Reminder",
+            "months": "every {count} months | every {count} months | every {count} months",
+            "none": "No reminder",
+            "mark": "Mark as reviewed"
+        },
+        "link": {
+            "file": "Library file",
+            "fileHint": "The file stays in your library; the dossier only says that it exists.",
+            "noFile": "No file",
+            "unknownFile": "Linked file",
+            "linkedTo": "Linked to: {type}",
+            "unlink": "Unlink"
+        },
+        "prefill": {
+            "retirementProfile": "Pension (AHV, BVG, 3a)"
         }
     }
 }

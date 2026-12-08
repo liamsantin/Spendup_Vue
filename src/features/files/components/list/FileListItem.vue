@@ -4,7 +4,8 @@
  */
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { CloudIcon, DownloadIcon, EyeIcon, PdfIcon, PencilIcon, TrashIcon } from 'vue-tabler-icons';
+import { CloudIcon, DownloadIcon, EyeIcon, PdfIcon, PencilIcon, PhotoIcon, TrashIcon } from 'vue-tabler-icons';
+import { isImageFile } from '@/features/files/kinds';
 import FileSyncBadge from '@/features/files/components/sync/FileSyncBadge.vue';
 import { useFileSyncStore } from '@/features/files/sync/sync-store';
 import { useRowTap } from '@/components/shared/board/useRowTap';
@@ -61,6 +62,7 @@ const tap = useRowTap(
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- ligne cliquable à la souris ; au clavier, le bouton Aperçu -->
     <div
         class="file-row"
         :class="{ 'file-row--editable': !acting && !elsewhere, 'is-elsewhere': elsewhere }"
@@ -71,7 +73,8 @@ const tap = useRowTap(
         @touchcancel="tap.onTouchcancel"
     >
         <span class="su-tile su-tile--rose file-row__tile" aria-hidden="true">
-            <PdfIcon :size="18" stroke-width="1.7" />
+            <PhotoIcon v-if="isImageFile(file)" :size="18" stroke-width="1.7" />
+            <PdfIcon v-else :size="18" stroke-width="1.7" />
         </span>
 
         <div class="file-row__meta">
@@ -101,7 +104,7 @@ const tap = useRowTap(
                 <DownloadIcon :size="16" stroke-width="1.6" />
             </button>
             <button
-                v-if="syncable"
+                v-if="syncable && !file.isFamily"
                 type="button"
                 class="su-orb"
                 :disabled="acting"
@@ -112,6 +115,7 @@ const tap = useRowTap(
                 <CloudIcon :size="16" stroke-width="1.6" />
             </button>
             <button
+                v-if="file.canWithdraw !== false"
                 type="button"
                 class="su-orb"
                 :disabled="acting"
@@ -121,6 +125,7 @@ const tap = useRowTap(
                 <PencilIcon :size="16" stroke-width="1.6" />
             </button>
             <button
+                v-if="file.canWithdraw !== false"
                 type="button"
                 class="su-orb su-orb--danger"
                 :disabled="acting"

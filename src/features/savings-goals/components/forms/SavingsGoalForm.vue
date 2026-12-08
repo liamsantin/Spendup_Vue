@@ -5,7 +5,7 @@
 /* eslint-disable vue/no-mutating-props -- shared reactive form owned by parent */
 defineOptions({ name: 'SavingsGoalForm' });
 
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
@@ -13,10 +13,14 @@ import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { SAVINGS_GOAL_CURRENCIES, SAVINGS_GOAL_NAME_MAX } from '@/features/savings-goals/types';
 import type { SavingsGoalFormFields } from '@/features/savings-goals/payload';
 
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
+
 export type SavingsGoalFormFieldErrors = {
     name?: string | null;
     targetAmount?: string | null;
     openingAmount?: string | null;
+    expectedReturnRate?: string | null;
     targetDate?: string | null;
     accountPublicId?: string | null;
     currency?: string | null;
@@ -124,15 +128,42 @@ const targetDateModel = computed({
         </div>
 
         <div class="savings-goal-form__row">
-            <label class="savings-goal-form__label">{{ t('savingsGoalsPage.form.fields.targetDate') }}</label>
+            <label class="savings-goal-form__label" for="savings-goal-form-rate">
+                {{ t('savingsGoalsPage.form.fields.expectedReturnRate') }}
+            </label>
             <div class="savings-goal-form__field">
-                <AppDatePicker v-model="targetDateModel" :label="t('savingsGoalsPage.form.fields.targetDate')" clearable />
+                <v-text-field
+                    id="savings-goal-form-rate"
+                    v-model="form.expectedReturnRate"
+                    type="text"
+                    inputmode="decimal"
+                    color="primary"
+                    variant="outlined"
+                    hide-details="auto"
+                    :error="!!fieldErrors.expectedReturnRate"
+                    :error-messages="fieldErrors.expectedReturnRate || undefined"
+                />
+                <p class="text-caption text-medium-emphasis mb-0 mt-1">{{ t('savingsGoalsPage.form.expectedReturnRateHint') }}</p>
+            </div>
+        </div>
+
+        <div class="savings-goal-form__row">
+            <label :for="`${fieldId}-target-date`" class="savings-goal-form__label">{{
+                t('savingsGoalsPage.form.fields.targetDate')
+            }}</label>
+            <div class="savings-goal-form__field">
+                <AppDatePicker
+                    :id="`${fieldId}-target-date`"
+                    v-model="targetDateModel"
+                    :label="t('savingsGoalsPage.form.fields.targetDate')"
+                    clearable
+                />
                 <p v-if="fieldErrors.targetDate" class="text-caption text-error mt-1 mb-0">{{ fieldErrors.targetDate }}</p>
             </div>
         </div>
 
         <div class="savings-goal-form__row">
-            <label class="savings-goal-form__label">{{ t('savingsGoalsPage.form.fields.account') }}</label>
+            <label for="savings-goal-form-account" class="savings-goal-form__label">{{ t('savingsGoalsPage.form.fields.account') }}</label>
             <div class="savings-goal-form__field">
                 <AppSelect
                     id="savings-goal-form-account"
@@ -150,7 +181,9 @@ const targetDateModel = computed({
         </div>
 
         <div class="savings-goal-form__row">
-            <label class="savings-goal-form__label">{{ t('savingsGoalsPage.form.fields.currency') }}</label>
+            <label for="savings-goal-form-currency" class="savings-goal-form__label">{{
+                t('savingsGoalsPage.form.fields.currency')
+            }}</label>
             <div class="savings-goal-form__field">
                 <AppSelect
                     id="savings-goal-form-currency"

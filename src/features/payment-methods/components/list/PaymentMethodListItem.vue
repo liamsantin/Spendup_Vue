@@ -38,6 +38,7 @@ const tap = useRowTap(
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- double-clic = raccourci souris du bouton Modifier -->
     <div
         class="su-person payment-method-list-item"
         :class="{ 'opacity-60': !method.isActive, 'payment-method-list-item--editable': canWrite && !acting }"

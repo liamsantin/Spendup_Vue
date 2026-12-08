@@ -31,7 +31,7 @@ Auth : Bearer JWT **ou** cookie `spendup_access`. JSON camelCase, enveloppe `{ s
 | POST    | `/api/transactions/{txPublicId}/files`                | editor+ | Body `{ filePublicId }`. `200` + TX à jour                                                                                    |
 | DELETE  | `/api/transactions/{txPublicId}/files/{filePublicId}` | editor+ | Détache, `204`. Le PDF reste dans Fichiers                                                                                    |
 
-Filtres liste : `accountPublicId`, `categoryPublicId`, `tagPublicId`, `tierPublicId`, `recurringExpensePublicId`, `recurringIncomePublicId`, `from`, `to`, `page`, `pageSize` (défaut 50, max 200).
+Filtres liste : `accountPublicId`, `categoryPublicId`, `tagPublicId`, `tierPublicId`, `recurringExpensePublicId`, `recurringIncomePublicId`, `assetPublicId`, `type`, `from`, `to`, `search`, `minAmount`, `maxAmount`, `paymentMethodPublicId`, `budgetPublicId` + `budgetScope` (`in` | `out`), `savingsGoalPublicId`, `sort`, `page`, `pageSize` (défaut 50, max 200). Tous filtrés par le serveur avant la pagination (C-F4, 2026-12-04) : la liste ne charge plus jusqu'à 31 pages pour filtrer en mémoire, et `totalCount` est exact. Ils font partie de la clé de cache du store (`listCacheKey`) ; la liste garde le filtre local pour retirer aussitôt une ligne modifiée (ex. ajoutée au budget). Démo : `listTransactions` de `features/demo/handle.ts`.
 
 `source` : `manuelle` (saisie), `recurrence` (due confirmée) ou `import` (commit d’un relevé, voir `features/imports/contract.md`). Ne **pas** envoyer `source` au POST TX. Sur une TX récurrente : `recurringExpensePublicId` / `recurringIncomePublicId` / `duePublicId`.
 
@@ -68,6 +68,9 @@ Delete Fichiers d’un PDF encore lié → 400 « Impossible de supprimer un fic
 - Montant masqué (`null`) → placeholder `—`, jamais `0`.
 - 404 → message neutre + retrait local. Viewer qui tente une écriture côté store → 403 UI (l’API attache répond 404).
 - `onAuthenticatedSession()` : branche realtime **sans** charger la liste.
+- Virement interne (lot 1b) : `internalTransferPublicId` = autre jambe reliée (une dépense et un revenu de même montant sur deux comptes du titulaire). Une jambe reliée n'est ni une dépense ni un revenu : hors budgets (`isTransactionCountedInBudget`) et hors « Mon mois ». Routes `GET|POST|DELETE /api/transactions/{id}/internal-transfer` et `POST /api/transactions/internal-transfers/detect` (`{ linked }`) ; section « Virement interne » de la fiche (`TransactionInternalTransfer.vue`), bouton « Repérer les virements internes » de la liste. Démo : `features/demo/flows.ts`.
+- Remboursement relié : sa part reliée n'est pas un revenu ; elle réduit la dépense de la catégorie de la facture le jour où il arrive (API et démo).
+- Ventilation (lot 3b) : `splits[]` = parts **du lecteur** (`categoryPublicId`, `amount`, `note`) d'une dépense, 2 à 10, somme = montant ; `categoryPublicId` est alors la plus grosse part. `PUT /api/transactions/{id}/split` (`{ parts }`) et `DELETE …/split` renvoient `{ publicId, categoryPublicId, splits }` ; le store (`setTransactionSplit`) met le cache à jour. Section « Ventilation » de la fiche (`TransactionSplit.vue`, logique dans `split.ts`) ; la liste affiche « Catégorie +n ». Un autre montant ou une autre catégorie au PUT retire la ventilation (API). Budgets : une part suffit pour compter (`isTransactionCountedInBudget`), pas de « retirer de l'enveloppe » sur une dépense ventilée. Démo : routes refusées (« Disponible avec un compte »).
 
 ## UI
 

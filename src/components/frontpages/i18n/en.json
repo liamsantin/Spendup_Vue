@@ -1,0 +1,828 @@
+{
+    "common": {
+        "startFree": "Get started for free",
+        "tryDemo": "Try the demo",
+        "tryInDemo": "Try it in the demo",
+        "seeFeatures": "See the features",
+        "seeDetail": "See the details",
+        "seePricing": "See pricing",
+        "createSpace": "Create my space",
+        "dataProtection": "Data protection",
+        "sectionsLabel": "Page sections",
+        "onlyEmail": "All you need is an email address.",
+        "startFreeNoCommitment": "Get started for free, with no commitment."
+    },
+    "languages": {
+        "label": "Site language",
+        "legalNotice": "This legal text is available in French only."
+    },
+    "nav": {
+        "home": "Home",
+        "features": "Features",
+        "pricing": "Pricing",
+        "about": "About",
+        "contact": "Contact",
+        "menuLabel": "Main menu"
+    },
+    "header": {
+        "demo": "Demo",
+        "login": "Log in",
+        "register": "Create an account",
+        "openMenu": "Open the menu",
+        "closeMenu": "Close the menu",
+        "openSideMenu": "Open the side menu"
+    },
+    "announce": {
+        "badge": "New",
+        "text": "Spend.Up — personal finance platform (experimental project)"
+    },
+    "footer": {
+        "claim": "Your whole financial life,",
+        "claimAccent": "in one place.",
+        "instagramNewTab": "(Instagram, new tab)",
+        "instagramLabel": "Spend.Up on Instagram (new tab)",
+        "writeUs": "Write to us",
+        "product": "Product",
+        "legal": "Legal",
+        "register": "Create an account",
+        "login": "Log in",
+        "terms": "Terms of use",
+        "legalNotice": "Legal notice",
+        "rights": "© {year} Spend.Up · All rights reserved · Made in Switzerland"
+    },
+    "home": {
+        "hero": {
+            "titleLead": "The upcoming personal finance platform,",
+            "titleAccent": "100 % Swiss.",
+            "lead": "Spend.Up brings your whole financial life together in one place: accounts, budgets, goals and assets. Without ever accessing your bank accounts.",
+            "note": "No bank connection · Web, smartphone and Windows",
+            "desktopAlt": "Spend.Up dashboard: visible balance, the month's income and expenses, spending by category and accounts",
+            "phoneAlt": "The same dashboard on a smartphone"
+        },
+        "swiss": {
+            "kicker": "Hosting",
+            "title": "Your data stays in Switzerland,",
+            "titleAccent": "with Infomaniak.",
+            "text": "Absolutely everything, without exception.",
+            "facts": {
+                "hosted": { "label": "What is hosted", "value": "Accounts, transactions, documents and backups" },
+                "host": { "label": "The host", "value": "Infomaniak, independent, founded in Geneva in 1994" },
+                "law": { "label": "The legal framework", "value": "Swiss Federal Act on Data Protection (FADP)" },
+                "abroad": { "label": "Abroad", "value": "No copies, no third-party cloud" }
+            }
+        },
+        "encryption": {
+            "kicker": "Encryption",
+            "title": "Your sensitive data,",
+            "titleAccent": "unreadable even to us.",
+            "text": "Your most sensitive information is encrypted in your browser, with a key our servers do not have. Nobody but you can read it, not even an administrator.",
+            "link": "All about data protection",
+            "layers": {
+                "device": {
+                    "where": "On your device",
+                    "title": "Sensitive data encrypted",
+                    "textPricing": "IBANs, account numbers, licence plates, addresses, notes and document names: encrypted with AES-256 in your browser before anything is sent, whatever your plan. The key is derived from your password and our servers never receive it in clear text.",
+                    "text": "IBANs, account numbers, licence plates and other sensitive data: encrypted with AES-256 in your browser before anything is sent. The key is derived from your password and our servers never receive it in clear text."
+                },
+                "transit": {
+                    "where": "Between you and us",
+                    "title": "Encrypted connection",
+                    "text": "Every exchange with our servers goes through an encrypted HTTPS connection. Your sensitive data, already encrypted on your device, travels under two layers of protection."
+                },
+                "servers": {
+                    "where": "On our servers",
+                    "title": "Encrypted database",
+                    "text": "The whole database is encrypted at rest, on disk, in Infomaniak's data centres in Switzerland. A copied or stolen disk would remain unreadable."
+                },
+                "backups": {
+                    "where": "In backups",
+                    "title": "Encrypted backups",
+                    "text": "Every backup is encrypted before it is stored. Your sensitive data is copied as is, still encrypted with your key."
+                }
+            }
+        },
+        "benefits": {
+            "kicker": "What you get",
+            "title": "A clear view, today and for what comes next.",
+            "see": {
+                "title": "See clearly",
+                "text": "Every expense sorted by category, account and counterparty.",
+                "alt": "Spend.Up transactions on a smartphone, sorted by day"
+            },
+            "plan": {
+                "title": "Plan ahead",
+                "text": "Rent, salary, subscriptions: your due dates before the end of the month.",
+                "alt": "Upcoming due dates in Spend.Up on a smartphone"
+            },
+            "build": {
+                "title": "Build",
+                "text": "Budgets and goals that move forward with every import.",
+                "alt": "Spend.Up budgets on a smartphone with their progress"
+            }
+        },
+        "steps": {
+            "kicker": "How it works",
+            "title": "Ready in three steps.",
+            "text": "No bank connection to set up, no partnership to wait for: the files from your e-banking are enough.",
+            "create": {
+                "title": "Create your space",
+                "textPricing": "An email address or your Google account is enough, and the 30 days of Plus need no credit card. With a password, your Vault is created along the way, with nothing to set up.",
+                "text": "An email address or your Google account is enough. With a password, your Vault is created along the way, with nothing to set up."
+            },
+            "import": {
+                "title": "Import your statements",
+                "text": "Export a CSV or Excel file from your e-banking and map its columns once, then keep them as a template for the next imports. You review every line before confirming it."
+            },
+            "drive": {
+                "title": "Take control",
+                "text": "Budgets, savings goals, recurring payments and assets, in one place. An alert warns you when a budget nears its limit."
+            }
+        },
+        "tax": {
+            "kicker": "Taxes",
+            "title": "Your tax return,",
+            "titleAccent": "prepared all year round.",
+            "text": "What you already track in Spend.Up becomes a draft tax return, per year and for all 26 cantons. You confirm every amount, then copy it into the official software.",
+            "phases": {
+                "prepare": {
+                    "title": "Prepare",
+                    "text": "One return per year and per canton, for one or two people. Start from the PDF of an existing return or from last year's: your situation and records are carried over, never the amounts."
+                },
+                "fill": {
+                    "title": "Fill in",
+                    "text": "Income, pension provision, health, family, deductions, assets and debts: short steps, showing the boxes already filled and those still to complete."
+                },
+                "file": {
+                    "title": "File",
+                    "text": "Export the summary to copy into the official software, with your numbered supporting documents. Once the return is marked as filed, its amounts are locked and every correction is logged."
+                },
+                "follow": {
+                    "title": "Follow up",
+                    "text": "Tax assessment, differences from what you declared, instalments and balance: each instalment is matched with your payments, until the file is settled."
+                }
+            },
+            "statusLabel": "The status of each file",
+            "statuses": {
+                "inProgress": "In progress",
+                "ready": "Ready to copy",
+                "filed": "Filed",
+                "assessed": "Assessed",
+                "settled": "Settled"
+            },
+            "sourcesTitle": "Suggested from your data",
+            "sourcesText": "Your transactions, insurance policies and assets feed suggestions, line by line. Documents already attached to a transaction are filed on the right line in one click.",
+            "sources": {
+                "salaries": "Salaries",
+                "investments": "Investments and dividends",
+                "property": "Real estate",
+                "debts": "Debts and interest",
+                "pillar3a": "Pillar 3a",
+                "insurance": "Insurance premiums",
+                "medical": "Medical costs and reimbursements",
+                "childcare": "Childcare costs",
+                "donations": "Donations",
+                "training": "Training",
+                "commuting": "Commuting",
+                "alimony": "Maintenance paid"
+            },
+            "exportsTitle": "What you take with you",
+            "exports": {
+                "pdf": { "label": "PDF summary", "value": "In the order of the form, ready to copy" },
+                "zip": { "label": "Supporting documents (ZIP)", "value": "Numbered documents, with a table of contents" },
+                "csv": { "label": "Spreadsheet (CSV)", "value": "One amount per line" },
+                "json": { "label": "Data (JSON)", "value": "Full backup of the file" }
+            },
+            "noteTitle": "A working draft, not official software.",
+            "limits": {
+                "noCalc": {
+                    "title": "No tax calculated",
+                    "text": "Spend.Up adds up your amounts and compares them with the assessment you receive. The calculation remains the canton's."
+                },
+                "noSend": {
+                    "title": "Nothing is sent",
+                    "text": "Nothing goes to the tax authorities: you copy the figures into the official software yourself."
+                },
+                "noConsent": {
+                    "title": "Nothing without your consent",
+                    "text": "A suggestion only counts once accepted, and an expense only once its nature is confirmed."
+                }
+            }
+        },
+        "calendar": {
+            "kicker": "Calendar",
+            "title": "Your calendar,",
+            "titleAccent": "with your finances on the right day.",
+            "text": "Your events and due dates in a single calendar, in day, week, month, year or list view. You choose what it shows.",
+            "points": {
+                "agenda": {
+                    "title": "Your agenda and your finances",
+                    "text": "Appointments, birthdays and holidays, next to your salary, rent and tax instalments."
+                },
+                "reminders": {
+                    "title": "Reminders at the right time",
+                    "text": "Before an event or a due date, and an alert when the forecast balance is not enough."
+                },
+                "together": {
+                    "title": "Together",
+                    "text": "Invite your friends, share a calendar or keep the family one."
+                },
+                "others": {
+                    "title": "With your other calendars",
+                    "text": "A subscription link for Google Calendar or Outlook, and import or export of .ics files."
+                }
+            }
+        },
+        "trust": {
+            "kicker": "No bank connection",
+            "title": "Spend.Up does not connect to your bank.",
+            "titleAccent": "And that is deliberate.",
+            "facts": {
+                "noCredentials": { "title": "No bank credentials", "text": "Spend.Up can neither view nor move your money." },
+                "youChoose": { "title": "You choose what comes in", "text": "Nothing reaches your space without your import." },
+                "allBanks": { "title": "Every bank", "text": "A CSV or Excel export is enough, no partnership to wait for." },
+                "twoFa": { "title": "2FA included", "text": "Two-factor authentication and device management for every account." }
+            }
+        },
+        "anywhere": {
+            "kicker": "Available everywhere",
+            "title": "On the web, on your smartphone and on your computer.",
+            "text": "Your data stays in sync from one device to another.",
+            "download": "Download for Windows",
+            "openWeb": "Open the web app",
+            "platforms": {
+                "browser": { "label": "Browser", "value": "Chrome, Edge, Firefox, Safari" },
+                "phone": { "label": "Smartphone", "value": "iPhone and Android, from the browser" },
+                "desktop": { "label": "Computer", "value": "Windows 10/11 app · 64-bit" }
+            }
+        },
+        "demo": {
+            "kicker": "Try the demo",
+            "title": "Explore Spend.Up before creating an account.",
+            "text": "A sample household is already filled in: accounts, transactions, budgets, recurring items and assets. You can import your own statement into it. Nothing is saved on our servers.",
+            "points": {
+                "filled": { "title": "A household already filled in", "text": "Sacha has accounts, transactions, friends and assets." },
+                "edit": { "title": "You can make changes", "text": "Add an expense, a budget or a file: three PDFs at most." },
+                "import": {
+                    "title": "Import your statement",
+                    "text": "A CSV from your bank, or our sample statement. The file is read in your browser and is never sent to our servers."
+                },
+                "nothing": { "title": "Nothing is kept", "text": "Reload the page or reset to get back to the original example." }
+            }
+        },
+        "final": {
+            "title": "Start simply.",
+            "titleAccent": "Grow at your own pace.",
+            "textPricing": "Create your space for free, with no commitment.",
+            "text": "Create your space: all you need is an email address.",
+            "beta": "Beta version: data may be reset during this phase."
+        }
+    },
+    "features": {
+        "hero": {
+            "title": "Everything you need to manage",
+            "titleAccent": "your financial life.",
+            "lead": "From your first budget to family assets, Spend.Up connects every piece of data to give you a clear view, in Swiss francs. Without ever connecting to your bank."
+        },
+        "visual": {
+            "label": "Accounts, cards, TWINT, statements, receipts, subscriptions, salary and assets brought together in Spend.Up",
+            "account": "Current account",
+            "card": "Credit card",
+            "subscription": "Subscription",
+            "subscriptionMeta": "18.90 CHF / month",
+            "receipt": "Receipt",
+            "receiptMeta": "invoice-may.pdf",
+            "salary": "Salary",
+            "statement": "Imported statement",
+            "statementMeta": "statement.csv · 142 lines",
+            "wealth": "Assets",
+            "wealthMeta": "Real estate · Investments",
+            "netWorth": "Net worth"
+        },
+        "sections": {
+            "daily": {
+                "kicker": "Day to day",
+                "title": "Understand every movement of your money.",
+                "lead": "Import the statements from your e-banking: Spend.Up reads them, you review them, then everything is sorted. Banks, cards, TWINT and cash end up in a single view.",
+                "alt": "Spend.Up transaction list with account, category, counterparty and amount",
+                "items": {
+                    "accounts": {
+                        "title": "All your accounts",
+                        "text": "Bank accounts, cards, TWINT and cash, in Swiss francs, euros, dollars or pounds."
+                    },
+                    "imports": {
+                        "title": "Statement imports",
+                        "text": "CSV or Excel files. You map the columns once and keep them as a template for your bank."
+                    },
+                    "review": {
+                        "title": "Review before confirming",
+                        "text": "Every imported line can be checked and corrected before it enters your accounts. A line already imported is flagged."
+                    },
+                    "learning": {
+                        "title": "Recognition that learns",
+                        "text": "Counterparties and payment methods are found automatically, thanks to the corrections you have already made."
+                    }
+                }
+            },
+            "organise": {
+                "kicker": "Organise",
+                "title": "Clean, sorted, reliable data.",
+                "lead": "Categories, tags and counterparties give every transaction its place. Your receipts stay filed alongside.",
+                "alt": "Spend.Up category tree: groceries, housing, leisure, salary, health",
+                "items": {
+                    "categories": { "title": "Categories", "text": "Your own category tree, for expenses as well as income." },
+                    "tags": { "title": "Tags", "text": "A project, a trip, a person: markers that cut across categories." },
+                    "tiers": {
+                        "title": "Counterparties",
+                        "text": "Employer, shops, authorities and relatives, with their contact details."
+                    },
+                    "receipts": {
+                        "title": "PDF receipts",
+                        "text": "Invoices, receipts and contracts attached to your transactions, always at hand."
+                    }
+                }
+            },
+            "plan": {
+                "kicker": "Plan",
+                "title": "Give your budget a direction.",
+                "lead": "Move from tracking to anticipating: clear limits, costed projects and upcoming due dates in front of you.",
+                "alt": "Spend.Up budgets: groceries and monthly budget with progress",
+                "items": {
+                    "budgets": {
+                        "title": "Monthly budgets",
+                        "text": "One envelope per category, with what is left to spend. An alert warns you before you go over."
+                    },
+                    "goals": {
+                        "title": "Savings goals",
+                        "text": "Holidays, emergency fund or a big purchase: track your progress towards each project."
+                    },
+                    "recurring": {
+                        "title": "Recurring income and costs",
+                        "text": "Salary, rent, loans and subscriptions, with their next due dates."
+                    },
+                    "calendar": {
+                        "title": "In the calendar",
+                        "text": "Budgets, goals and due dates also appear on the right day in your calendar."
+                    }
+                }
+            },
+            "wealth": {
+                "kicker": "Assets",
+                "title": "Manage your assets as a whole.",
+                "lead": "What you own, what you owe and what you are preparing, brought together in an always up-to-date net worth.",
+                "items": {
+                    "property": { "title": "Real estate", "text": "Your properties, their mortgages and the rent received." },
+                    "investments": { "title": "Investments and crypto", "text": "Portfolios, positions, transactions and dividends." },
+                    "valuables": {
+                        "title": "Vehicles and valuables",
+                        "text": "What matters in your assets, with its value over time."
+                    },
+                    "debts": { "title": "Debts and loans", "text": "Credits, loans between individuals and repayments, until settled." }
+                }
+            },
+            "tax": {
+                "kicker": "Taxes",
+                "title": "Prepare your tax return without starting from scratch.",
+                "lead": "Spend.Up prepares a draft per year and per canton, which you then copy into the official tax return. Only the amounts you confirm are included.",
+                "items": {
+                    "yearly": {
+                        "title": "One return per year",
+                        "text": "All 26 cantons, one or two people, and a status: in progress, ready to copy or archived."
+                    },
+                    "guided": {
+                        "title": "Guided steps",
+                        "text": "Situation, income, deductions, assets and debts, with the boxes already filled and those still to complete."
+                    },
+                    "proposals": {
+                        "title": "Suggestions from your data",
+                        "text": "Salaries, investments, property and debts already in Spend.Up are suggested. Nothing is taken over without your consent."
+                    },
+                    "files": {
+                        "title": "Records, documents and PDF",
+                        "text": "Jobs, children, properties and institutions as records, attached supporting documents, imported eCH-0196 statement, draft exported as PDF."
+                    }
+                }
+            },
+            "calendar": {
+                "kicker": "Calendar",
+                "title": "Your agenda and your finances, in one place.",
+                "lead": "Appointments, birthdays and holidays next to your salary and rent, in day, week, month, year or list view. You choose what is shown, source by source.",
+                "items": {
+                    "events": {
+                        "title": "Events and repeats",
+                        "text": "An hour, a day or several days, repeated every week, every month or at your own pace. Drag and drop to move them."
+                    },
+                    "finances": {
+                        "title": "Your finances on the right day",
+                        "text": "Recurring income and costs, tax instalments, contracts, debts, goals and budgets, with the month's forecast balance."
+                    },
+                    "reminders": {
+                        "title": "Reminders",
+                        "text": "In the app or by email, before an event or a due date. An alert warns you if the forecast balance is not enough."
+                    },
+                    "budget": {
+                        "title": "A budget per event",
+                        "text": "Holidays or a wedding: planned and actual budget, line items, linked expenses, costs shared between participants and a PDF report."
+                    },
+                    "together": {
+                        "title": "Together",
+                        "text": "Invite your friends and follow their replies, share a calendar read-only or with editing rights, keep the family one."
+                    },
+                    "others": {
+                        "title": "With your other calendars",
+                        "text": "A subscription link for Google Calendar or Outlook, with amounts hidden if you wish, and import or export of .ics files."
+                    }
+                }
+            },
+            "share": {
+                "kicker": "Share",
+                "title": "Manage together, without mixing everything.",
+                "lead": "Couple, family or flatshare: share what you have in common, and keep the rest to yourself.",
+                "items": {
+                    "friends": {
+                        "title": "Friends",
+                        "text": "Add the people close to you and choose who can find you and send you a request."
+                    },
+                    "accounts": {
+                        "title": "Shared accounts",
+                        "text": "Read-only or with editing rights, your choice. You decide which fields are visible, including the IBAN."
+                    },
+                    "expenses": {
+                        "title": "Expenses between friends",
+                        "text": "Who paid for what, who owes how much to whom, and repayments until settled."
+                    },
+                    "household": {
+                        "title": "Household",
+                        "text": "Up to 5 people, by invitation, link or QR code. Family calendars and shared agendas; everyone keeps their own space."
+                    }
+                }
+            },
+            "security": {
+                "kicker": "Security",
+                "title": "Protected by default. Controlled by you.",
+                "leadPricing": "Spend.Up has no access to your bank accounts. Security is included in every plan, never sold as an option.",
+                "lead": "Spend.Up has no access to your bank accounts. Security is included by default, for everyone.",
+                "alt": "Spend.Up security settings: two-factor authentication and connected devices",
+                "items": {
+                    "noCredentials": { "title": "No bank credentials", "text": "Nothing enters your space without your import." },
+                    "encrypted": {
+                        "title": "Encrypted in your browser",
+                        "text": "Your IBANs and numbers are unreadable to everyone, even to us."
+                    },
+                    "twoFa": {
+                        "title": "Two-factor authentication",
+                        "text": "A code in addition to your password, and the list of your connected devices."
+                    },
+                    "swiss": { "title": "Hosted in Switzerland", "text": "With Infomaniak, under Swiss data protection law." }
+                }
+            }
+        },
+        "final": {
+            "title": "Discover another way",
+            "titleAccent": "to manage your finances.",
+            "compare": "Compare plans"
+        }
+    },
+    "pricing": {
+        "hero": {
+            "title": "30 days of Plus, on us.",
+            "titleAccent": "Then choose your plan.",
+            "lead": "Four plans in Swiss francs, with no commitment. Every new account gets Plus for 30 days, no credit card needed. Encryption of your sensitive data and hosting in Switzerland are included in every plan.",
+            "alt": "Spend.Up Subscription page: current plan, included features and quotas",
+            "caption": "Your plan, its features and your quotas, always visible in the app."
+        },
+        "index": {
+            "plans": "Plans",
+            "compare": "Compare",
+            "included": "Included for all",
+            "questions": "Questions"
+        },
+        "plans": {
+            "title": "Four plans, no commitment.",
+            "text": "Pay monthly, or yearly and save up to 27%. Prices include VAT.",
+            "billingLabel": "Billing period",
+            "monthly": "Monthly",
+            "yearly": "Yearly",
+            "saving": "Up to −27%",
+            "popular": "Most popular",
+            "free": "Free",
+            "forever": "forever",
+            "currency": "CHF",
+            "perMonth": "/month",
+            "billedYearly": "Billed CHF {amount} per year",
+            "billedMonthly": "Billed monthly",
+            "decimal": "."
+        },
+        "planList": {
+            "free": {
+                "name": "Discover",
+                "description": "To take your first steps and record your finances day to day.",
+                "cta": "Get started for free",
+                "features": {
+                    "accounts": "2 accounts",
+                    "transactions": "Record transactions, categories and counterparties",
+                    "history": "6 months of history shown",
+                    "budgets": "1 budget, 1 goal and 5 recurring items",
+                    "sharing": "Sharing with friends and shared debts",
+                    "calendar": "Calendar and reminders",
+                    "vault": "Sensitive data encrypted (Vault)"
+                }
+            },
+            "student": {
+                "name": "Youth",
+                "description": "Everything in Plus at a reduced price, for students and apprentices up to age 30. Proof required every year.",
+                "lead": "Everything in Plus, at a reduced price:",
+                "cta": "Choose Youth"
+            },
+            "plus": {
+                "name": "Plus",
+                "description": "Your whole Swiss financial life, for one person.",
+                "lead": "Everything in Discover, plus:",
+                "cta": "Choose Plus",
+                "features": {
+                    "accounts": "Unlimited accounts and history",
+                    "imports": "Statement imports and automatic rules",
+                    "budgets": "Unlimited budgets, goals and recurring items",
+                    "tax": "Taxes: return, pillar 3a, instalments",
+                    "wealth": "Net worth, forecasts and multiple currencies",
+                    "tools": "Swiss tools: health insurance, retirement, aid…",
+                    "receipts": "Receipts (2 GB)"
+                }
+            },
+            "family": {
+                "name": "Family",
+                "description": "One payer and a household of up to 5 people, each with full Plus rights.",
+                "lead": "Everything in Plus, for every member:",
+                "cta": "Choose Family",
+                "features": {
+                    "household": "A household of up to 5 people",
+                    "members": "Every member gets full Plus rights",
+                    "shared": "Shared accounts and budget",
+                    "jointTax": "Joint tax return",
+                    "calendars": "Household calendars",
+                    "storage": "10 GB shared, plus 2 GB per member",
+                    "separate": "Personal spaces stay separate"
+                }
+            }
+        },
+        "compare": {
+            "title": "Features and quotas, plan by plan.",
+            "text": "Youth and Plus give exactly the same rights: only the price differs. Family gives Plus rights to every household member.",
+            "feature": "Feature",
+            "features": "Features",
+            "quotas": "Quotas",
+            "included": "Included",
+            "limited": "Limited",
+            "preview": "Preview",
+            "notIncluded": "Not included",
+            "rows": {
+                "basics": "Accounts, transactions, categories, counterparties",
+                "history": "Full history",
+                "imports": "Statement imports (CSV, Excel)",
+                "rules": "Automatic categorisation rules",
+                "budgets": "Budgets, goals and recurring items",
+                "subscriptions": "Subscription detection and tracking",
+                "wealth": "Net worth and forecasts",
+                "currencies": "Multiple currencies",
+                "tax": "Taxes: return, pillar 3a, instalments",
+                "tools": "Swiss tools (tax provision, health insurance, repayment, compound interest, aid, retirement)",
+                "sharing": "Sharing with friends and shared debts",
+                "calendar": "Calendar, reminders and invitations",
+                "calendarSharing": "External calendars and publishing links",
+                "vault": "Sensitive data encrypted (Vault)",
+                "household": "Create or join a household",
+                "familyShared": "Shared accounts, budgets and calendars",
+                "jointTax": "Joint tax return"
+            },
+            "quotaRows": {
+                "accounts": "Accounts",
+                "history": "History shown",
+                "storage": "Receipt storage",
+                "files": "Number of receipts",
+                "members": "People in the household",
+                "uploads": "Files sent per hour"
+            },
+            "units": {
+                "mb": "MB",
+                "gb": "GB",
+                "unlimited": "Unlimited",
+                "months": "{count} months",
+                "familyStorage": "{shared} GB shared + {member} GB per member"
+            }
+        },
+        "included": {
+            "title": "Simple today. Flexible tomorrow.",
+            "text": "What protects your data never depends on the plan you choose.",
+            "items": {
+                "noCommitment": {
+                    "title": "No commitment",
+                    "text": "Change plans or cancel whenever you like, in two clicks."
+                },
+                "security": {
+                    "title": "Full security",
+                    "text": "Two-factor authentication and device management, in every plan."
+                },
+                "encrypted": {
+                    "title": "Encrypted in your browser",
+                    "text": "IBANs, account numbers, AHV number, addresses, notes and document names: unreadable to everyone, even to us, in every plan. Changing plans never decrypts anything."
+                },
+                "swiss": {
+                    "title": "Hosted in Switzerland",
+                    "text": "Every plan, with Infomaniak, under Swiss data protection law."
+                }
+            }
+        },
+        "questions": {
+            "title": "Answers before you choose.",
+            "text": "Another question? Write to us, we reply quickly.",
+            "contact": "Contact us",
+            "items": {
+                "trial": {
+                    "title": "How does the 30-day trial work?",
+                    "text": "Every new account gets all Plus features for 30 days, with no credit card. Then you choose your plan or move to Discover: nothing is deleted or decrypted, and whatever goes beyond Discover is set aside until you subscribe."
+                },
+                "household": {
+                    "title": "Who pays in a household?",
+                    "text": "Only the owner pays for the Family plan and invites up to 4 people. They join with their own account and get full Plus rights for as long as they belong to the household. Households are reserved for the Family plan."
+                },
+                "student": {
+                    "title": "Who can choose the Youth plan?",
+                    "text": "Students and apprentices up to age 30. It gives exactly the same rights as Plus, at a reduced price. Proof is required every year: student card, certificate of enrolment or apprenticeship contract. When it expires, the subscription moves to the Plus price, with 30 days’ notice."
+                },
+                "vault": {
+                    "title": "Does encryption depend on the plan?",
+                    "text": "No. The Vault encrypts your sensitive data in your browser in every plan, Discover included. Changing plans, cancelling or the end of the trial never decrypts anything."
+                },
+                "friends": {
+                    "title": "Is sharing with friends paid?",
+                    "text": "No. Sharing an account with a friend and tracking shared debts are included from Discover. The Family plan brings a whole household together under one subscription."
+                },
+                "cancel": {
+                    "title": "What happens if I cancel?",
+                    "text": "Your data stays yours, encrypted as before. Nothing is deleted: whatever goes beyond Discover becomes read-only or is set aside until you come back."
+                }
+            }
+        },
+        "final": {
+            "title": "Your financial vision",
+            "titleAccent": "starts today.",
+            "text": "Try Plus free for 30 days. No credit card required."
+        }
+    },
+    "about": {
+        "hero": {
+            "title": "Building the finance tool",
+            "titleAccent": "I wish I had had.",
+            "lead": "Spend.Up was born from a simple need: understanding your whole financial life without juggling files, apps and compromises, and without handing your bank access to anyone.",
+            "photoAlt": "Liam Santin, founder and developer of Spend.Up",
+            "by": "Built by",
+            "role": "Founder and developer, in Switzerland"
+        },
+        "sections": {
+            "why": {
+                "kicker": "Why Spend.Up exists",
+                "title": "A better decision starts with a better view.",
+                "lead": "Personal finances are more than a list of expenses. They connect everyday life, projects, family and assets.",
+                "items": {
+                    "finding": {
+                        "title": "The observation",
+                        "text": "Accounts, contracts, goals and assets often live in separate tools that never tell the whole story."
+                    },
+                    "idea": {
+                        "title": "The idea",
+                        "text": "A financial logbook fed by your own statements: simple day to day, complete enough to bring everything together, and lasting because it depends on no bank."
+                    },
+                    "ambition": {
+                        "title": "The ambition",
+                        "text": "Helping everyone understand their situation, anticipate the next steps and decide with more confidence."
+                    }
+                }
+            },
+            "principles": {
+                "kicker": "Our principles",
+                "title": "Product choices guided by what matters.",
+                "lead": "Four rules decide what goes into Spend.Up, and what never will.",
+                "items": {
+                    "simple": {
+                        "title": "Make simple what is not",
+                        "text": "Turn scattered financial data into clear, directly useful information."
+                    },
+                    "control": {
+                        "title": "Leave you in control",
+                        "text": "Spend.Up never connects to your bank: you decide what you import, and when."
+                    },
+                    "protect": {
+                        "title": "Protect by default",
+                        "textPricing": "Two-factor authentication and encryption of your sensitive data, in every plan.",
+                        "text": "Two-factor authentication and encryption of your sensitive data, for everyone."
+                    },
+                    "grow": {
+                        "title": "Grow with your needs",
+                        "text": "From the monthly budget to family assets, the platform grows at your pace."
+                    }
+                }
+            },
+            "swiss": {
+                "kicker": "Rooted in Switzerland",
+                "title": "Designed locally. Built to last.",
+                "lead": "Spend.Up is developed in Switzerland and your data is hosted there. This proximity guides our standards of privacy, reliability and transparency.",
+                "items": {
+                    "developed": {
+                        "title": "Developed in Switzerland",
+                        "text": "Designed, developed and maintained in Switzerland, independently."
+                    },
+                    "hosted": {
+                        "title": "Hosted with Infomaniak",
+                        "text": "Your data, your documents and the backups stay in Switzerland."
+                    },
+                    "law": { "title": "Under Swiss law", "text": "Swiss Federal Act on Data Protection (FADP)." },
+                    "encrypted": {
+                        "title": "Encrypted in your browser",
+                        "text": "Your IBANs and account numbers are unreadable to everyone, even to us."
+                    }
+                }
+            },
+            "transparency": {
+                "kicker": "Transparency",
+                "title": "An independent project, still on the move.",
+                "lead": "Spend.Up is in beta. The platform evolves quickly, driven by feedback, with one constant priority: staying useful, reliable and honest.",
+                "items": {
+                    "noBank": { "title": "No access to your bank", "text": "Spend.Up will never ask for your bank credentials." },
+                    "noResale": { "title": "No data resale", "text": "Your data is used only to run Spend.Up." },
+                    "pricing": { "title": "Clear pricing", "text": "Simple plans, in Swiss francs, with no hidden fees." },
+                    "yours": {
+                        "title": "Your data stays yours",
+                        "text": "You can delete your account and all your data at any time."
+                    },
+                    "beta": { "title": "An open beta", "text": "The limits of the beta are stated clearly, with no empty promises." }
+                }
+            }
+        },
+        "final": {
+            "title": "Build a clearer view",
+            "titleAccent": "of your finances.",
+            "textPricing": "Try Spend.Up for free, with no commitment.",
+            "text": "All you need to get started is an email address.",
+            "offers": "Discover the plans"
+        }
+    },
+    "contact": {
+        "kicker": "Contact",
+        "title": "A question?",
+        "titleAccent": "Let's talk.",
+        "lead": "Support, personal data, press or partnerships: write to us, and a member of the Spend.Up team will reply to you directly.",
+        "channels": {
+            "write": { "title": "Write to us", "text": "A question, an idea, some feedback? We read every message." },
+            "user": {
+                "title": "Already a user?",
+                "text": "Mention your account's email address: we will find your space faster.",
+                "link": "Log in"
+            },
+            "data": {
+                "title": "Your personal data",
+                "text": "Encryption, hosting in Switzerland and your rights under the FADP, explained simply.",
+                "link": "Data protection"
+            },
+            "follow": { "title": "Follow us", "text": "Spend.Up news and behind the scenes, on Instagram." }
+        },
+        "copied": "Address copied",
+        "copy": "Copy the address",
+        "swissTitle": "A team and data in Switzerland",
+        "swissText": "Hosted by Infomaniak, in Geneva",
+        "sent": {
+            "title": "Message sent",
+            "before": "Thank you, we have received your message. We will reply to",
+            "after": ", usually within two working days.",
+            "again": "Write another message"
+        },
+        "form": {
+            "title": "Send a message",
+            "text": "All fields are needed for us to reply.",
+            "subjectLegend": "Your request is about",
+            "name": "First and last name",
+            "email": "Email address",
+            "message": "Your message",
+            "consent": "I agree that this information will be used only to answer my request (see the {link}).",
+            "consentLink": "Data protection page",
+            "website": "Website",
+            "send": "Send the message",
+            "hint": "Your message reaches us directly, without opening your email app.",
+            "sendError": "Sending failed. Try again in a moment or write to us directly.",
+            "openMail": "Open the message in my email app"
+        },
+        "subjects": {
+            "question": "General question",
+            "support": "Help using Spend.Up",
+            "import": "Importing a statement",
+            "data": "My personal data",
+            "partner": "Press & partnerships"
+        },
+        "errors": {
+            "nameRequired": "Enter your name.",
+            "nameTooLong": "{max} characters at most.",
+            "emailInvalid": "Enter a valid email address.",
+            "messageTooShort": "Your message must be at least {min} characters long.",
+            "messageTooLong": "{max} characters at most.",
+            "consentRequired": "Your consent is needed so that we can reply to you."
+        }
+    }
+}

@@ -6,15 +6,18 @@ import { useUserSettingsStore } from '@/features/user-settings/stores/user-setti
 import { involvedAccountPublicIds, normalizeTransaction, sanitizeFilePublicIds } from '@/features/transactions/format';
 import { transactionsApi } from '@/features/transactions/api';
 import type { SetTransactionTaxNaturePayload } from '@/features/transactions/tax-nature';
+import type { SetTransactionSplitPayload } from '@/features/transactions/split';
 import { canWriteTransaction, canWriteTransactions, canWriteTransfer } from '@/features/transactions/rights';
 import { buildCreateTransactionPayload, buildUpdateTransactionPayload, type TransactionFormFields } from '@/features/transactions/payload';
 import { refreshTagCountersIfLoaded } from '@/features/tags/stores/tags-store';
 import { TRANSACTION_PAGE_SIZE_DEFAULT, type ListTransactionsQuery, type Transaction } from '@/features/transactions/types';
+import { userListPageSize } from '@/features/user-settings/display-preferences';
 import {
     EMPTY_LIST_QUERY,
     listCacheKey,
     normalizeListQuery,
     parseListCacheKey,
+    serverListFilters,
     type TransactionsState
 } from '@/features/transactions/stores/internal/transactions-state';
 
@@ -181,14 +184,15 @@ export function createTransactionsCrud(state: TransactionsState) {
                             from: normalized.from ?? undefined,
                             to: normalized.to ?? undefined,
                             search: normalized.search ?? undefined,
+                            ...serverListFilters(normalized),
                             page: 1,
-                            pageSize: query.pageSize ?? TRANSACTION_PAGE_SIZE_DEFAULT
+                            pageSize: query.pageSize ?? userListPageSize()
                         });
                         if (requestId !== listRequestSeq) return;
                         const nextItems = Array.isArray(result?.items) ? result.items : [];
                         setList(key, nextItems, {
                             page: result?.page ?? 1,
-                            pageSize: result?.pageSize ?? query.pageSize ?? TRANSACTION_PAGE_SIZE_DEFAULT,
+                            pageSize: result?.pageSize ?? query.pageSize ?? userListPageSize(),
                             totalCount: result?.totalCount ?? nextItems.length
                         });
                         applied = true;
@@ -238,7 +242,7 @@ export function createTransactionsCrud(state: TransactionsState) {
         loadingMore.value = true;
         clearError();
         try {
-            const size = pageSize.value || TRANSACTION_PAGE_SIZE_DEFAULT;
+            const size = pageSize.value || userListPageSize();
             // Page déduite du nombre d’éléments chargés (robuste aux suppressions locales qui décalent les offsets serveur).
             const loaded = itemsByListKey.get(key)?.items.length ?? items.value.length;
             const nextPage = nextPageFromLoaded(loaded, size, TRANSACTION_PAGE_SIZE_DEFAULT);
@@ -254,6 +258,7 @@ export function createTransactionsCrud(state: TransactionsState) {
                 from: query.from ?? undefined,
                 to: query.to ?? undefined,
                 search: query.search ?? undefined,
+                ...serverListFilters(query),
                 page: nextPage,
                 pageSize: size
             });
@@ -368,8 +373,34 @@ export function createTransactionsCrud(state: TransactionsState) {
             const result = await transactionsApi.setTaxNature(txPublicId, body);
             const known = state.allKnownItems().find((item) => item.publicId === txPublicId);
             if (known) {
-                upsertItem({ ...known, taxNature: result.taxNature, taxNatureStatus: result.taxNatureStatus });
+                upsertItem({
+                    ...known,
+                    taxNature: result.taxNature,
+                    taxNatureStatus: result.taxNatureStatus,
+                    taxBeneficiary: result.beneficiary ?? null
+                });
             }
+            return result;
+        } catch (e: unknown) {
+            const err = AppError.fromUnknown(e);
+            error.value = err.message;
+            throw err;
+        } finally {
+            endActing();
+        }
+    }
+
+    /**
+     * Ventilation (lot 3b) : `body` la pose, `null` la retire. Ni montant ni mouvement ne changent ; la catégorie en cache
+     * devient celle de la plus grosse part.
+     */
+    async function setTransactionSplit(txPublicId: string, body: SetTransactionSplitPayload | null) {
+        beginActing();
+        clearError();
+        try {
+            const result = body ? await transactionsApi.setSplit(txPublicId, body) : await transactionsApi.clearSplit(txPublicId);
+            const known = state.allKnownItems().find((item) => item.publicId === txPublicId);
+            if (known) upsertItem({ ...known, categoryPublicId: result.categoryPublicId, splits: result.splits });
             return result;
         } catch (e: unknown) {
             const err = AppError.fromUnknown(e);
@@ -489,13 +520,14 @@ export function createTransactionsCrud(state: TransactionsState) {
                 from: current.from ?? undefined,
                 to: current.to ?? undefined,
                 search: current.search ?? undefined,
-                pageSize: pageSize.value || TRANSACTION_PAGE_SIZE_DEFAULT,
+                ...serverListFilters(current),
+                pageSize: pageSize.value || userListPageSize(),
                 force: true
             }).catch(() => undefined);
             return;
         }
         const key = listCacheKey({ ...EMPTY_LIST_QUERY, accountPublicId });
-        const size = itemsByListKey.get(key)?.pageSize || TRANSACTION_PAGE_SIZE_DEFAULT;
+        const size = itemsByListKey.get(key)?.pageSize || userListPageSize();
         try {
             const result = await transactionsApi.list({
                 accountPublicId,
@@ -544,7 +576,8 @@ export function createTransactionsCrud(state: TransactionsState) {
             from: current.from ?? undefined,
             to: current.to ?? undefined,
             search: current.search ?? undefined,
-            pageSize: pageSize.value || TRANSACTION_PAGE_SIZE_DEFAULT,
+            ...serverListFilters(current),
+            pageSize: pageSize.value || userListPageSize(),
             force
         }).catch(() => undefined);
         await restoreDepth(previousCount, key);
@@ -559,6 +592,7 @@ export function createTransactionsCrud(state: TransactionsState) {
         updateTransaction,
         attachTransactionFile,
         setTransactionTaxNature,
+        setTransactionSplit,
         detachTransactionFile,
         deleteTransaction,
         refetchAccount,

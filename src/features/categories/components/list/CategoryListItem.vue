@@ -39,6 +39,7 @@ function onDoubleClick(event: MouseEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- double-clic = raccourci souris du bouton Modifier -->
     <div
         class="category-row"
         :class="{

@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAuthStore } from '@/features/auth';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const auth = useAuthStore();
 const { t } = useI18n();
@@ -36,8 +39,16 @@ async function onSubmit() {
     <v-form v-model="valid" class="auth-form" @submit.prevent="onSubmit">
         <AppAlert type="info" class="mb-4">{{ t('auth.forgotPassword.verifiedEmailHint') }}</AppAlert>
         <div class="auth-field">
-            <label class="auth-field__label">{{ t('auth.forgotPassword.email') }}</label>
-            <VTextField v-model="email" :rules="emailRules" required hide-details="auto" type="email" autocomplete="email" />
+            <label :for="`${fieldId}-email`" class="auth-field__label">{{ t('auth.forgotPassword.email') }}</label>
+            <VTextField
+                :id="`${fieldId}-email`"
+                v-model="email"
+                :rules="emailRules"
+                required
+                hide-details="auto"
+                type="email"
+                autocomplete="email"
+            />
         </div>
         <button type="submit" class="su-btn su-btn--ink auth-submit" :disabled="loading || !valid">
             <span v-if="loading" class="su-spin" aria-hidden="true" />

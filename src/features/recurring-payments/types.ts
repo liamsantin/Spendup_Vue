@@ -9,7 +9,17 @@ export type RecurringExpenseType =
     | 'impot'
     | 'service'
     | 'entretien'
-    | 'other';
+    | 'other'
+    /** Virement permanent vers un autre compte (épargne, 3a) : l'échéance crée un virement (lot 3c). */
+    | 'virement';
+
+/** Tarif daté (lot 3c) : à partir de `effectiveFrom`, chaque échéance vaut `amount` ; avant le premier, `plannedAmount`. */
+export type RecurringPriceChange = {
+    effectiveFrom: string;
+    amount: number;
+};
+
+export const RECURRING_PRICE_CHANGES_MAX = 24;
 
 export type RecurringExpenseFrequency = 'quotidien' | 'hebdomadaire' | 'mensuel' | 'trimestriel' | 'semestriel' | 'annuel';
 
@@ -27,10 +37,10 @@ export type RecurringIncomeType =
     | 'remboursement'
     | 'other';
 
-export type RecurringIncomeFrequency = 'hebdomadaire' | 'mensuelle' | 'trimestrielle' | 'semestrielle' | 'annuelle';
+export type RecurringIncomeFrequency = 'hebdomadaire' | 'mensuel' | 'trimestriel' | 'semestriel' | 'annuel';
 
-export type RecurringExpenseDueStatus = 'prevue' | 'generee' | 'payee' | 'enRetard' | 'canceled';
-export type RecurringIncomeDueStatus = 'prevu' | 'pending' | 'encaisse' | 'partiel' | 'annule' | 'retard';
+export type RecurringExpenseDueStatus = 'prevue' | 'payee' | 'enRetard' | 'canceled';
+export type RecurringIncomeDueStatus = 'prevu' | 'encaisse' | 'partiel' | 'annule' | 'retard';
 export type RecurringDueStatus = RecurringExpenseDueStatus | RecurringIncomeDueStatus;
 
 export type RecurringDue = {
@@ -41,6 +51,8 @@ export type RecurringDue = {
     status: string;
     transactionPublicId: string | null;
     notes: string | null;
+    /** Référence de paiement de la facture (QRR ou SCOR, compacte), ou absente. */
+    paymentReference?: string | null;
 };
 
 /** Ligne de la vue Échéances : une échéance et le modèle qui la porte. */
@@ -94,7 +106,24 @@ export type RecurringExpense = {
     files: RecurringFile[];
     /** Fiche d'assurance (charge de type `assurance`) ; `null` ou absente sinon. */
     insurance?: InsuranceDetails | null;
+    /** Compte crédité d'un virement permanent (type `virement`), sinon `null`. */
+    targetAccountPublicId?: string | null;
+    /** Tarifs datés, triés par date. */
+    priceChanges?: RecurringPriceChange[];
+    /** Coût sur douze mois au tarif de la prochaine échéance (lot 3e). */
+    annualAmount?: number;
+    /** Échéances en retard d'affilée (« non vu depuis N échéances »), 0 pour un virement permanent. */
+    missedDues?: number;
+    /** Montant réglé de la dernière échéance payée, ou `null`. */
+    lastPaidAmount?: number | null;
+    /** Vrai si cette dernière échéance a été réglée plus cher que prévu. */
+    priceIncreased?: boolean;
+    /** Charge du foyer : même lecture pour chaque membre. */
+    isFamily?: boolean;
 };
+
+/** À partir de combien d'échéances manquées d'affilée une charge est signalée (lot 3e). */
+export const RECURRING_MISSED_DUES_ALERT = 2;
 
 /** Types d'assurance : seuls maladie, vie et accident sont déductibles (nature fiscale déduite par l'API). */
 export const INSURANCE_TYPES = [
@@ -156,6 +185,7 @@ export type RecurringIncome = {
     createdAt: string;
     updatedAt: string | null;
     upcomingDues: RecurringDue[];
+    isFamily?: boolean;
 };
 
 export type RecurringTemplate = RecurringExpense | RecurringIncome;
@@ -201,6 +231,14 @@ export type CreateRecurringExpensePayload = {
     tagPublicIds: string[];
     /** Fiche d'assurance, envoyée seulement pour une charge de type `assurance`. */
     insurance?: InsuranceInput;
+    /** Compte crédité, seulement pour un virement permanent. */
+    targetAccountPublicId: string | null;
+    /** Tarifs datés : la liste remplace l'existante (vide = aucun). */
+    priceChanges: RecurringPriceChange[];
+    /** Création d'une récurrence du foyer. Absent ou faux : personnelle. */
+    family?: boolean;
+    /** Création seulement : référence de paiement (QRR ou SCOR) posée sur la première échéance. */
+    paymentReference?: string;
 };
 
 export type UpdateRecurringExpensePayload = CreateRecurringExpensePayload;
@@ -219,6 +257,8 @@ export type CreateRecurringIncomePayload = {
     tierPublicId: string | null;
     notes: string | null;
     paymentDay: number | null;
+    /** Création d'un revenu du foyer. Absent ou faux : personnel. */
+    family?: boolean;
 };
 
 export type UpdateRecurringIncomePayload = CreateRecurringIncomePayload;
@@ -243,7 +283,7 @@ export type AttachRecurringFilePayload = {
 export type RecurringSuggestionStatus = 'propose' | 'accepte' | 'ignore';
 
 /** Fréquence détectée (même vocabulaire que les revenus récurrents). */
-export type RecurringSuggestionFrequency = 'hebdomadaire' | 'mensuelle' | 'trimestrielle' | 'semestrielle' | 'annuelle';
+export type RecurringSuggestionFrequency = 'hebdomadaire' | 'mensuel' | 'trimestriel' | 'semestriel' | 'annuel';
 
 /** Série régulière détectée dans l’historique d’un compte, pas encore suivie par une récurrence. */
 export type RecurringSuggestion = {
@@ -319,6 +359,7 @@ export const RECURRING_EXPENSE_TYPES: RecurringExpenseType[] = [
     'impot',
     'service',
     'entretien',
+    'virement',
     'other'
 ];
 
@@ -346,24 +387,18 @@ export const RECURRING_INCOME_TYPES: RecurringIncomeType[] = [
     'other'
 ];
 
-export const RECURRING_INCOME_FREQUENCIES: RecurringIncomeFrequency[] = [
-    'hebdomadaire',
-    'mensuelle',
-    'trimestrielle',
-    'semestrielle',
-    'annuelle'
-];
+export const RECURRING_INCOME_FREQUENCIES: RecurringIncomeFrequency[] = ['hebdomadaire', 'mensuel', 'trimestriel', 'semestriel', 'annuel'];
 
 export const RECURRING_SUGGESTION_FREQUENCIES: RecurringSuggestionFrequency[] = [
     'hebdomadaire',
-    'mensuelle',
-    'trimestrielle',
-    'semestrielle',
-    'annuelle'
+    'mensuel',
+    'trimestriel',
+    'semestriel',
+    'annuel'
 ];
 
-export const RECURRING_EXPENSE_OPEN_DUE_STATUSES: RecurringExpenseDueStatus[] = ['prevue', 'generee', 'enRetard'];
-export const RECURRING_INCOME_OPEN_DUE_STATUSES: RecurringIncomeDueStatus[] = ['prevu', 'pending', 'retard', 'partiel'];
+export const RECURRING_EXPENSE_OPEN_DUE_STATUSES: RecurringExpenseDueStatus[] = ['prevue', 'enRetard'];
+export const RECURRING_INCOME_OPEN_DUE_STATUSES: RecurringIncomeDueStatus[] = ['prevu', 'retard'];
 export const RECURRING_EXPENSE_SETTLED_DUE_STATUS: RecurringExpenseDueStatus = 'payee';
 export const RECURRING_INCOME_SETTLED_DUE_STATUS: RecurringIncomeDueStatus = 'encaisse';
 

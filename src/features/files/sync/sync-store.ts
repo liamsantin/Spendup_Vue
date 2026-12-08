@@ -7,6 +7,7 @@
  * les fichiers disparus du dossier, puis vide la file d'envoi si la synchro est activée sur cet appareil.
  * Dans le navigateur, `available` reste faux et rien ne s'exécute.
  */
+import { kindOfExtension, uploadKindOf } from '@/features/files/kinds';
 import { defineStore } from 'pinia';
 import { computed, reactive, ref } from 'vue';
 import { AppError } from '@/utils/errors/app-error';
@@ -110,9 +111,10 @@ export const useFileSyncStore = defineStore('fileSync', () => {
     /** Démarre la synchro pour le compte connecté (appelé après la connexion). */
     async function start() {
         if (!available) return;
-        const me = useAuthStore().user;
-        if (!me?.userPublicId) return;
-        account = me.userPublicId;
+        const auth = useAuthStore();
+        const token = await auth.ensureAccessToken();
+        if (!token) return;
+        account = await localStore.bindSession(token);
         serverSince = null;
         remote.clear();
         missing.clear();
@@ -289,19 +291,20 @@ export const useFileSyncStore = defineStore('fileSync', () => {
     }
 
     /**
-     * Ajoute un PDF depuis l'app de bureau : scellé par le Coffre s'il est ouvert, écrit dans le dossier, enregistré
+     * Ajoute un PDF ou une photo depuis l'app de bureau : scellé par le Coffre s'il est ouvert, écrit dans le dossier, enregistré
      * côté serveur (hors quota), puis envoyé par la file si la synchro est activée.
      */
     async function addFile(file: File): Promise<FileDto> {
         const acc = requireAccount();
         const vault = useVaultStore();
+        const kind = await uploadKindOf(file);
         for (let attempt = 0; ; attempt += 1) {
             const publicId = generatePublicId();
-            const sealed = await vault.encryptPdf(file, publicId);
+            const sealed = await vault.encryptFile(file, publicId);
             const blob = sealed ?? file;
             const bytes = new Uint8Array(await blob.arrayBuffer());
             const sha256 = await sha256Hex(bytes);
-            const name = localFileName(publicId, file.name, !!sealed);
+            const name = localFileName(publicId, file.name, !!sealed, kind);
             const written = await localStore.write(acc, name, bytes);
             if (written.sha256 !== sha256) {
                 await localStore.remove(acc, name, false).catch(() => undefined);
@@ -314,7 +317,8 @@ export const useFileSyncStore = defineStore('fileSync', () => {
                         sizeBytes: bytes.byteLength,
                         sha256Hash: sha256,
                         encrypted: !!sealed,
-                        publicId
+                        publicId,
+                        kind
                     })
                 );
                 index.value.entries[publicId] = { name, sha256, size: bytes.byteLength };
@@ -351,7 +355,7 @@ export const useFileSyncStore = defineStore('fileSync', () => {
         const bytes = new Uint8Array(await raw.arrayBuffer());
         const sha256 = await sha256Hex(bytes);
         if (file.sha256Hash && sha256 !== file.sha256Hash) return;
-        const name = localFileName(file.publicId, file.nameOriginal, !!file.encrypted);
+        const name = localFileName(file.publicId, file.nameOriginal, !!file.encrypted, kindOfExtension(file.extension));
         const written = await localStore.write(acc, name, bytes);
         if (written.sha256 !== sha256) return;
         index.value.entries[file.publicId] = { name, sha256, size: bytes.byteLength };

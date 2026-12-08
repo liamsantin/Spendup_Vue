@@ -1,180 +1,106 @@
 <script setup lang="ts">
 /**
- * Page Fonctionnalités : un hero, puis sept sections bâties sur le même gabarit que l'accueil
+ * Page Fonctionnalités : un hero, puis huit sections bâties sur le même gabarit que l'accueil
  * (intitulé numéroté fixé à gauche, capture et liste à droite), puis l'appel final.
  * Chaque point décrit un écran qui existe dans l'application : rien d'annoncé à l'avance.
+ * Textes sous `landing.features.sections.<clé>` (titre, intro, légende de la capture, points).
  */
+import { computed } from 'vue';
 import { ArrowRightIcon } from 'vue-tabler-icons';
 import FeaturesHeroVisual from '@/components/frontpages/features/FeaturesHeroVisual.vue';
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
 import { APP_SCREENSHOTS_PATH as SHOTS } from '@/data/front-pages/spendup-additional-domains';
+import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
 
+const { t } = useLandingI18n();
 const showPricing = isPricingPageEnabled();
 
-interface FeatureItem {
-    title: string;
-    text: string;
-}
-
-interface FeatureSection {
+interface SectionConfig {
+    /** Ancre de la section (inchangée d'une langue à l'autre). */
     id: string;
+    /** Clé des textes sous `landing.features.sections`. */
+    key: string;
     number: string;
-    kicker: string;
-    title: string;
-    lead: string;
+    items: string[];
     /** Capture desktop, et sa version smartphone si elle existe (affichée sous 600 px). */
-    shot?: { file: string; mobile?: string; alt: string };
+    shot?: { file: string; mobile?: string };
     link?: { label: string; to: string };
-    items: FeatureItem[];
     /** Composition de la section (voir _page-blocks.scss) ; par défaut, intitulé fixé à gauche. */
     layout?: Array<'wide' | 'flip' | 'dark' | 'numbered'>;
 }
 
-const sections: FeatureSection[] = [
+const configs: SectionConfig[] = [
     {
         id: 'quotidien',
+        key: 'daily',
         number: '01',
         layout: ['wide'],
-        kicker: 'Au quotidien',
-        title: 'Comprenez chaque mouvement de votre argent.',
-        lead: 'Importez les relevés de votre e-banking : Spend.Up les lit, vous les relisez, puis tout est classé. Banques, cartes, TWINT et espèces se retrouvent dans une seule vue.',
-        shot: {
-            file: 'transactions.webp',
-            mobile: 'mobile-transactions.webp',
-            alt: 'Liste des transactions Spend.Up avec compte, catégorie, contrepartie et montant'
-        },
-        items: [
-            {
-                title: 'Tous vos comptes',
-                text: 'Comptes bancaires, cartes, TWINT et espèces, en francs suisses, en euros, en dollars ou en livres.'
-            },
-            {
-                title: 'Imports de relevés',
-                text: 'Fichiers CSV ou Excel. Vous associez les colonnes une fois et les gardez comme modèle pour votre banque.'
-            },
-            {
-                title: 'Relecture avant validation',
-                text: 'Chaque ligne importée se vérifie et se corrige avant d’entrer dans vos comptes. Une ligne déjà importée est signalée.'
-            },
-            {
-                title: 'Reconnaissance qui apprend',
-                text: 'Tiers et moyens de paiement sont retrouvés automatiquement, grâce aux corrections que vous avez déjà faites.'
-            }
-        ]
+        shot: { file: 'transactions.webp', mobile: 'mobile-transactions.webp' },
+        items: ['accounts', 'imports', 'review', 'learning']
     },
     {
         id: 'organiser',
+        key: 'organise',
         number: '02',
         layout: ['flip'],
-        kicker: 'Organiser',
-        title: 'Des données propres, classées, fiables.',
-        lead: 'Catégories, étiquettes et tiers donnent à chaque opération sa place. Vos justificatifs restent rangés à côté.',
-        shot: { file: 'categories.webp', alt: 'Arbre des catégories Spend.Up : alimentation, logement, loisirs, salaire, santé' },
-        items: [
-            { title: 'Catégories', text: 'Votre propre arbre de catégories, pour les dépenses comme pour les revenus.' },
-            { title: 'Étiquettes', text: 'Un projet, un voyage, une personne : des repères qui traversent les catégories.' },
-            { title: 'Tiers', text: 'Employeur, commerces, administrations et proches, avec leurs coordonnées.' },
-            { title: 'Justificatifs PDF', text: 'Factures, reçus et contrats joints à vos opérations, toujours sous la main.' }
-        ]
+        shot: { file: 'categories.webp' },
+        items: ['categories', 'tags', 'tiers', 'receipts']
     },
     {
         id: 'planifier',
+        key: 'plan',
         number: '03',
-        kicker: 'Planifier',
-        title: 'Donnez une direction à votre budget.',
-        lead: 'Passez du suivi à l’anticipation : des limites claires, des projets chiffrés et les échéances à venir sous les yeux.',
-        shot: {
-            file: 'budgets.webp',
-            mobile: 'mobile-budgets.webp',
-            alt: 'Budgets Spend.Up : alimentation et budget mensuel avec progression'
-        },
-        items: [
-            {
-                title: 'Budgets mensuels',
-                text: 'Une enveloppe par catégorie, avec ce qu’il reste à dépenser. Une alerte vous prévient avant le dépassement.'
-            },
-            { title: 'Objectifs d’épargne', text: 'Vacances, fonds d’urgence ou achat important : suivez vos progrès vers chaque projet.' },
-            { title: 'Revenus et charges récurrents', text: 'Salaire, loyer, crédits et abonnements, avec leurs prochaines échéances.' },
-            { title: 'Calendrier', text: 'Le mois en un coup d’œil, avec revenus, charges et échéances au bon jour.' }
-        ]
+        shot: { file: 'budgets.webp', mobile: 'mobile-budgets.webp' },
+        items: ['budgets', 'goals', 'recurring', 'calendar']
     },
     {
         id: 'patrimoine',
+        key: 'wealth',
         number: '04',
         layout: ['wide', 'numbered'],
-        kicker: 'Patrimoine',
-        title: 'Pilotez votre patrimoine dans son ensemble.',
-        lead: 'Ce que vous possédez, ce que vous devez et ce que vous préparez, réunis dans un patrimoine net toujours à jour.',
-        items: [
-            { title: 'Immobilier', text: 'Vos biens, leurs hypothèques et les loyers perçus.' },
-            { title: 'Placements et crypto', text: 'Portefeuilles, positions, opérations et dividendes.' },
-            { title: 'Véhicules et objets de valeur', text: 'Ce qui compte dans votre patrimoine, avec sa valeur au fil du temps.' },
-            { title: 'Dettes et prêts', text: 'Crédits, prêts entre particuliers et remboursements, jusqu’au solde.' }
-        ]
+        items: ['property', 'investments', 'valuables', 'debts']
     },
+    { id: 'impots', key: 'tax', number: '05', items: ['yearly', 'guided', 'proposals', 'files'] },
     {
-        id: 'impots',
-        number: '05',
-        kicker: 'Impôts',
-        title: 'Préparez votre déclaration, sans repartir de zéro.',
-        lead: 'Spend.Up prépare un brouillon par année et par canton, que vous recopiez ensuite dans la déclaration officielle. Seuls les montants que vous validez y figurent.',
-        items: [
-            {
-                title: 'Une déclaration par année',
-                text: 'Les 26 cantons, une ou deux personnes, et un statut : en cours, prête à recopier ou archivée.'
-            },
-            {
-                title: 'Étapes guidées',
-                text: 'Situation, revenus, déductions, fortune et dettes, avec les cases remplies et celles qu’il reste à compléter.'
-            },
-            {
-                title: 'Propositions tirées de vos données',
-                text: 'Salaires, placements, immeubles et dettes déjà dans Spend.Up sont proposés. Rien n’est repris sans votre accord.'
-            },
-            {
-                title: 'Fiches, pièces et PDF',
-                text: 'Emplois, enfants, immeubles et établissements en fiches, justificatifs joints, relevé eCH-0196 importé, brouillon exporté en PDF.'
-            }
-        ]
-    },
-    {
-        id: 'partager',
+        id: 'calendrier',
+        key: 'calendar',
         number: '06',
-        layout: ['flip'],
-        kicker: 'Partager',
-        title: 'Gérez ensemble, sans tout mélanger.',
-        lead: 'Couple, famille ou colocation : partagez ce qui est commun, et gardez le reste pour vous.',
-        items: [
-            { title: 'Amis', text: 'Ajoutez vos proches et choisissez qui peut vous trouver et vous envoyer une demande.' },
-            {
-                title: 'Comptes partagés',
-                text: 'En lecture seule ou en modification, au choix. Vous décidez des champs visibles, l’IBAN compris.'
-            },
-            { title: 'Dépenses entre amis', text: 'Qui a avancé quoi, qui doit combien à qui, et les remboursements jusqu’au solde.' }
-        ]
+        layout: ['wide', 'numbered'],
+        items: ['events', 'finances', 'reminders', 'budget', 'together', 'others']
     },
+    { id: 'partager', key: 'share', number: '07', layout: ['flip'], items: ['friends', 'accounts', 'expenses', 'household'] },
     {
         id: 'securite',
-        number: '07',
+        key: 'security',
+        number: '08',
         layout: ['dark'],
-        kicker: 'Sécurité',
-        title: 'Protégé par défaut. Contrôlé par vous.',
-        lead: showPricing
-            ? 'Spend.Up n’a aucun accès à vos comptes bancaires. La sécurité est incluse dans toutes les offres, jamais vendue en option.'
-            : 'Spend.Up n’a aucun accès à vos comptes bancaires. La sécurité est incluse par défaut, pour tout le monde.',
-        shot: {
-            file: 'security.webp',
-            alt: 'Paramètres de sécurité Spend.Up : authentification à deux facteurs et appareils connectés'
-        },
-        link: { label: 'Protection des données', to: '/protection-des-donnees' },
-        items: [
-            { title: 'Aucun identifiant bancaire', text: 'Rien n’entre dans votre espace sans votre import.' },
-            { title: 'Chiffré dans votre navigateur', text: 'Vos IBAN et numéros sont illisibles pour tout le monde, même pour nous.' },
-            { title: 'Double authentification', text: 'Un code en plus du mot de passe, et la liste de vos appareils connectés.' },
-            { title: 'Hébergé en Suisse', text: 'Chez Infomaniak, sous la loi suisse sur la protection des données.' }
-        ]
+        shot: { file: 'security.webp' },
+        link: { label: 'landing.common.dataProtection', to: '/protection-des-donnees' },
+        items: ['noCredentials', 'encrypted', 'twoFa', 'swiss']
     }
 ];
+
+const sections = computed(() =>
+    configs.map((config) => {
+        const base = `landing.features.sections.${config.key}`;
+        const lead = config.key === 'security' && showPricing ? `${base}.leadPricing` : `${base}.lead`;
+        return {
+            id: config.id,
+            number: config.number,
+            layout: config.layout,
+            kicker: t(`${base}.kicker`),
+            title: t(`${base}.title`),
+            lead: t(lead),
+            shot: config.shot ? { ...config.shot, alt: t(`${base}.alt`) } : undefined,
+            link: config.link ? { label: t(config.link.label), to: config.link.to } : undefined,
+            items: config.items.map((item) => ({
+                key: item,
+                title: t(`${base}.items.${item}.title`),
+                text: t(`${base}.items.${item}.text`)
+            }))
+        };
+    })
+);
 </script>
 
 <template>
@@ -184,22 +110,26 @@ const sections: FeatureSection[] = [
                 <div class="s-grid page-hero__grid">
                     <div class="page-hero__copy">
                         <h1 class="s-display su-hero-in">
-                            Tout ce qu’il faut pour piloter <span class="s-primary">votre vie financière.</span>
+                            {{ t('landing.features.hero.title') }}
+                            <span class="s-primary">{{ t('landing.features.hero.titleAccent') }}</span>
                         </h1>
                         <p class="s-lead su-hero-in" style="--su-in-delay: 120ms">
-                            Du premier budget au patrimoine familial, Spend.Up relie chaque donnée pour vous donner une vision claire, en
-                            francs suisses. Sans jamais se connecter à votre banque.
+                            {{ t('landing.features.hero.lead') }}
                         </p>
                         <div class="s-actions su-hero-in" style="--su-in-delay: 180ms">
-                            <v-btn color="primary" size="x-large" flat class="text-none" to="/auth?tab=register">
-                                Commencer gratuitement
+                            <v-btn color="primary" size="x-large" flat class="text-none" :href="$crossHref('app', '/auth?tab=register')">
+                                {{ t('landing.common.startFree') }}
                                 <ArrowRightIcon size="18" class="ms-3" />
                             </v-btn>
-                            <v-btn v-if="showPricing" size="x-large" variant="outlined" class="text-none" to="/tarifs"
-                                >Voir les tarifs</v-btn
-                            >
+                            <v-btn v-if="showPricing" size="x-large" variant="outlined" class="text-none" to="/tarifs">{{
+                                t('landing.common.seePricing')
+                            }}</v-btn>
                         </div>
-                        <ol class="page-hero__index su-hero-in" style="--su-in-delay: 240ms" aria-label="Sections de la page">
+                        <ol
+                            class="page-hero__index su-hero-in"
+                            style="--su-in-delay: 240ms"
+                            :aria-label="t('landing.common.sectionsLabel')"
+                        >
                             <li v-for="section in sections" :key="section.id">
                                 <a :href="`#${section.id}`"
                                     ><b>{{ section.number }}</b> {{ section.kicker }}</a
@@ -263,7 +193,7 @@ const sections: FeatureSection[] = [
                         </figure>
 
                         <ul class="page-block__list">
-                            <li v-for="item in section.items" :key="item.title">
+                            <li v-for="item in section.items" :key="item.key">
                                 <h3>{{ item.title }}</h3>
                                 <p>{{ item.text }}</p>
                             </li>
@@ -276,15 +206,19 @@ const sections: FeatureSection[] = [
         <section class="page-final">
             <div class="s-container">
                 <div v-reveal class="s-grid page-final__grid">
-                    <h2 class="page-final__title s-display">Découvrez une autre façon <span>de gérer vos finances.</span></h2>
+                    <h2 class="page-final__title s-display">
+                        {{ t('landing.features.final.title') }} <span>{{ t('landing.features.final.titleAccent') }}</span>
+                    </h2>
                     <div class="page-final__side">
-                        <p>{{ showPricing ? 'Commencez gratuitement, sans engagement.' : 'Il ne vous faut qu’une adresse e-mail.' }}</p>
+                        <p>{{ t(showPricing ? 'landing.common.startFreeNoCommitment' : 'landing.common.onlyEmail') }}</p>
                         <div class="s-actions">
-                            <v-btn color="white" size="x-large" flat class="text-none" to="/auth?tab=register">
-                                Créer mon espace
+                            <v-btn color="white" size="x-large" flat class="text-none" :href="$crossHref('app', '/auth?tab=register')">
+                                {{ t('landing.common.createSpace') }}
                                 <ArrowRightIcon size="18" class="ms-3" />
                             </v-btn>
-                            <RouterLink v-if="showPricing" to="/tarifs" class="page-final__link">Comparer les offres</RouterLink>
+                            <RouterLink v-if="showPricing" to="/tarifs" class="page-final__link">{{
+                                t('landing.features.final.compare')
+                            }}</RouterLink>
                         </div>
                     </div>
                 </div>

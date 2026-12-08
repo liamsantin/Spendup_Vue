@@ -1,5 +1,5 @@
 /**
- * Champs du périmètre étendu d’un tiers (`tier.email`, `phone`, `website`, `notes` ; `tier_person.first_name`,
+ * Champs du périmètre étendu d’un tiers (`tier.email`, `phone`, `website`, `iban`, `notes` ; `tier_person.first_name`,
  * `name` ; `tier_company.vat_number`, `company_registration_number`) : déchiffrés à la lecture, chiffrés à
  * l’envoi quand le Coffre est ouvert et que l’offre le permet. Le store du Coffre décide seul du périmètre
  * (catalogue + `allowedScope`) : ici, on ne fait que nommer les colonnes.
@@ -12,7 +12,7 @@ export const TIER_VAULT_TABLE = 'tier';
 export const TIER_PERSON_VAULT_TABLE = 'tier_person';
 export const TIER_COMPANY_VAULT_TABLE = 'tier_company';
 
-export const TIER_VAULT_COLUMNS = { email: 'email', phone: 'phone', website: 'website', notes: 'notes' } as const;
+export const TIER_VAULT_COLUMNS = { email: 'email', phone: 'phone', website: 'website', iban: 'iban', notes: 'notes' } as const;
 export const TIER_PERSON_VAULT_COLUMNS = { firstName: 'first_name', lastName: 'name' } as const;
 export const TIER_COMPANY_VAULT_COLUMNS = { vatNumber: 'vat_number', companyRegistrationNumber: 'company_registration_number' } as const;
 
@@ -23,6 +23,7 @@ const TIER_FIELDS: readonly TierField[] = [
     { table: TIER_VAULT_TABLE, column: TIER_VAULT_COLUMNS.email, get: (t) => t.email },
     { table: TIER_VAULT_TABLE, column: TIER_VAULT_COLUMNS.phone, get: (t) => t.phone },
     { table: TIER_VAULT_TABLE, column: TIER_VAULT_COLUMNS.website, get: (t) => t.website },
+    { table: TIER_VAULT_TABLE, column: TIER_VAULT_COLUMNS.iban, get: (t) => t.iban },
     { table: TIER_VAULT_TABLE, column: TIER_VAULT_COLUMNS.notes, get: (t) => t.notes },
     { table: TIER_PERSON_VAULT_TABLE, column: TIER_PERSON_VAULT_COLUMNS.firstName, get: (t) => t.person?.firstName },
     { table: TIER_PERSON_VAULT_TABLE, column: TIER_PERSON_VAULT_COLUMNS.lastName, get: (t) => t.person?.lastName },
@@ -47,6 +48,7 @@ export async function decryptTierFields(tier: Tier): Promise<Tier> {
         isCipher(tier.email) ||
         isCipher(tier.phone) ||
         isCipher(tier.website) ||
+        isCipher(tier.iban) ||
         isCipher(tier.notes) ||
         isCipher(tier.person?.firstName) ||
         isCipher(tier.person?.lastName) ||
@@ -59,13 +61,14 @@ export async function decryptTierFields(tier: Tier): Promise<Tier> {
         const result = await vault.decrypt(table, column, tier.publicId, value);
         return result.ok ? result.value : value;
     };
-    const [email, phone, website, notes] = await Promise.all([
+    const [email, phone, website, iban, notes] = await Promise.all([
         read(TIER_VAULT_TABLE, TIER_VAULT_COLUMNS.email, tier.email),
         read(TIER_VAULT_TABLE, TIER_VAULT_COLUMNS.phone, tier.phone),
         read(TIER_VAULT_TABLE, TIER_VAULT_COLUMNS.website, tier.website),
+        read(TIER_VAULT_TABLE, TIER_VAULT_COLUMNS.iban, tier.iban ?? null),
         read(TIER_VAULT_TABLE, TIER_VAULT_COLUMNS.notes, tier.notes)
     ]);
-    const next: Tier = { ...tier, email, phone, website, notes };
+    const next: Tier = { ...tier, email, phone, website, iban, notes };
     if (tier.person) {
         const [firstName, lastName] = await Promise.all([
             read(TIER_PERSON_VAULT_TABLE, TIER_PERSON_VAULT_COLUMNS.firstName, tier.person.firstName),
@@ -107,13 +110,15 @@ export async function encryptTierPayload<T extends TierWritePayload>(publicId: s
     if (!(await vault.canEncryptScope('extended'))) return payload;
     const seal = (table: string, column: string, value: string | null | undefined) =>
         isPlain(value) ? vault.encrypt(table, column, publicId, value) : Promise.resolve(value ?? null);
-    const [email, phone, website, notes] = await Promise.all([
+    const [email, phone, website, iban, notes] = await Promise.all([
         seal(TIER_VAULT_TABLE, TIER_VAULT_COLUMNS.email, payload.email),
         seal(TIER_VAULT_TABLE, TIER_VAULT_COLUMNS.phone, payload.phone),
         seal(TIER_VAULT_TABLE, TIER_VAULT_COLUMNS.website, payload.website),
+        seal(TIER_VAULT_TABLE, TIER_VAULT_COLUMNS.iban, payload.iban),
         seal(TIER_VAULT_TABLE, TIER_VAULT_COLUMNS.notes, payload.notes)
     ]);
     const next: T = { ...payload, email, phone, website, notes };
+    if (payload.iban !== undefined) next.iban = iban;
     if (payload.person) {
         const [firstName, lastName] = await Promise.all([
             seal(TIER_PERSON_VAULT_TABLE, TIER_PERSON_VAULT_COLUMNS.firstName, payload.person.firstName),

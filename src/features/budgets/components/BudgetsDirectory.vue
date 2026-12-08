@@ -8,6 +8,7 @@ import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { budgetToFormFields } from '@/features/budgets/payload';
 import { BUDGETS_PATHS, budgetDetailPath, budgetPublicIdFromPath } from '@/features/budgets/paths';
 import {
+    budgetAvailable,
     budgetAvailablePerDay,
     budgetDaysRemaining,
     budgetFilledSegments,
@@ -24,6 +25,7 @@ import { useBudgetsStore } from '@/features/budgets/stores/budgets-store';
 import { BUDGET_NAME_MAX, type Budget, type BudgetPeriode } from '@/features/budgets/types';
 import BudgetListItem from '@/features/budgets/components/list/BudgetListItem.vue';
 import BudgetFormModal from '@/features/budgets/components/modals/BudgetFormModal.vue';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -93,7 +95,7 @@ const overview = computed(() => {
         const global = scoped[0];
         return {
             spent: global.spentAmount,
-            limit: global.limitAmount,
+            limit: budgetAvailable(global),
             remaining: global.remainingAmount,
             percent: global.percentUsed,
             currency,
@@ -102,7 +104,7 @@ const overview = computed(() => {
         };
     }
     const spent = scoped.reduce((sum, budget) => sum + budget.spentAmount, 0);
-    const limit = scoped.reduce((sum, budget) => sum + budget.limitAmount, 0);
+    const limit = scoped.reduce((sum, budget) => sum + budgetAvailable(budget), 0);
     return {
         spent,
         limit,
@@ -122,7 +124,9 @@ const overviewView = computed(() => {
     const filled = budgetFilledSegments(data.percent, GAUGE_SEGMENTS);
     const money = (amount: number) => formatBudgetAmount(amount, data.currency, locale.value);
     return {
-        percentInt: new Intl.NumberFormat(locale.value || undefined, { maximumFractionDigits: 0 }).format(Math.max(0, data.percent)),
+        percentInt: new Intl.NumberFormat(resolveFormatLocale(locale.value), { maximumFractionDigits: 0 }).format(
+            Math.max(0, data.percent)
+        ),
         percentText: formatPercentUsed(data.percent, locale.value),
         segments: Array.from({ length: GAUGE_SEGMENTS }, (_, index) => (over ? 'is-over' : index < filled ? 'is-used' : '')),
         spent: money(data.spent),

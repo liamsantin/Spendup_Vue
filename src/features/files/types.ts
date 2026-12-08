@@ -1,3 +1,4 @@
+import type { FileKind } from '@/features/files/kinds';
 export type FileSource = 'upload';
 export type FileStatus = 'active';
 
@@ -23,6 +24,10 @@ export type FileDto = {
     syncExcluded?: boolean;
     /** Poste qui détient le contenu quand il est `local_only`. */
     localDevice?: FileDeviceRef | null;
+    /** Fichier du dossier du foyer. */
+    isFamily?: boolean;
+    /** L'auteur ou un responsable peut retirer ou modifier un fichier du dossier. */
+    canWithdraw?: boolean;
 };
 
 export type FileContentLocation = 'online' | 'local_only';
@@ -41,6 +46,8 @@ export type RegisterLocalFileRequest = {
     encrypted: boolean;
     publicId?: string;
     syncExcluded?: boolean;
+    /** Type du contenu (`pdf` si absent) : le serveur ne lit pas un fichier gardé sur le poste. */
+    kind?: FileKind;
 };
 
 /** `GET /api/files/changes` : changements depuis `since`, triés par insertion croissante. */
@@ -60,6 +67,8 @@ export type FileListDto = {
 export type ListFilesQuery = {
     page?: number;
     pageSize?: number;
+    /** `foyer` : dossier du foyer. Absent : fichiers personnels. */
+    scope?: 'personnel' | 'foyer';
 };
 
 export type UpdateFileRequest = {
@@ -101,5 +110,7 @@ export const FILE_UPLOAD_FIELD = 'file';
 export const FILE_UPLOAD_ENCRYPTED_FIELD = 'encrypted';
 /** Champ de formulaire `POST /api/files` : identifiant public choisi par le client (désactive la déduplication). */
 export const FILE_UPLOAD_PUBLIC_ID_FIELD = 'publicId';
+/** Champ de formulaire `POST /api/files` : type d'un contenu chiffré (`pdf`, `jpg`, `png`). */
+export const FILE_UPLOAD_KIND_FIELD = 'kind';
 export const FILE_PDF_MIME = 'application/pdf';
 export const FILE_PDF_EXTENSION = 'pdf';

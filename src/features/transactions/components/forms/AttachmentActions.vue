@@ -16,7 +16,8 @@ import { CheckIcon, FilePlusIcon, PlusIcon, SearchIcon, UploadIcon } from 'vue-t
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { displayFileName } from '@/features/files/file-name-display';
 import { fileSizeParts } from '@/features/files/format';
-import { FILE_PDF_MIME, type FileDto } from '@/features/files/types';
+import type { FileDto } from '@/features/files/types';
+import { FILE_UPLOAD_ACCEPT } from '@/features/files/kinds';
 import { TRANSACTION_FILES_MAX } from '@/features/transactions/types';
 
 const props = withDefaults(
@@ -151,7 +152,15 @@ onBeforeUnmount(() => {
 
 <template>
     <div ref="rootRef" class="attach-actions" :class="{ 'attach-actions--menu': menu }">
-        <input ref="inputRef" class="attach-actions__input" type="file" :accept="`${FILE_PDF_MIME},.pdf`" @change="onFileSelected" />
+        <input
+            ref="inputRef"
+            tabindex="-1"
+            aria-hidden="true"
+            class="attach-actions__input"
+            type="file"
+            :accept="FILE_UPLOAD_ACCEPT"
+            @change="onFileSelected"
+        />
 
         <!-- onglet : un bouton « Ajouter », menu ouvert vers la gauche -->
         <div v-if="menu" class="attach-actions__picker">
@@ -348,7 +357,11 @@ onBeforeUnmount(() => {
 .attach-actions__option:hover,
 .attach-actions__option:focus-visible {
     background: var(--soft);
-    outline: none;
+}
+
+.attach-actions__option:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .attach-actions__option span:first-child {
@@ -461,7 +474,11 @@ onBeforeUnmount(() => {
 .attach-actions__file:hover:not(:disabled),
 .attach-actions__file:focus-visible {
     background: var(--soft);
-    outline: none;
+}
+
+.attach-actions__file:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .attach-actions__file:disabled {

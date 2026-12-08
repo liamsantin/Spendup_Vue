@@ -9,6 +9,7 @@ defineProps<{
     pendingEmail: string | null;
     showPasswordField: boolean;
     canUnlinkGoogle: boolean;
+    canUnlinkInfomaniak?: boolean;
     success: string | null;
     error: string | null;
 }>();
@@ -18,6 +19,7 @@ const emit = defineEmits<{
     editEmail: [];
     editPassword: [];
     unlinkGoogle: [];
+    unlinkInfomaniak: [];
     confirmPendingEmail: [];
     dismissSuccess: [];
     dismissError: [];
@@ -94,6 +96,13 @@ const { t } = useI18n();
                 <span>{{ t('accounts.credentials.googleLinked') }}</span>
                 <button type="button" class="su-btn su-btn--danger" @click="emit('unlinkGoogle')">
                     {{ t('accounts.credentials.unlinkGoogle') }}
+                </button>
+            </div>
+
+            <div v-if="canUnlinkInfomaniak" class="is-full account-credentials__google">
+                <span>{{ t('accounts.credentials.infomaniakLinked') }}</span>
+                <button type="button" class="su-btn su-btn--danger" @click="emit('unlinkInfomaniak')">
+                    {{ t('accounts.credentials.unlinkInfomaniak') }}
                 </button>
             </div>
         </div>

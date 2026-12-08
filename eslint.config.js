@@ -3,6 +3,7 @@ import pluginVue from 'eslint-plugin-vue';
 import vueParser from 'vue-eslint-parser';
 import tseslint from 'typescript-eslint';
 import prettierConfig from '@vue/eslint-config-prettier';
+import pluginVueA11y from 'eslint-plugin-vuejs-accessibility';
 
 // Les configs typescript-eslint ciblent `**/*.ts` : on les étend aux SFC `.vue`.
 const withVueFiles = (config) => (config.files?.includes('**/*.ts') ? { ...config, files: [...config.files, '**/*.vue'] } : config);
@@ -28,6 +29,8 @@ export default defineConfig(
     tseslint.configs.recommended.map(withVueFiles),
     // Remet le parser Vue après typescript-eslint (qui l'écrase sinon)
     pluginVue.configs['flat/base'],
+    // Accessibilité WCAG 2.2 AA (conception/WACG) : les régressions sont bloquées au lint.
+    pluginVueA11y.configs['flat/recommended'],
     {
         name: 'app/vue-typescript',
         files: ['**/*.vue'],
@@ -51,7 +54,14 @@ export default defineConfig(
             'comma-dangle': 'off',
             '@typescript-eslint/comma-dangle': 'off',
             // Pages / chrome front (Error, Header, Footer…) — noms intentionnels
-            'vue/multi-word-component-names': 'off'
+            'vue/multi-word-component-names': 'off',
+            // Un champ dans le label OU relié par `for`/`id` suffit (WCAG 1.3.1). `AppSwitch` rend un vrai input.
+            'vuejs-accessibility/label-has-for': ['error', { required: { some: ['nesting', 'id'] }, controlComponents: ['AppSwitch'] }],
+            // click-events-have-key-events / no-static-element-interactions restent en erreur : une zone cliquable
+            // à la souris seule (carte, dépôt, voile) se justifie au cas par cas par un eslint-disable-next-line
+            // qui nomme son équivalent clavier.
+            // Focus sur le premier champ à l'ouverture d'une modale : comportement attendu (APG Dialog).
+            'vuejs-accessibility/no-autofocus': 'off'
         }
     }
 );

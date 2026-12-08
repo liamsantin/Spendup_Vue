@@ -16,6 +16,10 @@ describe('idsFromPath', () => {
             openId: SHELL_NAV_IDS.network,
             activeId: SHELL_NAV_IDS.friends
         });
+        expect(idsFromPath('/app/partages')).toEqual({
+            openId: SHELL_NAV_IDS.network,
+            activeId: SHELL_NAV_IDS.shares
+        });
     });
 
     it('mappe les finances', () => {
@@ -34,6 +38,14 @@ describe('idsFromPath', () => {
         expect(idsFromPath('/app/finances/transactions')).toEqual({
             openId: SHELL_NAV_IDS.finances,
             activeId: SHELL_NAV_IDS.transactions
+        });
+        expect(idsFromPath('/app/finances/mois')).toEqual({
+            openId: SHELL_NAV_IDS.finances,
+            activeId: SHELL_NAV_IDS.month
+        });
+        expect(idsFromPath('/demo/finances/mois')).toEqual({
+            openId: SHELL_NAV_IDS.finances,
+            activeId: SHELL_NAV_IDS.month
         });
         expect(idsFromPath('/app/finances/moyens-de-paiement')).toEqual({
             openId: SHELL_NAV_IDS.finances,
@@ -69,12 +81,16 @@ describe('idsFromPath', () => {
             openId: SHELL_NAV_IDS.network,
             activeId: SHELL_NAV_IDS.friends
         });
-        expect(idsFromPath('/app/analyses/impots')).toEqual({
-            openId: SHELL_NAV_IDS.analytics,
+        expect(idsFromPath('/app/foyer/rejoindre/SACHA234')).toEqual({
+            openId: SHELL_NAV_IDS.network,
+            activeId: SHELL_NAV_IDS.household
+        });
+        expect(idsFromPath('/app/planning/impots')).toEqual({
+            openId: SHELL_NAV_IDS.planning,
             activeId: SHELL_NAV_IDS.tax
         });
-        expect(idsFromPath('/demo/analyses/impots/abc')).toEqual({
-            openId: SHELL_NAV_IDS.analytics,
+        expect(idsFromPath('/demo/planning/impots/abc')).toEqual({
+            openId: SHELL_NAV_IDS.planning,
             activeId: SHELL_NAV_IDS.tax
         });
     });
@@ -136,6 +152,18 @@ describe('idsFromPath', () => {
         });
     });
 
+    it('mappe le dossier pour les proches (app et démo)', () => {
+        expect(idsFromPath('/app/planning/dossier-proches')).toEqual({
+            openId: SHELL_NAV_IDS.planning,
+            activeId: SHELL_NAV_IDS.legacy
+        });
+        expect(idsFromPath('/demo/planning/dossier-proches')).toEqual({
+            openId: SHELL_NAV_IDS.planning,
+            activeId: SHELL_NAV_IDS.legacy
+        });
+        expect(SHELL_NAV_IDS.legacy).toBe('legacy');
+    });
+
     it('mappe les pages paramètres', () => {
         expect(idsFromPath(SETTINGS_PATHS.account)).toEqual({
             openId: SHELL_NAV_IDS.settings,
@@ -144,6 +172,10 @@ describe('idsFromPath', () => {
         expect(idsFromPath(SETTINGS_PATHS.preferences)).toEqual({
             openId: SHELL_NAV_IDS.settings,
             activeId: SHELL_NAV_IDS.preferences
+        });
+        expect(idsFromPath(SETTINGS_PATHS.calendar)).toEqual({
+            openId: SHELL_NAV_IDS.settings,
+            activeId: SHELL_NAV_IDS.calendarSettings
         });
         expect(idsFromPath(SETTINGS_PATHS.notifications)).toEqual({
             openId: SHELL_NAV_IDS.settings,

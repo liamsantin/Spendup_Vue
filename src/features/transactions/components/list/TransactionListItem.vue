@@ -107,6 +107,7 @@ function onActivate(event: MouseEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- ligne cliquable à la souris ; au clavier, le bouton Modifier -->
     <div
         class="transaction-list-item tx-row"
         :class="{ 'is-editable': canWrite && !acting, 'is-selectable': selectable }"
@@ -464,7 +465,11 @@ function onActivate(event: MouseEvent) {
 .tx-row-menu__item:hover:not(:disabled),
 .tx-row-menu__item:focus-visible {
     background: var(--soft);
-    outline: none;
+}
+
+.tx-row-menu__item:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .tx-row-menu__item.is-danger {

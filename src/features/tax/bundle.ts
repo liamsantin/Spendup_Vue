@@ -1,7 +1,8 @@
 import type { ComposerTranslation } from 'vue-i18n';
-import { loadReadablePdf } from '@/features/files/content';
+import { loadReadableFile, readableKind } from '@/features/files/content';
 import { taxApi } from '@/features/tax/api';
 import type { TaxReturn } from '@/features/tax/types';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import { isCipher } from '@/features/vault/crypto';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
@@ -49,7 +50,7 @@ export function bundlePlan(tax: TaxReturn): BundleItem[] {
     const width = Math.max(2, String(sorted.length).length);
     return sorted.map((doc, index) => {
         const lineLabel = doc.lineCode ? (labels.get(doc.lineCode) ?? doc.label) : null;
-        const base = doc.fileName.replace(/\.pdf$/i, '');
+        const base = doc.fileName.replace(/\.(pdf|jpe?g|png|heic|heif)$/i, '');
         const number = String(index + 1).padStart(width, '0');
         const name = safeFileName(`${number} - ${lineLabel ?? 'Dossier'} - ${base}`);
         return { name: `${name}.pdf`, filePublicId: doc.filePublicId, lineLabel, fileName: doc.fileName };
@@ -59,7 +60,11 @@ export function bundlePlan(tax: TaxReturn): BundleItem[] {
 /** Sommaire texte : pièces incluses, pièces attendues non reçues, pièces qui n'ont pas pu être ajoutées. */
 export function bundleSummary(tax: TaxReturn, plan: BundleItem[], skipped: string[], t: ComposerTranslation, now: Date): string {
     const title = tax.name?.trim() ? `${tax.name.trim()} · ${tax.year} · ${tax.canton}` : `${tax.year} · ${tax.canton}`;
-    const out = [t('taxPage.bundle.summaryTitle', { title }), t('taxPage.bundle.generated', { date: now.toLocaleDateString() }), ''];
+    const out = [
+        t('taxPage.bundle.summaryTitle', { title }),
+        t('taxPage.bundle.generated', { date: now.toLocaleDateString(resolveFormatLocale()) }),
+        ''
+    ];
     out.push(t('taxPage.bundle.files'));
     if (plan.length) for (const item of plan) out.push(`  ${item.name}`);
     else out.push(`  ${t('taxPage.bundle.none')}`);
@@ -106,8 +111,10 @@ export async function buildTaxBundle(tax: TaxReturn, t: ComposerTranslation, now
     const skipped: string[] = [];
     for (const item of plan) {
         try {
-            const blob = await loadReadablePdf(item.filePublicId);
-            entries.push({ name: item.name, data: new Uint8Array(await blob.arrayBuffer()) });
+            const blob = await loadReadableFile(item.filePublicId);
+            // le plan nomme en `.pdf` ; une photo garde son extension
+            const name = item.name.replace(/\.pdf$/, `.${readableKind(blob)}`);
+            entries.push({ name, data: new Uint8Array(await blob.arrayBuffer()) });
         } catch (e) {
             skipped.push(`${item.name} : ${getErrorMessage(AppError.fromUnknown(e))}`);
         }

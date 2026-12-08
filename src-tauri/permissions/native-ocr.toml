@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-native-ocr"
+description = "Allow reading image text with the operating system engine (on-device, grayscale pixels only)"
+commands.allow = ["ocr_native_info", "ocr_native_read"]

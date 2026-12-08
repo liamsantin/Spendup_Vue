@@ -1,4 +1,5 @@
 mod local_files;
+mod native_ocr;
 
 use std::io::{Read, Write};
 use std::net::TcpListener;
@@ -368,6 +369,7 @@ pub fn run() {
             oauth_loopback_wait,
             oauth_loopback_cancel,
             google_exchange_code,
+            local_files::local_files_bind_session,
             local_files::local_files_get_root,
             local_files::local_files_pick_root,
             local_files::local_files_set_root,
@@ -379,7 +381,9 @@ pub fn run() {
             local_files::local_files_delete,
             local_files::local_files_purge_trash,
             local_files::local_files_read_index,
-            local_files::local_files_write_index
+            local_files::local_files_write_index,
+            native_ocr::ocr_native_info,
+            native_ocr::ocr_native_read
         ])
         .setup(|app| {
             #[cfg(any(windows, target_os = "linux"))]
@@ -389,6 +393,7 @@ pub fn run() {
             }
             app.manage(OauthState::default());
             app.manage(local_files::PickedRoot::default());
+            app.manage(local_files::SessionAccount::default());
             Ok(())
         })
         .run(tauri::generate_context!())

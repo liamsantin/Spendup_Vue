@@ -107,6 +107,14 @@ const maxDate = useTodayYmd(timeZone);
 
 const formAmount = computed(() => parseAccountAmount(form.amount.trim()) ?? live.value?.amount ?? null);
 
+/** Origine de la catégorie proposée : règle de la personne, sinon historique. */
+const categoryHint = computed(() => {
+    const line = live.value;
+    if (!line?.categorySuggested || line.categoryPublicId !== form.categoryPublicId) return undefined;
+    const rule = line.categorizationRule;
+    return rule ? t('importsPage.lines.edit.ruleHint', { name: rule.name }) : t('importsPage.lines.edit.suggestedHint');
+});
+
 const categoryItems = computed(() => {
     const amount = formAmount.value;
     const items: { title: string; value: string; indent?: number }[] = [{ title: t('importsPage.lines.edit.noCategory'), value: '' }];
@@ -464,12 +472,8 @@ const categoryDefaultType = computed(() => ((formAmount.value ?? 0) >= 0 ? 'reve
                     hide-details="auto"
                     :error="!!fieldErrors.categoryPublicId || isFaulty('category')"
                     :error-messages="fieldErrors.categoryPublicId || undefined"
-                    :hint="
-                        live.categorySuggested && live.categoryPublicId === form.categoryPublicId
-                            ? t('importsPage.lines.edit.suggestedHint')
-                            : undefined
-                    "
-                    :persistent-hint="live.categorySuggested && live.categoryPublicId === form.categoryPublicId"
+                    :hint="categoryHint"
+                    :persistent-hint="!!categoryHint"
                     searchable
                     :search-placeholder="t('importsPage.lines.edit.categorySearch')"
                     :create-label="t('importsPage.lines.edit.createCategoryNew')"

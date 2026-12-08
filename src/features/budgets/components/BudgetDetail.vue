@@ -26,6 +26,7 @@ import BudgetLinkTransactionsModal from '@/features/budgets/components/modals/Bu
 import { transactionFormFieldsWithCategory } from '@/features/budgets/link-transactions';
 import LinkedTransactionsPanel from '@/features/transactions/components/LinkedTransactionsPanel.vue';
 import type { Transaction } from '@/features/transactions/types';
+import { userCurrency } from '@/features/user-settings/display-preferences';
 
 export type BudgetDetailTab = 'informations' | 'transactions';
 
@@ -60,7 +61,7 @@ async function onLinked() {
 }
 
 const budget = computed(() => store.findByPublicId(props.budgetPublicId));
-const money = (amount: number) => formatBudgetAmount(amount, budget.value?.currency ?? 'CHF', locale.value);
+const money = (amount: number) => formatBudgetAmount(amount, budget.value?.currency ?? userCurrency(), locale.value);
 
 const overspent = computed(() => !!budget.value && isBudgetOverspent(budget.value));
 const schedule = computed(() => (budget.value ? budgetScheduleStatus(budget.value) : null));
@@ -78,8 +79,20 @@ const stateNote = computed(() => {
 const figures = computed(() => {
     const current = budget.value;
     if (!current) return [];
+    const carried = current.isCurrent ? (current.carriedAmount ?? 0) : 0;
     return [
         { id: 'limit', label: t('budgetsPage.overview.budget'), value: money(current.limitAmount), tone: '' },
+        // report (lot 3d) : seulement s'il change le disponible de la période
+        ...(carried !== 0
+            ? [
+                  {
+                      id: 'carried',
+                      label: t('budgetsPage.overview.carried'),
+                      value: `${carried > 0 ? '+' : '−'}${money(Math.abs(carried))}`,
+                      tone: carried < 0 ? 'su-over' : ''
+                  }
+              ]
+            : []),
         { id: 'spent', label: t('budgetsPage.overview.spent'), value: money(current.spentAmount), tone: '' },
         {
             id: 'remaining',
@@ -114,6 +127,18 @@ const facts = computed(() => {
         { id: 'start', label: field('startDate'), value: formatCalendarDate(current.startDate, locale.value) }
     ];
     if (current.endDate) list.push({ id: 'end', label: field('endDate'), value: formatCalendarDate(current.endDate, locale.value) });
+    const rollover = current.rollover ?? 'aucun';
+    list.push({
+        id: 'rollover',
+        label: field('rollover'),
+        value:
+            rollover !== 'aucun' && current.rolloverSince
+                ? t('budgetsPage.detail.rolloverSince', {
+                      mode: t(`budgetsPage.rollovers.${rollover}`),
+                      date: formatCalendarDate(current.rolloverSince, locale.value)
+                  })
+                : t(`budgetsPage.rollovers.${rollover}`)
+    });
     list.push({ id: 'active', label: field('isActive'), value: current.isActive ? t('common.yes') : t('common.no') });
     return list;
 });

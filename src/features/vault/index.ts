@@ -12,7 +12,7 @@ export {
     vaultFieldScope
 } from '@/features/vault/catalog';
 export type { VaultFieldSpec, VaultTableName } from '@/features/vault/catalog';
-export { decryptFileBytes, decryptPdfBlob, encryptFileBytes, encryptPdfFile, looksLikePdf } from '@/features/vault/file-content';
+export { decryptFileBytes, decryptFileBlob, encryptFileBytes, encryptUploadFile, looksLikePdf } from '@/features/vault/file-content';
 export { generatePublicId, isConflictError, isValidPublicId, withFreshPublicId } from '@/features/vault/public-id';
 export { useVaultSecret } from '@/features/vault/composables/useVaultSecret';
 export type { VaultSecretKind } from '@/features/vault/composables/useVaultSecret';

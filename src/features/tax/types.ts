@@ -142,6 +142,10 @@ export interface TaxReturn {
     profile: TaxProfileInfo | null;
     /** Profil de l'impôt fédéral direct (`CH`). */
     federalProfile: TaxProfileInfo | null;
+    /** `pending`, `accepted`, `refused`, `frozen`, ou absent pour une déclaration personnelle. */
+    joint?: string | null;
+    /** Utilisateur désigné comme second adulte. */
+    partnerPublicId?: string | null;
 }
 
 /** Profil cantonal (ou fédéral) retenu pour une déclaration. */
@@ -191,6 +195,8 @@ export interface TaxReturnListItem {
     checklistTotal: number;
     /** Déposée (même archivée ensuite) : montants verrouillés. */
     locked: boolean;
+    joint?: string | null;
+    partnerPublicId?: string | null;
 }
 
 export interface TaxReturnListResult {
@@ -205,6 +211,8 @@ export type TaxSuggestionSource = 'recurringIncome' | 'recurringExpense' | 'tran
 export interface TaxSuggestionSourceItem {
     publicId: string;
     name: string;
+    /** Sorte de fiche (`account`, `asset`, `liability`, `transaction`) quand une ligne mêle plusieurs sortes d'éléments. */
+    kind?: TaxSuggestionSource | null;
 }
 
 /**
@@ -255,7 +263,7 @@ export interface TaxPillar3aContribution {
     basis: 'account' | 'nature';
 }
 
-/** Plafond issu d'un profil cantonal relu ; `remaining` est le reste avant ce plafond (information, pas une déduction). */
+/** Plafond 3a (profil cantonal relu ou plafond fédéral) ; `remaining` est le reste avant ce plafond (information, pas une déduction). */
 export interface TaxPillar3aLimit {
     appliesTo: string;
     maxAmount: number | null;
@@ -293,6 +301,12 @@ export interface TaxThemeTransaction {
     label: string;
     date: string;
     amount: number;
+    /** Organisme payé (dons), si la dépense est liée à un tiers. */
+    tierName?: string | null;
+    /** Enfant gardé (nature « garde »). */
+    beneficiary?: string | null;
+    /** Reçu attendu : organisme éligible dont les dons de l’année atteignent le seuil. */
+    receiptExpected?: boolean;
 }
 
 /** Un thème : sa nature, la ligne qu'il alimente, le total de l'année et la pièce attendue. */
@@ -302,6 +316,8 @@ export interface TaxTheme {
     total: number;
     transactions: TaxThemeTransaction[];
     documentExpected: string | null;
+    /** Totaux par enfant (garde seulement). */
+    beneficiaries?: { name: string | null; total: number }[] | null;
 }
 
 /** Dons, garde, pensions, formation, transports et frais professionnels de l'année. */
@@ -331,7 +347,10 @@ export interface TaxMedical {
     unlinkedReimbursements: { transactionPublicId: string; label: string; date: string; amount: number }[];
 }
 
-/** « 3a de l'année » : versé, plafonds du canton (vides tant que le profil n'est pas relu) et versements. */
+/**
+ * « 3a de l'année » : versé, plafonds et versements. Plafonds du profil relu du canton (`canton`), sinon plafonds
+ * fédéraux du catalogue des paramètres légaux (`federal`) ; vides si l'année n'y figure pas.
+ */
 export interface TaxPillar3a {
     year: number;
     canton: string;
@@ -340,6 +359,7 @@ export interface TaxPillar3a {
     limitsAvailable: boolean;
     limits: TaxPillar3aLimit[];
     contributions: TaxPillar3aContribution[];
+    limitsOrigin?: 'canton' | 'federal' | null;
 }
 
 export interface TaxReturnCreated {

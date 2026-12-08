@@ -4,7 +4,11 @@ import AnnounceBar from '@/components/frontpages/layout/AnnounceBar.vue';
 import Header from '@/components/frontpages/layout/Header.vue';
 import Footer from '@/components/frontpages/layout/Footer.vue';
 import LegalToc from '@/components/frontpages/legal/LegalToc.vue';
+import LegalLanguageNotice from '@/components/frontpages/legal/LegalLanguageNotice.vue';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import { LEGAL_LAST_UPDATE, LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
+
+const operator = LEGAL_OPERATOR;
 </script>
 
 <template>
@@ -16,6 +20,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
             <v-container class="max-width-1218">
                 <div class="legal-hero__icon"><FileTextIcon size="30" stroke-width="1.5" /></div>
                 <span class="legal-kicker">Accès et utilisation de Spend.Up</span>
+                <LegalLanguageNotice />
                 <h1 class="textPrimary">Conditions d’utilisation</h1>
                 <p class="text-medium-emphasis">
                     Les règles essentielles pour utiliser Spend.Up de manière sûre, responsable et transparente.
@@ -27,7 +32,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
             </v-container>
         </section>
 
-        <main class="legal-main">
+        <div class="legal-main">
             <v-container class="max-width-1218 terms-body">
                 <LegalToc />
                 <div class="legal-intro">
@@ -48,6 +53,10 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                         Spend.Up est un outil de suivi. Il ne fournit aucun conseil financier, fiscal ou juridique, et n’exécute aucune
                         opération bancaire.
                     </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        Spend.Up est édité par {{ operator.name }}, à {{ operator.city }} ({{ operator.country }}), ci-après « l’éditeur ».
+                        Ses coordonnées complètes figurent dans les <RouterLink to="/mentions-legales">Mentions légales</RouterLink>.
+                    </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         En utilisant le service, vous acceptez les présentes conditions d’utilisation.
                     </p>
@@ -58,7 +67,8 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">2. Création et gestion du compte</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        L’utilisation de Spend.Up nécessite un compte, créé avec une adresse e-mail et un mot de passe, ou avec Google.
+                        L’utilisation de Spend.Up nécessite un compte, créé avec une adresse e-mail et un mot de passe, ou avec Google ou
+                        Infomaniak.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">Vous vous engagez à :</p>
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">
@@ -97,8 +107,8 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                         exactitude.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Elles sont hébergées en Suisse et traitées uniquement pour faire fonctionner le service, conformément à la loi
-                        fédérale sur la protection des données (nLPD). Le détail figure sur la page
+                        Elles sont hébergées en Suisse et traitées uniquement pour fournir le service, conformément à la loi fédérale sur la
+                        protection des données (nLPD). Le détail figure sur la page
                         <router-link to="/protection-des-donnees">Protection des données</router-link>.
                     </p>
                 </section>
@@ -153,7 +163,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">8. Suspension ou suppression du compte</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Vous pouvez supprimer votre compte à tout moment, dans Réglages, Compte. La suppression est définitive.
+                        Vous pouvez supprimer votre compte à tout moment, dans Paramètres, Compte. La suppression est définitive.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         L’éditeur se réserve le droit de suspendre ou de supprimer un compte en cas :
@@ -170,10 +180,14 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">9. Limitation de responsabilité</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">Spend.Up est fourni « en l’état ».</p>
-                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Dans les limites autorisées par la loi, l’éditeur ne peut être tenu responsable des dommages indirects, pertes de
                         données, pertes financières ou interruptions d’activité résultant de l’utilisation du service, ni des décisions
                         prises sur la base des informations qui y figurent.
+                    </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
+                        Cette limitation ne s’applique pas aux dommages causés intentionnellement ou par une faute grave de l’éditeur (art.
+                        100 du Code des obligations).
                     </p>
                 </section>
 
@@ -185,20 +199,36 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                         Ces conditions peuvent être modifiées pour tenir compte de l’évolution du service, des exigences légales ou des
                         améliorations de sécurité.
                     </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        Un changement important vous est annoncé par e-mail au moins 30 jours avant d’entrer en vigueur. Pendant ce délai,
+                        vous pouvez supprimer votre compte si vous ne l’acceptez pas.
+                    </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Continuer à utiliser Spend.Up après leur publication vaut acceptation des nouvelles conditions.
+                        Continuer à utiliser Spend.Up après l’entrée en vigueur vaut acceptation des nouvelles conditions.
+                    </p>
+                </section>
+
+                <v-divider class="my-10" />
+
+                <section class="mb-10">
+                    <h2 class="text-h5 font-weight-bold textPrimary mb-4">11. Droit applicable et for</h2>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">Les présentes conditions sont soumises au droit suisse.</p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
+                        Le for est au domicile de l’éditeur, à {{ operator.city }} (canton du Jura). Si vous utilisez Spend.Up à titre
+                        privé, vous pouvez aussi agir devant le tribunal de votre domicile, et les règles impératives de protection des
+                        consommateurs de votre pays de résidence restent réservées.
                     </p>
                 </section>
 
                 <v-divider class="my-10" />
 
                 <section class="mb-4">
-                    <h2 class="text-h5 font-weight-bold textPrimary mb-4">11. Contact</h2>
+                    <h2 class="text-h5 font-weight-bold textPrimary mb-4">12. Contact</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Pour toute question sur ces conditions, écrivez-nous depuis la page
-                        <router-link to="/contact">Contact</router-link>.
+                        Pour toute question sur ces conditions, écrivez à <a :href="`mailto:${operator.email}`">{{ operator.email }}</a> ou
+                        depuis la page <router-link to="/contact">Contact</router-link>.
                     </p>
-                    <p class="text-body-1 font-weight-bold textPrimary mb-0">Dernière mise à jour : novembre 2026</p>
+                    <p class="text-body-1 font-weight-bold textPrimary mb-0">Dernière mise à jour : {{ LEGAL_LAST_UPDATE }}</p>
                 </section>
 
                 <div class="d-flex flex-wrap ga-3 mt-12">
@@ -206,7 +236,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
                     <v-btn variant="outlined" color="primary" class="text-none" to="/">Retour à l’accueil</v-btn>
                 </div>
             </v-container>
-        </main>
+        </div>
 
         <Footer />
     </div>

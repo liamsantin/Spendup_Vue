@@ -24,6 +24,22 @@ export type NotificationType =
     | 'sharedDebtSettled'
     | 'sharedDebtCanceled'
     | 'taxDeadline'
+    | 'taxJointInvite'
+    | 'aidReminder'
+    /** Échéance de charge réglée plus cher que prévu (lot 3e). */
+    | 'recurringPriceIncrease'
+    /** Carte qui expire dans les 30 jours (lot 3e). */
+    | 'paymentMethodExpiring'
+    | 'familyInvitation'
+    | 'familyInvitationAnswered'
+    | 'familyMemberJoined'
+    | 'familyMemberLeft'
+    | 'familyMemberRemoved'
+    | 'familyRoleChanged'
+    | 'familyOwnershipTransferred'
+    | 'familyDissolved'
+    | 'familyPlanLapsed'
+    | 'familyPlanReadOnly'
     | 'other'
     | (string & {});
 

@@ -33,6 +33,12 @@ export const accountsApi = {
         return fetchWrapper.put(`/api/accounts/${encodeURIComponent(publicId)}`, body) as Promise<Account>;
     },
 
+    /** Met un compte personnel en commun. `recurrences` convertit ou détache chaque récurrence qui le retient. */
+    moveToFamily(publicId: string, recurrences?: { publicId: string; action: 'convertir' | 'detacher' }[]) {
+        const body = recurrences?.length ? { recurrences } : undefined;
+        return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/family`, body) as Promise<Account>;
+    },
+
     setPrimary(publicId: string) {
         return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/primary`) as Promise<Account>;
     },

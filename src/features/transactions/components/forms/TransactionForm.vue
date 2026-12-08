@@ -5,7 +5,7 @@
 /* eslint-disable vue/no-mutating-props -- shared reactive form owned by parent */
 defineOptions({ name: 'TransactionForm' });
 
-import { computed, ref } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
@@ -23,6 +23,10 @@ import { useUserSettingsStore } from '@/features/user-settings';
 import { useTodayYmd } from '@/utils/helpers/today';
 import { TRANSACTION_LABEL_MAX, type TransactionType } from '@/features/transactions/types';
 import type { TransactionFormFields } from '@/features/transactions/payload';
+import { userCurrency } from '@/features/user-settings/display-preferences';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 export type TransactionFormFieldErrors = {
     type?: string | null;
@@ -108,7 +112,7 @@ const canCreatePaymentMethod = computed(() => {
 /** Devise affichée en suffixe gris du champ montant : celle du compte choisi (CHF par défaut). */
 const amountCurrency = computed(() => {
     const account = accountsStore.accounts.find((item) => item.publicId === props.form.accountPublicId);
-    return account?.currency ?? 'CHF';
+    return account?.currency ?? userCurrency();
 });
 
 const recurrenceAmountHint = computed(() => {
@@ -265,12 +269,13 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showOperation" class="tx-form__row">
-            <label class="tx-form__label">
+            <label :for="`${fieldId}-operation-date`" class="tx-form__label">
                 {{ t('transactionsPage.form.fields.operationDate') }}
                 <span class="tx-form__req" aria-hidden="true">*</span>
             </label>
             <div class="tx-form__field">
                 <AppDatePicker
+                    :id="`${fieldId}-operation-date`"
                     v-model="operationDateModel"
                     color="primary"
                     hide-details="auto"
@@ -281,11 +286,12 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showOperation" class="tx-form__row">
-            <label class="tx-form__label">
+            <label :for="`${fieldId}-value-date`" class="tx-form__label">
                 {{ t('transactionsPage.form.fields.valueDate') }}
             </label>
             <div class="tx-form__field">
                 <AppDatePicker
+                    :id="`${fieldId}-value-date`"
                     v-model="valueDateModel"
                     color="primary"
                     hide-details="auto"
@@ -363,11 +369,11 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showClassification" class="tx-form__row">
-            <label class="tx-form__label">
+            <label :for="`${fieldId}-tags`" class="tx-form__label">
                 {{ t('transactionsPage.form.fields.tags') }}
             </label>
             <div class="tx-form__field">
-                <TagPicker v-model="form.tagPublicIds" :hint="tagsHint" />
+                <TagPicker :id="`${fieldId}-tags`" v-model="form.tagPublicIds" :hint="tagsHint" />
             </div>
         </div>
         <div v-if="showClassification" class="tx-form__row">

@@ -1,9 +1,11 @@
-import { formatAccountBalance, formatSwissNumber, SWISS_MINUS } from '@/features/accounts/format';
+import { formatAccountBalance, SWISS_MINUS, splitAmountParts, withAmountSign } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
+import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 import type {
     NetWorthBucket,
     NetWorthEvolutionPoint,
     NetWorthExcluded,
+    NetWorthHousehold,
     NetWorthLastSnapshot,
     NetWorthOverview,
     NetWorthSnapshot,
@@ -32,7 +34,7 @@ export function formatCalendarDate(value: string | null | undefined, locale?: st
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
     if (!match) return value;
     const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
-    return new Intl.DateTimeFormat(locale || undefined, { dateStyle: 'medium' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium' }).format(date);
 }
 
 /** « oct. 26 » — libellé d’axe pour une période `yyyy-MM-dd`. */
@@ -40,7 +42,7 @@ export function monthLabel(periode: string, locale?: string): string {
     const match = /^(\d{4})-(\d{2})/.exec(periode.trim());
     if (!match) return periode;
     const date = new Date(Number(match[1]), Number(match[2]) - 1, 1, 12);
-    return new Intl.DateTimeFormat(locale || undefined, { month: 'short', year: '2-digit' }).format(date);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { month: 'short', year: '2-digit' }).format(date);
 }
 
 // ── normalisation des réponses API ───────────────────────────────────────────
@@ -97,7 +99,7 @@ export function normalizeOverview(raw: Partial<NetWorthOverview> | null | undefi
     const source = raw ?? {};
     const friends = (source.friendsBalance ?? {}) as Partial<NetWorthOverview['friendsBalance']>;
     return {
-        currency: toText(source.currency, 'CHF'),
+        currency: toText(source.currency, userCurrency()),
         asOf: toText(source.asOf),
         totalAccounts: toNumber(source.totalAccounts),
         totalAssets: toNumber(source.totalAssets),
@@ -110,7 +112,25 @@ export function normalizeOverview(raw: Partial<NetWorthOverview> | null | undefi
         liabilitiesByType: normalizeBuckets(source.liabilitiesByType),
         friendsBalance: { receivable: toNumber(friends.receivable), payable: toNumber(friends.payable) },
         excluded: normalizeExcluded(source.excluded),
-        lastSnapshot: normalizeLastSnapshot(source.lastSnapshot)
+        lastSnapshot: normalizeLastSnapshot(source.lastSnapshot),
+        household: normalizeHousehold(source.household)
+    };
+}
+
+function normalizeHousehold(raw: NetWorthHousehold | null | undefined): NetWorthHousehold | null {
+    if (!raw || typeof raw !== 'object') return null;
+    return {
+        currency: toText(raw.currency, userCurrency()),
+        totalAccounts: toNumber(raw.totalAccounts),
+        totalAssets: toNumber(raw.totalAssets),
+        totalLiabilities: toNumber(raw.totalLiabilities),
+        netWorth: toNumber(raw.netWorth),
+        investments: toNumber(raw.investments),
+        investmentsWithoutQuote: toNumber(raw.investmentsWithoutQuote),
+        accountsByType: normalizeBuckets(raw.accountsByType),
+        assetsByType: normalizeBuckets(raw.assetsByType),
+        liabilitiesByType: normalizeBuckets(raw.liabilitiesByType),
+        excluded: normalizeExcluded(raw.excluded)
     };
 }
 
@@ -125,7 +145,7 @@ export function normalizeSnapshot(raw: Partial<NetWorthSnapshot> | null | undefi
         monthlyIncome: toNumber(source.monthlyIncome),
         monthlyExpenses: toNumber(source.monthlyExpenses),
         savingsRate: toNullableNumber(source.savingsRate),
-        currency: toText(source.currency, 'CHF'),
+        currency: toText(source.currency, userCurrency()),
         computedAt: toText(source.computedAt)
     };
 }
@@ -158,24 +178,20 @@ export type HeroAmountParts = {
 /** Chiffre héros `su-hero-num` : entier en grand, décimales et devise en petit gris. */
 export function splitHeroAmount(amount: number, currency: string, locale?: string): HeroAmountParts {
     void locale;
-    const digits = formatSwissNumber(Math.abs(amount));
-    const dot = digits.lastIndexOf('.');
-    const main = dot >= 0 ? digits.slice(0, dot) : digits;
-    const decimals = dot >= 0 ? digits.slice(dot) : null;
-    return { sign: amount < 0 ? SWISS_MINUS : '', main, decimals, currency };
+    return { ...splitAmountParts(amount), currency };
 }
 
 /** « +1’200.00 CHF » / « −350.00 CHF » ; zéro sans signe. */
 export function formatSignedDelta(amount: number, currency: string, locale?: string): string {
     const text = formatNetWorthAmount(Math.abs(amount), currency, locale);
-    if (amount > 0) return `+${text}`;
-    if (amount < 0) return `${SWISS_MINUS}${text}`;
+    if (amount > 0) return withAmountSign('+', text);
+    if (amount < 0) return withAmountSign(SWISS_MINUS, text);
     return text;
 }
 
 /** « 12.5 % » — un chiffre après la virgule au plus. */
 export function formatPercent(value: number, locale?: string): string {
-    return `${new Intl.NumberFormat(locale || undefined, { maximumFractionDigits: 1, minimumFractionDigits: 0 }).format(value)} %`;
+    return `${new Intl.NumberFormat(resolveFormatLocale(locale), { maximumFractionDigits: 1, minimumFractionDigits: 0 }).format(value)} %`;
 }
 
 // ── courbe d’évolution ───────────────────────────────────────────────────────

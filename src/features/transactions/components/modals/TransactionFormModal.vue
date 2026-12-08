@@ -10,6 +10,10 @@ import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import TransactionReimbursements from '@/features/transactions/components/forms/TransactionReimbursements.vue';
+import TransactionInternalTransfer from '@/features/transactions/components/forms/TransactionInternalTransfer.vue';
+import TransactionSplit from '@/features/transactions/components/forms/TransactionSplit.vue';
+import type { TransactionSplitResult } from '@/features/transactions/split';
+import { TransactionBudgetEvents } from '@/features/calendar';
 import TransactionTaxNature from '@/features/transactions/components/forms/TransactionTaxNature.vue';
 import { resolveTaxNature, type SetTransactionTaxNaturePayload } from '@/features/transactions/tax-nature';
 import { categorySelectItems } from '@/features/categories/payload';
@@ -52,7 +56,17 @@ import TransactionFilePreviewModal from '@/features/transactions/components/moda
 import { useFilesStore } from '@/features/files/stores/files-store';
 import { isQuotaExceededMessage, wouldExceedQuota } from '@/features/files/format';
 import type { FileDto } from '@/features/files/types';
-import { validatePdfFile } from '@/features/files/validate-upload';
+import RuleFormModal from '@/features/categorization-rules/components/RuleFormModal.vue';
+import type { RuleSeed } from '@/features/categorization-rules/payload';
+import { prepareUploadFile } from '@/features/files/validate-upload';
+import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
+import { useReceiptReading } from '@/features/ocr/useReceiptReading';
+import { useDocumentReading } from '@/features/ocr/useDocumentReading';
+import { readBenefitStatement, type BenefitStatementReading } from '@/features/ocr/readers/benefit-statement';
+import { transactionsApi } from '@/features/transactions/api';
+import { receiptMismatch, receiptPaymentMethod, receiptSplitRows } from '@/features/transactions/receipt-proposal';
+import type { ReceiptSuggestion } from '@/features/transactions/types';
+import type { ReceiptLine } from '@/features/ocr/receipt-parse';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -99,6 +113,13 @@ function todayForUser(): string {
 
 const isEdit = ref(false);
 const editTransaction = ref<Transaction | null>(null);
+const ruleOpen = ref(false);
+/** « Ranger toutes celles-ci pareil » : règle pré-remplie depuis la transaction ouverte (libellé, catégorie, tier). */
+const ruleSeed = computed<RuleSeed | null>(() => {
+    const tx = editTransaction.value;
+    if (!tx) return null;
+    return { label: tx.label, type: tx.type, categoryPublicId: tx.categoryPublicId, tierPublicId: tx.tierPublicId };
+});
 const recurrencePlannedAmount = computed(() =>
     editTransaction.value ? plannedAmountForRecurrenceTransaction(editTransaction.value) : null
 );
@@ -171,7 +192,14 @@ const paymentMethodItems = computed(() => {
 
 // arbre complet filtré ici : le formulaire ne change plus la liste active du store (filtres de la page derrière)
 const categoryItems = computed(() => {
-    const roots = filterCategoryTreeByType(categoriesStore.tree, form.type);
+    const familyOnly = sourceAccount.value?.isFamily === true;
+    const scoped = categoriesStore.tree
+        .filter((item) => (item.isFamily === true) === familyOnly)
+        .map((item) => ({
+            ...item,
+            children: item.children.filter((child) => (child.isFamily === true) === familyOnly)
+        }));
+    const roots = filterCategoryTreeByType(scoped, form.type);
     const items = categorySelectItems(roots, { noneTitle: t('transactionsPage.form.noCategory') });
     const selected = form.categoryPublicId;
     if (selected && !items.some((item) => item.value === selected)) {
@@ -180,6 +208,27 @@ const categoryItems = computed(() => {
     }
     return items;
 });
+
+/**
+ * Catégorie de dépense proposée par les réglages (`defaultExpenseCategoryPublicId`), si elle existe encore parmi les
+ * catégories de dépense ; sinon rien.
+ */
+function settingsExpenseCategory(): string {
+    const id = userSettings.current.defaultExpenseCategoryPublicId?.trim();
+    if (!id) return '';
+    const items = categorySelectItems(filterCategoryTreeByType(categoriesStore.tree, 'depense'));
+    return items.some((item) => item.value === id) ? id : '';
+}
+
+/**
+ * Nouvelle transaction sans moyen de paiement : celui des réglages (`defaultPaymentMethodPublicId`) s'il est actif sur le
+ * compte choisi.
+ */
+function applySettingsPaymentMethod() {
+    if (isEdit.value || form.paymentMethodPublicId) return;
+    const id = userSettings.current.defaultPaymentMethodPublicId?.trim();
+    if (id && paymentMethodItems.value.some((item) => item.value === id)) form.paymentMethodPublicId = id;
+}
 
 /** Modèles du type et du compte choisis : seuls candidats valables pour une nouvelle liaison. */
 function recurrenceTemplatesForForm() {
@@ -311,6 +360,19 @@ const form = reactive<TransactionFormFields>({
     tagPublicIds: []
 });
 
+/** Lecture d'une photo de ticket (OCR sur l'appareil) : montant et date proposés. */
+const receipt = useReceiptReading();
+/** Décompte de prestations joint à un remboursement : montant, date, facture à relier, nature proposée. */
+const statement = useDocumentReading<File, BenefitStatementReading>((file, signal) =>
+    readBenefitStatement(file, { locale: locale.value, signal })
+);
+/** Montant facturé du décompte, gardé après « Appliquer » pour proposer la facture à relier. */
+const statementInvoiced = ref<number | null>(null);
+/** Tier et catégorie proposés pour le commerçant lu (alias, règles, historique). */
+const receiptSuggestion = ref<ReceiptSuggestion | null>(null);
+/** Lignes du ticket à ventiler, gardées après « Appliquer » (la ventilation se fait sur la transaction enregistrée). */
+const receiptLines = ref<ReceiptLine[]>([]);
+
 const open = computed({
     get: () => props.modelValue,
     set: (value: boolean) => emit('update:modelValue', value)
@@ -408,6 +470,11 @@ function formatAmountInput(value: number | null | undefined): string {
 let typeSetByReset = false;
 
 function resetForm() {
+    receipt.clear();
+    statement.clear();
+    statementInvoiced.value = null;
+    receiptSuggestion.value = null;
+    receiptLines.value = [];
     typeSetByReset = false;
     localError.message = null;
     tierDeletedHint.value = false;
@@ -510,6 +577,9 @@ watch(
             assetsStore.loadList().catch(() => undefined),
             tagsStore.loadList().catch(() => undefined)
         ]);
+        // Saisie par défaut des réglages, une fois catégories et moyens de paiement chargés.
+        if (!isEdit.value && form.type === 'depense' && !form.categoryPublicId) form.categoryPublicId = settingsExpenseCategory();
+        applySettingsPaymentMethod();
     }
 );
 
@@ -525,7 +595,7 @@ watch(
         } else if (form.counterpartyAccountPublicId === form.accountPublicId) {
             form.counterpartyAccountPublicId = '';
         }
-        form.categoryPublicId = '';
+        form.categoryPublicId = type === 'depense' ? settingsExpenseCategory() : '';
         form.recurrencePublicId = '';
         form.savingsGoalPublicId = '';
     }
@@ -548,6 +618,7 @@ watch(
         if (!isEdit.value) {
             const stillValid = paymentMethodItems.value.some((item) => item.value === form.paymentMethodPublicId);
             if (!stillValid) form.paymentMethodPublicId = '';
+            applySettingsPaymentMethod();
             syncRecurrenceSelection();
         }
         syncSavingsGoalSelection();
@@ -619,14 +690,15 @@ async function ensureCanAddFile(): Promise<boolean> {
     return true;
 }
 
-async function onUploadAttachment(file: File) {
+async function onUploadAttachment(picked: File) {
     localError.message = null;
     if (!(await ensureCanAddFile())) return;
-    const check = await validatePdfFile(file);
+    const check = await prepareUploadFile(picked);
     if (!check.ok) {
         localError.message = t(`filesPage.errors.${check.code}`);
         return;
     }
+    const file = check.file;
     if (filesStore.usage && wouldExceedQuota(filesStore.usage, file.size)) {
         localError.message = t('filesPage.errors.quotaExceeded');
         return;
@@ -641,11 +713,92 @@ async function onUploadAttachment(file: File) {
             if (pendingFiles.value.some((item) => item.publicId === uploaded.publicId)) return;
             pendingFiles.value = [...pendingFiles.value, toTxFile(uploaded)];
         }
+        // photo d'un ticket : montant et date lus sur l'appareil, proposés sans rien remplir d'office
+        // remboursement : décompte de prestations (PDF ou photo) ; sinon photo d'un ticket
+        if (form.type === 'revenu') void statement.read(file);
+        else if (check.kind !== 'pdf') void receipt.read(file, locale.value, todayForUser());
     } catch (e: unknown) {
         localError.message = attachmentError(getErrorMessage(e));
     } finally {
         uploadingFile.value = false;
     }
+}
+
+// commerçant lu : tier et catégorie proposés par l'API (mêmes alias, règles et historique que l'import)
+watch(
+    () => receipt.result.value,
+    async (found) => {
+        receiptSuggestion.value = null;
+        if (!found) return;
+        receiptLines.value = found.lines;
+        if (!found.merchant || !form.accountPublicId || form.type !== 'depense') return;
+        try {
+            const suggestion = await transactionsApi.receiptSuggestion({
+                accountPublicId: form.accountPublicId,
+                merchant: found.merchant,
+                amount: found.amount
+            });
+            if (receipt.result.value === found) receiptSuggestion.value = suggestion;
+        } catch {
+            // une proposition qui échoue ne bloque rien : montant et date restent proposés
+        }
+    }
+);
+
+/** Valeurs du ticket à reprendre : tier, catégorie et moyen seulement si le champ est vide. */
+const receiptFill = computed(() => {
+    const suggestion = receiptSuggestion.value;
+    const tier = !form.tierPublicId && suggestion?.tierPublicId ? tiersStore.findByPublicId(suggestion.tierPublicId) : null;
+    const category =
+        !form.categoryPublicId && suggestion?.categoryPublicId ? categoriesStore.findByPublicId(suggestion.categoryPublicId) : null;
+    const method = form.paymentMethodPublicId
+        ? null
+        : receiptPaymentMethod(receipt.result.value?.paymentKind ?? null, paymentMethodsStore.allKnownItems(), form.accountPublicId);
+    return { tier: tier ?? null, category: category ?? null, method };
+});
+
+/** Justificatif ajouté à une transaction enregistrée : montant ou date qui ne concordent pas. */
+const receiptMismatchText = computed(() => {
+    const saved = isEdit.value ? editTransaction.value : null;
+    const diff = receiptMismatch(receipt.result.value, saved);
+    if (!diff) return null;
+    const parts: string[] = [];
+    if (diff.amount !== null) parts.push(t('transactionsPage.form.receipt.amount', { amount: formatAmountInput(diff.amount) }));
+    if (diff.date !== null) parts.push(t('transactionsPage.form.receipt.date', { date: receiptDate(diff.date) }));
+    return t('transactionsPage.form.receipt.mismatch', { values: parts.join(' · ') });
+});
+
+function receiptDate(value: string): string {
+    return new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
+}
+
+/** Libellé de la proposition lue sur le ticket. */
+const receiptProposal = computed(() => {
+    const found = receipt.result.value;
+    if (!found) return '';
+    const parts: string[] = [];
+    if (found.amount !== null) parts.push(t('transactionsPage.form.receipt.amount', { amount: formatAmountInput(found.amount) }));
+    if (found.date !== null) parts.push(t('transactionsPage.form.receipt.date', { date: receiptDate(found.date) }));
+    const fill = receiptFill.value;
+    if (fill.tier) parts.push(t('transactionsPage.form.receipt.tier', { name: fill.tier.name }));
+    else if (found.merchant) parts.push(t('transactionsPage.form.receipt.merchant', { name: found.merchant }));
+    if (fill.category) parts.push(t('transactionsPage.form.receipt.category', { name: fill.category.name }));
+    if (fill.method) parts.push(t('transactionsPage.form.receipt.paymentMethod', { name: fill.method.label }));
+    return parts.join(' · ');
+});
+
+/** Reprend dans le formulaire ce qui est lu sur le ticket (tier, catégorie et moyen seulement dans un champ vide). */
+function applyReceipt() {
+    const found = receipt.result.value;
+    if (!found) return;
+    const fill = receiptFill.value;
+    if (found.amount !== null) form.amount = formatAmountInput(found.amount);
+    if (found.date !== null) form.operationDate = found.date;
+    if (fill.tier) form.tierPublicId = fill.tier.publicId;
+    if (fill.category) form.categoryPublicId = fill.category.publicId;
+    if (fill.method) form.paymentMethodPublicId = fill.method.publicId;
+    receipt.clear();
+    activeTab.value = 'operation';
 }
 
 async function onPickAttachment(file: FileDto) {
@@ -720,6 +873,45 @@ async function onTaxNatureChange(payload: SetTransactionTaxNaturePayload) {
     }
 }
 
+/** Proposition lue sur le décompte de prestations. */
+const statementProposal = computed(() => {
+    const found = statement.result.value;
+    if (!found) return null;
+    const parts: string[] = [];
+    if (found.reimbursed !== null)
+        parts.push(t('transactionsPage.form.statement.reimbursed', { amount: formatAmountInput(found.reimbursed) }));
+    if (found.invoiced !== null) parts.push(t('transactionsPage.form.statement.invoiced', { amount: formatAmountInput(found.invoiced) }));
+    if (found.date !== null) parts.push(t('transactionsPage.form.receipt.date', { date: receiptDate(found.date) }));
+    if (statementSetsNature.value) parts.push(t('transactionsPage.form.statement.nature'));
+    return t('transactionsPage.form.statement.found', { values: parts.join(' · ') });
+});
+
+/** La nature « remboursement de frais médicaux » n'est proposée que sur un remboursement enregistré sans nature. */
+const statementSetsNature = computed(
+    () => isEdit.value && !!liveTransaction.value && canSetTaxNature.value && !liveTransaction.value.taxNature
+);
+
+/** Reprend le décompte : montant et date (nouvelle saisie), libellé vide, facture proposée et nature. */
+async function applyStatement() {
+    const found = statement.result.value;
+    if (!found) return;
+    if (!isEdit.value) {
+        if (found.reimbursed !== null) form.amount = formatAmountInput(found.reimbursed);
+        if (found.date !== null) form.operationDate = found.date;
+    }
+    if (!form.label.trim() && found.insurer) form.label = found.insurer;
+    statementInvoiced.value = found.invoiced;
+    const setNature = statementSetsNature.value;
+    statement.clear();
+    activeTab.value = 'operation';
+    if (setNature) await onTaxNatureChange({ taxNature: 'medicalReimbursement' });
+}
+
+/** La ventilation pose la catégorie de la plus grosse part : le formulaire la reprend, sinon l'enregistrer la retirerait. */
+function onSplitChanged(result: TransactionSplitResult) {
+    form.categoryPublicId = result.categoryPublicId ?? '';
+}
+
 function onOpenAttachment(file: TransactionFile) {
     previewFile.value = file;
     previewOpen.value = true;
@@ -740,7 +932,31 @@ function onOpenAttachment(file: TransactionFile) {
         <AppAlert v-if="localError.message" type="error" class="mb-4" closable @dismiss="localError.message = null">
             {{ localError.message }}
         </AppAlert>
+        <ReadValueHint
+            :reading="receipt.reading.value"
+            :found="receipt.result.value ? t('transactionsPage.form.receipt.found', { values: receiptProposal }) : null"
+            :failed="receipt.failed.value"
+            :reading-text="t('transactionsPage.form.receipt.reading')"
+            :nothing-text="t('transactionsPage.form.receipt.nothing')"
+            @apply="applyReceipt"
+            @dismiss="receipt.clear()"
+        />
+        <ReadValueHint
+            :reading="statement.reading.value"
+            :found="statementProposal"
+            :failed="statement.failed.value"
+            :reading-text="t('transactionsPage.form.statement.reading')"
+            :nothing-text="t('transactionsPage.form.statement.nothing')"
+            @apply="applyStatement"
+            @dismiss="statement.clear()"
+        />
+        <AppAlert v-if="receiptMismatchText" type="warning" class="mb-4" data-test="tx-receipt-mismatch">
+            {{ receiptMismatchText }}
+        </AppAlert>
 
+        <AppAlert v-if="sourceAccount?.isFamily" type="info" class="mb-4">
+            {{ t('sharesPage.familyClass') }}
+        </AppAlert>
         <template #panel-operation>
             <AppModalPanelScroll>
                 <TransactionForm
@@ -795,10 +1011,20 @@ function onOpenAttachment(file: TransactionFile) {
                     :savings-goal-hint="savingsGoalHint"
                     :asset-hint="assetHint"
                 />
+                <TransactionSplit
+                    v-if="isEdit && liveTransaction && form.type === 'depense' && liveTransaction.amount !== null && canEditFiles"
+                    :transaction="liveTransaction"
+                    :disabled="store.acting"
+                    :proposed-rows="receiptSplitRows(receiptLines, liveTransaction.amount)"
+                    @changed="onSplitChanged"
+                />
                 <TransactionTaxNature
                     v-if="isEdit && liveTransaction && form.type !== 'transfert' && canSetTaxNature"
                     :tax-nature="liveTransaction.taxNature"
                     :tax-nature-status="liveTransaction.taxNatureStatus"
+                    :tax-beneficiary="liveTransaction.taxBeneficiary"
+                    :tier-public-id="liveTransaction.tierPublicId"
+                    :transaction-public-id="liveTransaction.publicId"
                     :category-nature="categoryTaxNature"
                     :transaction-type="form.type"
                     :disabled="store.acting || !canEditFiles"
@@ -809,6 +1035,17 @@ function onOpenAttachment(file: TransactionFile) {
                     :public-id="liveTransaction.publicId"
                     :transaction-type="form.type"
                     :effective-nature="effectiveTaxNature"
+                    :statement-invoiced="statementInvoiced"
+                    :disabled="store.acting || !canEditFiles"
+                />
+                <TransactionInternalTransfer
+                    v-if="isEdit && liveTransaction && (form.type === 'depense' || form.type === 'revenu')"
+                    :public-id="liveTransaction.publicId"
+                    :disabled="store.acting || !canEditFiles"
+                />
+                <TransactionBudgetEvents
+                    v-if="isEdit && liveTransaction && form.type === 'depense'"
+                    :transaction-public-id="liveTransaction.publicId"
                     :disabled="store.acting || !canEditFiles"
                 />
                 <button
@@ -841,6 +1078,15 @@ function onOpenAttachment(file: TransactionFile) {
         </template>
 
         <template #footer="{ close }">
+            <button
+                v-if="isEdit && ruleSeed"
+                type="button"
+                class="su-btn su-btn--ghost tx-form__rule"
+                :disabled="store.acting"
+                @click="ruleOpen = true"
+            >
+                {{ t('transactionsPage.actions.createRule') }}
+            </button>
             <button type="button" class="su-btn" :disabled="store.acting" @click="close">
                 {{ t('common.cancel') }}
             </button>
@@ -851,9 +1097,15 @@ function onOpenAttachment(file: TransactionFile) {
     </AppModalTabs>
 
     <TransactionFilePreviewModal v-model="previewOpen" :file="previewFile" />
+    <RuleFormModal v-model="ruleOpen" :seed="ruleSeed" />
 </template>
 
 <style scoped>
+/* « Créer une règle » : action secondaire, poussée à gauche du pied de la modale */
+.tx-form__rule {
+    margin-right: auto;
+}
+
 /* « Délier la transaction » : bouton danger discret, aligné à gauche sous les champs */
 .tx-form-modal__unlink {
     margin: 24px 0 4px;

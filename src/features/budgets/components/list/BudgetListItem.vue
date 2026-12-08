@@ -8,7 +8,9 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { DotsIcon, PencilIcon, PlayerPauseIcon, PlayerPlayIcon, TrashIcon } from 'vue-tabler-icons';
 import {
+    budgetAvailable,
     budgetBarWidth,
+    budgetProgressTone,
     budgetScheduleStatus,
     formatBudgetAmount,
     formatCalendarDate,
@@ -44,7 +46,8 @@ const schedule = computed(() => budgetScheduleStatus(props.budget));
 const overspent = computed(() => isBudgetOverspent(props.budget));
 const reached = computed(() => props.budget.isCurrent && !overspent.value && props.budget.percentUsed >= BUDGET_ALERT_OVER_PERCENT);
 const spentText = computed(() => formatBudgetAmount(props.budget.spentAmount, props.budget.currency, locale.value));
-const limitText = computed(() => formatBudgetAmount(props.budget.limitAmount, props.budget.currency, locale.value));
+// disponible : limite + report de la période (lot 3d)
+const limitText = computed(() => formatBudgetAmount(budgetAvailable(props.budget), props.budget.currency, locale.value));
 const remainingText = computed(() => formatBudgetAmount(Math.abs(props.budget.remainingAmount), props.budget.currency, locale.value));
 const windowText = computed(() =>
     t('budgetsPage.list.window', {
@@ -62,6 +65,8 @@ const note = computed(() => {
     if (schedule.value === 'ended') return { text: t('budgetsPage.badges.ended'), tone: '' };
     if (overspent.value) return { text: t('budgetsPage.list.overBy', { amount: remainingText.value }), tone: 'su-over' };
     if (reached.value) return { text: t('budgetsPage.overview.reached'), tone: '' };
+    if (budgetProgressTone(props.budget) === 'warn')
+        return { text: t('budgetsPage.list.nearLimit', { amount: remainingText.value }), tone: '' };
     return { text: t('budgetsPage.list.remaining', { amount: remainingText.value }), tone: '' };
 });
 
@@ -78,17 +83,17 @@ function onActivate(event: MouseEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- carte cliquable à la souris ; au clavier, le bouton du titre -->
     <div
         class="budget-row"
         :class="{ 'budget-row--editable': !acting, 'is-paused': !budget.isActive, 'is-over': overspent }"
         :data-budget-id="budget.publicId"
-        role="button"
-        tabindex="0"
         @click="onActivate"
-        @keydown.enter.prevent="emit('open', budget)"
     >
         <div class="budget-row__head">
-            <p class="budget-row__name">{{ budget.name }}</p>
+            <p class="budget-row__name">
+                <button type="button" class="su-card-open" @click="emit('open', budget)">{{ budget.name }}</button>
+            </p>
             <p class="budget-row__amounts" :aria-label="percentText">
                 <span class="budget-row__spent">{{ spentText }}</span>
                 <span class="budget-row__limit"> / {{ limitText }}</span>
@@ -160,9 +165,14 @@ function onActivate(event: MouseEvent) {
     background: var(--soft);
 }
 
-.budget-row:focus-visible {
+.budget-row:has(.su-card-open:focus-visible) {
     outline: 2px solid var(--ink);
     outline-offset: -2px;
+}
+
+/* la carte porte le contour : pas de second cadre sur le titre */
+.budget-row .su-card-open:focus-visible {
+    outline: none;
 }
 
 .budget-row.is-paused > :not(.budget-row__head),

@@ -62,6 +62,7 @@ onUnmounted(() => {
 <template>
     <nav ref="root" class="su-tabs su-tabs--foldable" :class="{ 'is-open': open }" :aria-label="ariaLabel">
         <div class="su-tabs__fold">
+            <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- délégation des clics des onglets (boutons) -->
             <div class="su-tabs__fold-inner" @click="onTabAreaClick">
                 <slot />
             </div>

@@ -10,7 +10,7 @@ const { t } = useI18n();
 const localeItems = computed(() => LOCALE_OPTIONS.map((item) => ({ title: t(item.labelKey), value: item.value })));
 const currencyItems = computed(() => CURRENCY_OPTIONS.map((value) => ({ title: value, value })));
 const firstDayItems = computed(() =>
-    [0, 1, 2, 3, 4, 5, 6].map((value) => ({
+    [1, 2, 3, 4, 5, 6, 7].map((value) => ({
         title: t(`userSettings.regional.firstDay.${value}`),
         value
     }))

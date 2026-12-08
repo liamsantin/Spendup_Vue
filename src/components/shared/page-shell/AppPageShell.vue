@@ -6,12 +6,14 @@
  * `#toolbar` : recherche / filtre / ajouter (ligne sous le sous-titre).
  * `#actions` : actions du hero (inbox, enregistrer) — pas Filtre/Ajouter des listes.
  */
+import { watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { setPageTitle } from '@/app/a11y/route-a11y';
 import AppPageBodyScroll from '@/components/shared/page-shell/AppPageBodyScroll.vue';
 
 const { t } = useI18n();
 
-withDefaults(
+const props = withDefaults(
     defineProps<{
         title: string;
         subtitle?: string;
@@ -43,6 +45,9 @@ const emit = defineEmits<{
     save: [];
     cancel: [];
 }>();
+
+// Titre de l'onglet = titre de la page, tenu à jour (langue, nom chargé après coup) — WCAG 2.4.2.
+watch(() => props.title, setPageTitle, { immediate: true });
 </script>
 
 <template>
@@ -51,7 +56,7 @@ const emit = defineEmits<{
             <div class="su-hero__top" :class="{ 'su-hero__top--with-tabs': $slots.tabs }">
                 <div class="su-hero__heading" :class="{ 'su-hero__heading--icon': $slots['title-icon'] }">
                     <slot name="title-icon" />
-                    <h1>{{ title }}</h1>
+                    <h1 tabindex="-1">{{ title }}</h1>
                 </div>
                 <div v-if="$slots.actions || !hideActions" class="su-hero__actions">
                     <slot name="actions" />

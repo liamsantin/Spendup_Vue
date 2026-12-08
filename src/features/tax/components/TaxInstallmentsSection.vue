@@ -5,9 +5,8 @@
  */
 defineOptions({ name: 'TaxInstallmentsSection' });
 
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { todayYmd } from '@/features/accounts/format';
 import { taxApi } from '@/features/tax/api';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import type {
@@ -18,6 +17,12 @@ import type {
     TaxInstallments
 } from '@/features/tax/types';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
+import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import { todayInTimeZone } from '@/utils/helpers/today';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const props = defineProps<{
     publicId: string;
@@ -28,6 +33,7 @@ const emit = defineEmits<{
 }>();
 
 const { t, locale } = useI18n();
+const settings = useUserSettingsStore();
 const money = useTaxMoney();
 
 const data = ref<TaxInstallments>({ items: [], planned: 0, paid: 0, remaining: 0 });
@@ -51,7 +57,7 @@ const candidateItems = computed(() =>
 
 function formatDate(iso: string): string {
     const date = new Date(`${iso}T00:00:00`);
-    return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString(locale.value);
+    return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString(resolveFormatLocale(locale.value));
 }
 
 function title(item: TaxInstallment): string {
@@ -109,7 +115,12 @@ async function add() {
 
 /** Payée à la main, sans transaction : la somme et la date du jour. */
 const markPaid = (item: TaxInstallment) =>
-    run(() => taxApi.updateInstallment(props.publicId, item.publicId, { paidAmount: item.amount, paidAt: todayYmd() }));
+    run(() =>
+        taxApi.updateInstallment(props.publicId, item.publicId, {
+            paidAmount: item.amount,
+            paidAt: todayInTimeZone(settings.current.timezone)
+        })
+    );
 
 const clearPaid = (item: TaxInstallment) => run(() => taxApi.updateInstallment(props.publicId, item.publicId, { clearPayment: true }));
 
@@ -206,27 +217,55 @@ watch(() => props.publicId, load);
 
         <form class="tax-form" @submit.prevent="add">
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.installments.competenceLabel') }}</label>
+                <label :for="`${fieldId}-competence-label`" class="tax-form__label">{{ t('taxPage.installments.competenceLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-select v-model="draft.competence" :items="competenceItems" color="primary" variant="outlined" hide-details />
+                    <v-select
+                        :id="`${fieldId}-competence-label`"
+                        v-model="draft.competence"
+                        :items="competenceItems"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.installments.dueLabel') }}</label>
+                <label :for="`${fieldId}-due-label`" class="tax-form__label">{{ t('taxPage.installments.dueLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field v-model="draft.dueDate" type="date" color="primary" variant="outlined" hide-details />
+                    <v-text-field
+                        :id="`${fieldId}-due-label`"
+                        v-model="draft.dueDate"
+                        type="date"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.installments.amountLabel') }}</label>
+                <label :for="`${fieldId}-amount-label`" class="tax-form__label">{{ t('taxPage.installments.amountLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field v-model="draft.amount" inputmode="decimal" color="primary" variant="outlined" hide-details />
+                    <v-text-field
+                        :id="`${fieldId}-amount-label`"
+                        v-model="draft.amount"
+                        inputmode="decimal"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__row">
-                <label class="tax-form__label">{{ t('taxPage.installments.noteLabel') }}</label>
+                <label :for="`${fieldId}-note-label`" class="tax-form__label">{{ t('taxPage.installments.noteLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field v-model="draft.note" maxlength="255" color="primary" variant="outlined" hide-details />
+                    <v-text-field
+                        :id="`${fieldId}-note-label`"
+                        v-model="draft.note"
+                        maxlength="255"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                    />
                 </div>
             </div>
             <div class="tax-form__actions">

@@ -26,7 +26,11 @@ export function useAccountEmailChange(options: { accountSuccess: Ref<string | nu
     const pendingEmail = computed(() => auth.user?.pendingEmail ?? null);
     const isGoogleOnlyAccount = computed(() => auth.user?.hasPassword === false);
     const showEmailPassword = computed(() => !isGoogleOnlyAccount.value);
-    const showEmailGoogle = computed(() => isGoogleOnlyAccount.value || auth.user?.hasGoogle !== false);
+    const showEmailGoogle = computed(
+        () => auth.user?.hasGoogle === true || (isGoogleOnlyAccount.value && auth.user?.hasInfomaniak !== true)
+    );
+    /** Compte Infomaniak sans mot de passe : l'adresse ne change qu'après avoir défini un mot de passe. */
+    const showEmailInfomaniakHint = computed(() => isGoogleOnlyAccount.value && !showEmailGoogle.value);
     const canSubmitEmailChange = computed(() => {
         if (showEmailPassword.value && emailCurrentPassword.value) return true;
         if (showEmailGoogle.value && emailGoogleIdToken.value) return true;
@@ -116,6 +120,7 @@ export function useAccountEmailChange(options: { accountSuccess: Ref<string | nu
         isGoogleOnlyAccount,
         showEmailPassword,
         showEmailGoogle,
+        showEmailInfomaniakHint,
         canSubmitEmailChange,
         openEmailModal,
         submitEmailChange,

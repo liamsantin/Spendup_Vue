@@ -74,7 +74,7 @@ export function isProfileDirty(current: ProfileSnapshot, baseline: ProfileSnapsh
     );
 }
 
-/** Règles MDP alignées UI compte (8+, lettre, chiffre). */
+/** Règles MDP alignées sur l'API : 8 caractères, une lettre, un chiffre, un caractère spécial. */
 export function isValidAccountPassword(password: string): boolean {
-    return password.length >= 8 && /[A-Za-z]/.test(password) && /\d/.test(password);
+    return password.length >= 8 && /[A-Za-z]/.test(password) && /\d/.test(password) && /[^A-Za-z0-9]/.test(password);
 }

@@ -72,6 +72,8 @@ function payloadErrorMessage(code: string): string {
             return 'Date de paiement invalide.';
         case 'paymentDateFuture':
             return 'La date de paiement ne peut pas être dans le futur.';
+        case 'referenceInvalid':
+            return 'La référence de paiement est invalide (QRR à 27 chiffres ou référence RF).';
         default:
             return 'Données invalides.';
     }

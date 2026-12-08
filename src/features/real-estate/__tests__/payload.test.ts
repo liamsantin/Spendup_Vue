@@ -83,7 +83,7 @@ describe('charges', () => {
         name: 'Assurance bâtiment',
         chargeType: 'assuranceBatiment' as const,
         amount: '1200',
-        periodicity: 'annuelle' as const
+        periodicity: 'annuel' as const
     };
 
     it('construit le payload (champs optionnels à null)', () => {
@@ -93,7 +93,7 @@ describe('charges', () => {
                 name: 'Assurance bâtiment',
                 chargeType: 'assuranceBatiment',
                 amount: 1200,
-                periodicity: 'annuelle',
+                periodicity: 'annuel',
                 startDate: null,
                 endDate: null,
                 unitPublicId: null,

@@ -5,11 +5,15 @@
  */
 defineOptions({ name: 'AppConfirmationModal' });
 
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 import { XIcon } from 'vue-tabler-icons';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
+
+// Nom et description de la boîte de dialogue (WCAG 4.1.2) : `role="dialog"` est posé par v-dialog.
+const titleId = useId();
+const messageId = `${titleId}-message`;
 
 const props = withDefaults(
     defineProps<{
@@ -73,12 +77,19 @@ defineExpose({ close });
 </script>
 
 <template>
-    <v-dialog v-model="open" :max-width="maxWidth" :persistent="persistent" transition="fade-transition">
+    <v-dialog
+        v-model="open"
+        :max-width="maxWidth"
+        :persistent="persistent"
+        transition="fade-transition"
+        :aria-labelledby="titleId"
+        :aria-describedby="message ? messageId : undefined"
+    >
         <v-card rounded="md" class="app-confirmation-modal su-modal">
             <div class="app-confirmation-modal__header">
                 <div class="pr-12">
-                    <h5 class="text-h5">{{ title }}</h5>
-                    <p v-if="message" class="text-subtitle-1 text-medium-emphasis mt-1 mb-0">{{ message }}</p>
+                    <h2 :id="titleId" class="text-h5">{{ title }}</h2>
+                    <p v-if="message" :id="messageId" class="text-subtitle-1 text-medium-emphasis mt-1 mb-0">{{ message }}</p>
                     <slot name="header-extra" />
                 </div>
                 <button
@@ -88,7 +99,7 @@ defineExpose({ close });
                     :disabled="loading"
                     @click="close"
                 >
-                    <XIcon :size="18" stroke-width="1.5" />
+                    <XIcon :size="18" stroke-width="1.5" aria-hidden="true" />
                 </button>
             </div>
 

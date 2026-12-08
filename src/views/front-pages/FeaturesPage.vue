@@ -10,9 +10,9 @@ import SpendupFeaturesContent from '@/components/frontpages/features/SpendupFeat
         <AnnounceBar />
         <Header />
 
-        <main>
+        <div>
             <SpendupFeaturesContent />
-        </main>
+        </div>
 
         <Footer />
     </div>

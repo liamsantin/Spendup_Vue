@@ -69,14 +69,12 @@ function onActivate(event: MouseEvent) {
 </script>
 
 <template>
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- carte cliquable à la souris ; au clavier, le bouton du titre -->
     <article
         class="asset-card"
         :class="{ 'asset-card--editable': !acting, 'is-sold': sold }"
         :data-asset-id="asset.publicId"
-        role="button"
-        tabindex="0"
         @click="onActivate"
-        @keydown.enter.prevent="emit('open', asset)"
     >
         <div class="asset-card__head">
             <span class="su-tile" :class="tileClass" aria-hidden="true">
@@ -107,7 +105,9 @@ function onActivate(event: MouseEvent) {
                 </v-menu>
             </div>
         </div>
-        <h3 class="asset-card__name">{{ asset.name }}</h3>
+        <h3 class="asset-card__name">
+            <button type="button" class="su-card-open" @click="emit('open', asset)">{{ asset.name }}</button>
+        </h3>
         <p class="asset-card__sub">{{ subLine }}</p>
         <p class="asset-card__value">
             {{ valueText }} <small>{{ asset.currency }}</small>
@@ -156,9 +156,14 @@ function onActivate(event: MouseEvent) {
     border-color: var(--ink);
 }
 
-.asset-card:focus-visible {
+.asset-card:has(.su-card-open:focus-visible) {
     outline: 2px solid var(--ink);
     outline-offset: 4px;
+}
+
+/* la carte porte le contour : pas de second cadre sur le titre */
+.asset-card .su-card-open:focus-visible {
+    outline: none;
 }
 
 .asset-card.is-sold > :not(.asset-card__head):not(.asset-card__foot) {

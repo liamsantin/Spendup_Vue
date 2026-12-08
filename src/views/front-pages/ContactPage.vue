@@ -10,9 +10,9 @@ import SpendupContactContent from '@/components/frontpages/contact/SpendupContac
         <AnnounceBar />
         <Header />
 
-        <main>
+        <div>
             <SpendupContactContent />
-        </main>
+        </div>
 
         <Footer />
     </div>

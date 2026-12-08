@@ -170,6 +170,8 @@ export type ImportLine = {
     balance: number | null;
     categoryPublicId: string | null;
     categorySuggested: boolean;
+    /** Règle de catégorisation qui a reconnu la ligne ; retirée dès qu’on change soi-même la catégorie ou le tier. */
+    categorizationRule?: { publicId: string; name: string } | null;
     unmatchedCategoryName: string | null;
     tierPublicId: string | null;
     unmatchedTierName: string | null;
@@ -272,6 +274,8 @@ export type CommitImportResult = {
     createdPaymentMethods: number;
     /** Suggestions de récurrences créées ou rafraîchies par cet import (`GET /api/recurring-suggestions?importPublicId=`). */
     detectedRecurrences: number;
+    /** Lignes reliées à leur contrepartie sur un autre compte du titulaire : virements internes, hors revenus et dépenses. */
+    linkedInternalTransfers?: number;
 };
 
 /** Ce que le commit vient de créer (panneau de résultat). */
@@ -311,6 +315,8 @@ export type ImportTemplate = {
     mapping: ImportMapping;
     createdAt: string | null;
     updatedAt: string | null;
+    /** Modèle du foyer : utilisable par qui importe sur un compte du foyer. */
+    isFamily?: boolean;
 };
 
 export type ImportTemplateList = {
@@ -324,6 +330,7 @@ export type CreateImportTemplatePayload = {
     mapping: ImportMapping;
     bankTierPublicId?: string | null;
     isActive?: boolean;
+    family?: boolean;
 };
 
 /** PUT = état complet (`sourceType` non modifiable). */

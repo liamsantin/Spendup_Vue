@@ -2,6 +2,7 @@ import type { Component } from 'vue';
 import { SETTINGS_PATHS } from '@/features/user-settings/settings-paths';
 import {
     AccountsNavIcon,
+    CalendarNavIcon,
     CategoriesNavIcon,
     DashboardNavIcon,
     FilesNavIcon,
@@ -19,9 +20,10 @@ import {
     SettingsNavIcon,
     SubscriptionNavIcon,
     TiersNavIcon,
-    TagsNavIcon
+    TagsNavIcon,
+    RulesNavIcon
 } from '@/layouts/shell/solarNavIcons';
-// Les icônes de thème (parents) sont déjà en bold-duotone via solarNavIcons.
+// Les icônes de thème (parents) sont en trait (« linear ») via solarNavIcons.
 
 export const THEME_RAIL_WIDTH = 80;
 export const CONTENT_SIDEBAR_WIDTH = 250;
@@ -144,6 +146,11 @@ const sidebarThemes: sidebarTheme[] = [
                 title: 'nav.items.tags',
                 icon: TagsNavIcon,
                 to: '/app/gestion/tags'
+            },
+            {
+                title: 'nav.items.rules',
+                icon: RulesNavIcon,
+                to: '/app/gestion/regles'
             }
         ]
     },
@@ -164,6 +171,11 @@ const sidebarThemes: sidebarTheme[] = [
                 title: 'nav.items.preferences',
                 icon: PreferencesNavIcon,
                 to: SETTINGS_PATHS.preferences
+            },
+            {
+                title: 'nav.items.calendarSettings',
+                icon: CalendarNavIcon,
+                to: SETTINGS_PATHS.calendar
             },
             {
                 title: 'nav.items.notificationSettings',

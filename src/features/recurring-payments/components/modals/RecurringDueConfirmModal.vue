@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, reactive, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
@@ -15,6 +15,9 @@ import { buildConfirmDuePayload, type ConfirmDueFormFields, type RecurringPayloa
 import { todayLocalYmd } from '@/features/recurring-payments/format';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import { RECURRING_NOTES_MAX, type RecurringDue, type RecurringKind } from '@/features/recurring-payments/types';
+
+// Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
+const fieldId = useId();
 
 const props = defineProps<{
     modelValue: boolean;
@@ -178,9 +181,12 @@ async function onConfirm() {
                 </div>
             </div>
             <div class="due-form__row">
-                <label class="due-form__label">{{ t('recurrencesPage.confirm.fields.paymentMethod') }}</label>
+                <label :for="`${fieldId}-payment-method`" class="due-form__label">{{
+                    t('recurrencesPage.confirm.fields.paymentMethod')
+                }}</label>
                 <div class="due-form__field">
                     <AppSelect
+                        :id="`${fieldId}-payment-method`"
                         v-model="form.paymentMethodPublicId"
                         searchable
                         :label="t('recurrencesPage.confirm.fields.paymentMethod')"

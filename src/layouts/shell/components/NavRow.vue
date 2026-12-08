@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue';
+import { useI18n } from 'vue-i18n';
 import BaseIcon from './BaseIcon.vue';
 import NavLeaf from './NavLeaf.vue';
 import ShellNavIcon from './ShellNavIcon.vue';
@@ -26,6 +27,10 @@ const props = defineProps<{
     /** Colonne déployée ; repliée, seule l'icône de section reste. */
     expanded?: boolean;
     index?: number;
+    /** Section déplaçable : boutons « Monter / Descendre » (alternative au glisser, WCAG 2.5.7). */
+    movable?: boolean;
+    canMoveUp?: boolean;
+    canMoveDown?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -33,7 +38,11 @@ const emit = defineEmits<{
     select: [leaf: NavLeafType];
     /** Clic sur l'icône de section du rail replié. */
     tab: [item: NavItem];
+    /** Déplacer la section d'un cran (−1 : vers le haut). */
+    move: [item: NavItem, delta: -1 | 1];
 }>();
+
+const { t } = useI18n();
 
 const subId = useId();
 const compact = computed(() => props.expanded === false);
@@ -74,15 +83,44 @@ function onRowClick() {
             :aria-controls="hasChildren ? subId : undefined"
             :aria-current="!hasChildren && isCurrent && !item.disabled ? 'page' : undefined"
             :aria-disabled="item.disabled ? 'true' : undefined"
+            :aria-keyshortcuts="movable && !compact ? 'Alt+ArrowUp Alt+ArrowDown' : undefined"
             @click="onRowClick"
         >
-            <span class="row__icon"><ShellNavIcon :icon="item.icon" :size="compact ? 18 : 16" /></span>
+            <span class="row__icon">
+                <ShellNavIcon :icon="isCurrent && item.activeIcon ? item.activeIcon : item.icon" :size="compact ? 18 : 16" />
+            </span>
             <span class="row__label">{{ item.label }}</span>
             <span v-if="item.badge" class="row__badge">{{ item.badge }}</span>
             <span v-else-if="item.caption" class="row__caption">{{ item.caption }}</span>
             <BaseIcon v-else-if="hasChildren" name="chevron-right" :size="14" class="row__chev" />
             <span v-else-if="isCurrent" class="row__mark" aria-hidden="true" />
         </component>
+
+        <!-- au pointeur : monter / descendre sans glisser ; au clavier, Alt + ↑ / ↓ sur la rangée -->
+        <span v-if="movable && !compact" class="move">
+            <button
+                type="button"
+                class="move__btn"
+                tabindex="-1"
+                :disabled="!canMoveUp"
+                :aria-label="t('nav.moveUp', { label: item.label })"
+                :title="t('nav.moveUp', { label: item.label })"
+                @click="emit('move', item, -1)"
+            >
+                <BaseIcon name="chevron-right" :size="14" class="move__icon is-up" />
+            </button>
+            <button
+                type="button"
+                class="move__btn"
+                tabindex="-1"
+                :disabled="!canMoveDown"
+                :aria-label="t('nav.moveDown', { label: item.label })"
+                :title="t('nav.moveDown', { label: item.label })"
+                @click="emit('move', item, 1)"
+            >
+                <BaseIcon name="chevron-right" :size="14" class="move__icon is-down" />
+            </button>
+        </span>
 
         <!-- un seul enfant de grille : la hauteur 0fr se replie proprement -->
         <div v-if="hasChildren" :id="subId" class="fold" :inert="!isOpen || undefined" :aria-hidden="!isOpen || undefined">
@@ -97,9 +135,35 @@ function onRowClick() {
 
 <style scoped>
 .group {
+    position: relative;
     list-style: none;
     margin: 0;
     padding: 0;
+}
+
+/* réordonnancement : section en cours de déplacement, et filet bleu à l'endroit du dépôt */
+.group.is-dragging {
+    opacity: 0.4;
+}
+
+.group.is-drop-before::before,
+.group.is-drop-after::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: 2px;
+    background: var(--blue);
+    pointer-events: none;
+}
+
+.group.is-drop-before::before {
+    top: -1px;
+}
+
+.group.is-drop-after::after {
+    bottom: -1px;
 }
 
 .group + .group {
@@ -250,6 +314,56 @@ function onRowClick() {
     transition:
         opacity 0.2s var(--ease) 0.1s,
         visibility 0s linear 0s;
+}
+
+/* boutons de déplacement : à droite de la rangée, au survol de la section */
+.move {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    z-index: 1;
+    display: flex;
+    gap: 2px;
+    background: var(--side-bg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s var(--ease);
+}
+
+.group:hover > .move {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.move__btn {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--field-line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.move__btn:hover:not(:disabled) {
+    background: var(--soft);
+}
+
+.move__btn:disabled {
+    color: var(--gray);
+    border-color: var(--line);
+    cursor: default;
+}
+
+.move__icon.is-up {
+    transform: rotate(-90deg);
+}
+
+.move__icon.is-down {
+    transform: rotate(90deg);
 }
 
 .fold {

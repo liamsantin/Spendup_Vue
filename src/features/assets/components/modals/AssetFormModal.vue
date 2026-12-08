@@ -14,6 +14,7 @@ import AppModalPanelScroll from '@/components/shared/modal/AppModalPanelScroll.v
 import AppModalTabs from '@/components/shared/modal/AppModalTabs.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
 import { useUserSettingsStore } from '@/features/user-settings';
 import { isAssetCurrency } from '@/features/assets/format';
 import {
@@ -84,7 +85,20 @@ const liveAsset = computed(() => {
 
 /* ── épargne adossée : comptes actifs dont l’utilisateur est propriétaire ── */
 
-const linkableAccounts = computed(() => accountsStore.accounts.filter((item) => item.isOwned && item.isActive && item.myRole === 'owner'));
+const linkableAccounts = computed(() =>
+    accountsStore.accounts.filter(
+        (item) =>
+            item.isOwned && item.isActive && item.myRole === 'owner' && (form.family ? item.isFamily === true : item.isFamily !== true)
+    )
+);
+
+function setFamilyShared(value: boolean) {
+    form.family = value;
+    const linked = form.savingsAccount.accountPublicId;
+    if (linked && !linkableAccounts.value.some((item) => item.publicId === linked)) {
+        form.savingsAccount.accountPublicId = '';
+    }
+}
 
 const allowedAccountIds = computed(() => {
     const ids = new Set(linkableAccounts.value.map((item) => item.publicId));
@@ -246,6 +260,7 @@ async function onSave() {
 
         <template #panel-details>
             <AppModalPanelScroll>
+                <FamilyShareSwitch v-if="!isEdit" :model-value="form.family" kind="asset" @update:model-value="setFamilyShared" />
                 <AssetForm
                     :form="form"
                     :is-edit="isEdit"
@@ -306,6 +321,7 @@ async function onSave() {
             {{ localError }}
         </AppAlert>
 
+        <FamilyShareSwitch v-if="!isEdit" :model-value="form.family" kind="asset" @update:model-value="setFamilyShared" />
         <AssetForm
             :form="form"
             :is-edit="isEdit"
