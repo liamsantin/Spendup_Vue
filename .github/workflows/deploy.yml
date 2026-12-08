@@ -1,0 +1,118 @@
+name: Deploy
+
+# Déploiement du front web (spendup.ch, demo.spendup.ch, app.spendup.ch) par SFTP.
+# Runbook : docs/runbooks/deploy-web.md (liste des secrets à créer).
+
+on:
+    push:
+        branches: [master]
+    workflow_dispatch:
+        inputs:
+            dry_run:
+                description: 'Simulation : lister les envois et suppressions sans rien écrire sur le serveur'
+                type: boolean
+                default: false
+
+# Jamais deux déploiements en même temps ; un déploiement en cours n'est jamais interrompu.
+concurrency:
+    group: deploy-production
+    cancel-in-progress: false
+
+permissions:
+    contents: read
+
+jobs:
+    ci:
+        uses: ./.github/workflows/ci.yml
+
+    deploy:
+        needs: ci
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        environment:
+            name: production
+            url: https://spendup.ch
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install
+              run: npm ci
+
+            # Les .env locaux ne sont pas versionnés : on les recrée depuis les secrets.
+            # Ordre Vite : .env < .env.<cible> (versionné) < .env.<cible>.local.
+            - name: Fichiers d'environnement
+              env:
+                  ENV_WEB: ${{ secrets.ENV_WEB }}
+                  ENV_LANDING: ${{ secrets.ENV_LANDING }}
+                  ENV_DEMO: ${{ secrets.ENV_DEMO }}
+                  ENV_APP: ${{ secrets.ENV_APP }}
+              run: |
+                  printf '%s\n' "$ENV_WEB" > .env
+                  printf '%s\n' "$ENV_LANDING" > .env.landing.local
+                  printf '%s\n' "$ENV_DEMO" > .env.demo.local
+                  printf '%s\n' "$ENV_APP" > .env.app.local
+                  for t in landing demo app; do
+                      if ! grep -hqE '^VITE_API_BASE_URL=https://' .env ".env.$t.local"; then
+                          echo "::error::VITE_API_BASE_URL (https) absent pour « $t » : renseigner ENV_WEB ou ENV_${t^^}"
+                          exit 1
+                      fi
+                  done
+
+            - name: Build des trois cibles
+              run: |
+                  npm run build:landing
+                  npm run build:demo
+                  npm run build:app
+
+            - name: Installer lftp
+              run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+            - name: Préparer SSH
+              env:
+                  DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+                  DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+                  DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+                  DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+              run: |
+                  install -d -m 700 ~/.ssh
+                  if [ -n "$DEPLOY_KNOWN_HOSTS" ]; then
+                      printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+                  else
+                      echo "::warning::DEPLOY_KNOWN_HOSTS absent : clé d'hôte relevée à la volée (ssh-keyscan)."
+                      ssh-keyscan -p "${DEPLOY_PORT:-22}" -H "$DEPLOY_HOST" > ~/.ssh/known_hosts
+                  fi
+                  chmod 600 ~/.ssh/known_hosts
+                  printf 'Host *\n    StrictHostKeyChecking yes\n' > ~/.ssh/config
+                  chmod 600 ~/.ssh/config
+                  if [ -n "$DEPLOY_SSH_KEY" ]; then
+                      printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+                      chmod 600 ~/.ssh/deploy_key
+                      echo "DEPLOY_SSH_KEY_FILE=$HOME/.ssh/deploy_key" >> "$GITHUB_ENV"
+                  fi
+
+            - name: Envoi SFTP
+              env:
+                  DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+                  DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+                  DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+                  LFTP_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+                  DEPLOY_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+                  PATH_LANDING: ${{ secrets.DEPLOY_PATH_LANDING }}
+                  PATH_DEMO: ${{ secrets.DEPLOY_PATH_DEMO }}
+                  PATH_APP: ${{ secrets.DEPLOY_PATH_APP }}
+              run: |
+                  bash scripts/deploy-sftp.sh landing "$PATH_LANDING"
+                  bash scripts/deploy-sftp.sh demo "$PATH_DEMO"
+                  bash scripts/deploy-sftp.sh app "$PATH_APP"
+
+            - name: Nettoyer la clé
+              if: always()
+              run: rm -f ~/.ssh/deploy_key .env .env.landing.local .env.demo.local .env.app.local
