@@ -13,7 +13,7 @@ Chaque push sur **`master`** déploie les trois sites par SFTP sur l’hébergem
 ## Déroulé
 
 1. **CI** (`ci.yml` réutilisée) : audit npm, typecheck, lint, format, tests, build. Un échec arrête tout.
-2. Recréation des `.env` à partir des secrets `ENV_*` (les `.env` locaux ne sont pas versionnés). Le job échoue si `VITE_API_BASE_URL` (https) manque pour une cible.
+2. Recréation des `.env` à partir des secrets `ENV_*` (les `.env` locaux ne sont pas versionnés). Si `VITE_API_BASE_URL` (https) manque pour une cible, un avertissement s’affiche mais le déploiement continue : le build vise alors `http://localhost:5124`, et l’app ne joint pas l’API.
 3. `npm run build:landing`, `build:demo`, `build:app` → `dist/landing`, `dist/demo`, `dist/app` (avec leur `.htaccess` CSP).
 4. Envoi de chaque cible dans son dossier distant, landing puis demo puis app.
 
@@ -60,13 +60,13 @@ Ne plus déposer à la main ensuite : un fichier envoyé hors workflow n’est p
 
 ## En cas d’échec
 
-| Symptôme                           | Piste                                                                                     |
-| ---------------------------------- | ----------------------------------------------------------------------------------------- |
-| Job `ci` rouge                     | Rien n’est déployé. Corriger comme dans [`validate-and-ship.md`](validate-and-ship.md).   |
-| `VITE_API_BASE_URL (https) absent` | Compléter `ENV_WEB` ou `ENV_<CIBLE>`.                                                     |
-| `Host key verification failed`     | Clé d’hôte changée : vérifier puis mettre à jour `DEPLOY_KNOWN_HOSTS`.                    |
-| `Login failed` / `Access failed`   | Utilisateur, mot de passe ou clé ; vérifier que SSH/SFTP est activé sur l’hébergement.    |
-| Échec en cours d’envoi             | Relancer : l’ancien manifeste est toujours en place, les fichiers déjà envoyés repartent. |
+| Symptôme                                         | Piste                                                                                     |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| Job `ci` rouge                                   | Rien n’est déployé. Corriger comme dans [`validate-and-ship.md`](validate-and-ship.md).   |
+| Avertissement `VITE_API_BASE_URL (https) absent` | Compléter `ENV_WEB` ou `ENV_<CIBLE>`.                                                     |
+| `Host key verification failed`                   | Clé d’hôte changée : vérifier puis mettre à jour `DEPLOY_KNOWN_HOSTS`.                    |
+| `Login failed` / `Access failed`                 | Utilisateur, mot de passe ou clé ; vérifier que SSH/SFTP est activé sur l’hébergement.    |
+| Échec en cours d’envoi                           | Relancer : l’ancien manifeste est toujours en place, les fichiers déjà envoyés repartent. |
 
 Retour arrière : revert sur `master` (le push redéploie la version précédente), ou _Run workflow_ sur un commit antérieur via une branche.
 
