@@ -37,9 +37,9 @@ GitHub → dépôt `Spendup_Vue` → Settings → Secrets and variables → Acti
 | `DEPLOY_SSH_KEY`      | l’un des deux       | Clé privée (OpenSSH, sans phrase de passe) dont la clé publique est autorisée sur l’hébergement ; prioritaire                               |
 | `DEPLOY_PORT`         | non                 | Port SFTP, 22 par défaut                                                                                                                    |
 | `DEPLOY_KNOWN_HOSTS`  | non, recommandé     | Ligne(s) `known_hosts` du serveur (`ssh-keyscan <hôte>` depuis un poste de confiance). Sans elle : relevé à la volée, avec un avertissement |
-| `DEPLOY_PATH_LANDING` | oui                 | `/sites/spendup.ch`                                                                                                                         |
-| `DEPLOY_PATH_DEMO`    | oui                 | `/sites/demo.spendup.ch`                                                                                                                    |
-| `DEPLOY_PATH_APP`     | oui                 | `/sites/app.spendup.ch`                                                                                                                     |
+| `DEPLOY_PATH_LANDING` | oui                 | `sites/spendup.ch`                                                                                                                          |
+| `DEPLOY_PATH_DEMO`    | oui                 | `sites/demo.spendup.ch`                                                                                                                     |
+| `DEPLOY_PATH_APP`     | oui                 | `sites/app.spendup.ch`                                                                                                                      |
 | `ENV_WEB`             | oui                 | Contenu du `.env` utilisé pour les builds web (au minimum `VITE_API_BASE_URL` de prod)                                                      |
 | `ENV_LANDING`         | si utilisé en local | Contenu de `.env.landing.local`                                                                                                             |
 | `ENV_DEMO`            | si utilisé en local | Contenu de `.env.demo.local`                                                                                                                |

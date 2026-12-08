@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Envoie dist/<cible> sur l'hébergement par SFTP, en n'envoyant que les fichiers modifiés.
 #
-# Usage : scripts/deploy-sftp.sh <cible> <dossier distant absolu>
-#   ex.   scripts/deploy-sftp.sh landing /sites/spendup.ch
+# Usage : scripts/deploy-sftp.sh <cible> <dossier distant>
+#   ex.   scripts/deploy-sftp.sh landing sites/spendup.ch
+# Le dossier distant est relatif au dossier de connexion SFTP (sans « / » de tête), ou absolu.
 #
 # Variables d'environnement (fournies par les secrets GitHub, jamais écrites dans le dépôt) :
 #   DEPLOY_HOST, DEPLOY_USER       obligatoires
@@ -28,9 +29,8 @@ manifest=".deploy-manifest"
 [[ -n $target ]] || die "cible manquante (landing, demo ou app)"
 [[ -d $local_dir ]] || die "$local_dir introuvable : lancer le build de la cible d'abord"
 [[ -f $local_dir/index.html ]] || die "$local_dir/index.html absent : build incomplet"
-[[ $remote == /* ]] || die "dossier distant de « $target » vide ou relatif : vérifier le secret DEPLOY_PATH_*"
 remote="${remote%/}"
-[[ -n $remote && $remote != *..* ]] || die "dossier distant de « $target » refusé (racine ou ..)"
+[[ -n $remote && $remote != *..* && $remote != . && $remote != '~' ]] || die "dossier distant de « $target » vide ou refusé (racine, . ou ..) : vérifier le secret DEPLOY_PATH_${target^^}"
 : "${DEPLOY_HOST:?secret DEPLOY_HOST manquant}"
 : "${DEPLOY_USER:?secret DEPLOY_USER manquant}"
 port="${DEPLOY_PORT:-22}"
@@ -67,10 +67,10 @@ lftp_header() {
 { lftp_header; echo "cd \"$remote\""; } >"$work/check.lftp"
 if ! lftp -f "$work/check.lftp" >/dev/null 2>"$work/check.err"; then
     echo "[$target] erreur lftp : $(tail -n1 "$work/check.err")" >&2
-    { lftp_header; echo 'set cmd:fail-exit no'; echo 'pwd'; echo 'cls -1 --classify'; echo 'cls -1 --classify /'; } >"$work/where.lftp"
-    echo "[$target] dossier de connexion, son contenu, puis celui de / :" >&2
+    { lftp_header; echo 'set cmd:fail-exit no'; echo 'pwd'; echo 'cls -1 --classify'; echo "cls -1 --classify \"$(dirname "$remote")/\""; } >"$work/where.lftp"
+    echo "[$target] dossier de connexion, son contenu, puis celui de $(dirname "$remote")/ :" >&2
     lftp -f "$work/where.lftp" 2>&1 | sed 's/^/    /' >&2 || true
-    die "dossier distant de « $target » introuvable sur le serveur : corriger le secret DEPLOY_PATH_${target^^} (chemin vu par SFTP, ex. /sites/spendup.ch)"
+    die "dossier distant de « $target » introuvable sur le serveur : corriger le secret DEPLOY_PATH_${target^^} (relatif au dossier de connexion, ex. sites/<domaine>)"
 fi
 
 # Ancien manifeste : absent au premier envoi (ou illisible) → tout envoyer, ne rien supprimer.
