@@ -12,9 +12,10 @@ import { AppError } from '@/utils/errors/app-error';
 type Result = { status: number; body: unknown };
 const ok = (body: unknown): Result => ({ status: 200, body });
 const noContent = (): Result => ({ status: 204, body: undefined });
-const fail = (message: string, status: number, code?: string): never => {
+/** Déclaration de fonction (pas une flèche) : TypeScript ne restreint les types qu'après un appel `never` déclaré ainsi. */
+function fail(message: string, status: number, code?: string): never {
     throw new AppError(message, status, code);
-};
+}
 
 /** Délai d'attente simulé, quelle que soit la durée choisie par le propriétaire. */
 export const DEMO_ACCESS_WAIT_MS = 60_000;

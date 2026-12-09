@@ -44,7 +44,7 @@ function reasonsOf(entry: LegacyEntrusted): string {
         .join(', ');
 }
 
-async function act(action: () => Promise<void>) {
+async function act(action: () => Promise<unknown>) {
     try {
         await action();
     } catch {
