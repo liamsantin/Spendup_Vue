@@ -311,7 +311,7 @@
                     },
                     "imports": {
                         "title": "Statement imports",
-                        "text": "CSV or Excel files. You map the columns once and keep them as a template for your bank."
+                        "text": "CSV, Excel or PDF files. You map the columns once and keep them as a template for your bank."
                     },
                     "review": {
                         "title": "Review before confirming",
@@ -338,6 +338,37 @@
                     "receipts": {
                         "title": "PDF receipts",
                         "text": "Invoices, receipts and contracts attached to your transactions, always at hand."
+                    }
+                }
+            },
+            "documents": {
+                "kicker": "Your documents",
+                "title": "Drop a Swiss document, and the form fills itself in.",
+                "lead": "Take a photo of a bill, a policy or a certificate, or drop the file: Spend.Up suggests the values, shows where each one comes from, and you confirm. Reading happens on your device; nothing is sent away to be read.",
+                "items": {
+                    "qrBill": {
+                        "title": "QR-bill",
+                        "text": "The QR code of the payment slip, as a photo, a PDF or a screenshot: creditor, IBAN, amount, reference and due date, ready to pay in your e-banking. The payment is then matched at import through its reference."
+                    },
+                    "receipts": {
+                        "title": "Receipts",
+                        "text": "Total, date, merchant and payment method read from the receipt, with a split suggested from its lines."
+                    },
+                    "swiss": {
+                        "title": "Swiss documents",
+                        "text": "Insurance and health insurance policies, benefit statements, salary, pension fund and pillar 3a certificates, AHV estimate, lease, rent increase notice, loan contracts and trade confirmations."
+                    },
+                    "statements": {
+                        "title": "PDF statements",
+                        "text": "A bank or card statement in PDF becomes import lines, reviewed like a CSV. Only the confirmed transactions are sent, never the PDF."
+                    },
+                    "capture": {
+                        "title": "Guided capture",
+                        "text": "Document edges detected, page straightened, several pages combined into one PDF. On Windows, the app uses the system's own text recognition."
+                    },
+                    "library": {
+                        "title": "Find any document",
+                        "text": "Document type recognised on upload, name and link suggested, search by content. The text that is read stays on your device."
                     }
                 }
             },
@@ -453,6 +484,29 @@
                     "household": {
                         "title": "Household",
                         "text": "Up to 5 people, by invitation, link or QR code. Family calendars and shared agendas; everyone keeps their own space."
+                    }
+                }
+            },
+            "legacy": {
+                "kicker": "For your loved ones",
+                "title": "What your family will need to find, already in one place.",
+                "lead": "A file that says where everything is and what to do, in case of death or incapacity. It replaces neither a will nor a lasting power of attorney: it says where they are kept.",
+                "items": {
+                    "prefill": {
+                        "title": "Prefilled from your data",
+                        "text": "Accounts, policies, pensions, debts and contracts already in Spend.Up are suggested. You add where the originals are, who to notify and your instructions."
+                    },
+                    "encrypted": {
+                        "title": "Encrypted, no passwords",
+                        "text": "The file is encrypted in your browser. It never contains a password or a code."
+                    },
+                    "review": {
+                        "title": "Always up to date",
+                        "text": "What has changed since your last review is flagged, and a yearly review reminder is sent."
+                    },
+                    "print": {
+                        "title": "To print, to entrust",
+                        "text": "A dated document, generated on your device, with a first-days checklist and a Vault recovery kit. You also name the people you trust."
                     }
                 }
             },

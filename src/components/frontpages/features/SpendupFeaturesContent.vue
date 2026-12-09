@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Page Fonctionnalités : un hero, puis huit sections bâties sur le même gabarit que l'accueil
+ * Page Fonctionnalités : un hero, puis dix sections bâties sur le même gabarit que l'accueil
  * (intitulé numéroté fixé à gauche, capture et liste à droite), puis l'appel final.
  * Chaque point décrit un écran qui existe dans l'application : rien d'annoncé à l'avance.
  * Textes sous `landing.features.sections.<clé>` (titre, intro, légende de la capture, points).
@@ -47,32 +47,40 @@ const configs: SectionConfig[] = [
         items: ['categories', 'tags', 'tiers', 'receipts']
     },
     {
+        id: 'documents',
+        key: 'documents',
+        number: '03',
+        layout: ['wide', 'numbered'],
+        items: ['qrBill', 'receipts', 'swiss', 'statements', 'capture', 'library']
+    },
+    {
         id: 'planifier',
         key: 'plan',
-        number: '03',
+        number: '04',
         shot: { file: 'budgets.webp', mobile: 'mobile-budgets.webp' },
         items: ['budgets', 'goals', 'recurring', 'calendar']
     },
     {
         id: 'patrimoine',
         key: 'wealth',
-        number: '04',
+        number: '05',
         layout: ['wide', 'numbered'],
         items: ['property', 'investments', 'valuables', 'debts']
     },
-    { id: 'impots', key: 'tax', number: '05', items: ['yearly', 'guided', 'proposals', 'files'] },
+    { id: 'impots', key: 'tax', number: '06', items: ['yearly', 'guided', 'proposals', 'files'] },
     {
         id: 'calendrier',
         key: 'calendar',
-        number: '06',
+        number: '07',
         layout: ['wide', 'numbered'],
         items: ['events', 'finances', 'reminders', 'budget', 'together', 'others']
     },
-    { id: 'partager', key: 'share', number: '07', layout: ['flip'], items: ['friends', 'accounts', 'expenses', 'household'] },
+    { id: 'partager', key: 'share', number: '08', layout: ['flip'], items: ['friends', 'accounts', 'expenses', 'household'] },
+    { id: 'proches', key: 'legacy', number: '09', items: ['prefill', 'encrypted', 'review', 'print'] },
     {
         id: 'securite',
         key: 'security',
-        number: '08',
+        number: '10',
         layout: ['dark'],
         shot: { file: 'security.webp' },
         link: { label: 'landing.common.dataProtection', to: '/protection-des-donnees' },
