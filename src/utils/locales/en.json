@@ -7686,7 +7686,7 @@
     "legacyPage": {
         "contacts": {
             "title": "Trusted people",
-            "text": "The people who may, later, request that the file be opened. Today they see nothing of it: only that it exists and the settings you choose.",
+            "text": "The people who may request that the file be opened. Until it is opened, they only see that it exists and the settings you choose.",
             "invite": "Invite someone",
             "empty": "No trusted person designated yet.",
             "full": "You have reached the maximum of {max} people.",
@@ -7744,7 +7744,7 @@
         },
         "entrusted": {
             "title": "Files entrusted to me",
-            "text": "These people named you as a trusted person. You see neither the content nor the key of their file, only that it exists and your settings.",
+            "text": "These people named you as a trusted person. Until access is opened, you see neither the content nor the key, only that the file exists and your settings.",
             "from": "{name}’s file",
             "status": {
                 "invited": "Invitation received",
@@ -7761,6 +7761,40 @@
                 "title": "Step down from this file?",
                 "message": "{name} will be told that you are no longer a trusted person for their file.",
                 "confirm": "Step down"
+            }
+        },
+        "access": {
+            "noticePending": "The notice has not been sent yet: the waiting period has not started.",
+            "opensAt": "Opening scheduled on {date}, unless refused.",
+            "blocked": "A new request is possible from {date}.",
+            "refuse": "Refuse",
+            "revoke": "Withdraw access",
+            "close": "Close",
+            "reopen": "Reopen",
+            "cancel": "Cancel the request",
+            "advance": "Simulate the end of the wait",
+            "read": "Read the file",
+            "back": "Back",
+            "reading": "{name}’s file",
+            "status": {
+                "pending": "Request pending",
+                "refused": "Request refused",
+                "opened": "Access open",
+                "cancelled": "Request cancelled",
+                "revoked": "Access withdrawn",
+                "closed": "Access closed"
+            },
+            "open": {
+                "death": "Open (death)",
+                "incapacity": "Open (incapacity)"
+            },
+            "request": {
+                "death": "Request (death)",
+                "incapacity": "Request (incapacity)"
+            },
+            "reasons": {
+                "death": "Opened because of a death.",
+                "incapacity": "Opened because of incapacity."
             }
         },
         "print": {

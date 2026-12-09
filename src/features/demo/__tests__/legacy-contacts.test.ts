@@ -94,4 +94,36 @@ describe('proches de confiance de la démo (API simulée)', () => {
         call('POST', `/api/legacy/entrusted/${helene.publicId}/decline`);
         expect(call<LegacyEntrusted[]>('GET', '/api/legacy/entrusted')).toEqual([]);
     });
+
+    it('accès : demande, rien à lire avant l’échéance, ouverture simulée, puis retrait immédiat par le propriétaire', () => {
+        const [helene] = call<LegacyEntrusted[]>('GET', '/api/legacy/entrusted');
+        call('POST', `/api/legacy/entrusted/${helene.publicId}/accept`);
+        expect(statusOf(() => call('GET', `/api/legacy/entrusted/${helene.publicId}/content`))).toBe(404);
+
+        const asked = call<{ status: string; opensAt: string }>('POST', `/api/legacy/entrusted/${helene.publicId}/request`, {
+            reason: 'death'
+        });
+        expect(asked.status).toBe('pending');
+        expect(asked.opensAt).toBeTruthy();
+        expect(statusOf(() => call('GET', `/api/legacy/entrusted/${helene.publicId}/content`))).toBe(404);
+        expect(statusOf(() => call('POST', `/api/legacy/entrusted/${helene.publicId}/request`, { reason: 'death' }))).toBe(409);
+
+        const opened = call<{ status: string }>('POST', `/api/legacy/entrusted/${helene.publicId}/advance`);
+        expect(opened.status).toBe('opened');
+        const content = call<{ items: { section: string; title: string }[]; intro: string; dkWrappedContact: string }>(
+            'GET',
+            `/api/legacy/entrusted/${helene.publicId}/content`
+        );
+        expect(content.dkWrappedContact).toBe('demo');
+        expect(content.intro).toContain('classeur');
+        expect(content.items.map((item) => item.section)).toEqual(['essentials', 'debts']);
+
+        const [marc] = call<LegacyContact[]>('GET', '/api/legacy/contacts');
+        const direct = call<{ publicId: string; status: string }>('POST', `/api/legacy/contacts/${marc.publicId}/open`, {
+            reason: 'incapacity'
+        });
+        expect(direct.status).toBe('opened');
+        expect(call<{ status: string }>('POST', `/api/legacy/requests/${direct.publicId}/revoke`).status).toBe('revoked');
+        expect(call<LegacyContact[]>('GET', '/api/legacy/contacts')[0].latestRequest?.status).toBe('revoked');
+    });
 });

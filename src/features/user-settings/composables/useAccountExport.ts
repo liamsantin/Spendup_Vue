@@ -6,7 +6,7 @@ import { withStepUpRetry } from '@/features/auth/step-up';
 import { isDemoSession } from '@/features/demo/session';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { decryptAccountExport, type DecryptStats } from '@/features/user-settings/account-export/decrypt';
-import { decryptLegacyExport, hasLegacyFields } from '@/features/user-settings/account-export/legacy';
+import { decryptEntrustedExport, decryptLegacyExport, hasLegacyFields } from '@/features/user-settings/account-export/legacy';
 import { useLegacyStore } from '@/features/legacy/stores/legacy-store';
 import { buildAccountExportZip, downloadZip, exportFileName } from '@/features/user-settings/account-export/bundle';
 import {
@@ -99,14 +99,17 @@ export function useAccountExport() {
                 (table, column, publicId, value) => vault.decrypt(table, column, publicId, value),
                 t('vault.encrypted')
             );
+            // dossier ouvert au demandeur : l'enveloppe de la clé est sur la demande, pas dans le Coffre
+            const privateKey = isDemoSession() ? null : await vault.openPrivateKey();
+            const entrustedPass = await decryptEntrustedExport(vaultPass.data, privateKey, vault.status?.publicKey ?? null);
             // dossier pour les proches : textes `enc:d1:` déchiffrés avec la clé du dossier, déballée par la DEK
-            const legacyPass = hasLegacyFields(vaultPass.data)
-                ? await decryptLegacyExport(vaultPass.data, await useLegacyStore().exportKey(), t('vault.encrypted'))
+            const legacyPass = hasLegacyFields(entrustedPass.data)
+                ? await decryptLegacyExport(entrustedPass.data, await useLegacyStore().exportKey(), t('vault.encrypted'))
                 : null;
-            const data = legacyPass?.data ?? vaultPass.data;
+            const data = legacyPass?.data ?? entrustedPass.data;
             const counted: DecryptStats = {
-                decrypted: vaultPass.stats.decrypted + (legacyPass?.stats.decrypted ?? 0),
-                unreadable: vaultPass.stats.unreadable + (legacyPass?.stats.unreadable ?? 0)
+                decrypted: vaultPass.stats.decrypted + entrustedPass.stats.decrypted + (legacyPass?.stats.decrypted ?? 0),
+                unreadable: vaultPass.stats.unreadable + entrustedPass.stats.unreadable + (legacyPass?.stats.unreadable ?? 0)
             };
             const collected = await collectDocuments(
                 data,

@@ -7691,7 +7691,7 @@
     "legacyPage": {
         "contacts": {
             "title": "Proches de confiance",
-            "text": "Les personnes qui pourront, plus tard, demander l’ouverture du dossier. Aujourd’hui, elles n’en voient rien : seulement qu’il existe et les réglages que vous choisissez.",
+            "text": "Les personnes qui pourront demander l’ouverture du dossier. Tant qu’il n’est pas ouvert, elles n’en voient que l’existence et les réglages que vous choisissez.",
             "invite": "Inviter un proche",
             "empty": "Aucun proche désigné pour le moment.",
             "full": "Vous avez atteint le maximum de {max} proches.",
@@ -7749,7 +7749,7 @@
         },
         "entrusted": {
             "title": "Dossiers qui me sont confiés",
-            "text": "Des personnes vous ont désigné comme proche de confiance. Vous ne voyez ni le contenu ni la clé de leur dossier, seulement qu’il existe et vos réglages.",
+            "text": "Des personnes vous ont désigné comme proche de confiance. Tant que l’accès n’est pas ouvert, vous ne voyez ni le contenu ni la clé, seulement que le dossier existe et vos réglages.",
             "from": "Dossier de {name}",
             "status": {
                 "invited": "Invitation reçue",
@@ -7766,6 +7766,40 @@
                 "title": "Vous retirer de ce dossier ?",
                 "message": "{name} sera informé que vous ne serez plus proche de confiance pour son dossier.",
                 "confirm": "Me retirer"
+            }
+        },
+        "access": {
+            "noticePending": "L’avis n’est pas encore parti : le délai n’a pas commencé.",
+            "opensAt": "Ouverture prévue le {date}, sauf refus.",
+            "blocked": "Nouvelle demande possible à partir du {date}.",
+            "refuse": "Refuser",
+            "revoke": "Retirer l’accès",
+            "close": "Refermer",
+            "reopen": "Rouvrir",
+            "cancel": "Annuler la demande",
+            "advance": "Simuler la fin du délai",
+            "read": "Lire le dossier",
+            "back": "Retour",
+            "reading": "Dossier de {name}",
+            "status": {
+                "pending": "Demande en attente",
+                "refused": "Demande refusée",
+                "opened": "Accès ouvert",
+                "cancelled": "Demande annulée",
+                "revoked": "Accès retiré",
+                "closed": "Accès refermé"
+            },
+            "open": {
+                "death": "Ouvrir (décès)",
+                "incapacity": "Ouvrir (incapacité)"
+            },
+            "request": {
+                "death": "Demander (décès)",
+                "incapacity": "Demander (incapacité)"
+            },
+            "reasons": {
+                "death": "Ouvert pour un décès.",
+                "incapacity": "Ouvert pour une incapacité."
             }
         },
         "print": {

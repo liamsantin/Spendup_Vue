@@ -2,8 +2,11 @@ import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import type { StepUpProof } from '@/features/auth/types';
 import type {
     InviteLegacyContactPayload,
+    LegacyAccessReasonPayload,
     LegacyContact,
     LegacyEntrusted,
+    LegacyOpenedContent,
+    LegacyRequestSummary,
     SealLegacyContactPayload,
     UpdateLegacyContactPayload
 } from '@/features/legacy/contacts';
@@ -118,5 +121,55 @@ export const legacyApi = {
     /** Se retire d'un dossier accepté (le propriétaire est prévenu). */
     leaveEntrusted(publicId: string) {
         return fetchWrapper.post(`/api/legacy/entrusted/${encodeURIComponent(publicId)}/leave`) as Promise<void>;
+    },
+
+    /** Le proche demande l'accès (step-up). Le délai ne démarre qu'une fois l'avis au propriétaire réussi. */
+    requestAccess(publicId: string, body: LegacyAccessReasonPayload) {
+        return fetchWrapper.post(`/api/legacy/entrusted/${encodeURIComponent(publicId)}/request`, body) as Promise<LegacyRequestSummary>;
+    },
+
+    /**
+     * Écoule le délai tout de suite. N'existe que dans le routeur de démo : le serveur réel n'a pas cette route.
+     */
+    advanceAccess(publicId: string) {
+        return fetchWrapper.post(`/api/legacy/entrusted/${encodeURIComponent(publicId)}/advance`) as Promise<LegacyRequestSummary>;
+    },
+
+    /** Le proche annule sa demande encore en attente. */
+    cancelAccess(publicId: string) {
+        return fetchWrapper.post(`/api/legacy/entrusted/${encodeURIComponent(publicId)}/cancel`) as Promise<void>;
+    },
+
+    /** Lecture, seulement si l'accès est ouvert : enveloppe et parties choisies. */
+    openedContent(publicId: string) {
+        return fetchWrapper.get(`/api/legacy/entrusted/${encodeURIComponent(publicId)}/content`) as Promise<LegacyOpenedContent>;
+    },
+
+    /** Le propriétaire ouvre l'accès sans délai (step-up). */
+    openAccess(publicId: string, body: LegacyAccessReasonPayload) {
+        return fetchWrapper.post(`/api/legacy/contacts/${encodeURIComponent(publicId)}/open`, body) as Promise<LegacyRequestSummary>;
+    },
+
+    /** Le propriétaire refuse une demande en attente. Effet immédiat, sans step-up. */
+    refuseAccess(requestPublicId: string) {
+        return fetchWrapper.post(`/api/legacy/requests/${encodeURIComponent(requestPublicId)}/refuse`) as Promise<LegacyRequestSummary>;
+    },
+
+    /** Le propriétaire retire un accès ouvert. Effet immédiat. */
+    revokeAccess(requestPublicId: string) {
+        return fetchWrapper.post(`/api/legacy/requests/${encodeURIComponent(requestPublicId)}/revoke`) as Promise<LegacyRequestSummary>;
+    },
+
+    /** Le propriétaire referme un accès ouvert pour incapacité. */
+    closeAccess(requestPublicId: string) {
+        return fetchWrapper.post(`/api/legacy/requests/${encodeURIComponent(requestPublicId)}/close`) as Promise<LegacyRequestSummary>;
+    },
+
+    /** Le propriétaire rouvre un accès refermé pour incapacité (step-up), sans nouveau délai. */
+    reopenAccess(requestPublicId: string, stepUp?: StepUpProof) {
+        return fetchWrapper.post(
+            `/api/legacy/requests/${encodeURIComponent(requestPublicId)}/reopen`,
+            stepUp ? { stepUp } : {}
+        ) as Promise<LegacyRequestSummary>;
     }
 };

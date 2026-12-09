@@ -7719,7 +7719,7 @@
     "legacyPage": {
         "contacts": {
             "title": "Vertrauenspersonen",
-            "text": "Personen, die später die Öffnung des Dossiers beantragen können. Heute sehen sie nichts davon: nur, dass es existiert, und die von Ihnen gewählten Einstellungen.",
+            "text": "Personen, die die Öffnung des Dossiers beantragen können. Solange es nicht geöffnet ist, sehen sie nur, dass es existiert, und die von Ihnen gewählten Einstellungen.",
             "invite": "Person einladen",
             "empty": "Noch keine Vertrauensperson bestimmt.",
             "full": "Sie haben das Maximum von {max} Personen erreicht.",
@@ -7777,7 +7777,7 @@
         },
         "entrusted": {
             "title": "Mir anvertraute Dossiers",
-            "text": "Diese Personen haben Sie als Vertrauensperson bestimmt. Sie sehen weder Inhalt noch Schlüssel ihres Dossiers, nur dass es existiert, und Ihre Einstellungen.",
+            "text": "Diese Personen haben Sie als Vertrauensperson bestimmt. Solange der Zugang nicht geöffnet ist, sehen Sie weder Inhalt noch Schlüssel, nur dass das Dossier existiert, und Ihre Einstellungen.",
             "from": "Dossier von {name}",
             "status": {
                 "invited": "Einladung erhalten",
@@ -7794,6 +7794,40 @@
                 "title": "Sich von diesem Dossier zurückziehen?",
                 "message": "{name} wird informiert, dass Sie keine Vertrauensperson für dieses Dossier mehr sind.",
                 "confirm": "Mich zurückziehen"
+            }
+        },
+        "access": {
+            "noticePending": "Der Hinweis ist noch nicht versendet: die Frist hat nicht begonnen.",
+            "opensAt": "Öffnung vorgesehen am {date}, sofern nicht abgelehnt.",
+            "blocked": "Eine neue Anfrage ist ab dem {date} möglich.",
+            "refuse": "Ablehnen",
+            "revoke": "Zugang entziehen",
+            "close": "Schliessen",
+            "reopen": "Wieder öffnen",
+            "cancel": "Anfrage abbrechen",
+            "advance": "Fristende simulieren",
+            "read": "Dossier lesen",
+            "back": "Zurück",
+            "reading": "Dossier von {name}",
+            "status": {
+                "pending": "Anfrage ausstehend",
+                "refused": "Anfrage abgelehnt",
+                "opened": "Zugang offen",
+                "cancelled": "Anfrage abgebrochen",
+                "revoked": "Zugang entzogen",
+                "closed": "Zugang geschlossen"
+            },
+            "open": {
+                "death": "Öffnen (Todesfall)",
+                "incapacity": "Öffnen (Urteilsunfähigkeit)"
+            },
+            "request": {
+                "death": "Beantragen (Todesfall)",
+                "incapacity": "Beantragen (Urteilsunfähigkeit)"
+            },
+            "reasons": {
+                "death": "Geöffnet wegen eines Todesfalls.",
+                "incapacity": "Geöffnet wegen Urteilsunfähigkeit."
             }
         },
         "print": {

@@ -15,16 +15,24 @@ import { formatLegacyDate } from '@/features/legacy/format';
 import { buildLegacyPrintModel, type LegacyPrintText } from '@/features/legacy/print/print-model';
 import { legacySnapshotRows } from '@/features/legacy/snapshot-rows';
 import { useLegacyStore } from '@/features/legacy/stores/legacy-store';
+import type { LegacyDossier } from '@/features/legacy/types';
 
 const open = defineModel<boolean>({ required: true });
+
+/** Dossier déjà déchiffré (lecture d'un proche). Absent : le dossier du propriétaire, dans le store. */
+const props = defineProps<{ source?: LegacyDossier | null; ownerName?: string | null }>();
 
 const { t, locale } = useI18n();
 const store = useLegacyStore();
 const auth = useAuthStore();
 
 /** Construit à l'ouverture (date « état au ») et seulement tant que la vue est ouverte. */
-const model = computed(() => (open.value && store.dossier ? buildLegacyPrintModel(store.dossier) : null));
-const owner = computed(() => auth.displayName || '');
+const model = computed(() => {
+    if (!open.value) return null;
+    const dossier = props.source ?? store.dossier;
+    return dossier ? buildLegacyPrintModel(dossier) : null;
+});
+const owner = computed(() => props.ownerName || auth.displayName || '');
 
 function text(value: LegacyPrintText): string {
     if (!value) return '';

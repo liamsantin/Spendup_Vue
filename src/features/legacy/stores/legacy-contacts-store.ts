@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
+import { withStepUpRetry } from '@/features/auth/step-up';
 import { isDemoSession } from '@/features/demo/session';
 import { legacyApi } from '@/features/legacy/api';
 import {
@@ -7,8 +8,11 @@ import {
     type InviteLegacyContactPayload,
     type LegacyContact,
     type LegacyContactSettings,
-    type LegacyEntrusted
+    type LegacyEntrusted,
+    type LegacyRequestReason,
+    type LegacyRequestSummary
 } from '@/features/legacy/contacts';
+import { decryptOpenedContent, type OpenedDossier } from '@/features/legacy/opened';
 import { dossierKeyAad } from '@/features/legacy/crypto';
 import { legacyPlanRequirementFrom, type LegacyPlanRequirement } from '@/features/legacy/plan';
 import { useLegacyStore } from '@/features/legacy/stores/legacy-store';
@@ -192,6 +196,82 @@ export const useLegacyContactsStore = defineStore('legacy-contacts', () => {
         });
     }
 
+    function patchContact(publicId: string, request: LegacyRequestSummary): void {
+        contacts.value = contacts.value.map((c) => (c.publicId === publicId ? { ...c, latestRequest: request } : c));
+    }
+
+    function patchRequest(request: LegacyRequestSummary): void {
+        contacts.value = contacts.value.map((c) => (c.latestRequest?.publicId === request.publicId ? { ...c, latestRequest: request } : c));
+    }
+
+    function patchEntrusted(publicId: string, request: LegacyRequestSummary | null): void {
+        entrusted.value = entrusted.value.map((e) => (e.publicId === publicId ? { ...e, latestRequest: request } : e));
+    }
+
+    /** Le proche demande l'accès (step-up). Le délai affiché ne court qu'une fois l'avis parti. */
+    function requestAccess(publicId: string, reason: LegacyRequestReason): Promise<LegacyRequestSummary> {
+        return run(async () => {
+            const request = await withStepUpRetry((stepUp) => legacyApi.requestAccess(publicId, { reason, stepUp }));
+            patchEntrusted(publicId, request);
+            return request;
+        });
+    }
+
+    function cancelAccess(publicId: string): Promise<void> {
+        return run(async () => {
+            await legacyApi.cancelAccess(publicId);
+            const current = entrusted.value.find((e) => e.publicId === publicId)?.latestRequest;
+            patchEntrusted(publicId, current ? { ...current, status: 'cancelled', decidedAt: new Date().toISOString() } : null);
+        });
+    }
+
+    /** Fin de délai simulée (démo seulement). */
+    function advanceAccess(publicId: string): Promise<LegacyRequestSummary> {
+        return run(async () => {
+            const request = await legacyApi.advanceAccess(publicId);
+            patchEntrusted(publicId, request);
+            return request;
+        });
+    }
+
+    /** Lecture d'un accès ouvert : déchiffrement sur cet appareil. */
+    function readAccess(publicId: string): Promise<OpenedDossier> {
+        return run(async () => decryptOpenedContent(await legacyApi.openedContent(publicId)));
+    }
+
+    /** Le propriétaire ouvre sans délai (step-up). */
+    function openAccess(publicId: string, reason: LegacyRequestReason): Promise<LegacyRequestSummary> {
+        return run(async () => {
+            const request = await withStepUpRetry((stepUp) => legacyApi.openAccess(publicId, { reason, stepUp }));
+            patchContact(publicId, request);
+            return request;
+        });
+    }
+
+    function refuseAccess(requestPublicId: string): Promise<void> {
+        return run(async () => {
+            patchRequest(await legacyApi.refuseAccess(requestPublicId));
+        });
+    }
+
+    function revokeAccess(requestPublicId: string): Promise<void> {
+        return run(async () => {
+            patchRequest(await legacyApi.revokeAccess(requestPublicId));
+        });
+    }
+
+    function closeAccess(requestPublicId: string): Promise<void> {
+        return run(async () => {
+            patchRequest(await legacyApi.closeAccess(requestPublicId));
+        });
+    }
+
+    function reopenAccess(requestPublicId: string): Promise<void> {
+        return run(async () => {
+            patchRequest(await withStepUpRetry((stepUp) => legacyApi.reopenAccess(requestPublicId, stepUp)));
+        });
+    }
+
     function clearError(): void {
         error.value = null;
         planRequired.value = null;
@@ -228,6 +308,15 @@ export const useLegacyContactsStore = defineStore('legacy-contacts', () => {
         accept,
         decline,
         leave,
+        requestAccess,
+        cancelAccess,
+        advanceAccess,
+        readAccess,
+        openAccess,
+        refuseAccess,
+        revokeAccess,
+        closeAccess,
+        reopenAccess,
         clearError,
         reset
     };

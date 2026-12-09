@@ -4,8 +4,10 @@
  * (`GET /api/legacy/dossier` puis déballage par la DEK). AAD : `table:colonne:<public_id de la ligne>`.
  */
 import type { AccountExport, AccountExportRow } from '@/features/auth/types';
-import { isLegacyCipher, openField } from '@/features/legacy/crypto';
+import { contactEnvelopeAad } from '@/features/legacy/contacts';
+import { importDossierKey, isLegacyCipher, openField } from '@/features/legacy/crypto';
 import type { DecryptStats } from '@/features/user-settings/account-export/decrypt';
+import { openFromSender } from '@/features/vault/keypair';
 
 /** Colonnes chiffrées par la clé du dossier, par table SQL. */
 export const LEGACY_EXPORT_COLUMNS: Readonly<Record<string, readonly string[]>> = {
@@ -61,6 +63,65 @@ export async function decryptLegacyExport(
                 return row;
             })
         );
+    }
+    return { data: { ...data, tables }, stats };
+}
+
+function isOpenedRequest(row: AccountExportRow): boolean {
+    const status = row.status;
+    return status === 'Opened' || status === 'opened';
+}
+
+/**
+ * Déchiffre un dossier ouvert au demandeur (D11). L'enveloppe est sur la ligne `legacy_request` (`key_envelope`,
+ * `contact_public_id`) : la clé privée du proche l'ouvre, puis chaque texte `enc:d1:` que cette clé sait lire.
+ * Les lignes du propre dossier, qu'elle n'ouvre pas, restent chiffrées pour le passage suivant.
+ */
+export async function decryptEntrustedExport(
+    data: AccountExport,
+    privateKey: CryptoKey | null,
+    publicKey: string | null
+): Promise<{ data: AccountExport; stats: DecryptStats }> {
+    const requests = (data.tables.legacy_request ?? []).filter(
+        (row) => isOpenedRequest(row) && typeof row.key_envelope === 'string' && typeof row.contact_public_id === 'string'
+    );
+    const stats: DecryptStats = { decrypted: 0, unreadable: 0 };
+    if (requests.length === 0 || !privateKey || !publicKey) return { data, stats };
+    let tables = data.tables;
+    for (const request of requests) {
+        const bytes = await openFromSender(
+            request.key_envelope as string,
+            privateKey,
+            publicKey,
+            contactEnvelopeAad(request.contact_public_id as string)
+        );
+        if (!bytes) {
+            stats.unreadable += 1;
+            continue;
+        }
+        const dk = await importDossierKey(bytes);
+        const next: Record<string, AccountExportRow[]> = { ...tables };
+        for (const [table, columns] of Object.entries(LEGACY_EXPORT_COLUMNS)) {
+            const rows = tables[table];
+            if (!rows?.length) continue;
+            next[table] = await Promise.all(
+                rows.map(async (source) => {
+                    const row = { ...source };
+                    const publicId = publicIdOf(row);
+                    for (const column of columns) {
+                        const value = row[column];
+                        if (!isLegacyCipher(value) || !publicId) continue;
+                        const result = await openField(dk, table, column, publicId, value);
+                        if (result.ok) {
+                            row[column] = result.value;
+                            stats.decrypted += 1;
+                        }
+                    }
+                    return row;
+                })
+            );
+        }
+        tables = next;
     }
     return { data: { ...data, tables }, stats };
 }

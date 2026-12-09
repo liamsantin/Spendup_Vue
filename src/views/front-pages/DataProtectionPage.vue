@@ -326,7 +326,11 @@ const operator = LEGAL_OPERATOR;
                         Si vous désignez des proches de confiance pour votre dossier, chacun reçoit un e-mail d’invitation à l’adresse que
                         vous saisissez, avec votre nom et sans rien du contenu du dossier. Après avoir accepté, un proche voit seulement que
                         le dossier existe et les réglages qui le concernent, jamais son contenu. Vous êtes prévenu quand il accepte, refuse
-                        ou se retire ; il est prévenu si vous le retirez.
+                        ou se retire ; il est prévenu si vous le retirez. S’il demande l’ouverture, vous êtes averti et le délai que vous
+                        avez choisi ne commence qu’à cet avis. Passé ce délai, il reçoit la clé scellée et les seules parties que vous lui
+                        avez ouvertes : il peut les lire et les imprimer, et chaque lecture est inscrite au journal. Vous pouvez refuser la
+                        demande, ou retirer l’accès à tout moment. Un compte signalé ne reçoit plus ces avis ; le signalement n’ouvre rien
+                        par lui-même.
                     </p>
                 </section>
 
@@ -349,6 +353,10 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Accès techniques à votre espace et journal de l’administration : 24 mois</li>
                         <li class="mb-2">Notifications lues : 30 jours</li>
                         <li class="mb-2">Invitation d’un proche de confiance qui n’a pas été acceptée : 30 jours</li>
+                        <li class="mb-2">
+                            Demande d’accès au dossier : tant que le dossier existe ; après un refus, une nouvelle demande est bloquée 30
+                            jours
+                        </li>
                         <li class="mb-2">
                             Messages envoyés à notre adresse de contact ou par la page Contact, et suivi de vos demandes : 2 ans après notre
                             dernière réponse

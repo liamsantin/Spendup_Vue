@@ -122,6 +122,8 @@ describe('pages légales', () => {
         expect(pages.dataProtection).toContain('sa partie privée est chiffrée par la clé du Coffre');
         expect(pages.dataProtection).toContain('avec votre nom et sans rien du contenu du dossier');
         expect(pages.dataProtection).toContain('Invitation d’un proche de confiance qui n’a pas été acceptée : 30 jours');
+        expect(pages.dataProtection).toContain('chaque lecture est inscrite au journal');
+        expect(pages.dataProtection).toContain('après un refus, une nouvelle demande est bloquée 30 jours');
     });
 
     it('fixe le droit applicable, le for et la réserve de l’art. 100 CO dans les conditions', () => {

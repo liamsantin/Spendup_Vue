@@ -121,7 +121,7 @@ function db() {
 function view(contact: DemoLegacyContact): LegacyContact {
     const { envelope, ...rest } = contact;
     void envelope;
-    return { ...rest, sections: [...rest.sections] };
+    return { ...rest, sections: [...rest.sections], latestRequest: rest.latestRequest ?? null };
 }
 
 function requireDossier(): void {
@@ -216,7 +216,9 @@ export function routeLegacyContacts(method: string, rest: string[], input: Recor
         }
     }
     if (rest[0] === 'entrusted') {
-        if (rest.length === 1 && method === 'GET') return ok(db().legacyEntrusted.map((e) => ({ ...e })));
+        if (rest.length === 1 && method === 'GET') {
+            return ok(db().legacyEntrusted.map((e) => ({ ...e, latestRequest: e.latestRequest ?? null })));
+        }
         if (rest.length === 3 && method === 'POST') {
             const entry = findEntrusted(rest[1]);
             if (rest[2] === 'accept') {
@@ -224,13 +226,15 @@ export function routeLegacyContacts(method: string, rest: string[], input: Recor
                 entry.status = 'accepted';
                 entry.acceptedAt = new Date().toISOString();
                 entry.invitationExpiresAt = null;
-                return ok({ ...entry });
+                // En démo, l'autre personne n'est pas là : l'acceptation considère l'accès déjà préparé pour sa clé.
+                entry.sealed = true;
+                return ok({ ...entry, latestRequest: entry.latestRequest ?? null });
             }
             if ((rest[2] === 'decline' && entry.status === 'invited') || (rest[2] === 'leave' && entry.status === 'accepted')) {
                 db().legacyEntrusted = db().legacyEntrusted.filter((e) => e.publicId !== entry.publicId);
                 return noContent();
             }
-            return fail('Introuvable.', 404);
+            return null;
         }
     }
     return null;

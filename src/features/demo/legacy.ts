@@ -7,6 +7,7 @@
  * chiffré `enc:d1:`.
  */
 import { demoDb } from '@/features/demo/db';
+import { routeLegacyAccess } from '@/features/demo/legacy-access';
 import { clearDemoLegacyContacts, routeLegacyContacts } from '@/features/demo/legacy-contacts';
 import {
     isLegacyEntityType,
@@ -286,5 +287,7 @@ export function routeLegacy(method: string, path: string, body: unknown): Result
     }
     const contacts = routeLegacyContacts(method, rest, input);
     if (contacts) return contacts;
+    const access = routeLegacyAccess(method, rest, input);
+    if (access) return access;
     return fail('Introuvable.', 404);
 }

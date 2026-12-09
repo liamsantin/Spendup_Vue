@@ -3,12 +3,50 @@
  * réglages par défaut et limites (mêmes valeurs que `LegacyContactRules` côté API).
  *
  * Une désignation refusée, quittée ou révoquée disparaît (la trace reste au journal de sécurité des deux parties) :
- * seuls les statuts `invited` et `accepted` existent. Le proche ne reçoit jamais l'enveloppe ni le contenu du dossier.
+ * seuls les statuts `invited` et `accepted` existent. L'enveloppe et le contenu ne sortent que par la lecture d'un accès
+ * ouvert (phase 5) : `latestRequest` dit où en est la demande, jamais la clé.
  */
+import type { StepUpProof } from '@/features/auth/types';
 import { LEGACY_SECTIONS } from '@/features/legacy/sections';
-import type { LegacySection } from '@/features/legacy/types';
+import type { LegacyItem, LegacySection } from '@/features/legacy/types';
 
 export type LegacyContactStatus = 'invited' | 'accepted';
+
+/** Motif d'une demande d'accès : décès ou incapacité. */
+export type LegacyRequestReason = 'death' | 'incapacity';
+/** État d'une demande. Une seule `pending` ou `opened` à la fois pour un proche. */
+export type LegacyRequestStatus = 'pending' | 'refused' | 'opened' | 'cancelled' | 'revoked' | 'closed';
+
+/** Dernière demande d'accès, sans l'enveloppe de la clé. */
+export type LegacyRequestSummary = {
+    publicId: string;
+    reason: LegacyRequestReason;
+    status: LegacyRequestStatus;
+    requestedAt: string;
+    notifiedAt: string | null;
+    opensAt: string | null;
+    decidedAt: string | null;
+    openedAt: string | null;
+    /** Avant cette date, une nouvelle demande est refusée (30 jours après un refus). */
+    blockedUntil: string | null;
+};
+
+/** Demande ou ouverture directe : motif, et preuve de step-up quand le serveur la réclame. */
+export type LegacyAccessReasonPayload = { reason: LegacyRequestReason; stepUp?: StepUpProof };
+
+/** Dossier ouvert renvoyé au proche : enveloppe et éléments des seules parties choisies. */
+export type LegacyOpenedContent = {
+    requestPublicId: string;
+    contactPublicId: string;
+    dossierPublicId: string;
+    ownerName: string;
+    reason: LegacyRequestReason;
+    openedAt: string;
+    sections: LegacySection[];
+    dkWrappedContact: string;
+    intro: string | null;
+    items: LegacyItem[];
+};
 
 export type LegacyRelation = 'partner' | 'child' | 'parent' | 'sibling' | 'relative' | 'friend' | 'advisor' | 'other';
 export const LEGACY_RELATIONS: readonly LegacyRelation[] = [
@@ -54,6 +92,8 @@ export type LegacyContact = LegacyContactSettings & {
     contactPublicKey: string | null;
     sealed: boolean;
     sealedAt: string | null;
+    /** Dernière demande d'accès, ou null. */
+    latestRequest?: LegacyRequestSummary | null;
 };
 
 /** Dossier confié, vu par le proche — `GET /api/legacy/entrusted`. Existence et réglages seulement. */
@@ -66,6 +106,8 @@ export type LegacyEntrusted = Omit<LegacyContactSettings, 'relation'> & {
     invitationExpiresAt: string | null;
     acceptedAt: string | null;
     sealed: boolean;
+    /** Dernière demande d'accès, ou null. */
+    latestRequest?: LegacyRequestSummary | null;
 };
 
 export type InviteLegacyContactPayload = LegacyContactSettings & { email: string };

@@ -132,6 +132,33 @@ describe('proches de confiance (démo)', () => {
         expect(page.find('[data-test="legacy-entrusted"]').exists()).toBe(false);
     });
 
+    it('demande d’Hélène, fin de délai simulée, puis lecture ; Marc ouvert puis retiré', async () => {
+        const page = await mountPage();
+        await vi.waitFor(() => expect(page.find('[data-test="legacy-entrusted-accept"]').exists()).toBe(true));
+        await page.find('[data-test="legacy-entrusted-accept"]').trigger('click');
+        await flushPromises();
+        await page.find('[data-test="legacy-entrusted-request-death"]').trigger('click');
+        await flushPromises();
+        expect(page.find('[data-test="legacy-entrusted-access"]').text()).toContain('legacyPage.access.opensAt');
+        expect(page.find('[data-test="legacy-entrusted-read"]').exists()).toBe(false);
+
+        await page.find('[data-test="legacy-entrusted-advance"]').trigger('click');
+        await flushPromises();
+        await page.find('[data-test="legacy-entrusted-read"]').trigger('click');
+        await flushPromises();
+        await vi.waitFor(() => expect(page.find('[data-test="legacy-opened-item"]').text()).toContain('Classeur bleu'));
+
+        await page.find('[data-test="legacy-opened-back"]').trigger('click');
+        await flushPromises();
+        const marc = page.findAll('[data-test="legacy-contact"]')[0];
+        await marc.find('[data-test="legacy-contact-open-incapacity"]').trigger('click');
+        await flushPromises();
+        expect(marc.find('[data-test="legacy-contact-access"]').text()).toBe('legacyPage.access.status.opened');
+        await marc.find('[data-test="legacy-contact-revoke-access"]').trigger('click');
+        await flushPromises();
+        expect(marc.find('[data-test="legacy-contact-access"]').text()).toBe('legacyPage.access.status.revoked');
+    });
+
     it('refuser une invitation la fait disparaître', async () => {
         const page = await mountPage();
         await vi.waitFor(() => expect(page.find('[data-test="legacy-entrusted-decline"]').exists()).toBe(true));

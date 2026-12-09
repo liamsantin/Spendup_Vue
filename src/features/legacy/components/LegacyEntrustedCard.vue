@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
  * Dossiers qui me sont confiés (phase 4) : invitations reçues à son adresse vérifiée et désignations acceptées.
- * Existence et réglages seulement, jamais le contenu ni la clé. Accepter crée au besoin sa paire de clés (Coffre ouvert) ;
- * son empreinte est affichée pour comparaison de vive voix avec le propriétaire (D7). Masquée sans aucun dossier confié.
+ * Tant que l'accès n'est pas ouvert : existence et réglages seulement. Une fois ouvert : lecture et impression des parties
+ * choisies. Accepter crée au besoin sa paire de clés (Coffre ouvert) ; son empreinte se compare de vive voix (D7).
  */
 defineOptions({ name: 'LegacyEntrustedCard' });
 
@@ -11,7 +11,9 @@ import { useI18n } from 'vue-i18n';
 import { CheckIcon, FingerprintIcon, LogoutIcon, XIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
-import type { LegacyEntrusted } from '@/features/legacy/contacts';
+import LegacyOpenedView from '@/features/legacy/components/LegacyOpenedView.vue';
+import { isDemoSession } from '@/features/demo/session';
+import type { LegacyEntrusted, LegacyRequestReason } from '@/features/legacy/contacts';
 import { formatLegacyDate } from '@/features/legacy/format';
 import { LEGACY_SECTIONS } from '@/features/legacy/sections';
 import { useLegacyContactsStore } from '@/features/legacy/stores/legacy-contacts-store';
@@ -20,6 +22,7 @@ const { t, locale } = useI18n();
 const store = useLegacyContactsStore();
 
 const toLeave = ref<LegacyEntrusted | null>(null);
+const readingId = ref<string | null>(null);
 const leaveOpen = computed({
     get: () => toLeave.value != null,
     set: (value: boolean) => {
@@ -49,6 +52,33 @@ async function act(action: () => Promise<void>) {
     }
 }
 
+function reasonsAllowed(entry: LegacyEntrusted): LegacyRequestReason[] {
+    return [entry.mayRequestDeath ? ('death' as const) : null, entry.mayRequestIncapacity ? ('incapacity' as const) : null].filter(
+        (reason): reason is LegacyRequestReason => reason != null
+    );
+}
+
+function accessText(entry: LegacyEntrusted): string {
+    const request = entry.latestRequest;
+    if (!request) return '';
+    if (request.status === 'pending' && request.opensAt) {
+        return t('legacyPage.access.opensAt', { date: formatLegacyDate(request.opensAt, locale.value) });
+    }
+    if (request.status === 'pending') return t('legacyPage.access.noticePending');
+    if (request.status === 'refused' && request.blockedUntil) {
+        return t('legacyPage.access.blocked', { date: formatLegacyDate(request.blockedUntil, locale.value) });
+    }
+    return t(`legacyPage.access.status.${request.status}`);
+}
+
+function canRequest(entry: LegacyEntrusted): boolean {
+    const status = entry.latestRequest?.status;
+    if (entry.status !== 'accepted' || !entry.sealed) return false;
+    if (status === 'pending' || status === 'opened') return false;
+    const until = entry.latestRequest?.blockedUntil;
+    return !until || new Date(until).getTime() <= Date.now();
+}
+
 async function confirmLeave() {
     const entry = toLeave.value;
     if (entry) await act(() => store.leave(entry.publicId));
@@ -68,7 +98,8 @@ async function confirmLeave() {
             {{ store.error }}
         </AppAlert>
 
-        <ul class="legacy-entrusted__list">
+        <LegacyOpenedView v-if="readingId" :public-id="readingId" @back="readingId = null" />
+        <ul v-else class="legacy-entrusted__list">
             <li v-for="entry in store.entrusted" :key="entry.publicId" class="legacy-entrusted__item" data-test="legacy-entrusted-item">
                 <div class="legacy-entrusted__main">
                     <strong>{{ t(`legacyPage.entrusted.from`, { name: entry.ownerName }) }}</strong>
@@ -87,8 +118,55 @@ async function confirmLeave() {
                     <p v-else-if="entry.status === 'accepted'" class="legacy-entrusted__meta" data-test="legacy-entrusted-sealed">
                         {{ entry.sealed ? t('legacyPage.entrusted.sealed') : t('legacyPage.entrusted.notSealed') }}
                     </p>
+                    <p v-if="entry.latestRequest" class="legacy-entrusted__meta" data-test="legacy-entrusted-access">
+                        {{ accessText(entry) }}
+                    </p>
                 </div>
                 <div class="legacy-entrusted__actions">
+                    <template v-if="canRequest(entry)">
+                        <button
+                            v-for="reason in reasonsAllowed(entry)"
+                            :key="reason"
+                            type="button"
+                            class="su-btn su-btn--sm"
+                            :data-test="`legacy-entrusted-request-${reason}`"
+                            :disabled="store.acting"
+                            @click="act(() => store.requestAccess(entry.publicId, reason))"
+                        >
+                            {{ t(`legacyPage.access.request.${reason}`) }}
+                        </button>
+                    </template>
+                    <template v-else-if="entry.latestRequest?.status === 'pending'">
+                        <button
+                            type="button"
+                            class="su-btn su-btn--sm"
+                            data-test="legacy-entrusted-cancel"
+                            :disabled="store.acting"
+                            @click="act(() => store.cancelAccess(entry.publicId))"
+                        >
+                            {{ t('legacyPage.access.cancel') }}
+                        </button>
+                        <button
+                            v-if="isDemoSession() && entry.latestRequest.opensAt"
+                            type="button"
+                            class="su-btn su-btn--sm"
+                            data-test="legacy-entrusted-advance"
+                            :disabled="store.acting"
+                            @click="act(() => store.advanceAccess(entry.publicId))"
+                        >
+                            {{ t('legacyPage.access.advance') }}
+                        </button>
+                    </template>
+                    <button
+                        v-else-if="entry.latestRequest?.status === 'opened'"
+                        type="button"
+                        class="su-btn su-btn--sm su-btn--ink"
+                        data-test="legacy-entrusted-read"
+                        :disabled="store.acting"
+                        @click="readingId = entry.publicId"
+                    >
+                        {{ t('legacyPage.access.read') }}
+                    </button>
                     <template v-if="entry.status === 'invited'">
                         <button
                             type="button"

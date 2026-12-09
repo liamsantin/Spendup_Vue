@@ -2,7 +2,8 @@
 /**
  * Proches de confiance du dossier (phase 4) : invitation, réglages, retrait ; empreinte de la clé de chaque proche
  * accepté, à comparer de vive voix avec celle qu'il voit (D7). La clé du dossier est scellée automatiquement pour chaque
- * proche accepté ; aujourd'hui, aucun proche ne voit le contenu.
+ * proche accepté. Tant que l'accès n'est pas ouvert, le proche n'en voit que l'existence. Le propriétaire ouvre sans délai,
+ * refuse, retire ou referme ici, en un geste.
  */
 defineOptions({ name: 'LegacyContactsCard' });
 
@@ -12,7 +13,7 @@ import { FingerprintIcon, PencilIcon, TrashIcon, UserPlusIcon } from 'vue-tabler
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import LegacyContactEditorModal from '@/features/legacy/components/modals/LegacyContactEditorModal.vue';
-import { LEGACY_CONTACTS_MAX, type LegacyContact } from '@/features/legacy/contacts';
+import { LEGACY_CONTACTS_MAX, type LegacyContact, type LegacyRequestReason } from '@/features/legacy/contacts';
 import { formatLegacyDate } from '@/features/legacy/format';
 import { LEGACY_SECTIONS } from '@/features/legacy/sections';
 import { useLegacyContactsStore } from '@/features/legacy/stores/legacy-contacts-store';
@@ -56,6 +57,33 @@ function openInvite() {
 function openEdit(contact: LegacyContact) {
     editing.value = contact;
     editorOpen.value = true;
+}
+
+function reasonsAllowed(contact: LegacyContact): LegacyRequestReason[] {
+    return [contact.mayRequestDeath ? ('death' as const) : null, contact.mayRequestIncapacity ? ('incapacity' as const) : null].filter(
+        (reason): reason is LegacyRequestReason => reason != null
+    );
+}
+
+function accessText(contact: LegacyContact): string {
+    const request = contact.latestRequest;
+    if (!request) return '';
+    if (request.status === 'pending' && request.opensAt) {
+        return t('legacyPage.access.opensAt', { date: formatLegacyDate(request.opensAt, locale.value) });
+    }
+    if (request.status === 'pending') return t('legacyPage.access.noticePending');
+    if (request.status === 'refused' && request.blockedUntil) {
+        return t('legacyPage.access.blocked', { date: formatLegacyDate(request.blockedUntil, locale.value) });
+    }
+    return t(`legacyPage.access.status.${request.status}`);
+}
+
+async function act(action: () => Promise<unknown>) {
+    try {
+        await action();
+    } catch {
+        // erreur exposée par le store
+    }
 }
 
 async function confirmRevoke() {
@@ -138,9 +166,73 @@ async function confirmRevoke() {
                         <p class="legacy-contacts__meta" data-test="legacy-contact-sealed">
                             {{ contact.sealed ? t('legacyPage.contacts.sealed') : t('legacyPage.contacts.notSealed') }}
                         </p>
+                        <p v-if="contact.latestRequest" class="legacy-contacts__meta" data-test="legacy-contact-access">
+                            {{ accessText(contact) }}
+                        </p>
                     </template>
                 </div>
                 <div class="legacy-contacts__actions">
+                    <template
+                        v-if="
+                            contact.status === 'accepted' &&
+                            contact.sealed &&
+                            contact.latestRequest?.status !== 'opened' &&
+                            contact.latestRequest?.status !== 'closed'
+                        "
+                    >
+                        <button
+                            v-if="contact.latestRequest?.status === 'pending'"
+                            type="button"
+                            class="su-btn su-btn--sm"
+                            data-test="legacy-contact-refuse"
+                            :disabled="store.acting"
+                            @click="act(() => store.refuseAccess(contact.latestRequest!.publicId))"
+                        >
+                            {{ t('legacyPage.access.refuse') }}
+                        </button>
+                        <button
+                            v-for="reason in reasonsAllowed(contact)"
+                            :key="reason"
+                            type="button"
+                            class="su-btn su-btn--sm"
+                            :data-test="`legacy-contact-open-${reason}`"
+                            :disabled="store.acting"
+                            @click="act(() => store.openAccess(contact.publicId, reason))"
+                        >
+                            {{ t(`legacyPage.access.open.${reason}`) }}
+                        </button>
+                    </template>
+                    <template v-else-if="contact.latestRequest?.status === 'opened'">
+                        <button
+                            type="button"
+                            class="su-btn su-btn--sm"
+                            data-test="legacy-contact-revoke-access"
+                            :disabled="store.acting"
+                            @click="act(() => store.revokeAccess(contact.latestRequest!.publicId))"
+                        >
+                            {{ t('legacyPage.access.revoke') }}
+                        </button>
+                        <button
+                            v-if="contact.latestRequest.reason === 'incapacity'"
+                            type="button"
+                            class="su-btn su-btn--sm"
+                            data-test="legacy-contact-close"
+                            :disabled="store.acting"
+                            @click="act(() => store.closeAccess(contact.latestRequest!.publicId))"
+                        >
+                            {{ t('legacyPage.access.close') }}
+                        </button>
+                    </template>
+                    <button
+                        v-if="contact.latestRequest?.status === 'closed' && contact.latestRequest.reason === 'incapacity'"
+                        type="button"
+                        class="su-btn su-btn--sm"
+                        data-test="legacy-contact-reopen"
+                        :disabled="store.acting"
+                        @click="act(() => store.reopenAccess(contact.latestRequest!.publicId))"
+                    >
+                        {{ t('legacyPage.access.reopen') }}
+                    </button>
                     <button
                         type="button"
                         class="su-btn su-btn--sm"
