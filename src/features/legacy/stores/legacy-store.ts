@@ -37,7 +37,8 @@ import {
     type LegacyDossier,
     type LegacyDossierEnvelope,
     type LegacyItem,
-    type LegacyReviewMonths
+    type LegacyReviewMonths,
+    type LegacyInactivityMonths
 } from '@/features/legacy/types';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { withFreshPublicId } from '@/features/vault/public-id';
@@ -427,6 +428,18 @@ export const useLegacyStore = defineStore('legacy', () => {
         });
     }
 
+    /**
+     * Active ou coupe l'inactivité (D6). L'activer demande l'offre, la couper jamais.
+     * @param months 6, 12 ou `null` (désactivée).
+     */
+    function setInactivity(months: LegacyInactivityMonths | null): Promise<void> {
+        return run(async () => {
+            requireDossier();
+            const updated = await legacyApi.setInactivity({ months });
+            dossier.value = { ...requireDossier(), inactivityMonths: updated.inactivityMonths ?? null };
+        });
+    }
+
     /** Supprime le dossier et ses éléments (step-up : le dialogue s'ouvre si l'API l'exige). Jamais soumis à l'offre. */
     function deleteDossier(): Promise<void> {
         return run(async () => {
@@ -494,6 +507,7 @@ export const useLegacyStore = defineStore('legacy', () => {
         addProposal,
         refreshItemSnapshot,
         reviewDossier,
+        setInactivity,
         createDossier,
         updateIntro,
         createItem,

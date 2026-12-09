@@ -213,4 +213,16 @@ describe('propositions et écarts sur les données de la démo', () => {
         await store.reviewDossier(24);
         expect(store.dossier?.reviewMonths).toBe(24);
     });
+
+    it('inactivité (phase 6) : désactivée par défaut, 6 ou 12 mois, autre durée refusée', async () => {
+        const store = useLegacyStore();
+        await store.load();
+        expect(store.dossier?.inactivityMonths).toBeNull();
+        await store.setInactivity(6);
+        expect(store.dossier?.inactivityMonths).toBe(6);
+        expect(call<LegacyDossierEnvelope>('GET', '/api/legacy/dossier').dossier?.inactivityMonths).toBe(6);
+        expect(errorOf(() => call('PUT', '/api/legacy/dossier/inactivity', { months: 3 })).status).toBe(400);
+        await store.setInactivity(null);
+        expect(store.dossier?.inactivityMonths).toBeNull();
+    });
 });

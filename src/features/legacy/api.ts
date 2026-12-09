@@ -18,6 +18,7 @@ import type {
     LegacyItem,
     ReorderLegacyItemsPayload,
     ReviewLegacyDossierPayload,
+    SetLegacyInactivityPayload,
     UpdateLegacyDossierPayload,
     UpdateLegacyItemPayload
 } from '@/features/legacy/types';
@@ -48,6 +49,11 @@ export const legacyApi = {
      */
     reviewDossier(body: ReviewLegacyDossierPayload) {
         return fetchWrapper.post('/api/legacy/dossier/review', body) as Promise<LegacyDossier>;
+    },
+
+    /** Active (6 ou 12 mois) ou coupe (`null`) l'inactivité. L'activer peut répondre 403 `PLAN_REQUIRED`. */
+    setInactivity(body: SetLegacyInactivityPayload) {
+        return fetchWrapper.put('/api/legacy/dossier/inactivity', body) as Promise<LegacyDossier>;
     },
 
     /** Supprime le dossier et ses éléments (step-up, 403 `STEP_UP_REQUIRED`). Jamais soumis à l'offre. */

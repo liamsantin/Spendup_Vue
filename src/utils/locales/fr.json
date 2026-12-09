@@ -8154,6 +8154,16 @@
             "none": "Aucun rappel",
             "mark": "Marquer comme revu"
         },
+        "inactivity": {
+            "title": "Inactivité",
+            "text": "Facultatif. Si vous ne vous connectez plus pendant la durée choisie, nous vous écrivons 30 jours, 7 jours et la veille avant ; sans connexion de votre part, vos proches de confiance sont prévenus qu’ils peuvent demander l’accès. Rien ne s’ouvre : le délai d’attente s’applique et vous pouvez refuser.",
+            "period": "Prévenir mes proches",
+            "off": "Jamais (désactivé)",
+            "months": "après {count} mois sans connexion",
+            "save": "Enregistrer",
+            "on": "Activée : vos proches seront prévenus après {count} mois sans connexion.",
+            "isOff": "Désactivée."
+        },
         "link": {
             "file": "Fichier de la bibliothèque",
             "fileHint": "Le fichier reste dans votre bibliothèque ; le dossier indique seulement qu’il existe.",

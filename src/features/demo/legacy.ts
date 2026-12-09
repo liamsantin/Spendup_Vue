@@ -20,6 +20,7 @@ import {
 import { isLegacySection, sortLegacyItems } from '@/features/legacy/sections';
 import { LEGACY_SNAPSHOT_MAX } from '@/features/legacy/snapshot';
 import {
+    LEGACY_INACTIVITY_MONTHS,
     LEGACY_REVIEW_MONTHS,
     type LegacyDossier,
     type LegacyEntityType,
@@ -73,6 +74,7 @@ function view(dossier: LegacyDossier): LegacyDossier {
         reviewedAt: dossier.reviewedAt ?? null,
         reviewMonths: dossier.reviewMonths ?? null,
         reviewDueAt: legacyReviewDueAt(dossier),
+        inactivityMonths: dossier.inactivityMonths ?? null,
         items: sortLegacyItems(dossier.items).map(itemView)
     };
 }
@@ -258,6 +260,15 @@ function review(input: Record<string, unknown>): Result {
     return ok(view(dossier));
 }
 
+/** Inactivité : 6, 12 mois ou `null`. En démo, rien ne part : seul le réglage est gardé. */
+function setInactivity(input: Record<string, unknown>): Result {
+    const dossier = requireDossier();
+    const months = input.months ?? null;
+    if (months !== null && !(LEGACY_INACTIVITY_MONTHS as readonly unknown[]).includes(months)) fail('Durée d’inactivité invalide.', 400);
+    dossier.inactivityMonths = months as number | null;
+    return ok(view(dossier));
+}
+
 /** Sous-routeur `/api/legacy` ; `null` hors de ce préfixe. */
 export function routeLegacy(method: string, path: string, body: unknown): Result | null {
     if (path !== '/api/legacy' && !path.startsWith('/api/legacy/')) return null;
@@ -279,6 +290,7 @@ export function routeLegacy(method: string, path: string, body: unknown): Result
         }
     }
     if (rest.length === 2 && rest[0] === 'dossier' && rest[1] === 'review' && method === 'POST') return review(input);
+    if (rest.length === 2 && rest[0] === 'dossier' && rest[1] === 'inactivity' && method === 'PUT') return setInactivity(input);
     if (rest[0] === 'items') {
         if (rest.length === 1 && method === 'POST') return createItem(input);
         if (rest.length === 2 && rest[1] === 'order' && method === 'PUT') return reorder(input);

@@ -8182,6 +8182,16 @@
             "none": "Keine Erinnerung",
             "mark": "Als überprüft markieren"
         },
+        "inactivity": {
+            "title": "Inaktivität",
+            "text": "Freiwillig. Wenn Sie sich während der gewählten Dauer nicht mehr anmelden, schreiben wir Ihnen 30 Tage, 7 Tage und einen Tag vorher; ohne Anmeldung werden Ihre Vertrauenspersonen benachrichtigt, dass sie Zugang beantragen können. Nichts wird geöffnet: Die Wartefrist gilt und Sie können ablehnen.",
+            "period": "Vertrauenspersonen benachrichtigen",
+            "off": "Nie (deaktiviert)",
+            "months": "nach {count} Monaten ohne Anmeldung",
+            "save": "Speichern",
+            "on": "Aktiv: Ihre Vertrauenspersonen werden nach {count} Monaten ohne Anmeldung benachrichtigt.",
+            "isOff": "Deaktiviert."
+        },
         "link": {
             "file": "Datei der Bibliothek",
             "fileHint": "Die Datei bleibt in Ihrer Bibliothek; das Dossier hält nur fest, dass es sie gibt.",

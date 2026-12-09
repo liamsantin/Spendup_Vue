@@ -8182,6 +8182,16 @@
             "none": "Nessun promemoria",
             "mark": "Segna come rivisto"
         },
+        "inactivity": {
+            "title": "Inattività",
+            "text": "Facoltativo. Se non accede più per la durata scelta, le scriviamo 30 giorni, 7 giorni e il giorno prima; senza accesso, le sue persone di fiducia sono avvisate che possono chiedere l’accesso. Nulla viene aperto: vale il periodo di attesa e può rifiutare.",
+            "period": "Avvisare le mie persone di fiducia",
+            "off": "Mai (disattivato)",
+            "months": "dopo {count} mesi senza accesso",
+            "save": "Salva",
+            "on": "Attiva: le sue persone di fiducia saranno avvisate dopo {count} mesi senza accesso.",
+            "isOff": "Disattivata."
+        },
         "link": {
             "file": "File della biblioteca",
             "fileHint": "Il file resta nella sua biblioteca; il dossier indica solo che esiste.",

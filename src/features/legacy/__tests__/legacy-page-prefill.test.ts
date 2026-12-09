@@ -153,6 +153,16 @@ describe('page du dossier, phase 2 (démo)', () => {
         expect(wrapper.find('[data-test="legacy-review-last"]').text()).not.toBe('legacyPage.review.never');
         expect(wrapper.find('[data-test="legacy-review-due"]').exists()).toBe(false);
     });
+
+    it('inactivité : désactivée par défaut (bouton inactif), puis l’état suit le réglage', async () => {
+        const wrapper = await mountPage();
+        expect(wrapper.find('[data-test="legacy-inactivity-state"]').text()).toBe('legacyPage.inactivity.isOff');
+        expect(wrapper.find('[data-test="legacy-inactivity-save"]').attributes('disabled')).toBeDefined();
+
+        await useLegacyStore().setInactivity(12);
+        await settle();
+        expect(wrapper.find('[data-test="legacy-inactivity-state"]').text()).toBe('legacyPage.inactivity.on');
+    });
 });
 
 describe('éditeur d’élément, lien', () => {

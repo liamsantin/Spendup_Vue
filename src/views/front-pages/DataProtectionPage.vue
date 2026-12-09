@@ -140,6 +140,10 @@ const operator = LEGAL_OPERATOR;
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-0">
                         <li class="mb-2">Adresse IP, type d’appareil et de navigateur</li>
                         <li class="mb-2">Dates et heures de connexion</li>
+                        <li class="mb-2">
+                            Date de votre dernière activité (connexion ou session renouvelée, notée au plus une fois par jour), utilisée
+                            seulement par l’option d’inactivité de votre dossier pour vos proches
+                        </li>
                         <li class="mb-2">Événements de sécurité liés à votre compte</li>
                     </ul>
                 </section>
@@ -334,6 +338,12 @@ const operator = LEGAL_OPERATOR;
                         avez ouvertes : il peut les lire et les imprimer, et chaque lecture est inscrite au journal. Vous pouvez refuser la
                         demande, ou retirer l’accès à tout moment. Un compte signalé ne reçoit plus ces avis ; le signalement n’ouvre rien
                         par lui-même.
+                    </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0 mt-4">
+                        L’option d’inactivité est désactivée par défaut. Si vous l’activez (6 ou 12 mois), nous vous écrivons 30 jours, 7
+                        jours et la veille de l’échéance ; sans connexion de votre part, vos proches de confiance reçoivent un e-mail avec
+                        votre nom et la durée, qui leur dit qu’ils peuvent demander l’accès. L’inactivité n’ouvre rien : leur demande suit
+                        le délai que vous avez choisi et vous pouvez la refuser.
                     </p>
                 </section>
 

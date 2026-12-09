@@ -8149,6 +8149,16 @@
             "none": "No reminder",
             "mark": "Mark as reviewed"
         },
+        "inactivity": {
+            "title": "Inactivity",
+            "text": "Optional. If you stop signing in for the chosen period, we write to you 30 days, 7 days and the day before; if you still do not sign in, your trusted people are told they can request access. Nothing opens: the waiting period applies and you can refuse.",
+            "period": "Tell my trusted people",
+            "off": "Never (off)",
+            "months": "after {count} months without sign-in",
+            "save": "Save",
+            "on": "On: your trusted people will be told after {count} months without sign-in.",
+            "isOff": "Off."
+        },
         "link": {
             "file": "Library file",
             "fileHint": "The file stays in your library; the dossier only says that it exists.",

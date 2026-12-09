@@ -18,6 +18,7 @@ import LegacyContactsCard from '@/features/legacy/components/LegacyContactsCard.
 import LegacyGapsBanner from '@/features/legacy/components/LegacyGapsBanner.vue';
 import LegacyPrintCard from '@/features/legacy/components/LegacyPrintCard.vue';
 import LegacyReviewCard from '@/features/legacy/components/LegacyReviewCard.vue';
+import LegacyInactivityCard from '@/features/legacy/components/LegacyInactivityCard.vue';
 import LegacySectionCard from '@/features/legacy/components/LegacySectionCard.vue';
 import LegacyItemEditorModal from '@/features/legacy/components/modals/LegacyItemEditorModal.vue';
 import LegacyIntroEditorModal from '@/features/legacy/components/modals/LegacyIntroEditorModal.vue';
@@ -195,6 +196,7 @@ async function deleteDossier() {
             <LegacyGapsBanner :counts="store.gaps.counts" :new-count="store.proposals.length" />
 
             <LegacyReviewCard />
+            <LegacyInactivityCard />
 
             <LegacyPrintCard />
 
