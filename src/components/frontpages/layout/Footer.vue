@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { ArrowRightIcon, ArrowUpRightIcon, BrandInstagramIcon, MailIcon } from 'vue-tabler-icons';
 import { crossHref } from '@/utils/helpers/app-target';
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
+import { isLegalNoticePageEnabled } from '@/utils/helpers/legal-notice-helpers';
 import { contactEmail } from '@/components/frontpages/contact/contact-form';
 import { PUBLIC_LOCALES, setPublicLocale, useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
 import type { AppLocale } from '@/plugins/i18n';
@@ -38,7 +39,7 @@ const columns = computed(() => [
         links: [
             { label: t('landing.footer.terms'), to: '/conditions-utilisation' },
             { label: t('landing.common.dataProtection'), to: '/protection-des-donnees' },
-            { label: t('landing.footer.legalNotice'), to: '/mentions-legales' }
+            ...(isLegalNoticePageEnabled() ? [{ label: t('landing.footer.legalNotice'), to: '/mentions-legales' }] : [])
         ]
     }
 ]);

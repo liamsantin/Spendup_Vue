@@ -69,7 +69,7 @@ describe('site public en quatre langues', () => {
         await flushPromises();
         expect(localStorage.getItem(PUBLIC_LOCALE_KEY)).toBe('de-CH');
         expect(footer.text()).toContain('Ihr ganzes Finanzleben');
-        expect(footer.text()).toContain('Impressum');
+        expect(footer.text()).toContain('Datenschutz');
         expect(buttons[0].attributes('aria-pressed')).toBe('true');
         // les textes de l'application restent chargés à côté de ceux du site
         expect(i18n.global.te('common.cancel', 'de-CH')).toBe(true);
