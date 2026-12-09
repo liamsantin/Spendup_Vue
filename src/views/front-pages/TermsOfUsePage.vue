@@ -7,8 +7,10 @@ import LegalToc from '@/components/frontpages/legal/LegalToc.vue';
 import LegalLanguageNotice from '@/components/frontpages/legal/LegalLanguageNotice.vue';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { LEGAL_LAST_UPDATE, LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
+import { isLegalNoticePageEnabled } from '@/utils/helpers/legal-notice-helpers';
 
 const operator = LEGAL_OPERATOR;
+const showLegalNotice = isLegalNoticePageEnabled();
 </script>
 
 <template>
@@ -55,7 +57,13 @@ const operator = LEGAL_OPERATOR;
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Spend.Up est édité par {{ operator.name }}, à {{ operator.city }} ({{ operator.country }}), ci-après « l’éditeur ».
-                        Ses coordonnées complètes figurent dans les <RouterLink to="/mentions-legales">Mentions légales</RouterLink>.
+                        <template v-if="showLegalNotice">
+                            Ses coordonnées complètes figurent dans les <RouterLink to="/mentions-legales">Mentions légales</RouterLink>.
+                        </template>
+                        <template v-else
+                            >Pour le joindre : <a :href="`mailto:${operator.email}`">{{ operator.email }}</a
+                            >.</template
+                        >
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         En utilisant le service, vous acceptez les présentes conditions d’utilisation.

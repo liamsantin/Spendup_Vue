@@ -16,10 +16,11 @@ npm run dev
 
 Variables d’environnement (voir `.env.example`) :
 
-| Variable            | Rôle                                      |
-| ------------------- | ----------------------------------------- |
-| `VITE_API_URL`      | Préfixe API (fake-backend en local)       |
-| `VITE_PRICING_PAGE` | `true` / `1` pour afficher la page Tarifs |
+| Variable                 | Rôle                                                |
+| ------------------------ | --------------------------------------------------- |
+| `VITE_API_URL`           | Préfixe API (fake-backend en local)                 |
+| `VITE_PRICING_PAGE`      | `true` / `1` pour afficher la page Tarifs           |
+| `VITE_LEGAL_NOTICE_PAGE` | `true` / `1` pour afficher la page Mentions légales |
 
 ## Dépendances
 

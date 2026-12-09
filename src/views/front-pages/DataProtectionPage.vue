@@ -13,8 +13,10 @@ import LegalLanguageNotice from '@/components/frontpages/legal/LegalLanguageNoti
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { LEGAL_LAST_UPDATE, LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
+import { isLegalNoticePageEnabled } from '@/utils/helpers/legal-notice-helpers';
 
 const showPricing = isPricingPageEnabled();
+const showLegalNotice = isLegalNoticePageEnabled();
 const operator = LEGAL_OPERATOR;
 </script>
 
@@ -63,8 +65,9 @@ const operator = LEGAL_OPERATOR;
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Cette page explique comment vos données personnelles sont collectées, utilisées, protégées et conservées. Nous les
                         traitons conformément à la loi fédérale sur la protection des données (nLPD) et, lorsqu’il s’applique, au Règlement
-                        général sur la protection des données (RGPD). Voir aussi les
-                        <RouterLink to="/mentions-legales">Mentions légales</RouterLink>.
+                        général sur la protection des données (RGPD).<template v-if="showLegalNotice">
+                            Voir aussi les <RouterLink to="/mentions-legales">Mentions légales</RouterLink>.</template
+                        >
                     </p>
                 </section>
 

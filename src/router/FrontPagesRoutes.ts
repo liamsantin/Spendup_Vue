@@ -1,5 +1,6 @@
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
 import { isDevAppEnv } from '@/utils/helpers/env-helpers';
+import { isLegalNoticePageEnabled } from '@/utils/helpers/legal-notice-helpers';
 
 const pricingRoute = {
     name: 'Pricing',
@@ -16,6 +17,12 @@ const componentsShowcaseRoute = {
         devOnly: true
     },
     component: () => import('@/views/dev/ComponentsShowcasePage.vue')
+};
+
+const legalNoticeRoute = {
+    name: 'LegalNotice',
+    path: 'mentions-legales',
+    component: () => import('@/views/front-pages/LegalNoticePage.vue')
 };
 
 const FrontPagesRoutes = {
@@ -57,11 +64,7 @@ const FrontPagesRoutes = {
             path: 'protection-des-donnees',
             component: () => import('@/views/front-pages/DataProtectionPage.vue')
         },
-        {
-            name: 'LegalNotice',
-            path: 'mentions-legales',
-            component: () => import('@/views/front-pages/LegalNoticePage.vue')
-        },
+        ...(isLegalNoticePageEnabled() ? [legalNoticeRoute] : []),
         // Ancienne adresse, gardée pour les liens déjà diffusés
         { path: 'politique-confidentialite', redirect: '/protection-des-donnees' }
     ]

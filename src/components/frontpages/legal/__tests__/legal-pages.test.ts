@@ -28,9 +28,11 @@ describe('pages légales', () => {
         expect(source).not.toMatch(/Dernière mise à jour : [a-zé]+ \d{4}/);
     });
 
-    it('rend les mentions légales accessibles depuis le pied de page', () => {
+    it('rend les mentions légales accessibles depuis le pied de page, derrière VITE_LEGAL_NOTICE_PAGE', () => {
         expect(routes).toContain("path: 'mentions-legales'");
+        expect(routes).toContain('isLegalNoticePageEnabled() ? [legalNoticeRoute]');
         expect(footer).toContain("to: '/mentions-legales'");
+        expect(footer).toContain('isLegalNoticePageEnabled()');
     });
 
     it('annonce les photos de justificatifs, réduites et lues sur l’appareil', () => {
