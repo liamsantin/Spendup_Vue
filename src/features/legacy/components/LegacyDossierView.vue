@@ -3,7 +3,8 @@
  * Dossier du propriétaire, Coffre ouvert (ou démo) : création s'il n'existe pas, sinon complétude, mot d'introduction,
  * les 14 parties et la suppression (confirmation puis step-up). Les écritures soumises à l'offre affichent l'offre
  * requise sur refus du serveur ; lecture et suppression ne le sont jamais. Phase 2 : revue périodique (jamais soumise à
- * l'offre), entités du compte relues à chaque ouverture pour les propositions et les écarts.
+ * l'offre), entités du compte relues à chaque ouverture pour les propositions et les écarts. Phase 3 : impression
+ * et kit de récupération du Coffre (jamais soumis à l'offre). Phase 4 : proches de confiance.
  */
 defineOptions({ name: 'LegacyDossierView' });
 
@@ -13,8 +14,11 @@ import { LockIcon, PencilIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import PlanUpsell from '@/features/subscription/components/PlanUpsell.vue';
+import LegacyContactsCard from '@/features/legacy/components/LegacyContactsCard.vue';
 import LegacyGapsBanner from '@/features/legacy/components/LegacyGapsBanner.vue';
+import LegacyPrintCard from '@/features/legacy/components/LegacyPrintCard.vue';
 import LegacyReviewCard from '@/features/legacy/components/LegacyReviewCard.vue';
+import LegacyInactivityCard from '@/features/legacy/components/LegacyInactivityCard.vue';
 import LegacySectionCard from '@/features/legacy/components/LegacySectionCard.vue';
 import LegacyItemEditorModal from '@/features/legacy/components/modals/LegacyItemEditorModal.vue';
 import LegacyIntroEditorModal from '@/features/legacy/components/modals/LegacyIntroEditorModal.vue';
@@ -192,6 +196,11 @@ async function deleteDossier() {
             <LegacyGapsBanner :counts="store.gaps.counts" :new-count="store.proposals.length" />
 
             <LegacyReviewCard />
+            <LegacyInactivityCard />
+
+            <LegacyPrintCard />
+
+            <LegacyContactsCard />
 
             <section class="su-section" data-test="legacy-intro">
                 <header class="su-section__head">

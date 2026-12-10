@@ -58,6 +58,10 @@ export const LEGACY_ENTITY_TYPES: readonly LegacyEntityType[] = [
 export type LegacyReviewMonths = 6 | 12 | 24;
 export const LEGACY_REVIEW_MONTHS: readonly LegacyReviewMonths[] = [6, 12, 24];
 
+/** Inactivité (D6) : mois sans connexion avant de prévenir les proches ; désactivée par défaut. */
+export type LegacyInactivityMonths = 6 | 12;
+export const LEGACY_INACTIVITY_MONTHS: readonly LegacyInactivityMonths[] = [6, 12];
+
 /**
  * Élément du dossier — `LegacyItem` de l'API. Côté serveur, `title`, `body`, `location` et `snapshot` sont des valeurs
  * `enc:d1:` ; dans le store, ils sont déchiffrés (une valeur restée `enc:d1:` est illisible sur cet appareil).
@@ -97,6 +101,8 @@ export type LegacyDossier = {
     reviewMonths?: number | null;
     /** Prochaine revue, calculée par le serveur : (`reviewedAt` ?? `createdAt`) + `reviewMonths` mois. */
     reviewDueAt?: string | null;
+    /** Inactivité : mois sans connexion avant de prévenir les proches (`null` : désactivée). */
+    inactivityMonths?: number | null;
 };
 
 /** `GET /api/legacy/dossier` : jamais 404 pour « pas de dossier ». */
@@ -150,6 +156,11 @@ export type UpdateLegacyItemPayload = LegacyItemLinkPayload & {
 /** `POST /api/legacy/dossier/review` : marque le dossier revu maintenant et fixe la période du rappel. */
 export type ReviewLegacyDossierPayload = {
     reviewMonths: LegacyReviewMonths | null;
+};
+
+/** `PUT /api/legacy/dossier/inactivity` : 6 ou 12 mois, `null` désactive. L'activer demande l'offre, la couper jamais. */
+export type SetLegacyInactivityPayload = {
+    months: LegacyInactivityMonths | null;
 };
 
 /** `PUT /api/legacy/items/order` : exactement les éléments de la partie, dans le nouvel ordre. */

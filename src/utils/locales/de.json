@@ -7717,6 +7717,262 @@
         }
     },
     "legacyPage": {
+        "contacts": {
+            "title": "Vertrauenspersonen",
+            "text": "Personen, die die Öffnung des Dossiers beantragen können. Solange es nicht geöffnet ist, sehen sie nur, dass es existiert, und die von Ihnen gewählten Einstellungen.",
+            "invite": "Person einladen",
+            "empty": "Noch keine Vertrauensperson bestimmt.",
+            "full": "Sie haben das Maximum von {max} Personen erreicht.",
+            "sealPending": "Öffnen Sie Ihren Tresor auf diesem Gerät, um den Zugang Ihrer angenommenen Vertrauenspersonen fertig vorzubereiten.",
+            "status": {
+                "invited": "Einladung gesendet",
+                "accepted": "Angenommen"
+            },
+            "relations": {
+                "partner": "Ehe- oder Lebenspartner",
+                "child": "Kind",
+                "parent": "Elternteil",
+                "sibling": "Bruder oder Schwester",
+                "relative": "Anderes Familienmitglied",
+                "friend": "Freund",
+                "advisor": "Berater (Notar, Treuhand)",
+                "other": "Andere"
+            },
+            "reasons": {
+                "death": "Tod",
+                "incapacity": "Urteilsunfähigkeit"
+            },
+            "days": "keine Tage | {count} Tag | {count} Tage",
+            "waitShort": "Frist von {count} Tagen | Frist von {count} Tag | Frist von {count} Tagen",
+            "sectionsCount": "{count} von {total} Teilen",
+            "expires": "Einladung gültig bis {date}",
+            "fingerprint": "Fingerabdruck des Schlüssels:",
+            "noKey": "noch kein Schlüssel",
+            "sealed": "Zugang für den aktuellen Schlüssel vorbereitet.",
+            "notSealed": "Zugang vorzubereiten: Öffnen Sie Ihren Tresor auf diesem Gerät.",
+            "compareHint": "Vergleichen Sie jeden Fingerabdruck mit dem, den Ihre Vertrauensperson auf ihrem eigenen Bildschirm sieht – mündlich oder persönlich. Weichen sie ab, entfernen Sie diese Person.",
+            "edit": "Einstellungen von {name} ändern",
+            "revoke": {
+                "action": "{name} entfernen",
+                "title": "Diese Person entfernen?",
+                "message": "{name} kann die Öffnung Ihres Dossiers nicht mehr beantragen und wird darüber informiert.",
+                "confirm": "Entfernen"
+            },
+            "editor": {
+                "inviteTitle": "Person einladen",
+                "editTitle": "Einstellungen der Person",
+                "email": "E-Mail-Adresse",
+                "emailHint": "Sie erhält eine neutrale E-Mail, ohne Inhalt aus Ihrem Dossier.",
+                "emailInvalid": "Ungültige E-Mail-Adresse.",
+                "relation": "Beziehung zu Ihnen",
+                "sections": "Teile, die sie lesen kann",
+                "sectionsHint": "Erst nach einer Öffnung, nie vorher.",
+                "sectionsRequired": "Wählen Sie mindestens einen Teil.",
+                "wait": "Frist vor der Öffnung",
+                "waitHint": "Die Zeit, in der Sie einen Antrag ablehnen können.",
+                "reasons": "Erlaubte Antragsgründe",
+                "reasonsRequired": "Wählen Sie mindestens einen Grund.",
+                "invite": "Einladung senden"
+            }
+        },
+        "entrusted": {
+            "title": "Mir anvertraute Dossiers",
+            "text": "Diese Personen haben Sie als Vertrauensperson bestimmt. Solange der Zugang nicht geöffnet ist, sehen Sie weder Inhalt noch Schlüssel, nur dass das Dossier existiert, und Ihre Einstellungen.",
+            "from": "Dossier von {name}",
+            "status": {
+                "invited": "Einladung erhalten",
+                "accepted": "Angenommen"
+            },
+            "accept": "Annehmen",
+            "decline": "Ablehnen",
+            "sealed": "Zugang für Ihren Schlüssel vorbereitet.",
+            "notSealed": "Ausstehend: Die Person muss ihren Tresor öffnen, um Ihren Zugang vorzubereiten.",
+            "fingerprint": "Fingerabdruck Ihres Schlüssels:",
+            "acceptHint": "Zum Annehmen muss Ihr Tresor auf diesem Gerät geöffnet sein: Dabei wird ein persönlicher Schlüssel erstellt, dessen Fingerabdruck Sie mit dem vergleichen, den die Person sieht, die Sie bestimmt hat.",
+            "leave": {
+                "action": "Mich zurückziehen",
+                "title": "Sich von diesem Dossier zurückziehen?",
+                "message": "{name} wird informiert, dass Sie keine Vertrauensperson für dieses Dossier mehr sind.",
+                "confirm": "Mich zurückziehen"
+            }
+        },
+        "access": {
+            "noticePending": "Der Hinweis ist noch nicht versendet: die Frist hat nicht begonnen.",
+            "opensAt": "Öffnung vorgesehen am {date}, sofern nicht abgelehnt.",
+            "blocked": "Eine neue Anfrage ist ab dem {date} möglich.",
+            "refuse": "Ablehnen",
+            "revoke": "Zugang entziehen",
+            "close": "Schliessen",
+            "reopen": "Wieder öffnen",
+            "cancel": "Anfrage abbrechen",
+            "advance": "Fristende simulieren",
+            "read": "Dossier lesen",
+            "back": "Zurück",
+            "reading": "Dossier von {name}",
+            "status": {
+                "pending": "Anfrage ausstehend",
+                "refused": "Anfrage abgelehnt",
+                "opened": "Zugang offen",
+                "cancelled": "Anfrage abgebrochen",
+                "revoked": "Zugang entzogen",
+                "closed": "Zugang geschlossen"
+            },
+            "open": {
+                "death": "Öffnen (Todesfall)",
+                "incapacity": "Öffnen (Urteilsunfähigkeit)"
+            },
+            "request": {
+                "death": "Beantragen (Todesfall)",
+                "incapacity": "Beantragen (Urteilsunfähigkeit)"
+            },
+            "reasons": {
+                "death": "Geöffnet wegen eines Todesfalls.",
+                "incapacity": "Geöffnet wegen Urteilsunfähigkeit."
+            },
+            "erasesAt": "Dieses Dossier wird am {date} gelöscht, zwölf Monate nach der ersten Öffnung. Drucken Sie es aus oder erstellen Sie bis dahin den Auszug für den Notar."
+        },
+        "print": {
+            "title": "Für Ihre Angehörigen drucken",
+            "text": "Ein datiertes Dokument, auf diesem Gerät erstellt, das Sie zu Ihren Unterlagen legen oder selbst übergeben. Nichts wird an Spend.Up gesendet.",
+            "tips": {
+                "testament": "Bewahren Sie es bei Ihrem Testament oder Ihren anderen wichtigen Unterlagen auf.",
+                "notary": "Oder hinterlegen Sie es mit Ihren Verfügungen bei Ihrer Notarin oder Ihrem Notar.",
+                "relative": "Oder übergeben Sie es direkt einer Vertrauensperson.",
+                "aging": "Ein Ausdruck veraltet: Drucken Sie ihn nach jeder Überprüfung neu und vernichten Sie den alten."
+            },
+            "openDossier": "Dossier drucken",
+            "kitTitle": "Wiederherstellungskit des Tresors",
+            "kitText": "Ein separates Dokument, auf dem Sie Ihren Wiederherstellungscode von Hand notieren: Ohne ihn kann niemand, auch Spend.Up nicht, die Felder des Tresors wiederherstellen, wenn das Passwort verloren ist.",
+            "noRecovery": "Sie haben noch keinen Wiederherstellungscode: Erstellen Sie zuerst einen und drucken Sie dann das Kit.",
+            "openKit": "Wiederherstellungskit drucken",
+            "print": "Drucken / Als PDF speichern",
+            "close": "Schliessen",
+            "dossier": {
+                "label": "Druckvorschau des Dossiers",
+                "owner": "Dossier von {name}",
+                "asOf": "Stand am {date}",
+                "reviewed": "zuletzt überprüft am {date}",
+                "aging": "Dieses Dokument zeigt das Dossier an diesem Datum. Prüfen Sie, ob es eine neuere Fassung gibt.",
+                "copy": "Kopie",
+                "copyAsOf": "Angaben kopiert am {date}, beim Institut zu überprüfen.",
+                "location": "Wo das Original liegt:",
+                "noLocation": "nicht angegeben",
+                "emptyTitle": "Teile ohne Angaben",
+                "footer": "Dossier für meine Angehörigen · Spend.Up · Stand am {date} · dieses Dokument ist kein Testament."
+            },
+            "kit": {
+                "label": "Druckvorschau des Wiederherstellungskits",
+                "title": "Wiederherstellungskit des Spend.Up-Tresors",
+                "account": "Konto: {account}",
+                "printedAt": "Erstellt am {date}",
+                "what": "Der Tresor verschlüsselt bestimmte Felder auf Ihren Geräten. Spend.Up kann sie weder lesen noch wiederherstellen. Geht das Passwort verloren, lassen sie sich nur mit dem Wiederherstellungscode zurückgewinnen.",
+                "codeTitle": "Wiederherstellungscode",
+                "codeHint": "Von Hand zu notieren, 8 Gruppen zu 4 Zeichen. Spend.Up kennt diesen Code nicht und druckt ihn nie.",
+                "recoveryAt": "Code erstellt am {date}: Nur der neueste Code funktioniert.",
+                "noRecovery": "Beim Drucken bestand noch kein Wiederherstellungscode.",
+                "stepsTitle": "Den Tresor wiederherstellen",
+                "steps": {
+                    "signIn": "Beim oben angegebenen Spend.Up-Konto anmelden.",
+                    "restore": "Einstellungen › Sicherheit › Tresor öffnen, dann «Mit dem Code wiederherstellen».",
+                    "newPassword": "Den Wiederherstellungscode und das Passwort eingeben, das den Tresor künftig schützt."
+                },
+                "heirsTitle": "Für die Angehörigen",
+                "heirs": "Dieses Kit gibt keinen Zugang zum Konto. Nach einem Todesfall beantragen die Erben den Zugang zu den Daten schriftlich bei Spend.Up, mit einer Erbbescheinigung.",
+                "keepTitle": "Dieses Dokument aufbewahren",
+                "keep": "Bewahren Sie es sicher und getrennt vom Dossier für Ihre Angehörigen auf: bei Ihrem Testament oder bei Ihrer Notarin bzw. Ihrem Notar. Wer diesen Code und Zugang zum Konto hat, kann Ihren Tresor lesen.",
+                "renew": "Ein neuer Code macht den alten unbrauchbar: Erstellen Sie dann das Kit neu und vernichten Sie das alte."
+            },
+            "openNotary": "Auszug für den Notar",
+            "notaryText": "Das vollständige Dossier mit der Liste der zitierten Dokumente aus der Bibliothek, zur Übergabe an den Notar oder die für den Nachlass zuständige Behörde.",
+            "notary": {
+                "label": "Vorschau des Auszugs für den Notar",
+                "title": "Auszug für den Notar",
+                "text": "Auf dem Gerät aus dem Dossier erstellt. Ersetzt weder das Testament noch die Originaldokumente.",
+                "filesTitle": "Zitierte Dokumente aus der Bibliothek",
+                "filesIntro": "Diese Dokumente liegen in der Spend.Up-Bibliothek der Inhaberin oder des Inhabers; sie sind nicht beigefügt. Die Originale befinden sich an den angegebenen Orten.",
+                "noFiles": "Dieses Dossier zitiert kein Dokument aus der Bibliothek.",
+                "file": "Dokument",
+                "documentDate": "Datum des Dokuments",
+                "item": "Zitiert von",
+                "unnamed": "Name nicht verfügbar"
+            }
+        },
+        "firstDays": {
+            "title": "Die ersten Tage",
+            "intro": "Allgemeine Liste, erstellt nach dem Inhalt dieses Dossiers. Sie ersetzt nicht die Auskünfte der Behörde, der Notarin bzw. des Notars oder der Institute.",
+            "source": "Quelle: {source}",
+            "see": "siehe: {sections}",
+            "items": {
+                "testament": {
+                    "title": "Testament einreichen",
+                    "text": "Jedes aufgefundene Testament ist nach dem Tod der zuständigen Behörde einzureichen, auch wenn es ungültig scheint.",
+                    "source": "Art. 556 ZGB"
+                },
+                "announce": {
+                    "title": "Den Todesfall melden",
+                    "text": "dem Zivilstandsamt (oft durch Spital oder Heim), danach Arbeitgeber, Kassen, Versicherungen und den zu benachrichtigenden Personen.",
+                    "source": "Art. 34 ZStV"
+                },
+                "heirCertificate": {
+                    "title": "Erbbescheinigung beantragen",
+                    "text": "Banken und Kassen verlangen sie, bevor sie Zugang zu den Vermögenswerten geben.",
+                    "source": "Art. 559 ZGB"
+                },
+                "repudiation": {
+                    "title": "Ausschlagungsfrist",
+                    "text": "Die Erben haben drei Monate, um die Erbschaft auszuschlagen, namentlich bei Schulden.",
+                    "source": "Art. 567 ZGB"
+                },
+                "noDisposal": {
+                    "title": "Nicht zu früh über das Vermögen verfügen",
+                    "text": "Sich erkundigen, bevor man verkauft, Geld abhebt oder Schulden des Nachlasses bezahlt; sonst kann die Erbschaft als angenommen gelten.",
+                    "source": "Art. 571 ZGB"
+                },
+                "banks": {
+                    "title": "Banken benachrichtigen",
+                    "text": "Den Todesfall den in diesem Dossier genannten Instituten melden; Vollmachten können erlöschen.",
+                    "source": "Bankpraxis"
+                },
+                "avs": {
+                    "title": "AHV-Hinterlassenenrenten",
+                    "text": "Sie werden nicht automatisch ausgerichtet: bei der Ausgleichskasse beantragen.",
+                    "source": "AHVG"
+                },
+                "pension": {
+                    "title": "Pensionskasse und 3. Säule",
+                    "text": "Den Todesfall der Pensionskasse und den Instituten der 3. Säule melden; die Begünstigten richten sich nach dem Reglement und der hinterlegten Klausel.",
+                    "source": "BVG, Art. 2 BVV 3"
+                },
+                "insurance": {
+                    "title": "Versicherungen benachrichtigen",
+                    "text": "Lebens-, Kranken-, Hausrat- und andere in diesem Dossier genannte Policen.",
+                    "source": "Versicherungsverträge"
+                },
+                "lease": {
+                    "title": "Mietvertrag",
+                    "text": "Die Erben können den Mietvertrag auf den nächsten gesetzlichen Termin kündigen, auch wenn er für längere Zeit abgeschlossen ist.",
+                    "source": "Art. 266i OR"
+                },
+                "contracts": {
+                    "title": "Verträge und Abonnemente",
+                    "text": "Die in diesem Dossier genannten Verträge unter Einhaltung der Fristen kündigen oder übernehmen.",
+                    "source": "Verträge"
+                },
+                "forgottenAssets": {
+                    "title": "Vergessene Vermögenswerte suchen",
+                    "text": "Freizügigkeitsguthaben bei der Zentralstelle 2. Säule, nachrichtenlose Konten beim Schweizerischen Bankenombudsman.",
+                    "source": "Zentralstelle 2. Säule, Schweizerischer Bankenombudsman"
+                }
+            },
+            "checklist": {
+                "title": "Erledigte Schritte",
+                "intro": "Gemeinsame Liste der Angehörigen mit Zugang zu diesem Dossier: Haken Sie einen Schritt ab, wenn er erledigt ist. Dem Dossier wird kein Text hinzugefügt.",
+                "doneBy": "Erledigt am {date} von {name}",
+                "doneByMe": "Erledigt am {date} von Ihnen",
+                "doneByErased": "Erledigt am {date} von einer Person, deren Konto gelöscht wurde",
+                "todo": "Offen"
+            }
+        },
         "title": "Dossier für meine Angehörigen",
         "subtitle": "Was Ihre Angehörigen wissen müssen und wo sie es finden, verschlüsselt auf Ihrem Gerät.",
         "disclaimer": {
@@ -7948,6 +8204,16 @@
             "months": "alle {count} Monate | alle {count} Monate | alle {count} Monate",
             "none": "Keine Erinnerung",
             "mark": "Als überprüft markieren"
+        },
+        "inactivity": {
+            "title": "Inaktivität",
+            "text": "Freiwillig. Wenn Sie sich während der gewählten Dauer nicht mehr anmelden, schreiben wir Ihnen 30 Tage, 7 Tage und einen Tag vorher; ohne Anmeldung werden Ihre Vertrauenspersonen benachrichtigt, dass sie Zugang beantragen können. Nichts wird geöffnet: Die Wartefrist gilt und Sie können ablehnen.",
+            "period": "Vertrauenspersonen benachrichtigen",
+            "off": "Nie (deaktiviert)",
+            "months": "nach {count} Monaten ohne Anmeldung",
+            "save": "Speichern",
+            "on": "Aktiv: Ihre Vertrauenspersonen werden nach {count} Monaten ohne Anmeldung benachrichtigt.",
+            "isOff": "Deaktiviert."
         },
         "link": {
             "file": "Datei der Bibliothek",

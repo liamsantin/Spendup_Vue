@@ -7684,6 +7684,262 @@
         }
     },
     "legacyPage": {
+        "contacts": {
+            "title": "Trusted people",
+            "text": "The people who may request that the file be opened. Until it is opened, they only see that it exists and the settings you choose.",
+            "invite": "Invite someone",
+            "empty": "No trusted person designated yet.",
+            "full": "You have reached the maximum of {max} people.",
+            "sealPending": "Unlock your Vault on this device to finish preparing access for the people who accepted.",
+            "status": {
+                "invited": "Invitation sent",
+                "accepted": "Accepted"
+            },
+            "relations": {
+                "partner": "Spouse or partner",
+                "child": "Child",
+                "parent": "Parent",
+                "sibling": "Brother or sister",
+                "relative": "Other relative",
+                "friend": "Friend",
+                "advisor": "Advisor (notary, fiduciary)",
+                "other": "Other"
+            },
+            "reasons": {
+                "death": "death",
+                "incapacity": "incapacity"
+            },
+            "days": "no days | {count} day | {count} days",
+            "waitShort": "{count}-day wait | {count}-day wait | {count}-day wait",
+            "sectionsCount": "{count} of {total} parts",
+            "expires": "Invitation valid until {date}",
+            "fingerprint": "Key fingerprint:",
+            "noKey": "no key yet",
+            "sealed": "Access prepared for their current key.",
+            "notSealed": "Access to prepare: unlock your Vault on this device.",
+            "compareHint": "Compare each fingerprint with the one your trusted person sees on their own screen, by phone or in person. If they differ, remove that person.",
+            "edit": "Edit settings for {name}",
+            "revoke": {
+                "action": "Remove {name}",
+                "title": "Remove this person?",
+                "message": "{name} will no longer be able to request that your file be opened, and will be told.",
+                "confirm": "Remove"
+            },
+            "editor": {
+                "inviteTitle": "Invite someone",
+                "editTitle": "Person settings",
+                "email": "Email address",
+                "emailHint": "They receive a neutral email, with nothing from your file.",
+                "emailInvalid": "Invalid email address.",
+                "relation": "Relationship to you",
+                "sections": "Parts they will be able to read",
+                "sectionsHint": "Only after an opening, never before.",
+                "sectionsRequired": "Choose at least one part.",
+                "wait": "Wait before opening",
+                "waitHint": "The time you have to refuse a request.",
+                "reasons": "Allowed reasons for a request",
+                "reasonsRequired": "Choose at least one reason.",
+                "invite": "Send invitation"
+            }
+        },
+        "entrusted": {
+            "title": "Files entrusted to me",
+            "text": "These people named you as a trusted person. Until access is opened, you see neither the content nor the key, only that the file exists and your settings.",
+            "from": "{name}’s file",
+            "status": {
+                "invited": "Invitation received",
+                "accepted": "Accepted"
+            },
+            "accept": "Accept",
+            "decline": "Decline",
+            "sealed": "Access prepared for your key.",
+            "notSealed": "Pending: the person must unlock their Vault to prepare your access.",
+            "fingerprint": "Your key fingerprint:",
+            "acceptHint": "Accepting requires your Vault to be unlocked on this device: a personal key is created there, and its fingerprint should be compared with the one seen by the person who named you.",
+            "leave": {
+                "action": "Step down",
+                "title": "Step down from this file?",
+                "message": "{name} will be told that you are no longer a trusted person for their file.",
+                "confirm": "Step down"
+            }
+        },
+        "access": {
+            "noticePending": "The notice has not been sent yet: the waiting period has not started.",
+            "opensAt": "Opening scheduled on {date}, unless refused.",
+            "blocked": "A new request is possible from {date}.",
+            "refuse": "Refuse",
+            "revoke": "Withdraw access",
+            "close": "Close",
+            "reopen": "Reopen",
+            "cancel": "Cancel the request",
+            "advance": "Simulate the end of the wait",
+            "read": "Read the file",
+            "back": "Back",
+            "reading": "{name}’s file",
+            "status": {
+                "pending": "Request pending",
+                "refused": "Request refused",
+                "opened": "Access open",
+                "cancelled": "Request cancelled",
+                "revoked": "Access withdrawn",
+                "closed": "Access closed"
+            },
+            "open": {
+                "death": "Open (death)",
+                "incapacity": "Open (incapacity)"
+            },
+            "request": {
+                "death": "Request (death)",
+                "incapacity": "Request (incapacity)"
+            },
+            "reasons": {
+                "death": "Opened because of a death.",
+                "incapacity": "Opened because of incapacity."
+            },
+            "erasesAt": "This file will be deleted on {date}, twelve months after it was first opened. Print it or make the export for the notary before then."
+        },
+        "print": {
+            "title": "Print for your loved ones",
+            "text": "A dated document, prepared on this device, that you keep with your papers or hand over yourself. Nothing is sent to Spend.Up.",
+            "tips": {
+                "testament": "Keep it with your will or your other important documents.",
+                "notary": "Or leave it with your notary together with your arrangements.",
+                "relative": "Or hand it directly to someone you trust.",
+                "aging": "A printout gets out of date: reprint it after each review and destroy the old one."
+            },
+            "openDossier": "Print the file",
+            "kitTitle": "Vault recovery kit",
+            "kitText": "A separate document on which you copy your recovery code by hand: without it, nobody, not even Spend.Up, can recover the Vault fields if the password is lost.",
+            "noRecovery": "You do not have a recovery code yet: generate one first, then print the kit.",
+            "openKit": "Print the recovery kit",
+            "print": "Print / Save as PDF",
+            "close": "Close",
+            "dossier": {
+                "label": "Print preview of the file",
+                "owner": "File of {name}",
+                "asOf": "As of {date}",
+                "reviewed": "last reviewed on {date}",
+                "aging": "This document reflects the file on this date. Check that no more recent version exists.",
+                "copy": "Copy",
+                "copyAsOf": "Details copied on {date}; check them with the institution.",
+                "location": "Where to find the original:",
+                "noLocation": "not stated",
+                "emptyTitle": "Parts with no information",
+                "footer": "File for my loved ones · Spend.Up · as of {date} · this document is not a will."
+            },
+            "kit": {
+                "label": "Print preview of the recovery kit",
+                "title": "Spend.Up Vault recovery kit",
+                "account": "Account: {account}",
+                "printedAt": "Prepared on {date}",
+                "what": "The Vault encrypts some fields on your devices. Spend.Up can neither read nor restore them. If the password is lost, only the recovery code can recover them.",
+                "codeTitle": "Recovery code",
+                "codeHint": "Copy it by hand: 8 groups of 4 characters. Spend.Up does not know this code and never prints it.",
+                "recoveryAt": "Code generated on {date}: only the most recent code works.",
+                "noRecovery": "No recovery code existed when this was printed.",
+                "stepsTitle": "Recovering the Vault",
+                "steps": {
+                    "signIn": "Sign in to the Spend.Up account shown above.",
+                    "restore": "Open Settings › Security › Vault, then “Restore with the code”.",
+                    "newPassword": "Enter the recovery code and the password that will protect the Vault again."
+                },
+                "heirsTitle": "For your loved ones",
+                "heirs": "This kit does not give access to the account. After a death, the heirs request access to the data in writing from Spend.Up, with a certificate of inheritance.",
+                "keepTitle": "Keeping this document",
+                "keep": "Keep it somewhere safe, apart from the file for your loved ones: with your will or with your notary. Anyone with this code and access to the account can read your Vault.",
+                "renew": "A new code makes the old one unusable: prepare the kit again and destroy the old one."
+            },
+            "openNotary": "Export for the notary",
+            "notaryText": "The complete file, with the list of library documents it cites, to hand to the notary or the authority dealing with the estate.",
+            "notary": {
+                "label": "Preview of the export for the notary",
+                "title": "Export for the notary",
+                "text": "Prepared on this device from the file. It replaces neither the will nor the original documents.",
+                "filesTitle": "Library documents cited",
+                "filesIntro": "These documents are kept in the holder’s Spend.Up library; they are not attached. The originals are at the places shown.",
+                "noFiles": "This file cites no library document.",
+                "file": "Document",
+                "documentDate": "Document date",
+                "item": "Cited by",
+                "unnamed": "name not available"
+            }
+        },
+        "firstDays": {
+            "title": "The first days",
+            "intro": "General list based on the content of this file. It does not replace advice from the authority, the notary or the institutions.",
+            "source": "Source: {source}",
+            "see": "see: {sections}",
+            "items": {
+                "testament": {
+                    "title": "Hand in the will",
+                    "text": "any will found must be handed to the competent authority as soon as the death occurs, even if it seems invalid.",
+                    "source": "art. 556 Swiss Civil Code"
+                },
+                "announce": {
+                    "title": "Report the death",
+                    "text": "to the civil registry office (often done by the hospital or care home), then to the employer, funds, insurers and the people to notify.",
+                    "source": "art. 34 Civil Status Ordinance"
+                },
+                "heirCertificate": {
+                    "title": "Request the certificate of inheritance",
+                    "text": "banks and funds require it before giving access to assets.",
+                    "source": "art. 559 Swiss Civil Code"
+                },
+                "repudiation": {
+                    "title": "Time limit to disclaim",
+                    "text": "heirs have three months to disclaim the estate, in particular if there are debts.",
+                    "source": "art. 567 Swiss Civil Code"
+                },
+                "noDisposal": {
+                    "title": "Do not dispose of assets too early",
+                    "text": "seek advice before selling, withdrawing money or paying estate debts; otherwise the estate may be deemed accepted.",
+                    "source": "art. 571 Swiss Civil Code"
+                },
+                "banks": {
+                    "title": "Notify the banks",
+                    "text": "report the death to the institutions listed in this file; powers of attorney may end.",
+                    "source": "banking practice"
+                },
+                "avs": {
+                    "title": "AHV/AVS survivors’ pensions",
+                    "text": "they are not paid automatically: apply to the compensation office.",
+                    "source": "AHVG/LAVS"
+                },
+                "pension": {
+                    "title": "Pension fund and 3rd pillar",
+                    "text": "report the death to the pension fund and the 3rd pillar institutions; beneficiaries follow the regulations and the clause on file.",
+                    "source": "BVG/LPP, art. 2 BVV 3/OPP 3"
+                },
+                "insurance": {
+                    "title": "Notify the insurers",
+                    "text": "life, health, household and other policies listed in this file.",
+                    "source": "insurance contracts"
+                },
+                "lease": {
+                    "title": "Lease",
+                    "text": "heirs may terminate the lease for the next statutory date, even if it was concluded for a longer term.",
+                    "source": "art. 266i Swiss Code of Obligations"
+                },
+                "contracts": {
+                    "title": "Contracts and subscriptions",
+                    "text": "terminate or take over the contracts listed in this file, respecting their notice periods.",
+                    "source": "contracts"
+                },
+                "forgottenAssets": {
+                    "title": "Search for forgotten assets",
+                    "text": "vested benefits with the Central Office 2nd Pillar, dormant accounts with the Swiss Banking Ombudsman.",
+                    "source": "Central Office 2nd Pillar, Swiss Banking Ombudsman"
+                }
+            },
+            "checklist": {
+                "title": "Steps done",
+                "intro": "List shared by the people who have access to this file: tick a step once it is done. No text is added to the file.",
+                "doneBy": "Done on {date} by {name}",
+                "doneByMe": "Done on {date} by you",
+                "doneByErased": "Done on {date} by someone whose account has been deleted",
+                "todo": "To do"
+            }
+        },
         "title": "File for my loved ones",
         "subtitle": "What your loved ones will need to know and where to find it, encrypted on your device.",
         "disclaimer": {
@@ -7915,6 +8171,16 @@
             "months": "every {count} months | every {count} months | every {count} months",
             "none": "No reminder",
             "mark": "Mark as reviewed"
+        },
+        "inactivity": {
+            "title": "Inactivity",
+            "text": "Optional. If you stop signing in for the chosen period, we write to you 30 days, 7 days and the day before; if you still do not sign in, your trusted people are told they can request access. Nothing opens: the waiting period applies and you can refuse.",
+            "period": "Tell my trusted people",
+            "off": "Never (off)",
+            "months": "after {count} months without sign-in",
+            "save": "Save",
+            "on": "On: your trusted people will be told after {count} months without sign-in.",
+            "isOff": "Off."
         },
         "link": {
             "file": "Library file",

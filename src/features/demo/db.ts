@@ -1,5 +1,7 @@
 import { seedDemoFamily, type DemoFamily } from '@/features/demo/family';
 import { seedDemoLegacyDossier } from '@/features/demo/legacy-seed';
+import { seedDemoLegacyContacts, seedDemoLegacyEntrusted, type DemoLegacyContact } from '@/features/demo/legacy-contacts';
+import type { LegacyEntrusted, LegacyTask } from '@/features/legacy/contacts';
 import type { LegacyDossier } from '@/features/legacy/types';
 import type { Alias } from '@/features/aliases/types';
 import type { ImportTemplate } from '@/features/imports/types';
@@ -137,6 +139,12 @@ export type DemoDb = {
     calendarEvents: DemoCalendarEvent[];
     /** Dossier pour les proches de Sacha, en clair (codec identité de la démo) ; `null` après sa suppression. */
     legacyDossier: LegacyDossier | null;
+    /** Proches de confiance du dossier de Sacha (enveloppe factice gardée à part, jamais renvoyée). */
+    legacyContacts: DemoLegacyContact[];
+    /** Dossiers confiés à Sacha. */
+    legacyEntrusted: LegacyEntrusted[];
+    /** Liste « premiers jours » cochée dans les dossiers ouverts à Sacha, par identifiant de dossier confié. */
+    legacyTasks: Record<string, LegacyTask[]>;
 };
 
 const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -937,6 +945,9 @@ export function createDemoDb(): DemoDb {
         friendsDirectory,
         family: seedDemoFamily(),
         legacyDossier: seedDemoLegacyDossier(),
+        legacyContacts: seedDemoLegacyContacts(),
+        legacyEntrusted: seedDemoLegacyEntrusted(),
+        legacyTasks: {},
         ...wealth,
         files: [],
         fileBlobs: {},
@@ -1183,7 +1194,9 @@ export function slideDemoDb(source: DemoDb, now?: Date): DemoDb {
         'importFiles',
         'calendarEvents',
         'family',
-        'legacyDossier'
+        'legacyDossier',
+        'legacyContacts',
+        'legacyEntrusted'
     ]);
     const slid: Record<string, unknown> = { ...source };
     for (const key of Object.keys(slid)) {

@@ -28,9 +28,11 @@ describe('pages légales', () => {
         expect(source).not.toMatch(/Dernière mise à jour : [a-zé]+ \d{4}/);
     });
 
-    it('rend les mentions légales accessibles depuis le pied de page', () => {
+    it('rend les mentions légales accessibles depuis le pied de page, derrière VITE_LEGAL_NOTICE_PAGE', () => {
         expect(routes).toContain("path: 'mentions-legales'");
+        expect(routes).toContain('isLegalNoticePageEnabled() ? [legalNoticeRoute]');
         expect(footer).toContain("to: '/mentions-legales'");
+        expect(footer).toContain('isLegalNoticePageEnabled()');
     });
 
     it('annonce les photos de justificatifs, réduites et lues sur l’appareil', () => {
@@ -115,6 +117,15 @@ describe('pages légales', () => {
         expect(pages.dataProtection).toContain(
             'Cela vaut aussi pour la copie datée des données de votre compte que vous choisissez d’y reprendre.'
         );
+    });
+
+    it('annonce les proches de confiance, leur invitation et sa durée (roadmap Transmission, phase 4)', () => {
+        expect(pages.dataProtection).toContain('l’adresse e-mail que vous saisissez pour les inviter (effacée dès qu’ils acceptent)');
+        expect(pages.dataProtection).toContain('sa partie privée est chiffrée par la clé du Coffre');
+        expect(pages.dataProtection).toContain('avec votre nom et sans rien du contenu du dossier');
+        expect(pages.dataProtection).toContain('Invitation d’un proche de confiance qui n’a pas été acceptée : 30 jours');
+        expect(pages.dataProtection).toContain('chaque lecture est inscrite au journal');
+        expect(pages.dataProtection).toContain('après un refus, une nouvelle demande est bloquée 30 jours');
     });
 
     it('fixe le droit applicable, le for et la réserve de l’art. 100 CO dans les conditions', () => {

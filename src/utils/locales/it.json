@@ -7717,6 +7717,262 @@
         }
     },
     "legacyPage": {
+        "contacts": {
+            "title": "Persone di fiducia",
+            "text": "Le persone che potranno chiedere l’apertura del dossier. Finché non è aperto, vedono solo che esiste e le impostazioni che scegliete.",
+            "invite": "Invita una persona",
+            "empty": "Ancora nessuna persona di fiducia designata.",
+            "full": "Avete raggiunto il massimo di {max} persone.",
+            "sealPending": "Aprite la vostra Cassaforte su questo dispositivo per completare la preparazione dell’accesso delle persone che hanno accettato.",
+            "status": {
+                "invited": "Invito inviato",
+                "accepted": "Accettato"
+            },
+            "relations": {
+                "partner": "Coniuge o partner",
+                "child": "Figlio o figlia",
+                "parent": "Genitore",
+                "sibling": "Fratello o sorella",
+                "relative": "Altro familiare",
+                "friend": "Amico",
+                "advisor": "Consulente (notaio, fiduciaria)",
+                "other": "Altro"
+            },
+            "reasons": {
+                "death": "decesso",
+                "incapacity": "incapacità"
+            },
+            "days": "nessun giorno | {count} giorno | {count} giorni",
+            "waitShort": "termine di {count} giorni | termine di {count} giorno | termine di {count} giorni",
+            "sectionsCount": "{count} parti su {total}",
+            "expires": "Invito valido fino al {date}",
+            "fingerprint": "Impronta della sua chiave:",
+            "noKey": "ancora nessuna chiave",
+            "sealed": "Accesso preparato per la sua chiave attuale.",
+            "notSealed": "Accesso da preparare: aprite la vostra Cassaforte su questo dispositivo.",
+            "compareHint": "Confrontate ogni impronta con quella che la persona vede sul proprio schermo, a voce o di persona. Se sono diverse, rimuovete questa persona.",
+            "edit": "Modifica le impostazioni di {name}",
+            "revoke": {
+                "action": "Rimuovi {name}",
+                "title": "Rimuovere questa persona?",
+                "message": "{name} non potrà più chiedere l’apertura del vostro dossier e ne sarà informato.",
+                "confirm": "Rimuovi"
+            },
+            "editor": {
+                "inviteTitle": "Invita una persona",
+                "editTitle": "Impostazioni della persona",
+                "email": "Indirizzo e-mail",
+                "emailHint": "Riceve un’e-mail neutra, senza nulla del contenuto del vostro dossier.",
+                "emailInvalid": "Indirizzo e-mail non valido.",
+                "relation": "Legame con voi",
+                "sections": "Parti che potrà leggere",
+                "sectionsHint": "Solo dopo un’apertura, mai prima.",
+                "sectionsRequired": "Scegliete almeno una parte.",
+                "wait": "Termine prima dell’apertura",
+                "waitHint": "Il tempo di cui disponete per rifiutare una richiesta.",
+                "reasons": "Motivi di richiesta consentiti",
+                "reasonsRequired": "Scegliete almeno un motivo.",
+                "invite": "Invia l’invito"
+            }
+        },
+        "entrusted": {
+            "title": "Dossier che mi sono affidati",
+            "text": "Queste persone vi hanno designato come persona di fiducia. Finché l’accesso non è aperto, non vedete né il contenuto né la chiave, solo che il dossier esiste e le vostre impostazioni.",
+            "from": "Dossier di {name}",
+            "status": {
+                "invited": "Invito ricevuto",
+                "accepted": "Accettato"
+            },
+            "accept": "Accetta",
+            "decline": "Rifiuta",
+            "sealed": "Accesso preparato per la vostra chiave.",
+            "notSealed": "In attesa: la persona deve aprire la sua Cassaforte per preparare il vostro accesso.",
+            "fingerprint": "Impronta della vostra chiave:",
+            "acceptHint": "Per accettare, la vostra Cassaforte deve essere aperta su questo dispositivo: viene creata una chiave personale, la cui impronta va confrontata con quella che vede la persona che vi ha designato.",
+            "leave": {
+                "action": "Ritirarmi",
+                "title": "Ritirarsi da questo dossier?",
+                "message": "{name} sarà informato che non siete più persona di fiducia per il suo dossier.",
+                "confirm": "Ritirarmi"
+            }
+        },
+        "access": {
+            "noticePending": "L’avviso non è ancora partito: il termine non è iniziato.",
+            "opensAt": "Apertura prevista il {date}, salvo rifiuto.",
+            "blocked": "Una nuova richiesta è possibile dal {date}.",
+            "refuse": "Rifiutare",
+            "revoke": "Revocare l’accesso",
+            "close": "Richiudere",
+            "reopen": "Riaprire",
+            "cancel": "Annullare la richiesta",
+            "advance": "Simulare la fine del termine",
+            "read": "Leggere il dossier",
+            "back": "Indietro",
+            "reading": "Dossier di {name}",
+            "status": {
+                "pending": "Richiesta in attesa",
+                "refused": "Richiesta rifiutata",
+                "opened": "Accesso aperto",
+                "cancelled": "Richiesta annullata",
+                "revoked": "Accesso revocato",
+                "closed": "Accesso richiuso"
+            },
+            "open": {
+                "death": "Aprire (decesso)",
+                "incapacity": "Aprire (incapacità)"
+            },
+            "request": {
+                "death": "Chiedere (decesso)",
+                "incapacity": "Chiedere (incapacità)"
+            },
+            "reasons": {
+                "death": "Aperto per un decesso.",
+                "incapacity": "Aperto per un’incapacità."
+            },
+            "erasesAt": "Questo dossier sarà cancellato il {date}, dodici mesi dopo la prima apertura. Lo stampi o prepari l’estratto per il notaio entro quella data."
+        },
+        "print": {
+            "title": "Stampare per i vostri cari",
+            "text": "Un documento datato, preparato su questo dispositivo, da riporre con i vostri documenti o da consegnare voi stessi. Nulla viene inviato a Spend.Up.",
+            "tips": {
+                "testament": "Conservatelo con il testamento o con gli altri documenti importanti.",
+                "notary": "Oppure depositatelo presso il vostro notaio con le vostre disposizioni.",
+                "relative": "Oppure consegnatelo direttamente a una persona di fiducia.",
+                "aging": "Una stampa invecchia: ristampatela dopo ogni revisione e distruggete la precedente."
+            },
+            "openDossier": "Stampa il dossier",
+            "kitTitle": "Kit di recupero della Cassaforte",
+            "kitText": "Un documento separato su cui ricopiate a mano il codice di recupero: senza di esso nessuno, nemmeno Spend.Up, può recuperare i campi della Cassaforte se la password va persa.",
+            "noRecovery": "Non avete ancora un codice di recupero: generatelo prima, poi stampate il kit.",
+            "openKit": "Stampa il kit di recupero",
+            "print": "Stampa / Salva in PDF",
+            "close": "Chiudi",
+            "dossier": {
+                "label": "Anteprima di stampa del dossier",
+                "owner": "Dossier di {name}",
+                "asOf": "Stato al {date}",
+                "reviewed": "ultima revisione il {date}",
+                "aging": "Questo documento riflette il dossier a questa data. Verificate che non ne esista una versione più recente.",
+                "copy": "Copia",
+                "copyAsOf": "Informazioni copiate il {date}, da verificare presso l’istituto.",
+                "location": "Dove trovare l’originale:",
+                "noLocation": "non indicato",
+                "emptyTitle": "Parti senza informazioni",
+                "footer": "Dossier per i miei cari · Spend.Up · stato al {date} · questo documento non è un testamento."
+            },
+            "kit": {
+                "label": "Anteprima di stampa del kit di recupero",
+                "title": "Kit di recupero della Cassaforte Spend.Up",
+                "account": "Conto: {account}",
+                "printedAt": "Redatto il {date}",
+                "what": "La Cassaforte cifra alcuni campi sui vostri dispositivi. Spend.Up non può né leggerli né restituirli. Se la password va persa, solo il codice di recupero permette di ritrovarli.",
+                "codeTitle": "Codice di recupero",
+                "codeHint": "Da ricopiare a mano, 8 gruppi di 4 caratteri. Spend.Up non conosce questo codice e non lo stampa mai.",
+                "recoveryAt": "Codice generato il {date}: funziona solo il codice più recente.",
+                "noRecovery": "Al momento della stampa non esisteva alcun codice di recupero.",
+                "stepsTitle": "Recuperare la Cassaforte",
+                "steps": {
+                    "signIn": "Accedere al conto Spend.Up indicato sopra.",
+                    "restore": "Aprire Impostazioni › Sicurezza › Cassaforte, poi «Ripristina con il codice».",
+                    "newPassword": "Inserire il codice di recupero e la password che proteggerà di nuovo la Cassaforte."
+                },
+                "heirsTitle": "Per i familiari",
+                "heirs": "Questo kit non dà accesso al conto. Dopo un decesso, gli eredi chiedono l’accesso ai dati per iscritto a Spend.Up, con un certificato ereditario.",
+                "keepTitle": "Conservare questo documento",
+                "keep": "Conservatelo in un luogo sicuro, separato dal dossier per i vostri cari: con il testamento o presso il notaio. Chi ha questo codice e l’accesso al conto può leggere la vostra Cassaforte.",
+                "renew": "Un nuovo codice rende inutilizzabile il precedente: rifate allora il kit e distruggete il vecchio."
+            },
+            "openNotary": "Estratto per il notaio",
+            "notaryText": "Il dossier completo, con l’elenco dei documenti della biblioteca citati, da consegnare al notaio o all’autorità incaricata della successione.",
+            "notary": {
+                "label": "Anteprima dell’estratto per il notaio",
+                "title": "Estratto per il notaio",
+                "text": "Documento preparato sul dispositivo a partire dal dossier. Non sostituisce né il testamento né i documenti originali.",
+                "filesTitle": "Documenti della biblioteca citati",
+                "filesIntro": "Questi documenti si trovano nella biblioteca Spend.Up del titolare; non sono allegati. Gli originali si trovano nei luoghi indicati.",
+                "noFiles": "Questo dossier non cita alcun documento della biblioteca.",
+                "file": "Documento",
+                "documentDate": "Data del documento",
+                "item": "Citato da",
+                "unnamed": "nome non disponibile"
+            }
+        },
+        "firstDays": {
+            "title": "I primi giorni",
+            "intro": "Elenco generale stabilito secondo il contenuto di questo dossier. Non sostituisce le informazioni dell’autorità, del notaio o degli istituti.",
+            "source": "Fonte: {source}",
+            "see": "vedi: {sections}",
+            "items": {
+                "testament": {
+                    "title": "Consegnare il testamento",
+                    "text": "ogni testamento trovato va consegnato all’autorità competente subito dopo il decesso, anche se sembra privo di valore.",
+                    "source": "art. 556 CC"
+                },
+                "announce": {
+                    "title": "Annunciare il decesso",
+                    "text": "all’ufficio dello stato civile (spesso lo fa l’ospedale o la casa per anziani), poi al datore di lavoro, alle casse, alle assicurazioni e alle persone da avvisare.",
+                    "source": "art. 34 OSC"
+                },
+                "heirCertificate": {
+                    "title": "Chiedere il certificato ereditario",
+                    "text": "banche e casse lo richiedono prima di dare accesso agli averi.",
+                    "source": "art. 559 CC"
+                },
+                "repudiation": {
+                    "title": "Termine di rinuncia",
+                    "text": "gli eredi hanno tre mesi per rinunciare alla successione, in particolare se vi sono debiti.",
+                    "source": "art. 567 CC"
+                },
+                "noDisposal": {
+                    "title": "Non disporre dei beni troppo presto",
+                    "text": "informarsi prima di vendere, prelevare denaro o pagare debiti della successione, che altrimenti può essere considerata accettata.",
+                    "source": "art. 571 CC"
+                },
+                "banks": {
+                    "title": "Avvisare le banche",
+                    "text": "annunciare il decesso agli istituti citati in questo dossier; le procure possono estinguersi.",
+                    "source": "prassi bancaria"
+                },
+                "avs": {
+                    "title": "Rendite per superstiti AVS",
+                    "text": "non sono versate automaticamente: chiederle alla cassa di compensazione.",
+                    "source": "LAVS"
+                },
+                "pension": {
+                    "title": "Cassa pensione e 3° pilastro",
+                    "text": "annunciare il decesso alla cassa pensione e agli istituti del 3° pilastro; i beneficiari seguono il regolamento e la clausola depositata.",
+                    "source": "LPP, art. 2 OPP 3"
+                },
+                "insurance": {
+                    "title": "Avvisare le assicurazioni",
+                    "text": "assicurazione vita, malattia, economia domestica e altre polizze citate in questo dossier.",
+                    "source": "contratti assicurativi"
+                },
+                "lease": {
+                    "title": "Contratto di locazione",
+                    "text": "gli eredi possono disdire la locazione per il prossimo termine legale, anche se conclusa per una durata più lunga.",
+                    "source": "art. 266i CO"
+                },
+                "contracts": {
+                    "title": "Contratti e abbonamenti",
+                    "text": "disdire o riprendere i contratti citati in questo dossier, rispettando i termini.",
+                    "source": "contratti"
+                },
+                "forgottenAssets": {
+                    "title": "Cercare gli averi dimenticati",
+                    "text": "averi di libero passaggio presso l’Ufficio centrale del 2° pilastro, conti senza notizie presso l’Ombudsman delle banche svizzere.",
+                    "source": "Ufficio centrale del 2° pilastro, Ombudsman delle banche svizzere"
+                }
+            },
+            "checklist": {
+                "title": "Pratiche svolte",
+                "intro": "Elenco condiviso tra i congiunti che hanno accesso a questo dossier: spunti una pratica quando è svolta. Nessun testo viene aggiunto al dossier.",
+                "doneBy": "Svolta il {date} da {name}",
+                "doneByMe": "Svolta il {date} da lei",
+                "doneByErased": "Svolta il {date} da una persona il cui conto è stato cancellato",
+                "todo": "Da fare"
+            }
+        },
         "title": "Dossier per i miei cari",
         "subtitle": "Ciò che i vostri cari dovranno sapere e dove trovarlo, cifrato sul vostro dispositivo.",
         "disclaimer": {
@@ -7948,6 +8204,16 @@
             "months": "ogni {count} mesi | ogni {count} mesi | ogni {count} mesi",
             "none": "Nessun promemoria",
             "mark": "Segna come rivisto"
+        },
+        "inactivity": {
+            "title": "Inattività",
+            "text": "Facoltativo. Se non accede più per la durata scelta, le scriviamo 30 giorni, 7 giorni e il giorno prima; senza accesso, le sue persone di fiducia sono avvisate che possono chiedere l’accesso. Nulla viene aperto: vale il periodo di attesa e può rifiutare.",
+            "period": "Avvisare le mie persone di fiducia",
+            "off": "Mai (disattivato)",
+            "months": "dopo {count} mesi senza accesso",
+            "save": "Salva",
+            "on": "Attiva: le sue persone di fiducia saranno avvisate dopo {count} mesi senza accesso.",
+            "isOff": "Disattivata."
         },
         "link": {
             "file": "File della biblioteca",

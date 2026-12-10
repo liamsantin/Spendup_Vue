@@ -45,6 +45,16 @@ export type VaultStatus = {
     allowedScope: VaultScope;
     pendingCount: number;
     activatedAt: string | null;
+    /** Clé publique ECDH P-256 (base64url, 65 octets), ou `null` tant que la paire n'est pas créée. */
+    publicKey?: string | null;
+    /** Clé privée PKCS#8 emballée par la DEK (AAD `user_vault:private_key_wrapped:<userPublicId>`). */
+    privateKeyWrapped?: string | null;
+};
+
+/** Paire de clés personnelle — `PUT /api/vault/keypair` (step-up seulement pour remplacer une autre clé). */
+export type VaultKeyPairRequest = {
+    publicKey: string;
+    privateKeyWrapped: string;
 };
 
 /** Une valeur à traiter par le navigateur — `GET /api/vault/migrate`. */

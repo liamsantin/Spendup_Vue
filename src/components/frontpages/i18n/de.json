@@ -320,7 +320,7 @@
                     },
                     "imports": {
                         "title": "Import von Kontoauszügen",
-                        "text": "CSV- oder Excel-Dateien. Sie ordnen die Spalten einmal zu und behalten sie als Vorlage für Ihre Bank."
+                        "text": "CSV-, Excel- oder PDF-Dateien. Sie ordnen die Spalten einmal zu und behalten sie als Vorlage für Ihre Bank."
                     },
                     "review": {
                         "title": "Prüfung vor der Bestätigung",
@@ -350,6 +350,37 @@
                     "receipts": {
                         "title": "PDF-Belege",
                         "text": "Rechnungen, Quittungen und Verträge, an Ihre Buchungen angehängt und immer zur Hand."
+                    }
+                }
+            },
+            "documents": {
+                "kicker": "Ihre Dokumente",
+                "title": "Ein Schweizer Dokument hochladen, und das Formular füllt sich.",
+                "lead": "Fotografieren Sie eine Rechnung, eine Police oder eine Bescheinigung, oder laden Sie die Datei hoch: Spend.Up schlägt die Werte vor, zeigt, woher sie stammen, und Sie bestätigen. Gelesen wird auf Ihrem Gerät, nichts wird zum Lesen verschickt.",
+                "items": {
+                    "qrBill": {
+                        "title": "QR-Rechnung",
+                        "text": "Der QR-Code des Zahlteils, als Foto, PDF oder Bildschirmfoto: Empfänger, IBAN, Betrag, Referenz und Fälligkeit, bereit zur Zahlung in Ihrem E-Banking. Die Zahlung wird danach beim Import über ihre Referenz zugeordnet."
+                    },
+                    "receipts": {
+                        "title": "Kassenzettel und Belege",
+                        "text": "Total, Datum, Geschäft und Zahlungsmittel vom Kassenzettel gelesen, mit einer vorgeschlagenen Aufteilung nach seinen Positionen."
+                    },
+                    "swiss": {
+                        "title": "Schweizer Dokumente",
+                        "text": "Policen und Krankenkasse, Leistungsabrechnungen, Lohnausweis, BVG- und 3a-Bescheinigungen, AHV-Rentenvorausberechnung, Mietvertrag, Mietzinserhöhung, Darlehensverträge und Börsenabrechnungen."
+                    },
+                    "statements": {
+                        "title": "Auszüge als PDF",
+                        "text": "Ein Konto- oder Kartenauszug als PDF wird zu Importzeilen, geprüft wie ein CSV. Nur die bestätigten Buchungen werden gesendet, nie das PDF."
+                    },
+                    "capture": {
+                        "title": "Geführte Aufnahme",
+                        "text": "Dokumentränder erkannt, Seite begradigt, mehrere Seiten in einem PDF vereint. Unter Windows nutzt die App die Texterkennung des Systems."
+                    },
+                    "library": {
+                        "title": "Ihre Dateien, wiedergefunden",
+                        "text": "Dokumenttyp beim Hochladen erkannt, Name und Verknüpfung vorgeschlagen, Suche im Inhalt. Der gelesene Text bleibt auf Ihrem Gerät."
                     }
                 }
             },
@@ -468,6 +499,29 @@
                     "household": {
                         "title": "Haushalt",
                         "text": "Bis zu 5 Personen, per Einladung, Link oder QR-Code. Familienkalender und geteilte Termine; alle behalten ihren eigenen Bereich."
+                    }
+                }
+            },
+            "legacy": {
+                "kicker": "Für Ihre Angehörigen",
+                "title": "Was Ihre Angehörigen finden müssen, bereits beisammen.",
+                "lead": "Ein Dossier, das sagt, wo was ist und was zu tun ist, im Todesfall oder bei Urteilsunfähigkeit. Es ersetzt weder ein Testament noch einen Vorsorgeauftrag: Es sagt, wo sie liegen.",
+                "items": {
+                    "prefill": {
+                        "title": "Aus Ihren Daten vorausgefüllt",
+                        "text": "Konten, Policen, Vorsorge, Schulden und Verträge, die schon in Spend.Up sind, werden vorgeschlagen. Sie ergänzen, wo die Originale liegen, wen man benachrichtigt und Ihre Anweisungen."
+                    },
+                    "encrypted": {
+                        "title": "Verschlüsselt, ohne Passwörter",
+                        "text": "Das Dossier wird in Ihrem Browser verschlüsselt. Es enthält nie ein Passwort oder einen Code."
+                    },
+                    "review": {
+                        "title": "Immer aktuell",
+                        "text": "Was sich seit Ihrer letzten Durchsicht geändert hat, wird angezeigt, und einmal im Jahr werden Sie an eine Durchsicht erinnert."
+                    },
+                    "print": {
+                        "title": "Zum Ausdrucken, zum Anvertrauen",
+                        "text": "Ein datiertes Dokument, auf Ihrem Gerät erstellt, mit einer Liste für die ersten Tage und einem Wiederherstellungskit für den Tresor. Sie bestimmen auch Ihre Vertrauenspersonen."
                     }
                 }
             },

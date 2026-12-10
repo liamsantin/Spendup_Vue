@@ -25,6 +25,8 @@ vi.mock('@/features/vault/stores/vault-store', () => ({
         ensureStatus: mocks.ensureStatus,
         ensureReady: mocks.ensureReady,
         requestPhraseUnlock: mocks.requestPhraseUnlock,
+        status: null,
+        openPrivateKey: vi.fn(async () => null),
         decrypt: mocks.decrypt
     })
 }));

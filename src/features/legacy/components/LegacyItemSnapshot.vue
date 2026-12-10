@@ -9,9 +9,10 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { LinkIcon, LockIcon, RefreshIcon } from 'vue-tabler-icons';
 import { isLegacyCipher } from '@/features/legacy/cipher';
-import { formatLegacyAmount, formatLegacyDate } from '@/features/legacy/format';
+import { formatLegacyDate } from '@/features/legacy/format';
 import type { LegacyItemGap } from '@/features/legacy/prefill/gaps';
 import { parseLegacySnapshot } from '@/features/legacy/snapshot';
+import { legacySnapshotRows } from '@/features/legacy/snapshot-rows';
 import type { LegacyItem } from '@/features/legacy/types';
 
 const props = defineProps<{
@@ -25,59 +26,13 @@ const emit = defineEmits<{ refresh: [item: LegacyItem] }>();
 
 const { t, locale } = useI18n();
 
-/** Détails connus (libellé traduit) ; une clé inconnue s'affiche telle quelle. */
-const DETAIL_KEYS = new Set([
-    'account',
-    'symbol',
-    'quantity',
-    'pillar',
-    'model',
-    'endDate',
-    'renewalDate',
-    'dueDate',
-    'documentDate',
-    'direction',
-    'phone',
-    'email',
-    'avsMonthlyPension',
-    'lppCapital',
-    'lppAnnualPension',
-    'pillar3aCapital'
-]);
-const DATE_KEYS = new Set(['endDate', 'renewalDate', 'dueDate', 'documentDate']);
-const AMOUNT_KEYS = new Set(['avsMonthlyPension', 'lppCapital', 'lppAnnualPension', 'pillar3aCapital']);
-
 const linked = computed(() => !!props.item.entityType && !!props.item.entityPublicId);
 const unreadable = computed(() => isLegacyCipher(props.item.snapshot));
 const snapshot = computed(() => parseLegacySnapshot(props.item.snapshot));
 const asOf = computed(() => formatLegacyDate(props.item.snapshotAt, locale.value));
 const canRefresh = computed(() => props.canWrite && !!props.gap?.proposal);
 
-function detailValue(key: string, value: string): string {
-    if (DATE_KEYS.has(key)) return formatLegacyDate(value, locale.value);
-    if (AMOUNT_KEYS.has(key) && Number.isFinite(Number(value))) return formatLegacyAmount(Number(value), 'CHF', locale.value);
-    if (key === 'direction' && (value === 'lent' || value === 'borrowed')) return t(`legacyPage.snapshot.direction.${value}`);
-    return value;
-}
-
-const rows = computed(() => {
-    const current = snapshot.value;
-    if (!current) return [];
-    const list: { key: string; label: string; value: string }[] = [];
-    if (current.institution) list.push({ key: 'institution', label: t('legacyPage.snapshot.institution'), value: current.institution });
-    if (current.reference) list.push({ key: 'reference', label: t('legacyPage.snapshot.reference'), value: current.reference });
-    if (current.amount != null) {
-        list.push({
-            key: 'amount',
-            label: t('legacyPage.snapshot.amount'),
-            value: formatLegacyAmount(current.amount, current.currency, locale.value)
-        });
-    }
-    for (const [key, value] of Object.entries(current.details ?? {})) {
-        list.push({ key, label: DETAIL_KEYS.has(key) ? t(`legacyPage.snapshot.details.${key}`) : key, value: detailValue(key, value) });
-    }
-    return list;
-});
+const rows = computed(() => legacySnapshotRows(snapshot.value, t, locale.value));
 </script>
 
 <template>

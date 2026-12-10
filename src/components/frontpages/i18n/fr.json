@@ -317,7 +317,7 @@
                     },
                     "imports": {
                         "title": "Imports de relevés",
-                        "text": "Fichiers CSV ou Excel. Vous associez les colonnes une fois et les gardez comme modèle pour votre banque."
+                        "text": "Fichiers CSV, Excel ou PDF. Vous associez les colonnes une fois et les gardez comme modèle pour votre banque."
                     },
                     "review": {
                         "title": "Relecture avant validation",
@@ -347,6 +347,37 @@
                     "receipts": {
                         "title": "Justificatifs PDF",
                         "text": "Factures, reçus et contrats joints à vos opérations, toujours sous la main."
+                    }
+                }
+            },
+            "documents": {
+                "kicker": "Vos documents",
+                "title": "Un document suisse déposé remplit le formulaire.",
+                "lead": "Photographiez ou déposez une facture, une police ou un certificat : Spend.Up propose les valeurs, montre d’où elles viennent, et vous validez. La lecture se fait sur votre appareil, rien n’est envoyé pour être lu.",
+                "items": {
+                    "qrBill": {
+                        "title": "QR-facture",
+                        "text": "Le QR code du bulletin, en photo, en PDF ou en capture d’écran : créancier, IBAN, montant, référence et échéance, prêts à payer dans votre e-banking. Le paiement se retrouve ensuite à l’import grâce à sa référence."
+                    },
+                    "receipts": {
+                        "title": "Tickets et justificatifs",
+                        "text": "Total, date, commerçant et moyen de paiement lus sur le ticket, avec une ventilation proposée selon ses lignes."
+                    },
+                    "swiss": {
+                        "title": "Documents suisses",
+                        "text": "Polices et LAMal, décomptes de prestations, certificats de salaire, LPP et 3a, estimation AVS, bail, avis de hausse, contrats de prêt et avis de bourse."
+                    },
+                    "statements": {
+                        "title": "Relevés en PDF",
+                        "text": "Un relevé de compte ou de carte en PDF devient des lignes d’import, relues comme un CSV. Seules les opérations validées sont envoyées, jamais le PDF."
+                    },
+                    "capture": {
+                        "title": "Prise de vue guidée",
+                        "text": "Bords du document repérés, page redressée, plusieurs pages réunies en un PDF. Sur Windows, l’application utilise le moteur de lecture du système."
+                    },
+                    "library": {
+                        "title": "Vos fichiers, retrouvés",
+                        "text": "Type de document reconnu au dépôt, nom et rattachement proposés, recherche dans le contenu. Le texte lu reste sur votre appareil."
                     }
                 }
             },
@@ -462,6 +493,29 @@
                     "household": {
                         "title": "Foyer",
                         "text": "Jusqu’à 5 personnes, par invitation, lien ou QR code. Calendriers Famille et agendas partagés ; chacun garde son espace."
+                    }
+                }
+            },
+            "legacy": {
+                "kicker": "Pour vos proches",
+                "title": "Ce que vos proches devront retrouver, déjà rassemblé.",
+                "lead": "Un dossier qui dit où est quoi et quoi faire, en cas de décès ou d’incapacité. Il ne remplace ni un testament ni un mandat pour cause d’inaptitude : il dit où ils se trouvent.",
+                "items": {
+                    "prefill": {
+                        "title": "Pré-rempli par vos données",
+                        "text": "Comptes, polices, prévoyance, dettes et contrats déjà dans Spend.Up sont proposés. Vous ajoutez où sont les originaux, qui prévenir et vos consignes."
+                    },
+                    "encrypted": {
+                        "title": "Chiffré, sans mot de passe",
+                        "text": "Le dossier est chiffré dans votre navigateur. Il ne contient jamais de mot de passe ni de code."
+                    },
+                    "review": {
+                        "title": "Toujours à jour",
+                        "text": "Ce qui a changé depuis votre dernière revue est signalé, et une revue vous est rappelée chaque année."
+                    },
+                    "print": {
+                        "title": "À imprimer, à confier",
+                        "text": "Un document daté, généré sur votre appareil, avec la liste des premiers jours et un kit de récupération du Coffre. Vous désignez aussi vos proches de confiance."
                     }
                 }
             },

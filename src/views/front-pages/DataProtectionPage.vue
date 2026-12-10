@@ -13,8 +13,10 @@ import LegalLanguageNotice from '@/components/frontpages/legal/LegalLanguageNoti
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { LEGAL_LAST_UPDATE, LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
+import { isLegalNoticePageEnabled } from '@/utils/helpers/legal-notice-helpers';
 
 const showPricing = isPricingPageEnabled();
+const showLegalNotice = isLegalNoticePageEnabled();
 const operator = LEGAL_OPERATOR;
 </script>
 
@@ -63,8 +65,9 @@ const operator = LEGAL_OPERATOR;
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Cette page explique comment vos données personnelles sont collectées, utilisées, protégées et conservées. Nous les
                         traitons conformément à la loi fédérale sur la protection des données (nLPD) et, lorsqu’il s’applique, au Règlement
-                        général sur la protection des données (RGPD). Voir aussi les
-                        <RouterLink to="/mentions-legales">Mentions légales</RouterLink>.
+                        général sur la protection des données (RGPD).<template v-if="showLegalNotice">
+                            Voir aussi les <RouterLink to="/mentions-legales">Mentions légales</RouterLink>.</template
+                        >
                     </p>
                 </section>
 
@@ -125,12 +128,22 @@ const operator = LEGAL_OPERATOR;
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-6">
                         <li class="mb-2">Liste d’amis, demandes envoyées et reçues, utilisateurs bloqués</li>
                         <li class="mb-2">Ressources que vous choisissez de partager, et avec qui</li>
+                        <li class="mb-2">
+                            Proches de confiance de votre dossier pour vos proches : l’adresse e-mail que vous saisissez pour les inviter
+                            (effacée dès qu’ils acceptent), leur lien avec vous et les réglages que vous choisissez pour eux. Votre Coffre
+                            crée aussi une clé personnelle : sa partie publique est conservée en clair pour que vos proches puissent vous
+                            confier un accès, sa partie privée est chiffrée par la clé du Coffre.
+                        </li>
                     </ul>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Données techniques</h3>
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-0">
                         <li class="mb-2">Adresse IP, type d’appareil et de navigateur</li>
                         <li class="mb-2">Dates et heures de connexion</li>
+                        <li class="mb-2">
+                            Date de votre dernière activité (connexion ou session renouvelée, notée au plus une fois par jour), utilisée
+                            seulement par l’option d’inactivité de votre dossier pour vos proches
+                        </li>
                         <li class="mb-2">Événements de sécurité liés à votre compte</li>
                     </ul>
                 </section>
@@ -312,9 +325,30 @@ const operator = LEGAL_OPERATOR;
                             garantissant un niveau de protection adéquat.
                         </li>
                     </ul>
-                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Lorsque vous partagez une ressource avec un ami, il voit ce que vous avez choisi de lui montrer. Les champs chiffrés
                         par le Coffre restent masqués pour lui.
+                    </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
+                        Si vous désignez des proches de confiance pour votre dossier, chacun reçoit un e-mail d’invitation à l’adresse que
+                        vous saisissez, avec votre nom et sans rien du contenu du dossier. Après avoir accepté, un proche voit seulement que
+                        le dossier existe et les réglages qui le concernent, jamais son contenu. Vous êtes prévenu quand il accepte, refuse
+                        ou se retire ; il est prévenu si vous le retirez. S’il demande l’ouverture, vous êtes averti et le délai que vous
+                        avez choisi ne commence qu’à cet avis. Passé ce délai, il reçoit la clé scellée et les seules parties que vous lui
+                        avez ouvertes : il peut les lire et les imprimer, et chaque lecture est inscrite au journal. Vous pouvez refuser la
+                        demande, ou retirer l’accès à tout moment. Un compte signalé ne reçoit plus ces avis ; le signalement n’ouvre rien
+                        par lui-même.
+                    </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0 mt-4">
+                        L’option d’inactivité est désactivée par défaut. Si vous l’activez (6 ou 12 mois), nous vous écrivons 30 jours, 7
+                        jours et la veille de l’échéance ; sans connexion de votre part, vos proches de confiance reçoivent un e-mail avec
+                        votre nom et la durée, qui leur dit qu’ils peuvent demander l’accès. L’inactivité n’ouvre rien : leur demande suit
+                        le délai que vous avez choisi et vous pouvez la refuser.
+                    </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0 mt-4">
+                        Quand votre dossier est ouvert pour un décès, les proches qui y ont accès partagent une liste des démarches des
+                        premiers jours : nous conservons seulement quelle démarche est cochée, par qui et quand, sans aucun texte. L’export
+                        pour le notaire est préparé sur leur appareil et ne nous est pas envoyé.
                     </p>
                 </section>
 
@@ -336,6 +370,16 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Compteurs anti-abus des envois d’e-mails : 24 heures</li>
                         <li class="mb-2">Accès techniques à votre espace et journal de l’administration : 24 mois</li>
                         <li class="mb-2">Notifications lues : 30 jours</li>
+                        <li class="mb-2">Invitation d’un proche de confiance qui n’a pas été acceptée : 30 jours</li>
+                        <li class="mb-2">
+                            Demande d’accès au dossier : tant que le dossier existe ; après un refus, une nouvelle demande est bloquée 30
+                            jours
+                        </li>
+                        <li class="mb-2">
+                            Dossier pour vos proches ouvert pour un décès, avec ses proches, ses demandes et la liste des démarches : effacé
+                            12 mois après la première ouverture, les proches qui y ont accès étant prévenus 30 jours avant ; sans une telle
+                            ouverture, il est conservé tant que votre compte existe
+                        </li>
                         <li class="mb-2">
                             Messages envoyés à notre adresse de contact ou par la page Contact, et suivi de vos demandes : 2 ans après notre
                             dernière réponse

@@ -7689,6 +7689,262 @@
         }
     },
     "legacyPage": {
+        "contacts": {
+            "title": "Proches de confiance",
+            "text": "Les personnes qui pourront demander l’ouverture du dossier. Tant qu’il n’est pas ouvert, elles n’en voient que l’existence et les réglages que vous choisissez.",
+            "invite": "Inviter un proche",
+            "empty": "Aucun proche désigné pour le moment.",
+            "full": "Vous avez atteint le maximum de {max} proches.",
+            "sealPending": "Ouvrez votre Coffre sur cet appareil pour terminer la préparation de l’accès de vos proches acceptés.",
+            "status": {
+                "invited": "Invitation envoyée",
+                "accepted": "Accepté"
+            },
+            "relations": {
+                "partner": "Conjoint ou partenaire",
+                "child": "Enfant",
+                "parent": "Parent",
+                "sibling": "Frère ou sœur",
+                "relative": "Autre membre de la famille",
+                "friend": "Ami",
+                "advisor": "Conseiller (notaire, fiduciaire)",
+                "other": "Autre"
+            },
+            "reasons": {
+                "death": "décès",
+                "incapacity": "incapacité"
+            },
+            "days": "aucun jour | {count} jour | {count} jours",
+            "waitShort": "délai de {count} jours | délai de {count} jour | délai de {count} jours",
+            "sectionsCount": "{count} parties sur {total}",
+            "expires": "Invitation valable jusqu’au {date}",
+            "fingerprint": "Empreinte de sa clé :",
+            "noKey": "aucune clé pour le moment",
+            "sealed": "Accès préparé pour sa clé actuelle.",
+            "notSealed": "Accès à préparer : ouvrez votre Coffre sur cet appareil.",
+            "compareHint": "Comparez chaque empreinte avec celle que votre proche voit sur son propre écran, de vive voix ou en personne. Si elles diffèrent, retirez ce proche.",
+            "edit": "Modifier les réglages de {name}",
+            "revoke": {
+                "action": "Retirer {name}",
+                "title": "Retirer ce proche ?",
+                "message": "{name} ne pourra plus demander l’ouverture de votre dossier. Il ou elle en sera informé.",
+                "confirm": "Retirer"
+            },
+            "editor": {
+                "inviteTitle": "Inviter un proche",
+                "editTitle": "Réglages du proche",
+                "email": "Adresse e-mail",
+                "emailHint": "Un e-mail neutre lui est envoyé, sans rien du contenu de votre dossier.",
+                "emailInvalid": "Adresse e-mail invalide.",
+                "relation": "Lien avec vous",
+                "sections": "Parties qu’il ou elle pourra lire",
+                "sectionsHint": "Après une ouverture seulement, jamais avant.",
+                "sectionsRequired": "Choisissez au moins une partie.",
+                "wait": "Délai avant ouverture",
+                "waitHint": "Le temps dont vous disposez pour refuser une demande.",
+                "reasons": "Motifs de demande autorisés",
+                "reasonsRequired": "Choisissez au moins un motif.",
+                "invite": "Envoyer l’invitation"
+            }
+        },
+        "entrusted": {
+            "title": "Dossiers qui me sont confiés",
+            "text": "Des personnes vous ont désigné comme proche de confiance. Tant que l’accès n’est pas ouvert, vous ne voyez ni le contenu ni la clé, seulement que le dossier existe et vos réglages.",
+            "from": "Dossier de {name}",
+            "status": {
+                "invited": "Invitation reçue",
+                "accepted": "Accepté"
+            },
+            "accept": "Accepter",
+            "decline": "Refuser",
+            "sealed": "Accès préparé pour votre clé.",
+            "notSealed": "En attente : la personne doit ouvrir son Coffre pour préparer votre accès.",
+            "fingerprint": "Empreinte de votre clé :",
+            "acceptHint": "Accepter demande que votre Coffre soit ouvert sur cet appareil : une clé personnelle y est créée, et son empreinte est à comparer avec celle que voit la personne qui vous a désigné.",
+            "leave": {
+                "action": "Me retirer",
+                "title": "Vous retirer de ce dossier ?",
+                "message": "{name} sera informé que vous ne serez plus proche de confiance pour son dossier.",
+                "confirm": "Me retirer"
+            }
+        },
+        "access": {
+            "noticePending": "L’avis n’est pas encore parti : le délai n’a pas commencé.",
+            "opensAt": "Ouverture prévue le {date}, sauf refus.",
+            "blocked": "Nouvelle demande possible à partir du {date}.",
+            "refuse": "Refuser",
+            "revoke": "Retirer l’accès",
+            "close": "Refermer",
+            "reopen": "Rouvrir",
+            "cancel": "Annuler la demande",
+            "advance": "Simuler la fin du délai",
+            "read": "Lire le dossier",
+            "back": "Retour",
+            "reading": "Dossier de {name}",
+            "status": {
+                "pending": "Demande en attente",
+                "refused": "Demande refusée",
+                "opened": "Accès ouvert",
+                "cancelled": "Demande annulée",
+                "revoked": "Accès retiré",
+                "closed": "Accès refermé"
+            },
+            "open": {
+                "death": "Ouvrir (décès)",
+                "incapacity": "Ouvrir (incapacité)"
+            },
+            "request": {
+                "death": "Demander (décès)",
+                "incapacity": "Demander (incapacité)"
+            },
+            "reasons": {
+                "death": "Ouvert pour un décès.",
+                "incapacity": "Ouvert pour une incapacité."
+            },
+            "erasesAt": "Ce dossier sera effacé le {date}, douze mois après sa première ouverture. Imprimez-le ou faites l’export pour le notaire d’ici là."
+        },
+        "print": {
+            "title": "Imprimer pour vos proches",
+            "text": "Un document daté, préparé sur cet appareil, que vous rangez avec vos papiers ou confiez vous-même. Rien n’est envoyé à Spend.Up.",
+            "tips": {
+                "testament": "Rangez-le avec votre testament ou vos autres documents importants.",
+                "notary": "Ou déposez-le chez votre notaire avec vos dispositions.",
+                "relative": "Ou remettez-le directement à une personne de confiance.",
+                "aging": "Une impression vieillit : réimprimez-la après chaque revue et détruisez l’ancienne."
+            },
+            "openDossier": "Imprimer le dossier",
+            "kitTitle": "Kit de récupération du Coffre",
+            "kitText": "Un document séparé, sur lequel vous recopiez à la main votre code de récupération : sans lui, personne, pas même Spend.Up, ne peut retrouver les champs du Coffre si le mot de passe est perdu.",
+            "noRecovery": "Vous n’avez pas encore de code de récupération : générez-le d’abord, puis imprimez le kit.",
+            "openKit": "Imprimer le kit de récupération",
+            "print": "Imprimer / Enregistrer en PDF",
+            "close": "Fermer",
+            "dossier": {
+                "label": "Aperçu du dossier à imprimer",
+                "owner": "Dossier de {name}",
+                "asOf": "État au {date}",
+                "reviewed": "dernière revue le {date}",
+                "aging": "Ce document reflète le dossier à cette date. Vérifiez qu’il n’en existe pas de version plus récente.",
+                "copy": "Copie",
+                "copyAsOf": "Informations copiées le {date}, à vérifier auprès de l’établissement.",
+                "location": "Où trouver l’original :",
+                "noLocation": "non indiqué",
+                "emptyTitle": "Parties sans information",
+                "footer": "Dossier pour mes proches · Spend.Up · état au {date} · ce document n’est pas un testament."
+            },
+            "kit": {
+                "label": "Aperçu du kit de récupération à imprimer",
+                "title": "Kit de récupération du Coffre Spend.Up",
+                "account": "Compte : {account}",
+                "printedAt": "Établi le {date}",
+                "what": "Le Coffre chiffre certains champs sur vos appareils. Spend.Up ne peut ni les lire ni les restituer. Si le mot de passe est perdu, seul le code de récupération permet de les retrouver.",
+                "codeTitle": "Code de récupération",
+                "codeHint": "À recopier à la main, 8 groupes de 4 caractères. Spend.Up ne connaît pas ce code et ne l’imprime jamais.",
+                "recoveryAt": "Code généré le {date} : seul le code le plus récent fonctionne.",
+                "noRecovery": "Aucun code de récupération n’existait au moment de l’impression.",
+                "stepsTitle": "Retrouver le Coffre",
+                "steps": {
+                    "signIn": "Se connecter au compte Spend.Up indiqué ci-dessus.",
+                    "restore": "Ouvrir Paramètres › Sécurité › Coffre, puis « Restaurer avec le code ».",
+                    "newPassword": "Saisir le code de récupération et le mot de passe qui protégera de nouveau le Coffre."
+                },
+                "heirsTitle": "Pour les proches",
+                "heirs": "Ce kit ne donne pas accès au compte. Après un décès, les héritiers demandent l’accès aux données par écrit à Spend.Up, avec un certificat d’héritier.",
+                "keepTitle": "Garder ce document",
+                "keep": "Rangez-le en lieu sûr, à part du dossier pour vos proches : avec votre testament ou chez votre notaire. Qui a ce code et l’accès au compte peut lire votre Coffre.",
+                "renew": "Un nouveau code rend l’ancien inutilisable : refaites alors le kit et détruisez l’ancien."
+            },
+            "openNotary": "Export pour le notaire",
+            "notaryText": "Le dossier complet, avec la liste des pièces de la bibliothèque qu’il cite, à remettre au notaire ou à l’autorité chargée de la succession.",
+            "notary": {
+                "label": "Aperçu de l’export pour le notaire",
+                "title": "Export pour le notaire",
+                "text": "Document établi sur l’appareil à partir du dossier. Il ne remplace ni le testament ni les pièces originales.",
+                "filesTitle": "Pièces de la bibliothèque citées",
+                "filesIntro": "Ces documents sont rangés dans la bibliothèque Spend.Up du titulaire ; ils ne sont pas joints. Les originaux se trouvent aux endroits indiqués.",
+                "noFiles": "Aucune pièce de la bibliothèque n’est citée dans ce dossier.",
+                "file": "Pièce",
+                "documentDate": "Date du document",
+                "item": "Cité par",
+                "unnamed": "nom non disponible"
+            }
+        },
+        "firstDays": {
+            "title": "Les premiers jours",
+            "intro": "Liste générale établie selon le contenu de ce dossier. Elle ne remplace pas les renseignements de l’autorité, du notaire ou des établissements.",
+            "source": "Source : {source}",
+            "see": "voir : {sections}",
+            "items": {
+                "testament": {
+                    "title": "Remettre le testament",
+                    "text": "tout testament trouvé doit être remis à l’autorité compétente dès le décès, même s’il paraît sans valeur.",
+                    "source": "art. 556 CC"
+                },
+                "announce": {
+                    "title": "Annoncer le décès",
+                    "text": "à l’office de l’état civil (souvent fait par l’hôpital ou le home), puis à l’employeur, aux caisses, aux assurances et aux personnes à prévenir.",
+                    "source": "art. 34 OEC"
+                },
+                "heirCertificate": {
+                    "title": "Demander le certificat d’héritier",
+                    "text": "les banques et les caisses le demandent avant de donner accès aux avoirs.",
+                    "source": "art. 559 CC"
+                },
+                "repudiation": {
+                    "title": "Délai de répudiation",
+                    "text": "les héritiers ont trois mois pour répudier la succession, notamment s’il y a des dettes.",
+                    "source": "art. 567 CC"
+                },
+                "noDisposal": {
+                    "title": "Ne pas disposer des biens trop tôt",
+                    "text": "se renseigner avant de vendre, de retirer de l’argent ou de payer des dettes de la succession, qui peut sinon être considérée comme acceptée.",
+                    "source": "art. 571 CC"
+                },
+                "banks": {
+                    "title": "Prévenir les banques",
+                    "text": "annoncer le décès aux établissements cités dans ce dossier ; les procurations peuvent prendre fin.",
+                    "source": "pratique bancaire"
+                },
+                "avs": {
+                    "title": "Rentes de survivants AVS",
+                    "text": "elles ne sont pas versées automatiquement : les demander à la caisse de compensation.",
+                    "source": "LAVS"
+                },
+                "pension": {
+                    "title": "Caisse de pension et 3e pilier",
+                    "text": "annoncer le décès à la caisse de pension et aux établissements du 3e pilier ; les bénéficiaires suivent le règlement et la clause déposée.",
+                    "source": "LPP, art. 2 OPP 3"
+                },
+                "insurance": {
+                    "title": "Prévenir les assurances",
+                    "text": "assurance vie, maladie, ménage et autres polices citées dans ce dossier.",
+                    "source": "contrats d’assurance"
+                },
+                "lease": {
+                    "title": "Bail",
+                    "text": "les héritiers peuvent résilier le bail pour le prochain terme légal, même s’il est conclu pour une durée plus longue.",
+                    "source": "art. 266i CO"
+                },
+                "contracts": {
+                    "title": "Contrats et abonnements",
+                    "text": "résilier ou reprendre les contrats cités dans ce dossier, en respectant leurs délais.",
+                    "source": "contrats"
+                },
+                "forgottenAssets": {
+                    "title": "Rechercher les avoirs oubliés",
+                    "text": "avoirs de libre passage auprès de la Centrale du 2e pilier, comptes sans nouvelles auprès de l’Ombudsman des banques suisses.",
+                    "source": "Centrale du 2e pilier, Ombudsman des banques suisses"
+                }
+            },
+            "checklist": {
+                "title": "Démarches faites",
+                "intro": "Liste partagée entre les proches qui ont accès à ce dossier : cochez une démarche quand elle est faite. Aucun texte n’est ajouté au dossier.",
+                "doneBy": "Fait le {date} par {name}",
+                "doneByMe": "Fait le {date} par vous",
+                "doneByErased": "Fait le {date} par un proche dont le compte a été effacé",
+                "todo": "À faire"
+            }
+        },
         "title": "Dossier pour mes proches",
         "subtitle": "Ce que vos proches devront savoir et où le trouver, chiffré sur votre appareil.",
         "disclaimer": {
@@ -7920,6 +8176,16 @@
             "months": "tous les {count} mois | tous les {count} mois | tous les {count} mois",
             "none": "Aucun rappel",
             "mark": "Marquer comme revu"
+        },
+        "inactivity": {
+            "title": "Inactivité",
+            "text": "Facultatif. Si vous ne vous connectez plus pendant la durée choisie, nous vous écrivons 30 jours, 7 jours et la veille avant ; sans connexion de votre part, vos proches de confiance sont prévenus qu’ils peuvent demander l’accès. Rien ne s’ouvre : le délai d’attente s’applique et vous pouvez refuser.",
+            "period": "Prévenir mes proches",
+            "off": "Jamais (désactivé)",
+            "months": "après {count} mois sans connexion",
+            "save": "Enregistrer",
+            "on": "Activée : vos proches seront prévenus après {count} mois sans connexion.",
+            "isOff": "Désactivée."
         },
         "link": {
             "file": "Fichier de la bibliothèque",

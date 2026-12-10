@@ -13,6 +13,7 @@
 | `VITE_AUTH_COOKIE_MODE`         | `true` → cookies HttpOnly + CSRF (**prod web**, figé dans `.env.app`). `false` → Bearer (dev par défaut)        |
 | `VITE_AUTH_SAME_SITE_API`       | Prod : `true` atteste que l'API est sous le domaine du site ; requis pour le cookie-mode (figé dans `.env.app`) |
 | `VITE_PRICING_PAGE`             | `true`/`1` → page Tarifs                                                                                        |
+| `VITE_LEGAL_NOTICE_PAGE`        | `true`/`1` → page Mentions légales (masquée par défaut, lien du pied de page et renvois compris)                |
 | `VITE_APP_ENV`                  | `development` → routes `devOnly`                                                                                |
 | `VITE_SUBSCRIPTION_MOCK`        | `false` → API réelle `/api/subscription`. Sinon (ou absent) → mock mémoire (backend à venir)                    |
 

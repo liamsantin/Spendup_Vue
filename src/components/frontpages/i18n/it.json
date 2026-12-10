@@ -317,7 +317,7 @@
                     },
                     "imports": {
                         "title": "Importazione degli estratti",
-                        "text": "File CSV o Excel. Associa le colonne una volta sola e le tiene come modello per la Sua banca."
+                        "text": "File CSV, Excel o PDF. Associa le colonne una volta sola e le tiene come modello per la Sua banca."
                     },
                     "review": {
                         "title": "Verifica prima della conferma",
@@ -347,6 +347,37 @@
                     "receipts": {
                         "title": "Giustificativi PDF",
                         "text": "Fatture, ricevute e contratti allegati alle Sue operazioni, sempre a portata di mano."
+                    }
+                }
+            },
+            "documents": {
+                "kicker": "I Suoi documenti",
+                "title": "Carica un documento svizzero, e il modulo si compila.",
+                "lead": "Fotografi o carichi una fattura, una polizza o un certificato: Spend.Up propone i valori, mostra da dove provengono, e Lei conferma. La lettura avviene sul Suo dispositivo, nulla viene inviato per essere letto.",
+                "items": {
+                    "qrBill": {
+                        "title": "QR-fattura",
+                        "text": "Il codice QR della polizza di versamento, in foto, in PDF o come screenshot: beneficiario, IBAN, importo, riferimento e scadenza, pronti da pagare nel Suo e-banking. Il pagamento viene poi ritrovato all’importazione grazie al riferimento."
+                    },
+                    "receipts": {
+                        "title": "Scontrini e giustificativi",
+                        "text": "Totale, data, negozio e mezzo di pagamento letti sullo scontrino, con una ripartizione proposta secondo le sue righe."
+                    },
+                    "swiss": {
+                        "title": "Documenti svizzeri",
+                        "text": "Polizze e cassa malati, conteggi delle prestazioni, certificati di salario, LPP e 3a, calcolo anticipato AVS, contratto di locazione, aumento della pigione, contratti di prestito e conteggi di borsa."
+                    },
+                    "statements": {
+                        "title": "Estratti in PDF",
+                        "text": "Un estratto conto o della carta in PDF diventa righe da importare, verificate come un CSV. Vengono inviate solo le operazioni confermate, mai il PDF."
+                    },
+                    "capture": {
+                        "title": "Ripresa guidata",
+                        "text": "Bordi del documento individuati, pagina raddrizzata, più pagine riunite in un PDF. Su Windows, l’applicazione usa il riconoscimento del testo del sistema."
+                    },
+                    "library": {
+                        "title": "I Suoi file, ritrovati",
+                        "text": "Tipo di documento riconosciuto al caricamento, nome e collegamento proposti, ricerca nel contenuto. Il testo letto resta sul Suo dispositivo."
                     }
                 }
             },
@@ -462,6 +493,29 @@
                     "household": {
                         "title": "Economia domestica",
                         "text": "Fino a 5 persone, tramite invito, link o codice QR. Calendari Famiglia e agende condivise; ognuno mantiene il proprio spazio."
+                    }
+                }
+            },
+            "legacy": {
+                "kicker": "Per i Suoi cari",
+                "title": "Ciò che i Suoi cari dovranno ritrovare, già riunito.",
+                "lead": "Un dossier che dice dove si trova cosa e cosa fare, in caso di decesso o di incapacità. Non sostituisce né un testamento né un mandato precauzionale: dice dove si trovano.",
+                "items": {
+                    "prefill": {
+                        "title": "Precompilato dai Suoi dati",
+                        "text": "Conti, polizze, previdenza, debiti e contratti già presenti in Spend.Up vengono proposti. Lei aggiunge dove sono gli originali, chi avvisare e le Sue istruzioni."
+                    },
+                    "encrypted": {
+                        "title": "Cifrato, senza password",
+                        "text": "Il dossier è cifrato nel Suo browser. Non contiene mai una password né un codice."
+                    },
+                    "review": {
+                        "title": "Sempre aggiornato",
+                        "text": "Ciò che è cambiato dall’ultima revisione viene segnalato, e una revisione Le viene ricordata ogni anno."
+                    },
+                    "print": {
+                        "title": "Da stampare, da affidare",
+                        "text": "Un documento datato, generato sul Suo dispositivo, con l’elenco dei primi giorni e un kit di recupero della Cassaforte. Lei designa anche le Sue persone di fiducia."
                     }
                 }
             },

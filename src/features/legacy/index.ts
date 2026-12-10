@@ -74,4 +74,28 @@ export { default as LegacyVaultRequired } from '@/features/legacy/components/Leg
 export { default as LegacySectionCard } from '@/features/legacy/components/LegacySectionCard.vue';
 export { default as LegacyItemEditorModal } from '@/features/legacy/components/modals/LegacyItemEditorModal.vue';
 export { default as LegacyReviewCard } from '@/features/legacy/components/LegacyReviewCard.vue';
+export { default as LegacyContactsCard } from '@/features/legacy/components/LegacyContactsCard.vue';
+export { default as LegacyEntrustedCard } from '@/features/legacy/components/LegacyEntrustedCard.vue';
+export { default as LegacyContactEditorModal } from '@/features/legacy/components/modals/LegacyContactEditorModal.vue';
+export { useLegacyContactsStore, LEGACY_DEMO_ENVELOPE, LEGACY_KEY_MISSING_CODE } from '@/features/legacy/stores/legacy-contacts-store';
+export {
+    LEGACY_CONTACTS_MAX,
+    LEGACY_DEFAULT_WAIT_DAYS,
+    LEGACY_RELATIONS,
+    LEGACY_WAIT_DAYS,
+    contactEnvelopeAad,
+    defaultLegacyContactSettings,
+    isValidLegacyContactSettings
+} from '@/features/legacy/contacts';
+export type {
+    InviteLegacyContactPayload,
+    LegacyContact,
+    LegacyContactSettings,
+    LegacyContactStatus,
+    LegacyEntrusted,
+    LegacyRelation,
+    LegacyWaitDays,
+    SealLegacyContactPayload,
+    UpdateLegacyContactPayload
+} from '@/features/legacy/contacts';
 export { default as LegacyGapsBanner } from '@/features/legacy/components/LegacyGapsBanner.vue';

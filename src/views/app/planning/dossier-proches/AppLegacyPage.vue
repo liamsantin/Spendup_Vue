@@ -3,7 +3,7 @@ import { onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
-import { LegacyDisclaimer, LegacyDossierView, LegacyVaultRequired, useLegacyStore } from '@/features/legacy';
+import { LegacyDisclaimer, LegacyDossierView, LegacyEntrustedCard, LegacyVaultRequired, useLegacyStore } from '@/features/legacy';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 
 const { t } = useI18n();
@@ -40,6 +40,7 @@ watch(
                     @ready="store.load()"
                 />
                 <LegacyDossierView v-else-if="store.access === 'ready'" />
+                <LegacyEntrustedCard />
             </template>
         </div>
     </AppPageShell>

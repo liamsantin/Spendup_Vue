@@ -3,6 +3,8 @@
 interface ImportMetaEnv {
     readonly VITE_API_BASE_URL: string;
     readonly VITE_PRICING_PAGE: string;
+    /** `true` / `1` affiche la page Mentions légales ; absent ou `false` la masque. */
+    readonly VITE_LEGAL_NOTICE_PAGE: string;
     readonly VITE_GOOGLE_CLIENT_ID: string;
     /** Client OAuth Desktop Google (PKCE / Tauri) — audience acceptée côté API. */
     readonly VITE_GOOGLE_DESKTOP_CLIENT_ID: string;

@@ -1,6 +1,7 @@
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import type { StepUpProof } from '@/features/auth/types';
 import type {
+    VaultKeyPairRequest,
     VaultMigrateBatch,
     VaultMigrateWriteItem,
     VaultMigrateWriteResult,
@@ -56,6 +57,14 @@ export const vaultApi = {
     /** Supprime le Coffre (step-up) ; refusé tant qu’une valeur `enc:v1:` subsiste. */
     remove(stepUp?: StepUpProof) {
         return fetchWrapper.delete('/api/vault', stepUp ? { stepUp } : {}) as Promise<void>;
+    },
+
+    /**
+     * Enregistre la paire de clés personnelle (proches de confiance). Même clé : sans effet ; une autre clé publique
+     * exige un step-up et retire les enveloppes scellées pour l'ancienne.
+     */
+    setKeyPair(body: VaultKeyPairRequest, stepUp?: StepUpProof) {
+        return fetchWrapper.put('/api/vault/keypair', { ...body, ...(stepUp ? { stepUp } : {}) }) as Promise<VaultStatus | undefined>;
     },
 
     /** Remise à zéro (step-up) : efface les valeurs chiffrées irrécupérables et crée un Coffre neuf. */
