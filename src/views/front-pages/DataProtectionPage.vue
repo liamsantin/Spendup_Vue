@@ -345,6 +345,11 @@ const operator = LEGAL_OPERATOR;
                         votre nom et la durée, qui leur dit qu’ils peuvent demander l’accès. L’inactivité n’ouvre rien : leur demande suit
                         le délai que vous avez choisi et vous pouvez la refuser.
                     </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-0 mt-4">
+                        Quand votre dossier est ouvert pour un décès, les proches qui y ont accès partagent une liste des démarches des
+                        premiers jours : nous conservons seulement quelle démarche est cochée, par qui et quand, sans aucun texte. L’export
+                        pour le notaire est préparé sur leur appareil et ne nous est pas envoyé.
+                    </p>
                 </section>
 
                 <v-divider class="my-10" />
@@ -369,6 +374,11 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">
                             Demande d’accès au dossier : tant que le dossier existe ; après un refus, une nouvelle demande est bloquée 30
                             jours
+                        </li>
+                        <li class="mb-2">
+                            Dossier pour vos proches ouvert pour un décès, avec ses proches, ses demandes et la liste des démarches : effacé
+                            12 mois après la première ouverture, les proches qui y ont accès étant prévenus 30 jours avant ; sans une telle
+                            ouverture, il est conservé tant que votre compte existe
                         </li>
                         <li class="mb-2">
                             Messages envoyés à notre adresse de contact ou par la page Contact, et suivi de vos demandes : 2 ans après notre

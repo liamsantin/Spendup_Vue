@@ -11,7 +11,13 @@ import { openFromSender } from '@/features/vault/keypair';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { AppError } from '@/utils/errors/app-error';
 
-export type OpenedDossier = { ownerName: string; reason: LegacyOpenedContent['reason']; dossier: LegacyDossier };
+export type OpenedDossier = {
+    ownerName: string;
+    reason: LegacyOpenedContent['reason'];
+    dossier: LegacyDossier;
+    /** Effacement prévu (phase 7), ou `null`. */
+    erasesAt: string | null;
+};
 
 function asDossier(content: LegacyOpenedContent, items: LegacyItem[]): LegacyDossier {
     return {
@@ -34,7 +40,12 @@ async function openText(dk: CryptoKey, table: string, column: string, publicId: 
 /** Déchiffre le contenu ouvert. La clé du dossier est importée puis les octets d'enveloppe sont effacés par l'import. */
 export async function decryptOpenedContent(content: LegacyOpenedContent): Promise<OpenedDossier> {
     if (isDemoSession() || content.dkWrappedContact === 'demo') {
-        return { ownerName: content.ownerName, reason: content.reason, dossier: asDossier(content, content.items) };
+        return {
+            ownerName: content.ownerName,
+            reason: content.reason,
+            dossier: asDossier(content, content.items),
+            erasesAt: content.erasesAt ?? null
+        };
     }
     const vault = useVaultStore();
     const privateKey = await vault.openPrivateKey();
@@ -56,5 +67,10 @@ export async function decryptOpenedContent(content: LegacyOpenedContent): Promis
             snapshot: await openText(dk, 'legacy_item', 'snapshot', item.publicId, item.snapshot ?? null)
         });
     }
-    return { ownerName: content.ownerName, reason: content.reason, dossier: asDossier({ ...content, intro }, items) };
+    return {
+        ownerName: content.ownerName,
+        reason: content.reason,
+        dossier: asDossier({ ...content, intro }, items),
+        erasesAt: content.erasesAt ?? null
+    };
 }

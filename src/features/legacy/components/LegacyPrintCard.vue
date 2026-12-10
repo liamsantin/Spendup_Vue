@@ -9,7 +9,7 @@ defineOptions({ name: 'LegacyPrintCard' });
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { RouterLink } from 'vue-router';
-import { KeyIcon, PrinterIcon } from 'vue-tabler-icons';
+import { FileTextIcon, KeyIcon, PrinterIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import LegacyDossierPrint from '@/features/legacy/components/print/LegacyDossierPrint.vue';
 import LegacyVaultKitPrint from '@/features/legacy/components/print/LegacyVaultKitPrint.vue';
@@ -22,6 +22,7 @@ const store = useLegacyStore();
 const vault = useVaultStore();
 
 const dossierOpen = ref(false);
+const notaryOpen = ref(false);
 const kitOpen = ref(false);
 /** En démo il n'y a pas de Coffre : pas d'alerte sur le code de récupération. */
 const missingRecovery = computed(() => vault.exists && !vault.hasRecovery);
@@ -46,7 +47,12 @@ const missingRecovery = computed(() => vault.exists && !vault.hasRecovery);
                 <PrinterIcon size="16" aria-hidden="true" />
                 {{ t('legacyPage.print.openDossier') }}
             </button>
+            <button type="button" class="su-btn" data-test="legacy-print-notary-open" @click="notaryOpen = true">
+                <FileTextIcon size="16" aria-hidden="true" />
+                {{ t('legacyPage.print.openNotary') }}
+            </button>
         </div>
+        <p class="legacy-print-card__text legacy-print-card__note">{{ t('legacyPage.print.notaryText') }}</p>
 
         <h3 class="legacy-print-card__subtitle">{{ t('legacyPage.print.kitTitle') }}</h3>
         <p class="legacy-print-card__text">{{ t('legacyPage.print.kitText') }}</p>
@@ -62,6 +68,7 @@ const missingRecovery = computed(() => vault.exists && !vault.hasRecovery);
         </div>
 
         <LegacyDossierPrint v-model="dossierOpen" />
+        <LegacyDossierPrint v-model="notaryOpen" notary />
         <LegacyVaultKitPrint v-model="kitOpen" />
     </section>
 </template>
@@ -78,6 +85,10 @@ const missingRecovery = computed(() => vault.exists && !vault.hasRecovery);
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+}
+
+.legacy-print-card__note {
+    margin: 8px 0 0;
 }
 
 .legacy-print-card__subtitle {

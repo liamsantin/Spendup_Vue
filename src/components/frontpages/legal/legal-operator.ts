@@ -24,4 +24,4 @@ export const LEGAL_HOST = {
 } as const;
 
 /** Date de dernière mise à jour des trois pages légales, à changer à chaque modification de l'une d'elles. */
-export const LEGAL_LAST_UPDATE = '9 décembre 2026';
+export const LEGAL_LAST_UPDATE = '10 décembre 2026';

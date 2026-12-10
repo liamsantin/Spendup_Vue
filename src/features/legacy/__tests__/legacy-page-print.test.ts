@@ -134,6 +134,22 @@ describe('impression du dossier (démo)', () => {
         expect(!!doc.querySelector('[data-test="legacy-print-day-insurance"]')).toBe(sections.has('insurance'));
     });
 
+    it('export pour le notaire (phase 7) : titre propre, pièces de la bibliothèque citées, sans état de liste partagée', async () => {
+        const page = await mountPage();
+        const files = useLegacyStore().items.filter((item) => item.entityType === 'file');
+        await page.find('[data-test="legacy-print-notary-open"]').trigger('click');
+        await flushPromises();
+        const doc = sheet('legacy-print-notary')!;
+        expect(doc.querySelector('h1')?.textContent).toBe('legacyPage.print.notary.title');
+        expect(doc.querySelector('[data-test="legacy-print-cited-files"]')).not.toBeNull();
+        expect(doc.querySelectorAll('[data-test^="legacy-print-cited-"]:not([data-test="legacy-print-cited-files"])')).toHaveLength(
+            files.length
+        );
+        expect(!!doc.querySelector('[data-test="legacy-print-no-cited-files"]')).toBe(files.length === 0);
+        expect(doc.querySelector('[data-test^="legacy-print-day-status-"]')).toBeNull();
+        expect(doc.textContent).not.toContain('enc:d1:');
+    });
+
     it('kit de récupération : document séparé, cases vides pour le code recopié à la main, jamais le code', async () => {
         const page = await mountPage();
         await page.find('[data-test="legacy-print-kit-open"]').trigger('click');

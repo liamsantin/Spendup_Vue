@@ -7828,7 +7828,8 @@
             "reasons": {
                 "death": "Aperto per un decesso.",
                 "incapacity": "Aperto per un’incapacità."
-            }
+            },
+            "erasesAt": "Questo dossier sarà cancellato il {date}, dodici mesi dopo la prima apertura. Lo stampi o prepari l’estratto per il notaio entro quella data."
         },
         "print": {
             "title": "Stampare per i vostri cari",
@@ -7880,6 +7881,20 @@
                 "keepTitle": "Conservare questo documento",
                 "keep": "Conservatelo in un luogo sicuro, separato dal dossier per i vostri cari: con il testamento o presso il notaio. Chi ha questo codice e l’accesso al conto può leggere la vostra Cassaforte.",
                 "renew": "Un nuovo codice rende inutilizzabile il precedente: rifate allora il kit e distruggete il vecchio."
+            },
+            "openNotary": "Estratto per il notaio",
+            "notaryText": "Il dossier completo, con l’elenco dei documenti della biblioteca citati, da consegnare al notaio o all’autorità incaricata della successione.",
+            "notary": {
+                "label": "Anteprima dell’estratto per il notaio",
+                "title": "Estratto per il notaio",
+                "text": "Documento preparato sul dispositivo a partire dal dossier. Non sostituisce né il testamento né i documenti originali.",
+                "filesTitle": "Documenti della biblioteca citati",
+                "filesIntro": "Questi documenti si trovano nella biblioteca Spend.Up del titolare; non sono allegati. Gli originali si trovano nei luoghi indicati.",
+                "noFiles": "Questo dossier non cita alcun documento della biblioteca.",
+                "file": "Documento",
+                "documentDate": "Data del documento",
+                "item": "Citato da",
+                "unnamed": "nome non disponibile"
             }
         },
         "firstDays": {
@@ -7948,6 +7963,14 @@
                     "text": "averi di libero passaggio presso l’Ufficio centrale del 2° pilastro, conti senza notizie presso l’Ombudsman delle banche svizzere.",
                     "source": "Ufficio centrale del 2° pilastro, Ombudsman delle banche svizzere"
                 }
+            },
+            "checklist": {
+                "title": "Pratiche svolte",
+                "intro": "Elenco condiviso tra i congiunti che hanno accesso a questo dossier: spunti una pratica quando è svolta. Nessun testo viene aggiunto al dossier.",
+                "doneBy": "Svolta il {date} da {name}",
+                "doneByMe": "Svolta il {date} da lei",
+                "doneByErased": "Svolta il {date} da una persona il cui conto è stato cancellato",
+                "todo": "Da fare"
             }
         },
         "title": "Dossier per i miei cari",

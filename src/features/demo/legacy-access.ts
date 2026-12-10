@@ -2,10 +2,19 @@
  * Accès d'urgence de la démo (phase 5). L'état tient sur `latestRequest` du proche ou du dossier confié : pas de table
  * séparée. Le délai est raccourci (une minute) et `POST .../advance` l'écoule tout de suite. Aucun step-up en démo.
  * La lecture d'un accès ouvert renvoie un extrait en clair, filtré par les parties choisies — pas le dossier de Sacha.
+ * Phase 7 : la liste « premiers jours » cochée est gardée en mémoire (`legacyTasks`), cochée par Sacha seule ; la date
+ * d'effacement suit la règle du serveur (douze mois après l'ouverture pour décès).
  */
 import { demoDb } from '@/features/demo/db';
 import type { DemoLegacyContact } from '@/features/demo/legacy-contacts';
-import type { LegacyEntrusted, LegacyOpenedContent, LegacyRequestReason, LegacyRequestSummary } from '@/features/legacy/contacts';
+import type {
+    LegacyEntrusted,
+    LegacyOpenedContent,
+    LegacyRequestReason,
+    LegacyRequestSummary,
+    LegacyTask
+} from '@/features/legacy/contacts';
+import type { LegacyFirstDayKey } from '@/features/legacy/print/first-days';
 import type { LegacyItem, LegacySection } from '@/features/legacy/types';
 import { AppError } from '@/utils/errors/app-error';
 
@@ -21,6 +30,21 @@ function fail(message: string, status: number, code?: string): never {
 export const DEMO_ACCESS_WAIT_MS = 60_000;
 const COOLDOWN_MS = 30 * 86_400_000;
 const REASONS = new Set<LegacyRequestReason>(['death', 'incapacity']);
+/** Mêmes clés que `LegacyTaskKey` côté API. */
+const TASK_KEYS = new Set<LegacyFirstDayKey>([
+    'testament',
+    'announce',
+    'heirCertificate',
+    'repudiation',
+    'noDisposal',
+    'banks',
+    'avs',
+    'pension',
+    'insurance',
+    'lease',
+    'contracts',
+    'forgottenAssets'
+]);
 
 function nowIso(): string {
     return new Date().toISOString();
@@ -89,6 +113,20 @@ function sampleItems(stamp: string): LegacyItem[] {
             updatedAt: null
         },
         {
+            publicId: 'demo-access-testament',
+            section: 'originals',
+            title: 'Testament',
+            body: 'Copie scannée dans la bibliothèque.',
+            location: 'Étude du notaire, à Lausanne',
+            entityType: 'file',
+            entityPublicId: 'demo-file-testament',
+            snapshot: JSON.stringify({ v: 1, name: 'testament-copie.pdf', details: { documentDate: '2024-03-12' } }),
+            snapshotAt: stamp,
+            sortOrder: 0,
+            createdAt: stamp,
+            updatedAt: null
+        },
+        {
             publicId: 'demo-access-dette',
             section: 'debts',
             title: 'Prêt immobilier',
@@ -146,9 +184,48 @@ function content(publicId: string): Result {
         sections: [...sections],
         dkWrappedContact: 'demo',
         intro: sections.includes('essentials') ? 'Le classeur bleu est dans le bureau.' : null,
-        items: sampleItems(stamp).filter((item) => sections.includes(item.section as LegacySection))
+        items: sampleItems(stamp).filter((item) => sections.includes(item.section as LegacySection)),
+        erasesAt: request.reason === 'death' ? erasesAt(stamp) : null
     };
     return ok(body);
+}
+
+/** Douze mois après la première ouverture (règle D9 du serveur). */
+function erasesAt(openedAt: string): string {
+    const date = new Date(openedAt);
+    date.setUTCMonth(date.getUTCMonth() + 12);
+    return date.toISOString();
+}
+
+function openedForDeath(publicId: string): LegacyEntrusted {
+    const entry = findEntrusted(publicId);
+    if (entry.latestRequest?.status !== 'opened') fail('Cet accès n’est pas ouvert.', 404);
+    if (entry.latestRequest.reason !== 'death') fail('La liste « premiers jours » n’existe que pour un dossier ouvert pour décès.', 400);
+    return entry;
+}
+
+function taskStore(): Record<string, LegacyTask[]> {
+    const db = demoDb();
+    db.legacyTasks ??= {};
+    return db.legacyTasks;
+}
+
+function tasksOf(publicId: string): LegacyTask[] {
+    return [...(taskStore()[publicId] ?? [])];
+}
+
+function setTask(publicId: string, task: string, input: Record<string, unknown>): Result {
+    openedForDeath(publicId);
+    if (!TASK_KEYS.has(task as LegacyFirstDayKey)) fail('Ligne de la liste « premiers jours » inconnue.', 400);
+    const key = task as LegacyFirstDayKey;
+    const current = tasksOf(publicId);
+    const done = input.done === true;
+    const exists = current.some((t) => t.task === key);
+    let next = current;
+    if (done && !exists) next = [...current, { task: key, doneAt: nowIso(), doneBy: 'Sacha', doneByMe: true }];
+    if (!done && exists) next = current.filter((t) => t.task !== key);
+    taskStore()[publicId] = next;
+    return ok(next);
 }
 
 function openAccess(publicId: string, input: Record<string, unknown>): Result {
@@ -237,5 +314,12 @@ export function routeLegacyAccess(method: string, rest: string[], input: Record<
         if (rest[2] === 'advance') return advance(rest[1]);
     }
     if (rest[0] === 'entrusted' && rest.length === 3 && rest[2] === 'content' && method === 'GET') return content(rest[1]);
+    if (rest[0] === 'entrusted' && rest[2] === 'tasks') {
+        if (rest.length === 3 && method === 'GET') {
+            openedForDeath(rest[1]);
+            return ok(tasksOf(rest[1]));
+        }
+        if (rest.length === 4 && method === 'PUT') return setTask(rest[1], rest[3], input);
+    }
     return null;
 }

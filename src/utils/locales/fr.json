@@ -7800,7 +7800,8 @@
             "reasons": {
                 "death": "Ouvert pour un décès.",
                 "incapacity": "Ouvert pour une incapacité."
-            }
+            },
+            "erasesAt": "Ce dossier sera effacé le {date}, douze mois après sa première ouverture. Imprimez-le ou faites l’export pour le notaire d’ici là."
         },
         "print": {
             "title": "Imprimer pour vos proches",
@@ -7852,6 +7853,20 @@
                 "keepTitle": "Garder ce document",
                 "keep": "Rangez-le en lieu sûr, à part du dossier pour vos proches : avec votre testament ou chez votre notaire. Qui a ce code et l’accès au compte peut lire votre Coffre.",
                 "renew": "Un nouveau code rend l’ancien inutilisable : refaites alors le kit et détruisez l’ancien."
+            },
+            "openNotary": "Export pour le notaire",
+            "notaryText": "Le dossier complet, avec la liste des pièces de la bibliothèque qu’il cite, à remettre au notaire ou à l’autorité chargée de la succession.",
+            "notary": {
+                "label": "Aperçu de l’export pour le notaire",
+                "title": "Export pour le notaire",
+                "text": "Document établi sur l’appareil à partir du dossier. Il ne remplace ni le testament ni les pièces originales.",
+                "filesTitle": "Pièces de la bibliothèque citées",
+                "filesIntro": "Ces documents sont rangés dans la bibliothèque Spend.Up du titulaire ; ils ne sont pas joints. Les originaux se trouvent aux endroits indiqués.",
+                "noFiles": "Aucune pièce de la bibliothèque n’est citée dans ce dossier.",
+                "file": "Pièce",
+                "documentDate": "Date du document",
+                "item": "Cité par",
+                "unnamed": "nom non disponible"
             }
         },
         "firstDays": {
@@ -7920,6 +7935,14 @@
                     "text": "avoirs de libre passage auprès de la Centrale du 2e pilier, comptes sans nouvelles auprès de l’Ombudsman des banques suisses.",
                     "source": "Centrale du 2e pilier, Ombudsman des banques suisses"
                 }
+            },
+            "checklist": {
+                "title": "Démarches faites",
+                "intro": "Liste partagée entre les proches qui ont accès à ce dossier : cochez une démarche quand elle est faite. Aucun texte n’est ajouté au dossier.",
+                "doneBy": "Fait le {date} par {name}",
+                "doneByMe": "Fait le {date} par vous",
+                "doneByErased": "Fait le {date} par un proche dont le compte a été effacé",
+                "todo": "À faire"
             }
         },
         "title": "Dossier pour mes proches",

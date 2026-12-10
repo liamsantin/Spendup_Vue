@@ -159,6 +159,43 @@ describe('proches de confiance (démo)', () => {
         expect(marc.find('[data-test="legacy-contact-access"]').text()).toBe('legacyPage.access.status.revoked');
     });
 
+    it('phase 7 : parcours d’un proche, de la demande à l’export pour le notaire', async () => {
+        const page = await mountPage();
+        await vi.waitFor(() => expect(page.find('[data-test="legacy-entrusted-accept"]').exists()).toBe(true));
+        await page.find('[data-test="legacy-entrusted-accept"]').trigger('click');
+        await flushPromises();
+        await page.find('[data-test="legacy-entrusted-request-death"]').trigger('click');
+        await flushPromises();
+        await page.find('[data-test="legacy-entrusted-advance"]').trigger('click');
+        await flushPromises();
+        await page.find('[data-test="legacy-entrusted-read"]').trigger('click');
+        await vi.waitFor(() => expect(page.find('[data-test="legacy-checklist"]').exists()).toBe(true));
+        await flushPromises();
+
+        expect(page.find('[data-test="legacy-opened-erases-at"]').text()).toContain('legacyPage.access.erasesAt');
+        await page.find('[data-test="legacy-checklist-toggle-testament"]').setValue(true);
+        await flushPromises();
+        expect(page.find('[data-test="legacy-checklist-status-testament"]').text()).toBe('legacyPage.firstDays.checklist.doneByMe');
+        const entrusted = demoDb().legacyEntrusted[0].publicId;
+        expect(demoDb().legacyTasks[entrusted]).toMatchObject([{ task: 'testament', doneByMe: true }]);
+
+        await page.find('[data-test="legacy-opened-notary"]').trigger('click');
+        await flushPromises();
+        const notary = document.querySelector('[data-test="legacy-print-notary"]');
+        expect(notary).not.toBeNull();
+        expect(notary!.querySelector('[data-test="legacy-print-notary-text"]')).not.toBeNull();
+        expect(notary!.querySelector('[data-test="legacy-print-cited-demo-access-testament"]')?.textContent).toContain(
+            'testament-copie.pdf'
+        );
+        expect(notary!.querySelector('[data-test="legacy-print-day-status-testament"]')?.textContent).toContain(
+            'legacyPage.firstDays.checklist.doneByMe'
+        );
+        expect(notary!.querySelector('[data-test="legacy-print-day-status-announce"]')?.textContent).toContain(
+            'legacyPage.firstDays.checklist.todo'
+        );
+        expect(notary!.textContent).not.toContain('enc:d1:');
+    });
+
     it('refuser une invitation la fait disparaître', async () => {
         const page = await mountPage();
         await vi.waitFor(() => expect(page.find('[data-test="legacy-entrusted-decline"]').exists()).toBe(true));

@@ -125,3 +125,54 @@ describe("modèle d'impression", () => {
         expect(printText(null)).toBeNull();
     });
 });
+
+describe('après l’ouverture (phase 7)', () => {
+    it('pièces de la bibliothèque citées : nom et date de la copie, élément et lieu de l’original ; copie illisible sans nom', () => {
+        const scan = item('originals', {
+            title: 'Testament',
+            location: 'Chez le notaire',
+            entityType: 'file',
+            entityPublicId: 'F1',
+            snapshot: JSON.stringify({ v: 1, name: 'testament.pdf', details: { documentDate: '2024-03-12' } })
+        });
+        const locked = item('insurance', { entityType: 'file', entityPublicId: 'F2', snapshot: LOCKED });
+        const account = item('accounts', { entityType: 'account', entityPublicId: 'A1' });
+        const model = buildLegacyPrintModel({ intro: null, items: [locked, account, scan], reviewedAt: null });
+        expect(model.citedFiles).toEqual([
+            {
+                itemPublicId: scan.publicId,
+                section: 'originals',
+                title: { kind: 'text', value: 'Testament' },
+                fileName: 'testament.pdf',
+                documentDate: '2024-03-12',
+                location: { kind: 'text', value: 'Chez le notaire' }
+            },
+            {
+                itemPublicId: locked.publicId,
+                section: 'insurance',
+                title: { kind: 'text', value: 'Titre insurance' },
+                fileName: null,
+                documentDate: null,
+                location: null
+            }
+        ]);
+    });
+
+    it('liste partagée : chaque ligne porte son état seulement si la liste est fournie', () => {
+        const items = [item('accounts')];
+        const untracked = buildLegacyPrintModel({ intro: null, items, reviewedAt: null });
+        expect(untracked.tracked).toBe(false);
+        expect(untracked.firstDays.every((day) => day.done === null)).toBe(true);
+
+        const tracked = buildLegacyPrintModel({ intro: null, items, reviewedAt: null }, new Date(), {
+            tasks: [{ task: 'banks', doneAt: '2027-01-05T09:00:00Z', doneBy: 'Marc', doneByMe: false }]
+        });
+        expect(tracked.tracked).toBe(true);
+        expect(tracked.firstDays.find((day) => day.key === 'banks')?.done).toEqual({
+            at: '2027-01-05T09:00:00Z',
+            by: 'Marc',
+            byMe: false
+        });
+        expect(tracked.firstDays.filter((day) => day.done).map((day) => day.key)).toEqual(['banks']);
+    });
+});

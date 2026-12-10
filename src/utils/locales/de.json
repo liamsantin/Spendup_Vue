@@ -7828,7 +7828,8 @@
             "reasons": {
                 "death": "Geöffnet wegen eines Todesfalls.",
                 "incapacity": "Geöffnet wegen Urteilsunfähigkeit."
-            }
+            },
+            "erasesAt": "Dieses Dossier wird am {date} gelöscht, zwölf Monate nach der ersten Öffnung. Drucken Sie es aus oder erstellen Sie bis dahin den Auszug für den Notar."
         },
         "print": {
             "title": "Für Ihre Angehörigen drucken",
@@ -7880,6 +7881,20 @@
                 "keepTitle": "Dieses Dokument aufbewahren",
                 "keep": "Bewahren Sie es sicher und getrennt vom Dossier für Ihre Angehörigen auf: bei Ihrem Testament oder bei Ihrer Notarin bzw. Ihrem Notar. Wer diesen Code und Zugang zum Konto hat, kann Ihren Tresor lesen.",
                 "renew": "Ein neuer Code macht den alten unbrauchbar: Erstellen Sie dann das Kit neu und vernichten Sie das alte."
+            },
+            "openNotary": "Auszug für den Notar",
+            "notaryText": "Das vollständige Dossier mit der Liste der zitierten Dokumente aus der Bibliothek, zur Übergabe an den Notar oder die für den Nachlass zuständige Behörde.",
+            "notary": {
+                "label": "Vorschau des Auszugs für den Notar",
+                "title": "Auszug für den Notar",
+                "text": "Auf dem Gerät aus dem Dossier erstellt. Ersetzt weder das Testament noch die Originaldokumente.",
+                "filesTitle": "Zitierte Dokumente aus der Bibliothek",
+                "filesIntro": "Diese Dokumente liegen in der Spend.Up-Bibliothek der Inhaberin oder des Inhabers; sie sind nicht beigefügt. Die Originale befinden sich an den angegebenen Orten.",
+                "noFiles": "Dieses Dossier zitiert kein Dokument aus der Bibliothek.",
+                "file": "Dokument",
+                "documentDate": "Datum des Dokuments",
+                "item": "Zitiert von",
+                "unnamed": "Name nicht verfügbar"
             }
         },
         "firstDays": {
@@ -7948,6 +7963,14 @@
                     "text": "Freizügigkeitsguthaben bei der Zentralstelle 2. Säule, nachrichtenlose Konten beim Schweizerischen Bankenombudsman.",
                     "source": "Zentralstelle 2. Säule, Schweizerischer Bankenombudsman"
                 }
+            },
+            "checklist": {
+                "title": "Erledigte Schritte",
+                "intro": "Gemeinsame Liste der Angehörigen mit Zugang zu diesem Dossier: Haken Sie einen Schritt ab, wenn er erledigt ist. Dem Dossier wird kein Text hinzugefügt.",
+                "doneBy": "Erledigt am {date} von {name}",
+                "doneByMe": "Erledigt am {date} von Ihnen",
+                "doneByErased": "Erledigt am {date} von einer Person, deren Konto gelöscht wurde",
+                "todo": "Offen"
             }
         },
         "title": "Dossier für meine Angehörigen",

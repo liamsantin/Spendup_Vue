@@ -7,6 +7,7 @@ import type {
     LegacyEntrusted,
     LegacyOpenedContent,
     LegacyRequestSummary,
+    LegacyTask,
     SealLegacyContactPayload,
     UpdateLegacyContactPayload
 } from '@/features/legacy/contacts';
@@ -149,6 +150,18 @@ export const legacyApi = {
     /** Lecture, seulement si l'accès est ouvert : enveloppe et parties choisies. */
     openedContent(publicId: string) {
         return fetchWrapper.get(`/api/legacy/entrusted/${encodeURIComponent(publicId)}/content`) as Promise<LegacyOpenedContent>;
+    },
+
+    /** Lignes cochées de la liste « premiers jours » d'un dossier ouvert pour décès. */
+    listTasks(publicId: string) {
+        return fetchWrapper.get(`/api/legacy/entrusted/${encodeURIComponent(publicId)}/tasks`) as Promise<LegacyTask[]>;
+    },
+
+    /** Coche ou décoche une ligne ; renvoie la liste partagée à jour. */
+    setTask(publicId: string, task: string, done: boolean) {
+        return fetchWrapper.put(`/api/legacy/entrusted/${encodeURIComponent(publicId)}/tasks/${encodeURIComponent(task)}`, {
+            done
+        }) as Promise<LegacyTask[]>;
     },
 
     /** Le propriétaire ouvre l'accès sans délai (step-up). */

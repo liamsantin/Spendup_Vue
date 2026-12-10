@@ -7,6 +7,7 @@
  * ouvert (phase 5) : `latestRequest` dit où en est la demande, jamais la clé.
  */
 import type { StepUpProof } from '@/features/auth/types';
+import type { LegacyFirstDayKey } from '@/features/legacy/print/first-days';
 import { LEGACY_SECTIONS } from '@/features/legacy/sections';
 import type { LegacyItem, LegacySection } from '@/features/legacy/types';
 
@@ -46,6 +47,20 @@ export type LegacyOpenedContent = {
     dkWrappedContact: string;
     intro: string | null;
     items: LegacyItem[];
+    /** Effacement prévu : douze mois après la première ouverture pour décès encore active ; `null` sinon (phase 7). */
+    erasesAt?: string | null;
+};
+
+/**
+ * Ligne cochée de la liste « premiers jours » (phase 7), partagée entre les proches qui ont un accès ouvert pour décès.
+ * Les lignes non cochées n'existent pas côté serveur : la liste est générée sur l'appareil.
+ */
+export type LegacyTask = {
+    task: LegacyFirstDayKey;
+    doneAt: string;
+    /** Nom du proche qui a coché, `null` si son compte a été effacé. */
+    doneBy: string | null;
+    doneByMe: boolean;
 };
 
 export type LegacyRelation = 'partner' | 'child' | 'parent' | 'sibling' | 'relative' | 'friend' | 'advisor' | 'other';

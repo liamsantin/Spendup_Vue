@@ -7795,7 +7795,8 @@
             "reasons": {
                 "death": "Opened because of a death.",
                 "incapacity": "Opened because of incapacity."
-            }
+            },
+            "erasesAt": "This file will be deleted on {date}, twelve months after it was first opened. Print it or make the export for the notary before then."
         },
         "print": {
             "title": "Print for your loved ones",
@@ -7847,6 +7848,20 @@
                 "keepTitle": "Keeping this document",
                 "keep": "Keep it somewhere safe, apart from the file for your loved ones: with your will or with your notary. Anyone with this code and access to the account can read your Vault.",
                 "renew": "A new code makes the old one unusable: prepare the kit again and destroy the old one."
+            },
+            "openNotary": "Export for the notary",
+            "notaryText": "The complete file, with the list of library documents it cites, to hand to the notary or the authority dealing with the estate.",
+            "notary": {
+                "label": "Preview of the export for the notary",
+                "title": "Export for the notary",
+                "text": "Prepared on this device from the file. It replaces neither the will nor the original documents.",
+                "filesTitle": "Library documents cited",
+                "filesIntro": "These documents are kept in the holder’s Spend.Up library; they are not attached. The originals are at the places shown.",
+                "noFiles": "This file cites no library document.",
+                "file": "Document",
+                "documentDate": "Document date",
+                "item": "Cited by",
+                "unnamed": "name not available"
             }
         },
         "firstDays": {
@@ -7915,6 +7930,14 @@
                     "text": "vested benefits with the Central Office 2nd Pillar, dormant accounts with the Swiss Banking Ombudsman.",
                     "source": "Central Office 2nd Pillar, Swiss Banking Ombudsman"
                 }
+            },
+            "checklist": {
+                "title": "Steps done",
+                "intro": "List shared by the people who have access to this file: tick a step once it is done. No text is added to the file.",
+                "doneBy": "Done on {date} by {name}",
+                "doneByMe": "Done on {date} by you",
+                "doneByErased": "Done on {date} by someone whose account has been deleted",
+                "todo": "To do"
             }
         },
         "title": "File for my loved ones",

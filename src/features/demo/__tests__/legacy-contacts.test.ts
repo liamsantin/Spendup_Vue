@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { demoDb, resetDemoDb } from '@/features/demo/db';
 import { handleDemoRequest } from '@/features/demo/handle';
 import { demoPublicKey } from '@/features/demo/legacy-contacts';
-import type { LegacyContact, LegacyEntrusted } from '@/features/legacy/contacts';
+import type { LegacyContact, LegacyEntrusted, LegacyTask } from '@/features/legacy/contacts';
 import { AppError } from '@/utils/errors/app-error';
 
 const call = <T>(method: string, url: string, body?: unknown) => handleDemoRequest(method, url, body) as T;
@@ -110,13 +110,27 @@ describe('proches de confiance de la démo (API simulée)', () => {
 
         const opened = call<{ status: string }>('POST', `/api/legacy/entrusted/${helene.publicId}/advance`);
         expect(opened.status).toBe('opened');
-        const content = call<{ items: { section: string; title: string }[]; intro: string; dkWrappedContact: string }>(
-            'GET',
-            `/api/legacy/entrusted/${helene.publicId}/content`
-        );
+        const content = call<{
+            items: { section: string; title: string }[];
+            intro: string;
+            dkWrappedContact: string;
+            erasesAt: string | null;
+        }>('GET', `/api/legacy/entrusted/${helene.publicId}/content`);
         expect(content.dkWrappedContact).toBe('demo');
         expect(content.intro).toContain('classeur');
-        expect(content.items.map((item) => item.section)).toEqual(['essentials', 'debts']);
+        expect(content.items.map((item) => item.section)).toEqual(['essentials', 'originals', 'debts']);
+
+        expect(content.erasesAt).toBeTruthy();
+        expect(new Date(content.erasesAt!).getTime() - new Date(asked.opensAt).getTime()).toBeGreaterThan(360 * 86_400_000);
+
+        // Phase 7 : liste « premiers jours » partagée, liste fermée, cocher puis décocher.
+        const tasksUrl = `/api/legacy/entrusted/${helene.publicId}/tasks`;
+        expect(call<LegacyTask[]>('GET', tasksUrl)).toEqual([]);
+        const checked = call<LegacyTask[]>('PUT', `${tasksUrl}/testament`, { done: true });
+        expect(checked).toMatchObject([{ task: 'testament', doneBy: 'Sacha', doneByMe: true }]);
+        expect(call<LegacyTask[]>('PUT', `${tasksUrl}/testament`, { done: true })).toHaveLength(1);
+        expect(statusOf(() => call('PUT', `${tasksUrl}/fleurs`, { done: true }))).toBe(400);
+        expect(call<LegacyTask[]>('PUT', `${tasksUrl}/testament`, { done: false })).toEqual([]);
 
         const [marc] = call<LegacyContact[]>('GET', '/api/legacy/contacts');
         const direct = call<{ publicId: string; status: string }>('POST', `/api/legacy/contacts/${marc.publicId}/open`, {

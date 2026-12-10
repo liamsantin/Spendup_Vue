@@ -10,8 +10,10 @@ import {
     type LegacyContactSettings,
     type LegacyEntrusted,
     type LegacyRequestReason,
-    type LegacyRequestSummary
+    type LegacyRequestSummary,
+    type LegacyTask
 } from '@/features/legacy/contacts';
+import type { LegacyFirstDayKey } from '@/features/legacy/print/first-days';
 import { decryptOpenedContent, type OpenedDossier } from '@/features/legacy/opened';
 import { dossierKeyAad } from '@/features/legacy/crypto';
 import { legacyPlanRequirementFrom, type LegacyPlanRequirement } from '@/features/legacy/plan';
@@ -239,6 +241,16 @@ export const useLegacyContactsStore = defineStore('legacy-contacts', () => {
         return run(async () => decryptOpenedContent(await legacyApi.openedContent(publicId)));
     }
 
+    /** Liste « premiers jours » partagée d'un dossier ouvert pour décès. */
+    function listTasks(publicId: string): Promise<LegacyTask[]> {
+        return run(async () => (await legacyApi.listTasks(publicId)) ?? []);
+    }
+
+    /** Coche ou décoche une ligne de la liste partagée ; renvoie la liste à jour. */
+    function setTask(publicId: string, task: LegacyFirstDayKey, done: boolean): Promise<LegacyTask[]> {
+        return run(async () => (await legacyApi.setTask(publicId, task, done)) ?? []);
+    }
+
     /** Le propriétaire ouvre sans délai (step-up). */
     function openAccess(publicId: string, reason: LegacyRequestReason): Promise<LegacyRequestSummary> {
         return run(async () => {
@@ -312,6 +324,8 @@ export const useLegacyContactsStore = defineStore('legacy-contacts', () => {
         cancelAccess,
         advanceAccess,
         readAccess,
+        listTasks,
+        setTask,
         openAccess,
         refuseAccess,
         revokeAccess,
