@@ -4669,6 +4669,8 @@
             "friendRequestsFrom": "Richieste di amicizia",
             "discoverableInSearch": "Visibile nella ricerca",
             "discoverableInSearchHint": "Disattivato per impostazione predefinita. Lo attivi affinché altre persone possano trovarla e inviarle una richiesta di amicizia.",
+            "allowDebtReminders": "Accettare i promemoria di debito",
+            "allowDebtRemindersHint": "Un amico o un membro dell’economia domestica a cui deve dei soldi può inviarle un promemoria, al massimo una volta alla settimana.",
             "visibility": {
                 "public": "Pubblico",
                 "friends": "Amici",
@@ -7090,6 +7092,25 @@
             "transaction": "Spesa collegata",
             "noTransaction": "Nessuna",
             "linkedTransaction": "Spesa collegata"
+        },
+        "signals": {
+            "label": "Scambi",
+            "remind": "Ricordare",
+            "remindHint": "Invia un promemoria predefinito, al massimo una volta alla settimana.",
+            "remindNext": "Prossimo promemoria possibile il {date}.",
+            "remindUnavailable": "Questa persona non riceve promemoria.",
+            "declare": "Ho rimborsato",
+            "declareTitle": "Dichiarare un rimborso",
+            "declareBody": "Il suo contatto confermerà o contesterà. Nulla viene registrato prima della conferma.",
+            "declaredBanner": "{name} dice di averle rimborsato {amount} il {date}.",
+            "declaredPending": "Rimborso di {amount} del {date} dichiarato, in attesa di {name}.",
+            "confirm": "Confermare",
+            "contest": "Contestare",
+            "attachment": "Giustificativo",
+            "attachmentNone": "Nessuno",
+            "attachmentChoose": "Allegare un file",
+            "attachmentRemove": "Rimuovere",
+            "attachmentHint": "{name} può leggere il giustificativo. I file della cassaforte non possono essere allegati."
         },
         "cancelModal": {
             "title": "Annullare questo debito?",

@@ -2,6 +2,7 @@
 /**
  * Remboursement (partiel ou total) d’une dette entre amis, côté créancier.
  * Montant prérempli = reste dû, date = aujourd’hui (fuseau des settings).
+ * `mode="declare"` : le débiteur déclare « j’ai remboursé » ; rien n’est enregistré avant la confirmation du créancier.
  */
 import { computed, reactive, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -24,10 +25,14 @@ import type { SharedDebt } from '@/features/shared-debts/types';
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
 
-const props = defineProps<{
-    modelValue: boolean;
-    sharedDebt?: SharedDebt | null;
-}>();
+const props = withDefaults(
+    defineProps<{
+        modelValue: boolean;
+        sharedDebt?: SharedDebt | null;
+        mode?: 'settle' | 'declare';
+    }>(),
+    { sharedDebt: null, mode: 'settle' }
+);
 
 const emit = defineEmits<{
     'update:modelValue': [value: boolean];
@@ -103,7 +108,10 @@ async function onSettle() {
         return;
     }
     try {
-        const settled = await store.settleSharedDebt(debt.publicId, form, context);
+        const settled =
+            props.mode === 'declare'
+                ? await store.declareRepayment(debt.publicId, built.payload.amount ?? debt.remainingAmount, built.payload.date)
+                : await store.settleSharedDebt(debt.publicId, form, context);
         emit('settled', settled);
         open.value = false;
     } catch (e: unknown) {
@@ -116,7 +124,7 @@ async function onSettle() {
 <template>
     <AppModalBase
         v-model="open"
-        :title="t('sharedDebtsPage.settle.title')"
+        :title="mode === 'declare' ? t('sharedDebtsPage.signals.declareTitle') : t('sharedDebtsPage.settle.title')"
         :subtitle="liveDebt ? t('sharedDebtsPage.settle.subtitle', { label: liveDebt.label, remaining: remainingText }) : undefined"
         :max-width="520"
         :scrollable="false"
@@ -124,6 +132,8 @@ async function onSettle() {
         <AppAlert v-if="localError.message" type="error" class="mb-4" closable @dismiss="localError.message = null">
             {{ localError.message }}
         </AppAlert>
+
+        <p v-if="mode === 'declare'" class="shared-debt-settle__hint mb-4">{{ t('sharedDebtsPage.signals.declareBody') }}</p>
 
         <div class="shared-debt-settle">
             <div class="shared-debt-settle__row">
@@ -165,7 +175,7 @@ async function onSettle() {
                 {{ t('common.cancel') }}
             </button>
             <button type="button" class="su-btn su-btn--ink" :disabled="store.acting || !liveDebt" @click="onSettle">
-                {{ t('sharedDebtsPage.settle.confirm') }}
+                {{ mode === 'declare' ? t('sharedDebtsPage.signals.declare') : t('sharedDebtsPage.settle.confirm') }}
             </button>
         </template>
     </AppModalBase>

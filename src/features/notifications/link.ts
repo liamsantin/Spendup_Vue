@@ -140,9 +140,18 @@ export function isSavingsGoalReachedNotificationType(type: string): boolean {
     return type === 'savingsGoalReached';
 }
 
-/** Types dette entre amis produits en inbox (côté débiteur). */
+const SHARED_DEBT_NOTIFICATION_TYPES = new Set([
+    'sharedDebtCreated',
+    'sharedDebtSettled',
+    'sharedDebtCanceled',
+    'sharedDebtReminder',
+    'sharedDebtRepaymentDeclared',
+    'sharedDebtRepaymentContested'
+]);
+
+/** Types dette produits en inbox (débiteur ; créancier pour un remboursement déclaré). */
 export function isSharedDebtNotificationType(type: string): boolean {
-    return type === 'sharedDebtCreated' || type === 'sharedDebtSettled' || type === 'sharedDebtCanceled';
+    return SHARED_DEBT_NOTIFICATION_TYPES.has(type);
 }
 
 /** Types partage de comptes produits en inbox. */

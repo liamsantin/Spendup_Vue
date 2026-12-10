@@ -22,13 +22,14 @@ export function useFileContentUrl() {
         blob.value = null;
     }
 
-    async function load(publicId: string) {
+    /** `loader` : autre source que `/api/files` (ex. justificatif lu par la dette). */
+    async function load(publicId: string, loader?: () => Promise<Blob>) {
         const id = ++requestId;
         error.value = null;
         loading.value = true;
         revoke();
         try {
-            const readable = await loadReadableFile(publicId);
+            const readable = loader ? await loader() : await loadReadableFile(publicId);
             if (id !== requestId) return;
             blob.value = readable;
             objectUrl.value = URL.createObjectURL(readable);

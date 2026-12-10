@@ -10,6 +10,8 @@ import { getErrorMessage } from '@/utils/errors/app-error';
 const props = defineProps<{
     publicId: string;
     nameOriginal?: string | null;
+    /** Autre source du contenu que `/api/files/{id}/content` (ex. justificatif d’une dette lu par le débiteur). */
+    contentLoader?: () => Promise<Blob>;
 }>();
 
 const { t } = useI18n();
@@ -26,7 +28,7 @@ watch(
             reset();
             return;
         }
-        void load(publicId);
+        void load(publicId, props.contentLoader);
     },
     { immediate: true }
 );

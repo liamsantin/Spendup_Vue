@@ -20,6 +20,8 @@ export type UserSettings = {
     pushFinancialAlerts: boolean;
     pushCalendar: boolean;
     emailCalendar: boolean;
+    /** Rappels de dette d’un créancier (roadmap Échanges) ; faux : aucun ne m’arrive. */
+    allowDebtReminders: boolean;
     notificationDigestFrequency: NotificationDigestFrequency;
     idleLogoutMinutes: number | null;
     require2faForSensitiveActions: boolean;
@@ -110,6 +112,7 @@ export const USER_SETTINGS_DEFAULTS: UserSettings = {
     pushFinancialAlerts: true,
     pushCalendar: true,
     emailCalendar: true,
+    allowDebtReminders: true,
     notificationDigestFrequency: 'none',
     idleLogoutMinutes: null,
     require2faForSensitiveActions: false,

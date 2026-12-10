@@ -33,6 +33,34 @@ export type SharedDebt = {
     transactionPublicId: string | null;
     createdAt: string;
     updatedAt: string | null;
+    /** Remboursement déclaré par le débiteur, en attente du créancier (visible des deux). */
+    declaredRepayment: SharedDebtDeclaredRepayment | null;
+    /** Rappel permis maintenant — toujours `false` côté débiteur. */
+    canRemind: boolean;
+    /** Prochain rappel possible (ISO) — créancier seulement. */
+    nextReminderAt: string | null;
+    /** Justificatif du créancier, lisible par les deux parties. */
+    attachment: SharedDebtAttachment | null;
+};
+
+export type SharedDebtDeclaredRepayment = {
+    amount: number;
+    /** `yyyy-MM-dd`. */
+    date: string;
+    declaredAt: string;
+};
+
+export type SharedDebtAttachment = {
+    filePublicId: string;
+    name: string;
+    mimeType: string | null;
+    sizeBytes: number | null;
+};
+
+/** Déclaration du débiteur : `date` omise = aujourd’hui ; jamais future ; montant ≤ restant. */
+export type DeclareSharedDebtRepaymentPayload = {
+    amount: number;
+    date?: string;
 };
 
 export type SharedDebtsListResult = {

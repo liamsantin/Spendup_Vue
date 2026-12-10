@@ -29,7 +29,11 @@ const debt: SharedDebt = {
     settledAt: null,
     transactionPublicId: null,
     createdAt: '2026-10-01T10:00:00Z',
-    updatedAt: null
+    updatedAt: null,
+    declaredRepayment: null,
+    canRemind: false,
+    nextReminderAt: null,
+    attachment: null
 };
 
 describe('droits', () => {

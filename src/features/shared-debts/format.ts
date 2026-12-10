@@ -160,6 +160,12 @@ export function normalizeSharedDebt(debt: SharedDebt): SharedDebt {
         settledAt: debt.settledAt ?? null,
         transactionPublicId: debt.transactionPublicId ?? null,
         updatedAt: debt.updatedAt ?? null,
+        declaredRepayment: debt.declaredRepayment
+            ? { ...debt.declaredRepayment, amount: Number(debt.declaredRepayment.amount) || 0 }
+            : null,
+        canRemind: debt.canRemind === true,
+        nextReminderAt: debt.nextReminderAt ?? null,
+        attachment: debt.attachment ?? null,
         counterpart: {
             publicId: debt.counterpart?.publicId ?? '',
             username: debt.counterpart?.username ?? null,

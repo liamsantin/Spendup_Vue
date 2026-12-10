@@ -78,6 +78,17 @@ const friendRequestItems = computed(() => [
                     <AppSwitch id="pref-discoverable" v-model="draft.discoverableInSearch" />
                 </div>
             </div>
+            <div class="is-full">
+                <div class="su-switch-row">
+                    <div class="su-switch-row__text">
+                        <label class="su-switch-row__label" for="pref-debt-reminders">{{
+                            t('userSettings.privacy.allowDebtReminders')
+                        }}</label>
+                        <p class="su-switch-row__hint">{{ t('userSettings.privacy.allowDebtRemindersHint') }}</p>
+                    </div>
+                    <AppSwitch id="pref-debt-reminders" v-model="draft.allowDebtReminders" />
+                </div>
+            </div>
         </div>
     </section>
 </template>

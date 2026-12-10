@@ -4665,6 +4665,8 @@
             "friendRequestsFrom": "Demandes d’amis",
             "discoverableInSearch": "Visible dans la recherche",
             "discoverableInSearchHint": "Désactivé par défaut. Activez-le pour que d’autres personnes puissent vous trouver et vous envoyer une demande d’ami.",
+            "allowDebtReminders": "Accepter les rappels de dette",
+            "allowDebtRemindersHint": "Un ami ou un membre du foyer à qui vous devez de l’argent peut vous envoyer un rappel, au plus une fois par semaine.",
             "visibility": {
                 "public": "Public",
                 "friends": "Amis",
@@ -7070,6 +7072,25 @@
             "transaction": "Dépense liée",
             "noTransaction": "Aucune",
             "linkedTransaction": "Dépense liée"
+        },
+        "signals": {
+            "label": "Échanges",
+            "remind": "Rappeler",
+            "remindHint": "Envoie un rappel prédéfini, au plus une fois par semaine.",
+            "remindNext": "Prochain rappel possible le {date}.",
+            "remindUnavailable": "Cette personne ne reçoit pas de rappels.",
+            "declare": "J’ai remboursé",
+            "declareTitle": "Déclarer un remboursement",
+            "declareBody": "Votre contact confirmera ou contestera. Rien n’est enregistré avant sa confirmation.",
+            "declaredBanner": "{name} dit vous avoir remboursé {amount} le {date}.",
+            "declaredPending": "Remboursement de {amount} du {date} déclaré, en attente de {name}.",
+            "confirm": "Confirmer",
+            "contest": "Contester",
+            "attachment": "Justificatif",
+            "attachmentNone": "Aucun",
+            "attachmentChoose": "Joindre un fichier",
+            "attachmentRemove": "Retirer",
+            "attachmentHint": "Le justificatif est lisible par {name}. Les fichiers du coffre ne peuvent pas être joints."
         },
         "cancelModal": {
             "title": "Annuler cette dette ?",

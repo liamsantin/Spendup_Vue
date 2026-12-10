@@ -3,6 +3,7 @@ import {
     SHARED_DEBT_ROLES,
     SHARED_DEBT_STATUSES,
     type CreateSharedDebtPayload,
+    type DeclareSharedDebtRepaymentPayload,
     type ListSharedDebtsQuery,
     type SettleSharedDebtPayload,
     type SharedDebt,
@@ -49,5 +50,37 @@ export const sharedDebtsApi = {
 
     remove(publicId: string) {
         return fetchWrapper.delete(path(publicId)) as Promise<void>;
+    },
+
+    /** Créancier : rappel prédéfini, une fois par 7 jours. */
+    remind(publicId: string) {
+        return fetchWrapper.post(path(publicId, '/remind'), {}) as Promise<SharedDebt>;
+    },
+
+    /** Débiteur : « j’ai remboursé », à confirmer par le créancier. */
+    declareRepayment(publicId: string, body: DeclareSharedDebtRepaymentPayload) {
+        return fetchWrapper.post(path(publicId, '/declare-repayment'), body) as Promise<SharedDebt>;
+    },
+
+    confirmRepayment(publicId: string) {
+        return fetchWrapper.post(path(publicId, '/declared-repayment/confirm'), {}) as Promise<SharedDebt>;
+    },
+
+    contestRepayment(publicId: string) {
+        return fetchWrapper.post(path(publicId, '/declared-repayment/contest'), {}) as Promise<SharedDebt>;
+    },
+
+    /** Créancier : un de ses fichiers personnels, en ligne, hors coffre. */
+    setAttachment(publicId: string, filePublicId: string) {
+        return fetchWrapper.put(path(publicId, '/attachment'), { filePublicId }) as Promise<SharedDebt>;
+    },
+
+    removeAttachment(publicId: string) {
+        return fetchWrapper.delete(path(publicId, '/attachment')) as Promise<SharedDebt>;
+    },
+
+    /** Contenu du justificatif (les deux parties), jamais via `/api/files`. */
+    attachmentContent(publicId: string) {
+        return fetchWrapper.getBlob(path(publicId, '/attachment/content'));
     }
 };

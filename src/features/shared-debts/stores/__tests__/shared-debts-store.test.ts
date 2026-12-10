@@ -11,7 +11,13 @@ const api = vi.hoisted(() => ({
     update: vi.fn(),
     settle: vi.fn(),
     cancel: vi.fn(),
-    remove: vi.fn()
+    remove: vi.fn(),
+    remind: vi.fn(),
+    declareRepayment: vi.fn(),
+    confirmRepayment: vi.fn(),
+    contestRepayment: vi.fn(),
+    setAttachment: vi.fn(),
+    removeAttachment: vi.fn()
 }));
 
 const transactions = vi.hoisted(() => ({ list: vi.fn() }));
@@ -26,7 +32,13 @@ vi.mock('@/features/shared-debts/api', () => ({
         update: (...args: unknown[]) => api.update(...args),
         settle: (...args: unknown[]) => api.settle(...args),
         cancel: (...args: unknown[]) => api.cancel(...args),
-        remove: (...args: unknown[]) => api.remove(...args)
+        remove: (...args: unknown[]) => api.remove(...args),
+        remind: (...args: unknown[]) => api.remind(...args),
+        declareRepayment: (...args: unknown[]) => api.declareRepayment(...args),
+        confirmRepayment: (...args: unknown[]) => api.confirmRepayment(...args),
+        contestRepayment: (...args: unknown[]) => api.contestRepayment(...args),
+        setAttachment: (...args: unknown[]) => api.setAttachment(...args),
+        removeAttachment: (...args: unknown[]) => api.removeAttachment(...args)
     }
 }));
 
@@ -61,7 +73,11 @@ const coop: SharedDebt = {
     settledAt: null,
     transactionPublicId: null,
     createdAt: '2026-10-01T10:00:00Z',
-    updatedAt: null
+    updatedAt: null,
+    declaredRepayment: null,
+    canRemind: false,
+    nextReminderAt: null,
+    attachment: null
 };
 
 function form(partial: Partial<SharedDebtFormFields> = {}): SharedDebtFormFields {
@@ -146,6 +162,38 @@ describe('useSharedDebtsStore', () => {
         await store.deleteSharedDebt(ID);
         expect(store.items).toHaveLength(0);
         expect(deleted).toEqual([ID]);
+    });
+
+    it('rappel, remboursement déclaré et justificatif passent par la dette', async () => {
+        const declared = { amount: 20, date: '2026-11-28', declaredAt: '2026-11-29T08:00:00Z' };
+        const attachment = { filePublicId: 'F1', name: 'ticket.pdf', mimeType: 'application/pdf', sizeBytes: 10 };
+        api.list.mockResolvedValue(page([]));
+        api.remind.mockResolvedValue({ ...coop, canRemind: false, nextReminderAt: '2026-12-08T10:00:00Z' });
+        api.declareRepayment.mockResolvedValue({ ...coop, role: 'debtor', declaredRepayment: declared });
+        api.confirmRepayment.mockResolvedValue({ ...coop, repaidAmount: 20, remainingAmount: 25, status: 'partiellementRemboursee' });
+        api.contestRepayment.mockResolvedValue(coop);
+        api.setAttachment.mockResolvedValue({ ...coop, attachment });
+        api.removeAttachment.mockResolvedValue(coop);
+        const store = useSharedDebtsStore();
+
+        await store.remindSharedDebt(ID);
+        expect(store.findByPublicId(ID)?.nextReminderAt).toBe('2026-12-08T10:00:00Z');
+
+        await store.declareRepayment(ID, 20, '2026-11-28');
+        expect(api.declareRepayment).toHaveBeenCalledWith(ID, { amount: 20, date: '2026-11-28' });
+        expect(store.findByPublicId(ID)?.declaredRepayment).toEqual(declared);
+        await store.declareRepayment(ID, 20);
+        expect(api.declareRepayment).toHaveBeenLastCalledWith(ID, { amount: 20 });
+
+        await store.confirmRepayment(ID);
+        expect(store.findByPublicId(ID)).toMatchObject({ remainingAmount: 25, declaredRepayment: null });
+        await store.contestRepayment(ID);
+
+        await store.setAttachment(ID, 'F1');
+        expect(api.setAttachment).toHaveBeenCalledWith(ID, 'F1');
+        expect(store.findByPublicId(ID)?.attachment).toEqual(attachment);
+        await store.removeAttachment(ID);
+        expect(store.findByPublicId(ID)?.attachment).toBeNull();
     });
 
     it('rejette un formulaire invalide sans appel API', async () => {

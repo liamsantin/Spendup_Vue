@@ -23,6 +23,10 @@ export type NotificationType =
     | 'sharedDebtCreated'
     | 'sharedDebtSettled'
     | 'sharedDebtCanceled'
+    /** Roadmap Échanges, phase 1 : rappel (débiteur), remboursement déclaré (créancier), contesté (débiteur). */
+    | 'sharedDebtReminder'
+    | 'sharedDebtRepaymentDeclared'
+    | 'sharedDebtRepaymentContested'
     | 'taxDeadline'
     | 'taxJointInvite'
     | 'aidReminder'
@@ -240,7 +244,15 @@ export type PersonalLoanChangedPayload = {
 };
 
 /** Payload SignalR `sharedDebtChanged` — dettes entre amis (créancier **et** débiteur). */
-export type SharedDebtChange = 'sharedDebtCreated' | 'sharedDebtUpdated' | 'sharedDebtSettled' | 'sharedDebtCanceled' | 'sharedDebtDeleted';
+export type SharedDebtChange =
+    | 'sharedDebtCreated'
+    | 'sharedDebtUpdated'
+    | 'sharedDebtSettled'
+    | 'sharedDebtCanceled'
+    | 'sharedDebtDeleted'
+    | 'sharedDebtReminded'
+    | 'sharedDebtRepaymentDeclared'
+    | 'sharedDebtRepaymentContested';
 
 export type SharedDebtChangedPayload = {
     change: SharedDebtChange;

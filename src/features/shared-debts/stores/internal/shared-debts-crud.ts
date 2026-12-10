@@ -246,6 +246,31 @@ export function createSharedDebtsCrud(state: SharedDebtsState) {
         return mutate(publicId, () => sharedDebtsApi.cancel(publicId));
     }
 
+    function remindSharedDebt(publicId: string): Promise<SharedDebt> {
+        return mutate(publicId, () => sharedDebtsApi.remind(publicId));
+    }
+
+    /** Débiteur : même enveloppe que les mutations du créancier (upsert, 404 neutre). */
+    function declareRepayment(publicId: string, amount: number, date?: string): Promise<SharedDebt> {
+        return mutate(publicId, () => sharedDebtsApi.declareRepayment(publicId, date ? { amount, date } : { amount }));
+    }
+
+    function confirmRepayment(publicId: string): Promise<SharedDebt> {
+        return mutate(publicId, () => sharedDebtsApi.confirmRepayment(publicId));
+    }
+
+    function contestRepayment(publicId: string): Promise<SharedDebt> {
+        return mutate(publicId, () => sharedDebtsApi.contestRepayment(publicId));
+    }
+
+    function setAttachment(publicId: string, filePublicId: string): Promise<SharedDebt> {
+        return mutate(publicId, () => sharedDebtsApi.setAttachment(publicId, filePublicId));
+    }
+
+    function removeAttachment(publicId: string): Promise<SharedDebt> {
+        return mutate(publicId, () => sharedDebtsApi.removeAttachment(publicId));
+    }
+
     async function deleteSharedDebt(publicId: string): Promise<void> {
         beginActing();
         clearError();
@@ -297,6 +322,12 @@ export function createSharedDebtsCrud(state: SharedDebtsState) {
         updateSharedDebt,
         settleSharedDebt,
         cancelSharedDebt,
+        remindSharedDebt,
+        declareRepayment,
+        confirmRepayment,
+        contestRepayment,
+        setAttachment,
+        removeAttachment,
         deleteSharedDebt,
         loadExpenseCandidates
     };

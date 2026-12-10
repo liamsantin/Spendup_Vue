@@ -4669,6 +4669,8 @@
             "friendRequestsFrom": "Freundschaftsanfragen",
             "discoverableInSearch": "In der Suche sichtbar",
             "discoverableInSearchHint": "Standardmässig deaktiviert. Aktivieren Sie die Option, damit andere Personen Sie finden und Ihnen eine Freundschaftsanfrage senden können.",
+            "allowDebtReminders": "Schulderinnerungen annehmen",
+            "allowDebtRemindersHint": "Ein Freund oder Haushaltsmitglied, dem Sie Geld schulden, kann Ihnen höchstens einmal pro Woche eine Erinnerung senden.",
             "visibility": {
                 "public": "Öffentlich",
                 "friends": "Freunde",
@@ -7090,6 +7092,25 @@
             "transaction": "Verknüpfte Ausgabe",
             "noTransaction": "Keine",
             "linkedTransaction": "Verknüpfte Ausgabe"
+        },
+        "signals": {
+            "label": "Austausch",
+            "remind": "Erinnern",
+            "remindHint": "Sendet eine vordefinierte Erinnerung, höchstens einmal pro Woche.",
+            "remindNext": "Nächste Erinnerung möglich am {date}.",
+            "remindUnavailable": "Diese Person erhält keine Erinnerungen.",
+            "declare": "Ich habe zurückgezahlt",
+            "declareTitle": "Rückzahlung melden",
+            "declareBody": "Ihr Kontakt bestätigt oder bestreitet sie. Vor der Bestätigung wird nichts erfasst.",
+            "declaredBanner": "{name} gibt an, Ihnen am {date} {amount} zurückgezahlt zu haben.",
+            "declaredPending": "Rückzahlung von {amount} vom {date} gemeldet, wartet auf {name}.",
+            "confirm": "Bestätigen",
+            "contest": "Bestreiten",
+            "attachment": "Beleg",
+            "attachmentNone": "Keiner",
+            "attachmentChoose": "Datei anhängen",
+            "attachmentRemove": "Entfernen",
+            "attachmentHint": "{name} kann den Beleg lesen. Dateien aus dem Tresor können nicht angehängt werden."
         },
         "cancelModal": {
             "title": "Diese Schuld stornieren?",

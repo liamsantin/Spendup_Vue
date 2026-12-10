@@ -4660,6 +4660,8 @@
             "friendRequestsFrom": "Friend requests from",
             "discoverableInSearch": "Discoverable in search",
             "discoverableInSearchHint": "Off by default. Turn it on so that other people can find you and send you a friend request.",
+            "allowDebtReminders": "Accept debt reminders",
+            "allowDebtRemindersHint": "A friend or household member you owe money to can send you a reminder, at most once a week.",
             "visibility": {
                 "public": "Public",
                 "friends": "Friends",
@@ -7065,6 +7067,25 @@
             "transaction": "Linked expense",
             "noTransaction": "None",
             "linkedTransaction": "Linked expense"
+        },
+        "signals": {
+            "label": "Exchanges",
+            "remind": "Remind",
+            "remindHint": "Sends a predefined reminder, at most once a week.",
+            "remindNext": "Next reminder possible on {date}.",
+            "remindUnavailable": "This person does not receive reminders.",
+            "declare": "I’ve repaid",
+            "declareTitle": "Declare a repayment",
+            "declareBody": "Your contact will confirm or contest it. Nothing is recorded before they confirm.",
+            "declaredBanner": "{name} says they repaid you {amount} on {date}.",
+            "declaredPending": "Repayment of {amount} on {date} declared, waiting for {name}.",
+            "confirm": "Confirm",
+            "contest": "Contest",
+            "attachment": "Receipt",
+            "attachmentNone": "None",
+            "attachmentChoose": "Attach a file",
+            "attachmentRemove": "Remove",
+            "attachmentHint": "{name} can read the receipt. Vault files cannot be attached."
         },
         "cancelModal": {
             "title": "Cancel this debt?",

@@ -141,7 +141,13 @@ export function seedWealth(): {
                 settledAt: null,
                 transactionPublicId: null,
                 createdAt,
-                updatedAt: null
+                updatedAt: null,
+                // roadmap Échanges, phase 1 : Marc dit avoir remboursé une partie, le ticket est joint
+                declaredRepayment: { amount: 20, date: '2026-11-28', declaredAt: createdAt },
+                canRemind: true,
+                nextReminderAt: null,
+                // justificatif absent du dossier de démo : servi par la dette seulement
+                attachment: { filePublicId: 'FILEDEBT', name: 'ticket-restaurant.pdf', mimeType: 'application/pdf', sizeBytes: 1200 }
             }
         ],
         instruments: [nesn, chspi],
@@ -447,6 +453,23 @@ export function routeWealth(method: string, path: string, query: URLSearchParams
     if (settle && method === 'POST') return ok(settleShared(settle.id, body));
     const cancel = match(path, '/api/shared-debts/:id/cancel');
     if (cancel && method === 'POST') return ok(cancelShared(cancel.id));
+    const remind = match(path, '/api/shared-debts/:id/remind');
+    if (remind && method === 'POST') return ok(remindShared(remind.id));
+    const declare = match(path, '/api/shared-debts/:id/declare-repayment');
+    if (declare && method === 'POST') return ok(declareShared(declare.id, body));
+    const confirm = match(path, '/api/shared-debts/:id/declared-repayment/confirm');
+    if (confirm && method === 'POST') return ok(confirmShared(confirm.id));
+    const contest = match(path, '/api/shared-debts/:id/declared-repayment/contest');
+    if (contest && method === 'POST') return ok(contestShared(contest.id));
+    const proofContent = match(path, '/api/shared-debts/:id/attachment/content');
+    if (proofContent && method === 'GET') return ok(sharedAttachmentContent(proofContent.id));
+    const proof = match(path, '/api/shared-debts/:id/attachment');
+    if (proof && method === 'PUT') return ok(setSharedAttachment(proof.id, body));
+    if (proof && method === 'DELETE') {
+        const item = findShared(proof.id);
+        item.attachment = null;
+        return ok(item);
+    }
     const sharedId = match(path, '/api/shared-debts/:id');
     if (sharedId && method === 'GET') return ok(findShared(sharedId.id));
     if (sharedId && method === 'PUT') return ok(updateShared(sharedId.id, body));
@@ -662,7 +685,11 @@ function createShared(body: unknown) {
         settledAt: null,
         transactionPublicId: (raw.transactionPublicId as string | null) ?? null,
         createdAt: stamp(),
-        updatedAt: null
+        updatedAt: null,
+        declaredRepayment: null,
+        canRemind: true,
+        nextReminderAt: null,
+        attachment: null
     });
     demoDb().sharedDebts.unshift(created);
     return created;
@@ -682,10 +709,66 @@ function settleShared(id: string, body: unknown) {
     const item = findShared(id);
     const amount = Number(asRecord(body).amount ?? item.remainingAmount);
     item.repaidAmount = round(item.repaidAmount + amount);
+    item.declaredRepayment = null;
     item.updatedAt = stamp();
     const next = refreshShared(item);
     if (next.status === 'remboursee') next.settledAt = stamp();
     return next;
+}
+
+function isOpenShared(item: SharedDebt) {
+    return item.status === 'aRembourser' || item.status === 'partiellementRemboursee';
+}
+
+/** Rappel simulé : un par 7 jours, comme l’API. */
+function remindShared(id: string) {
+    const item = findShared(id);
+    if (!isOpenShared(item) || !item.canRemind) throw new AppError('Un rappel a déjà été envoyé.', 400);
+    const next = new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
+    item.canRemind = false;
+    item.nextReminderAt = next;
+    return item;
+}
+
+function declareShared(id: string, body: unknown) {
+    const item = findShared(id);
+    const raw = asRecord(body);
+    const amount = round(Number(raw.amount) || 0);
+    if (item.role !== 'debtor') throw new AppError('Seul le débiteur peut déclarer un remboursement.', 400);
+    if (item.declaredRepayment) throw new AppError('Un remboursement déclaré attend déjà la réponse de votre contact.', 400);
+    if (amount <= 0 || amount > item.remainingAmount) throw new AppError('Le montant déclaré dépasse le restant dû.', 400);
+    item.declaredRepayment = { amount, date: String(raw.date ?? stamp().slice(0, 10)), declaredAt: stamp() };
+    return item;
+}
+
+function confirmShared(id: string) {
+    const item = findShared(id);
+    const declared = item.declaredRepayment;
+    if (!declared) throw new AppError('Aucun remboursement déclaré n’attend votre confirmation.', 400);
+    return settleShared(id, { amount: declared.amount, date: declared.date });
+}
+
+function contestShared(id: string) {
+    const item = findShared(id);
+    if (!item.declaredRepayment) throw new AppError('Aucun remboursement déclaré n’attend votre réponse.', 400);
+    item.declaredRepayment = null;
+    return item;
+}
+
+function setSharedAttachment(id: string, body: unknown) {
+    const item = findShared(id);
+    const filePublicId = String(asRecord(body).filePublicId ?? '');
+    const file = demoDb().files.find((row) => row.publicId === filePublicId);
+    if (!file) notFound('Fichier introuvable.');
+    item.attachment = { filePublicId, name: file.nameOriginal, mimeType: file.mimeType ?? null, sizeBytes: file.sizeBytes ?? null };
+    return item;
+}
+
+function sharedAttachmentContent(id: string): Blob {
+    const item = findShared(id);
+    if (!item.attachment) notFound('Justificatif introuvable.');
+    const uploaded = demoDb().fileBlobs[item.attachment.filePublicId];
+    return uploaded ?? new Blob(['%PDF-1.4\n% Spendup démo\n%%EOF\n'], { type: 'application/pdf' });
 }
 
 function cancelShared(id: string) {

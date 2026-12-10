@@ -2,6 +2,8 @@
 /**
  * Fiche d’une dette entre amis. Informations sous le titre de la page.
  * Rembourser, modifier, annuler et supprimer restent des modales, seulement pour le créancier.
+ * Échanges (phase 1) : rappel et justificatif côté créancier, « J’ai remboursé » côté débiteur,
+ * remboursement déclaré à confirmer ou contester par le créancier.
  */
 defineOptions({ name: 'SharedDebtDetail' });
 
@@ -10,6 +12,11 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppSelect from '@/components/shared/select/AppSelect.vue';
+import FilePreview from '@/features/files/components/FilePreview.vue';
+import { useFilesStore } from '@/features/files/stores/files-store';
+import { sharedDebtsApi } from '@/features/shared-debts/api';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useTodayYmd } from '@/utils/helpers/today';
 import { useFriendNicknameLabels, UserPhotoAvatar } from '@/features/friends';
@@ -51,6 +58,9 @@ const editOpen = ref(false);
 const settleOpen = ref(false);
 const cancelOpen = ref(false);
 const deleteOpen = ref(false);
+const declareOpen = ref(false);
+const proofOpen = ref(false);
+const filesStore = useFilesStore();
 
 const debt = computed(() => store.findByPublicId(props.sharedDebtPublicId));
 const today = useTodayYmd(() => settings.current.timezone);
@@ -114,6 +124,78 @@ const facts = computed<Fact[]>(() => {
     }
     return list;
 });
+
+const isOpenDebt = computed(() => debt.value?.status === 'aRembourser' || debt.value?.status === 'partiellementRemboursee');
+const isCreditor = computed(() => debt.value?.role === 'creditor');
+
+function ymdLabel(value: string): string {
+    return formatCalendarDate(value, locale.value);
+}
+
+const declaredText = computed(() => {
+    const declared = debt.value?.declaredRepayment;
+    if (!declared) return '';
+    const params = { name: counterpartName.value, amount: money(declared.amount), date: ymdLabel(declared.date) };
+    return isCreditor.value ? t('sharedDebtsPage.signals.declaredBanner', params) : t('sharedDebtsPage.signals.declaredPending', params);
+});
+
+const remindHint = computed(() => {
+    const current = debt.value;
+    if (!current || current.canRemind) return t('sharedDebtsPage.signals.remindHint');
+    if (current.nextReminderAt) return t('sharedDebtsPage.signals.remindNext', { date: timestamp(current.nextReminderAt) });
+    return t('sharedDebtsPage.signals.remindUnavailable');
+});
+
+/** Fichiers joignables : personnels, en ligne, hors coffre (l’autre partie doit pouvoir les lire). */
+const proofCandidates = computed(() =>
+    filesStore.items
+        .filter((file) => !file.encrypted && file.contentLocation !== 'local_only' && !file.isFamily)
+        .map((file) => ({ title: file.nameOriginal, value: file.publicId }))
+);
+
+const proofLoader = () => sharedDebtsApi.attachmentContent(props.sharedDebtPublicId);
+
+async function runSignal(action: () => Promise<unknown>) {
+    localError.value = null;
+    try {
+        await action();
+    } catch (e: unknown) {
+        const err = AppError.fromUnknown(e);
+        store.clearError();
+        if (err.status === 404) emit('not-found');
+        else localError.value = getErrorMessage(e);
+    }
+}
+
+function remind() {
+    if (!debt.value?.canRemind) return;
+    void runSignal(() => store.remindSharedDebt(props.sharedDebtPublicId));
+}
+
+function confirmDeclared() {
+    void runSignal(() => store.confirmRepayment(props.sharedDebtPublicId));
+}
+
+function contestDeclared() {
+    void runSignal(() => store.contestRepayment(props.sharedDebtPublicId));
+}
+
+function pickProof(filePublicId: string | null) {
+    if (!filePublicId) return;
+    void runSignal(() => store.setAttachment(props.sharedDebtPublicId, filePublicId));
+}
+
+function removeProof() {
+    void runSignal(() => store.removeAttachment(props.sharedDebtPublicId));
+}
+
+watch(
+    isCreditor,
+    (creditor) => {
+        if (creditor) void filesStore.loadList().catch(() => undefined);
+    },
+    { immediate: true }
+);
 
 async function loadDebt() {
     const id = props.sharedDebtPublicId.trim();
@@ -274,10 +356,85 @@ defineExpose({ openEdit, openSettle, openCancel, openDelete, reload: loadDebt })
                         <span :class="fact.tone">{{ fact.value }}</span>
                     </div>
                 </div>
+
+                <section class="debt-detail__signals" :aria-label="t('sharedDebtsPage.signals.label')">
+                    <AppAlert v-if="debt.declaredRepayment" type="info" class="debt-detail__declared">
+                        {{ declaredText }}
+                        <span v-if="isCreditor" class="debt-detail__declared-actions">
+                            <button type="button" class="su-btn su-btn--ink" :disabled="store.acting" @click="confirmDeclared">
+                                {{ t('sharedDebtsPage.signals.confirm') }}
+                            </button>
+                            <button type="button" class="su-btn" :disabled="store.acting" @click="contestDeclared">
+                                {{ t('sharedDebtsPage.signals.contest') }}
+                            </button>
+                        </span>
+                    </AppAlert>
+
+                    <div v-if="isOpenDebt" class="debt-detail__signal-row">
+                        <template v-if="isCreditor">
+                            <button type="button" class="su-btn" :disabled="store.acting || !debt.canRemind" @click="remind">
+                                {{ t('sharedDebtsPage.signals.remind') }}
+                            </button>
+                            <p class="debt-detail__hint">{{ remindHint }}</p>
+                        </template>
+                        <template v-else-if="!debt.declaredRepayment">
+                            <button type="button" class="su-btn" :disabled="store.acting" @click="declareOpen = true">
+                                {{ t('sharedDebtsPage.signals.declare') }}
+                            </button>
+                            <p class="debt-detail__hint">{{ t('sharedDebtsPage.signals.declareBody') }}</p>
+                        </template>
+                    </div>
+
+                    <div class="su-kv debt-detail__proof">
+                        <span>{{ t('sharedDebtsPage.signals.attachment') }}</span>
+                        <span class="debt-detail__proof-value">
+                            <template v-if="debt.attachment">
+                                <button type="button" class="su-link" @click="proofOpen = true">{{ debt.attachment.name }}</button>
+                                <button v-if="isCreditor" type="button" class="su-link" :disabled="store.acting" @click="removeProof">
+                                    {{ t('sharedDebtsPage.signals.attachmentRemove') }}
+                                </button>
+                            </template>
+                            <span v-else>{{ t('sharedDebtsPage.signals.attachmentNone') }}</span>
+                        </span>
+                    </div>
+                    <div v-if="isCreditor" class="debt-detail__proof-pick">
+                        <AppSelect
+                            id="shared-debt-proof"
+                            :model-value="debt.attachment?.filePublicId ?? null"
+                            :items="proofCandidates"
+                            item-title="title"
+                            item-value="value"
+                            :label="t('sharedDebtsPage.signals.attachmentChoose')"
+                            :disabled="store.acting || !proofCandidates.length"
+                            hide-details
+                            @update:model-value="pickProof"
+                        />
+                        <p class="debt-detail__hint">{{ t('sharedDebtsPage.signals.attachmentHint', { name: counterpartName }) }}</p>
+                    </div>
+                </section>
             </div>
 
             <SharedDebtFormModal v-model="editOpen" :shared-debt="debt" @saved="loadDebt" />
             <SharedDebtSettleModal v-model="settleOpen" :shared-debt="debt" />
+            <SharedDebtSettleModal v-model="declareOpen" :shared-debt="debt" mode="declare" />
+            <AppModalBase
+                v-model="proofOpen"
+                :title="debt.attachment?.name || t('sharedDebtsPage.signals.attachment')"
+                :max-width="920"
+                :height="780"
+                scrollable
+                mobile-layout="fullscreen"
+                :show-footer="false"
+            >
+                <div class="debt-detail__preview">
+                    <FilePreview
+                        v-if="proofOpen && debt.attachment"
+                        :public-id="debt.attachment.filePublicId"
+                        :name-original="debt.attachment.name"
+                        :content-loader="proofLoader"
+                    />
+                </div>
+            </AppModalBase>
             <AppConfirmationModal
                 v-model="cancelOpen"
                 :title="t('sharedDebtsPage.cancelModal.title')"
@@ -369,6 +526,48 @@ defineExpose({ openEdit, openSettle, openCancel, openDelete, reload: loadDebt })
 
 .debt-detail__sheet .su-over {
     color: var(--violet-ink);
+}
+
+.debt-detail__signals {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.debt-detail__declared-actions {
+    display: inline-flex;
+    gap: 8px;
+    margin-left: 12px;
+}
+
+.debt-detail__signal-row,
+.debt-detail__proof-pick {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.debt-detail__proof-pick > :first-child {
+    flex: 0 1 320px;
+}
+
+.debt-detail__hint {
+    margin: 0;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.debt-detail__proof-value {
+    display: inline-flex;
+    gap: 12px;
+}
+
+.debt-detail__preview {
+    display: flex;
+    flex-direction: column;
+    min-height: 62vh;
+    height: 62vh;
 }
 
 .debt-detail__retry {

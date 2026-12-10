@@ -108,7 +108,10 @@ const SHARED_DEBT_CHANGES = new Set<SharedDebtChange>([
     'sharedDebtUpdated',
     'sharedDebtSettled',
     'sharedDebtCanceled',
-    'sharedDebtDeleted'
+    'sharedDebtDeleted',
+    'sharedDebtReminded',
+    'sharedDebtRepaymentDeclared',
+    'sharedDebtRepaymentContested'
 ]);
 
 /** `accountChanged` qui modifie les placements du compte (opérations, cours). */
