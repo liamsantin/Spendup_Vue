@@ -77,6 +77,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
         subscribeToLiabilityChanged: hub.subscribeToLiabilityChanged,
         subscribeToPersonalLoanChanged: hub.subscribeToPersonalLoanChanged,
         subscribeToSharedDebtChanged: hub.subscribeToSharedDebtChanged,
+        subscribeToExchangeChanged: hub.subscribeToExchangeChanged,
         subscribeToResync: hub.subscribeToResync,
         dispatchLocalAccountChanged: hub.dispatchLocalAccountChanged,
         dismissLiveFriendChip: native.dismissLiveFriendChip,

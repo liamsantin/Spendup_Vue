@@ -15,7 +15,8 @@ import type {
     AssetChangedPayload,
     LiabilityChangedPayload,
     PersonalLoanChangedPayload,
-    SharedDebtChangedPayload
+    SharedDebtChangedPayload,
+    ExchangeChangedPayload
 } from '@/features/notifications/types';
 
 export const DEFAULT_PAGE_SIZE = 20;
@@ -59,6 +60,7 @@ export function createNotificationsState() {
     const liabilityChangeListeners = new Set<(payload: LiabilityChangedPayload) => void>();
     const personalLoanChangeListeners = new Set<(payload: PersonalLoanChangedPayload) => void>();
     const sharedDebtChangeListeners = new Set<(payload: SharedDebtChangedPayload) => void>();
+    const exchangeChangeListeners = new Set<(payload: ExchangeChangedPayload) => void>();
     const liveFriendChips = ref<LiveFriendChip[]>([]);
 
     const hasUnread = computed(() => unreadCount.value > 0);
@@ -125,6 +127,7 @@ export function createNotificationsState() {
         liabilityChangeListeners,
         personalLoanChangeListeners,
         sharedDebtChangeListeners,
+        exchangeChangeListeners,
         liveFriendChips,
         hasUnread,
         badgeContent,

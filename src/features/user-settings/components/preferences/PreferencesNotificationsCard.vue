@@ -19,14 +19,23 @@ type SwitchKey =
     | 'emailFriendRequest'
     | 'emailFinancialAlerts'
     | 'emailCalendar'
+    | 'emailExchange'
     | 'pushNotifications'
     | 'pushSecurityAlerts'
     | 'pushFriendRequest'
     | 'pushFinancialAlerts'
-    | 'pushCalendar';
+    | 'pushCalendar'
+    | 'pushExchange';
 
-const emailSwitches: SwitchKey[] = ['emailSecurityAlerts', 'emailFriendRequest', 'emailFinancialAlerts', 'emailCalendar'];
-const pushSwitches: SwitchKey[] = ['pushNotifications', 'pushSecurityAlerts', 'pushFriendRequest', 'pushFinancialAlerts', 'pushCalendar'];
+const emailSwitches: SwitchKey[] = ['emailSecurityAlerts', 'emailFriendRequest', 'emailFinancialAlerts', 'emailCalendar', 'emailExchange'];
+const pushSwitches: SwitchKey[] = [
+    'pushNotifications',
+    'pushSecurityAlerts',
+    'pushFriendRequest',
+    'pushFinancialAlerts',
+    'pushCalendar',
+    'pushExchange'
+];
 
 /** Heures calmes : 22 h → 7 h à l'activation ; désactivées, les deux heures sont nulles. */
 const QUIET_DEFAULT = { start: 22, end: 7 };

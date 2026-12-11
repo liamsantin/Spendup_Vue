@@ -41,6 +41,7 @@ import { useInstrumentsStore } from '@/features/investments/stores/instruments-s
 import { useLiabilitiesStore } from '@/features/liabilities/stores/liabilities-store';
 import { usePersonalLoansStore } from '@/features/personal-loans/stores/personal-loans-store';
 import { useSharedDebtsStore } from '@/features/shared-debts/stores/shared-debts-store';
+import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
 import { useNetWorthStore } from '@/features/net-worth/stores/net-worth-store';
 import { useSidebarNavStore } from '@/layouts/full/vertical-sidebar/sidebar-nav-store';
 import { isIdleSessionError } from '@/features/auth/idle-session';
@@ -240,6 +241,7 @@ export function createAuthSession() {
         useLiabilitiesStore().reset();
         usePersonalLoansStore().reset();
         useSharedDebtsStore().reset();
+        useExchangesStore().reset();
         useNetWorthStore().reset();
         useSidebarNavStore().reset();
         useVaultStore().lock();

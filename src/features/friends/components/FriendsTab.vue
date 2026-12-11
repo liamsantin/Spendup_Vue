@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { BanIcon, DotsVerticalIcon, PencilIcon, UserMinusIcon, UsersIcon } from 'vue-tabler-icons';
+import { useRouter } from 'vue-router';
+import { BanIcon, DotsVerticalIcon, MessagesIcon, PencilIcon, UserMinusIcon, UsersIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import FriendListItem from '@/features/friends/components/FriendListItem.vue';
@@ -10,9 +11,21 @@ import { getFriendDisplayNameFromItem } from '@/features/friends/display-name';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import type { FriendItem } from '@/features/friends/types';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
 
 const { t, locale } = useI18n();
 const store = useFriendsStore();
+const exchanges = useExchangesStore();
+const router = useRouter();
+
+onMounted(() => {
+    void exchanges.fetchSummary();
+});
+
+/** Fiche de la personne (roadmap Échanges) : en-tête et fil des échanges. */
+function openFriend(friend: FriendItem) {
+    void router.push(`/app/friends/${encodeURIComponent(friend.user.publicId)}`);
+}
 
 const removeOpen = ref(false);
 const removeTarget = ref<FriendItem | null>(null);
@@ -81,8 +94,20 @@ async function confirmRemoveFriend() {
                 :user="friend.user"
                 :nickname="friend.nickname"
                 :subtitle="t('friendsPage.friends.since', { date: formatDate(friend.friendsSince) })"
+                class="friend-row--link"
+                role="link"
+                tabindex="0"
+                @click="openFriend(friend)"
+                @keydown.enter="openFriend(friend)"
             >
                 <template #actions>
+                    <span
+                        v-if="exchanges.badgeFor(friend.user.publicId) > 0"
+                        class="su-chip"
+                        style="--chip-color: var(--blue)"
+                        :title="t('exchanges.badge', { count: exchanges.badgeFor(friend.user.publicId) })"
+                        >{{ exchanges.badgeFor(friend.user.publicId) }}</span
+                    >
                     <v-menu location="bottom end">
                         <template #activator="{ props: menuProps }">
                             <button v-bind="menuProps" class="su-orb" type="button" :disabled="store.acting" :aria-label="t('common.more')">
@@ -91,6 +116,10 @@ async function confirmRemoveFriend() {
                         </template>
                         <!-- Menu Swiss (maquette 09) : icône dans un carré teinté + titre 700. -->
                         <v-sheet class="su-menu friend-actions-menu">
+                            <button type="button" class="su-menu-item" @click="openFriend(friend)">
+                                <span class="su-menu-item__icon"><MessagesIcon :size="18" stroke-width="1.6" /></span>
+                                <span class="su-menu-item__title">{{ t('friendsPage.actions.exchanges') }}</span>
+                            </button>
                             <button type="button" class="su-menu-item" @click="openNicknameModal(friend)">
                                 <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                                 <span class="su-menu-item__title">{{ t('friendsPage.actions.nickname') }}</span>
@@ -138,6 +167,10 @@ async function confirmRemoveFriend() {
 </template>
 
 <style scoped>
+.friend-row--link {
+    cursor: pointer;
+}
+
 .friend-actions-menu {
     display: flex;
     flex-direction: column;

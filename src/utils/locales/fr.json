@@ -3944,7 +3944,8 @@
             "remove": "Retirer",
             "block": "Bloquer",
             "unblock": "Débloquer",
-            "nickname": "Surnom"
+            "nickname": "Surnom",
+            "exchanges": "Échanges"
         },
         "nicknameModal": {
             "title": "Modifier le surnom",
@@ -4677,7 +4678,9 @@
                 "friendsOfFriends": "Amis d’amis",
                 "friends": "Amis uniquement",
                 "nobody": "Personne"
-            }
+            },
+            "receiveExchanges": "Recevoir des envois",
+            "receiveExchangesHint": "Vos amis et les membres de votre foyer peuvent vous envoyer un fichier, une fiche ou un modèle. Rien n’entre sans votre accord."
         },
         "accountExport": {
             "title": "Exporter mes données",
@@ -4732,7 +4735,9 @@
                 "none": "Désactivé",
                 "daily": "Quotidien",
                 "weekly": "Hebdomadaire"
-            }
+            },
+            "emailExchange": "Échanges : envoi reçu",
+            "pushExchange": "Échanges : envois reçus et réponses"
         },
         "regional": {
             "title": "Région",
@@ -8218,6 +8223,67 @@
         },
         "prefill": {
             "retirementProfile": "Prévoyance (AVS, LPP, 3a)"
+        }
+    },
+    "exchanges": {
+        "title": "Échanges",
+        "subtitle": "Rappels, remboursements et envois entre vous",
+        "notFound": "Cette personne n’est ni un ami ni un membre de votre foyer.",
+        "empty": "Rien d’échangé ces derniers jours.",
+        "loadMore": "Afficher plus",
+        "badge": "{count} élément(s) attendent votre réponse",
+        "header": {
+            "relation": {
+                "friend": "Ami",
+                "household": "Foyer"
+            },
+            "readOnly": "Lecture seule",
+            "owesMe": "Vous doit {amount}",
+            "iOwe": "Vous lui devez {amount}",
+            "settled": "Comptes à zéro",
+            "noOpenDebt": "Aucune dette ouverte",
+            "shares": "Aucun partage | 1 partage | {count} partages",
+            "ephemeral": "Les échanges s’effacent après {days} jours."
+        },
+        "entry": {
+            "debtReminder": {
+                "sent": "Vous avez rappelé à {name} : {amount}, {label}.",
+                "received": "Petit rappel de {name} : {amount}, {label}."
+            },
+            "repaymentDeclared": {
+                "sent": "Vous avez déclaré avoir remboursé {amount} à {name} ({label}).",
+                "received": "{name} dit vous avoir remboursé {amount} ({label})."
+            },
+            "repaymentContested": {
+                "sent": "Vous avez indiqué à {name} ne pas avoir reçu {amount} ({label}).",
+                "received": "{name} n’a pas reçu votre remboursement de {amount} ({label})."
+            },
+            "file": {
+                "sent": "Vous avez envoyé un fichier à {name}.",
+                "received": "{name} vous a envoyé un fichier."
+            },
+            "tier": {
+                "sent": "Vous avez envoyé une fiche tiers à {name}.",
+                "received": "{name} vous a envoyé une fiche tiers."
+            },
+            "categoryTemplate": {
+                "sent": "Vous avez envoyé un modèle de catégories à {name}.",
+                "received": "{name} vous a envoyé un modèle de catégories."
+            },
+            "budgetTemplate": {
+                "sent": "Vous avez envoyé un modèle de budget à {name}.",
+                "received": "{name} vous a envoyé un modèle de budget."
+            }
+        },
+        "ack": {
+            "label": "Répondre",
+            "values": {
+                "received": "Reçu",
+                "thanks": "Merci",
+                "onIt": "Je m’en occupe"
+            },
+            "replied": "{name} a répondu : {ack}",
+            "mine": "Votre réponse : {ack}"
         }
     }
 }

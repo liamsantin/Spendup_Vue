@@ -3948,7 +3948,8 @@
             "remove": "Entfernen",
             "block": "Blockieren",
             "unblock": "Blockierung aufheben",
-            "nickname": "Spitzname"
+            "nickname": "Spitzname",
+            "exchanges": "Austausch"
         },
         "nicknameModal": {
             "title": "Spitzname bearbeiten",
@@ -4681,7 +4682,9 @@
                 "friendsOfFriends": "Freunde von Freunden",
                 "friends": "Nur Freunde",
                 "nobody": "Niemand"
-            }
+            },
+            "receiveExchanges": "Sendungen empfangen",
+            "receiveExchangesHint": "Ihre Freunde und Haushaltsmitglieder können Ihnen eine Datei, eine Kontaktkarte oder eine Vorlage senden. Nichts kommt ohne Ihre Zustimmung herein."
         },
         "accountExport": {
             "title": "Meine Daten exportieren",
@@ -4736,7 +4739,9 @@
                 "none": "Deaktiviert",
                 "daily": "Täglich",
                 "weekly": "Wöchentlich"
-            }
+            },
+            "emailExchange": "Austausch: Sendung erhalten",
+            "pushExchange": "Austausch: erhaltene Sendungen und Antworten"
         },
         "regional": {
             "title": "Region",
@@ -8246,6 +8251,67 @@
         },
         "prefill": {
             "retirementProfile": "Vorsorge (AHV, BVG, 3a)"
+        }
+    },
+    "exchanges": {
+        "title": "Austausch",
+        "subtitle": "Erinnerungen, Rückzahlungen und Sendungen zwischen Ihnen",
+        "notFound": "Diese Person ist weder ein Freund noch Mitglied Ihres Haushalts.",
+        "empty": "In den letzten Tagen wurde nichts ausgetauscht.",
+        "loadMore": "Mehr anzeigen",
+        "badge": "{count} Element(e) warten auf Ihre Antwort",
+        "header": {
+            "relation": {
+                "friend": "Freund",
+                "household": "Haushalt"
+            },
+            "readOnly": "Nur lesen",
+            "owesMe": "Schuldet Ihnen {amount}",
+            "iOwe": "Sie schulden {amount}",
+            "settled": "Alles beglichen",
+            "noOpenDebt": "Keine offene Schuld",
+            "shares": "Keine Freigabe | 1 Freigabe | {count} Freigaben",
+            "ephemeral": "Der Austausch wird nach {days} Tagen gelöscht."
+        },
+        "entry": {
+            "debtReminder": {
+                "sent": "Sie haben {name} erinnert: {amount}, {label}.",
+                "received": "Kleine Erinnerung von {name}: {amount}, {label}."
+            },
+            "repaymentDeclared": {
+                "sent": "Sie haben gemeldet, {name} {amount} zurückgezahlt zu haben ({label}).",
+                "received": "{name} gibt an, Ihnen {amount} zurückgezahlt zu haben ({label})."
+            },
+            "repaymentContested": {
+                "sent": "Sie haben {name} mitgeteilt, {amount} nicht erhalten zu haben ({label}).",
+                "received": "{name} hat Ihre Rückzahlung von {amount} nicht erhalten ({label})."
+            },
+            "file": {
+                "sent": "Sie haben {name} eine Datei gesendet.",
+                "received": "{name} hat Ihnen eine Datei gesendet."
+            },
+            "tier": {
+                "sent": "Sie haben {name} eine Kontaktkarte gesendet.",
+                "received": "{name} hat Ihnen eine Kontaktkarte gesendet."
+            },
+            "categoryTemplate": {
+                "sent": "Sie haben {name} eine Kategorievorlage gesendet.",
+                "received": "{name} hat Ihnen eine Kategorievorlage gesendet."
+            },
+            "budgetTemplate": {
+                "sent": "Sie haben {name} eine Budgetvorlage gesendet.",
+                "received": "{name} hat Ihnen eine Budgetvorlage gesendet."
+            }
+        },
+        "ack": {
+            "label": "Antworten",
+            "values": {
+                "received": "Erhalten",
+                "thanks": "Danke",
+                "onIt": "Ich kümmere mich"
+            },
+            "replied": "{name} hat geantwortet: {ack}",
+            "mine": "Ihre Antwort: {ack}"
         }
     }
 }

@@ -1,3 +1,6 @@
+/** Réglage `receiveExchangesFrom` (roadmap Échanges, section 11). */
+export type ReceiveExchangesFrom = 'paired' | 'nobody';
+
 export type ProfileVisibility = 'public' | 'friends' | 'private';
 export type FriendRequestsFrom = 'everyone' | 'friends_of_friends' | 'friends' | 'nobody';
 export type NotificationDigestFrequency = 'none' | 'daily' | 'weekly';
@@ -22,6 +25,12 @@ export type UserSettings = {
     emailCalendar: boolean;
     /** Rappels de dette d’un créancier (roadmap Échanges) ; faux : aucun ne m’arrive. */
     allowDebtReminders: boolean;
+    /** Qui peut m’envoyer un fichier, une fiche ou un modèle (roadmap Échanges) : `paired` (amis et foyer) ou `nobody`. */
+    receiveExchangesFrom: ReceiveExchangesFrom;
+    /** Envois reçus et leurs suites : inbox + temps réel. */
+    pushExchange: boolean;
+    /** E-mail à la réception d’un envoi. */
+    emailExchange: boolean;
     notificationDigestFrequency: NotificationDigestFrequency;
     idleLogoutMinutes: number | null;
     require2faForSensitiveActions: boolean;
@@ -113,6 +122,9 @@ export const USER_SETTINGS_DEFAULTS: UserSettings = {
     pushCalendar: true,
     emailCalendar: true,
     allowDebtReminders: true,
+    receiveExchangesFrom: 'paired',
+    pushExchange: true,
+    emailExchange: false,
     notificationDigestFrequency: 'none',
     idleLogoutMinutes: null,
     require2faForSensitiveActions: false,

@@ -24,7 +24,8 @@ import {
     parseAssetChangedPayload,
     parseLiabilityChangedPayload,
     parsePersonalLoanChangedPayload,
-    parseSharedDebtChangedPayload
+    parseSharedDebtChangedPayload,
+    parseExchangeChangedPayload
 } from '@/features/notifications/normalize';
 import type {
     AppNotification,
@@ -45,7 +46,8 @@ import type {
     AssetChangedPayload,
     LiabilityChangedPayload,
     PersonalLoanChangedPayload,
-    SharedDebtChangedPayload
+    SharedDebtChangedPayload,
+    ExchangeChangedPayload
 } from '@/features/notifications/types';
 import type { NotificationsState } from '@/features/notifications/stores/internal/notifications-state';
 import type { NotificationsNative } from '@/features/notifications/stores/internal/notifications-native';
@@ -86,6 +88,7 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         liabilityChangeListeners,
         personalLoanChangeListeners,
         sharedDebtChangeListeners,
+        exchangeChangeListeners,
         applyUnreadCount,
         upsertItem
     } = state;
@@ -219,6 +222,13 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         const parsed = parseSharedDebtChangedPayload(payload);
         if (!parsed) return;
         sharedDebtChangeListeners.forEach((listener) => listener(parsed));
+    }
+
+    /** Live : fil d’échanges avec une personne (les deux côtés, acteur inclus). */
+    function onExchangeChanged(payload: ExchangeChangedPayload) {
+        const parsed = parseExchangeChangedPayload(payload);
+        if (!parsed) return;
+        exchangeChangeListeners.forEach((listener) => listener(parsed));
     }
 
     /**
@@ -453,6 +463,13 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         };
     }
 
+    function subscribeToExchangeChanged(listener: (payload: ExchangeChangedPayload) => void) {
+        exchangeChangeListeners.add(listener);
+        return () => {
+            exchangeChangeListeners.delete(listener);
+        };
+    }
+
     /** Branche les handlers SignalR sur le hub partagé. */
     function wireHubHandlers() {
         setNotificationsHubHandlers({
@@ -475,6 +492,7 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
             onLiabilityChanged,
             onPersonalLoanChanged,
             onSharedDebtChanged,
+            onExchangeChanged,
             onInboxCleared,
             onSessionEnded: (payload) => onSessionEnded(payload),
             onReconnected,
@@ -524,6 +542,7 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         subscribeToLiabilityChanged,
         subscribeToPersonalLoanChanged,
         subscribeToSharedDebtChanged,
+        subscribeToExchangeChanged,
         subscribeToResync,
         dispatchLocalAccountChanged
     };

@@ -29,7 +29,9 @@ import type {
     PersonalLoanChange,
     PersonalLoanChangedPayload,
     SharedDebtChange,
-    SharedDebtChangedPayload
+    SharedDebtChangedPayload,
+    ExchangeChange,
+    ExchangeChangedPayload
 } from '@/features/notifications/types';
 
 /** Identifiants publics SignalR / metadata (UUID, slug) — refuse vide, espaces, chemins. */
@@ -113,6 +115,7 @@ const SHARED_DEBT_CHANGES = new Set<SharedDebtChange>([
     'sharedDebtRepaymentDeclared',
     'sharedDebtRepaymentContested'
 ]);
+const EXCHANGE_CHANGES = new Set<ExchangeChange>(['exchangeCreated', 'exchangeAcked', 'exchangesCleared']);
 
 /** `accountChanged` qui modifie les placements du compte (opérations, cours). */
 export function isInvestmentAccountChange(change: unknown): boolean {
@@ -333,6 +336,17 @@ export function parseSharedDebtChangedPayload(raw: unknown): SharedDebtChangedPa
     const sharedDebtPublicId = normalizePublicId(payload.sharedDebtPublicId);
     if (!sharedDebtPublicId) return null;
     return { change: change as SharedDebtChange, sharedDebtPublicId };
+}
+
+export function parseExchangeChangedPayload(raw: unknown): ExchangeChangedPayload | null {
+    if (!raw || typeof raw !== 'object') return null;
+    const payload = raw as Record<string, unknown>;
+    const change = typeof payload.change === 'string' ? payload.change.trim() : '';
+    if (!EXCHANGE_CHANGES.has(change as ExchangeChange)) return null;
+    const withUserPublicId = normalizePublicId(payload.withUserPublicId);
+    if (!withUserPublicId) return null;
+    const exchangePublicId = payload.exchangePublicId == null ? null : normalizePublicId(payload.exchangePublicId);
+    return { change: change as ExchangeChange, exchangePublicId: exchangePublicId || null, withUserPublicId };
 }
 
 /** Normalise un item inbox / SignalR (metadata string → objet). */

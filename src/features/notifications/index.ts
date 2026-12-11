@@ -32,6 +32,7 @@ export {
     parseLiabilityChangedPayload,
     parsePersonalLoanChangedPayload,
     parseSharedDebtChangedPayload,
+    parseExchangeChangedPayload,
     isTransactionAccountChange,
     isInvestmentAccountChange,
     getBudgetPublicId,
@@ -84,6 +85,8 @@ export type {
     PersonalLoanChangedPayload,
     SharedDebtChange,
     SharedDebtChangedPayload,
+    ExchangeChange,
+    ExchangeChangedPayload,
     InboxClearedPayload,
     SessionEndedPayload,
     NotificationsListQuery

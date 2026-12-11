@@ -259,6 +259,17 @@ export type SharedDebtChangedPayload = {
     sharedDebtPublicId: string;
 };
 
+/** Payload SignalR `exchangeChanged` — fil d’échanges avec une personne (roadmap Échanges). */
+export type ExchangeChange = 'exchangeCreated' | 'exchangeAcked' | 'exchangesCleared';
+
+export type ExchangeChangedPayload = {
+    change: ExchangeChange;
+    /** Entrée concernée ; null quand tout le fil a changé (blocage). */
+    exchangePublicId: string | null;
+    /** L’autre personne, vue du destinataire du message. */
+    withUserPublicId: string;
+};
+
 export type NotificationsListQuery = {
     page?: number;
     pageSize?: number;

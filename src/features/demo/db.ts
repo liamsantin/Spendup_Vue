@@ -28,6 +28,8 @@ import type { PersonalLoan } from '@/features/personal-loans/types';
 import type { RealEstateCharge, RealEstateMaintenance, RealEstateUnit } from '@/features/real-estate/types';
 import type { SharedDebt } from '@/features/shared-debts/types';
 import { seedFriends, type DemoFriend } from '@/features/demo/friends';
+import { seedDemoExchanges } from '@/features/demo/exchanges';
+import type { ExchangeEntry } from '@/features/exchanges/types';
 import { seedRecurringHousehold } from '@/features/demo/recurring';
 import {
     DEMO_REFERENCE_TAX_YEAR,
@@ -120,6 +122,8 @@ export type DemoDb = {
     liabilities: Liability[];
     personalLoans: PersonalLoan[];
     sharedDebts: SharedDebt[];
+    /** Fil d’échanges (roadmap Échanges), toutes personnes. */
+    exchanges: ExchangeEntry[];
     instruments: Instrument[];
     operations: InvestmentOperation[];
     realEstateUnits: Record<string, RealEstateUnit[]>;
@@ -943,6 +947,7 @@ export function createDemoDb(): DemoDb {
         ],
         ...recurring,
         friendsDirectory,
+        exchanges: seedDemoExchanges(),
         family: seedDemoFamily(),
         legacyDossier: seedDemoLegacyDossier(),
         legacyContacts: seedDemoLegacyContacts(),

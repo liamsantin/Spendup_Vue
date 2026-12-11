@@ -6,6 +6,7 @@ import type { SharedDebt } from '@/features/shared-debts/types';
 import { AppError } from '@/utils/errors/app-error';
 import { createPublicId, demoDb, pageOf } from '@/features/demo/db';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
+import { recordDemoDebtSignal } from '@/features/demo/exchanges';
 
 function round(value: number): number {
     return Math.round(value * 100) / 100;
@@ -727,6 +728,7 @@ function remindShared(id: string) {
     const next = new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
     item.canRemind = false;
     item.nextReminderAt = next;
+    recordDemoDebtSignal('debtReminder', item, item.remainingAmount);
     return item;
 }
 
@@ -738,6 +740,7 @@ function declareShared(id: string, body: unknown) {
     if (item.declaredRepayment) throw new AppError('Un remboursement déclaré attend déjà la réponse de votre contact.', 400);
     if (amount <= 0 || amount > item.remainingAmount) throw new AppError('Le montant déclaré dépasse le restant dû.', 400);
     item.declaredRepayment = { amount, date: String(raw.date ?? stamp().slice(0, 10)), declaredAt: stamp() };
+    recordDemoDebtSignal('repaymentDeclared', item, amount);
     return item;
 }
 
@@ -751,6 +754,7 @@ function confirmShared(id: string) {
 function contestShared(id: string) {
     const item = findShared(id);
     if (!item.declaredRepayment) throw new AppError('Aucun remboursement déclaré n’attend votre réponse.', 400);
+    recordDemoDebtSignal('repaymentContested', item, item.declaredRepayment.amount);
     item.declaredRepayment = null;
     return item;
 }

@@ -3948,7 +3948,8 @@
             "remove": "Rimuovi",
             "block": "Blocca",
             "unblock": "Sblocca",
-            "nickname": "Soprannome"
+            "nickname": "Soprannome",
+            "exchanges": "Scambi"
         },
         "nicknameModal": {
             "title": "Modifica il soprannome",
@@ -4681,7 +4682,9 @@
                 "friendsOfFriends": "Amici di amici",
                 "friends": "Solo amici",
                 "nobody": "Nessuno"
-            }
+            },
+            "receiveExchanges": "Ricevere invii",
+            "receiveExchangesHint": "I suoi amici e i membri della sua economia domestica possono inviarle un file, una scheda o un modello. Niente entra senza il suo consenso."
         },
         "accountExport": {
             "title": "Esportare i miei dati",
@@ -4736,7 +4739,9 @@
                 "none": "Disattivato",
                 "daily": "Giornaliero",
                 "weekly": "Settimanale"
-            }
+            },
+            "emailExchange": "Scambi: invio ricevuto",
+            "pushExchange": "Scambi: invii ricevuti e risposte"
         },
         "regional": {
             "title": "Regione",
@@ -8246,6 +8251,67 @@
         },
         "prefill": {
             "retirementProfile": "Previdenza (AVS, LPP, 3a)"
+        }
+    },
+    "exchanges": {
+        "title": "Scambi",
+        "subtitle": "Promemoria, rimborsi e invii tra di voi",
+        "notFound": "Questa persona non è né un amico né un membro della sua economia domestica.",
+        "empty": "Nessuno scambio negli ultimi giorni.",
+        "loadMore": "Mostra altro",
+        "badge": "{count} elemento/i attendono la sua risposta",
+        "header": {
+            "relation": {
+                "friend": "Amico",
+                "household": "Economia domestica"
+            },
+            "readOnly": "Sola lettura",
+            "owesMe": "Le deve {amount}",
+            "iOwe": "Lei deve {amount}",
+            "settled": "Conti in pari",
+            "noOpenDebt": "Nessun debito aperto",
+            "shares": "Nessuna condivisione | 1 condivisione | {count} condivisioni",
+            "ephemeral": "Gli scambi vengono cancellati dopo {days} giorni."
+        },
+        "entry": {
+            "debtReminder": {
+                "sent": "Ha inviato un promemoria a {name}: {amount}, {label}.",
+                "received": "Piccolo promemoria da {name}: {amount}, {label}."
+            },
+            "repaymentDeclared": {
+                "sent": "Ha dichiarato di aver rimborsato {amount} a {name} ({label}).",
+                "received": "{name} dice di averle rimborsato {amount} ({label})."
+            },
+            "repaymentContested": {
+                "sent": "Ha indicato a {name} di non aver ricevuto {amount} ({label}).",
+                "received": "{name} non ha ricevuto il suo rimborso di {amount} ({label})."
+            },
+            "file": {
+                "sent": "Ha inviato un file a {name}.",
+                "received": "{name} le ha inviato un file."
+            },
+            "tier": {
+                "sent": "Ha inviato una scheda contatto a {name}.",
+                "received": "{name} le ha inviato una scheda contatto."
+            },
+            "categoryTemplate": {
+                "sent": "Ha inviato un modello di categorie a {name}.",
+                "received": "{name} le ha inviato un modello di categorie."
+            },
+            "budgetTemplate": {
+                "sent": "Ha inviato un modello di budget a {name}.",
+                "received": "{name} le ha inviato un modello di budget."
+            }
+        },
+        "ack": {
+            "label": "Rispondere",
+            "values": {
+                "received": "Ricevuto",
+                "thanks": "Grazie",
+                "onIt": "Me ne occupo"
+            },
+            "replied": "{name} ha risposto: {ack}",
+            "mine": "La sua risposta: {ack}"
         }
     }
 }

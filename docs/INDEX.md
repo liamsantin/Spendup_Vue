@@ -47,6 +47,7 @@
 | Investments    | [`features/investments/contract.md`](features/investments/contract.md)                   |
 | Liabilities    | [`features/liabilities/contract.md`](features/liabilities/contract.md)                   |
 | Personal loans | [`features/personal-loans/contract.md`](features/personal-loans/contract.md)             |
+| Exchanges      | [`features/exchanges/contract.md`](features/exchanges/contract.md)                       |
 | Shared debts   | [`features/shared-debts/contract.md`](features/shared-debts/contract.md)                 |
 | Net worth      | [`features/net-worth/contract.md`](features/net-worth/contract.md)                       |
 | Legacy         | [`features/legacy/contract.md`](features/legacy/contract.md)                             |

@@ -14,6 +14,14 @@ const visibilityItems = computed(() => [
     { title: t('userSettings.privacy.visibility.private'), value: 'private' }
 ]);
 
+/** `receiveExchangesFrom` : interrupteur sur `paired` (amis et foyer) / `nobody`. */
+const receiveExchanges = computed({
+    get: () => draft.value.receiveExchangesFrom !== 'nobody',
+    set: (enabled: boolean | null) => {
+        draft.value.receiveExchangesFrom = enabled ? 'paired' : 'nobody';
+    }
+});
+
 const friendRequestItems = computed(() => [
     { title: t('userSettings.privacy.friendRequests.everyone'), value: 'everyone' },
     { title: t('userSettings.privacy.friendRequests.friendsOfFriends'), value: 'friends_of_friends' },
@@ -87,6 +95,17 @@ const friendRequestItems = computed(() => [
                         <p class="su-switch-row__hint">{{ t('userSettings.privacy.allowDebtRemindersHint') }}</p>
                     </div>
                     <AppSwitch id="pref-debt-reminders" v-model="draft.allowDebtReminders" />
+                </div>
+            </div>
+            <div class="is-full">
+                <div class="su-switch-row">
+                    <div class="su-switch-row__text">
+                        <label class="su-switch-row__label" for="pref-receive-exchanges">{{
+                            t('userSettings.privacy.receiveExchanges')
+                        }}</label>
+                        <p class="su-switch-row__hint">{{ t('userSettings.privacy.receiveExchangesHint') }}</p>
+                    </div>
+                    <AppSwitch id="pref-receive-exchanges" v-model="receiveExchanges" />
                 </div>
             </div>
         </div>

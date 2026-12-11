@@ -22,6 +22,7 @@ import { invalidPlanningFields } from '@/features/user-settings/planning';
 import type { UserSettings } from '@/features/user-settings/types';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
 import { mortgageRemainingFor, routeWealth } from '@/features/demo/wealth';
+import { routeExchanges } from '@/features/demo/exchanges';
 import { routeTax } from '@/features/demo/tax';
 import { routeCalendar } from '@/features/demo/calendar';
 import { routeFamily } from '@/features/demo/family';
@@ -215,6 +216,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (imports) return imports;
     const wealth = routeWealth(method, path, query, body);
     if (wealth) return wealth;
+    const exchanges = routeExchanges(method, path, query, body);
+    if (exchanges) return exchanges;
     const filesResult = dispatchFiles(method, path, query, body);
     if (filesResult) return filesResult;
     const friends = dispatchFriends(method, path, query, body);

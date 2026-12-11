@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest';
+import { exchangeBadgeCount, exchangeEntryMessageKey, exchangeRelationKeys, mergeExchangeEntries } from '@/features/exchanges/format';
+import type { ExchangeEntry, ExchangePerson } from '@/features/exchanges/types';
+
+const entry = (publicId: string, createdAt: string): ExchangeEntry => ({
+    publicId,
+    kind: 'debtReminder',
+    status: 'sent',
+    direction: 'received',
+    withUserPublicId: 'U1',
+    note: null,
+    debt: null,
+    ack: null,
+    ackAt: null,
+    canAck: true,
+    createdAt,
+    respondedAt: null,
+    expiresAt: null,
+    erasesAt: createdAt
+});
+
+describe('exchanges/format', () => {
+    it('compte la pastille et la clé de texte', () => {
+        expect(exchangeBadgeCount(null)).toBe(0);
+        expect(exchangeBadgeCount({ userPublicId: 'U1', pendingCount: 2, repaymentsToConfirm: 1 })).toBe(3);
+        expect(exchangeEntryMessageKey({ kind: 'repaymentDeclared', direction: 'sent' })).toBe('exchanges.entry.repaymentDeclared.sent');
+    });
+
+    it('donne le lien affiché', () => {
+        const base = {
+            publicId: 'U1',
+            username: 'u',
+            firstName: null,
+            name: null,
+            profilePicture: null,
+            nickname: null,
+            canExchange: true
+        };
+        expect(exchangeRelationKeys({ ...base, isFriend: true, isHouseholdMember: true } as ExchangePerson)).toEqual([
+            'friend',
+            'household'
+        ]);
+        expect(exchangeRelationKeys({ ...base, isFriend: false, isHouseholdMember: false } as ExchangePerson)).toEqual([]);
+    });
+
+    it('fusionne sans doublon, plus récent d’abord', () => {
+        const merged = mergeExchangeEntries(
+            [entry('A', '2026-12-01T10:00:00Z'), entry('B', '2026-11-30T10:00:00Z')],
+            [entry('B', '2026-11-30T10:00:00Z'), entry('C', '2026-12-02T10:00:00Z')]
+        );
+        expect(merged.map((e) => e.publicId)).toEqual(['C', 'A', 'B']);
+    });
+});

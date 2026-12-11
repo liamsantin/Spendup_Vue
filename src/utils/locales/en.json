@@ -3939,7 +3939,8 @@
             "remove": "Remove",
             "block": "Block",
             "unblock": "Unblock",
-            "nickname": "Nickname"
+            "nickname": "Nickname",
+            "exchanges": "Exchanges"
         },
         "nicknameModal": {
             "title": "Edit nickname",
@@ -4672,7 +4673,9 @@
                 "friendsOfFriends": "Friends of friends",
                 "friends": "Friends only",
                 "nobody": "Nobody"
-            }
+            },
+            "receiveExchanges": "Receive items",
+            "receiveExchangesHint": "Your friends and household members can send you a file, a contact card or a template. Nothing comes in without your consent."
         },
         "accountExport": {
             "title": "Export my data",
@@ -4727,7 +4730,9 @@
                 "none": "Off",
                 "daily": "Daily",
                 "weekly": "Weekly"
-            }
+            },
+            "emailExchange": "Exchanges: item received",
+            "pushExchange": "Exchanges: items received and replies"
         },
         "regional": {
             "title": "Regional",
@@ -8213,6 +8218,67 @@
         },
         "prefill": {
             "retirementProfile": "Pension (AHV, BVG, 3a)"
+        }
+    },
+    "exchanges": {
+        "title": "Exchanges",
+        "subtitle": "Reminders, repayments and items between you",
+        "notFound": "This person is neither a friend nor a member of your household.",
+        "empty": "Nothing exchanged in the last days.",
+        "loadMore": "Show more",
+        "badge": "{count} item(s) await your reply",
+        "header": {
+            "relation": {
+                "friend": "Friend",
+                "household": "Household"
+            },
+            "readOnly": "Read only",
+            "owesMe": "Owes you {amount}",
+            "iOwe": "You owe {amount}",
+            "settled": "All square",
+            "noOpenDebt": "No open debt",
+            "shares": "No share | 1 share | {count} shares",
+            "ephemeral": "Exchanges are erased after {days} days."
+        },
+        "entry": {
+            "debtReminder": {
+                "sent": "You reminded {name}: {amount}, {label}.",
+                "received": "Friendly reminder from {name}: {amount}, {label}."
+            },
+            "repaymentDeclared": {
+                "sent": "You declared repaying {amount} to {name} ({label}).",
+                "received": "{name} says they repaid you {amount} ({label})."
+            },
+            "repaymentContested": {
+                "sent": "You told {name} you did not receive {amount} ({label}).",
+                "received": "{name} did not receive your repayment of {amount} ({label})."
+            },
+            "file": {
+                "sent": "You sent a file to {name}.",
+                "received": "{name} sent you a file."
+            },
+            "tier": {
+                "sent": "You sent a contact card to {name}.",
+                "received": "{name} sent you a contact card."
+            },
+            "categoryTemplate": {
+                "sent": "You sent a category template to {name}.",
+                "received": "{name} sent you a category template."
+            },
+            "budgetTemplate": {
+                "sent": "You sent a budget template to {name}.",
+                "received": "{name} sent you a budget template."
+            }
+        },
+        "ack": {
+            "label": "Reply",
+            "values": {
+                "received": "Received",
+                "thanks": "Thanks",
+                "onIt": "On it"
+            },
+            "replied": "{name} replied: {ack}",
+            "mine": "Your reply: {ack}"
         }
     }
 }
