@@ -157,7 +157,11 @@ describe('exchanges-store', () => {
 
         api.accept.mockResolvedValueOnce({ ...received, status: 'accepted', canAccept: false, copiedRefPublicId: 'FCOPY' });
         await store.accept('R1');
+        expect(api.accept).toHaveBeenLastCalledWith('R1', undefined);
         expect(store.thread?.items.find((e) => e.publicId === 'R1')).toMatchObject({ status: 'accepted', copiedRefPublicId: 'FCOPY' });
+        api.accept.mockResolvedValueOnce({ ...received, status: 'accepted', canAccept: false, copiedRefPublicId: null });
+        await store.accept('R1', 'skip');
+        expect(api.accept).toHaveBeenLastCalledWith('R1', 'skip');
 
         api.refuse.mockRejectedValueOnce(new AppError('Cet envoi n’attend plus de réponse.', 400));
         await expect(store.refuse('R1')).rejects.toThrow(/attend plus/);

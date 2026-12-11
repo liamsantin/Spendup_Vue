@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { useDisplay } from 'vuetify';
-import { ArrowLeftIcon, FileExportIcon, PencilIcon, PlusIcon } from 'vue-tabler-icons';
+import { ArrowLeftIcon, FileExportIcon, PencilIcon, PlusIcon, SendIcon } from 'vue-tabler-icons';
 import AppBoard from '@/components/shared/board/AppBoard.vue';
 import AppBoardSearch from '@/components/shared/board/AppBoardSearch.vue';
 import { useBoardSearch } from '@/components/shared/board/useBoardSearch';
@@ -26,6 +26,7 @@ import {
 } from '@/features/tiers';
 import type { TierNature } from '@/features/tiers/types';
 import TierCreateMenu from '@/features/tiers/components/TierCreateMenu.vue';
+import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 import TierDetail, { type TierDetailTab } from '@/features/tiers/components/TierDetail.vue';
 import { TIER_NATURE_ICONS, TIER_NATURE_TONES } from '@/features/tiers/natureUi';
 import { TIERS_PATH, tierPublicIdFromPath } from '@/features/tiers/paths';
@@ -40,6 +41,8 @@ const directoryRef = ref<{ openCreate: (nature?: TierNature | null) => void; exp
 /* ── fiche d’un tiers : `/app/gestion/tiers/:publicId`, onglets `?tab=` ── */
 const DETAIL_TABS: TierDetailTab[] = ['informations', 'transactions', 'attachments'];
 const detailRef = ref<{ openEdit: () => void } | null>(null);
+/** « Envoyer à… » : une copie de la fiche, remise si l’autre accepte (roadmap Échanges, phase 4). */
+const sendOpen = ref(false);
 const notFound = ref(false);
 
 const detailId = computed(() => tierPublicIdFromPath(route.path));
@@ -182,6 +185,10 @@ function onCreate(nature?: TierNature) {
                 <PencilIcon :size="16" stroke-width="1.6" />
                 {{ t('tiersPage.actions.edit') }}
             </button>
+            <button v-if="!notFound && detailTier" type="button" class="su-btn" data-test="tier-send" @click="sendOpen = true">
+                <SendIcon :size="16" stroke-width="1.6" />
+                {{ t('tiersPage.actions.send') }}
+            </button>
         </template>
 
         <template #hero-extra>
@@ -207,6 +214,7 @@ function onCreate(nature?: TierNature) {
             <button type="button" class="su-link tiers-page__back" @click="backToList">{{ t('tiersPage.detail.backToList') }}</button>
         </div>
         <TierDetail v-else ref="detailRef" :tier-public-id="detailId" :tab="activeDetailTab" @not-found="notFound = true" />
+        <ExchangeSendModal v-if="detailTier" v-model="sendOpen" :tier="detailTier" />
     </AppPageShell>
 
     <!-- ── liste ── -->

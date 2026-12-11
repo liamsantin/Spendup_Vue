@@ -2,17 +2,18 @@
 /** Une entrée du fil : signe de dette (rappel, déclaration, contestation) ou envoi, avec l’accusé du destinataire. */
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { AlertTriangleIcon, BellRingingIcon, CashIcon, FileIcon, MailIcon } from 'vue-tabler-icons';
+import { AddressBookIcon, AlertTriangleIcon, BellRingingIcon, CashIcon, FileIcon, MailIcon } from 'vue-tabler-icons';
 import { formatSharedDebtAmount } from '@/features/shared-debts/format';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import { fileSizeParts } from '@/features/files/format';
+import { tierDetailPath } from '@/features/tiers/paths';
 import { exchangeEntryMessageKey, exchangeStatusKey } from '@/features/exchanges/format';
-import { EXCHANGE_ACKS, type ExchangeAck, type ExchangeEntry } from '@/features/exchanges/types';
+import { EXCHANGE_ACKS, type ExchangeAck, type ExchangeEntry, type ExchangeOnDuplicate } from '@/features/exchanges/types';
 
 const props = defineProps<{ entry: ExchangeEntry; personName: string; acting?: boolean }>();
 const emit = defineEmits<{
     ack: [value: ExchangeAck | null];
-    accept: [];
+    accept: [onDuplicate?: ExchangeOnDuplicate];
     refuse: [];
     withdraw: [];
     preview: [];
@@ -29,6 +30,8 @@ const icon = computed(() => {
             return AlertTriangleIcon;
         case 'file':
             return FileIcon;
+        case 'tier':
+            return AddressBookIcon;
         default:
             return MailIcon;
     }
@@ -46,6 +49,24 @@ const fileLine = computed(() => {
     const size = fileSizeParts(file.sizeBytes);
     return `${file.name} · ${file.extension.toUpperCase()} · ${t(`filesPage.size.${size.unit}`, { n: size.n })}`;
 });
+
+/** Lignes de la fiche tiers reçue ou envoyée : nature, contacts, IBAN, don. */
+const tierFacts = computed(() => {
+    const tier = props.entry.tier;
+    if (!tier) return [];
+    const facts: { id: string; label: string; value: string }[] = [
+        { id: 'nature', label: t('exchanges.tier.nature'), value: t(`tiersPage.natures.${tier.nature}`) }
+    ];
+    if (tier.email) facts.push({ id: 'email', label: t('exchanges.tier.email'), value: tier.email });
+    if (tier.phone) facts.push({ id: 'phone', label: t('exchanges.tier.phone'), value: tier.phone });
+    if (tier.website) facts.push({ id: 'website', label: t('exchanges.tier.website'), value: tier.website });
+    if (tier.iban) facts.push({ id: 'iban', label: t('exchanges.tier.iban'), value: tier.iban });
+    if (tier.donationEligible) facts.push({ id: 'donation', label: t('exchanges.tier.donation'), value: t('common.yes') });
+    return facts;
+});
+
+/** Le destinataire a déjà un tiers à ce nom : il choisit entre « Nom (2) » et ne rien créer. */
+const askDuplicate = computed(() => props.entry.kind === 'tier' && !!props.entry.tier?.nameTaken);
 
 const statusLabel = computed(() => {
     const key = exchangeStatusKey(props.entry);
@@ -69,6 +90,20 @@ function toggle(value: ExchangeAck) {
         <div class="exchange-entry__body">
             <p class="exchange-entry__text">{{ message }}</p>
             <p v-if="fileLine" class="exchange-entry__file">{{ fileLine }}</p>
+            <div v-if="entry.tier" class="exchange-entry__tier">
+                <p class="exchange-entry__file">{{ entry.tier.name }}</p>
+                <dl class="exchange-entry__facts">
+                    <template v-for="fact in tierFacts" :key="fact.id">
+                        <dt>{{ fact.label }}</dt>
+                        <dd>{{ fact.value }}</dd>
+                    </template>
+                </dl>
+                <p v-if="entry.tier.notes" class="exchange-entry__tier-notes">{{ entry.tier.notes }}</p>
+                <p v-if="entry.tier.protectedOmitted" class="exchange-entry__status">{{ t('exchanges.tier.protectedOmitted') }}</p>
+                <p v-if="entry.canAccept && askDuplicate" class="exchange-entry__status">
+                    {{ t('exchanges.tier.nameTaken', { name: entry.tier.name }) }}
+                </p>
+            </div>
             <p v-if="entry.note" class="exchange-entry__note">« {{ entry.note }} »</p>
             <p v-if="statusLabel" class="exchange-entry__status">{{ statusLabel }}</p>
             <p v-else-if="waiting" class="exchange-entry__status">{{ t('exchanges.status.waiting', { name: personName }) }}</p>
@@ -83,7 +118,15 @@ function toggle(value: ExchangeAck) {
                     >
                         {{ t('exchanges.actions.preview') }}
                     </button>
-                    <button type="button" class="su-btn su-btn--ink" :disabled="acting" @click="emit('accept')">
+                    <template v-if="askDuplicate">
+                        <button type="button" class="su-btn su-btn--ink" :disabled="acting" @click="emit('accept', 'rename')">
+                            {{ t('exchanges.tier.rename') }}
+                        </button>
+                        <button type="button" class="su-btn su-btn--ghost" :disabled="acting" @click="emit('accept', 'skip')">
+                            {{ t('exchanges.tier.skip') }}
+                        </button>
+                    </template>
+                    <button v-else type="button" class="su-btn su-btn--ink" :disabled="acting" @click="emit('accept')">
                         {{ t('exchanges.actions.accept') }}
                     </button>
                     <button type="button" class="su-btn su-btn--ghost" :disabled="acting" @click="emit('refuse')">
@@ -96,6 +139,13 @@ function toggle(value: ExchangeAck) {
             </div>
             <RouterLink v-if="entry.copiedRefPublicId && entry.kind === 'file'" class="exchange-entry__link" to="/app/gestion/files">
                 {{ t('exchanges.actions.openFiles') }}
+            </RouterLink>
+            <RouterLink
+                v-if="entry.copiedRefPublicId && entry.kind === 'tier'"
+                class="exchange-entry__link"
+                :to="tierDetailPath(entry.copiedRefPublicId)"
+            >
+                {{ t('exchanges.actions.openTier') }}
             </RouterLink>
             <p class="exchange-entry__meta">
                 <time :datetime="entry.createdAt">{{ formatDate(entry.createdAt) }}</time>
@@ -176,6 +226,29 @@ function toggle(value: ExchangeAck) {
 .exchange-entry__file {
     margin: 4px 0 0;
     font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.exchange-entry__facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 12px;
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+}
+
+.exchange-entry__facts dt {
+    color: var(--t-gray-ink, inherit);
+}
+
+.exchange-entry__facts dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.exchange-entry__tier-notes {
+    margin: 4px 0 0;
+    white-space: pre-line;
     overflow-wrap: anywhere;
 }
 

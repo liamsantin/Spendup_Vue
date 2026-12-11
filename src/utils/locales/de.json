@@ -2438,6 +2438,7 @@
             "filter": "Filter",
             "create": "Hinzufügen",
             "export": "Exportieren",
+            "send": "Senden an…",
             "edit": "Bearbeiten",
             "delete": "Löschen",
             "seeTransactions": "Transaktionen anzeigen",
@@ -8315,7 +8316,18 @@
             "note": "Notiz (optional)",
             "warning": "Eine Kopie wird übergeben. Nach der Annahme können Sie sie nicht zurücknehmen.",
             "submit": "Senden",
-            "fromThread": "Datei senden",
+            "fromThread": "Senden…",
+            "titleTier": "Partner senden",
+            "what": "Was senden",
+            "objects": {
+                "file": "Eine Datei",
+                "tier": "Einen Partner"
+            },
+            "tier": "Partner",
+            "tierFixed": "Partner: {name}",
+            "noTier": "Kein Partner zum Senden.",
+            "includeNote": "Notiz des Partners mitsenden",
+            "tierHint": "Gesendet werden: Name, Art, Kontaktdaten, IBAN und Spendenangabe. Keine Kategorie, Regel oder Transaktion. Durch den Tresor geschützte Felder bleiben bei Ihnen.",
             "kinds": {
                 "friend": "Freund",
                 "member": "Haushalt",
@@ -8327,11 +8339,14 @@
             "accept": "Annehmen",
             "refuse": "Ablehnen",
             "withdraw": "Zurückziehen",
+            "openTier": "Partner öffnen",
             "openFiles": "In meinen Dateien ansehen"
         },
         "status": {
             "waiting": "Warten auf die Antwort von {name}.",
             "accepted": {
+                "receivedTier": "Sie haben angenommen. Die Karte ist bei Ihren Partnern.",
+                "receivedTierSkipped": "Sie haben angenommen, ohne etwas zu erstellen: Sie hatten diesen Partner bereits.",
                 "sent": "{name} hat angenommen.",
                 "received": "Sie haben angenommen. Die Kopie ist in Ihren Dateien."
             },
@@ -8347,6 +8362,18 @@
                 "sent": "{name} hat nicht geantwortet. Die Sendung ist abgelaufen.",
                 "received": "Ohne Antwort abgelaufen."
             }
+        },
+        "tier": {
+            "nature": "Art",
+            "email": "E-Mail",
+            "phone": "Telefon",
+            "website": "Website",
+            "iban": "IBAN",
+            "donation": "Abzugsfähige Spenden",
+            "protectedOmitted": "Einige durch den Tresor des Absenders geschützte Angaben wurden nicht gesendet.",
+            "nameTaken": "Sie haben bereits einen Partner «{name}».",
+            "rename": "Unter anderem Namen hinzufügen",
+            "skip": "Nichts erstellen"
         },
         "ack": {
             "label": "Antworten",

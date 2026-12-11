@@ -17,18 +17,21 @@ export type {
     ExchangeEntry,
     ExchangeFile,
     ExchangeKind,
+    ExchangeOnDuplicate,
     ExchangePendingItem,
     ExchangePendingList,
     ExchangePerson,
+    ExchangeSendKind,
     ExchangeStatus,
     ExchangeSummary,
     ExchangeSummaryItem,
     ExchangeThread,
+    ExchangeTier,
     SendExchangeRequest
 } from '@/features/exchanges/types';
-export { EXCHANGE_NOTE_MAX } from '@/features/exchanges/types';
+export { EXCHANGE_NOTE_MAX, EXCHANGE_SEND_KINDS } from '@/features/exchanges/types';
 export { EXCHANGE_ACKS, EXCHANGE_KINDS, EXCHANGE_STATUSES, EXCHANGE_THREAD_PAGE_SIZE } from '@/features/exchanges/types';
 export { default as ExchangeThreadView } from '@/features/exchanges/components/ExchangeThreadView.vue';
 export { default as ExchangePersonHeader } from '@/features/exchanges/components/ExchangePersonHeader.vue';
 export { default as ExchangeEntryItem } from '@/features/exchanges/components/ExchangeEntryItem.vue';
-export { default as ExchangeSendFileModal } from '@/features/exchanges/components/ExchangeSendFileModal.vue';
+export { default as ExchangeSendModal } from '@/features/exchanges/components/ExchangeSendModal.vue';

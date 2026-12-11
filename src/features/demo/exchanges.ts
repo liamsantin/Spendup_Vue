@@ -3,6 +3,7 @@ import type {
     ExchangeEntry,
     ExchangeKind,
     ExchangePendingList,
+    ExchangeTier,
     ExchangePerson,
     ExchangeThread
 } from '@/features/exchanges/types';
@@ -13,6 +14,8 @@ import { AppError } from '@/utils/errors/app-error';
 import { createPublicId, demoDb, pageOf } from '@/features/demo/db';
 import { findDemoFile, uploadDemoFile } from '@/features/demo/files';
 import { textPdf } from '@/features/demo/ocr-samples/pdf-writer';
+import { isCipher } from '@/features/vault/crypto';
+import type { Tier } from '@/features/tiers/types';
 
 /** Durée de vie d’une entrée du fil (roadmap Échanges, D7). */
 const RETENTION_DAYS = 30;
@@ -25,6 +28,10 @@ const ok = (body: unknown): Result => ({ status: 200, body });
 const SEED_FILE_ID = 'EXCMARCFILE';
 /** Dates écrites au jour de référence de la démo (14 novembre) : le glissement des mois les garde cohérentes. */
 const SEED_FILE_SENT_AT = '2026-11-13T17:30:00.000Z';
+
+/** Fiche tiers de démo en attente (phase 4) : Chloé, amie et membre du foyer, vous envoie son garagiste. */
+const SEED_TIER_ID = 'EXCCHLOTIER';
+const SEED_TIER_SENT_AT = '2026-11-12T09:15:00.000Z';
 
 function seedTicketPdf(): Uint8Array {
     return textPdf([
@@ -51,7 +58,7 @@ function seedTicketPdf(): Uint8Array {
 
 /**
  * Fil de démo : Marc a déclaré avoir remboursé 20 CHF du restaurant (même dette que `SHDMARC`)
- * et vous a envoyé le ticket, en attente de votre réponse.
+ * et vous a envoyé le ticket, en attente de votre réponse ; Chloé (amie et membre du foyer) vous a envoyé son garagiste.
  */
 export function seedDemoExchanges(): ExchangeEntry[] {
     const end = new Date(Date.parse(SEED_FILE_SENT_AT) + RETENTION_DAYS * DAY_MS).toISOString();
@@ -77,6 +84,37 @@ export function seedDemoExchanges(): ExchangeEntry[] {
                 mimeType: 'application/pdf',
                 sizeBytes: seedTicketPdf().length,
                 documentDate: null
+            },
+            copiedRefPublicId: null,
+            canAccept: true,
+            canWithdraw: false
+        },
+        {
+            publicId: SEED_TIER_ID,
+            kind: 'tier',
+            status: 'pending',
+            direction: 'received',
+            withUserPublicId: 'FRDCHLO',
+            note: 'Mon garagiste, très correct pour les pneus.',
+            debt: null,
+            ack: null,
+            ackAt: null,
+            canAck: false,
+            createdAt: SEED_TIER_SENT_AT,
+            respondedAt: null,
+            expiresAt: new Date(Date.parse(SEED_TIER_SENT_AT) + RETENTION_DAYS * DAY_MS).toISOString(),
+            erasesAt: new Date(Date.parse(SEED_TIER_SENT_AT) + RETENTION_DAYS * DAY_MS).toISOString(),
+            tier: {
+                name: 'Garage du Lac',
+                nature: 'company',
+                email: 'atelier@garagedulac.ch',
+                phone: '+41 21 555 12 34',
+                website: 'https://garagedulac.ch/',
+                iban: null,
+                donationEligible: false,
+                notes: 'Demander Luca.',
+                protectedOmitted: false,
+                nameTaken: false
             },
             copiedRefPublicId: null,
             canAccept: true,
@@ -158,12 +196,20 @@ function isOpen(entry: ExchangeEntry) {
     return entry.status === 'pending';
 }
 
+/** Un tiers personnel porte déjà ce nom (casse ignorée), comme `TierRules.EnsureNameAvailableAsync`. */
+function tierNameTaken(name: string): boolean {
+    const key = name.trim().toLowerCase();
+    return demoDb().tiers.some((tier) => !tier.isFamily && tier.name.trim().toLowerCase() === key);
+}
+
 /** Comme `ExchangeProjection.ToResponse` : droits recalculés à chaque lecture. */
 function view(entry: ExchangeEntry, pairValid: boolean): ExchangeEntry {
     const received = entry.direction === 'received';
     const signalKind = entry.kind === 'debtReminder' || entry.kind === 'repaymentDeclared' || entry.kind === 'repaymentContested';
+    const tier = entry.tier ? { ...entry.tier, nameTaken: received && isOpen(entry) && tierNameTaken(entry.tier.name) } : entry.tier;
     return {
         ...entry,
+        tier,
         canAck: received && signalKind && pairValid,
         canAccept: received && isOpen(entry) && pairValid,
         canWithdraw: !received && isOpen(entry)
@@ -255,24 +301,66 @@ function content(exchangePublicId: string): Blob {
     throw new AppError('Contenu de l’envoi introuvable.', 404);
 }
 
+/** Instantané d’un tiers, comme `ExchangeProjection.TierPayload` : un champ chiffré par le Coffre ne part pas. */
+function tierSnapshot(tier: Tier, includeNote: boolean): ExchangeTier {
+    let protectedOmitted = false;
+    const plain = (value: string | null | undefined) => {
+        const text = value?.trim();
+        if (!text) return null;
+        if (isCipher(text)) {
+            protectedOmitted = true;
+            return null;
+        }
+        return text;
+    };
+    const snapshot = {
+        name: tier.name,
+        nature: tier.nature,
+        email: plain(tier.email),
+        phone: plain(tier.phone),
+        website: plain(tier.website),
+        iban: plain(tier.iban),
+        donationEligible: tier.donationEligible === true,
+        notes: includeNote ? plain(tier.notes) : null
+    };
+    return { ...snapshot, protectedOmitted, nameTaken: false };
+}
+
 function send(body: unknown): ExchangeEntry {
     const raw = (body ?? {}) as Record<string, unknown>;
-    if (raw.kind !== 'file') throw new AppError('Ce type d’envoi n’est pas encore disponible.', 400);
+    if (raw.kind !== 'file' && raw.kind !== 'tier') throw new AppError('Ce type d’envoi n’est pas encore disponible.', 400);
     const to = person(String(raw.recipientUserPublicId ?? ''));
     if (!to?.canExchange) throw new AppError('Personne introuvable.', 404);
-    const file = findDemoFile(String(raw.filePublicId ?? ''));
-    if (!isSendableFile(file)) throw new AppError('Ce fichier ne peut pas être envoyé.', 400);
     const note = typeof raw.note === 'string' && raw.note.trim() ? raw.note.trim() : null;
     if (note && note.length > EXCHANGE_NOTE_MAX) throw new AppError(`La note ne doit pas dépasser ${EXCHANGE_NOTE_MAX} caractères.`, 400);
+    if (raw.kind === 'tier') {
+        const source = demoDb().tiers.find((tier) => tier.publicId === String(raw.tierPublicId ?? ''));
+        if (!source) throw new AppError('Tier introuvable.', 404);
+        return pushSent(to.publicId, note, { kind: 'tier', tier: tierSnapshot(source, raw.includeNote === true) });
+    }
+    const file = findDemoFile(String(raw.filePublicId ?? ''));
+    if (!isSendableFile(file)) throw new AppError('Ce fichier ne peut pas être envoyé.', 400);
+    return pushSent(to.publicId, note, {
+        kind: 'file',
+        file: {
+            name: file.nameOriginal,
+            extension: file.extension,
+            mimeType: file.mimeType,
+            sizeBytes: file.sizeBytes,
+            documentDate: file.documentDate
+        }
+    });
+}
 
+function pushSent(withUserPublicId: string, note: string | null, object: Pick<ExchangeEntry, 'kind' | 'file' | 'tier'>): ExchangeEntry {
     const now = new Date();
     const end = new Date(now.getTime() + RETENTION_DAYS * DAY_MS).toISOString();
     const entry: ExchangeEntry = {
         publicId: createPublicId(),
-        kind: 'file',
+        ...object,
         status: 'pending',
         direction: 'sent',
-        withUserPublicId: to.publicId,
+        withUserPublicId,
         note,
         debt: null,
         ack: null,
@@ -282,27 +370,68 @@ function send(body: unknown): ExchangeEntry {
         respondedAt: null,
         expiresAt: end,
         erasesAt: end,
-        file: {
-            name: file.nameOriginal,
-            extension: file.extension,
-            mimeType: file.mimeType,
-            sizeBytes: file.sizeBytes,
-            documentDate: file.documentDate
-        },
         copiedRefPublicId: null
     };
     demoDb().exchanges.unshift(entry);
     return view(entry, true);
 }
 
-/** Acceptation : la copie entre dans « Mes fichiers » ; refus et retrait ferment l’envoi. */
-function close(exchangePublicId: string, action: 'accept' | 'refuse' | 'withdraw'): ExchangeEntry {
+/** Premier « Nom (n) » libre, comme l’acceptation côté API. */
+function freeTierName(name: string): string {
+    for (let n = 2; n <= 99; n++) {
+        const candidate = `${name} (${n})`;
+        if (!tierNameTaken(candidate)) return candidate;
+    }
+    throw new AppError('Vous avez déjà trop de tiers à ce nom.', 400);
+}
+
+/** Copie d’une fiche tiers acceptée : tiers personnel sans rôle, catégorie ni lien ; null avec « ne rien créer ». */
+function acceptTier(entry: ExchangeEntry, onDuplicate: unknown): string | null {
+    const card = entry.tier;
+    if (!card) throw new AppError('Contenu de l’envoi introuvable.', 404);
+    if (onDuplicate != null && onDuplicate !== 'rename' && onDuplicate !== 'skip')
+        throw new AppError('Choix inconnu pour un tiers déjà présent (rename, skip).', 400);
+    let name = card.name;
+    if (tierNameTaken(name)) {
+        if (onDuplicate === 'skip') return null;
+        if (onDuplicate !== 'rename')
+            throw new AppError('Vous avez déjà un tiers à ce nom. Choisissez de le renommer ou de ne rien créer.', 400);
+        name = freeTierName(name);
+    }
+    const created: Tier = {
+        publicId: createPublicId(),
+        name,
+        nature: card.nature,
+        email: card.email,
+        phone: card.phone,
+        website: card.website,
+        iban: card.iban,
+        notes: card.notes,
+        roles: [],
+        person: null,
+        company: null,
+        organization: null,
+        bank: null,
+        donationEligible: card.donationEligible,
+        isFamily: false,
+        createdAt: new Date().toISOString(),
+        updatedAt: null
+    };
+    demoDb().tiers.unshift(created);
+    return created.publicId;
+}
+
+/** Acceptation : la copie entre dans « Mes fichiers » ou « Tiers » ; refus et retrait ferment l’envoi. */
+function close(exchangePublicId: string, action: 'accept' | 'refuse' | 'withdraw', body?: unknown): ExchangeEntry {
     const entry = findEntry(exchangePublicId);
     const expected = action === 'withdraw' ? 'sent' : 'received';
     if (entry.direction !== expected) throw new AppError('Échange introuvable.', 404);
     if (!isOpen(entry)) throw new AppError('Cet envoi n’attend plus de réponse.', 400);
     const pairValid = !!person(entry.withUserPublicId)?.canExchange;
-    if (action === 'accept') {
+    if (action === 'accept' && entry.kind === 'tier') {
+        if (!pairValid) throw new AppError('Échange introuvable.', 404);
+        entry.copiedRefPublicId = acceptTier(entry, ((body ?? {}) as Record<string, unknown>).onDuplicate);
+    } else if (action === 'accept') {
         if (!pairValid) throw new AppError('Échange introuvable.', 404);
         const blob = content(entry.publicId);
         const name = entry.file?.name ?? 'document';
@@ -314,7 +443,7 @@ function close(exchangePublicId: string, action: 'accept' | 'refuse' | 'withdraw
     return view(entry, pairValid);
 }
 
-/** `/api/exchanges` rejoué en mémoire (roadmap Échanges, phases 2 et 3). */
+/** `/api/exchanges` rejoué en mémoire (roadmap Échanges, phases 2 à 4). */
 export function routeExchanges(method: string, path: string, query: URLSearchParams, body: unknown): Result {
     if (path !== '/api/exchanges' && !path.startsWith('/api/exchanges/')) return null;
     if (path === '/api/exchanges' && method === 'GET') return ok(thread(String(query.get('with') ?? ''), query));
@@ -325,7 +454,7 @@ export function routeExchanges(method: string, path: string, query: URLSearchPar
     if (ackMatch && method === 'PUT') return ok(ack(decodeURIComponent(ackMatch[1]), body));
     const actionMatch = /^\/api\/exchanges\/([^/]+)\/(accept|refuse|withdraw)$/.exec(path);
     if (actionMatch && method === 'POST')
-        return ok(close(decodeURIComponent(actionMatch[1]), actionMatch[2] as 'accept' | 'refuse' | 'withdraw'));
+        return ok(close(decodeURIComponent(actionMatch[1]), actionMatch[2] as 'accept' | 'refuse' | 'withdraw', body));
     const contentMatch = /^\/api\/exchanges\/([^/]+)\/content$/.exec(path);
     if (contentMatch && method === 'GET') return ok(content(decodeURIComponent(contentMatch[1])));
     throw new AppError('Échange introuvable.', 404);

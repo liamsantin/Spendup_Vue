@@ -2438,6 +2438,7 @@
             "filter": "Filtro",
             "create": "Aggiungi",
             "export": "Esporta",
+            "send": "Inviare a…",
             "edit": "Modifica",
             "delete": "Elimina",
             "seeTransactions": "Vedi le transazioni",
@@ -8315,7 +8316,18 @@
             "note": "Nota (facoltativa)",
             "warning": "Verrà consegnata una copia. Una volta accettata non potrà riprenderla.",
             "submit": "Invia",
-            "fromThread": "Invia un file",
+            "fromThread": "Inviare…",
+            "titleTier": "Inviare una controparte",
+            "what": "Cosa inviare",
+            "objects": {
+                "file": "Un file",
+                "tier": "Una controparte"
+            },
+            "tier": "Controparte",
+            "tierFixed": "Controparte: {name}",
+            "noTier": "Nessuna controparte da inviare.",
+            "includeNote": "Includere la nota della controparte",
+            "tierHint": "Partono: nome, natura, recapiti, IBAN e indicazione per le donazioni. Nessuna categoria, regola o transazione. I campi protetti dalla Cassaforte restano da lei.",
             "kinds": {
                 "friend": "Amico",
                 "member": "Nucleo",
@@ -8327,11 +8339,14 @@
             "accept": "Accetta",
             "refuse": "Rifiuta",
             "withdraw": "Ritira",
+            "openTier": "Apri la controparte",
             "openFiles": "Vedi nei miei file"
         },
         "status": {
             "waiting": "In attesa della risposta di {name}.",
             "accepted": {
+                "receivedTier": "Ha accettato. La scheda è tra le sue controparti.",
+                "receivedTierSkipped": "Ha accettato senza creare nulla: aveva già questa controparte.",
                 "sent": "{name} ha accettato.",
                 "received": "Ha accettato. La copia è nei suoi file."
             },
@@ -8347,6 +8362,18 @@
                 "sent": "{name} non ha risposto. L’invio è scaduto.",
                 "received": "Scaduto senza risposta."
             }
+        },
+        "tier": {
+            "nature": "Natura",
+            "email": "E-mail",
+            "phone": "Telefono",
+            "website": "Sito web",
+            "iban": "IBAN",
+            "donation": "Donazioni deducibili",
+            "protectedOmitted": "Alcune informazioni protette dalla Cassaforte del mittente non sono state inviate.",
+            "nameTaken": "Ha già una controparte «{name}».",
+            "rename": "Aggiungere con un altro nome",
+            "skip": "Non creare nulla"
         },
         "ack": {
             "label": "Rispondere",

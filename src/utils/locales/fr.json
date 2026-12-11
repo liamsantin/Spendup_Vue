@@ -2429,6 +2429,7 @@
             "filter": "Filtre",
             "create": "Ajouter",
             "export": "Exporter",
+            "send": "Envoyer à…",
             "edit": "Modifier",
             "delete": "Supprimer",
             "seeTransactions": "Voir les transactions",
@@ -8287,7 +8288,18 @@
             "note": "Note (facultative)",
             "warning": "Une copie sera remise. Vous ne pourrez pas la reprendre une fois acceptée.",
             "submit": "Envoyer",
-            "fromThread": "Envoyer un fichier",
+            "fromThread": "Envoyer…",
+            "titleTier": "Envoyer une fiche tiers",
+            "what": "Quoi envoyer",
+            "objects": {
+                "file": "Un fichier",
+                "tier": "Une fiche tiers"
+            },
+            "tier": "Tiers",
+            "tierFixed": "Tiers : {name}",
+            "noTier": "Aucun tiers à envoyer.",
+            "includeNote": "Inclure la note du tiers",
+            "tierHint": "Part : nom, nature, coordonnées, IBAN et don. Ni catégorie, ni règle, ni transaction. Les champs protégés par le Coffre restent chez vous.",
             "kinds": {
                 "friend": "Ami",
                 "member": "Foyer",
@@ -8299,11 +8311,14 @@
             "accept": "Accepter",
             "refuse": "Refuser",
             "withdraw": "Retirer",
+            "openTier": "Voir le tiers",
             "openFiles": "Voir dans mes fichiers"
         },
         "status": {
             "waiting": "En attente de la réponse de {name}.",
             "accepted": {
+                "receivedTier": "Vous avez accepté. La fiche est dans vos tiers.",
+                "receivedTierSkipped": "Vous avez accepté sans rien créer : vous aviez déjà ce tiers.",
                 "sent": "{name} a accepté.",
                 "received": "Vous avez accepté. La copie est dans vos fichiers."
             },
@@ -8319,6 +8334,18 @@
                 "sent": "{name} n’a pas répondu. L’envoi a expiré.",
                 "received": "Envoi expiré sans réponse."
             }
+        },
+        "tier": {
+            "nature": "Nature",
+            "email": "E-mail",
+            "phone": "Téléphone",
+            "website": "Site web",
+            "iban": "IBAN",
+            "donation": "Dons déductibles",
+            "protectedOmitted": "Certaines informations protégées par le Coffre de l’expéditeur n’ont pas été envoyées.",
+            "nameTaken": "Vous avez déjà un tiers « {name} ».",
+            "rename": "Ajouter sous un autre nom",
+            "skip": "Ne rien créer"
         },
         "ack": {
             "label": "Répondre",

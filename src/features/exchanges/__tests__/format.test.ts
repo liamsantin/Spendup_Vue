@@ -67,5 +67,12 @@ describe('exchanges/format', () => {
         expect(exchangeStatusKey({ status: 'sent', direction: 'received' })).toBeNull();
         expect(exchangeStatusKey({ status: 'accepted', direction: 'received' })).toBe('exchanges.status.accepted.received');
         expect(exchangeStatusKey({ status: 'expired', direction: 'sent' })).toBe('exchanges.status.expired.sent');
+        expect(exchangeStatusKey({ status: 'accepted', direction: 'received', kind: 'tier', copiedRefPublicId: 'T1' })).toBe(
+            'exchanges.status.accepted.receivedTier'
+        );
+        expect(exchangeStatusKey({ status: 'accepted', direction: 'received', kind: 'tier', copiedRefPublicId: null })).toBe(
+            'exchanges.status.accepted.receivedTierSkipped'
+        );
+        expect(exchangeStatusKey({ status: 'accepted', direction: 'sent', kind: 'tier' })).toBe('exchanges.status.accepted.sent');
     });
 });

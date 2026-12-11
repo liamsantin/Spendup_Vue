@@ -1,4 +1,5 @@
 /** Échanges entre deux personnes (roadmap Échanges) : fil éphémère d’envois et de signaux. */
+import type { TierNature } from '@/features/tiers/types';
 
 export const EXCHANGE_KINDS = [
     'file',
@@ -54,6 +55,23 @@ export type ExchangeFile = {
     documentDate: string | null;
 };
 
+/** Fiche tiers portée par un envoi, figée à l’envoi ; les champs du Coffre de l’expéditeur ne partent pas. */
+export type ExchangeTier = {
+    name: string;
+    nature: TierNature;
+    email: string | null;
+    phone: string | null;
+    website: string | null;
+    iban: string | null;
+    donationEligible: boolean;
+    /** Seulement si l’expéditeur a coché « inclure la note ». */
+    notes: string | null;
+    /** Des champs protégés par le Coffre de l’expéditeur n’ont pas été envoyés. */
+    protectedOmitted: boolean;
+    /** Destinataire d’un envoi ouvert : j’ai déjà un tiers à ce nom. */
+    nameTaken: boolean;
+};
+
 export type ExchangeEntry = {
     publicId: string;
     kind: ExchangeKind;
@@ -71,6 +89,8 @@ export type ExchangeEntry = {
     erasesAt: string;
     /** Envoi `file` : le fichier porté. */
     file?: ExchangeFile | null;
+    /** Envoi `tier` : la fiche portée. */
+    tier?: ExchangeTier | null;
     /** Ce que l’acceptation a créé chez moi (destinataire seulement). */
     copiedRefPublicId?: string | null;
     /** Je suis le destinataire, l’envoi attend et la paire tient. */
@@ -79,13 +99,29 @@ export type ExchangeEntry = {
     canWithdraw?: boolean;
 };
 
-/** Envoi d’un objet (phase 3 : un fichier). */
-export type SendExchangeRequest = {
-    recipientUserPublicId: string;
-    kind: 'file';
-    filePublicId: string;
-    note?: string | null;
-};
+/** Envoi d’un objet : un fichier ou une fiche tiers. */
+export type SendExchangeRequest =
+    | {
+          recipientUserPublicId: string;
+          kind: 'file';
+          filePublicId: string;
+          note?: string | null;
+      }
+    | {
+          recipientUserPublicId: string;
+          kind: 'tier';
+          tierPublicId: string;
+          /** Joindre la note du tiers à la fiche. */
+          includeNote?: boolean;
+          note?: string | null;
+      };
+
+/** Objets qu’on sait envoyer aujourd’hui. */
+export const EXCHANGE_SEND_KINDS = ['file', 'tier'] as const;
+export type ExchangeSendKind = (typeof EXCHANGE_SEND_KINDS)[number];
+
+/** Tiers déjà présent chez le destinataire : `rename` crée « Nom (2) », `skip` ne crée rien. */
+export type ExchangeOnDuplicate = 'rename' | 'skip';
 
 /** Longueur maximale de la note d’un envoi. */
 export const EXCHANGE_NOTE_MAX = 280;

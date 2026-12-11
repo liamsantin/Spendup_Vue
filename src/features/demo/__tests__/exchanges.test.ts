@@ -21,7 +21,8 @@ describe('démo — fil d’échanges', () => {
         const summary = handleDemoRequest('GET', '/api/exchanges/summary') as ExchangeSummary;
         expect(summary.items).toContainEqual({ userPublicId: 'FRDMARC', pendingCount: 1, repaymentsToConfirm: 1 });
         const pending = handleDemoRequest('GET', '/api/exchanges/pending') as ExchangePendingList;
-        expect(pending.items.map((item) => item.entry.publicId)).toEqual(['EXCMARCFILE']);
+        expect(summary.items).toContainEqual({ userPublicId: 'FRDCHLO', pendingCount: 1, repaymentsToConfirm: 0 });
+        expect(pending.items.map((item) => item.entry.publicId)).toEqual(['EXCMARCFILE', 'EXCCHLOTIER']);
         expect(pending.items[0].from.publicId).toBe('FRDMARC');
     });
 
@@ -84,6 +85,54 @@ describe('démo — fil d’échanges', () => {
                 note: 'x'.repeat(281)
             })
         ).toThrow(/280/);
-        expect(() => handleDemoRequest('POST', '/api/exchanges', { recipientUserPublicId: 'FRDMARC', kind: 'tier' })).toThrow(/pas encore/);
+        expect(() => handleDemoRequest('POST', '/api/exchanges', { recipientUserPublicId: 'FRDMARC', kind: 'tier' })).toThrow(
+            /introuvable/
+        );
+        expect(() => handleDemoRequest('POST', '/api/exchanges', { recipientUserPublicId: 'FRDMARC', kind: 'budgetTemplate' })).toThrow(
+            /pas encore/
+        );
+    });
+
+    /** Phase 4 : fiche tiers reçue de Chloé (amie et membre du foyer), acceptée telle quelle puis en double. */
+    it('accepte la fiche tiers de Chloé : un tiers personnel sans rôle ni lien', () => {
+        const pending = handleDemoRequest('GET', '/api/exchanges/pending') as ExchangePendingList;
+        const entry = pending.items.find((item) => item.entry.publicId === 'EXCCHLOTIER')!;
+        expect(entry.from).toMatchObject({ isFriend: true, isHouseholdMember: true });
+        expect(entry.entry.tier).toMatchObject({ name: 'Garage du Lac', nature: 'company', nameTaken: false });
+
+        const accepted = handleDemoRequest('POST', '/api/exchanges/EXCCHLOTIER/accept', {}) as ExchangeEntry;
+        expect(accepted.status).toBe('accepted');
+        const copy = demoDb().tiers.find((tier) => tier.publicId === accepted.copiedRefPublicId);
+        expect(copy).toMatchObject({ name: 'Garage du Lac', roles: [], isFamily: false, bank: null, notes: 'Demander Luca.' });
+    });
+
+    it('envoie un tiers sans sa note ni ses champs chiffrés ; le double se renomme ou ne crée rien', () => {
+        const source = demoDb().tiers.find((tier) => !tier.isFamily && tier.notes)!;
+        source.iban = 'enc:v1:' + 'A'.repeat(40);
+        const sent = handleDemoRequest('POST', '/api/exchanges', {
+            recipientUserPublicId: 'FRDMARC',
+            kind: 'tier',
+            tierPublicId: source.publicId
+        }) as ExchangeEntry;
+        expect(sent.tier).toMatchObject({ name: source.name, notes: null, iban: null, protectedOmitted: true });
+        source.name = 'Autre nom';
+        expect(demoDb().exchanges.find((item) => item.publicId === sent.publicId)?.tier?.name).not.toBe('Autre nom');
+
+        const withNote = handleDemoRequest('POST', '/api/exchanges', {
+            recipientUserPublicId: 'FRDMARC',
+            kind: 'tier',
+            tierPublicId: source.publicId,
+            includeNote: true
+        }) as ExchangeEntry;
+        expect(withNote.tier?.notes).toBe(source.notes);
+
+        // reçu en double : nom déjà pris chez moi
+        demoDb().exchanges.unshift({ ...demoDb().exchanges.find((item) => item.publicId === 'EXCCHLOTIER')!, publicId: 'EXCDUP' });
+        handleDemoRequest('POST', '/api/exchanges/EXCCHLOTIER/accept', {});
+        const thread = handleDemoRequest('GET', '/api/exchanges?with=FRDCHLO') as ExchangeThread;
+        expect(thread.items.find((item) => item.publicId === 'EXCDUP')?.tier?.nameTaken).toBe(true);
+        expect(() => handleDemoRequest('POST', '/api/exchanges/EXCDUP/accept', {})).toThrow(/déjà un tiers/);
+        const renamed = handleDemoRequest('POST', '/api/exchanges/EXCDUP/accept', { onDuplicate: 'rename' }) as ExchangeEntry;
+        expect(demoDb().tiers.find((tier) => tier.publicId === renamed.copiedRefPublicId)?.name).toBe('Garage du Lac (2)');
     });
 });

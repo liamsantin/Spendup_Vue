@@ -47,8 +47,15 @@ export function isSendableFile(file: Pick<FileDto, 'encrypted' | 'contentLocatio
     return !file.encrypted && file.contentLocation !== 'local_only';
 }
 
-/** Clé i18n du statut d’un envoi sorti de l’attente, selon le sens ; null pour un envoi en attente ou un signal. */
-export function exchangeStatusKey(entry: Pick<ExchangeEntry, 'status' | 'direction'>): string | null {
+/**
+ * Clé i18n du statut d’un envoi sorti de l’attente, selon le sens ; null pour un envoi en attente ou un signal. Une
+ * fiche tiers acceptée dit où elle est arrivée, ou que rien n’a été créé (nom déjà pris, « ne rien créer »).
+ */
+export function exchangeStatusKey(
+    entry: Pick<ExchangeEntry, 'status' | 'direction'> & Partial<Pick<ExchangeEntry, 'kind' | 'copiedRefPublicId'>>
+): string | null {
     if (entry.status === 'pending' || entry.status === 'sent') return null;
+    if (entry.status === 'accepted' && entry.direction === 'received' && entry.kind === 'tier')
+        return entry.copiedRefPublicId ? 'exchanges.status.accepted.receivedTier' : 'exchanges.status.accepted.receivedTierSkipped';
     return `exchanges.status.${entry.status}.${entry.direction}`;
 }

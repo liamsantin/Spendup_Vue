@@ -7,7 +7,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import FilePreview from '@/features/files/components/FilePreview.vue';
 import { exchangesApi } from '@/features/exchanges/api';
-import ExchangeSendFileModal from '@/features/exchanges/components/ExchangeSendFileModal.vue';
+import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 import ExchangeEntryItem from '@/features/exchanges/components/ExchangeEntryItem.vue';
 import ExchangePersonHeader from '@/features/exchanges/components/ExchangePersonHeader.vue';
 import { exchangePersonName } from '@/features/exchanges/format';
@@ -74,7 +74,7 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
                     :person-name="name"
                     :acting="store.acting === entry.publicId"
                     @ack="onAck(entry.publicId, $event)"
-                    @accept="run(store.accept, entry.publicId)"
+                    @accept="run((id) => store.accept(id, $event), entry.publicId)"
                     @refuse="run(store.refuse, entry.publicId)"
                     @withdraw="run(store.withdraw, entry.publicId)"
                     @preview="previewEntry = entry"
@@ -85,7 +85,7 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
                     </button>
                 </div>
             </div>
-            <ExchangeSendFileModal v-model="sendOpen" :recipient-public-id="store.thread.person.publicId" :recipient-name="name" />
+            <ExchangeSendModal v-model="sendOpen" :recipient-public-id="store.thread.person.publicId" :recipient-name="name" />
             <AppModalBase
                 v-model="previewOpen"
                 :title="previewEntry?.file?.name || t('exchanges.actions.preview')"

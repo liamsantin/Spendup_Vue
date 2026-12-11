@@ -9,6 +9,7 @@ import {
     EXCHANGE_THREAD_PAGE_SIZE,
     type ExchangeAck,
     type ExchangeEntry,
+    type ExchangeOnDuplicate,
     type ExchangeSummaryItem,
     type ExchangeThread,
     type SendExchangeRequest
@@ -135,7 +136,8 @@ export const useExchangesStore = defineStore('exchanges', () => {
         return created;
     }
 
-    const accept = (exchangePublicId: string) => respond(exchangePublicId, exchangesApi.accept);
+    const accept = (exchangePublicId: string, onDuplicate?: ExchangeOnDuplicate) =>
+        respond(exchangePublicId, (id) => exchangesApi.accept(id, onDuplicate));
     const refuse = (exchangePublicId: string) => respond(exchangePublicId, exchangesApi.refuse);
     const withdraw = (exchangePublicId: string) => respond(exchangePublicId, exchangesApi.withdraw);
 

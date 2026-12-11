@@ -2429,6 +2429,7 @@
             "filter": "Filter",
             "create": "Add",
             "export": "Export",
+            "send": "Send to…",
             "edit": "Edit",
             "delete": "Delete",
             "seeTransactions": "See transactions",
@@ -8282,7 +8283,18 @@
             "note": "Note (optional)",
             "warning": "A copy will be handed over. You cannot take it back once accepted.",
             "submit": "Send",
-            "fromThread": "Send a file",
+            "fromThread": "Send…",
+            "titleTier": "Send a payee",
+            "what": "What to send",
+            "objects": {
+                "file": "A file",
+                "tier": "A payee"
+            },
+            "tier": "Payee",
+            "tierFixed": "Payee: {name}",
+            "noTier": "No payee to send.",
+            "includeNote": "Include the payee’s note",
+            "tierHint": "Sent: name, type, contact details, IBAN and donation flag. No category, rule or transaction. Fields protected by the Vault stay with you.",
             "kinds": {
                 "friend": "Friend",
                 "member": "Household",
@@ -8294,11 +8306,14 @@
             "accept": "Accept",
             "refuse": "Decline",
             "withdraw": "Withdraw",
+            "openTier": "Open the payee",
             "openFiles": "View in my files"
         },
         "status": {
             "waiting": "Waiting for {name} to answer.",
             "accepted": {
+                "receivedTier": "You accepted. The card is in your payees.",
+                "receivedTierSkipped": "You accepted without creating anything: you already had this payee.",
                 "sent": "{name} accepted.",
                 "received": "You accepted. The copy is in your files."
             },
@@ -8314,6 +8329,18 @@
                 "sent": "{name} did not answer. The item expired.",
                 "received": "Expired without an answer."
             }
+        },
+        "tier": {
+            "nature": "Type",
+            "email": "Email",
+            "phone": "Phone",
+            "website": "Website",
+            "iban": "IBAN",
+            "donation": "Deductible donations",
+            "protectedOmitted": "Some details protected by the sender’s Vault were not sent.",
+            "nameTaken": "You already have a payee “{name}”.",
+            "rename": "Add under another name",
+            "skip": "Create nothing"
         },
         "ack": {
             "label": "Reply",
