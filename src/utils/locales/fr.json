@@ -8305,6 +8305,34 @@
             "budgetTemplate": {
                 "sent": "Vous avez envoyé un modèle de budget à {name}.",
                 "received": "{name} vous a envoyé un modèle de budget."
+            },
+            "importTemplate": {
+                "sent": "Vous avez envoyé un modèle d’import bancaire à {name}.",
+                "received": "{name} vous a envoyé un modèle d’import bancaire."
+            },
+            "categorizationRules": {
+                "sent": "Vous avez envoyé des règles de catégorisation à {name}.",
+                "received": "{name} vous a envoyé des règles de catégorisation."
+            },
+            "recurringExpense": {
+                "sent": "Vous avez envoyé une charge récurrente à {name}.",
+                "received": "{name} vous a envoyé une charge récurrente."
+            },
+            "expenseShare": {
+                "sent": "Vous proposez à {name} de partager une dépense.",
+                "received": "{name} vous propose de partager une dépense."
+            },
+            "savingsGoal": {
+                "sent": "Vous avez proposé un objectif d’épargne à {name}.",
+                "received": "{name} vous propose un objectif d’épargne."
+            },
+            "tags": {
+                "sent": "Vous avez envoyé des tags à {name}.",
+                "received": "{name} vous a envoyé des tags."
+            },
+            "toolResult": {
+                "sent": "Vous avez envoyé un résultat à {name}.",
+                "received": "{name} vous a envoyé un résultat."
             }
         },
         "send": {
@@ -8335,7 +8363,14 @@
                 "categoryTemplate": "Des catégories",
                 "budgetTemplate": "Des budgets",
                 "file": "Un fichier",
-                "tier": "Une fiche tiers"
+                "tier": "Une fiche tiers",
+                "importTemplate": "Un modèle d’import",
+                "categorizationRules": "Des règles",
+                "recurringExpense": "Une charge récurrente",
+                "expenseShare": "Une dépense à partager",
+                "savingsGoal": "Un objectif d’épargne",
+                "tags": "Des tags",
+                "toolResult": "Un résultat d’outil"
             },
             "tier": "Tiers",
             "tierFixed": "Tiers : {name}",
@@ -8346,7 +8381,39 @@
                 "friend": "Ami",
                 "member": "Foyer",
                 "both": "Ami et foyer"
-            }
+            },
+            "titleImportTemplate": "Envoyer un modèle d’import",
+            "titleRules": "Envoyer des règles de catégorisation",
+            "titleRecurring": "Envoyer une charge récurrente",
+            "titleExpenseShare": "Partager une dépense",
+            "titleSavingsGoal": "Proposer un objectif d’épargne",
+            "titleTags": "Envoyer des tags",
+            "titleToolResult": "Envoyer ce résultat",
+            "fixed": "Objet : {name}",
+            "importTemplate": "Modèle d’import",
+            "noImportTemplate": "Aucun modèle d’import à vous. Les modèles fournis par Spend.Up sont déjà chez tout le monde.",
+            "importTemplateHint": "Part : la lecture du fichier (colonnes, séparateur, format de date) et le nom de la banque. Ni compte, ni donnée importée.",
+            "rules": "Règles",
+            "noRule": "Aucune règle qui pose une catégorie.",
+            "tooMany": "Au plus {max} éléments par envoi.",
+            "rulesHint": "Part : le texte reconnu, les bornes de montant, le sens et le chemin de la catégorie. Ni tiers, ni nature fiscale.",
+            "recurring": "Charge récurrente",
+            "noRecurring": "Aucune charge récurrente à envoyer (les virements ne partent pas).",
+            "recurringHint": "Part : nom, type, montant, périodicité, prochaine échéance, nom du tiers et chemin de la catégorie. Ni compte, ni note.",
+            "expense": "Dépense",
+            "noExpense": "Aucune dépense récente.",
+            "shareAmount": "Part de la personne",
+            "dueDate": "À rembourser avant (facultatif)",
+            "shareInvalid": "La part doit être positive et ne pas dépasser le montant de la dépense.",
+            "expenseShareHint": "Si la personne accepte, la dette partagée est créée : elle vous doit sa part.",
+            "savingsGoal": "Objectif d’épargne",
+            "noSavingsGoal": "Aucun objectif d’épargne.",
+            "savingsGoalHint": "Part : nom, montant visé, devise et échéance. Ni compte, ni montant déjà épargné.",
+            "tags": "Tags",
+            "noTag": "Aucun tag.",
+            "toolResultHint": "Part : les paramètres et les résultats affichés, pour information. La personne peut refaire le calcul avec ses chiffres.",
+            "warningInfo": "Pour information : rien n’est créé chez la personne.",
+            "warningShare": "Rien n’est créé tant que la personne n’a pas accepté."
         },
         "actions": {
             "openCategories": "Voir mes catégories",
@@ -8356,7 +8423,13 @@
             "refuse": "Refuser",
             "withdraw": "Retirer",
             "openTier": "Voir le tiers",
-            "openFiles": "Voir dans mes fichiers"
+            "openFiles": "Voir dans mes fichiers",
+            "openImportTemplates": "Voir mes modèles d’import",
+            "openRules": "Voir mes règles",
+            "openRecurring": "Voir la charge",
+            "openDebt": "Voir la dette",
+            "openGoal": "Voir l’objectif",
+            "openTags": "Voir mes tags"
         },
         "status": {
             "waiting": "En attente de la réponse de {name}.",
@@ -8367,7 +8440,14 @@
                 "receivedTier": "Vous avez accepté. La fiche est dans vos tiers.",
                 "receivedTierSkipped": "Vous avez accepté sans rien créer : vous aviez déjà ce tiers.",
                 "sent": "{name} a accepté.",
-                "received": "Vous avez accepté. La copie est dans vos fichiers."
+                "received": "Vous avez accepté. La copie est dans vos fichiers.",
+                "receivedImportTemplate": "Vous avez accepté. Le modèle est dans vos modèles d’import.",
+                "receivedCategorizationRules": "Vous avez accepté. Les règles sont actives.",
+                "receivedRecurringExpense": "Vous avez accepté. La charge est dans vos récurrences.",
+                "receivedExpenseShare": "Vous avez accepté. La dette est enregistrée.",
+                "receivedSavingsGoal": "Vous avez accepté. L’objectif est dans vos objectifs.",
+                "receivedTags": "Vous avez accepté. Les tags sont ajoutés.",
+                "receivedTagsSkipped": "Vous avez accepté : vous aviez déjà ces tags."
             },
             "refused": {
                 "sent": "{name} a refusé.",
@@ -8403,6 +8483,46 @@
             },
             "replied": "{name} a répondu : {ack}",
             "mine": "Votre réponse : {ack}"
+        },
+        "importTemplate": {
+            "hint": "Un nom déjà pris chez vous reçoit le suffixe « (2) »."
+        },
+        "rules": {
+            "hint": "La catégorie cible est reprise dans votre plan : la vôtre si elle existe, créée sinon."
+        },
+        "recurring": {
+            "frequencies": {
+                "quotidien": "chaque jour",
+                "hebdomadaire": "chaque semaine",
+                "mensuel": "chaque mois",
+                "trimestriel": "chaque trimestre",
+                "semestriel": "chaque semestre",
+                "annuel": "chaque année"
+            },
+            "nextDue": "Prochaine échéance : {date}",
+            "review": "Choisir le compte et accepter",
+            "acceptTitle": "Ajouter la charge récurrente",
+            "account": "Compte prévu",
+            "noAccount": "Aucun compte personnel : créez-en un d’abord.",
+            "start": "Première échéance",
+            "startHint": "Laissée vide : la prochaine échéance de l’expéditeur, sinon aujourd’hui.",
+            "submit": "Ajouter la charge"
+        },
+        "expenseShare": {
+            "share": "Votre part : {amount}",
+            "total": "Dépense de {amount} du {date}",
+            "due": "À rembourser avant le {date}",
+            "hint": "En acceptant, vous devrez cette part à {name}."
+        },
+        "savingsGoal": {
+            "targetBy": "{amount} d’ici le {date}",
+            "hint": "Accepter crée votre propre objectif, sans montant de départ."
+        },
+        "toolResult": {
+            "params": "Paramètres",
+            "open": "Refaire le calcul",
+            "sendButton": "Envoyer à un ami",
+            "sent": "Résultat envoyé."
         }
     }
 }

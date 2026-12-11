@@ -18,6 +18,8 @@ import type { Liability } from '@/features/liabilities/types';
 import { parseTaxAmount } from '@/features/tax/format';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { userCurrency } from '@/features/user-settings/display-preferences';
+import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
+import type { ExchangeToolLine } from '@/features/exchanges/types';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -61,6 +63,25 @@ function money(amount: number): string {
     if (hide.value) return DASHBOARD_MASKED_AMOUNT;
     return formatAccountBalance(amount, currency.value, locale.value);
 }
+
+/** Résultat à envoyer à un ami : montants en clair (le masquage ne vaut que pour l’écran). */
+const shareLines = computed<{ params: ExchangeToolLine[]; results: ExchangeToolLine[] }>(() => {
+    const r = result.value;
+    if (!r || r.status !== 'repaid' || principal.value === null || payment.value === null) return { params: [], results: [] };
+    const plain = (amount: number) => formatAccountBalance(amount, currency.value, locale.value);
+    return {
+        params: [
+            { label: t('repaymentSimulator.principalLabel'), value: plain(principal.value) },
+            { label: t('repaymentSimulator.rateLabel'), value: `${rate.value} %` },
+            { label: t('repaymentSimulator.paymentLabel'), value: plain(payment.value) }
+        ],
+        results: [
+            { label: t('repaymentSimulator.stepResult'), value: duration(r.months ?? 0) },
+            { label: t('repaymentSimulator.totalPaid'), value: plain(r.totalPaid ?? 0) },
+            { label: t('repaymentSimulator.totalInterest'), value: plain(r.totalInterest ?? 0) }
+        ]
+    };
+});
 
 function duration(months: number): string {
     const years = Math.floor(months / 12);
@@ -170,6 +191,13 @@ onMounted(() => void load());
             <section class="su-section" aria-live="polite">
                 <header class="su-section__head">
                     <h2>{{ t('repaymentSimulator.stepResult') }}</h2>
+                    <ExchangeToolShareButton
+                        v-if="shareLines.results.length"
+                        tool="repayment"
+                        :title="t('repaymentSimulator.title')"
+                        :params="shareLines.params"
+                        :results="shareLines.results"
+                    />
                 </header>
                 <p v-if="!result" class="repay__muted">{{ t('repaymentSimulator.waiting') }}</p>
                 <div v-else-if="result.status === 'neverRepaid'" class="su-box su-box--soft repay__box">

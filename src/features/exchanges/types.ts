@@ -2,12 +2,20 @@
 import type { BudgetPeriode, BudgetRollover } from '@/features/budgets/types';
 import type { CategoryType, SpendingKind } from '@/features/categories/types';
 import type { TierNature } from '@/features/tiers/types';
+import type { ImportMapping, ImportSourceType } from '@/features/imports/types';
 
 export const EXCHANGE_KINDS = [
     'file',
     'tier',
     'categoryTemplate',
     'budgetTemplate',
+    'importTemplate',
+    'categorizationRules',
+    'recurringExpense',
+    'expenseShare',
+    'savingsGoal',
+    'tags',
+    'toolResult',
     'debtReminder',
     'repaymentDeclared',
     'repaymentContested'
@@ -96,6 +104,73 @@ export type ExchangeBudgetLine = {
     categoryType: CategoryType | null;
 };
 
+/** Modèle d’import bancaire, figé à l’envoi : lecture du fichier, sans compte ni donnée importée. */
+export type ExchangeImportTemplate = {
+    name: string;
+    sourceType: ImportSourceType;
+    /** Banque du modèle chez l’expéditeur (nom seulement). */
+    bankName: string | null;
+    mapping: ImportMapping;
+};
+
+/** Règle de catégorisation, figée à l’envoi : ni tiers ni nature fiscale. */
+export type ExchangeCategorizationRule = {
+    name: string;
+    labelContains: string;
+    minAmount: number | null;
+    maxAmount: number | null;
+    sens: string;
+    /** Chemin de la catégorie cible chez l’expéditeur (racine d’abord). */
+    categoryPath: string[];
+    categoryType: CategoryType;
+};
+
+/** Charge récurrente (abonnement, loyer…), figée à l’envoi : ni compte ni note. */
+export type ExchangeRecurringExpense = {
+    name: string;
+    expenseType: string;
+    frequency: string;
+    plannedAmount: number;
+    currency: string;
+    nextDueDate: string | null;
+    tierName: string | null;
+    categoryPath: string[] | null;
+    categoryType: CategoryType | null;
+};
+
+/** Dépense à partager : accepter crée la dette (l’expéditeur créancier). */
+export type ExchangeExpenseShare = {
+    label: string;
+    date: string;
+    totalAmount: number;
+    shareAmount: number;
+    currency: string;
+    dueDate: string | null;
+};
+
+/** Objectif d’épargne proposé. */
+export type ExchangeSavingsGoal = {
+    name: string;
+    targetAmount: number;
+    currency: string;
+    targetDate: string | null;
+};
+
+export type ExchangeTag = { name: string; color: string | null };
+
+export const EXCHANGE_TOOLS = ['taxProvision', 'lamal', 'repayment', 'compoundInterest', 'aids', 'retirement'] as const;
+export type ExchangeTool = (typeof EXCHANGE_TOOLS)[number];
+
+export type ExchangeToolLine = { label: string; value: string };
+
+/** Résultat d’un outil, pour information : paramètres et résultats tels que l’expéditeur les voyait. */
+export type ExchangeToolResult = {
+    tool: ExchangeTool;
+    title: string;
+    params: ExchangeToolLine[];
+    results: ExchangeToolLine[];
+};
+
 export type ExchangeEntry = {
     publicId: string;
     kind: ExchangeKind;
@@ -119,6 +194,13 @@ export type ExchangeEntry = {
     categoryTemplate?: ExchangeCategoryNode | null;
     /** Envoi `budgetTemplate` : les lignes portées. */
     budgetLines?: ExchangeBudgetLine[] | null;
+    importTemplate?: ExchangeImportTemplate | null;
+    categorizationRules?: ExchangeCategorizationRule[] | null;
+    recurringExpense?: ExchangeRecurringExpense | null;
+    expenseShare?: ExchangeExpenseShare | null;
+    savingsGoal?: ExchangeSavingsGoal | null;
+    tags?: ExchangeTag[] | null;
+    toolResult?: ExchangeToolResult | null;
     /** Ce que l’acceptation a créé chez moi (destinataire seulement). */
     copiedRefPublicId?: string | null;
     /** Je suis le destinataire, l’envoi attend et la paire tient. */
@@ -127,7 +209,7 @@ export type ExchangeEntry = {
     canWithdraw?: boolean;
 };
 
-/** Envoi d’un objet : un fichier, une fiche tiers, un modèle de catégories ou de budget. */
+/** Envoi d’un objet. */
 export type SendExchangeRequest =
     | {
           recipientUserPublicId: string;
@@ -156,10 +238,41 @@ export type SendExchangeRequest =
           /** 1 à `EXCHANGE_BUDGET_LINES_MAX` budgets. */
           budgetPublicIds: string[];
           note?: string | null;
-      };
+      }
+    | { recipientUserPublicId: string; kind: 'importTemplate'; importTemplatePublicId: string; note?: string | null }
+    | {
+          recipientUserPublicId: string;
+          kind: 'categorizationRules';
+          /** 1 à `EXCHANGE_RULES_MAX` règles qui posent une catégorie. */
+          categorizationRulePublicIds: string[];
+          note?: string | null;
+      }
+    | { recipientUserPublicId: string; kind: 'recurringExpense'; recurringExpensePublicId: string; note?: string | null }
+    | {
+          recipientUserPublicId: string;
+          kind: 'expenseShare';
+          transactionPublicId: string;
+          shareAmount: number;
+          dueDate?: string | null;
+          note?: string | null;
+      }
+    | { recipientUserPublicId: string; kind: 'savingsGoal'; savingsGoalPublicId: string; note?: string | null }
+    | { recipientUserPublicId: string; kind: 'tags'; tagPublicIds: string[]; note?: string | null }
+    | { recipientUserPublicId: string; kind: 'toolResult'; toolResult: ExchangeToolResult; note?: string | null };
 
-/** Objets qu’on sait envoyer aujourd’hui. */
-export const EXCHANGE_SEND_KINDS = ['file', 'tier', 'categoryTemplate', 'budgetTemplate'] as const;
+/** Objets qu’on choisit dans la fenêtre d’envoi (un résultat d’outil part depuis l’outil). */
+export const EXCHANGE_SEND_KINDS = [
+    'file',
+    'tier',
+    'categoryTemplate',
+    'budgetTemplate',
+    'importTemplate',
+    'categorizationRules',
+    'recurringExpense',
+    'expenseShare',
+    'savingsGoal',
+    'tags'
+] as const;
 export type ExchangeSendKind = (typeof EXCHANGE_SEND_KINDS)[number];
 
 /** Tiers déjà présent chez le destinataire : `rename` crée « Nom (2) », `skip` ne crée rien. */
@@ -182,10 +295,20 @@ export type ExchangeBudgetLineChoice = {
 export type ExchangeAcceptChoice = {
     onDuplicate?: ExchangeOnDuplicate;
     lines?: ExchangeBudgetLineChoice[];
+    /** Charge récurrente : mon compte prévu (obligatoire). */
+    accountPublicId?: string | null;
+    /** Charge récurrente : première échéance (défaut : prochaine échéance de l’expéditeur). */
+    startDate?: string | null;
 };
 
 /** Nombre maximal de budgets dans un modèle. */
 export const EXCHANGE_BUDGET_LINES_MAX = 20;
+
+/** Nombre maximal de règles de catégorisation par envoi. */
+export const EXCHANGE_RULES_MAX = 20;
+
+/** Nombre maximal de tags par envoi. */
+export const EXCHANGE_TAGS_MAX = 50;
 
 /** Longueur maximale de la note d’un envoi. */
 export const EXCHANGE_NOTE_MAX = 280;

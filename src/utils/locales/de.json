@@ -8333,6 +8333,34 @@
             "budgetTemplate": {
                 "sent": "Sie haben {name} eine Budgetvorlage gesendet.",
                 "received": "{name} hat Ihnen eine Budgetvorlage gesendet."
+            },
+            "importTemplate": {
+                "sent": "Sie haben {name} eine Bankimportvorlage gesendet.",
+                "received": "{name} hat Ihnen eine Bankimportvorlage gesendet."
+            },
+            "categorizationRules": {
+                "sent": "Sie haben {name} Kategorisierungsregeln gesendet.",
+                "received": "{name} hat Ihnen Kategorisierungsregeln gesendet."
+            },
+            "recurringExpense": {
+                "sent": "Sie haben {name} eine wiederkehrende Belastung gesendet.",
+                "received": "{name} hat Ihnen eine wiederkehrende Belastung gesendet."
+            },
+            "expenseShare": {
+                "sent": "Sie schlagen {name} vor, eine Ausgabe zu teilen.",
+                "received": "{name} schlägt Ihnen vor, eine Ausgabe zu teilen."
+            },
+            "savingsGoal": {
+                "sent": "Sie haben {name} ein Sparziel vorgeschlagen.",
+                "received": "{name} schlägt Ihnen ein Sparziel vor."
+            },
+            "tags": {
+                "sent": "Sie haben {name} Tags gesendet.",
+                "received": "{name} hat Ihnen Tags gesendet."
+            },
+            "toolResult": {
+                "sent": "Sie haben {name} ein Ergebnis gesendet.",
+                "received": "{name} hat Ihnen ein Ergebnis gesendet."
             }
         },
         "send": {
@@ -8363,7 +8391,14 @@
                 "categoryTemplate": "Kategorien",
                 "budgetTemplate": "Budgets",
                 "file": "Eine Datei",
-                "tier": "Einen Partner"
+                "tier": "Einen Partner",
+                "importTemplate": "Eine Importvorlage",
+                "categorizationRules": "Regeln",
+                "recurringExpense": "Eine wiederkehrende Belastung",
+                "expenseShare": "Eine Ausgabe teilen",
+                "savingsGoal": "Ein Sparziel",
+                "tags": "Tags",
+                "toolResult": "Ein Werkzeugergebnis"
             },
             "tier": "Partner",
             "tierFixed": "Partner: {name}",
@@ -8374,7 +8409,39 @@
                 "friend": "Freund",
                 "member": "Haushalt",
                 "both": "Freund und Haushalt"
-            }
+            },
+            "titleImportTemplate": "Importvorlage senden",
+            "titleRules": "Kategorisierungsregeln senden",
+            "titleRecurring": "Wiederkehrende Belastung senden",
+            "titleExpenseShare": "Ausgabe teilen",
+            "titleSavingsGoal": "Sparziel vorschlagen",
+            "titleTags": "Tags senden",
+            "titleToolResult": "Dieses Ergebnis senden",
+            "fixed": "Objekt: {name}",
+            "importTemplate": "Importvorlage",
+            "noImportTemplate": "Keine eigene Importvorlage. Die Vorlagen von Spend.Up stehen bereits allen zur Verfügung.",
+            "importTemplateHint": "Gesendet wird: das Lesen der Datei (Spalten, Trennzeichen, Datumsformat) und der Bankname. Kein Konto, keine importierten Daten.",
+            "rules": "Regeln",
+            "noRule": "Keine Regel, die eine Kategorie setzt.",
+            "tooMany": "Höchstens {max} Elemente pro Sendung.",
+            "rulesHint": "Gesendet wird: der erkannte Text, die Betragsgrenzen, die Richtung und der Kategoriepfad. Kein Partner, keine Steuerart.",
+            "recurring": "Wiederkehrende Belastung",
+            "noRecurring": "Keine wiederkehrende Belastung zum Senden (Überträge werden nicht gesendet).",
+            "recurringHint": "Gesendet wird: Name, Art, Betrag, Häufigkeit, nächste Fälligkeit, Partnername und Kategoriepfad. Kein Konto, keine Notiz.",
+            "expense": "Ausgabe",
+            "noExpense": "Keine aktuelle Ausgabe.",
+            "shareAmount": "Anteil der Person",
+            "dueDate": "Zurückzahlen bis (optional)",
+            "shareInvalid": "Der Anteil muss positiv sein und darf den Betrag der Ausgabe nicht überschreiten.",
+            "expenseShareHint": "Nimmt die Person an, wird die geteilte Schuld erstellt: Sie schuldet Ihnen ihren Anteil.",
+            "savingsGoal": "Sparziel",
+            "noSavingsGoal": "Kein Sparziel.",
+            "savingsGoalHint": "Gesendet wird: Name, Zielbetrag, Währung und Zieldatum. Kein Konto, kein bereits gesparter Betrag.",
+            "tags": "Tags",
+            "noTag": "Kein Tag.",
+            "toolResultHint": "Gesendet werden die angezeigten Parameter und Ergebnisse, zur Information. Die Person kann die Berechnung mit eigenen Zahlen wiederholen.",
+            "warningInfo": "Zur Information: Bei der Person wird nichts erstellt.",
+            "warningShare": "Nichts wird erstellt, solange die Person nicht angenommen hat."
         },
         "actions": {
             "openCategories": "Meine Kategorien öffnen",
@@ -8384,7 +8451,13 @@
             "refuse": "Ablehnen",
             "withdraw": "Zurückziehen",
             "openTier": "Partner öffnen",
-            "openFiles": "In meinen Dateien ansehen"
+            "openFiles": "In meinen Dateien ansehen",
+            "openImportTemplates": "Meine Importvorlagen ansehen",
+            "openRules": "Meine Regeln ansehen",
+            "openRecurring": "Belastung ansehen",
+            "openDebt": "Schuld ansehen",
+            "openGoal": "Ziel ansehen",
+            "openTags": "Meine Tags ansehen"
         },
         "status": {
             "waiting": "Warten auf die Antwort von {name}.",
@@ -8395,7 +8468,14 @@
                 "receivedTier": "Sie haben angenommen. Die Karte ist bei Ihren Partnern.",
                 "receivedTierSkipped": "Sie haben angenommen, ohne etwas zu erstellen: Sie hatten diesen Partner bereits.",
                 "sent": "{name} hat angenommen.",
-                "received": "Sie haben angenommen. Die Kopie ist in Ihren Dateien."
+                "received": "Sie haben angenommen. Die Kopie ist in Ihren Dateien.",
+                "receivedImportTemplate": "Sie haben angenommen. Die Vorlage ist in Ihren Importvorlagen.",
+                "receivedCategorizationRules": "Sie haben angenommen. Die Regeln sind aktiv.",
+                "receivedRecurringExpense": "Sie haben angenommen. Die Belastung ist in Ihren wiederkehrenden Zahlungen.",
+                "receivedExpenseShare": "Sie haben angenommen. Die Schuld ist erfasst.",
+                "receivedSavingsGoal": "Sie haben angenommen. Das Ziel ist in Ihren Zielen.",
+                "receivedTags": "Sie haben angenommen. Die Tags sind hinzugefügt.",
+                "receivedTagsSkipped": "Sie haben angenommen: Sie hatten diese Tags bereits."
             },
             "refused": {
                 "sent": "{name} hat abgelehnt.",
@@ -8431,6 +8511,46 @@
             },
             "replied": "{name} hat geantwortet: {ack}",
             "mine": "Ihre Antwort: {ack}"
+        },
+        "importTemplate": {
+            "hint": "Ein bei Ihnen bereits vergebener Name erhält den Zusatz «(2)»."
+        },
+        "rules": {
+            "hint": "Die Zielkategorie wird in Ihren Plan übernommen: Ihre, falls vorhanden, sonst neu erstellt."
+        },
+        "recurring": {
+            "frequencies": {
+                "quotidien": "täglich",
+                "hebdomadaire": "wöchentlich",
+                "mensuel": "monatlich",
+                "trimestriel": "vierteljährlich",
+                "semestriel": "halbjährlich",
+                "annuel": "jährlich"
+            },
+            "nextDue": "Nächste Fälligkeit: {date}",
+            "review": "Konto wählen und annehmen",
+            "acceptTitle": "Wiederkehrende Belastung hinzufügen",
+            "account": "Vorgesehenes Konto",
+            "noAccount": "Kein persönliches Konto: Legen Sie zuerst eines an.",
+            "start": "Erste Fälligkeit",
+            "startHint": "Leer gelassen: die nächste Fälligkeit des Absenders, sonst heute.",
+            "submit": "Belastung hinzufügen"
+        },
+        "expenseShare": {
+            "share": "Ihr Anteil: {amount}",
+            "total": "Ausgabe von {amount} vom {date}",
+            "due": "Zurückzahlen bis {date}",
+            "hint": "Wenn Sie annehmen, schulden Sie {name} diesen Anteil."
+        },
+        "savingsGoal": {
+            "targetBy": "{amount} bis {date}",
+            "hint": "Annehmen erstellt Ihr eigenes Ziel, ohne Startbetrag."
+        },
+        "toolResult": {
+            "params": "Parameter",
+            "open": "Berechnung wiederholen",
+            "sendButton": "An einen Freund senden",
+            "sent": "Ergebnis gesendet."
         }
     }
 }

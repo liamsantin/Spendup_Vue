@@ -21,8 +21,14 @@ describe('démo — fil d’échanges', () => {
         const summary = handleDemoRequest('GET', '/api/exchanges/summary') as ExchangeSummary;
         expect(summary.items).toContainEqual({ userPublicId: 'FRDMARC', pendingCount: 2, repaymentsToConfirm: 1 });
         const pending = handleDemoRequest('GET', '/api/exchanges/pending') as ExchangePendingList;
-        expect(summary.items).toContainEqual({ userPublicId: 'FRDCHLO', pendingCount: 1, repaymentsToConfirm: 0 });
-        expect(pending.items.map((item) => item.entry.publicId)).toEqual(['EXCMARCBUDGET', 'EXCMARCFILE', 'EXCCHLOTIER']);
+        expect(summary.items).toContainEqual({ userPublicId: 'FRDCHLO', pendingCount: 3, repaymentsToConfirm: 0 });
+        expect(pending.items.map((item) => item.entry.publicId)).toEqual([
+            'EXCMARCBUDGET',
+            'EXCMARCFILE',
+            'EXCCHLOSHARE',
+            'EXCCHLONETFLIX',
+            'EXCCHLOTIER'
+        ]);
         expect(pending.items[0].from.publicId).toBe('FRDMARC');
     });
 
@@ -206,5 +212,91 @@ describe('démo — fil d’échanges', () => {
                 budgetPublicIds: ['BDGINCONNU']
             })
         ).toThrow(/introuvable/);
+    });
+
+    it('accepte la dépense à partager de Chloé : une dette où je suis débiteur', () => {
+        const before = demoDb().sharedDebts.length;
+        const accepted = handleDemoRequest('POST', '/api/exchanges/EXCCHLOSHARE/accept') as ExchangeEntry;
+        expect(accepted.status).toBe('accepted');
+        expect(demoDb().sharedDebts).toHaveLength(before + 1);
+        expect(demoDb().sharedDebts.find((d) => d.publicId === accepted.copiedRefPublicId)).toMatchObject({
+            role: 'debtor',
+            amount: 42.7,
+            counterpart: { publicId: 'FRDCHLO' }
+        });
+    });
+
+    it('ajoute la charge Netflix de Chloé sur le compte choisi, pas sans compte', () => {
+        expect(() => handleDemoRequest('POST', '/api/exchanges/EXCCHLONETFLIX/accept', {})).toThrow(/compte/);
+        const account = demoDb().accounts.find((a) => !a.isFamily)!;
+        const accepted = handleDemoRequest('POST', '/api/exchanges/EXCCHLONETFLIX/accept', {
+            accountPublicId: account.publicId,
+            startDate: '2026-12-25'
+        }) as ExchangeEntry;
+        const created = handleDemoRequest('GET', `/api/recurring-expenses/${accepted.copiedRefPublicId}`) as {
+            name: string;
+            plannedAmount: number;
+        };
+        expect(created).toMatchObject({ name: 'Netflix Standard', plannedAmount: 17.9 });
+    });
+
+    it('le résultat d’outil de Marc se lit et s’accuse, sans acceptation', () => {
+        const thread = handleDemoRequest('GET', '/api/exchanges?with=FRDMARC') as ExchangeThread;
+        const tool = thread.items.find((item) => item.publicId === 'EXCMARCTOOL')!;
+        expect(tool).toMatchObject({ status: 'sent', canAccept: false, canAck: true });
+        expect(tool.toolResult?.results[1]).toMatchObject({ label: 'Capital final' });
+        expect(() => handleDemoRequest('POST', '/api/exchanges/EXCMARCTOOL/accept')).toThrow(/attend plus/);
+        expect((handleDemoRequest('PUT', '/api/exchanges/EXCMARCTOOL/ack', { ack: 'thanks' }) as ExchangeEntry).ack).toBe('thanks');
+    });
+
+    it('envoie règles, tags, objectif et résultat d’outil à Marc, en instantané', () => {
+        const db = demoDb();
+        const rule = handleDemoRequest('POST', '/api/categorization-rules', {
+            name: 'COOP',
+            labelContains: 'coop',
+            sens: 'debit',
+            categoryPublicId: db.categories.find((c) => c.type === 'depense')!.publicId
+        }) as { publicId: string; labelContains: string };
+        const sentRules = handleDemoRequest('POST', '/api/exchanges', {
+            recipientUserPublicId: 'FRDMARC',
+            kind: 'categorizationRules',
+            categorizationRulePublicIds: [rule.publicId]
+        }) as ExchangeEntry;
+        expect(sentRules.categorizationRules?.[0]).toMatchObject({ labelContains: rule.labelContains });
+        expect(sentRules.categorizationRules?.[0].categoryPath.length).toBeGreaterThan(0);
+
+        const tag = db.tags[0]!;
+        const sentTags = handleDemoRequest('POST', '/api/exchanges', {
+            recipientUserPublicId: 'FRDMARC',
+            kind: 'tags',
+            tagPublicIds: [tag.publicId]
+        }) as ExchangeEntry;
+        expect(sentTags.tags).toEqual([{ name: tag.name, color: tag.color }]);
+
+        const goal = handleDemoRequest('POST', '/api/savings-goals', { name: 'Vacances', targetAmount: 3000, currency: 'CHF' }) as {
+            publicId: string;
+            name: string;
+            targetAmount: number;
+        };
+        const sentGoal = handleDemoRequest('POST', '/api/exchanges', {
+            recipientUserPublicId: 'FRDMARC',
+            kind: 'savingsGoal',
+            savingsGoalPublicId: goal.publicId
+        }) as ExchangeEntry;
+        expect(sentGoal.savingsGoal).toMatchObject({ name: goal.name, targetAmount: goal.targetAmount });
+
+        const tool = handleDemoRequest('POST', '/api/exchanges', {
+            recipientUserPublicId: 'FRDMARC',
+            kind: 'toolResult',
+            toolResult: { tool: 'lamal', title: 'LAMal 2027', params: [], results: [{ label: 'Économie', value: '540 CHF' }] }
+        }) as ExchangeEntry;
+        expect(tool).toMatchObject({ status: 'sent', expiresAt: null, canWithdraw: false });
+        expect(() =>
+            handleDemoRequest('POST', '/api/exchanges', {
+                recipientUserPublicId: 'FRDMARC',
+                kind: 'toolResult',
+                toolResult: { tool: 'casino', title: 'x', params: [], results: [{ label: 'a', value: 'b' }] }
+            })
+        ).toThrow(/Outil inconnu/);
     });
 });

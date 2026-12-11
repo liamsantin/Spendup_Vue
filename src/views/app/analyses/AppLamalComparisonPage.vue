@@ -18,6 +18,8 @@ import { parseTaxAmount } from '@/features/tax/format';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { vAnnounce } from '@/app/a11y/announcer';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
+import type { ExchangeToolLine } from '@/features/exchanges/types';
 
 const PRIMINFO_URL = 'https://www.priminfo.admin.ch';
 /** Repères de saisie (exemples, pas des montants légaux). */
@@ -83,6 +85,27 @@ function money(amount: number): string {
 function franchiseLabel(franchise: number): string {
     return new Intl.NumberFormat(resolveFormatLocale(locale.value), { maximumFractionDigits: 0 }).format(franchise);
 }
+
+/** Comparaison à envoyer à un ami : coût prévu par franchise, montants en clair (le masquage ne vaut que pour l’écran). */
+const shareLines = computed<{ params: ExchangeToolLine[]; results: ExchangeToolLine[] }>(() => {
+    if (!best.value) return { params: [], results: [] };
+    const plain = (amount: number) => formatAccountBalance(amount, (context.value?.currency ?? 'CHF') as Currency, locale.value);
+    return {
+        params: [{ label: t('lamalComparison.stepCosts'), value: plain(costs.value ?? 0) }],
+        results: [
+            {
+                label: t('lamalComparison.cheapestTag'),
+                value: `${franchiseLabel(best.value.franchise)} · ${plain(best.value.expectedCost)}`
+            },
+            ...options.value
+                .filter((option) => !option.isCheapest)
+                .map((option) => ({
+                    label: `${t('lamalComparison.franchise')} ${franchiseLabel(option.franchise)}`,
+                    value: plain(option.expectedCost)
+                }))
+        ].slice(0, 16)
+    };
+});
 
 async function load() {
     loading.value = true;
@@ -310,6 +333,13 @@ onMounted(() => void load());
                 <section class="su-section" aria-live="polite">
                     <header class="su-section__head">
                         <h2>{{ t('lamalComparison.stepResult') }}</h2>
+                        <ExchangeToolShareButton
+                            v-if="best"
+                            tool="lamal"
+                            :title="t('lamalComparison.title')"
+                            :params="shareLines.params"
+                            :results="shareLines.results"
+                        />
                     </header>
                     <p v-if="!best" class="lamal__muted">{{ t('lamalComparison.waiting') }}</p>
                     <template v-else>

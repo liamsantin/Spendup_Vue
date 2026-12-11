@@ -8333,6 +8333,34 @@
             "budgetTemplate": {
                 "sent": "Ha inviato un modello di budget a {name}.",
                 "received": "{name} le ha inviato un modello di budget."
+            },
+            "importTemplate": {
+                "sent": "Ha inviato un modello di importazione bancaria a {name}.",
+                "received": "{name} le ha inviato un modello di importazione bancaria."
+            },
+            "categorizationRules": {
+                "sent": "Ha inviato delle regole di categorizzazione a {name}.",
+                "received": "{name} le ha inviato delle regole di categorizzazione."
+            },
+            "recurringExpense": {
+                "sent": "Ha inviato un addebito ricorrente a {name}.",
+                "received": "{name} le ha inviato un addebito ricorrente."
+            },
+            "expenseShare": {
+                "sent": "Propone a {name} di condividere una spesa.",
+                "received": "{name} le propone di condividere una spesa."
+            },
+            "savingsGoal": {
+                "sent": "Ha proposto un obiettivo di risparmio a {name}.",
+                "received": "{name} le propone un obiettivo di risparmio."
+            },
+            "tags": {
+                "sent": "Ha inviato dei tag a {name}.",
+                "received": "{name} le ha inviato dei tag."
+            },
+            "toolResult": {
+                "sent": "Ha inviato un risultato a {name}.",
+                "received": "{name} le ha inviato un risultato."
             }
         },
         "send": {
@@ -8363,7 +8391,14 @@
                 "categoryTemplate": "Delle categorie",
                 "budgetTemplate": "Dei budget",
                 "file": "Un file",
-                "tier": "Una controparte"
+                "tier": "Una controparte",
+                "importTemplate": "Un modello di importazione",
+                "categorizationRules": "Delle regole",
+                "recurringExpense": "Un addebito ricorrente",
+                "expenseShare": "Una spesa da condividere",
+                "savingsGoal": "Un obiettivo di risparmio",
+                "tags": "Dei tag",
+                "toolResult": "Un risultato di uno strumento"
             },
             "tier": "Controparte",
             "tierFixed": "Controparte: {name}",
@@ -8374,7 +8409,39 @@
                 "friend": "Amico",
                 "member": "Nucleo",
                 "both": "Amico e nucleo"
-            }
+            },
+            "titleImportTemplate": "Inviare un modello di importazione",
+            "titleRules": "Inviare regole di categorizzazione",
+            "titleRecurring": "Inviare un addebito ricorrente",
+            "titleExpenseShare": "Condividere una spesa",
+            "titleSavingsGoal": "Proporre un obiettivo di risparmio",
+            "titleTags": "Inviare dei tag",
+            "titleToolResult": "Inviare questo risultato",
+            "fixed": "Oggetto: {name}",
+            "importTemplate": "Modello di importazione",
+            "noImportTemplate": "Nessun modello di importazione suo. I modelli forniti da Spend.Up sono già disponibili per tutti.",
+            "importTemplateHint": "Viene inviata: la lettura del file (colonne, separatore, formato della data) e il nome della banca. Nessun conto, nessun dato importato.",
+            "rules": "Regole",
+            "noRule": "Nessuna regola che imposta una categoria.",
+            "tooMany": "Al massimo {max} elementi per invio.",
+            "rulesHint": "Vengono inviati: il testo riconosciuto, i limiti di importo, il senso e il percorso della categoria. Nessuna controparte, nessuna natura fiscale.",
+            "recurring": "Addebito ricorrente",
+            "noRecurring": "Nessun addebito ricorrente da inviare (i bonifici non vengono inviati).",
+            "recurringHint": "Vengono inviati: nome, tipo, importo, frequenza, prossima scadenza, nome della controparte e percorso della categoria. Nessun conto, nessuna nota.",
+            "expense": "Spesa",
+            "noExpense": "Nessuna spesa recente.",
+            "shareAmount": "Parte della persona",
+            "dueDate": "Da rimborsare entro (facoltativo)",
+            "shareInvalid": "La parte deve essere positiva e non superare l’importo della spesa.",
+            "expenseShareHint": "Se la persona accetta, viene creato il debito condiviso: le deve la sua parte.",
+            "savingsGoal": "Obiettivo di risparmio",
+            "noSavingsGoal": "Nessun obiettivo di risparmio.",
+            "savingsGoalHint": "Vengono inviati: nome, importo obiettivo, valuta e scadenza. Nessun conto, nessun importo già risparmiato.",
+            "tags": "Tag",
+            "noTag": "Nessun tag.",
+            "toolResultHint": "Vengono inviati i parametri e i risultati mostrati, a titolo informativo. La persona può rifare il calcolo con le proprie cifre.",
+            "warningInfo": "A titolo informativo: presso la persona non viene creato nulla.",
+            "warningShare": "Non viene creato nulla finché la persona non accetta."
         },
         "actions": {
             "openCategories": "Apri le mie categorie",
@@ -8384,7 +8451,13 @@
             "refuse": "Rifiuta",
             "withdraw": "Ritira",
             "openTier": "Apri la controparte",
-            "openFiles": "Vedi nei miei file"
+            "openFiles": "Vedi nei miei file",
+            "openImportTemplates": "Vedere i miei modelli di importazione",
+            "openRules": "Vedere le mie regole",
+            "openRecurring": "Vedere l’addebito",
+            "openDebt": "Vedere il debito",
+            "openGoal": "Vedere l’obiettivo",
+            "openTags": "Vedere i miei tag"
         },
         "status": {
             "waiting": "In attesa della risposta di {name}.",
@@ -8395,7 +8468,14 @@
                 "receivedTier": "Ha accettato. La scheda è tra le sue controparti.",
                 "receivedTierSkipped": "Ha accettato senza creare nulla: aveva già questa controparte.",
                 "sent": "{name} ha accettato.",
-                "received": "Ha accettato. La copia è nei suoi file."
+                "received": "Ha accettato. La copia è nei suoi file.",
+                "receivedImportTemplate": "Ha accettato. Il modello è nei suoi modelli di importazione.",
+                "receivedCategorizationRules": "Ha accettato. Le regole sono attive.",
+                "receivedRecurringExpense": "Ha accettato. L’addebito è nei suoi pagamenti ricorrenti.",
+                "receivedExpenseShare": "Ha accettato. Il debito è registrato.",
+                "receivedSavingsGoal": "Ha accettato. L’obiettivo è nei suoi obiettivi.",
+                "receivedTags": "Ha accettato. I tag sono aggiunti.",
+                "receivedTagsSkipped": "Ha accettato: aveva già questi tag."
             },
             "refused": {
                 "sent": "{name} ha rifiutato.",
@@ -8431,6 +8511,46 @@
             },
             "replied": "{name} ha risposto: {ack}",
             "mine": "La sua risposta: {ack}"
+        },
+        "importTemplate": {
+            "hint": "Un nome che usa già riceve il suffisso «(2)»."
+        },
+        "rules": {
+            "hint": "La categoria di destinazione viene ripresa nel suo piano: la sua se esiste, altrimenti creata."
+        },
+        "recurring": {
+            "frequencies": {
+                "quotidien": "ogni giorno",
+                "hebdomadaire": "ogni settimana",
+                "mensuel": "ogni mese",
+                "trimestriel": "ogni trimestre",
+                "semestriel": "ogni semestre",
+                "annuel": "ogni anno"
+            },
+            "nextDue": "Prossima scadenza: {date}",
+            "review": "Scegliere il conto e accettare",
+            "acceptTitle": "Aggiungere l’addebito ricorrente",
+            "account": "Conto previsto",
+            "noAccount": "Nessun conto personale: ne crei prima uno.",
+            "start": "Prima scadenza",
+            "startHint": "Se vuota: la prossima scadenza del mittente, altrimenti oggi.",
+            "submit": "Aggiungere l’addebito"
+        },
+        "expenseShare": {
+            "share": "La sua parte: {amount}",
+            "total": "Spesa di {amount} del {date}",
+            "due": "Da rimborsare entro il {date}",
+            "hint": "Accettando, dovrà questa parte a {name}."
+        },
+        "savingsGoal": {
+            "targetBy": "{amount} entro il {date}",
+            "hint": "Accettare crea il suo obiettivo, senza importo iniziale."
+        },
+        "toolResult": {
+            "params": "Parametri",
+            "open": "Rifare il calcolo",
+            "sendButton": "Inviare a un amico",
+            "sent": "Risultato inviato."
         }
     }
 }

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 /**
- * Envoi d’un objet (roadmap Échanges, phases 3 à 5) : un fichier, une fiche tiers, un modèle de catégories ou de budget.
+ * Envoi d’un objet (roadmap Échanges, phases 3 à 5 et 8) : un fichier, une fiche tiers, un modèle de catégories, de
+ * budget ou d’import, des règles, une charge récurrente, une dépense à partager, un objectif, des tags, ou le résultat
+ * d’un outil (fixé par l’outil).
  * Choix du destinataire (ami ou membre du foyer) et/ou de l’objet, note facultative. Une copie est remise si l’autre
  * accepte.
  */
@@ -22,16 +24,33 @@ import { isCipher } from '@/features/vault/crypto';
 import { categoriesApi } from '@/features/categories/api';
 import type { Category } from '@/features/categories/types';
 import { budgetsApi } from '@/features/budgets/api';
+import { importTemplatesApi } from '@/features/imports/api';
+import { categorizationRulesApi } from '@/features/categorization-rules/api';
+import { recurringExpensesApi } from '@/features/recurring-payments/api';
+import { transactionsApi } from '@/features/transactions/api';
+import { savingsGoalsApi } from '@/features/savings-goals/api';
+import { tagsApi } from '@/features/tags/api';
+import { formatSharedDebtAmount } from '@/features/shared-debts/format';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import { isSendableFile } from '@/features/exchanges/format';
 import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
 import {
     EXCHANGE_BUDGET_LINES_MAX,
     EXCHANGE_NOTE_MAX,
+    EXCHANGE_RULES_MAX,
     EXCHANGE_SEND_KINDS,
+    EXCHANGE_TAGS_MAX,
     type ExchangeEntry,
     type ExchangeSendKind,
+    type ExchangeToolResult,
     type SendExchangeRequest
 } from '@/features/exchanges/types';
+
+/** Nature affichée : celles qu’on choisit, plus le résultat d’outil fixé par l’outil. */
+type ModalKind = ExchangeSendKind | 'toolResult';
+type Choice = { title: string; value: string };
+/** Dépense choisie pour un partage : son montant borne la part. */
+type ShareableExpense = { publicId: string; label: string; amount: number; currency: string; operationDate?: string };
 
 const props = defineProps<{
     modelValue: boolean;
@@ -48,6 +67,20 @@ const props = defineProps<{
     recipientName?: string | null;
     /** Nature proposée à l’ouverture (barre d’envoi d’une conversation) ; reste modifiable. */
     initialKind?: ExchangeSendKind | null;
+    /** Modèle d’import déjà choisi. */
+    importTemplate?: { publicId: string; name: string } | null;
+    /** Règles cochées d’avance (liste vide : aucune). */
+    rules?: string[] | null;
+    /** Charge récurrente déjà choisie. */
+    recurringExpense?: { publicId: string; name: string } | null;
+    /** Dépense déjà choisie pour un partage. */
+    expense?: ShareableExpense | null;
+    /** Objectif d’épargne déjà choisi. */
+    savingsGoal?: { publicId: string; name: string } | null;
+    /** Tags cochés d’avance (liste vide : aucun). */
+    tags?: string[] | null;
+    /** Résultat d’un outil, calculé par l’outil : seul le destinataire et la note se choisissent. */
+    toolResult?: ExchangeToolResult | null;
 }>();
 
 const emit = defineEmits<{
@@ -55,7 +88,7 @@ const emit = defineEmits<{
     sent: [entry: ExchangeEntry];
 }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const store = useExchangesStore();
 
 const open = computed({
@@ -64,19 +97,34 @@ const open = computed({
 });
 
 /** Objet fixé par l’appelant : pas de choix de nature. */
-const fixedKind = computed<ExchangeSendKind | null>(() => {
+const fixedKind = computed<ModalKind | null>(() => {
     if (props.file) return 'file';
     if (props.tier) return 'tier';
     if (props.category) return 'categoryTemplate';
     if (props.budgets) return 'budgetTemplate';
+    if (props.importTemplate) return 'importTemplate';
+    if (props.rules) return 'categorizationRules';
+    if (props.recurringExpense) return 'recurringExpense';
+    if (props.expense) return 'expenseShare';
+    if (props.savingsGoal) return 'savingsGoal';
+    if (props.tags) return 'tags';
+    if (props.toolResult) return 'toolResult';
     return null;
 });
-const kind = ref<ExchangeSendKind>('file');
+const kind = ref<ModalKind>('file');
 const recipient = ref('');
 const filePublicId = ref('');
 const tierPublicId = ref('');
 const categoryPublicId = ref('');
 const budgetPublicIds = ref<string[]>([]);
+const importTemplatePublicId = ref('');
+const rulePublicIds = ref<string[]>([]);
+const recurringPublicId = ref('');
+const expensePublicId = ref('');
+const shareAmount = ref('');
+const dueDate = ref('');
+const goalPublicId = ref('');
+const tagPublicIds = ref<string[]>([]);
 const includeNote = ref(false);
 const note = ref('');
 const sending = ref(false);
@@ -86,7 +134,14 @@ const fileItems = ref<{ title: string; value: string }[]>([]);
 const tierItems = ref<{ title: string; value: string }[]>([]);
 const categoryItems = ref<{ title: string; value: string }[]>([]);
 const budgetItems = ref<{ title: string; value: string }[]>([]);
+const importTemplateItems = ref<Choice[]>([]);
+const ruleItems = ref<Choice[]>([]);
+const recurringItems = ref<Choice[]>([]);
+const expenses = ref<ShareableExpense[]>([]);
+const goalItems = ref<Choice[]>([]);
+const tagItems = ref<Choice[]>([]);
 const loadingChoices = ref(false);
+const loaded = new Set<ModalKind>();
 let filesLoaded = false;
 let tiersLoaded = false;
 let categoriesLoaded = false;
@@ -139,9 +194,67 @@ async function loadBudgets() {
     budgetsLoaded = true;
 }
 
+function money(amount: number, currency: string) {
+    return formatSharedDebtAmount(amount, currency, resolveFormatLocale(locale.value));
+}
+
+/** Objets des natures de la phase 8, chargés une fois par ouverture. */
+async function loadMore(value: ModalKind) {
+    if (loaded.has(value)) return;
+    switch (value) {
+        case 'importTemplate': {
+            const list = await importTemplatesApi.list();
+            importTemplateItems.value = (list.items ?? []).filter((x) => !x.isSystem).map((x) => ({ title: x.name, value: x.publicId }));
+            break;
+        }
+        case 'categorizationRules': {
+            const list = await categorizationRulesApi.list();
+            ruleItems.value = (list.items ?? [])
+                .filter((rule) => !!rule.categoryPublicId)
+                .map((rule) => ({ title: `${rule.name} · « ${rule.labelContains} »`, value: rule.publicId }));
+            break;
+        }
+        case 'recurringExpense': {
+            const list = await recurringExpensesApi.list({ isActive: true, pageSize: 200 });
+            recurringItems.value = (list.items ?? [])
+                .filter((x) => x.expenseType !== 'virement')
+                .map((x) => ({ title: `${x.name} · ${money(x.plannedAmount, x.currency)}`, value: x.publicId }));
+            break;
+        }
+        case 'expenseShare': {
+            const page = await transactionsApi.list({ type: 'depense', pageSize: 50 });
+            expenses.value = (page.items ?? [])
+                .filter((x) => x.amount !== null)
+                .map((x) => ({
+                    publicId: x.publicId,
+                    label: x.label,
+                    amount: Math.abs(x.amount ?? 0),
+                    currency: x.currency,
+                    operationDate: x.operationDate
+                }));
+            break;
+        }
+        case 'savingsGoal': {
+            const list = await savingsGoalsApi.list();
+            goalItems.value = (list.items ?? []).map((x) => ({ title: x.name, value: x.publicId }));
+            break;
+        }
+        case 'tags': {
+            const list = await tagsApi.list();
+            tagItems.value = (list.items ?? []).map((x) => ({ title: x.name, value: x.publicId }));
+            break;
+        }
+        default:
+            return;
+    }
+    loaded.add(value);
+}
+
 async function loadObjects() {
     if (kind.value === 'budgetTemplate') return loadBudgets();
+    if (kind.value === 'categorizationRules' || kind.value === 'tags') return loadMore(kind.value);
     if (fixedKind.value) return;
+    if (!['file', 'tier', 'categoryTemplate'].includes(kind.value)) return loadMore(kind.value);
     if (kind.value === 'tier') return loadTiers();
     if (kind.value === 'categoryTemplate') return loadCategories();
     return loadFiles();
@@ -168,6 +281,15 @@ watch(
         tierPublicId.value = props.tier?.publicId ?? '';
         categoryPublicId.value = props.category?.publicId ?? '';
         budgetPublicIds.value = [...(props.budgets ?? [])];
+        importTemplatePublicId.value = props.importTemplate?.publicId ?? '';
+        rulePublicIds.value = [...(props.rules ?? [])];
+        recurringPublicId.value = props.recurringExpense?.publicId ?? '';
+        expensePublicId.value = props.expense?.publicId ?? '';
+        shareAmount.value = props.expense ? String(Math.round((props.expense.amount / 2) * 100) / 100) : '';
+        dueDate.value = '';
+        goalPublicId.value = props.savingsGoal?.publicId ?? '';
+        tagPublicIds.value = [...(props.tags ?? [])];
+        loaded.clear();
         includeNote.value = false;
         note.value = '';
         error.value = null;
@@ -193,15 +315,44 @@ const showIncludeNote = computed(() => {
     return !!notes && !isCipher(notes);
 });
 
-const TITLES: Record<ExchangeSendKind, string> = {
+const TITLES: Record<ModalKind, string> = {
     file: 'exchanges.send.title',
     tier: 'exchanges.send.titleTier',
     categoryTemplate: 'exchanges.send.titleCategory',
-    budgetTemplate: 'exchanges.send.titleBudget'
+    budgetTemplate: 'exchanges.send.titleBudget',
+    importTemplate: 'exchanges.send.titleImportTemplate',
+    categorizationRules: 'exchanges.send.titleRules',
+    recurringExpense: 'exchanges.send.titleRecurring',
+    expenseShare: 'exchanges.send.titleExpenseShare',
+    savingsGoal: 'exchanges.send.titleSavingsGoal',
+    tags: 'exchanges.send.titleTags',
+    toolResult: 'exchanges.send.titleToolResult'
 };
 const title = computed(() => t(TITLES[kind.value]));
 const noteTooLong = computed(() => note.value.length > EXCHANGE_NOTE_MAX);
 const tooManyBudgets = computed(() => budgetPublicIds.value.length > EXCHANGE_BUDGET_LINES_MAX);
+const tooManyRules = computed(() => rulePublicIds.value.length > EXCHANGE_RULES_MAX);
+const tooManyTags = computed(() => tagPublicIds.value.length > EXCHANGE_TAGS_MAX);
+const expenseItems = computed<Choice[]>(() =>
+    expenses.value.map((x) => ({
+        title: `${x.label} · ${money(x.amount, x.currency)}${x.operationDate ? ` · ${x.operationDate}` : ''}`,
+        value: x.publicId
+    }))
+);
+const selectedExpense = computed(() => props.expense ?? expenses.value.find((x) => x.publicId === expensePublicId.value) ?? null);
+const shareValue = computed(() => Number.parseFloat(shareAmount.value.replace(',', '.')));
+const shareInvalid = computed(
+    () =>
+        !!shareAmount.value &&
+        (!Number.isFinite(shareValue.value) ||
+            shareValue.value <= 0 ||
+            (!!selectedExpense.value && shareValue.value > selectedExpense.value.amount))
+);
+watch(expensePublicId, (value, previous) => {
+    if (props.expense || !value || value === previous) return;
+    const picked = expenses.value.find((x) => x.publicId === value);
+    if (picked) shareAmount.value = String(Math.round((picked.amount / 2) * 100) / 100);
+});
 const hasObject = computed(() => {
     switch (kind.value) {
         case 'tier':
@@ -210,10 +361,30 @@ const hasObject = computed(() => {
             return !!categoryPublicId.value;
         case 'budgetTemplate':
             return budgetPublicIds.value.length > 0 && !tooManyBudgets.value;
+        case 'importTemplate':
+            return !!importTemplatePublicId.value;
+        case 'categorizationRules':
+            return rulePublicIds.value.length > 0 && !tooManyRules.value;
+        case 'recurringExpense':
+            return !!recurringPublicId.value;
+        case 'expenseShare':
+            return !!expensePublicId.value && !!shareAmount.value && !shareInvalid.value;
+        case 'savingsGoal':
+            return !!goalPublicId.value;
+        case 'tags':
+            return tagPublicIds.value.length > 0 && !tooManyTags.value;
+        case 'toolResult':
+            return !!props.toolResult;
         default:
             return !!filePublicId.value;
     }
 });
+
+function toggleIn(which: 'rules' | 'tags', publicId: string, checked: boolean) {
+    const list = which === 'rules' ? rulePublicIds : tagPublicIds;
+    const others = list.value.filter((id) => id !== publicId);
+    list.value = checked ? [...others, publicId] : others;
+}
 
 function toggleBudget(publicId: string, checked: boolean) {
     const others = budgetPublicIds.value.filter((id) => id !== publicId);
@@ -229,6 +400,26 @@ function buildRequest(): SendExchangeRequest {
             return { ...common, kind: 'categoryTemplate', categoryPublicId: categoryPublicId.value };
         case 'budgetTemplate':
             return { ...common, kind: 'budgetTemplate', budgetPublicIds: budgetPublicIds.value };
+        case 'importTemplate':
+            return { ...common, kind: 'importTemplate', importTemplatePublicId: importTemplatePublicId.value };
+        case 'categorizationRules':
+            return { ...common, kind: 'categorizationRules', categorizationRulePublicIds: rulePublicIds.value };
+        case 'recurringExpense':
+            return { ...common, kind: 'recurringExpense', recurringExpensePublicId: recurringPublicId.value };
+        case 'expenseShare':
+            return {
+                ...common,
+                kind: 'expenseShare',
+                transactionPublicId: expensePublicId.value,
+                shareAmount: shareValue.value,
+                dueDate: dueDate.value || null
+            };
+        case 'savingsGoal':
+            return { ...common, kind: 'savingsGoal', savingsGoalPublicId: goalPublicId.value };
+        case 'tags':
+            return { ...common, kind: 'tags', tagPublicIds: tagPublicIds.value };
+        case 'toolResult':
+            return { ...common, kind: 'toolResult', toolResult: props.toolResult! };
         default:
             return { ...common, kind: 'file', filePublicId: filePublicId.value };
     }
@@ -342,6 +533,146 @@ async function onSend() {
                 <p class="exchange-send__hint">{{ t('exchanges.send.budgetHint') }}</p>
             </template>
 
+            <template v-else-if="kind === 'importTemplate'">
+                <p v-if="importTemplate" class="exchange-send__fixed">{{ t('exchanges.send.fixed', { name: importTemplate.name }) }}</p>
+                <div v-else class="exchange-send__field">
+                    <AppSelect
+                        id="exchange-send-import-template"
+                        v-model="importTemplatePublicId"
+                        :items="importTemplateItems"
+                        :label="t('exchanges.send.importTemplate')"
+                        searchable
+                        :disabled="loadingChoices"
+                        hide-details="auto"
+                    />
+                    <p v-if="!loadingChoices && !importTemplateItems.length" class="exchange-send__hint">
+                        {{ t('exchanges.send.noImportTemplate') }}
+                    </p>
+                </div>
+                <p class="exchange-send__hint">{{ t('exchanges.send.importTemplateHint') }}</p>
+            </template>
+
+            <template v-else-if="kind === 'categorizationRules'">
+                <fieldset class="exchange-send__budgets" data-test="exchange-send-rules">
+                    <legend class="exchange-send__label">{{ t('exchanges.send.rules') }}</legend>
+                    <v-checkbox
+                        v-for="item in ruleItems"
+                        :key="item.value"
+                        :model-value="rulePublicIds.includes(item.value)"
+                        color="primary"
+                        hide-details
+                        density="compact"
+                        :label="item.title"
+                        @update:model-value="toggleIn('rules', item.value, !!$event)"
+                    />
+                    <p v-if="!loadingChoices && !ruleItems.length" class="exchange-send__hint">{{ t('exchanges.send.noRule') }}</p>
+                    <p v-if="tooManyRules" class="exchange-send__hint">{{ t('exchanges.send.tooMany', { max: EXCHANGE_RULES_MAX }) }}</p>
+                </fieldset>
+                <p class="exchange-send__hint">{{ t('exchanges.send.rulesHint') }}</p>
+            </template>
+
+            <template v-else-if="kind === 'recurringExpense'">
+                <p v-if="recurringExpense" class="exchange-send__fixed">{{ t('exchanges.send.fixed', { name: recurringExpense.name }) }}</p>
+                <div v-else class="exchange-send__field">
+                    <AppSelect
+                        id="exchange-send-recurring"
+                        v-model="recurringPublicId"
+                        :items="recurringItems"
+                        :label="t('exchanges.send.recurring')"
+                        searchable
+                        :disabled="loadingChoices"
+                        hide-details="auto"
+                    />
+                    <p v-if="!loadingChoices && !recurringItems.length" class="exchange-send__hint">
+                        {{ t('exchanges.send.noRecurring') }}
+                    </p>
+                </div>
+                <p class="exchange-send__hint">{{ t('exchanges.send.recurringHint') }}</p>
+            </template>
+
+            <template v-else-if="kind === 'expenseShare'">
+                <p v-if="expense" class="exchange-send__fixed">
+                    {{ t('exchanges.send.fixed', { name: `${expense.label} · ${money(expense.amount, expense.currency)}` }) }}
+                </p>
+                <div v-else class="exchange-send__field">
+                    <AppSelect
+                        id="exchange-send-expense"
+                        v-model="expensePublicId"
+                        :items="expenseItems"
+                        :label="t('exchanges.send.expense')"
+                        searchable
+                        :disabled="loadingChoices"
+                        hide-details="auto"
+                    />
+                    <p v-if="!loadingChoices && !expenseItems.length" class="exchange-send__hint">{{ t('exchanges.send.noExpense') }}</p>
+                </div>
+                <div class="exchange-send__row">
+                    <div class="exchange-send__field">
+                        <label class="exchange-send__label" for="exchange-send-share">{{ t('exchanges.send.shareAmount') }}</label>
+                        <input
+                            id="exchange-send-share"
+                            v-model="shareAmount"
+                            class="exchange-send__input"
+                            inputmode="decimal"
+                            data-test="exchange-send-share"
+                            :aria-invalid="shareInvalid"
+                        />
+                    </div>
+                    <div class="exchange-send__field">
+                        <label class="exchange-send__label" for="exchange-send-due">{{ t('exchanges.send.dueDate') }}</label>
+                        <input id="exchange-send-due" v-model="dueDate" class="exchange-send__input" type="date" />
+                    </div>
+                </div>
+                <p v-if="shareInvalid" class="exchange-send__hint exchange-send__hint--error">{{ t('exchanges.send.shareInvalid') }}</p>
+                <p class="exchange-send__hint">{{ t('exchanges.send.expenseShareHint') }}</p>
+            </template>
+
+            <template v-else-if="kind === 'savingsGoal'">
+                <p v-if="savingsGoal" class="exchange-send__fixed">{{ t('exchanges.send.fixed', { name: savingsGoal.name }) }}</p>
+                <div v-else class="exchange-send__field">
+                    <AppSelect
+                        id="exchange-send-goal"
+                        v-model="goalPublicId"
+                        :items="goalItems"
+                        :label="t('exchanges.send.savingsGoal')"
+                        searchable
+                        :disabled="loadingChoices"
+                        hide-details="auto"
+                    />
+                    <p v-if="!loadingChoices && !goalItems.length" class="exchange-send__hint">{{ t('exchanges.send.noSavingsGoal') }}</p>
+                </div>
+                <p class="exchange-send__hint">{{ t('exchanges.send.savingsGoalHint') }}</p>
+            </template>
+
+            <template v-else-if="kind === 'tags'">
+                <fieldset class="exchange-send__budgets" data-test="exchange-send-tags">
+                    <legend class="exchange-send__label">{{ t('exchanges.send.tags') }}</legend>
+                    <v-checkbox
+                        v-for="item in tagItems"
+                        :key="item.value"
+                        :model-value="tagPublicIds.includes(item.value)"
+                        color="primary"
+                        hide-details
+                        density="compact"
+                        :label="item.title"
+                        @update:model-value="toggleIn('tags', item.value, !!$event)"
+                    />
+                    <p v-if="!loadingChoices && !tagItems.length" class="exchange-send__hint">{{ t('exchanges.send.noTag') }}</p>
+                    <p v-if="tooManyTags" class="exchange-send__hint">{{ t('exchanges.send.tooMany', { max: EXCHANGE_TAGS_MAX }) }}</p>
+                </fieldset>
+            </template>
+
+            <template v-else-if="kind === 'toolResult' && toolResult">
+                <p class="exchange-send__fixed">{{ toolResult.title }}</p>
+                <dl class="exchange-send__facts">
+                    <template v-for="line in toolResult.results" :key="line.label">
+                        <dt>{{ line.label }}</dt>
+                        <dd>{{ line.value }}</dd>
+                    </template>
+                </dl>
+                <p class="exchange-send__hint">{{ t('exchanges.send.toolResultHint') }}</p>
+            </template>
+
             <template v-else>
                 <p v-if="tier" class="exchange-send__fixed">{{ t('exchanges.send.tierFixed', { name: tier.name }) }}</p>
                 <div v-else class="exchange-send__field">
@@ -383,7 +714,15 @@ async function onSend() {
                 />
             </div>
 
-            <p class="exchange-send__warning">{{ t('exchanges.send.warning') }}</p>
+            <p class="exchange-send__warning">
+                {{
+                    kind === 'toolResult'
+                        ? t('exchanges.send.warningInfo')
+                        : kind === 'expenseShare'
+                          ? t('exchanges.send.warningShare')
+                          : t('exchanges.send.warning')
+                }}
+            </p>
         </div>
 
         <template #footer="{ close }">
@@ -422,6 +761,42 @@ async function onSend() {
 .exchange-send__kinds .is-active {
     font-weight: 700;
     box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.exchange-send__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.exchange-send__input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.exchange-send__input[aria-invalid='true'] {
+    border-color: var(--t-red-ink, #b91c1c);
+}
+
+.exchange-send__facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 12px;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.exchange-send__facts dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.exchange-send__hint--error {
+    color: var(--t-red-ink, #b91c1c);
 }
 
 .exchange-send__label {

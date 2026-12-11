@@ -1,7 +1,7 @@
 # Échanges — contrat front
 
 > Code : `src/features/exchanges/`  
-> Statut : active (roadmap Échanges, phase 2) · Relu : 2026-12-11  
+> Statut : active (roadmap Échanges, phase 2) · Relu : 2026-12-11 (phase 8)  
 > Voir aussi : `features/friends/contract.md`, `features/shared-debts/contract.md`, `features/notifications/contract.md`, `features/user-settings/contract.md`
 
 ## Boundaries
@@ -25,8 +25,15 @@
 | GET     | `/api/exchanges/summary`               | `{ items: [{ userPublicId, pendingCount, repaymentsToConfirm }] }`                                         |
 | PUT     | `/api/exchanges/{publicId}/ack`        | `{ ack: received \| thanks \| onIt \| null }` → entrée                                                     |
 
-Entrée : `kind` (`file`, `tier`, `categoryTemplate`, `budgetTemplate`, `debtReminder`, `repaymentDeclared`, `repaymentContested`), `status`, `direction` (`sent` / `received`), `debt` (instantané), `ack`, `canAck`, `erasesAt`. Texte : clé `exchanges.entry.<kind>.<direction>`.
+Entrée : `kind` (`file`, `tier`, `categoryTemplate`, `budgetTemplate`, `importTemplate`, `categorizationRules`, `recurringExpense`, `expenseShare`, `savingsGoal`, `tags`, `toolResult`, `debtReminder`, `repaymentDeclared`, `repaymentContested`), `status`, `direction` (`sent` / `received`), `debt` (instantané), un champ d’instantané par nature (`importTemplate`, `categorizationRules`, `recurringExpense`, `expenseShare`, `savingsGoal`, `tags`, `toolResult`…), `ack`, `canAck`, `erasesAt`. Texte : clé `exchanges.entry.<kind>.<direction>`.
+
+Phase 8 (2026-12-11) :
+
+- Envoi (`POST /api/exchanges`) : un identifiant par nature (`importTemplatePublicId`, `categorizationRulePublicIds` ≤ 20, `recurringExpensePublicId`, `transactionPublicId` + `shareAmount` + `dueDate`, `savingsGoalPublicId`, `tagPublicIds` ≤ 50) ou `toolResult` (`tool`, `title`, `params`, `results`, 16 lignes au plus).
+- Acceptation : une charge récurrente exige `accountPublicId` (compte personnel) et accepte `startDate` → `ExchangeRecurringAcceptModal`. Les autres natures s’acceptent sans choix.
+- `toolResult` : statut `sent`, rien à accepter, accusé possible ; bouton `ExchangeToolShareButton` sur les intérêts composés, le simulateur de remboursement et le comparateur LAMal (montants en clair, le masquage ne vaut que pour l’écran).
+- Contrat : pas d’envoi tant que le module Contrats n’existe pas.
 
 ## Démo
 
-`src/features/demo/exchanges.ts` : fil de Marc (`FRDMARC`) avec la déclaration de 20 CHF de `SHDMARC` ; rappel, déclaration et contestation de `wealth.ts` écrivent une entrée. Tests : `src/features/demo/__tests__/exchanges.test.ts`.
+`src/features/demo/exchanges.ts` : fil de Marc (`FRDMARC`) avec la déclaration de 20 CHF de `SHDMARC` et un résultat d’intérêts composés (`EXCMARCTOOL`) ; Chloé propose une dépense à partager (`EXCCHLOSHARE`) et sa charge Netflix (`EXCCHLONETFLIX`) ; rappel, déclaration et contestation de `wealth.ts` écrivent une entrée. Tests : `src/features/demo/__tests__/exchanges.test.ts`.

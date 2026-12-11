@@ -8300,6 +8300,34 @@
             "budgetTemplate": {
                 "sent": "You sent a budget template to {name}.",
                 "received": "{name} sent you a budget template."
+            },
+            "importTemplate": {
+                "sent": "You sent a bank import template to {name}.",
+                "received": "{name} sent you a bank import template."
+            },
+            "categorizationRules": {
+                "sent": "You sent categorization rules to {name}.",
+                "received": "{name} sent you categorization rules."
+            },
+            "recurringExpense": {
+                "sent": "You sent a recurring charge to {name}.",
+                "received": "{name} sent you a recurring charge."
+            },
+            "expenseShare": {
+                "sent": "You suggested sharing an expense with {name}.",
+                "received": "{name} suggests sharing an expense with you."
+            },
+            "savingsGoal": {
+                "sent": "You suggested a savings goal to {name}.",
+                "received": "{name} suggests a savings goal to you."
+            },
+            "tags": {
+                "sent": "You sent tags to {name}.",
+                "received": "{name} sent you tags."
+            },
+            "toolResult": {
+                "sent": "You sent a result to {name}.",
+                "received": "{name} sent you a result."
             }
         },
         "send": {
@@ -8330,7 +8358,14 @@
                 "categoryTemplate": "Categories",
                 "budgetTemplate": "Budgets",
                 "file": "A file",
-                "tier": "A payee"
+                "tier": "A payee",
+                "importTemplate": "An import template",
+                "categorizationRules": "Rules",
+                "recurringExpense": "A recurring charge",
+                "expenseShare": "An expense to share",
+                "savingsGoal": "A savings goal",
+                "tags": "Tags",
+                "toolResult": "A tool result"
             },
             "tier": "Payee",
             "tierFixed": "Payee: {name}",
@@ -8341,7 +8376,39 @@
                 "friend": "Friend",
                 "member": "Household",
                 "both": "Friend and household"
-            }
+            },
+            "titleImportTemplate": "Send an import template",
+            "titleRules": "Send categorization rules",
+            "titleRecurring": "Send a recurring charge",
+            "titleExpenseShare": "Share an expense",
+            "titleSavingsGoal": "Suggest a savings goal",
+            "titleTags": "Send tags",
+            "titleToolResult": "Send this result",
+            "fixed": "Item: {name}",
+            "importTemplate": "Import template",
+            "noImportTemplate": "No import template of your own. Templates provided by Spend.Up are already available to everyone.",
+            "importTemplateHint": "Sent: how the file is read (columns, separator, date format) and the bank name. No account, no imported data.",
+            "rules": "Rules",
+            "noRule": "No rule that sets a category.",
+            "tooMany": "At most {max} items per send.",
+            "rulesHint": "Sent: the matched text, amount bounds, direction and category path. No payee, no tax nature.",
+            "recurring": "Recurring charge",
+            "noRecurring": "No recurring charge to send (transfers are not sent).",
+            "recurringHint": "Sent: name, type, amount, frequency, next due date, payee name and category path. No account, no note.",
+            "expense": "Expense",
+            "noExpense": "No recent expense.",
+            "shareAmount": "Their share",
+            "dueDate": "Repay by (optional)",
+            "shareInvalid": "The share must be positive and not exceed the expense amount.",
+            "expenseShareHint": "If they accept, the shared debt is created: they owe you their share.",
+            "savingsGoal": "Savings goal",
+            "noSavingsGoal": "No savings goal.",
+            "savingsGoalHint": "Sent: name, target amount, currency and target date. No account, no amount already saved.",
+            "tags": "Tags",
+            "noTag": "No tag.",
+            "toolResultHint": "Sent: the parameters and results shown, for information. They can redo the calculation with their own figures.",
+            "warningInfo": "For information: nothing is created on their side.",
+            "warningShare": "Nothing is created until they accept."
         },
         "actions": {
             "openCategories": "Open my categories",
@@ -8351,7 +8418,13 @@
             "refuse": "Decline",
             "withdraw": "Withdraw",
             "openTier": "Open the payee",
-            "openFiles": "View in my files"
+            "openFiles": "View in my files",
+            "openImportTemplates": "View my import templates",
+            "openRules": "View my rules",
+            "openRecurring": "View the charge",
+            "openDebt": "View the debt",
+            "openGoal": "View the goal",
+            "openTags": "View my tags"
         },
         "status": {
             "waiting": "Waiting for {name} to answer.",
@@ -8362,7 +8435,14 @@
                 "receivedTier": "You accepted. The card is in your payees.",
                 "receivedTierSkipped": "You accepted without creating anything: you already had this payee.",
                 "sent": "{name} accepted.",
-                "received": "You accepted. The copy is in your files."
+                "received": "You accepted. The copy is in your files.",
+                "receivedImportTemplate": "You accepted. The template is in your import templates.",
+                "receivedCategorizationRules": "You accepted. The rules are active.",
+                "receivedRecurringExpense": "You accepted. The charge is in your recurring payments.",
+                "receivedExpenseShare": "You accepted. The debt is recorded.",
+                "receivedSavingsGoal": "You accepted. The goal is in your goals.",
+                "receivedTags": "You accepted. The tags are added.",
+                "receivedTagsSkipped": "You accepted: you already had these tags."
             },
             "refused": {
                 "sent": "{name} declined.",
@@ -8398,6 +8478,46 @@
             },
             "replied": "{name} replied: {ack}",
             "mine": "Your reply: {ack}"
+        },
+        "importTemplate": {
+            "hint": "A name you already use gets the suffix “(2)”."
+        },
+        "rules": {
+            "hint": "The target category is taken into your plan: yours if it exists, created otherwise."
+        },
+        "recurring": {
+            "frequencies": {
+                "quotidien": "daily",
+                "hebdomadaire": "weekly",
+                "mensuel": "monthly",
+                "trimestriel": "quarterly",
+                "semestriel": "half-yearly",
+                "annuel": "yearly"
+            },
+            "nextDue": "Next due: {date}",
+            "review": "Choose the account and accept",
+            "acceptTitle": "Add the recurring charge",
+            "account": "Planned account",
+            "noAccount": "No personal account: create one first.",
+            "start": "First due date",
+            "startHint": "Left empty: the sender’s next due date, otherwise today.",
+            "submit": "Add the charge"
+        },
+        "expenseShare": {
+            "share": "Your share: {amount}",
+            "total": "Expense of {amount} on {date}",
+            "due": "Repay by {date}",
+            "hint": "By accepting, you will owe this share to {name}."
+        },
+        "savingsGoal": {
+            "targetBy": "{amount} by {date}",
+            "hint": "Accepting creates your own goal, with no starting amount."
+        },
+        "toolResult": {
+            "params": "Parameters",
+            "open": "Redo the calculation",
+            "sendButton": "Send to a friend",
+            "sent": "Result sent."
         }
     }
 }

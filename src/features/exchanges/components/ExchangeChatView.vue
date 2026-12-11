@@ -5,7 +5,7 @@
  */
 import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { AddressBookIcon, CategoryIcon, FileIcon, MessagesIcon, ReportMoneyIcon, SendIcon } from 'vue-tabler-icons';
+import { AddressBookIcon, ArrowsSplitIcon, CategoryIcon, FileIcon, MessagesIcon, RepeatIcon, SendIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import FilePreview from '@/features/files/components/FilePreview.vue';
@@ -14,6 +14,7 @@ import { resolveFormatLocale } from '@/features/user-settings/display-preference
 import { exchangesApi } from '@/features/exchanges/api';
 import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 import ExchangeBudgetReviewModal from '@/features/exchanges/components/ExchangeBudgetReviewModal.vue';
+import ExchangeRecurringAcceptModal from '@/features/exchanges/components/ExchangeRecurringAcceptModal.vue';
 import ExchangeEntryItem from '@/features/exchanges/components/ExchangeEntryItem.vue';
 import ExchangePersonHeader from '@/features/exchanges/components/ExchangePersonHeader.vue';
 import { exchangeEntriesByDay, exchangePersonName } from '@/features/exchanges/format';
@@ -80,11 +81,13 @@ async function loadOlder() {
 // ── envoi ──
 const sendOpen = ref(false);
 const sendKind = ref<ExchangeSendKind>('file');
+/** Raccourcis de la barre d’envoi ; les autres objets se choisissent dans la fenêtre d’envoi. */
 const quickKinds: { kind: ExchangeSendKind; icon: unknown }[] = [
     { kind: 'file', icon: FileIcon },
+    { kind: 'expenseShare', icon: ArrowsSplitIcon },
+    { kind: 'recurringExpense', icon: RepeatIcon },
     { kind: 'tier', icon: AddressBookIcon },
-    { kind: 'categoryTemplate', icon: CategoryIcon },
-    { kind: 'budgetTemplate', icon: ReportMoneyIcon }
+    { kind: 'categoryTemplate', icon: CategoryIcon }
 ];
 
 function openSend(kind: ExchangeSendKind = 'file') {
@@ -102,7 +105,14 @@ const previewOpen = computed({
 });
 const reviewEntry = ref<ExchangeEntry | null>(null);
 const reviewOpen = computed({
-    get: () => !!reviewEntry.value,
+    get: () => reviewEntry.value?.kind === 'budgetTemplate',
+    set: (value: boolean) => {
+        if (!value) reviewEntry.value = null;
+    }
+});
+/** Charge récurrente reçue : choix du compte avant d’accepter. */
+const recurringOpen = computed({
+    get: () => reviewEntry.value?.kind === 'recurringExpense',
     set: (value: boolean) => {
         if (!value) reviewEntry.value = null;
     }
@@ -218,6 +228,12 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
             />
             <ExchangeBudgetReviewModal
                 v-model="reviewOpen"
+                :entry="reviewEntry"
+                :acting="!!reviewEntry && store.acting === reviewEntry.publicId"
+                @accept="onReviewAccept"
+            />
+            <ExchangeRecurringAcceptModal
+                v-model="recurringOpen"
                 :entry="reviewEntry"
                 :acting="!!reviewEntry && store.acting === reviewEntry.publicId"
                 @accept="onReviewAccept"

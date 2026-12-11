@@ -8,18 +8,26 @@ import { useI18n } from 'vue-i18n';
 import {
     AddressBookIcon,
     AlertTriangleIcon,
+    ArrowsSplitIcon,
     BellRingingIcon,
+    CalculatorIcon,
     CashIcon,
     CategoryIcon,
     FileIcon,
+    FileImportIcon,
+    FilterIcon,
     MailIcon,
-    ReportMoneyIcon
+    RepeatIcon,
+    ReportMoneyIcon,
+    TagsIcon,
+    TargetIcon
 } from 'vue-tabler-icons';
 import { formatSharedDebtAmount } from '@/features/shared-debts/format';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import { fileSizeParts } from '@/features/files/format';
 import { tierDetailPath } from '@/features/tiers/paths';
 import { budgetDetailPath } from '@/features/budgets/paths';
+import { savingsGoalDetailPath } from '@/features/savings-goals/paths';
 import { budgetLinePathLabel, exchangeEntryMessageKey, exchangeStatusKey } from '@/features/exchanges/format';
 import { EXCHANGE_ACKS, type ExchangeAcceptChoice, type ExchangeAck, type ExchangeEntry } from '@/features/exchanges/types';
 
@@ -59,6 +67,20 @@ const icon = computed(() => {
             return CategoryIcon;
         case 'budgetTemplate':
             return ReportMoneyIcon;
+        case 'importTemplate':
+            return FileImportIcon;
+        case 'categorizationRules':
+            return FilterIcon;
+        case 'recurringExpense':
+            return RepeatIcon;
+        case 'expenseShare':
+            return ArrowsSplitIcon;
+        case 'savingsGoal':
+            return TargetIcon;
+        case 'tags':
+            return TagsIcon;
+        case 'toolResult':
+            return CalculatorIcon;
         default:
             return MailIcon;
     }
@@ -104,6 +126,93 @@ const budgetLines = computed(() =>
         ].join(' · ')
     }))
 );
+
+function money(amount: number, currency: string) {
+    return formatSharedDebtAmount(amount, currency, resolveFormatLocale(locale.value));
+}
+
+function shortDate(value: string) {
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium' }).format(new Date(`${value}T12:00:00`));
+}
+
+/** Règles de catégorisation : « coop » → Courses › Alimentation. */
+const ruleLines = computed(() =>
+    (props.entry.categorizationRules ?? []).map((rule, index) => ({
+        id: index,
+        name: rule.name,
+        detail: `« ${rule.labelContains} » → ${budgetLinePathLabel(rule.categoryPath)}`
+    }))
+);
+
+/** Charge récurrente : montant, périodicité, prochaine échéance, tiers et catégorie. */
+const recurringDetail = computed(() => {
+    const r = props.entry.recurringExpense;
+    if (!r) return null;
+    return [
+        `${money(r.plannedAmount, r.currency)} · ${t(`exchanges.recurring.frequencies.${r.frequency}`)}`,
+        r.nextDueDate ? t('exchanges.recurring.nextDue', { date: shortDate(r.nextDueDate) }) : null,
+        r.tierName,
+        r.categoryPath?.length ? budgetLinePathLabel(r.categoryPath) : null
+    ].filter((part): part is string => !!part);
+});
+
+const shareDetail = computed(() => {
+    const s = props.entry.expenseShare;
+    if (!s) return null;
+    return {
+        share: money(s.shareAmount, s.currency),
+        total: t('exchanges.expenseShare.total', { amount: money(s.totalAmount, s.currency), date: shortDate(s.date) }),
+        due: s.dueDate ? t('exchanges.expenseShare.due', { date: shortDate(s.dueDate) }) : null
+    };
+});
+
+const goalDetail = computed(() => {
+    const g = props.entry.savingsGoal;
+    if (!g) return null;
+    const target = money(g.targetAmount, g.currency);
+    return g.targetDate ? t('exchanges.savingsGoal.targetBy', { amount: target, date: shortDate(g.targetDate) }) : target;
+});
+
+/** Lien vers ce que l’acceptation a créé chez moi. */
+const copiedLink = computed<{ to: string; label: string } | null>(() => {
+    const ref = props.entry.copiedRefPublicId;
+    if (!ref) return null;
+    switch (props.entry.kind) {
+        case 'file':
+            return { to: '/app/gestion/files', label: t('exchanges.actions.openFiles') };
+        case 'tier':
+            return { to: tierDetailPath(ref), label: t('exchanges.actions.openTier') };
+        case 'categoryTemplate':
+            return { to: '/app/gestion/categories', label: t('exchanges.actions.openCategories') };
+        case 'budgetTemplate':
+            return { to: budgetDetailPath(ref), label: t('exchanges.actions.openBudgets') };
+        case 'importTemplate':
+            return { to: '/app/finances/imports/modeles', label: t('exchanges.actions.openImportTemplates') };
+        case 'categorizationRules':
+            return { to: '/app/gestion/regles', label: t('exchanges.actions.openRules') };
+        case 'recurringExpense':
+            return { to: `/app/finances/recurrences/charges/${encodeURIComponent(ref)}`, label: t('exchanges.actions.openRecurring') };
+        case 'expenseShare':
+            return { to: `/app/patrimoine/dettes/amis/${encodeURIComponent(ref)}`, label: t('exchanges.actions.openDebt') };
+        case 'savingsGoal':
+            return { to: savingsGoalDetailPath(ref), label: t('exchanges.actions.openGoal') };
+        case 'tags':
+            return { to: '/app/gestion/tags', label: t('exchanges.actions.openTags') };
+        default:
+            return null;
+    }
+});
+
+const TOOL_PATHS: Record<string, string> = {
+    taxProvision: '/app/planning/provision-impots',
+    lamal: '/app/planning/comparateur-lamal',
+    repayment: '/app/planning/simulateur-remboursement',
+    compoundInterest: '/app/planning/interets-composes',
+    aids: '/app/planning/aides',
+    retirement: '/app/planning/retraite'
+};
+/** L’outil, pour refaire le calcul avec ses propres chiffres. */
+const toolPath = computed(() => (props.entry.toolResult ? (TOOL_PATHS[props.entry.toolResult.tool] ?? null) : null));
 
 /** Le destinataire a déjà un tiers à ce nom : il choisit entre « Nom (2) » et ne rien créer. */
 const askDuplicate = computed(() => props.entry.kind === 'tier' && !!props.entry.tier?.nameTaken);
@@ -175,6 +284,67 @@ function toggle(value: ExchangeAck) {
                             <span>{{ line.detail }}</span>
                         </li>
                     </ul>
+                    <template v-if="entry.importTemplate">
+                        <p class="bubble__title">{{ entry.importTemplate.name }}</p>
+                        <p class="bubble__hint">
+                            {{ entry.importTemplate.sourceType.toUpperCase() }}
+                            <template v-if="entry.importTemplate.bankName"> · {{ entry.importTemplate.bankName }}</template>
+                        </p>
+                        <p v-if="entry.canAccept" class="bubble__hint">{{ t('exchanges.importTemplate.hint') }}</p>
+                    </template>
+                    <ul v-if="ruleLines.length" class="bubble__lines" data-test="exchange-rules">
+                        <li v-for="line in ruleLines" :key="line.id">
+                            <strong>{{ line.name }}</strong>
+                            <span>{{ line.detail }}</span>
+                        </li>
+                    </ul>
+                    <p v-if="ruleLines.length && entry.canAccept" class="bubble__hint">{{ t('exchanges.rules.hint') }}</p>
+                    <template v-if="entry.recurringExpense && recurringDetail">
+                        <p class="bubble__title">{{ entry.recurringExpense.name }}</p>
+                        <p v-for="part in recurringDetail" :key="part" class="bubble__hint">{{ part }}</p>
+                    </template>
+                    <template v-if="entry.expenseShare && shareDetail">
+                        <p class="bubble__title">{{ entry.expenseShare.label }}</p>
+                        <p class="bubble__share" data-test="exchange-share">
+                            {{ t('exchanges.expenseShare.share', { amount: shareDetail.share }) }}
+                        </p>
+                        <p class="bubble__hint">{{ shareDetail.total }}</p>
+                        <p v-if="shareDetail.due" class="bubble__hint">{{ shareDetail.due }}</p>
+                        <p v-if="entry.canAccept" class="bubble__hint">{{ t('exchanges.expenseShare.hint', { name: personName }) }}</p>
+                    </template>
+                    <template v-if="entry.savingsGoal">
+                        <p class="bubble__title">{{ entry.savingsGoal.name }}</p>
+                        <p class="bubble__hint">{{ goalDetail }}</p>
+                        <p v-if="entry.canAccept" class="bubble__hint">{{ t('exchanges.savingsGoal.hint') }}</p>
+                    </template>
+                    <ul v-if="entry.tags?.length" class="bubble__tags">
+                        <li
+                            v-for="tag in entry.tags"
+                            :key="tag.name"
+                            :style="tag.color ? { boxShadow: `inset 3px 0 0 ${tag.color}` } : undefined"
+                        >
+                            {{ tag.name }}
+                        </li>
+                    </ul>
+                    <template v-if="entry.toolResult">
+                        <p class="bubble__title">{{ entry.toolResult.title }}</p>
+                        <dl class="bubble__facts bubble__facts--results" data-test="exchange-tool-results">
+                            <template v-for="line in entry.toolResult.results" :key="`r-${line.label}`">
+                                <dt>{{ line.label }}</dt>
+                                <dd>{{ line.value }}</dd>
+                            </template>
+                        </dl>
+                        <details v-if="entry.toolResult.params.length" class="bubble__params">
+                            <summary>{{ t('exchanges.toolResult.params') }}</summary>
+                            <dl class="bubble__facts">
+                                <template v-for="line in entry.toolResult.params" :key="`p-${line.label}`">
+                                    <dt>{{ line.label }}</dt>
+                                    <dd>{{ line.value }}</dd>
+                                </template>
+                            </dl>
+                        </details>
+                        <RouterLink v-if="toolPath" class="bubble__hint" :to="toolPath">{{ t('exchanges.toolResult.open') }}</RouterLink>
+                    </template>
                 </div>
 
                 <p v-if="entry.note" class="bubble__note">{{ entry.note }}</p>
@@ -212,14 +382,14 @@ function toggle(value: ExchangeAck) {
                             </button>
                         </template>
                         <button
-                            v-else-if="entry.kind === 'budgetTemplate'"
+                            v-else-if="entry.kind === 'budgetTemplate' || entry.kind === 'recurringExpense'"
                             type="button"
                             class="su-btn su-btn--ink"
                             :disabled="acting"
                             data-test="exchange-review"
                             @click="emit('review')"
                         >
-                            {{ t('exchanges.budget.review') }}
+                            {{ entry.kind === 'recurringExpense' ? t('exchanges.recurring.review') : t('exchanges.budget.review') }}
                         </button>
                         <button v-else type="button" class="su-btn su-btn--ink" :disabled="acting" @click="emit('accept')">
                             {{ t('exchanges.actions.accept') }}
@@ -239,30 +409,7 @@ function toggle(value: ExchangeAck) {
                     </button>
                 </div>
 
-                <RouterLink v-if="entry.copiedRefPublicId && entry.kind === 'file'" class="bubble__link" to="/app/gestion/files">
-                    {{ t('exchanges.actions.openFiles') }}
-                </RouterLink>
-                <RouterLink
-                    v-if="entry.copiedRefPublicId && entry.kind === 'tier'"
-                    class="bubble__link"
-                    :to="tierDetailPath(entry.copiedRefPublicId)"
-                >
-                    {{ t('exchanges.actions.openTier') }}
-                </RouterLink>
-                <RouterLink
-                    v-if="entry.copiedRefPublicId && entry.kind === 'categoryTemplate'"
-                    class="bubble__link"
-                    to="/app/gestion/categories"
-                >
-                    {{ t('exchanges.actions.openCategories') }}
-                </RouterLink>
-                <RouterLink
-                    v-if="entry.copiedRefPublicId && entry.kind === 'budgetTemplate'"
-                    class="bubble__link"
-                    :to="budgetDetailPath(entry.copiedRefPublicId)"
-                >
-                    {{ t('exchanges.actions.openBudgets') }}
-                </RouterLink>
+                <RouterLink v-if="copiedLink" class="bubble__link" :to="copiedLink.to">{{ copiedLink.label }}</RouterLink>
 
                 <time class="bubble__time" :datetime="entry.createdAt" :title="formatFull(entry.createdAt)">
                     {{ formatTime(entry.createdAt) }}
@@ -458,6 +605,22 @@ function toggle(value: ExchangeAck) {
 .bubble__pre {
     white-space: pre-line;
     font-size: 0.85rem;
+}
+
+.bubble__share {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.bubble__facts--results dd {
+    font-weight: 600;
+}
+
+.bubble__params summary {
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--gray);
 }
 
 .bubble__note {

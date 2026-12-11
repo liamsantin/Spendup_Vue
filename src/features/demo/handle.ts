@@ -216,7 +216,7 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (imports) return imports;
     const wealth = routeWealth(method, path, query, body);
     if (wealth) return wealth;
-    const exchanges = routeExchanges(method, path, query, body, { createCategory, createBudget });
+    const exchanges = routeExchanges(method, path, query, body, { createCategory, createBudget, request: handleDemoRequest });
     if (exchanges) return exchanges;
     const filesResult = dispatchFiles(method, path, query, body);
     if (filesResult) return filesResult;

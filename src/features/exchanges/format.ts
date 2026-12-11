@@ -70,8 +70,22 @@ export function exchangeStatusKey(
         return entry.copiedRefPublicId
             ? 'exchanges.status.accepted.receivedBudgetTemplate'
             : 'exchanges.status.accepted.receivedBudgetTemplateSkipped';
+    if (entry.status === 'accepted' && entry.direction === 'received' && entry.kind && entry.kind in ACCEPTED_RECEIVED)
+        return entry.copiedRefPublicId || entry.kind !== 'tags'
+            ? `exchanges.status.accepted.${ACCEPTED_RECEIVED[entry.kind]}`
+            : 'exchanges.status.accepted.receivedTagsSkipped';
     return `exchanges.status.${entry.status}.${entry.direction}`;
 }
+
+/** Statut « accepté » vu du destinataire, pour les natures de la phase 8 : où la copie est arrivée. */
+const ACCEPTED_RECEIVED: Partial<Record<ExchangeEntry['kind'], string>> = {
+    importTemplate: 'receivedImportTemplate',
+    categorizationRules: 'receivedCategorizationRules',
+    recurringExpense: 'receivedRecurringExpense',
+    expenseShare: 'receivedExpenseShare',
+    savingsGoal: 'receivedSavingsGoal',
+    tags: 'receivedTags'
+};
 
 /** Chemin d’une catégorie de modèle : « Logement › Loyer ». */
 export function budgetLinePathLabel(path: string[] | null | undefined): string {
