@@ -1,6 +1,13 @@
 import { getFriendDisplayName } from '@/features/friends/display-name';
 import type { FileDto } from '@/features/files/types';
-import type { ExchangeEntry, ExchangePerson, ExchangeSummaryItem } from '@/features/exchanges/types';
+import type { Category } from '@/features/categories/types';
+import type {
+    ExchangeBudgetLine,
+    ExchangeBudgetLineChoice,
+    ExchangeEntry,
+    ExchangePerson,
+    ExchangeSummaryItem
+} from '@/features/exchanges/types';
 
 /** Nom affiché d’une personne du fil : surnom, sinon nom de profil. */
 export function exchangePersonName(person: ExchangePerson): string {
@@ -49,7 +56,7 @@ export function isSendableFile(file: Pick<FileDto, 'encrypted' | 'contentLocatio
 
 /**
  * Clé i18n du statut d’un envoi sorti de l’attente, selon le sens ; null pour un envoi en attente ou un signal. Une
- * fiche tiers acceptée dit où elle est arrivée, ou que rien n’a été créé (nom déjà pris, « ne rien créer »).
+ * fiche tiers ou un modèle accepté dit où il est arrivé, ou que rien n’a été créé (nom déjà pris, lignes ignorées).
  */
 export function exchangeStatusKey(
     entry: Pick<ExchangeEntry, 'status' | 'direction'> & Partial<Pick<ExchangeEntry, 'kind' | 'copiedRefPublicId'>>
@@ -57,5 +64,55 @@ export function exchangeStatusKey(
     if (entry.status === 'pending' || entry.status === 'sent') return null;
     if (entry.status === 'accepted' && entry.direction === 'received' && entry.kind === 'tier')
         return entry.copiedRefPublicId ? 'exchanges.status.accepted.receivedTier' : 'exchanges.status.accepted.receivedTierSkipped';
+    if (entry.status === 'accepted' && entry.direction === 'received' && entry.kind === 'categoryTemplate')
+        return 'exchanges.status.accepted.receivedCategoryTemplate';
+    if (entry.status === 'accepted' && entry.direction === 'received' && entry.kind === 'budgetTemplate')
+        return entry.copiedRefPublicId
+            ? 'exchanges.status.accepted.receivedBudgetTemplate'
+            : 'exchanges.status.accepted.receivedBudgetTemplateSkipped';
     return `exchanges.status.${entry.status}.${entry.direction}`;
+}
+
+/** Chemin d’une catégorie de modèle : « Logement › Loyer ». */
+export function budgetLinePathLabel(path: string[] | null | undefined): string {
+    return (path ?? []).join(' › ');
+}
+
+/**
+ * Catégorie de mon plan personnel qui porte le même chemin (noms sans tenir compte de la casse, même type pour la
+ * dernière) ; null si aucune. Le plan du foyer n’est pas proposé : un budget personnel n’y est pas rattaché.
+ */
+export function matchCategoryByPath(
+    categories: Category[],
+    path: string[] | null | undefined,
+    type: Category['type'] | null | undefined
+): string | null {
+    if (!path?.length) return null;
+    const same = (a: string, b: string) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
+    let level = categories.filter((category) => !category.isFamily);
+    let found: Category | null = null;
+    for (let i = 0; i < path.length; i++) {
+        const last = i === path.length - 1;
+        found = level.find((category) => same(category.name, path[i]!) && (!last || !type || category.type === type)) ?? null;
+        if (!found) return null;
+        level = found.children ?? [];
+    }
+    return found?.publicId ?? null;
+}
+
+/**
+ * Revue proposée pour chaque ligne d’un modèle de budget : ma catégorie au même chemin si j’en ai une, sinon le chemin
+ * du modèle à reprendre ; montant et devise du modèle.
+ */
+export function defaultBudgetLineChoices(lines: ExchangeBudgetLine[], categories: Category[]): ExchangeBudgetLineChoice[] {
+    return lines.map((line) => {
+        const match = matchCategoryByPath(categories, line.categoryPath, line.categoryType);
+        return {
+            skip: false,
+            categoryPublicId: match,
+            createFromPath: !match && !!line.categoryPath?.length,
+            limitAmount: line.limitAmount,
+            currency: line.currency
+        };
+    });
 }

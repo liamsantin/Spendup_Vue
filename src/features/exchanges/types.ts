@@ -1,4 +1,6 @@
 /** Échanges entre deux personnes (roadmap Échanges) : fil éphémère d’envois et de signaux. */
+import type { BudgetPeriode, BudgetRollover } from '@/features/budgets/types';
+import type { CategoryType, SpendingKind } from '@/features/categories/types';
 import type { TierNature } from '@/features/tiers/types';
 
 export const EXCHANGE_KINDS = [
@@ -72,6 +74,28 @@ export type ExchangeTier = {
     nameTaken: boolean;
 };
 
+/** Catégorie d’un modèle de catégories, figée à l’envoi : ni nature fiscale, ni règle, ni montant. */
+export type ExchangeCategoryNode = {
+    name: string;
+    type: CategoryType;
+    color: string | null;
+    icone: string | null;
+    spendingKind: SpendingKind | null;
+    children: ExchangeCategoryNode[];
+};
+
+/** Ligne d’un modèle de budget, figée à l’envoi. */
+export type ExchangeBudgetLine = {
+    name: string;
+    limitAmount: number;
+    currency: string;
+    periode: BudgetPeriode;
+    rollover: BudgetRollover;
+    /** Chemin de la catégorie chez l’expéditeur (racine d’abord) ; null : budget global. */
+    categoryPath: string[] | null;
+    categoryType: CategoryType | null;
+};
+
 export type ExchangeEntry = {
     publicId: string;
     kind: ExchangeKind;
@@ -91,6 +115,10 @@ export type ExchangeEntry = {
     file?: ExchangeFile | null;
     /** Envoi `tier` : la fiche portée. */
     tier?: ExchangeTier | null;
+    /** Envoi `categoryTemplate` : l’arbre porté. */
+    categoryTemplate?: ExchangeCategoryNode | null;
+    /** Envoi `budgetTemplate` : les lignes portées. */
+    budgetLines?: ExchangeBudgetLine[] | null;
     /** Ce que l’acceptation a créé chez moi (destinataire seulement). */
     copiedRefPublicId?: string | null;
     /** Je suis le destinataire, l’envoi attend et la paire tient. */
@@ -99,7 +127,7 @@ export type ExchangeEntry = {
     canWithdraw?: boolean;
 };
 
-/** Envoi d’un objet : un fichier ou une fiche tiers. */
+/** Envoi d’un objet : un fichier, une fiche tiers, un modèle de catégories ou de budget. */
 export type SendExchangeRequest =
     | {
           recipientUserPublicId: string;
@@ -114,14 +142,50 @@ export type SendExchangeRequest =
           /** Joindre la note du tiers à la fiche. */
           includeNote?: boolean;
           note?: string | null;
+      }
+    | {
+          recipientUserPublicId: string;
+          kind: 'categoryTemplate';
+          /** La catégorie et ses sous-catégories. */
+          categoryPublicId: string;
+          note?: string | null;
+      }
+    | {
+          recipientUserPublicId: string;
+          kind: 'budgetTemplate';
+          /** 1 à `EXCHANGE_BUDGET_LINES_MAX` budgets. */
+          budgetPublicIds: string[];
+          note?: string | null;
       };
 
 /** Objets qu’on sait envoyer aujourd’hui. */
-export const EXCHANGE_SEND_KINDS = ['file', 'tier'] as const;
+export const EXCHANGE_SEND_KINDS = ['file', 'tier', 'categoryTemplate', 'budgetTemplate'] as const;
 export type ExchangeSendKind = (typeof EXCHANGE_SEND_KINDS)[number];
 
 /** Tiers déjà présent chez le destinataire : `rename` crée « Nom (2) », `skip` ne crée rien. */
 export type ExchangeOnDuplicate = 'rename' | 'skip';
+
+/**
+ * Revue d’une ligne de modèle de budget. Une ligne avec catégorie exige `categoryPublicId` (une des miennes) ou
+ * `createFromPath` (le chemin du modèle, repris dans mon plan personnel), sauf `skip`.
+ */
+export type ExchangeBudgetLineChoice = {
+    skip?: boolean;
+    categoryPublicId?: string | null;
+    createFromPath?: boolean;
+    limitAmount?: number | null;
+    currency?: string | null;
+    startDate?: string | null;
+};
+
+/** Réponse du destinataire à l’acceptation : `onDuplicate` (tiers) ou `lines` (modèle de budget, une par ligne). */
+export type ExchangeAcceptChoice = {
+    onDuplicate?: ExchangeOnDuplicate;
+    lines?: ExchangeBudgetLineChoice[];
+};
+
+/** Nombre maximal de budgets dans un modèle. */
+export const EXCHANGE_BUDGET_LINES_MAX = 20;
 
 /** Longueur maximale de la note d’un envoi. */
 export const EXCHANGE_NOTE_MAX = 280;

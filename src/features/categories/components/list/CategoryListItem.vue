@@ -5,7 +5,7 @@
  */
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { ChevronDownIcon, PencilIcon, PlusIcon, TrashIcon } from 'vue-tabler-icons';
+import { ChevronDownIcon, PencilIcon, PlusIcon, SendIcon, TrashIcon } from 'vue-tabler-icons';
 import { resolveCategoryIcon } from '@/features/categories/icons';
 import type { Category } from '@/features/categories/types';
 
@@ -21,6 +21,8 @@ const emit = defineEmits<{
     delete: [category: Category];
     addChild: [category: Category];
     toggle: [category: Category];
+    /** Envoyer la catégorie et ses sous-catégories comme modèle (roadmap Échanges, phase 5). */
+    send: [category: Category];
 }>();
 
 const { t } = useI18n();
@@ -85,6 +87,17 @@ function onDoubleClick(event: MouseEvent) {
                 @click.stop="emit('addChild', category)"
             >
                 <PlusIcon :size="16" stroke-width="1.6" />
+            </button>
+            <button
+                v-if="isRoot"
+                type="button"
+                class="su-orb"
+                :disabled="acting"
+                :aria-label="t('categoriesPage.actions.send')"
+                data-test="category-send"
+                @click.stop="emit('send', category)"
+            >
+                <SendIcon :size="16" stroke-width="1.6" />
             </button>
             <button
                 type="button"

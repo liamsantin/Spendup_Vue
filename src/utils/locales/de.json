@@ -1241,6 +1241,7 @@
             "filtered": "Kein Budget entspricht diesen Filtern."
         },
         "actions": {
+            "send": "Senden an…",
             "create": "Hinzufügen",
             "edit": "Bearbeiten",
             "delete": "Löschen",
@@ -2206,6 +2207,7 @@
             "tree": "Noch keine Kategorien. Erstellen Sie einen ersten Bereich, zum Beispiel «Wohnen»."
         },
         "actions": {
+            "send": "Senden an…",
             "create": "Hinzufügen",
             "applyPlan": "Katalog",
             "deleteAll": "Alle löschen",
@@ -8256,6 +8258,21 @@
         }
     },
     "exchanges": {
+        "categoryTemplate": {
+            "hint": "Eine Kategorie, die Sie bereits haben (gleicher Name, gleiche Art), wird übernommen, nicht verdoppelt."
+        },
+        "budget": {
+            "global": "Gesamtbudget (ohne Kategorie)",
+            "fromPath": "«{path}» in meinem Plan anlegen",
+            "reviewTitle": "Budgetvorlage prüfen",
+            "reviewHint": "Wählen Sie für jedes Budget Kategorie, Betrag und Währung, oder entfernen Sie das Häkchen. Vor der Bestätigung wird nichts angelegt.",
+            "create": "«{name}» anlegen",
+            "category": "Kategorie",
+            "limit": "Betrag",
+            "currency": "Währung",
+            "submit": "Budgets anlegen",
+            "review": "Prüfen und annehmen"
+        },
         "title": "Austausch",
         "subtitle": "Erinnerungen, Rückzahlungen und Sendungen zwischen Ihnen",
         "notFound": "Diese Person ist weder ein Freund noch Mitglied Ihres Haushalts.",
@@ -8306,6 +8323,16 @@
             }
         },
         "send": {
+            "titleCategory": "Kategorievorlage senden",
+            "titleBudget": "Budgetvorlage senden",
+            "category": "Kategorie",
+            "categoryFixed": "Kategorie: {name}",
+            "noCategory": "Keine Kategorie zum Senden.",
+            "categoryHint": "Gesendet werden: die Kategorie und ihre Unterkategorien (Name, Art, Farbe, Symbol). Keine Steuerart, Regel, Transaktion und kein Betrag.",
+            "budgets": "Budgets",
+            "noBudget": "Kein Budget zum Senden.",
+            "tooManyBudgets": "Höchstens {max} Budgets pro Sendung.",
+            "budgetHint": "Gesendet werden: Name, Betrag, Währung, Zeitraum, Übertrag und Kategoriepfad. Die andere Person prüft jede Zeile, bevor sie ihre Budgets anlegt.",
             "title": "Datei senden",
             "to": "An {name}",
             "recipient": "Empfänger",
@@ -8320,6 +8347,8 @@
             "titleTier": "Partner senden",
             "what": "Was senden",
             "objects": {
+                "categoryTemplate": "Kategorien",
+                "budgetTemplate": "Budgets",
                 "file": "Eine Datei",
                 "tier": "Einen Partner"
             },
@@ -8335,6 +8364,8 @@
             }
         },
         "actions": {
+            "openCategories": "Meine Kategorien öffnen",
+            "openBudgets": "Budget öffnen",
             "preview": "Vorschau",
             "accept": "Annehmen",
             "refuse": "Ablehnen",
@@ -8345,6 +8376,9 @@
         "status": {
             "waiting": "Warten auf die Antwort von {name}.",
             "accepted": {
+                "receivedCategoryTemplate": "Sie haben angenommen. Die Kategorien sind in Ihrem Plan.",
+                "receivedBudgetTemplate": "Sie haben angenommen. Die gewählten Budgets wurden angelegt.",
+                "receivedBudgetTemplateSkipped": "Sie haben angenommen, ohne ein Budget anzulegen.",
                 "receivedTier": "Sie haben angenommen. Die Karte ist bei Ihren Partnern.",
                 "receivedTierSkipped": "Sie haben angenommen, ohne etwas zu erstellen: Sie hatten diesen Partner bereits.",
                 "sent": "{name} hat angenommen.",

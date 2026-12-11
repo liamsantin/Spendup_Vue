@@ -8,11 +8,12 @@ import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import FilePreview from '@/features/files/components/FilePreview.vue';
 import { exchangesApi } from '@/features/exchanges/api';
 import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
+import ExchangeBudgetReviewModal from '@/features/exchanges/components/ExchangeBudgetReviewModal.vue';
 import ExchangeEntryItem from '@/features/exchanges/components/ExchangeEntryItem.vue';
 import ExchangePersonHeader from '@/features/exchanges/components/ExchangePersonHeader.vue';
 import { exchangePersonName } from '@/features/exchanges/format';
 import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
-import type { ExchangeAck, ExchangeEntry } from '@/features/exchanges/types';
+import type { ExchangeAcceptChoice, ExchangeAck, ExchangeEntry } from '@/features/exchanges/types';
 
 const { t } = useI18n();
 const store = useExchangesStore();
@@ -26,6 +27,25 @@ const previewOpen = computed({
         if (!value) previewEntry.value = null;
     }
 });
+const reviewEntry = ref<ExchangeEntry | null>(null);
+const reviewOpen = computed({
+    get: () => !!reviewEntry.value,
+    set: (value: boolean) => {
+        if (!value) reviewEntry.value = null;
+    }
+});
+
+async function onReviewAccept(choice: ExchangeAcceptChoice) {
+    const entry = reviewEntry.value;
+    if (!entry) return;
+    try {
+        await store.accept(entry.publicId, choice);
+        reviewEntry.value = null;
+    } catch {
+        // erreur via store.error ; la revue reste ouverte
+    }
+}
+
 const previewLoader = () => exchangesApi.content(previewEntry.value?.publicId ?? '');
 
 async function run(action: (publicId: string) => Promise<unknown>, publicId: string) {
@@ -78,6 +98,7 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
                     @refuse="run(store.refuse, entry.publicId)"
                     @withdraw="run(store.withdraw, entry.publicId)"
                     @preview="previewEntry = entry"
+                    @review="reviewEntry = entry"
                 />
                 <div v-if="store.hasMore" class="su-more">
                     <button class="su-btn su-btn--ghost" type="button" :disabled="store.loadingMore" @click="store.loadMore()">
@@ -86,6 +107,12 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
                 </div>
             </div>
             <ExchangeSendModal v-model="sendOpen" :recipient-public-id="store.thread.person.publicId" :recipient-name="name" />
+            <ExchangeBudgetReviewModal
+                v-model="reviewOpen"
+                :entry="reviewEntry"
+                :acting="!!reviewEntry && store.acting === reviewEntry.publicId"
+                @accept="onReviewAccept"
+            />
             <AppModalBase
                 v-model="previewOpen"
                 :title="previewEntry?.file?.name || t('exchanges.actions.preview')"

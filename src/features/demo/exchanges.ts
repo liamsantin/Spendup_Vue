@@ -1,5 +1,7 @@
 import type {
     ExchangeAck,
+    ExchangeBudgetLine,
+    ExchangeCategoryNode,
     ExchangeEntry,
     ExchangeKind,
     ExchangePendingList,
@@ -7,7 +9,7 @@ import type {
     ExchangePerson,
     ExchangeThread
 } from '@/features/exchanges/types';
-import { EXCHANGE_ACKS, EXCHANGE_NOTE_MAX } from '@/features/exchanges/types';
+import { EXCHANGE_ACKS, EXCHANGE_BUDGET_LINES_MAX, EXCHANGE_NOTE_MAX } from '@/features/exchanges/types';
 import { isSendableFile } from '@/features/exchanges/format';
 import type { SharedDebt } from '@/features/shared-debts/types';
 import { AppError } from '@/utils/errors/app-error';
@@ -16,6 +18,14 @@ import { findDemoFile, uploadDemoFile } from '@/features/demo/files';
 import { textPdf } from '@/features/demo/ocr-samples/pdf-writer';
 import { isCipher } from '@/features/vault/crypto';
 import type { Tier } from '@/features/tiers/types';
+import type { Category, CategoryType, CreateCategoryPayload } from '@/features/categories/types';
+import type { Budget, BudgetPeriode, CreateBudgetPayload } from '@/features/budgets/types';
+
+/** Créations rejouées par le routeur de démo (évite un import circulaire avec `handle.ts`). */
+export type DemoExchangeDeps = {
+    createCategory: (body: CreateCategoryPayload) => Category;
+    createBudget: (body: CreateBudgetPayload) => Budget;
+};
 
 /** Durée de vie d’une entrée du fil (roadmap Échanges, D7). */
 const RETENTION_DAYS = 30;
@@ -32,6 +42,10 @@ const SEED_FILE_SENT_AT = '2026-11-13T17:30:00.000Z';
 /** Fiche tiers de démo en attente (phase 4) : Chloé, amie et membre du foyer, vous envoie son garagiste. */
 const SEED_TIER_ID = 'EXCCHLOTIER';
 const SEED_TIER_SENT_AT = '2026-11-12T09:15:00.000Z';
+
+/** Modèle de budget de démo en attente (phase 5) : Marc vous envoie ses budgets « Courses » et « Sport ». */
+const SEED_BUDGET_ID = 'EXCMARCBUDGET';
+const SEED_BUDGET_SENT_AT = '2026-11-13T19:00:00.000Z';
 
 function seedTicketPdf(): Uint8Array {
     return textPdf([
@@ -58,7 +72,8 @@ function seedTicketPdf(): Uint8Array {
 
 /**
  * Fil de démo : Marc a déclaré avoir remboursé 20 CHF du restaurant (même dette que `SHDMARC`)
- * et vous a envoyé le ticket, en attente de votre réponse ; Chloé (amie et membre du foyer) vous a envoyé son garagiste.
+ * et vous a envoyé le ticket et un modèle de budget, en attente de votre réponse ; Chloé (amie et membre du foyer) vous a
+ * envoyé son garagiste.
  */
 export function seedDemoExchanges(): ExchangeEntry[] {
     const end = new Date(Date.parse(SEED_FILE_SENT_AT) + RETENTION_DAYS * DAY_MS).toISOString();
@@ -116,6 +131,45 @@ export function seedDemoExchanges(): ExchangeEntry[] {
                 protectedOmitted: false,
                 nameTaken: false
             },
+            copiedRefPublicId: null,
+            canAccept: true,
+            canWithdraw: false
+        },
+        {
+            publicId: SEED_BUDGET_ID,
+            kind: 'budgetTemplate',
+            status: 'pending',
+            direction: 'received',
+            withUserPublicId: 'FRDMARC',
+            note: 'Mes budgets du mois, si ça peut t’aider.',
+            debt: null,
+            ack: null,
+            ackAt: null,
+            canAck: false,
+            createdAt: SEED_BUDGET_SENT_AT,
+            respondedAt: null,
+            expiresAt: new Date(Date.parse(SEED_BUDGET_SENT_AT) + RETENTION_DAYS * DAY_MS).toISOString(),
+            erasesAt: new Date(Date.parse(SEED_BUDGET_SENT_AT) + RETENTION_DAYS * DAY_MS).toISOString(),
+            budgetLines: [
+                {
+                    name: 'Courses',
+                    limitAmount: 450,
+                    currency: 'CHF',
+                    periode: 'mensuel',
+                    rollover: 'aucun',
+                    categoryPath: ['Courses'],
+                    categoryType: 'depense'
+                },
+                {
+                    name: 'Sport',
+                    limitAmount: 60,
+                    currency: 'CHF',
+                    periode: 'mensuel',
+                    rollover: 'reliquat',
+                    categoryPath: ['Loisirs', 'Sport'],
+                    categoryType: 'depense'
+                }
+            ],
             copiedRefPublicId: null,
             canAccept: true,
             canWithdraw: false
@@ -326,9 +380,54 @@ function tierSnapshot(tier: Tier, includeNote: boolean): ExchangeTier {
     return { ...snapshot, protectedOmitted, nameTaken: false };
 }
 
+/** Toutes les catégories (racines et sous-catégories) de la démo. */
+function allCategories(): Category[] {
+    return demoDb().categories.flatMap((root) => [root, ...(root.children ?? [])]);
+}
+
+/** Instantané d’une catégorie et de ses sous-catégories, comme `ExchangeTemplates.CategoryPayloadAsync`. */
+function categorySnapshot(category: Category): ExchangeCategoryNode {
+    const node = (c: Category, children: ExchangeCategoryNode[]): ExchangeCategoryNode => ({
+        name: c.name,
+        type: c.type,
+        color: c.color,
+        icone: c.icone,
+        spendingKind: c.spendingKind ?? null,
+        children
+    });
+    return node(
+        category,
+        (category.children ?? []).map((child) => node(child, []))
+    );
+}
+
+/** Lignes d’un modèle de budget, avec le chemin (noms) de leur catégorie. */
+function budgetSnapshot(ids: unknown): ExchangeBudgetLine[] {
+    const list = Array.isArray(ids) ? [...new Set(ids.map(String).filter((id) => id.trim()))] : [];
+    if (!list.length) throw new AppError('Choisissez au moins un budget.', 400);
+    if (list.length > EXCHANGE_BUDGET_LINES_MAX) throw new AppError(`Un modèle compte au plus ${EXCHANGE_BUDGET_LINES_MAX} budgets.`, 400);
+    const categories = allCategories();
+    return list.map((id) => {
+        const budget = demoDb().budgets.find((item) => item.publicId === id);
+        if (!budget) throw new AppError('Budget introuvable.', 404);
+        const category = categories.find((item) => item.publicId === budget.categoryPublicId) ?? null;
+        const parent = category?.parentPublicId ? (categories.find((item) => item.publicId === category.parentPublicId) ?? null) : null;
+        return {
+            name: budget.name,
+            limitAmount: budget.limitAmount,
+            currency: budget.currency,
+            periode: budget.periode,
+            rollover: budget.rollover ?? 'aucun',
+            categoryPath: category ? [...(parent ? [parent.name] : []), category.name] : null,
+            categoryType: category?.type ?? null
+        };
+    });
+}
+
 function send(body: unknown): ExchangeEntry {
     const raw = (body ?? {}) as Record<string, unknown>;
-    if (raw.kind !== 'file' && raw.kind !== 'tier') throw new AppError('Ce type d’envoi n’est pas encore disponible.', 400);
+    if (raw.kind !== 'file' && raw.kind !== 'tier' && raw.kind !== 'categoryTemplate' && raw.kind !== 'budgetTemplate')
+        throw new AppError('Nature d’envoi inconnue.', 400);
     const to = person(String(raw.recipientUserPublicId ?? ''));
     if (!to?.canExchange) throw new AppError('Personne introuvable.', 404);
     const note = typeof raw.note === 'string' && raw.note.trim() ? raw.note.trim() : null;
@@ -338,6 +437,13 @@ function send(body: unknown): ExchangeEntry {
         if (!source) throw new AppError('Tier introuvable.', 404);
         return pushSent(to.publicId, note, { kind: 'tier', tier: tierSnapshot(source, raw.includeNote === true) });
     }
+    if (raw.kind === 'categoryTemplate') {
+        const source = allCategories().find((category) => category.publicId === String(raw.categoryPublicId ?? ''));
+        if (!source) throw new AppError('Catégorie introuvable.', 404);
+        return pushSent(to.publicId, note, { kind: 'categoryTemplate', categoryTemplate: categorySnapshot(source) });
+    }
+    if (raw.kind === 'budgetTemplate')
+        return pushSent(to.publicId, note, { kind: 'budgetTemplate', budgetLines: budgetSnapshot(raw.budgetPublicIds) });
     const file = findDemoFile(String(raw.filePublicId ?? ''));
     if (!isSendableFile(file)) throw new AppError('Ce fichier ne peut pas être envoyé.', 400);
     return pushSent(to.publicId, note, {
@@ -352,7 +458,11 @@ function send(body: unknown): ExchangeEntry {
     });
 }
 
-function pushSent(withUserPublicId: string, note: string | null, object: Pick<ExchangeEntry, 'kind' | 'file' | 'tier'>): ExchangeEntry {
+function pushSent(
+    withUserPublicId: string,
+    note: string | null,
+    object: Pick<ExchangeEntry, 'kind' | 'file' | 'tier' | 'categoryTemplate' | 'budgetLines'>
+): ExchangeEntry {
     const now = new Date();
     const end = new Date(now.getTime() + RETENTION_DAYS * DAY_MS).toISOString();
     const entry: ExchangeEntry = {
@@ -421,8 +531,107 @@ function acceptTier(entry: ExchangeEntry, onDuplicate: unknown): string | null {
     return created.publicId;
 }
 
-/** Acceptation : la copie entre dans « Mes fichiers » ou « Tiers » ; refus et retrait ferment l’envoi. */
-function close(exchangePublicId: string, action: 'accept' | 'refuse' | 'withdraw', body?: unknown): ExchangeEntry {
+/**
+ * Catégorie de même nom et type au même niveau du plan personnel, réutilisée ; sinon créée, suffixée « (2) » si le nom
+ * est pris par un autre type (comme `ExchangeTemplates.MergeNodeAsync`).
+ */
+function mergeCategory(
+    deps: DemoExchangeDeps,
+    parent: Category | null,
+    node: Pick<ExchangeCategoryNode, 'name' | 'type' | 'color' | 'icone' | 'spendingKind'>
+): Category {
+    const level = (parent ? (parent.children ?? []) : demoDb().categories).filter((category) => !category.isFamily);
+    const key = node.name.trim().toLowerCase();
+    const same = level.find((category) => category.name.trim().toLowerCase() === key && category.type === node.type);
+    if (same) return same;
+    const taken = new Set(level.map((category) => category.name.trim().toLowerCase()));
+    let name = node.name.trim();
+    if (taken.has(key)) {
+        const free = Array.from({ length: 98 }, (_, i) => `${name} (${i + 2})`).find((candidate) => !taken.has(candidate.toLowerCase()));
+        if (!free) throw new AppError('Vous avez déjà trop de catégories à ce nom.', 400);
+        name = free;
+    }
+    return deps.createCategory({
+        name,
+        type: node.type,
+        color: node.color,
+        icone: node.icone,
+        spendingKind: node.spendingKind,
+        parentPublicId: parent?.publicId ?? null
+    });
+}
+
+function acceptCategoryTemplate(entry: ExchangeEntry, deps: DemoExchangeDeps): string {
+    const tree = entry.categoryTemplate;
+    if (!tree) throw new AppError('Contenu de l’envoi introuvable.', 404);
+    const root = mergeCategory(deps, null, tree);
+    tree.children.forEach((child) => mergeCategory(deps, root, child));
+    return root.publicId;
+}
+
+/** Début de la période en cours (lundi, 1er du mois, du trimestre, de l’année), comme l’API. */
+function currentPeriodStart(periode: BudgetPeriode, today = new Date()): string {
+    const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const y = today.getFullYear();
+    const m = today.getMonth();
+    if (periode === 'hebdomadaire') return ymd(new Date(y, m, today.getDate() - ((today.getDay() + 6) % 7)));
+    if (periode === 'trimestriel') return ymd(new Date(y, Math.floor(m / 3) * 3, 1));
+    if (periode === 'annuel') return ymd(new Date(y, 0, 1));
+    return ymd(new Date(y, m, 1));
+}
+
+/** Budgets revus ligne à ligne : catégorie choisie par le destinataire, ou chemin du modèle repris. */
+function acceptBudgetTemplate(entry: ExchangeEntry, body: unknown, deps: DemoExchangeDeps): string | null {
+    const lines = entry.budgetLines;
+    if (!lines?.length) throw new AppError('Contenu de l’envoi introuvable.', 404);
+    const review = ((body ?? {}) as Record<string, unknown>).lines;
+    if (!Array.isArray(review) || !review.length) throw new AppError('Revoyez les budgets du modèle avant de les accepter.', 400);
+    if (review.length !== lines.length) throw new AppError('La revue ne correspond pas aux lignes du modèle.', 400);
+    const personal = allCategories().filter((category) => !category.isFamily);
+    const plan = lines.map((line, i) => {
+        const choice = (review[i] ?? {}) as Record<string, unknown>;
+        if (choice.skip === true) return null;
+        const chosen = typeof choice.categoryPublicId === 'string' && choice.categoryPublicId ? choice.categoryPublicId : null;
+        if (chosen) {
+            const category = personal.find((item) => item.publicId === chosen);
+            if (!category) throw new AppError('Catégorie introuvable.', 404);
+            if (category.type !== 'depense' && category.type !== 'mixte')
+                throw new AppError('Un budget ne peut être rattaché qu’à une catégorie de dépense ou mixte.', 400);
+        } else if (line.categoryPath?.length && choice.createFromPath !== true) {
+            throw new AppError(`Choisissez une catégorie pour le budget « ${line.name} », ou ne le créez pas.`, 400);
+        }
+        const limit = typeof choice.limitAmount === 'number' ? choice.limitAmount : line.limitAmount;
+        if (!(limit > 0)) throw new AppError('Le montant doit être positif.', 400);
+        return { line, chosen, limit, currency: typeof choice.currency === 'string' && choice.currency ? choice.currency : line.currency };
+    });
+    let first: string | null = null;
+    plan.forEach((item) => {
+        if (!item) return;
+        let categoryPublicId = item.chosen;
+        if (!categoryPublicId && item.line.categoryPath?.length) {
+            let parent: Category | null = null;
+            const type: CategoryType = item.line.categoryType ?? 'depense';
+            item.line.categoryPath.forEach((name) => {
+                parent = mergeCategory(deps, parent, { name, type, color: null, icone: null, spendingKind: null });
+            });
+            categoryPublicId = (parent as Category | null)?.publicId ?? null;
+        }
+        const created = deps.createBudget({
+            name: item.line.name,
+            limitAmount: item.limit,
+            periode: item.line.periode,
+            startDate: currentPeriodStart(item.line.periode),
+            categoryPublicId,
+            currency: item.currency as Budget['currency'],
+            rollover: item.line.rollover
+        });
+        first ??= created.publicId;
+    });
+    return first;
+}
+
+/** Acceptation : la copie entre dans « Mes fichiers », « Tiers », les catégories ou les budgets ; refus et retrait ferment l’envoi. */
+function close(exchangePublicId: string, action: 'accept' | 'refuse' | 'withdraw', body: unknown, deps: DemoExchangeDeps): ExchangeEntry {
     const entry = findEntry(exchangePublicId);
     const expected = action === 'withdraw' ? 'sent' : 'received';
     if (entry.direction !== expected) throw new AppError('Échange introuvable.', 404);
@@ -431,6 +640,12 @@ function close(exchangePublicId: string, action: 'accept' | 'refuse' | 'withdraw
     if (action === 'accept' && entry.kind === 'tier') {
         if (!pairValid) throw new AppError('Échange introuvable.', 404);
         entry.copiedRefPublicId = acceptTier(entry, ((body ?? {}) as Record<string, unknown>).onDuplicate);
+    } else if (action === 'accept' && entry.kind === 'categoryTemplate') {
+        if (!pairValid) throw new AppError('Échange introuvable.', 404);
+        entry.copiedRefPublicId = acceptCategoryTemplate(entry, deps);
+    } else if (action === 'accept' && entry.kind === 'budgetTemplate') {
+        if (!pairValid) throw new AppError('Échange introuvable.', 404);
+        entry.copiedRefPublicId = acceptBudgetTemplate(entry, body, deps);
     } else if (action === 'accept') {
         if (!pairValid) throw new AppError('Échange introuvable.', 404);
         const blob = content(entry.publicId);
@@ -443,8 +658,8 @@ function close(exchangePublicId: string, action: 'accept' | 'refuse' | 'withdraw
     return view(entry, pairValid);
 }
 
-/** `/api/exchanges` rejoué en mémoire (roadmap Échanges, phases 2 à 4). */
-export function routeExchanges(method: string, path: string, query: URLSearchParams, body: unknown): Result {
+/** `/api/exchanges` rejoué en mémoire (roadmap Échanges, phases 2 à 5). */
+export function routeExchanges(method: string, path: string, query: URLSearchParams, body: unknown, deps: DemoExchangeDeps): Result {
     if (path !== '/api/exchanges' && !path.startsWith('/api/exchanges/')) return null;
     if (path === '/api/exchanges' && method === 'GET') return ok(thread(String(query.get('with') ?? ''), query));
     if (path === '/api/exchanges' && method === 'POST') return { status: 201, body: send(body) };
@@ -454,7 +669,7 @@ export function routeExchanges(method: string, path: string, query: URLSearchPar
     if (ackMatch && method === 'PUT') return ok(ack(decodeURIComponent(ackMatch[1]), body));
     const actionMatch = /^\/api\/exchanges\/([^/]+)\/(accept|refuse|withdraw)$/.exec(path);
     if (actionMatch && method === 'POST')
-        return ok(close(decodeURIComponent(actionMatch[1]), actionMatch[2] as 'accept' | 'refuse' | 'withdraw', body));
+        return ok(close(decodeURIComponent(actionMatch[1]), actionMatch[2] as 'accept' | 'refuse' | 'withdraw', body, deps));
     const contentMatch = /^\/api\/exchanges\/([^/]+)\/content$/.exec(path);
     if (contentMatch && method === 'GET') return ok(content(decodeURIComponent(contentMatch[1])));
     throw new AppError('Échange introuvable.', 404);

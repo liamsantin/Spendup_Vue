@@ -19,10 +19,10 @@ describe('démo — fil d’échanges', () => {
         expect(thread.openDebtBalance[0]).toMatchObject({ currency: 'CHF' });
 
         const summary = handleDemoRequest('GET', '/api/exchanges/summary') as ExchangeSummary;
-        expect(summary.items).toContainEqual({ userPublicId: 'FRDMARC', pendingCount: 1, repaymentsToConfirm: 1 });
+        expect(summary.items).toContainEqual({ userPublicId: 'FRDMARC', pendingCount: 2, repaymentsToConfirm: 1 });
         const pending = handleDemoRequest('GET', '/api/exchanges/pending') as ExchangePendingList;
         expect(summary.items).toContainEqual({ userPublicId: 'FRDCHLO', pendingCount: 1, repaymentsToConfirm: 0 });
-        expect(pending.items.map((item) => item.entry.publicId)).toEqual(['EXCMARCFILE', 'EXCCHLOTIER']);
+        expect(pending.items.map((item) => item.entry.publicId)).toEqual(['EXCMARCBUDGET', 'EXCMARCFILE', 'EXCCHLOTIER']);
         expect(pending.items[0].from.publicId).toBe('FRDMARC');
     });
 
@@ -89,7 +89,7 @@ describe('démo — fil d’échanges', () => {
             /introuvable/
         );
         expect(() => handleDemoRequest('POST', '/api/exchanges', { recipientUserPublicId: 'FRDMARC', kind: 'budgetTemplate' })).toThrow(
-            /pas encore/
+            /au moins un budget/
         );
     });
 
@@ -134,5 +134,77 @@ describe('démo — fil d’échanges', () => {
         expect(() => handleDemoRequest('POST', '/api/exchanges/EXCDUP/accept', {})).toThrow(/déjà un tiers/);
         const renamed = handleDemoRequest('POST', '/api/exchanges/EXCDUP/accept', { onDuplicate: 'rename' }) as ExchangeEntry;
         expect(demoDb().tiers.find((tier) => tier.publicId === renamed.copiedRefPublicId)?.name).toBe('Garage du Lac (2)');
+    });
+
+    /** Phase 5 : modèle de catégories, fusion par nom dans le plan personnel. */
+    it('envoie des catégories sans nature fiscale ; à l’acceptation, une catégorie déjà présente est reprise', () => {
+        const sent = handleDemoRequest('POST', '/api/exchanges', {
+            recipientUserPublicId: 'FRDMARC',
+            kind: 'categoryTemplate',
+            categoryPublicId: 'CATFOOD'
+        }) as ExchangeEntry;
+        expect(sent.categoryTemplate).toMatchObject({ name: 'Courses', type: 'depense' });
+        expect(sent.categoryTemplate?.children.map((child) => child.name)).toEqual(['Supermarché', 'Marché', 'Boulangerie']);
+        expect(JSON.stringify(sent.categoryTemplate)).not.toMatch(/taxNature/);
+
+        // reçu tel quel : « Courses » existe déjà au même niveau et du même type, seule une nouvelle sous-catégorie arrive
+        const received: ExchangeEntry = {
+            ...sent,
+            publicId: 'EXCCATIN',
+            direction: 'received',
+            categoryTemplate: {
+                ...sent.categoryTemplate!,
+                children: [...sent.categoryTemplate!.children, { ...sent.categoryTemplate!.children[0]!, name: 'Épicerie fine' }]
+            }
+        };
+        demoDb().exchanges.unshift(received);
+        const roots = demoDb().categories.length;
+        const accepted = handleDemoRequest('POST', '/api/exchanges/EXCCATIN/accept', {}) as ExchangeEntry;
+        expect(accepted.copiedRefPublicId).toBe('CATFOOD');
+        expect(demoDb().categories).toHaveLength(roots);
+        const food = demoDb().categories.find((category) => category.publicId === 'CATFOOD')!;
+        expect(food.children.map((child) => child.name)).toEqual(['Supermarché', 'Marché', 'Boulangerie', 'Épicerie fine']);
+    });
+
+    /** Phase 5 : modèle de budget de Marc, revu ligne à ligne. */
+    it('crée les budgets de Marc seulement après la revue, avec la catégorie choisie ou le chemin repris', () => {
+        const budgets = demoDb().budgets.length;
+        expect(() => handleDemoRequest('POST', '/api/exchanges/EXCMARCBUDGET/accept', {})).toThrow(/Revoyez/);
+        expect(() => handleDemoRequest('POST', '/api/exchanges/EXCMARCBUDGET/accept', { lines: [{}, {}] })).toThrow(
+            /Choisissez une catégorie/
+        );
+        expect(demoDb().budgets).toHaveLength(budgets);
+
+        const accepted = handleDemoRequest('POST', '/api/exchanges/EXCMARCBUDGET/accept', {
+            lines: [{ categoryPublicId: 'CATFOOD', limitAmount: 480, currency: 'CHF' }, { createFromPath: true }]
+        }) as ExchangeEntry;
+
+        expect(accepted.status).toBe('accepted');
+        expect(demoDb().budgets).toHaveLength(budgets + 2);
+        const courses = demoDb().budgets.find((budget) => budget.publicId === accepted.copiedRefPublicId)!;
+        expect(courses).toMatchObject({ name: 'Courses', limitAmount: 480, categoryPublicId: 'CATFOOD' });
+        expect(courses.startDate.endsWith('-01')).toBe(true);
+        const loisirs = demoDb().categories.find((category) => category.name === 'Loisirs')!;
+        const sport = loisirs.children.find((child) => child.name === 'Sport')!;
+        expect(demoDb().budgets.find((budget) => budget.name === 'Sport')?.categoryPublicId).toBe(sport.publicId);
+    });
+
+    it('envoie un modèle de budget avec le chemin de la catégorie', () => {
+        const sent = handleDemoRequest('POST', '/api/exchanges', {
+            recipientUserPublicId: 'FRDMARC',
+            kind: 'budgetTemplate',
+            budgetPublicIds: ['BDGFOOD', 'BDGFUN1']
+        }) as ExchangeEntry;
+        expect(sent.budgetLines).toEqual([
+            expect.objectContaining({ name: 'Courses', limitAmount: 500, categoryPath: ['Courses'], categoryType: 'depense' }),
+            expect.objectContaining({ name: 'Sorties', categoryPath: ['Sorties'] })
+        ]);
+        expect(() =>
+            handleDemoRequest('POST', '/api/exchanges', {
+                recipientUserPublicId: 'FRDMARC',
+                kind: 'budgetTemplate',
+                budgetPublicIds: ['BDGINCONNU']
+            })
+        ).toThrow(/introuvable/);
     });
 });

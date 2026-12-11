@@ -5,12 +5,19 @@ export {
     exchangeEntryMessageKey,
     exchangePersonName,
     exchangeStatusKey,
+    budgetLinePathLabel,
+    defaultBudgetLineChoices,
+    matchCategoryByPath,
     isSendableFile,
     exchangeRelationKeys,
     mergeExchangeEntries
 } from '@/features/exchanges/format';
 export type {
+    ExchangeAcceptChoice,
     ExchangeAck,
+    ExchangeBudgetLine,
+    ExchangeBudgetLineChoice,
+    ExchangeCategoryNode,
     ExchangeBalanceLine,
     ExchangeDebtSignal,
     ExchangeDirection,
@@ -29,7 +36,7 @@ export type {
     ExchangeTier,
     SendExchangeRequest
 } from '@/features/exchanges/types';
-export { EXCHANGE_NOTE_MAX, EXCHANGE_SEND_KINDS } from '@/features/exchanges/types';
+export { EXCHANGE_BUDGET_LINES_MAX, EXCHANGE_NOTE_MAX, EXCHANGE_SEND_KINDS } from '@/features/exchanges/types';
 export { EXCHANGE_ACKS, EXCHANGE_KINDS, EXCHANGE_STATUSES, EXCHANGE_THREAD_PAGE_SIZE } from '@/features/exchanges/types';
 export { default as ExchangeThreadView } from '@/features/exchanges/components/ExchangeThreadView.vue';
 export { default as ExchangePersonHeader } from '@/features/exchanges/components/ExchangePersonHeader.vue';

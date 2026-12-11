@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
+    budgetLinePathLabel,
+    defaultBudgetLineChoices,
     exchangeBadgeCount,
     exchangeEntryMessageKey,
     exchangeRelationKeys,
     exchangeStatusKey,
     isSendableFile,
+    matchCategoryByPath,
     mergeExchangeEntries
 } from '@/features/exchanges/format';
+import type { Category } from '@/features/categories/types';
 import type { ExchangeEntry, ExchangePerson } from '@/features/exchanges/types';
 
 const entry = (publicId: string, createdAt: string): ExchangeEntry => ({
@@ -74,5 +78,58 @@ describe('exchanges/format', () => {
             'exchanges.status.accepted.receivedTierSkipped'
         );
         expect(exchangeStatusKey({ status: 'accepted', direction: 'sent', kind: 'tier' })).toBe('exchanges.status.accepted.sent');
+    });
+
+    it('retrouve ma catégorie personnelle au même chemin et propose la revue des budgets', () => {
+        const cat = (publicId: string, name: string, children: Category[] = [], extra: Partial<Category> = {}): Category => ({
+            publicId,
+            name,
+            type: 'depense',
+            color: null,
+            icone: null,
+            parentPublicId: null,
+            createdAt: '2026-12-01T00:00:00Z',
+            updatedAt: null,
+            children,
+            ...extra
+        });
+        const mine = [
+            cat('LOG', 'logement', [cat('LOY', 'Loyer')]),
+            cat('FAM', 'Courses', [], { isFamily: true }),
+            cat('REV', 'Salaire', [], { type: 'revenu' })
+        ];
+        expect(matchCategoryByPath(mine, ['Logement', 'loyer'], 'depense')).toBe('LOY');
+        expect(matchCategoryByPath(mine, ['Logement'], 'depense')).toBe('LOG');
+        expect(matchCategoryByPath(mine, ['Courses'], 'depense')).toBeNull();
+        expect(matchCategoryByPath(mine, ['Salaire'], 'depense')).toBeNull();
+        expect(matchCategoryByPath(mine, null, null)).toBeNull();
+        expect(budgetLinePathLabel(['Logement', 'Loyer'])).toBe('Logement › Loyer');
+
+        const line = { name: 'Loyer', limitAmount: 1800, currency: 'CHF', periode: 'mensuel', rollover: 'aucun' } as const;
+        expect(
+            defaultBudgetLineChoices(
+                [
+                    { ...line, categoryPath: ['Logement', 'Loyer'], categoryType: 'depense' },
+                    { ...line, name: 'Sport', categoryPath: ['Sport'], categoryType: 'depense' },
+                    { ...line, name: 'Tout', categoryPath: null, categoryType: null }
+                ],
+                mine
+            )
+        ).toEqual([
+            { skip: false, categoryPublicId: 'LOY', createFromPath: false, limitAmount: 1800, currency: 'CHF' },
+            { skip: false, categoryPublicId: null, createFromPath: true, limitAmount: 1800, currency: 'CHF' },
+            { skip: false, categoryPublicId: null, createFromPath: false, limitAmount: 1800, currency: 'CHF' }
+        ]);
+
+        const accepted = { status: 'accepted', direction: 'received' } as const;
+        expect(exchangeStatusKey({ ...accepted, kind: 'categoryTemplate', copiedRefPublicId: 'C1' })).toBe(
+            'exchanges.status.accepted.receivedCategoryTemplate'
+        );
+        expect(exchangeStatusKey({ ...accepted, kind: 'budgetTemplate', copiedRefPublicId: 'B1' })).toBe(
+            'exchanges.status.accepted.receivedBudgetTemplate'
+        );
+        expect(exchangeStatusKey({ ...accepted, kind: 'budgetTemplate', copiedRefPublicId: null })).toBe(
+            'exchanges.status.accepted.receivedBudgetTemplateSkipped'
+        );
     });
 });

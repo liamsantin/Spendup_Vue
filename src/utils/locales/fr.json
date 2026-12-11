@@ -1241,6 +1241,7 @@
             "filtered": "Aucun budget ne correspond à ces filtres."
         },
         "actions": {
+            "send": "Envoyer à…",
             "create": "Ajouter",
             "edit": "Modifier",
             "delete": "Supprimer",
@@ -2197,6 +2198,7 @@
             "tree": "Aucune catégorie pour l’instant. Créez un premier domaine, par exemple Logement."
         },
         "actions": {
+            "send": "Envoyer à…",
             "create": "Ajouter",
             "applyPlan": "Boutique",
             "deleteAll": "Tout supprimer",
@@ -8228,6 +8230,21 @@
         }
     },
     "exchanges": {
+        "categoryTemplate": {
+            "hint": "Une catégorie que vous avez déjà, même nom et même type, sera reprise, pas doublée."
+        },
+        "budget": {
+            "global": "Budget global (sans catégorie)",
+            "fromPath": "Créer « {path} » dans mon plan",
+            "reviewTitle": "Revoir le modèle de budget",
+            "reviewHint": "Choisissez pour chaque budget sa catégorie, son montant et sa devise, ou décochez-le. Rien n’est créé avant de valider.",
+            "create": "Créer « {name} »",
+            "category": "Catégorie",
+            "limit": "Montant",
+            "currency": "Devise",
+            "submit": "Créer les budgets",
+            "review": "Revoir et accepter"
+        },
         "title": "Échanges",
         "subtitle": "Rappels, remboursements et envois entre vous",
         "notFound": "Cette personne n’est ni un ami ni un membre de votre foyer.",
@@ -8278,6 +8295,16 @@
             }
         },
         "send": {
+            "titleCategory": "Envoyer un modèle de catégories",
+            "titleBudget": "Envoyer un modèle de budget",
+            "category": "Catégorie",
+            "categoryFixed": "Catégorie : {name}",
+            "noCategory": "Aucune catégorie à envoyer.",
+            "categoryHint": "Part : la catégorie et ses sous-catégories (nom, type, couleur, icône). Ni nature fiscale, ni règle, ni transaction, ni montant.",
+            "budgets": "Budgets",
+            "noBudget": "Aucun budget à envoyer.",
+            "tooManyBudgets": "Au plus {max} budgets par envoi.",
+            "budgetHint": "Part : nom, montant, devise, période, report et chemin de la catégorie. La personne revoit chaque ligne avant de créer ses budgets.",
             "title": "Envoyer un fichier",
             "to": "À {name}",
             "recipient": "Destinataire",
@@ -8292,6 +8319,8 @@
             "titleTier": "Envoyer une fiche tiers",
             "what": "Quoi envoyer",
             "objects": {
+                "categoryTemplate": "Des catégories",
+                "budgetTemplate": "Des budgets",
                 "file": "Un fichier",
                 "tier": "Une fiche tiers"
             },
@@ -8307,6 +8336,8 @@
             }
         },
         "actions": {
+            "openCategories": "Voir mes catégories",
+            "openBudgets": "Voir le budget",
             "preview": "Aperçu",
             "accept": "Accepter",
             "refuse": "Refuser",
@@ -8317,6 +8348,9 @@
         "status": {
             "waiting": "En attente de la réponse de {name}.",
             "accepted": {
+                "receivedCategoryTemplate": "Vous avez accepté. Les catégories sont dans votre plan.",
+                "receivedBudgetTemplate": "Vous avez accepté. Les budgets retenus sont créés.",
+                "receivedBudgetTemplateSkipped": "Vous avez accepté sans créer de budget.",
                 "receivedTier": "Vous avez accepté. La fiche est dans vos tiers.",
                 "receivedTierSkipped": "Vous avez accepté sans rien créer : vous aviez déjà ce tiers.",
                 "sent": "{name} a accepté.",

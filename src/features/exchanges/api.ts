@@ -3,7 +3,7 @@ import {
     EXCHANGE_THREAD_PAGE_SIZE,
     type ExchangeAck,
     type ExchangeEntry,
-    type ExchangeOnDuplicate,
+    type ExchangeAcceptChoice,
     type ExchangePendingList,
     type ExchangeSummary,
     type ExchangeThread,
@@ -39,9 +39,12 @@ export const exchangesApi = {
         return fetchWrapper.post('/api/exchanges', request) as Promise<ExchangeEntry>;
     },
 
-    /** Destinataire : crée sa copie. Tiers dont le nom est déjà pris chez moi : `onDuplicate` exigé. */
-    accept(exchangePublicId: string, onDuplicate?: ExchangeOnDuplicate) {
-        return fetchWrapper.post(entryPath(exchangePublicId, 'accept'), onDuplicate ? { onDuplicate } : {}) as Promise<ExchangeEntry>;
+    /**
+     * Destinataire : crée sa copie. Tiers dont le nom est déjà pris chez moi : `onDuplicate` exigé ; modèle de budget :
+     * `lines` exigé.
+     */
+    accept(exchangePublicId: string, choice?: ExchangeAcceptChoice) {
+        return fetchWrapper.post(entryPath(exchangePublicId, 'accept'), choice ?? {}) as Promise<ExchangeEntry>;
     },
 
     /** Destinataire : rien n’est créé. */

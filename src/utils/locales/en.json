@@ -1241,6 +1241,7 @@
             "filtered": "No budget matches these filters."
         },
         "actions": {
+            "send": "Send to…",
             "create": "Add",
             "edit": "Edit",
             "delete": "Delete",
@@ -2197,6 +2198,7 @@
             "tree": "No categories yet. Create a first domain, for example Housing."
         },
         "actions": {
+            "send": "Send to…",
             "create": "Add",
             "applyPlan": "Category shop",
             "deleteAll": "Delete all",
@@ -8223,6 +8225,21 @@
         }
     },
     "exchanges": {
+        "categoryTemplate": {
+            "hint": "A category you already have, with the same name and type, is reused, not duplicated."
+        },
+        "budget": {
+            "global": "Overall budget (no category)",
+            "fromPath": "Create “{path}” in my plan",
+            "reviewTitle": "Review the budget template",
+            "reviewHint": "Choose each budget’s category, amount and currency, or untick it. Nothing is created until you confirm.",
+            "create": "Create “{name}”",
+            "category": "Category",
+            "limit": "Amount",
+            "currency": "Currency",
+            "submit": "Create the budgets",
+            "review": "Review and accept"
+        },
         "title": "Exchanges",
         "subtitle": "Reminders, repayments and items between you",
         "notFound": "This person is neither a friend nor a member of your household.",
@@ -8273,6 +8290,16 @@
             }
         },
         "send": {
+            "titleCategory": "Send a category template",
+            "titleBudget": "Send a budget template",
+            "category": "Category",
+            "categoryFixed": "Category: {name}",
+            "noCategory": "No category to send.",
+            "categoryHint": "Sent: the category and its subcategories (name, type, colour, icon). No tax nature, rule, transaction or amount.",
+            "budgets": "Budgets",
+            "noBudget": "No budget to send.",
+            "tooManyBudgets": "At most {max} budgets per send.",
+            "budgetHint": "Sent: name, amount, currency, period, rollover and category path. The other person reviews each line before creating their budgets.",
             "title": "Send a file",
             "to": "To {name}",
             "recipient": "Recipient",
@@ -8287,6 +8314,8 @@
             "titleTier": "Send a payee",
             "what": "What to send",
             "objects": {
+                "categoryTemplate": "Categories",
+                "budgetTemplate": "Budgets",
                 "file": "A file",
                 "tier": "A payee"
             },
@@ -8302,6 +8331,8 @@
             }
         },
         "actions": {
+            "openCategories": "Open my categories",
+            "openBudgets": "Open the budget",
             "preview": "Preview",
             "accept": "Accept",
             "refuse": "Decline",
@@ -8312,6 +8343,9 @@
         "status": {
             "waiting": "Waiting for {name} to answer.",
             "accepted": {
+                "receivedCategoryTemplate": "You accepted. The categories are in your plan.",
+                "receivedBudgetTemplate": "You accepted. The budgets you kept were created.",
+                "receivedBudgetTemplateSkipped": "You accepted without creating any budget.",
                 "receivedTier": "You accepted. The card is in your payees.",
                 "receivedTierSkipped": "You accepted without creating anything: you already had this payee.",
                 "sent": "{name} accepted.",

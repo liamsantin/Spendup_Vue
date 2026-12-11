@@ -2,7 +2,7 @@
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
-import { ArrowLeftIcon, PencilIcon, PlusIcon, SearchIcon, WalletIcon, XIcon } from 'vue-tabler-icons';
+import { ArrowLeftIcon, PencilIcon, PlusIcon, SearchIcon, SendIcon, WalletIcon, XIcon } from 'vue-tabler-icons';
 import { useCreateFromQuery } from '@/components/shared/board/useCreateFromQuery';
 import AppDropdownFilter from '@/components/shared/dropdown-filter/AppDropdownFilter.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
@@ -15,8 +15,18 @@ import { useCategoriesStore } from '@/features/categories/stores/categories-stor
 import type { BudgetPeriode } from '@/features/budgets/types';
 import BudgetDetail, { type BudgetDetailTab } from '@/features/budgets/components/BudgetDetail.vue';
 import { budgetPublicIdFromPath } from '@/features/budgets/paths';
+import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 
 const SEARCH_DEBOUNCE_MS = 300;
+
+/** Modèle de budget (roadmap Échanges, phase 5) : budgets cochés d’avance à l’ouverture. */
+const sendOpen = ref(false);
+const sendBudgets = ref<string[]>([]);
+
+function openSend(preselected: string[]) {
+    sendBudgets.value = preselected;
+    sendOpen.value = true;
+}
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -201,6 +211,16 @@ if (!categoriesStore.initialized) {
             <button
                 v-if="!notFound && detailItem"
                 type="button"
+                class="su-btn"
+                data-test="budget-send"
+                @click="openSend([detailItem.publicId])"
+            >
+                <SendIcon :size="16" stroke-width="1.6" />
+                {{ t('budgetsPage.actions.send') }}
+            </button>
+            <button
+                v-if="!notFound && detailItem"
+                type="button"
                 class="su-btn su-btn--ink"
                 :disabled="store.acting"
                 @click="detailRef?.openEdit()"
@@ -333,6 +353,10 @@ if (!categoriesStore.initialized) {
                         />
                     </div>
                 </AppDropdownFilter>
+                <button v-if="store.items.length" type="button" class="su-btn" data-test="budgets-send" @click="openSend([])">
+                    <SendIcon :size="16" stroke-width="1.6" />
+                    {{ t('budgetsPage.actions.send') }}
+                </button>
                 <button type="button" class="su-btn su-btn--ink" :disabled="store.acting" @click="onCreate">
                     <PlusIcon :size="16" stroke-width="1.6" />
                     {{ t('budgetsPage.actions.create') }}
@@ -342,6 +366,7 @@ if (!categoriesStore.initialized) {
 
         <BudgetsDirectory ref="directoryRef" />
     </AppPageShell>
+    <ExchangeSendModal v-model="sendOpen" :budgets="sendBudgets" />
 </template>
 
 <style scoped>

@@ -11,6 +11,7 @@ import { useCategoriesStore } from '@/features/categories/stores/categories-stor
 import type { Category, CategoryType } from '@/features/categories/types';
 import CategoryListItem from '@/features/categories/components/list/CategoryListItem.vue';
 import CategoryFormModal from '@/features/categories/components/modals/CategoryFormModal.vue';
+import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 
 const { t } = useI18n();
 const router = useRouter();
@@ -20,6 +21,13 @@ const createOpen = ref(false);
 const createParent = ref<Category | null>(null);
 const editTarget = ref<Category | null>(null);
 const deleteTarget = ref<Category | null>(null);
+const sendTarget = ref<Category | null>(null);
+const sendOpen = computed({
+    get: () => !!sendTarget.value,
+    set: (value: boolean) => {
+        if (!value) sendTarget.value = null;
+    }
+});
 const localError = ref<string | null>(null);
 const linkedCount = ref(0);
 const linkedBudgetCount = ref(0);
@@ -243,6 +251,7 @@ defineExpose({ openCreate });
                     @delete="requestDelete"
                     @add-child="openCreate"
                     @toggle="toggleExpanded"
+                    @send="sendTarget = $event"
                 />
                 <div v-if="root.children?.length" class="categories-tree__panel" :inert="!expandedIds.has(root.publicId)">
                     <div class="categories-tree__panel-inner">
@@ -265,6 +274,7 @@ defineExpose({ openCreate });
 
         <CategoryFormModal v-model="createOpen" :default-parent-public-id="createParentId" :default-type="createType" />
         <CategoryFormModal v-model="editOpen" :category="editTarget" />
+        <ExchangeSendModal v-if="sendTarget" v-model="sendOpen" :category="sendTarget" />
 
         <AppConfirmationModal
             v-model="deleteOpen"
