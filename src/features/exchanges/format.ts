@@ -116,3 +116,17 @@ export function defaultBudgetLineChoices(lines: ExchangeBudgetLine[], categories
         };
     });
 }
+
+/** Jour d’une entrée du fil (fuseau du navigateur), groupes du plus ancien au plus récent, comme une conversation. */
+export function exchangeEntriesByDay(entries: ExchangeEntry[]): { day: string; entries: ExchangeEntry[] }[] {
+    const groups: { day: string; entries: ExchangeEntry[] }[] = [];
+    const ordered = [...entries].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    for (const entry of ordered) {
+        const date = new Date(entry.createdAt);
+        const day = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        const last = groups[groups.length - 1];
+        if (last && last.day === day) last.entries.push(entry);
+        else groups.push({ day, entries: [entry] });
+    }
+    return groups;
+}

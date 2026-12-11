@@ -68,6 +68,7 @@
             "calendar": "Calendario",
             "notifications": "Notifiche",
             "friends": "Amici",
+            "exchanges": "Scambi",
             "household": "Nucleo familiare",
             "shares": "Condivisioni",
             "accounts": "Conti",
@@ -8258,6 +8259,18 @@
         }
     },
     "exchanges": {
+        "chat": {
+            "today": "Oggi",
+            "yesterday": "Ieri",
+            "placeholder": "Invia qualcosa a {name}…",
+            "start": "Invia qualcosa a {name}",
+            "readOnly": "Non puoi più inviare nulla a questa persona. Il filo resta leggibile fino alla cancellazione.",
+            "search": "Cerca una persona",
+            "noMatch": "Nessuno corrisponde a questa ricerca.",
+            "waiting": "{count} in attesa di risposta",
+            "pickTitle": "Scegli una conversazione",
+            "pickHint": "Promemoria, rimborsi, file, schede e modelli scambiati con amici e nucleo familiare."
+        },
         "categoryTemplate": {
             "hint": "Una categoria che ha già, con lo stesso nome e tipo, viene ripresa, non duplicata."
         },

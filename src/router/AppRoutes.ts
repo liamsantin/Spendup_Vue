@@ -40,9 +40,15 @@ const AppRoutes: RouteRecordRaw = {
             component: () => import('@/views/app/friends/AppFriendsPage.vue')
         },
         {
+            // ancienne fiche d’une personne : le fil vit désormais dans la page Échanges
             name: 'AppFriendDetail',
             path: 'friends/:publicId',
-            component: () => import('@/views/app/friends/AppFriendDetailPage.vue')
+            redirect: (to) => ({ path: to.path.replace(/\/friends\/([^/]+)$/, '/echanges/$1'), query: {} })
+        },
+        {
+            name: 'AppExchanges',
+            path: 'echanges/:publicId?',
+            component: () => import('@/views/app/echanges/AppExchangesPage.vue')
         },
         {
             name: 'AppShares',

@@ -1,6 +1,7 @@
 import { accountDetailPath } from '@/features/accounts/paths';
 import { isSafeAppPath } from '@/features/auth/safe-return-url';
 import { BUDGETS_PATHS, budgetDetailPath } from '@/features/budgets/paths';
+import { exchangeConversationPath } from '@/features/exchanges/paths';
 import {
     getAccountPublicId,
     getAccountSharePublicId,
@@ -100,7 +101,7 @@ export function isExchangeNotificationType(type: string): boolean {
 function resolveExchangeDeepLink(notification?: Pick<AppNotification, 'type' | 'metadata'> | null): string | null {
     if (!notification || !isExchangeNotificationType(notification.type)) return null;
     const withUser = getExchangeWithUserPublicId(notification.metadata);
-    const path = withUser ? `/app/friends/${encodeURIComponent(withUser)}` : null;
+    const path = withUser ? exchangeConversationPath(withUser) : null;
     return path && isSafeAppPath(path) ? path : null;
 }
 

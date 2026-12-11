@@ -68,6 +68,7 @@
             "calendar": "Calendrier",
             "notifications": "Notifications",
             "friends": "Amis",
+            "exchanges": "Échanges",
             "household": "Foyer",
             "shares": "Partages",
             "accounts": "Comptes",
@@ -8230,6 +8231,18 @@
         }
     },
     "exchanges": {
+        "chat": {
+            "today": "Aujourd’hui",
+            "yesterday": "Hier",
+            "placeholder": "Envoyer quelque chose à {name}…",
+            "start": "Envoyer quelque chose à {name}",
+            "readOnly": "Vous ne pouvez plus rien envoyer à cette personne. Le fil reste lisible jusqu’à son effacement.",
+            "search": "Rechercher une personne",
+            "noMatch": "Personne ne correspond à cette recherche.",
+            "waiting": "{count} en attente de votre réponse",
+            "pickTitle": "Choisissez une conversation",
+            "pickHint": "Rappels, remboursements, fichiers, fiches et modèles échangés avec vos amis et votre foyer."
+        },
         "categoryTemplate": {
             "hint": "Une catégorie que vous avez déjà, même nom et même type, sera reprise, pas doublée."
         },

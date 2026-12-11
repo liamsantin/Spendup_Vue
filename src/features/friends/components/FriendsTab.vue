@@ -12,6 +12,7 @@ import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import type { FriendItem } from '@/features/friends/types';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
+import { exchangeConversationPath } from '@/features/exchanges/paths';
 
 const { t, locale } = useI18n();
 const store = useFriendsStore();
@@ -22,9 +23,9 @@ onMounted(() => {
     void exchanges.fetchSummary();
 });
 
-/** Fiche de la personne (roadmap Échanges) : en-tête et fil des échanges. */
+/** Conversation avec la personne, dans la page Échanges. */
 function openFriend(friend: FriendItem) {
-    void router.push(`/app/friends/${encodeURIComponent(friend.user.publicId)}`);
+    void router.push(exchangeConversationPath(friend.user.publicId));
 }
 
 const removeOpen = ref(false);

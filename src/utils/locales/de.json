@@ -68,6 +68,7 @@
             "calendar": "Kalender",
             "notifications": "Benachrichtigungen",
             "friends": "Freunde",
+            "exchanges": "Austausch",
             "household": "Haushalt",
             "shares": "Freigaben",
             "accounts": "Konten",
@@ -8258,6 +8259,18 @@
         }
     },
     "exchanges": {
+        "chat": {
+            "today": "Heute",
+            "yesterday": "Gestern",
+            "placeholder": "Etwas an {name} senden…",
+            "start": "Etwas an {name} senden",
+            "readOnly": "Sie können dieser Person nichts mehr senden. Der Verlauf bleibt bis zur Löschung lesbar.",
+            "search": "Person suchen",
+            "noMatch": "Niemand entspricht dieser Suche.",
+            "waiting": "{count} warten auf Ihre Antwort",
+            "pickTitle": "Wählen Sie eine Unterhaltung",
+            "pickHint": "Erinnerungen, Rückzahlungen, Dateien, Karten und Vorlagen mit Ihren Freunden und Ihrem Haushalt."
+        },
         "categoryTemplate": {
             "hint": "Eine Kategorie, die Sie bereits haben (gleicher Name, gleiche Art), wird übernommen, nicht verdoppelt."
         },

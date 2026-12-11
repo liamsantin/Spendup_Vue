@@ -1,5 +1,8 @@
 <script setup lang="ts">
-/** Une entrée du fil : signe de dette (rappel, déclaration, contestation) ou envoi, avec l’accusé du destinataire. */
+/**
+ * Une entrée du fil, en bulle de conversation : à droite ce que j’ai envoyé, à gauche ce que j’ai reçu. La note de
+ * l’expéditeur est le texte de la bulle ; l’objet (fiche, modèle, fichier, signal de dette) est la pièce jointe.
+ */
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import {
@@ -20,7 +23,15 @@ import { budgetDetailPath } from '@/features/budgets/paths';
 import { budgetLinePathLabel, exchangeEntryMessageKey, exchangeStatusKey } from '@/features/exchanges/format';
 import { EXCHANGE_ACKS, type ExchangeAcceptChoice, type ExchangeAck, type ExchangeEntry } from '@/features/exchanges/types';
 
-const props = defineProps<{ entry: ExchangeEntry; personName: string; acting?: boolean }>();
+const props = defineProps<{
+    entry: ExchangeEntry;
+    personName: string;
+    acting?: boolean;
+    /** Avatar de la personne, montré à côté des bulles reçues. */
+    avatarSrc?: string | null;
+    /** Bulle suivante du même côté : l’avatar ne se répète pas. */
+    grouped?: boolean;
+}>();
 const emit = defineEmits<{
     ack: [value: ExchangeAck | null];
     accept: [choice?: ExchangeAcceptChoice];
@@ -104,8 +115,15 @@ const statusLabel = computed(() => {
 
 const waiting = computed(() => props.entry.status === 'pending' && props.entry.direction === 'sent' && props.entry.canWithdraw);
 
-function formatDate(value: string) {
-    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
+const isSignal = computed(() => ['debtReminder', 'repaymentDeclared', 'repaymentContested'].includes(props.entry.kind));
+const isMine = computed(() => props.entry.direction === 'sent');
+
+function formatTime(value: string) {
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { timeStyle: 'short' }).format(new Date(value));
+}
+
+function formatFull(value: string) {
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'full', timeStyle: 'short' }).format(new Date(value));
 }
 
 function toggle(value: ExchangeAck) {
@@ -114,127 +132,152 @@ function toggle(value: ExchangeAck) {
 </script>
 
 <template>
-    <article class="exchange-entry" :class="`exchange-entry--${entry.direction}`" :data-exchange-id="entry.publicId">
-        <span class="exchange-entry__icon"><component :is="icon" :size="18" stroke-width="1.6" /></span>
-        <div class="exchange-entry__body">
-            <p class="exchange-entry__text">{{ message }}</p>
-            <p v-if="fileLine" class="exchange-entry__file">{{ fileLine }}</p>
-            <div v-if="entry.tier" class="exchange-entry__tier">
-                <p class="exchange-entry__file">{{ entry.tier.name }}</p>
-                <dl class="exchange-entry__facts">
-                    <template v-for="fact in tierFacts" :key="fact.id">
-                        <dt>{{ fact.label }}</dt>
-                        <dd>{{ fact.value }}</dd>
+    <article
+        class="bubble-row"
+        :class="[`bubble-row--${entry.direction}`, { 'bubble-row--grouped': grouped }]"
+        :data-exchange-id="entry.publicId"
+    >
+        <span v-if="!isMine" class="bubble-row__avatar" aria-hidden="true">
+            <img v-if="avatarSrc && !grouped" :src="avatarSrc" width="32" height="32" alt="" />
+        </span>
+        <div class="bubble-row__stack">
+            <div class="bubble" :class="{ 'bubble--signal': isSignal, 'bubble--pending': entry.status === 'pending' }">
+                <div class="bubble__card">
+                    <p class="bubble__caption">
+                        <span class="bubble__icon"><component :is="icon" :size="16" stroke-width="1.7" /></span>
+                        <span>{{ message }}</span>
+                    </p>
+                    <p v-if="fileLine" class="bubble__title">{{ fileLine }}</p>
+                    <template v-if="entry.tier">
+                        <p class="bubble__title">{{ entry.tier.name }}</p>
+                        <dl class="bubble__facts">
+                            <template v-for="fact in tierFacts" :key="fact.id">
+                                <dt>{{ fact.label }}</dt>
+                                <dd>{{ fact.value }}</dd>
+                            </template>
+                        </dl>
+                        <p v-if="entry.tier.notes" class="bubble__pre">{{ entry.tier.notes }}</p>
+                        <p v-if="entry.tier.protectedOmitted" class="bubble__hint">{{ t('exchanges.tier.protectedOmitted') }}</p>
+                        <p v-if="entry.canAccept && askDuplicate" class="bubble__hint">
+                            {{ t('exchanges.tier.nameTaken', { name: entry.tier.name }) }}
+                        </p>
                     </template>
-                </dl>
-                <p v-if="entry.tier.notes" class="exchange-entry__tier-notes">{{ entry.tier.notes }}</p>
-                <p v-if="entry.tier.protectedOmitted" class="exchange-entry__status">{{ t('exchanges.tier.protectedOmitted') }}</p>
-                <p v-if="entry.canAccept && askDuplicate" class="exchange-entry__status">
-                    {{ t('exchanges.tier.nameTaken', { name: entry.tier.name }) }}
-                </p>
-            </div>
-            <div v-if="entry.categoryTemplate" class="exchange-entry__tier">
-                <p class="exchange-entry__file">{{ entry.categoryTemplate.name }}</p>
-                <ul v-if="entry.categoryTemplate.children.length" class="exchange-entry__list">
-                    <li v-for="child in entry.categoryTemplate.children" :key="child.name">{{ child.name }}</li>
-                </ul>
-                <p v-if="entry.canAccept" class="exchange-entry__status">{{ t('exchanges.categoryTemplate.hint') }}</p>
-            </div>
-            <ul v-if="budgetLines.length" class="exchange-entry__list exchange-entry__list--budgets">
-                <li v-for="line in budgetLines" :key="line.id">
-                    <strong>{{ line.name }}</strong>
-                    <span class="exchange-entry__meta">{{ line.detail }}</span>
-                </li>
-            </ul>
-            <p v-if="entry.note" class="exchange-entry__note">« {{ entry.note }} »</p>
-            <p v-if="statusLabel" class="exchange-entry__status">{{ statusLabel }}</p>
-            <p v-else-if="waiting" class="exchange-entry__status">{{ t('exchanges.status.waiting', { name: personName }) }}</p>
-            <div v-if="entry.canAccept || entry.canWithdraw" class="exchange-entry__acks">
-                <template v-if="entry.canAccept">
-                    <button
-                        v-if="entry.kind === 'file'"
-                        type="button"
-                        class="su-btn su-btn--ghost"
-                        :disabled="acting"
-                        @click="emit('preview')"
-                    >
-                        {{ t('exchanges.actions.preview') }}
-                    </button>
-                    <template v-if="askDuplicate">
+                    <template v-if="entry.categoryTemplate">
+                        <p class="bubble__title">{{ entry.categoryTemplate.name }}</p>
+                        <ul v-if="entry.categoryTemplate.children.length" class="bubble__tags">
+                            <li v-for="child in entry.categoryTemplate.children" :key="child.name">{{ child.name }}</li>
+                        </ul>
+                        <p v-if="entry.canAccept" class="bubble__hint">{{ t('exchanges.categoryTemplate.hint') }}</p>
+                    </template>
+                    <ul v-if="budgetLines.length" class="bubble__lines">
+                        <li v-for="line in budgetLines" :key="line.id">
+                            <strong>{{ line.name }}</strong>
+                            <span>{{ line.detail }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <p v-if="entry.note" class="bubble__note">{{ entry.note }}</p>
+
+                <p v-if="statusLabel" class="bubble__status">{{ statusLabel }}</p>
+                <p v-else-if="waiting" class="bubble__status">{{ t('exchanges.status.waiting', { name: personName }) }}</p>
+
+                <div v-if="entry.canAccept || entry.canWithdraw" class="bubble__actions">
+                    <template v-if="entry.canAccept">
                         <button
-                            type="button"
-                            class="su-btn su-btn--ink"
-                            :disabled="acting"
-                            @click="emit('accept', { onDuplicate: 'rename' })"
-                        >
-                            {{ t('exchanges.tier.rename') }}
-                        </button>
-                        <button
+                            v-if="entry.kind === 'file'"
                             type="button"
                             class="su-btn su-btn--ghost"
                             :disabled="acting"
-                            @click="emit('accept', { onDuplicate: 'skip' })"
+                            @click="emit('preview')"
                         >
-                            {{ t('exchanges.tier.skip') }}
+                            {{ t('exchanges.actions.preview') }}
+                        </button>
+                        <template v-if="askDuplicate">
+                            <button
+                                type="button"
+                                class="su-btn su-btn--ink"
+                                :disabled="acting"
+                                @click="emit('accept', { onDuplicate: 'rename' })"
+                            >
+                                {{ t('exchanges.tier.rename') }}
+                            </button>
+                            <button
+                                type="button"
+                                class="su-btn su-btn--ghost"
+                                :disabled="acting"
+                                @click="emit('accept', { onDuplicate: 'skip' })"
+                            >
+                                {{ t('exchanges.tier.skip') }}
+                            </button>
+                        </template>
+                        <button
+                            v-else-if="entry.kind === 'budgetTemplate'"
+                            type="button"
+                            class="su-btn su-btn--ink"
+                            :disabled="acting"
+                            data-test="exchange-review"
+                            @click="emit('review')"
+                        >
+                            {{ t('exchanges.budget.review') }}
+                        </button>
+                        <button v-else type="button" class="su-btn su-btn--ink" :disabled="acting" @click="emit('accept')">
+                            {{ t('exchanges.actions.accept') }}
+                        </button>
+                        <button type="button" class="su-btn su-btn--ghost" :disabled="acting" @click="emit('refuse')">
+                            {{ t('exchanges.actions.refuse') }}
                         </button>
                     </template>
                     <button
-                        v-else-if="entry.kind === 'budgetTemplate'"
+                        v-if="entry.canWithdraw"
                         type="button"
-                        class="su-btn su-btn--ink"
+                        class="su-btn su-btn--ghost"
                         :disabled="acting"
-                        data-test="exchange-review"
-                        @click="emit('review')"
+                        @click="emit('withdraw')"
                     >
-                        {{ t('exchanges.budget.review') }}
+                        {{ t('exchanges.actions.withdraw') }}
                     </button>
-                    <button v-else type="button" class="su-btn su-btn--ink" :disabled="acting" @click="emit('accept')">
-                        {{ t('exchanges.actions.accept') }}
-                    </button>
-                    <button type="button" class="su-btn su-btn--ghost" :disabled="acting" @click="emit('refuse')">
-                        {{ t('exchanges.actions.refuse') }}
-                    </button>
-                </template>
-                <button v-if="entry.canWithdraw" type="button" class="su-btn su-btn--ghost" :disabled="acting" @click="emit('withdraw')">
-                    {{ t('exchanges.actions.withdraw') }}
-                </button>
+                </div>
+
+                <RouterLink v-if="entry.copiedRefPublicId && entry.kind === 'file'" class="bubble__link" to="/app/gestion/files">
+                    {{ t('exchanges.actions.openFiles') }}
+                </RouterLink>
+                <RouterLink
+                    v-if="entry.copiedRefPublicId && entry.kind === 'tier'"
+                    class="bubble__link"
+                    :to="tierDetailPath(entry.copiedRefPublicId)"
+                >
+                    {{ t('exchanges.actions.openTier') }}
+                </RouterLink>
+                <RouterLink
+                    v-if="entry.copiedRefPublicId && entry.kind === 'categoryTemplate'"
+                    class="bubble__link"
+                    to="/app/gestion/categories"
+                >
+                    {{ t('exchanges.actions.openCategories') }}
+                </RouterLink>
+                <RouterLink
+                    v-if="entry.copiedRefPublicId && entry.kind === 'budgetTemplate'"
+                    class="bubble__link"
+                    :to="budgetDetailPath(entry.copiedRefPublicId)"
+                >
+                    {{ t('exchanges.actions.openBudgets') }}
+                </RouterLink>
+
+                <time class="bubble__time" :datetime="entry.createdAt" :title="formatFull(entry.createdAt)">
+                    {{ formatTime(entry.createdAt) }}
+                </time>
             </div>
-            <RouterLink v-if="entry.copiedRefPublicId && entry.kind === 'file'" class="exchange-entry__link" to="/app/gestion/files">
-                {{ t('exchanges.actions.openFiles') }}
-            </RouterLink>
-            <RouterLink
-                v-if="entry.copiedRefPublicId && entry.kind === 'tier'"
-                class="exchange-entry__link"
-                :to="tierDetailPath(entry.copiedRefPublicId)"
-            >
-                {{ t('exchanges.actions.openTier') }}
-            </RouterLink>
-            <RouterLink
-                v-if="entry.copiedRefPublicId && entry.kind === 'categoryTemplate'"
-                class="exchange-entry__link"
-                to="/app/gestion/categories"
-            >
-                {{ t('exchanges.actions.openCategories') }}
-            </RouterLink>
-            <RouterLink
-                v-if="entry.copiedRefPublicId && entry.kind === 'budgetTemplate'"
-                class="exchange-entry__link"
-                :to="budgetDetailPath(entry.copiedRefPublicId)"
-            >
-                {{ t('exchanges.actions.openBudgets') }}
-            </RouterLink>
-            <p class="exchange-entry__meta">
-                <time :datetime="entry.createdAt">{{ formatDate(entry.createdAt) }}</time>
-                <span v-if="entry.ack && entry.direction === 'sent'">
-                    · {{ t('exchanges.ack.replied', { name: personName, ack: t(`exchanges.ack.values.${entry.ack}`) }) }}
-                </span>
+
+            <p v-if="entry.ack && entry.direction === 'sent'" class="bubble-row__reaction">
+                {{ t('exchanges.ack.replied', { name: personName, ack: t(`exchanges.ack.values.${entry.ack}`) }) }}
             </p>
-            <div v-if="entry.canAck" class="exchange-entry__acks" role="group" :aria-label="t('exchanges.ack.label')">
+            <div v-if="entry.canAck" class="bubble-row__acks" role="group" :aria-label="t('exchanges.ack.label')">
                 <button
                     v-for="value in EXCHANGE_ACKS"
                     :key="value"
                     type="button"
-                    class="su-btn su-btn--ghost exchange-entry__ack"
+                    class="bubble-row__ack"
                     :class="{ 'is-active': entry.ack === value }"
                     :aria-pressed="entry.ack === value"
                     :disabled="acting"
@@ -243,7 +286,7 @@ function toggle(value: ExchangeAck) {
                     {{ t(`exchanges.ack.values.${value}`) }}
                 </button>
             </div>
-            <p v-else-if="entry.ack && entry.direction !== 'sent'" class="exchange-entry__meta">
+            <p v-else-if="entry.ack && entry.direction !== 'sent'" class="bubble-row__reaction">
                 {{ t('exchanges.ack.mine', { ack: t(`exchanges.ack.values.${entry.ack}`) }) }}
             </p>
         </div>
@@ -251,113 +294,261 @@ function toggle(value: ExchangeAck) {
 </template>
 
 <style scoped>
-.exchange-entry {
+.bubble-row {
     display: flex;
-    gap: 12px;
-    padding: 12px 16px;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 14px;
 }
 
-.exchange-entry + .exchange-entry {
-    border-top: 1px solid var(--line, rgba(0, 0, 0, 0.08));
+.bubble-row--grouped {
+    margin-top: 4px;
 }
 
-.exchange-entry__icon {
+.bubble-row--sent {
+    justify-content: flex-end;
+}
+
+.bubble-row__avatar {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    align-self: flex-start;
+}
+
+.bubble-row__avatar img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.bubble-row__stack {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: min(78%, 460px);
+}
+
+.bubble-row--sent .bubble-row__stack {
+    align-items: flex-end;
+}
+
+.bubble {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 140px;
+    padding: 8px 10px 6px;
+    border-radius: 18px;
+    background: var(--soft);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.bubble-row--received .bubble {
+    border-top-left-radius: 6px;
+}
+
+.bubble-row--received.bubble-row--grouped .bubble {
+    border-top-left-radius: 18px;
+    border-bottom-left-radius: 6px;
+}
+
+.bubble-row--sent .bubble {
+    border-top-right-radius: 6px;
+    background: var(--blue-btn);
+    color: #fff;
+}
+
+.bubble-row--sent.bubble-row--grouped .bubble {
+    border-top-right-radius: 18px;
+    border-bottom-right-radius: 6px;
+}
+
+/* la pièce jointe : carte claire posée dans la bulle */
+.bubble__card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.bubble--signal .bubble__card {
+    box-shadow: inset 3px 0 0 var(--t-amber-ink, #b45309);
+}
+
+.bubble__caption {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.bubble__icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: none;
-    width: 32px;
-    height: 32px;
+    width: 26px;
+    height: 26px;
     border-radius: 8px;
-    background: var(--t-blue-bg, rgba(0, 0, 0, 0.05));
-    color: var(--t-blue-ink, inherit);
+    background: var(--blue-soft);
+    color: var(--blue-ink);
 }
 
-.exchange-entry--sent .exchange-entry__icon {
-    background: var(--t-gray-bg, rgba(0, 0, 0, 0.05));
-    color: var(--t-gray-ink, inherit);
+.bubble--signal .bubble__icon {
+    background: var(--t-amber-bg, rgba(245, 158, 11, 0.12));
+    color: var(--t-amber-ink, #b45309);
 }
 
-.exchange-entry__body {
-    min-width: 0;
-}
-
-.exchange-entry__text {
-    margin: 0;
-}
-
-.exchange-entry__meta {
+.bubble__title {
     margin: 2px 0 0;
-    font-size: 0.85rem;
-    color: var(--t-gray-ink, inherit);
-}
-
-.exchange-entry__acks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-}
-
-.exchange-entry__file {
-    margin: 4px 0 0;
     font-weight: 600;
-    overflow-wrap: anywhere;
 }
 
-.exchange-entry__facts {
+.bubble__facts {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 2px 12px;
-    margin: 4px 0 0;
-    font-size: 0.9rem;
-}
-
-.exchange-entry__facts dt {
-    color: var(--t-gray-ink, inherit);
-}
-
-.exchange-entry__facts dd {
     margin: 0;
-    overflow-wrap: anywhere;
+    font-size: 0.85rem;
 }
 
-.exchange-entry__list {
-    margin: 4px 0 0;
-    padding-left: 18px;
-    font-size: 0.9rem;
+.bubble__facts dt {
+    color: var(--gray);
 }
 
-.exchange-entry__list--budgets li {
+.bubble__facts dd {
+    margin: 0;
+}
+
+.bubble__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bubble__tags li {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--soft);
+    font-size: 0.8rem;
+}
+
+.bubble__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.bubble__lines li {
     display: flex;
     flex-direction: column;
 }
 
-.exchange-entry__tier-notes {
-    margin: 4px 0 0;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
+.bubble__lines span,
+.bubble__hint {
+    color: var(--gray);
+    font-size: 0.8rem;
 }
 
-.exchange-entry__note {
-    margin: 4px 0 0;
-    font-style: italic;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
+.bubble__hint,
+.bubble__pre {
+    margin: 0;
 }
 
-.exchange-entry__status {
-    margin: 4px 0 0;
+.bubble__pre {
+    white-space: pre-line;
     font-size: 0.85rem;
 }
 
-.exchange-entry__link {
-    display: inline-block;
+.bubble__note {
+    margin: 0 4px;
+    white-space: pre-line;
+    line-height: 1.4;
+}
+
+.bubble__status {
+    margin: 0 4px;
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.bubble__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 2px 2px 0;
+}
+
+.bubble-row--sent .bubble__actions .su-btn {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.bubble__link {
+    margin: 0 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: inherit;
+}
+
+.bubble__time {
+    align-self: flex-end;
+    margin: -2px 2px 0 auto;
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+.bubble-row__reaction {
+    margin: 4px 6px 0;
+    font-size: 0.78rem;
+    color: var(--gray);
+}
+
+.bubble-row__acks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
     margin-top: 6px;
-    font-size: 0.85rem;
 }
 
-.exchange-entry__ack.is-active {
-    font-weight: 700;
+.bubble-row__ack {
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.bubble-row__ack:hover:not(:disabled) {
+    border-color: var(--blue);
+}
+
+.bubble-row__ack.is-active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: var(--blue-ink);
+    font-weight: 600;
+}
+
+.bubble-row__ack:disabled {
+    cursor: default;
+    opacity: 0.6;
 }
 </style>

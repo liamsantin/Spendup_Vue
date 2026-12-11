@@ -1,15 +1,17 @@
 <script setup lang="ts">
-/** En-tête de la fiche d’une personne : identité, lien, solde des dettes ouvertes, partages, mention d’effacement. */
+/** En-tête d’une conversation : identité, lien, solde des dettes ouvertes et partages. */
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { RouterLink } from 'vue-router';
+import { ArrowLeftIcon } from 'vue-tabler-icons';
 import { useFriendAvatarUrl } from '@/features/friends/composables/useFriendAvatarUrl';
 import { formatSharedDebtAmount } from '@/features/shared-debts/format';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import { exchangePersonName, exchangeRelationKeys } from '@/features/exchanges/format';
 import type { ExchangeThread } from '@/features/exchanges/types';
 
-const props = defineProps<{ thread: ExchangeThread }>();
+const props = defineProps<{ thread: ExchangeThread; showBack?: boolean }>();
+const emit = defineEmits<{ back: [] }>();
 const { t, locale } = useI18n();
 
 const name = computed(() => exchangePersonName(props.thread.person));
@@ -28,77 +30,103 @@ function balanceText(net: number, currency: string): string {
 </script>
 
 <template>
-    <section class="su-surface exchange-header">
-        <div class="exchange-header__identity">
-            <img class="su-person__avatar" :src="avatarSrc" width="56" height="56" :alt="name" />
-            <div class="min-width-0">
-                <p class="exchange-header__name">{{ name }}</p>
-                <div class="exchange-header__chips">
-                    <span v-for="key in relations" :key="key" class="su-chip" style="--chip-color: var(--blue)">
-                        {{ t(`exchanges.header.relation.${key}`) }}
-                    </span>
-                    <span v-if="!thread.person.canExchange" class="su-chip" style="--chip-color: var(--gray)">
-                        {{ t('exchanges.header.readOnly') }}
-                    </span>
-                </div>
-            </div>
-        </div>
-        <ul class="exchange-header__facts">
-            <li v-if="thread.openDebtCount === 0">
-                <RouterLink to="/app/patrimoine/dettes/amis">{{ t('exchanges.header.noOpenDebt') }}</RouterLink>
-            </li>
-            <li v-for="line in thread.openDebtBalance" :key="line.currency">
-                <RouterLink to="/app/patrimoine/dettes/amis">{{ balanceText(line.net, line.currency) }}</RouterLink>
-            </li>
-            <li>
+    <header class="chat-head">
+        <button v-if="showBack" type="button" class="chat-head__back" :aria-label="t('common.back')" @click="emit('back')">
+            <ArrowLeftIcon :size="20" stroke-width="1.7" />
+        </button>
+        <img class="chat-head__avatar" :src="avatarSrc" width="40" height="40" :alt="name" />
+        <div class="chat-head__who">
+            <p class="chat-head__name">
+                <span class="chat-head__label">{{ name }}</span>
+                <span v-for="key in relations" :key="key" class="su-chip" style="--chip-color: var(--blue)">
+                    {{ t(`exchanges.header.relation.${key}`) }}
+                </span>
+                <span v-if="!thread.person.canExchange" class="su-chip" style="--chip-color: var(--gray)">
+                    {{ t('exchanges.header.readOnly') }}
+                </span>
+            </p>
+            <p class="chat-head__facts">
+                <RouterLink v-if="thread.openDebtCount === 0" to="/app/patrimoine/dettes/amis">{{
+                    t('exchanges.header.noOpenDebt')
+                }}</RouterLink>
+                <RouterLink v-for="line in thread.openDebtBalance" :key="line.currency" to="/app/patrimoine/dettes/amis">
+                    {{ balanceText(line.net, line.currency) }}
+                </RouterLink>
                 <RouterLink to="/app/partages">{{
                     t('exchanges.header.shares', { count: thread.shareCount }, thread.shareCount)
                 }}</RouterLink>
-            </li>
-        </ul>
-        <p class="exchange-header__ephemeral">{{ t('exchanges.header.ephemeral', { days: thread.retentionDays }) }}</p>
-    </section>
+            </p>
+        </div>
+    </header>
 </template>
 
 <style scoped>
-.exchange-header {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px;
-}
-
-.exchange-header__identity {
+.chat-head {
     display: flex;
     align-items: center;
     gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
 }
 
-.exchange-header__name {
-    margin: 0;
-    font-weight: 700;
-    font-size: 1.1rem;
+.chat-head__back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
 }
 
-.exchange-header__chips {
+.chat-head__back:hover {
+    background: var(--soft);
+}
+
+.chat-head__avatar {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.chat-head__who {
+    min-width: 0;
+}
+
+.chat-head__name {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
-    margin-top: 4px;
+    margin: 0;
 }
 
-.exchange-header__facts {
+.chat-head__label {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.chat-head__facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: 2px 14px;
+    margin: 2px 0 0;
+    font-size: 0.8rem;
 }
 
-.exchange-header__ephemeral {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--t-gray-ink, inherit);
+.chat-head__facts a {
+    color: var(--gray);
+    text-decoration: none;
+}
+
+.chat-head__facts a:hover {
+    color: var(--blue-ink);
+    text-decoration: underline;
 }
 </style>

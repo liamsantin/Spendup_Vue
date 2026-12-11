@@ -8,7 +8,8 @@ import {
     exchangeStatusKey,
     isSendableFile,
     matchCategoryByPath,
-    mergeExchangeEntries
+    mergeExchangeEntries,
+    exchangeEntriesByDay
 } from '@/features/exchanges/format';
 import type { Category } from '@/features/categories/types';
 import type { ExchangeEntry, ExchangePerson } from '@/features/exchanges/types';
@@ -131,5 +132,20 @@ describe('exchanges/format', () => {
         expect(exchangeStatusKey({ ...accepted, kind: 'budgetTemplate', copiedRefPublicId: null })).toBe(
             'exchanges.status.accepted.receivedBudgetTemplateSkipped'
         );
+    });
+});
+
+describe('exchangeEntriesByDay', () => {
+    it('regroupe par jour, du plus ancien au plus récent', () => {
+        const at = (publicId: string, createdAt: string) => ({ publicId, createdAt }) as ExchangeEntry;
+        const groups = exchangeEntriesByDay([
+            at('c', '2026-12-11T15:00:00'),
+            at('a', '2026-12-10T09:00:00'),
+            at('b', '2026-12-11T08:00:00')
+        ]);
+        expect(groups.map((g) => [g.day, g.entries.map((e) => e.publicId)])).toEqual([
+            ['2026-12-10', ['a']],
+            ['2026-12-11', ['b', 'c']]
+        ]);
     });
 });

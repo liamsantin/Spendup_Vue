@@ -68,6 +68,7 @@
             "calendar": "Calendar",
             "notifications": "Notifications",
             "friends": "Friends",
+            "exchanges": "Exchanges",
             "household": "Household",
             "shares": "Shares",
             "accounts": "Accounts",
@@ -8225,6 +8226,18 @@
         }
     },
     "exchanges": {
+        "chat": {
+            "today": "Today",
+            "yesterday": "Yesterday",
+            "placeholder": "Send something to {name}…",
+            "start": "Send something to {name}",
+            "readOnly": "You can no longer send anything to this person. The thread stays readable until it is erased.",
+            "search": "Search for a person",
+            "noMatch": "Nobody matches this search.",
+            "waiting": "{count} waiting for your reply",
+            "pickTitle": "Choose a conversation",
+            "pickHint": "Reminders, repayments, files, cards and templates exchanged with your friends and household."
+        },
         "categoryTemplate": {
             "hint": "A category you already have, with the same name and type, is reused, not duplicated."
         },

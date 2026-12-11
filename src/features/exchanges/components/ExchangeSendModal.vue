@@ -46,6 +46,8 @@ const props = defineProps<{
     /** Destinataire déjà choisi (fiche d’une personne) ; absent : choix parmi amis et membres du foyer. */
     recipientPublicId?: string | null;
     recipientName?: string | null;
+    /** Nature proposée à l’ouverture (barre d’envoi d’une conversation) ; reste modifiable. */
+    initialKind?: ExchangeSendKind | null;
 }>();
 
 const emit = defineEmits<{
@@ -160,7 +162,7 @@ watch(
     () => props.modelValue,
     async (value) => {
         if (!value) return;
-        kind.value = fixedKind.value ?? 'file';
+        kind.value = fixedKind.value ?? props.initialKind ?? 'file';
         recipient.value = props.recipientPublicId ?? '';
         filePublicId.value = props.file?.publicId ?? '';
         tierPublicId.value = props.tier?.publicId ?? '';

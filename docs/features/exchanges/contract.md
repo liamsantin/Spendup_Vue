@@ -1,20 +1,20 @@
 # Échanges — contrat front
 
 > Code : `src/features/exchanges/`  
-> Statut : active (roadmap Échanges, phase 2) · Relu : 2026-12-10  
+> Statut : active (roadmap Échanges, phase 2) · Relu : 2026-12-11  
 > Voir aussi : `features/friends/contract.md`, `features/shared-debts/contract.md`, `features/notifications/contract.md`, `features/user-settings/contract.md`
 
 ## Boundaries
 
-| Couche   | Détail                                                                                                                                        |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Route    | `/app/friends/:publicId` (`AppFriendDetail`, page `AppFriendDetailPage`) ; retour via `returnTo`, sinon `/app/friends?tab=Friends`            |
-| Entrées  | Clic (ou Entrée) sur une ligne d’ami, item de menu « Échanges » ; pastille `badgeFor(userPublicId)` sur la ligne                              |
-| UI       | `ExchangeThreadView` = `ExchangePersonHeader` (lien, solde des dettes ouvertes, partages, lecture seule) + liste `ExchangeEntryItem`          |
-| Store    | `useExchangesStore` : `openThread`, `loadMore`, `ack`, `fetchSummary`, `closeThread`, `reset` (appelé au logout)                              |
-| API      | `exchangesApi` via **`fetchWrapper`**                                                                                                         |
-| Droits   | Seule la paire lit son fil (404 sinon → `notFound`). `canAck` faux si la paire est tombée : fil en lecture seule jusqu’à la purge (30 jours). |
-| Realtime | `exchangeChanged` (`exchangeCreated`, `exchangeAcked`, `exchangesCleared`) et `sharedDebtChanged` rechargent le fil ouvert et les pastilles   |
+| Couche   | Détail                                                                                                                                                                                                                                                                                                                                       |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Route    | `/app/echanges/:publicId?` (`AppExchanges`, page `AppExchangesPage`, onglet Réseau › Échanges) ; `/app/friends/:publicId` redirige vers `/app/echanges/:publicId`                                                                                                                                                                            |
+| Entrées  | Sidebar, clic sur une ligne d’ami (`exchangeConversationPath`), notification d’échange ; pastille `badgeFor(userPublicId)` sur la ligne d’ami et la conversation                                                                                                                                                                             |
+| UI       | Messagerie : `ExchangeConversationList` (amis + foyer via `loadExchangeContacts`, en attente d’abord, recherche) + `ExchangeChatView` = `ExchangePersonHeader` + bulles `ExchangeEntryItem` par jour (`exchangeEntriesByDay`, plus ancien en haut) + barre d’envoi (`ExchangeSendModal`, `initialKind`). Petit écran : une colonne à la fois |
+| Store    | `useExchangesStore` : `openThread`, `loadMore`, `ack`, `fetchSummary`, `closeThread`, `reset` (appelé au logout)                                                                                                                                                                                                                             |
+| API      | `exchangesApi` via **`fetchWrapper`**                                                                                                                                                                                                                                                                                                        |
+| Droits   | Seule la paire lit son fil (404 sinon → `notFound`). `canAck` faux si la paire est tombée : fil en lecture seule jusqu’à la purge (30 jours).                                                                                                                                                                                                |
+| Realtime | `exchangeChanged` (`exchangeCreated`, `exchangeAcked`, `exchangesCleared`) et `sharedDebtChanged` rechargent le fil ouvert et les pastilles                                                                                                                                                                                                  |
 
 ## HTTP
 

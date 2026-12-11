@@ -46,6 +46,7 @@ import {
     FinancesNavIcon,
     ForecastsNavIcon,
     FriendsNavIcon,
+    ExchangesNavIcon,
     GestionNavIcon,
     GoalsNavIcon,
     LegacyNavIcon,
@@ -131,6 +132,7 @@ export const SHELL_NAV_IDS = {
     tools: 'tools',
     network: 'network',
     friends: 'friends',
+    exchanges: 'exchanges',
     household: 'household',
     shares: 'shares',
     settings: 'settings',
@@ -254,6 +256,9 @@ export function idsFromPath(path: string): { openId: string | null; activeId: st
     if (pathIs(path, '/app/partages')) {
         return { openId: SHELL_NAV_IDS.network, activeId: SHELL_NAV_IDS.shares };
     }
+    if (pathIs(path, '/app/echanges')) {
+        return { openId: SHELL_NAV_IDS.network, activeId: SHELL_NAV_IDS.exchanges };
+    }
     if (pathIs(path, '/app/friends')) {
         return { openId: SHELL_NAV_IDS.network, activeId: SHELL_NAV_IDS.friends };
     }
@@ -373,6 +378,7 @@ export function useShellNav() {
 
     const networkLeaves = computed<NavLeaf[]>(() => [
         live(SHELL_NAV_IDS.friends, t('nav.items.friends'), FriendsNavIcon, '/app/friends'),
+        live(SHELL_NAV_IDS.exchanges, t('nav.items.exchanges'), ExchangesNavIcon, '/app/echanges'),
         live(SHELL_NAV_IDS.household, t('nav.items.household'), HouseholdNavIcon, '/app/foyer'),
         live(SHELL_NAV_IDS.shares, t('nav.items.shares'), FriendsNavIcon, '/app/partages')
     ]);

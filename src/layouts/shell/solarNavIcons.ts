@@ -61,6 +61,7 @@ export { GraphNewUpIcon as CompoundInterestNavIcon } from '@solar-icons/vue/line
 export { HandHeartIcon as AidsNavIcon } from '@solar-icons/vue/linear/hand-heart';
 export { HourglassIcon as RetirementNavIcon } from '@solar-icons/vue/linear/hourglass';
 export { UsersGroupTwoRoundedIcon as FriendsNavIcon } from '@solar-icons/vue/linear/users-group-two-rounded';
+export { ChatRoundDotsIcon as ExchangesNavIcon } from '@solar-icons/vue/linear/chat-round-dots';
 export { HomeSmileIcon as HouseholdNavIcon } from '@solar-icons/vue/linear/home-smile';
 export { UserCircleIcon as ProfileNavIcon } from '@solar-icons/vue/linear/user-circle';
 export { Tuning2Icon as PreferencesNavIcon } from '@solar-icons/vue/linear/tuning-2';
