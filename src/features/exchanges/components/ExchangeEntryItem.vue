@@ -138,7 +138,7 @@ function toggle(value: ExchangeAck) {
                 <ul v-if="entry.categoryTemplate.children.length" class="exchange-entry__list">
                     <li v-for="child in entry.categoryTemplate.children" :key="child.name">{{ child.name }}</li>
                 </ul>
-                <p class="exchange-entry__status">{{ t('exchanges.categoryTemplate.hint') }}</p>
+                <p v-if="entry.canAccept" class="exchange-entry__status">{{ t('exchanges.categoryTemplate.hint') }}</p>
             </div>
             <ul v-if="budgetLines.length" class="exchange-entry__list exchange-entry__list--budgets">
                 <li v-for="line in budgetLines" :key="line.id">
@@ -243,7 +243,7 @@ function toggle(value: ExchangeAck) {
                     {{ t(`exchanges.ack.values.${value}`) }}
                 </button>
             </div>
-            <p v-else-if="entry.ack" class="exchange-entry__meta">
+            <p v-else-if="entry.ack && entry.direction !== 'sent'" class="exchange-entry__meta">
                 {{ t('exchanges.ack.mine', { ack: t(`exchanges.ack.values.${entry.ack}`) }) }}
             </p>
         </div>
