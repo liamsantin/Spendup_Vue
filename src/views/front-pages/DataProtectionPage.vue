@@ -129,6 +129,11 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Liste d’amis, demandes envoyées et reçues, utilisateurs bloqués</li>
                         <li class="mb-2">Ressources que vous choisissez de partager, et avec qui</li>
                         <li class="mb-2">
+                            Échanges avec un ami ou un membre de votre foyer : ce que vous vous envoyez (un fichier, une fiche tiers, un
+                            modèle de catégories ou de budget), une note courte facultative, les rappels et remboursements déclarés d’une
+                            dette, et les accusés de lecture
+                        </li>
+                        <li class="mb-2">
                             Proches de confiance de votre dossier pour vos proches : l’adresse e-mail que vous saisissez pour les inviter
                             (effacée dès qu’ils acceptent), leur lien avec vous et les réglages que vous choisissez pour eux. Votre Coffre
                             crée aussi une clé personnelle : sa partie publique est conservée en clair pour que vos proches puissent vous
@@ -329,6 +334,15 @@ const operator = LEGAL_OPERATOR;
                         Lorsque vous partagez une ressource avec un ami, il voit ce que vous avez choisi de lui montrer. Les champs chiffrés
                         par le Coffre restent masqués pour lui.
                     </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        Dans les échanges, vous pouvez envoyer à un ami ou à un membre de votre foyer une copie d’un fichier, d’une fiche
+                        tiers, d’un plan de catégories ou de budgets. Il ne reçoit que ce qui est montré à l’envoi : jamais vos
+                        transactions, vos soldes ni les champs chiffrés par votre Coffre, et la note d’une fiche tiers seulement si vous la
+                        cochez. Rien n’entre chez lui sans son accord. Une fois acceptée, la copie lui appartient, comme un document remis
+                        en main propre : elle reste chez lui si vous supprimez l’original ou votre compte. Vous pouvez refuser tout envoi et
+                        tout rappel de dette dans Paramètres, Confidentialité, ou bloquer la personne, ce qui vide le fil des deux côtés.
+                        L’e-mail qui annonce un envoi, si vous l’activez, ne contient ni la note ni le nom du fichier.
+                    </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Si vous désignez des proches de confiance pour votre dossier, chacun reçoit un e-mail d’invitation à l’adresse que
                         vous saisissez, avec votre nom et sans rien du contenu du dossier. Après avoir accepté, un proche voit seulement que
@@ -370,6 +384,11 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Compteurs anti-abus des envois d’e-mails : 24 heures</li>
                         <li class="mb-2">Accès techniques à votre espace et journal de l’administration : 24 mois</li>
                         <li class="mb-2">Notifications lues : 30 jours</li>
+                        <li class="mb-2">
+                            Échanges avec un ami ou un membre de votre foyer : 30 jours après l’envoi, accepté ou non ; un fichier en
+                            attente de réponse est effacé dès l’acceptation, le refus, le retrait ou l’expiration. Ce que vous avez accepté
+                            est à vous et reste avec vos données
+                        </li>
                         <li class="mb-2">Invitation d’un proche de confiance qui n’a pas été acceptée : 30 jours</li>
                         <li class="mb-2">
                             Demande d’accès au dossier : tant que le dossier existe ; après un refus, une nouvelle demande est bloquée 30
@@ -475,7 +494,9 @@ const operator = LEGAL_OPERATOR;
                         et toutes les données associées sont effacés.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Une copie peut subsister dans les sauvegardes chiffrées jusqu’à leur expiration, au plus tard 12 mois après.
+                        Vos échanges sont effacés avec votre compte. Ce qu’un ami ou un membre de votre foyer a accepté de vous avant la
+                        suppression reste chez lui. Une copie peut subsister dans les sauvegardes chiffrées jusqu’à leur expiration, au plus
+                        tard 12 mois après.
                     </p>
                 </section>
 

@@ -35,6 +35,14 @@ describe('pages légales', () => {
         expect(footer).toContain('isLegalNoticePageEnabled()');
     });
 
+    it('annonce les échanges : copie remise, rien sans accord, effacement à 30 jours (roadmap Échanges, phase 6)', () => {
+        const text = pages.dataProtection.replace(/\s+/g, ' ');
+        expect(text).toContain('Rien n’entre chez lui sans son accord');
+        expect(text).toContain('elle reste chez lui si vous supprimez l’original ou votre compte');
+        expect(text).toContain('Échanges avec un ami ou un membre de votre foyer : 30 jours après l’envoi');
+        expect(text).toContain('ne contient ni la note ni le nom du fichier');
+    });
+
     it('annonce les photos de justificatifs, réduites et lues sur l’appareil', () => {
         const text = pages.dataProtection.replace(/\s+/g, ' ');
         expect(text).toContain('photos de justificatifs');
