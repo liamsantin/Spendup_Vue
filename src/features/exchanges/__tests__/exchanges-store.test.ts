@@ -3,7 +3,16 @@ import { createTestPinia } from '@/test/pinia';
 import { AppError } from '@/utils/errors/app-error';
 import type { ExchangeEntry, ExchangeThread } from '@/features/exchanges/types';
 
-const api = vi.hoisted(() => ({ thread: vi.fn(), pending: vi.fn(), summary: vi.fn(), ack: vi.fn() }));
+const api = vi.hoisted(() => ({
+    thread: vi.fn(),
+    pending: vi.fn(),
+    summary: vi.fn(),
+    ack: vi.fn(),
+    send: vi.fn(),
+    accept: vi.fn(),
+    refuse: vi.fn(),
+    withdraw: vi.fn()
+}));
 const listeners = vi.hoisted(() => ({ exchange: [] as ((p: unknown) => void)[] }));
 
 vi.mock('@/features/exchanges/api', () => ({
@@ -106,5 +115,57 @@ describe('exchanges-store', () => {
         listeners.exchange.forEach((fn) => fn({ change: 'exchangeCreated', exchangePublicId: 'E2', withUserPublicId: 'U1' }));
         await vi.waitFor(() => expect(api.thread).toHaveBeenCalledTimes(3));
         expect(api.summary).toHaveBeenCalled();
+    });
+
+    it('envoie un fichier, puis accepte, refuse et retire en remplaçant l’entrée du fil', async () => {
+        const file = { name: 'ticket.pdf', extension: 'pdf', mimeType: 'application/pdf', sizeBytes: 1200, documentDate: null };
+        const sent: ExchangeEntry = {
+            ...entry,
+            publicId: 'S1',
+            kind: 'file',
+            status: 'pending',
+            direction: 'sent',
+            debt: null,
+            canAck: false,
+            createdAt: '2026-12-03T10:00:00Z',
+            file,
+            canWithdraw: true
+        };
+        const received: ExchangeEntry = {
+            ...sent,
+            publicId: 'R1',
+            direction: 'received',
+            createdAt: '2026-11-29T10:00:00Z',
+            canWithdraw: false,
+            canAccept: true
+        };
+        const store = useExchangesStore();
+        api.thread.mockResolvedValueOnce(thread([entry, received]));
+        await store.openThread('U1');
+        api.summary.mockResolvedValue({ items: [] });
+
+        api.send.mockResolvedValueOnce(sent);
+        await store.send({ recipientUserPublicId: 'U1', kind: 'file', filePublicId: 'F1', note: 'Pour toi' });
+        expect(api.send).toHaveBeenCalledWith({ recipientUserPublicId: 'U1', kind: 'file', filePublicId: 'F1', note: 'Pour toi' });
+        expect(store.thread?.items.map((e) => e.publicId)).toEqual(['S1', 'E1', 'R1']);
+        expect(store.thread?.totalCount).toBe(3);
+
+        api.withdraw.mockResolvedValueOnce({ ...sent, status: 'withdrawn', canWithdraw: false });
+        await store.withdraw('S1');
+        expect(store.thread?.items[0]).toMatchObject({ publicId: 'S1', status: 'withdrawn' });
+        expect(store.thread?.totalCount).toBe(3);
+
+        api.accept.mockResolvedValueOnce({ ...received, status: 'accepted', canAccept: false, copiedRefPublicId: 'FCOPY' });
+        await store.accept('R1');
+        expect(store.thread?.items.find((e) => e.publicId === 'R1')).toMatchObject({ status: 'accepted', copiedRefPublicId: 'FCOPY' });
+
+        api.refuse.mockRejectedValueOnce(new AppError('Cet envoi n’attend plus de réponse.', 400));
+        await expect(store.refuse('R1')).rejects.toThrow(/attend plus/);
+        expect(store.error).toMatch(/attend plus/);
+        expect(store.acting).toBeNull();
+
+        api.send.mockResolvedValueOnce({ ...sent, publicId: 'X1', withUserPublicId: 'U9' });
+        await store.send({ recipientUserPublicId: 'U9', kind: 'file', filePublicId: 'F1' });
+        expect(store.thread?.items.some((e) => e.publicId === 'X1')).toBe(false);
     });
 });

@@ -35,6 +35,7 @@ const emit = defineEmits<{
     edit: [file: FileDto];
     delete: [file: FileDto];
     sync: [file: FileDto];
+    send: [file: FileDto];
     sort: [value: FileSort];
 }>();
 
@@ -86,6 +87,7 @@ function onSort(value: AppDataTableSort) {
             @edit="emit('edit', $event)"
             @delete="emit('delete', $event)"
             @sync="emit('sync', $event)"
+            @send="emit('send', $event)"
         />
     </AppDataTable>
 </template>

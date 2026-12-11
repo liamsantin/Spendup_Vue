@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { CloudIcon, DownloadIcon, EyeIcon, PdfIcon, PencilIcon, PhotoIcon, TrashIcon } from 'vue-tabler-icons';
+import { CloudIcon, DownloadIcon, EyeIcon, PdfIcon, PencilIcon, PhotoIcon, SendIcon, TrashIcon } from 'vue-tabler-icons';
 import { isImageFile } from '@/features/files/kinds';
 import FileSyncBadge from '@/features/files/components/sync/FileSyncBadge.vue';
 import { useFileSyncStore } from '@/features/files/sync/sync-store';
 import { fileSizeParts, formatDocumentDate, formatInstant } from '@/features/files/format';
 import type { FileDto } from '@/features/files/types';
+import { isSendableFile } from '@/features/exchanges/format';
 import { isCipher } from '@/features/vault/crypto';
 
 const props = defineProps<{
@@ -20,6 +21,7 @@ const emit = defineEmits<{
     edit: [file: FileDto];
     delete: [file: FileDto];
     sync: [file: FileDto];
+    send: [file: FileDto];
 }>();
 
 const { t, locale } = useI18n();
@@ -103,6 +105,17 @@ function onDoubleClick(event: MouseEvent) {
                     @click="emit('download', file)"
                 >
                     <DownloadIcon :size="16" stroke-width="1.6" />
+                </button>
+                <button
+                    v-if="!elsewhere && isSendableFile(file)"
+                    type="button"
+                    class="su-orb"
+                    :disabled="acting"
+                    :aria-label="t('filesPage.actions.send')"
+                    :title="t('filesPage.actions.send')"
+                    @click="emit('send', file)"
+                >
+                    <SendIcon :size="16" stroke-width="1.6" />
                 </button>
                 <button
                     v-if="syncable && !file.isFamily"

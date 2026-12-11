@@ -2697,7 +2697,8 @@
             "download": "Herunterladen",
             "edit": "Bearbeiten",
             "delete": "Löschen",
-            "clearSearch": "Suche löschen"
+            "clearSearch": "Suche löschen",
+            "send": "Senden an…"
         },
         "columns": {
             "name": "Name",
@@ -8301,6 +8302,50 @@
             "budgetTemplate": {
                 "sent": "Sie haben {name} eine Budgetvorlage gesendet.",
                 "received": "{name} hat Ihnen eine Budgetvorlage gesendet."
+            }
+        },
+        "send": {
+            "title": "Datei senden",
+            "to": "An {name}",
+            "recipient": "Empfänger",
+            "noRecipient": "Kein Freund und kein Haushaltsmitglied zum Senden.",
+            "file": "Datei",
+            "fileFixed": "Datei: {name}",
+            "noFile": "Keine Datei zum Senden. Dateien im Tresor und nur auf dem Gerät gespeicherte Dateien werden nicht gesendet.",
+            "note": "Notiz (optional)",
+            "warning": "Eine Kopie wird übergeben. Nach der Annahme können Sie sie nicht zurücknehmen.",
+            "submit": "Senden",
+            "fromThread": "Datei senden",
+            "kinds": {
+                "friend": "Freund",
+                "member": "Haushalt",
+                "both": "Freund und Haushalt"
+            }
+        },
+        "actions": {
+            "preview": "Vorschau",
+            "accept": "Annehmen",
+            "refuse": "Ablehnen",
+            "withdraw": "Zurückziehen",
+            "openFiles": "In meinen Dateien ansehen"
+        },
+        "status": {
+            "waiting": "Warten auf die Antwort von {name}.",
+            "accepted": {
+                "sent": "{name} hat angenommen.",
+                "received": "Sie haben angenommen. Die Kopie ist in Ihren Dateien."
+            },
+            "refused": {
+                "sent": "{name} hat abgelehnt.",
+                "received": "Sie haben abgelehnt."
+            },
+            "withdrawn": {
+                "sent": "Sie haben diese Sendung zurückgezogen.",
+                "received": "{name} hat diese Sendung zurückgezogen."
+            },
+            "expired": {
+                "sent": "{name} hat nicht geantwortet. Die Sendung ist abgelaufen.",
+                "received": "Ohne Antwort abgelaufen."
             }
         },
         "ack": {

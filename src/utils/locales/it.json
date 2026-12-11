@@ -2697,7 +2697,8 @@
             "download": "Scarica",
             "edit": "Modifica",
             "delete": "Elimina",
-            "clearSearch": "Cancella la ricerca"
+            "clearSearch": "Cancella la ricerca",
+            "send": "Invia a…"
         },
         "columns": {
             "name": "Nome",
@@ -8301,6 +8302,50 @@
             "budgetTemplate": {
                 "sent": "Ha inviato un modello di budget a {name}.",
                 "received": "{name} le ha inviato un modello di budget."
+            }
+        },
+        "send": {
+            "title": "Invia un file",
+            "to": "A {name}",
+            "recipient": "Destinatario",
+            "noRecipient": "Nessun amico o membro del nucleo a cui inviare.",
+            "file": "File",
+            "fileFixed": "File: {name}",
+            "noFile": "Nessun file da inviare. I file della Cassaforte e quelli tenuti sul dispositivo non vengono inviati.",
+            "note": "Nota (facoltativa)",
+            "warning": "Verrà consegnata una copia. Una volta accettata non potrà riprenderla.",
+            "submit": "Invia",
+            "fromThread": "Invia un file",
+            "kinds": {
+                "friend": "Amico",
+                "member": "Nucleo",
+                "both": "Amico e nucleo"
+            }
+        },
+        "actions": {
+            "preview": "Anteprima",
+            "accept": "Accetta",
+            "refuse": "Rifiuta",
+            "withdraw": "Ritira",
+            "openFiles": "Vedi nei miei file"
+        },
+        "status": {
+            "waiting": "In attesa della risposta di {name}.",
+            "accepted": {
+                "sent": "{name} ha accettato.",
+                "received": "Ha accettato. La copia è nei suoi file."
+            },
+            "refused": {
+                "sent": "{name} ha rifiutato.",
+                "received": "Ha rifiutato."
+            },
+            "withdrawn": {
+                "sent": "Ha ritirato questo invio.",
+                "received": "{name} ha ritirato questo invio."
+            },
+            "expired": {
+                "sent": "{name} non ha risposto. L’invio è scaduto.",
+                "received": "Scaduto senza risposta."
             }
         },
         "ack": {

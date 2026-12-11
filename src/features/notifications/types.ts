@@ -27,6 +27,9 @@ export type NotificationType =
     | 'sharedDebtReminder'
     | 'sharedDebtRepaymentDeclared'
     | 'sharedDebtRepaymentContested'
+    /** Roadmap Échanges, phase 3 : envoi reçu (destinataire), envoi expiré (expéditeur). */
+    | 'exchangeReceived'
+    | 'exchangeExpired'
     | 'taxDeadline'
     | 'taxJointInvite'
     | 'aidReminder'
@@ -260,7 +263,7 @@ export type SharedDebtChangedPayload = {
 };
 
 /** Payload SignalR `exchangeChanged` — fil d’échanges avec une personne (roadmap Échanges). */
-export type ExchangeChange = 'exchangeCreated' | 'exchangeAcked' | 'exchangesCleared';
+export type ExchangeChange = 'exchangeCreated' | 'exchangeAcked' | 'exchangeUpdated' | 'exchangesCleared';
 
 export type ExchangeChangedPayload = {
     change: ExchangeChange;

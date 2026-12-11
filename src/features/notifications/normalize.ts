@@ -115,7 +115,7 @@ const SHARED_DEBT_CHANGES = new Set<SharedDebtChange>([
     'sharedDebtRepaymentDeclared',
     'sharedDebtRepaymentContested'
 ]);
-const EXCHANGE_CHANGES = new Set<ExchangeChange>(['exchangeCreated', 'exchangeAcked', 'exchangesCleared']);
+const EXCHANGE_CHANGES = new Set<ExchangeChange>(['exchangeCreated', 'exchangeAcked', 'exchangeUpdated', 'exchangesCleared']);
 
 /** `accountChanged` qui modifie les placements du compte (opérations, cours). */
 export function isInvestmentAccountChange(change: unknown): boolean {
@@ -160,6 +160,11 @@ export function parseNotificationMetadata(raw: unknown): Record<string, unknown>
 
 export function getFriendshipPublicId(metadata: Record<string, unknown> | null | undefined): string | null {
     return normalizePublicId(metadata?.friendshipPublicId);
+}
+
+/** Personne de l’échange (`withUserPublicId`) : fil `/app/friends/{publicId}`. */
+export function getExchangeWithUserPublicId(metadata: Record<string, unknown> | null | undefined): string | null {
+    return normalizePublicId(metadata?.withUserPublicId);
 }
 
 export function getAccountSharePublicId(metadata: Record<string, unknown> | null | undefined): string | null {

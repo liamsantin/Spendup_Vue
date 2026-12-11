@@ -45,6 +45,15 @@ export type ExchangeDebtSignal = {
     currency: string;
 };
 
+/** Fichier porté par un envoi, figé à l’envoi. */
+export type ExchangeFile = {
+    name: string;
+    extension: string;
+    mimeType: string;
+    sizeBytes: number;
+    documentDate: string | null;
+};
+
 export type ExchangeEntry = {
     publicId: string;
     kind: ExchangeKind;
@@ -60,7 +69,26 @@ export type ExchangeEntry = {
     respondedAt: string | null;
     expiresAt: string | null;
     erasesAt: string;
+    /** Envoi `file` : le fichier porté. */
+    file?: ExchangeFile | null;
+    /** Ce que l’acceptation a créé chez moi (destinataire seulement). */
+    copiedRefPublicId?: string | null;
+    /** Je suis le destinataire, l’envoi attend et la paire tient. */
+    canAccept?: boolean;
+    /** Je suis l’expéditeur et l’envoi attend encore. */
+    canWithdraw?: boolean;
 };
+
+/** Envoi d’un objet (phase 3 : un fichier). */
+export type SendExchangeRequest = {
+    recipientUserPublicId: string;
+    kind: 'file';
+    filePublicId: string;
+    note?: string | null;
+};
+
+/** Longueur maximale de la note d’un envoi. */
+export const EXCHANGE_NOTE_MAX = 280;
 
 export type ExchangeThread = {
     person: ExchangePerson;

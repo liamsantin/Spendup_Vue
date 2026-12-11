@@ -5,8 +5,11 @@ import {
     type ExchangeEntry,
     type ExchangePendingList,
     type ExchangeSummary,
-    type ExchangeThread
+    type ExchangeThread,
+    type SendExchangeRequest
 } from '@/features/exchanges/types';
+
+const entryPath = (publicId: string, suffix: string) => `/api/exchanges/${encodeURIComponent(publicId)}/${suffix}`;
 
 export const exchangesApi = {
     /** Fiche d’une personne : en-tête et fil, plus récent d’abord. 404 hors paire sans entrée. */
@@ -27,6 +30,31 @@ export const exchangesApi = {
 
     /** Accusé du destinataire ; `null` l’efface. */
     ack(exchangePublicId: string, ack: ExchangeAck | null) {
-        return fetchWrapper.put(`/api/exchanges/${encodeURIComponent(exchangePublicId)}/ack`, { ack }) as Promise<ExchangeEntry>;
+        return fetchWrapper.put(entryPath(exchangePublicId, 'ack'), { ack }) as Promise<ExchangeEntry>;
+    },
+
+    /** Envoie une copie ; rien n’entre chez l’autre sans son accord. */
+    send(request: SendExchangeRequest) {
+        return fetchWrapper.post('/api/exchanges', request) as Promise<ExchangeEntry>;
+    },
+
+    /** Destinataire : crée sa copie. */
+    accept(exchangePublicId: string) {
+        return fetchWrapper.post(entryPath(exchangePublicId, 'accept'), {}) as Promise<ExchangeEntry>;
+    },
+
+    /** Destinataire : rien n’est créé. */
+    refuse(exchangePublicId: string) {
+        return fetchWrapper.post(entryPath(exchangePublicId, 'refuse'), {}) as Promise<ExchangeEntry>;
+    },
+
+    /** Expéditeur : retire un envoi encore en attente. */
+    withdraw(exchangePublicId: string) {
+        return fetchWrapper.post(entryPath(exchangePublicId, 'withdraw'), {}) as Promise<ExchangeEntry>;
+    },
+
+    /** Aperçu d’un fichier à recevoir (destinataire seul). */
+    content(exchangePublicId: string) {
+        return fetchWrapper.getBlob(entryPath(exchangePublicId, 'content'));
     }
 };

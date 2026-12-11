@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { handleDemoRequest } from '@/features/demo/handle';
 import { demoDb, resetDemoDb } from '@/features/demo/db';
-import type { ExchangeEntry, ExchangeSummary, ExchangeThread } from '@/features/exchanges/types';
+import type { ExchangeEntry, ExchangePendingList, ExchangeSummary, ExchangeThread } from '@/features/exchanges/types';
+import { uploadDemoFile } from '@/features/demo/files';
 
 /** Roadmap Échanges, phase 2 : fil d’une personne rejoué en mémoire. */
 describe('démo — fil d’échanges', () => {
@@ -18,8 +19,10 @@ describe('démo — fil d’échanges', () => {
         expect(thread.openDebtBalance[0]).toMatchObject({ currency: 'CHF' });
 
         const summary = handleDemoRequest('GET', '/api/exchanges/summary') as ExchangeSummary;
-        expect(summary.items).toContainEqual({ userPublicId: 'FRDMARC', pendingCount: 0, repaymentsToConfirm: 1 });
-        expect(handleDemoRequest('GET', '/api/exchanges/pending')).toEqual({ items: [] });
+        expect(summary.items).toContainEqual({ userPublicId: 'FRDMARC', pendingCount: 1, repaymentsToConfirm: 1 });
+        const pending = handleDemoRequest('GET', '/api/exchanges/pending') as ExchangePendingList;
+        expect(pending.items.map((item) => item.entry.publicId)).toEqual(['EXCMARCFILE']);
+        expect(pending.items[0].from.publicId).toBe('FRDMARC');
     });
 
     it('accuse réception, puis refuse une valeur inconnue et une personne hors lien', () => {
@@ -37,5 +40,50 @@ describe('démo — fil d’échanges', () => {
             .exchanges.filter((entry) => entry.withUserPublicId === 'FRDMARC')
             .map((entry) => `${entry.kind}:${entry.direction}`);
         expect(kinds).toEqual(expect.arrayContaining(['repaymentContested:sent', 'debtReminder:sent', 'repaymentDeclared:received']));
+    });
+
+    it('prévisualise puis accepte le ticket de Marc : la copie arrive dans les fichiers', async () => {
+        const before = demoDb().files.length;
+        const blob = handleDemoRequest('GET', '/api/exchanges/EXCMARCFILE/content') as Blob;
+        expect(blob.type).toBe('application/pdf');
+        expect(new TextDecoder().decode(new Uint8Array(await blob.arrayBuffer())).startsWith('%PDF')).toBe(true);
+
+        const accepted = handleDemoRequest('POST', '/api/exchanges/EXCMARCFILE/accept') as ExchangeEntry;
+        expect(accepted).toMatchObject({ status: 'accepted', canAccept: false });
+        expect(demoDb().files).toHaveLength(before + 1);
+        expect(demoDb().files.find((f) => f.publicId === accepted.copiedRefPublicId)?.nameOriginal).toBe('ticket-restaurant.pdf');
+        expect(() => handleDemoRequest('GET', '/api/exchanges/EXCMARCFILE/content')).toThrow(/introuvable/);
+        expect(() => handleDemoRequest('POST', '/api/exchanges/EXCMARCFILE/refuse')).toThrow(/attend plus/);
+    });
+
+    it('envoie un fichier à Marc puis le retire ; refuse le Coffre et une note trop longue', () => {
+        const file = uploadDemoFile(new File(['%PDF-1.4'], 'facture.pdf', { type: 'application/pdf' }));
+        const sent = handleDemoRequest('POST', '/api/exchanges', {
+            recipientUserPublicId: 'FRDMARC',
+            kind: 'file',
+            filePublicId: file.publicId,
+            note: 'Pour toi'
+        }) as ExchangeEntry;
+        expect(sent).toMatchObject({ status: 'pending', direction: 'sent', canWithdraw: true, note: 'Pour toi' });
+        expect(sent.file?.name).toBe(file.nameOriginal);
+        expect(() => handleDemoRequest('POST', `/api/exchanges/${sent.publicId}/accept`)).toThrow(/introuvable/);
+
+        const withdrawn = handleDemoRequest('POST', `/api/exchanges/${sent.publicId}/withdraw`) as ExchangeEntry;
+        expect(withdrawn).toMatchObject({ status: 'withdrawn', canWithdraw: false });
+
+        file.encrypted = true;
+        expect(() =>
+            handleDemoRequest('POST', '/api/exchanges', { recipientUserPublicId: 'FRDMARC', kind: 'file', filePublicId: file.publicId })
+        ).toThrow(/ne peut pas/);
+        file.encrypted = false;
+        expect(() =>
+            handleDemoRequest('POST', '/api/exchanges', {
+                recipientUserPublicId: 'FRDMARC',
+                kind: 'file',
+                filePublicId: file.publicId,
+                note: 'x'.repeat(281)
+            })
+        ).toThrow(/280/);
+        expect(() => handleDemoRequest('POST', '/api/exchanges', { recipientUserPublicId: 'FRDMARC', kind: 'tier' })).toThrow(/pas encore/);
     });
 });

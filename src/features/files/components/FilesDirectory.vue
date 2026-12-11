@@ -27,6 +27,7 @@ import FileEditModal from '@/features/files/components/modals/FileEditModal.vue'
 import FileUsageMeter from '@/features/files/components/FileUsageMeter.vue';
 import FileSyncPanel from '@/features/files/components/sync/FileSyncPanel.vue';
 import FileSyncModal from '@/features/files/components/sync/FileSyncModal.vue';
+import ExchangeSendFileModal from '@/features/exchanges/components/ExchangeSendFileModal.vue';
 import { useFileSyncStore } from '@/features/files/sync/sync-store';
 import { downloadCsv } from '@/utils/helpers/csv';
 import { sensitiveExportValue } from '@/features/vault/display';
@@ -74,6 +75,14 @@ const uploadingName = ref<string | null>(null);
 const editTarget = ref<FileDto | null>(null);
 const deleteTarget = ref<FileDto | null>(null);
 const localError = ref<string | null>(null);
+/** Fichier à envoyer à un ami ou à un membre du foyer (roadmap Échanges, phase 3). */
+const sendTarget = ref<FileDto | null>(null);
+const sendOpen = computed({
+    get: () => !!sendTarget.value,
+    set: (value: boolean) => {
+        if (!value) sendTarget.value = null;
+    }
+});
 const syncTarget = ref<FileDto | null>(null);
 
 const syncOpen = computed({
@@ -543,6 +552,7 @@ function onDrop(event: DragEvent) {
                         @edit="editTarget = $event"
                         @delete="requestDelete"
                         @sync="syncTarget = $event"
+                        @send="sendTarget = $event"
                     />
                 </div>
                 <FileTable
@@ -555,6 +565,7 @@ function onDrop(event: DragEvent) {
                     @edit="editTarget = $event"
                     @delete="requestDelete"
                     @sync="syncTarget = $event"
+                    @send="sendTarget = $event"
                     @sort="emit('sort', $event)"
                 />
             </div>
@@ -591,6 +602,7 @@ function onDrop(event: DragEvent) {
         </AppConfirmationModal>
 
         <FileSyncModal v-model="syncOpen" :file="syncTarget" />
+        <ExchangeSendFileModal v-model="sendOpen" :file="sendTarget" />
     </div>
 </template>
 

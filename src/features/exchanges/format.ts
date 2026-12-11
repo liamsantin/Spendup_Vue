@@ -1,4 +1,5 @@
 import { getFriendDisplayName } from '@/features/friends/display-name';
+import type { FileDto } from '@/features/files/types';
 import type { ExchangeEntry, ExchangePerson, ExchangeSummaryItem } from '@/features/exchanges/types';
 
 /** Nom affiché d’une personne du fil : surnom, sinon nom de profil. */
@@ -39,4 +40,15 @@ export function mergeExchangeEntries(current: ExchangeEntry[], incoming: Exchang
     const byId = new Map(current.map((entry) => [entry.publicId, entry]));
     incoming.forEach((entry) => byId.set(entry.publicId, entry));
     return [...byId.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+/** Fichier envoyable : en ligne et hors coffre (le serveur refuse les autres). */
+export function isSendableFile(file: Pick<FileDto, 'encrypted' | 'contentLocation'>): boolean {
+    return !file.encrypted && file.contentLocation !== 'local_only';
+}
+
+/** Clé i18n du statut d’un envoi sorti de l’attente, selon le sens ; null pour un envoi en attente ou un signal. */
+export function exchangeStatusKey(entry: Pick<ExchangeEntry, 'status' | 'direction'>): string | null {
+    if (entry.status === 'pending' || entry.status === 'sent') return null;
+    return `exchanges.status.${entry.status}.${entry.direction}`;
 }

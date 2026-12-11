@@ -5,6 +5,7 @@ import {
     getAccountPublicId,
     getAccountSharePublicId,
     getBudgetPublicId,
+    getExchangeWithUserPublicId,
     getFriendshipPublicId,
     getSavingsGoalPublicId,
     getSharedDebtPublicId,
@@ -35,6 +36,9 @@ export function resolveNotificationLink(
     link: string | null | undefined,
     notification?: Pick<AppNotification, 'type' | 'metadata'> | null
 ): string | null {
+    const exchangeDeepLink = resolveExchangeDeepLink(notification);
+    if (exchangeDeepLink) return exchangeDeepLink;
+
     const friendsDeepLink = resolveFriendsDeepLink(notification);
     if (friendsDeepLink) return friendsDeepLink;
 
@@ -86,6 +90,18 @@ export function resolveNotificationLink(
         return mapSharedDebtsApiLink(trimmed);
     }
     return null;
+}
+
+/** Types échange produits en inbox (envoi reçu, envoi expiré). */
+export function isExchangeNotificationType(type: string): boolean {
+    return type === 'exchangeReceived' || type === 'exchangeExpired';
+}
+
+function resolveExchangeDeepLink(notification?: Pick<AppNotification, 'type' | 'metadata'> | null): string | null {
+    if (!notification || !isExchangeNotificationType(notification.type)) return null;
+    const withUser = getExchangeWithUserPublicId(notification.metadata);
+    const path = withUser ? `/app/friends/${encodeURIComponent(withUser)}` : null;
+    return path && isSafeAppPath(path) ? path : null;
 }
 
 function friendsTabForType(type: NotificationType | string): 'Friends' | 'Requests' | null {

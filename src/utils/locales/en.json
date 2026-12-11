@@ -2688,7 +2688,8 @@
             "download": "Download",
             "edit": "Edit",
             "delete": "Delete",
-            "clearSearch": "Clear search"
+            "clearSearch": "Clear search",
+            "send": "Send to…"
         },
         "columns": {
             "name": "Name",
@@ -8268,6 +8269,50 @@
             "budgetTemplate": {
                 "sent": "You sent a budget template to {name}.",
                 "received": "{name} sent you a budget template."
+            }
+        },
+        "send": {
+            "title": "Send a file",
+            "to": "To {name}",
+            "recipient": "Recipient",
+            "noRecipient": "No friend or household member to send to.",
+            "file": "File",
+            "fileFixed": "File: {name}",
+            "noFile": "No file to send. Vault files and files kept on the device are not sent.",
+            "note": "Note (optional)",
+            "warning": "A copy will be handed over. You cannot take it back once accepted.",
+            "submit": "Send",
+            "fromThread": "Send a file",
+            "kinds": {
+                "friend": "Friend",
+                "member": "Household",
+                "both": "Friend and household"
+            }
+        },
+        "actions": {
+            "preview": "Preview",
+            "accept": "Accept",
+            "refuse": "Decline",
+            "withdraw": "Withdraw",
+            "openFiles": "View in my files"
+        },
+        "status": {
+            "waiting": "Waiting for {name} to answer.",
+            "accepted": {
+                "sent": "{name} accepted.",
+                "received": "You accepted. The copy is in your files."
+            },
+            "refused": {
+                "sent": "{name} declined.",
+                "received": "You declined."
+            },
+            "withdrawn": {
+                "sent": "You withdrew this item.",
+                "received": "{name} withdrew this item."
+            },
+            "expired": {
+                "sent": "{name} did not answer. The item expired.",
+                "received": "Expired without an answer."
             }
         },
         "ack": {

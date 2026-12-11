@@ -1,8 +1,18 @@
-import type { ExchangeAck, ExchangeEntry, ExchangeKind, ExchangePerson, ExchangeThread } from '@/features/exchanges/types';
-import { EXCHANGE_ACKS } from '@/features/exchanges/types';
+import type {
+    ExchangeAck,
+    ExchangeEntry,
+    ExchangeKind,
+    ExchangePendingList,
+    ExchangePerson,
+    ExchangeThread
+} from '@/features/exchanges/types';
+import { EXCHANGE_ACKS, EXCHANGE_NOTE_MAX } from '@/features/exchanges/types';
+import { isSendableFile } from '@/features/exchanges/format';
 import type { SharedDebt } from '@/features/shared-debts/types';
 import { AppError } from '@/utils/errors/app-error';
 import { createPublicId, demoDb, pageOf } from '@/features/demo/db';
+import { findDemoFile, uploadDemoFile } from '@/features/demo/files';
+import { textPdf } from '@/features/demo/ocr-samples/pdf-writer';
 
 /** Durée de vie d’une entrée du fil (roadmap Échanges, D7). */
 const RETENTION_DAYS = 30;
@@ -11,9 +21,69 @@ const DAY_MS = 24 * 3600 * 1000;
 type Result = { status: number; body: unknown } | null;
 const ok = (body: unknown): Result => ({ status: 200, body });
 
-/** Fil de démo : Marc a déclaré avoir remboursé 20 CHF du restaurant (même dette que `SHDMARC`). */
+/** Envoi de démo en attente (phase 3) : le ticket du restaurant, sans fichier source chez soi. */
+const SEED_FILE_ID = 'EXCMARCFILE';
+/** Dates écrites au jour de référence de la démo (14 novembre) : le glissement des mois les garde cohérentes. */
+const SEED_FILE_SENT_AT = '2026-11-13T17:30:00.000Z';
+
+function seedTicketPdf(): Uint8Array {
+    return textPdf([
+        {
+            lines: [
+                { cells: [[0, 'Restaurant Le Vieux-Port']], size: 14, bold: true },
+                {
+                    cells: [
+                        [0, 'Menu du jour x2'],
+                        [300, 'CHF 40.00']
+                    ]
+                },
+                {
+                    cells: [
+                        [0, 'Part de Marc'],
+                        [300, 'CHF 20.00']
+                    ],
+                    bold: true
+                }
+            ]
+        }
+    ]);
+}
+
+/**
+ * Fil de démo : Marc a déclaré avoir remboursé 20 CHF du restaurant (même dette que `SHDMARC`)
+ * et vous a envoyé le ticket, en attente de votre réponse.
+ */
 export function seedDemoExchanges(): ExchangeEntry[] {
-    return [signal('EXCMARC', 'repaymentDeclared', 'received', 'FRDMARC', 'SHDMARC', 'Restaurant', 20, 'CHF', '2026-11-28T18:00:00.000Z')];
+    const end = new Date(Date.parse(SEED_FILE_SENT_AT) + RETENTION_DAYS * DAY_MS).toISOString();
+    return [
+        {
+            publicId: SEED_FILE_ID,
+            kind: 'file',
+            status: 'pending',
+            direction: 'received',
+            withUserPublicId: 'FRDMARC',
+            note: 'Le ticket du resto, pour tes comptes.',
+            debt: null,
+            ack: null,
+            ackAt: null,
+            canAck: false,
+            createdAt: SEED_FILE_SENT_AT,
+            respondedAt: null,
+            expiresAt: end,
+            erasesAt: end,
+            file: {
+                name: 'ticket-restaurant.pdf',
+                extension: 'pdf',
+                mimeType: 'application/pdf',
+                sizeBytes: seedTicketPdf().length,
+                documentDate: null
+            },
+            copiedRefPublicId: null,
+            canAccept: true,
+            canWithdraw: false
+        },
+        signal('EXCMARC', 'repaymentDeclared', 'received', 'FRDMARC', 'SHDMARC', 'Restaurant', 20, 'CHF', '2026-11-28T18:00:00.000Z')
+    ];
 }
 
 function signal(
@@ -83,12 +153,29 @@ function person(userPublicId: string): ExchangePerson | null {
     };
 }
 
+/** La démo ne lance pas la purge : un envoi reste ouvert tant qu’on n’y a pas répondu. */
+function isOpen(entry: ExchangeEntry) {
+    return entry.status === 'pending';
+}
+
+/** Comme `ExchangeProjection.ToResponse` : droits recalculés à chaque lecture. */
+function view(entry: ExchangeEntry, pairValid: boolean): ExchangeEntry {
+    const received = entry.direction === 'received';
+    const signalKind = entry.kind === 'debtReminder' || entry.kind === 'repaymentDeclared' || entry.kind === 'repaymentContested';
+    return {
+        ...entry,
+        canAck: received && signalKind && pairValid,
+        canAccept: received && isOpen(entry) && pairValid,
+        canWithdraw: !received && isOpen(entry)
+    };
+}
+
 function thread(withUserPublicId: string, query: URLSearchParams): ExchangeThread {
     const db = demoDb();
     const who = person(withUserPublicId);
     const entries = db.exchanges
         .filter((entry) => entry.withUserPublicId === withUserPublicId)
-        .map((entry) => ({ ...entry, canAck: entry.direction === 'received' && !!who?.canExchange }))
+        .map((entry) => view(entry, !!who?.canExchange))
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     if (!who || (!who.canExchange && !entries.length)) throw new AppError('Personne introuvable.', 404);
 
@@ -126,22 +213,120 @@ function ack(exchangePublicId: string, body: unknown): ExchangeEntry {
 
 function summary() {
     const db = demoDb();
-    const counts = new Map<string, number>();
+    const counts = new Map<string, { pendingCount: number; repaymentsToConfirm: number }>();
+    const bump = (userPublicId: string, key: 'pendingCount' | 'repaymentsToConfirm') => {
+        const current = counts.get(userPublicId) ?? { pendingCount: 0, repaymentsToConfirm: 0 };
+        current[key] += 1;
+        counts.set(userPublicId, current);
+    };
     db.sharedDebts
         .filter((debt) => debt.role === 'creditor' && debt.declaredRepayment)
-        .forEach((debt) => counts.set(debt.counterpart.publicId, (counts.get(debt.counterpart.publicId) ?? 0) + 1));
-    return {
-        items: [...counts.entries()].map(([userPublicId, repaymentsToConfirm]) => ({ userPublicId, pendingCount: 0, repaymentsToConfirm }))
-    };
+        .forEach((debt) => bump(debt.counterpart.publicId, 'repaymentsToConfirm'));
+    db.exchanges
+        .filter((entry) => entry.direction === 'received' && isOpen(entry))
+        .forEach((entry) => bump(entry.withUserPublicId, 'pendingCount'));
+    return { items: [...counts.entries()].map(([userPublicId, value]) => ({ userPublicId, ...value })) };
 }
 
-/** `/api/exchanges` rejoué en mémoire (roadmap Échanges, phase 2). */
+function pending(): ExchangePendingList {
+    const items: ExchangePendingList['items'] = [];
+    demoDb()
+        .exchanges.filter((entry) => entry.direction === 'received' && isOpen(entry))
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .forEach((entry) => {
+            const from = person(entry.withUserPublicId);
+            if (from) items.push({ entry: view(entry, from.canExchange), from });
+        });
+    return { items };
+}
+
+function findEntry(exchangePublicId: string): ExchangeEntry {
+    const entry = demoDb().exchanges.find((item) => item.publicId === exchangePublicId);
+    if (!entry) throw new AppError('Échange introuvable.', 404);
+    return entry;
+}
+
+/** Contenu d’un envoi reçu en attente : en démo, seul le ticket de Marc arrive d’ailleurs. */
+function content(exchangePublicId: string): Blob {
+    const entry = findEntry(exchangePublicId);
+    if (entry.kind !== 'file' || entry.direction !== 'received' || !isOpen(entry))
+        throw new AppError('Contenu de l’envoi introuvable.', 404);
+    if (entry.publicId === SEED_FILE_ID) return new Blob([seedTicketPdf() as BlobPart], { type: 'application/pdf' });
+    throw new AppError('Contenu de l’envoi introuvable.', 404);
+}
+
+function send(body: unknown): ExchangeEntry {
+    const raw = (body ?? {}) as Record<string, unknown>;
+    if (raw.kind !== 'file') throw new AppError('Ce type d’envoi n’est pas encore disponible.', 400);
+    const to = person(String(raw.recipientUserPublicId ?? ''));
+    if (!to?.canExchange) throw new AppError('Personne introuvable.', 404);
+    const file = findDemoFile(String(raw.filePublicId ?? ''));
+    if (!isSendableFile(file)) throw new AppError('Ce fichier ne peut pas être envoyé.', 400);
+    const note = typeof raw.note === 'string' && raw.note.trim() ? raw.note.trim() : null;
+    if (note && note.length > EXCHANGE_NOTE_MAX) throw new AppError(`La note ne doit pas dépasser ${EXCHANGE_NOTE_MAX} caractères.`, 400);
+
+    const now = new Date();
+    const end = new Date(now.getTime() + RETENTION_DAYS * DAY_MS).toISOString();
+    const entry: ExchangeEntry = {
+        publicId: createPublicId(),
+        kind: 'file',
+        status: 'pending',
+        direction: 'sent',
+        withUserPublicId: to.publicId,
+        note,
+        debt: null,
+        ack: null,
+        ackAt: null,
+        canAck: false,
+        createdAt: now.toISOString(),
+        respondedAt: null,
+        expiresAt: end,
+        erasesAt: end,
+        file: {
+            name: file.nameOriginal,
+            extension: file.extension,
+            mimeType: file.mimeType,
+            sizeBytes: file.sizeBytes,
+            documentDate: file.documentDate
+        },
+        copiedRefPublicId: null
+    };
+    demoDb().exchanges.unshift(entry);
+    return view(entry, true);
+}
+
+/** Acceptation : la copie entre dans « Mes fichiers » ; refus et retrait ferment l’envoi. */
+function close(exchangePublicId: string, action: 'accept' | 'refuse' | 'withdraw'): ExchangeEntry {
+    const entry = findEntry(exchangePublicId);
+    const expected = action === 'withdraw' ? 'sent' : 'received';
+    if (entry.direction !== expected) throw new AppError('Échange introuvable.', 404);
+    if (!isOpen(entry)) throw new AppError('Cet envoi n’attend plus de réponse.', 400);
+    const pairValid = !!person(entry.withUserPublicId)?.canExchange;
+    if (action === 'accept') {
+        if (!pairValid) throw new AppError('Échange introuvable.', 404);
+        const blob = content(entry.publicId);
+        const name = entry.file?.name ?? 'document';
+        const copy = uploadDemoFile(new File([blob], name, { type: entry.file?.mimeType ?? blob.type }));
+        entry.copiedRefPublicId = copy.publicId;
+    }
+    entry.status = action === 'accept' ? 'accepted' : action === 'refuse' ? 'refused' : 'withdrawn';
+    entry.respondedAt = new Date().toISOString();
+    return view(entry, pairValid);
+}
+
+/** `/api/exchanges` rejoué en mémoire (roadmap Échanges, phases 2 et 3). */
 export function routeExchanges(method: string, path: string, query: URLSearchParams, body: unknown): Result {
     if (path !== '/api/exchanges' && !path.startsWith('/api/exchanges/')) return null;
     if (path === '/api/exchanges' && method === 'GET') return ok(thread(String(query.get('with') ?? ''), query));
-    if (path === '/api/exchanges/pending' && method === 'GET') return ok({ items: [] });
+    if (path === '/api/exchanges' && method === 'POST') return { status: 201, body: send(body) };
+    if (path === '/api/exchanges/pending' && method === 'GET') return ok(pending());
     if (path === '/api/exchanges/summary' && method === 'GET') return ok(summary());
     const ackMatch = /^\/api\/exchanges\/([^/]+)\/ack$/.exec(path);
     if (ackMatch && method === 'PUT') return ok(ack(decodeURIComponent(ackMatch[1]), body));
+    const actionMatch = /^\/api\/exchanges\/([^/]+)\/(accept|refuse|withdraw)$/.exec(path);
+    if (actionMatch && method === 'POST')
+        return ok(close(decodeURIComponent(actionMatch[1]), actionMatch[2] as 'accept' | 'refuse' | 'withdraw'));
+    const contentMatch = /^\/api\/exchanges\/([^/]+)\/content$/.exec(path);
+    if (contentMatch && method === 'GET') return ok(content(decodeURIComponent(contentMatch[1])));
     throw new AppError('Échange introuvable.', 404);
 }

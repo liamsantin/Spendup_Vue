@@ -2688,7 +2688,8 @@
             "download": "Télécharger",
             "edit": "Modifier",
             "delete": "Supprimer",
-            "clearSearch": "Effacer la recherche"
+            "clearSearch": "Effacer la recherche",
+            "send": "Envoyer à…"
         },
         "columns": {
             "name": "Nom",
@@ -8273,6 +8274,50 @@
             "budgetTemplate": {
                 "sent": "Vous avez envoyé un modèle de budget à {name}.",
                 "received": "{name} vous a envoyé un modèle de budget."
+            }
+        },
+        "send": {
+            "title": "Envoyer un fichier",
+            "to": "À {name}",
+            "recipient": "Destinataire",
+            "noRecipient": "Aucun ami ni membre du foyer à qui envoyer.",
+            "file": "Fichier",
+            "fileFixed": "Fichier : {name}",
+            "noFile": "Aucun fichier à envoyer. Les fichiers du Coffre et ceux gardés sur l’appareil ne partent pas.",
+            "note": "Note (facultative)",
+            "warning": "Une copie sera remise. Vous ne pourrez pas la reprendre une fois acceptée.",
+            "submit": "Envoyer",
+            "fromThread": "Envoyer un fichier",
+            "kinds": {
+                "friend": "Ami",
+                "member": "Foyer",
+                "both": "Ami et foyer"
+            }
+        },
+        "actions": {
+            "preview": "Aperçu",
+            "accept": "Accepter",
+            "refuse": "Refuser",
+            "withdraw": "Retirer",
+            "openFiles": "Voir dans mes fichiers"
+        },
+        "status": {
+            "waiting": "En attente de la réponse de {name}.",
+            "accepted": {
+                "sent": "{name} a accepté.",
+                "received": "Vous avez accepté. La copie est dans vos fichiers."
+            },
+            "refused": {
+                "sent": "{name} a refusé.",
+                "received": "Vous avez refusé."
+            },
+            "withdrawn": {
+                "sent": "Vous avez retiré cet envoi.",
+                "received": "{name} a retiré cet envoi."
+            },
+            "expired": {
+                "sent": "{name} n’a pas répondu. L’envoi a expiré.",
+                "received": "Envoi expiré sans réponse."
             }
         },
         "ack": {

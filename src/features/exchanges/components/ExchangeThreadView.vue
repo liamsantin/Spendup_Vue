@@ -1,18 +1,41 @@
 <script setup lang="ts">
 /** Fiche d’une personne : en-tête puis fil des derniers jours (plus récent d’abord). */
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { MessagesIcon } from 'vue-tabler-icons';
+import { MessagesIcon, SendIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import FilePreview from '@/features/files/components/FilePreview.vue';
+import { exchangesApi } from '@/features/exchanges/api';
+import ExchangeSendFileModal from '@/features/exchanges/components/ExchangeSendFileModal.vue';
 import ExchangeEntryItem from '@/features/exchanges/components/ExchangeEntryItem.vue';
 import ExchangePersonHeader from '@/features/exchanges/components/ExchangePersonHeader.vue';
 import { exchangePersonName } from '@/features/exchanges/format';
 import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
-import type { ExchangeAck } from '@/features/exchanges/types';
+import type { ExchangeAck, ExchangeEntry } from '@/features/exchanges/types';
 
 const { t } = useI18n();
 const store = useExchangesStore();
 const name = computed(() => (store.thread ? exchangePersonName(store.thread.person) : ''));
+
+const sendOpen = ref(false);
+const previewEntry = ref<ExchangeEntry | null>(null);
+const previewOpen = computed({
+    get: () => !!previewEntry.value,
+    set: (value: boolean) => {
+        if (!value) previewEntry.value = null;
+    }
+});
+const previewLoader = () => exchangesApi.content(previewEntry.value?.publicId ?? '');
+
+async function run(action: (publicId: string) => Promise<unknown>, publicId: string) {
+    try {
+        await action(publicId);
+        if (previewEntry.value?.publicId === publicId) previewEntry.value = null;
+    } catch {
+        // erreur via store.error
+    }
+}
 
 async function onAck(publicId: string, value: ExchangeAck | null) {
     try {
@@ -33,6 +56,12 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
         <div v-else-if="store.notFound" class="su-empty">{{ t('exchanges.notFound') }}</div>
         <template v-else-if="store.thread">
             <ExchangePersonHeader :thread="store.thread" />
+            <div v-if="store.thread.person.canExchange" class="exchange-thread__actions">
+                <button type="button" class="su-btn" @click="sendOpen = true">
+                    <SendIcon :size="16" stroke-width="1.6" />
+                    {{ t('exchanges.send.fromThread') }}
+                </button>
+            </div>
             <div v-if="!store.thread.items.length" class="su-empty">
                 <span class="su-empty__mark"><MessagesIcon :size="24" stroke-width="1.5" /></span>
                 {{ t('exchanges.empty') }}
@@ -45,6 +74,10 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
                     :person-name="name"
                     :acting="store.acting === entry.publicId"
                     @ack="onAck(entry.publicId, $event)"
+                    @accept="run(store.accept, entry.publicId)"
+                    @refuse="run(store.refuse, entry.publicId)"
+                    @withdraw="run(store.withdraw, entry.publicId)"
+                    @preview="previewEntry = entry"
                 />
                 <div v-if="store.hasMore" class="su-more">
                     <button class="su-btn su-btn--ghost" type="button" :disabled="store.loadingMore" @click="store.loadMore()">
@@ -52,6 +85,23 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
                     </button>
                 </div>
             </div>
+            <ExchangeSendFileModal v-model="sendOpen" :recipient-public-id="store.thread.person.publicId" :recipient-name="name" />
+            <AppModalBase
+                v-model="previewOpen"
+                :title="previewEntry?.file?.name || t('exchanges.actions.preview')"
+                :max-width="920"
+                :height="780"
+                scrollable
+                mobile-layout="fullscreen"
+                :show-footer="false"
+            >
+                <FilePreview
+                    v-if="previewEntry?.file"
+                    :public-id="previewEntry.publicId"
+                    :name-original="previewEntry.file.name"
+                    :content-loader="previewLoader"
+                />
+            </AppModalBase>
         </template>
     </div>
 </template>
@@ -61,5 +111,10 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+.exchange-thread__actions {
+    display: flex;
+    justify-content: flex-end;
 }
 </style>

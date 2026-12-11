@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { exchangeBadgeCount, exchangeEntryMessageKey, exchangeRelationKeys, mergeExchangeEntries } from '@/features/exchanges/format';
+import {
+    exchangeBadgeCount,
+    exchangeEntryMessageKey,
+    exchangeRelationKeys,
+    exchangeStatusKey,
+    isSendableFile,
+    mergeExchangeEntries
+} from '@/features/exchanges/format';
 import type { ExchangeEntry, ExchangePerson } from '@/features/exchanges/types';
 
 const entry = (publicId: string, createdAt: string): ExchangeEntry => ({
@@ -49,5 +56,16 @@ describe('exchanges/format', () => {
             [entry('B', '2026-11-30T10:00:00Z'), entry('C', '2026-12-02T10:00:00Z')]
         );
         expect(merged.map((e) => e.publicId)).toEqual(['C', 'A', 'B']);
+    });
+
+    it('ne propose que les fichiers en ligne et non chiffrés, et donne le libellé du statut', () => {
+        expect(isSendableFile({ encrypted: false, contentLocation: 'online' })).toBe(true);
+        expect(isSendableFile({ encrypted: true, contentLocation: 'online' })).toBe(false);
+        expect(isSendableFile({ encrypted: false, contentLocation: 'local_only' })).toBe(false);
+
+        expect(exchangeStatusKey({ status: 'pending', direction: 'sent' })).toBeNull();
+        expect(exchangeStatusKey({ status: 'sent', direction: 'received' })).toBeNull();
+        expect(exchangeStatusKey({ status: 'accepted', direction: 'received' })).toBe('exchanges.status.accepted.received');
+        expect(exchangeStatusKey({ status: 'expired', direction: 'sent' })).toBe('exchanges.status.expired.sent');
     });
 });

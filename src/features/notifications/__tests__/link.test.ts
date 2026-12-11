@@ -370,4 +370,17 @@ describe('notification type helpers', () => {
         expect(isPriorityNotificationType('eventBalanceWarning')).toBe(true);
         expect(isPriorityNotificationType('eventReminder')).toBe(false);
     });
+
+    it('ouvre le fil de la personne pour un envoi reçu ou expiré', () => {
+        const withUserPublicId = 'a'.repeat(26);
+        expect(resolveNotificationLink('/friends/x', { type: 'exchangeReceived', metadata: { withUserPublicId } })).toBe(
+            `/app/friends/${withUserPublicId}`
+        );
+        expect(resolveNotificationLink(null, { type: 'exchangeExpired', metadata: { withUserPublicId } })).toBe(
+            `/app/friends/${withUserPublicId}`
+        );
+        expect(resolveNotificationLink('/friends/x', { type: 'exchangeReceived', metadata: { withUserPublicId: '../evil' } })).toBe(
+            '/app/friends'
+        );
+    });
 });
