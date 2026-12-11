@@ -39,7 +39,7 @@ const relation = computed(() => t(`exchanges.send.kinds.${props.contact.kind}`))
     align-items: center;
     gap: 12px;
     padding: 8px 10px;
-    border-radius: 12px;
+    border-radius: 0;
     color: var(--ink);
     text-decoration: none;
 }
@@ -96,7 +96,7 @@ const relation = computed(() => t(`exchanges.send.kinds.${props.contact.kind}`))
     min-width: 20px;
     height: 20px;
     padding: 0 6px;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--blue-btn);
     color: #fff;
     font-size: 0.72rem;

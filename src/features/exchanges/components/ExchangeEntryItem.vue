@@ -341,30 +341,15 @@ function toggle(value: ExchangeAck) {
     gap: 6px;
     min-width: 140px;
     padding: 8px 10px 6px;
-    border-radius: 18px;
+    border-radius: 0;
     background: var(--soft);
     color: var(--ink);
     overflow-wrap: anywhere;
 }
 
-.bubble-row--received .bubble {
-    border-top-left-radius: 6px;
-}
-
-.bubble-row--received.bubble-row--grouped .bubble {
-    border-top-left-radius: 18px;
-    border-bottom-left-radius: 6px;
-}
-
 .bubble-row--sent .bubble {
-    border-top-right-radius: 6px;
     background: var(--blue-btn);
     color: #fff;
-}
-
-.bubble-row--sent.bubble-row--grouped .bubble {
-    border-top-right-radius: 18px;
-    border-bottom-right-radius: 6px;
 }
 
 /* la pièce jointe : carte claire posée dans la bulle */
@@ -373,7 +358,7 @@ function toggle(value: ExchangeAck) {
     flex-direction: column;
     gap: 4px;
     padding: 8px 10px;
-    border-radius: 12px;
+    border-radius: 0;
     background: var(--bg);
     color: var(--ink);
 }
@@ -397,7 +382,7 @@ function toggle(value: ExchangeAck) {
     flex: none;
     width: 26px;
     height: 26px;
-    border-radius: 8px;
+    border-radius: 0;
     background: var(--blue-soft);
     color: var(--blue-ink);
 }
@@ -439,7 +424,7 @@ function toggle(value: ExchangeAck) {
 
 .bubble__tags li {
     padding: 1px 8px;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--soft);
     font-size: 0.8rem;
 }
@@ -529,7 +514,7 @@ function toggle(value: ExchangeAck) {
 .bubble-row__ack {
     padding: 3px 10px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--bg);
     color: var(--ink);
     font-size: 0.78rem;

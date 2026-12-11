@@ -441,7 +441,8 @@ export function useShellNav() {
     const headerLinks = computed<NavLeaf[]>(() => [
         live(SHELL_NAV_IDS.calendar, t('nav.items.calendar'), CalendarNavIcon, '/app/calendrier'),
         live(SHELL_NAV_IDS.files, t('nav.items.files'), FilesNavIcon, '/app/gestion/files'),
-        live(SHELL_NAV_IDS.friends, t('nav.items.friends'), FriendsNavIcon, '/app/friends')
+        live(SHELL_NAV_IDS.friends, t('nav.items.friends'), FriendsNavIcon, '/app/friends'),
+        live(SHELL_NAV_IDS.exchanges, t('nav.items.exchanges'), ExchangesNavIcon, '/app/echanges')
     ]);
 
     /* Paramètres vit en bas de la sidebar, sous le filet 2 px (header : raccourcis seuls). */

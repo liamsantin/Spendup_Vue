@@ -48,7 +48,7 @@ function backToList() {
 </script>
 
 <template>
-    <AppPageShell :title="t('exchanges.title')" :subtitle="t('exchanges.subtitle')" :body-scroll="false">
+    <AppPageShell :title="t('exchanges.title')" :body-scroll="false">
         <div class="exchanges-page" :class="{ 'has-selection': !!publicId }">
             <ExchangeConversationList
                 class="exchanges-page__list"
@@ -69,6 +69,15 @@ function backToList() {
 </template>
 
 <style scoped>
+/* la conversation prend toute la hauteur : titre et marges du corps resserrés sur cette page */
+:global(.su-page:has(.exchanges-page) > .su-hero) {
+    padding-bottom: 10px;
+}
+
+:global(.su-page:has(.exchanges-page) > .su-body) {
+    padding: 10px 0 12px;
+}
+
 .exchanges-page {
     display: grid;
     grid-template-columns: minmax(240px, 320px) 1fr;
@@ -76,7 +85,7 @@ function backToList() {
     min-height: 420px;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 0;
     background: var(--bg);
 }
 
@@ -115,7 +124,7 @@ function backToList() {
     width: 64px;
     height: 64px;
     margin-bottom: 6px;
-    border-radius: 50%;
+    border-radius: 0;
     background: var(--blue-soft);
     color: var(--blue-ink);
 }
@@ -129,9 +138,9 @@ function backToList() {
     /* une colonne : la conversation tient dans l’écran, barre d’envoi visible au-dessus de la barre d’onglets */
     .exchanges-page {
         grid-template-columns: 1fr;
-        height: calc(100dvh - var(--exchanges-chrome, 180px));
+        height: calc(100dvh - var(--exchanges-chrome, 172px));
         min-height: 420px;
-        border-radius: 12px;
+        border-radius: 0;
     }
 
     .exchanges-page.has-selection .exchanges-page__list,

@@ -34,7 +34,7 @@ function balanceText(net: number, currency: string): string {
         <button v-if="showBack" type="button" class="chat-head__back" :aria-label="t('common.back')" @click="emit('back')">
             <ArrowLeftIcon :size="20" stroke-width="1.7" />
         </button>
-        <img class="chat-head__avatar" :src="avatarSrc" width="40" height="40" :alt="name" />
+        <img class="chat-head__avatar" :src="avatarSrc" width="34" height="34" :alt="name" />
         <div class="chat-head__who">
             <p class="chat-head__name">
                 <span class="chat-head__label">{{ name }}</span>
@@ -64,8 +64,8 @@ function balanceText(net: number, currency: string): string {
 .chat-head {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
+    gap: 10px;
+    padding: 8px 12px;
     border-bottom: 1px solid var(--line);
     background: var(--bg);
 }
@@ -74,10 +74,10 @@ function balanceText(net: number, currency: string): string {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     border: 0;
-    border-radius: 50%;
+    border-radius: 0;
     background: transparent;
     color: var(--ink);
     cursor: pointer;
@@ -89,13 +89,18 @@ function balanceText(net: number, currency: string): string {
 
 .chat-head__avatar {
     flex: none;
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     object-fit: cover;
 }
 
 .chat-head__who {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 16px;
     min-width: 0;
 }
 
@@ -116,7 +121,7 @@ function balanceText(net: number, currency: string): string {
     display: flex;
     flex-wrap: wrap;
     gap: 2px 14px;
-    margin: 2px 0 0;
+    margin: 0 0 0 auto;
     font-size: 0.8rem;
 }
 

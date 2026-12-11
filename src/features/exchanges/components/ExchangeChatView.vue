@@ -266,7 +266,7 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
-    padding: 12px 16px 20px;
+    padding: 8px 16px 12px;
     background: color-mix(in srgb, var(--soft) 45%, var(--bg));
     scrollbar-width: thin;
 }
@@ -280,7 +280,7 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
 .chat__pill {
     padding: 4px 14px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--bg);
     color: var(--ink);
     font-size: 0.8rem;
@@ -292,7 +292,7 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
     max-width: 90%;
     margin: 0 auto 4px;
     padding: 4px 12px;
-    border-radius: 10px;
+    border-radius: 0;
     background: var(--t-amber-bg, rgba(245, 158, 11, 0.12));
     color: var(--t-amber-ink, #92400e);
     font-size: 0.75rem;
@@ -302,12 +302,12 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
 .chat__day {
     display: flex;
     justify-content: center;
-    margin: 18px 0 2px;
+    margin: 14px 0 2px;
 }
 
 .chat__day span {
     padding: 3px 12px;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--bg);
     box-shadow: 0 0 0 1px var(--line);
     color: var(--gray);
@@ -334,7 +334,7 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
     justify-content: center;
     width: 56px;
     height: 56px;
-    border-radius: 50%;
+    border-radius: 0;
     background: var(--blue-soft);
     color: var(--blue-ink);
 }
@@ -343,7 +343,7 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 12px;
+    padding: 6px 8px;
     border-top: 1px solid var(--line);
     background: var(--bg);
 }
@@ -363,10 +363,10 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     border: 0;
-    border-radius: 50%;
+    border-radius: 0;
     background: transparent;
     color: var(--gray);
     cursor: pointer;
@@ -380,11 +380,11 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
 .chat__input {
     flex: 1;
     min-width: 0;
-    height: 40px;
+    height: 36px;
     padding: 0 16px;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--soft);
     color: var(--gray);
     font: inherit;
@@ -403,10 +403,10 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border: 0;
-    border-radius: 50%;
+    border-radius: 0;
     background: var(--blue-btn);
     color: #fff;
     cursor: pointer;

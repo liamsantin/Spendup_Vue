@@ -54,10 +54,10 @@ const visible = computed(() => {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 12px;
+    margin: 8px;
     padding: 0 12px;
-    height: 38px;
-    border-radius: 999px;
+    height: 36px;
+    border-radius: 0;
     background: var(--soft);
     color: var(--gray);
 }
