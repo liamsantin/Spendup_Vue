@@ -99,6 +99,7 @@
             "lamal": "Confronto LAMal",
             "repayment": "Calcolatore di rimborso",
             "compoundInterest": "Calcolatore dell'interesse composto",
+            "projections": "Proiezioni",
             "aids": "Catalogo degli aiuti",
             "retirement": "Simulatore pensione",
             "tax": "Imposte",
@@ -2002,6 +2003,180 @@
         "howContribution": "Un versamento «a fine periodo» si aggiunge dopo gli interessi del mese, «a inizio» prima. I versamenti trimestrali cadono nei mesi 3, 6, 9, 12 (o 1, 4, 7, 10), quelli annuali nel mese 12 (o 1).",
         "howNotCounted": "Non sono conteggiati: imposte sui guadagni, commissioni d'entrata, rendimenti variabili e prelievi.",
         "estimateNote": "Ipotesi, non una promessa: nessun rendimento è garantito. Non è né una previsione né una consulenza in investimenti."
+    },
+    "projections": {
+        "title": "Proiezioni",
+        "subtitle": "Il tuo saldo nei prossimi mesi, secondo le tue ipotesi",
+        "loading": "Caricamento…",
+        "disclaimer": "Proiezione: ipotesi inserite, non una previsione.",
+        "quotaReached": "Hai raggiunto il limite di {n} proiezioni: eliminane una per crearne un’altra.",
+        "empty": {
+            "lead": "Proietta il tuo saldo su alcuni mesi con le tue entrate, le tue spese e gli importi una tantum.",
+            "example": "Per esempio: «Fine del contratto a giugno», «Con la tredicesima», «Se cambio appartamento»."
+        },
+        "actions": {
+            "create": "Nuova proiezione",
+            "edit": "Modifica",
+            "delete": "Elimina"
+        },
+        "card": {
+            "span": "{n} mese dal {date} | {n} mesi dal {date}",
+            "ended": "Terminata il {date}",
+            "negative": "Sotto zero dal {date}",
+            "lines": "Nessuna riga | {n} riga | {n} righe",
+            "start": "Partenza",
+            "final": "Saldo finale",
+            "lowest": "Punto minimo"
+        },
+        "chart": {
+            "label": "Saldo proiettato",
+            "summary": "Saldo proiettato: partenza {start}, fine {end}, punto minimo {lowest} il {date}.",
+            "monthEnd": "Fine {month}",
+            "monthLow": "Punto minimo {amount} il {date}",
+            "lowestMark": "Punto minimo della proiezione: {amount} il {date}"
+        },
+        "table": {
+            "month": "Mese",
+            "inflows": "Entrate",
+            "outflows": "Uscite",
+            "closing": "Saldo a fine mese",
+            "lowest": "Punto minimo del mese",
+            "lowShort": "punto minimo {amount} il {date}"
+        },
+        "detail": {
+            "title": "Proiezione",
+            "notFound": "Questa proiezione non esiste o non esiste più.",
+            "backToList": "Torna alle proiezioni",
+            "span": "{n} mese, dal {start} al {end} | {n} mesi, dal {start} al {end}",
+            "spanPast": "Terminata: {n} mese, dal {start} al {end} | Terminata: {n} mesi, dal {start} al {end}",
+            "startBalance": "Saldo iniziale",
+            "finalBalance": "Saldo finale",
+            "finalNote": "Al {date}",
+            "net": "Variazione",
+            "netNote": "Entrate {inflows}, uscite {outflows}",
+            "lowest": "Punto minimo",
+            "lowestOn": "Il {date}",
+            "negativeFrom": "Sotto zero dal {date}",
+            "chartTitle": "Andamento del saldo",
+            "linesTitle": "Righe",
+            "noLines": "Ancora nessuna riga: il saldo resta piatto. Aggiungi uno stipendio, un affitto o un importo una tantum.",
+            "linesFull": "Limite di {n} righe raggiunto.",
+            "inflows": "Entrate",
+            "outflows": "Uscite",
+            "tableTitle": "Mese per mese"
+        },
+        "source": {
+            "choice": {
+                "zero": "Partire da 0",
+                "manual": "Inserire un importo",
+                "accounts": "Riprendere il saldo dei miei conti"
+            },
+            "zero": "Partenza da 0",
+            "manual": "Importo inserito",
+            "accounts": "Conti {accounts}, fissato il {date}",
+            "zeroHint": "La proiezione parte da 0: mostra ciò che le tue righe aggiungono o tolgono.",
+            "manualHint": "È possibile un saldo negativo.",
+            "accountsHint": "Somma dei saldi al {date}, fissata: non cambierà da sola. La proiezione inizia quel giorno.",
+            "noAccounts": "Nessun conto attivo in {currency}.",
+            "sum": "Saldo iniziale"
+        },
+        "create": {
+            "title": "Nuova proiezione",
+            "step1": "Passo 1 di 2: nome e durata",
+            "step2": "Passo 2 di 2: saldo iniziale",
+            "endsOn": "Fino al {date}",
+            "next": "Avanti",
+            "submit": "Crea la proiezione"
+        },
+        "edit": {
+            "title": "Modifica la proiezione",
+            "keepAccounts": "Mantieni il saldo ripreso dai conti",
+            "dateLocked": "La data di partenza segue la ripresa del saldo dei conti."
+        },
+        "fields": {
+            "name": "Nome",
+            "namePlaceholder": "Fine del contratto a giugno",
+            "horizon": "Durata",
+            "horizonCustom": "Durata in mesi",
+            "horizonHint": "Da 1 a 120 mesi.",
+            "startDate": "Data di partenza",
+            "currency": "Valuta",
+            "description": "Nota (facoltativa)",
+            "startBalance": "Saldo iniziale",
+            "amount": "Importo"
+        },
+        "horizon": {
+            "months": "{n} mese | {n} mesi",
+            "unit": "mesi"
+        },
+        "issue": {
+            "nameRequired": "Dai un nome alla proiezione.",
+            "nameTooLong": "Il nome è troppo lungo.",
+            "horizonInvalid": "La durata deve essere un numero intero di mesi, da 1 a 120.",
+            "startDateRequired": "Scegli una data di partenza.",
+            "balanceInvalid": "Il saldo iniziale non è un importo valido.",
+            "accountsRequired": "Seleziona almeno un conto."
+        },
+        "lineIssue": {
+            "labelRequired": "Dai una descrizione alla riga.",
+            "labelTooLong": "La descrizione è troppo lunga.",
+            "amountInvalid": "L’importo deve essere superiore a 0.",
+            "amountTooLarge": "L’importo è troppo elevato.",
+            "firstDateRequired": "Scegli una data.",
+            "intervalInvalid": "L’intervallo deve essere un numero intero di mesi, da 1 a 120.",
+            "endBeforeFirst": "La fine deve seguire la prima data."
+        },
+        "recurrence": {
+            "aucun": "Una tantum (una volta)",
+            "hebdomadaire": "Ogni settimana",
+            "mensuel": "Ogni mese",
+            "trimestriel": "Ogni trimestre",
+            "semestriel": "Ogni semestre",
+            "annuel": "Ogni anno",
+            "moisPersonnalise": "Ogni N mesi"
+        },
+        "cadence": {
+            "once": "Una volta, il {date}",
+            "hebdomadaire": "Settimanale dal {date}",
+            "mensuel": "Mensile dal {date}",
+            "trimestriel": "Trimestrale dal {date}",
+            "semestriel": "Semestrale dal {date}",
+            "annuel": "Annuale dal {date}",
+            "everyN": "Ogni {n} mesi dal {date}",
+            "until": "fino al {date}"
+        },
+        "line": {
+            "add": "Aggiungi una riga",
+            "addTitle": "Nuova riga",
+            "editTitle": "Modifica la riga",
+            "label": "Descrizione",
+            "labelPlaceholder": "Stipendio, affitto, tredicesima…",
+            "direction": "Entrata o uscita",
+            "inflow": "Entrata",
+            "outflow": "Uscita",
+            "amount": "Importo",
+            "recurrence": "Frequenza",
+            "interval": "Ogni",
+            "date": "Data",
+            "firstDate": "Prima data",
+            "endDate": "Fine (facoltativa)",
+            "noEnd": "Senza fine",
+            "preview": "{n} occorrenza nella proiezione, totale {total} | {n} occorrenze nella proiezione, totale {total}",
+            "previewNone": "Nessuna occorrenza nella durata della proiezione.",
+            "previewWaiting": "Completa la riga per vederne l’effetto.",
+            "disabled": "disattivata",
+            "importedFrom": "Importata da: {name}",
+            "editNamed": "Modifica {name}",
+            "deleteNamed": "Elimina {name}"
+        },
+        "deleteModal": {
+            "title": "Eliminare la proiezione?",
+            "body": "«{name}» e tutte le sue righe saranno eliminate."
+        },
+        "deleteLineModal": {
+            "title": "Eliminare la riga?",
+            "body": "«{name}» sarà tolta dalla proiezione."
+        }
     },
     "aids": {
         "title": "Catalogo degli aiuti svizzeri",

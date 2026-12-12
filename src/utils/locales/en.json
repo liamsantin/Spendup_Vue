@@ -99,6 +99,7 @@
             "lamal": "LAMal comparison",
             "repayment": "Repayment calculator",
             "compoundInterest": "Compound interest calculator",
+            "projections": "Projections",
             "aids": "Aid catalogue",
             "retirement": "Retirement simulator",
             "tax": "Tax",
@@ -2002,6 +2003,180 @@
         "howContribution": "A contribution \"at the end of the period\" is added after the month's interest, \"at the start\" before it. Quarterly contributions fall in months 3, 6, 9, 12 (or 1, 4, 7, 10), yearly ones in month 12 (or 1).",
         "howNotCounted": "Not counted: taxes on gains, entry fees, variable returns and withdrawals.",
         "estimateNote": "An assumption, not a promise: no return is guaranteed. This is neither a forecast nor investment advice."
+    },
+    "projections": {
+        "title": "Projections",
+        "subtitle": "Your balance over the coming months, based on your assumptions",
+        "loading": "Loading…",
+        "disclaimer": "Projection: your own assumptions, not a forecast.",
+        "quotaReached": "You have reached the limit of {n} projections: delete one to create another.",
+        "empty": {
+            "lead": "Project your balance over a few months with your income, your expenses and one-off amounts.",
+            "example": "For example: “Contract ends in June”, “With the 13th salary”, “If I move flat”."
+        },
+        "actions": {
+            "create": "New projection",
+            "edit": "Edit",
+            "delete": "Delete"
+        },
+        "card": {
+            "span": "{n} month from {date} | {n} months from {date}",
+            "ended": "Ended on {date}",
+            "negative": "Below zero from {date}",
+            "lines": "No lines | {n} line | {n} lines",
+            "start": "Start",
+            "final": "Final balance",
+            "lowest": "Low point"
+        },
+        "chart": {
+            "label": "Projected balance",
+            "summary": "Projected balance: start {start}, end {end}, low point {lowest} on {date}.",
+            "monthEnd": "End of {month}",
+            "monthLow": "Low point {amount} on {date}",
+            "lowestMark": "Low point of the projection: {amount} on {date}"
+        },
+        "table": {
+            "month": "Month",
+            "inflows": "Income",
+            "outflows": "Expenses",
+            "closing": "Month-end balance",
+            "lowest": "Low point of the month",
+            "lowShort": "low point {amount} on {date}"
+        },
+        "detail": {
+            "title": "Projection",
+            "notFound": "This projection does not exist or no longer exists.",
+            "backToList": "Back to projections",
+            "span": "{n} month, from {start} to {end} | {n} months, from {start} to {end}",
+            "spanPast": "Ended: {n} month, from {start} to {end} | Ended: {n} months, from {start} to {end}",
+            "startBalance": "Starting balance",
+            "finalBalance": "Final balance",
+            "finalNote": "On {date}",
+            "net": "Change",
+            "netNote": "Income {inflows}, expenses {outflows}",
+            "lowest": "Low point",
+            "lowestOn": "On {date}",
+            "negativeFrom": "Below zero from {date}",
+            "chartTitle": "Balance over time",
+            "linesTitle": "Lines",
+            "noLines": "No lines yet: the balance stays flat. Add a salary, a rent or a one-off amount.",
+            "linesFull": "Limit of {n} lines reached.",
+            "inflows": "Income",
+            "outflows": "Expenses",
+            "tableTitle": "Month by month"
+        },
+        "source": {
+            "choice": {
+                "zero": "Start from 0",
+                "manual": "Enter an amount",
+                "accounts": "Use the balance of my accounts"
+            },
+            "zero": "Starts at 0",
+            "manual": "Amount entered",
+            "accounts": "Accounts {accounts}, fixed on {date}",
+            "zeroHint": "The projection starts at 0: it shows what your lines add or take away.",
+            "manualHint": "A negative balance is allowed.",
+            "accountsHint": "Sum of the balances on {date}, fixed: it will not change on its own. The projection starts that day.",
+            "noAccounts": "No active account in {currency}.",
+            "sum": "Starting balance"
+        },
+        "create": {
+            "title": "New projection",
+            "step1": "Step 1 of 2: name and length",
+            "step2": "Step 2 of 2: starting balance",
+            "endsOn": "Until {date}",
+            "next": "Next",
+            "submit": "Create projection"
+        },
+        "edit": {
+            "title": "Edit projection",
+            "keepAccounts": "Keep the balance taken from the accounts",
+            "dateLocked": "The start date follows the capture of the account balances."
+        },
+        "fields": {
+            "name": "Name",
+            "namePlaceholder": "Contract ends in June",
+            "horizon": "Length",
+            "horizonCustom": "Length in months",
+            "horizonHint": "From 1 to 120 months.",
+            "startDate": "Start date",
+            "currency": "Currency",
+            "description": "Note (optional)",
+            "startBalance": "Starting balance",
+            "amount": "Amount"
+        },
+        "horizon": {
+            "months": "{n} month | {n} months",
+            "unit": "months"
+        },
+        "issue": {
+            "nameRequired": "Give the projection a name.",
+            "nameTooLong": "The name is too long.",
+            "horizonInvalid": "The length must be a whole number of months, from 1 to 120.",
+            "startDateRequired": "Choose a start date.",
+            "balanceInvalid": "The starting balance is not a valid amount.",
+            "accountsRequired": "Tick at least one account."
+        },
+        "lineIssue": {
+            "labelRequired": "Give the line a label.",
+            "labelTooLong": "The label is too long.",
+            "amountInvalid": "The amount must be greater than 0.",
+            "amountTooLarge": "The amount is too large.",
+            "firstDateRequired": "Choose a date.",
+            "intervalInvalid": "The interval must be a whole number of months, from 1 to 120.",
+            "endBeforeFirst": "The end must come after the first date."
+        },
+        "recurrence": {
+            "aucun": "One-off (once)",
+            "hebdomadaire": "Every week",
+            "mensuel": "Every month",
+            "trimestriel": "Every quarter",
+            "semestriel": "Every six months",
+            "annuel": "Every year",
+            "moisPersonnalise": "Every N months"
+        },
+        "cadence": {
+            "once": "Once, on {date}",
+            "hebdomadaire": "Weekly from {date}",
+            "mensuel": "Monthly from {date}",
+            "trimestriel": "Quarterly from {date}",
+            "semestriel": "Every six months from {date}",
+            "annuel": "Yearly from {date}",
+            "everyN": "Every {n} months from {date}",
+            "until": "until {date}"
+        },
+        "line": {
+            "add": "Add a line",
+            "addTitle": "New line",
+            "editTitle": "Edit line",
+            "label": "Label",
+            "labelPlaceholder": "Salary, rent, 13th salary…",
+            "direction": "Income or expense",
+            "inflow": "Income",
+            "outflow": "Expense",
+            "amount": "Amount",
+            "recurrence": "Frequency",
+            "interval": "Every",
+            "date": "Date",
+            "firstDate": "First date",
+            "endDate": "End (optional)",
+            "noEnd": "No end",
+            "preview": "{n} occurrence in the projection, total {total} | {n} occurrences in the projection, total {total}",
+            "previewNone": "No occurrence within the projection.",
+            "previewWaiting": "Complete the line to see its effect.",
+            "disabled": "disabled",
+            "importedFrom": "Imported from: {name}",
+            "editNamed": "Edit {name}",
+            "deleteNamed": "Delete {name}"
+        },
+        "deleteModal": {
+            "title": "Delete the projection?",
+            "body": "“{name}” and all its lines will be deleted."
+        },
+        "deleteLineModal": {
+            "title": "Delete the line?",
+            "body": "“{name}” will be removed from the projection."
+        }
     },
     "aids": {
         "title": "Swiss aid catalogue",

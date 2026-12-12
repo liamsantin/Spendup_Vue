@@ -99,6 +99,7 @@
             "lamal": "KVG-Vergleich",
             "repayment": "Rückzahlungsrechner",
             "compoundInterest": "Zinseszinsrechner",
+            "projections": "Projektionen",
             "aids": "Unterstützungskatalog",
             "retirement": "Pensionierungssimulator",
             "tax": "Steuern",
@@ -2002,6 +2003,180 @@
         "howContribution": "Eine Einzahlung «am Ende der Periode» wird nach den Zinsen des Monats addiert, «am Anfang» davor. Vierteljährliche Einzahlungen fallen in die Monate 3, 6, 9, 12 (oder 1, 4, 7, 10), jährliche in Monat 12 (oder 1).",
         "howNotCounted": "Nicht berücksichtigt: Steuern auf Gewinnen, Ausgabekommissionen, schwankende Renditen und Bezüge.",
         "estimateNote": "Annahme, kein Versprechen: Keine Rendite ist garantiert. Dies ist weder eine Prognose noch eine Anlageberatung."
+    },
+    "projections": {
+        "title": "Projektionen",
+        "subtitle": "Dein Saldo in den kommenden Monaten, nach deinen Annahmen",
+        "loading": "Wird geladen…",
+        "disclaimer": "Projektion: eingegebene Annahmen, keine Prognose.",
+        "quotaReached": "Du hast die Grenze von {n} Projektionen erreicht: Lösche eine, um eine neue zu erstellen.",
+        "empty": {
+            "lead": "Projiziere deinen Saldo über einige Monate mit deinen Einnahmen, Ausgaben und einmaligen Beträgen.",
+            "example": "Zum Beispiel: «Vertragsende im Juni», «Mit dem 13. Monatslohn», «Wenn ich umziehe»."
+        },
+        "actions": {
+            "create": "Neue Projektion",
+            "edit": "Bearbeiten",
+            "delete": "Löschen"
+        },
+        "card": {
+            "span": "{n} Monat ab {date} | {n} Monate ab {date}",
+            "ended": "Beendet am {date}",
+            "negative": "Unter null ab {date}",
+            "lines": "Keine Zeilen | {n} Zeile | {n} Zeilen",
+            "start": "Start",
+            "final": "Endsaldo",
+            "lowest": "Tiefstand"
+        },
+        "chart": {
+            "label": "Projizierter Saldo",
+            "summary": "Projizierter Saldo: Start {start}, Ende {end}, Tiefstand {lowest} am {date}.",
+            "monthEnd": "Ende {month}",
+            "monthLow": "Tiefstand {amount} am {date}",
+            "lowestMark": "Tiefstand der Projektion: {amount} am {date}"
+        },
+        "table": {
+            "month": "Monat",
+            "inflows": "Einnahmen",
+            "outflows": "Ausgaben",
+            "closing": "Saldo Monatsende",
+            "lowest": "Tiefstand des Monats",
+            "lowShort": "Tiefstand {amount} am {date}"
+        },
+        "detail": {
+            "title": "Projektion",
+            "notFound": "Diese Projektion gibt es nicht oder nicht mehr.",
+            "backToList": "Zurück zu den Projektionen",
+            "span": "{n} Monat, vom {start} bis {end} | {n} Monate, vom {start} bis {end}",
+            "spanPast": "Beendet: {n} Monat, vom {start} bis {end} | Beendet: {n} Monate, vom {start} bis {end}",
+            "startBalance": "Startsaldo",
+            "finalBalance": "Endsaldo",
+            "finalNote": "Am {date}",
+            "net": "Veränderung",
+            "netNote": "Einnahmen {inflows}, Ausgaben {outflows}",
+            "lowest": "Tiefstand",
+            "lowestOn": "Am {date}",
+            "negativeFrom": "Unter null ab {date}",
+            "chartTitle": "Verlauf des Saldos",
+            "linesTitle": "Zeilen",
+            "noLines": "Noch keine Zeilen: Der Saldo bleibt flach. Füge einen Lohn, eine Miete oder einen einmaligen Betrag hinzu.",
+            "linesFull": "Grenze von {n} Zeilen erreicht.",
+            "inflows": "Einnahmen",
+            "outflows": "Ausgaben",
+            "tableTitle": "Monat für Monat"
+        },
+        "source": {
+            "choice": {
+                "zero": "Bei 0 beginnen",
+                "manual": "Betrag eingeben",
+                "accounts": "Saldo meiner Konten übernehmen"
+            },
+            "zero": "Start bei 0",
+            "manual": "Eingegebener Betrag",
+            "accounts": "Konten {accounts}, festgehalten am {date}",
+            "zeroHint": "Die Projektion beginnt bei 0: Sie zeigt, was deine Zeilen hinzufügen oder abziehen.",
+            "manualHint": "Ein negativer Saldo ist möglich.",
+            "accountsHint": "Summe der Salden am {date}, festgehalten: Sie ändert sich nicht von selbst. Die Projektion beginnt an diesem Tag.",
+            "noAccounts": "Kein aktives Konto in {currency}.",
+            "sum": "Startsaldo"
+        },
+        "create": {
+            "title": "Neue Projektion",
+            "step1": "Schritt 1 von 2: Name und Dauer",
+            "step2": "Schritt 2 von 2: Startsaldo",
+            "endsOn": "Bis {date}",
+            "next": "Weiter",
+            "submit": "Projektion erstellen"
+        },
+        "edit": {
+            "title": "Projektion bearbeiten",
+            "keepAccounts": "Aus den Konten übernommenen Saldo behalten",
+            "dateLocked": "Das Startdatum folgt der Übernahme der Kontosalden."
+        },
+        "fields": {
+            "name": "Name",
+            "namePlaceholder": "Vertragsende im Juni",
+            "horizon": "Dauer",
+            "horizonCustom": "Dauer in Monaten",
+            "horizonHint": "Von 1 bis 120 Monaten.",
+            "startDate": "Startdatum",
+            "currency": "Währung",
+            "description": "Notiz (optional)",
+            "startBalance": "Startsaldo",
+            "amount": "Betrag"
+        },
+        "horizon": {
+            "months": "{n} Monat | {n} Monate",
+            "unit": "Monate"
+        },
+        "issue": {
+            "nameRequired": "Gib der Projektion einen Namen.",
+            "nameTooLong": "Der Name ist zu lang.",
+            "horizonInvalid": "Die Dauer muss eine ganze Zahl von Monaten sein, von 1 bis 120.",
+            "startDateRequired": "Wähle ein Startdatum.",
+            "balanceInvalid": "Der Startsaldo ist kein gültiger Betrag.",
+            "accountsRequired": "Wähle mindestens ein Konto aus."
+        },
+        "lineIssue": {
+            "labelRequired": "Gib der Zeile eine Bezeichnung.",
+            "labelTooLong": "Die Bezeichnung ist zu lang.",
+            "amountInvalid": "Der Betrag muss grösser als 0 sein.",
+            "amountTooLarge": "Der Betrag ist zu hoch.",
+            "firstDateRequired": "Wähle ein Datum.",
+            "intervalInvalid": "Das Intervall muss eine ganze Zahl von Monaten sein, von 1 bis 120.",
+            "endBeforeFirst": "Das Ende muss nach dem ersten Datum liegen."
+        },
+        "recurrence": {
+            "aucun": "Einmalig",
+            "hebdomadaire": "Jede Woche",
+            "mensuel": "Jeden Monat",
+            "trimestriel": "Jedes Quartal",
+            "semestriel": "Jedes Halbjahr",
+            "annuel": "Jedes Jahr",
+            "moisPersonnalise": "Alle N Monate"
+        },
+        "cadence": {
+            "once": "Einmal, am {date}",
+            "hebdomadaire": "Wöchentlich ab {date}",
+            "mensuel": "Monatlich ab {date}",
+            "trimestriel": "Vierteljährlich ab {date}",
+            "semestriel": "Halbjährlich ab {date}",
+            "annuel": "Jährlich ab {date}",
+            "everyN": "Alle {n} Monate ab {date}",
+            "until": "bis {date}"
+        },
+        "line": {
+            "add": "Zeile hinzufügen",
+            "addTitle": "Neue Zeile",
+            "editTitle": "Zeile bearbeiten",
+            "label": "Bezeichnung",
+            "labelPlaceholder": "Lohn, Miete, 13. Monatslohn…",
+            "direction": "Einnahme oder Ausgabe",
+            "inflow": "Einnahme",
+            "outflow": "Ausgabe",
+            "amount": "Betrag",
+            "recurrence": "Häufigkeit",
+            "interval": "Alle",
+            "date": "Datum",
+            "firstDate": "Erstes Datum",
+            "endDate": "Ende (optional)",
+            "noEnd": "Ohne Ende",
+            "preview": "{n} Vorkommen in der Projektion, total {total} | {n} Vorkommen in der Projektion, total {total}",
+            "previewNone": "Kein Vorkommen innerhalb der Projektion.",
+            "previewWaiting": "Vervollständige die Zeile, um ihre Wirkung zu sehen.",
+            "disabled": "deaktiviert",
+            "importedFrom": "Importiert aus: {name}",
+            "editNamed": "{name} bearbeiten",
+            "deleteNamed": "{name} löschen"
+        },
+        "deleteModal": {
+            "title": "Projektion löschen?",
+            "body": "«{name}» und alle ihre Zeilen werden gelöscht."
+        },
+        "deleteLineModal": {
+            "title": "Zeile löschen?",
+            "body": "«{name}» wird aus der Projektion entfernt."
+        }
     },
     "aids": {
         "title": "Katalog der Schweizer Unterstützungsleistungen",

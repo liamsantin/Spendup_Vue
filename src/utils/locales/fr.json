@@ -99,6 +99,7 @@
             "lamal": "Comparateur LAMal",
             "repayment": "Calculateur de remboursement",
             "compoundInterest": "Calculateur d’intérêts composés",
+            "projections": "Projections",
             "aids": "Catalogue des aides",
             "retirement": "Simulateur retraite",
             "tax": "Impôts",
@@ -2002,6 +2003,180 @@
         "howContribution": "Un versement « en fin de période » s’ajoute après les intérêts du mois, « au début » avant. Les versements trimestriels tombent aux mois 3, 6, 9, 12 (ou 1, 4, 7, 10), les annuels au mois 12 (ou 1).",
         "howNotCounted": "Ne sont pas comptés : impôts sur les gains, frais d’entrée, rendements variables et retraits.",
         "estimateNote": "Hypothèse, pas une promesse : aucun rendement n’est garanti. Ce n’est ni une prévision ni un conseil en placement."
+    },
+    "projections": {
+        "title": "Projections",
+        "subtitle": "Ton solde sur les mois à venir, selon tes hypothèses",
+        "loading": "Chargement…",
+        "disclaimer": "Projection : hypothèses saisies, pas une prévision.",
+        "quotaReached": "Tu as atteint la limite de {n} projections : supprime-en une pour en créer une autre.",
+        "empty": {
+            "lead": "Projette ton solde sur quelques mois avec tes revenus, tes charges et tes montants ponctuels.",
+            "example": "Par exemple : « Fin de contrat en juin », « Avec le 13e », « Si je change d’appartement »."
+        },
+        "actions": {
+            "create": "Nouvelle projection",
+            "edit": "Modifier",
+            "delete": "Supprimer"
+        },
+        "card": {
+            "span": "{n} mois dès le {date} | {n} mois dès le {date}",
+            "ended": "Terminée le {date}",
+            "negative": "Sous zéro dès le {date}",
+            "lines": "Aucune ligne | {n} ligne | {n} lignes",
+            "start": "Départ",
+            "final": "Solde final",
+            "lowest": "Point bas"
+        },
+        "chart": {
+            "label": "Solde projeté",
+            "summary": "Solde projeté : départ {start}, fin {end}, point bas {lowest} le {date}.",
+            "monthEnd": "Fin {month}",
+            "monthLow": "Point bas {amount} le {date}",
+            "lowestMark": "Point bas de la projection : {amount} le {date}"
+        },
+        "table": {
+            "month": "Mois",
+            "inflows": "Entrées",
+            "outflows": "Sorties",
+            "closing": "Solde fin de mois",
+            "lowest": "Point bas du mois",
+            "lowShort": "point bas {amount} le {date}"
+        },
+        "detail": {
+            "title": "Projection",
+            "notFound": "Cette projection n’existe pas ou plus.",
+            "backToList": "Retour aux projections",
+            "span": "{n} mois, du {start} au {end} | {n} mois, du {start} au {end}",
+            "spanPast": "Terminée : {n} mois, du {start} au {end} | Terminée : {n} mois, du {start} au {end}",
+            "startBalance": "Solde de départ",
+            "finalBalance": "Solde final",
+            "finalNote": "Au {date}",
+            "net": "Variation",
+            "netNote": "Entrées {inflows}, sorties {outflows}",
+            "lowest": "Point bas",
+            "lowestOn": "Le {date}",
+            "negativeFrom": "Sous zéro dès le {date}",
+            "chartTitle": "Évolution du solde",
+            "linesTitle": "Lignes",
+            "noLines": "Aucune ligne pour l’instant : le solde reste plat. Ajoute un salaire, un loyer ou un montant ponctuel.",
+            "linesFull": "Limite de {n} lignes atteinte.",
+            "inflows": "Entrées",
+            "outflows": "Sorties",
+            "tableTitle": "Mois par mois"
+        },
+        "source": {
+            "choice": {
+                "zero": "Partir de 0",
+                "manual": "Saisir un montant",
+                "accounts": "Reprendre le solde de mes comptes"
+            },
+            "zero": "Départ à 0",
+            "manual": "Montant saisi",
+            "accounts": "Comptes {accounts}, figé le {date}",
+            "zeroHint": "La projection part de 0 : elle montre ce que tes lignes ajoutent ou retirent.",
+            "manualHint": "Un solde négatif est possible.",
+            "accountsHint": "Somme des soldes au {date}, figée : elle ne changera plus d’elle-même. La projection commence ce jour-là.",
+            "noAccounts": "Aucun compte actif en {currency}.",
+            "sum": "Solde de départ"
+        },
+        "create": {
+            "title": "Nouvelle projection",
+            "step1": "Étape 1 sur 2 : nom et durée",
+            "step2": "Étape 2 sur 2 : solde de départ",
+            "endsOn": "Jusqu’au {date}",
+            "next": "Suivant",
+            "submit": "Créer la projection"
+        },
+        "edit": {
+            "title": "Modifier la projection",
+            "keepAccounts": "Garder le solde repris des comptes",
+            "dateLocked": "La date de départ suit la capture du solde des comptes."
+        },
+        "fields": {
+            "name": "Nom",
+            "namePlaceholder": "Fin de contrat en juin",
+            "horizon": "Durée",
+            "horizonCustom": "Durée en mois",
+            "horizonHint": "De 1 à 120 mois.",
+            "startDate": "Date de départ",
+            "currency": "Devise",
+            "description": "Note (facultative)",
+            "startBalance": "Solde de départ",
+            "amount": "Montant"
+        },
+        "horizon": {
+            "months": "{n} mois | {n} mois",
+            "unit": "mois"
+        },
+        "issue": {
+            "nameRequired": "Donne un nom à la projection.",
+            "nameTooLong": "Le nom est trop long.",
+            "horizonInvalid": "La durée doit être un nombre entier de mois, de 1 à 120.",
+            "startDateRequired": "Choisis une date de départ.",
+            "balanceInvalid": "Le solde de départ n’est pas un montant valable.",
+            "accountsRequired": "Coche au moins un compte."
+        },
+        "lineIssue": {
+            "labelRequired": "Donne un libellé à la ligne.",
+            "labelTooLong": "Le libellé est trop long.",
+            "amountInvalid": "Le montant doit être supérieur à 0.",
+            "amountTooLarge": "Le montant est trop élevé.",
+            "firstDateRequired": "Choisis une date.",
+            "intervalInvalid": "L’intervalle doit être un nombre entier de mois, de 1 à 120.",
+            "endBeforeFirst": "La fin doit suivre la première date."
+        },
+        "recurrence": {
+            "aucun": "Ponctuelle (une fois)",
+            "hebdomadaire": "Chaque semaine",
+            "mensuel": "Chaque mois",
+            "trimestriel": "Chaque trimestre",
+            "semestriel": "Chaque semestre",
+            "annuel": "Chaque année",
+            "moisPersonnalise": "Tous les N mois"
+        },
+        "cadence": {
+            "once": "Une fois, le {date}",
+            "hebdomadaire": "Hebdomadaire dès le {date}",
+            "mensuel": "Mensuel dès le {date}",
+            "trimestriel": "Trimestriel dès le {date}",
+            "semestriel": "Semestriel dès le {date}",
+            "annuel": "Annuel dès le {date}",
+            "everyN": "Tous les {n} mois dès le {date}",
+            "until": "jusqu’au {date}"
+        },
+        "line": {
+            "add": "Ajouter une ligne",
+            "addTitle": "Nouvelle ligne",
+            "editTitle": "Modifier la ligne",
+            "label": "Libellé",
+            "labelPlaceholder": "Salaire, loyer, 13e…",
+            "direction": "Entrée ou sortie",
+            "inflow": "Entrée",
+            "outflow": "Sortie",
+            "amount": "Montant",
+            "recurrence": "Fréquence",
+            "interval": "Tous les",
+            "date": "Date",
+            "firstDate": "Première date",
+            "endDate": "Fin (facultative)",
+            "noEnd": "Sans fin",
+            "preview": "{n} occurrence dans la projection, total {total} | {n} occurrences dans la projection, total {total}",
+            "previewNone": "Aucune occurrence dans la durée de la projection.",
+            "previewWaiting": "Complète la ligne pour voir son effet.",
+            "disabled": "désactivée",
+            "importedFrom": "Importé de : {name}",
+            "editNamed": "Modifier {name}",
+            "deleteNamed": "Supprimer {name}"
+        },
+        "deleteModal": {
+            "title": "Supprimer la projection ?",
+            "body": "« {name} » et toutes ses lignes seront supprimées."
+        },
+        "deleteLineModal": {
+            "title": "Supprimer la ligne ?",
+            "body": "« {name} » sera retirée de la projection."
+        }
     },
     "aids": {
         "title": "Catalogue des aides suisses",

@@ -1,0 +1,787 @@
+{
+    "cases": [
+        {
+            "name": "fin de contrat en avril, 13e au prorata, loyer et LAMal",
+            "input": {
+                "startDate": "2027-01-01",
+                "horizonMonths": 6,
+                "startBalance": 4250,
+                "lines": [
+                    {
+                        "id": "salaire",
+                        "label": "Salaire",
+                        "amount": 5200,
+                        "isInflow": true,
+                        "firstDate": "2027-01-25",
+                        "recurrence": "MENSUEL",
+                        "endDate": "2027-04-30"
+                    },
+                    {
+                        "id": "13e",
+                        "label": "13e",
+                        "amount": 1733.35,
+                        "isInflow": true,
+                        "firstDate": "2027-04-25",
+                        "recurrence": "AUCUN"
+                    },
+                    {
+                        "id": "loyer",
+                        "label": "Loyer",
+                        "amount": 1850,
+                        "isInflow": false,
+                        "firstDate": "2027-01-01",
+                        "recurrence": "MENSUEL"
+                    },
+                    {
+                        "id": "lamal",
+                        "label": "LAMal",
+                        "amount": 420,
+                        "isInflow": false,
+                        "firstDate": "2027-01-05",
+                        "recurrence": "MENSUEL"
+                    }
+                ]
+            },
+            "expected": {
+                "endDate": "2027-06-30",
+                "finalBalance": 13163.35,
+                "totalInflows": 22533.35,
+                "totalOutflows": 13620,
+                "net": 8913.35,
+                "lowestBalance": 1980,
+                "lowestDate": "2027-01-05",
+                "firstNegativeDate": null,
+                "months": [
+                    {
+                        "year": 2027,
+                        "month": 1,
+                        "from": "2027-01-01",
+                        "to": "2027-01-31",
+                        "openingBalance": 4250,
+                        "inflows": 5200,
+                        "outflows": 2270,
+                        "net": 2930,
+                        "closingBalance": 7180,
+                        "lowestBalance": 1980,
+                        "lowestDate": "2027-01-05",
+                        "occurrences": [
+                            {
+                                "date": "2027-01-01",
+                                "lineId": "loyer",
+                                "amount": -1850
+                            },
+                            {
+                                "date": "2027-01-05",
+                                "lineId": "lamal",
+                                "amount": -420
+                            },
+                            {
+                                "date": "2027-01-25",
+                                "lineId": "salaire",
+                                "amount": 5200
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 2,
+                        "from": "2027-02-01",
+                        "to": "2027-02-28",
+                        "openingBalance": 7180,
+                        "inflows": 5200,
+                        "outflows": 2270,
+                        "net": 2930,
+                        "closingBalance": 10110,
+                        "lowestBalance": 4910,
+                        "lowestDate": "2027-02-05",
+                        "occurrences": [
+                            {
+                                "date": "2027-02-01",
+                                "lineId": "loyer",
+                                "amount": -1850
+                            },
+                            {
+                                "date": "2027-02-05",
+                                "lineId": "lamal",
+                                "amount": -420
+                            },
+                            {
+                                "date": "2027-02-25",
+                                "lineId": "salaire",
+                                "amount": 5200
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 3,
+                        "from": "2027-03-01",
+                        "to": "2027-03-31",
+                        "openingBalance": 10110,
+                        "inflows": 5200,
+                        "outflows": 2270,
+                        "net": 2930,
+                        "closingBalance": 13040,
+                        "lowestBalance": 7840,
+                        "lowestDate": "2027-03-05",
+                        "occurrences": [
+                            {
+                                "date": "2027-03-01",
+                                "lineId": "loyer",
+                                "amount": -1850
+                            },
+                            {
+                                "date": "2027-03-05",
+                                "lineId": "lamal",
+                                "amount": -420
+                            },
+                            {
+                                "date": "2027-03-25",
+                                "lineId": "salaire",
+                                "amount": 5200
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 4,
+                        "from": "2027-04-01",
+                        "to": "2027-04-30",
+                        "openingBalance": 13040,
+                        "inflows": 6933.35,
+                        "outflows": 2270,
+                        "net": 4663.35,
+                        "closingBalance": 17703.35,
+                        "lowestBalance": 10770,
+                        "lowestDate": "2027-04-05",
+                        "occurrences": [
+                            {
+                                "date": "2027-04-01",
+                                "lineId": "loyer",
+                                "amount": -1850
+                            },
+                            {
+                                "date": "2027-04-05",
+                                "lineId": "lamal",
+                                "amount": -420
+                            },
+                            {
+                                "date": "2027-04-25",
+                                "lineId": "salaire",
+                                "amount": 5200
+                            },
+                            {
+                                "date": "2027-04-25",
+                                "lineId": "13e",
+                                "amount": 1733.35
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 5,
+                        "from": "2027-05-01",
+                        "to": "2027-05-31",
+                        "openingBalance": 17703.35,
+                        "inflows": 0,
+                        "outflows": 2270,
+                        "net": -2270,
+                        "closingBalance": 15433.35,
+                        "lowestBalance": 15433.35,
+                        "lowestDate": "2027-05-05",
+                        "occurrences": [
+                            {
+                                "date": "2027-05-01",
+                                "lineId": "loyer",
+                                "amount": -1850
+                            },
+                            {
+                                "date": "2027-05-05",
+                                "lineId": "lamal",
+                                "amount": -420
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 6,
+                        "from": "2027-06-01",
+                        "to": "2027-06-30",
+                        "openingBalance": 15433.35,
+                        "inflows": 0,
+                        "outflows": 2270,
+                        "net": -2270,
+                        "closingBalance": 13163.35,
+                        "lowestBalance": 13163.35,
+                        "lowestDate": "2027-06-05",
+                        "occurrences": [
+                            {
+                                "date": "2027-06-01",
+                                "lineId": "loyer",
+                                "amount": -1850
+                            },
+                            {
+                                "date": "2027-06-05",
+                                "lineId": "lamal",
+                                "amount": -420
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "name": "loyer avec hausse datée en deux lignes, solde négatif",
+            "input": {
+                "startDate": "2027-01-01",
+                "horizonMonths": 6,
+                "startBalance": 0,
+                "lines": [
+                    {
+                        "id": "loyer-1",
+                        "label": "Loyer",
+                        "amount": 1800,
+                        "isInflow": false,
+                        "firstDate": "2027-01-01",
+                        "recurrence": "MENSUEL",
+                        "endDate": "2027-03-31"
+                    },
+                    {
+                        "id": "loyer-2",
+                        "label": "Loyer",
+                        "amount": 1900,
+                        "isInflow": false,
+                        "firstDate": "2027-04-01",
+                        "recurrence": "MENSUEL"
+                    }
+                ]
+            },
+            "expected": {
+                "endDate": "2027-06-30",
+                "finalBalance": -11100,
+                "totalInflows": 0,
+                "totalOutflows": 11100,
+                "net": -11100,
+                "lowestBalance": -11100,
+                "lowestDate": "2027-06-01",
+                "firstNegativeDate": "2027-01-01",
+                "months": [
+                    {
+                        "year": 2027,
+                        "month": 1,
+                        "from": "2027-01-01",
+                        "to": "2027-01-31",
+                        "openingBalance": 0,
+                        "inflows": 0,
+                        "outflows": 1800,
+                        "net": -1800,
+                        "closingBalance": -1800,
+                        "lowestBalance": -1800,
+                        "lowestDate": "2027-01-01",
+                        "occurrences": [
+                            {
+                                "date": "2027-01-01",
+                                "lineId": "loyer-1",
+                                "amount": -1800
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 2,
+                        "from": "2027-02-01",
+                        "to": "2027-02-28",
+                        "openingBalance": -1800,
+                        "inflows": 0,
+                        "outflows": 1800,
+                        "net": -1800,
+                        "closingBalance": -3600,
+                        "lowestBalance": -3600,
+                        "lowestDate": "2027-02-01",
+                        "occurrences": [
+                            {
+                                "date": "2027-02-01",
+                                "lineId": "loyer-1",
+                                "amount": -1800
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 3,
+                        "from": "2027-03-01",
+                        "to": "2027-03-31",
+                        "openingBalance": -3600,
+                        "inflows": 0,
+                        "outflows": 1800,
+                        "net": -1800,
+                        "closingBalance": -5400,
+                        "lowestBalance": -5400,
+                        "lowestDate": "2027-03-01",
+                        "occurrences": [
+                            {
+                                "date": "2027-03-01",
+                                "lineId": "loyer-1",
+                                "amount": -1800
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 4,
+                        "from": "2027-04-01",
+                        "to": "2027-04-30",
+                        "openingBalance": -5400,
+                        "inflows": 0,
+                        "outflows": 1900,
+                        "net": -1900,
+                        "closingBalance": -7300,
+                        "lowestBalance": -7300,
+                        "lowestDate": "2027-04-01",
+                        "occurrences": [
+                            {
+                                "date": "2027-04-01",
+                                "lineId": "loyer-2",
+                                "amount": -1900
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 5,
+                        "from": "2027-05-01",
+                        "to": "2027-05-31",
+                        "openingBalance": -7300,
+                        "inflows": 0,
+                        "outflows": 1900,
+                        "net": -1900,
+                        "closingBalance": -9200,
+                        "lowestBalance": -9200,
+                        "lowestDate": "2027-05-01",
+                        "occurrences": [
+                            {
+                                "date": "2027-05-01",
+                                "lineId": "loyer-2",
+                                "amount": -1900
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 6,
+                        "from": "2027-06-01",
+                        "to": "2027-06-30",
+                        "openingBalance": -9200,
+                        "inflows": 0,
+                        "outflows": 1900,
+                        "net": -1900,
+                        "closingBalance": -11100,
+                        "lowestBalance": -11100,
+                        "lowestDate": "2027-06-01",
+                        "occurrences": [
+                            {
+                                "date": "2027-06-01",
+                                "lineId": "loyer-2",
+                                "amount": -1900
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "name": "départ en milieu de mois, fin de mois, 29 février, ligne désactivée",
+            "input": {
+                "startDate": "2027-12-12",
+                "horizonMonths": 4,
+                "startBalance": -250.5,
+                "lines": [
+                    {
+                        "id": "fin-mois",
+                        "label": "Fin de mois",
+                        "amount": 100,
+                        "isInflow": true,
+                        "firstDate": "2027-10-31",
+                        "recurrence": "MENSUEL"
+                    },
+                    {
+                        "id": "annuel",
+                        "label": "Cotisation",
+                        "amount": 60,
+                        "isInflow": false,
+                        "firstDate": "2024-02-29",
+                        "recurrence": "ANNUEL"
+                    },
+                    {
+                        "id": "off",
+                        "label": "Désactivée",
+                        "amount": 999,
+                        "isInflow": false,
+                        "firstDate": "2027-12-15",
+                        "recurrence": "MENSUEL",
+                        "isEnabled": false
+                    }
+                ]
+            },
+            "expected": {
+                "endDate": "2028-04-11",
+                "finalBalance": 89.5,
+                "totalInflows": 400,
+                "totalOutflows": 60,
+                "net": 340,
+                "lowestBalance": -250.5,
+                "lowestDate": "2027-12-12",
+                "firstNegativeDate": "2027-12-12",
+                "months": [
+                    {
+                        "year": 2027,
+                        "month": 12,
+                        "from": "2027-12-12",
+                        "to": "2027-12-31",
+                        "openingBalance": -250.5,
+                        "inflows": 100,
+                        "outflows": 0,
+                        "net": 100,
+                        "closingBalance": -150.5,
+                        "lowestBalance": -250.5,
+                        "lowestDate": "2027-12-12",
+                        "occurrences": [
+                            {
+                                "date": "2027-12-31",
+                                "lineId": "fin-mois",
+                                "amount": 100
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2028,
+                        "month": 1,
+                        "from": "2028-01-01",
+                        "to": "2028-01-31",
+                        "openingBalance": -150.5,
+                        "inflows": 100,
+                        "outflows": 0,
+                        "net": 100,
+                        "closingBalance": -50.5,
+                        "lowestBalance": -150.5,
+                        "lowestDate": "2028-01-01",
+                        "occurrences": [
+                            {
+                                "date": "2028-01-31",
+                                "lineId": "fin-mois",
+                                "amount": 100
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2028,
+                        "month": 2,
+                        "from": "2028-02-01",
+                        "to": "2028-02-29",
+                        "openingBalance": -50.5,
+                        "inflows": 100,
+                        "outflows": 60,
+                        "net": 40,
+                        "closingBalance": -10.5,
+                        "lowestBalance": -50.5,
+                        "lowestDate": "2028-02-01",
+                        "occurrences": [
+                            {
+                                "date": "2028-02-29",
+                                "lineId": "fin-mois",
+                                "amount": 100
+                            },
+                            {
+                                "date": "2028-02-29",
+                                "lineId": "annuel",
+                                "amount": -60
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2028,
+                        "month": 3,
+                        "from": "2028-03-01",
+                        "to": "2028-03-31",
+                        "openingBalance": -10.5,
+                        "inflows": 100,
+                        "outflows": 0,
+                        "net": 100,
+                        "closingBalance": 89.5,
+                        "lowestBalance": -10.5,
+                        "lowestDate": "2028-03-01",
+                        "occurrences": [
+                            {
+                                "date": "2028-03-31",
+                                "lineId": "fin-mois",
+                                "amount": 100
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2028,
+                        "month": 4,
+                        "from": "2028-04-01",
+                        "to": "2028-04-11",
+                        "openingBalance": 89.5,
+                        "inflows": 0,
+                        "outflows": 0,
+                        "net": 0,
+                        "closingBalance": 89.5,
+                        "lowestBalance": 89.5,
+                        "lowestDate": "2028-04-01",
+                        "occurrences": []
+                    }
+                ]
+            }
+        },
+        {
+            "name": "hebdomadaire commencé avant, trimestriel, tous les 2 mois, arrondi",
+            "input": {
+                "startDate": "2027-01-01",
+                "horizonMonths": 3,
+                "startBalance": 1000,
+                "lines": [
+                    {
+                        "id": "courses",
+                        "label": "Courses",
+                        "amount": 120.4,
+                        "isInflow": false,
+                        "firstDate": "2026-12-28",
+                        "recurrence": "HEBDOMADAIRE"
+                    },
+                    {
+                        "id": "impots",
+                        "label": "Acompte impôts",
+                        "amount": 33.335,
+                        "isInflow": false,
+                        "firstDate": "2027-01-10",
+                        "recurrence": "TRIMESTRIEL"
+                    },
+                    {
+                        "id": "baby",
+                        "label": "Baby-sitting",
+                        "amount": 250,
+                        "isInflow": true,
+                        "firstDate": "2027-01-20",
+                        "recurrence": "MOIS_PERSONNALISE",
+                        "intervalMonths": 2
+                    },
+                    {
+                        "id": "salaire",
+                        "label": "Salaire",
+                        "amount": 1000,
+                        "isInflow": true,
+                        "firstDate": "2027-01-25",
+                        "recurrence": "SEMESTRIEL"
+                    }
+                ]
+            },
+            "expected": {
+                "endDate": "2027-03-31",
+                "finalBalance": 901.46,
+                "totalInflows": 1500,
+                "totalOutflows": 1598.54,
+                "net": -98.54,
+                "lowestBalance": 605.46,
+                "lowestDate": "2027-01-18",
+                "firstNegativeDate": null,
+                "months": [
+                    {
+                        "year": 2027,
+                        "month": 1,
+                        "from": "2027-01-01",
+                        "to": "2027-01-31",
+                        "openingBalance": 1000,
+                        "inflows": 1250,
+                        "outflows": 514.94,
+                        "net": 735.06,
+                        "closingBalance": 1735.06,
+                        "lowestBalance": 605.46,
+                        "lowestDate": "2027-01-18",
+                        "occurrences": [
+                            {
+                                "date": "2027-01-04",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            },
+                            {
+                                "date": "2027-01-10",
+                                "lineId": "impots",
+                                "amount": -33.34
+                            },
+                            {
+                                "date": "2027-01-11",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            },
+                            {
+                                "date": "2027-01-18",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            },
+                            {
+                                "date": "2027-01-20",
+                                "lineId": "baby",
+                                "amount": 250
+                            },
+                            {
+                                "date": "2027-01-25",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            },
+                            {
+                                "date": "2027-01-25",
+                                "lineId": "salaire",
+                                "amount": 1000
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 2,
+                        "from": "2027-02-01",
+                        "to": "2027-02-28",
+                        "openingBalance": 1735.06,
+                        "inflows": 0,
+                        "outflows": 481.6,
+                        "net": -481.6,
+                        "closingBalance": 1253.46,
+                        "lowestBalance": 1253.46,
+                        "lowestDate": "2027-02-22",
+                        "occurrences": [
+                            {
+                                "date": "2027-02-01",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            },
+                            {
+                                "date": "2027-02-08",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            },
+                            {
+                                "date": "2027-02-15",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            },
+                            {
+                                "date": "2027-02-22",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            }
+                        ]
+                    },
+                    {
+                        "year": 2027,
+                        "month": 3,
+                        "from": "2027-03-01",
+                        "to": "2027-03-31",
+                        "openingBalance": 1253.46,
+                        "inflows": 250,
+                        "outflows": 602,
+                        "net": -352,
+                        "closingBalance": 901.46,
+                        "lowestBalance": 892.26,
+                        "lowestDate": "2027-03-15",
+                        "occurrences": [
+                            {
+                                "date": "2027-03-01",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            },
+                            {
+                                "date": "2027-03-08",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            },
+                            {
+                                "date": "2027-03-15",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            },
+                            {
+                                "date": "2027-03-20",
+                                "lineId": "baby",
+                                "amount": 250
+                            },
+                            {
+                                "date": "2027-03-22",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            },
+                            {
+                                "date": "2027-03-29",
+                                "lineId": "courses",
+                                "amount": -120.4
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "name": "aucune ligne",
+            "input": {
+                "startDate": "2027-01-15",
+                "horizonMonths": 2,
+                "startBalance": 0,
+                "lines": []
+            },
+            "expected": {
+                "endDate": "2027-03-14",
+                "finalBalance": 0,
+                "totalInflows": 0,
+                "totalOutflows": 0,
+                "net": 0,
+                "lowestBalance": 0,
+                "lowestDate": "2027-01-15",
+                "firstNegativeDate": null,
+                "months": [
+                    {
+                        "year": 2027,
+                        "month": 1,
+                        "from": "2027-01-15",
+                        "to": "2027-01-31",
+                        "openingBalance": 0,
+                        "inflows": 0,
+                        "outflows": 0,
+                        "net": 0,
+                        "closingBalance": 0,
+                        "lowestBalance": 0,
+                        "lowestDate": "2027-01-15",
+                        "occurrences": []
+                    },
+                    {
+                        "year": 2027,
+                        "month": 2,
+                        "from": "2027-02-01",
+                        "to": "2027-02-28",
+                        "openingBalance": 0,
+                        "inflows": 0,
+                        "outflows": 0,
+                        "net": 0,
+                        "closingBalance": 0,
+                        "lowestBalance": 0,
+                        "lowestDate": "2027-02-01",
+                        "occurrences": []
+                    },
+                    {
+                        "year": 2027,
+                        "month": 3,
+                        "from": "2027-03-01",
+                        "to": "2027-03-14",
+                        "openingBalance": 0,
+                        "inflows": 0,
+                        "outflows": 0,
+                        "net": 0,
+                        "closingBalance": 0,
+                        "lowestBalance": 0,
+                        "lowestDate": "2027-03-01",
+                        "occurrences": []
+                    }
+                ]
+            }
+        }
+    ]
+}
