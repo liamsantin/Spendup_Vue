@@ -29,6 +29,7 @@ import { categorizationRulesApi } from '@/features/categorization-rules/api';
 import { recurringExpensesApi } from '@/features/recurring-payments/api';
 import { transactionsApi } from '@/features/transactions/api';
 import { savingsGoalsApi } from '@/features/savings-goals/api';
+import { contractsApi } from '@/features/contracts/api';
 import { tagsApi } from '@/features/tags/api';
 import { formatSharedDebtAmount } from '@/features/shared-debts/format';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
@@ -79,6 +80,8 @@ const props = defineProps<{
     savingsGoal?: { publicId: string; name: string } | null;
     /** Tags cochés d’avance (liste vide : aucun). */
     tags?: string[] | null;
+    /** Contrat déjà choisi (envoyé comme modèle). */
+    contract?: { publicId: string; name: string } | null;
     /** Résultat d’un outil, calculé par l’outil : seul le destinataire et la note se choisissent. */
     toolResult?: ExchangeToolResult | null;
 }>();
@@ -109,6 +112,7 @@ const fixedKind = computed<ModalKind | null>(() => {
     if (props.savingsGoal) return 'savingsGoal';
     if (props.tags) return 'tags';
     if (props.toolResult) return 'toolResult';
+    if (props.contract) return 'contract';
     return null;
 });
 const kind = ref<ModalKind>('file');
@@ -125,6 +129,7 @@ const shareAmount = ref('');
 const dueDate = ref('');
 const goalPublicId = ref('');
 const tagPublicIds = ref<string[]>([]);
+const contractPublicId = ref('');
 const includeNote = ref(false);
 const note = ref('');
 const sending = ref(false);
@@ -140,6 +145,7 @@ const recurringItems = ref<Choice[]>([]);
 const expenses = ref<ShareableExpense[]>([]);
 const goalItems = ref<Choice[]>([]);
 const tagItems = ref<Choice[]>([]);
+const contractItems = ref<Choice[]>([]);
 const loadingChoices = ref(false);
 const loaded = new Set<ModalKind>();
 let filesLoaded = false;
@@ -244,6 +250,11 @@ async function loadMore(value: ModalKind) {
             tagItems.value = (list.items ?? []).map((x) => ({ title: x.name, value: x.publicId }));
             break;
         }
+        case 'contract': {
+            const list = await contractsApi.list();
+            contractItems.value = (list.items ?? []).map((x) => ({ title: x.name, value: x.publicId }));
+            break;
+        }
         default:
             return;
     }
@@ -289,6 +300,7 @@ watch(
         dueDate.value = '';
         goalPublicId.value = props.savingsGoal?.publicId ?? '';
         tagPublicIds.value = [...(props.tags ?? [])];
+        contractPublicId.value = props.contract?.publicId ?? '';
         loaded.clear();
         includeNote.value = false;
         note.value = '';
@@ -326,7 +338,8 @@ const TITLES: Record<ModalKind, string> = {
     expenseShare: 'exchanges.send.titleExpenseShare',
     savingsGoal: 'exchanges.send.titleSavingsGoal',
     tags: 'exchanges.send.titleTags',
-    toolResult: 'exchanges.send.titleToolResult'
+    toolResult: 'exchanges.send.titleToolResult',
+    contract: 'exchanges.send.titleContract'
 };
 const title = computed(() => t(TITLES[kind.value]));
 const noteTooLong = computed(() => note.value.length > EXCHANGE_NOTE_MAX);
@@ -375,6 +388,8 @@ const hasObject = computed(() => {
             return tagPublicIds.value.length > 0 && !tooManyTags.value;
         case 'toolResult':
             return !!props.toolResult;
+        case 'contract':
+            return !!contractPublicId.value;
         default:
             return !!filePublicId.value;
     }
@@ -420,6 +435,8 @@ function buildRequest(): SendExchangeRequest {
             return { ...common, kind: 'tags', tagPublicIds: tagPublicIds.value };
         case 'toolResult':
             return { ...common, kind: 'toolResult', toolResult: props.toolResult! };
+        case 'contract':
+            return { ...common, kind: 'contract', contractPublicId: contractPublicId.value };
         default:
             return { ...common, kind: 'file', filePublicId: filePublicId.value };
     }
@@ -642,6 +659,23 @@ async function onSend() {
                     <p v-if="!loadingChoices && !goalItems.length" class="exchange-send__hint">{{ t('exchanges.send.noSavingsGoal') }}</p>
                 </div>
                 <p class="exchange-send__hint">{{ t('exchanges.send.savingsGoalHint') }}</p>
+            </template>
+
+            <template v-else-if="kind === 'contract'">
+                <p v-if="contract" class="exchange-send__fixed">{{ t('exchanges.send.fixed', { name: contract.name }) }}</p>
+                <div v-else class="exchange-send__field">
+                    <AppSelect
+                        id="exchange-send-contract"
+                        v-model="contractPublicId"
+                        :items="contractItems"
+                        :label="t('exchanges.send.contract')"
+                        searchable
+                        :disabled="loadingChoices"
+                        hide-details="auto"
+                    />
+                    <p v-if="!loadingChoices && !contractItems.length" class="exchange-send__hint">{{ t('exchanges.send.noContract') }}</p>
+                </div>
+                <p class="exchange-send__hint">{{ t('exchanges.send.contractHint') }}</p>
             </template>
 
             <template v-else-if="kind === 'tags'">

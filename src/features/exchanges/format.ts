@@ -84,7 +84,8 @@ const ACCEPTED_RECEIVED: Partial<Record<ExchangeEntry['kind'], string>> = {
     recurringExpense: 'receivedRecurringExpense',
     expenseShare: 'receivedExpenseShare',
     savingsGoal: 'receivedSavingsGoal',
-    tags: 'receivedTags'
+    tags: 'receivedTags',
+    contract: 'receivedContract'
 };
 
 /** Chemin d’une catégorie de modèle : « Logement › Loyer ». */

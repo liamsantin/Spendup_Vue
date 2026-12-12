@@ -6371,7 +6371,8 @@
             "resume": "Resume",
             "returnToPersonal": "Make personal",
             "search": "Search",
-            "clearSearch": "Clear search"
+            "clearSearch": "Clear search",
+            "send": "Send to a friend"
         },
         "card": {
             "deadline": "Cancel by {date} · today | Cancel by {date} · tomorrow | Cancel by {date} · in {days} days",
@@ -8390,7 +8391,9 @@
                 "avsMonthlyPension": "Estimated monthly AHV pension",
                 "lppCapital": "BVG assets",
                 "lppAnnualPension": "Annual BVG pension",
-                "pillar3aCapital": "Pillar 3a capital"
+                "pillar3aCapital": "Pillar 3a capital",
+                "cancellationDeadline": "Last day to cancel",
+                "nextPossibleEnd": "Next possible end"
             }
         },
         "gaps": {
@@ -8550,7 +8553,8 @@
             "toolResult": {
                 "sent": "You sent a result to {name}.",
                 "received": "{name} sent you a result."
-            }
+            },
+            "contract": { "sent": "You sent a contract template to {name}.", "received": "{name} sent you a contract template." }
         },
         "send": {
             "titleCategory": "Send a category template",
@@ -8587,7 +8591,8 @@
                 "expenseShare": "An expense to share",
                 "savingsGoal": "A savings goal",
                 "tags": "Tags",
-                "toolResult": "A tool result"
+                "toolResult": "A tool result",
+                "contract": "A contract template"
             },
             "tier": "Payee",
             "tierFixed": "Payee: {name}",
@@ -8630,7 +8635,11 @@
             "noTag": "No tag.",
             "toolResultHint": "Sent: the parameters and results shown, for information. They can redo the calculation with their own figures.",
             "warningInfo": "For information: nothing is created on their side.",
-            "warningShare": "Nothing is created until they accept."
+            "warningShare": "Nothing is created until they accept.",
+            "titleContract": "Send a contract template",
+            "contract": "Contract",
+            "noContract": "No contract to send.",
+            "contractHint": "Sent: name, type, provider name, duration, renewal, notice and term. No number, dates, note or documents."
         },
         "actions": {
             "openCategories": "Open my categories",
@@ -8646,7 +8655,8 @@
             "openRecurring": "View the charge",
             "openDebt": "View the debt",
             "openGoal": "View the goal",
-            "openTags": "View my tags"
+            "openTags": "View my tags",
+            "openContract": "View contract"
         },
         "status": {
             "waiting": "Waiting for {name} to answer.",
@@ -8664,7 +8674,8 @@
                 "receivedExpenseShare": "You accepted. The debt is recorded.",
                 "receivedSavingsGoal": "You accepted. The goal is in your goals.",
                 "receivedTags": "You accepted. The tags are added.",
-                "receivedTagsSkipped": "You accepted: you already had these tags."
+                "receivedTagsSkipped": "You accepted: you already had these tags.",
+                "receivedContract": "You accepted. The contract is in your contracts: fill in its dates."
             },
             "refused": {
                 "sent": "{name} declined.",
@@ -8740,6 +8751,12 @@
             "open": "Redo the calculation",
             "sendButton": "Send to a friend",
             "sent": "Result sent."
+        },
+        "contract": {
+            "duration": "Duration: {n} months",
+            "renewal": "Renewal: {n} months",
+            "notice": { "days": "Notice: {n} days", "months": "Notice: {n} months" },
+            "hint": "Accepting creates your own contract, starting today: then enter your dates."
         }
     }
 }

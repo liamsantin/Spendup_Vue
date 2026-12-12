@@ -16,6 +16,7 @@ export const EXCHANGE_KINDS = [
     'savingsGoal',
     'tags',
     'toolResult',
+    'contract',
     'debtReminder',
     'repaymentDeclared',
     'repaymentContested'
@@ -156,6 +157,23 @@ export type ExchangeSavingsGoal = {
     targetDate: string | null;
 };
 
+/**
+ * Modèle de contrat (roadmap Contrats, D8) : ni numéro, ni dates, ni note, ni documents. Le destinataire crée le sien
+ * (début : aujourd’hui) et y saisit ses dates.
+ */
+export type ExchangeContract = {
+    name: string;
+    type: string;
+    tierName: string | null;
+    /** Durée initiale en mois entiers, ou null. */
+    durationMonths: number | null;
+    renewalAuto: boolean;
+    renewalMonths: number | null;
+    noticeValue: number | null;
+    noticeUnit: 'days' | 'months';
+    noticeTerm: string | null;
+};
+
 export type ExchangeTag = { name: string; color: string | null };
 
 export const EXCHANGE_TOOLS = ['taxProvision', 'lamal', 'repayment', 'compoundInterest', 'aids', 'retirement'] as const;
@@ -201,6 +219,7 @@ export type ExchangeEntry = {
     savingsGoal?: ExchangeSavingsGoal | null;
     tags?: ExchangeTag[] | null;
     toolResult?: ExchangeToolResult | null;
+    contract?: ExchangeContract | null;
     /** Ce que l’acceptation a créé chez moi (destinataire seulement). */
     copiedRefPublicId?: string | null;
     /** Je suis le destinataire, l’envoi attend et la paire tient. */
@@ -258,7 +277,8 @@ export type SendExchangeRequest =
       }
     | { recipientUserPublicId: string; kind: 'savingsGoal'; savingsGoalPublicId: string; note?: string | null }
     | { recipientUserPublicId: string; kind: 'tags'; tagPublicIds: string[]; note?: string | null }
-    | { recipientUserPublicId: string; kind: 'toolResult'; toolResult: ExchangeToolResult; note?: string | null };
+    | { recipientUserPublicId: string; kind: 'toolResult'; toolResult: ExchangeToolResult; note?: string | null }
+    | { recipientUserPublicId: string; kind: 'contract'; contractPublicId: string; note?: string | null };
 
 /** Objets qu’on choisit dans la fenêtre d’envoi (un résultat d’outil part depuis l’outil). */
 export const EXCHANGE_SEND_KINDS = [
@@ -271,7 +291,8 @@ export const EXCHANGE_SEND_KINDS = [
     'recurringExpense',
     'expenseShare',
     'savingsGoal',
-    'tags'
+    'tags',
+    'contract'
 ] as const;
 export type ExchangeSendKind = (typeof EXCHANGE_SEND_KINDS)[number];
 

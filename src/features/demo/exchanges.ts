@@ -38,7 +38,43 @@ export type DemoExchangeDeps = {
 };
 
 /** Natures d’envoi de la phase 8. */
-const OBJECT_KINDS = ['importTemplate', 'categorizationRules', 'recurringExpense', 'expenseShare', 'savingsGoal', 'tags', 'toolResult'];
+const OBJECT_KINDS = [
+    'importTemplate',
+    'categorizationRules',
+    'recurringExpense',
+    'expenseShare',
+    'savingsGoal',
+    'tags',
+    'toolResult',
+    'contract'
+];
+
+/** Durée initiale d’un contrat en mois entiers (fin = veille du même jour n mois plus tard), sinon null : comme l’API. */
+export function contractDurationMonths(start: string, end: string | null): number | null {
+    if (!end || end < start) return null;
+    const next = new Date(`${end}T12:00:00Z`);
+    next.setUTCDate(next.getUTCDate() + 1);
+    const from = new Date(`${start}T12:00:00Z`);
+    const months = (next.getUTCFullYear() - from.getUTCFullYear()) * 12 + next.getUTCMonth() - from.getUTCMonth();
+    if (months < 1 || months > 120) return null;
+    return addMonthsIso(start, months) === next.toISOString().slice(0, 10) ? months : null;
+}
+
+/** `yyyy-MM-dd` + n mois, jour borné à la fin du mois (comme `DateOnly.AddMonths`). */
+function addMonthsIso(date: string, months: number): string {
+    const [y, m, d] = date.split('-').map(Number) as [number, number, number];
+    const total = y * 12 + (m - 1) + months;
+    const year = Math.floor(total / 12);
+    const month = (total % 12) + 1;
+    const last = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    return `${year}-${String(month).padStart(2, '0')}-${String(Math.min(d, last)).padStart(2, '0')}`;
+}
+
+function addDaysIso(date: string, days: number): string {
+    const value = new Date(`${date}T12:00:00Z`);
+    value.setUTCDate(value.getUTCDate() + days);
+    return value.toISOString().slice(0, 10);
+}
 
 /** Durée de vie d’une entrée du fil (roadmap Échanges, D7). */
 const RETENTION_DAYS = 30;
@@ -714,6 +750,34 @@ function objectSnapshot(raw: Record<string, unknown>, deps: DemoExchangeDeps): P
             });
             return { kind: 'tags', tags };
         }
+        case 'contract': {
+            const contract = get<{
+                name: string;
+                type: string;
+                tierName: string | null;
+                startDate: string;
+                endDate: string | null;
+                renewalAuto: boolean;
+                renewalMonths: number | null;
+                noticeValue: number | null;
+                noticeUnit: 'days' | 'months';
+                noticeTerm: string | null;
+            }>(`/api/contracts/${encodeURIComponent(String(raw.contractPublicId ?? ''))}`);
+            return {
+                kind: 'contract',
+                contract: {
+                    name: contract.name,
+                    type: contract.type,
+                    tierName: contract.tierName,
+                    durationMonths: contractDurationMonths(contract.startDate, contract.endDate),
+                    renewalAuto: contract.renewalAuto,
+                    renewalMonths: contract.renewalAuto ? contract.renewalMonths : null,
+                    noticeValue: contract.noticeValue,
+                    noticeUnit: contract.noticeUnit,
+                    noticeTerm: contract.noticeTerm
+                }
+            };
+        }
         default: {
             const result = (raw.toolResult ?? null) as Record<string, unknown> | null;
             if (!result) throw new AppError('Le résultat à envoyer est obligatoire.', 400);
@@ -873,6 +937,30 @@ function acceptObject(entry: ExchangeEntry, body: unknown, deps: DemoExchangeDep
                 first ??= post<{ publicId: string }>('/api/tags', { name: tag.name, color: tag.color }).publicId;
             });
             return first;
+        }
+        case 'contract': {
+            const contract = entry.contract;
+            if (!contract) throw missing();
+            const choice = (body ?? {}) as Record<string, unknown>;
+            const startDate =
+                typeof choice.startDate === 'string' && choice.startDate ? choice.startDate : new Date().toISOString().slice(0, 10);
+            const tier = contract.tierName
+                ? demoDb().tiers.find(
+                      (item) => !item.isFamily && item.name.trim().toLowerCase() === contract.tierName!.trim().toLowerCase()
+                  )
+                : null;
+            return post<{ publicId: string }>('/api/contracts', {
+                name: contract.name,
+                type: contract.type,
+                startDate,
+                endDate: contract.durationMonths ? addDaysIso(addMonthsIso(startDate, contract.durationMonths), -1) : null,
+                renewalAuto: contract.renewalAuto,
+                renewalMonths: contract.renewalMonths,
+                noticeValue: contract.noticeValue,
+                noticeUnit: contract.noticeUnit,
+                noticeTerm: contract.noticeTerm,
+                tierPublicId: tier?.publicId ?? null
+            }).publicId;
         }
         default:
             throw new AppError('Cette entrée n’attend pas de réponse.', 400);

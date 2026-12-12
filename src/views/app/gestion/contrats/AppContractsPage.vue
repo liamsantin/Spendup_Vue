@@ -18,6 +18,7 @@ import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
+import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 import ContractDetail from '@/features/contracts/components/ContractDetail.vue';
 import ContractsDirectory from '@/features/contracts/components/ContractsDirectory.vue';
 import ContractCancellationModal from '@/features/contracts/components/modals/ContractCancellationModal.vue';
@@ -42,6 +43,7 @@ const editing = ref<Contract | null>(null);
 const prefill = ref<Partial<ContractFormFields> | null>(null);
 const cancelOpen = ref(false);
 const letterOpen = ref(false);
+const sendOpen = ref(false);
 const confirm = ref<'delete' | 'uncancel' | null>(null);
 const notFound = ref(false);
 const actionError = ref<string | null>(null);
@@ -81,6 +83,8 @@ const menuItems = computed(() => {
     const items: { id: string; label: string; danger?: boolean; onClick: () => void }[] = [];
     // la lettre ne change rien au contrat : tout lecteur peut la préparer (D5)
     if (isContractOpen(c)) items.push({ id: 'letter', label: t('contractsPage.actions.letter'), onClick: () => (letterOpen.value = true) });
+    // modèle sans numéro, dates, note ni documents (D8) : tout lecteur peut l'envoyer
+    items.push({ id: 'send', label: t('contractsPage.actions.send'), onClick: () => (sendOpen.value = true) });
     if (!c.canManage) return items;
     if (isContractOpen(c) && !c.cancellationEffectiveOn) {
         items.push({ id: 'cancel', label: t('contractsPage.actions.cancel'), onClick: () => (cancelOpen.value = true) });
@@ -279,6 +283,7 @@ onMounted(() => void openFromExpense());
         <ContractFormModal v-model="formOpen" :contract="editing" />
         <ContractCancellationModal v-model="cancelOpen" :contract="detail" @letter="openLetterFromCancel" />
         <ContractLetterModal v-model="letterOpen" :contract="detail" />
+        <ExchangeSendModal v-if="detail" v-model="sendOpen" :contract="detail" />
         <AppConfirmationModal
             v-model="confirmOpen"
             :title="confirm === 'delete' ? t('contractsPage.deleteModal.title') : t('contractsPage.uncancelModal.title')"

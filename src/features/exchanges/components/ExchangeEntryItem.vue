@@ -15,6 +15,7 @@ import {
     CategoryIcon,
     FileIcon,
     FileImportIcon,
+    FileTextIcon,
     FilterIcon,
     MailIcon,
     RepeatIcon,
@@ -28,6 +29,7 @@ import { fileSizeParts } from '@/features/files/format';
 import { tierDetailPath } from '@/features/tiers/paths';
 import { budgetDetailPath } from '@/features/budgets/paths';
 import { savingsGoalDetailPath } from '@/features/savings-goals/paths';
+import { contractDetailPath } from '@/features/contracts/paths';
 import { budgetLinePathLabel, exchangeEntryMessageKey, exchangeStatusKey } from '@/features/exchanges/format';
 import { EXCHANGE_ACKS, type ExchangeAcceptChoice, type ExchangeAck, type ExchangeEntry } from '@/features/exchanges/types';
 
@@ -81,6 +83,8 @@ const icon = computed(() => {
             return TagsIcon;
         case 'toolResult':
             return CalculatorIcon;
+        case 'contract':
+            return FileTextIcon;
         default:
             return MailIcon;
     }
@@ -173,6 +177,23 @@ const goalDetail = computed(() => {
     return g.targetDate ? t('exchanges.savingsGoal.targetBy', { amount: target, date: shortDate(g.targetDate) }) : target;
 });
 
+/** Modèle de contrat : type et fournisseur, durée et reconduction, préavis. */
+const contractDetail = computed(() => {
+    const c = props.entry.contract;
+    if (!c) return null;
+    const notice = c.noticeValue != null ? t(`exchanges.contract.notice.${c.noticeUnit}`, { n: c.noticeValue }) : null;
+    return [
+        [t(`contractsPage.types.${c.type}`), c.tierName].filter(Boolean).join(' · '),
+        [
+            c.durationMonths ? t('exchanges.contract.duration', { n: c.durationMonths }) : null,
+            c.renewalAuto && c.renewalMonths ? t('exchanges.contract.renewal', { n: c.renewalMonths }) : null
+        ]
+            .filter(Boolean)
+            .join(' · '),
+        notice ? (c.noticeTerm ? `${notice} · ${t(`contractsPage.noticeTerms.${c.noticeTerm}`)}` : notice) : null
+    ].filter((part): part is string => !!part);
+});
+
 /** Lien vers ce que l’acceptation a créé chez moi. */
 const copiedLink = computed<{ to: string; label: string } | null>(() => {
     const ref = props.entry.copiedRefPublicId;
@@ -198,6 +219,8 @@ const copiedLink = computed<{ to: string; label: string } | null>(() => {
             return { to: savingsGoalDetailPath(ref), label: t('exchanges.actions.openGoal') };
         case 'tags':
             return { to: '/app/gestion/tags', label: t('exchanges.actions.openTags') };
+        case 'contract':
+            return { to: contractDetailPath(ref), label: t('exchanges.actions.openContract') };
         default:
             return null;
     }
@@ -316,6 +339,13 @@ function toggle(value: ExchangeAck) {
                         <p class="bubble__title">{{ entry.savingsGoal.name }}</p>
                         <p class="bubble__hint">{{ goalDetail }}</p>
                         <p v-if="entry.canAccept" class="bubble__hint">{{ t('exchanges.savingsGoal.hint') }}</p>
+                    </template>
+                    <template v-if="entry.contract && contractDetail">
+                        <p class="bubble__title">{{ entry.contract.name }}</p>
+                        <p v-for="part in contractDetail" :key="part" class="bubble__hint">{{ part }}</p>
+                        <p v-if="entry.canAccept" class="bubble__hint" data-test="exchange-contract-hint">
+                            {{ t('exchanges.contract.hint') }}
+                        </p>
                     </template>
                     <ul v-if="entry.tags?.length" class="bubble__tags">
                         <li

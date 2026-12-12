@@ -131,8 +131,8 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">
                             Échanges avec un ami ou un membre de votre foyer : ce que vous vous envoyez (un fichier, une fiche tiers, un
                             modèle de catégories, de budget ou d’import, des règles de catégorisation, des tags, une charge récurrente, un
-                            objectif d’épargne, une dépense à partager, le résultat d’un outil), une note courte facultative, les rappels et
-                            remboursements déclarés d’une dette, et les accusés de lecture
+                            objectif d’épargne, un modèle de contrat, une dépense à partager, le résultat d’un outil), une note courte
+                            facultative, les rappels et remboursements déclarés d’une dette, et les accusés de lecture
                         </li>
                         <li class="mb-2">
                             Proches de confiance de votre dossier pour vos proches : l’adresse e-mail que vous saisissez pour les inviter
@@ -338,14 +338,15 @@ const operator = LEGAL_OPERATOR;
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Dans les échanges, vous pouvez envoyer à un ami ou à un membre de votre foyer une copie d’un fichier, d’une fiche
                         tiers, d’un plan de catégories ou de budgets, d’un modèle d’import, de règles de catégorisation, de tags, d’une
-                        charge récurrente ou d’un objectif d’épargne, le résultat d’un outil pour information, ou lui proposer de partager
-                        une dépense. Il ne reçoit que ce qui est montré à l’envoi : jamais vos soldes, vos comptes ni les champs chiffrés
-                        par votre Coffre ; de vos transactions, seulement le libellé, la date et le montant de la dépense que vous
-                        choisissez de partager ; la note d’une fiche tiers seulement si vous la cochez. Rien n’entre chez lui sans son
-                        accord. Une fois acceptée, la copie lui appartient, comme un document remis en main propre : elle reste chez lui si
-                        vous supprimez l’original ou votre compte. Vous pouvez refuser tout envoi et tout rappel de dette dans Paramètres,
-                        Confidentialité, ou bloquer la personne, ce qui vide le fil des deux côtés. L’e-mail qui annonce un envoi, si vous
-                        l’activez, ne contient ni la note ni le nom du fichier.
+                        charge récurrente ou d’un objectif d’épargne, un modèle de contrat, le résultat d’un outil pour information, ou lui
+                        proposer de partager une dépense. Il ne reçoit que ce qui est montré à l’envoi : jamais vos soldes, vos comptes ni
+                        les champs chiffrés par votre Coffre ; d’un contrat, ni le numéro, ni les dates, ni la note, ni les documents ; de
+                        vos transactions, seulement le libellé, la date et le montant de la dépense que vous choisissez de partager ; la
+                        note d’une fiche tiers seulement si vous la cochez. Rien n’entre chez lui sans son accord. Une fois acceptée, la
+                        copie lui appartient, comme un document remis en main propre : elle reste chez lui si vous supprimez l’original ou
+                        votre compte. Vous pouvez refuser tout envoi et tout rappel de dette dans Paramètres, Confidentialité, ou bloquer la
+                        personne, ce qui vide le fil des deux côtés. L’e-mail qui annonce un envoi, si vous l’activez, ne contient ni la
+                        note ni le nom du fichier.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Si vous désignez des proches de confiance pour votre dossier, chacun reçoit un e-mail d’invitation à l’adresse que

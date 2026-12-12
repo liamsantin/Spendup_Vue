@@ -2,12 +2,14 @@
  * Lecture des entités du compte pour les propositions et les écarts, par les API existantes de chaque module et leurs
  * fonctions de déchiffrement du Coffre (valeurs telles que ces modules les exposent). Chaque source est lue à part : une
  * source en échec est ignorée et sa nature n'entre pas dans `loadedTypes` (ses éléments ne sont pas dits disparus).
- * Sources absentes du front (pas d'API) : contrats (`contract`), lignes fiscales de dons (`taxEntry`).
+ * Les charges liées à un contrat ne sont proposées qu'à travers leur contrat. Source absente du front (pas d'API) : lignes
+ * fiscales de dons (`taxEntry`).
  */
 import { accountsApi } from '@/features/accounts/api';
 import type { Account } from '@/features/accounts/types';
 import { decryptAccountFields } from '@/features/accounts/vault-fields';
 import { assetsApi } from '@/features/assets/api';
+import { contractsApi } from '@/features/contracts/api';
 import { normalizeAsset } from '@/features/assets/format';
 import type { Asset } from '@/features/assets/types';
 import { decryptAssetFields } from '@/features/assets/vault-fields';
@@ -28,6 +30,7 @@ import { TIER_PAGE_SIZE_MAX, type Tier } from '@/features/tiers/types';
 import { decryptTierFields } from '@/features/tiers/vault-fields';
 import { mapAccounts, mapInvestmentPositions } from '@/features/legacy/prefill/map-accounts';
 import { mapAssets } from '@/features/legacy/prefill/map-assets';
+import { coveredExpenseIds, mapContracts } from '@/features/legacy/prefill/map-contracts';
 import { mapLiabilities, mapPersonalLoans, mapSharedDebts } from '@/features/legacy/prefill/map-debts';
 import { mapFiles } from '@/features/legacy/prefill/map-files';
 import { mapRetirementProfile, mapTiers } from '@/features/legacy/prefill/map-people';
@@ -101,7 +104,7 @@ async function readFileKinds() {
  * @param labels Libellés fixes (entités sans nom propre).
  */
 export async function loadLegacyEntities(labels: LegacyPrefillLabels): Promise<LegacyEntityCatalog> {
-    const [accounts, assets, tiers, recurring, files, liabilities, loans, sharedDebts, retirement] = await Promise.all([
+    const [accounts, assets, tiers, recurring, files, liabilities, loans, sharedDebts, retirement, contracts] = await Promise.all([
         readAccounts(),
         readAssets(),
         readTiers(),
@@ -110,7 +113,8 @@ export async function loadLegacyEntities(labels: LegacyPrefillLabels): Promise<L
         attempt(async () => (await liabilitiesApi.list())?.items ?? []),
         attempt(async () => (await personalLoansApi.list())?.items ?? []),
         attempt(async () => (await sharedDebtsApi.list())?.items ?? []),
-        attempt(() => retirementApi.getProfile())
+        attempt(() => retirementApi.getProfile()),
+        attempt(async () => (await contractsApi.list())?.items ?? [])
     ]);
     const positions = accounts ? await readPositions(accounts) : null;
     const kindOf = files ? await readFileKinds() : () => null;
@@ -131,14 +135,17 @@ export async function loadLegacyEntities(labels: LegacyPrefillLabels): Promise<L
     add(['liability'], liabilities && mapLiabilities(liabilities, realEstateIds));
     add(['personalLoan'], loans && mapPersonalLoans(loans));
     add(['sharedDebt'], sharedDebts && mapSharedDebts(sharedDebts));
+    // Sans les contrats, aucune charge n'est dite couverte : elles restent proposées comme avant.
+    const covered = coveredExpenseIds(contracts ?? []);
     add(
         ['insurance', 'leasing', 'recurringExpense'],
         recurring && [
-            ...mapInsurances(recurring, tierNames),
-            ...mapLeasings(recurring, tierNames),
-            ...mapRecurringExpenses(recurring, tierNames)
+            ...mapInsurances(recurring, tierNames, covered),
+            ...mapLeasings(recurring, tierNames, covered),
+            ...mapRecurringExpenses(recurring, tierNames, covered)
         ]
     );
+    add(['contract'], contracts && mapContracts(contracts));
     add(['retirementProfile'], retirement && mapRetirementProfile(retirement, labels.retirementProfile));
     add(['tier'], tiers && mapTiers(tiers));
     add(['file'], files && mapFiles(files, kindOf));

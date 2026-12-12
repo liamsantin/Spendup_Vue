@@ -26,9 +26,11 @@ const DETAIL_KEYS = new Set([
     'avsMonthlyPension',
     'lppCapital',
     'lppAnnualPension',
-    'pillar3aCapital'
+    'pillar3aCapital',
+    'cancellationDeadline',
+    'nextPossibleEnd'
 ]);
-const DATE_KEYS = new Set(['endDate', 'renewalDate', 'dueDate', 'documentDate']);
+const DATE_KEYS = new Set(['endDate', 'renewalDate', 'dueDate', 'documentDate', 'cancellationDeadline', 'nextPossibleEnd']);
 const AMOUNT_KEYS = new Set(['avsMonthlyPension', 'lppCapital', 'lppAnnualPension', 'pillar3aCapital']);
 
 function detailValue(key: string, value: string, t: Translate, locale: string): string {

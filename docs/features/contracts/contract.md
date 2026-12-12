@@ -50,6 +50,11 @@
 - `ContractSuggestionsModal` : liste à cocher (rien de coché d'office, « Tout cocher »), type, fournisseur, montant ; numéro de police et échéance repris pour une assurance. « Créer N contrats » appelle `POST /api/contracts/from-expenses` (`store.createFromExpenses`), puis le préavis se complète sur chaque contrat.
 - Démo : mêmes règles dans `demo/contracts.ts` (`suggestions`, `from-expenses`).
 
+## Intégrations (phase 6)
+
+- **Échanges** : action « Envoyer à un ami » de la fiche (tout lecteur) → `ExchangeSendModal` avec `contract` ; aussi « Un modèle de contrat » dans la fenêtre d'envoi du fil. Part : nom, type, fournisseur, durée, reconduction, préavis, terme (D8). Accepter crée un contrat personnel qui commence le jour même ; lien « Voir le contrat ».
+- **Dossier pour mes proches** : `legacy/prefill/map-contracts.ts` (voir `features/legacy/contract.md`).
+
 ## Mode démo
 
 `src/features/demo/contracts.ts` : quatre contrats (bail en fin de mois, LAMal reconduite, abonnement mobile, salle de sport résiliée), mêmes validations et calculs. Leurs dates ne glissent pas avec la démo (échéances calculées par rapport à aujourd'hui). Le calendrier de la démo affiche leurs repères (`markers`, copie de `ContractSchedule.Markers`). Tests : `src/features/demo/__tests__/contracts.test.ts`.

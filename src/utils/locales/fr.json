@@ -6376,7 +6376,8 @@
             "resume": "Reprendre",
             "returnToPersonal": "Rendre personnel",
             "search": "Rechercher",
-            "clearSearch": "Effacer la recherche"
+            "clearSearch": "Effacer la recherche",
+            "send": "Envoyer à un ami"
         },
         "card": {
             "deadline": "Résilier avant le {date} · aujourd’hui | Résilier avant le {date} · demain | Résilier avant le {date} · dans {days} jours",
@@ -8395,7 +8396,9 @@
                 "avsMonthlyPension": "Rente AVS mensuelle estimée",
                 "lppCapital": "Avoir LPP",
                 "lppAnnualPension": "Rente LPP annuelle",
-                "pillar3aCapital": "Capital 3a"
+                "pillar3aCapital": "Capital 3a",
+                "cancellationDeadline": "Dernier jour pour résilier",
+                "nextPossibleEnd": "Prochaine fin possible"
             }
         },
         "gaps": {
@@ -8555,6 +8558,10 @@
             "toolResult": {
                 "sent": "Vous avez envoyé un résultat à {name}.",
                 "received": "{name} vous a envoyé un résultat."
+            },
+            "contract": {
+                "sent": "Vous avez envoyé un modèle de contrat à {name}.",
+                "received": "{name} vous a envoyé un modèle de contrat."
             }
         },
         "send": {
@@ -8592,7 +8599,8 @@
                 "expenseShare": "Une dépense à partager",
                 "savingsGoal": "Un objectif d’épargne",
                 "tags": "Des tags",
-                "toolResult": "Un résultat d’outil"
+                "toolResult": "Un résultat d’outil",
+                "contract": "Un modèle de contrat"
             },
             "tier": "Tiers",
             "tierFixed": "Tiers : {name}",
@@ -8635,7 +8643,11 @@
             "noTag": "Aucun tag.",
             "toolResultHint": "Part : les paramètres et les résultats affichés, pour information. La personne peut refaire le calcul avec ses chiffres.",
             "warningInfo": "Pour information : rien n’est créé chez la personne.",
-            "warningShare": "Rien n’est créé tant que la personne n’a pas accepté."
+            "warningShare": "Rien n’est créé tant que la personne n’a pas accepté.",
+            "titleContract": "Envoyer un modèle de contrat",
+            "contract": "Contrat",
+            "noContract": "Aucun contrat à envoyer.",
+            "contractHint": "Part : nom, type, nom du fournisseur, durée, reconduction, préavis et terme. Ni numéro, ni dates, ni note, ni documents."
         },
         "actions": {
             "openCategories": "Voir mes catégories",
@@ -8651,7 +8663,8 @@
             "openRecurring": "Voir la charge",
             "openDebt": "Voir la dette",
             "openGoal": "Voir l’objectif",
-            "openTags": "Voir mes tags"
+            "openTags": "Voir mes tags",
+            "openContract": "Voir le contrat"
         },
         "status": {
             "waiting": "En attente de la réponse de {name}.",
@@ -8669,7 +8682,8 @@
                 "receivedExpenseShare": "Vous avez accepté. La dette est enregistrée.",
                 "receivedSavingsGoal": "Vous avez accepté. L’objectif est dans vos objectifs.",
                 "receivedTags": "Vous avez accepté. Les tags sont ajoutés.",
-                "receivedTagsSkipped": "Vous avez accepté : vous aviez déjà ces tags."
+                "receivedTagsSkipped": "Vous avez accepté : vous aviez déjà ces tags.",
+                "receivedContract": "Vous avez accepté. Le contrat est dans vos contrats : complétez ses dates."
             },
             "refused": {
                 "sent": "{name} a refusé.",
@@ -8745,6 +8759,12 @@
             "open": "Refaire le calcul",
             "sendButton": "Envoyer à un ami",
             "sent": "Résultat envoyé."
+        },
+        "contract": {
+            "duration": "Durée : {n} mois",
+            "renewal": "Reconduction : {n} mois",
+            "notice": { "days": "Préavis : {n} jours", "months": "Préavis : {n} mois" },
+            "hint": "Accepter crée votre propre contrat, qui commence aujourd’hui : saisissez ensuite vos dates."
         }
     }
 }

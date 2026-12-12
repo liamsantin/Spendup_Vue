@@ -6396,7 +6396,8 @@
             "resume": "Riprendi",
             "returnToPersonal": "Rendi personale",
             "search": "Cerca",
-            "clearSearch": "Cancella la ricerca"
+            "clearSearch": "Cancella la ricerca",
+            "send": "Inviare a un amico"
         },
         "card": {
             "deadline": "Disdire entro il {date} · oggi | Disdire entro il {date} · domani | Disdire entro il {date} · tra {days} giorni",
@@ -8423,7 +8424,9 @@
                 "avsMonthlyPension": "Rendita AVS mensile stimata",
                 "lppCapital": "Avere LPP",
                 "lppAnnualPension": "Rendita LPP annua",
-                "pillar3aCapital": "Capitale 3a"
+                "pillar3aCapital": "Capitale 3a",
+                "cancellationDeadline": "Ultimo giorno per disdire",
+                "nextPossibleEnd": "Prossima fine possibile"
             }
         },
         "gaps": {
@@ -8583,6 +8586,10 @@
             "toolResult": {
                 "sent": "Ha inviato un risultato a {name}.",
                 "received": "{name} le ha inviato un risultato."
+            },
+            "contract": {
+                "sent": "Ha inviato un modello di contratto a {name}.",
+                "received": "{name} le ha inviato un modello di contratto."
             }
         },
         "send": {
@@ -8620,7 +8627,8 @@
                 "expenseShare": "Una spesa da condividere",
                 "savingsGoal": "Un obiettivo di risparmio",
                 "tags": "Dei tag",
-                "toolResult": "Un risultato di uno strumento"
+                "toolResult": "Un risultato di uno strumento",
+                "contract": "Un modello di contratto"
             },
             "tier": "Controparte",
             "tierFixed": "Controparte: {name}",
@@ -8663,7 +8671,11 @@
             "noTag": "Nessun tag.",
             "toolResultHint": "Vengono inviati i parametri e i risultati mostrati, a titolo informativo. La persona può rifare il calcolo con le proprie cifre.",
             "warningInfo": "A titolo informativo: presso la persona non viene creato nulla.",
-            "warningShare": "Non viene creato nulla finché la persona non accetta."
+            "warningShare": "Non viene creato nulla finché la persona non accetta.",
+            "titleContract": "Inviare un modello di contratto",
+            "contract": "Contratto",
+            "noContract": "Nessun contratto da inviare.",
+            "contractHint": "Parte: nome, tipo, nome del fornitore, durata, rinnovo, preavviso e termine. Né numero, né date, né nota, né documenti."
         },
         "actions": {
             "openCategories": "Apri le mie categorie",
@@ -8679,7 +8691,8 @@
             "openRecurring": "Vedere l’addebito",
             "openDebt": "Vedere il debito",
             "openGoal": "Vedere l’obiettivo",
-            "openTags": "Vedere i miei tag"
+            "openTags": "Vedere i miei tag",
+            "openContract": "Vedi il contratto"
         },
         "status": {
             "waiting": "In attesa della risposta di {name}.",
@@ -8697,7 +8710,8 @@
                 "receivedExpenseShare": "Ha accettato. Il debito è registrato.",
                 "receivedSavingsGoal": "Ha accettato. L’obiettivo è nei suoi obiettivi.",
                 "receivedTags": "Ha accettato. I tag sono aggiunti.",
-                "receivedTagsSkipped": "Ha accettato: aveva già questi tag."
+                "receivedTagsSkipped": "Ha accettato: aveva già questi tag.",
+                "receivedContract": "Ha accettato. Il contratto è nei suoi contratti: completi le date."
             },
             "refused": {
                 "sent": "{name} ha rifiutato.",
@@ -8773,6 +8787,12 @@
             "open": "Rifare il calcolo",
             "sendButton": "Inviare a un amico",
             "sent": "Risultato inviato."
+        },
+        "contract": {
+            "duration": "Durata: {n} mesi",
+            "renewal": "Rinnovo: {n} mesi",
+            "notice": { "days": "Preavviso: {n} giorni", "months": "Preavviso: {n} mesi" },
+            "hint": "Accettare crea il suo contratto, che inizia oggi: inserisca poi le sue date."
         }
     }
 }

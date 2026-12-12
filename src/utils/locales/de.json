@@ -6396,7 +6396,8 @@
             "resume": "Fortsetzen",
             "returnToPersonal": "Persönlich machen",
             "search": "Suchen",
-            "clearSearch": "Suche löschen"
+            "clearSearch": "Suche löschen",
+            "send": "An einen Freund senden"
         },
         "card": {
             "deadline": "Kündigen bis {date} · heute | Kündigen bis {date} · morgen | Kündigen bis {date} · in {days} Tagen",
@@ -8423,7 +8424,9 @@
                 "avsMonthlyPension": "Geschätzte monatliche AHV-Rente",
                 "lppCapital": "BVG-Guthaben",
                 "lppAnnualPension": "Jährliche BVG-Rente",
-                "pillar3aCapital": "Kapital Säule 3a"
+                "pillar3aCapital": "Kapital Säule 3a",
+                "cancellationDeadline": "Letzter Kündigungstag",
+                "nextPossibleEnd": "Nächstes mögliches Ende"
             }
         },
         "gaps": {
@@ -8583,6 +8586,10 @@
             "toolResult": {
                 "sent": "Sie haben {name} ein Ergebnis gesendet.",
                 "received": "{name} hat Ihnen ein Ergebnis gesendet."
+            },
+            "contract": {
+                "sent": "Sie haben {name} eine Vertragsvorlage gesendet.",
+                "received": "{name} hat Ihnen eine Vertragsvorlage gesendet."
             }
         },
         "send": {
@@ -8620,7 +8627,8 @@
                 "expenseShare": "Eine Ausgabe teilen",
                 "savingsGoal": "Ein Sparziel",
                 "tags": "Tags",
-                "toolResult": "Ein Werkzeugergebnis"
+                "toolResult": "Ein Werkzeugergebnis",
+                "contract": "Eine Vertragsvorlage"
             },
             "tier": "Partner",
             "tierFixed": "Partner: {name}",
@@ -8663,7 +8671,11 @@
             "noTag": "Kein Tag.",
             "toolResultHint": "Gesendet werden die angezeigten Parameter und Ergebnisse, zur Information. Die Person kann die Berechnung mit eigenen Zahlen wiederholen.",
             "warningInfo": "Zur Information: Bei der Person wird nichts erstellt.",
-            "warningShare": "Nichts wird erstellt, solange die Person nicht angenommen hat."
+            "warningShare": "Nichts wird erstellt, solange die Person nicht angenommen hat.",
+            "titleContract": "Vertragsvorlage senden",
+            "contract": "Vertrag",
+            "noContract": "Kein Vertrag zum Senden.",
+            "contractHint": "Gesendet werden: Name, Art, Name des Anbieters, Laufzeit, Verlängerung, Kündigungsfrist und Termin. Weder Nummer noch Daten, Notiz oder Dokumente."
         },
         "actions": {
             "openCategories": "Meine Kategorien öffnen",
@@ -8679,7 +8691,8 @@
             "openRecurring": "Belastung ansehen",
             "openDebt": "Schuld ansehen",
             "openGoal": "Ziel ansehen",
-            "openTags": "Meine Tags ansehen"
+            "openTags": "Meine Tags ansehen",
+            "openContract": "Vertrag ansehen"
         },
         "status": {
             "waiting": "Warten auf die Antwort von {name}.",
@@ -8697,7 +8710,8 @@
                 "receivedExpenseShare": "Sie haben angenommen. Die Schuld ist erfasst.",
                 "receivedSavingsGoal": "Sie haben angenommen. Das Ziel ist in Ihren Zielen.",
                 "receivedTags": "Sie haben angenommen. Die Tags sind hinzugefügt.",
-                "receivedTagsSkipped": "Sie haben angenommen: Sie hatten diese Tags bereits."
+                "receivedTagsSkipped": "Sie haben angenommen: Sie hatten diese Tags bereits.",
+                "receivedContract": "Sie haben angenommen. Der Vertrag ist bei Ihren Verträgen: Ergänzen Sie seine Daten."
             },
             "refused": {
                 "sent": "{name} hat abgelehnt.",
@@ -8773,6 +8787,12 @@
             "open": "Berechnung wiederholen",
             "sendButton": "An einen Freund senden",
             "sent": "Ergebnis gesendet."
+        },
+        "contract": {
+            "duration": "Laufzeit: {n} Monate",
+            "renewal": "Verlängerung: {n} Monate",
+            "notice": { "days": "Kündigungsfrist: {n} Tage", "months": "Kündigungsfrist: {n} Monate" },
+            "hint": "Annehmen erstellt Ihren eigenen Vertrag, der heute beginnt: Erfassen Sie danach Ihre Daten."
         }
     }
 }

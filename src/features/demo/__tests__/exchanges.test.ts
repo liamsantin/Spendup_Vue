@@ -3,6 +3,8 @@ import { handleDemoRequest } from '@/features/demo/handle';
 import { demoDb, resetDemoDb } from '@/features/demo/db';
 import type { ExchangeEntry, ExchangePendingList, ExchangeSummary, ExchangeThread } from '@/features/exchanges/types';
 import { uploadDemoFile } from '@/features/demo/files';
+import { contractDurationMonths } from '@/features/demo/exchanges';
+import type { Contract } from '@/features/contracts/types';
 
 /** Roadmap Échanges, phase 2 : fil d’une personne rejoué en mémoire. */
 describe('démo — fil d’échanges', () => {
@@ -298,5 +300,43 @@ describe('démo — fil d’échanges', () => {
                 toolResult: { tool: 'casino', title: 'x', params: [], results: [{ label: 'a', value: 'b' }] }
             })
         ).toThrow(/Outil inconnu/);
+    });
+
+    /** Roadmap Contrats, phase 6 : un contrat part comme modèle (D8), le destinataire saisit ses dates. */
+    it('envoie un contrat comme modèle et l’accepte avec ses propres dates', () => {
+        const source = handleDemoRequest('POST', '/api/contracts', {
+            name: 'Assurance ménage',
+            type: 'assurance',
+            startDate: '2025-01-01',
+            endDate: '2025-12-31',
+            renewalAuto: true,
+            renewalMonths: 12,
+            noticeValue: 3,
+            noticeUnit: 'months',
+            noticeTerm: 'term',
+            contractNumber: 'POL-4242',
+            notes: 'Franchise 200'
+        }) as Contract;
+        const sent = handleDemoRequest('POST', '/api/exchanges', {
+            recipientUserPublicId: 'FRDMARC',
+            kind: 'contract',
+            contractPublicId: source.publicId
+        }) as ExchangeEntry;
+        expect(sent.contract).toMatchObject({ name: 'Assurance ménage', durationMonths: 12, renewalMonths: 12, noticeValue: 3 });
+        expect(JSON.stringify(sent.contract)).not.toMatch(/POL-4242|Franchise|2025/);
+
+        // la même entrée, vue du destinataire
+        const received: ExchangeEntry = { ...sent, publicId: 'EXCTESTCTR', direction: 'received', canAccept: true, canWithdraw: false };
+        demoDb().exchanges.unshift(received);
+        const accepted = handleDemoRequest('POST', '/api/exchanges/EXCTESTCTR/accept', { startDate: '2026-03-01' }) as ExchangeEntry;
+        const copy = handleDemoRequest('GET', `/api/contracts/${accepted.copiedRefPublicId}`) as Contract;
+        expect(copy).toMatchObject({ startDate: '2026-03-01', endDate: '2027-02-28', contractNumber: null, notes: null });
+    });
+
+    it('durée d’un contrat : seulement des mois entiers', () => {
+        expect(contractDurationMonths('2025-01-01', '2025-12-31')).toBe(12);
+        expect(contractDurationMonths('2025-01-31', '2025-02-27')).toBe(1);
+        expect(contractDurationMonths('2025-01-15', '2025-03-01')).toBeNull();
+        expect(contractDurationMonths('2025-01-01', null)).toBeNull();
     });
 });

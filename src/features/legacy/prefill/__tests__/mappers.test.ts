@@ -15,6 +15,8 @@ import { mapLiabilities, mapPersonalLoans, mapSharedDebts } from '@/features/leg
 import { mapFiles } from '@/features/legacy/prefill/map-files';
 import { isLegacyAdvisorTier, mapRetirementProfile, mapTiers, RETIREMENT_PROFILE_ENTITY_ID } from '@/features/legacy/prefill/map-people';
 import { mapInsurances, mapLeasings, mapRecurringExpenses } from '@/features/legacy/prefill/map-recurring';
+import { coveredExpenseIds, mapContracts } from '@/features/legacy/prefill/map-contracts';
+import type { Contract } from '@/features/contracts/types';
 
 const CIPHER = 'enc:v1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 
@@ -297,6 +299,15 @@ describe('charges récurrentes', () => {
             ['RENT', 'property']
         ]);
     });
+
+    it('une charge liée à un contrat reste connue mais n’est plus proposée', () => {
+        const covered = new Set(['INS', 'SUB']);
+        expect(mapInsurances(expenses, tiers, covered)[0]).toMatchObject({ entityPublicId: 'INS', suggested: false });
+        expect(mapRecurringExpenses(expenses, tiers, covered).map((p) => [p.entityPublicId, p.suggested])).toEqual([
+            ['SUB', false],
+            ['RENT', undefined]
+        ]);
+    });
 });
 
 describe('personnes et prévoyance', () => {
@@ -361,5 +372,56 @@ describe('fichiers', () => {
             ['F2', 'originals', false]
         ]);
         expect(proposals[0].snapshot.details).toEqual({ documentDate: '2026-01-31' });
+    });
+});
+
+describe('contrats', () => {
+    const contract = (over: Partial<Contract>) =>
+        ({
+            publicId: 'C',
+            name: 'Contrat',
+            type: 'abonnement',
+            status: 'active',
+            tierName: 'Swisscom',
+            contractNumber: null,
+            cancellationDeadline: '2027-01-31',
+            nextPossibleEnd: '2027-04-30',
+            expenses: [],
+            ...over
+        }) as Contract;
+
+    it('range chaque contrat comme sa charge ; un contrat terminé est connu sans être proposé', () => {
+        const contracts = [
+            contract({
+                publicId: 'INS',
+                type: 'assurance',
+                contractNumber: 'POL-9',
+                expenses: [
+                    { publicId: 'R1', name: 'Prime', amount: 42, currency: 'CHF', frequency: 'mensuel', endDate: null, isActive: true }
+                ]
+            }),
+            contract({ publicId: 'BAIL', type: 'loyer' }),
+            contract({ publicId: 'CAR', type: 'leasing' }),
+            contract({ publicId: 'MOB' }),
+            contract({ publicId: 'OLD', status: 'resilie' })
+        ];
+        const proposals = mapContracts(contracts);
+        expect(proposals.map((p) => [p.entityPublicId, p.section, p.suggested])).toEqual([
+            ['INS', 'insurance', undefined],
+            ['BAIL', 'property', undefined],
+            ['CAR', 'debts', undefined],
+            ['MOB', 'contracts', undefined],
+            ['OLD', 'contracts', false]
+        ]);
+        expect(proposals[0]).toMatchObject({
+            entityType: 'contract',
+            snapshot: expect.objectContaining({
+                institution: 'Swisscom',
+                reference: 'POL-9',
+                amount: 42,
+                details: { cancellationDeadline: '2027-01-31', nextPossibleEnd: '2027-04-30' }
+            })
+        });
+        expect([...coveredExpenseIds(contracts)]).toEqual(['R1']);
     });
 });
