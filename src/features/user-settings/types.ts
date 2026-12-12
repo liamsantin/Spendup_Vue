@@ -31,6 +31,12 @@ export type UserSettings = {
     pushExchange: boolean;
     /** E-mail à la réception d’un envoi. */
     emailExchange: boolean;
+    /** Rappels avant le dernier jour pour résilier un contrat : inbox + temps réel (roadmap Contrats, phase 3). */
+    pushContract: boolean;
+    /** Rappels avant le dernier jour pour résilier un contrat : e-mail. */
+    emailContract: boolean;
+    /** Premier rappel, en jours avant le dernier jour pour résilier, quand le contrat n'en fixe pas (1 à 120). */
+    contractReminderDays: number;
     notificationDigestFrequency: NotificationDigestFrequency;
     idleLogoutMinutes: number | null;
     require2faForSensitiveActions: boolean;
@@ -125,6 +131,9 @@ export const USER_SETTINGS_DEFAULTS: UserSettings = {
     receiveExchangesFrom: 'paired',
     pushExchange: true,
     emailExchange: false,
+    pushContract: true,
+    emailContract: false,
+    contractReminderDays: 30,
     notificationDigestFrequency: 'none',
     idleLogoutMinutes: null,
     require2faForSensitiveActions: false,
@@ -254,6 +263,7 @@ export const DASHBOARD_WIDGETS = [
     'spending',
     'upcoming',
     'calendar',
+    'contracts',
     'accounts',
     'budgets',
     'savings-goals'

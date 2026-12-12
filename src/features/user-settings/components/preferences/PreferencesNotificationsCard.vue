@@ -20,22 +20,41 @@ type SwitchKey =
     | 'emailFinancialAlerts'
     | 'emailCalendar'
     | 'emailExchange'
+    | 'emailContract'
     | 'pushNotifications'
     | 'pushSecurityAlerts'
     | 'pushFriendRequest'
     | 'pushFinancialAlerts'
     | 'pushCalendar'
-    | 'pushExchange';
+    | 'pushExchange'
+    | 'pushContract';
 
-const emailSwitches: SwitchKey[] = ['emailSecurityAlerts', 'emailFriendRequest', 'emailFinancialAlerts', 'emailCalendar', 'emailExchange'];
+const emailSwitches: SwitchKey[] = [
+    'emailSecurityAlerts',
+    'emailFriendRequest',
+    'emailFinancialAlerts',
+    'emailCalendar',
+    'emailExchange',
+    'emailContract'
+];
 const pushSwitches: SwitchKey[] = [
     'pushNotifications',
     'pushSecurityAlerts',
     'pushFriendRequest',
     'pushFinancialAlerts',
     'pushCalendar',
-    'pushExchange'
+    'pushExchange',
+    'pushContract'
 ];
+
+/** Premier rappel de résiliation d'un contrat (roadmap Contrats, phase 3). */
+const CONTRACT_REMINDER_DAYS = [7, 14, 30, 45, 60, 90];
+const contractReminderItems = computed(() =>
+    CONTRACT_REMINDER_DAYS.map((days) => ({
+        title: t('userSettings.notifications.contractReminderDaysItem', { n: days }, days),
+        value: days
+    }))
+);
 
 /** Heures calmes : 22 h → 7 h à l'activation ; désactivées, les deux heures sont nulles. */
 const QUIET_DEFAULT = { start: 22, end: 7 };
@@ -74,6 +93,21 @@ const quietSameHours = computed(() => quietEnabled.value && draft.value.quietHou
                     </div>
                     <AppSwitch :id="`pref-notif-${key}`" v-model="draft[key]" />
                 </div>
+            </div>
+            <div class="su-field">
+                <label class="su-field__label" for="pref-notif-contract-days">{{
+                    t('userSettings.notifications.contractReminderDays')
+                }}</label>
+                <AppSelect
+                    id="pref-notif-contract-days"
+                    v-model="draft.contractReminderDays"
+                    :items="contractReminderItems"
+                    item-title="title"
+                    item-value="value"
+                    :label="t('userSettings.notifications.contractReminderDays')"
+                    hide-details
+                />
+                <p class="su-field__hint">{{ t('userSettings.notifications.contractReminderDaysHint') }}</p>
             </div>
             <div class="su-field">
                 <div class="su-switch-row">

@@ -37,6 +37,8 @@ export type NotificationType =
     | 'recurringPriceIncrease'
     /** Carte qui expire dans les 30 jours (lot 3e). */
     | 'paymentMethodExpiring'
+    /** Dernier jour pour résilier un contrat qui approche (roadmap Contrats, phase 3). */
+    | 'contractCancellationDeadline'
     | 'familyInvitation'
     | 'familyInvitationAnswered'
     | 'familyMemberJoined'

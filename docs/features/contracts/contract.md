@@ -33,6 +33,11 @@
 - Résiliation : envoyée le (aujourd'hui par défaut, jamais future), fin effective (prochaine fin possible par défaut), « Arrêter les charges liées » coché par défaut. Spend.Up n'envoie rien au fournisseur.
 - Fiche d'une charge récurrente : `ContractExpenseBlock` montre son contrat ou propose d'en créer un (préremplissage : nom, type, fournisseur, début, charge liée).
 
+## Rappels et tableau de bord (phase 3)
+
+- Les rappels partent de l'API (notification `contractCancellationDeadline`, lien vers la fiche ; e-mail facultatif). Réglages dans Paramètres > Notifications : `pushContract`, `emailContract`, `contractReminderDays` (7 à 90 jours proposés). Le délai propre à un contrat reste dans son formulaire.
+- Tableau de bord : carte « À résilier bientôt » (`DashboardContractsDeadlineCard`, widget `contracts`, masquable), affichée seulement si un contrat actif a son dernier jour dans les 30 jours (`dueSoonContracts`, 5 lignes au plus).
+
 ## Mode démo
 
 `src/features/demo/contracts.ts` : quatre contrats (bail en fin de mois, LAMal reconduite, abonnement mobile, salle de sport résiliée), mêmes validations et calculs. Leurs dates ne glissent pas avec la démo (échéances calculées par rapport à aujourd'hui). Le calendrier de la démo affiche leurs repères (`markers`, copie de `ContractSchedule.Markers`). Tests : `src/features/demo/__tests__/contracts.test.ts`.

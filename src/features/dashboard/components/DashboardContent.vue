@@ -151,6 +151,7 @@
                 </section>
 
                 <DashboardCalendarCard v-if="showWidget('calendar')" :hide-amounts="hideAmounts" />
+                <DashboardContractsDeadlineCard v-if="showWidget('contracts')" />
 
                 <section v-if="showWidget('accounts')" class="su-section">
                     <header class="su-section__head">
@@ -193,6 +194,7 @@ import { formatAccountBalance, isBalanceHidden, safeAccountColor } from '@/featu
 import type { Account, Currency } from '@/features/accounts/types';
 import { DashboardBudgetsCard } from '@/features/budgets';
 import { DashboardCalendarCard } from '@/features/calendar';
+import { DashboardContractsDeadlineCard } from '@/features/contracts';
 import { BUDGETS_PATHS } from '@/features/budgets/paths';
 import { DashboardSavingsGoalsCard } from '@/features/savings-goals';
 import { SAVINGS_GOALS_PATHS } from '@/features/savings-goals/paths';

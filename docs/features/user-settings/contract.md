@@ -13,7 +13,7 @@
 | Settings API           | `userSettingsApi` → **`fetchWrapper`** — `GET\|PUT\|PATCH /api/settings`                 |
 | Compte / 2FA / devices | via **`useAuthStore` / `authApi`** — pas `userSettingsApi`                               |
 
-Nav sidebar **Confidentialité** → `SETTINGS_PATHS.privacy` (`/app/parametres/confidentialite`). La carte visibilité / demandes d’amis / recherche n’est plus sur Préférences. Elle porte aussi `allowDebtReminders` (défaut vrai ; faux : aucun rappel de dette n’arrive, roadmap Échanges, 2026-12-10) et `receiveExchangesFrom` (`paired` / `nobody`, phase 2). Préférences de notification : `pushExchange` (défaut vrai), `emailExchange` (défaut faux, stocké).
+Nav sidebar **Confidentialité** → `SETTINGS_PATHS.privacy` (`/app/parametres/confidentialite`). La carte visibilité / demandes d’amis / recherche n’est plus sur Préférences. Elle porte aussi `allowDebtReminders` (défaut vrai ; faux : aucun rappel de dette n’arrive, roadmap Échanges, 2026-12-10) et `receiveExchangesFrom` (`paired` / `nobody`, phase 2). Préférences de notification : `pushExchange` (défaut vrai), `emailExchange` (défaut faux, stocké) ; contrats (2026-12-12) : `pushContract` (défaut vrai), `emailContract` (défaut faux), `contractReminderDays` (30, liste 7 à 90).
 
 ## Export de compte (art. 28 LPD)
 

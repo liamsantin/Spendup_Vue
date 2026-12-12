@@ -417,6 +417,9 @@
             "title": "Nächste Fälligkeiten",
             "subtitle": "Ausgaben und Einnahmen der nächsten {days} Tage.",
             "empty": "In den nächsten Tagen ist nichts geplant."
+        },
+        "contracts": {
+            "title": "Bald kündigen"
         }
     },
     "comptesPage": {
@@ -4747,7 +4750,12 @@
                 "weekly": "Wöchentlich"
             },
             "emailExchange": "Austausch: Sendung erhalten",
-            "pushExchange": "Austausch: erhaltene Sendungen und Antworten"
+            "pushExchange": "Austausch: erhaltene Sendungen und Antworten",
+            "emailContract": "Verträge: letzter Kündigungstag (E-Mail)",
+            "pushContract": "Verträge: letzter Kündigungstag (in der App)",
+            "contractReminderDays": "Kündigungserinnerung für Verträge",
+            "contractReminderDaysItem": "{n} Tag vorher | {n} Tag vorher | {n} Tage vorher",
+            "contractReminderDaysHint": "Erste Erinnerung vor dem letzten Kündigungstag, dann eine letzte 7 Tage vorher. Ein Vertrag kann eine eigene Frist festlegen."
         },
         "regional": {
             "title": "Region",
@@ -4797,6 +4805,7 @@
                 "spending": "Ausgaben nach Kategorie",
                 "upcoming": "Nächste Fälligkeiten",
                 "calendar": "Kalender",
+                "contracts": "Bald kündigen",
                 "accounts": "Konten",
                 "budgets": "Budgets",
                 "savings-goals": "Sparziele"

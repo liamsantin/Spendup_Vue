@@ -417,6 +417,9 @@
             "title": "Prossime scadenze",
             "subtitle": "Spese ed entrate dei prossimi {days} giorni.",
             "empty": "Nulla di previsto nei prossimi giorni."
+        },
+        "contracts": {
+            "title": "Da disdire presto"
         }
     },
     "comptesPage": {
@@ -4747,7 +4750,12 @@
                 "weekly": "Settimanale"
             },
             "emailExchange": "Scambi: invio ricevuto",
-            "pushExchange": "Scambi: invii ricevuti e risposte"
+            "pushExchange": "Scambi: invii ricevuti e risposte",
+            "emailContract": "Contratti: ultimo giorno per disdire (e-mail)",
+            "pushContract": "Contratti: ultimo giorno per disdire (in-app)",
+            "contractReminderDays": "Promemoria di disdetta dei contratti",
+            "contractReminderDaysItem": "{n} giorno prima | {n} giorno prima | {n} giorni prima",
+            "contractReminderDaysHint": "Primo promemoria prima dell’ultimo giorno per disdire, poi un ultimo promemoria 7 giorni prima. Un contratto può fissare il proprio termine."
         },
         "regional": {
             "title": "Regione",
@@ -4797,6 +4805,7 @@
                 "spending": "Spese per categoria",
                 "upcoming": "Prossime scadenze",
                 "calendar": "Calendario",
+                "contracts": "Da disdire presto",
                 "accounts": "Conti",
                 "budgets": "Budget",
                 "savings-goals": "Obiettivi di risparmio"

@@ -417,6 +417,9 @@
             "title": "Upcoming payments",
             "subtitle": "Charges and income in the next {days} days.",
             "empty": "Nothing planned in the coming days."
+        },
+        "contracts": {
+            "title": "Cancel soon"
         }
     },
     "comptesPage": {
@@ -4738,7 +4741,12 @@
                 "weekly": "Weekly"
             },
             "emailExchange": "Exchanges: item received",
-            "pushExchange": "Exchanges: items received and replies"
+            "pushExchange": "Exchanges: items received and replies",
+            "emailContract": "Contracts: last day to cancel (email)",
+            "pushContract": "Contracts: last day to cancel (in-app)",
+            "contractReminderDays": "Contract cancellation reminder",
+            "contractReminderDaysItem": "{n} day before | {n} day before | {n} days before",
+            "contractReminderDaysHint": "First reminder before the last day to cancel, then a final reminder 7 days before. A contract can set its own delay."
         },
         "regional": {
             "title": "Regional",
@@ -4788,6 +4796,7 @@
                 "spending": "Spending by category",
                 "upcoming": "Upcoming",
                 "calendar": "Calendar",
+                "contracts": "Cancel soon",
                 "accounts": "Accounts",
                 "budgets": "Budgets",
                 "savings-goals": "Savings goals"

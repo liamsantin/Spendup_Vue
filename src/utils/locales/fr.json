@@ -417,6 +417,9 @@
             "title": "Prochaines échéances",
             "subtitle": "Charges et revenus des {days} prochains jours.",
             "empty": "Rien de prévu dans les prochains jours."
+        },
+        "contracts": {
+            "title": "À résilier bientôt"
         }
     },
     "comptesPage": {
@@ -4743,7 +4746,12 @@
                 "weekly": "Hebdomadaire"
             },
             "emailExchange": "Échanges : envoi reçu",
-            "pushExchange": "Échanges : envois reçus et réponses"
+            "pushExchange": "Échanges : envois reçus et réponses",
+            "emailContract": "Contrats : dernier jour pour résilier (e-mail)",
+            "pushContract": "Contrats : dernier jour pour résilier (in-app)",
+            "contractReminderDays": "Rappel de résiliation des contrats",
+            "contractReminderDaysItem": "{n} jour avant | {n} jour avant | {n} jours avant",
+            "contractReminderDaysHint": "Premier rappel avant le dernier jour pour résilier, puis un dernier rappel 7 jours avant. Un contrat peut fixer son propre délai."
         },
         "regional": {
             "title": "Région",
@@ -4793,6 +4801,7 @@
                 "spending": "Dépenses par catégorie",
                 "upcoming": "Prochaines échéances",
                 "calendar": "Calendrier",
+                "contracts": "À résilier bientôt",
                 "accounts": "Comptes",
                 "budgets": "Budgets",
                 "savings-goals": "Objectifs d’épargne"

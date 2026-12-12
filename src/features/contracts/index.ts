@@ -1,5 +1,7 @@
 export { contractsApi } from '@/features/contracts/api';
 export { useContractsStore } from '@/features/contracts/stores/contracts-store';
+export { default as DashboardContractsDeadlineCard } from '@/features/contracts/components/dashboard/DashboardContractsDeadlineCard.vue';
+export { dueSoonContracts, DASHBOARD_CONTRACT_DAYS } from '@/features/contracts/dashboard';
 export * from '@/features/contracts/types';
 export * from '@/features/contracts/format';
 export * from '@/features/contracts/payload';

@@ -51,6 +51,7 @@ export function createNotificationsNative(state: NotificationsState) {
             !settings.pushFinancialAlerts
         )
             return false;
+        if (type === 'contractCancellationDeadline' && !settings.pushContract) return false;
         if ((type.startsWith('event') || type.startsWith('calendar')) && !settings.pushCalendar) return false;
         // Types finance futurs — coupe le chip / OS notify si désactivé.
         if (type.toLowerCase().includes('financial') && !settings.pushFinancialAlerts) return false;
