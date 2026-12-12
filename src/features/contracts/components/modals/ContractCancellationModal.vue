@@ -15,7 +15,7 @@ import { useContractsStore } from '@/features/contracts/stores/contracts-store';
 import type { Contract } from '@/features/contracts/types';
 
 const props = defineProps<{ modelValue: boolean; contract: Contract | null }>();
-const emit = defineEmits<{ 'update:modelValue': [value: boolean]; saved: [contract: Contract] }>();
+const emit = defineEmits<{ 'update:modelValue': [value: boolean]; saved: [contract: Contract]; letter: [] }>();
 
 const { t, locale } = useI18n();
 const fieldId = useId();
@@ -63,7 +63,12 @@ async function onSave() {
 <template>
     <AppModalBase v-model="open" :title="t('contractsPage.cancel.title')" :subtitle="contract?.name" :max-width="520">
         <AppAlert v-if="error" type="error" class="mb-4" closable @dismiss="error = null">{{ error }}</AppAlert>
-        <p class="contract-cancel__intro">{{ t('contractsPage.cancel.intro') }}</p>
+        <p class="contract-cancel__intro">
+            {{ t('contractsPage.cancel.intro') }}
+            <button type="button" class="su-link contract-cancel__letter" data-test="contract-cancel-letter" @click="emit('letter')">
+                {{ t('contractsPage.cancel.prepareLetter') }}
+            </button>
+        </p>
         <div class="su-field">
             <label class="su-field__label" :for="`${fieldId}-sent`">{{ t('contractsPage.cancel.sentOn') }}</label>
             <AppDatePicker :id="`${fieldId}-sent`" v-model="form.sentOn" />
@@ -103,6 +108,14 @@ async function onSave() {
 
 .su-field {
     margin-bottom: 16px;
+}
+
+.contract-cancel__letter {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
 }
 
 .contract-cancel__switch {

@@ -52,6 +52,7 @@ import {
 } from '@/features/recurring-payments/document-reading';
 import { emptyTierFormFields } from '@/features/tiers/payload';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
+import { useContractsStore } from '@/features/contracts/stores/contracts-store';
 import {
     RECURRING_EXPENSE_FREQUENCIES,
     RECURRING_EXPENSE_SETTLED_DUE_STATUS,
@@ -83,6 +84,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n();
 const tiersStore = useTiersStore();
+const contractsStore = useContractsStore();
 
 // --- Lecture d'un document (lot 4) : QR-facture / facture, police pour une assurance, bail ou avis de hausse pour un
 // loyer (en modification : avis de hausse seulement, qui ajoute un tarif daté). Sur l'appareil seulement.
@@ -215,6 +217,8 @@ const store = useRecurringPaymentsStore();
 
 const isEdit = ref(false);
 const editExpense = ref<RecurringExpense | null>(null);
+/** D1 : une charge d'assurance liée à un contrat lit son numéro de police et ses dates sur le contrat. */
+const insuranceContract = computed(() => (editExpense.value ? contractsStore.findForExpense(editExpense.value.publicId) : null));
 const editIncome = ref<RecurringIncome | null>(null);
 const accountLocked = ref(false);
 const resolvedKind = ref<RecurringKind>('expense');
@@ -513,6 +517,7 @@ watch(
         editIncome.value = template && !isExpenseTemplate(template) ? template : null;
         void categoriesStore.bootstrap();
         void tagsStore.loadList().catch(() => undefined);
+        if (editExpense.value) void contractsStore.loadList().catch(() => undefined);
         void paymentMethodsStore.loadList({
             accountPublicId: props.template?.accountPublicId ?? props.defaultAccountPublicId ?? undefined
         });
@@ -638,6 +643,7 @@ async function onSave() {
                     :field-errors="fieldErrors"
                     :account-locked="accountLocked"
                     :pause-hint="t('recurrencesPage.form.pauseHint')"
+                    :insurance-contract="insuranceContract"
                 />
             </AppModalPanelScroll>
         </template>

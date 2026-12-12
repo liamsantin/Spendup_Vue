@@ -1116,6 +1116,8 @@
                 "premiumSubsidy": "Premium reduction",
                 "franchise": "Deductible",
                 "policyNumber": "Policy number",
+                "contract": "Contract",
+                "contractHint": "Policy number and renewal date come from the contract: edit them there.",
                 "renewalDate": "Renewal",
                 "perPeriodHint": "Per period, before premium reduction.",
                 "subsidyHint": "For information: the planned amount above stays what you pay.",
@@ -6359,6 +6361,7 @@
             "anyDay": "Any time"
         },
         "actions": {
+            "letter": "Prepare the cancellation letter",
             "create": "Add",
             "edit": "Edit",
             "delete": "Delete",
@@ -6381,6 +6384,8 @@
             "perMonth": "{amount} / month"
         },
         "detail": {
+            "documents": "Documents",
+            "documentsPrivate": "On a household contract, each person only sees the documents they added.",
             "title": "Contract",
             "notFound": "This contract no longer exists or is not available to you.",
             "backToList": "Back to contracts",
@@ -6456,6 +6461,7 @@
             }
         },
         "cancel": {
+            "prepareLetter": "Prepare the letter",
             "title": "Record a cancellation",
             "intro": "Record here the cancellation you sent. Spend.Up sends nothing to the provider.",
             "sentOn": "Sent on",
@@ -6463,6 +6469,25 @@
             "effectiveHint": "Earliest possible end under the contract: {date}.",
             "endRecurring": "Stop the linked expenses at the effective end | Stop the linked expense at the effective end | Stop the {count} linked expenses at the effective end",
             "confirm": "Save"
+        },
+        "letter": {
+            "title": "Cancellation letter",
+            "intro": "Complete the letter, then print it or save it as a PDF. Nothing is saved or sent: send it yourself, ideally by registered mail.",
+            "lang": "Letter language",
+            "langs": {
+                "fr": "French",
+                "de": "German",
+                "it": "Italian",
+                "en": "English"
+            },
+            "sender": "Sender",
+            "senderHint": "Your name and full address (postcode and town included).",
+            "recipient": "Recipient",
+            "recipientHint": "The provider’s address, as shown on the contract or the latest bill.",
+            "place": "Place",
+            "effectiveOn": "Desired end date",
+            "effectiveHint": "Empty: “at the earliest possible date”.",
+            "show": "Show the letter"
         },
         "deleteModal": {
             "title": "Delete this contract?",

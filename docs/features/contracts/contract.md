@@ -38,6 +38,12 @@
 - Les rappels partent de l'API (notification `contractCancellationDeadline`, lien vers la fiche ; e-mail facultatif). Réglages dans Paramètres > Notifications : `pushContract`, `emailContract`, `contractReminderDays` (7 à 90 jours proposés). Le délai propre à un contrat reste dans son formulaire.
 - Tableau de bord : carte « À résilier bientôt » (`DashboardContractsDeadlineCard`, widget `contracts`, masquable), affichée seulement si un contrat actif a son dernier jour dans les 30 jours (`dueSoonContracts`, 5 lignes au plus).
 
+## Résiliation et documents (phase 4)
+
+- **Lettre de résiliation** (D5) : action « Préparer la lettre de résiliation » de la fiche (tout lecteur, contrat en cours) et lien dans la modale de résiliation. `letter.ts` compose le texte en FR, DE, IT ou EN (langue de l'interface par défaut, indépendante d'elle) ; `ContractLetterModal` demande expéditeur (prérempli depuis le profil), destinataire (nom du fournisseur ; les tiers n'ont pas d'adresse postale), lieu et fin souhaitée (fin effective ou prochaine fin possible). La lettre s'affiche en A4 dans `LegacyPrintFrame` (« Imprimer / Enregistrer en PDF » du navigateur). Rien n'est enregistré ni envoyé.
+- **Documents** : section « Documents » de la fiche, `EntityAttachmentsPanel` sur `entityAttachmentSource('contract', publicId)`. Sur un contrat du foyer, chacun ne voit que ses pièces. Démo : liste vide, ajout refusé (comme les autres pièces jointes de la démo).
+- **Fiche d'assurance** (D1) : dans le formulaire d'une charge d'assurance liée à un contrat, le numéro de police et le renouvellement sont remplacés par ceux du contrat (lecture seule, lien vers le contrat). Sans contrat, rien ne change.
+
 ## Mode démo
 
 `src/features/demo/contracts.ts` : quatre contrats (bail en fin de mois, LAMal reconduite, abonnement mobile, salle de sport résiliée), mêmes validations et calculs. Leurs dates ne glissent pas avec la démo (échéances calculées par rapport à aujourd'hui). Le calendrier de la démo affiche leurs repères (`markers`, copie de `ContractSchedule.Markers`). Tests : `src/features/demo/__tests__/contracts.test.ts`.

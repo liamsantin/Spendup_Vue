@@ -1116,6 +1116,8 @@
                 "premiumSubsidy": "Prämienverbilligung",
                 "franchise": "Franchise",
                 "policyNumber": "Policennummer",
+                "contract": "Vertrag",
+                "contractHint": "Policennummer und Ablaufdatum stammen aus dem Vertrag: Ändern Sie sie dort.",
                 "renewalDate": "Erneuerung",
                 "perPeriodHint": "Pro Periode, vor Prämienverbilligung.",
                 "subsidyHint": "Hinweis: Der oben geplante Betrag bleibt der Betrag, den Sie bezahlen.",
@@ -6384,6 +6386,7 @@
             "anyDay": "Jederzeit"
         },
         "actions": {
+            "letter": "Kündigungsschreiben vorbereiten",
             "create": "Hinzufügen",
             "edit": "Bearbeiten",
             "delete": "Löschen",
@@ -6406,6 +6409,8 @@
             "perMonth": "{amount} / Monat"
         },
         "detail": {
+            "documents": "Dokumente",
+            "documentsPrivate": "Bei einem Haushaltsvertrag sieht jede Person nur die Dokumente, die sie selbst hinzugefügt hat.",
             "title": "Vertrag",
             "notFound": "Dieser Vertrag existiert nicht mehr oder ist für Sie nicht zugänglich.",
             "backToList": "Zurück zu den Verträgen",
@@ -6481,6 +6486,7 @@
             }
         },
         "cancel": {
+            "prepareLetter": "Kündigungsschreiben vorbereiten",
             "title": "Kündigung erfassen",
             "intro": "Erfassen Sie hier die Kündigung, die Sie versandt haben. Spend.Up sendet nichts an den Anbieter.",
             "sentOn": "Versandt am",
@@ -6488,6 +6494,25 @@
             "effectiveHint": "Frühestmögliches Ende laut Vertrag: {date}.",
             "endRecurring": "Verknüpfte Ausgaben zum tatsächlichen Ende beenden | Verknüpfte Ausgabe zum tatsächlichen Ende beenden | Die {count} verknüpften Ausgaben zum tatsächlichen Ende beenden",
             "confirm": "Speichern"
+        },
+        "letter": {
+            "title": "Kündigungsschreiben",
+            "intro": "Vervollständigen Sie das Schreiben und drucken Sie es aus oder speichern Sie es als PDF. Es wird nichts gespeichert oder versendet: Senden Sie es selbst, am besten eingeschrieben.",
+            "lang": "Sprache des Schreibens",
+            "langs": {
+                "fr": "Französisch",
+                "de": "Deutsch",
+                "it": "Italienisch",
+                "en": "Englisch"
+            },
+            "sender": "Absender",
+            "senderHint": "Ihr Name und Ihre vollständige Adresse (inkl. PLZ und Ort).",
+            "recipient": "Empfänger",
+            "recipientHint": "Adresse des Anbieters, wie sie im Vertrag oder auf der letzten Rechnung steht.",
+            "place": "Ort",
+            "effectiveOn": "Gewünschtes Vertragsende",
+            "effectiveHint": "Leer: «auf den nächstmöglichen Termin».",
+            "show": "Schreiben anzeigen"
         },
         "deleteModal": {
             "title": "Diesen Vertrag löschen?",

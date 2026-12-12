@@ -1116,6 +1116,8 @@
                 "premiumSubsidy": "Riduzione dei premi",
                 "franchise": "Franchigia",
                 "policyNumber": "N. di polizza",
+                "contract": "Contratto",
+                "contractHint": "Numero di polizza e scadenza provengono dal contratto: modificateli dal contratto.",
                 "renewalDate": "Rinnovo",
                 "perPeriodHint": "Per periodo, prima della riduzione dei premi.",
                 "subsidyHint": "Informazione: l'importo previsto sopra resta quello che lei paga.",
@@ -6384,6 +6386,7 @@
             "anyDay": "In qualsiasi momento"
         },
         "actions": {
+            "letter": "Preparare la lettera di disdetta",
             "create": "Aggiungi",
             "edit": "Modifica",
             "delete": "Elimina",
@@ -6406,6 +6409,8 @@
             "perMonth": "{amount} / mese"
         },
         "detail": {
+            "documents": "Documenti",
+            "documentsPrivate": "Su un contratto dell’economia domestica, ognuno vede solo i documenti che ha aggiunto.",
             "title": "Contratto",
             "notFound": "Questo contratto non esiste più o non ti è accessibile.",
             "backToList": "Torna ai contratti",
@@ -6481,6 +6486,7 @@
             }
         },
         "cancel": {
+            "prepareLetter": "Preparare la lettera",
             "title": "Registra una disdetta",
             "intro": "Registra qui la disdetta che hai inviato. Spend.Up non invia nulla al fornitore.",
             "sentOn": "Inviata il",
@@ -6488,6 +6494,25 @@
             "effectiveHint": "Prima fine possibile secondo il contratto: {date}.",
             "endRecurring": "Fermare le spese collegate alla fine effettiva | Fermare la spesa collegata alla fine effettiva | Fermare le {count} spese collegate alla fine effettiva",
             "confirm": "Registra"
+        },
+        "letter": {
+            "title": "Lettera di disdetta",
+            "intro": "Completate la lettera, poi stampatela o salvatela in PDF. Nulla viene salvato né inviato: speditela voi stessi, preferibilmente per raccomandata.",
+            "lang": "Lingua della lettera",
+            "langs": {
+                "fr": "Francese",
+                "de": "Tedesco",
+                "it": "Italiano",
+                "en": "Inglese"
+            },
+            "sender": "Mittente",
+            "senderHint": "Il vostro nome e l’indirizzo completo (NPA e località compresi).",
+            "recipient": "Destinatario",
+            "recipientHint": "Indirizzo del fornitore, come figura sul contratto o sull’ultima fattura.",
+            "place": "Luogo",
+            "effectiveOn": "Fine desiderata",
+            "effectiveHint": "Vuoto: «per la prossima scadenza possibile».",
+            "show": "Mostrare la lettera"
         },
         "deleteModal": {
             "title": "Eliminare questo contratto?",

@@ -21,6 +21,7 @@ import ContractDetail from '@/features/contracts/components/ContractDetail.vue';
 import ContractsDirectory from '@/features/contracts/components/ContractsDirectory.vue';
 import ContractCancellationModal from '@/features/contracts/components/modals/ContractCancellationModal.vue';
 import ContractFormModal from '@/features/contracts/components/modals/ContractFormModal.vue';
+import ContractLetterModal from '@/features/contracts/components/modals/ContractLetterModal.vue';
 import { contractTypeForExpense, isContractOpen, isContractType } from '@/features/contracts/format';
 import { CONTRACTS_PATH, contractDetailPath, contractPublicIdFromPath } from '@/features/contracts/paths';
 import type { ContractFormFields } from '@/features/contracts/payload';
@@ -37,6 +38,7 @@ const formOpen = ref(false);
 const editing = ref<Contract | null>(null);
 const prefill = ref<Partial<ContractFormFields> | null>(null);
 const cancelOpen = ref(false);
+const letterOpen = ref(false);
 const confirm = ref<'delete' | 'uncancel' | null>(null);
 const notFound = ref(false);
 const actionError = ref<string | null>(null);
@@ -72,8 +74,11 @@ async function run(action: () => Promise<unknown>) {
 
 const menuItems = computed(() => {
     const c = detail.value;
-    if (!c || !c.canManage) return [];
+    if (!c) return [];
     const items: { id: string; label: string; danger?: boolean; onClick: () => void }[] = [];
+    // la lettre ne change rien au contrat : tout lecteur peut la préparer (D5)
+    if (isContractOpen(c)) items.push({ id: 'letter', label: t('contractsPage.actions.letter'), onClick: () => (letterOpen.value = true) });
+    if (!c.canManage) return items;
     if (isContractOpen(c) && !c.cancellationEffectiveOn) {
         items.push({ id: 'cancel', label: t('contractsPage.actions.cancel'), onClick: () => (cancelOpen.value = true) });
     }
@@ -104,6 +109,11 @@ const menuItems = computed(() => {
     items.push({ id: 'delete', label: t('contractsPage.actions.delete'), danger: true, onClick: () => (confirm.value = 'delete') });
     return items;
 });
+
+function openLetterFromCancel() {
+    cancelOpen.value = false;
+    letterOpen.value = true;
+}
 
 const confirmOpen = computed({
     get: () => confirm.value !== null,
@@ -242,7 +252,8 @@ onMounted(() => void openFromExpense());
         <ContractDetail v-else :contract-public-id="detailId" @not-found="notFound = true" />
 
         <ContractFormModal v-model="formOpen" :contract="editing" />
-        <ContractCancellationModal v-model="cancelOpen" :contract="detail" />
+        <ContractCancellationModal v-model="cancelOpen" :contract="detail" @letter="openLetterFromCancel" />
+        <ContractLetterModal v-model="letterOpen" :contract="detail" />
         <AppConfirmationModal
             v-model="confirmOpen"
             :title="confirm === 'delete' ? t('contractsPage.deleteModal.title') : t('contractsPage.uncancelModal.title')"

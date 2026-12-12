@@ -32,6 +32,9 @@ import {
 } from '@/features/recurring-payments/types';
 import TagPicker from '@/features/tags/components/forms/TagPicker.vue';
 import TierPicker from '@/features/tiers/components/forms/TierPicker.vue';
+import { formatCalendarDate } from '@/features/contracts/format';
+import { contractDetailPath } from '@/features/contracts/paths';
+import type { Contract } from '@/features/contracts/types';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -73,17 +76,20 @@ const props = withDefaults(
         archivedHint?: string | null;
         pauseHint?: string | null;
         section?: 'template' | 'classification' | 'all';
+        /** Contrat lié à la charge d'assurance (D1) : il porte le numéro de police et les dates, affichés à la place des champs. */
+        insuranceContract?: Contract | null;
     }>(),
     {
         fieldErrors: () => ({}),
         accountLocked: false,
         archivedHint: null,
         pauseHint: null,
-        section: 'all'
+        section: 'all',
+        insuranceContract: null
     }
 );
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const accountsStore = useAccountsStore();
 
 const isExpense = computed(() => props.form.kind === 'expense');
@@ -515,7 +521,23 @@ function openPaymentMethodCreate(name: string) {
                     />
                 </div>
             </div>
-            <div class="recurring-form__row">
+            <div v-if="insuranceContract" class="recurring-form__row" data-test="insurance-contract">
+                <span class="recurring-form__label">{{ t('recurrencesPage.form.insurance.contract') }}</span>
+                <div class="recurring-form__field recurring-form__contract">
+                    <RouterLink :to="contractDetailPath(insuranceContract.publicId)" class="su-link">{{
+                        insuranceContract.name
+                    }}</RouterLink>
+                    <span v-if="insuranceContract.contractNumber"
+                        >{{ t('recurrencesPage.form.insurance.policyNumber') }} : {{ insuranceContract.contractNumber }}</span
+                    >
+                    <span v-if="insuranceContract.termEnd"
+                        >{{ t('recurrencesPage.form.insurance.renewalDate') }} :
+                        {{ formatCalendarDate(insuranceContract.termEnd, locale) }}</span
+                    >
+                    <span class="recurring-form__contract-hint">{{ t('recurrencesPage.form.insurance.contractHint') }}</span>
+                </div>
+            </div>
+            <div v-if="!insuranceContract" class="recurring-form__row">
                 <label class="recurring-form__label" for="rec-form-insurance-policy">{{
                     t('recurrencesPage.form.insurance.policyNumber')
                 }}</label>
@@ -532,7 +554,7 @@ function openPaymentMethodCreate(name: string) {
                     />
                 </div>
             </div>
-            <div class="recurring-form__row">
+            <div v-if="!insuranceContract" class="recurring-form__row">
                 <label :for="`${fieldId}-renewal-date`" class="recurring-form__label">{{
                     t('recurrencesPage.form.insurance.renewalDate')
                 }}</label>
@@ -630,6 +652,18 @@ function openPaymentMethodCreate(name: string) {
 </template>
 
 <style scoped>
+.recurring-form__contract {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+}
+
+.recurring-form__contract-hint {
+    color: var(--gray);
+    font-size: 13px;
+}
+
 .recurring-form__prices {
     display: flex;
     flex-direction: column;

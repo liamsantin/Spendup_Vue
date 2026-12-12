@@ -1116,6 +1116,8 @@
                 "premiumSubsidy": "Réduction de primes",
                 "franchise": "Franchise",
                 "policyNumber": "N° de police",
+                "contract": "Contrat",
+                "contractHint": "Numéro de police et échéance sont lus sur le contrat : modifiez-les depuis le contrat.",
                 "renewalDate": "Renouvellement",
                 "perPeriodHint": "Par période, avant réduction de primes.",
                 "subsidyHint": "Information : le montant prévu ci-dessus reste ce que vous payez.",
@@ -6364,6 +6366,7 @@
             "anyDay": "À tout moment"
         },
         "actions": {
+            "letter": "Préparer la lettre de résiliation",
             "create": "Ajouter",
             "edit": "Modifier",
             "delete": "Supprimer",
@@ -6386,6 +6389,8 @@
             "perMonth": "{amount} / mois"
         },
         "detail": {
+            "documents": "Documents",
+            "documentsPrivate": "Sur un contrat du foyer, chacun ne voit que les documents qu’il a ajoutés.",
             "title": "Contrat",
             "notFound": "Ce contrat n’existe plus ou ne vous est pas accessible.",
             "backToList": "Retour aux contrats",
@@ -6461,6 +6466,7 @@
             }
         },
         "cancel": {
+            "prepareLetter": "Préparer la lettre",
             "title": "Enregistrer une résiliation",
             "intro": "Notez ici la résiliation que vous avez envoyée. Spend.Up n’envoie rien au fournisseur.",
             "sentOn": "Envoyée le",
@@ -6468,6 +6474,25 @@
             "effectiveHint": "Prochaine fin possible selon le contrat : {date}.",
             "endRecurring": "Arrêter la charge liée à la fin effective | Arrêter la charge liée à la fin effective | Arrêter les {count} charges liées à la fin effective",
             "confirm": "Enregistrer"
+        },
+        "letter": {
+            "title": "Lettre de résiliation",
+            "intro": "Complétez la lettre, puis imprimez-la ou enregistrez-la en PDF. Rien n’est enregistré ni envoyé : envoyez-la vous-même, de préférence en recommandé.",
+            "lang": "Langue de la lettre",
+            "langs": {
+                "fr": "Français",
+                "de": "Allemand",
+                "it": "Italien",
+                "en": "Anglais"
+            },
+            "sender": "Expéditeur",
+            "senderHint": "Votre nom et votre adresse complète (NPA et localité compris).",
+            "recipient": "Destinataire",
+            "recipientHint": "Adresse du fournisseur, telle qu’elle figure sur le contrat ou la dernière facture.",
+            "place": "Lieu",
+            "effectiveOn": "Fin souhaitée",
+            "effectiveHint": "Vide : « pour la prochaine échéance possible ».",
+            "show": "Afficher la lettre"
         },
         "deleteModal": {
             "title": "Supprimer ce contrat ?",

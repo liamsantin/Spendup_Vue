@@ -1,8 +1,13 @@
 <script setup lang="ts">
-/** Fiche d'un contrat : les trois dates qui comptent, la fiche, les charges liées. Les actions sont dans la page. */
+/**
+ * Fiche d'un contrat : les trois dates qui comptent, la fiche, les charges liées, les documents (privés à chacun sur un
+ * contrat du foyer). Les actions sont dans la page.
+ */
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import { entityAttachmentSource } from '@/features/attachments/api';
+import EntityAttachmentsPanel from '@/features/attachments/components/EntityAttachmentsPanel.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { formatPlannedAmount } from '@/features/recurring-payments/format';
 import { recurrenceDetailPath } from '@/features/recurring-payments/paths';
@@ -17,6 +22,7 @@ const loading = ref(false);
 const localError = ref<string | null>(null);
 
 const contract = computed(() => store.findByPublicId(props.contractPublicId));
+const documents = computed(() => entityAttachmentSource('contract', props.contractPublicId));
 const date = (value: string | null) => (value ? formatCalendarDate(value, locale.value) : '—');
 
 async function load() {
@@ -154,6 +160,12 @@ const facts = computed(() => {
                     <RouterLink :to="recurrenceDetailPath('income', income.publicId)" class="su-link">{{ income.name }}</RouterLink>
                     <span>{{ formatPlannedAmount(income.amount, income.currency, locale) }}</span>
                 </div>
+            </section>
+
+            <section class="contract-detail__documents" data-test="contract-documents">
+                <h2 class="contract-detail__title">{{ t('contractsPage.detail.documents') }}</h2>
+                <p v-if="contract.isFamily" class="contract-detail__muted">{{ t('contractsPage.detail.documentsPrivate') }}</p>
+                <EntityAttachmentsPanel :source="documents" />
             </section>
 
             <p v-if="contract.notes" class="contract-detail__notes">{{ contract.notes }}</p>
