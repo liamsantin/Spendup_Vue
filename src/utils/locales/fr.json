@@ -6494,6 +6494,17 @@
             "effectiveHint": "Vide : « pour la prochaine échéance possible ».",
             "show": "Afficher la lettre"
         },
+        "suggestions": {
+            "title": "Reprendre mes charges",
+            "intro": "Ces charges n’ont pas encore de contrat. Cochez celles à reprendre : un contrat est créé pour chacune, avec son nom, son fournisseur et sa date de début.",
+            "selectAll": "Tout cocher",
+            "policy": "Police {number}",
+            "termEnd": "échéance {date}",
+            "hint": "Le préavis n’est pas connu : complétez-le ensuite sur chaque contrat pour obtenir le dernier jour pour résilier.",
+            "create": "Créer le contrat | Créer {count} contrats",
+            "banner": "{count} charge n’a pas de contrat. | {count} charges n’ont pas de contrat.",
+            "open": "Les reprendre"
+        },
         "deleteModal": {
             "title": "Supprimer ce contrat ?",
             "body": "Le contrat disparaît de la liste et du calendrier. Ses charges récurrentes restent, sans lien."

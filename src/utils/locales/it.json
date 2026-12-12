@@ -6514,6 +6514,17 @@
             "effectiveHint": "Vuoto: «per la prossima scadenza possibile».",
             "show": "Mostrare la lettera"
         },
+        "suggestions": {
+            "title": "Riprendere le mie spese",
+            "intro": "Queste spese non hanno ancora un contratto. Selezionate quelle da riprendere: per ognuna viene creato un contratto con nome, fornitore e data d’inizio.",
+            "selectAll": "Seleziona tutto",
+            "policy": "Polizza {number}",
+            "termEnd": "scadenza {date}",
+            "hint": "Il preavviso non è noto: completatelo poi su ogni contratto per ottenere l’ultimo giorno per disdire.",
+            "create": "Crea il contratto | Crea {count} contratti",
+            "banner": "{count} spesa non ha un contratto. | {count} spese non hanno un contratto.",
+            "open": "Riprenderle"
+        },
         "deleteModal": {
             "title": "Eliminare questo contratto?",
             "body": "Il contratto scompare dall’elenco e dal calendario. Le sue spese ricorrenti restano, senza collegamento."

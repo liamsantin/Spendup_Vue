@@ -76,6 +76,30 @@ export type Contract = {
 
 export type ContractsListResult = { items: Contract[] };
 
+/** Contrat proposé pour une charge sans contrat (reprise de l'existant, phase 5) ; rien n'est créé sans accord. */
+export type ContractSuggestion = {
+    recurringExpensePublicId: string;
+    name: string;
+    type: ContractType;
+    startDate: string;
+    /** Veille du renouvellement de la fiche d'assurance, sinon `null`. */
+    endDate: string | null;
+    renewalAuto: boolean;
+    /** Numéro de police de la fiche d'assurance. */
+    contractNumber: string | null;
+    tierPublicId: string | null;
+    tierName: string | null;
+    isFamily: boolean;
+    amount: number;
+    currency: string;
+    frequency: string;
+};
+
+export type ContractSuggestionsResult = { items: ContractSuggestion[] };
+
+/** Types de charge repris en phase 5 (les autres se lient à la main depuis le formulaire). */
+export const CONTRACT_SUGGESTION_EXPENSE_TYPES = ['assurance', 'abonnement', 'loyer', 'leasing', 'credit'] as const;
+
 export type ContractPayload = {
     name: string;
     type: ContractType;

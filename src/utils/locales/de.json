@@ -6514,6 +6514,17 @@
             "effectiveHint": "Leer: «auf den nächstmöglichen Termin».",
             "show": "Schreiben anzeigen"
         },
+        "suggestions": {
+            "title": "Meine Ausgaben übernehmen",
+            "intro": "Diese Ausgaben haben noch keinen Vertrag. Wählen Sie die zu übernehmenden aus: Für jede wird ein Vertrag mit Name, Anbieter und Beginn erstellt.",
+            "selectAll": "Alle auswählen",
+            "policy": "Police {number}",
+            "termEnd": "Ablauf {date}",
+            "hint": "Die Kündigungsfrist ist nicht bekannt: Ergänzen Sie sie danach bei jedem Vertrag, um den letzten Kündigungstag zu erhalten.",
+            "create": "Vertrag erstellen | {count} Verträge erstellen",
+            "banner": "{count} Ausgabe hat keinen Vertrag. | {count} Ausgaben haben keinen Vertrag.",
+            "open": "Übernehmen"
+        },
         "deleteModal": {
             "title": "Diesen Vertrag löschen?",
             "body": "Der Vertrag verschwindet aus der Liste und dem Kalender. Seine wiederkehrenden Ausgaben bleiben, ohne Verknüpfung."

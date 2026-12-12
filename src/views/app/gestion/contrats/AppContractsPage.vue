@@ -2,6 +2,7 @@
 /**
  * Page Contrats (Gestion) : liste `/app/gestion/contrats` (onglets en cours / terminés, recherche, type) et fiche
  * `/app/gestion/contrats/:publicId`. `?charge=<publicId>` ouvre la création depuis une charge récurrente.
+ * Bandeau de reprise (phase 5) : charges sans contrat, contrats créés seulement après coche.
  */
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -22,11 +23,13 @@ import ContractsDirectory from '@/features/contracts/components/ContractsDirecto
 import ContractCancellationModal from '@/features/contracts/components/modals/ContractCancellationModal.vue';
 import ContractFormModal from '@/features/contracts/components/modals/ContractFormModal.vue';
 import ContractLetterModal from '@/features/contracts/components/modals/ContractLetterModal.vue';
+import ContractSuggestionsModal from '@/features/contracts/components/modals/ContractSuggestionsModal.vue';
+import { contractsApi } from '@/features/contracts/api';
 import { contractTypeForExpense, isContractOpen, isContractType } from '@/features/contracts/format';
 import { CONTRACTS_PATH, contractDetailPath, contractPublicIdFromPath } from '@/features/contracts/paths';
 import type { ContractFormFields } from '@/features/contracts/payload';
 import { useContractsStore } from '@/features/contracts/stores/contracts-store';
-import { CONTRACT_NAME_MAX, CONTRACT_TYPES, type Contract } from '@/features/contracts/types';
+import { CONTRACT_NAME_MAX, CONTRACT_TYPES, type Contract, type ContractSuggestion } from '@/features/contracts/types';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -181,6 +184,28 @@ function onSaved(contract: Contract) {
     if (!detailId.value) void router.push({ path: contractDetailPath(contract.publicId) });
 }
 
+/* ── reprise de l'existant (phase 5) ── */
+const suggestions = ref<ContractSuggestion[]>([]);
+const suggestionsOpen = ref(false);
+
+async function loadSuggestions() {
+    try {
+        const result = await contractsApi.suggestions();
+        suggestions.value = Array.isArray(result?.items) ? result.items : [];
+    } catch {
+        // bandeau facultatif : la liste des contrats reste utilisable
+        suggestions.value = [];
+    }
+}
+
+watch(
+    () => [detailId.value, store.items.length] as const,
+    ([id]) => {
+        if (!id) void loadSuggestions();
+    },
+    { immediate: true }
+);
+
 /** `?charge=` : création préremplie depuis la fiche d'une charge récurrente. */
 async function openFromExpense() {
     const id = queryString('charge');
@@ -320,6 +345,12 @@ onMounted(() => void openFromExpense());
                 </button>
             </template>
 
+            <div v-if="tab === 'current' && suggestions.length" class="contracts-page__suggest" data-test="contract-suggestions-banner">
+                <span>{{ t('contractsPage.suggestions.banner', { count: suggestions.length }, suggestions.length) }}</span>
+                <button type="button" class="su-link contracts-page__suggest-open" @click="suggestionsOpen = true">
+                    {{ t('contractsPage.suggestions.open') }}
+                </button>
+            </div>
             <ContractsDirectory
                 :tab="tab"
                 :search="queryString('q')"
@@ -329,6 +360,7 @@ onMounted(() => void openFromExpense());
         </AppBoard>
 
         <ContractFormModal v-model="formOpen" :prefill="prefill" @saved="onSaved" />
+        <ContractSuggestionsModal v-model="suggestionsOpen" :suggestions="suggestions" @created="loadSuggestions" />
     </AppPageShell>
 </template>
 
@@ -360,6 +392,28 @@ onMounted(() => void openFromExpense());
 
 .contracts-page__filter :deep(.su-btn > svg) {
     display: none;
+}
+
+.contracts-page__suggest {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin-top: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.contracts-page__suggest-open {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
 }
 
 .contracts-page__menu {

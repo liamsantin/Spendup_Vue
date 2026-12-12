@@ -1,5 +1,5 @@
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
-import type { Contract, ContractCancellationPayload, ContractPayload, ContractsListResult } from './types';
+import type { Contract, ContractCancellationPayload, ContractPayload, ContractsListResult, ContractSuggestionsResult } from './types';
 
 const base = '/api/contracts';
 const one = (publicId: string) => `${base}/${encodeURIComponent(publicId)}`;
@@ -8,6 +8,14 @@ export const contractsApi = {
     /** Contrats personnels et du foyer, triés par l'API (dernier jour pour résilier le plus proche d'abord). */
     list() {
         return fetchWrapper.get(base) as Promise<ContractsListResult>;
+    },
+    /** Charges d'assurance, d'abonnement, de loyer, de leasing ou de crédit sans contrat, avec le contrat proposé. */
+    suggestions() {
+        return fetchWrapper.get(`${base}/suggestions`) as Promise<ContractSuggestionsResult>;
+    },
+    /** Un contrat par charge cochée, tout ou rien. */
+    createFromExpenses(recurringExpensePublicIds: string[]) {
+        return fetchWrapper.post(`${base}/from-expenses`, { recurringExpensePublicIds }) as Promise<ContractsListResult>;
     },
     get(publicId: string) {
         return fetchWrapper.get(one(publicId)) as Promise<Contract>;

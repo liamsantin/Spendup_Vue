@@ -44,6 +44,12 @@
 - **Documents** : section « Documents » de la fiche, `EntityAttachmentsPanel` sur `entityAttachmentSource('contract', publicId)`. Sur un contrat du foyer, chacun ne voit que ses pièces. Démo : liste vide, ajout refusé (comme les autres pièces jointes de la démo).
 - **Fiche d'assurance** (D1) : dans le formulaire d'une charge d'assurance liée à un contrat, le numéro de police et le renouvellement sont remplacés par ceux du contrat (lecture seule, lien vers le contrat). Sans contrat, rien ne change.
 
+## Reprise de l'existant (phase 5)
+
+- Onglet « En cours » de la liste : bandeau « N charges n'ont pas de contrat » si `GET /api/contracts/suggestions` renvoie quelque chose (rechargé à chaque changement du nombre de contrats ; une erreur masque le bandeau).
+- `ContractSuggestionsModal` : liste à cocher (rien de coché d'office, « Tout cocher »), type, fournisseur, montant ; numéro de police et échéance repris pour une assurance. « Créer N contrats » appelle `POST /api/contracts/from-expenses` (`store.createFromExpenses`), puis le préavis se complète sur chaque contrat.
+- Démo : mêmes règles dans `demo/contracts.ts` (`suggestions`, `from-expenses`).
+
 ## Mode démo
 
 `src/features/demo/contracts.ts` : quatre contrats (bail en fin de mois, LAMal reconduite, abonnement mobile, salle de sport résiliée), mêmes validations et calculs. Leurs dates ne glissent pas avec la démo (échéances calculées par rapport à aujourd'hui). Le calendrier de la démo affiche leurs repères (`markers`, copie de `ContractSchedule.Markers`). Tests : `src/features/demo/__tests__/contracts.test.ts`.

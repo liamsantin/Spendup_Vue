@@ -13,8 +13,11 @@ import {
     type ContractNoticeTerm,
     type ContractNoticeUnit,
     type ContractPayload,
-    type ContractType
+    type ContractSuggestion,
+    type ContractType,
+    CONTRACT_SUGGESTION_EXPENSE_TYPES
 } from '@/features/contracts/types';
+import type { RecurringExpense } from '@/features/recurring-payments/types';
 import { AppError } from '@/utils/errors/app-error';
 
 /** Contrat tel qu'enregistré : le lien vers les charges est gardé ici (côté API il est porté par la charge). */
@@ -258,6 +261,73 @@ function cancel(c: DemoContract, body: ContractCancellationPayload | null) {
     }
 }
 
+function addDays(ymd: string, days: number): string {
+    const d = new Date(`${ymd}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.toISOString().slice(0, 10);
+}
+
+/** Même règle que `ContractSuggestionRules` : charge active, sans contrat, d'un type repris. */
+function suggestionOf(e: RecurringExpense, today: string): ContractSuggestion | null {
+    const db = demoDb();
+    const type = String(e.expenseType);
+    if (!(CONTRACT_SUGGESTION_EXPENSE_TYPES as readonly string[]).includes(type)) return null;
+    if (!e.isActive || (e.endDate && e.endDate < today)) return null;
+    if (db.contracts.some((c) => c.expensePublicIds.includes(e.publicId))) return null;
+    const renewal = e.insurance?.renewalDate ?? null;
+    const endDate = renewal && renewal > e.startDate ? addDays(renewal, -1) : null;
+    return {
+        recurringExpensePublicId: e.publicId,
+        name: e.name,
+        type: type as ContractType,
+        startDate: e.startDate,
+        endDate,
+        renewalAuto: endDate !== null,
+        contractNumber: e.insurance?.policyNumber?.trim() || null,
+        tierPublicId: e.tierPublicId ?? null,
+        tierName: e.tierPublicId ? (db.tiers.find((t) => t.publicId === e.tierPublicId)?.name ?? null) : null,
+        isFamily: e.isFamily === true,
+        amount: e.plannedAmount,
+        currency: e.currency,
+        frequency: String(e.frequency)
+    };
+}
+
+function suggestions(today = todayYmd()): ContractSuggestion[] {
+    return demoDb()
+        .recurringExpenses.map((e) => suggestionOf(e, today))
+        .filter((s): s is ContractSuggestion => s !== null)
+        .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function createFromExpenses(body: unknown): Contract[] {
+    const db = demoDb();
+    const raw = (body ?? {}) as { recurringExpensePublicIds?: unknown };
+    const ids = [...new Set(Array.isArray(raw.recurringExpensePublicIds) ? raw.recurringExpensePublicIds.map(String) : [])];
+    if (!ids.length) fail('Aucune charge choisie.');
+    const available = new Map(suggestions().map((s) => [s.recurringExpensePublicId, s]));
+    const picked = ids.map((id) => available.get(id) ?? fail('Cette charge n’est plus proposée pour un contrat.'));
+    const createdAt = new Date().toISOString();
+    const created = picked.map((s) =>
+        base({
+            publicId: createPublicId(),
+            name: s.name,
+            type: s.type,
+            startDate: s.startDate,
+            endDate: s.endDate,
+            renewalAuto: s.renewalAuto,
+            renewalMonths: s.renewalAuto ? 12 : null,
+            contractNumber: s.contractNumber,
+            tierPublicId: s.tierPublicId,
+            isFamily: s.isFamily && !!db.family,
+            expensePublicIds: [s.recurringExpensePublicId],
+            createdAt
+        })
+    );
+    db.contracts.push(...created);
+    return created.map((c) => respond(c));
+}
+
 export function routeContracts(method: string, path: string, body: unknown): Result | null {
     if (!path.startsWith('/api/contracts')) return null;
     const db = demoDb();
@@ -281,6 +351,8 @@ export function routeContracts(method: string, path: string, body: unknown): Res
         return ok(respond(created));
     }
     if (!id) return null;
+    if (id === 'suggestions' && !action && method === 'GET') return ok({ items: suggestions() });
+    if (id === 'from-expenses' && !action && method === 'POST') return ok({ items: createFromExpenses(body) });
 
     const contract = find(id);
     const now = new Date().toISOString();

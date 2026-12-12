@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { demoDb, resetDemoDb } from '@/features/demo/db';
 import { handleDemoRequest } from '@/features/demo/handle';
 import { todayYmd } from '@/features/demo/recurring';
-import type { Contract, ContractsListResult } from '@/features/contracts/types';
+import type { Contract, ContractsListResult, ContractSuggestionsResult } from '@/features/contracts/types';
 import { AppError } from '@/utils/errors/app-error';
 
 const call = <T>(method: string, url: string, body?: unknown) => handleDemoRequest(method, url, body) as T;
@@ -87,5 +87,37 @@ describe('contrats dans le calendrier de la démo', () => {
         const swisscom = items.filter((o) => o.sourceKey === 'contract' && o.entityPublicId === 'CTRSWC1');
         expect(swisscom.map((o) => o.title)).toContain('Dernier jour pour résilier : Abonnement mobile');
         expect(swisscom.every((o) => o.amount === null)).toBe(true);
+    });
+
+    it('reprise : charges sans contrat proposées, fiche d’assurance reprise, création tout ou rien', () => {
+        const { items } = call<ContractSuggestionsResult>('GET', '/api/contracts/suggestions');
+        const ids = items.map((s) => s.recurringExpensePublicId);
+        expect(ids.length).toBeGreaterThan(0);
+        // déjà liées à un contrat de la démo
+        expect(ids).not.toContain('REXSWC1');
+        expect(ids).not.toContain('REXCSS1');
+        expect(items.every((s) => ['assurance', 'abonnement', 'loyer', 'leasing', 'credit'].includes(s.type))).toBe(true);
+
+        call('DELETE', '/api/contracts/CTRLAMA');
+        const lamal = call<ContractSuggestionsResult>('GET', '/api/contracts/suggestions').items.find(
+            (s) => s.recurringExpensePublicId === 'REXCSS1'
+        );
+        const sheet = demoDb().recurringExpenses.find((e) => e.publicId === 'REXCSS1')?.insurance;
+        expect(lamal?.contractNumber).toBe(sheet?.policyNumber);
+        expect(lamal?.renewalAuto).toBe(true);
+        expect(lamal?.endDate && sheet?.renewalDate && lamal.endDate < sheet.renewalDate).toBe(true);
+
+        const count = demoDb().contracts.length;
+        expect(() => call('POST', '/api/contracts/from-expenses', { recurringExpensePublicIds: ['REXCSS1', 'REXSWC1'] })).toThrow(AppError);
+        expect(demoDb().contracts).toHaveLength(count);
+
+        const created = call<ContractsListResult>('POST', '/api/contracts/from-expenses', { recurringExpensePublicIds: ['REXCSS1'] }).items;
+        expect(created).toHaveLength(1);
+        expect(created[0].type).toBe('assurance');
+        expect(created[0].contractNumber).toBe(sheet?.policyNumber);
+        expect(created[0].expenses.map((e) => e.publicId)).toEqual(['REXCSS1']);
+        expect(
+            call<ContractSuggestionsResult>('GET', '/api/contracts/suggestions').items.some((s) => s.recurringExpensePublicId === 'REXCSS1')
+        ).toBe(false);
     });
 });

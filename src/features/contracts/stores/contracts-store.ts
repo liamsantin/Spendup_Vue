@@ -137,6 +137,29 @@ export const useContractsStore = defineStore('contracts', () => {
         }
     }
 
+    /** Reprise de l'existant : crée les contrats des charges cochées et les ajoute à la liste. */
+    async function createFromExpenses(expensePublicIds: string[]): Promise<Contract[]> {
+        actingDepth += 1;
+        acting.value = true;
+        clearError();
+        try {
+            const result = await contractsApi.createFromExpenses(expensePublicIds);
+            const created = (Array.isArray(result?.items) ? result.items : []).map(normalizeContract);
+            for (const contract of created) {
+                upsert(contract);
+                remember(contract.publicId);
+            }
+            return created;
+        } catch (e: unknown) {
+            const err = AppError.fromUnknown(e);
+            error.value = err.message;
+            throw err;
+        } finally {
+            actingDepth = Math.max(0, actingDepth - 1);
+            acting.value = actingDepth > 0;
+        }
+    }
+
     const createContract = (body: ContractPayload) => act(null, () => contractsApi.create(body)) as Promise<Contract>;
     const updateContract = (id: string, body: ContractPayload) => act(id, () => contractsApi.update(id, body)) as Promise<Contract>;
     const deleteContract = (id: string) => act(id, () => contractsApi.remove(id)) as Promise<void>;
@@ -198,6 +221,7 @@ export const useContractsStore = defineStore('contracts', () => {
         loadList,
         fetchContract,
         createContract,
+        createFromExpenses,
         updateContract,
         deleteContract,
         cancelContract,

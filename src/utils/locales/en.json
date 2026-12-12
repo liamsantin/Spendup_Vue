@@ -6489,6 +6489,17 @@
             "effectiveHint": "Empty: “at the earliest possible date”.",
             "show": "Show the letter"
         },
+        "suggestions": {
+            "title": "Take over my expenses",
+            "intro": "These expenses do not have a contract yet. Tick the ones to take over: a contract is created for each, with its name, provider and start date.",
+            "selectAll": "Select all",
+            "policy": "Policy {number}",
+            "termEnd": "term ends {date}",
+            "hint": "The notice period is not known: add it afterwards on each contract to get the last day to cancel.",
+            "create": "Create the contract | Create {count} contracts",
+            "banner": "{count} expense has no contract. | {count} expenses have no contract.",
+            "open": "Take them over"
+        },
         "deleteModal": {
             "title": "Delete this contract?",
             "body": "The contract leaves the list and the calendar. Its recurring expenses stay, unlinked."
