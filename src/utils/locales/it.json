@@ -6541,7 +6541,8 @@
             "label": "Contratto:",
             "deadline": "disdire entro il {date}",
             "endsOn": "fine il {date}",
-            "create": "Segui il contratto di questa spesa (preavviso, ultimo giorno per disdire)"
+            "create": "Segui il contratto di questa spesa (preavviso, ultimo giorno per disdire)",
+            "createIncome": "Seguire il contratto di questa entrata (preavviso, ultimo giorno per disdire)"
         },
         "errors": {
             "notFound": "Contratto non trovato."

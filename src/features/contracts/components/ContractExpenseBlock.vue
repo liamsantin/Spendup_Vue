@@ -1,18 +1,22 @@
 <script setup lang="ts">
-/** Sur la fiche d'une charge récurrente : son contrat (dernier jour pour résilier) ou un lien pour en créer un. */
+/** Sur la fiche d'une charge ou d'un revenu récurrent : son contrat (dernier jour pour résilier) ou un lien pour en créer un. */
 import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatCalendarDate } from '@/features/contracts/format';
 import { CONTRACTS_PATH, contractDetailPath } from '@/features/contracts/paths';
 import { useContractsStore } from '@/features/contracts/stores/contracts-store';
 
-const props = defineProps<{ expensePublicId: string }>();
+const props = defineProps<{ expensePublicId?: string; incomePublicId?: string }>();
 const { t, locale } = useI18n();
 const store = useContractsStore();
 
 onMounted(() => void store.loadList().catch(() => undefined));
 
-const contract = computed(() => store.findForExpense(props.expensePublicId));
+const contract = computed(() =>
+    props.incomePublicId ? store.findForIncome(props.incomePublicId) : store.findForExpense(props.expensePublicId)
+);
+/** `?charge=` ou `?revenu=` : création préremplie sur la page des contrats. */
+const createQuery = computed(() => (props.incomePublicId ? { revenu: props.incomePublicId } : { charge: props.expensePublicId ?? '' }));
 const line = computed(() => {
     const c = contract.value;
     if (!c) return null;
@@ -31,8 +35,8 @@ const line = computed(() => {
             <RouterLink :to="contractDetailPath(contract.publicId)" class="su-link">{{ contract.name }}</RouterLink>
             <span class="contract-expense-block__line">{{ line }}</span>
         </template>
-        <RouterLink v-else :to="{ path: CONTRACTS_PATH, query: { charge: expensePublicId } }" class="su-link">
-            {{ t('contractsPage.expenseBlock.create') }}
+        <RouterLink v-else :to="{ path: CONTRACTS_PATH, query: createQuery }" class="su-link">
+            {{ incomePublicId ? t('contractsPage.expenseBlock.createIncome') : t('contractsPage.expenseBlock.create') }}
         </RouterLink>
     </div>
 </template>

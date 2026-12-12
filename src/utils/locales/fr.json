@@ -6521,7 +6521,8 @@
             "label": "Contrat :",
             "deadline": "résilier avant le {date}",
             "endsOn": "fin le {date}",
-            "create": "Suivre le contrat de cette charge (préavis, dernier jour pour résilier)"
+            "create": "Suivre le contrat de cette charge (préavis, dernier jour pour résilier)",
+            "createIncome": "Suivre le contrat de ce revenu (préavis, dernier jour pour résilier)"
         },
         "errors": {
             "notFound": "Contrat introuvable."

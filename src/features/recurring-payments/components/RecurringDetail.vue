@@ -420,6 +420,7 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
                 <p v-if="template.notes" class="recurring-detail__notes">{{ template.notes }}</p>
 
                 <ContractExpenseBlock v-if="kind === 'expense'" :expense-public-id="template.publicId" />
+                <ContractExpenseBlock v-else :income-public-id="template.publicId" />
 
                 <p v-if="isBasicHealthInsurance" class="recurring-detail__notes">
                     <RouterLink :to="LAMAL_COMPARISON_PATH" class="su-link">{{ t('recurrencesPage.detail.compareLamal') }}</RouterLink>

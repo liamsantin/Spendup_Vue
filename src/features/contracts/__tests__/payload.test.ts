@@ -6,7 +6,7 @@ import {
     emptyContractFormFields,
     isContractFormDirty
 } from '@/features/contracts/payload';
-import { compareContracts, contractTypeForExpense, deadlineTone, monthlyCostOf } from '@/features/contracts/format';
+import { compareContracts, contractTypeForExpense, contractTypeForIncome, deadlineTone, monthlyCostOf } from '@/features/contracts/format';
 import { contractDetailPath, contractPublicIdFromPath } from '@/features/contracts/paths';
 import type { Contract } from '@/features/contracts/types';
 import { idsFromPath } from '@/layouts/shell/composables/useShellNav';
@@ -144,6 +144,8 @@ describe('format', () => {
         ).toEqual({ amount: 89.9, currency: 'CHF' });
         expect(contractTypeForExpense('loyer')).toBe('loyer');
         expect(contractTypeForExpense('impot')).toBe('other');
+        expect(contractTypeForIncome('loyerEncaisse')).toBe('loyer');
+        expect(contractTypeForIncome('salaire')).toBe('other');
         expect(contractPublicIdFromPath(contractDetailPath('ABC'))).toBe('ABC');
         expect(contractPublicIdFromPath('/app/gestion/contrats')).toBeNull();
         expect(idsFromPath('/app/gestion/contrats/ABC')).toEqual({ openId: 'gestion', activeId: 'contracts' });

@@ -51,6 +51,12 @@ export const useContractsStore = defineStore('contracts', () => {
         return items.value.find((item) => item.expenses.some((e) => e.publicId === id)) ?? null;
     }
 
+    function findForIncome(incomePublicId: string | null | undefined): Contract | null {
+        const id = incomePublicId?.trim();
+        if (!id) return null;
+        return items.value.find((item) => item.incomes.some((i) => i.publicId === id)) ?? null;
+    }
+
     function remember(publicId: string) {
         const previous = recentMutations.get(publicId);
         if (previous) clearTimeout(previous);
@@ -218,6 +224,7 @@ export const useContractsStore = defineStore('contracts', () => {
         clearError,
         findByPublicId,
         findForExpense,
+        findForIncome,
         loadList,
         fetchContract,
         createContract,

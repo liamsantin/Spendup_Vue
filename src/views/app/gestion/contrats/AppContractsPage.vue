@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * Page Contrats (Gestion) : liste `/app/gestion/contrats` (onglets en cours / terminés, recherche, type) et fiche
- * `/app/gestion/contrats/:publicId`. `?charge=<publicId>` ouvre la création depuis une charge récurrente.
+ * `/app/gestion/contrats/:publicId`. `?charge=<publicId>` (ou `?revenu=<publicId>`) ouvre la création depuis une charge
+ * (ou un revenu) récurrente.
  * Bandeau de reprise (phase 5) : charges sans contrat, contrats créés seulement après coche.
  */
 import { computed, onMounted, ref, watch } from 'vue';
@@ -26,7 +27,7 @@ import ContractFormModal from '@/features/contracts/components/modals/ContractFo
 import ContractLetterModal from '@/features/contracts/components/modals/ContractLetterModal.vue';
 import ContractSuggestionsModal from '@/features/contracts/components/modals/ContractSuggestionsModal.vue';
 import { contractsApi } from '@/features/contracts/api';
-import { contractTypeForExpense, isContractOpen, isContractType } from '@/features/contracts/format';
+import { contractTypeForExpense, contractTypeForIncome, isContractOpen, isContractType } from '@/features/contracts/format';
 import { CONTRACTS_PATH, contractDetailPath, contractPublicIdFromPath } from '@/features/contracts/paths';
 import type { ContractFormFields } from '@/features/contracts/payload';
 import { useContractsStore } from '@/features/contracts/stores/contracts-store';
@@ -228,7 +229,25 @@ async function openFromExpense() {
     });
 }
 
-onMounted(() => void openFromExpense());
+/** `?revenu=` : création préremplie depuis la fiche d'un revenu récurrent. */
+async function openFromIncome() {
+    const id = queryString('revenu');
+    if (!id) return;
+    if (!recurringStore.initializedIncomes) await recurringStore.loadIncomes().catch(() => undefined);
+    const income = recurringStore.incomes.find((i) => i.publicId === id);
+    patchQuery({});
+    if (!income) return;
+    openCreate({
+        name: income.name,
+        type: contractTypeForIncome(income.incomeType),
+        tierPublicId: income.tierPublicId ?? '',
+        startDate: income.startDate,
+        incomePublicIds: [income.publicId],
+        family: income.isFamily === true
+    });
+}
+
+onMounted(() => void (queryString('revenu') ? openFromIncome() : openFromExpense()));
 </script>
 
 <template>

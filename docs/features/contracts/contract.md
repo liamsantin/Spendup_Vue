@@ -6,14 +6,14 @@
 
 ## Boundaries
 
-| Couche   | Détail                                                                                                                                                                                         |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Route    | `/app/gestion/contrats` (liste, `?tab=termines`, `?q=`, `?type=`) et `/app/gestion/contrats/:publicId` (fiche). `?charge=<id>` ouvre la création depuis une charge récurrente. Ouverte en démo |
-| Nav      | Sidebar **Gestion** → **Contrats**                                                                                                                                                             |
-| Store    | `useContractsStore` : une seule liste en mémoire (peu de contrats), filtres et tri côté front, `findForExpense`                                                                                |
-| API      | `contractsApi` via **`fetchWrapper`**                                                                                                                                                          |
-| Droits   | Personnel, ou du foyer (`family: true` à la création, propriétaire ou admin). `canManage` faux = lecture seule (pas de bouton Modifier ni de menu)                                             |
-| Realtime | `contractChanged` (acteur inclus, membres du foyer) : l'écho de sa propre action est ignoré 2,5 s, sinon refetch du contrat                                                                    |
+| Couche   | Détail                                                                                                                                                                                                                                    |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Route    | `/app/gestion/contrats` (liste, `?tab=termines`, `?q=`, `?type=`) et `/app/gestion/contrats/:publicId` (fiche). `?charge=<id>` ouvre la création depuis une charge récurrente, `?revenu=<id>` depuis un revenu récurrent. Ouverte en démo |
+| Nav      | Sidebar **Gestion** → **Contrats**                                                                                                                                                                                                        |
+| Store    | `useContractsStore` : une seule liste en mémoire (peu de contrats), filtres et tri côté front, `findForExpense`                                                                                                                           |
+| API      | `contractsApi` via **`fetchWrapper`**                                                                                                                                                                                                     |
+| Droits   | Personnel, ou du foyer (`family: true` à la création, propriétaire ou admin). `canManage` faux = lecture seule (pas de bouton Modifier ni de menu)                                                                                        |
+| Realtime | `contractChanged` (acteur inclus, membres du foyer) : l'écho de sa propre action est ignoré 2,5 s, sinon refetch du contrat                                                                                                               |
 
 ## HTTP
 
@@ -31,7 +31,7 @@
 - **L'argent reste dans les charges** (D3, D10) : un contrat liste ses charges liées (`recurringExpensePublicIds`), une charge n'a qu'un contrat. Le coût affiché est un total mensuel indicatif des charges actives. Le formulaire propose aussi les revenus récurrents du même périmètre, libres ou déjà liés à ce contrat (`recurringIncomePublicIds`, un revenu n'a qu'un contrat ; depuis le 2026-12-12) : par exemple une sous-location ou un remboursement. La résiliation n'arrête que les charges.
 - Liste : onglets **En cours** (actif, suspendu) / **Terminés** (résilié, expiré). En cours : section « À résilier bientôt » (dernier jour dans 60 jours, `CONTRACT_SOON_DAYS`), ton rouge sous 14 jours.
 - Résiliation : envoyée le (aujourd'hui par défaut, jamais future), fin effective (prochaine fin possible par défaut), « Arrêter les charges liées » coché par défaut. Spend.Up n'envoie rien au fournisseur.
-- Fiche d'une charge récurrente : `ContractExpenseBlock` montre son contrat ou propose d'en créer un (préremplissage : nom, type, fournisseur, début, charge liée).
+- Fiche d'une charge récurrente : `ContractExpenseBlock` montre son contrat ou propose d'en créer un (préremplissage : nom, type, fournisseur, début, charge liée). Même bloc sur la fiche d'un revenu récurrent (depuis le 2026-12-12) : son contrat, ou « Suivre le contrat de ce revenu » (type « Bail » pour un loyer encaissé, sinon « Autre » ; revenu lié).
 
 ## Rappels et tableau de bord (phase 3)
 

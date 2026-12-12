@@ -100,3 +100,8 @@ export function contractTypeForExpense(expenseType: string | null | undefined): 
     if (expenseType === 'leasing' || expenseType === 'credit' || expenseType === 'service') return expenseType;
     return 'other';
 }
+
+/** Type de contrat proposé pour un revenu récurrent (création depuis un revenu) : un loyer encaissé relève d'un bail. */
+export function contractTypeForIncome(incomeType: string | null | undefined): ContractType {
+    return incomeType === 'loyerEncaisse' ? 'loyer' : 'other';
+}

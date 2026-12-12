@@ -6516,7 +6516,8 @@
             "label": "Contract:",
             "deadline": "cancel by {date}",
             "endsOn": "ends {date}",
-            "create": "Track this expense’s contract (notice, last day to cancel)"
+            "create": "Track this expense’s contract (notice, last day to cancel)",
+            "createIncome": "Track the contract behind this income (notice, last day to cancel)"
         },
         "errors": {
             "notFound": "Contract not found."
