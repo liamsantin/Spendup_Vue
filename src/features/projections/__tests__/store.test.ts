@@ -6,6 +6,7 @@ vi.mock('@/features/projections/api', () => ({
         updateLine: vi.fn(async () => ({ publicId: 'P1' })),
         addLine: vi.fn(async () => ({ publicId: 'P1' })),
         duplicate: vi.fn(async () => ({ publicId: 'P2' })),
+        create: vi.fn(async () => ({ publicId: 'P3' })),
         captureStartBalance: vi.fn(async () => ({ publicId: 'P1' })),
         importLines: vi.fn(async () => ({ publicId: 'P1' }))
     }
@@ -14,6 +15,7 @@ vi.mock('@/features/projections/api', () => ({
 import { projectionsApi } from '@/features/projections/api';
 import { useProjectionsStore } from '@/features/projections/stores/projections-store';
 import type { ProjectionLine } from '@/features/projections/types';
+import { AppError } from '@/utils/errors/app-error';
 
 const loyer: ProjectionLine = {
     publicId: 'loy',
@@ -68,5 +70,22 @@ describe('useProjectionsStore (phase 4)', () => {
         expect(projectionsApi.importLines).toHaveBeenCalledWith('P1', { recurringExpensePublicIds: ['R1'], recurringIncomePublicIds: [] });
         expect(store.detail?.publicId).toBe('P1');
         expect(store.acting).toBe(false);
+    });
+
+    it('offre (D10) : un refus PLAN_REQUIRED à la création est retenu, puis effacé par la création suivante', async () => {
+        const store = useProjectionsStore();
+        const refusal = new AppError('Les projections font partie des Outils.', 403, 'PLAN_REQUIRED', {
+            featureCode: 'tools',
+            requiredPlanCode: 'solo'
+        });
+        vi.mocked(projectionsApi.create).mockRejectedValueOnce(refusal);
+        await expect(store.create({ name: 'X', horizonMonths: 6 })).rejects.toBe(refusal);
+        expect(store.planRequired).toEqual({ featureCode: 'tools', requiredPlanCode: 'solo' });
+
+        await store.create({ name: 'X', horizonMonths: 6 });
+        expect(store.planRequired).toBeNull();
+        vi.mocked(projectionsApi.duplicate).mockRejectedValueOnce(new AppError('Autre', 400));
+        await expect(store.duplicate('P1')).rejects.toThrow('Autre');
+        expect(store.planRequired).toBeNull();
     });
 });

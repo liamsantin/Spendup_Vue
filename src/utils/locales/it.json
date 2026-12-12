@@ -2005,6 +2005,9 @@
         "estimateNote": "Ipotesi, non una promessa: nessun rendimento è garantito. Non è né una previsione né una consulenza in investimenti."
     },
     "projections": {
+        "plan": {
+            "feature": "Creare una proiezione"
+        },
         "title": "Proiezioni",
         "subtitle": "Il tuo saldo nei prossimi mesi, secondo le tue ipotesi",
         "loading": "Caricamento…",

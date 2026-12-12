@@ -34,6 +34,7 @@ const OPEN_DEMO_PATHS = new Set([
     'gestion/contrats/:publicId?',
     'planning/budgets/:publicId?',
     'planning/objectifs/:publicId?',
+    'planning/projections/:publicId?',
     'planning/dossier-proches',
     'patrimoine',
     'patrimoine/actifs/:publicId?',

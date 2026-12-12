@@ -157,7 +157,9 @@ async function submit() {
         open.value = false;
         emit('created', created);
     } catch (e: unknown) {
-        error.value = getErrorMessage(e);
+        // refus faute d'offre (D10) : la page affiche l'invitation à l'offre
+        if (store.planRequired) open.value = false;
+        else error.value = getErrorMessage(e);
     }
 }
 </script>

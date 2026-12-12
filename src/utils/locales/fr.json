@@ -2005,6 +2005,9 @@
         "estimateNote": "Hypothèse, pas une promesse : aucun rendement n’est garanti. Ce n’est ni une prévision ni un conseil en placement."
     },
     "projections": {
+        "plan": {
+            "feature": "Créer une projection"
+        },
         "title": "Projections",
         "subtitle": "Ton solde sur les mois à venir, selon tes hypothèses",
         "loading": "Chargement…",

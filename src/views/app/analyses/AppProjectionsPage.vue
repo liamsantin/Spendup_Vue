@@ -15,6 +15,7 @@ import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
 import ProjectionCaptureModal from '@/features/projections/components/ProjectionCaptureModal.vue';
 import ProjectionCard from '@/features/projections/components/ProjectionCard.vue';
 import ProjectionCreateModal from '@/features/projections/components/ProjectionCreateModal.vue';
+import PlanUpsell from '@/features/subscription/components/PlanUpsell.vue';
 import ProjectionDetailView from '@/features/projections/components/ProjectionDetailView.vue';
 import ProjectionEditModal from '@/features/projections/components/ProjectionEditModal.vue';
 import ProjectionImportModal from '@/features/projections/components/ProjectionImportModal.vue';
@@ -133,7 +134,8 @@ async function run(action: () => Promise<unknown>) {
     try {
         await action();
     } catch (e: unknown) {
-        actionError.value = getErrorMessage(e);
+        // refus faute d'offre : l'invitation à l'offre remplace le message d'erreur
+        if (!store.planRequired) actionError.value = getErrorMessage(e);
     }
 }
 
@@ -191,6 +193,14 @@ const quotaReached = computed(() => store.items.length >= PROJECTION_MAX_SAVED);
             </v-menu>
         </template>
 
+        <PlanUpsell
+            v-if="store.planRequired"
+            compact
+            data-test="projections-plan-upsell"
+            :feature-code="store.planRequired.featureCode"
+            :required-plan-code="store.planRequired.requiredPlanCode"
+            :feature-name="t('projections.plan.feature')"
+        />
         <AppAlert v-if="actionError" type="error" class="su-alert" closable @dismiss="actionError = null">{{ actionError }}</AppAlert>
         <div v-if="notFound" class="su-empty">
             <p>{{ t('projections.detail.notFound') }}</p>
@@ -235,6 +245,14 @@ const quotaReached = computed(() => store.items.length >= PROJECTION_MAX_SAVED);
         </template>
 
         <div class="projections-page">
+            <PlanUpsell
+                v-if="store.planRequired"
+                compact
+                data-test="projections-plan-upsell"
+                :feature-code="store.planRequired.featureCode"
+                :required-plan-code="store.planRequired.requiredPlanCode"
+                :feature-name="t('projections.plan.feature')"
+            />
             <AppAlert v-if="store.error" type="error" class="su-alert">{{ store.error }}</AppAlert>
             <p v-if="quotaReached" class="projections-page__muted">{{ t('projections.quotaReached', { n: PROJECTION_MAX_SAVED }) }}</p>
 

@@ -2005,6 +2005,9 @@
         "estimateNote": "Annahme, kein Versprechen: Keine Rendite ist garantiert. Dies ist weder eine Prognose noch eine Anlageberatung."
     },
     "projections": {
+        "plan": {
+            "feature": "Eine Projektion erstellen"
+        },
         "title": "Projektionen",
         "subtitle": "Dein Saldo in den kommenden Monaten, nach deinen Annahmen",
         "loading": "Wird geladen…",

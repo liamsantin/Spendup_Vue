@@ -23,6 +23,7 @@ import type { UserSettings } from '@/features/user-settings/types';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
 import { mortgageRemainingFor, routeWealth } from '@/features/demo/wealth';
 import { routeContracts } from '@/features/demo/contracts';
+import { routeProjections } from '@/features/demo/projections';
 import { routeExchanges } from '@/features/demo/exchanges';
 import { routeTax } from '@/features/demo/tax';
 import { routeCalendar } from '@/features/demo/calendar';
@@ -217,6 +218,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (imports) return imports;
     const contracts = routeContracts(method, path, body);
     if (contracts) return contracts;
+    const projections = routeProjections(method, path, query, body);
+    if (projections) return projections;
     const wealth = routeWealth(method, path, query, body);
     if (wealth) return wealth;
     const exchanges = routeExchanges(method, path, query, body, { createCategory, createBudget, request: handleDemoRequest });

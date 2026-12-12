@@ -1,19 +1,20 @@
 # Projections — contrat front
 
 > Code : `src/features/projections/`, page `src/views/app/analyses/AppProjectionsPage.vue`
-> Statut : active (phases 3 et 4) · Relu : 2026-12-12
+> Statut : active (phases 3 à 5) · Relu : 2026-12-12
 > Voir aussi : roadmap API `Conception/Projection/roadmap-projection.md`, doc API `Docs/features/projections/feature-projections.md`
 
 ## Boundaries
 
-| Couche   | Détail                                                                                                                                                                                   |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Route    | `/app/planning/projections` (liste) et `/app/planning/projections/:publicId` (fiche), route `AppProjections`. En démo : « Disponible avec un compte » jusqu'à la phase 5 (handlers démo) |
-| Nav      | Sidebar **Outils** → **Projections** (`SHELL_NAV_IDS.projections`, `ProjectionsNavIcon`)                                                                                                 |
-| Store    | `useProjectionsStore` : liste (au plus 50) et fiche ouverte ; chaque écriture remplace la fiche par celle renvoyée par l'API                                                             |
-| API      | `projectionsApi` via **`fetchWrapper`**                                                                                                                                                  |
-| Droits   | Personnel : l'auteur seul ; toute autre personne reçoit 404 (« Cette projection n'existe pas ou plus »)                                                                                  |
-| Realtime | Aucun (outil personnel)                                                                                                                                                                  |
+| Couche   | Détail                                                                                                                                                                                         |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Route    | `/app/planning/projections` (liste) et `/app/planning/projections/:publicId` (fiche), route `AppProjections`. Ouverte en démo (`src/features/demo/projections.ts`, deux projections d'exemple) |
+| Nav      | Sidebar **Outils** → **Projections** (`SHELL_NAV_IDS.projections`, `ProjectionsNavIcon`)                                                                                                       |
+| Store    | `useProjectionsStore` : liste (au plus 50) et fiche ouverte ; chaque écriture remplace la fiche par celle renvoyée par l'API                                                                   |
+| API      | `projectionsApi` via **`fetchWrapper`**                                                                                                                                                        |
+| Droits   | Personnel : l'auteur seul ; toute autre personne reçoit 404 (« Cette projection n'existe pas ou plus »)                                                                                        |
+| Offre    | Code `tools` : création et duplication peuvent répondre 403 `PLAN_REQUIRED` quand l'abonnement est actif ; `store.planRequired` affiche `PlanUpsell` (liste et fiche)                          |
+| Realtime | Aucun (outil personnel)                                                                                                                                                                        |
 
 ## HTTP utilisé
 
@@ -42,7 +43,9 @@
 - **Mobile** (≤ 700 px) : onglets Résultat (chiffres, courbe, mois par mois) / Lignes ; sur grand écran tout est affiché et les onglets sont masqués.
 - **Ligne** (`ProjectionLineModal`) : libellé, entrée / sortie, montant > 0, fréquence (ponctuelle, hebdomadaire, mensuelle, trimestrielle, semestrielle, annuelle, tous les N mois), première date, fin facultative (ignorée pour une ponctuelle). `isEnabled` est conservé à la modification.
 - Mention permanente : « Projection : hypothèses saisies, pas une prévision. »
+- **Offre** (`plan.ts`) : un refus `PLAN_REQUIRED` à la création ou à la duplication remplace le message d'erreur par le bandeau `PlanUpsell` (fonction `tools`, offre annoncée par l'API) ; la modale de création se ferme. Aucun effet tant que l'abonnement est inactif.
+- **Démo** (`src/features/demo/projections.ts`) : toutes les routes, mêmes règles et messages que l'API, résultat par `engine.ts` ; import depuis les récurrences de la démo (échéancier de `RecurringSchedule`) ; « Si mon contrat s'arrête » (solde des comptes) et « Avec un nouveau loyer » (solde saisi), dates glissées avec le jeu.
 
 ## Tests
 
-`npx vitest run src/features/projections` : parité du moteur, saisie, adresses, import et duplication (`format.test.ts`), rendu de la fiche (interrupteur, duplication, import, reprise du solde, onglets) et de la carte (`detail-view.test.ts`), actions du store (`store.test.ts`). Navigation : `src/layouts/shell/composables/__tests__/useShellNav.test.ts`.
+`npx vitest run src/features/projections` : parité du moteur, saisie, adresses, import et duplication (`format.test.ts`), rendu de la fiche (interrupteur, duplication, import, reprise du solde, onglets) et de la carte (`detail-view.test.ts`), actions du store et refus d'offre (`store.test.ts`). Démo : `src/features/demo/__tests__/projections.test.ts` (routes, import, hausse datée, capture, duplication, quotas, glissement des dates). Navigation : `src/layouts/shell/composables/__tests__/useShellNav.test.ts`.

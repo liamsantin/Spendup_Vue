@@ -2005,6 +2005,9 @@
         "estimateNote": "An assumption, not a promise: no return is guaranteed. This is neither a forecast nor investment advice."
     },
     "projections": {
+        "plan": {
+            "feature": "Create a projection"
+        },
         "title": "Projections",
         "subtitle": "Your balance over the coming months, based on your assumptions",
         "loading": "Loading…",

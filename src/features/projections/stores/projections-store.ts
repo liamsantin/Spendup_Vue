@@ -3,6 +3,7 @@ import { defineStore } from 'pinia';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { projectionsApi } from '@/features/projections/api';
 import { lineToPayload } from '@/features/projections/format';
+import { projectionPlanRequirementFrom, type ProjectionPlanRequirement } from '@/features/projections/plan';
 import type {
     CreateProjectionPayload,
     ImportProjectionLinesPayload,
@@ -25,6 +26,8 @@ export const useProjectionsStore = defineStore('projections', () => {
     const detail = ref<ProjectionDetail | null>(null);
     const detailLoading = ref(false);
     const acting = ref(false);
+    /** Dernière création ou duplication refusée faute d'offre (403 `PLAN_REQUIRED`, D10) : la page propose l'offre. */
+    const planRequired = ref<ProjectionPlanRequirement | null>(null);
     let listSeq = 0;
     let detailSeq = 0;
 
@@ -73,6 +76,17 @@ export const useProjectionsStore = defineStore('projections', () => {
         }
     }
 
+    /** Création ou duplication : seules actions soumises à l'offre. */
+    async function guarded<T>(action: () => Promise<T>): Promise<T> {
+        planRequired.value = null;
+        try {
+            return await act(action);
+        } catch (e: unknown) {
+            planRequired.value = projectionPlanRequirementFrom(e);
+            throw e;
+        }
+    }
+
     function show(next: ProjectionDetail): ProjectionDetail {
         detailSeq++;
         detail.value = next;
@@ -80,7 +94,7 @@ export const useProjectionsStore = defineStore('projections', () => {
     }
 
     function create(body: CreateProjectionPayload) {
-        return act(async () => show(await projectionsApi.create(body)));
+        return guarded(async () => show(await projectionsApi.create(body)));
     }
 
     function update(publicId: string, body: UpdateProjectionPayload) {
@@ -89,7 +103,7 @@ export const useProjectionsStore = defineStore('projections', () => {
 
     /** Duplication : la copie s'ouvre (sa fiche devient la fiche courante) ; la liste est rechargée au retour. */
     function duplicate(publicId: string) {
-        return act(async () => show(await projectionsApi.duplicate(publicId)));
+        return guarded(async () => show(await projectionsApi.duplicate(publicId)));
     }
 
     function captureStartBalance(publicId: string, accountPublicIds: string[]) {
@@ -142,6 +156,7 @@ export const useProjectionsStore = defineStore('projections', () => {
         detail,
         detailLoading,
         acting,
+        planRequired,
         loadList,
         loadDetail,
         clearDetail,
