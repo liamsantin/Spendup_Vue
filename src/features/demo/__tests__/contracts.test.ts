@@ -48,6 +48,33 @@ describe('contrats de la démo (API simulée)', () => {
         ).toThrow(AppError);
     });
 
+    it('revenus liés : création, modification, refus d’un revenu déjà lié', () => {
+        const created = call<Contract>('POST', '/api/contracts', {
+            name: 'Contrat de travail',
+            type: 'other',
+            startDate: '2024-01-01',
+            recurringExpensePublicIds: [],
+            recurringIncomePublicIds: ['RINSAL1']
+        });
+        expect(created.incomes.map((i) => i.publicId)).toEqual(['RINSAL1']);
+        expect(() =>
+            call('POST', '/api/contracts', {
+                name: 'Doublon',
+                type: 'other',
+                startDate: '2024-01-01',
+                recurringIncomePublicIds: ['RINSAL1']
+            })
+        ).toThrow(AppError);
+        const updated = call<Contract>('PUT', `/api/contracts/${created.publicId}`, {
+            name: 'Contrat de travail',
+            type: 'other',
+            startDate: '2024-01-01',
+            recurringExpensePublicIds: [],
+            recurringIncomePublicIds: []
+        });
+        expect(updated.incomes).toEqual([]);
+    });
+
     it('résiliation : fin à la prochaine fin possible, charge arrêtée, puis annulation', () => {
         const before = call<Contract>('GET', '/api/contracts/CTRSWC1');
         const cancelled = call<Contract>('POST', '/api/contracts/CTRSWC1/cancellation', {

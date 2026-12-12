@@ -87,6 +87,19 @@ const expenseItems = computed(() => {
         .map((e) => ({ title: `${e.name} · ${formatPlannedAmount(e.plannedAmount, e.currency, locale.value)}`, value: e.publicId }));
 });
 
+/** Revenus du même périmètre, libres ou déjà liés à ce contrat (un revenu n'a qu'un contrat). */
+const incomeItems = computed(() => {
+    const own = new Set(editTarget.value?.incomes.map((i) => i.publicId) ?? []);
+    const taken = new Set(
+        store.items.filter((c) => c.publicId !== editTarget.value?.publicId).flatMap((c) => c.incomes.map((i) => i.publicId))
+    );
+    return [...recurringStore.incomes]
+        .filter((i) => (form.family ? i.isFamily === true : i.isFamily !== true))
+        .filter((i) => own.has(i.publicId) || (!taken.has(i.publicId) && i.isActive))
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((i) => ({ title: `${i.name} · ${formatPlannedAmount(i.plannedAmount, i.currency, locale.value)}`, value: i.publicId }));
+});
+
 /** Aperçu : prochaine fin possible et dernier jour pour résilier, si le formulaire est lisible. */
 const preview = computed(() => {
     const built = buildContractPayload(form, { create: true });
@@ -143,6 +156,7 @@ watch(
                 : emptyContractFormFields({ startDate: today.value, ...(props.prefill ?? {}) })
         );
         if (!recurringStore.initializedExpenses) void recurringStore.loadExpenses().catch(() => undefined);
+        if (!recurringStore.initializedIncomes) void recurringStore.loadIncomes().catch(() => undefined);
         if (!store.initialized) void store.loadList().catch(() => undefined);
     }
 );
@@ -151,6 +165,7 @@ function setFamily(value: boolean) {
     form.family = value;
     form.tierPublicId = '';
     form.expensePublicIds = form.expensePublicIds.filter((id) => expenseItems.value.some((item) => item.value === id));
+    form.incomePublicIds = form.incomePublicIds.filter((id) => incomeItems.value.some((item) => item.value === id));
 }
 
 async function onSave() {
@@ -346,6 +361,26 @@ async function onSave() {
                         hide-details
                     />
                     <p class="text-caption mb-0 mt-1">{{ t('contractsPage.form.expensesHint') }}</p>
+                </div>
+            </div>
+
+            <div class="contract-form__row">
+                <label class="contract-form__label" :for="`${fieldId}-incomes`">{{ t('contractsPage.form.fields.incomes') }}</label>
+                <div class="contract-form__field">
+                    <v-select
+                        :id="`${fieldId}-incomes`"
+                        v-model="form.incomePublicIds"
+                        :items="incomeItems"
+                        multiple
+                        chips
+                        closable-chips
+                        :placeholder="t('contractsPage.form.noIncome')"
+                        color="primary"
+                        variant="outlined"
+                        hide-details
+                        data-test="contract-incomes"
+                    />
+                    <p class="text-caption mb-0 mt-1">{{ t('contractsPage.form.incomesHint') }}</p>
                 </div>
             </div>
 

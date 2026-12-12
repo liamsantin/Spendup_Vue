@@ -50,6 +50,7 @@ export type ContractFormFields = {
     reminderDaysBefore: string;
     notes: string;
     expensePublicIds: string[];
+    incomePublicIds: string[];
     /** Création seulement. */
     family: boolean;
 };
@@ -92,6 +93,7 @@ export function emptyContractFormFields(overrides: Partial<ContractFormFields> =
         reminderDaysBefore: '',
         notes: '',
         expensePublicIds: [],
+        incomePublicIds: [],
         family: false,
         ...overrides
     };
@@ -113,6 +115,7 @@ export function contractToFormFields(contract: Contract): ContractFormFields {
         reminderDaysBefore: contract.reminderDaysBefore === null ? '' : String(contract.reminderDaysBefore),
         notes: contract.notes ?? '',
         expensePublicIds: contract.expenses.map((e) => e.publicId),
+        incomePublicIds: contract.incomes.map((i) => i.publicId),
         family: contract.isFamily
     });
 }
@@ -167,7 +170,8 @@ export function buildContractPayload(fields: ContractFormFields, options: { crea
         contractNumber: number || null,
         reminderDaysBefore: reminder ?? null,
         notes: notes || null,
-        recurringExpensePublicIds: [...new Set(fields.expensePublicIds.filter(Boolean))]
+        recurringExpensePublicIds: [...new Set(fields.expensePublicIds.filter(Boolean))],
+        recurringIncomePublicIds: [...new Set(fields.incomePublicIds.filter(Boolean))]
     };
     if (options.create) payload.family = fields.family;
     return { ok: true, payload };
@@ -178,7 +182,8 @@ export function isContractFormDirty(contract: Contract, fields: ContractFormFiel
     const keys = Object.keys(a) as (keyof ContractFormFields)[];
     return keys.some((key) => {
         if (key === 'family') return false;
-        if (key === 'expensePublicIds') return [...a[key]].sort().join(',') !== [...fields[key]].sort().join(',');
+        if (key === 'expensePublicIds' || key === 'incomePublicIds')
+            return [...a[key]].sort().join(',') !== [...fields[key]].sort().join(',');
         if (key === 'renewalMonths' && !fields.renewalAuto && !a.renewalAuto) return false;
         return String(a[key] ?? '') !== String(fields[key] ?? '');
     });

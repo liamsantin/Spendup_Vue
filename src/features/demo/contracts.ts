@@ -41,6 +41,7 @@ export type DemoContract = {
     notes: string | null;
     isFamily: boolean;
     expensePublicIds: string[];
+    incomePublicIds: string[];
     createdAt: string;
     updatedAt: string | null;
 };
@@ -61,6 +62,7 @@ const base = (overrides: Partial<DemoContract> & Pick<DemoContract, 'publicId' |
     notes: null,
     isFamily: false,
     expensePublicIds: [],
+    incomePublicIds: [],
     createdAt: '2026-01-10T09:00:00.000Z',
     updatedAt: null,
     ...overrides
@@ -176,7 +178,17 @@ function respond(c: DemoContract, today = todayYmd()): Contract {
         isFamily: c.isFamily,
         canManage: true,
         expenses,
-        incomes: [],
+        incomes: db.recurringIncomes
+            .filter((i) => c.incomePublicIds.includes(i.publicId))
+            .map((i) => ({
+                publicId: i.publicId,
+                name: i.name,
+                amount: i.plannedAmount,
+                currency: i.currency,
+                frequency: String(i.frequency),
+                endDate: i.endDate,
+                isActive: i.isActive
+            })),
         createdAt: c.createdAt,
         updatedAt: c.updatedAt
     };
@@ -201,12 +213,17 @@ function validated(body: unknown): ContractPayload {
             reminderDaysBefore: raw.reminderDaysBefore == null ? '' : String(raw.reminderDaysBefore),
             notes: raw.notes ?? '',
             expensePublicIds: raw.recurringExpensePublicIds ?? [],
+            incomePublicIds: raw.recurringIncomePublicIds ?? [],
             family: raw.family === true
         }),
         { create: true }
     );
     if (!built.ok) fail('Données invalides.');
-    return { ...built.payload, recurringExpensePublicIds: raw.recurringExpensePublicIds ?? null };
+    return {
+        ...built.payload,
+        recurringExpensePublicIds: raw.recurringExpensePublicIds ?? null,
+        recurringIncomePublicIds: raw.recurringIncomePublicIds ?? null
+    };
 }
 
 function applyLinks(contract: DemoContract, ids: string[] | null) {
@@ -219,6 +236,18 @@ function applyLinks(contract: DemoContract, ids: string[] | null) {
         }
     }
     contract.expensePublicIds = [...new Set(ids)];
+}
+
+function applyIncomeLinks(contract: DemoContract, ids: string[] | null | undefined) {
+    if (ids == null) return;
+    const db = demoDb();
+    for (const id of ids) {
+        if (!db.recurringIncomes.some((i) => i.publicId === id)) fail('Revenu récurrent introuvable.');
+        if (db.contracts.some((c) => c.publicId !== contract.publicId && c.incomePublicIds.includes(id))) {
+            fail('Ce revenu est déjà lié à un autre contrat.');
+        }
+    }
+    contract.incomePublicIds = [...new Set(ids)];
 }
 
 function assign(contract: DemoContract, p: ContractPayload) {
@@ -347,6 +376,7 @@ export function routeContracts(method: string, path: string, body: unknown): Res
         });
         assign(created, payload);
         applyLinks(created, payload.recurringExpensePublicIds);
+        applyIncomeLinks(created, payload.recurringIncomePublicIds);
         db.contracts.push(created);
         return ok(respond(created));
     }
@@ -361,6 +391,7 @@ export function routeContracts(method: string, path: string, body: unknown): Res
         if (method === 'PUT') {
             const payload = validated(body);
             applyLinks(contract, payload.recurringExpensePublicIds);
+            applyIncomeLinks(contract, payload.recurringIncomePublicIds);
             assign(contract, payload);
             contract.updatedAt = now;
             return ok(respond(contract));
@@ -388,6 +419,7 @@ export function routeContracts(method: string, path: string, body: unknown): Res
         if (!contract.isFamily) fail('Ce contrat n’est pas un contrat du foyer.');
         contract.isFamily = false;
         contract.expensePublicIds = [];
+        contract.incomePublicIds = [];
     } else return null;
 
     contract.updatedAt = now;

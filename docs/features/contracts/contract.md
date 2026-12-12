@@ -28,7 +28,7 @@
 ## Règles
 
 - **Les dates viennent de l'API** (`termEnd`, `nextPossibleEnd`, `cancellationDeadline`, `daysToDeadline`, statut effectif). Le front ne les recalcule que pour l'aperçu du formulaire et le mode démo : `schedule.ts` est une copie exacte de `ContractSchedule` (API), tenue par `__tests__/schedule.test.ts` qui reprend les cas de `ContractScheduleTests`.
-- **L'argent reste dans les charges** (D3, D10) : un contrat liste ses charges liées (`recurringExpensePublicIds`), une charge n'a qu'un contrat. Le coût affiché est un total mensuel indicatif des charges actives.
+- **L'argent reste dans les charges** (D3, D10) : un contrat liste ses charges liées (`recurringExpensePublicIds`), une charge n'a qu'un contrat. Le coût affiché est un total mensuel indicatif des charges actives. Le formulaire propose aussi les revenus récurrents du même périmètre, libres ou déjà liés à ce contrat (`recurringIncomePublicIds`, un revenu n'a qu'un contrat ; depuis le 2026-12-12) : par exemple une sous-location ou un remboursement. La résiliation n'arrête que les charges.
 - Liste : onglets **En cours** (actif, suspendu) / **Terminés** (résilié, expiré). En cours : section « À résilier bientôt » (dernier jour dans 60 jours, `CONTRACT_SOON_DAYS`), ton rouge sous 14 jours.
 - Résiliation : envoyée le (aujourd'hui par défaut, jamais future), fin effective (prochaine fin possible par défaut), « Arrêter les charges liées » coché par défaut. Spend.Up n'envoie rien au fournisseur.
 - Fiche d'une charge récurrente : `ContractExpenseBlock` montre son contrat ou propose d'en créer un (préremplissage : nom, type, fournisseur, début, charge liée).

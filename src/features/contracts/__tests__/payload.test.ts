@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { buildCancellationPayload, buildContractPayload, emptyContractFormFields } from '@/features/contracts/payload';
+import {
+    buildCancellationPayload,
+    buildContractPayload,
+    contractToFormFields,
+    emptyContractFormFields,
+    isContractFormDirty
+} from '@/features/contracts/payload';
 import { compareContracts, contractTypeForExpense, deadlineTone, monthlyCostOf } from '@/features/contracts/format';
 import { contractDetailPath, contractPublicIdFromPath } from '@/features/contracts/paths';
 import type { Contract } from '@/features/contracts/types';
@@ -41,6 +47,45 @@ describe('buildContractPayload', () => {
         expect(built.ok && built.payload.renewalMonths).toBe(12);
         expect(built.ok && built.payload.noticeValue).toBeNull();
         expect(built.ok && 'family' in built.payload).toBe(false);
+    });
+
+    it('revenus liés : envoyés sans doublon, modification détectée', () => {
+        const built = buildContractPayload({ ...valid(), incomePublicIds: ['R1', 'R1', ''] }, { create: true });
+        expect(built.ok && built.payload.recurringIncomePublicIds).toEqual(['R1']);
+        expect(built.ok && built.payload.recurringExpensePublicIds).toEqual([]);
+
+        const linked = {
+            publicId: 'R1',
+            name: 'Sous-location',
+            amount: 400,
+            currency: 'CHF',
+            frequency: 'monthly',
+            endDate: null,
+            isActive: true
+        };
+        const contract = {
+            publicId: 'C1',
+            name: 'Bail',
+            type: 'loyer',
+            startDate: '2021-04-01',
+            endDate: null,
+            renewalAuto: false,
+            renewalMonths: null,
+            noticeValue: 3,
+            noticeUnit: 'months',
+            noticeTerm: null,
+            tierPublicId: null,
+            contractNumber: null,
+            reminderDaysBefore: null,
+            notes: null,
+            isFamily: false,
+            expenses: [],
+            incomes: [linked]
+        } as unknown as Contract;
+        const fields = contractToFormFields(contract);
+        expect(fields.incomePublicIds).toEqual(['R1']);
+        expect(isContractFormDirty(contract, fields)).toBe(false);
+        expect(isContractFormDirty(contract, { ...fields, incomePublicIds: [] })).toBe(true);
     });
 });
 
