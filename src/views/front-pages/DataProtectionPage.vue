@@ -98,6 +98,10 @@ const operator = LEGAL_OPERATOR;
                     <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-6">
                         <li class="mb-2">Comptes, transactions, catégories, étiquettes et budgets</li>
                         <li class="mb-2">Paiements récurrents, abonnements et objectifs d’épargne</li>
+                        <li class="mb-2">
+                            Contrats : fournisseur, numéro de contrat ou de police, dates, préavis, résiliation et documents. La lettre de
+                            résiliation est préparée sur votre appareil ; ni elle ni les adresses que vous y saisissez ne sont enregistrées
+                        </li>
                         <li class="mb-2">Patrimoine : biens immobiliers, véhicules, placements, cryptomonnaies et objets de valeur</li>
                         <li class="mb-2">Dettes, prêts entre particuliers et dépenses partagées</li>
                         <li class="mb-2">Tiers que vous enregistrez, avec leurs coordonnées</li>
