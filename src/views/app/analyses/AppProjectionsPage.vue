@@ -2,7 +2,8 @@
 /**
  * Page Projections (Outils) : liste `/app/planning/projections` (cartes, mini-courbe, état vide) et fiche
  * `/app/planning/projections/:publicId` (en-tête, courbe, lignes, tableau mensuel). Création en deux étapes, modification,
- * suppression ; lignes ajoutées, modifiées ou supprimées une à une. Hypothèses saisies, pas une prévision.
+ * duplication, suppression, reprise du solde des comptes ; lignes ajoutées, importées des récurrences, activées ou
+ * désactivées, dupliquées, modifiées ou supprimées. Hypothèses saisies, pas une prévision.
  */
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -11,11 +12,14 @@ import { ArrowLeftIcon, DotsIcon, PencilIcon, PlusIcon } from 'vue-tabler-icons'
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
+import ProjectionCaptureModal from '@/features/projections/components/ProjectionCaptureModal.vue';
 import ProjectionCard from '@/features/projections/components/ProjectionCard.vue';
 import ProjectionCreateModal from '@/features/projections/components/ProjectionCreateModal.vue';
 import ProjectionDetailView from '@/features/projections/components/ProjectionDetailView.vue';
 import ProjectionEditModal from '@/features/projections/components/ProjectionEditModal.vue';
+import ProjectionImportModal from '@/features/projections/components/ProjectionImportModal.vue';
 import ProjectionLineModal from '@/features/projections/components/ProjectionLineModal.vue';
+import { copyLabel } from '@/features/projections/format';
 import { PROJECTIONS_PATH, projectionDetailPath, projectionPublicIdFromPath } from '@/features/projections/paths';
 import { useProjectionsStore } from '@/features/projections/stores/projections-store';
 import { PROJECTION_MAX_SAVED, type ProjectionDetail, type ProjectionLine, type ProjectionSummary } from '@/features/projections/types';
@@ -29,6 +33,8 @@ const store = useProjectionsStore();
 const createOpen = ref(false);
 const editOpen = ref(false);
 const lineOpen = ref(false);
+const importOpen = ref(false);
+const captureOpen = ref(false);
 const editingLine = ref<ProjectionLine | null>(null);
 const confirm = ref<{ kind: 'delete' } | { kind: 'deleteLine'; line: ProjectionLine } | null>(null);
 const notFound = ref(false);
@@ -122,6 +128,31 @@ async function onConfirm() {
     confirm.value = null;
 }
 
+async function run(action: () => Promise<unknown>) {
+    actionError.value = null;
+    try {
+        await action();
+    } catch (e: unknown) {
+        actionError.value = getErrorMessage(e);
+    }
+}
+
+function duplicateProjection() {
+    const p = detail.value;
+    if (!p) return;
+    void run(async () => openProjection(await store.duplicate(p.publicId)));
+}
+
+function toggleLine(line: ProjectionLine) {
+    const p = detail.value;
+    if (p) void run(() => store.toggleLine(p.publicId, line));
+}
+
+function duplicateLine(line: ProjectionLine) {
+    const p = detail.value;
+    if (p) void run(() => store.duplicateLine(p.publicId, line, copyLabel(line.label, t('projections.line.copySuffix'))));
+}
+
 /* ── liste ── */
 const quotaReached = computed(() => store.items.length >= PROJECTION_MAX_SAVED);
 </script>
@@ -145,6 +176,9 @@ const quotaReached = computed(() => store.items.length >= PROJECTION_MAX_SAVED);
                     </button>
                 </template>
                 <v-sheet class="su-menu">
+                    <button type="button" class="su-menu-item" data-test="projection-duplicate" @click="duplicateProjection">
+                        <span class="su-menu-item__title">{{ t('projections.actions.duplicate') }}</span>
+                    </button>
                     <button
                         type="button"
                         class="su-menu-item projections-page__danger"
@@ -168,12 +202,18 @@ const quotaReached = computed(() => store.items.length >= PROJECTION_MAX_SAVED);
             :projection="detail"
             :busy="store.acting"
             @add-line="openAddLine"
+            @import-lines="importOpen = true"
+            @capture-balance="captureOpen = true"
             @edit-line="openEditLine"
+            @duplicate-line="duplicateLine"
+            @toggle-line="toggleLine"
             @delete-line="(line) => (confirm = { kind: 'deleteLine', line })"
         />
 
         <ProjectionEditModal v-model="editOpen" :projection="detail" />
         <ProjectionLineModal v-model="lineOpen" :projection="detail" :line="editingLine" />
+        <ProjectionImportModal v-model="importOpen" :projection="detail" />
+        <ProjectionCaptureModal v-model="captureOpen" :projection="detail" />
         <AppConfirmationModal
             v-model="confirmOpen"
             :title="confirmTexts.title"

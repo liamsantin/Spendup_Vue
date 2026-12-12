@@ -2017,7 +2017,9 @@
         "actions": {
             "create": "Nouvelle projection",
             "edit": "Modifier",
-            "delete": "Supprimer"
+            "delete": "Supprimer",
+            "duplicate": "Dupliquer",
+            "import": "Importer depuis mes récurrences"
         },
         "card": {
             "span": "{n} mois dès le {date} | {n} mois dès le {date}",
@@ -2078,7 +2080,9 @@
             "manualHint": "Un solde négatif est possible.",
             "accountsHint": "Somme des soldes au {date}, figée : elle ne changera plus d’elle-même. La projection commence ce jour-là.",
             "noAccounts": "Aucun compte actif en {currency}.",
-            "sum": "Solde de départ"
+            "sum": "Solde de départ",
+            "recapture": "Reprendre le solde actuel",
+            "captureFirst": "Prendre le solde de mes comptes"
         },
         "create": {
             "title": "Nouvelle projection",
@@ -2167,7 +2171,10 @@
             "disabled": "désactivée",
             "importedFrom": "Importé de : {name}",
             "editNamed": "Modifier {name}",
-            "deleteNamed": "Supprimer {name}"
+            "deleteNamed": "Supprimer {name}",
+            "toggleNamed": "{name} comptée dans la projection",
+            "duplicateNamed": "Dupliquer {name}",
+            "copySuffix": " (copie)"
         },
         "deleteModal": {
             "title": "Supprimer la projection ?",
@@ -2176,6 +2183,35 @@
         "deleteLineModal": {
             "title": "Supprimer la ligne ?",
             "body": "« {name} » sera retirée de la projection."
+        },
+        "tabs": {
+            "label": "Parties de la projection",
+            "result": "Résultat",
+            "lines": "Lignes"
+        },
+        "capture": {
+            "title": "Reprendre le solde actuel",
+            "titleFirst": "Prendre le solde de mes comptes",
+            "body": "Le solde des comptes cochés est relu et figé au {date}, qui devient la date de départ de la projection. Les lignes ne changent pas.",
+            "current": "Actuellement : {amount}, figé le {date}.",
+            "submit": "Reprendre ce solde"
+        },
+        "import": {
+            "title": "Importer depuis mes récurrences",
+            "subtitle": "Copie figée : modifier la récurrence ensuite ne change pas la projection.",
+            "incomes": "Revenus",
+            "expenses": "Charges",
+            "none": "Aucun revenu ni charge récurrent actif en {currency}.",
+            "already": "Déjà dans la projection",
+            "shared": "Montant total : ta part est peut-être plus faible.",
+            "priceChange": "Nouveau montant dès le {date} : {amount} (ligne séparée)",
+            "linesFull": "Trop de lignes : une projection en compte au plus {n}.",
+            "submit": "Importer | Importer {n} ligne | Importer {n} lignes",
+            "reason": {
+                "dailyCadence": "Cadence quotidienne : non importable.",
+                "customCadence": "Cadence personnalisée : non importable.",
+                "noUpcomingDate": "Aucune échéance pendant la projection."
+            }
         }
     },
     "aids": {

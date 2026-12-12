@@ -185,3 +185,49 @@ export interface ProjectionDetail {
     createdAt: string;
     updatedAt: string | null;
 }
+
+/** Récurrence copiée par l'import : charge ou revenu. */
+export type ProjectionImportKind = 'recurringExpense' | 'recurringIncome';
+
+/** Raison d'un refus à l'import. */
+export type ProjectionImportReason = 'dailyCadence' | 'customCadence' | 'noUpcomingDate';
+
+/** Hausse datée d'une charge dans l'horizon : l'import ouvre une ligne de plus dès cette date (D9). */
+export interface ProjectionImportPriceChange {
+    effectiveFrom: string;
+    amount: number;
+}
+
+/**
+ * Récurrence importable. `amount` : montant en vigueur à `firstDate` ; `importable` faux avec `reason` ; `isShared` :
+ * charge avec participants (montant total copié) ; `alreadyImported` : déjà dans la projection.
+ */
+export interface ProjectionImportCandidate {
+    kind: ProjectionImportKind;
+    publicId: string;
+    name: string;
+    isInflow: boolean;
+    amount: number;
+    recurrence: ProjectionRecurrence | null;
+    intervalMonths: number | null;
+    firstDate: string | null;
+    endDate: string | null;
+    importable: boolean;
+    reason: ProjectionImportReason | null;
+    isShared: boolean;
+    alreadyImported: boolean;
+    priceChanges: ProjectionImportPriceChange[];
+}
+
+export interface ProjectionImportCandidateList {
+    currency: string;
+    startDate: string;
+    horizonMonths: number;
+    items: ProjectionImportCandidate[];
+}
+
+/** Import tout ou rien. */
+export interface ImportProjectionLinesPayload {
+    recurringExpensePublicIds: string[];
+    recurringIncomePublicIds: string[];
+}

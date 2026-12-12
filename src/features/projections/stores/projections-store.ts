@@ -2,9 +2,12 @@ import { ref } from 'vue';
 import { defineStore } from 'pinia';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { projectionsApi } from '@/features/projections/api';
+import { lineToPayload } from '@/features/projections/format';
 import type {
     CreateProjectionPayload,
+    ImportProjectionLinesPayload,
     ProjectionDetail,
+    ProjectionLine,
     ProjectionSummary,
     SaveProjectionLinePayload,
     UpdateProjectionPayload
@@ -84,6 +87,15 @@ export const useProjectionsStore = defineStore('projections', () => {
         return act(async () => show(await projectionsApi.update(publicId, body)));
     }
 
+    /** Duplication : la copie s'ouvre (sa fiche devient la fiche courante) ; la liste est rechargée au retour. */
+    function duplicate(publicId: string) {
+        return act(async () => show(await projectionsApi.duplicate(publicId)));
+    }
+
+    function captureStartBalance(publicId: string, accountPublicIds: string[]) {
+        return act(async () => show(await projectionsApi.captureStartBalance(publicId, accountPublicIds)));
+    }
+
     function remove(publicId: string) {
         return act(async () => {
             await projectionsApi.remove(publicId);
@@ -98,6 +110,20 @@ export const useProjectionsStore = defineStore('projections', () => {
 
     function updateLine(publicId: string, linePublicId: string, body: SaveProjectionLinePayload) {
         return act(async () => show(await projectionsApi.updateLine(publicId, linePublicId, body)));
+    }
+
+    function importLines(publicId: string, body: ImportProjectionLinesPayload) {
+        return act(async () => show(await projectionsApi.importLines(publicId, body)));
+    }
+
+    /** Active ou désactive une ligne : les autres champs sont renvoyés tels quels. */
+    function toggleLine(publicId: string, line: ProjectionLine) {
+        return updateLine(publicId, line.publicId, { ...lineToPayload(line), isEnabled: !line.isEnabled });
+    }
+
+    /** Copie d'une ligne (ajoutée en fin de liste, origine « saisie »), sous le libellé donné. */
+    function duplicateLine(publicId: string, line: ProjectionLine, label: string) {
+        return addLine(publicId, { ...lineToPayload(line), label });
     }
 
     /** Suppression d'une ligne : l'API répond 204, la fiche est relue. */
@@ -121,9 +147,14 @@ export const useProjectionsStore = defineStore('projections', () => {
         clearDetail,
         create,
         update,
+        duplicate,
+        captureStartBalance,
         remove,
         addLine,
         updateLine,
+        importLines,
+        toggleLine,
+        duplicateLine,
         removeLine
     };
 });

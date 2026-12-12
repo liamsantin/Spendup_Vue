@@ -1,7 +1,9 @@
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import type {
     CreateProjectionPayload,
+    ImportProjectionLinesPayload,
     ProjectionDetail,
+    ProjectionImportCandidateList,
     ProjectionList,
     ProjectionStartBalanceAccountList,
     SaveProjectionLinePayload,
@@ -30,6 +32,16 @@ export const projectionsApi = {
         return fetchWrapper.put(`${BASE}/${id(publicId)}`, body) as Promise<ProjectionDetail>;
     },
 
+    /** Duplication (D2) : « … (copie) », solde de départ et lignes repris tels quels. */
+    duplicate(publicId: string) {
+        return fetchWrapper.post(`${BASE}/${id(publicId)}/duplicate`, {}) as Promise<ProjectionDetail>;
+    },
+
+    /** Reprendre le solde actuel des comptes (D3) ; liste vide = mêmes comptes que la capture précédente. */
+    captureStartBalance(publicId: string, accountPublicIds: string[]) {
+        return fetchWrapper.post(`${BASE}/${id(publicId)}/start-balance/capture`, { accountPublicIds }) as Promise<ProjectionDetail>;
+    },
+
     remove(publicId: string) {
         return fetchWrapper.delete(`${BASE}/${id(publicId)}`) as Promise<void>;
     },
@@ -39,6 +51,18 @@ export const projectionsApi = {
         return fetchWrapper.get(
             `${BASE}/start-balance/accounts?currency=${encodeURIComponent(currency)}`
         ) as Promise<ProjectionStartBalanceAccountList>;
+    },
+
+    /** Récurrences importables dans cette projection (devise, départ, horizon et « déjà dans la projection »). */
+    importCandidates(projectionPublicId: string) {
+        return fetchWrapper.get(
+            `${BASE}/import-candidates?projectionPublicId=${encodeURIComponent(projectionPublicId)}`
+        ) as Promise<ProjectionImportCandidateList>;
+    },
+
+    /** Import tout ou rien ; une hausse datée ajoute une ligne. */
+    importLines(publicId: string, body: ImportProjectionLinesPayload) {
+        return fetchWrapper.post(`${BASE}/${id(publicId)}/lines/import`, body) as Promise<ProjectionDetail>;
     },
 
     addLine(publicId: string, body: SaveProjectionLinePayload) {

@@ -1,18 +1,28 @@
 <script setup lang="ts">
 /**
  * Fiche d'une projection : en-tête (solde de départ et sa source, solde final, variation, point bas), courbe du solde,
- * tableau mensuel (un clic déplie les occurrences du mois) et lignes groupées Entrées / Sorties.
+ * tableau mensuel (un clic déplie les occurrences du mois) et lignes groupées Entrées / Sorties (interrupteur actif,
+ * modifier, dupliquer, supprimer ; import depuis les récurrences). Sur mobile, onglets Résultat / Lignes.
  */
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { PencilIcon, PlusIcon, TrashIcon } from 'vue-tabler-icons';
+import { CopyIcon, DownloadIcon, PencilIcon, PlusIcon, RefreshIcon, TrashIcon } from 'vue-tabler-icons';
+import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { formatAccountBalance } from '@/features/accounts/format';
 import ProjectionBalanceChart from '@/features/projections/components/ProjectionBalanceChart.vue';
-import { formatProjectionDate, formatProjectionMonth, splitLines } from '@/features/projections/format';
+import { cadenceText, formatProjectionDate, formatProjectionMonth, splitLines } from '@/features/projections/format';
 import { PROJECTION_MAX_LINES, type ProjectionDetail, type ProjectionLine } from '@/features/projections/types';
 
 const props = defineProps<{ projection: ProjectionDetail; busy?: boolean }>();
-const emit = defineEmits<{ addLine: []; editLine: [line: ProjectionLine]; deleteLine: [line: ProjectionLine] }>();
+const emit = defineEmits<{
+    addLine: [];
+    importLines: [];
+    captureBalance: [];
+    editLine: [line: ProjectionLine];
+    duplicateLine: [line: ProjectionLine];
+    toggleLine: [line: ProjectionLine];
+    deleteLine: [line: ProjectionLine];
+}>();
 
 const { t, locale } = useI18n();
 
@@ -41,22 +51,20 @@ const balanceSource = computed(() => {
     return t('projections.source.accounts', { accounts: names, date: date(props.projection.startDate) });
 });
 
-function cadence(line: ProjectionLine): string {
-    const first = date(line.firstDate);
-    let text =
-        line.recurrence === 'aucun'
-            ? t('projections.cadence.once', { date: first })
-            : line.recurrence === 'moisPersonnalise'
-              ? t('projections.cadence.everyN', { n: line.intervalMonths ?? 1, date: first })
-              : t(`projections.cadence.${line.recurrence}`, { date: first });
-    if (line.recurrence !== 'aucun' && line.endDate) text += `, ${t('projections.cadence.until', { date: date(line.endDate) })}`;
-    return text;
-}
+const cadence = (line: ProjectionLine) => cadenceText(t, date, line);
 
 function origin(line: ProjectionLine): string | null {
     if (line.origin === 'manual') return null;
     return t('projections.line.importedFrom', { name: line.originLabel ?? '—' });
 }
+
+/* ── onglets (mobile seulement ; sur grand écran tout est affiché) ── */
+type DetailTab = 'result' | 'lines';
+const tab = ref<DetailTab>('result');
+const tabs = computed(() => [
+    { value: 'result' as DetailTab, label: t('projections.tabs.result') },
+    { value: 'lines' as DetailTab, label: t('projections.tabs.lines') }
+]);
 
 /* ── tableau mensuel ── */
 const openMonths = ref<Set<string>>(new Set());
@@ -71,16 +79,39 @@ function toggleMonth(key: string) {
 </script>
 
 <template>
-    <div class="pj-detail">
+    <div class="pj-detail" :class="`is-tab-${tab}`">
         <p class="pj-detail__span">{{ span }}</p>
         <p v-if="projection.description" class="pj-detail__note">{{ projection.description }}</p>
 
+        <nav class="su-tabs pj-detail__tabs" :aria-label="t('projections.tabs.label')">
+            <button
+                v-for="item in tabs"
+                :key="item.value"
+                type="button"
+                class="su-tab"
+                :class="{ 'is-active': tab === item.value }"
+                :aria-pressed="tab === item.value"
+                :data-test="`tab-${item.value}`"
+                @click="tab = item.value"
+            >
+                <span class="su-tab__label" :data-label="item.label">{{ item.label }}</span>
+            </button>
+        </nav>
+
         <!-- ── en-tête ── -->
-        <div class="su-figs pj-detail__figs">
+        <div class="su-figs pj-detail__figs pj-detail__result">
             <div class="su-fig">
                 <p class="su-fig__label">{{ t('projections.detail.startBalance') }}</p>
                 <p class="su-fig__num">{{ money(result.startBalance) }}</p>
                 <p class="su-fig__note">{{ balanceSource }}</p>
+                <button type="button" class="pj-detail__capture" data-test="capture-open" :disabled="busy" @click="emit('captureBalance')">
+                    <RefreshIcon :size="14" stroke-width="1.8" />
+                    {{
+                        projection.startBalance.source === 'accounts'
+                            ? t('projections.source.recapture')
+                            : t('projections.source.captureFirst')
+                    }}
+                </button>
             </div>
             <div class="su-fig">
                 <p class="su-fig__label">{{ t('projections.detail.finalBalance') }}</p>
@@ -108,7 +139,7 @@ function toggleMonth(key: string) {
         </div>
 
         <!-- ── courbe ── -->
-        <section class="su-section">
+        <section class="su-section pj-detail__result">
             <header class="su-section__head">
                 <h2>{{ t('projections.detail.chartTitle') }}</h2>
             </header>
@@ -116,13 +147,25 @@ function toggleMonth(key: string) {
         </section>
 
         <!-- ── lignes ── -->
-        <section class="su-section">
+        <section class="su-section pj-detail__lines">
             <header class="su-section__head">
                 <h2>{{ t('projections.detail.linesTitle') }}</h2>
-                <button type="button" class="su-btn su-btn--ink su-btn--sm" :disabled="busy || !canAdd" @click="emit('addLine')">
-                    <PlusIcon :size="16" stroke-width="1.8" />
-                    {{ t('projections.line.add') }}
-                </button>
+                <div class="pj-detail__line-actions">
+                    <button
+                        type="button"
+                        class="su-btn su-btn--sm"
+                        data-test="import-open"
+                        :disabled="busy || !canAdd"
+                        @click="emit('importLines')"
+                    >
+                        <DownloadIcon :size="16" stroke-width="1.8" />
+                        {{ t('projections.actions.import') }}
+                    </button>
+                    <button type="button" class="su-btn su-btn--ink su-btn--sm" :disabled="busy || !canAdd" @click="emit('addLine')">
+                        <PlusIcon :size="16" stroke-width="1.8" />
+                        {{ t('projections.line.add') }}
+                    </button>
+                </div>
             </header>
             <p v-if="!projection.lines.length" class="pj-detail__muted">{{ t('projections.detail.noLines') }}</p>
             <p v-else-if="!canAdd" class="pj-detail__muted">{{ t('projections.detail.linesFull', { n: PROJECTION_MAX_LINES }) }}</p>
@@ -144,6 +187,13 @@ function toggleMonth(key: string) {
                                 {{ line.isInflow ? '+' : '−' }}{{ money(line.amount) }}
                             </p>
                             <div class="pj-line__actions">
+                                <AppSwitch
+                                    :model-value="line.isEnabled"
+                                    :disabled="busy"
+                                    :aria-label="t('projections.line.toggleNamed', { name: line.label })"
+                                    :data-test="`toggle-${line.publicId}`"
+                                    @update:model-value="emit('toggleLine', line)"
+                                />
                                 <button
                                     type="button"
                                     class="su-btn su-btn--sm su-btn--ghost"
@@ -152,6 +202,16 @@ function toggleMonth(key: string) {
                                     @click="emit('editLine', line)"
                                 >
                                     <PencilIcon :size="16" stroke-width="1.6" />
+                                </button>
+                                <button
+                                    type="button"
+                                    class="su-btn su-btn--sm su-btn--ghost"
+                                    :disabled="busy || !canAdd"
+                                    :aria-label="t('projections.line.duplicateNamed', { name: line.label })"
+                                    :data-test="`duplicate-${line.publicId}`"
+                                    @click="emit('duplicateLine', line)"
+                                >
+                                    <CopyIcon :size="16" stroke-width="1.6" />
                                 </button>
                                 <button
                                     type="button"
@@ -170,7 +230,7 @@ function toggleMonth(key: string) {
         </section>
 
         <!-- ── tableau mensuel ── -->
-        <section class="su-section">
+        <section class="su-section pj-detail__result">
             <header class="su-section__head">
                 <h2>{{ t('projections.detail.tableTitle') }}</h2>
             </header>
@@ -260,6 +320,40 @@ function toggleMonth(key: string) {
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 
+.pj-detail__tabs {
+    display: none;
+}
+
+.pj-detail__capture {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--blue-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pj-detail__capture:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.pj-detail__capture:disabled {
+    color: var(--gray);
+    cursor: default;
+}
+
+.pj-detail__line-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 .pj-detail__muted {
     margin: 0 0 12px;
     color: var(--gray);
@@ -333,6 +427,7 @@ function toggleMonth(key: string) {
 
 .pj-line__actions {
     display: flex;
+    align-items: center;
     gap: 4px;
 }
 
@@ -389,6 +484,17 @@ function toggleMonth(key: string) {
 
 .pj-occ__date {
     color: var(--gray);
+}
+
+@media (max-width: 700px) {
+    .pj-detail__tabs {
+        display: flex;
+    }
+
+    .pj-detail.is-tab-result .pj-detail__lines,
+    .pj-detail.is-tab-lines .pj-detail__result {
+        display: none;
+    }
 }
 
 @media (max-width: 600px) {

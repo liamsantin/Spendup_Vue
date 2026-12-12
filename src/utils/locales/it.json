@@ -2017,7 +2017,9 @@
         "actions": {
             "create": "Nuova proiezione",
             "edit": "Modifica",
-            "delete": "Elimina"
+            "delete": "Elimina",
+            "duplicate": "Duplica",
+            "import": "Importa dalle mie voci ricorrenti"
         },
         "card": {
             "span": "{n} mese dal {date} | {n} mesi dal {date}",
@@ -2078,7 +2080,9 @@
             "manualHint": "È possibile un saldo negativo.",
             "accountsHint": "Somma dei saldi al {date}, fissata: non cambierà da sola. La proiezione inizia quel giorno.",
             "noAccounts": "Nessun conto attivo in {currency}.",
-            "sum": "Saldo iniziale"
+            "sum": "Saldo iniziale",
+            "recapture": "Riprendi il saldo attuale",
+            "captureFirst": "Usa il saldo dei miei conti"
         },
         "create": {
             "title": "Nuova proiezione",
@@ -2167,7 +2171,10 @@
             "disabled": "disattivata",
             "importedFrom": "Importata da: {name}",
             "editNamed": "Modifica {name}",
-            "deleteNamed": "Elimina {name}"
+            "deleteNamed": "Elimina {name}",
+            "toggleNamed": "{name} conteggiata nella proiezione",
+            "duplicateNamed": "Duplica {name}",
+            "copySuffix": " (copia)"
         },
         "deleteModal": {
             "title": "Eliminare la proiezione?",
@@ -2176,6 +2183,35 @@
         "deleteLineModal": {
             "title": "Eliminare la riga?",
             "body": "«{name}» sarà tolta dalla proiezione."
+        },
+        "tabs": {
+            "label": "Parti della proiezione",
+            "result": "Risultato",
+            "lines": "Righe"
+        },
+        "capture": {
+            "title": "Riprendi il saldo attuale",
+            "titleFirst": "Usa il saldo dei miei conti",
+            "body": "Il saldo dei conti selezionati viene riletto e fissato al {date}, che diventa la data di inizio della proiezione. Le righe non cambiano.",
+            "current": "Attualmente: {amount}, fissato il {date}.",
+            "submit": "Riprendi questo saldo"
+        },
+        "import": {
+            "title": "Importa dalle mie voci ricorrenti",
+            "subtitle": "Copia fissa: modificare la voce ricorrente in seguito non cambia la proiezione.",
+            "incomes": "Entrate",
+            "expenses": "Spese",
+            "none": "Nessuna entrata o spesa ricorrente attiva in {currency}.",
+            "already": "Già nella proiezione",
+            "shared": "Importo totale: la tua parte potrebbe essere inferiore.",
+            "priceChange": "Nuovo importo dal {date}: {amount} (riga separata)",
+            "linesFull": "Troppe righe: una proiezione ne conta al massimo {n}.",
+            "submit": "Importa | Importa {n} riga | Importa {n} righe",
+            "reason": {
+                "dailyCadence": "Cadenza giornaliera: non importabile.",
+                "customCadence": "Cadenza personalizzata: non importabile.",
+                "noUpcomingDate": "Nessuna scadenza durante la proiezione."
+            }
         }
     },
     "aids": {

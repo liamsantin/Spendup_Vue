@@ -2017,7 +2017,9 @@
         "actions": {
             "create": "Neue Projektion",
             "edit": "Bearbeiten",
-            "delete": "Löschen"
+            "delete": "Löschen",
+            "duplicate": "Duplizieren",
+            "import": "Aus meinen wiederkehrenden Posten importieren"
         },
         "card": {
             "span": "{n} Monat ab {date} | {n} Monate ab {date}",
@@ -2078,7 +2080,9 @@
             "manualHint": "Ein negativer Saldo ist möglich.",
             "accountsHint": "Summe der Salden am {date}, festgehalten: Sie ändert sich nicht von selbst. Die Projektion beginnt an diesem Tag.",
             "noAccounts": "Kein aktives Konto in {currency}.",
-            "sum": "Startsaldo"
+            "sum": "Startsaldo",
+            "recapture": "Aktuellen Saldo übernehmen",
+            "captureFirst": "Saldo meiner Konten übernehmen"
         },
         "create": {
             "title": "Neue Projektion",
@@ -2167,7 +2171,10 @@
             "disabled": "deaktiviert",
             "importedFrom": "Importiert aus: {name}",
             "editNamed": "{name} bearbeiten",
-            "deleteNamed": "{name} löschen"
+            "deleteNamed": "{name} löschen",
+            "toggleNamed": "{name} in der Projektion berücksichtigt",
+            "duplicateNamed": "{name} duplizieren",
+            "copySuffix": " (Kopie)"
         },
         "deleteModal": {
             "title": "Projektion löschen?",
@@ -2176,6 +2183,35 @@
         "deleteLineModal": {
             "title": "Zeile löschen?",
             "body": "«{name}» wird aus der Projektion entfernt."
+        },
+        "tabs": {
+            "label": "Teile der Projektion",
+            "result": "Ergebnis",
+            "lines": "Zeilen"
+        },
+        "capture": {
+            "title": "Aktuellen Saldo übernehmen",
+            "titleFirst": "Saldo meiner Konten übernehmen",
+            "body": "Der Saldo der ausgewählten Konten wird neu gelesen und am {date} festgehalten; dieser Tag wird zum Startdatum der Projektion. Die Zeilen bleiben unverändert.",
+            "current": "Aktuell: {amount}, festgehalten am {date}.",
+            "submit": "Diesen Saldo übernehmen"
+        },
+        "import": {
+            "title": "Aus meinen wiederkehrenden Posten importieren",
+            "subtitle": "Feste Kopie: Spätere Änderungen am wiederkehrenden Posten ändern die Projektion nicht.",
+            "incomes": "Einnahmen",
+            "expenses": "Ausgaben",
+            "none": "Keine aktiven wiederkehrenden Einnahmen oder Ausgaben in {currency}.",
+            "already": "Bereits in der Projektion",
+            "shared": "Gesamtbetrag: Dein Anteil ist vielleicht kleiner.",
+            "priceChange": "Neuer Betrag ab {date}: {amount} (eigene Zeile)",
+            "linesFull": "Zu viele Zeilen: Eine Projektion hat höchstens {n}.",
+            "submit": "Importieren | {n} Zeile importieren | {n} Zeilen importieren",
+            "reason": {
+                "dailyCadence": "Tägliche Wiederholung: nicht importierbar.",
+                "customCadence": "Eigene Wiederholung: nicht importierbar.",
+                "noUpcomingDate": "Keine Fälligkeit während der Projektion."
+            }
         }
     },
     "aids": {

@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+    cadenceText,
+    copyLabel,
     horizonOf,
+    importLineCount,
+    importPayload,
+    lineToPayload,
     lineFieldsToPayload,
     lineToFields,
     parseProjectionAmount,
@@ -11,7 +16,7 @@ import {
     type ProjectionLineFields
 } from '@/features/projections/format';
 import { PROJECTIONS_PATH, projectionDetailPath, projectionPublicIdFromPath } from '@/features/projections/paths';
-import type { ProjectionLine } from '@/features/projections/types';
+import { PROJECTION_LABEL_MAX, type ProjectionImportCandidate, type ProjectionLine } from '@/features/projections/types';
 
 function fields(overrides: Partial<ProjectionLineFields> = {}): ProjectionLineFields {
     return {
@@ -119,6 +124,89 @@ describe('ligne d’une projection', () => {
         ]);
         expect(inflows.map((l) => l.publicId)).toEqual(['a']);
         expect(outflows.map((l) => l.publicId)).toEqual(['c', 'b']);
+    });
+});
+
+describe('interrupteur et duplication', () => {
+    it('renvoie une ligne telle quelle, sans fin ni intervalle inutiles', () => {
+        expect(
+            lineToPayload(line({ label: 'Loyer', amount: 1850, recurrence: 'mensuel', endDate: '2027-06-30', isEnabled: false }))
+        ).toEqual({
+            label: 'Loyer',
+            amount: 1850,
+            isInflow: false,
+            firstDate: '2027-01-01',
+            recurrence: 'mensuel',
+            intervalMonths: null,
+            endDate: '2027-06-30',
+            isEnabled: false
+        });
+        const once = lineToPayload(line({ recurrence: 'aucun', endDate: '2027-06-30', intervalMonths: 3 }));
+        expect(once.endDate).toBeNull();
+        expect(once.intervalMonths).toBeNull();
+        expect(lineToPayload(line({ recurrence: 'moisPersonnalise', intervalMonths: 4 })).intervalMonths).toBe(4);
+    });
+
+    it('nomme la copie sans dépasser la limite', () => {
+        expect(copyLabel(' Loyer ', ' (copie)')).toBe('Loyer (copie)');
+        const long = copyLabel('x'.repeat(PROJECTION_LABEL_MAX), ' (copie)');
+        expect(long.length).toBe(PROJECTION_LABEL_MAX);
+        expect(long.endsWith(' (copie)')).toBe(true);
+    });
+});
+
+function candidate(overrides: Partial<ProjectionImportCandidate>): ProjectionImportCandidate {
+    return {
+        kind: 'recurringExpense',
+        publicId: 'c',
+        name: 'C',
+        isInflow: false,
+        amount: 10,
+        recurrence: 'mensuel',
+        intervalMonths: null,
+        firstDate: '2027-01-01',
+        endDate: null,
+        importable: true,
+        reason: null,
+        isShared: false,
+        alreadyImported: false,
+        priceChanges: [],
+        ...overrides
+    };
+}
+
+describe('import depuis les récurrences', () => {
+    const items = [
+        candidate({ kind: 'recurringIncome', publicId: 'sal', isInflow: true }),
+        candidate({ publicId: 'loy', priceChanges: [{ effectiveFrom: '2027-04-01', amount: 1900 }] }),
+        candidate({ publicId: 'cafe', importable: false, reason: 'dailyCadence' }),
+        candidate({ publicId: 'sal' })
+    ];
+
+    it('compte une ligne de plus par hausse datée et ignore les non importables', () => {
+        expect(importLineCount(items, [])).toBe(0);
+        expect(importLineCount(items, ['recurringIncome:sal', 'recurringExpense:loy', 'recurringExpense:cafe'])).toBe(3);
+    });
+
+    it('sépare revenus et charges, même avec un identifiant commun', () => {
+        expect(importPayload(items, ['recurringIncome:sal', 'recurringExpense:loy', 'recurringExpense:cafe'])).toEqual({
+            recurringExpensePublicIds: ['loy'],
+            recurringIncomePublicIds: ['sal']
+        });
+    });
+
+    it('décrit la cadence d’un candidat', () => {
+        const t = (key: string, values?: Record<string, unknown>) => `${key}${values ? JSON.stringify(values) : ''}`;
+        const text = cadenceText(t, (d) => d, {
+            recurrence: 'mensuel',
+            intervalMonths: null,
+            firstDate: '2027-01-25',
+            endDate: '2027-06-25'
+        });
+        expect(text).toBe('projections.cadence.mensuel{"date":"2027-01-25"}, projections.cadence.until{"date":"2027-06-25"}');
+        expect(
+            cadenceText(t, (d) => d, { recurrence: 'aucun', intervalMonths: null, firstDate: '2027-02-10', endDate: '2027-06-25' })
+        ).toBe('projections.cadence.once{"date":"2027-02-10"}');
     });
 });
 

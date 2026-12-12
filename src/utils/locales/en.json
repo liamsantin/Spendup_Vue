@@ -2017,7 +2017,9 @@
         "actions": {
             "create": "New projection",
             "edit": "Edit",
-            "delete": "Delete"
+            "delete": "Delete",
+            "duplicate": "Duplicate",
+            "import": "Import from my recurring items"
         },
         "card": {
             "span": "{n} month from {date} | {n} months from {date}",
@@ -2078,7 +2080,9 @@
             "manualHint": "A negative balance is allowed.",
             "accountsHint": "Sum of the balances on {date}, fixed: it will not change on its own. The projection starts that day.",
             "noAccounts": "No active account in {currency}.",
-            "sum": "Starting balance"
+            "sum": "Starting balance",
+            "recapture": "Refresh current balance",
+            "captureFirst": "Use my account balances"
         },
         "create": {
             "title": "New projection",
@@ -2167,7 +2171,10 @@
             "disabled": "disabled",
             "importedFrom": "Imported from: {name}",
             "editNamed": "Edit {name}",
-            "deleteNamed": "Delete {name}"
+            "deleteNamed": "Delete {name}",
+            "toggleNamed": "{name} counted in the projection",
+            "duplicateNamed": "Duplicate {name}",
+            "copySuffix": " (copy)"
         },
         "deleteModal": {
             "title": "Delete the projection?",
@@ -2176,6 +2183,35 @@
         "deleteLineModal": {
             "title": "Delete the line?",
             "body": "“{name}” will be removed from the projection."
+        },
+        "tabs": {
+            "label": "Projection sections",
+            "result": "Result",
+            "lines": "Lines"
+        },
+        "capture": {
+            "title": "Refresh current balance",
+            "titleFirst": "Use my account balances",
+            "body": "The balance of the ticked accounts is read again and frozen on {date}, which becomes the start date of the projection. Lines do not change.",
+            "current": "Currently: {amount}, frozen on {date}.",
+            "submit": "Use this balance"
+        },
+        "import": {
+            "title": "Import from my recurring items",
+            "subtitle": "Frozen copy: changing the recurring item later does not change the projection.",
+            "incomes": "Income",
+            "expenses": "Expenses",
+            "none": "No active recurring income or expense in {currency}.",
+            "already": "Already in the projection",
+            "shared": "Total amount: your share may be smaller.",
+            "priceChange": "New amount from {date}: {amount} (separate line)",
+            "linesFull": "Too many lines: a projection holds at most {n}.",
+            "submit": "Import | Import {n} line | Import {n} lines",
+            "reason": {
+                "dailyCadence": "Daily cadence: cannot be imported.",
+                "customCadence": "Custom cadence: cannot be imported.",
+                "noUpcomingDate": "No due date during the projection."
+            }
         }
     },
     "aids": {
