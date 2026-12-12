@@ -45,6 +45,7 @@
 | Assets         | [`features/assets/contract.md`](features/assets/contract.md)                             |
 | Real estate    | [`features/real-estate/contract.md`](features/real-estate/contract.md)                   |
 | Investments    | [`features/investments/contract.md`](features/investments/contract.md)                   |
+| Contracts      | [`features/contracts/contract.md`](features/contracts/contract.md)                       |
 | Liabilities    | [`features/liabilities/contract.md`](features/liabilities/contract.md)                   |
 | Personal loans | [`features/personal-loans/contract.md`](features/personal-loans/contract.md)             |
 | Exchanges      | [`features/exchanges/contract.md`](features/exchanges/contract.md)                       |

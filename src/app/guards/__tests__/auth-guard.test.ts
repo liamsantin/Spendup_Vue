@@ -123,6 +123,12 @@ vi.mock('@/features/liabilities/stores/liabilities-store', () => ({
     })
 }));
 
+vi.mock('@/features/contracts/stores/contracts-store', () => ({
+    useContractsStore: () => ({
+        onAuthenticatedSession: vi.fn()
+    })
+}));
+
 vi.mock('@/features/personal-loans/stores/personal-loans-store', () => ({
     usePersonalLoansStore: () => ({
         onAuthenticatedSession: vi.fn()

@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'vitest';
+import { buildCancellationPayload, buildContractPayload, emptyContractFormFields } from '@/features/contracts/payload';
+import { compareContracts, contractTypeForExpense, deadlineTone, monthlyCostOf } from '@/features/contracts/format';
+import { contractDetailPath, contractPublicIdFromPath } from '@/features/contracts/paths';
+import type { Contract } from '@/features/contracts/types';
+import { idsFromPath } from '@/layouts/shell/composables/useShellNav';
+
+const valid = () =>
+    emptyContractFormFields({ name: ' Bail ', type: 'loyer', startDate: '2021-04-01', noticeValue: '3', noticeUnit: 'months' });
+
+describe('buildContractPayload', () => {
+    it('nettoie et convertit', () => {
+        const built = buildContractPayload({ ...valid(), expensePublicIds: ['A', 'A', ''], noticeTerm: 'endOfMonth' }, { create: true });
+        expect(built).toEqual({
+            ok: true,
+            payload: expect.objectContaining({
+                name: 'Bail',
+                noticeValue: 3,
+                noticeUnit: 'months',
+                noticeTerm: 'endOfMonth',
+                renewalMonths: null,
+                recurringExpensePublicIds: ['A'],
+                family: false
+            })
+        });
+    });
+
+    it('refuse les saisies hors bornes, comme l’API', () => {
+        expect(buildContractPayload({ ...valid(), name: '' }, { create: true })).toMatchObject({ ok: false, code: 'nameRequired' });
+        expect(buildContractPayload({ ...valid(), type: '' }, { create: true })).toMatchObject({ ok: false, code: 'typeInvalid' });
+        expect(buildContractPayload({ ...valid(), endDate: '2020-01-01' }, { create: true })).toMatchObject({ code: 'endDateBeforeStart' });
+        expect(buildContractPayload({ ...valid(), noticeValue: '25' }, { create: true })).toMatchObject({ code: 'noticeMonthsOutOfRange' });
+        expect(buildContractPayload({ ...valid(), noticeValue: '2.5' }, { create: true })).toMatchObject({ code: 'noticeInvalid' });
+        expect(buildContractPayload({ ...valid(), renewalAuto: true, renewalMonths: '0' }, { create: true })).toMatchObject({
+            code: 'renewalMonthsInvalid'
+        });
+    });
+
+    it('reconduction : 12 mois par défaut ; préavis vide = inconnu ; pas de « family » en modification', () => {
+        const built = buildContractPayload({ ...valid(), renewalAuto: true, renewalMonths: '', noticeValue: '' }, { create: false });
+        expect(built.ok && built.payload.renewalMonths).toBe(12);
+        expect(built.ok && built.payload.noticeValue).toBeNull();
+        expect(built.ok && 'family' in built.payload).toBe(false);
+    });
+});
+
+describe('buildCancellationPayload', () => {
+    it('refuse un envoi futur ou une fin avant l’envoi', () => {
+        expect(buildCancellationPayload({ sentOn: '2026-12-12', effectiveOn: null, endRecurring: true }, '2026-12-11')).toMatchObject({
+            code: 'sentOnInvalid'
+        });
+        expect(
+            buildCancellationPayload({ sentOn: '2026-12-10', effectiveOn: '2026-12-01', endRecurring: true }, '2026-12-11')
+        ).toMatchObject({
+            code: 'effectiveOnInvalid'
+        });
+        expect(buildCancellationPayload({ sentOn: null, effectiveOn: null, endRecurring: false }, '2026-12-11')).toEqual({
+            ok: true,
+            payload: { sentOn: null, effectiveOn: null, endRecurring: false }
+        });
+    });
+});
+
+describe('format', () => {
+    const contract = (overrides: Partial<Contract>): Contract =>
+        ({
+            name: 'X',
+            status: 'active',
+            cancellationDeadline: null,
+            nextPossibleEnd: null,
+            daysToDeadline: null,
+            expenses: [],
+            ...overrides
+        }) as Contract;
+
+    it('tri : en cours, dernier jour le plus proche, puis terminés', () => {
+        const items = [
+            contract({ name: 'C', status: 'resilie' }),
+            contract({ name: 'B', cancellationDeadline: '2027-01-01' }),
+            contract({ name: 'A', cancellationDeadline: '2026-12-20' }),
+            contract({ name: 'D' })
+        ].sort(compareContracts);
+        expect(items.map((c) => c.name)).toEqual(['A', 'B', 'D', 'C']);
+    });
+
+    it('urgence, coût mensuel, type depuis une charge, chemins', () => {
+        expect(deadlineTone(contract({ daysToDeadline: 10 }))).toBe('danger');
+        expect(deadlineTone(contract({ daysToDeadline: 45 }))).toBe('warn');
+        expect(deadlineTone(contract({ daysToDeadline: 120 }))).toBeNull();
+        expect(
+            monthlyCostOf(
+                contract({
+                    expenses: [
+                        { publicId: 'a', name: 'a', amount: 79.9, currency: 'CHF', frequency: 'mensuel', endDate: null, isActive: true },
+                        { publicId: 'b', name: 'b', amount: 120, currency: 'CHF', frequency: 'annuel', endDate: null, isActive: true }
+                    ]
+                })
+            )
+        ).toEqual({ amount: 89.9, currency: 'CHF' });
+        expect(contractTypeForExpense('loyer')).toBe('loyer');
+        expect(contractTypeForExpense('impot')).toBe('other');
+        expect(contractPublicIdFromPath(contractDetailPath('ABC'))).toBe('ABC');
+        expect(contractPublicIdFromPath('/app/gestion/contrats')).toBeNull();
+        expect(idsFromPath('/app/gestion/contrats/ABC')).toEqual({ openId: 'gestion', activeId: 'contracts' });
+    });
+});

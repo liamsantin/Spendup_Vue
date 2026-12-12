@@ -20,6 +20,7 @@ import type {
     ImportTemplateChangedPayload,
     AssetChangedPayload,
     LiabilityChangedPayload,
+    ContractChangedPayload,
     PersonalLoanChangedPayload,
     SharedDebtChangedPayload,
     ExchangeChangedPayload
@@ -41,6 +42,7 @@ export type NotificationsHubHandlers = {
     onImportTemplateChanged?: (payload: ImportTemplateChangedPayload) => void;
     onAssetChanged?: (payload: AssetChangedPayload) => void;
     onLiabilityChanged?: (payload: LiabilityChangedPayload) => void;
+    onContractChanged?: (payload: ContractChangedPayload) => void;
     onPersonalLoanChanged?: (payload: PersonalLoanChangedPayload) => void;
     onSharedDebtChanged?: (payload: SharedDebtChangedPayload) => void;
     onExchangeChanged?: (payload: ExchangeChangedPayload) => void;
@@ -149,6 +151,7 @@ function attachHandlers(conn: HubConnection) {
     conn.off('importTemplateChanged');
     conn.off('assetChanged');
     conn.off('liabilityChanged');
+    conn.off('contractChanged');
     conn.off('personalLoanChanged');
     conn.off('sharedDebtChanged');
     conn.off('exchangeChanged');
@@ -213,6 +216,10 @@ function attachHandlers(conn: HubConnection) {
 
     conn.on('liabilityChanged', (payload: LiabilityChangedPayload) => {
         handlers.onLiabilityChanged?.(payload);
+    });
+
+    conn.on('contractChanged', (payload: ContractChangedPayload) => {
+        handlers.onContractChanged?.(payload);
     });
 
     conn.on('personalLoanChanged', (payload: PersonalLoanChangedPayload) => {

@@ -23,6 +23,7 @@ import {
     updateDemoEvent
 } from '@/features/demo/calendar-events';
 import { createPublicId, demoDb } from '@/features/demo/db';
+import { markers, type ContractMarkerKind } from '@/features/contracts/schedule';
 import { AppError } from '@/utils/errors/app-error';
 
 export type CalendarEventKind = 'income' | 'expense' | 'due' | 'goal';
@@ -169,6 +170,24 @@ function toOccurrence(event: CalendarEvent): CalendarOccurrence {
     };
 }
 
+const CONTRACT_TITLES: Record<ContractMarkerKind, (name: string) => string> = {
+    end: (name) => `Fin du contrat ${name}`,
+    renewal: (name) => `Échéance du contrat ${name}`,
+    deadline: (name) => `Dernier jour pour résilier : ${name}`
+};
+
+/** Repères des contrats, comme `ContractSourceProvider` (API) : sans montant, liés à la fiche du contrat. */
+function contractOccurrences(from: string, to: string): CalendarOccurrence[] {
+    return demoDb().contracts.flatMap((c) =>
+        markers(c, from, to).map((m) => ({
+            ...toOccurrence({ id: c.publicId, date: m.date, title: CONTRACT_TITLES[m.kind](c.name), amount: 0, kind: 'due', account: '' }),
+            id: `contract:${c.publicId}:${m.date}`,
+            sourceKey: 'contract',
+            amount: null
+        }))
+    );
+}
+
 /** Occurrences de la fenêtre `from`–`to` (incluses), au format de `GET /api/calendar/occurrences`. */
 export function demoOccurrences(from: string, to: string): CalendarOccurrencesResult {
     const items: CalendarOccurrence[] = [];
@@ -179,6 +198,7 @@ export function demoOccurrences(from: string, to: string): CalendarOccurrencesRe
         items.push(...demoEventsForMonth(cursor.getFullYear(), cursor.getMonth()).map(toOccurrence));
         cursor.setMonth(cursor.getMonth() + 1);
     }
+    items.push(...contractOccurrences(from, to));
     const sources = items.filter((o) => occurrenceDays(o).some((day) => day >= from && day <= to));
     const agenda = demoDb().calendarEvents.flatMap((evt) => expandDemoEvent(evt, from, to));
     const hidden = demoExclusions();
@@ -277,7 +297,8 @@ const DEMO_SOURCE_LABELS: Record<string, string> = {
     savingsGoal: "Objectifs d'épargne",
     sharedDebt: 'Dettes partagées',
     personalLoan: 'Prêts entre proches',
-    liability: 'Dettes'
+    liability: 'Dettes',
+    contract: 'Contrats'
 };
 
 /** Une occurrence de source connue de la démo, pour nommer un élément masqué. */

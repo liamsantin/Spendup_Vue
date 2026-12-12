@@ -3917,7 +3917,8 @@
                 "rule": "La règle ne s'applique qu'aux comptes du foyer.",
                 "recurrence": "Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.",
                 "asset": "Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.",
-                "liability": "Crédit ou hypothèque du foyer, rattaché à un bien du foyer. Éteint par défaut."
+                "liability": "Crédit ou hypothèque du foyer, rattaché à un bien du foyer. Éteint par défaut.",
+                "contract": "Contrat du foyer (bail, assurance ménage), lié à des charges du foyer. Éteint par défaut."
             }
         },
         "plan": {
@@ -6299,6 +6300,182 @@
             "instrumentNotFound": "Instrument introuvable.",
             "operationNotFound": "Opération introuvable.",
             "accountNotFound": "Compte de placement introuvable."
+        }
+    },
+    "contractsPage": {
+        "title": "Contrats",
+        "searchPlaceholder": "Rechercher un contrat, un fournisseur, un numéro",
+        "family": "Foyer",
+        "tabs": {
+            "label": "Contrats",
+            "current": "En cours",
+            "ended": "Terminés"
+        },
+        "filters": {
+            "type": "Type",
+            "all": "Tous",
+            "allTypes": "Tous les types"
+        },
+        "sections": {
+            "soon": "À résilier bientôt",
+            "others": "Autres contrats"
+        },
+        "empty": {
+            "current": "Aucun contrat en cours. Ajoutez vos assurances, votre bail et vos abonnements pour ne plus rater un délai de résiliation.",
+            "ended": "Aucun contrat terminé.",
+            "filtered": "Aucun contrat ne correspond à ces filtres."
+        },
+        "types": {
+            "assurance": "Assurance",
+            "abonnement": "Abonnement",
+            "loyer": "Bail",
+            "leasing": "Leasing",
+            "credit": "Crédit",
+            "service": "Service",
+            "other": "Autre"
+        },
+        "statuses": {
+            "active": "Actif",
+            "suspendu": "Suspendu",
+            "resilie": "Résilié",
+            "expire": "Expiré"
+        },
+        "noticeUnits": {
+            "days": "jours",
+            "months": "mois"
+        },
+        "noticeAmount": {
+            "days": "{n} jour | {n} jour | {n} jours",
+            "months": "{n} mois | {n} mois | {n} mois"
+        },
+        "noticeTerms": {
+            "term": "Pour l’échéance",
+            "endOfMonth": "Pour la fin d’un mois",
+            "endOfQuarter": "Pour la fin d’un trimestre",
+            "anyDay": "À tout moment"
+        },
+        "actions": {
+            "create": "Ajouter",
+            "edit": "Modifier",
+            "delete": "Supprimer",
+            "cancel": "Enregistrer une résiliation",
+            "uncancel": "Annuler la résiliation",
+            "suspend": "Suspendre",
+            "resume": "Reprendre",
+            "returnToPersonal": "Rendre personnel",
+            "search": "Rechercher",
+            "clearSearch": "Effacer la recherche"
+        },
+        "card": {
+            "deadline": "Résilier avant le {date} · aujourd’hui | Résilier avant le {date} · demain | Résilier avant le {date} · dans {days} jours",
+            "noDeadline": "Pas de date limite connue",
+            "endsOn": "Résilié · fin le {date}",
+            "suspended": "Suspendu",
+            "nextEnd": "Prochaine fin possible",
+            "notice": "Préavis",
+            "cost": "Coût lié",
+            "perMonth": "{amount} / mois"
+        },
+        "detail": {
+            "title": "Contrat",
+            "notFound": "Ce contrat n’existe plus ou ne vous est pas accessible.",
+            "backToList": "Retour aux contrats",
+            "figs": {
+                "deadline": "Dernier jour pour résilier",
+                "nextEnd": "Prochaine fin possible",
+                "termEnd": "Échéance de la période"
+            },
+            "inDays": "Aujourd’hui | Demain | Dans {days} jours",
+            "noticeUnknown": "Indiquez le préavis pour connaître la date limite",
+            "noticeUnknownShort": "Inconnu",
+            "openEnded": "Durée indéterminée",
+            "renews": "Reconduit de {n} mois | Reconduit de {n} mois | Reconduit de {n} mois",
+            "cancelled": "Résiliation envoyée le {sent} · fin le {end}",
+            "reminderDays": "{n} jour avant | {n} jour avant | {n} jours avant",
+            "scope": "Partage",
+            "expenses": "Charges liées",
+            "noExpenses": "Aucune charge liée. Liez la charge récurrente qui paie ce contrat pour voir son coût.",
+            "until": "jusqu’au {date}",
+            "disclaimer": "Dates calculées à partir de ce que vous avez saisi. Vérifiez les conditions de votre contrat : Spend.Up n’envoie rien au fournisseur."
+        },
+        "form": {
+            "createTitle": "Nouveau contrat",
+            "editTitle": "Modifier le contrat",
+            "subtitle": "Les dates et le préavis donnent le dernier jour pour résilier.",
+            "fields": {
+                "name": "Nom",
+                "type": "Type",
+                "tier": "Fournisseur",
+                "contractNumber": "N° de contrat ou de police",
+                "startDate": "Début",
+                "endDate": "Fin de la période en cours",
+                "renewalAuto": "Reconduction tacite",
+                "renewalMonths": "Durée de reconduction en mois",
+                "notice": "Préavis",
+                "noticeUnit": "Unité du préavis",
+                "noticeTerm": "Résiliable",
+                "expenses": "Charges liées",
+                "reminder": "Rappel",
+                "notes": "Notes"
+            },
+            "noTier": "Aucun fournisseur",
+            "noExpense": "Aucune charge liée",
+            "endDateHint": "Vide pour un contrat à durée indéterminée (bail, abonnement résiliable chaque mois).",
+            "months": "mois",
+            "noticeHint": "Vide si vous ne le connaissez pas : aucune date limite ne sera calculée.",
+            "termAuto": "Déduit (échéance s’il y a une fin, sinon à tout moment)",
+            "expensesHint": "L’argent du contrat reste dans ses charges récurrentes. Une charge n’a qu’un contrat.",
+            "reminderDefault": "Par défaut",
+            "daysBefore": "jours avant le dernier jour",
+            "preview": {
+                "deadline": "Dernier jour pour résilier : {date} (dans {days} jours), pour une fin le {end}.",
+                "end": "Fin au plus tôt le {end}, sans date limite.",
+                "expired": "Ce contrat est déjà arrivé à son terme.",
+                "unknown": "Indiquez une fin ou un préavis pour calculer le dernier jour."
+            },
+            "errors": {
+                "nameRequired": "Le nom du contrat est obligatoire.",
+                "nameTooLong": "Le nom du contrat ne peut pas dépasser 150 caractères.",
+                "typeInvalid": "Choisissez un type de contrat.",
+                "startDateInvalid": "Indiquez la date de début.",
+                "endDateInvalid": "La date de fin est invalide.",
+                "endDateBeforeStart": "La fin ne peut pas précéder le début.",
+                "renewalMonthsInvalid": "Entre 1 et 120 mois.",
+                "noticeInvalid": "Un nombre entier, ou vide.",
+                "noticeDaysOutOfRange": "Entre 0 et 730 jours.",
+                "noticeMonthsOutOfRange": "Entre 0 et 24 mois.",
+                "reminderInvalid": "Entre 0 et 365 jours, ou vide.",
+                "numberTooLong": "100 caractères au plus.",
+                "notesTooLong": "2000 caractères au plus.",
+                "sentOnInvalid": "La date d’envoi ne peut pas être dans le futur.",
+                "effectiveOnInvalid": "La fin effective ne peut pas précéder l’envoi."
+            }
+        },
+        "cancel": {
+            "title": "Enregistrer une résiliation",
+            "intro": "Notez ici la résiliation que vous avez envoyée. Spend.Up n’envoie rien au fournisseur.",
+            "sentOn": "Envoyée le",
+            "effectiveOn": "Fin effective",
+            "effectiveHint": "Prochaine fin possible selon le contrat : {date}.",
+            "endRecurring": "Arrêter la charge liée à la fin effective | Arrêter la charge liée à la fin effective | Arrêter les {count} charges liées à la fin effective",
+            "confirm": "Enregistrer"
+        },
+        "deleteModal": {
+            "title": "Supprimer ce contrat ?",
+            "body": "Le contrat disparaît de la liste et du calendrier. Ses charges récurrentes restent, sans lien."
+        },
+        "uncancelModal": {
+            "title": "Annuler la résiliation ?",
+            "body": "Le contrat redevient actif. Les charges arrêtées à la résiliation ne sont pas relancées : modifiez-les si besoin."
+        },
+        "expenseBlock": {
+            "label": "Contrat :",
+            "deadline": "résilier avant le {date}",
+            "endsOn": "fin le {date}",
+            "create": "Suivre le contrat de cette charge (préavis, dernier jour pour résilier)"
+        },
+        "errors": {
+            "notFound": "Contrat introuvable."
         }
     },
     "liabilitiesPage": {

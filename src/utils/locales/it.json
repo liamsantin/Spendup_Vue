@@ -3921,7 +3921,8 @@
                 "rule": "La regola si applica solo ai conti del nucleo.",
                 "recurrence": "Affitto, stipendio o assicurazione del nucleo, su un conto del nucleo. Spenta per default.",
                 "asset": "Bene o abitazione del nucleo. Un risparmio si collega solo a un conto del nucleo. Spento per default.",
-                "liability": "Credito o ipoteca del nucleo, collegato a un bene del nucleo. Spento per default."
+                "liability": "Credito o ipoteca del nucleo, collegato a un bene del nucleo. Spento per default.",
+                "contract": "Contratto del nucleo (affitto, assicurazione economia domestica), collegato a spese del nucleo. Spento per impostazione predefinita."
             }
         },
         "plan": {
@@ -6319,6 +6320,182 @@
             "instrumentNotFound": "Strumento non trovato.",
             "operationNotFound": "Operazione non trovata.",
             "accountNotFound": "Conto d'investimento non trovato."
+        }
+    },
+    "contractsPage": {
+        "title": "Contratti",
+        "searchPlaceholder": "Cerca un contratto, un fornitore o un numero",
+        "family": "Nucleo",
+        "tabs": {
+            "label": "Contratti",
+            "current": "In corso",
+            "ended": "Terminati"
+        },
+        "filters": {
+            "type": "Tipo",
+            "all": "Tutti",
+            "allTypes": "Tutti i tipi"
+        },
+        "sections": {
+            "soon": "Da disdire presto",
+            "others": "Altri contratti"
+        },
+        "empty": {
+            "current": "Nessun contratto in corso. Aggiungi assicurazioni, contratto d’affitto e abbonamenti per non perdere un termine di disdetta.",
+            "ended": "Nessun contratto terminato.",
+            "filtered": "Nessun contratto corrisponde a questi filtri."
+        },
+        "types": {
+            "assurance": "Assicurazione",
+            "abonnement": "Abbonamento",
+            "loyer": "Affitto",
+            "leasing": "Leasing",
+            "credit": "Credito",
+            "service": "Servizio",
+            "other": "Altro"
+        },
+        "statuses": {
+            "active": "Attivo",
+            "suspendu": "Sospeso",
+            "resilie": "Disdetto",
+            "expire": "Scaduto"
+        },
+        "noticeUnits": {
+            "days": "giorni",
+            "months": "mesi"
+        },
+        "noticeAmount": {
+            "days": "{n} giorni | {n} giorno | {n} giorni",
+            "months": "{n} mesi | {n} mese | {n} mesi"
+        },
+        "noticeTerms": {
+            "term": "Per la scadenza",
+            "endOfMonth": "Per la fine di un mese",
+            "endOfQuarter": "Per la fine di un trimestre",
+            "anyDay": "In qualsiasi momento"
+        },
+        "actions": {
+            "create": "Aggiungi",
+            "edit": "Modifica",
+            "delete": "Elimina",
+            "cancel": "Registra una disdetta",
+            "uncancel": "Annulla la disdetta",
+            "suspend": "Sospendi",
+            "resume": "Riprendi",
+            "returnToPersonal": "Rendi personale",
+            "search": "Cerca",
+            "clearSearch": "Cancella la ricerca"
+        },
+        "card": {
+            "deadline": "Disdire entro il {date} · oggi | Disdire entro il {date} · domani | Disdire entro il {date} · tra {days} giorni",
+            "noDeadline": "Nessun termine noto",
+            "endsOn": "Disdetto · fine il {date}",
+            "suspended": "Sospeso",
+            "nextEnd": "Prima fine possibile",
+            "notice": "Preavviso",
+            "cost": "Costo collegato",
+            "perMonth": "{amount} / mese"
+        },
+        "detail": {
+            "title": "Contratto",
+            "notFound": "Questo contratto non esiste più o non ti è accessibile.",
+            "backToList": "Torna ai contratti",
+            "figs": {
+                "deadline": "Ultimo giorno per disdire",
+                "nextEnd": "Prima fine possibile",
+                "termEnd": "Scadenza del periodo"
+            },
+            "inDays": "Oggi | Domani | Tra {days} giorni",
+            "noticeUnknown": "Indica il preavviso per conoscere il termine",
+            "noticeUnknownShort": "Sconosciuto",
+            "openEnded": "Durata indeterminata",
+            "renews": "Si rinnova di {n} mesi | Si rinnova di {n} mese | Si rinnova di {n} mesi",
+            "cancelled": "Disdetta inviata il {sent} · fine il {end}",
+            "reminderDays": "{n} giorni prima | {n} giorno prima | {n} giorni prima",
+            "scope": "Condivisione",
+            "expenses": "Spese collegate",
+            "noExpenses": "Nessuna spesa collegata. Collega la spesa ricorrente che paga questo contratto per vederne il costo.",
+            "until": "fino al {date}",
+            "disclaimer": "Date calcolate da quanto hai inserito. Verifica le condizioni del contratto: Spend.Up non invia nulla al fornitore."
+        },
+        "form": {
+            "createTitle": "Nuovo contratto",
+            "editTitle": "Modifica il contratto",
+            "subtitle": "Le date e il preavviso danno l’ultimo giorno per disdire.",
+            "fields": {
+                "name": "Nome",
+                "type": "Tipo",
+                "tier": "Fornitore",
+                "contractNumber": "N. di contratto o di polizza",
+                "startDate": "Inizio",
+                "endDate": "Fine del periodo in corso",
+                "renewalAuto": "Rinnovo tacito",
+                "renewalMonths": "Durata del rinnovo in mesi",
+                "notice": "Preavviso",
+                "noticeUnit": "Unità del preavviso",
+                "noticeTerm": "Disdicibile",
+                "expenses": "Spese collegate",
+                "reminder": "Promemoria",
+                "notes": "Note"
+            },
+            "noTier": "Nessun fornitore",
+            "noExpense": "Nessuna spesa collegata",
+            "endDateHint": "Vuoto per un contratto a tempo indeterminato (affitto, abbonamento disdicibile ogni mese).",
+            "months": "mesi",
+            "noticeHint": "Vuoto se non lo conosci: nessun termine sarà calcolato.",
+            "termAuto": "Dedotto (scadenza se c’è una fine, altrimenti in qualsiasi momento)",
+            "expensesHint": "Il denaro del contratto resta nelle sue spese ricorrenti. Una spesa ha un solo contratto.",
+            "reminderDefault": "Predefinito",
+            "daysBefore": "giorni prima dell’ultimo giorno",
+            "preview": {
+                "deadline": "Ultimo giorno per disdire: {date} (tra {days} giorni), per una fine il {end}.",
+                "end": "Fine al più presto il {end}, senza termine.",
+                "expired": "Questo contratto è già scaduto.",
+                "unknown": "Indica una fine o un preavviso per calcolare l’ultimo giorno."
+            },
+            "errors": {
+                "nameRequired": "Il nome del contratto è obbligatorio.",
+                "nameTooLong": "Il nome del contratto non può superare i 150 caratteri.",
+                "typeInvalid": "Scegli un tipo di contratto.",
+                "startDateInvalid": "Indica la data di inizio.",
+                "endDateInvalid": "La data di fine non è valida.",
+                "endDateBeforeStart": "La fine non può precedere l’inizio.",
+                "renewalMonthsInvalid": "Tra 1 e 120 mesi.",
+                "noticeInvalid": "Un numero intero, o vuoto.",
+                "noticeDaysOutOfRange": "Tra 0 e 730 giorni.",
+                "noticeMonthsOutOfRange": "Tra 0 e 24 mesi.",
+                "reminderInvalid": "Tra 0 e 365 giorni, o vuoto.",
+                "numberTooLong": "Al massimo 100 caratteri.",
+                "notesTooLong": "Al massimo 2000 caratteri.",
+                "sentOnInvalid": "La data di invio non può essere nel futuro.",
+                "effectiveOnInvalid": "La fine effettiva non può precedere l’invio."
+            }
+        },
+        "cancel": {
+            "title": "Registra una disdetta",
+            "intro": "Registra qui la disdetta che hai inviato. Spend.Up non invia nulla al fornitore.",
+            "sentOn": "Inviata il",
+            "effectiveOn": "Fine effettiva",
+            "effectiveHint": "Prima fine possibile secondo il contratto: {date}.",
+            "endRecurring": "Fermare le spese collegate alla fine effettiva | Fermare la spesa collegata alla fine effettiva | Fermare le {count} spese collegate alla fine effettiva",
+            "confirm": "Registra"
+        },
+        "deleteModal": {
+            "title": "Eliminare questo contratto?",
+            "body": "Il contratto scompare dall’elenco e dal calendario. Le sue spese ricorrenti restano, senza collegamento."
+        },
+        "uncancelModal": {
+            "title": "Annullare la disdetta?",
+            "body": "Il contratto torna attivo. Le spese fermate dalla disdetta non vengono riattivate: modificale se necessario."
+        },
+        "expenseBlock": {
+            "label": "Contratto:",
+            "deadline": "disdire entro il {date}",
+            "endsOn": "fine il {date}",
+            "create": "Segui il contratto di questa spesa (preavviso, ultimo giorno per disdire)"
+        },
+        "errors": {
+            "notFound": "Contratto non trovato."
         }
     },
     "liabilitiesPage": {

@@ -24,6 +24,7 @@ import type { LamalSavedComparison } from '@/features/insurance/lamal';
 import type { RetirementProfile } from '@/features/retirement/types';
 import type { Instrument, InvestmentOperation } from '@/features/investments/types';
 import type { Liability } from '@/features/liabilities/types';
+import { seedContracts, type DemoContract } from '@/features/demo/contracts';
 import type { PersonalLoan } from '@/features/personal-loans/types';
 import type { RealEstateCharge, RealEstateMaintenance, RealEstateUnit } from '@/features/real-estate/types';
 import type { SharedDebt } from '@/features/shared-debts/types';
@@ -119,6 +120,8 @@ export type DemoDb = {
     family: DemoFamily | null;
     files: FileDto[];
     fileBlobs: Record<string, Blob>;
+    /** Contrats (roadmap Contrats, phase 2). */
+    contracts: DemoContract[];
     liabilities: Liability[];
     personalLoans: PersonalLoan[];
     sharedDebts: SharedDebt[];
@@ -954,6 +957,7 @@ export function createDemoDb(): DemoDb {
         legacyEntrusted: seedDemoLegacyEntrusted(),
         legacyTasks: {},
         ...wealth,
+        contracts: seedContracts(),
         files: [],
         fileBlobs: {},
         taxReturns: seedTaxReturns(),
@@ -1193,6 +1197,8 @@ export function slideDemoDb(source: DemoDb, now?: Date): DemoDb {
     const skip = new Set<string>([
         ...Object.keys(seedRecurringHousehold()),
         'taxReturns',
+        // échéances calculées par rapport à aujourd'hui : décaler le 31 décembre d'une LAMal donnerait le 31 janvier
+        'contracts',
         'fileBlobs',
         'imports',
         'importTemplates',

@@ -1,3 +1,4 @@
+import { CONTRACTS_PATH } from '@/features/contracts/paths';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
@@ -199,6 +200,9 @@ export function idsFromPath(path: string): { openId: string | null; activeId: st
     if (pathIs(path, '/app/gestion/regles')) {
         return { openId: SHELL_NAV_IDS.gestion, activeId: SHELL_NAV_IDS.rules };
     }
+    if (pathIs(path, CONTRACTS_PATH)) {
+        return { openId: SHELL_NAV_IDS.gestion, activeId: SHELL_NAV_IDS.contracts };
+    }
     if (pathIs(path, '/app/gestion/tags')) {
         return { openId: SHELL_NAV_IDS.gestion, activeId: SHELL_NAV_IDS.tags };
     }
@@ -347,7 +351,7 @@ export function useShellNav() {
         live(SHELL_NAV_IDS.tags, t('nav.items.tags'), TagsNavIcon, '/app/gestion/tags'),
         live(SHELL_NAV_IDS.rules, t('nav.items.rules'), RulesNavIcon, '/app/gestion/regles'),
         live(SHELL_NAV_IDS.files, t('nav.items.files'), FilesNavIcon, '/app/gestion/files'),
-        upcoming(SHELL_NAV_IDS.contracts, t('nav.items.contracts'), ContractsNavIcon)
+        live(SHELL_NAV_IDS.contracts, t('nav.items.contracts'), ContractsNavIcon, CONTRACTS_PATH)
     ]);
 
     const planningLeaves = computed<NavLeaf[]>(() => [

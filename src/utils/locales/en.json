@@ -3912,7 +3912,8 @@
                 "rule": "The rule applies only to household accounts.",
                 "recurrence": "Household rent, salary or insurance, on a household account. Off by default.",
                 "asset": "A household asset or home. Linked savings must use a household account. Off by default.",
-                "liability": "A household loan or mortgage, linked to a household asset. Off by default."
+                "liability": "A household loan or mortgage, linked to a household asset. Off by default.",
+                "contract": "Household contract (lease, home insurance), linked to household expenses. Off by default."
             }
         },
         "plan": {
@@ -6294,6 +6295,182 @@
             "instrumentNotFound": "Instrument not found.",
             "operationNotFound": "Operation not found.",
             "accountNotFound": "Investment account not found."
+        }
+    },
+    "contractsPage": {
+        "title": "Contracts",
+        "searchPlaceholder": "Search a contract, provider or number",
+        "family": "Household",
+        "tabs": {
+            "label": "Contracts",
+            "current": "Current",
+            "ended": "Ended"
+        },
+        "filters": {
+            "type": "Type",
+            "all": "All",
+            "allTypes": "All types"
+        },
+        "sections": {
+            "soon": "Cancel soon",
+            "others": "Other contracts"
+        },
+        "empty": {
+            "current": "No current contract. Add your insurance, lease and subscriptions so you never miss a cancellation deadline.",
+            "ended": "No ended contract.",
+            "filtered": "No contract matches these filters."
+        },
+        "types": {
+            "assurance": "Insurance",
+            "abonnement": "Subscription",
+            "loyer": "Lease",
+            "leasing": "Leasing",
+            "credit": "Loan",
+            "service": "Service",
+            "other": "Other"
+        },
+        "statuses": {
+            "active": "Active",
+            "suspendu": "Suspended",
+            "resilie": "Cancelled",
+            "expire": "Expired"
+        },
+        "noticeUnits": {
+            "days": "days",
+            "months": "months"
+        },
+        "noticeAmount": {
+            "days": "{n} days | {n} day | {n} days",
+            "months": "{n} months | {n} month | {n} months"
+        },
+        "noticeTerms": {
+            "term": "For the term end",
+            "endOfMonth": "For the end of a month",
+            "endOfQuarter": "For the end of a quarter",
+            "anyDay": "Any time"
+        },
+        "actions": {
+            "create": "Add",
+            "edit": "Edit",
+            "delete": "Delete",
+            "cancel": "Record a cancellation",
+            "uncancel": "Undo the cancellation",
+            "suspend": "Suspend",
+            "resume": "Resume",
+            "returnToPersonal": "Make personal",
+            "search": "Search",
+            "clearSearch": "Clear search"
+        },
+        "card": {
+            "deadline": "Cancel by {date} · today | Cancel by {date} · tomorrow | Cancel by {date} · in {days} days",
+            "noDeadline": "No known deadline",
+            "endsOn": "Cancelled · ends {date}",
+            "suspended": "Suspended",
+            "nextEnd": "Earliest possible end",
+            "notice": "Notice",
+            "cost": "Linked cost",
+            "perMonth": "{amount} / month"
+        },
+        "detail": {
+            "title": "Contract",
+            "notFound": "This contract no longer exists or is not available to you.",
+            "backToList": "Back to contracts",
+            "figs": {
+                "deadline": "Last day to cancel",
+                "nextEnd": "Earliest possible end",
+                "termEnd": "Current term ends"
+            },
+            "inDays": "Today | Tomorrow | In {days} days",
+            "noticeUnknown": "Enter the notice period to get the deadline",
+            "noticeUnknownShort": "Unknown",
+            "openEnded": "Open-ended",
+            "renews": "Renews for {n} months | Renews for {n} month | Renews for {n} months",
+            "cancelled": "Cancellation sent on {sent} · ends {end}",
+            "reminderDays": "{n} days before | {n} day before | {n} days before",
+            "scope": "Sharing",
+            "expenses": "Linked expenses",
+            "noExpenses": "No linked expense. Link the recurring expense that pays this contract to see its cost.",
+            "until": "until {date}",
+            "disclaimer": "Dates are computed from what you entered. Check your contract terms: Spend.Up sends nothing to the provider."
+        },
+        "form": {
+            "createTitle": "New contract",
+            "editTitle": "Edit contract",
+            "subtitle": "Dates and notice give the last day to cancel.",
+            "fields": {
+                "name": "Name",
+                "type": "Type",
+                "tier": "Provider",
+                "contractNumber": "Contract or policy no.",
+                "startDate": "Start",
+                "endDate": "End of current term",
+                "renewalAuto": "Automatic renewal",
+                "renewalMonths": "Renewal period in months",
+                "notice": "Notice",
+                "noticeUnit": "Notice unit",
+                "noticeTerm": "Can be cancelled",
+                "expenses": "Linked expenses",
+                "reminder": "Reminder",
+                "notes": "Notes"
+            },
+            "noTier": "No provider",
+            "noExpense": "No linked expense",
+            "endDateHint": "Leave empty for an open-ended contract (lease, monthly subscription).",
+            "months": "months",
+            "noticeHint": "Leave empty if you don’t know it: no deadline will be computed.",
+            "termAuto": "Inferred (term end if there is an end, otherwise any time)",
+            "expensesHint": "The contract’s money stays in its recurring expenses. An expense has only one contract.",
+            "reminderDefault": "Default",
+            "daysBefore": "days before the last day",
+            "preview": {
+                "deadline": "Last day to cancel: {date} (in {days} days), to end on {end}.",
+                "end": "Ends on {end} at the earliest, no deadline.",
+                "expired": "This contract has already ended.",
+                "unknown": "Enter an end or a notice period to compute the last day."
+            },
+            "errors": {
+                "nameRequired": "The contract name is required.",
+                "nameTooLong": "The contract name cannot exceed 150 characters.",
+                "typeInvalid": "Choose a contract type.",
+                "startDateInvalid": "Enter the start date.",
+                "endDateInvalid": "The end date is invalid.",
+                "endDateBeforeStart": "The end cannot be before the start.",
+                "renewalMonthsInvalid": "Between 1 and 120 months.",
+                "noticeInvalid": "A whole number, or empty.",
+                "noticeDaysOutOfRange": "Between 0 and 730 days.",
+                "noticeMonthsOutOfRange": "Between 0 and 24 months.",
+                "reminderInvalid": "Between 0 and 365 days, or empty.",
+                "numberTooLong": "100 characters at most.",
+                "notesTooLong": "2000 characters at most.",
+                "sentOnInvalid": "The sending date cannot be in the future.",
+                "effectiveOnInvalid": "The effective end cannot be before the sending date."
+            }
+        },
+        "cancel": {
+            "title": "Record a cancellation",
+            "intro": "Record here the cancellation you sent. Spend.Up sends nothing to the provider.",
+            "sentOn": "Sent on",
+            "effectiveOn": "Effective end",
+            "effectiveHint": "Earliest possible end under the contract: {date}.",
+            "endRecurring": "Stop the linked expenses at the effective end | Stop the linked expense at the effective end | Stop the {count} linked expenses at the effective end",
+            "confirm": "Save"
+        },
+        "deleteModal": {
+            "title": "Delete this contract?",
+            "body": "The contract leaves the list and the calendar. Its recurring expenses stay, unlinked."
+        },
+        "uncancelModal": {
+            "title": "Undo the cancellation?",
+            "body": "The contract becomes active again. Expenses stopped by the cancellation are not restarted: edit them if needed."
+        },
+        "expenseBlock": {
+            "label": "Contract:",
+            "deadline": "cancel by {date}",
+            "endsOn": "ends {date}",
+            "create": "Track this expense’s contract (notice, last day to cancel)"
+        },
+        "errors": {
+            "notFound": "Contract not found."
         }
     },
     "liabilitiesPage": {

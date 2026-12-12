@@ -18,6 +18,7 @@ import { useRealEstateStore } from '@/features/real-estate/stores/real-estate-st
 import { useInvestmentsStore } from '@/features/investments/stores/investments-store';
 import { useInstrumentsStore } from '@/features/investments/stores/instruments-store';
 import { useLiabilitiesStore } from '@/features/liabilities/stores/liabilities-store';
+import { useContractsStore } from '@/features/contracts/stores/contracts-store';
 import { usePersonalLoansStore } from '@/features/personal-loans/stores/personal-loans-store';
 import { useSharedDebtsStore } from '@/features/shared-debts/stores/shared-debts-store';
 import { useNetWorthStore } from '@/features/net-worth/stores/net-worth-store';
@@ -108,6 +109,7 @@ export const authGuard: NavigationGuard = async (to, _from, next) => {
         useInvestmentsStore().onAuthenticatedSession();
         useInstrumentsStore().onAuthenticatedSession();
         useLiabilitiesStore().onAuthenticatedSession();
+        useContractsStore().onAuthenticatedSession();
         usePersonalLoansStore().onAuthenticatedSession();
         useSharedDebtsStore().onAuthenticatedSession();
         useNetWorthStore().onAuthenticatedSession();

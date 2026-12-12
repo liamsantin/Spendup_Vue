@@ -25,7 +25,9 @@ import type {
     AssetChange,
     AssetChangedPayload,
     LiabilityChange,
+    ContractChange,
     LiabilityChangedPayload,
+    ContractChangedPayload,
     PersonalLoanChange,
     PersonalLoanChangedPayload,
     SharedDebtChange,
@@ -104,6 +106,7 @@ const IMPORT_CHANGES = new Set<ImportChange>([
 const IMPORT_TEMPLATE_CHANGES = new Set<ImportTemplateChange>(['importTemplateCreated', 'importTemplateUpdated', 'importTemplateDeleted']);
 const ASSET_CHANGES = new Set<AssetChange>(['assetCreated', 'assetUpdated', 'assetDeleted', 'assetRealEstateChanged']);
 const LIABILITY_CHANGES = new Set<LiabilityChange>(['liabilityCreated', 'liabilityUpdated', 'liabilityDeleted']);
+const CONTRACT_CHANGES = new Set<ContractChange>(['contractCreated', 'contractUpdated', 'contractDeleted']);
 const PERSONAL_LOAN_CHANGES = new Set<PersonalLoanChange>(['personalLoanCreated', 'personalLoanUpdated', 'personalLoanDeleted']);
 const SHARED_DEBT_CHANGES = new Set<SharedDebtChange>([
     'sharedDebtCreated',
@@ -321,6 +324,16 @@ export function parseLiabilityChangedPayload(raw: unknown): LiabilityChangedPayl
     const liabilityPublicId = normalizePublicId(payload.liabilityPublicId);
     if (!liabilityPublicId) return null;
     return { change: change as LiabilityChange, liabilityPublicId };
+}
+
+export function parseContractChangedPayload(raw: unknown): ContractChangedPayload | null {
+    if (!raw || typeof raw !== 'object') return null;
+    const payload = raw as Record<string, unknown>;
+    const change = typeof payload.change === 'string' ? payload.change.trim() : '';
+    if (!CONTRACT_CHANGES.has(change as ContractChange)) return null;
+    const contractPublicId = normalizePublicId(payload.contractPublicId);
+    if (!contractPublicId) return null;
+    return { change: change as ContractChange, contractPublicId };
 }
 
 export function parsePersonalLoanChangedPayload(raw: unknown): PersonalLoanChangedPayload | null {

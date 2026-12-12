@@ -1,0 +1,39 @@
+import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
+import type { Contract, ContractCancellationPayload, ContractPayload, ContractsListResult } from './types';
+
+const base = '/api/contracts';
+const one = (publicId: string) => `${base}/${encodeURIComponent(publicId)}`;
+
+export const contractsApi = {
+    /** Contrats personnels et du foyer, triés par l'API (dernier jour pour résilier le plus proche d'abord). */
+    list() {
+        return fetchWrapper.get(base) as Promise<ContractsListResult>;
+    },
+    get(publicId: string) {
+        return fetchWrapper.get(one(publicId)) as Promise<Contract>;
+    },
+    create(body: ContractPayload) {
+        return fetchWrapper.post(base, body) as Promise<Contract>;
+    },
+    update(publicId: string, body: ContractPayload) {
+        return fetchWrapper.put(one(publicId), body) as Promise<Contract>;
+    },
+    remove(publicId: string) {
+        return fetchWrapper.delete(one(publicId)) as Promise<void>;
+    },
+    cancel(publicId: string, body: ContractCancellationPayload) {
+        return fetchWrapper.post(`${one(publicId)}/cancellation`, body) as Promise<Contract>;
+    },
+    uncancel(publicId: string) {
+        return fetchWrapper.delete(`${one(publicId)}/cancellation`) as Promise<Contract>;
+    },
+    suspend(publicId: string) {
+        return fetchWrapper.post(`${one(publicId)}/suspend`, {}) as Promise<Contract>;
+    },
+    resume(publicId: string) {
+        return fetchWrapper.post(`${one(publicId)}/resume`, {}) as Promise<Contract>;
+    },
+    returnToPersonal(publicId: string) {
+        return fetchWrapper.post(`${one(publicId)}/personal`, {}) as Promise<Contract>;
+    }
+};

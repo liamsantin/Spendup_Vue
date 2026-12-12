@@ -238,6 +238,14 @@ export type LiabilityChangedPayload = {
     liabilityPublicId: string;
 };
 
+/** Payload SignalR `contractChanged` — contrats (acteur inclus, membres du foyer, pas d’inbox). */
+export type ContractChange = 'contractCreated' | 'contractUpdated' | 'contractDeleted';
+
+export type ContractChangedPayload = {
+    change: ContractChange;
+    contractPublicId: string;
+};
+
 /** Payload SignalR `personalLoanChanged` — prêts entre personnes perso (acteur inclus, pas d’inbox). */
 export type PersonalLoanChange = 'personalLoanCreated' | 'personalLoanUpdated' | 'personalLoanDeleted';
 

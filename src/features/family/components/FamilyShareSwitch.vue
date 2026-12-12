@@ -8,7 +8,7 @@ import { useI18n } from 'vue-i18n';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { useFamilySharing } from '@/features/family/sharing';
 
-defineProps<{ kind: 'account' | 'budget' | 'goal' | 'category' | 'tier' | 'rule' | 'recurrence' | 'asset' | 'liability' }>();
+defineProps<{ kind: 'account' | 'budget' | 'goal' | 'category' | 'tier' | 'rule' | 'recurrence' | 'asset' | 'liability' | 'contract' }>();
 const model = defineModel<boolean>({ required: true });
 
 const { t } = useI18n();

@@ -161,6 +161,11 @@ const AppRoutes: RouteRecordRaw = {
             component: () => import('@/views/app/gestion/regles/AppRulesPage.vue')
         },
         {
+            name: 'AppContracts',
+            path: 'gestion/contrats/:publicId?',
+            component: () => import('@/views/app/gestion/contrats/AppContractsPage.vue')
+        },
+        {
             name: 'AppTiers',
             path: 'gestion/tiers/:publicId?',
             component: () => import('@/views/app/gestion/tiers/AppTiersPage.vue')

@@ -210,7 +210,7 @@ describe('routeCalendar : sources', () => {
         const query = new URLSearchParams();
         const list = routeCalendar('GET', '/api/calendar/sources', query)?.body as { profile: string; items: { key: string }[] };
         expect(list.profile).toBe('equilibre');
-        expect(list.items).toHaveLength(6);
+        expect(list.items).toHaveLength(7);
 
         const patched = routeCalendar('PATCH', '/api/calendar/sources/savingsGoal', query, { isEnabled: false })?.body;
         expect(patched).toMatchObject({ isEnabled: false, isCustom: true });

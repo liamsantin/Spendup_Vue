@@ -3921,7 +3921,8 @@
                 "rule": "Die Regel gilt nur für Haushaltskonten.",
                 "recurrence": "Miete, Lohn oder Versicherung des Haushalts, auf einem Haushaltskonto. Standardmäßig aus.",
                 "asset": "Vermögenswert oder Wohnung des Haushalts. Ein Sparkonto nur mit einem Haushaltskonto. Standardmäßig aus.",
-                "liability": "Kredit oder Hypothek des Haushalts, an einen Haushaltsvermögenswert gebunden. Standardmäßig aus."
+                "liability": "Kredit oder Hypothek des Haushalts, an einen Haushaltsvermögenswert gebunden. Standardmäßig aus.",
+                "contract": "Haushaltsvertrag (Miete, Hausratversicherung), mit Haushaltsausgaben verknüpft. Standardmässig aus."
             }
         },
         "plan": {
@@ -6319,6 +6320,182 @@
             "instrumentNotFound": "Instrument nicht gefunden.",
             "operationNotFound": "Operation nicht gefunden.",
             "accountNotFound": "Anlagekonto nicht gefunden."
+        }
+    },
+    "contractsPage": {
+        "title": "Verträge",
+        "searchPlaceholder": "Vertrag, Anbieter oder Nummer suchen",
+        "family": "Haushalt",
+        "tabs": {
+            "label": "Verträge",
+            "current": "Laufend",
+            "ended": "Beendet"
+        },
+        "filters": {
+            "type": "Art",
+            "all": "Alle",
+            "allTypes": "Alle Arten"
+        },
+        "sections": {
+            "soon": "Bald kündigen",
+            "others": "Weitere Verträge"
+        },
+        "empty": {
+            "current": "Kein laufender Vertrag. Erfassen Sie Versicherungen, Mietvertrag und Abos, um keine Kündigungsfrist zu verpassen.",
+            "ended": "Kein beendeter Vertrag.",
+            "filtered": "Kein Vertrag entspricht diesen Filtern."
+        },
+        "types": {
+            "assurance": "Versicherung",
+            "abonnement": "Abo",
+            "loyer": "Mietvertrag",
+            "leasing": "Leasing",
+            "credit": "Kredit",
+            "service": "Dienstleistung",
+            "other": "Andere"
+        },
+        "statuses": {
+            "active": "Aktiv",
+            "suspendu": "Pausiert",
+            "resilie": "Gekündigt",
+            "expire": "Abgelaufen"
+        },
+        "noticeUnits": {
+            "days": "Tage",
+            "months": "Monate"
+        },
+        "noticeAmount": {
+            "days": "{n} Tage | {n} Tag | {n} Tage",
+            "months": "{n} Monate | {n} Monat | {n} Monate"
+        },
+        "noticeTerms": {
+            "term": "Auf Ablauf der Laufzeit",
+            "endOfMonth": "Auf Ende eines Monats",
+            "endOfQuarter": "Auf Ende eines Quartals",
+            "anyDay": "Jederzeit"
+        },
+        "actions": {
+            "create": "Hinzufügen",
+            "edit": "Bearbeiten",
+            "delete": "Löschen",
+            "cancel": "Kündigung erfassen",
+            "uncancel": "Kündigung zurücknehmen",
+            "suspend": "Pausieren",
+            "resume": "Fortsetzen",
+            "returnToPersonal": "Persönlich machen",
+            "search": "Suchen",
+            "clearSearch": "Suche löschen"
+        },
+        "card": {
+            "deadline": "Kündigen bis {date} · heute | Kündigen bis {date} · morgen | Kündigen bis {date} · in {days} Tagen",
+            "noDeadline": "Keine Frist bekannt",
+            "endsOn": "Gekündigt · endet am {date}",
+            "suspended": "Pausiert",
+            "nextEnd": "Frühestmögliches Ende",
+            "notice": "Kündigungsfrist",
+            "cost": "Verknüpfte Kosten",
+            "perMonth": "{amount} / Monat"
+        },
+        "detail": {
+            "title": "Vertrag",
+            "notFound": "Dieser Vertrag existiert nicht mehr oder ist für Sie nicht zugänglich.",
+            "backToList": "Zurück zu den Verträgen",
+            "figs": {
+                "deadline": "Letzter Kündigungstag",
+                "nextEnd": "Frühestmögliches Ende",
+                "termEnd": "Ende der Laufzeit"
+            },
+            "inDays": "Heute | Morgen | In {days} Tagen",
+            "noticeUnknown": "Geben Sie die Kündigungsfrist an, um die Frist zu berechnen",
+            "noticeUnknownShort": "Unbekannt",
+            "openEnded": "Unbefristet",
+            "renews": "Verlängert sich um {n} Monate | Verlängert sich um {n} Monat | Verlängert sich um {n} Monate",
+            "cancelled": "Kündigung versandt am {sent} · endet am {end}",
+            "reminderDays": "{n} Tage vorher | {n} Tag vorher | {n} Tage vorher",
+            "scope": "Teilen",
+            "expenses": "Verknüpfte Ausgaben",
+            "noExpenses": "Keine verknüpfte Ausgabe. Verknüpfen Sie die wiederkehrende Ausgabe, die diesen Vertrag bezahlt, um die Kosten zu sehen.",
+            "until": "bis {date}",
+            "disclaimer": "Die Daten werden aus Ihren Angaben berechnet. Prüfen Sie Ihre Vertragsbedingungen: Spend.Up sendet nichts an den Anbieter."
+        },
+        "form": {
+            "createTitle": "Neuer Vertrag",
+            "editTitle": "Vertrag bearbeiten",
+            "subtitle": "Daten und Kündigungsfrist ergeben den letzten Kündigungstag.",
+            "fields": {
+                "name": "Name",
+                "type": "Art",
+                "tier": "Anbieter",
+                "contractNumber": "Vertrags- oder Policennr.",
+                "startDate": "Beginn",
+                "endDate": "Ende der laufenden Periode",
+                "renewalAuto": "Stillschweigende Verlängerung",
+                "renewalMonths": "Verlängerungsdauer in Monaten",
+                "notice": "Kündigungsfrist",
+                "noticeUnit": "Einheit der Frist",
+                "noticeTerm": "Kündbar",
+                "expenses": "Verknüpfte Ausgaben",
+                "reminder": "Erinnerung",
+                "notes": "Notizen"
+            },
+            "noTier": "Kein Anbieter",
+            "noExpense": "Keine verknüpfte Ausgabe",
+            "endDateHint": "Leer lassen für einen unbefristeten Vertrag (Miete, monatlich kündbares Abo).",
+            "months": "Monate",
+            "noticeHint": "Leer lassen, wenn Sie sie nicht kennen: Es wird keine Frist berechnet.",
+            "termAuto": "Abgeleitet (Ablauf, wenn es ein Ende gibt, sonst jederzeit)",
+            "expensesHint": "Das Geld des Vertrags bleibt in seinen wiederkehrenden Ausgaben. Eine Ausgabe hat nur einen Vertrag.",
+            "reminderDefault": "Standard",
+            "daysBefore": "Tage vor dem letzten Tag",
+            "preview": {
+                "deadline": "Letzter Kündigungstag: {date} (in {days} Tagen), für ein Ende am {end}.",
+                "end": "Frühestens Ende am {end}, ohne Frist.",
+                "expired": "Dieser Vertrag ist bereits abgelaufen.",
+                "unknown": "Geben Sie ein Ende oder eine Kündigungsfrist an, um den letzten Tag zu berechnen."
+            },
+            "errors": {
+                "nameRequired": "Der Name des Vertrags ist erforderlich.",
+                "nameTooLong": "Der Name des Vertrags darf höchstens 150 Zeichen lang sein.",
+                "typeInvalid": "Wählen Sie eine Vertragsart.",
+                "startDateInvalid": "Geben Sie das Beginndatum an.",
+                "endDateInvalid": "Das Enddatum ist ungültig.",
+                "endDateBeforeStart": "Das Ende darf nicht vor dem Beginn liegen.",
+                "renewalMonthsInvalid": "Zwischen 1 und 120 Monaten.",
+                "noticeInvalid": "Eine ganze Zahl oder leer.",
+                "noticeDaysOutOfRange": "Zwischen 0 und 730 Tagen.",
+                "noticeMonthsOutOfRange": "Zwischen 0 und 24 Monaten.",
+                "reminderInvalid": "Zwischen 0 und 365 Tagen oder leer.",
+                "numberTooLong": "Höchstens 100 Zeichen.",
+                "notesTooLong": "Höchstens 2000 Zeichen.",
+                "sentOnInvalid": "Das Versanddatum darf nicht in der Zukunft liegen.",
+                "effectiveOnInvalid": "Das tatsächliche Ende darf nicht vor dem Versand liegen."
+            }
+        },
+        "cancel": {
+            "title": "Kündigung erfassen",
+            "intro": "Erfassen Sie hier die Kündigung, die Sie versandt haben. Spend.Up sendet nichts an den Anbieter.",
+            "sentOn": "Versandt am",
+            "effectiveOn": "Tatsächliches Ende",
+            "effectiveHint": "Frühestmögliches Ende laut Vertrag: {date}.",
+            "endRecurring": "Verknüpfte Ausgaben zum tatsächlichen Ende beenden | Verknüpfte Ausgabe zum tatsächlichen Ende beenden | Die {count} verknüpften Ausgaben zum tatsächlichen Ende beenden",
+            "confirm": "Speichern"
+        },
+        "deleteModal": {
+            "title": "Diesen Vertrag löschen?",
+            "body": "Der Vertrag verschwindet aus der Liste und dem Kalender. Seine wiederkehrenden Ausgaben bleiben, ohne Verknüpfung."
+        },
+        "uncancelModal": {
+            "title": "Kündigung zurücknehmen?",
+            "body": "Der Vertrag ist wieder aktiv. Durch die Kündigung beendete Ausgaben werden nicht wieder aufgenommen: Bearbeiten Sie sie bei Bedarf."
+        },
+        "expenseBlock": {
+            "label": "Vertrag:",
+            "deadline": "kündigen bis {date}",
+            "endsOn": "endet am {date}",
+            "create": "Vertrag dieser Ausgabe verfolgen (Kündigungsfrist, letzter Kündigungstag)"
+        },
+        "errors": {
+            "notFound": "Vertrag nicht gefunden."
         }
     },
     "liabilitiesPage": {

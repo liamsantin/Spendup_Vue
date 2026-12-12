@@ -39,6 +39,7 @@ import { useRealEstateStore } from '@/features/real-estate/stores/real-estate-st
 import { useInvestmentsStore } from '@/features/investments/stores/investments-store';
 import { useInstrumentsStore } from '@/features/investments/stores/instruments-store';
 import { useLiabilitiesStore } from '@/features/liabilities/stores/liabilities-store';
+import { useContractsStore } from '@/features/contracts/stores/contracts-store';
 import { usePersonalLoansStore } from '@/features/personal-loans/stores/personal-loans-store';
 import { useSharedDebtsStore } from '@/features/shared-debts/stores/shared-debts-store';
 import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
@@ -239,6 +240,7 @@ export function createAuthSession() {
         useInvestmentsStore().reset();
         useInstrumentsStore().reset();
         useLiabilitiesStore().reset();
+        useContractsStore().reset();
         usePersonalLoansStore().reset();
         useSharedDebtsStore().reset();
         useExchangesStore().reset();

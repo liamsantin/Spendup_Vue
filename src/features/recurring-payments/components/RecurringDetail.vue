@@ -31,6 +31,7 @@ import {
     isExpenseTemplate
 } from '@/features/recurring-payments/format';
 import { LAMAL_COMPARISON_PATH } from '@/features/insurance/lamal';
+import ContractExpenseBlock from '@/features/contracts/components/ContractExpenseBlock.vue';
 import { groupTransactionsWithFiles, listAllLinkedTransactions } from '@/features/recurring-payments/linked-transaction-files';
 import type { RecurringDetailTab } from '@/features/recurring-payments/paths';
 import { canConfirmRecurringOnAccount } from '@/features/recurring-payments/rights';
@@ -417,6 +418,8 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
                 </div>
 
                 <p v-if="template.notes" class="recurring-detail__notes">{{ template.notes }}</p>
+
+                <ContractExpenseBlock v-if="kind === 'expense'" :expense-public-id="template.publicId" />
 
                 <p v-if="isBasicHealthInsurance" class="recurring-detail__notes">
                     <RouterLink :to="LAMAL_COMPARISON_PATH" class="su-link">{{ t('recurrencesPage.detail.compareLamal') }}</RouterLink>

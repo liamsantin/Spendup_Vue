@@ -14,6 +14,7 @@ import type {
     ImportTemplateChangedPayload,
     AssetChangedPayload,
     LiabilityChangedPayload,
+    ContractChangedPayload,
     PersonalLoanChangedPayload,
     SharedDebtChangedPayload,
     ExchangeChangedPayload
@@ -58,6 +59,7 @@ export function createNotificationsState() {
     const importTemplateChangeListeners = new Set<(payload: ImportTemplateChangedPayload) => void>();
     const assetChangeListeners = new Set<(payload: AssetChangedPayload) => void>();
     const liabilityChangeListeners = new Set<(payload: LiabilityChangedPayload) => void>();
+    const contractChangeListeners = new Set<(payload: ContractChangedPayload) => void>();
     const personalLoanChangeListeners = new Set<(payload: PersonalLoanChangedPayload) => void>();
     const sharedDebtChangeListeners = new Set<(payload: SharedDebtChangedPayload) => void>();
     const exchangeChangeListeners = new Set<(payload: ExchangeChangedPayload) => void>();
@@ -125,6 +127,7 @@ export function createNotificationsState() {
         importTemplateChangeListeners,
         assetChangeListeners,
         liabilityChangeListeners,
+        contractChangeListeners,
         personalLoanChangeListeners,
         sharedDebtChangeListeners,
         exchangeChangeListeners,

@@ -23,6 +23,7 @@ import {
     parseImportTemplateChangedPayload,
     parseAssetChangedPayload,
     parseLiabilityChangedPayload,
+    parseContractChangedPayload,
     parsePersonalLoanChangedPayload,
     parseSharedDebtChangedPayload,
     parseExchangeChangedPayload
@@ -45,6 +46,7 @@ import type {
     ImportTemplateChangedPayload,
     AssetChangedPayload,
     LiabilityChangedPayload,
+    ContractChangedPayload,
     PersonalLoanChangedPayload,
     SharedDebtChangedPayload,
     ExchangeChangedPayload
@@ -86,6 +88,7 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         importTemplateChangeListeners,
         assetChangeListeners,
         liabilityChangeListeners,
+        contractChangeListeners,
         personalLoanChangeListeners,
         sharedDebtChangeListeners,
         exchangeChangeListeners,
@@ -208,6 +211,13 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         const parsed = parseLiabilityChangedPayload(payload);
         if (!parsed) return;
         liabilityChangeListeners.forEach((listener) => listener(parsed));
+    }
+
+    /** Live sans inbox : contrats (acteur inclus, membres du foyer). */
+    function onContractChanged(payload: ContractChangedPayload) {
+        const parsed = parseContractChangedPayload(payload);
+        if (!parsed) return;
+        contractChangeListeners.forEach((listener) => listener(parsed));
     }
 
     /** Live sans inbox : prêts entre personnes perso (acteur inclus). */
@@ -449,6 +459,13 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         };
     }
 
+    function subscribeToContractChanged(listener: (payload: ContractChangedPayload) => void) {
+        contractChangeListeners.add(listener);
+        return () => {
+            contractChangeListeners.delete(listener);
+        };
+    }
+
     function subscribeToPersonalLoanChanged(listener: (payload: PersonalLoanChangedPayload) => void) {
         personalLoanChangeListeners.add(listener);
         return () => {
@@ -490,6 +507,7 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
             onImportTemplateChanged,
             onAssetChanged,
             onLiabilityChanged,
+            onContractChanged,
             onPersonalLoanChanged,
             onSharedDebtChanged,
             onExchangeChanged,
@@ -540,6 +558,7 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         subscribeToImportTemplateChanged,
         subscribeToAssetChanged,
         subscribeToLiabilityChanged,
+        subscribeToContractChanged,
         subscribeToPersonalLoanChanged,
         subscribeToSharedDebtChanged,
         subscribeToExchangeChanged,

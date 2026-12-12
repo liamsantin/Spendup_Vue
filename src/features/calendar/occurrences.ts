@@ -43,6 +43,7 @@ const SOURCE_ROUTES: Record<string, (entityPublicId: string) => string> = {
     sharedDebt: (id) => `/app/patrimoine/dettes/amis/${id}`,
     personalLoan: (id) => `/app/patrimoine/dettes/prets/${id}`,
     liability: (id) => `/app/patrimoine/dettes/${id}`,
+    contract: (id) => `/app/gestion/contrats/${id}`,
     taxInstallment: (id) => `/app/planning/impots/${id}`,
     realEstate: (id) => `/app/patrimoine/immobilier/${id}`,
     budget: (id) => `/app/planning/budgets/${id}`,
