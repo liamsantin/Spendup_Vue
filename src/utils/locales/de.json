@@ -6407,7 +6407,14 @@
             "nextEnd": "Frühestmögliches Ende",
             "notice": "Kündigungsfrist",
             "cost": "Verknüpfte Kosten",
-            "perMonth": "{amount} / Monat"
+            "perMonth": "{amount} / Monat",
+            "breakdown": "Ausgaben {cost}, Einnahmen {income}",
+            "monthly": {
+                "cost": "Verknüpfte Kosten",
+                "income": "Verknüpfte Einnahme",
+                "netCost": "Nettokosten",
+                "netIncome": "Nettoeinnahme"
+            }
         },
         "detail": {
             "documents": "Dokumente",
@@ -6462,7 +6469,7 @@
             "noticeHint": "Leer lassen, wenn Sie sie nicht kennen: Es wird keine Frist berechnet.",
             "termAuto": "Abgeleitet (Ablauf, wenn es ein Ende gibt, sonst jederzeit)",
             "expensesHint": "Das Geld des Vertrags bleibt in seinen wiederkehrenden Ausgaben. Eine Ausgabe hat nur einen Vertrag.",
-            "incomesHint": "Zum Beispiel eine Untervermietung oder eine Rückerstattung der Versicherung. Eine Einnahme hat nur einen Vertrag.",
+            "incomesHint": "Zum Beispiel der Anteil einer Mitbewohnerin oder eines Mitbewohners, eine Untervermietung oder die Einspeisevergütung einer Solaranlage. Eine Einnahme hat nur einen Vertrag.",
             "reminderDefault": "Standard",
             "daysBefore": "Tage vor dem letzten Tag",
             "preview": {
@@ -6497,6 +6504,7 @@
             "effectiveOn": "Tatsächliches Ende",
             "effectiveHint": "Frühestmögliches Ende laut Vertrag: {date}.",
             "endRecurring": "Verknüpfte Ausgaben zum tatsächlichen Ende beenden | Verknüpfte Ausgabe zum tatsächlichen Ende beenden | Die {count} verknüpften Ausgaben zum tatsächlichen Ende beenden",
+            "endIncomes": "Auch die verknüpfte Einnahme zum effektiven Ende beenden | Auch die verknüpfte Einnahme zum effektiven Ende beenden | Auch die {count} verknüpften Einnahmen zum effektiven Ende beenden",
             "confirm": "Speichern"
         },
         "letter": {

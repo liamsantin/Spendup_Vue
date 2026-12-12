@@ -22,7 +22,7 @@ const fieldId = useId();
 const store = useContractsStore();
 const settings = useUserSettingsStore();
 const error = ref<string | null>(null);
-const form = reactive<ContractCancellationFields>({ sentOn: null, effectiveOn: null, endRecurring: true });
+const form = reactive<ContractCancellationFields>({ sentOn: null, effectiveOn: null, endRecurring: true, endIncomes: false });
 
 const open = computed({
     get: () => props.modelValue,
@@ -30,6 +30,7 @@ const open = computed({
 });
 const today = computed(() => todayYmdInTimeZone(settings.current.timezone));
 const activeExpenses = computed(() => props.contract?.expenses.filter((e) => e.isActive) ?? []);
+const activeIncomes = computed(() => props.contract?.incomes.filter((i) => i.isActive) ?? []);
 const defaultEnd = computed(() =>
     props.contract?.nextPossibleEnd ? formatCalendarDate(props.contract.nextPossibleEnd, locale.value) : null
 );
@@ -39,7 +40,12 @@ watch(
     (value) => {
         if (!value) return;
         error.value = null;
-        Object.assign(form, { sentOn: today.value, effectiveOn: props.contract?.nextPossibleEnd ?? null, endRecurring: true });
+        Object.assign(form, {
+            sentOn: today.value,
+            effectiveOn: props.contract?.nextPossibleEnd ?? null,
+            endRecurring: true,
+            endIncomes: false
+        });
     }
 );
 
@@ -82,6 +88,12 @@ async function onSave() {
             <AppSwitch :id="`${fieldId}-end`" v-model="form.endRecurring" />
             <label :for="`${fieldId}-end`">{{
                 t('contractsPage.cancel.endRecurring', { count: activeExpenses.length }, activeExpenses.length)
+            }}</label>
+        </div>
+        <div v-if="activeIncomes.length" class="contract-cancel__switch">
+            <AppSwitch :id="`${fieldId}-end-incomes`" v-model="form.endIncomes" data-test="contract-cancel-end-incomes" />
+            <label :for="`${fieldId}-end-incomes`">{{
+                t('contractsPage.cancel.endIncomes', { count: activeIncomes.length }, activeIncomes.length)
             }}</label>
         </div>
         <template #footer="{ close }">

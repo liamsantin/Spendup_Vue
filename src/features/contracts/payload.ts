@@ -59,6 +59,7 @@ export type ContractCancellationFields = {
     sentOn: string | null;
     effectiveOn: string | null;
     endRecurring: boolean;
+    endIncomes: boolean;
 };
 
 export type BuildContractResult<T> = { ok: true; payload: T } | { ok: false; code: ContractPayloadErrorCode; field?: string };
@@ -198,6 +199,11 @@ export function buildCancellationPayload(
     if (fields.effectiveOn && fields.effectiveOn < (fields.sentOn || today)) return fail('effectiveOnInvalid', 'effectiveOn');
     return {
         ok: true,
-        payload: { sentOn: fields.sentOn || null, effectiveOn: fields.effectiveOn || null, endRecurring: fields.endRecurring }
+        payload: {
+            sentOn: fields.sentOn || null,
+            effectiveOn: fields.effectiveOn || null,
+            endRecurring: fields.endRecurring,
+            endIncomes: fields.endIncomes
+        }
     };
 }

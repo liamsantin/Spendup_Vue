@@ -6,7 +6,14 @@ import {
     emptyContractFormFields,
     isContractFormDirty
 } from '@/features/contracts/payload';
-import { compareContracts, contractTypeForExpense, contractTypeForIncome, deadlineTone, monthlyCostOf } from '@/features/contracts/format';
+import {
+    compareContracts,
+    contractTypeForExpense,
+    contractTypeForIncome,
+    deadlineTone,
+    monthlyCostOf,
+    monthlySummaryOf
+} from '@/features/contracts/format';
 import { contractDetailPath, contractPublicIdFromPath } from '@/features/contracts/paths';
 import type { Contract } from '@/features/contracts/types';
 import { idsFromPath } from '@/layouts/shell/composables/useShellNav';
@@ -91,17 +98,22 @@ describe('buildContractPayload', () => {
 
 describe('buildCancellationPayload', () => {
     it('refuse un envoi futur ou une fin avant l’envoi', () => {
-        expect(buildCancellationPayload({ sentOn: '2026-12-12', effectiveOn: null, endRecurring: true }, '2026-12-11')).toMatchObject({
+        expect(
+            buildCancellationPayload({ sentOn: '2026-12-12', effectiveOn: null, endRecurring: true, endIncomes: false }, '2026-12-11')
+        ).toMatchObject({
             code: 'sentOnInvalid'
         });
         expect(
-            buildCancellationPayload({ sentOn: '2026-12-10', effectiveOn: '2026-12-01', endRecurring: true }, '2026-12-11')
+            buildCancellationPayload(
+                { sentOn: '2026-12-10', effectiveOn: '2026-12-01', endRecurring: true, endIncomes: false },
+                '2026-12-11'
+            )
         ).toMatchObject({
             code: 'effectiveOnInvalid'
         });
-        expect(buildCancellationPayload({ sentOn: null, effectiveOn: null, endRecurring: false }, '2026-12-11')).toEqual({
+        expect(buildCancellationPayload({ sentOn: null, effectiveOn: null, endRecurring: false, endIncomes: true }, '2026-12-11')).toEqual({
             ok: true,
-            payload: { sentOn: null, effectiveOn: null, endRecurring: false }
+            payload: { sentOn: null, effectiveOn: null, endRecurring: false, endIncomes: true }
         });
     });
 });
@@ -146,6 +158,30 @@ describe('format', () => {
         expect(contractTypeForExpense('impot')).toBe('other');
         expect(contractTypeForIncome('loyerEncaisse')).toBe('loyer');
         expect(contractTypeForIncome('salaire')).toBe('other');
+    });
+
+    it('montant mensuel : coût, revenu seul, ou net quand charges et revenus sont liés', () => {
+        const rent = { publicId: 'r', name: 'Loyer', amount: 1700, currency: 'CHF', frequency: 'mensuel', endDate: null, isActive: true };
+        const share = {
+            publicId: 's',
+            name: 'Colocataire',
+            amount: 850,
+            currency: 'CHF',
+            frequency: 'mensuel',
+            endDate: null,
+            isActive: true
+        };
+        expect(monthlySummaryOf(contract({ expenses: [rent], incomes: [] }))).toMatchObject({ kind: 'cost', amount: 1700 });
+        expect(monthlySummaryOf(contract({ expenses: [], incomes: [share] }))).toMatchObject({ kind: 'income', amount: 850 });
+        expect(monthlySummaryOf(contract({ expenses: [rent], incomes: [share] }))).toEqual({
+            kind: 'netCost',
+            amount: 850,
+            currency: 'CHF',
+            cost: 1700,
+            income: 850
+        });
+        expect(monthlySummaryOf(contract({ expenses: [share], incomes: [rent] }))).toMatchObject({ kind: 'netIncome', amount: 850 });
+        expect(monthlySummaryOf(contract({ expenses: [], incomes: [{ ...share, isActive: false }] }))).toBeNull();
         expect(contractPublicIdFromPath(contractDetailPath('ABC'))).toBe('ABC');
         expect(contractPublicIdFromPath('/app/gestion/contrats')).toBeNull();
         expect(idsFromPath('/app/gestion/contrats/ABC')).toEqual({ openId: 'gestion', activeId: 'contracts' });

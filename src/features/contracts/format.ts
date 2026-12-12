@@ -6,6 +6,7 @@ import {
     CONTRACT_STATUSES,
     CONTRACT_TYPES,
     type Contract,
+    type ContractLinkedRecurring,
     type ContractNoticeTerm,
     type ContractNoticeUnit,
     type ContractStatus,
@@ -63,20 +64,56 @@ export function compareContracts(a: Contract, b: Contract): number {
 }
 
 /** Coût mensuel indicatif des charges actives liées, par devise (lecture seule, principe 1). */
+const MONTHLY_FACTORS: Record<string, number> = {
+    quotidien: 365 / 12,
+    hebdomadaire: 52 / 12,
+    mensuel: 1,
+    trimestriel: 1 / 3,
+    semestriel: 1 / 6,
+    annuel: 1 / 12
+};
+
+type LinkedAmount = Pick<ContractLinkedRecurring, 'amount' | 'currency' | 'frequency' | 'isActive'>;
+
+function activeLinks(list: LinkedAmount[]): LinkedAmount[] {
+    return list.filter((r) => r.isActive && MONTHLY_FACTORS[r.frequency] !== undefined);
+}
+
+function monthlySum(list: LinkedAmount[], currency: string): number {
+    const amount = list.filter((r) => r.currency === currency).reduce((sum, r) => sum + r.amount * MONTHLY_FACTORS[r.frequency], 0);
+    return Math.round(amount * 100) / 100;
+}
+
 export function monthlyCostOf(contract: Pick<Contract, 'expenses'>): { amount: number; currency: string } | null {
-    const factors: Record<string, number> = {
-        quotidien: 365 / 12,
-        hebdomadaire: 52 / 12,
-        mensuel: 1,
-        trimestriel: 1 / 3,
-        semestriel: 1 / 6,
-        annuel: 1 / 12
-    };
-    const active = contract.expenses.filter((e) => e.isActive && factors[e.frequency] !== undefined);
+    const active = activeLinks(contract.expenses);
     if (!active.length) return null;
-    const currency = active[0].currency;
-    const amount = active.filter((e) => e.currency === currency).reduce((sum, e) => sum + e.amount * factors[e.frequency], 0);
-    return { amount: Math.round(amount * 100) / 100, currency };
+    return { amount: monthlySum(active, active[0].currency), currency: active[0].currency };
+}
+
+/** Montant mensuel indicatif d'un contrat : coût, revenu, ou net si charges et revenus sont liés (une seule devise). */
+export type ContractMonthly = {
+    kind: 'cost' | 'income' | 'netCost' | 'netIncome';
+    /** Toujours positif ; `kind` dit le sens. */
+    amount: number;
+    currency: string;
+    cost: number;
+    income: number;
+};
+
+export function monthlySummaryOf(contract: Pick<Contract, 'expenses' | 'incomes'>): ContractMonthly | null {
+    const expenses = activeLinks(contract.expenses);
+    const incomes = activeLinks(contract.incomes ?? []);
+    const first = expenses[0] ?? incomes[0];
+    if (!first) return null;
+    const currency = first.currency;
+    const cost = monthlySum(expenses, currency);
+    const income = monthlySum(incomes, currency);
+    const hasCost = expenses.some((r) => r.currency === currency);
+    const hasIncome = incomes.some((r) => r.currency === currency);
+    if (hasCost && !hasIncome) return { kind: 'cost', amount: cost, currency, cost, income };
+    if (hasIncome && !hasCost) return { kind: 'income', amount: income, currency, cost, income };
+    const net = Math.round((income - cost) * 100) / 100;
+    return { kind: net > 0 ? 'netIncome' : 'netCost', amount: Math.abs(net), currency, cost, income };
 }
 
 export function normalizeContract(raw: Contract): Contract {

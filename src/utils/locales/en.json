@@ -6382,7 +6382,14 @@
             "nextEnd": "Earliest possible end",
             "notice": "Notice",
             "cost": "Linked cost",
-            "perMonth": "{amount} / month"
+            "perMonth": "{amount} / month",
+            "breakdown": "expenses {cost}, income {income}",
+            "monthly": {
+                "cost": "Linked cost",
+                "income": "Linked income",
+                "netCost": "Net cost",
+                "netIncome": "Net income"
+            }
         },
         "detail": {
             "documents": "Documents",
@@ -6437,7 +6444,7 @@
             "noticeHint": "Leave empty if you don’t know it: no deadline will be computed.",
             "termAuto": "Inferred (term end if there is an end, otherwise any time)",
             "expensesHint": "The contract’s money stays in its recurring expenses. An expense has only one contract.",
-            "incomesHint": "For example subletting under a lease or an insurance refund. An income has only one contract.",
+            "incomesHint": "For example a flatmate’s share, a sublet or the feed-in payment for solar panels. An income has only one contract.",
             "reminderDefault": "Default",
             "daysBefore": "days before the last day",
             "preview": {
@@ -6472,6 +6479,7 @@
             "effectiveOn": "Effective end",
             "effectiveHint": "Earliest possible end under the contract: {date}.",
             "endRecurring": "Stop the linked expenses at the effective end | Stop the linked expense at the effective end | Stop the {count} linked expenses at the effective end",
+            "endIncomes": "Also stop the linked income on the effective end | Also stop the linked income on the effective end | Also stop the {count} linked incomes on the effective end",
             "confirm": "Save"
         },
         "letter": {

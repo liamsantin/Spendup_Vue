@@ -6407,7 +6407,14 @@
             "nextEnd": "Prima fine possibile",
             "notice": "Preavviso",
             "cost": "Costo collegato",
-            "perMonth": "{amount} / mese"
+            "perMonth": "{amount} / mese",
+            "breakdown": "spese {cost}, entrate {income}",
+            "monthly": {
+                "cost": "Costo collegato",
+                "income": "Entrata collegata",
+                "netCost": "Costo netto",
+                "netIncome": "Entrata netta"
+            }
         },
         "detail": {
             "documents": "Documenti",
@@ -6462,7 +6469,7 @@
             "noticeHint": "Vuoto se non lo conosci: nessun termine sarà calcolato.",
             "termAuto": "Dedotto (scadenza se c’è una fine, altrimenti in qualsiasi momento)",
             "expensesHint": "Il denaro del contratto resta nelle sue spese ricorrenti. Una spesa ha un solo contratto.",
-            "incomesHint": "Per esempio un subaffitto o un rimborso dell’assicurazione. Un’entrata ha un solo contratto.",
+            "incomesHint": "Per esempio la quota di un coinquilino, un subaffitto o la remunerazione di un impianto solare. Un’entrata ha un solo contratto.",
             "reminderDefault": "Predefinito",
             "daysBefore": "giorni prima dell’ultimo giorno",
             "preview": {
@@ -6497,6 +6504,7 @@
             "effectiveOn": "Fine effettiva",
             "effectiveHint": "Prima fine possibile secondo il contratto: {date}.",
             "endRecurring": "Fermare le spese collegate alla fine effettiva | Fermare la spesa collegata alla fine effettiva | Fermare le {count} spese collegate alla fine effettiva",
+            "endIncomes": "Terminare anche l’entrata collegata alla fine effettiva | Terminare anche l’entrata collegata alla fine effettiva | Terminare anche le {count} entrate collegate alla fine effettiva",
             "confirm": "Registra"
         },
         "letter": {

@@ -288,6 +288,13 @@ function cancel(c: DemoContract, body: ContractCancellationPayload | null) {
             expense.endDate = effective < expense.startDate ? expense.startDate : effective;
         }
     }
+    if (body?.endIncomes === true) {
+        for (const income of demoDb().recurringIncomes) {
+            if (!c.incomePublicIds.includes(income.publicId)) continue;
+            if (income.endDate && income.endDate <= effective) continue;
+            income.endDate = effective < income.startDate ? income.startDate : effective;
+        }
+    }
 }
 
 function addDays(ymd: string, days: number): string {

@@ -6387,7 +6387,14 @@
             "nextEnd": "Prochaine fin possible",
             "notice": "Préavis",
             "cost": "Coût lié",
-            "perMonth": "{amount} / mois"
+            "perMonth": "{amount} / mois",
+            "breakdown": "charges {cost}, revenus {income}",
+            "monthly": {
+                "cost": "Coût lié",
+                "income": "Revenu lié",
+                "netCost": "Coût net",
+                "netIncome": "Revenu net"
+            }
         },
         "detail": {
             "documents": "Documents",
@@ -6442,7 +6449,7 @@
             "noticeHint": "Vide si vous ne le connaissez pas : aucune date limite ne sera calculée.",
             "termAuto": "Déduit (échéance s’il y a une fin, sinon à tout moment)",
             "expensesHint": "L’argent du contrat reste dans ses charges récurrentes. Une charge n’a qu’un contrat.",
-            "incomesHint": "Par exemple la sous-location d’un bail ou le remboursement d’une assurance. Un revenu n’a qu’un contrat.",
+            "incomesHint": "Par exemple la part d’un colocataire, une sous-location ou la rétribution d’une installation solaire. Un revenu n’a qu’un contrat.",
             "reminderDefault": "Par défaut",
             "daysBefore": "jours avant le dernier jour",
             "preview": {
@@ -6477,6 +6484,7 @@
             "effectiveOn": "Fin effective",
             "effectiveHint": "Prochaine fin possible selon le contrat : {date}.",
             "endRecurring": "Arrêter la charge liée à la fin effective | Arrêter la charge liée à la fin effective | Arrêter les {count} charges liées à la fin effective",
+            "endIncomes": "Arrêter aussi le revenu lié à la fin effective | Arrêter aussi le revenu lié à la fin effective | Arrêter aussi les {count} revenus liés à la fin effective",
             "confirm": "Enregistrer"
         },
         "letter": {

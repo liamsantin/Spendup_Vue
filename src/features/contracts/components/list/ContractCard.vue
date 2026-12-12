@@ -3,7 +3,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatPlannedAmount } from '@/features/recurring-payments/format';
-import { deadlineTone, formatCalendarDate, isContractOpen, monthlyCostOf } from '@/features/contracts/format';
+import { deadlineTone, formatCalendarDate, isContractOpen, monthlySummaryOf } from '@/features/contracts/format';
 import type { Contract } from '@/features/contracts/types';
 
 const props = defineProps<{ contract: Contract }>();
@@ -34,11 +34,11 @@ const notice = computed(() => {
     if (c.noticeValue === null) return '—';
     return `${t(`contractsPage.noticeAmount.${c.noticeUnit}`, { n: c.noticeValue }, c.noticeValue)} · ${t(`contractsPage.noticeTerms.${c.effectiveNoticeTerm}`)}`;
 });
+const monthly = computed(() => monthlySummaryOf(props.contract));
+const costLabel = computed(() => t(`contractsPage.card.monthly.${monthly.value?.kind ?? 'cost'}`));
 const cost = computed(() => {
-    const monthly = monthlyCostOf(props.contract);
-    return monthly
-        ? t('contractsPage.card.perMonth', { amount: formatPlannedAmount(monthly.amount, monthly.currency, locale.value) })
-        : '—';
+    const m = monthly.value;
+    return m ? t('contractsPage.card.perMonth', { amount: formatPlannedAmount(m.amount, m.currency, locale.value) }) : '—';
 });
 </script>
 
@@ -62,7 +62,7 @@ const cost = computed(() => {
             ><span>{{ notice }}</span>
         </div>
         <div class="su-kv">
-            <span>{{ t('contractsPage.card.cost') }}</span
+            <span>{{ costLabel }}</span
             ><span>{{ cost }}</span>
         </div>
     </article>

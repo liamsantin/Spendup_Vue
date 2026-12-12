@@ -75,6 +75,27 @@ describe('contrats de la démo (API simulée)', () => {
         expect(updated.incomes).toEqual([]);
     });
 
+    it('résiliation : revenus liés arrêtés seulement sur demande', () => {
+        const linked = (endIncomes: boolean) => {
+            const created = call<Contract>('POST', '/api/contracts', {
+                name: `Bail ${endIncomes}`,
+                type: 'loyer',
+                startDate: '2024-01-01',
+                noticeValue: 0,
+                noticeUnit: 'days',
+                noticeTerm: 'anyDay',
+                recurringExpensePublicIds: [],
+                recurringIncomePublicIds: [endIncomes ? 'RINSAL1' : 'RINALL1']
+            });
+            return call<Contract>('POST', `/api/contracts/${created.publicId}/cancellation`, { endRecurring: true, endIncomes });
+        };
+        const kept = linked(false);
+        expect(demoDb().recurringIncomes.find((i) => i.publicId === 'RINALL1')?.endDate ?? null).toBeNull();
+        expect(kept.cancellationEffectiveOn).toBe(todayYmd());
+        const stopped = linked(true);
+        expect(demoDb().recurringIncomes.find((i) => i.publicId === 'RINSAL1')?.endDate).toBe(stopped.cancellationEffectiveOn);
+    });
+
     it('résiliation : fin à la prochaine fin possible, charge arrêtée, puis annulation', () => {
         const before = call<Contract>('GET', '/api/contracts/CTRSWC1');
         const cancelled = call<Contract>('POST', '/api/contracts/CTRSWC1/cancellation', {

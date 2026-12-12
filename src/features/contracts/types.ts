@@ -123,4 +123,6 @@ export type ContractCancellationPayload = {
     sentOn: string | null;
     effectiveOn: string | null;
     endRecurring: boolean;
+    /** Arrêter aussi les revenus liés (faux par défaut). */
+    endIncomes?: boolean;
 };

@@ -11,7 +11,7 @@ import EntityAttachmentsPanel from '@/features/attachments/components/EntityAtta
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { formatPlannedAmount } from '@/features/recurring-payments/format';
 import { recurrenceDetailPath } from '@/features/recurring-payments/paths';
-import { deadlineTone, formatCalendarDate, monthlyCostOf } from '@/features/contracts/format';
+import { deadlineTone, formatCalendarDate, monthlySummaryOf } from '@/features/contracts/format';
 import { useContractsStore } from '@/features/contracts/stores/contracts-store';
 
 const props = defineProps<{ contractPublicId: string }>();
@@ -78,7 +78,8 @@ const figures = computed(() => {
 const facts = computed(() => {
     const c = contract.value;
     if (!c) return [];
-    const monthly = monthlyCostOf(c);
+    const monthly = monthlySummaryOf(c);
+    const money = (amount: number) => formatPlannedAmount(amount, monthly?.currency ?? 'CHF', locale.value);
     const rows = [
         { id: 'type', label: t('contractsPage.form.fields.type'), value: t(`contractsPage.types.${c.type}`) },
         { id: 'tier', label: t('contractsPage.form.fields.tier'), value: c.tierName ?? '—' },
@@ -103,10 +104,15 @@ const facts = computed(() => {
         },
         {
             id: 'cost',
-            label: t('contractsPage.card.cost'),
-            value: monthly
-                ? t('contractsPage.card.perMonth', { amount: formatPlannedAmount(monthly.amount, monthly.currency, locale.value) })
-                : '—'
+            label: t(`contractsPage.card.monthly.${monthly?.kind ?? 'cost'}`),
+            value: !monthly
+                ? '—'
+                : monthly.kind === 'netCost' || monthly.kind === 'netIncome'
+                  ? `${t('contractsPage.card.perMonth', { amount: money(monthly.amount) })} · ${t('contractsPage.card.breakdown', {
+                        cost: money(monthly.cost),
+                        income: money(monthly.income)
+                    })}`
+                  : t('contractsPage.card.perMonth', { amount: money(monthly.amount) })
         }
     ];
     if (c.isFamily) rows.push({ id: 'family', label: t('contractsPage.detail.scope'), value: t('contractsPage.family') });
