@@ -367,10 +367,19 @@ function demoExclusions(): CalendarSourceExclusion[] {
  * Vue Année, comme `GET /api/calendar/year` : par jour (jours de l'occurrence dans l'année), nombre d'éléments ;
  * sortant / entrant portés par le premier jour, dans la devise la plus fréquente (les autres sont listées).
  */
-export function demoYear(year: number): CalendarYear {
+export function demoYear(year: number, layers?: string | null): CalendarYear {
     const from = `${year}-01-01`;
     const to = `${year}-12-31`;
-    const items = demoOccurrences(from, to).items;
+    const kept =
+        layers == null
+            ? null
+            : new Set(
+                  layers
+                      .split(',')
+                      .map((key) => key.trim())
+                      .filter(Boolean)
+              );
+    const items = demoOccurrences(from, to).items.filter((o) => !kept || kept.has(o.sourceKey ?? 'events'));
     const withAmount = items.filter((o) => o.amount !== null && o.currency);
     const frequency = new Map<string, number>();
     for (const o of withAmount) frequency.set(o.currency!, (frequency.get(o.currency!) ?? 0) + 1);
@@ -414,7 +423,7 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
     if (path === '/api/calendar/year' && method === 'GET') {
         const year = Number(query.get('year'));
         if (!Number.isInteger(year) || year < 1900 || year > 2200) throw new AppError('Année invalide.', 400);
-        return { status: 200, body: demoYear(year) };
+        return { status: 200, body: demoYear(year, query.get('layers')) };
     }
     if (path === '/api/calendars' && method === 'GET') {
         // Comme l'API : nom du foyer actif (calendrier Famille, partage à la famille), nul sans foyer.
@@ -520,6 +529,10 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
     if (/^\/api\/calendar\/transactions\/[^/]+\/budget-events$/.test(path) && method === 'GET') return { status: 200, body: { items: [] } };
     if (/^\/api\/calendar-events\/[^/]+\/participants$/.test(path) && method === 'GET') {
         return { status: 200, body: { items: [], accepted: 0, declined: 0, maybe: 0, pending: 0 } };
+    }
+    // Sondage de dates : sans invité, rien à proposer en démo (la section reste masquée).
+    if (/^\/api\/calendar-events\/[^/]+\/poll$/.test(path) && method === 'GET') {
+        return { status: 200, body: { isOrganizer: false, canVote: false, isFullDay: false, timezone: null, options: [] } };
     }
     if (/^\/api\/calendars\/[^/]+\/shares$/.test(path) && method === 'GET') return { status: 200, body: { items: [] } };
     const id = /^\/api\/calendar-events\/([^/]+)$/.exec(path)?.[1];

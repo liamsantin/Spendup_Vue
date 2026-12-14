@@ -17,7 +17,7 @@ import { listAllFriends } from '@/features/friends/list-all';
 import { familyApi } from '@/features/family';
 import { buildDebtorChoices } from '@/features/shared-debts/debtors';
 import { filesApi } from '@/features/files/api';
-import type { FileDto } from '@/features/files/types';
+import { FILE_PAGE_SIZE_MAX, type FileDto } from '@/features/files/types';
 import { tiersApi } from '@/features/tiers/api';
 import { TIER_PAGE_SIZE_MAX, type Tier } from '@/features/tiers/types';
 import { isCipher } from '@/features/vault/crypto';
@@ -27,6 +27,8 @@ import { budgetsApi } from '@/features/budgets/api';
 import { importTemplatesApi } from '@/features/imports/api';
 import { categorizationRulesApi } from '@/features/categorization-rules/api';
 import { recurringExpensesApi } from '@/features/recurring-payments/api';
+import { RECURRING_PAGE_SIZE_MAX } from '@/features/recurring-payments/types';
+import { readAllPages } from '@/utils/helpers/paging';
 import { transactionsApi } from '@/features/transactions/api';
 import { savingsGoalsApi } from '@/features/savings-goals/api';
 import { contractsApi } from '@/features/contracts/api';
@@ -170,15 +172,16 @@ async function loadRecipients() {
 
 async function loadFiles() {
     if (filesLoaded) return;
-    const page = await filesApi.list({ pageSize: 200 });
-    fileItems.value = (page.items ?? []).filter(isSendableFile).map((file) => ({ title: file.nameOriginal, value: file.publicId }));
+    // toutes les pages du dossier personnel (au-delà des 200 premiers)
+    const files = await readAllPages((page) => filesApi.list({ page, pageSize: FILE_PAGE_SIZE_MAX }));
+    fileItems.value = files.filter(isSendableFile).map((file) => ({ title: file.nameOriginal, value: file.publicId }));
     filesLoaded = true;
 }
 
 async function loadTiers() {
     if (tiersLoaded) return;
-    const page = await tiersApi.list({ pageSize: TIER_PAGE_SIZE_MAX });
-    tierItems.value = (page.items ?? []).map((tier) => ({ title: tier.name, value: tier.publicId }));
+    const tiers = await readAllPages((page) => tiersApi.list({ page, pageSize: TIER_PAGE_SIZE_MAX }));
+    tierItems.value = tiers.map((tier) => ({ title: tier.name, value: tier.publicId }));
     tiersLoaded = true;
 }
 
@@ -221,8 +224,10 @@ async function loadMore(value: ModalKind) {
             break;
         }
         case 'recurringExpense': {
-            const list = await recurringExpensesApi.list({ isActive: true, pageSize: 200 });
-            recurringItems.value = (list.items ?? [])
+            const list = await readAllPages((page) =>
+                recurringExpensesApi.list({ isActive: true, page, pageSize: RECURRING_PAGE_SIZE_MAX })
+            );
+            recurringItems.value = list
                 .filter((x) => x.expenseType !== 'virement')
                 .map((x) => ({ title: `${x.name} · ${money(x.plannedAmount, x.currency)}`, value: x.publicId }));
             break;

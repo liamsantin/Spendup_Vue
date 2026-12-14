@@ -34,6 +34,9 @@ import { documentLines, readDocument } from '@/features/ocr/document';
 import { readPensionText } from '@/features/ocr/readers/pension';
 import { readSalaryCertificateText } from '@/features/ocr/readers/salary-certificate';
 import { applyPensionReading, pensionProposalValues, type RetirementDocument } from '@/features/retirement/document-reading';
+import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
+import { clampToolLines } from '@/features/exchanges/format';
+import type { ExchangeToolLine } from '@/features/exchanges/types';
 
 const { t, locale } = useI18n();
 const settings = useUserSettingsStore();
@@ -291,6 +294,33 @@ async function remove() {
 const coveragePercent = computed(() => {
     const rate = result.value?.coverageRate;
     return rate === null || rate === undefined ? null : Math.round(rate * 100);
+});
+
+/** Résultat envoyé pour information (roadmap Échanges, phase 8) : montants en clair, sans l'historique ni les documents. */
+const shareLines = computed<{ params: ExchangeToolLine[]; results: ExchangeToolLine[] }>(() => {
+    const value = result.value;
+    if (!value) return { params: [], results: [] };
+    const plain = (amount: number) => formatAccountBalance(amount, currency.value, locale.value);
+    const results: ExchangeToolLine[] = [
+        { label: t('retirement.totalMonthly'), value: plain(value.totalMonthly) },
+        { label: t('retirement.rowAvs'), value: plain(value.avsMonthly) },
+        { label: t('retirement.rowLpp'), value: plain(value.lppMonthly) },
+        { label: t('retirement.rowPillar3a', { years: value.input.pillar3aSpreadYears }), value: plain(value.pillar3aMonthly) },
+        { label: t('retirement.monthlyExpenses'), value: plain(value.monthlyExpenses) }
+    ];
+    if (value.monthlyExpenses > 0) {
+        results.push({
+            label: value.gap > 0 ? t('retirement.shortfall') : t('retirement.surplus'),
+            value: plain(Math.abs(value.gap))
+        });
+    }
+    return {
+        params: clampToolLines([
+            { label: t('retirement.birthYearLabel'), value: String(value.input.birthYear) },
+            { label: t('retirement.referenceAge', { age: ageText.value }).replace(/[.:]\s*$/, ''), value: ageText.value }
+        ]),
+        results: clampToolLines(results)
+    };
 });
 
 const ageText = computed(() => {
@@ -562,6 +592,13 @@ const ageText = computed(() => {
             <section class="su-section" aria-live="polite">
                 <header class="su-section__head">
                     <h2>{{ t('retirement.stepResult') }}</h2>
+                    <ExchangeToolShareButton
+                        v-if="result"
+                        tool="retirement"
+                        :title="t('retirement.title')"
+                        :params="shareLines.params"
+                        :results="shareLines.results"
+                    />
                 </header>
 
                 <p v-if="!result" class="retire__muted">{{ t('retirement.waiting') }}</p>

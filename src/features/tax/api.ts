@@ -142,8 +142,10 @@ export const taxApi = {
         return fetchWrapper.get(`/api/tax-returns/${encodeURIComponent(publicId)}/installments`) as Promise<TaxInstallments>;
     },
 
-    installmentCandidates(publicId: string) {
-        return fetchWrapper.get(`/api/tax-returns/${encodeURIComponent(publicId)}/installments/candidates`) as Promise<
+    /** Paiements d'impôts libres ; `refund` : revenus libres (remboursement d'un solde négatif). */
+    installmentCandidates(publicId: string, kind?: 'refund') {
+        const query = kind ? `?kind=${kind}` : '';
+        return fetchWrapper.get(`/api/tax-returns/${encodeURIComponent(publicId)}/installments/candidates${query}`) as Promise<
             TaxInstallmentCandidate[]
         >;
     },

@@ -64,9 +64,16 @@ describe('relevé de compte en PDF (phase 6)', () => {
         ]);
         expect(reading.card).toBe(false);
         expect(reading.rows).toEqual([
-            { date: '2026-12-02', label: 'Achat carte Magasin A Lausanne', amount: -64.35, balance: 3135.65, doubtful: false },
-            { date: '2026-12-05', label: 'Salaire', amount: 5400, balance: 8535.65, doubtful: false },
-            { date: '2026-12-07', label: 'Loyer', amount: -1650, balance: 6885.65, doubtful: false }
+            {
+                date: '2026-12-02',
+                label: 'Achat carte Magasin A Lausanne',
+                amount: -64.35,
+                balance: 3135.65,
+                currency: null,
+                doubtful: false
+            },
+            { date: '2026-12-05', label: 'Salaire', amount: 5400, balance: 8535.65, currency: null, doubtful: false },
+            { date: '2026-12-07', label: 'Loyer', amount: -1650, balance: 6885.65, currency: null, doubtful: false }
         ]);
     });
 
@@ -162,7 +169,9 @@ describe('relevé de compte en PDF (phase 6)', () => {
             )
         ]);
         expect(reading.source).toBe('ocr');
-        expect(reading.rows).toEqual([{ date: '2026-12-02', label: 'Garage', amount: -1234.5, balance: null, doubtful: true }]);
+        expect(reading.rows).toEqual([
+            { date: '2026-12-02', label: 'Garage', amount: -1234.5, balance: null, currency: null, doubtful: true }
+        ]);
     });
 
     it('masque les longs numéros, garde les montants et les dates', () => {
@@ -354,5 +363,83 @@ describe('baux et avis de hausse (phase 6)', () => {
             readLeaseText(['Mietzinserhöhung', 'Bisheriger Mietzins CHF 1’200.00', 'Neuer Mietzins CHF 1’260.00', 'gültig ab 01.10.2027'])
         ).toMatchObject({ kind: 'increase', rent: 1200, newRent: 1260, effectiveFrom: '2027-10-01' });
         expect(readLeaseText(['Facture', 'Total CHF 12.00'])).toBeNull();
+    });
+});
+
+describe('relevé : dates sans année (lot 4, phase 6)', () => {
+    it('complète « JJ.MM. » par l’année de la fin de période, décembre d’un relevé de janvier compris', () => {
+        const reading = readStatementPages([
+            page([
+                [[40, 'Relevé du 15.12.2026 au 14.01.2027']],
+                [
+                    [40, 'Date'],
+                    [110, 'Texte'],
+                    [330, 'Débit'],
+                    [400, 'Crédit'],
+                    [470, 'Valeur']
+                ],
+                [
+                    [40, '28.12.'],
+                    [110, 'Achat Migros'],
+                    [330, '45.10'],
+                    [470, '29.12.']
+                ],
+                [
+                    [40, '05.01.'],
+                    [110, 'Salaire'],
+                    [400, "5'000.00"],
+                    [470, '05.01.']
+                ]
+            ])
+        ]);
+        expect(reading.rows.map((r) => [r.date, r.amount, r.doubtful])).toEqual([
+            ['2026-12-28', -45.1, false],
+            ['2027-01-05', 5000, false]
+        ]);
+    });
+
+    it('sans date complète dans le document : année en cours, ligne « à vérifier »', () => {
+        const reading = readStatementPages([
+            page([
+                [
+                    [40, '03.02.'],
+                    [110, 'Achat'],
+                    [330, '-12.00']
+                ]
+            ])
+        ]);
+        expect(reading.rows).toHaveLength(1);
+        expect(reading.rows[0]!.date.slice(5)).toBe('02-03');
+        expect(reading.rows[0]!.doubtful).toBe(true);
+    });
+});
+
+describe('relevé multi-devises (lot 4, phase 6)', () => {
+    it('garde la devise de chaque ligne : préfixe du montant ou colonne Devise', () => {
+        const reading = readStatementPages([
+            page([
+                [
+                    [40, '02.12.2026'],
+                    [110, 'Hôtel Milan'],
+                    [330, 'EUR 120.00-']
+                ],
+                [
+                    [40, '03.12.2026'],
+                    [110, 'Librairie'],
+                    [300, 'USD'],
+                    [330, '15.00-']
+                ],
+                [
+                    [40, '04.12.2026'],
+                    [110, 'Migros'],
+                    [330, '30.00-']
+                ]
+            ])
+        ]);
+        expect(reading.rows.map((r) => [r.label, r.amount, r.currency])).toEqual([
+            ['Hôtel Milan', -120, 'EUR'],
+            ['Librairie', -15, 'USD'],
+            ['Migros', -30, null]
+        ]);
     });
 });

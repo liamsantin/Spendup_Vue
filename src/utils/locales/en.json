@@ -3228,6 +3228,8 @@
                 "merchant": "merchant {name}",
                 "category": "category {name}",
                 "paymentMethod": "payment method {name}",
+                "vat": "VAT {rate}% {amount}",
+                "share": "Share this receipt: shared debt of {amount} (half)",
                 "mismatch": "The receipt does not match the saved transaction: {values}.",
                 "found": "Read on the receipt: {values}.",
                 "amount": "amount {amount}",
@@ -5205,7 +5207,47 @@
             "searchMine": "Search your banks…"
         }
     },
+    "calendarGuestPage": {
+        "title": "Invitation",
+        "from": "{name} invites you",
+        "when": "When: {when}",
+        "where": "Where: {where}",
+        "recurring": "Repeating event: your reply applies to every date.",
+        "canceled": "This event has been canceled.",
+        "respond": "Your reply",
+        "saved": "Reply saved. The organizer has been notified.",
+        "missing": "Incomplete invitation link. Open the link from the email again.",
+        "privacy": "Spendup uses your address only for this invitation; you don’t need an account."
+    },
     "calendarPage": {
+        "poll": {
+            "title": "Date poll",
+            "hint": "Suggest several slots to your guests; each one says when they are free, then you pick the best.",
+            "start": "Suggest dates",
+            "editHint": "{min} to {max} slots.",
+            "date": "Date",
+            "startTime": "Start",
+            "end": "End",
+            "removeSlot": "Remove this slot",
+            "addSlot": "Add a slot",
+            "cancel": "Cancel",
+            "save": "Send the poll",
+            "counts": "{yes} yes · {maybe} maybe · {no} no",
+            "choose": "Pick this slot",
+            "yourAnswer": "Your availability",
+            "edit": "Edit slots",
+            "abandon": "Drop the poll",
+            "answer": {
+                "oui": "Yes",
+                "peutEtre": "Maybe",
+                "non": "No"
+            }
+        },
+        "natural": {
+            "label": "Quick entry",
+            "placeholder": "E.g. “Dinner at Lea’s tomorrow 7:30pm”, then Enter",
+            "miss": "No day or time recognised: only the title was used."
+        },
         "split": {
             "title": "Cost sharing",
             "alone": "Invite participants to share the costs.",
@@ -5252,6 +5294,11 @@
             "link": "Link"
         },
         "guests": {
+            "byEmail": "by email",
+            "email": "Or invite by email (no Spendup account)",
+            "emailPlaceholder": "name@example.com",
+            "emailHint": "The person receives an email with the event file and a link to reply. Their address is used only for this invitation.",
+            "inviteEmail": "Send the invitation",
             "title": "Guests",
             "summary": "{accepted} yes · {maybe} maybe · {pending} pending",
             "respond": "Your answer",
@@ -5261,6 +5308,12 @@
             "pick": "Invite a friend or relative",
             "noFriends": "No friends available.",
             "addFriends": "Add friends",
+            "slots": {
+                "title": "Common slot",
+                "find": "Find a time that suits the guests",
+                "none": "No slot free for everyone in the next two weeks.",
+                "notShared": "Availability unknown (no free / busy sharing): {names}."
+            },
             "message": "Message (optional)",
             "invite": "Invite",
             "status": {
@@ -5281,6 +5334,8 @@
             "open": "View"
         },
         "sharing": {
+            "color": "Colour of “{name}”",
+            "familyOwnPrefs": "Colour and display just for you",
             "title": "Sharing",
             "hint": "Share a calendar with a friend or with your family, and manage calendars shared with you. Family calendars are visible to every member.",
             "none": "Not shared.",
@@ -5417,6 +5472,9 @@
                 "failed": "The action failed. Try again."
             },
             "lines": {
+                "extraCategories": "Other categories (Ctrl to pick several)",
+                "threshold": "Alert threshold (%)",
+                "thresholdShort": "alert at {value}%",
                 "title": "Budget lines",
                 "hint": "Split the budget into lines (transport, lodging, meals…) to track planned and actual spending for each.",
                 "label": "Line",
@@ -5636,6 +5694,7 @@
             "weekNumber": "Week {week}"
         },
         "form": {
+            "files": "Attachments (tickets, bookings) — visible only to you",
             "exportIcs": "Export (.ics)",
             "createTitle": "New event",
             "editTitle": "Edit event",
@@ -6271,6 +6330,8 @@
                 "total": "net {amount}",
                 "positions": "no position | 1 position | position picked among {n} (choose the instrument first to read another one)",
                 "unknownInstrument": "instrument not found: create it with this ISIN",
+                "batch": "Create the {n} recognised positions (deposit)",
+                "batchFailed": "{done} of {total} positions created, then an error: {error}",
                 "feesNote": "Fees read on the contract note: {amount}"
             }
         },
@@ -7640,6 +7701,7 @@
             "cancelEdit": "Cancel",
             "update": "Save changes",
             "pick": "Payment to match",
+            "pickRefund": "Refund received",
             "link": "Match",
             "unlink": "Remove",
             "settleSuggested": "The matched payments cover the balance: you can mark the return as settled.",
@@ -7692,6 +7754,7 @@
             "remove": "Delete",
             "invalid": "Enter a due date and an amount greater than zero.",
             "pick": "Payment to match",
+            "proposed": "Suggested: same amount, date close to the due date. Check, then match.",
             "link": "Match",
             "unlink": "Remove",
             "markPaid": "Mark as paid",
@@ -8483,6 +8546,8 @@
             "fromPath": "Create “{path}” in my plan",
             "reviewTitle": "Review the budget template",
             "reviewHint": "Choose each budget’s category, amount and currency, or untick it. Nothing is created until you confirm.",
+            "start": "Start",
+            "conflict": "A budget \"{name}\" already exists for this category, period and start: change the start date or the category, or skip this line.",
             "create": "Create “{name}”",
             "category": "Category",
             "limit": "Amount",
@@ -8585,6 +8650,7 @@
             "noRecipient": "No friend or household member to send to.",
             "file": "File",
             "fileFixed": "File: {name}",
+            "sendTo": "Send to…",
             "noFile": "No file to send. Vault files and files kept on the device are not sent.",
             "note": "Note (optional)",
             "warning": "A copy will be handed over. You cannot take it back once accepted.",
@@ -8746,6 +8812,7 @@
             "noAccount": "No personal account: create one first.",
             "start": "First due date",
             "startHint": "Left empty: the sender’s next due date, otherwise today.",
+            "currencyMismatch": "This account is in {accountCurrency}: the amount of {amount} {currency} will be kept as is, without conversion. Check it after accepting.",
             "submit": "Add the charge"
         },
         "expenseShare": {

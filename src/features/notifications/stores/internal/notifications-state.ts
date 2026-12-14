@@ -17,7 +17,8 @@ import type {
     ContractChangedPayload,
     PersonalLoanChangedPayload,
     SharedDebtChangedPayload,
-    ExchangeChangedPayload
+    ExchangeChangedPayload,
+    CalendarRsvpChangedPayload
 } from '@/features/notifications/types';
 
 export const DEFAULT_PAGE_SIZE = 20;
@@ -63,6 +64,7 @@ export function createNotificationsState() {
     const personalLoanChangeListeners = new Set<(payload: PersonalLoanChangedPayload) => void>();
     const sharedDebtChangeListeners = new Set<(payload: SharedDebtChangedPayload) => void>();
     const exchangeChangeListeners = new Set<(payload: ExchangeChangedPayload) => void>();
+    const calendarRsvpListeners = new Set<(payload: CalendarRsvpChangedPayload) => void>();
     const liveFriendChips = ref<LiveFriendChip[]>([]);
 
     const hasUnread = computed(() => unreadCount.value > 0);
@@ -131,6 +133,7 @@ export function createNotificationsState() {
         personalLoanChangeListeners,
         sharedDebtChangeListeners,
         exchangeChangeListeners,
+        calendarRsvpListeners,
         liveFriendChips,
         hasUnread,
         badgeContent,

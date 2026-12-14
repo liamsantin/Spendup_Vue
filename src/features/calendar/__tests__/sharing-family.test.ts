@@ -6,7 +6,8 @@ const api = vi.hoisted(() => ({
     shares: vi.fn(),
     shareWithFamily: vi.fn(),
     unshareFamily: vi.fn(),
-    createCalendar: vi.fn()
+    createCalendar: vi.fn(),
+    updateMyShare: vi.fn()
 }));
 
 vi.mock('@/features/calendar/api', () => ({ calendarApi: api }));
@@ -59,6 +60,29 @@ describe('partage des calendriers avec la famille', () => {
         expect(noFamily.html()).toContain('/app/foyer');
     });
 
+    it('couleur propre au membre pour un calendrier reçu par la famille et un calendrier Famille', async () => {
+        const familyCalendar = { ...personal, publicId: 'FAM', name: 'Maison', calendarType: 'famille', color: '#336699' };
+        api.calendars.mockResolvedValue({ items: [personal, fromFamily, familyCalendar], familyName: 'Dupont' });
+        api.updateMyShare.mockImplementation((id: string, payload: { color?: string }) =>
+            Promise.resolve({ ...(id === 'FAM' ? familyCalendar : fromFamily), ...payload })
+        );
+        const wrapper = mountSettings();
+        await flushPromises();
+
+        const received = wrapper.find('[data-test="cal-sharing-color"]');
+        await received.setValue('#112233');
+        await received.trigger('change');
+        await flushPromises();
+        expect(api.updateMyShare).toHaveBeenCalledWith('CAL2', { color: '#112233' });
+
+        const family = wrapper.find('[data-test="cal-family-color"]');
+        await family.setValue('#445566');
+        await family.trigger('change');
+        await flushPromises();
+        expect(api.updateMyShare).toHaveBeenCalledWith('FAM', { color: '#445566' });
+        expect(wrapper.text()).toContain('calendarPage.sharing.familyOwnPrefs');
+    });
+
     it('partage puis retire un calendrier, crée un calendrier Famille, reçu par la famille sans quitter', async () => {
         api.calendars.mockResolvedValue({ items: [personal, fromFamily], familyName: 'Dupont' });
         api.shareWithFamily.mockResolvedValue({ familyName: 'Dupont', permission: 'write' });
@@ -79,7 +103,7 @@ describe('partage des calendriers avec la famille', () => {
         await flushPromises();
         expect(api.unshareFamily).toHaveBeenCalledWith('CAL');
 
-        // Reçu par la famille : ni masquage ni départ.
+        // Reçu par la famille : couleur et masquage propres, mais pas de départ.
         expect(wrapper.text()).toContain('calendarPage.sharing.viaFamily');
         expect(wrapper.findAll('button').some((b) => b.text() === 'calendarPage.sharing.leave')).toBe(false);
 

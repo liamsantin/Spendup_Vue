@@ -42,6 +42,7 @@ import { tierSearchHaystack } from '@/features/tiers/format';
 import { usePaymentMethodsStore } from '@/features/payment-methods';
 import TransactionListItem from '@/features/transactions/components/list/TransactionListItem.vue';
 import TransactionFormModal from '@/features/transactions/components/modals/TransactionFormModal.vue';
+import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 import { vAnnounce } from '@/app/a11y/announcer';
 import { resolveFormatLocale, userCurrency, userListPageSize, userMessageDuration } from '@/features/user-settings/display-preferences';
 
@@ -111,6 +112,14 @@ const store = useTransactionsStore();
 
 const createOpen = ref(false);
 const editTarget = ref<Transaction | null>(null);
+/** Dépense envoyée à partager : la part se règle dans la fenêtre d'envoi. */
+const shareTarget = ref<Transaction | null>(null);
+const shareOpen = computed({
+    get: () => !!shareTarget.value,
+    set: (value: boolean) => {
+        if (!value) shareTarget.value = null;
+    }
+});
 const deleteTarget = ref<Transaction | null>(null);
 const selectedIds = defineModel<string[]>('selectedIds', { default: () => [] });
 const unlinkTarget = ref<Transaction | null>(null);
@@ -712,6 +721,7 @@ async function confirmDelete() {
                         @delete="deleteTarget = $event"
                         @update:selected="toggleSelected(transaction.publicId, $event)"
                         @envelope="onEnvelopeAction"
+                        @share="shareTarget = $event"
                     />
                 </div>
             </section>
@@ -768,6 +778,17 @@ async function confirmDelete() {
                 </button>
             </div>
         </Teleport>
+        <ExchangeSendModal
+            v-if="shareTarget"
+            v-model="shareOpen"
+            :expense="{
+                publicId: shareTarget.publicId,
+                label: shareTarget.label,
+                amount: Math.abs(shareTarget.amount ?? 0),
+                currency: shareTarget.currency,
+                operationDate: shareTarget.operationDate
+            }"
+        />
     </div>
 </template>
 

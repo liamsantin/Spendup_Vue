@@ -27,7 +27,7 @@ onMounted(async () => {
 <template>
     <AppPageShell :title="t('taxProvision.title')" :subtitle="t('taxProvision.pageSubtitle')">
         <div class="provision-page">
-            <TaxProvisionCard :show-head="false" />
+            <TaxProvisionCard :show-head="false" shareable />
 
             <section class="su-section">
                 <header class="su-section__head">

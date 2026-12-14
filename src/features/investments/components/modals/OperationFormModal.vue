@@ -32,6 +32,7 @@ import {
     matchInstrumentByIsin,
     operationProposal,
     pickPortfolioPosition,
+    portfolioProposals,
     type OperationProposal
 } from '@/features/investments/document-reading';
 import type { Instrument } from '@/features/investments/types';
@@ -112,7 +113,14 @@ const dateModel = computed({
 });
 
 // --- Lecture d'un avis d'exécution ou d'un relevé de portefeuille (lot 4, phase 6), sur l'appareil seulement.
-type DocumentProposal = { proposal: OperationProposal; instrument: Instrument | null; positions: number };
+type DocumentProposal = {
+    proposal: OperationProposal;
+    instrument: Instrument | null;
+    positions: number;
+    /** Relevé : positions à instrument connu, à créer d'un coup (plus d'une). */
+    batch: { proposal: OperationProposal; instrument: Instrument }[];
+};
+const creatingBatch = ref(false);
 const fileInput = ref<HTMLInputElement | null>(null);
 
 /** Instruments connus pour ces ISIN : la première page de la liste, puis une recherche par ISIN manquant (10 au plus). */
@@ -136,7 +144,8 @@ const documentReading = useDocumentReading<File, DocumentProposal>(async (file, 
     return {
         proposal,
         instrument: matchInstrumentByIsin(known, proposal.isin),
-        positions: reading.kind === 'portfolio' ? reading.positions.length : 1
+        positions: reading.kind === 'portfolio' ? reading.positions.length : 1,
+        batch: reading.kind === 'portfolio' ? portfolioProposals(reading, known) : []
     };
 });
 
@@ -178,6 +187,41 @@ function applyDocument() {
     );
     totalTouched.value = totalSet;
     documentReading.clear();
+}
+
+/** Crée une opération « dépôt » par position reconnue du relevé ; s'arrête à la première erreur (les précédentes restent). */
+async function createBatch() {
+    const found = documentReading.result.value;
+    if (!found || found.batch.length < 2 || store.acting || creatingBatch.value) return;
+    clearErrors();
+    creatingBatch.value = true;
+    const context = { today: today.value };
+    let last: InvestmentOperation | null = null;
+    let created = 0;
+    try {
+        for (const item of found.batch) {
+            const fields = emptyOperationFormFields({
+                instrumentPublicId: item.instrument.publicId,
+                type: 'depot',
+                operationDate: today.value
+            });
+            applyOperationToForm(fields, item.proposal, item.instrument.publicId, today.value, () => '');
+            fields.totalAmount = suggestedOperationTotal(fields);
+            last = await store.createOperation(props.accountPublicId, fields, context);
+            created += 1;
+        }
+        documentReading.clear();
+        if (last) emit('saved', last);
+        open.value = false;
+    } catch (e: unknown) {
+        localError.message = t('investmentsPage.operationForm.read.batchFailed', {
+            done: created,
+            total: found.batch.length,
+            error: getErrorMessage(e)
+        });
+    } finally {
+        creatingBatch.value = false;
+    }
 }
 
 function clearErrors() {
@@ -323,6 +367,17 @@ async function onSave() {
             @apply="applyDocument"
             @dismiss="documentReading.clear()"
         />
+        <p v-if="!documentReading.reading.value && (documentReading.result.value?.batch.length ?? 0) > 1" class="inv-read-batch">
+            <button
+                type="button"
+                class="su-btn su-btn--ghost"
+                data-test="operation-read-batch"
+                :disabled="store.acting || creatingBatch"
+                @click="createBatch"
+            >
+                {{ t('investmentsPage.operationForm.read.batch', { n: documentReading.result.value?.batch.length ?? 0 }) }}
+            </button>
+        </p>
 
         <div class="inv-form">
             <div class="inv-form__row">

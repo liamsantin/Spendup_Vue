@@ -1,8 +1,9 @@
 //! Lecture du texte d'une image par le moteur du système (lot 4, phase 8).
 //!
-//! Sous Windows, `Windows.Media.Ocr` lit l'image sur l'appareil : plus rapide que tesseract.js, sans modèle à charger.
-//! Le webview envoie les pixels déjà préparés (niveaux de gris, un octet par pixel) en IPC brut ; rien n'est écrit
-//! sur le disque ni envoyé. Ailleurs (macOS, Linux), aucune langue n'est annoncée et le webview garde tesseract.js.
+//! Sous Windows, `Windows.Media.Ocr` lit l'image sur l'appareil ; sous macOS, Vision (`VNRecognizeTextRequest`) :
+//! plus rapides que tesseract.js, sans modèle à charger. Le webview envoie les pixels déjà préparés (niveaux de gris,
+//! un octet par pixel) en IPC brut ; rien n'est écrit sur le disque ni envoyé. Ailleurs (Linux), aucune langue n'est
+//! annoncée et le webview garde tesseract.js.
 
 use serde::Serialize;
 use tauri::ipc::{InvokeBody, Request};
@@ -179,7 +180,136 @@ mod platform {
     }
 }
 
-#[cfg(not(windows))]
+/// Mots d'une ligne reconnue, boîtes estimées au prorata des caractères dans la boîte de la ligne (Vision ne
+/// donne ici qu'une boîte par ligne). Suffisant pour ranger les montants d'un relevé dans leur colonne.
+#[cfg_attr(not(any(target_os = "macos", test)), allow(dead_code))]
+fn split_line_words(line: &str, x0: f64, y0: f64, x1: f64, y1: f64) -> Vec<NativeOcrWord> {
+    let chars: Vec<char> = line.chars().collect();
+    let total = chars.len();
+    if total == 0 {
+        return Vec::new();
+    }
+    let step = (x1 - x0) / total as f64;
+    let mut words = Vec::new();
+    let mut start: Option<usize> = None;
+    for index in 0..=total {
+        let blank = index == total || chars[index].is_whitespace();
+        match (blank, start) {
+            (false, None) => start = Some(index),
+            (true, Some(first)) => {
+                words.push(NativeOcrWord {
+                    text: chars[first..index].iter().collect(),
+                    x0: x0 + first as f64 * step,
+                    y0,
+                    x1: x0 + index as f64 * step,
+                    y1,
+                });
+                start = None;
+            }
+            _ => {}
+        }
+    }
+    words
+}
+
+#[cfg(target_os = "macos")]
+mod platform {
+    use super::{split_line_words, NativeOcrInfo, NativeOcrResult};
+    use objc2::rc::autoreleasepool;
+    use objc2::AnyThread;
+    use objc2_core_foundation::CFData;
+    use objc2_core_graphics::{
+        CGBitmapInfo, CGColorRenderingIntent, CGColorSpace, CGDataProvider, CGImage, CGImageAlphaInfo,
+    };
+    use objc2_foundation::{NSArray, NSDictionary, NSString};
+    use objc2_vision::{
+        VNImageRequestHandler, VNRecognizeTextRequest, VNRequest, VNRequestTextRecognitionLevel,
+    };
+
+    /// Côté long annoncé au webview (Vision n'impose pas de plafond ; au-delà, la lecture ralentit sans gain).
+    const MAX_DIMENSION: u32 = 4096;
+
+    fn request() -> objc2::rc::Retained<VNRecognizeTextRequest> {
+        let request = VNRecognizeTextRequest::new();
+        request.setRecognitionLevel(VNRequestTextRecognitionLevel::Accurate);
+        request.setUsesLanguageCorrection(true);
+        request
+    }
+
+    pub fn info() -> Result<NativeOcrInfo, String> {
+        autoreleasepool(|_| {
+            let languages = unsafe { request().supportedRecognitionLanguagesAndReturnError() }
+                .map_err(|e| e.localizedDescription().to_string())?;
+            Ok(NativeOcrInfo {
+                languages: languages.iter().map(|tag| tag.to_string()).collect(),
+                max_image_dimension: MAX_DIMENSION,
+            })
+        })
+    }
+
+    pub fn read(tag: &str, width: u32, height: u32, gray: &[u8]) -> Result<NativeOcrResult, String> {
+        autoreleasepool(|_| {
+            let request = request();
+            let supported = unsafe { request.supportedRecognitionLanguagesAndReturnError() }
+                .map_err(|e| e.localizedDescription().to_string())?;
+            if !supported.iter().any(|value| value.to_string().eq_ignore_ascii_case(tag)) {
+                return Err("LANGUAGE_UNAVAILABLE".into());
+            }
+            request.setRecognitionLanguages(&NSArray::from_retained_slice(&[NSString::from_str(tag)]));
+
+            let (w, h) = (width as usize, height as usize);
+            let data = CFData::from_bytes(gray);
+            let provider = CGDataProvider::with_cf_data(Some(&data)).ok_or("Image illisible.")?;
+            let space = CGColorSpace::new_device_gray().ok_or("Image illisible.")?;
+            let image = unsafe {
+                CGImage::new(
+                    w,
+                    h,
+                    8,
+                    8,
+                    w,
+                    Some(&space),
+                    CGBitmapInfo(CGImageAlphaInfo::None.0),
+                    Some(&provider),
+                    std::ptr::null(),
+                    false,
+                    CGColorRenderingIntent::RenderingIntentDefault,
+                )
+            }
+            .ok_or("Image illisible.")?;
+
+            let handler = unsafe {
+                VNImageRequestHandler::initWithCGImage_options(VNImageRequestHandler::alloc(), &image, &NSDictionary::new())
+            };
+            let requests: objc2::rc::Retained<NSArray<VNRequest>> =
+                NSArray::from_retained_slice(&[objc2::rc::Retained::into_super(objc2::rc::Retained::into_super(request.clone()))]);
+            handler
+                .performRequests_error(&requests)
+                .map_err(|e| e.localizedDescription().to_string())?;
+
+            let mut lines = Vec::new();
+            let mut words = Vec::new();
+            for observation in request.results().map(|r| r.to_vec()).unwrap_or_default() {
+                let Some(best) = observation.topCandidates(1).firstObject() else { continue };
+                let text = best.string().to_string();
+                // boîte normalisée, origine en bas à gauche → pixels, origine en haut à gauche
+                let rect = unsafe { observation.boundingBox() };
+                let x0 = rect.origin.x * width as f64;
+                let x1 = (rect.origin.x + rect.size.width) * width as f64;
+                let y0 = (1.0 - rect.origin.y - rect.size.height) * height as f64;
+                let y1 = (1.0 - rect.origin.y) * height as f64;
+                words.extend(split_line_words(&text, x0, y0, x1, y1));
+                lines.push(text);
+            }
+            Ok(NativeOcrResult {
+                text: lines.join("\n"),
+                words,
+            })
+        })
+    }
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
 mod platform {
     use super::{NativeOcrInfo, NativeOcrResult};
 
@@ -227,11 +357,22 @@ mod tests {
 
     #[test]
     fn engine_answers_or_announces_nothing() {
-        // Sous Windows : liste des langues installées (peut être vide) ; ailleurs : toujours vide.
+        // Sous Windows et macOS : liste des langues du moteur (peut être vide) ; ailleurs : toujours vide.
         let info = platform::info().expect("info");
-        if cfg!(not(windows)) {
+        if cfg!(not(any(windows, target_os = "macos"))) {
             assert!(info.languages.is_empty());
         }
+    }
+
+    #[test]
+    fn line_box_is_shared_between_words() {
+        let words = split_line_words("CHF  12.50", 0.0, 10.0, 100.0, 20.0);
+        assert_eq!(words.len(), 2);
+        assert_eq!(words[0].text, "CHF");
+        assert_eq!((words[0].x0, words[0].x1), (0.0, 30.0));
+        assert_eq!(words[1].text, "12.50");
+        assert_eq!((words[1].x0, words[1].x1), (50.0, 100.0));
+        assert!(split_line_words("", 0.0, 0.0, 1.0, 1.0).is_empty());
     }
 
     /// Lecture réelle, lancée à la main : `NATIVE_OCR_SAMPLE=<fichier>.gray` (pixels gris bruts),

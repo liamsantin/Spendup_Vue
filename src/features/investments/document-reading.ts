@@ -102,3 +102,23 @@ export function applyOperationToForm(
     }
     return false;
 }
+
+/**
+ * Toutes les positions d'un relevé de portefeuille dont l'instrument est connu (retrouvé par ISIN, jamais créé) et dont
+ * la quantité est lue : une opération « dépôt » chacune, pour les créer d'un coup.
+ */
+export function portfolioProposals(
+    reading: PortfolioReading,
+    instruments: readonly Instrument[]
+): { proposal: OperationProposal; instrument: Instrument }[] {
+    const seen = new Set<string>();
+    const out: { proposal: OperationProposal; instrument: Instrument }[] = [];
+    for (const position of reading.positions) {
+        const instrument = matchInstrumentByIsin(instruments, position.isin);
+        if (!instrument || position.quantity === null || seen.has(instrument.publicId)) continue;
+        seen.add(instrument.publicId);
+        const proposal = operationProposal(reading, position);
+        if (proposal) out.push({ proposal, instrument });
+    }
+    return out;
+}

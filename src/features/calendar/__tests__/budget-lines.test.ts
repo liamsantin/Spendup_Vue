@@ -100,7 +100,13 @@ describe('CalendarEventBudget — postes', () => {
         await wrapper.find('input.cal-lines__input-amount').setValue('600,5');
         await wrapper.find('form.cal-lines__form').trigger('submit');
         await flushPromises();
-        expect(api.addBudgetLine).toHaveBeenCalledWith('EVT', { label: 'Logement', plannedAmount: 600.5, categoryPublicId: null });
+        expect(api.addBudgetLine).toHaveBeenCalledWith('EVT', {
+            label: 'Logement',
+            plannedAmount: 600.5,
+            categoryPublicId: null,
+            extraCategoryPublicIds: [],
+            warningThreshold: null
+        });
         expect(wrapper.text()).toContain('Logement');
 
         await wrapper.find('select.cal-budget__line').setValue('L1');
@@ -148,9 +154,45 @@ describe('CalendarEventBudget — postes', () => {
         expect(api.updateBudgetLine).toHaveBeenCalledWith('EVT', 'L1', {
             label: 'Logement',
             plannedAmount: 600,
-            categoryPublicId: 'C-RESTO'
+            categoryPublicId: 'C-RESTO',
+            extraCategoryPublicIds: [],
+            warningThreshold: null
         });
         expect(wrapper.find('.cal-lines__category').text()).toBe('Restaurant');
+    });
+
+    it('poste avec d’autres catégories et un seuil d’alerte propre', async () => {
+        const withLine = { ...base, lines: [lodging] };
+        api.eventBudget.mockResolvedValue(withLine);
+        api.budgetSuggestions.mockResolvedValue({ items: [] });
+        api.updateBudgetLine.mockResolvedValue({
+            ...withLine,
+            lines: [{ ...lodging, categoryPublicId: 'C-FOOD', extraCategoryPublicIds: ['C-RESTO'], warningThreshold: 60 }]
+        });
+        const wrapper = mount(BudgetSection, { props: { eventPublicId: 'EVT' }, global: { stubs } });
+        await flushPromises();
+        await wrapper
+            .findAll('button')
+            .find((b) => b.text() === 'calendarPage.budget.lines.edit')!
+            .trigger('click');
+        await wrapper.find('select.cal-lines__input-category').setValue('C-FOOD');
+        const extra = wrapper.find('[data-test="cal-line-extra"]');
+        expect(extra.findAll('option').map((o) => o.attributes('value'))).toEqual(['C-RESTO']);
+        (extra.element as HTMLSelectElement).options[0]!.selected = true;
+        await extra.trigger('change');
+        await wrapper.find('[data-test="cal-line-threshold-input"]').setValue('40');
+        expect(wrapper.find('form.cal-lines__form button[type="submit"]').attributes('disabled')).toBeDefined(); // 40 % < 50 %
+        await wrapper.find('[data-test="cal-line-threshold-input"]').setValue('60');
+        await wrapper.find('form.cal-lines__form').trigger('submit');
+        await flushPromises();
+        expect(api.updateBudgetLine).toHaveBeenCalledWith('EVT', 'L1', {
+            label: 'Logement',
+            plannedAmount: 600,
+            categoryPublicId: 'C-FOOD',
+            extraCategoryPublicIds: ['C-RESTO'],
+            warningThreshold: 60
+        });
+        expect(wrapper.find('[data-test="cal-line-threshold"]').text()).toContain('calendarPage.budget.lines.thresholdShort');
     });
 
     it('modifie et supprime un poste', async () => {
@@ -172,7 +214,13 @@ describe('CalendarEventBudget — postes', () => {
         await wrapper.find('input.cal-lines__input-amount').setValue('800');
         await wrapper.find('form.cal-lines__form').trigger('submit');
         await flushPromises();
-        expect(api.updateBudgetLine).toHaveBeenCalledWith('EVT', 'L1', { label: 'Hôtels', plannedAmount: 800, categoryPublicId: null });
+        expect(api.updateBudgetLine).toHaveBeenCalledWith('EVT', 'L1', {
+            label: 'Hôtels',
+            plannedAmount: 800,
+            categoryPublicId: null,
+            extraCategoryPublicIds: [],
+            warningThreshold: null
+        });
         expect(wrapper.text()).toContain('Hôtels');
 
         await wrapper

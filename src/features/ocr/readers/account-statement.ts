@@ -8,7 +8,7 @@
  * l'écart entre deux soldes, ou, pour un relevé de carte, d'une dépense par défaut.
  */
 import { pageRows, readDocument, type PageRow, type ReadDocumentOptions } from '../document';
-import { datesIn } from '../parse/date';
+import { completeDayMonth, datesIn, dayMonthOf } from '../parse/date';
 import type { PageTokens, Token } from '../types';
 import { normalizeText } from './text-rules';
 
@@ -20,6 +20,8 @@ export interface StatementRow {
     amount: number;
     /** Solde après l'opération, s'il est imprimé. */
     balance: number | null;
+    /** Devise imprimée sur la ligne (`EUR 12.50`, colonne Devise), sinon `null` : la revue d'import signale un écart. */
+    currency: string | null;
     /** Signe deviné, solde incohérent ou texte lu avec doute par l'OCR. */
     doubtful: boolean;
 }
@@ -80,8 +82,16 @@ const SKIP_LABELS = [
 /** Montant d'un morceau de texte, avec son signe : `-12.50`, `12.50-`, `1'234.50`, `CHF 12.50`. */
 const SIGNED_AMOUNT = /^([-−+]?)(?:CHF|EUR|USD|GBP)?\s?([-−+]?)(\d{1,3}(?:['’ ]\d{3})+|\d+)[.,](\d{2})(-?)$/;
 
+const CURRENCY_CODE = /^(CHF|EUR|USD|GBP)$/;
+
+/** Devise en tête d'un montant (`EUR 12.50`, `-USD 3.00`), sinon `null`. */
+function amountCurrency(text: string): string | null {
+    return /^[-−+]?(CHF|EUR|USD|GBP)/.exec(text.trim())?.[1] ?? null;
+}
+
 interface Amount {
     value: number;
+    currency: string | null;
     /** `-1`, `1`, ou `0` si le texte ne dit rien. */
     sign: -1 | 0 | 1;
     center: number;
@@ -194,6 +204,8 @@ function cleanLabel(text: string): string {
 
 interface Draft {
     date: string;
+    /** Code devise seul sur la ligne (colonne Devise). */
+    currency: string | null;
     labelParts: string[];
     amounts: Amount[];
     columns: Columns | null;
@@ -203,24 +215,45 @@ interface Draft {
     skip: boolean;
 }
 
+/**
+ * Date d'une opération : complète (`02.12.2026`), ou jour et mois seuls (`02.12.`) complétés par l'année de la date de
+ * référence du relevé. Sans référence, l'année en cours est prise et la ligne passe « à vérifier ».
+ */
+function rowDate(text: string, reference: string | null): { date: string; inferred: boolean; guessedYear: boolean } | null {
+    const full = datesIn(text)[0];
+    if (full) return { date: full, inferred: false, guessedYear: false };
+    const dayMonth = dayMonthOf(text);
+    if (!dayMonth) return null;
+    const date = completeDayMonth(dayMonth, reference ?? `${new Date().getFullYear()}-12-31`);
+    return date ? { date, inferred: true, guessedYear: !reference } : null;
+}
+
 /** Ligne datée → brouillon d'opération (montants encore sans colonne), ou `null`. */
-function readDatedRow(row: PageRow, columns: Columns | null): Draft | null {
+function readDatedRow(row: PageRow, columns: Columns | null, reference: string | null): Draft | null {
     const tokens = mergeAmountTokens(row.tokens);
     const first = tokens[0];
-    const date = first ? datesIn(first.text)[0] : undefined;
-    if (!first || !date || first.text.replace(/[\d./-]/g, '').trim()) return null;
+    const dated = first ? rowDate(first.text, reference) : null;
+    if (!first || !dated || first.text.replace(/[\d./-]/g, '').trim()) return null;
+    const date = dated.date;
 
     const labelParts: string[] = [];
     const amounts: Amount[] = [];
+    let currency: string | null = null;
     let labelX = Infinity;
     for (const token of tokens.slice(1)) {
         const text = token.text.trim();
-        const amount = parseSignedAmount(text);
-        if (amount) {
-            amounts.push({ ...amount, center: center(token) });
+        // date de valeur sans année, sur une ligne datée ainsi : ni montant ni libellé
+        if (dated.inferred && dayMonthOf(text)) continue;
+        if (CURRENCY_CODE.test(text)) {
+            currency ??= text;
             continue;
         }
-        // date de valeur ou de comptabilisation : ignorée
+        const amount = parseSignedAmount(text);
+        if (amount) {
+            amounts.push({ ...amount, currency: amountCurrency(text), center: center(token) });
+            continue;
+        }
+        // date de valeur ou de comptabilisation : ignorée (aussi sans année quand la ligne en est datée ainsi)
         if (datesIn(text).length && !text.replace(/[\d./-]/g, '').trim()) continue;
         labelParts.push(text);
         labelX = Math.min(labelX, token.x);
@@ -229,18 +262,33 @@ function readDatedRow(row: PageRow, columns: Columns | null): Draft | null {
     const label = normalizeText(labelParts.join(' '));
     return {
         date,
+        currency,
         labelParts,
         amounts,
         columns,
         labelX,
-        doubtful: tokens.some((t) => t.confidence !== undefined && t.confidence < DOUBT_CONFIDENCE),
+        doubtful: dated.guessedYear || tokens.some((t) => t.confidence !== undefined && t.confidence < DOUBT_CONFIDENCE),
         continuation: 0,
         skip: !labelParts.length || SKIP_LABELS.some((word) => label.startsWith(word) || label === word)
     };
 }
 
 /** Montant signé et solde d'un brouillon. `previousBalance` sert à deviner le signe d'un montant qui n'en a pas. */
-function settle(draft: Draft, card: boolean, previousBalance: number | null): { amount: number; balance: number | null; guessed: boolean } {
+function settle(
+    draft: Draft,
+    card: boolean,
+    previousBalance: number | null
+): { amount: number; balance: number | null; guessed: boolean; currency: string | null } {
+    const result = settleInner(draft, card, previousBalance);
+    return { ...result.value, currency: result.movement?.currency ?? draft.currency };
+}
+
+/** Montant signé et solde, avec le montant retenu comme mouvement (pour sa devise). */
+function settleInner(
+    draft: Draft,
+    card: boolean,
+    previousBalance: number | null
+): { value: { amount: number; balance: number | null; guessed: boolean }; movement: Amount | null } {
     let movement: Amount | null = null;
     let slot: Slot | null = null;
     let balance: number | null = null;
@@ -265,19 +313,19 @@ function settle(draft: Draft, card: boolean, previousBalance: number | null): { 
         }
     }
 
-    if (slot === 'debit') return { amount: -movement.value, balance, guessed: false };
-    if (slot === 'credit') return { amount: movement.value, balance, guessed: false };
+    if (slot === 'debit') return { value: { amount: -movement.value, balance, guessed: false }, movement };
+    if (slot === 'credit') return { value: { amount: movement.value, balance, guessed: false }, movement };
 
     if (card) {
         // relevé de carte : un montant sans signe est un achat ; « - » ou « CR » marque un crédit (remboursement, paiement)
-        return { amount: movement.sign === -1 ? movement.value : -movement.value, balance, guessed: false };
+        return { value: { amount: movement.sign === -1 ? movement.value : -movement.value, balance, guessed: false }, movement };
     }
-    if (movement.sign !== 0) return { amount: movement.sign * movement.value, balance, guessed: false };
+    if (movement.sign !== 0) return { value: { amount: movement.sign * movement.value, balance, guessed: false }, movement };
     if (balance !== null && previousBalance !== null) {
         const delta = Math.round((balance - previousBalance) * 100) / 100;
-        if (Math.abs(Math.abs(delta) - movement.value) < 0.005) return { amount: delta, balance, guessed: false };
+        if (Math.abs(Math.abs(delta) - movement.value) < 0.005) return { value: { amount: delta, balance, guessed: false }, movement };
     }
-    return { amount: -movement.value, balance, guessed: true };
+    return { value: { amount: -movement.value, balance, guessed: true }, movement };
 }
 
 /** Solde d'une ligne de report ou d'ouverture (dernier montant), pour deviner le signe de la ligne suivante. */
@@ -292,6 +340,12 @@ export function readStatementPages(pages: PageTokens[]): StatementReading {
     const card = CARD_WORDS.some((word) => plain.includes(word));
     const source = pages.some((p) => p.tokens.some((t) => t.confidence !== undefined)) ? 'ocr' : 'text';
 
+    // date de référence (fin de période) : la plus récente date complète du document, pour les dates sans année
+    const reference =
+        pages
+            .flatMap((p) => p.tokens.flatMap((t) => datesIn(t.text)))
+            .sort()
+            .at(-1) ?? null;
     const rows: StatementRow[] = [];
     let columns: Columns | null = null;
     let previousBalance: number | null = null;
@@ -317,6 +371,7 @@ export function readStatementPages(pages: PageTokens[]): StatementReading {
                     label: cleanLabel(current.labelParts.join(' ')),
                     amount: settled.amount,
                     balance: settled.balance,
+                    currency: settled.currency,
                     doubtful
                 });
                 if (settled.balance !== null) previousBalance = settled.balance;
@@ -331,7 +386,7 @@ export function readStatementPages(pages: PageTokens[]): StatementReading {
                 columns = header;
                 continue;
             }
-            const dated = readDatedRow(row, columns);
+            const dated = readDatedRow(row, columns, reference);
             if (dated) {
                 flush();
                 current = dated;

@@ -1,16 +1,25 @@
 <script setup lang="ts">
 /**
- * Invités d'un événement (phase 4). L'organisateur invite un ami ou un membre de la famille et retire un invité ;
+ * Invités d'un événement (phase 4). L'organisateur invite un ami ou un membre de la famille, ou une personne sans
+ * compte par son adresse e-mail (phase 6 : e-mail avec .ics et lien de réponse), et retire un invité ;
  * un invité répond (accepte, peut-être, refuse). Les erreurs du serveur (réglage « qui peut m'inviter », blocage)
  * s'affichent telles quelles.
  */
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useNotificationsStore } from '@/features/notifications/stores/notifications-store';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { useAuthStore } from '@/features/auth/stores/auth-store';
 import { calendarApi } from '@/features/calendar/api';
-import { CALENDAR_RSVP_STATUSES, type CalendarParticipantList, type CalendarRsvpStatus } from '@/features/calendar/types';
+import { FREE_SLOTS_SHOWN, freeSlotsQuery } from '@/features/calendar/free-slots';
+import {
+    CALENDAR_RSVP_STATUSES,
+    type CalendarFreeSlot,
+    type CalendarFreeSlotsResult,
+    type CalendarParticipantList,
+    type CalendarRsvpStatus
+} from '@/features/calendar/types';
 import { listAllFriends } from '@/features/friends';
 import type { FriendItem } from '@/features/friends/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
@@ -19,11 +28,14 @@ const props = defineProps<{
     eventPublicId: string;
     /** Vrai : l'utilisateur peut modifier l'événement, donc inviter. Faux : il est invité. */
     isOrganizer: boolean;
+    /** Durée cherchée pour le créneau commun (minutes) et jour de départ de la recherche. */
+    durationMinutes?: number;
+    startDate?: string | null;
 }>();
 
-const emit = defineEmits<{ responded: [] }>();
+const emit = defineEmits<{ responded: []; pickSlot: [slot: CalendarFreeSlot] }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const list = ref<CalendarParticipantList | null>(null);
 const friends = ref<FriendItem[]>([]);
@@ -32,6 +44,8 @@ const acting = ref(false);
 const error = ref<string | null>(null);
 const picked = ref<string | null>(null);
 const message = ref('');
+const guestEmail = ref('');
+const guestEmailValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail.value.trim()));
 
 const me = computed(() => useAuthStore().user?.userPublicId ?? null);
 const participants = computed(() => (list.value?.items ?? []).filter((p) => p.role !== 'organisateur'));
@@ -40,6 +54,37 @@ const friendItems = computed(() => {
     const invited = new Set(participants.value.map((p) => p.userPublicId));
     return friends.value.filter((f) => !invited.has(f.user.publicId)).map((f) => ({ title: friendLabel(f), value: f.user.publicId }));
 });
+
+// Créneau commun : invités ayant un compte, disponibilités partagées en libre / occupé.
+const invitedIds = computed(() => participants.value.map((p) => p.userPublicId).filter((id): id is string => !!id));
+const slots = ref<CalendarFreeSlotsResult | null>(null);
+const searching = ref(false);
+const notSharedNames = computed(() =>
+    (slots.value?.notShared ?? []).map(
+        (id) => participants.value.find((p) => p.userPublicId === id)?.displayName ?? t('calendarPage.guests.unknown')
+    )
+);
+
+async function findSlots() {
+    if (searching.value || !invitedIds.value.length) return;
+    searching.value = true;
+    error.value = null;
+    try {
+        slots.value = await calendarApi.freeSlots(freeSlotsQuery(invitedIds.value, props.durationMinutes ?? 60, props.startDate ?? null));
+    } catch (e) {
+        error.value = getErrorMessage(e);
+    } finally {
+        searching.value = false;
+    }
+}
+
+function slotLabel(slot: CalendarFreeSlot): string {
+    const start = new Date(slot.startUtc);
+    const end = new Date(slot.endUtc);
+    const day = start.toLocaleDateString(locale.value, { weekday: 'short', day: 'numeric', month: 'short' });
+    const time = (d: Date) => d.toLocaleTimeString(locale.value, { hour: '2-digit', minute: '2-digit' });
+    return `${day} · ${time(start)} – ${time(end)}`;
+}
 
 function friendLabel(friend: FriendItem): string {
     const full = [friend.user.firstName, friend.user.name].filter(Boolean).join(' ');
@@ -90,10 +135,19 @@ function invite() {
     });
 }
 
-function remove(userPublicId: string | null) {
-    if (!userPublicId) return;
+function inviteByEmail() {
+    if (!guestEmailValid.value) return;
     void run(async () => {
-        await calendarApi.removeParticipant(props.eventPublicId, userPublicId);
+        list.value = await calendarApi.inviteEmail(props.eventPublicId, guestEmail.value, message.value);
+        guestEmail.value = '';
+        message.value = '';
+    });
+}
+
+function remove(id: string | null | undefined) {
+    if (!id) return;
+    void run(async () => {
+        await calendarApi.removeParticipant(props.eventPublicId, id);
         list.value = await calendarApi.participants(props.eventPublicId);
     });
 }
@@ -110,6 +164,12 @@ watch(
     () => props.eventPublicId,
     () => void load()
 );
+
+// réponse d'un invité poussée en direct (SignalR `calendarRsvpChanged`) : la liste se met à jour sans recharger
+const stopRsvp = useNotificationsStore().subscribeToCalendarRsvpChanged((payload) => {
+    if (payload.eventPublicId === props.eventPublicId) void load();
+});
+onBeforeUnmount(stopRsvp);
 </script>
 
 <template>
@@ -143,27 +203,57 @@ watch(
 
             <p v-if="!participants.length" class="cal-guests__hint">{{ t('calendarPage.guests.empty') }}</p>
             <ul v-else class="cal-guests__list">
-                <li v-for="p in participants" :key="p.userPublicId ?? p.displayName ?? ''">
-                    <span class="cal-guests__name">{{ p.displayName ?? t('calendarPage.guests.unknown') }}</span>
+                <li v-for="p in participants" :key="p.userPublicId ?? p.email ?? p.displayName ?? ''">
+                    <span class="cal-guests__name">
+                        {{ p.displayName ?? p.email ?? t('calendarPage.guests.unknown') }}
+                        <span v-if="p.email" class="cal-guests__by-email" data-test="cal-guests-email-badge">{{
+                            t('calendarPage.guests.byEmail')
+                        }}</span>
+                    </span>
                     <span class="cal-guests__status" :class="`is-${p.status}`">{{ statusLabel(p.status) }}</span>
                     <button
-                        v-if="isOrganizer && p.userPublicId"
+                        v-if="isOrganizer && (p.userPublicId || p.email)"
                         type="button"
                         class="su-link"
                         :disabled="acting"
-                        @click="remove(p.userPublicId)"
+                        @click="remove(p.userPublicId ?? p.email)"
                     >
                         {{ t('calendarPage.guests.remove') }}
                     </button>
                 </li>
             </ul>
 
+            <div v-if="isOrganizer && invitedIds.length" class="cal-guests__slots">
+                <button type="button" class="su-link" data-test="cal-guests-find-slots" :disabled="searching" @click="findSlots">
+                    {{ t('calendarPage.guests.slots.find') }}
+                </button>
+                <template v-if="slots">
+                    <p v-if="!slots.slots.length" class="cal-guests__hint">{{ t('calendarPage.guests.slots.none') }}</p>
+                    <div v-else class="cal-guests__slot-list" role="group" :aria-label="t('calendarPage.guests.slots.title')">
+                        <button
+                            v-for="slot in slots.slots.slice(0, FREE_SLOTS_SHOWN)"
+                            :key="slot.startUtc"
+                            type="button"
+                            class="su-btn"
+                            data-test="cal-guests-slot"
+                            @click="emit('pickSlot', slot)"
+                        >
+                            {{ slotLabel(slot) }}
+                        </button>
+                    </div>
+                    <p v-if="notSharedNames.length" class="cal-guests__hint" data-test="cal-guests-not-shared">
+                        {{ t('calendarPage.guests.slots.notShared', { names: notSharedNames.join(', ') }) }}
+                    </p>
+                </template>
+            </div>
+
             <p v-if="isOrganizer && !friendItems.length" class="cal-guests__hint">
                 {{ t('calendarPage.guests.noFriends') }}
                 <RouterLink to="/app/friends">{{ t('calendarPage.guests.addFriends') }}</RouterLink>
             </p>
-            <div v-else-if="isOrganizer" class="cal-guests__invite">
+            <div v-if="isOrganizer" class="cal-guests__invite">
                 <AppSelect
+                    v-if="friendItems.length"
                     v-model="picked"
                     :items="friendItems"
                     item-title="title"
@@ -176,8 +266,34 @@ watch(
                     <input id="cal-guests-message" v-model="message" class="su-input" maxlength="500" />
                 </div>
                 <div class="cal-guests__actions">
-                    <button type="button" class="su-btn" :disabled="acting || !picked" @click="invite">
+                    <button v-if="friendItems.length" type="button" class="su-btn" :disabled="acting || !picked" @click="invite">
                         {{ t('calendarPage.guests.invite') }}
+                    </button>
+                </div>
+                <div class="su-field">
+                    <label class="su-field__label" for="cal-guests-email">{{ t('calendarPage.guests.email') }}</label>
+                    <input
+                        id="cal-guests-email"
+                        v-model="guestEmail"
+                        class="su-input"
+                        type="email"
+                        maxlength="254"
+                        autocomplete="off"
+                        data-test="cal-guests-email"
+                        :placeholder="t('calendarPage.guests.emailPlaceholder')"
+                        @keydown.enter.prevent="inviteByEmail"
+                    />
+                    <p class="cal-guests__hint">{{ t('calendarPage.guests.emailHint') }}</p>
+                </div>
+                <div class="cal-guests__actions">
+                    <button
+                        type="button"
+                        class="su-btn"
+                        data-test="cal-guests-email-invite"
+                        :disabled="acting || !guestEmailValid"
+                        @click="inviteByEmail"
+                    >
+                        {{ t('calendarPage.guests.inviteEmail') }}
                     </button>
                 </div>
             </div>
@@ -186,6 +302,20 @@ watch(
 </template>
 
 <style scoped>
+.cal-guests__by-email {
+    margin-left: 6px;
+    font-size: 0.75rem;
+    color: var(--su-muted, #6b7280);
+}
+.cal-guests__slots {
+    margin: 8px 0 12px;
+}
+.cal-guests__slot-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
 .cal-guests {
     margin-top: 24px;
     padding-top: 16px;

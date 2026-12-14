@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+    budgetCurrentPeriodStart,
+    clampToolLines,
     budgetLinePathLabel,
+    findBudgetConflict,
     defaultBudgetLineChoices,
     exchangeBadgeCount,
     exchangeEntryMessageKey,
@@ -147,5 +150,44 @@ describe('exchangeEntriesByDay', () => {
             ['2026-12-10', ['a']],
             ['2026-12-11', ['b', 'c']]
         ]);
+    });
+});
+
+describe('budget reçu : début et doublon', () => {
+    it('début de la période en cours aligné sur le calendrier', () => {
+        expect(budgetCurrentPeriodStart('mensuel', '2026-12-14')).toBe('2026-12-01');
+        expect(budgetCurrentPeriodStart('hebdomadaire', '2026-12-14')).toBe('2026-12-14');
+        expect(budgetCurrentPeriodStart('hebdomadaire', '2026-12-13')).toBe('2026-12-07');
+        expect(budgetCurrentPeriodStart('trimestriel', '2026-11-30')).toBe('2026-10-01');
+        expect(budgetCurrentPeriodStart('annuel', '2026-12-14')).toBe('2026-01-01');
+    });
+
+    it('signale un budget personnel de même catégorie, période et début, jamais un budget du foyer', () => {
+        const budgets = [
+            {
+                publicId: 'B1',
+                name: 'Courses',
+                categoryPublicId: 'C1',
+                periode: 'mensuel' as const,
+                startDate: '2026-12-01',
+                isFamily: false
+            },
+            { publicId: 'B2', name: 'Global', categoryPublicId: null, periode: 'mensuel' as const, startDate: '2026-12-01', isFamily: true }
+        ];
+        expect(findBudgetConflict(budgets, { categoryPublicId: 'C1', periode: 'mensuel', startDate: '2026-12-01' })?.publicId).toBe('B1');
+        expect(findBudgetConflict(budgets, { categoryPublicId: 'C1', periode: 'mensuel', startDate: '2027-01-01' })).toBeNull();
+        expect(findBudgetConflict(budgets, { categoryPublicId: 'C1', periode: 'annuel', startDate: '2026-12-01' })).toBeNull();
+        expect(findBudgetConflict(budgets, { categoryPublicId: null, periode: 'mensuel', startDate: '2026-12-01' })).toBeNull();
+    });
+});
+
+describe('clampToolLines', () => {
+    it('respecte les limites de l’API : 16 lignes, libellé 80, valeur 120, lignes sans libellé retirées', () => {
+        const lines = Array.from({ length: 20 }, (_, i) => ({ label: i === 0 ? ' ' : `L${i}`, value: 'v' }));
+        expect(clampToolLines(lines)).toHaveLength(16);
+        const [line] = clampToolLines([{ label: 'a'.repeat(90), value: 'b'.repeat(200) }]);
+        expect(line!.label).toHaveLength(80);
+        expect(line!.value).toHaveLength(120);
+        expect(line!.value.endsWith('…')).toBe(true);
     });
 });

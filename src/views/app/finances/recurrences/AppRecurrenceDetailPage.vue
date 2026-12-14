@@ -6,7 +6,8 @@
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
-import { ArrowLeftIcon, PencilIcon } from 'vue-tabler-icons';
+import { ArrowLeftIcon, PencilIcon, SendIcon } from 'vue-tabler-icons';
+import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
 import AppTitleTile from '@/components/shared/page-shell/AppTitleTile.vue';
 import RecurringDetail from '@/features/recurring-payments/components/RecurringDetail.vue';
@@ -29,6 +30,7 @@ const store = useRecurringPaymentsStore();
 
 const detailRef = ref<{ openEdit: () => void; openLink: () => void; canEdit: boolean; canLink: boolean } | null>(null);
 const notFound = ref(false);
+const sendOpen = ref(false);
 
 const target = computed(() => recurrenceFromPath(route.path));
 const template = computed(() => {
@@ -44,6 +46,12 @@ const visual = computed(() => {
     return isExpenseTemplate(current)
         ? recurringTypeVisual('expense', current.expenseType)
         : recurringTypeVisual('income', current.incomeType);
+});
+
+/** « Envoyer à… » : une charge active hors virement part comme modèle (roadmap Échanges, phase 8). */
+const sendable = computed(() => {
+    const current = template.value;
+    return !!current && !notFound.value && isExpenseTemplate(current) && current.expenseType !== 'virement' && current.isActive !== false;
 });
 
 const title = computed(() => (notFound.value || !template.value ? t('recurrencesPage.title') : template.value.name));
@@ -101,6 +109,10 @@ watch(
                     <PencilIcon :size="16" stroke-width="1.6" />
                     {{ t('recurrencesPage.actions.edit') }}
                 </button>
+                <button v-if="sendable" type="button" class="su-btn" data-test="recurring-send" @click="sendOpen = true">
+                    <SendIcon :size="16" stroke-width="1.6" />
+                    {{ t('exchanges.send.sendTo') }}
+                </button>
             </template>
         </template>
 
@@ -139,6 +151,11 @@ watch(
             :public-id="target.publicId"
             :tab="activeTab"
             @not-found="notFound = true"
+        />
+        <ExchangeSendModal
+            v-if="sendable && template"
+            v-model="sendOpen"
+            :recurring-expense="{ publicId: template.publicId, name: template.name }"
         />
     </AppPageShell>
 </template>

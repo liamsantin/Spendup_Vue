@@ -1455,6 +1455,27 @@ function toInstallments(tax: DemoTaxReturn): TaxInstallments {
 }
 
 /** Dépenses confirmées « paiement d'impôts » de l'année ou de la suivante qui ne paient encore aucune tranche. */
+/** Revenus en francs libres, de l'année fiscale aux deux suivantes : remboursement d'un solde négatif. */
+function refundCandidates(tax: DemoTaxReturn): TaxInstallmentCandidate[] {
+    const used = new Set(
+        store().flatMap((item) => [
+            ...installmentsOf(item).flatMap((i) => i.transactionIds),
+            ...assessmentsOf(item).flatMap((a) => a.transactionIds)
+        ])
+    );
+    return demoDb()
+        .transactions.filter(
+            (tx) =>
+                tx.type === 'revenu' &&
+                tx.currency === 'CHF' &&
+                Number(tx.operationDate.slice(0, 4)) >= tax.year &&
+                Number(tx.operationDate.slice(0, 4)) <= tax.year + 2 &&
+                !used.has(tx.publicId)
+        )
+        .sort((a, b) => a.operationDate.localeCompare(b.operationDate))
+        .map((tx) => ({ transactionPublicId: tx.publicId, label: tx.label, date: tx.operationDate, amount: Math.abs(tx.amount ?? 0) }));
+}
+
 function installmentCandidates(tax: DemoTaxReturn): TaxInstallmentCandidate[] {
     const used = new Set(
         store().flatMap((item) => [
@@ -1511,9 +1532,12 @@ function applyInstallmentPayload(tax: DemoTaxReturn, item: DemoInstallment, body
 }
 
 /** Tranches d'impôt : saisie, rapprochement avec les paiements de la démo. */
-function routeInstallments(method: string, path: string, body: unknown): TaxResult {
+function routeInstallments(method: string, path: string, body: unknown, query?: URLSearchParams): TaxResult {
     const candidates = match(path, '/api/tax-returns/:id/installments/candidates');
-    if (candidates && method === 'GET') return ok(installmentCandidates(findReturn(candidates.id)));
+    if (candidates && method === 'GET') {
+        const tax = findReturn(candidates.id);
+        return ok(query?.get('kind') === 'refund' ? refundCandidates(tax) : installmentCandidates(tax));
+    }
     const list = match(path, '/api/tax-returns/:id/installments');
     if (list && method === 'GET') return ok(toInstallments(findReturn(list.id)));
     if (list && method === 'POST') {
@@ -1610,7 +1634,7 @@ function toAssessments(tax: DemoTaxReturn): TaxAssessments {
     return { items, status: tax.status, settleSuggested: settleSuggested(tax, items) };
 }
 
-/** Le dossier est « taxé » et les paiements rapprochés couvrent le solde positif du document le plus récent de chaque ressort. */
+/** Le dossier est « taxé » et les transactions rapprochées couvrent le solde (dû ou à rembourser) du document le plus récent de chaque ressort. */
 function settleSuggested(tax: DemoTaxReturn, items: TaxAssessment[]): boolean {
     if (tax.status !== 'taxee') return false;
     const latest = new Map<string, TaxAssessment>();
@@ -1618,8 +1642,8 @@ function settleSuggested(tax: DemoTaxReturn, items: TaxAssessment[]): boolean {
         const known = latest.get(item.competence);
         if (!known || item.issuedAt >= known.issuedAt) latest.set(item.competence, item);
     }
-    const due = [...latest.values()].filter((item) => (item.balance ?? 0) > 0);
-    return due.length > 0 && due.every((item) => item.paidAmount >= (item.balance ?? 0));
+    const due = [...latest.values()].filter((item) => (item.balance ?? 0) !== 0);
+    return due.length > 0 && due.every((item) => item.paidAmount >= Math.abs(item.balance ?? 0));
 }
 
 function requireAssessment(tax: DemoTaxReturn, id: string): DemoAssessment {
@@ -1700,8 +1724,14 @@ function routeAssessments(method: string, path: string, body: unknown): TaxResul
         const tax = findReturn(links.id);
         const item = requireAssessment(tax, links.assessmentId);
         const id = (body as { transactionPublicId: string }).transactionPublicId;
-        if (!installmentCandidates(tax).some((candidate) => candidate.transactionPublicId === id)) {
-            invalid("Seul un paiement d'impôts confirmé, pas encore rapproché, peut payer un solde.");
+        const refund = (item.balance ?? 0) < 0;
+        const allowed = refund ? refundCandidates(tax) : installmentCandidates(tax);
+        if (!allowed.some((candidate) => candidate.transactionPublicId === id)) {
+            invalid(
+                refund
+                    ? 'Seul un revenu en francs, pas encore rapproché, peut rembourser un solde.'
+                    : "Seul un paiement d'impôts confirmé, pas encore rapproché, peut payer un solde."
+            );
         }
         item.transactionIds.push(id);
         return ok(toAssessments(tax));
@@ -1856,7 +1886,7 @@ export function routeTax(method: string, path: string, body: unknown, query?: UR
         return ok(toResponse(tax));
     }
 
-    const installmentsRoute = routeInstallments(method, path, body);
+    const installmentsRoute = routeInstallments(method, path, body, query);
     if (installmentsRoute) return installmentsRoute;
     const assessmentsRoute = routeAssessments(method, path, body);
     if (assessmentsRoute) return assessmentsRoute;

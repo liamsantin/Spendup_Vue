@@ -35,8 +35,10 @@ const modalStubs = {
     AppConfirmationModal: true,
     CalendarEventForm: true,
     CalendarEventGuests: true,
+    CalendarEventPoll: true,
     CalendarEventBudget: true,
-    CalendarEventScopeDialog: true
+    CalendarEventScopeDialog: true,
+    EntityAttachmentsPanel: { props: ['source', 'title'], template: '<div class="files-panel">{{ source.key }}</div>' }
 };
 
 async function openCreate() {
@@ -95,6 +97,34 @@ describe('fenêtre ouverte dès le montage (lien ?event= d’une notification)',
         mount(FormModal, { props: { modelValue: true, eventPublicId: 'E1', date: '2026-09-05' }, global: { stubs: modalStubs } });
         await flushPromises();
         expect(api.getEvent).toHaveBeenCalledWith('E1');
+    });
+});
+
+describe('pièces jointes d’un événement', () => {
+    it('affiche le panneau de la bibliothèque en modification seulement', async () => {
+        vi.clearAllMocks();
+        api.calendars.mockResolvedValue({ items: [{ publicId: 'CAL', name: 'Personnel', permission: 'manage', isHidden: false }] });
+        api.preferences.mockResolvedValue({ defaultCalendarId: 'CAL' });
+        api.getEvent.mockResolvedValue({
+            publicId: 'E1',
+            calendarPublicId: 'CAL',
+            title: 'Concert',
+            isFullDay: false,
+            startUtc: '2026-09-05T18:00:00Z',
+            endUtc: '2026-09-05T21:00:00Z',
+            timezone: 'Europe/Zurich',
+            rowVersion: 1,
+            reminders: []
+        });
+        const edit = mount(FormModal, {
+            props: { modelValue: true, eventPublicId: 'E1', date: '2026-09-05' },
+            global: { stubs: modalStubs }
+        });
+        await flushPromises();
+        expect(edit.find('.files-panel').text()).toBe('calendarEvent:E1');
+
+        const create = await openCreate();
+        expect(create.find('.files-panel').exists()).toBe(false);
     });
 });
 

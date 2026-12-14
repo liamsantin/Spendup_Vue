@@ -64,7 +64,8 @@ import { useReceiptReading } from '@/features/ocr/useReceiptReading';
 import { useDocumentReading } from '@/features/ocr/useDocumentReading';
 import { readBenefitStatement, type BenefitStatementReading } from '@/features/ocr/readers/benefit-statement';
 import { transactionsApi } from '@/features/transactions/api';
-import { receiptMismatch, receiptPaymentMethod, receiptSplitRows } from '@/features/transactions/receipt-proposal';
+import { receiptMismatch, receiptPaymentMethod, receiptSharedDebtAmount, receiptSplitRows } from '@/features/transactions/receipt-proposal';
+import SharedDebtFormModal from '@/features/shared-debts/components/modals/SharedDebtFormModal.vue';
 import type { ReceiptSuggestion } from '@/features/transactions/types';
 import type { ReceiptLine } from '@/features/ocr/receipt-parse';
 
@@ -372,6 +373,9 @@ const statementInvoiced = ref<number | null>(null);
 const receiptSuggestion = ref<ReceiptSuggestion | null>(null);
 /** Lignes du ticket à ventiler, gardées après « Appliquer » (la ventilation se fait sur la transaction enregistrée). */
 const receiptLines = ref<ReceiptLine[]>([]);
+/** Ticket lu sur une dépense enregistrée : total et commerçant, pour proposer une dette partagée (lot 4, phase 3). */
+const receiptShare = ref<{ total: number; merchant: string | null } | null>(null);
+const receiptShareOpen = ref(false);
 
 const open = computed({
     get: () => props.modelValue,
@@ -475,6 +479,8 @@ function resetForm() {
     statementInvoiced.value = null;
     receiptSuggestion.value = null;
     receiptLines.value = [];
+    receiptShare.value = null;
+    receiptShareOpen.value = false;
     typeSetByReset = false;
     localError.message = null;
     tierDeletedHint.value = false;
@@ -731,6 +737,7 @@ watch(
         receiptSuggestion.value = null;
         if (!found) return;
         receiptLines.value = found.lines;
+        receiptShare.value = found.amount !== null ? { total: found.amount, merchant: found.merchant } : null;
         if (!found.merchant || !form.accountPublicId || form.type !== 'depense') return;
         try {
             const suggestion = await transactionsApi.receiptSuggestion({
@@ -784,6 +791,8 @@ const receiptProposal = computed(() => {
     else if (found.merchant) parts.push(t('transactionsPage.form.receipt.merchant', { name: found.merchant }));
     if (fill.category) parts.push(t('transactionsPage.form.receipt.category', { name: fill.category.name }));
     if (fill.method) parts.push(t('transactionsPage.form.receipt.paymentMethod', { name: fill.method.label }));
+    for (const vat of found.vat ?? [])
+        parts.push(t('transactionsPage.form.receipt.vat', { rate: vat.rate, amount: formatAmountInput(vat.amount) }));
     return parts.join(' · ');
 });
 
@@ -845,6 +854,16 @@ const liveTransaction = computed(() => {
     const current = editTransaction.value;
     if (!current) return null;
     return store.allKnownItems().find((item) => item.publicId === current.publicId) ?? current;
+});
+
+/** Dette partagée proposée depuis le ticket : moitié du montant enregistré (sinon du total lu), transaction liée. */
+const receiptSharePrefill = computed(() => {
+    const tx = liveTransaction.value;
+    const read = receiptShare.value;
+    if (!tx || !read || form.type !== 'depense') return null;
+    const amount = receiptSharedDebtAmount(tx.amount ?? read.total);
+    if (amount === null) return null;
+    return { transactionPublicId: tx.publicId, label: (read.merchant ?? tx.label ?? '').slice(0, 200), amount, currency: tx.currency };
 });
 
 /** Nature par défaut de la catégorie choisie dans le formulaire (suggestion, jamais appliquée seule). */
@@ -1048,6 +1067,17 @@ function onOpenAttachment(file: TransactionFile) {
                     :transaction-public-id="liveTransaction.publicId"
                     :disabled="store.acting || !canEditFiles"
                 />
+                <p v-if="isEdit && receiptSharePrefill" class="tx-form__receipt-share">
+                    <button
+                        type="button"
+                        class="su-btn su-btn--ghost su-btn--sm"
+                        data-test="tx-receipt-share"
+                        :disabled="store.acting"
+                        @click="receiptShareOpen = true"
+                    >
+                        {{ t('transactionsPage.form.receipt.share', { amount: formatAmountInput(receiptSharePrefill.amount) }) }}
+                    </button>
+                </p>
                 <button
                     v-if="showUnlinkFromBudget"
                     type="button"
@@ -1098,6 +1128,7 @@ function onOpenAttachment(file: TransactionFile) {
 
     <TransactionFilePreviewModal v-model="previewOpen" :file="previewFile" />
     <RuleFormModal v-model="ruleOpen" :seed="ruleSeed" />
+    <SharedDebtFormModal v-if="receiptSharePrefill" v-model="receiptShareOpen" :prefill="receiptSharePrefill" />
 </template>
 
 <style scoped>

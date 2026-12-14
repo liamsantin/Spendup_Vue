@@ -1,6 +1,7 @@
 import { getFriendDisplayName } from '@/features/friends/display-name';
 import type { FileDto } from '@/features/files/types';
 import type { Category } from '@/features/categories/types';
+import type { Budget, BudgetPeriode } from '@/features/budgets/types';
 import type {
     ExchangeBudgetLine,
     ExchangeBudgetLineChoice,
@@ -130,6 +131,61 @@ export function defaultBudgetLineChoices(lines: ExchangeBudgetLine[], categories
             currency: line.currency
         };
     });
+}
+
+/**
+ * Début de la période en cours, aligné sur le calendrier (lundi, 1er du mois, du trimestre, de l’année) :
+ * même règle que l’API (`ExchangeTemplates.CurrentPeriodStart`) pour un budget reçu sans date de début.
+ * @param periode Période du budget.
+ * @param today Aujourd’hui (`YYYY-MM-DD`) dans le fuseau de l’utilisateur.
+ */
+export function budgetCurrentPeriodStart(periode: BudgetPeriode, today: string): string {
+    const [y, m, d] = today.split('-').map(Number) as [number, number, number];
+    const pad = (n: number) => String(n).padStart(2, '0');
+    if (periode === 'hebdomadaire') {
+        const date = new Date(Date.UTC(y, m - 1, d));
+        date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+        return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
+    }
+    if (periode === 'trimestriel') return `${y}-${pad(Math.floor((m - 1) / 3) * 3 + 1)}-01`;
+    if (periode === 'annuel') return `${y}-01-01`;
+    return `${y}-${pad(m)}-01`;
+}
+
+/**
+ * Budget personnel qui occupe déjà la place d’une ligne reçue (même catégorie, période et date de début) : l’API
+ * refuserait toute l’acceptation (`BudgetRules.EnsureScopeAvailableAsync`). Une catégorie à créer depuis le chemin
+ * n’a pas encore de budget.
+ */
+export function findBudgetConflict(
+    budgets: Pick<Budget, 'publicId' | 'name' | 'categoryPublicId' | 'periode' | 'startDate' | 'isFamily'>[],
+    line: { categoryPublicId: string | null; periode: BudgetPeriode; startDate: string }
+): Pick<Budget, 'publicId' | 'name'> | null {
+    return (
+        budgets.find(
+            (budget) =>
+                !budget.isFamily &&
+                (budget.categoryPublicId ?? null) === line.categoryPublicId &&
+                budget.periode === line.periode &&
+                budget.startDate.slice(0, 10) === line.startDate
+        ) ?? null
+    );
+}
+
+/** Limites d’un résultat d’outil côté API (`ExchangeObjects`) : 16 lignes, libellé 80, valeur 120 caractères. */
+export const TOOL_RESULT_LIMITS = { lines: 16, label: 80, value: 120, title: 120 } as const;
+
+function clip(text: string, max: number): string {
+    const value = text.trim();
+    return value.length <= max ? value : `${value.slice(0, max - 1).trimEnd()}…`;
+}
+
+/** Lignes d’un résultat d’outil ramenées aux limites de l’API (texte coupé avec « … », lignes vides retirées). */
+export function clampToolLines(lines: { label: string; value: string }[]): { label: string; value: string }[] {
+    return lines
+        .filter((line) => line.label.trim())
+        .slice(0, TOOL_RESULT_LIMITS.lines)
+        .map((line) => ({ label: clip(line.label, TOOL_RESULT_LIMITS.label), value: clip(line.value ?? '', TOOL_RESULT_LIMITS.value) }));
 }
 
 /** Jour d’une entrée du fil (fuseau du navigateur), groupes du plus ancien au plus récent, comme une conversation. */

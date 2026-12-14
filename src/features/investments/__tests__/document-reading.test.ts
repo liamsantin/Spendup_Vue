@@ -3,7 +3,8 @@ import {
     applyOperationToForm,
     matchInstrumentByIsin,
     operationProposal,
-    pickPortfolioPosition
+    pickPortfolioPosition,
+    portfolioProposals
 } from '@/features/investments/document-reading';
 import { emptyOperationFormFields } from '@/features/investments/payload';
 import type { Instrument } from '@/features/investments/types';
@@ -75,5 +76,27 @@ describe('document de placement appliqué à une opération (phase 6)', () => {
             instrumentPublicId: ''
         });
         expect(operationProposal(portfolio, null)).toBeNull();
+    });
+});
+
+describe('relevé : plusieurs positions d’un coup (lot 4, phase 6)', () => {
+    it('une proposition « dépôt » par position à instrument connu et quantité lue, sans doublon', () => {
+        const reading: PortfolioReading = {
+            kind: 'portfolio',
+            date: '2026-12-31',
+            positions: [
+                { isin: 'CH0038863350', name: 'A', quantity: 10, price: 100, value: 1000, currency: 'CHF' },
+                { isin: 'US0378331005', name: 'B', quantity: 5, price: 200, value: 1000, currency: 'USD' },
+                { isin: 'US0378331005', name: 'B bis', quantity: 1, price: 200, value: 200, currency: 'USD' },
+                { isin: 'IE00B4L5Y983', name: 'C', quantity: null, price: null, value: 500, currency: 'USD' },
+                { isin: 'DE0007164600', name: 'Inconnu', quantity: 3, price: 50, value: 150, currency: 'EUR' }
+            ]
+        };
+        const known = [instrument('a', 'CH0038863350'), instrument('b', 'US0378331005'), instrument('c', 'IE00B4L5Y983')];
+        const batch = portfolioProposals(reading, known);
+        expect(batch.map((item) => [item.instrument.publicId, item.proposal.type, item.proposal.quantity])).toEqual([
+            ['a', 'depot', 10],
+            ['b', 'depot', 5]
+        ]);
     });
 });

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * Postes d'un budget d'événement (transport, logement, repas…) : prévu / réel par poste avec jauge,
- * ajout, modification et suppression. Une catégorie facultative par poste y classe seules les dépenses rattachées.
+ * ajout, modification et suppression. Une catégorie facultative par poste (et jusqu'à 4 autres) y classe seules les
+ * dépenses rattachées ; un seuil d'alerte propre au poste remplace celui de l'utilisateur.
  * Chaque action renvoie le budget à jour, transmis au parent par `update`.
  */
 import { computed, onMounted, ref } from 'vue';
@@ -38,13 +39,32 @@ const acting = ref(false);
 const error = ref<string | null>(null);
 /** Poste en cours de modification (`new` : ajout). */
 const editingId = ref<string | null>(null);
-const draft = ref({ label: '', plannedAmount: '', categoryPublicId: '' });
+const draft = ref({ label: '', plannedAmount: '', categoryPublicId: '', extraCategoryPublicIds: [] as string[], warningThreshold: '' });
+const extraItems = computed(() => categoryItems.value.filter((item) => item.value && item.value !== draft.value.categoryPublicId));
+const thresholdValue = computed(() => (draft.value.warningThreshold.trim() === '' ? null : Number(draft.value.warningThreshold)));
+const thresholdValid = computed(
+    () =>
+        thresholdValue.value === null ||
+        (Number.isInteger(thresholdValue.value) && thresholdValue.value >= 50 && thresholdValue.value <= 100)
+);
+
+function categoryLabels(line: CalendarBudgetLine): string {
+    return [line.categoryPublicId, ...(line.extraCategoryPublicIds ?? [])]
+        .map((id) => (id ? categoryNames.value.get(id) : undefined))
+        .filter(Boolean)
+        .join(', ');
+}
 
 const lines = computed(() => props.budget.lines ?? []);
 const linesTotal = computed(() => lines.value.reduce((sum, line) => sum + line.plannedAmount, 0));
 const amount = computed(() => Number(draft.value.plannedAmount.replace(',', '.')));
 const canSave = computed(
-    () => draft.value.label.trim() !== '' && draft.value.plannedAmount.trim() !== '' && Number.isFinite(amount.value) && amount.value >= 0
+    () =>
+        draft.value.label.trim() !== '' &&
+        draft.value.plannedAmount.trim() !== '' &&
+        Number.isFinite(amount.value) &&
+        amount.value >= 0 &&
+        thresholdValid.value
 );
 
 function money(value: number): string {
@@ -59,7 +79,9 @@ function start(line?: CalendarBudgetLine) {
     draft.value = {
         label: line?.label ?? '',
         plannedAmount: line ? String(line.plannedAmount) : '',
-        categoryPublicId: line?.categoryPublicId ?? ''
+        categoryPublicId: line?.categoryPublicId ?? '',
+        extraCategoryPublicIds: [...(line?.extraCategoryPublicIds ?? [])],
+        warningThreshold: line?.warningThreshold != null ? String(line.warningThreshold) : ''
     };
     editingId.value = line?.publicId ?? 'new';
 }
@@ -83,7 +105,11 @@ function save() {
     const line = {
         label: draft.value.label.trim(),
         plannedAmount: Math.round(amount.value * 100) / 100,
-        categoryPublicId: draft.value.categoryPublicId || null
+        categoryPublicId: draft.value.categoryPublicId || null,
+        extraCategoryPublicIds: draft.value.categoryPublicId
+            ? draft.value.extraCategoryPublicIds.filter((id) => id && id !== draft.value.categoryPublicId).slice(0, 4)
+            : [],
+        warningThreshold: thresholdValue.value
     };
     const id = editingId.value;
     void run(() =>
@@ -110,8 +136,9 @@ function remove(line: CalendarBudgetLine) {
                     <div class="cal-lines__row">
                         <span class="cal-lines__label">
                             {{ line.label }}
-                            <span v-if="line.categoryPublicId && categoryNames.get(line.categoryPublicId)" class="cal-lines__category">
-                                {{ categoryNames.get(line.categoryPublicId) }}
+                            <span v-if="categoryLabels(line)" class="cal-lines__category">{{ categoryLabels(line) }}</span>
+                            <span v-if="line.warningThreshold != null" class="cal-lines__category" data-test="cal-line-threshold">
+                                {{ t('calendarPage.budget.lines.thresholdShort', { value: line.warningThreshold }) }}
                             </span>
                         </span>
                         <span class="cal-lines__figures" :class="{ 'cal-lines__over': line.exceeded, 'cal-lines__near': line.warning }">
@@ -159,6 +186,25 @@ function remove(line: CalendarBudgetLine) {
                     >
                         <option v-for="item in categoryItems" :key="item.value" :value="item.value">{{ item.title }}</option>
                     </select>
+                    <select
+                        v-if="draft.categoryPublicId"
+                        v-model="draft.extraCategoryPublicIds"
+                        multiple
+                        class="su-input cal-lines__input-extra"
+                        data-test="cal-line-extra"
+                        :aria-label="t('calendarPage.budget.lines.extraCategories')"
+                        :title="t('calendarPage.budget.lines.extraCategories')"
+                    >
+                        <option v-for="item in extraItems" :key="item.value" :value="item.value">{{ item.title }}</option>
+                    </select>
+                    <input
+                        v-model="draft.warningThreshold"
+                        class="su-input cal-lines__input-threshold"
+                        inputmode="numeric"
+                        data-test="cal-line-threshold-input"
+                        :placeholder="t('calendarPage.budget.lines.threshold')"
+                        :aria-label="t('calendarPage.budget.lines.threshold')"
+                    />
                     <button type="button" class="su-btn" :disabled="acting" @click="editingId = null">
                         {{ t('calendarPage.budget.lines.cancel') }}
                     </button>
@@ -191,6 +237,25 @@ function remove(line: CalendarBudgetLine) {
             >
                 <option v-for="item in categoryItems" :key="item.value" :value="item.value">{{ item.title }}</option>
             </select>
+            <select
+                v-if="draft.categoryPublicId"
+                v-model="draft.extraCategoryPublicIds"
+                multiple
+                class="su-input cal-lines__input-extra"
+                data-test="cal-line-extra"
+                :aria-label="t('calendarPage.budget.lines.extraCategories')"
+                :title="t('calendarPage.budget.lines.extraCategories')"
+            >
+                <option v-for="item in extraItems" :key="item.value" :value="item.value">{{ item.title }}</option>
+            </select>
+            <input
+                v-model="draft.warningThreshold"
+                class="su-input cal-lines__input-threshold"
+                inputmode="numeric"
+                data-test="cal-line-threshold-input"
+                :placeholder="t('calendarPage.budget.lines.threshold')"
+                :aria-label="t('calendarPage.budget.lines.threshold')"
+            />
             <button type="button" class="su-btn" :disabled="acting" @click="editingId = null">
                 {{ t('calendarPage.budget.lines.cancel') }}
             </button>
@@ -212,6 +277,13 @@ function remove(line: CalendarBudgetLine) {
 </template>
 
 <style scoped>
+.cal-lines__input-extra {
+    min-height: 64px;
+    max-width: 200px;
+}
+.cal-lines__input-threshold {
+    width: 110px;
+}
 .cal-lines__title {
     margin: 16px 0 8px;
     font-size: 14px;

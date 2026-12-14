@@ -13,8 +13,11 @@ import { DASHBOARD_MASKED_AMOUNT } from '@/features/dashboard/format';
 import { parseTaxAmount } from '@/features/tax/format';
 import { hasProvision, paidShare, taxProvisionApi, type TaxProvision } from '@/features/tax/provision';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
+import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
+import type { ExchangeToolLine } from '@/features/exchanges/types';
 
-const props = withDefaults(defineProps<{ showHead?: boolean }>(), { showHead: true });
+/** `shareable` : bouton « Envoyer à un ami » (roadmap Échanges, phase 8), sur la page Provision seulement. */
+const props = withDefaults(defineProps<{ showHead?: boolean; shareable?: boolean }>(), { showHead: true, shareable: false });
 
 const { t, locale } = useI18n();
 const settings = useUserSettingsStore();
@@ -28,6 +31,25 @@ const draftError = ref(false);
 
 const hide = computed(() => settings.current.hideSensitiveAmounts);
 const withDecision = computed(() => provision.value?.source === 'decision');
+
+/** Ce qui part : montants en clair (le masquage d'écran ne s'applique pas à un envoi choisi). */
+const shareLines = computed<{ params: ExchangeToolLine[]; results: ExchangeToolLine[] }>(() => {
+    const value = provision.value;
+    if (!value || !hasProvision(value)) return { params: [], results: [] };
+    const plain = (amount: number) => formatAccountBalance(amount, (value.currency ?? 'CHF') as Currency, locale.value);
+    const basis =
+        value.source === 'decision'
+            ? t('taxProvision.basisDecision', { year: value.referenceYear, amount: plain(value.annualAmount ?? 0) })
+            : t('taxProvision.basisTyped', { amount: plain(value.annualAmount ?? 0) });
+    const results: ExchangeToolLine[] = [{ label: t('taxProvision.perMonth'), value: plain(value.monthlyAmount ?? 0) }];
+    if (value.source === 'decision') {
+        results.push({
+            label: t('taxProvision.paid'),
+            value: t('taxProvision.paidRemaining', { paid: plain(value.paid), remaining: plain(value.remaining) })
+        });
+    }
+    return { params: [{ label: t('taxProvision.title'), value: basis }], results };
+});
 
 function money(amount: number): string {
     if (hide.value) return DASHBOARD_MASKED_AMOUNT;
@@ -139,6 +161,14 @@ onMounted(() => void load());
             <p v-if="failed" class="provision__error" role="alert">{{ t('taxProvision.saveFailed') }}</p>
 
             <p class="provision__muted">{{ t('taxProvision.estimateNote') }}</p>
+            <div v-if="props.shareable && hasProvision(provision)">
+                <ExchangeToolShareButton
+                    tool="taxProvision"
+                    :title="t('taxProvision.title')"
+                    :params="shareLines.params"
+                    :results="shareLines.results"
+                />
+            </div>
         </template>
     </section>
 </template>

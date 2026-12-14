@@ -4,8 +4,9 @@
  * bloc « Inviter », zone de danger.
  * Propriétaire : transférer la propriété (il devient admin, puis peut quitter) ou dissoudre le foyer.
  */
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import FriendListItem from '@/features/friends/components/FriendListItem.vue';
@@ -17,9 +18,21 @@ import { familyPlanNotice, memberActions } from '@/features/family/rules';
 import { useFamilyStore } from '@/features/family/stores/family-store';
 import type { FamilyMember } from '@/features/family/types';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
+import { exchangeConversationPath } from '@/features/exchanges/paths';
 
 const { t, locale } = useI18n();
 const store = useFamilyStore();
+const router = useRouter();
+// Pastilles d'échanges : aussi pour un membre qui n'est pas un ami (roadmap Échanges, phase 2).
+const exchanges = useExchangesStore();
+onMounted(() => {
+    void exchanges.fetchSummary();
+});
+
+function openExchanges(member: FamilyMember) {
+    void router.push(exchangeConversationPath(member.user.publicId));
+}
 const planNotice = computed(() => familyPlanNotice(store.family));
 
 const editOpen = ref(false);
@@ -161,6 +174,19 @@ async function confirmDissolve() {
                 >
                     <template #actions>
                         <span v-if="member.isMe" class="family-me">{{ t('familyPage.members.me') }}</span>
+                        <template v-else>
+                            <span
+                                v-if="exchanges.badgeFor(member.user.publicId) > 0"
+                                class="su-chip"
+                                style="--chip-color: var(--blue)"
+                                data-test="family-exchange-badge"
+                                :title="t('exchanges.badge', { count: exchanges.badgeFor(member.user.publicId) })"
+                                >{{ exchanges.badgeFor(member.user.publicId) }}</span
+                            >
+                            <button type="button" class="su-btn su-btn--sm" data-test="family-exchanges" @click="openExchanges(member)">
+                                {{ t('friendsPage.actions.exchanges') }}
+                            </button>
+                        </template>
                         <button
                             v-if="actionsFor(member).promote"
                             type="button"

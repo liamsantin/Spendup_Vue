@@ -28,6 +28,7 @@ import { sharedDebtsApi } from '@/features/shared-debts/api';
 import { tiersApi } from '@/features/tiers/api';
 import { TIER_PAGE_SIZE_MAX, type Tier } from '@/features/tiers/types';
 import { decryptTierFields } from '@/features/tiers/vault-fields';
+import { readAllPages } from '@/utils/helpers/paging';
 import { mapAccounts, mapInvestmentPositions } from '@/features/legacy/prefill/map-accounts';
 import { mapAssets } from '@/features/legacy/prefill/map-assets';
 import { coveredExpenseIds, mapContracts } from '@/features/legacy/prefill/map-contracts';
@@ -38,21 +39,7 @@ import { mapInsurances, mapLeasings, mapRecurringExpenses } from '@/features/leg
 import type { LegacyEntityCatalog, LegacyPrefillLabels, LegacyProposal } from '@/features/legacy/prefill/types';
 import type { LegacyEntityType } from '@/features/legacy/types';
 
-/** Garde-fou de pagination (au plus 50 pages lues par source). */
-const MAX_PAGES = 50;
-
-type Page<T> = { items: T[]; totalCount: number };
-
-async function allPages<T>(fetchPage: (page: number) => Promise<Page<T>>): Promise<T[]> {
-    const items: T[] = [];
-    for (let page = 1; page <= MAX_PAGES; page += 1) {
-        const result = await fetchPage(page);
-        const batch = result?.items ?? [];
-        items.push(...batch);
-        if (!batch.length || items.length >= (result?.totalCount ?? 0)) break;
-    }
-    return items;
-}
+const allPages = readAllPages;
 
 async function attempt<T>(read: () => Promise<T>): Promise<T | null> {
     try {

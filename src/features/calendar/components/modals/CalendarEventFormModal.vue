@@ -10,9 +10,15 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import { entityAttachmentSource } from '@/features/attachments/api';
+import EntityAttachmentsPanel from '@/features/attachments/components/EntityAttachmentsPanel.vue';
 import { calendarApi } from '@/features/calendar/api';
 import CalendarEventBudget from '@/features/calendar/components/forms/CalendarEventBudget.vue';
 import CalendarEventGuests from '@/features/calendar/components/forms/CalendarEventGuests.vue';
+import CalendarEventPoll from '@/features/calendar/components/forms/CalendarEventPoll.vue';
+import { eventDurationMinutes, slotFields } from '@/features/calendar/free-slots';
+import { defaultEndTime, parseNaturalEntry } from '@/features/calendar/natural-entry';
+import { zonedYmd } from '@/utils/helpers/zoned-time';
 import CalendarEventForm, { type CalendarEventFormFieldErrors } from '@/features/calendar/components/forms/CalendarEventForm.vue';
 import CalendarEventScopeDialog from '@/features/calendar/components/modals/CalendarEventScopeDialog.vue';
 import {
@@ -64,6 +70,27 @@ const open = computed({
 });
 
 const form = reactive<CalendarEventFormFields>(emptyEventFormFields(props.date));
+
+// Saisie en langage naturel (création) : remplit titre, jour et heures ; rien n'est enregistré avant « Créer ».
+const naturalText = ref('');
+const naturalMiss = ref(false);
+function applyNatural() {
+    const text = naturalText.value.trim();
+    if (!text) return;
+    const parsed = parseNaturalEntry(text, zonedYmd(Date.now()));
+    naturalMiss.value = !parsed.date && !parsed.time;
+    if (parsed.title) form.title = parsed.title;
+    if (parsed.date) {
+        form.startDate = parsed.date;
+        form.endDate = parsed.date;
+    }
+    if (parsed.time) {
+        form.isFullDay = false;
+        form.startTime = parsed.time;
+        form.endTime = parsed.endTime ?? defaultEndTime(parsed.time);
+    }
+    naturalText.value = '';
+}
 const initial = ref<CalendarEventFormFields | null>(null);
 const event = ref<CalendarEvent | null>(null);
 const calendars = ref<CalendarInfo[]>([]);
@@ -169,6 +196,12 @@ watch(
     // Ouverte dès le montage (lien `?event=` d'une notification) : charger aussi.
     { immediate: true }
 );
+
+/** Créneau retenu : l'événement a changé d'horaire, la fenêtre recharge et l'agenda se met à jour. */
+function onPollClosed() {
+    void load();
+    emit('changed');
+}
 
 function done() {
     emit('changed');
@@ -285,6 +318,20 @@ function onScope(scope: CalendarEventScope) {
             {{ error }}
         </AppAlert>
 
+        <div v-if="!loading && !isEdit && canEdit" class="su-field cal-modal__natural">
+            <label class="su-field__label" for="cal-natural-entry">{{ t('calendarPage.natural.label') }}</label>
+            <input
+                id="cal-natural-entry"
+                v-model="naturalText"
+                class="su-input"
+                data-test="cal-natural-entry"
+                maxlength="200"
+                :placeholder="t('calendarPage.natural.placeholder')"
+                @keydown.enter.prevent="applyNatural"
+                @blur="applyNatural"
+            />
+            <p v-if="naturalMiss" class="cal-modal__natural-hint">{{ t('calendarPage.natural.miss') }}</p>
+        </div>
         <div v-if="loading" class="cal-modal__loading" aria-busy="true">
             <span class="su-spin" aria-hidden="true" />
         </div>
@@ -295,7 +342,19 @@ function onScope(scope: CalendarEventScope) {
             v-if="isEdit && event && !loading"
             :event-public-id="event.publicId"
             :is-organizer="canEdit"
+            :duration-minutes="eventDurationMinutes(form)"
+            :start-date="form.startDate"
             @responded="emit('changed')"
+            @pick-slot="(slot) => Object.assign(form, slotFields(slot))"
+        />
+        <CalendarEventPoll
+            v-if="isEdit && event && !loading && !event.recurrenceRule"
+            :event-public-id="event.publicId"
+            :is-full-day="event.isFullDay"
+            :start-date="form.startDate"
+            :start-time="form.startTime"
+            :end-time="form.endTime"
+            @closed="onPollClosed"
         />
         <section v-if="!isEdit && !loading && canEdit" class="cal-modal__budget" :aria-label="t('calendarPage.budget.title')">
             <button v-if="!budgetDraft.open" type="button" class="su-link" @click="budgetDraft.open = true">
@@ -330,6 +389,12 @@ function onScope(scope: CalendarEventScope) {
             </template>
         </section>
         <CalendarEventBudget v-if="isEdit && event && !loading && canEdit" :event-public-id="event.publicId" :title="event.title" />
+        <section v-if="isEdit && event && !loading" class="cal-modal__files" data-test="cal-event-files">
+            <EntityAttachmentsPanel
+                :source="entityAttachmentSource('calendarEvent', event.publicId)"
+                :title="t('calendarPage.form.files')"
+            />
+        </section>
 
         <template #footer="{ close }">
             <button v-if="isEdit && event && canEdit" type="button" class="su-btn su-btn--danger" :disabled="acting" @click="onDelete">
@@ -375,6 +440,14 @@ function onScope(scope: CalendarEventScope) {
 </template>
 
 <style scoped>
+.cal-modal__natural {
+    margin-bottom: 16px;
+}
+.cal-modal__natural-hint {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.7;
+}
 .cal-modal__loading {
     display: flex;
     justify-content: center;

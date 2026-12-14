@@ -2,7 +2,8 @@
 /**
  * Partage des calendriers (phase 4). Mes calendriers : partager à un ami (libre / occupé, lecture, écriture, gestion),
  * changer le niveau, retirer ; partager à sa famille (libre / occupé, lecture, écriture). Calendriers partagés avec moi :
- * masquer, quitter (sauf reçus par la famille). Calendriers Famille : liste et création. Ils ne se partagent pas.
+ * couleur et masquage propres (aussi reçus par la famille), quitter (sauf reçus par la famille). Calendriers Famille :
+ * liste, création, couleur et masquage propres au membre. Ils ne se partagent pas.
  */
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -152,6 +153,14 @@ function setHidden(calendar: CalendarInfo, isHidden: boolean) {
     });
 }
 
+function setColor(calendar: CalendarInfo, color: string) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(color) || color.toLowerCase() === (calendar.color ?? '').toLowerCase()) return;
+    void run(async () => {
+        const updated = await calendarApi.updateMyShare(calendar.publicId, { color });
+        calendars.value = calendars.value.map((c) => (c.publicId === calendar.publicId ? updated : c));
+    });
+}
+
 function leave(calendar: CalendarInfo) {
     void run(async () => {
         await calendarApi.leaveShare(calendar.publicId);
@@ -254,7 +263,16 @@ onMounted(() => void load());
                                 <template v-if="calendar.viaFamily"> · {{ t('calendarPage.sharing.viaFamily') }}</template>
                             </span>
                         </span>
-                        <label v-if="!calendar.viaFamily" class="cal-sharing__toggle">
+                        <input
+                            type="color"
+                            class="cal-sharing__color"
+                            data-test="cal-sharing-color"
+                            :value="calendar.color ?? '#94a3b8'"
+                            :disabled="busy"
+                            :aria-label="t('calendarPage.sharing.color', { name: calendar.name })"
+                            @change="setColor(calendar, ($event.target as HTMLInputElement).value)"
+                        />
+                        <label class="cal-sharing__toggle">
                             <span>{{ t('calendarPage.sharing.visible') }}</span>
                             <AppSwitch
                                 :model-value="!calendar.isHidden"
@@ -282,7 +300,26 @@ onMounted(() => void load());
                     <li v-for="calendar in familyCalendars" :key="calendar.publicId" class="cal-list__item">
                         <span class="cal-list__main">
                             <span class="cal-list__title">{{ calendar.name }}</span>
+                            <span class="cal-list__meta">{{ t('calendarPage.sharing.familyOwnPrefs') }}</span>
                         </span>
+                        <input
+                            type="color"
+                            class="cal-sharing__color"
+                            data-test="cal-family-color"
+                            :value="calendar.color ?? '#94a3b8'"
+                            :disabled="busy"
+                            :aria-label="t('calendarPage.sharing.color', { name: calendar.name })"
+                            @change="setColor(calendar, ($event.target as HTMLInputElement).value)"
+                        />
+                        <label class="cal-sharing__toggle">
+                            <span>{{ t('calendarPage.sharing.visible') }}</span>
+                            <AppSwitch
+                                :model-value="!calendar.isHidden"
+                                :disabled="busy"
+                                data-test="cal-family-visible"
+                                @update:model-value="setHidden(calendar, !$event)"
+                            />
+                        </label>
                     </li>
                 </ul>
                 <p v-else class="cal-sharing__empty">{{ t('calendarPage.sharing.familyEmpty') }}</p>
@@ -311,6 +348,16 @@ onMounted(() => void load());
 </template>
 
 <style scoped>
+.cal-sharing__color {
+    width: 32px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+    border-radius: 6px;
+    background: none;
+    cursor: pointer;
+}
+
 .cal-sharing__calendar h3 {
     margin: 0 0 8px;
     font-size: 14px;

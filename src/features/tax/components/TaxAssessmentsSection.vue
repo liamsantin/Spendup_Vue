@@ -12,6 +12,7 @@ import { useI18n } from 'vue-i18n';
 import { displayFileName } from '@/features/files/file-name-display';
 import { useFilesStore } from '@/features/files/stores/files-store';
 import { taxApi } from '@/features/tax/api';
+import { proposePaymentMatches } from '@/features/tax/payment-match';
 import type { AssessmentAmountField, AssessmentRead } from '@/features/tax/reader/assessment';
 import { readAssessmentPdf } from '@/features/tax/reader/pdf';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
@@ -49,6 +50,8 @@ const filesStore = useFilesStore();
 
 const data = ref<TaxAssessments>({ items: [], status: 'deposee', settleSuggested: false });
 const candidates = ref<TaxInstallmentCandidate[]>([]);
+/** Revenus libres : remboursement d'un solde négatif. */
+const refundCandidates = ref<TaxInstallmentCandidate[]>([]);
 const picked = ref<Record<string, string | null>>({});
 const saving = ref(false);
 const error = ref('');
@@ -116,19 +119,54 @@ function parseAmount(raw: string): number | null {
     return Number.isFinite(value) ? value : null;
 }
 
-const candidateItems = computed(() =>
-    candidates.value.map((item) => ({
+const toItems = (list: TaxInstallmentCandidate[]) =>
+    list.map((item) => ({
         title: `${item.label} · ${formatDate(item.date)} · ${money(item.amount)}`,
         value: item.transactionPublicId
-    }))
-);
+    }));
+const candidateItems = computed(() => toItems(candidates.value));
+const refundItems = computed(() => toItems(refundCandidates.value));
+
+/** Document encore ouvert : solde dû non couvert, ou remboursement pas encore reçu. */
+const isOpenDue = (item: TaxAssessment) => item.balance !== null && item.balance > 0 && item.paidAmount < item.balance;
+const isOpenRefund = (item: TaxAssessment) => item.balance !== null && item.balance < 0 && item.paidAmount < Math.abs(item.balance);
+
+/** Transaction proposée d'office : même montant, date proche du délai de paiement (solde dû) ou du document (remboursement). */
+const proposals = computed(() => ({
+    ...proposePaymentMatches(
+        data.value.items.filter(isOpenDue).map((item) => ({
+            publicId: item.publicId,
+            amount: (item.balance ?? 0) - item.paidAmount,
+            dueDate: item.paymentDueDate ?? item.issuedAt
+        })),
+        candidates.value
+    ),
+    ...proposePaymentMatches(
+        data.value.items
+            .filter(isOpenRefund)
+            .map((item) => ({ publicId: item.publicId, amount: Math.abs(item.balance ?? 0) - item.paidAmount, dueDate: item.issuedAt })),
+        refundCandidates.value
+    )
+}));
+
+watch(proposals, (found) => {
+    const next = { ...picked.value };
+    let changed = false;
+    for (const [id, transactionPublicId] of Object.entries(found)) {
+        if (next[id]) continue;
+        next[id] = transactionPublicId;
+        changed = true;
+    }
+    if (changed) picked.value = next;
+});
 
 async function loadCandidates() {
-    try {
-        candidates.value = await taxApi.installmentCandidates(props.publicId);
-    } catch {
-        candidates.value = [];
-    }
+    const [due, refunds] = await Promise.all([
+        taxApi.installmentCandidates(props.publicId).catch(() => [] as TaxInstallmentCandidate[]),
+        taxApi.installmentCandidates(props.publicId, 'refund').catch(() => [] as TaxInstallmentCandidate[])
+    ]);
+    candidates.value = due;
+    refundCandidates.value = refunds;
 }
 
 async function load() {
@@ -379,13 +417,13 @@ watch(() => props.publicId, load);
                     </li>
                 </ul>
                 <div
-                    v-if="candidateItems.length && item.balance !== null && item.balance > 0 && item.paidAmount < item.balance"
+                    v-if="(isOpenDue(item) && candidateItems.length) || (isOpenRefund(item) && refundItems.length)"
                     class="tax-form__field"
                 >
                     <v-select
                         v-model="picked[item.publicId]"
-                        :items="candidateItems"
-                        :label="t('taxPage.assessments.pick')"
+                        :items="isOpenRefund(item) ? refundItems : candidateItems"
+                        :label="isOpenRefund(item) ? t('taxPage.assessments.pickRefund') : t('taxPage.assessments.pick')"
                         color="primary"
                         variant="outlined"
                         hide-details
@@ -395,6 +433,13 @@ watch(() => props.publicId, load);
                         {{ t('taxPage.assessments.link') }}
                     </button>
                 </div>
+                <p
+                    v-if="proposals[item.publicId] && picked[item.publicId] === proposals[item.publicId]"
+                    class="tax-fiche__detail"
+                    data-test="tax-assessment-proposed"
+                >
+                    {{ t('taxPage.installments.proposed') }}
+                </p>
                 <p v-if="item.filePublicId" class="tax-fiche__detail" data-test="tax-assessment-file">
                     {{ displayFileName(item.filePublicId, item.fileName, t('vault.unreadable')) }}
                 </p>

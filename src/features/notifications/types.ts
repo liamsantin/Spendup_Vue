@@ -283,6 +283,14 @@ export type ExchangeChangedPayload = {
     withUserPublicId: string;
 };
 
+/** Payload SignalR `calendarRsvpChanged` — un invité a répondu à un événement (organisateur et autres invités). */
+export type CalendarRsvpChangedPayload = {
+    eventPublicId: string;
+    /** Nul pour un invité sans compte (réponse par le lien de l'e-mail). */
+    userPublicId: string | null;
+    status: string;
+};
+
 export type NotificationsListQuery = {
     page?: number;
     pageSize?: number;

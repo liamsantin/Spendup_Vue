@@ -1,5 +1,11 @@
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 import type {
+    CalendarGuestInvitation,
+    CalendarPoll,
+    CalendarPollAnswer,
+    CalendarPollOptionInput,
+    CalendarFreeSlotsRequest,
+    CalendarFreeSlotsResult,
     CalendarEvent,
     CalendarBudgetTransaction,
     CalendarBudgetLineInput,
@@ -52,8 +58,15 @@ export const calendarApi = {
     },
 
     /** Vue Année : jours ayant au moins un élément, montants dans une seule devise. */
-    year(year: number) {
-        return fetchWrapper.get(`/api/calendar/year?${new URLSearchParams({ year: String(year) }).toString()}`) as Promise<CalendarYear>;
+    year(year: number, layers?: string) {
+        const params = new URLSearchParams({ year: String(year) });
+        if (layers !== undefined) params.set('layers', layers);
+        return fetchWrapper.get(`/api/calendar/year?${params.toString()}`) as Promise<CalendarYear>;
+    },
+
+    /** Créneau commun : créneaux libres pour soi et les participants qui ont partagé leurs disponibilités. */
+    freeSlots(body: CalendarFreeSlotsRequest) {
+        return fetchWrapper.post('/api/calendar/free-slots', body) as Promise<CalendarFreeSlotsResult>;
     },
 
     calendars() {
@@ -266,6 +279,49 @@ export const calendarApi = {
         }) as Promise<CalendarParticipantList>;
     },
 
+    poll(eventPublicId: string) {
+        return fetchWrapper.get(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/poll`) as Promise<CalendarPoll>;
+    },
+
+    savePoll(eventPublicId: string, options: CalendarPollOptionInput[]) {
+        return fetchWrapper.put(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/poll`, { options }) as Promise<CalendarPoll>;
+    },
+
+    votePoll(eventPublicId: string, votes: { optionPublicId: string; answer: CalendarPollAnswer }[]) {
+        return fetchWrapper.put(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/poll/votes`, { votes }) as Promise<CalendarPoll>;
+    },
+
+    closePoll(eventPublicId: string, optionPublicId: string) {
+        return fetchWrapper.post(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/poll/close`, {
+            optionPublicId
+        }) as Promise<CalendarPoll>;
+    },
+
+    deletePoll(eventPublicId: string) {
+        return fetchWrapper.delete(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/poll`) as Promise<void>;
+    },
+
+    /** Invite une personne sans compte : e-mail avec fichier .ics et lien de réponse. */
+    inviteEmail(eventPublicId: string, email: string, message?: string) {
+        return fetchWrapper.post(`/api/calendar-events/${encodeURIComponent(eventPublicId)}/participants`, {
+            userPublicId: null,
+            email: email.trim(),
+            ...(message?.trim() ? { message: message.trim() } : {})
+        }) as Promise<CalendarParticipantList>;
+    },
+
+    /** Invitation d'un invité sans compte, lue par le jeton du lien (sans connexion). */
+    guestInvitation(token: string) {
+        return fetchWrapper.get(`/api/calendar/guest-invitations/${encodeURIComponent(token)}`) as Promise<CalendarGuestInvitation>;
+    },
+
+    respondGuestInvitation(token: string, status: CalendarRsvpStatus) {
+        return fetchWrapper.put(`/api/calendar/guest-invitations/${encodeURIComponent(token)}/response`, {
+            status
+        }) as Promise<CalendarGuestInvitation>;
+    },
+
+    /** Retire un invité : identifiant public, ou adresse e-mail d'un invité sans compte. */
     removeParticipant(eventPublicId: string, userPublicId: string) {
         return fetchWrapper.delete(
             `/api/calendar-events/${encodeURIComponent(eventPublicId)}/participants/${encodeURIComponent(userPublicId)}`

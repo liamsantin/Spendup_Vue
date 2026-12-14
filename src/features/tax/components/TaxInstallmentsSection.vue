@@ -8,6 +8,7 @@ defineOptions({ name: 'TaxInstallmentsSection' });
 import { computed, onMounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { taxApi } from '@/features/tax/api';
+import { proposePaymentMatches } from '@/features/tax/payment-match';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import type {
     TaxInstallment,
@@ -54,6 +55,27 @@ const candidateItems = computed(() =>
         value: item.transactionPublicId
     }))
 );
+
+/** Paiement proposé d'office (même montant, date proche de l'échéance), prérempli dans le choix ; jamais rapproché seul. */
+const proposals = computed(() =>
+    proposePaymentMatches(
+        data.value.items
+            .filter((item) => item.status !== 'paid')
+            .map((item) => ({ publicId: item.publicId, amount: item.amount - item.paidAmount, dueDate: item.dueDate })),
+        candidates.value
+    )
+);
+
+watch(proposals, (found) => {
+    const next = { ...picked.value };
+    let changed = false;
+    for (const [id, transactionPublicId] of Object.entries(found)) {
+        if (next[id]) continue;
+        next[id] = transactionPublicId;
+        changed = true;
+    }
+    if (changed) picked.value = next;
+});
 
 function formatDate(iso: string): string {
     const date = new Date(`${iso}T00:00:00`);
@@ -192,6 +214,13 @@ watch(() => props.publicId, load);
                         {{ t('taxPage.installments.link') }}
                     </button>
                 </div>
+                <p
+                    v-if="proposals[item.publicId] && picked[item.publicId] === proposals[item.publicId]"
+                    class="tax-fiche__detail"
+                    data-test="tax-installment-proposed"
+                >
+                    {{ t('taxPage.installments.proposed') }}
+                </p>
             </div>
             <p class="tax-fiche__amount">{{ money(item.paidAmount) }} / {{ money(item.amount) }}</p>
             <button

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readDate, readLines, readMerchant, readPaymentKind, readReceipt, readTotal } from '@/features/ocr/receipt-parse';
+import { readDate, readLines, readMerchant, readPaymentKind, readReceipt, readTotal, readVat } from '@/features/ocr/receipt-parse';
 
 const TODAY = '2026-12-05';
 
@@ -65,7 +65,8 @@ describe('ticket enrichi (phase 3)', () => {
             lines: [
                 { label: 'Croissant', amount: 2.4 },
                 { label: 'Pain 1l', amount: 4.8 }
-            ]
+            ],
+            vat: [{ rate: 2.6, amount: 0.18 }]
         });
         expect(readTotal('Kaffee 4.50\nKarte 4.50')).toBe(4.5);
     });
@@ -85,5 +86,26 @@ describe('ticket enrichi (phase 3)', () => {
         expect(readLines('Pain 3.20\nLait 1.75\nTotal 4.95', 4.95)).toHaveLength(2);
         expect(readLines('Pain 3.20\nLait 1.70\nTotal 4.95', 4.95)).toEqual([]);
         expect(readLines('Pain 4.95\nTotal 4.95', 4.95)).toEqual([]);
+    });
+});
+
+describe('TVA du ticket (lot 4, phase 3)', () => {
+    it('lit un taux par ligne nommée ou sous un titre de TVA, taux suisses seulement', () => {
+        const text = [
+            'Migros',
+            'Pain 3.20',
+            'Vin 18.50',
+            'Total 21.70',
+            'MWST  Satz  Basis  MWST',
+            'A  2.6%  3.20  0.08',
+            'B  8.1%  18.50  1.39'
+        ].join('\n');
+        expect(readVat(text, 21.7)).toEqual([
+            { rate: 2.6, amount: 0.08 },
+            { rate: 8.1, amount: 1.39 }
+        ]);
+        expect(readVat('TVA 8.1% incluse 0.36\nTotal 4.80', 4.8)).toEqual([{ rate: 8.1, amount: 0.36 }]);
+        expect(readVat('Rabais 10.0% 1.20\nTotal 12.00', 12)).toEqual([]);
+        expect(readVat('TVA 19.0% 1.90', 11.9)).toEqual([]);
     });
 });

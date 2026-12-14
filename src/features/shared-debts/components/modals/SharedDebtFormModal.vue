@@ -33,6 +33,8 @@ const props = defineProps<{
     modelValue: boolean;
     /** Dette à éditer ; absent = création. */
     sharedDebt?: SharedDebt | null;
+    /** Création préremplie (ticket lu sur une dépense) : transaction liée, libellé et montant proposés. */
+    prefill?: { transactionPublicId: string; label: string; amount: number; currency?: string | null } | null;
 }>();
 
 const emit = defineEmits<{
@@ -179,6 +181,14 @@ function resetForm() {
         return;
     }
     Object.assign(form, emptySharedDebtFormFields({ currency: settings.current.defaultCurrency }));
+    const prefill = props.prefill;
+    if (prefill) {
+        form.transactionPublicId = prefill.transactionPublicId;
+        form.label = prefill.label;
+        form.amount = prefill.amount.toFixed(2);
+        if (isSharedDebtCurrency(prefill.currency)) form.currency = prefill.currency;
+        lastTransactionLabel = prefill.label;
+    }
 }
 
 /** Libellé prérempli depuis la transaction (remplacé uniquement s’il est vide ou encore égal au précédent). */
