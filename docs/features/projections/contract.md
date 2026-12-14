@@ -1,7 +1,7 @@
 # Projections — contrat front
 
 > Code : `src/features/projections/`, page `src/views/app/analyses/AppProjectionsPage.vue`
-> Statut : active (phases 3 à 5) · Relu : 2026-12-12
+> Statut : close (phases 3 à 6 ; phase 6 côté API et conformité) · Relu : 2026-12-14
 > Voir aussi : roadmap API `Conception/Projection/roadmap-projection.md`, doc API `Docs/features/projections/feature-projections.md`
 
 ## Boundaries
