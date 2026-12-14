@@ -164,6 +164,13 @@ describe('idsFromPath', () => {
         expect(SHELL_NAV_IDS.legacy).toBe('legacy');
     });
 
+    it('mappe les projections dans les Outils (liste et fiche, app et démo)', () => {
+        const projections = { openId: SHELL_NAV_IDS.tools, activeId: SHELL_NAV_IDS.projections };
+        expect(idsFromPath('/app/planning/projections')).toEqual(projections);
+        expect(idsFromPath('/app/planning/projections/guid-1')).toEqual(projections);
+        expect(idsFromPath('/demo/planning/projections')).toEqual(projections);
+    });
+
     it('mappe les pages paramètres', () => {
         expect(idsFromPath(SETTINGS_PATHS.account)).toEqual({
             openId: SHELL_NAV_IDS.settings,

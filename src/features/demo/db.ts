@@ -25,6 +25,7 @@ import type { RetirementProfile } from '@/features/retirement/types';
 import type { Instrument, InvestmentOperation } from '@/features/investments/types';
 import type { Liability } from '@/features/liabilities/types';
 import { seedContracts, type DemoContract } from '@/features/demo/contracts';
+import { seedProjections, type DemoProjection } from '@/features/demo/projections';
 import type { PersonalLoan } from '@/features/personal-loans/types';
 import type { RealEstateCharge, RealEstateMaintenance, RealEstateUnit } from '@/features/real-estate/types';
 import type { SharedDebt } from '@/features/shared-debts/types';
@@ -122,6 +123,8 @@ export type DemoDb = {
     fileBlobs: Record<string, Blob>;
     /** Contrats (roadmap Contrats, phase 2). */
     contracts: DemoContract[];
+    /** Projections (solde projeté selon des hypothèses), lignes comprises. */
+    projections: DemoProjection[];
     liabilities: Liability[];
     personalLoans: PersonalLoan[];
     sharedDebts: SharedDebt[];
@@ -958,6 +961,7 @@ export function createDemoDb(): DemoDb {
         legacyTasks: {},
         ...wealth,
         contracts: seedContracts(),
+        projections: [],
         files: [],
         fileBlobs: {},
         taxReturns: seedTaxReturns(),
@@ -1238,6 +1242,8 @@ export function slideDemoDb(source: DemoDb, now?: Date): DemoDb {
 function freshDemoDb(): DemoDb {
     const fresh = createDemoDb();
     seedBudgetsAndGoals(fresh);
+    // lignes importées des récurrences et solde repris des comptes de la démo, puis glissées avec le reste
+    fresh.projections = seedProjections(fresh);
     return slideDemoDb(fresh);
 }
 

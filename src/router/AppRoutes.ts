@@ -251,6 +251,11 @@ const AppRoutes: RouteRecordRaw = {
             component: () => import('@/views/app/analyses/AppCompoundInterestPage.vue')
         },
         {
+            name: 'AppProjections',
+            path: 'planning/projections/:publicId?',
+            component: () => import('@/views/app/analyses/AppProjectionsPage.vue')
+        },
+        {
             name: 'AppRetirement',
             path: 'planning/retraite',
             component: () => import('@/views/app/analyses/AppRetirementPage.vue')

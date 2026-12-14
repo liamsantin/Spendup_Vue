@@ -102,6 +102,10 @@ const operator = LEGAL_OPERATOR;
                             Contrats : fournisseur, numéro de contrat ou de police, dates, préavis, résiliation et documents. La lettre de
                             résiliation est préparée sur votre appareil ; ni elle ni les adresses que vous y saisissez ne sont enregistrées
                         </li>
+                        <li class="mb-2">
+                            Projections : les scénarios de solde que vous construisez (solde de départ saisi ou relevé sur les comptes que
+                            vous choisissez, lignes saisies ou reprises de vos paiements récurrents) ; elles ne sont partagées avec personne
+                        </li>
                         <li class="mb-2">Patrimoine : biens immobiliers, véhicules, placements, cryptomonnaies et objets de valeur</li>
                         <li class="mb-2">Dettes, prêts entre particuliers et dépenses partagées</li>
                         <li class="mb-2">Tiers que vous enregistrez, avec leurs coordonnées</li>

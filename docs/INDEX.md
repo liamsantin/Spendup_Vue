@@ -52,6 +52,7 @@
 | Shared debts   | [`features/shared-debts/contract.md`](features/shared-debts/contract.md)                 |
 | Net worth      | [`features/net-worth/contract.md`](features/net-worth/contract.md)                       |
 | Legacy         | [`features/legacy/contract.md`](features/legacy/contract.md)                             |
+| Projections    | [`features/projections/contract.md`](features/projections/contract.md)                   |
 
 ## Règles d’évolution
 
