@@ -63,6 +63,9 @@ describe('vue Année : carte', () => {
         expect(wrapper.findAll('.cal-year__month')).toHaveLength(12);
         expect(wrapper.findAll('.cal-year__day')).toHaveLength(365);
 
+        await wrapper.find('[data-test="cal-year-amounts"]').setValue('actual');
+        expect(wrapper.emitted('update:amounts')?.[0]).toEqual(['actual']);
+
         const big = wrapper.find('[data-date="2026-01-05"]');
         expect(big.classes()).toContain('lv-4');
         expect(big.attributes('aria-label')).toContain('calendarPage.year.out');

@@ -17,7 +17,20 @@ describe('saisie en langage naturel (phase 7)', () => {
         ['Lunch August 20 at 12pm', { title: 'Lunch', date: '2026-08-20', time: '12:00', endTime: null }],
         ['Appeler la banque', { title: 'Appeler la banque', date: null, time: null, endTime: null }]
     ])('%s', (input, expected) => {
-        expect(parseNaturalEntry(input, today)).toEqual(expected);
+        expect(parseNaturalEntry(input, today)).toEqual({ repeat: null, lieu: null, ...expected });
+    });
+
+    it.each([
+        ['Yoga tous les lundis 18h', { title: 'Yoga', date: '2026-07-20', time: '18:00', repeat: 'weekly', lieu: null }],
+        ['Standup every weekday 9am', { title: 'Standup', date: null, time: '09:00', repeat: 'weekdays', lieu: null }],
+        ['Loyer tous les mois le 1er', { title: 'Loyer le 1er', repeat: 'monthly', lieu: null }],
+        ['Réunion demain 10h @ Salle 3', { title: 'Réunion', date: '2026-07-16', time: '10:00', repeat: null, lieu: 'Salle 3' }],
+        ['Café au Café du Commerce vendredi', { title: 'Café', date: '2026-07-17', repeat: null, lieu: 'Café du Commerce' }],
+        ['Meeting in Zürich jeden Montag', { title: 'Meeting', date: '2026-07-20', repeat: 'weekly', lieu: 'Zürich' }],
+        ['Dîner chez Léa demain', { title: 'Dîner chez Léa', repeat: null, lieu: null }],
+        ['Sortie au parc', { title: 'Sortie au parc', lieu: null }]
+    ])('répétition et lieu : %s', (input, expected) => {
+        expect(parseNaturalEntry(input, today)).toMatchObject(expected);
     });
 
     it('rejette une date ou une heure impossible', () => {

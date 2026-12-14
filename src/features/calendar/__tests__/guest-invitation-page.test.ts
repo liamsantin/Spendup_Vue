@@ -1,7 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const api = vi.hoisted(() => ({ guestInvitation: vi.fn(), respondGuestInvitation: vi.fn() }));
+const api = vi.hoisted(() => ({ guestInvitation: vi.fn(), respondGuestInvitation: vi.fn(), voteGuestPoll: vi.fn() }));
 const nav = vi.hoisted(() => ({ hash: '#token=TOK123', replace: vi.fn() }));
 
 vi.mock('@/features/calendar/api', () => ({ calendarApi: api }));
@@ -70,5 +70,26 @@ describe('page de réponse d’un invité sans compte', () => {
         const missing = mount(Page, { global: { stubs } });
         await flushPromises();
         expect(missing.find('.alert').text()).toBe('calendarGuestPage.missing');
+    });
+
+    it('répond au sondage de dates ouvert', async () => {
+        const option = {
+            publicId: 'O1',
+            startUtc: '2026-09-12T16:00:00Z',
+            endUtc: '2026-09-12T18:00:00Z',
+            startDate: null,
+            endDate: null,
+            myAnswer: null
+        };
+        api.guestInvitation.mockResolvedValue({ ...invitation, pollOptions: [option] });
+        api.voteGuestPoll.mockResolvedValue({ ...invitation, pollOptions: [{ ...option, myAnswer: 'peutEtre' }] });
+        const wrapper = mount(Page, { global: { stubs } });
+        await flushPromises();
+
+        expect(wrapper.findAll('[data-test="guest-poll-option"]')).toHaveLength(1);
+        await wrapper.find('[data-test="guest-poll-peutEtre"]').trigger('click');
+        await flushPromises();
+        expect(api.voteGuestPoll).toHaveBeenCalledWith('TOK123', [{ optionPublicId: 'O1', answer: 'peutEtre' }]);
+        expect(wrapper.find('[data-test="guest-poll-peutEtre"]').attributes('aria-pressed')).toBe('true');
     });
 });

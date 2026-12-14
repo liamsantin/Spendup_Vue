@@ -126,9 +126,10 @@ const operator = LEGAL_OPERATOR;
                         Vos tiers, les membres de votre foyer ou les personnes avec qui vous partagez une dépense peuvent figurer dans vos
                         données. Vous les saisissez sous votre responsabilité, pour votre propre usage. Spend.Up ne contacte jamais ces
                         personnes, sauf celles que vous invitez vous-même à rejoindre l’application ou à un événement de votre calendrier.
-                        Une personne sans compte invitée à un événement reçoit un seul e-mail (le fichier de l’événement et un lien pour
-                        répondre) ; son adresse ne sert qu’à cette invitation et disparaît quand vous la retirez, annulez l’événement ou
-                        effacez votre compte.
+                        Une personne sans compte invitée à un événement reçoit un e-mail d’invitation (le fichier de l’événement et un lien
+                        pour répondre, aussi au sondage de dates s’il y en a un), puis un e-mail seulement si l’événement change ou est
+                        annulé ; son adresse et ses réponses ne servent qu’à cette invitation et disparaissent quand vous la retirez,
+                        annulez l’événement ou effacez votre compte.
                     </p>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Vos relations dans Spend.Up</h3>

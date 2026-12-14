@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { visibleLayersParam } from '@/features/calendar/layers';
+import { visibleLayersParam, yearLayersParam } from '@/features/calendar/layers';
 import { demoYear } from '@/features/demo/calendar';
 
 describe('vue Année : filtres de couches (phase 7)', () => {
@@ -7,6 +7,15 @@ describe('vue Année : filtres de couches (phase 7)', () => {
         expect(visibleLayersParam(['events', 'recurringExpense'], new Set())).toBeUndefined();
         expect(visibleLayersParam(['events', 'recurringExpense', 'tax'], new Set(['recurringExpense']))).toBe('events,tax');
         expect(visibleLayersParam(['events'], new Set(['events']))).toBe('');
+    });
+
+    it('montants prévus seulement (sans les transactions) ou réels seulement (transactions)', () => {
+        const keys = ['events', 'recurringExpense', 'transactions'];
+        expect(yearLayersParam(keys, new Set(), 'all')).toBeUndefined();
+        expect(yearLayersParam(keys, new Set(), 'planned')).toBe('events,recurringExpense');
+        expect(yearLayersParam(keys, new Set(), 'actual')).toBe('transactions');
+        expect(yearLayersParam(keys, new Set(['transactions']), 'actual')).toBe('');
+        expect(yearLayersParam(keys, new Set(['events']), 'planned')).toBe('recurringExpense');
     });
 
     it('démo : une couche vide ne garde aucun jour', () => {

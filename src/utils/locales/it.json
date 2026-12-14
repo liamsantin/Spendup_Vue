@@ -5217,6 +5217,8 @@
         }
     },
     "calendarGuestPage": {
+        "pollTitle": "Sondaggio di date",
+        "pollHint": "Indichi le sue disponibilità per ogni fascia proposta.",
         "title": "Invito",
         "from": "{name} la invita",
         "when": "Quando: {when}",
@@ -5318,6 +5320,7 @@
             "noFriends": "Nessun amico disponibile.",
             "addFriends": "Aggiungi amici",
             "slots": {
+                "fullDayBusy": "Considera occupati gli eventi di un'intera giornata",
                 "title": "Orario comune",
                 "find": "Trova un orario comune con gli invitati",
                 "none": "Nessun orario libero per tutti nelle prossime due settimane.",
@@ -5343,6 +5346,7 @@
             "open": "Vedi"
         },
         "sharing": {
+            "ownedBy": "calendario di {name}",
             "color": "Colore di «{name}»",
             "familyOwnPrefs": "Colore e visualizzazione solo per te",
             "title": "Condivisione",
@@ -5385,6 +5389,12 @@
             "year": "Anno"
         },
         "year": {
+            "amounts": {
+                "label": "Importi mostrati",
+                "all": "Previsti e reali",
+                "planned": "Solo previsti",
+                "actual": "Solo reali"
+            },
             "totalOut": "Uscite dell'anno",
             "totalIn": "Entrate",
             "byCount": "Intensità secondo il numero di elementi (nessun importo).",
@@ -5561,6 +5571,12 @@
                 "error": "Operazione impossibile."
             },
             "feeds": {
+                "pastLabel": "Giorni passati inclusi",
+                "futureLabel": "Giorni futuri inclusi",
+                "pastDays": "{n} giorni passati",
+                "futureDays": "{n} giorni futuri",
+                "revokedTitle": "Flussi revocati ({n})",
+                "revokedAt": "Revocato il {date}",
                 "title": "Feed di abbonamento",
                 "hint": "Visualizzi il suo calendario Spendup in Google Calendar, Outlook o Apple Calendario. L'indirizzo di un feed è segreto: chiunque lo conosca ne vede il contenuto. Lo revochi in caso di dubbio.",
                 "name": "Nome del feed",
@@ -5642,6 +5658,11 @@
                 "label": "Promemoria",
                 "none": "Nessun promemoria",
                 "days": "Il giorno stesso | Il giorno prima | {n} giorni prima"
+            },
+            "sourceFamily": "Condividi con la famiglia",
+            "sourcePreview": {
+                "button": "Anteprima dei prossimi {n} giorni",
+                "count": "Nessun elemento | Un elemento | {n} elementi"
             },
             "sourceFilters": {
                 "accounts": "Conti",

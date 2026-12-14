@@ -28,7 +28,8 @@ export function freeSlotsQuery(
     participantPublicIds: readonly string[],
     durationMinutes: number,
     startDate: string | null,
-    now: number = Date.now()
+    now: number = Date.now(),
+    fullDayBusy = false
 ): CalendarFreeSlotsRequest {
     const dayStart = startDate ? Date.parse(localToUtcIso(startDate, '00:00')) : now;
     const from = Math.max(now, Number.isFinite(dayStart) ? dayStart : now);
@@ -36,7 +37,8 @@ export function freeSlotsQuery(
         fromUtc: new Date(from).toISOString(),
         toUtc: new Date(from + FREE_SLOTS_WINDOW_DAYS * DAY_MS).toISOString(),
         durationMinutes,
-        participantPublicIds: [...new Set(participantPublicIds)]
+        participantPublicIds: [...new Set(participantPublicIds)],
+        fullDayBusy
     };
 }
 

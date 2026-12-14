@@ -48,6 +48,17 @@ describe('partage des calendriers avec la famille', () => {
         api.shares.mockResolvedValue({ items: [], family: null });
     });
 
+    it('calendrier reçu au niveau « gestion » : partage possible sans le niveau gestion ni la famille, propriétaire affiché', async () => {
+        const managed = { ...personal, publicId: 'MAN', name: 'Sorties', isOwner: false, permission: 'manage', ownerName: 'Léa' };
+        api.calendars.mockResolvedValue({ items: [managed], familyName: 'Dupont' });
+        const wrapper = mountSettings();
+        await flushPromises();
+        expect(api.shares).toHaveBeenCalledWith('MAN');
+        expect(wrapper.find('[data-test="cal-sharing-managed-owner"]').text()).toContain('calendarPage.sharing.ownedBy');
+        expect(wrapper.find('.cal-sharing__family').exists()).toBe(false);
+        expect(wrapper.text()).toContain('Léa ·');
+    });
+
     it('sans famille : ni partage famille ni calendriers Famille', async () => {
         api.calendars.mockResolvedValue({ items: [personal], familyName: null });
         const wrapper = mountSettings();

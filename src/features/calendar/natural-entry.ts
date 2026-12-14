@@ -1,10 +1,12 @@
 /**
  * Saisie en langage naturel (phase 7) : « Dîner chez Léa demain 19h30 », « Dentist friday 9am-10am »,
  * « Sport lundi prochain de 18h à 19h », « Vacances 12.08 »… Lecture locale, sans service externe :
- * jour (relatif, jour de semaine, date), heure ou plage horaire ; le reste devient le titre.
+ * jour (relatif, jour de semaine, date), heure ou plage horaire, répétition (« tous les lundis », « every month »…),
+ * lieu (« @ Salle 3 », « au Café du Commerce », « in Zürich » : un nom propre en fin de phrase) ; le reste devient le titre.
  * Français, anglais, allemand et italien pour les mots courants. Rien n'est enregistré : le formulaire est rempli.
  */
 import { addDaysYmd, parseYmd, ymdOf } from '@/features/calendar/dates';
+import type { RepeatPreset } from '@/features/calendar/recurrence';
 
 export type NaturalEntry = {
     title: string;
@@ -13,7 +15,37 @@ export type NaturalEntry = {
     /** `HH:mm` ou null (journée sans heure). */
     time: string | null;
     endTime: string | null;
+    /** Répétition reconnue, ou null. */
+    repeat: Exclude<RepeatPreset, 'none' | 'custom'> | null;
+    /** Lieu reconnu, ou null. */
+    lieu: string | null;
 };
+
+type Repeat = NonNullable<NaturalEntry['repeat']>;
+
+/** Répétitions sans jour précis (« tous les jours », « every month »…). */
+const REPEATS: [RegExp, Repeat][] = [
+    [
+        /(?<![\p{L}])(en semaine|tous les jours ouvrables|every weekday|on weekdays|weekdays|werktags|an werktagen|nei giorni feriali|ogni giorno feriale)(?![\p{L}])/iu,
+        'weekdays'
+    ],
+    [
+        /(?<![\p{L}])(tous les jours|chaque jour|every day|daily|täglich|taeglich|jeden tag|ogni giorno|tutti i giorni)(?![\p{L}])/iu,
+        'daily'
+    ],
+    [
+        /(?<![\p{L}])(toutes les semaines|chaque semaine|every week|weekly|wöchentlich|woechentlich|jede woche|ogni settimana)(?![\p{L}])/iu,
+        'weekly'
+    ],
+    [/(?<![\p{L}])(tous les mois|chaque mois|every month|monthly|monatlich|jeden monat|ogni mese|tutti i mesi)(?![\p{L}])/iu, 'monthly'],
+    [
+        /(?<![\p{L}])(tous les ans|chaque année|chaque annee|every year|yearly|annually|jährlich|jaehrlich|jedes jahr|ogni anno|tutti gli anni)(?![\p{L}])/iu,
+        'yearly'
+    ]
+];
+
+/** Mots qui annoncent une répétition sur un jour de semaine : « tous les lundis », « every monday », « jeden Montag ». */
+const EVERY = '(?:tous les|chaque|every|jeden|jede|ogni)';
 
 const RELATIVE: [RegExp, number][] = [
     [/(?<![\p{L}])(apr[eè]s[- ]demain|[uü]bermorgen|dopodomani|day after tomorrow)(?![\p{L}])/iu, 2],
@@ -152,6 +184,47 @@ function dayMonth(day: number, month: number, yearText: string | undefined, toda
     return date;
 }
 
+/** Jour de semaine suivant (« lundi » dit le lundi à venir, jamais aujourd'hui). */
+function nextWeekday(index: number, today: string): string {
+    let delta = (index - parseYmd(today).getDay() + 7) % 7;
+    if (delta === 0) delta = 7;
+    return addDaysYmd(today, delta);
+}
+
+function readRepeat(text: string, today: string): { text: string; repeat: Repeat | null; date: string | null } {
+    for (let index = 0; index < 7; index++) {
+        const words = WEEKDAYS[index]!.map(escape).join('|');
+        const m = new RegExp(`(?<![\\p{L}])${EVERY}\\s+(?:${words})s?(?![\\p{L}])`, 'iu').exec(text);
+        if (m) {
+            return {
+                text: remove(text, { start: m.index, end: m.index + m[0].length }),
+                repeat: 'weekly',
+                date: nextWeekday(index, today)
+            };
+        }
+    }
+    for (const [pattern, repeat] of REPEATS) {
+        const m = pattern.exec(text);
+        if (m) return { text: remove(text, { start: m.index, end: m.index + m[0].length }), repeat, date: null };
+    }
+    return { text, repeat: null, date: null };
+}
+
+/** Lieu : tout ce qui suit « @ », sinon un nom propre en fin de phrase après « à », « au », « at », « in », « bei »… */
+function readPlace(text: string): { text: string; lieu: string | null } {
+    const at = /\s*@\s*(.+)$/u.exec(text);
+    if (at && at[1]!.trim()) return { text: text.slice(0, at.index), lieu: at[1]!.trim() };
+    const named =
+        /\s(?:à|au|aux|at|in|im|bei|presso|nel|nella)\s+(\p{Lu}[\p{L}'’-]*(?:\s+(?:\p{Lu}[\p{L}'’-]*|de|du|des|la|le|di|del|von|am|of))*)\s*$/u.exec(
+            text.replace(/\s+/g, ' ').trimEnd()
+        );
+    if (named && /\p{Lu}/u.test(named[1]!.split(' ').pop()!)) {
+        const clean = text.replace(/\s+/g, ' ').trimEnd();
+        return { text: clean.slice(0, named.index), lieu: named[1]! };
+    }
+    return { text, lieu: null };
+}
+
 function cleanTitle(text: string): string {
     const words = text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
     while (words.length && CONNECTORS.test(words[words.length - 1]!)) words.pop();
@@ -162,8 +235,17 @@ function cleanTitle(text: string): string {
 /** Lit une phrase ; `today` est le jour courant de l'utilisateur (`yyyy-MM-dd`). */
 export function parseNaturalEntry(input: string, today: string): NaturalEntry {
     const timed = readTimes(input);
-    const dated = readDate(timed.text, today);
-    return { title: cleanTitle(dated.text), date: dated.date, time: timed.time, endTime: timed.endTime };
+    const repeated = readRepeat(timed.text, today);
+    const dated = readDate(repeated.text, today);
+    const placed = readPlace(cleanTitle(dated.text));
+    return {
+        title: cleanTitle(placed.text),
+        date: dated.date ?? repeated.date,
+        time: timed.time,
+        endTime: timed.endTime,
+        repeat: repeated.repeat,
+        lieu: placed.lieu
+    };
 }
 
 /** Heure de fin par défaut : une heure après le début (bornée à 23:59). */

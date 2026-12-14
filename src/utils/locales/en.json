@@ -5208,6 +5208,8 @@
         }
     },
     "calendarGuestPage": {
+        "pollTitle": "Date poll",
+        "pollHint": "Say when you are free for each suggested slot.",
         "title": "Invitation",
         "from": "{name} invites you",
         "when": "When: {when}",
@@ -5309,6 +5311,7 @@
             "noFriends": "No friends available.",
             "addFriends": "Add friends",
             "slots": {
+                "fullDayBusy": "Count all-day events as busy",
                 "title": "Common slot",
                 "find": "Find a time that suits the guests",
                 "none": "No slot free for everyone in the next two weeks.",
@@ -5334,6 +5337,7 @@
             "open": "View"
         },
         "sharing": {
+            "ownedBy": "{name}'s calendar",
             "color": "Colour of “{name}”",
             "familyOwnPrefs": "Colour and display just for you",
             "title": "Sharing",
@@ -5376,6 +5380,12 @@
             "year": "Year"
         },
         "year": {
+            "amounts": {
+                "label": "Amounts shown",
+                "all": "Planned and actual",
+                "planned": "Planned only",
+                "actual": "Actual only"
+            },
             "totalOut": "Outgoing this year",
             "totalIn": "Incoming",
             "byCount": "Intensity by number of items (no amounts).",
@@ -5548,6 +5558,12 @@
                 "error": "Operation failed."
             },
             "feeds": {
+                "pastLabel": "Past days included",
+                "futureLabel": "Upcoming days included",
+                "pastDays": "{n} past days",
+                "futureDays": "{n} days ahead",
+                "revokedTitle": "Revoked feeds ({n})",
+                "revokedAt": "Revoked on {date}",
                 "title": "Subscription feeds",
                 "hint": "Show your Spendup calendar in Google Calendar, Outlook or Apple Calendar. A feed address is secret: anyone who has it can see its content. Revoke it if in doubt.",
                 "name": "Feed name",
@@ -5618,6 +5634,11 @@
             "displayMode": "Display",
             "displayModes": { "detailed": "Detailed", "dailyTotal": "Daily total", "markerOnly": "Marker only" },
             "reminderSource": { "label": "Reminder", "none": "No reminder", "days": "Same day | 1 day before | {n} days before" },
+            "sourceFamily": "Share with the family",
+            "sourcePreview": {
+                "button": "Preview the next {n} days",
+                "count": "No item | One item | {n} items"
+            },
             "sourceFilters": {
                 "accounts": "Accounts",
                 "allAccounts": "All accounts",

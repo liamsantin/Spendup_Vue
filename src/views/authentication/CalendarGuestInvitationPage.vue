@@ -10,7 +10,14 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AuthShell from '@/components/auth/AuthShell.vue';
 import { clearPasswordResetTokenFromUrl, readPasswordResetToken } from '@/features/auth/password-reset-token';
 import { calendarApi } from '@/features/calendar/api';
-import { CALENDAR_RSVP_STATUSES, type CalendarGuestInvitation, type CalendarRsvpStatus } from '@/features/calendar/types';
+import { pollOptionLabel } from '@/features/calendar/poll';
+import {
+    CALENDAR_POLL_ANSWERS,
+    CALENDAR_RSVP_STATUSES,
+    type CalendarGuestInvitation,
+    type CalendarPollAnswer,
+    type CalendarRsvpStatus
+} from '@/features/calendar/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
 
 const { t, locale } = useI18n();
@@ -57,6 +64,20 @@ onMounted(async () => {
         loading.value = false;
     }
 });
+
+/** Disponibilité pour un créneau du sondage de dates. */
+async function vote(optionPublicId: string, answer: CalendarPollAnswer) {
+    if (!token.value || acting.value) return;
+    acting.value = true;
+    error.value = null;
+    try {
+        invitation.value = await calendarApi.voteGuestPoll(token.value, [{ optionPublicId, answer }]);
+    } catch (e) {
+        error.value = getErrorMessage(e);
+    } finally {
+        acting.value = false;
+    }
+}
 
 async function respond(status: CalendarRsvpStatus) {
     if (!token.value || acting.value) return;
@@ -107,6 +128,33 @@ async function respond(status: CalendarRsvpStatus) {
                 <p v-if="saved" class="guest-inv__saved" role="status" data-test="guest-invitation-saved">
                     {{ t('calendarGuestPage.saved') }}
                 </p>
+                <section v-if="invitation.pollOptions?.length" class="guest-inv__poll" data-test="guest-poll">
+                    <h3 class="guest-inv__poll-title">{{ t('calendarGuestPage.pollTitle') }}</h3>
+                    <p class="guest-inv__hint">{{ t('calendarGuestPage.pollHint') }}</p>
+                    <div
+                        v-for="option in invitation.pollOptions"
+                        :key="option.publicId"
+                        class="guest-inv__option"
+                        data-test="guest-poll-option"
+                    >
+                        <span>{{ pollOptionLabel(option, invitation.isFullDay, locale) }}</span>
+                        <div class="guest-inv__answers" role="group" :aria-label="t('calendarPage.poll.yourAnswer')">
+                            <button
+                                v-for="answer in CALENDAR_POLL_ANSWERS"
+                                :key="answer"
+                                type="button"
+                                class="su-btn su-btn--sm"
+                                :class="{ 'su-btn--ink': option.myAnswer === answer }"
+                                :aria-pressed="option.myAnswer === answer"
+                                :data-test="`guest-poll-${answer}`"
+                                :disabled="acting"
+                                @click="vote(option.publicId, answer)"
+                            >
+                                {{ t(`calendarPage.poll.answer.${answer}`) }}
+                            </button>
+                        </div>
+                    </div>
+                </section>
             </template>
             <p class="guest-inv__hint">{{ t('calendarGuestPage.privacy') }}</p>
         </div>
@@ -130,6 +178,20 @@ async function respond(status: CalendarRsvpStatus) {
     flex-wrap: wrap;
     gap: 8px;
     margin: 16px 0 8px;
+}
+.guest-inv__poll {
+    margin-top: 16px;
+}
+.guest-inv__poll-title {
+    margin: 0 0 4px;
+    font-size: 1rem;
+}
+.guest-inv__option {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--su-border, #e5e7eb);
+}
+.guest-inv__option .guest-inv__answers {
+    margin: 6px 0 0;
 }
 .guest-inv__saved {
     margin: 0 0 8px;

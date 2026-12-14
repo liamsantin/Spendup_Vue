@@ -59,6 +59,7 @@ const friendItems = computed(() => {
 const invitedIds = computed(() => participants.value.map((p) => p.userPublicId).filter((id): id is string => !!id));
 const slots = ref<CalendarFreeSlotsResult | null>(null);
 const searching = ref(false);
+const fullDayBusy = ref(false);
 const notSharedNames = computed(() =>
     (slots.value?.notShared ?? []).map(
         (id) => participants.value.find((p) => p.userPublicId === id)?.displayName ?? t('calendarPage.guests.unknown')
@@ -70,7 +71,9 @@ async function findSlots() {
     searching.value = true;
     error.value = null;
     try {
-        slots.value = await calendarApi.freeSlots(freeSlotsQuery(invitedIds.value, props.durationMinutes ?? 60, props.startDate ?? null));
+        slots.value = await calendarApi.freeSlots(
+            freeSlotsQuery(invitedIds.value, props.durationMinutes ?? 60, props.startDate ?? null, Date.now(), fullDayBusy.value)
+        );
     } catch (e) {
         error.value = getErrorMessage(e);
     } finally {
@@ -227,6 +230,10 @@ onBeforeUnmount(stopRsvp);
                 <button type="button" class="su-link" data-test="cal-guests-find-slots" :disabled="searching" @click="findSlots">
                     {{ t('calendarPage.guests.slots.find') }}
                 </button>
+                <label class="cal-guests__hint">
+                    <input v-model="fullDayBusy" type="checkbox" data-test="cal-guests-full-day-busy" />
+                    {{ t('calendarPage.guests.slots.fullDayBusy') }}
+                </label>
                 <template v-if="slots">
                     <p v-if="!slots.slots.length" class="cal-guests__hint">{{ t('calendarPage.guests.slots.none') }}</p>
                     <div v-else class="cal-guests__slot-list" role="group" :aria-label="t('calendarPage.guests.slots.title')">

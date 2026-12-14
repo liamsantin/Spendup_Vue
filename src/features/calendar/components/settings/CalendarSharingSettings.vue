@@ -35,7 +35,12 @@ const loading = ref(true);
 const busy = ref(false);
 const error = ref<string | null>(null);
 
-const owned = computed(() => calendars.value.filter((c) => c.isOwner && c.calendarType !== 'famille' && !isSubscriptionCalendar(c)));
+/** Calendriers dont l'utilisateur gère le partage : les siens, et ceux reçus au niveau « gestion » (hors famille). */
+const owned = computed(() =>
+    calendars.value.filter(
+        (c) => c.calendarType !== 'famille' && !isSubscriptionCalendar(c) && (c.isOwner || (c.permission === 'manage' && !c.viaFamily))
+    )
+);
 const received = computed(() => calendars.value.filter((c) => !c.isOwner && c.calendarType !== 'famille'));
 const familyCalendars = computed(() => calendars.value.filter((c) => c.calendarType === 'famille'));
 const familyItems = computed(() => [
@@ -45,6 +50,10 @@ const familyItems = computed(() => [
 const permissionItems = computed(() =>
     CALENDAR_SHARE_PERMISSIONS.map((value) => ({ title: t(`calendarPage.sharing.permissions.${value}`), value }))
 );
+/** Seul le propriétaire accorde le niveau « gestion ». */
+function permissionItemsFor(calendar: CalendarInfo) {
+    return calendar.isOwner ? permissionItems.value : permissionItems.value.filter((item) => item.value !== 'manage');
+}
 
 function friendLabel(friend: FriendItem): string {
     const full = [friend.user.firstName, friend.user.name].filter(Boolean).join(' ');
@@ -70,7 +79,9 @@ async function load() {
         calendars.value = list.items;
         familyName.value = list.familyName ?? null;
         friends.value = friendList;
-        const mine = list.items.filter((c) => c.isOwner && c.calendarType !== 'famille');
+        const mine = list.items.filter(
+            (c) => c.calendarType !== 'famille' && !isSubscriptionCalendar(c) && (c.isOwner || (c.permission === 'manage' && !c.viaFamily))
+        );
         const loaded = await Promise.all(mine.map((c) => calendarApi.shares(c.publicId)));
         shares.value = Object.fromEntries(mine.map((c, i) => [c.publicId, loaded[i]!.items]));
         familyShares.value = Object.fromEntries(mine.map((c, i) => [c.publicId, loaded[i]!.family ?? null]));
@@ -181,7 +192,12 @@ onMounted(() => void load());
             <p v-if="error" class="cal-sharing__error is-full" role="alert">{{ error }}</p>
 
             <div v-for="calendar in owned" :key="calendar.publicId" class="cal-sharing__calendar is-full">
-                <h3>{{ calendar.name }}</h3>
+                <h3>
+                    {{ calendar.name }}
+                    <span v-if="!calendar.isOwner && calendar.ownerName" class="cal-list__meta" data-test="cal-sharing-managed-owner">
+                        · {{ t('calendarPage.sharing.ownedBy', { name: calendar.ownerName }) }}
+                    </span>
+                </h3>
                 <ul v-if="shares[calendar.publicId]?.length" class="cal-list">
                     <li v-for="share in shares[calendar.publicId]" :key="share.userPublicId" class="cal-list__item">
                         <span class="cal-list__main">
@@ -190,7 +206,7 @@ onMounted(() => void load());
                         <AppSelect
                             class="cal-sharing__level"
                             :model-value="share.permission"
-                            :items="permissionItems"
+                            :items="permissionItemsFor(calendar)"
                             item-title="title"
                             item-value="value"
                             :label="t('calendarPage.sharing.level')"
@@ -205,7 +221,7 @@ onMounted(() => void load());
                 </ul>
                 <p v-else class="cal-sharing__empty">{{ t('calendarPage.sharing.none') }}</p>
 
-                <div v-if="familyName" class="cal-sharing__family">
+                <div v-if="familyName && calendar.isOwner" class="cal-sharing__family">
                     <span class="cal-sharing__family-label">{{ t('calendarPage.sharing.family', { name: familyName }) }}</span>
                     <AppSelect
                         class="cal-sharing__level"
@@ -235,7 +251,7 @@ onMounted(() => void load());
                     />
                     <AppSelect
                         v-model="drafts[calendar.publicId]!.permission"
-                        :items="permissionItems"
+                        :items="permissionItemsFor(calendar)"
                         item-title="title"
                         item-value="value"
                         :label="t('calendarPage.sharing.level')"
@@ -259,6 +275,7 @@ onMounted(() => void load());
                         <span class="cal-list__main">
                             <span class="cal-list__title">{{ calendar.name }}</span>
                             <span class="cal-list__meta">
+                                <template v-if="calendar.ownerName">{{ calendar.ownerName }} · </template>
                                 {{ permissionLabel(calendar.permission) }}
                                 <template v-if="calendar.viaFamily"> · {{ t('calendarPage.sharing.viaFamily') }}</template>
                             </span>

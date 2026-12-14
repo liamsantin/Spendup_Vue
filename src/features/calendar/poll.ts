@@ -47,7 +47,11 @@ export function pollOptionsPayload(drafts: PollDraft[], isFullDay: boolean, time
 }
 
 /** Libellé lisible d'un créneau. */
-export function pollOptionLabel(option: CalendarPollOption, isFullDay: boolean, locale: string): string {
+export function pollOptionLabel(
+    option: Pick<CalendarPollOption, 'startUtc' | 'endUtc' | 'startDate' | 'endDate'>,
+    isFullDay: boolean,
+    locale: string
+): string {
     if (isFullDay && option.startDate) {
         const day = (ymd: string) =>
             new Date(`${ymd}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });

@@ -44,7 +44,8 @@ import {
     newSourceKeys,
     saveSeenSources,
     takeLegacyHiddenLayers,
-    visibleLayersParam
+    yearLayersParam,
+    type YearAmounts
 } from '@/features/calendar/layers';
 import { groupByDay } from '@/features/calendar/occurrences';
 import { buildUpdateEventPayload, eventToFormFields, occurrenceStartOf } from '@/features/calendar/payload';
@@ -257,6 +258,7 @@ void userSettings
 const yearData = ref<CalendarYear | null>(null);
 const yearLoading = ref(false);
 const yearError = ref(false);
+const yearAmounts = ref<YearAmounts>('all');
 let yearSeq = 0;
 
 async function loadYear() {
@@ -266,7 +268,7 @@ async function loadYear() {
     yearError.value = false;
     try {
         // filtres de couches appliqués aussi à la carte de chaleur (calculée par l'API) ; tout masqué : année vide
-        const layers = visibleLayersParam(layerKeys.value ?? [...CALENDAR_LAYER_KEYS], hiddenLayers.value);
+        const layers = yearLayersParam(layerKeys.value ?? [...CALENDAR_LAYER_KEYS], hiddenLayers.value, yearAmounts.value);
         const data =
             layers === ''
                 ? { year: year.value, currency: null, maxOutgoing: 0, otherCurrencies: [], days: [] }
@@ -281,7 +283,7 @@ async function loadYear() {
         if (ticket === yearSeq) yearLoading.value = false;
     }
 }
-watch([view, year, hiddenLayers], () => void loadYear(), { immediate: true });
+watch([view, year, hiddenLayers, yearAmounts], () => void loadYear(), { immediate: true });
 
 function openMonth(monthIndex: number) {
     selected.value = ymdOf(new Date(year.value, monthIndex, 1));
@@ -778,8 +780,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
                 :today="todayYmd"
                 :week-starts-on="weekStartsOn"
                 :label="title"
+                :amounts="yearAmounts"
                 @day="openDay"
                 @month="openMonth"
+                @update:amounts="yearAmounts = $event"
             />
 
             <CalendarAgendaList

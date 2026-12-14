@@ -34,6 +34,19 @@ export function visibleLayersParam(keys: readonly string[], hidden: ReadonlySet<
     return keys.filter((key) => !hidden.has(key)).join(',');
 }
 
+/** Montants de la vue Année : tout, prévus seulement (échéances, sans les transactions), réels seulement (transactions). */
+export const YEAR_AMOUNTS = ['all', 'planned', 'actual'] as const;
+export type YearAmounts = (typeof YEAR_AMOUNTS)[number];
+
+/** Couches de la vue Année selon les filtres et le choix des montants ; undefined = toutes, '' = aucune. */
+export function yearLayersParam(keys: readonly string[], hidden: ReadonlySet<string>, amounts: YearAmounts): string | undefined {
+    if (amounts === 'all') return visibleLayersParam(keys, hidden);
+    const visible = keys.filter((key) => !hidden.has(key));
+    return (amounts === 'actual' ? visible.filter((key) => key === 'transactions') : visible.filter((key) => key !== 'transactions')).join(
+        ','
+    );
+}
+
 /** Nombre d'occurrences par couche (toutes les couches connues, à 0 si vides). */
 export function countByLayer(items: readonly CalendarOccurrence[]): Map<string, number> {
     const counts = new Map<string, number>(CALENDAR_LAYER_KEYS.map((key) => [key, 0]));

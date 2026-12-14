@@ -202,7 +202,14 @@ export function demoOccurrences(from: string, to: string): CalendarOccurrencesRe
     const sources = items.filter((o) => occurrenceDays(o).some((day) => day >= from && day <= to));
     const agenda = demoDb().calendarEvents.flatMap((evt) => expandDemoEvent(evt, from, to));
     const hidden = demoExclusions();
-    const visible = sources.filter((o) => !hidden.some((x) => x.sourceKey === o.sourceKey && x.entityPublicId === o.entityPublicId));
+    // Comme l'API : seules les sources activées, au-dessus de leur montant minimum, hors éléments masqués.
+    const settings = new Map(demoSources().items.map((s) => [s.key, s]));
+    const visible = sources.filter((o) => {
+        const setting = o.sourceKey ? settings.get(o.sourceKey) : undefined;
+        if (setting && !setting.isEnabled) return false;
+        if (setting?.minAmount != null && o.amount != null && Math.abs(o.amount) < setting.minAmount) return false;
+        return !hidden.some((x) => x.sourceKey === o.sourceKey && x.entityPublicId === o.entityPublicId);
+    });
     const all = [...agenda, ...visible];
     // Mode discret : comme l'API, aucun montant n'est renvoyé.
     return { from, to, items: demoPreferences().discreetMode ? all.map((o) => ({ ...o, amount: null })) : all };
@@ -418,7 +425,12 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
         const from = query.get('from');
         const to = query.get('to');
         if (!from || !to || from > to) throw new AppError('Fenêtre de dates invalide.', 400);
-        return { status: 200, body: demoOccurrences(from, to) };
+        const layers = query.get('layers')?.split(',').filter(Boolean);
+        const result = demoOccurrences(from, to);
+        return {
+            status: 200,
+            body: layers?.length ? { ...result, items: result.items.filter((o) => layers.includes(o.sourceKey ?? 'events')) } : result
+        };
     }
     if (path === '/api/calendar/year' && method === 'GET') {
         const year = Number(query.get('year'));
@@ -457,6 +469,9 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
         if (patch.accountIds) source.accountIds = patch.accountIds.length ? patch.accountIds : null;
         if (patch.categoryIds) source.categoryIds = patch.categoryIds.length ? patch.categoryIds : null;
         if (patch.includeInFeed != null) source.includeInFeed = patch.includeInFeed;
+        if (patch.shareWithFamily != null) source.shareWithFamily = patch.shareWithFamily;
+        if (patch.clearReminder) source.reminderMinutes = null;
+        else if (patch.reminderMinutes != null) source.reminderMinutes = patch.reminderMinutes;
         source.isCustom = true;
         return { status: 200, body: source };
     }
@@ -474,13 +489,26 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
             showAmounts: !!showAmounts,
             createdAt: new Date().toISOString(),
             lastUsedAt: null,
-            revokedAt: null
+            revokedAt: null,
+            pastDays: 7,
+            futureDays: 358
         };
         list.unshift(feed);
         const token = `demo-${feed.publicId}`;
         return { status: 201, body: { feed: { ...feed }, token, feedPath: `/api/calendar/feed/${token}` } };
     }
     const feedId = /^\/api\/calendar\/feeds\/([^/]+)$/.exec(path)?.[1];
+    if (feedId && method === 'PATCH') {
+        const feed = demoFeeds().find((f) => f.publicId === decodeURIComponent(feedId) && !f.revokedAt);
+        if (!feed) throw new AppError('Flux introuvable.', 404);
+        const { pastDays, futureDays } = (body ?? {}) as { pastDays?: number; futureDays?: number };
+        if (pastDays != null && (pastDays < 0 || pastDays > 90)) throw new AppError('Les jours passés du flux vont de 0 à 90.', 400);
+        if (futureDays != null && (futureDays < 30 || futureDays > 730))
+            throw new AppError('Les jours à venir du flux vont de 30 à 730.', 400);
+        if (pastDays != null) feed.pastDays = pastDays;
+        if (futureDays != null) feed.futureDays = futureDays;
+        return { status: 200, body: { ...feed } };
+    }
     if (feedId && method === 'DELETE') {
         const feed = demoFeeds().find((f) => f.publicId === decodeURIComponent(feedId));
         if (!feed) throw new AppError('Flux introuvable.', 404);

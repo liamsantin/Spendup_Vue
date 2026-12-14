@@ -8,7 +8,7 @@ import { useI18n } from 'vue-i18n';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { calendarApi } from '@/features/calendar/api';
-import { MAX_ACTIVE_FEEDS, feedUrl, webcalUrl } from '@/features/calendar/feeds';
+import { FEED_FUTURE_DAYS, FEED_PAST_DAYS, MAX_ACTIVE_FEEDS, feedUrl, webcalUrl } from '@/features/calendar/feeds';
 import type { CalendarFeed, CalendarSourceSetting } from '@/features/calendar/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
@@ -29,6 +29,7 @@ const copied = ref(false);
 const toRevoke = ref<CalendarFeed | null>(null);
 
 const active = computed(() => feeds.value.filter((f) => !f.revokedAt));
+const revoked = computed(() => feeds.value.filter((f) => !!f.revokedAt));
 const atLimit = computed(() => active.value.length >= MAX_ACTIVE_FEEDS);
 const revokeOpen = computed({
     get: () => toRevoke.value != null,
@@ -118,6 +119,14 @@ function revoke() {
     });
 }
 
+/** Fenêtre d'un flux actif : jours passés ou à venir. */
+function setWindow(feed: CalendarFeed, field: 'pastDays' | 'futureDays', value: number) {
+    return run(async () => {
+        const saved = await calendarApi.updateFeed(feed.publicId, { [field]: value });
+        feeds.value = feeds.value.map((f) => (f.publicId === saved.publicId ? { ...f, ...saved } : f));
+    });
+}
+
 function setIncluded(source: CalendarSourceSetting, value: boolean) {
     return run(async () => {
         const saved = await calendarApi.updateSource(source.key, { includeInFeed: value });
@@ -187,6 +196,32 @@ onMounted(async () => {
                     <span class="cal-list__main">
                         <span class="cal-list__title">{{ feed.name }}</span>
                         <span class="cal-list__meta">{{ feedMeta(feed) }}</span>
+                        <span class="cal-feeds__window">
+                            <select
+                                class="su-input su-input--sm"
+                                data-test="feed-past"
+                                :aria-label="t('calendarPage.settings.feeds.pastLabel')"
+                                :value="feed.pastDays ?? 7"
+                                :disabled="busy"
+                                @change="setWindow(feed, 'pastDays', Number(($event.target as HTMLSelectElement).value))"
+                            >
+                                <option v-for="n in FEED_PAST_DAYS" :key="n" :value="n">
+                                    {{ t('calendarPage.settings.feeds.pastDays', { n }) }}
+                                </option>
+                            </select>
+                            <select
+                                class="su-input su-input--sm"
+                                data-test="feed-future"
+                                :aria-label="t('calendarPage.settings.feeds.futureLabel')"
+                                :value="feed.futureDays ?? 358"
+                                :disabled="busy"
+                                @change="setWindow(feed, 'futureDays', Number(($event.target as HTMLSelectElement).value))"
+                            >
+                                <option v-for="n in FEED_FUTURE_DAYS" :key="n" :value="n">
+                                    {{ t('calendarPage.settings.feeds.futureDays', { n }) }}
+                                </option>
+                            </select>
+                        </span>
                     </span>
                     <button type="button" class="su-btn su-btn--ghost" :disabled="busy" @click="toRevoke = feed">
                         {{ t('calendarPage.settings.feeds.revoke') }}
@@ -194,6 +229,20 @@ onMounted(async () => {
                 </li>
             </ul>
             <p v-else class="cal-feeds__hint is-full">{{ t('calendarPage.settings.feeds.empty') }}</p>
+
+            <details v-if="revoked.length" class="cal-feeds__revoked is-full" data-test="feeds-revoked">
+                <summary>{{ t('calendarPage.settings.feeds.revokedTitle', { n: revoked.length }) }}</summary>
+                <ul class="cal-list">
+                    <li v-for="feed in revoked" :key="feed.publicId" class="cal-list__item">
+                        <span class="cal-list__main">
+                            <span class="cal-list__title">{{ feed.name }}</span>
+                            <span class="cal-list__meta">{{
+                                t('calendarPage.settings.feeds.revokedAt', { date: formatDate(feed.revokedAt!) })
+                            }}</span>
+                        </span>
+                    </li>
+                </ul>
+            </details>
 
             <div v-if="sources.length" class="cal-feeds__sources is-full">
                 <h3>{{ t('calendarPage.settings.feeds.sourcesTitle') }}</h3>
@@ -265,6 +314,19 @@ onMounted(async () => {
     align-items: center;
     gap: 8px;
     font-size: 14px;
+}
+
+.cal-feeds__window {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.cal-feeds__revoked summary {
+    cursor: pointer;
+    color: var(--gray);
+    font-size: 13px;
 }
 
 .cal-feeds__sources h3 {

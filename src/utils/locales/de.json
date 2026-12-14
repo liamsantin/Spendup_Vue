@@ -5217,6 +5217,8 @@
         }
     },
     "calendarGuestPage": {
+        "pollTitle": "Terminumfrage",
+        "pollHint": "Geben Sie für jeden vorgeschlagenen Zeitraum an, ob Sie Zeit haben.",
         "title": "Einladung",
         "from": "{name} lädt Sie ein",
         "when": "Wann: {when}",
@@ -5318,6 +5320,7 @@
             "noFriends": "Keine Freunde verfügbar.",
             "addFriends": "Freunde hinzufügen",
             "slots": {
+                "fullDayBusy": "Ganztägige Termine als belegt zählen",
                 "title": "Gemeinsamer Termin",
                 "find": "Gemeinsamen Termin mit den Gästen finden",
                 "none": "Kein freier Termin für alle in den nächsten zwei Wochen.",
@@ -5343,6 +5346,7 @@
             "open": "Ansehen"
         },
         "sharing": {
+            "ownedBy": "Kalender von {name}",
             "color": "Farbe von „{name}“",
             "familyOwnPrefs": "Farbe und Anzeige nur für Sie",
             "title": "Teilen",
@@ -5385,6 +5389,12 @@
             "year": "Jahr"
         },
         "year": {
+            "amounts": {
+                "label": "Angezeigte Beträge",
+                "all": "Geplant und tatsächlich",
+                "planned": "Nur geplant",
+                "actual": "Nur tatsächlich"
+            },
             "totalOut": "Ausgänge des Jahres",
             "totalIn": "Eingänge",
             "byCount": "Intensität nach Anzahl Elemente (keine Beträge).",
@@ -5561,6 +5571,12 @@
                 "error": "Vorgang nicht möglich."
             },
             "feeds": {
+                "pastLabel": "Vergangene Tage",
+                "futureLabel": "Kommende Tage",
+                "pastDays": "{n} Tage zurück",
+                "futureDays": "{n} Tage voraus",
+                "revokedTitle": "Widerrufene Feeds ({n})",
+                "revokedAt": "Widerrufen am {date}",
                 "title": "Abo-Feed",
                 "hint": "Zeigen Sie Ihren Spendup-Kalender in Google Kalender, Outlook oder Apple Kalender an. Die Adresse eines Feeds ist geheim: Wer sie kennt, sieht seinen Inhalt. Widerrufen Sie sie im Zweifelsfall.",
                 "name": "Name des Feeds",
@@ -5642,6 +5658,11 @@
                 "label": "Erinnerung",
                 "none": "Keine Erinnerung",
                 "days": "Am selben Tag | Am Vortag | {n} Tage vorher"
+            },
+            "sourceFamily": "Mit der Familie teilen",
+            "sourcePreview": {
+                "button": "Vorschau der nächsten {n} Tage",
+                "count": "Kein Eintrag | Ein Eintrag | {n} Einträge"
             },
             "sourceFilters": {
                 "accounts": "Konten",

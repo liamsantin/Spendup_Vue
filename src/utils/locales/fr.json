@@ -5213,6 +5213,8 @@
         }
     },
     "calendarGuestPage": {
+        "pollTitle": "Sondage de dates",
+        "pollHint": "Indiquez vos disponibilités pour chaque créneau proposé.",
         "title": "Invitation",
         "from": "{name} vous invite",
         "when": "Quand : {when}",
@@ -5314,6 +5316,7 @@
             "noFriends": "Aucun ami disponible.",
             "addFriends": "Ajouter des amis",
             "slots": {
+                "fullDayBusy": "Compter les journées entières comme occupées",
                 "title": "Créneau commun",
                 "find": "Trouver un créneau commun avec les invités",
                 "none": "Aucun créneau libre pour tous dans les deux semaines.",
@@ -5339,6 +5342,7 @@
             "open": "Voir"
         },
         "sharing": {
+            "ownedBy": "calendrier de {name}",
             "color": "Couleur de « {name} »",
             "familyOwnPrefs": "Couleur et affichage propres à vous",
             "title": "Partage",
@@ -5381,6 +5385,12 @@
             "year": "Année"
         },
         "year": {
+            "amounts": {
+                "label": "Montants affichés",
+                "all": "Prévus et réels",
+                "planned": "Prévus seulement",
+                "actual": "Réels seulement"
+            },
             "totalOut": "Sorties de l’année",
             "totalIn": "Entrées",
             "byCount": "Intensité selon le nombre d’éléments (aucun montant).",
@@ -5553,6 +5563,12 @@
                 "error": "Opération impossible."
             },
             "feeds": {
+                "pastLabel": "Jours passés inclus",
+                "futureLabel": "Jours à venir inclus",
+                "pastDays": "{n} j passés",
+                "futureDays": "{n} j à venir",
+                "revokedTitle": "Flux révoqués ({n})",
+                "revokedAt": "Révoqué le {date}",
                 "title": "Flux d’abonnement",
                 "hint": "Affichez votre calendrier Spendup dans Google Agenda, Outlook ou Apple Calendrier. L’adresse d’un flux est secrète : toute personne qui la connaît voit son contenu. Révoquez-la en cas de doute.",
                 "name": "Nom du flux",
@@ -5623,6 +5639,11 @@
             "displayMode": "Affichage",
             "displayModes": { "detailed": "Détaillé", "dailyTotal": "Total par jour", "markerOnly": "Marqueur seul" },
             "reminderSource": { "label": "Rappel", "none": "Aucun rappel", "days": "Le jour même | La veille | {n} jours avant" },
+            "sourceFamily": "Partager avec la famille",
+            "sourcePreview": {
+                "button": "Aperçu des {n} prochains jours",
+                "count": "Aucun élément | Un élément | {n} éléments"
+            },
             "sourceFilters": {
                 "accounts": "Comptes",
                 "allAccounts": "Tous les comptes",

@@ -71,15 +71,17 @@ const open = computed({
 
 const form = reactive<CalendarEventFormFields>(emptyEventFormFields(props.date));
 
-// Saisie en langage naturel (création) : remplit titre, jour et heures ; rien n'est enregistré avant « Créer ».
+// Saisie en langage naturel (création) : remplit titre, jour, heures, répétition et lieu ; rien n'est enregistré avant « Créer ».
 const naturalText = ref('');
 const naturalMiss = ref(false);
 function applyNatural() {
     const text = naturalText.value.trim();
     if (!text) return;
     const parsed = parseNaturalEntry(text, zonedYmd(Date.now()));
-    naturalMiss.value = !parsed.date && !parsed.time;
+    naturalMiss.value = !parsed.date && !parsed.time && !parsed.repeat && !parsed.lieu;
     if (parsed.title) form.title = parsed.title;
+    if (parsed.lieu) form.lieu = parsed.lieu;
+    if (parsed.repeat) form.repeat = parsed.repeat;
     if (parsed.date) {
         form.startDate = parsed.date;
         form.endDate = parsed.date;

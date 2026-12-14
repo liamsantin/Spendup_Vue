@@ -7,6 +7,7 @@ const api = vi.hoisted(() => ({
     sources: vi.fn(),
     createFeed: vi.fn(),
     revokeFeed: vi.fn(),
+    updateFeed: vi.fn(),
     updateSource: vi.fn()
 }));
 
@@ -115,5 +116,17 @@ describe('flux d’abonnement : réglages', () => {
         await flushPromises();
         expect(wrapper.find('.cal-feeds__create button[type="submit"]').attributes('disabled')).toBeDefined();
         expect(wrapper.text()).toContain('calendarPage.settings.feeds.limit');
+    });
+
+    it('montre les flux révoqués à part et règle la fenêtre d’un flux actif', async () => {
+        api.updateFeed.mockResolvedValue({ ...feed, pastDays: 30, futureDays: 358 });
+        const wrapper = mountSettings();
+        await flushPromises();
+        const revoked = wrapper.find('[data-test="feeds-revoked"]');
+        expect(revoked.text()).toContain('Ancien');
+        await wrapper.find('[data-test="feed-past"]').setValue('30');
+        await flushPromises();
+        expect(api.updateFeed).toHaveBeenCalledWith('F1', { pastDays: 30 });
+        expect((wrapper.find('[data-test="feed-past"]').element as HTMLSelectElement).value).toBe('30');
     });
 });

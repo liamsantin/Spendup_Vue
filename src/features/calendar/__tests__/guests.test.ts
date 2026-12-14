@@ -161,9 +161,12 @@ describe('CalendarEventGuests', () => {
             global: { stubs: { AppSelect: AppSelectStub, AppAlert: { template: '<div class="alert"><slot /></div>' } } }
         });
         await flushPromises();
+        await wrapper.find('[data-test="cal-guests-full-day-busy"]').setValue(true);
         await wrapper.find('[data-test="cal-guests-find-slots"]').trigger('click');
         await flushPromises();
-        expect(api.freeSlots).toHaveBeenCalledWith(expect.objectContaining({ participantPublicIds: ['U2'], durationMinutes: 60 }));
+        expect(api.freeSlots).toHaveBeenCalledWith(
+            expect.objectContaining({ participantPublicIds: ['U2'], durationMinutes: 60, fullDayBusy: true })
+        );
         expect(wrapper.find('[data-test="cal-guests-not-shared"]').text()).toContain('calendarPage.guests.slots.notShared');
         await wrapper.find('[data-test="cal-guests-slot"]').trigger('click');
         expect(wrapper.emitted('pickSlot')?.[0]).toEqual([{ startUtc: '2026-07-21T08:00:00Z', endUtc: '2026-07-21T09:00:00Z' }]);

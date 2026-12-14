@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * Onglet Sources : profil de départ et réglage de chaque source (activation, mode d'affichage, montant minimum).
+ * Onglet Sources : profil de départ et réglage de chaque source (activation, mode d'affichage, montant minimum, rappel par
+ * défaut, filtres comptes / catégories, partage avec la famille) et aperçu des 30 prochains jours.
  * Chaque changement est enregistré aussitôt (`PATCH /api/calendar/sources/{key}`).
  */
 import { computed, onMounted, ref } from 'vue';
@@ -16,6 +17,7 @@ import {
     CALENDAR_DISPLAY_MODES,
     CALENDAR_PROFILES,
     type CalendarDisplayMode,
+    type CalendarOccurrence,
     type CalendarProfile,
     type CalendarSourceSetting,
     type UpdateCalendarSourcePayload
@@ -47,8 +49,12 @@ function hasReminder(source: CalendarSourceSetting): boolean {
     return source.key !== 'transactions';
 }
 
-/** Seules les échéances récurrentes se filtrent par compte et par catégorie. */
-const FILTERABLE_TYPES: Record<string, CategoryType> = { recurringExpense: 'depense', recurringIncome: 'revenu' };
+/** Sources filtrables par compte et par catégorie, avec les types de catégories proposés. */
+const FILTERABLE_TYPES: Record<string, CategoryType[]> = {
+    recurringExpense: ['depense'],
+    recurringIncome: ['revenu'],
+    transactions: ['depense', 'revenu']
+};
 
 function hasFilters(source: CalendarSourceSetting): boolean {
     return source.key in FILTERABLE_TYPES;
@@ -57,11 +63,43 @@ function hasFilters(source: CalendarSourceSetting): boolean {
 const accountItems = ref<{ title: string; value: string }[]>([]);
 const categoryItems = ref<Record<string, { title: string; value: string }[]>>({});
 
-/** Catégories d'un type, sous-catégories à plat, triées par nom. */
-function flattenCategories(roots: readonly Category[], type: CategoryType) {
-    return filterCategoryTreeByType(roots, type)
-        .flatMap((root) => [root, ...(root.children ?? [])])
-        .map((c) => ({ title: c.name, value: c.publicId }));
+/** Catégories des types donnés, sous-catégories à plat. */
+function flattenCategories(roots: readonly Category[], types: CategoryType[]) {
+    return types.flatMap((type) =>
+        filterCategoryTreeByType(roots, type)
+            .flatMap((root) => [root, ...(root.children ?? [])])
+            .map((c) => ({ title: c.name, value: c.publicId }))
+    );
+}
+
+// Aperçu : éléments de la source sur les 30 prochains jours, réglages appliqués par le serveur.
+const PREVIEW_DAYS = 30;
+const PREVIEW_SHOWN = 3;
+const previews = ref<Record<string, CalendarOccurrence[] | undefined>>({});
+const previewing = ref<string | null>(null);
+
+function ymd(date: Date): string {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+async function preview(source: CalendarSourceSetting) {
+    if (previewing.value) return;
+    previewing.value = source.key;
+    error.value = null;
+    try {
+        const from = new Date();
+        const to = new Date(from.getTime() + PREVIEW_DAYS * 86_400_000);
+        const result = await calendarApi.occurrences({ from: ymd(from), to: ymd(to), layers: source.key });
+        previews.value = { ...previews.value, [source.key]: result.items.filter((o) => o.sourceKey === source.key) };
+    } catch (e) {
+        error.value = getErrorMessage(e);
+    } finally {
+        previewing.value = null;
+    }
+}
+
+function previewDate(occurrence: CalendarOccurrence): string {
+    return occurrence.startDate ?? occurrence.startUtc?.slice(0, 10) ?? '';
 }
 
 async function loadFilterChoices() {
@@ -121,6 +159,8 @@ function patch(source: CalendarSourceSetting, payload: UpdateCalendarSourcePaylo
     return run(async () => {
         const saved = await calendarApi.updateSource(source.key, payload);
         sources.value = sources.value.map((item) => (item.key === saved.key ? saved : item));
+        // Un réglage changé rend l'aperçu obsolète.
+        previews.value = { ...previews.value, [source.key]: undefined };
     });
 }
 
@@ -277,6 +317,45 @@ onMounted(async () => {
                             />
                         </div>
                     </template>
+                    <div class="su-switch-row is-full">
+                        <label class="su-switch-row__label" :for="`cal-source-family-${source.key}`">{{
+                            t('calendarPage.settings.sourceFamily')
+                        }}</label>
+                        <AppSwitch
+                            :id="`cal-source-family-${source.key}`"
+                            :model-value="source.shareWithFamily"
+                            :disabled="busy"
+                            :data-test="`cal-source-family-${source.key}`"
+                            @update:model-value="patch(source, { shareWithFamily: !!$event })"
+                        />
+                    </div>
+                    <div class="is-full cal-sources__preview">
+                        <button
+                            type="button"
+                            class="su-link"
+                            :data-test="`cal-source-preview-${source.key}`"
+                            :disabled="previewing === source.key"
+                            @click="preview(source)"
+                        >
+                            {{ t('calendarPage.settings.sourcePreview.button', { n: PREVIEW_DAYS }) }}
+                        </button>
+                        <template v-if="previews[source.key]">
+                            <p class="cal-sources__hint" :data-test="`cal-source-preview-count-${source.key}`">
+                                {{
+                                    t(
+                                        'calendarPage.settings.sourcePreview.count',
+                                        { n: previews[source.key]!.length },
+                                        previews[source.key]!.length
+                                    )
+                                }}
+                            </p>
+                            <ul v-if="previews[source.key]!.length" class="cal-sources__preview-list">
+                                <li v-for="item in previews[source.key]!.slice(0, PREVIEW_SHOWN)" :key="item.id">
+                                    {{ previewDate(item) }} · {{ item.title }}
+                                </li>
+                            </ul>
+                        </template>
+                    </div>
                 </div>
             </article>
         </div>
@@ -312,6 +391,12 @@ onMounted(async () => {
     margin: 6px 0 0;
     font-size: 13px;
     color: var(--gray);
+}
+
+.cal-sources__preview-list {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    font-size: 13px;
 }
 
 .cal-sources__error {

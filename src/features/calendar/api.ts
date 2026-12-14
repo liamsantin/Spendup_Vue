@@ -123,6 +123,11 @@ export const calendarApi = {
         return fetchWrapper.post('/api/calendar/feeds', payload) as Promise<CreatedCalendarFeed>;
     },
 
+    /** Fenêtre couverte par un flux actif (l'adresse ne change pas). */
+    updateFeed(publicId: string, payload: { pastDays?: number; futureDays?: number }) {
+        return fetchWrapper.patch(`/api/calendar/feeds/${encodeURIComponent(publicId)}`, payload) as Promise<CalendarFeed>;
+    },
+
     revokeFeed(publicId: string) {
         return fetchWrapper.delete(`/api/calendar/feeds/${encodeURIComponent(publicId)}`) as Promise<void>;
     },
@@ -313,6 +318,13 @@ export const calendarApi = {
     /** Invitation d'un invité sans compte, lue par le jeton du lien (sans connexion). */
     guestInvitation(token: string) {
         return fetchWrapper.get(`/api/calendar/guest-invitations/${encodeURIComponent(token)}`) as Promise<CalendarGuestInvitation>;
+    },
+
+    /** Disponibilités de l'invité sans compte pour le sondage de dates ouvert. */
+    voteGuestPoll(token: string, votes: { optionPublicId: string; answer: CalendarPollAnswer }[]) {
+        return fetchWrapper.put(`/api/calendar/guest-invitations/${encodeURIComponent(token)}/poll`, {
+            votes
+        }) as Promise<CalendarGuestInvitation>;
     },
 
     respondGuestInvitation(token: string, status: CalendarRsvpStatus) {
