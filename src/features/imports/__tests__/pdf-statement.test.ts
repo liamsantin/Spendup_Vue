@@ -6,8 +6,15 @@ const reading = (withBalance: boolean): StatementReading => ({
     card: false,
     source: 'text',
     rows: [
-        { date: '2026-12-02', label: 'Achat; "carte"', amount: -64.35, balance: withBalance ? 3135.65 : null, doubtful: false },
-        { date: '2026-12-05', label: 'Salaire', amount: 5400, balance: withBalance ? 8535.65 : null, doubtful: true }
+        {
+            date: '2026-12-02',
+            label: 'Achat; "carte"',
+            amount: -64.35,
+            balance: withBalance ? 3135.65 : null,
+            currency: null,
+            doubtful: false
+        },
+        { date: '2026-12-05', label: 'Salaire', amount: 5400, balance: withBalance ? 8535.65 : null, currency: null, doubtful: true }
     ]
 });
 
@@ -37,5 +44,25 @@ describe('relevé PDF → import CSV (phase 6)', () => {
         expect(file.type).toBe('text/csv');
         expect((await file.text()).replace(/^﻿/, '')).toContain('2026-12-05;Salaire;5400.00');
         expect(mapping.columns?.balance).toBeNull();
+    });
+});
+
+describe('relevé PDF multi-devises → colonne devise', () => {
+    it('ajoute la colonne devise (mappée) seulement si une ligne en porte une', async () => {
+        const multi: StatementReading = {
+            card: false,
+            source: 'text',
+            rows: [
+                { date: '2026-12-02', label: 'Hôtel', amount: -120, balance: null, currency: 'EUR', doubtful: false },
+                { date: '2026-12-03', label: 'Migros', amount: -30, balance: null, currency: null, doubtful: false }
+            ]
+        };
+        expect(pdfStatementCsvText(multi)).toBe(
+            'date;label;amount;currency\r\n2026-12-02;Hôtel;-120.00;EUR\r\n2026-12-03;Migros;-30.00;\r\n'
+        );
+        const { mapping } = pdfStatementImportFile(multi, 'r.pdf');
+        expect(mapping.columns?.currency).toBe('#3');
+        expect(pdfStatementMapping(true, true).columns?.currency).toBe('#4');
+        expect(pdfStatementMapping(true).columns?.currency).toBeNull();
     });
 });

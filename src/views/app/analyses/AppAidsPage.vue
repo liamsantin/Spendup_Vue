@@ -24,6 +24,9 @@ import {
 import { AID_CANTONS, AID_FEDERAL, AID_THEMES, type AidEntry, type AidTheme, type LegalParameter } from '@/features/aids/types';
 import { useAuthStore } from '@/features/auth';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
+import { clampToolLines } from '@/features/exchanges/format';
+import type { ExchangeToolLine } from '@/features/exchanges/types';
 
 const { t, locale } = useI18n();
 const auth = useAuthStore();
@@ -80,6 +83,24 @@ function amountsOf(entry: AidEntry): { key: string; label: string; value: string
         if (parameter) rows.push({ key, label: t(`aids.amounts.${key}`), value: formatAidAmount(parameter, locale.value) });
     }
     return rows;
+}
+
+/** Fiche envoyée pour information (roadmap Échanges, phase 8) : portée, organisme, résumé, montants, conditions, lien. */
+function shareLines(entry: AidEntry): { params: ExchangeToolLine[]; results: ExchangeToolLine[] } {
+    const text = aidText(entry, language.value);
+    const results: ExchangeToolLine[] = [
+        { label: text.title, value: text.summary },
+        ...amountsOf(entry).map((amount) => ({ label: amount.label, value: amount.value })),
+        ...text.conditions.map((condition) => ({ label: t('aids.conditionsTitle'), value: condition }))
+    ];
+    if (entry.url.length <= 120) results.push({ label: t('aids.official'), value: entry.url });
+    return {
+        params: clampToolLines([
+            { label: t('aids.cantonLabel'), value: scopeLabel(entry) },
+            { label: t('aids.organizationLabel'), value: text.organization }
+        ]),
+        results: clampToolLines(results)
+    };
 }
 
 async function loadLegal() {
@@ -177,6 +198,12 @@ onMounted(() => void loadLegal());
                                 <a class="su-link" :href="entry.url" target="_blank" rel="noopener noreferrer">{{ t('aids.official') }}</a>
                                 <span class="aids__muted">{{ t('aids.verifiedAt', { date: verified(entry) }) }}</span>
                             </p>
+                            <ExchangeToolShareButton
+                                tool="aids"
+                                :title="aidText(entry, language).title.slice(0, 120)"
+                                :params="shareLines(entry).params"
+                                :results="shareLines(entry).results"
+                            />
                         </article>
                     </div>
                     <p v-if="legalFailed" class="aids__muted">{{ t('aids.legalFailed') }}</p>

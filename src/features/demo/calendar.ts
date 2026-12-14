@@ -202,7 +202,14 @@ export function demoOccurrences(from: string, to: string): CalendarOccurrencesRe
     const sources = items.filter((o) => occurrenceDays(o).some((day) => day >= from && day <= to));
     const agenda = demoDb().calendarEvents.flatMap((evt) => expandDemoEvent(evt, from, to));
     const hidden = demoExclusions();
-    const visible = sources.filter((o) => !hidden.some((x) => x.sourceKey === o.sourceKey && x.entityPublicId === o.entityPublicId));
+    // Comme l'API : seules les sources activées, au-dessus de leur montant minimum, hors éléments masqués.
+    const settings = new Map(demoSources().items.map((s) => [s.key, s]));
+    const visible = sources.filter((o) => {
+        const setting = o.sourceKey ? settings.get(o.sourceKey) : undefined;
+        if (setting && !setting.isEnabled) return false;
+        if (setting?.minAmount != null && o.amount != null && Math.abs(o.amount) < setting.minAmount) return false;
+        return !hidden.some((x) => x.sourceKey === o.sourceKey && x.entityPublicId === o.entityPublicId);
+    });
     const all = [...agenda, ...visible];
     // Mode discret : comme l'API, aucun montant n'est renvoyé.
     return { from, to, items: demoPreferences().discreetMode ? all.map((o) => ({ ...o, amount: null })) : all };
@@ -367,10 +374,19 @@ function demoExclusions(): CalendarSourceExclusion[] {
  * Vue Année, comme `GET /api/calendar/year` : par jour (jours de l'occurrence dans l'année), nombre d'éléments ;
  * sortant / entrant portés par le premier jour, dans la devise la plus fréquente (les autres sont listées).
  */
-export function demoYear(year: number): CalendarYear {
+export function demoYear(year: number, layers?: string | null): CalendarYear {
     const from = `${year}-01-01`;
     const to = `${year}-12-31`;
-    const items = demoOccurrences(from, to).items;
+    const kept =
+        layers == null
+            ? null
+            : new Set(
+                  layers
+                      .split(',')
+                      .map((key) => key.trim())
+                      .filter(Boolean)
+              );
+    const items = demoOccurrences(from, to).items.filter((o) => !kept || kept.has(o.sourceKey ?? 'events'));
     const withAmount = items.filter((o) => o.amount !== null && o.currency);
     const frequency = new Map<string, number>();
     for (const o of withAmount) frequency.set(o.currency!, (frequency.get(o.currency!) ?? 0) + 1);
@@ -409,12 +425,17 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
         const from = query.get('from');
         const to = query.get('to');
         if (!from || !to || from > to) throw new AppError('Fenêtre de dates invalide.', 400);
-        return { status: 200, body: demoOccurrences(from, to) };
+        const layers = query.get('layers')?.split(',').filter(Boolean);
+        const result = demoOccurrences(from, to);
+        return {
+            status: 200,
+            body: layers?.length ? { ...result, items: result.items.filter((o) => layers.includes(o.sourceKey ?? 'events')) } : result
+        };
     }
     if (path === '/api/calendar/year' && method === 'GET') {
         const year = Number(query.get('year'));
         if (!Number.isInteger(year) || year < 1900 || year > 2200) throw new AppError('Année invalide.', 400);
-        return { status: 200, body: demoYear(year) };
+        return { status: 200, body: demoYear(year, query.get('layers')) };
     }
     if (path === '/api/calendars' && method === 'GET') {
         // Comme l'API : nom du foyer actif (calendrier Famille, partage à la famille), nul sans foyer.
@@ -448,6 +469,9 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
         if (patch.accountIds) source.accountIds = patch.accountIds.length ? patch.accountIds : null;
         if (patch.categoryIds) source.categoryIds = patch.categoryIds.length ? patch.categoryIds : null;
         if (patch.includeInFeed != null) source.includeInFeed = patch.includeInFeed;
+        if (patch.shareWithFamily != null) source.shareWithFamily = patch.shareWithFamily;
+        if (patch.clearReminder) source.reminderMinutes = null;
+        else if (patch.reminderMinutes != null) source.reminderMinutes = patch.reminderMinutes;
         source.isCustom = true;
         return { status: 200, body: source };
     }
@@ -465,13 +489,26 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
             showAmounts: !!showAmounts,
             createdAt: new Date().toISOString(),
             lastUsedAt: null,
-            revokedAt: null
+            revokedAt: null,
+            pastDays: 7,
+            futureDays: 358
         };
         list.unshift(feed);
         const token = `demo-${feed.publicId}`;
         return { status: 201, body: { feed: { ...feed }, token, feedPath: `/api/calendar/feed/${token}` } };
     }
     const feedId = /^\/api\/calendar\/feeds\/([^/]+)$/.exec(path)?.[1];
+    if (feedId && method === 'PATCH') {
+        const feed = demoFeeds().find((f) => f.publicId === decodeURIComponent(feedId) && !f.revokedAt);
+        if (!feed) throw new AppError('Flux introuvable.', 404);
+        const { pastDays, futureDays } = (body ?? {}) as { pastDays?: number; futureDays?: number };
+        if (pastDays != null && (pastDays < 0 || pastDays > 90)) throw new AppError('Les jours passés du flux vont de 0 à 90.', 400);
+        if (futureDays != null && (futureDays < 30 || futureDays > 730))
+            throw new AppError('Les jours à venir du flux vont de 30 à 730.', 400);
+        if (pastDays != null) feed.pastDays = pastDays;
+        if (futureDays != null) feed.futureDays = futureDays;
+        return { status: 200, body: { ...feed } };
+    }
     if (feedId && method === 'DELETE') {
         const feed = demoFeeds().find((f) => f.publicId === decodeURIComponent(feedId));
         if (!feed) throw new AppError('Flux introuvable.', 404);
@@ -520,6 +557,10 @@ export function routeCalendar(method: string, path: string, query: URLSearchPara
     if (/^\/api\/calendar\/transactions\/[^/]+\/budget-events$/.test(path) && method === 'GET') return { status: 200, body: { items: [] } };
     if (/^\/api\/calendar-events\/[^/]+\/participants$/.test(path) && method === 'GET') {
         return { status: 200, body: { items: [], accepted: 0, declined: 0, maybe: 0, pending: 0 } };
+    }
+    // Sondage de dates : sans invité, rien à proposer en démo (la section reste masquée).
+    if (/^\/api\/calendar-events\/[^/]+\/poll$/.test(path) && method === 'GET') {
+        return { status: 200, body: { isOrganizer: false, canVote: false, isFullDay: false, timezone: null, options: [] } };
     }
     if (/^\/api\/calendars\/[^/]+\/shares$/.test(path) && method === 'GET') return { status: 200, body: { items: [] } };
     const id = /^\/api\/calendar-events\/([^/]+)$/.exec(path)?.[1];

@@ -1,6 +1,6 @@
 /**
  * Moteur de lecture du système dans l'app de bureau (lot 4, phase 8, D1) : même contrat `OcrSession` que tesseract.js.
- * Sous Windows, `Windows.Media.Ocr` lit l'image sur l'appareil (commande `ocr_native_read`, `src-tauri/src/native_ocr.rs`) :
+ * Sous Windows, `Windows.Media.Ocr` ; sous macOS, Vision (commande `ocr_native_read`, `src-tauri/src/native_ocr.rs`) :
  * plus rapide, sans modèle à charger. Seuls les pixels en niveaux de gris passent par l'IPC ; rien n'est envoyé ni écrit.
  * Hors du bureau, ou sans langue installée pour la langue voulue, `null` : l'appelant garde tesseract.js.
  */

@@ -45,6 +45,11 @@ const AuthRoutes = {
             component: () => import('@/views/authentication/SideForgotPassword.vue')
         },
         {
+            name: 'Calendar Guest Invitation',
+            path: '/auth/calendar-invitation',
+            component: () => import('@/views/authentication/CalendarGuestInvitationPage.vue')
+        },
+        {
             name: 'Confirm Email Change',
             path: '/auth/confirm-email-change',
             component: () => import('@/views/authentication/SideConfirmEmailChange.vue')

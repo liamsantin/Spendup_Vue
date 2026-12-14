@@ -1,4 +1,5 @@
 import type {
+    CalendarRsvpChangedPayload,
     AccountChange,
     AccountChangedPayload,
     AppNotification,
@@ -365,6 +366,17 @@ export function parseExchangeChangedPayload(raw: unknown): ExchangeChangedPayloa
     if (!withUserPublicId) return null;
     const exchangePublicId = payload.exchangePublicId == null ? null : normalizePublicId(payload.exchangePublicId);
     return { change: change as ExchangeChange, exchangePublicId: exchangePublicId || null, withUserPublicId };
+}
+
+/** Payload `calendarRsvpChanged` validé, ou `null`. */
+export function parseCalendarRsvpChangedPayload(raw: unknown): CalendarRsvpChangedPayload | null {
+    if (!raw || typeof raw !== 'object') return null;
+    const payload = raw as Record<string, unknown>;
+    const eventPublicId = normalizePublicId(payload.eventPublicId);
+    const userPublicId = normalizePublicId(payload.userPublicId);
+    const status = typeof payload.status === 'string' ? payload.status.trim() : '';
+    if (!eventPublicId || !status) return null;
+    return { eventPublicId, userPublicId: userPublicId || null, status };
 }
 
 /** Normalise un item inbox / SignalR (metadata string → objet). */

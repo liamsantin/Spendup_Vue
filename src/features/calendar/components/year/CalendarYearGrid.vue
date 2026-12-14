@@ -6,6 +6,7 @@
  */
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { YEAR_AMOUNTS, type YearAmounts } from '@/features/calendar/layers';
 import { formatOccurrenceAmount } from '@/features/calendar/occurrences';
 import { HEAT_LEVELS, heatLevel, heatScale, monthTotals, yearMonthCells } from '@/features/calendar/year';
 import type { CalendarYear, CalendarYearDay } from '@/features/calendar/types';
@@ -19,9 +20,11 @@ const props = defineProps<{
     today: string;
     weekStartsOn?: number;
     label: string;
+    /** Montants affichés : tout, prévus seulement, réels seulement. */
+    amounts?: YearAmounts;
 }>();
 
-const emit = defineEmits<{ day: [ymd: string]; month: [month: number] }>();
+const emit = defineEmits<{ day: [ymd: string]; month: [month: number]; 'update:amounts': [amounts: YearAmounts] }>();
 
 const { t, locale } = useI18n();
 
@@ -79,6 +82,17 @@ function dayLabel(ymd: string): string {
                 >
             </p>
             <p v-else-if="data && !isEmpty" class="cal-year__totals">{{ t('calendarPage.year.byCount') }}</p>
+            <label class="cal-year__amounts">
+                <span class="sr-only">{{ t('calendarPage.year.amounts.label') }}</span>
+                <select
+                    :value="amounts ?? 'all'"
+                    data-test="cal-year-amounts"
+                    :aria-label="t('calendarPage.year.amounts.label')"
+                    @change="emit('update:amounts', ($event.target as HTMLSelectElement).value as YearAmounts)"
+                >
+                    <option v-for="value in YEAR_AMOUNTS" :key="value" :value="value">{{ t(`calendarPage.year.amounts.${value}`) }}</option>
+                </select>
+            </label>
             <div class="cal-year__legend" aria-hidden="true">
                 <span>{{ t('calendarPage.year.less') }}</span>
                 <i v-for="level in HEAT_LEVELS + 1" :key="level" class="cal-year__swatch" :class="`lv-${level - 1}`" />

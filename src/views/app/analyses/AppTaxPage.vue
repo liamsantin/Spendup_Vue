@@ -57,6 +57,7 @@ import { buildTaxBundle } from '@/features/tax/bundle';
 import { importTaxPdf } from '@/features/tax/import-return';
 import { readImportedFlag, writeImportedFlag } from '@/features/tax/imported-flag';
 import { clearPendingRead, dismissReadReport, forgetPendingRead, isImportedReturn, takePendingRead } from '@/features/tax/pending-read';
+import { isStructuredSuggestion, readWithoutStructuredOverlap } from '@/features/tax/source-priority';
 import { compareWithPrevious, markAllToCheck, previousAmountFor, scopeMismatch, type ReadScope } from '@/features/tax/read-checks';
 import type { ReadLine, TotalCheck } from '@/features/tax/reader/types';
 import { buildTaxGroups, type TaxGroup } from '@/features/tax/steps';
@@ -739,10 +740,13 @@ async function loadSuggestions(id: string) {
     themes.value = themesYear;
 }
 
+/** Montants lus pas encore acceptés, sauf là où un relevé structuré propose la même case (il prime). */
+const effectiveRead = computed(() => readWithoutStructuredOverlap(readItems.value, suggestions.value));
+
 /** Montants lus dans le PDF importé et pas encore acceptés, rangés par étape (onglet). */
 const readByStep = computed(() => {
     const byStep = new Map<string, TaxSuggestion[]>();
-    for (const item of readItems.value) {
+    for (const item of effectiveRead.value) {
         const id = groupOf(item.code)?.id;
         if (id) byStep.set(id, [...(byStep.get(id) ?? []), item]);
     }
@@ -753,8 +757,8 @@ const stepRead = computed(() => readByStep.value.get(step.value) ?? []);
 
 const stepSuggestions = computed(() => {
     const codes = new Set(currentGroup.value?.lines.map((line) => line.code) ?? []);
-    const read = new Set(readItems.value.map(suggestionKey));
-    return suggestions.value.filter((item) => codes.has(item.code) && !read.has(suggestionKey(item)));
+    const read = new Set(effectiveRead.value.map(suggestionKey));
+    return suggestions.value.filter((item) => codes.has(item.code) && (isStructuredSuggestion(item) || !read.has(suggestionKey(item))));
 });
 
 const stepDocuments = computed(() => {
@@ -768,7 +772,7 @@ const stepLines = computed(() => currentGroup.value?.lines ?? []);
 
 /** Un montant lu dans le PDF importé garde l'origine « importée » ; les autres sont des propositions de l'application. */
 function acceptBody(item: TaxSuggestion): TaxAcceptBody {
-    const fromPdf = readItems.value.some((candidate) => suggestionKey(candidate) === suggestionKey(item));
+    const fromPdf = !isStructuredSuggestion(item) && readItems.value.some((candidate) => suggestionKey(candidate) === suggestionKey(item));
     return {
         code: item.code,
         person: item.person,

@@ -106,6 +106,10 @@ describe('routeCalendar', () => {
         const query = new URLSearchParams();
         expect(routeCalendar('GET', '/api/calendar/invitations', query)!.body).toEqual({ items: [] });
         expect(routeCalendar('GET', '/api/calendar-events/DEMOEVTDENT/participants', query)!.body).toMatchObject({ items: [], pending: 0 });
+        expect(routeCalendar('GET', '/api/calendar-events/DEMOEVTDENT/poll', query)!.body).toMatchObject({
+            isOrganizer: false,
+            options: []
+        });
         expect(routeCalendar('GET', '/api/calendars/x/shares', query)!.body).toEqual({ items: [] });
         expect(routeCalendar('GET', '/api/calendar/transactions/TXN0001/budget-events', query)!.body).toEqual({ items: [] });
         expect(() => routeCalendar('PUT', '/api/calendar-events/DEMOEVTDENT/response', query, { status: 'accepte' })).toThrow(
@@ -226,6 +230,25 @@ describe('routeCalendar : sources', () => {
         expect(reset.items.filter((item) => item.isEnabled).map((item) => item.key)).toEqual(['liability']);
         expect(() => routeCalendar('PATCH', '/api/calendar/sources/nope', query, {})).toThrow();
     });
+
+    it('n’affiche que les sources activées, au-dessus de leur montant minimum, et filtre par couche', () => {
+        const query = new URLSearchParams({ from: '2026-01-01', to: '2026-12-31' });
+        const all = (routeCalendar('GET', '/api/calendar/occurrences', query)!.body as CalendarOccurrencesResult).items;
+        const keys = [...new Set(all.map((o) => o.sourceKey).filter((k): k is string => !!k))];
+        expect(keys.length).toBeGreaterThan(0);
+        const key = keys[0]!;
+        const layered = (
+            routeCalendar('GET', '/api/calendar/occurrences', new URLSearchParams({ from: '2026-01-01', to: '2026-12-31', layers: key }))!
+                .body as CalendarOccurrencesResult
+        ).items;
+        expect(layered.length).toBeGreaterThan(0);
+        expect(layered.every((o) => o.sourceKey === key)).toBe(true);
+        routeCalendar('PATCH', `/api/calendar/sources/${key}`, new URLSearchParams(), { isEnabled: false });
+        const after = (routeCalendar('GET', '/api/calendar/occurrences', query)!.body as CalendarOccurrencesResult).items;
+        expect(after.some((o) => o.sourceKey === key)).toBe(false);
+        const shared = routeCalendar('PATCH', `/api/calendar/sources/${key}`, new URLSearchParams(), { shareWithFamily: true })!.body;
+        expect(shared).toMatchObject({ shareWithFamily: true });
+    });
 });
 
 describe('routeCalendar : éléments masqués', () => {
@@ -289,6 +312,13 @@ describe('routeCalendar : flux d’abonnement', () => {
         expect(list().map((f) => f.publicId)).toEqual([feed.publicId]);
         list().push({ ...feed, publicId: 'copie' });
         expect(list()).toHaveLength(1);
+        expect(
+            routeCalendar('PATCH', `/api/calendar/feeds/${feed.publicId}`, new URLSearchParams(), { futureDays: 90 })!.body
+        ).toMatchObject({
+            pastDays: 7,
+            futureDays: 90
+        });
+        expect(() => routeCalendar('PATCH', `/api/calendar/feeds/${feed.publicId}`, new URLSearchParams(), { pastDays: 120 })).toThrow();
         expect(routeCalendar('DELETE', `/api/calendar/feeds/${feed.publicId}`, new URLSearchParams())!.status).toBe(204);
         expect(list()[0]!.revokedAt).not.toBeNull();
         expect(() => routeCalendar('DELETE', '/api/calendar/feeds/inconnu', new URLSearchParams())).toThrow();

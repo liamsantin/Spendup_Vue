@@ -2,7 +2,7 @@
 
 > Code : `src/features/contracts/`, page `src/views/app/gestion/contrats/AppContractsPage.vue`
 > Statut : active · Relu : 2026-12-11
-> Voir aussi : `features/recurring-payments/contract.md`, `features/tiers/contract.md`, `architecture/realtime.md`, roadmap API `Conception/Contrats/roadmap-module-contrats.md`
+> Voir aussi : `features/recurring-payments/contract.md`, `features/tiers/contract.md`, `architecture/realtime.md`, roadmap API `Conception/_Archives/Contrats/roadmap-module-contrats.md`
 
 ## Boundaries
 

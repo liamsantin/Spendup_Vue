@@ -3237,6 +3237,8 @@
                 "merchant": "esercente {name}",
                 "category": "categoria {name}",
                 "paymentMethod": "mezzo {name}",
+                "vat": "IVA {rate}% {amount}",
+                "share": "Condividi questo scontrino: debito condiviso di {amount} (metà)",
                 "mismatch": "Il giustificativo non corrisponde alla transazione registrata: {values}.",
                 "found": "Letto sullo scontrino: {values}.",
                 "amount": "importo {amount}",
@@ -5214,7 +5216,49 @@
             "searchMine": "Cerca una delle sue banche…"
         }
     },
+    "calendarGuestPage": {
+        "pollTitle": "Sondaggio di date",
+        "pollHint": "Indichi le sue disponibilità per ogni fascia proposta.",
+        "title": "Invito",
+        "from": "{name} la invita",
+        "when": "Quando: {when}",
+        "where": "Dove: {where}",
+        "recurring": "Evento ripetuto: la sua risposta vale per tutte le date.",
+        "canceled": "Questo evento è stato annullato.",
+        "respond": "La sua risposta",
+        "saved": "Risposta salvata. L’organizzatore è stato avvisato.",
+        "missing": "Link di invito incompleto. Riapra il link ricevuto via e-mail.",
+        "privacy": "Spendup usa il suo indirizzo solo per questo invito; non serve un account."
+    },
     "calendarPage": {
+        "poll": {
+            "title": "Sondaggio di date",
+            "hint": "Proponga più fasce ai suoi invitati; ognuno indica le proprie disponibilità, poi lei sceglie la migliore.",
+            "start": "Proporre delle date",
+            "editHint": "Da {min} a {max} fasce.",
+            "date": "Data",
+            "startTime": "Inizio",
+            "end": "Fine",
+            "removeSlot": "Rimuovere questa fascia",
+            "addSlot": "Aggiungere una fascia",
+            "cancel": "Annulla",
+            "save": "Inviare il sondaggio",
+            "counts": "{yes} sì · {maybe} forse · {no} no",
+            "choose": "Scegliere questa fascia",
+            "yourAnswer": "La sua disponibilità",
+            "edit": "Modificare le fasce",
+            "abandon": "Abbandonare il sondaggio",
+            "answer": {
+                "oui": "Sì",
+                "peutEtre": "Forse",
+                "non": "No"
+            }
+        },
+        "natural": {
+            "label": "Inserimento rapido",
+            "placeholder": "Es. «Cena da Lea domani 19:30», poi Invio",
+            "miss": "Nessun giorno né orario riconosciuto: è stato ripreso solo il titolo."
+        },
         "split": {
             "title": "Ripartizione delle spese",
             "alone": "Inviti dei partecipanti per ripartire le spese.",
@@ -5261,6 +5305,11 @@
             "link": "Collega"
         },
         "guests": {
+            "byEmail": "via e-mail",
+            "email": "Oppure invita via e-mail (senza account Spendup)",
+            "emailPlaceholder": "nome@esempio.ch",
+            "emailHint": "La persona riceve un’e-mail con il file dell’evento e un link per rispondere. Il suo indirizzo serve solo per questo invito.",
+            "inviteEmail": "Invia l’invito",
             "title": "Invitati",
             "summary": "{accepted} sì · {maybe} forse · {pending} in sospeso",
             "respond": "La sua risposta",
@@ -5270,6 +5319,13 @@
             "pick": "Invita un amico o un familiare",
             "noFriends": "Nessun amico disponibile.",
             "addFriends": "Aggiungi amici",
+            "slots": {
+                "fullDayBusy": "Considera occupati gli eventi di un'intera giornata",
+                "title": "Orario comune",
+                "find": "Trova un orario comune con gli invitati",
+                "none": "Nessun orario libero per tutti nelle prossime due settimane.",
+                "notShared": "Disponibilità sconosciuta (nessuna condivisione libero / occupato): {names}."
+            },
             "message": "Messaggio (facoltativo)",
             "invite": "Invita",
             "status": {
@@ -5290,6 +5346,9 @@
             "open": "Vedi"
         },
         "sharing": {
+            "ownedBy": "calendario di {name}",
+            "color": "Colore di «{name}»",
+            "familyOwnPrefs": "Colore e visualizzazione solo per te",
             "title": "Condivisione",
             "hint": "Condivida un calendario con un amico o con la sua famiglia e gestisca i calendari che le vengono condivisi. I calendari Famiglia sono visibili a tutti i membri.",
             "none": "Condiviso con nessuno.",
@@ -5330,6 +5389,12 @@
             "year": "Anno"
         },
         "year": {
+            "amounts": {
+                "label": "Importi mostrati",
+                "all": "Previsti e reali",
+                "planned": "Solo previsti",
+                "actual": "Solo reali"
+            },
             "totalOut": "Uscite dell'anno",
             "totalIn": "Entrate",
             "byCount": "Intensità secondo il numero di elementi (nessun importo).",
@@ -5426,6 +5491,9 @@
                 "failed": "L'azione non è andata a buon fine. Riprovi."
             },
             "lines": {
+                "extraCategories": "Altre categorie (Ctrl per sceglierne più di una)",
+                "threshold": "Soglia di avviso (%)",
+                "thresholdShort": "avviso al {value}%",
                 "title": "Voci",
                 "hint": "Ripartisca il budget per voce (trasporto, alloggio, pasti…) per seguire il previsto e l'effettivo di ciascuna.",
                 "label": "Voce",
@@ -5503,6 +5571,12 @@
                 "error": "Operazione impossibile."
             },
             "feeds": {
+                "pastLabel": "Giorni passati inclusi",
+                "futureLabel": "Giorni futuri inclusi",
+                "pastDays": "{n} giorni passati",
+                "futureDays": "{n} giorni futuri",
+                "revokedTitle": "Flussi revocati ({n})",
+                "revokedAt": "Revocato il {date}",
                 "title": "Feed di abbonamento",
                 "hint": "Visualizzi il suo calendario Spendup in Google Calendar, Outlook o Apple Calendario. L'indirizzo di un feed è segreto: chiunque lo conosca ne vede il contenuto. Lo revochi in caso di dubbio.",
                 "name": "Nome del feed",
@@ -5585,6 +5659,11 @@
                 "none": "Nessun promemoria",
                 "days": "Il giorno stesso | Il giorno prima | {n} giorni prima"
             },
+            "sourceFamily": "Condividi con la famiglia",
+            "sourcePreview": {
+                "button": "Anteprima dei prossimi {n} giorni",
+                "count": "Nessun elemento | Un elemento | {n} elementi"
+            },
             "sourceFilters": {
                 "accounts": "Conti",
                 "allAccounts": "Tutti i conti",
@@ -5661,6 +5740,7 @@
             "weekNumber": "Settimana {week}"
         },
         "form": {
+            "files": "Allegati (biglietti, prenotazioni) — visibili solo a te",
             "exportIcs": "Esporta (.ics)",
             "createTitle": "Nuovo evento",
             "editTitle": "Modifica l'evento",
@@ -6296,6 +6376,8 @@
                 "total": "netto {amount}",
                 "positions": "nessuna posizione | 1 posizione | posizione scelta fra {n} (scelga prima lo strumento per leggerne un’altra)",
                 "unknownInstrument": "strumento non trovato: lo crei con questo ISIN",
+                "batch": "Crea le {n} posizioni riconosciute (deposito)",
+                "batchFailed": "{done} posizioni su {total} create, poi errore: {error}",
                 "feesNote": "Spese lette sull’avviso: {amount}"
             }
         },
@@ -7665,6 +7747,7 @@
             "cancelEdit": "Annulla",
             "update": "Salva le modifiche",
             "pick": "Pagamento da riconciliare",
+            "pickRefund": "Rimborso ricevuto",
             "link": "Riconcilia",
             "unlink": "Rimuovi",
             "settleSuggested": "I pagamenti riconciliati coprono il saldo: può segnare il dossier come saldato.",
@@ -7725,6 +7808,7 @@
             "remove": "Elimina",
             "invalid": "Indichi una scadenza e un importo superiore a zero.",
             "pick": "Pagamento da riconciliare",
+            "proposed": "Proposto: stesso importo, data vicina alla scadenza. Verifica, poi abbina.",
             "link": "Riconcilia",
             "unlink": "Rimuovi",
             "markPaid": "Segna come pagata",
@@ -8516,6 +8600,8 @@
             "fromPath": "Creare «{path}» nel mio piano",
             "reviewTitle": "Rivedere il modello di budget",
             "reviewHint": "Scelga per ogni budget la categoria, l’importo e la valuta, oppure tolga la spunta. Nulla viene creato prima della conferma.",
+            "start": "Inizio",
+            "conflict": "Esiste già un budget «{name}» per questa categoria, periodo e inizio: cambia la data d'inizio o la categoria, oppure non creare questa riga.",
             "create": "Creare «{name}»",
             "category": "Categoria",
             "limit": "Importo",
@@ -8621,6 +8707,7 @@
             "noRecipient": "Nessun amico o membro del nucleo a cui inviare.",
             "file": "File",
             "fileFixed": "File: {name}",
+            "sendTo": "Inviare a…",
             "noFile": "Nessun file da inviare. I file della Cassaforte e quelli tenuti sul dispositivo non vengono inviati.",
             "note": "Nota (facoltativa)",
             "warning": "Verrà consegnata una copia. Una volta accettata non potrà riprenderla.",
@@ -8782,6 +8869,7 @@
             "noAccount": "Nessun conto personale: ne crei prima uno.",
             "start": "Prima scadenza",
             "startHint": "Se vuota: la prossima scadenza del mittente, altrimenti oggi.",
+            "currencyMismatch": "Questo conto è in {accountCurrency}: l’importo di {amount} {currency} sarà ripreso così com’è, senza conversione. Verificalo dopo l’accettazione.",
             "submit": "Aggiungere l’addebito"
         },
         "expenseShare": {

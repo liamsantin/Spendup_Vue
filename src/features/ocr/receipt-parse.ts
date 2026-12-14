@@ -22,7 +22,16 @@ export type ReceiptReading = {
     paymentKind: ReceiptPaymentKind | null;
     /** Lignes d'articles dont la somme vaut le total ; vide si elles ne tombent pas juste. */
     lines: ReceiptLine[];
+    /** TVA par taux (taux suisses seulement), affichée à titre d'information ; vide si illisible. */
+    vat: ReceiptVat[];
 };
+
+/** Montant de TVA d'un taux (`8.1` %). */
+export type ReceiptVat = { rate: number; amount: number };
+
+/** Taux suisses de TVA, actuels (depuis 2024) et précédents. */
+const SWISS_VAT_RATES = [8.1, 2.6, 3.8, 7.7, 2.5, 3.7];
+const VAT_WORDS = ['tva', 'mwst', 'iva', 'vat', 'mehrwertsteuer'];
 
 /** Mots d'un total, dans les quatre langues (texte comparé sans accents, en minuscules). */
 const TOTAL_WORDS = [
@@ -198,6 +207,28 @@ export function readDate(text: string, today: string): string | null {
     return datesIn(text).find((value) => value <= today && value >= floor) ?? null;
 }
 
+/**
+ * TVA : lignes qui portent un taux suisse suivi de « % » et un montant, sur une ligne qui nomme la TVA ou sous un titre
+ * de TVA (tableau « Taux / Base / TVA »). Le plus petit montant de la ligne est la TVA ; un taux n'est gardé qu'une fois,
+ * et seulement si la TVA reste sous le total.
+ */
+export function readVat(text: string, total: number | null): ReceiptVat[] {
+    const found: ReceiptVat[] = [];
+    let inVatBlock = false;
+    for (const line of linesOf(text)) {
+        const plain = normalize(line);
+        const named = VAT_WORDS.some((word) => hasWord(plain, word));
+        if (named) inVatBlock = true;
+        const rateMatch = /(?<![\d.,])(\d{1,2}[.,]\d)\s?%/.exec(line);
+        const rate = rateMatch ? Number(rateMatch[1].replace(',', '.')) : null;
+        if (rate === null || !SWISS_VAT_RATES.includes(rate) || !(named || inVatBlock)) continue;
+        const amounts = amountsInLine(line.replace(rateMatch![0], ' ')).filter((value) => total === null || value < total);
+        if (!amounts.length || found.some((vat) => vat.rate === rate)) continue;
+        found.push({ rate, amount: Math.min(...amounts) });
+    }
+    return found;
+}
+
 /** Total, date, commerçant, moyen de paiement et lignes lus dans le texte d'un ticket. */
 export function readReceipt(text: string, today: string): ReceiptReading {
     const amount = readTotal(text);
@@ -206,6 +237,7 @@ export function readReceipt(text: string, today: string): ReceiptReading {
         date: readDate(text, today),
         merchant: readMerchant(text),
         paymentKind: readPaymentKind(text),
-        lines: readLines(text, amount)
+        lines: readLines(text, amount),
+        vat: readVat(text, amount)
     };
 }

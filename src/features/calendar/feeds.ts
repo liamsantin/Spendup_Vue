@@ -37,3 +37,9 @@ export function saveBlob(blob: Blob, fileName: string): void {
     // Révocation différée : certains moteurs (Safari / WKWebView) lisent le blob après `click()`.
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
+
+/** Jours passés proposés pour la fenêtre d'un flux (l'API accepte 0 à 90). */
+export const FEED_PAST_DAYS = [0, 7, 30, 90] as const;
+
+/** Jours à venir proposés pour la fenêtre d'un flux (l'API accepte 30 à 730). */
+export const FEED_FUTURE_DAYS = [30, 90, 180, 358, 730] as const;

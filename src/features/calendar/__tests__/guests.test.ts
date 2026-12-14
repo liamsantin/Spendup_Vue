@@ -5,8 +5,10 @@ import type { CalendarParticipantList } from '@/features/calendar/types';
 const api = vi.hoisted(() => ({
     participants: vi.fn(),
     invite: vi.fn(),
+    inviteEmail: vi.fn(),
     removeParticipant: vi.fn(),
-    respond: vi.fn()
+    respond: vi.fn(),
+    freeSlots: vi.fn()
 }));
 
 vi.mock('@/features/calendar/api', () => ({ calendarApi: api }));
@@ -28,7 +30,20 @@ vi.mock('@/features/friends', () => ({
         ])
 }));
 vi.mock('@/features/auth/stores/auth-store', () => ({ useAuthStore: () => ({ user: { userPublicId: 'ME' } }) }));
-vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
+vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key, locale: { value: 'fr' } }) }));
+const rsvp = vi.hoisted(() => ({
+    listener: null as null | ((p: { eventPublicId: string; userPublicId: string; status: string }) => void)
+}));
+vi.mock('@/features/notifications/stores/notifications-store', () => ({
+    useNotificationsStore: () => ({
+        subscribeToCalendarRsvpChanged: (listener: typeof rsvp.listener) => {
+            rsvp.listener = listener;
+            return () => {
+                rsvp.listener = null;
+            };
+        }
+    })
+}));
 
 import CalendarEventGuests from '@/features/calendar/components/forms/CalendarEventGuests.vue';
 
@@ -83,6 +98,78 @@ describe('CalendarEventGuests', () => {
             .trigger('click');
         await flushPromises();
         expect(api.removeParticipant).toHaveBeenCalledWith('EVT', 'U2');
+    });
+
+    it('invite une personne sans compte par e-mail et la retire par son adresse', async () => {
+        const guest = {
+            userPublicId: null,
+            displayName: null,
+            email: 'ami@example.com',
+            role: 'participant',
+            status: 'invite',
+            message: null,
+            respondedAt: null
+        };
+        api.participants.mockResolvedValueOnce(listOf([])).mockResolvedValueOnce(listOf([]));
+        api.inviteEmail.mockResolvedValue(listOf([guest]));
+        api.removeParticipant.mockResolvedValue(undefined);
+        const wrapper = mountGuests(true);
+        await flushPromises();
+
+        const button = wrapper.find('[data-test="cal-guests-email-invite"]');
+        await wrapper.find('[data-test="cal-guests-email"]').setValue('pas-une-adresse');
+        expect(button.attributes('disabled')).toBeDefined();
+        await wrapper.find('[data-test="cal-guests-email"]').setValue('ami@example.com');
+        await button.trigger('click');
+        await flushPromises();
+        expect(api.inviteEmail).toHaveBeenCalledWith('EVT', 'ami@example.com', '');
+        expect(wrapper.find('.cal-guests__name').text()).toContain('ami@example.com');
+        expect(wrapper.find('[data-test="cal-guests-email-badge"]').exists()).toBe(true);
+
+        await wrapper
+            .findAll('button')
+            .find((b) => b.text() === 'calendarPage.guests.remove')!
+            .trigger('click');
+        await flushPromises();
+        expect(api.removeParticipant).toHaveBeenCalledWith('EVT', 'ami@example.com');
+    });
+
+    it('recharge la liste quand une réponse arrive en direct pour cet événement seulement', async () => {
+        api.participants.mockResolvedValue(listOf([lea]));
+        const wrapper = mountGuests(true);
+        await flushPromises();
+        const calls = api.participants.mock.calls.length;
+        rsvp.listener?.({ eventPublicId: 'AUTRE', userPublicId: 'U2', status: 'accepte' });
+        await flushPromises();
+        expect(api.participants.mock.calls.length).toBe(calls);
+        rsvp.listener?.({ eventPublicId: 'EVT', userPublicId: 'U2', status: 'accepte' });
+        await flushPromises();
+        expect(api.participants.mock.calls.length).toBe(calls + 1);
+        wrapper.unmount();
+        expect(rsvp.listener).toBeNull();
+    });
+
+    it('propose un créneau commun avec les invités et le remonte au formulaire', async () => {
+        api.participants.mockResolvedValue(listOf([lea]));
+        api.freeSlots.mockResolvedValue({
+            slots: [{ startUtc: '2026-07-21T08:00:00Z', endUtc: '2026-07-21T09:00:00Z' }],
+            consideredParticipants: [],
+            notShared: ['U2']
+        });
+        const wrapper = mount(CalendarEventGuests, {
+            props: { eventPublicId: 'EVT', isOrganizer: true, durationMinutes: 60, startDate: '2026-07-20' },
+            global: { stubs: { AppSelect: AppSelectStub, AppAlert: { template: '<div class="alert"><slot /></div>' } } }
+        });
+        await flushPromises();
+        await wrapper.find('[data-test="cal-guests-full-day-busy"]').setValue(true);
+        await wrapper.find('[data-test="cal-guests-find-slots"]').trigger('click');
+        await flushPromises();
+        expect(api.freeSlots).toHaveBeenCalledWith(
+            expect.objectContaining({ participantPublicIds: ['U2'], durationMinutes: 60, fullDayBusy: true })
+        );
+        expect(wrapper.find('[data-test="cal-guests-not-shared"]').text()).toContain('calendarPage.guests.slots.notShared');
+        await wrapper.find('[data-test="cal-guests-slot"]').trigger('click');
+        expect(wrapper.emitted('pickSlot')?.[0]).toEqual([{ startUtc: '2026-07-21T08:00:00Z', endUtc: '2026-07-21T09:00:00Z' }]);
     });
 
     it('laisse l’invité répondre et signale la réponse', async () => {

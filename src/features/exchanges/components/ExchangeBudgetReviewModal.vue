@@ -11,8 +11,11 @@ import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { categoriesApi } from '@/features/categories/api';
 import type { Category } from '@/features/categories/types';
-import { BUDGET_CURRENCIES } from '@/features/budgets/types';
-import { budgetLinePathLabel, defaultBudgetLineChoices } from '@/features/exchanges/format';
+import { budgetsApi } from '@/features/budgets/api';
+import { BUDGET_CURRENCIES, type Budget } from '@/features/budgets/types';
+import { useUserSettingsStore } from '@/features/user-settings';
+import { todayInTimeZone } from '@/utils/helpers/today';
+import { budgetCurrentPeriodStart, budgetLinePathLabel, defaultBudgetLineChoices, findBudgetConflict } from '@/features/exchanges/format';
 import type { ExchangeAcceptChoice, ExchangeBudgetLine, ExchangeEntry } from '@/features/exchanges/types';
 
 const props = defineProps<{ modelValue: boolean; entry: ExchangeEntry | null; acting?: boolean }>();
@@ -22,12 +25,13 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const settings = useUserSettingsStore();
 
 /** Valeurs spéciales du choix de catégorie. */
 const FROM_PATH = '__path__';
 const GLOBAL = '__global__';
 
-type Row = { line: ExchangeBudgetLine; create: boolean; category: string; limit: string; currency: string };
+type Row = { line: ExchangeBudgetLine; create: boolean; category: string; limit: string; currency: string; startDate: string };
 
 const open = computed({
     get: () => props.modelValue,
@@ -35,6 +39,8 @@ const open = computed({
 });
 const rows = ref<Row[]>([]);
 const categories = ref<Category[]>([]);
+/** Mes budgets, pour signaler avant validation une ligne qui existe déjà (même catégorie, période, début). */
+const budgets = ref<Budget[]>([]);
 const loading = ref(false);
 const error = ref<string | null>(null);
 
@@ -61,26 +67,45 @@ watch(
         error.value = null;
         loading.value = true;
         try {
-            categories.value = (await categoriesApi.list()).items ?? [];
+            const [categoryList, budgetList] = await Promise.all([categoriesApi.list(), budgetsApi.list().catch(() => null)]);
+            categories.value = categoryList.items ?? [];
+            budgets.value = budgetList?.items ?? [];
         } catch (e) {
             categories.value = [];
+            budgets.value = [];
             error.value = getErrorMessage(e);
         } finally {
             loading.value = false;
         }
         const lines = props.entry.budgetLines;
+        const today = todayInTimeZone(settings.current.timezone);
         rows.value = defaultBudgetLineChoices(lines, categories.value).map((choice, i) => ({
             line: lines[i]!,
             create: true,
             category: choice.categoryPublicId ?? (choice.createFromPath ? FROM_PATH : GLOBAL),
             limit: String(choice.limitAmount ?? lines[i]!.limitAmount),
-            currency: choice.currency ?? lines[i]!.currency
+            currency: choice.currency ?? lines[i]!.currency,
+            startDate: budgetCurrentPeriodStart(lines[i]!.periode, today)
         }));
     },
     { immediate: true }
 );
 
-const invalid = computed(() => rows.value.some((row) => row.create && (!(Number(row.limit) > 0) || !row.category || !row.currency)));
+/** Budget existant qui bloquerait la ligne ; une catégorie à créer depuis le chemin n'en a pas encore. */
+function conflictFor(row: Row) {
+    if (!row.create || row.category === FROM_PATH || !row.startDate) return null;
+    return findBudgetConflict(budgets.value, {
+        categoryPublicId: row.category === GLOBAL ? null : row.category,
+        periode: row.line.periode,
+        startDate: row.startDate
+    });
+}
+
+const invalid = computed(() =>
+    rows.value.some(
+        (row) => row.create && (!(Number(row.limit) > 0) || !row.category || !row.currency || !row.startDate || !!conflictFor(row))
+    )
+);
 const canSubmit = computed(() => !loading.value && !props.acting && !invalid.value && rows.value.length > 0);
 
 function onSubmit() {
@@ -92,7 +117,8 @@ function onSubmit() {
                       categoryPublicId: row.category === FROM_PATH || row.category === GLOBAL ? null : row.category,
                       createFromPath: row.category === FROM_PATH,
                       limitAmount: Number(row.limit),
-                      currency: row.currency
+                      currency: row.currency,
+                      startDate: row.startDate
                   }
                 : { skip: true }
         )
@@ -151,8 +177,19 @@ function onSubmit() {
                             hide-details="auto"
                         />
                     </div>
-                    <p class="exchange-review__meta">
-                        {{ t(`budgetsPage.periodes.${row.line.periode}`) }}
+                    <div>
+                        <label class="exchange-review__label" :for="`exchange-review-start-${index}`">
+                            {{ t('exchanges.budget.start') }} · {{ t(`budgetsPage.periodes.${row.line.periode}`) }}
+                        </label>
+                        <input :id="`exchange-review-start-${index}`" v-model="row.startDate" class="exchange-review__date" type="date" />
+                    </div>
+                    <p
+                        v-if="conflictFor(row)"
+                        class="exchange-review__conflict"
+                        role="alert"
+                        :data-test="`exchange-review-conflict-${index}`"
+                    >
+                        {{ t('exchanges.budget.conflict', { name: conflictFor(row)!.name }) }}
                     </p>
                 </template>
             </section>
@@ -191,6 +228,28 @@ function onSubmit() {
 
 .exchange-review__line.is-skipped {
     opacity: 0.7;
+}
+
+.exchange-review__label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    color: var(--t-gray-ink, inherit);
+}
+
+.exchange-review__date {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.exchange-review__conflict {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--red, #c62828);
 }
 
 .exchange-review__amount {

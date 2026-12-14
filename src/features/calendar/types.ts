@@ -76,6 +76,8 @@ export type CalendarInfo = {
     isHidden: boolean;
     /** Reçu seulement par le partage à la famille : ni couleur propre, ni masquage, ni départ. */
     viaFamily?: boolean;
+    /** Calendrier reçu : nom de son propriétaire. */
+    ownerName?: string | null;
 };
 
 /** `GET /api/calendars` : `familyName` = foyer actif de l'utilisateur, nul sans famille. */
@@ -195,6 +197,69 @@ export type CalendarParticipant = {
     status: string;
     message: string | null;
     respondedAt: string | null;
+    /** Invité sans compte (invitation par e-mail) : son adresse ; `userPublicId` et `displayName` sont alors nuls. */
+    email?: string | null;
+};
+
+/** Créneau proposé dans un sondage de dates (heures UTC, ou jours pour une journée entière). */
+export type CalendarPollOptionInput = {
+    startUtc?: string | null;
+    endUtc?: string | null;
+    startDate?: string | null;
+    endDate?: string | null;
+};
+
+export type CalendarPollAnswer = 'oui' | 'peutEtre' | 'non';
+export const CALENDAR_POLL_ANSWERS: readonly CalendarPollAnswer[] = ['oui', 'peutEtre', 'non'];
+
+export type CalendarPollOption = {
+    publicId: string;
+    startUtc: string | null;
+    endUtc: string | null;
+    startDate: string | null;
+    endDate: string | null;
+    yes: number;
+    maybe: number;
+    no: number;
+    myAnswer: CalendarPollAnswer | null;
+    votes: { userPublicId: string | null; displayName: string; answer: CalendarPollAnswer }[];
+};
+
+/** Sondage de dates d'un événement (`GET /api/calendar-events/{id}/poll`) ; sans créneau, aucun sondage ouvert. */
+export type CalendarPoll = {
+    isOrganizer: boolean;
+    canVote: boolean;
+    isFullDay: boolean;
+    timezone: string | null;
+    options: CalendarPollOption[];
+};
+
+/** Invitation vue par un invité sans compte depuis le lien de l'e-mail (`GET /api/calendar/guest-invitations/{token}`). */
+export type CalendarGuestInvitation = {
+    eventTitle: string;
+    organizerName: string;
+    isFullDay: boolean;
+    startUtc: string | null;
+    endUtc: string | null;
+    startDate: string | null;
+    endDate: string | null;
+    timezone: string | null;
+    location: string | null;
+    isRecurring: boolean;
+    status: string;
+    isCanceled: boolean;
+    /** Sondage de dates ouvert, avec les seules réponses de l'invité ; vide sans sondage ou après un refus. */
+    pollOptions?: CalendarGuestPollOption[];
+};
+
+/** Créneau du sondage vu par un invité sans compte. */
+export type CalendarGuestPollOption = {
+    publicId: string;
+    startUtc: string | null;
+    endUtc: string | null;
+    startDate: string | null;
+    endDate: string | null;
+    myAnswer: CalendarPollAnswer | null;
 };
 
 /** Participants + décompte (`GET /api/calendar-events/{id}/participants`). */
@@ -321,6 +386,7 @@ export type UpdateCalendarSourcePayload = {
     accountIds?: string[];
     categoryIds?: string[];
     includeInFeed?: boolean;
+    shareWithFamily?: boolean;
 };
 
 /** Flux d'abonnement `.ics` (`GET /api/calendar/feeds`) ; le jeton n'est jamais relisible. */
@@ -331,6 +397,10 @@ export type CalendarFeed = {
     createdAt: string;
     lastUsedAt: string | null;
     revokedAt: string | null;
+    /** Jours passés couverts (0 à 90, 7 par défaut). */
+    pastDays?: number;
+    /** Jours à venir couverts (30 à 730, 358 par défaut). */
+    futureDays?: number;
 };
 
 /** Flux créé : `token` et `feedPath` ne sont renvoyés qu'une fois. */
@@ -406,6 +476,10 @@ export type CalendarBudgetLine = {
     warning?: boolean;
     /** Catégorie de dépense du poste (sous-catégories comprises) : les dépenses rattachées s'y classent seules. */
     categoryPublicId?: string | null;
+    /** Autres catégories classées dans le poste. */
+    extraCategoryPublicIds?: string[] | null;
+    /** Seuil d'alerte propre au poste (50 à 100 %) ; nul : celui de l'utilisateur. */
+    warningThreshold?: number | null;
 };
 
 /** Événement à budget proposé pour une dépense : période (dates locales), rattachement en cours et poste. */
@@ -421,7 +495,13 @@ export type CalendarTransactionBudgetEvent = {
 };
 
 /** Saisie d'un poste : libellé, montant prévu, catégorie de classement automatique (facultative). */
-export type CalendarBudgetLineInput = { label: string; plannedAmount: number; categoryPublicId?: string | null };
+export type CalendarBudgetLineInput = {
+    label: string;
+    plannedAmount: number;
+    categoryPublicId?: string | null;
+    extraCategoryPublicIds?: string[];
+    warningThreshold?: number | null;
+};
 
 /** Prévu / réel d'un événement (`GET /api/calendar-events/{id}/budget`). */
 export type CalendarEventBudget = {
@@ -515,6 +595,27 @@ export type SetCalendarEventBudgetPayload = { eventType: string; plannedBudget: 
 export type CalendarYearDay = { date: string; count: number; outgoing: number; incoming: number };
 
 /** `GET /api/calendar/year` : jours ayant au moins un élément ; `maxOutgoing` sert d'échelle à la carte de chaleur. */
+/** `POST /api/calendar/free-slots` : créneaux libres du demandeur et des participants ayant partagé leurs disponibilités. */
+export type CalendarFreeSlotsRequest = {
+    fromUtc: string;
+    toUtc: string;
+    durationMinutes: number;
+    participantPublicIds: string[];
+    dayStartHour?: number | null;
+    dayEndHour?: number | null;
+    /** Vrai : une journée entière (vacances, déménagement…) rend la journée occupée. */
+    fullDayBusy?: boolean;
+};
+
+export type CalendarFreeSlot = { startUtc: string; endUtc: string };
+
+export type CalendarFreeSlotsResult = {
+    slots: CalendarFreeSlot[];
+    consideredParticipants: string[];
+    /** Participants sans partage libre / occupé : leurs disponibilités ne sont pas connues. */
+    notShared: string[];
+};
+
 export type CalendarYear = {
     year: number;
     currency: string | null;

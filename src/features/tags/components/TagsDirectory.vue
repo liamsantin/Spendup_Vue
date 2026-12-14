@@ -9,6 +9,7 @@ import { useTagsStore } from '@/features/tags/stores/tags-store';
 import type { Tag } from '@/features/tags/types';
 import TagListItem from '@/features/tags/components/list/TagListItem.vue';
 import TagFormModal from '@/features/tags/components/modals/TagFormModal.vue';
+import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 
 const props = defineProps<{
     search?: string | null;
@@ -112,6 +113,15 @@ async function confirmDelete() {
 }
 
 defineExpose({ openCreate });
+
+/** « Envoyer à… » (roadmap Échanges, phase 8) : copie remise à un ami ou un membre du foyer. */
+const sendTarget = ref<Tag | null>(null);
+const sendOpen = computed({
+    get: () => !!sendTarget.value,
+    set: (value: boolean) => {
+        if (!value) sendTarget.value = null;
+    }
+});
 </script>
 
 <template>
@@ -143,11 +153,13 @@ defineExpose({ openCreate });
                 :acting="store.acting"
                 @edit="openEdit"
                 @delete="requestDelete"
+                @send="sendTarget = $event"
             />
         </div>
 
         <TagFormModal v-model="createOpen" />
         <TagFormModal v-model="editOpen" :tag="editTarget" />
+        <ExchangeSendModal v-if="sendTarget" v-model="sendOpen" :tags="[sendTarget.publicId]" />
 
         <AppConfirmationModal
             v-model="deleteOpen"

@@ -26,7 +26,8 @@ import {
     parseContractChangedPayload,
     parsePersonalLoanChangedPayload,
     parseSharedDebtChangedPayload,
-    parseExchangeChangedPayload
+    parseExchangeChangedPayload,
+    parseCalendarRsvpChangedPayload
 } from '@/features/notifications/normalize';
 import type {
     AppNotification,
@@ -49,7 +50,8 @@ import type {
     ContractChangedPayload,
     PersonalLoanChangedPayload,
     SharedDebtChangedPayload,
-    ExchangeChangedPayload
+    ExchangeChangedPayload,
+    CalendarRsvpChangedPayload
 } from '@/features/notifications/types';
 import type { NotificationsState } from '@/features/notifications/stores/internal/notifications-state';
 import type { NotificationsNative } from '@/features/notifications/stores/internal/notifications-native';
@@ -92,6 +94,7 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         personalLoanChangeListeners,
         sharedDebtChangeListeners,
         exchangeChangeListeners,
+        calendarRsvpListeners,
         applyUnreadCount,
         upsertItem
     } = state;
@@ -239,6 +242,20 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         const parsed = parseExchangeChangedPayload(payload);
         if (!parsed) return;
         exchangeChangeListeners.forEach((listener) => listener(parsed));
+    }
+
+    /** Live : réponse d'un invité à un événement (liste des participants ouverte). */
+    function onCalendarRsvpChanged(payload: CalendarRsvpChangedPayload) {
+        const parsed = parseCalendarRsvpChangedPayload(payload);
+        if (!parsed) return;
+        calendarRsvpListeners.forEach((listener) => listener(parsed));
+    }
+
+    function subscribeToCalendarRsvpChanged(listener: (payload: CalendarRsvpChangedPayload) => void) {
+        calendarRsvpListeners.add(listener);
+        return () => {
+            calendarRsvpListeners.delete(listener);
+        };
     }
 
     /**
@@ -511,6 +528,7 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
             onPersonalLoanChanged,
             onSharedDebtChanged,
             onExchangeChanged,
+            onCalendarRsvpChanged,
             onInboxCleared,
             onSessionEnded: (payload) => onSessionEnded(payload),
             onReconnected,
@@ -562,6 +580,7 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         subscribeToPersonalLoanChanged,
         subscribeToSharedDebtChanged,
         subscribeToExchangeChanged,
+        subscribeToCalendarRsvpChanged,
         subscribeToResync,
         dispatchLocalAccountChanged
     };

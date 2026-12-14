@@ -5,7 +5,7 @@
  */
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { PencilIcon, PlayerPlayIcon, TrashIcon } from 'vue-tabler-icons';
+import { PencilIcon, PlayerPlayIcon, SendIcon, TrashIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
@@ -16,10 +16,20 @@ import { matchesRuleSearch } from '@/features/categorization-rules/payload';
 import type { CategorizationRule } from '@/features/categorization-rules/types';
 import RuleApplyModal from '@/features/categorization-rules/components/RuleApplyModal.vue';
 import RuleFormModal from '@/features/categorization-rules/components/RuleFormModal.vue';
+import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 
 const props = defineProps<{
     search?: string | null;
 }>();
+
+/** « Envoyer à… » (roadmap Échanges, phase 8) : copie remise à un ami ou un membre du foyer. */
+const sendTarget = ref<CategorizationRule | null>(null);
+const sendOpen = computed({
+    get: () => !!sendTarget.value,
+    set: (value: boolean) => {
+        if (!value) sendTarget.value = null;
+    }
+});
 
 const emit = defineEmits<{
     loaded: [count: number];
@@ -174,6 +184,17 @@ defineExpose({
                         <PlayerPlayIcon :size="16" stroke-width="1.6" />
                     </button>
                     <button
+                        v-if="rule.categoryPublicId"
+                        type="button"
+                        class="su-orb"
+                        :disabled="acting"
+                        :aria-label="t('exchanges.send.sendTo')"
+                        data-test="rule-send"
+                        @click="sendTarget = rule"
+                    >
+                        <SendIcon :size="16" stroke-width="1.6" />
+                    </button>
+                    <button
                         type="button"
                         class="su-orb"
                         :disabled="acting"
@@ -198,6 +219,7 @@ defineExpose({
         <RuleFormModal v-model="createOpen" @saved="load" />
         <RuleFormModal v-model="editOpen" :rule="editTarget" @saved="load" />
         <RuleApplyModal v-model="applyOpen" :rule="applyTarget" />
+        <ExchangeSendModal v-if="sendTarget" v-model="sendOpen" :rules="[sendTarget.publicId]" />
 
         <AppConfirmationModal
             v-model="deleteOpen"

@@ -4,7 +4,7 @@
  */
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { PencilIcon, TrashIcon } from 'vue-tabler-icons';
+import { PencilIcon, SendIcon, TrashIcon } from 'vue-tabler-icons';
 import type { Tag } from '@/features/tags/types';
 
 const props = defineProps<{
@@ -15,6 +15,7 @@ const props = defineProps<{
 const emit = defineEmits<{
     edit: [tag: Tag];
     delete: [tag: Tag];
+    send: [tag: Tag];
 }>();
 
 const { t } = useI18n();
@@ -46,6 +47,16 @@ function onActivate(event: MouseEvent) {
         </p>
         <span class="tag-row__usage">{{ usageText }}</span>
         <div class="tag-row__actions">
+            <button
+                type="button"
+                class="su-orb"
+                :disabled="acting"
+                :aria-label="t('exchanges.send.sendTo')"
+                data-test="tag-send"
+                @click.stop="emit('send', tag)"
+            >
+                <SendIcon :size="16" stroke-width="1.6" />
+            </button>
             <button
                 type="button"
                 class="su-orb"

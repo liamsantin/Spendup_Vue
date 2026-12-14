@@ -3228,6 +3228,8 @@
                 "merchant": "commerçant {name}",
                 "category": "catégorie {name}",
                 "paymentMethod": "moyen {name}",
+                "vat": "TVA {rate} % {amount}",
+                "share": "Partager ce ticket : dette partagée de {amount} (moitié)",
                 "mismatch": "Le justificatif ne concorde pas avec la transaction enregistrée : {values}.",
                 "found": "Lu sur le ticket : {values}.",
                 "amount": "montant {amount}",
@@ -5210,7 +5212,49 @@
             "searchMine": "Rechercher une de vos banques…"
         }
     },
+    "calendarGuestPage": {
+        "pollTitle": "Sondage de dates",
+        "pollHint": "Indiquez vos disponibilités pour chaque créneau proposé.",
+        "title": "Invitation",
+        "from": "{name} vous invite",
+        "when": "Quand : {when}",
+        "where": "Où : {where}",
+        "recurring": "Événement répété : votre réponse vaut pour toutes les dates.",
+        "canceled": "Cet événement a été annulé.",
+        "respond": "Votre réponse",
+        "saved": "Réponse enregistrée. L’organisateur est prévenu.",
+        "missing": "Lien d’invitation incomplet. Ouvrez à nouveau le lien reçu par e-mail.",
+        "privacy": "Spendup n’utilise votre adresse que pour cette invitation ; vous n’avez pas besoin de compte."
+    },
     "calendarPage": {
+        "poll": {
+            "title": "Sondage de dates",
+            "hint": "Proposez plusieurs créneaux à vos invités ; chacun indique ses disponibilités, puis vous retenez le meilleur.",
+            "start": "Proposer des dates",
+            "editHint": "De {min} à {max} créneaux.",
+            "date": "Date",
+            "startTime": "Début",
+            "end": "Fin",
+            "removeSlot": "Retirer ce créneau",
+            "addSlot": "Ajouter un créneau",
+            "cancel": "Annuler",
+            "save": "Envoyer le sondage",
+            "counts": "{yes} oui · {maybe} peut-être · {no} non",
+            "choose": "Retenir ce créneau",
+            "yourAnswer": "Votre disponibilité",
+            "edit": "Modifier les créneaux",
+            "abandon": "Abandonner le sondage",
+            "answer": {
+                "oui": "Oui",
+                "peutEtre": "Peut-être",
+                "non": "Non"
+            }
+        },
+        "natural": {
+            "label": "Saisie rapide",
+            "placeholder": "Ex. « Dîner chez Léa demain 19h30 » puis Entrée",
+            "miss": "Aucun jour ni heure reconnu : seul le titre a été repris."
+        },
         "split": {
             "title": "Partage des frais",
             "alone": "Invitez des participants pour partager les frais.",
@@ -5257,6 +5301,11 @@
             "link": "Lier"
         },
         "guests": {
+            "byEmail": "par e-mail",
+            "email": "Ou inviter par e-mail (sans compte Spendup)",
+            "emailPlaceholder": "prenom@exemple.ch",
+            "emailHint": "La personne reçoit un e-mail avec le fichier de l’événement et un lien pour répondre. Son adresse ne sert qu’à cette invitation.",
+            "inviteEmail": "Envoyer l’invitation",
             "title": "Invités",
             "summary": "{accepted} oui · {maybe} peut-être · {pending} en attente",
             "respond": "Votre réponse",
@@ -5266,6 +5315,13 @@
             "pick": "Inviter un ami ou un proche",
             "noFriends": "Aucun ami disponible.",
             "addFriends": "Ajouter des amis",
+            "slots": {
+                "fullDayBusy": "Compter les journées entières comme occupées",
+                "title": "Créneau commun",
+                "find": "Trouver un créneau commun avec les invités",
+                "none": "Aucun créneau libre pour tous dans les deux semaines.",
+                "notShared": "Disponibilités inconnues (pas de partage libre / occupé) : {names}."
+            },
             "message": "Message (facultatif)",
             "invite": "Inviter",
             "status": {
@@ -5286,6 +5342,9 @@
             "open": "Voir"
         },
         "sharing": {
+            "ownedBy": "calendrier de {name}",
+            "color": "Couleur de « {name} »",
+            "familyOwnPrefs": "Couleur et affichage propres à vous",
             "title": "Partage",
             "hint": "Partagez un calendrier avec un ami ou avec votre famille, et gérez les calendriers qu'on vous partage. Les calendriers Famille sont visibles de tous les membres.",
             "none": "Partagé avec personne.",
@@ -5326,6 +5385,12 @@
             "year": "Année"
         },
         "year": {
+            "amounts": {
+                "label": "Montants affichés",
+                "all": "Prévus et réels",
+                "planned": "Prévus seulement",
+                "actual": "Réels seulement"
+            },
             "totalOut": "Sorties de l’année",
             "totalIn": "Entrées",
             "byCount": "Intensité selon le nombre d’éléments (aucun montant).",
@@ -5422,6 +5487,9 @@
                 "failed": "L'action n'a pas abouti. Réessayez."
             },
             "lines": {
+                "extraCategories": "Autres catégories (Ctrl pour en choisir plusieurs)",
+                "threshold": "Seuil d’alerte (%)",
+                "thresholdShort": "alerte à {value} %",
                 "title": "Postes",
                 "hint": "Répartissez le budget par poste (transport, logement, repas…) pour suivre le prévu et le réel de chacun.",
                 "label": "Poste",
@@ -5495,6 +5563,12 @@
                 "error": "Opération impossible."
             },
             "feeds": {
+                "pastLabel": "Jours passés inclus",
+                "futureLabel": "Jours à venir inclus",
+                "pastDays": "{n} j passés",
+                "futureDays": "{n} j à venir",
+                "revokedTitle": "Flux révoqués ({n})",
+                "revokedAt": "Révoqué le {date}",
                 "title": "Flux d’abonnement",
                 "hint": "Affichez votre calendrier Spendup dans Google Agenda, Outlook ou Apple Calendrier. L’adresse d’un flux est secrète : toute personne qui la connaît voit son contenu. Révoquez-la en cas de doute.",
                 "name": "Nom du flux",
@@ -5565,6 +5639,11 @@
             "displayMode": "Affichage",
             "displayModes": { "detailed": "Détaillé", "dailyTotal": "Total par jour", "markerOnly": "Marqueur seul" },
             "reminderSource": { "label": "Rappel", "none": "Aucun rappel", "days": "Le jour même | La veille | {n} jours avant" },
+            "sourceFamily": "Partager avec la famille",
+            "sourcePreview": {
+                "button": "Aperçu des {n} prochains jours",
+                "count": "Aucun élément | Un élément | {n} éléments"
+            },
             "sourceFilters": {
                 "accounts": "Comptes",
                 "allAccounts": "Tous les comptes",
@@ -5641,6 +5720,7 @@
             "weekNumber": "Semaine {week}"
         },
         "form": {
+            "files": "Pièces jointes (billets, réservations) — visibles par vous seul",
             "exportIcs": "Exporter (.ics)",
             "createTitle": "Nouvel événement",
             "editTitle": "Modifier l’événement",
@@ -6276,6 +6356,8 @@
                 "total": "net {amount}",
                 "positions": "aucune position | 1 position | position choisie parmi {n} (choisissez d’abord l’instrument pour en lire une autre)",
                 "unknownInstrument": "instrument introuvable : créez-le avec cet ISIN",
+                "batch": "Créer les {n} positions reconnues (dépôt)",
+                "batchFailed": "{done} sur {total} positions créées, puis erreur : {error}",
                 "feesNote": "Frais lus sur l’avis : {amount}"
             }
         },
@@ -7645,6 +7727,7 @@
             "cancelEdit": "Annuler",
             "update": "Enregistrer les modifications",
             "pick": "Paiement à rapprocher",
+            "pickRefund": "Remboursement reçu",
             "link": "Rapprocher",
             "unlink": "Retirer",
             "settleSuggested": "Les paiements rapprochés couvrent le solde : vous pouvez marquer le dossier comme soldé.",
@@ -7697,6 +7780,7 @@
             "remove": "Supprimer",
             "invalid": "Indiquez une échéance et un montant supérieur à zéro.",
             "pick": "Paiement à rapprocher",
+            "proposed": "Proposé : même montant, date proche de l’échéance. Vérifiez puis rapprochez.",
             "link": "Rapprocher",
             "unlink": "Retirer",
             "markPaid": "Marquer comme payée",
@@ -8488,6 +8572,8 @@
             "fromPath": "Créer « {path} » dans mon plan",
             "reviewTitle": "Revoir le modèle de budget",
             "reviewHint": "Choisissez pour chaque budget sa catégorie, son montant et sa devise, ou décochez-le. Rien n’est créé avant de valider.",
+            "start": "Début",
+            "conflict": "Un budget « {name} » existe déjà pour cette catégorie, cette période et ce début : changez la date de début, la catégorie, ou ne créez pas cette ligne.",
             "create": "Créer « {name} »",
             "category": "Catégorie",
             "limit": "Montant",
@@ -8593,6 +8679,7 @@
             "noRecipient": "Aucun ami ni membre du foyer à qui envoyer.",
             "file": "Fichier",
             "fileFixed": "Fichier : {name}",
+            "sendTo": "Envoyer à…",
             "noFile": "Aucun fichier à envoyer. Les fichiers du Coffre et ceux gardés sur l’appareil ne partent pas.",
             "note": "Note (facultative)",
             "warning": "Une copie sera remise. Vous ne pourrez pas la reprendre une fois acceptée.",
@@ -8754,6 +8841,7 @@
             "noAccount": "Aucun compte personnel : créez-en un d’abord.",
             "start": "Première échéance",
             "startHint": "Laissée vide : la prochaine échéance de l’expéditeur, sinon aujourd’hui.",
+            "currencyMismatch": "Ce compte est en {accountCurrency} : le montant de {amount} {currency} sera repris tel quel, sans conversion. Vérifiez-le après l’acceptation.",
             "submit": "Ajouter la charge"
         },
         "expenseShare": {

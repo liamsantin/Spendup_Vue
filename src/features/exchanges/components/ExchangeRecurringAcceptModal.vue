@@ -24,7 +24,7 @@ const open = computed({
     get: () => props.modelValue,
     set: (value: boolean) => emit('update:modelValue', value)
 });
-const accountItems = ref<{ title: string; value: string }[]>([]);
+const accountItems = ref<{ title: string; value: string; currency: string }[]>([]);
 const accountPublicId = ref('');
 const startDate = ref('');
 const loading = ref(false);
@@ -46,9 +46,19 @@ watch(
         loading.value = true;
         try {
             const list = await accountsApi.list();
-            const personal = (list.items ?? []).filter((account) => !account.isFamily);
-            accountItems.value = personal.map((account) => ({ title: `${account.name} · ${account.currency}`, value: account.publicId }));
-            accountPublicId.value = personal.length === 1 ? personal[0]!.publicId : '';
+            const currency = props.entry.recurringExpense.currency;
+            // comptes dans la devise de la charge d'abord : l'API reprend le montant tel quel, sans conversion
+            const personal = (list.items ?? [])
+                .filter((account) => !account.isFamily)
+                .sort((a, b) => Number(b.currency === currency) - Number(a.currency === currency));
+            accountItems.value = personal.map((account) => ({
+                title: `${account.name} · ${account.currency}`,
+                value: account.publicId,
+                currency: account.currency
+            }));
+            const sameCurrency = personal.filter((account) => account.currency === currency);
+            accountPublicId.value =
+                personal.length === 1 ? personal[0]!.publicId : sameCurrency.length === 1 ? sameCurrency[0]!.publicId : '';
         } catch (e) {
             error.value = getErrorMessage(e);
         } finally {
@@ -57,6 +67,13 @@ watch(
     },
     { immediate: true }
 );
+
+/** Devise du compte choisi quand elle diffère de celle de la charge (montant repris tel quel). */
+const currencyMismatch = computed(() => {
+    const expense = props.entry?.recurringExpense;
+    const account = accountItems.value.find((item) => item.value === accountPublicId.value);
+    return expense && account && account.currency !== expense.currency ? account.currency : null;
+});
 
 const canAccept = computed(() => !!accountPublicId.value && !props.acting && !loading.value);
 
@@ -80,6 +97,20 @@ function onAccept() {
                 hide-details="auto"
             />
             <p v-if="!loading && !accountItems.length" class="recurring-accept__hint">{{ t('exchanges.recurring.noAccount') }}</p>
+            <p
+                v-if="currencyMismatch && entry?.recurringExpense"
+                class="recurring-accept__warning"
+                role="alert"
+                data-test="recurring-currency-warning"
+            >
+                {{
+                    t('exchanges.recurring.currencyMismatch', {
+                        amount: entry.recurringExpense.plannedAmount,
+                        currency: entry.recurringExpense.currency,
+                        accountCurrency: currencyMismatch
+                    })
+                }}
+            </p>
             <div>
                 <label class="recurring-accept__label" for="exchange-recurring-start">{{ t('exchanges.recurring.start') }}</label>
                 <input id="exchange-recurring-start" v-model="startDate" class="recurring-accept__date" type="date" />
@@ -111,6 +142,12 @@ function onAccept() {
     display: block;
     margin-bottom: 4px;
     font-size: 0.9rem;
+}
+
+.recurring-accept__warning {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--orange, #b26a00);
 }
 
 .recurring-accept__date {

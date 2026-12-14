@@ -52,3 +52,13 @@ export function receiptSplitRows(lines: ReceiptLine[], total: number | null): Sp
     if (sum !== Math.round(Math.abs(total) * 100)) return [];
     return lines.map((line) => ({ categoryPublicId: '', amount: line.amount.toFixed(2), note: line.label.slice(0, SPLIT_NOTE_MAX) }));
 }
+
+/**
+ * Dette partagée proposée depuis un ticket lu (lot 4, phase 3) : la part de l'autre personne, à parts égales entre
+ * `people` personnes (deux par défaut), au centime ; le montant reste modifiable dans le formulaire. `null` sans montant.
+ */
+export function receiptSharedDebtAmount(total: number | null, people = 2): number | null {
+    if (total === null || !(Math.abs(total) > 0) || people < 2) return null;
+    const cents = Math.round(Math.abs(total) * 100);
+    return Math.round((cents * (people - 1)) / people) / 100;
+}

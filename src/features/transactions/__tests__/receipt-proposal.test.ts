@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { receiptMismatch, receiptPaymentMethod, receiptSplitRows } from '@/features/transactions/receipt-proposal';
+import { receiptMismatch, receiptPaymentMethod, receiptSharedDebtAmount, receiptSplitRows } from '@/features/transactions/receipt-proposal';
 import type { PaymentMethod } from '@/features/payment-methods/types';
 
 function method(publicId: string, type: PaymentMethod['type'], partial: Partial<PaymentMethod> = {}): PaymentMethod {
@@ -54,5 +54,15 @@ describe('décompte de prestations', () => {
             ['A', []]
         ]);
         expect(withStatementInvoice(candidates, null)).toBe(candidates);
+    });
+});
+
+describe('dette partagée proposée depuis un ticket (lot 4, phase 3)', () => {
+    it('part de l’autre personne au centime, rien sans montant', () => {
+        expect(receiptSharedDebtAmount(-45.1)).toBe(22.55);
+        expect(receiptSharedDebtAmount(10.01)).toBe(5.01);
+        expect(receiptSharedDebtAmount(90, 3)).toBe(60);
+        expect(receiptSharedDebtAmount(null)).toBeNull();
+        expect(receiptSharedDebtAmount(0)).toBeNull();
     });
 });

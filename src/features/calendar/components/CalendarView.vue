@@ -36,13 +36,16 @@ import { useCalendarOccurrences } from '@/features/calendar/composables/useCalen
 import { useCalendarPreferences } from '@/features/calendar/composables/useCalendarPreferences';
 import { addDaysYmd, monthGrid, parseYmd, visibleDays, weekDays, ymdOf } from '@/features/calendar/dates';
 import {
+    CALENDAR_LAYER_KEYS,
     EVENTS_LAYER,
     countByLayer,
     filterByLayers,
     loadSeenSources,
     newSourceKeys,
     saveSeenSources,
-    takeLegacyHiddenLayers
+    takeLegacyHiddenLayers,
+    yearLayersParam,
+    type YearAmounts
 } from '@/features/calendar/layers';
 import { groupByDay } from '@/features/calendar/occurrences';
 import { buildUpdateEventPayload, eventToFormFields, occurrenceStartOf } from '@/features/calendar/payload';
@@ -255,6 +258,7 @@ void userSettings
 const yearData = ref<CalendarYear | null>(null);
 const yearLoading = ref(false);
 const yearError = ref(false);
+const yearAmounts = ref<YearAmounts>('all');
 let yearSeq = 0;
 
 async function loadYear() {
@@ -263,7 +267,12 @@ async function loadYear() {
     yearLoading.value = true;
     yearError.value = false;
     try {
-        const data = await calendarApi.year(year.value);
+        // filtres de couches appliqués aussi à la carte de chaleur (calculée par l'API) ; tout masqué : année vide
+        const layers = yearLayersParam(layerKeys.value ?? [...CALENDAR_LAYER_KEYS], hiddenLayers.value, yearAmounts.value);
+        const data =
+            layers === ''
+                ? { year: year.value, currency: null, maxOutgoing: 0, otherCurrencies: [], days: [] }
+                : await calendarApi.year(year.value, layers);
         if (ticket === yearSeq) yearData.value = data;
     } catch {
         if (ticket === yearSeq) {
@@ -274,7 +283,7 @@ async function loadYear() {
         if (ticket === yearSeq) yearLoading.value = false;
     }
 }
-watch([view, year], () => void loadYear(), { immediate: true });
+watch([view, year, hiddenLayers, yearAmounts], () => void loadYear(), { immediate: true });
 
 function openMonth(monthIndex: number) {
     selected.value = ymdOf(new Date(year.value, monthIndex, 1));
@@ -771,8 +780,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
                 :today="todayYmd"
                 :week-starts-on="weekStartsOn"
                 :label="title"
+                :amounts="yearAmounts"
                 @day="openDay"
                 @month="openMonth"
+                @update:amounts="yearAmounts = $event"
             />
 
             <CalendarAgendaList

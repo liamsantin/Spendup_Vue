@@ -25,6 +25,28 @@ export function filterByLayers(items: readonly CalendarOccurrence[], hidden: Rea
     return items.filter((occurrence) => !hidden.has(layerOf(occurrence)));
 }
 
+/**
+ * Couches visibles à transmettre à une vue calculée par l'API (vue Année) : `undefined` quand rien n'est masqué
+ * (toutes les couches), sinon la liste des clés connues non masquées (une clé inconnue de l'API est ignorée par elle).
+ */
+export function visibleLayersParam(keys: readonly string[], hidden: ReadonlySet<string>): string | undefined {
+    if (hidden.size === 0) return undefined;
+    return keys.filter((key) => !hidden.has(key)).join(',');
+}
+
+/** Montants de la vue Année : tout, prévus seulement (échéances, sans les transactions), réels seulement (transactions). */
+export const YEAR_AMOUNTS = ['all', 'planned', 'actual'] as const;
+export type YearAmounts = (typeof YEAR_AMOUNTS)[number];
+
+/** Couches de la vue Année selon les filtres et le choix des montants ; undefined = toutes, '' = aucune. */
+export function yearLayersParam(keys: readonly string[], hidden: ReadonlySet<string>, amounts: YearAmounts): string | undefined {
+    if (amounts === 'all') return visibleLayersParam(keys, hidden);
+    const visible = keys.filter((key) => !hidden.has(key));
+    return (amounts === 'actual' ? visible.filter((key) => key === 'transactions') : visible.filter((key) => key !== 'transactions')).join(
+        ','
+    );
+}
+
 /** Nombre d'occurrences par couche (toutes les couches connues, à 0 si vides). */
 export function countByLayer(items: readonly CalendarOccurrence[]): Map<string, number> {
     const counts = new Map<string, number>(CALENDAR_LAYER_KEYS.map((key) => [key, 0]));

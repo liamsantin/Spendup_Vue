@@ -16,7 +16,7 @@ export function isPdfFileName(name: string): boolean {
 }
 
 /** Mapping du CSV fabriqué : colonnes par index, dates ISO, point décimal, montant déjà signé. */
-export function pdfStatementMapping(withBalance: boolean): ImportMapping {
+export function pdfStatementMapping(withBalance: boolean, withCurrency = false): ImportMapping {
     return {
         separator: ';',
         headerRow: 1,
@@ -31,7 +31,7 @@ export function pdfStatementMapping(withBalance: boolean): ImportMapping {
             valueDate: null,
             debit: null,
             credit: null,
-            currency: null,
+            currency: withCurrency ? (withBalance ? '#4' : '#3') : null,
             category: null,
             tier: null,
             paymentMethod: null
@@ -45,13 +45,19 @@ function csvField(value: string): string {
     return /[;"]/.test(flat) ? `"${flat.replace(/"/g, '""')}"` : flat;
 }
 
-/** Texte CSV des opérations lues (`date;label;amount[;balance]`). */
+/**
+ * Texte CSV des opérations lues (`date;label;amount[;balance][;currency]`). La devise n'est écrite que si au moins une
+ * ligne en porte une : la revue d'import signale alors une ligne dans une autre devise que le compte.
+ */
 export function pdfStatementCsvText(reading: StatementReading): string {
     const withBalance = reading.rows.some((row) => row.balance !== null);
-    const lines = [withBalance ? 'date;label;amount;balance' : 'date;label;amount'];
+    const withCurrency = reading.rows.some((row) => !!row.currency);
+    const header = ['date', 'label', 'amount', ...(withBalance ? ['balance'] : []), ...(withCurrency ? ['currency'] : [])];
+    const lines = [header.join(';')];
     for (const row of reading.rows) {
         const fields = [row.date, csvField(row.label), row.amount.toFixed(2)];
         if (withBalance) fields.push(row.balance === null ? '' : row.balance.toFixed(2));
+        if (withCurrency) fields.push(row.currency ?? '');
         lines.push(fields.join(';'));
     }
     return lines.join('\r\n') + '\r\n';
@@ -60,7 +66,8 @@ export function pdfStatementCsvText(reading: StatementReading): string {
 /** Le CSV fabriqué comme fichier d'import (même nom que le PDF, extension `.csv`) et son mapping. */
 export function pdfStatementImportFile(reading: StatementReading, pdfName: string): { file: File; mapping: ImportMapping } {
     const withBalance = reading.rows.some((row) => row.balance !== null);
+    const withCurrency = reading.rows.some((row) => !!row.currency);
     const base = pdfName.trim().replace(/\.pdf$/i, '') || 'releve';
     const file = new File(['﻿' + pdfStatementCsvText(reading)], `${base}.csv`, { type: 'text/csv' });
-    return { file, mapping: pdfStatementMapping(withBalance) };
+    return { file, mapping: pdfStatementMapping(withBalance, withCurrency) };
 }

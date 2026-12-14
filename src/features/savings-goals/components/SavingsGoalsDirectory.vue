@@ -11,6 +11,7 @@ import { useSavingsGoalsStore } from '@/features/savings-goals/stores/savings-go
 import { SAVINGS_GOAL_NAME_MAX, type SavingsGoal, type SavingsGoalStatus } from '@/features/savings-goals/types';
 import SavingsGoalListItem from '@/features/savings-goals/components/list/SavingsGoalListItem.vue';
 import SavingsGoalFormModal from '@/features/savings-goals/components/modals/SavingsGoalFormModal.vue';
+import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 
 const { t } = useI18n();
@@ -177,6 +178,15 @@ async function confirmDelete() {
         localError.value = getErrorMessage(e);
     }
 }
+
+/** « Envoyer à… » (roadmap Échanges, phase 8) : copie remise à un ami ou un membre du foyer. */
+const sendTarget = ref<SavingsGoal | null>(null);
+const sendOpen = computed({
+    get: () => !!sendTarget.value,
+    set: (value: boolean) => {
+        if (!value) sendTarget.value = null;
+    }
+});
 </script>
 
 <template>
@@ -216,12 +226,14 @@ async function confirmDelete() {
                     @open="openDetail"
                     @edit="editTarget = $event"
                     @delete="requestDelete"
+                    @send="sendTarget = $event"
                 />
             </div>
         </div>
 
         <SavingsGoalFormModal v-model="createOpen" />
         <SavingsGoalFormModal v-model="editOpen" :savings-goal="editTarget" />
+        <ExchangeSendModal v-if="sendTarget" v-model="sendOpen" :savings-goal="{ publicId: sendTarget.publicId, name: sendTarget.name }" />
 
         <AppConfirmationModal
             v-model="deleteOpen"

@@ -5,7 +5,7 @@
  */
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { DotsIcon, PencilIcon, TrashIcon } from 'vue-tabler-icons';
+import { DotsIcon, PencilIcon, SendIcon, TrashIcon } from 'vue-tabler-icons';
 import { formatCalendarDate, formatPercentReached, formatSavingsGoalAmount, savingsGoalBarWidth } from '@/features/savings-goals/format';
 import type { SavingsGoal } from '@/features/savings-goals/types';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
@@ -19,6 +19,7 @@ const emit = defineEmits<{
     open: [goal: SavingsGoal];
     edit: [goal: SavingsGoal];
     delete: [goal: SavingsGoal];
+    send: [goal: SavingsGoal];
 }>();
 
 const { t, locale } = useI18n();
@@ -89,6 +90,16 @@ function onActivate(event: MouseEvent) {
                         <button type="button" class="su-menu-item" :disabled="acting" @click="emit('edit', savingsGoal)">
                             <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('savingsGoalsPage.actions.edit') }}</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="su-menu-item"
+                            :disabled="acting"
+                            data-test="goal-send"
+                            @click="emit('send', savingsGoal)"
+                        >
+                            <span class="su-menu-item__icon"><SendIcon :size="18" stroke-width="1.6" /></span>
+                            <span class="su-menu-item__title">{{ t('exchanges.send.sendTo') }}</span>
                         </button>
                         <button
                             type="button"

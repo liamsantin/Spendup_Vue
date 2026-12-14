@@ -5,7 +5,7 @@
  */
 import { computed, toRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { DotsVerticalIcon, MinusIcon, PaperclipIcon, PencilIcon, PlusIcon, TrashIcon, UnlinkIcon } from 'vue-tabler-icons';
+import { DotsVerticalIcon, MinusIcon, PaperclipIcon, PencilIcon, PlusIcon, SendIcon, TrashIcon, UnlinkIcon } from 'vue-tabler-icons';
 import { useRowTap } from '@/components/shared/board/useRowTap';
 import AppCheckbox from '@/components/shared/checkbox/AppCheckbox.vue';
 import { useAssetsStore } from '@/features/assets/stores/assets-store';
@@ -35,6 +35,8 @@ const emit = defineEmits<{
     delete: [transaction: Transaction];
     unlink: [transaction: Transaction];
     envelope: [transaction: Transaction];
+    /** « Partager la dépense » (roadmap Échanges, phase 8) : la personne qui accepte devient débitrice. */
+    share: [transaction: Transaction];
     'update:selected': [value: boolean];
 }>();
 
@@ -162,6 +164,18 @@ function onActivate(event: MouseEvent) {
                 >
                     <PlusIcon v-if="envelopeAction === 'add'" :size="16" stroke-width="1.6" />
                     <MinusIcon v-else :size="16" stroke-width="1.6" />
+                </button>
+                <button
+                    v-if="transaction.type === 'depense' && transaction.amount !== null"
+                    type="button"
+                    class="su-orb"
+                    :disabled="acting"
+                    :aria-label="t('exchanges.send.sendTo')"
+                    :title="t('exchanges.send.sendTo')"
+                    data-test="tx-share"
+                    @click.stop="emit('share', transaction)"
+                >
+                    <SendIcon :size="16" stroke-width="1.6" />
                 </button>
                 <button
                     type="button"
