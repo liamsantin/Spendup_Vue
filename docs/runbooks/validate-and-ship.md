@@ -1,17 +1,18 @@
 # Runbook — validate & ship
 
-> Relu : 2026-12-03
+> Relu : 2026-12-14
 
-| Étape          | Commande                                                                  |
-| -------------- | ------------------------------------------------------------------------- |
-| Tests          | `npm test`                                                                |
-| Qualité locale | `npm run validate` (= typecheck + lint + format:check + test + build)     |
-| Dépendances    | `npm audit --audit-level=high` (haute ou critique : bloquant)             |
-| Pre-commit     | Husky → lint-staged (ESLint + Prettier sur staged)                        |
-| CI             | `.github/workflows/ci.yml` (audit des dépendances, puis validate)         |
-| Déploiement    | `npm run deploy` depuis le poste, sur `master` ([runbook](deploy-web.md)) |
+| Étape          | Commande                                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Tests          | `npm test`                                                                                                         |
+| Bout en bout   | `npm run test:e2e` (Playwright sur la démo, [runbook](e2e-tests.md))                                               |
+| Qualité locale | `npm run validate` (= typecheck + lint + format:check + test + build)                                              |
+| Dépendances    | `npm audit --audit-level=high` (haute ou critique : bloquant)                                                      |
+| Pre-commit     | Husky → lint-staged (ESLint + Prettier sur staged)                                                                 |
+| CI             | `.github/workflows/ci.yml` (audit des dépendances, puis validate ; parcours de bout en bout sur les pull requests) |
+| Déploiement    | `npm run deploy` depuis le poste, sur `master` ([runbook](deploy-web.md))                                          |
 
-Ne pas merger si `validate` ou l’audit échoue. Pas d’API réelle dans les tests unitaires.
+Ne pas merger si `validate`, l’audit ou les parcours de bout en bout échouent. Pas d’API réelle dans les tests unitaires.
 
 Audit en échec : `npm audit fix` (jamais `--force` sans relire ce qu’il change), puis relancer `validate`. Les vulnérabilités modérées ou faibles ne bloquent pas : les suivre, les corriger quand une version compatible sort.
 

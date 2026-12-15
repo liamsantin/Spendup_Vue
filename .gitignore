@@ -32,3 +32,7 @@ Thumbs.db
 
 # Documents personnels de test (ne jamais commiter)
 .private/
+
+# Tests de bout en bout (Playwright)
+test-results/
+playwright-report/

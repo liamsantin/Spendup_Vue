@@ -83,6 +83,11 @@ const isFullscreen = computed(() => smAndDown.value && props.mobileLayout === 'f
 const isSheet = computed(() => smAndDown.value && props.mobileLayout === 'sheet');
 const usePerfectScrollbar = computed(() => props.scrollable && !smAndDown.value);
 const fillConstrainedBody = computed(() => (isFullscreen.value || isSheet.value) && props.fixedHeight);
+/**
+ * Corps défilant nativement (téléphone) : focusable pour défiler au clavier quand le contenu n'a
+ * aucun champ (WCAG 2.1.1, règle axe `scrollable-region-focusable`).
+ */
+const nativeScrollBody = computed(() => smAndDown.value && !fillConstrainedBody.value);
 
 const heightCap = computed(() => {
     const height = typeof props.height === 'number' ? `${props.height}px` : props.height;
@@ -217,8 +222,9 @@ defineExpose({
                 class="app-modal-base__body"
                 :class="{
                     'app-modal-base__body--static': !scrollable && !isFullscreen && !isSheet,
-                    'app-modal-base__body--native': smAndDown && !fillConstrainedBody
+                    'app-modal-base__body--native': nativeScrollBody
                 }"
+                :tabindex="nativeScrollBody ? 0 : undefined"
             >
                 <div class="app-modal-base__body-inner">
                     <slot />
@@ -318,6 +324,11 @@ defineExpose({
 .app-modal-base__body--native {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+}
+
+.app-modal-base__body--native:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .app-modal-base--mobile.app-modal-base--fixed-height .app-modal-base__body-inner,

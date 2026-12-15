@@ -99,6 +99,18 @@ function onPick(value: unknown) {
     menuOpen.value = false;
 }
 
+/**
+ * Props d'activation du menu pour le champ texte (WCAG 4.1.2, règles axe `aria-allowed-attr` et
+ * `aria-valid-attr-value`) : `aria-expanded` n'est pas permis sur un textbox, et `aria-owns` désigne un
+ * menu qui n'existe dans la page qu'ouvert. Le champ annonce le calendrier par `aria-haspopup="dialog"`.
+ */
+function fieldActivatorProps(activatorProps: Record<string, unknown>): Record<string, unknown> {
+    const rest = { ...activatorProps };
+    delete rest['aria-expanded'];
+    if (!menuOpen.value) delete rest['aria-owns'];
+    return rest;
+}
+
 function clear() {
     emit('update:modelValue', null);
 }
@@ -118,7 +130,8 @@ function clear() {
                 :disabled="disabled"
                 :readonly="true"
                 :clearable="clearable && !!modelValue && !disabled && !readonly"
-                v-bind="activatorProps"
+                v-bind="fieldActivatorProps(activatorProps)"
+                aria-haspopup="dialog"
                 @click:clear.stop.prevent="clear"
             >
                 <template #append-inner>

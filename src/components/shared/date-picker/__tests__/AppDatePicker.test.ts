@@ -24,6 +24,27 @@ afterEach(() => {
     i18n.global.locale.value = 'fr';
 });
 
+describe('AppDatePicker — accessibilité', () => {
+    it('annonce le calendrier sans aria-expanded (interdit sur un champ texte) ni aria-owns vers un menu fermé', () => {
+        const wrapper = mount(AppDatePicker, {
+            props: { modelValue: '2026-01-05' },
+            global: {
+                plugins: [vuetify],
+                stubs: {
+                    VMenu: {
+                        template:
+                            "<div><slot name=\"activator\" :props=\"{ 'aria-expanded': 'false', 'aria-haspopup': 'menu', 'aria-owns': 'v-menu-1' }\" /></div>"
+                    }
+                }
+            }
+        });
+        const input = wrapper.find('input');
+        expect(input.attributes('aria-expanded')).toBeUndefined();
+        expect(input.attributes('aria-owns')).toBeUndefined();
+        expect(input.attributes('aria-haspopup')).toBe('dialog');
+    });
+});
+
 describe('AppDatePicker et réglages régionaux', () => {
     it('passe le premier jour de semaine des réglages à Vuetify (ISO 1 = lundi → 1)', () => {
         setDisplayPreferences({ firstDayOfWeek: 1 });

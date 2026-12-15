@@ -19,6 +19,8 @@ export default defineConfig(
             '**/dist/**',
             '**/node_modules/**',
             '**/coverage/**',
+            '**/test-results/**',
+            '**/playwright-report/**',
             '**/_template/**',
             // Artefacts Cargo / Tauri (générés) — ne jamais lint
             '**/src-tauri/target/**',

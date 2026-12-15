@@ -134,6 +134,7 @@ function onCommitted(summary: ImportCommitSummary) {
                     type="button"
                     class="su-btn su-btn--ghost"
                     :disabled="store.acting"
+                    :aria-label="t('importsPage.actions.saveAsTemplate')"
                     @click="templateOpen = true"
                 >
                     <TemplateIcon :size="16" stroke-width="1.6" />
@@ -144,6 +145,7 @@ function onCommitted(summary: ImportCommitSummary) {
                     type="button"
                     class="su-btn su-btn--ghost"
                     :disabled="store.acting"
+                    :aria-label="t('importsPage.actions.cancel')"
                     @click="cancelOpen = true"
                 >
                     <BanIcon :size="16" stroke-width="1.6" />

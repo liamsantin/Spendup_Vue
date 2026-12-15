@@ -310,7 +310,13 @@ function confirmBulk() {
                 </AppDropdownFilter>
                 <v-menu v-model="bulkMenuOpen" location="bottom start" :offset="8">
                     <template #activator="{ props: menuProps }">
-                        <button type="button" class="su-btn" v-bind="menuProps" :disabled="store.acting">
+                        <button
+                            type="button"
+                            class="su-btn"
+                            v-bind="menuProps"
+                            :disabled="store.acting"
+                            :aria-label="t('importsPage.bulk.label')"
+                        >
                             <ChecksIcon :size="16" stroke-width="1.6" />
                             <span class="app-board__label">{{ t('importsPage.bulk.label') }}</span>
                             <ChevronDownIcon :size="14" stroke-width="1.8" />

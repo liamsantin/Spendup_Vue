@@ -12,3 +12,6 @@ public/downloads
 src/features/demo/fixtures
 # Généré par scripts/build-ocr-corpus.mjs
 src/features/ocr/__tests__/corpus
+# Tests de bout en bout (Playwright)
+test-results
+playwright-report
