@@ -13,13 +13,13 @@ Les parcours principaux sont rejoués dans un vrai navigateur (Chromium), sur le
 | Un fichier, une largeur | `npx playwright test imports --project=desktop`               |
 | Voir un échec (trace)   | `npx playwright show-trace test-results/e2e/<test>/trace.zip` |
 
-`npm run test:e2e` construit la démo (`npm run build:demo`), la sert avec `vite preview` sur le port **4310** (en-têtes et CSP de production), puis lance les parcours. Un serveur déjà démarré sur ce port est réutilisé en local. Port occupé ou réservé : `E2E_PORT=4320 npm run test:e2e`.
+`npm run test:e2e` construit la démo (`npm run build:demo`), la sert avec `vite preview` sur le port **4310** (en-têtes et CSP de production), puis lance les parcours. Un serveur déjà démarré sur ce port n'est jamais réutilisé (il servirait un ancien build) : le lancement échoue avec « port already in use ». Port occupé ou réservé : `E2E_PORT=4320 npm run test:e2e`.
 
 ## Ce qui est vérifié
 
 - Deux largeurs (projets Playwright) : `desktop` (1280 px) et `mobile-320` (320 px).
 - Chaque parcours échoue sur une erreur JS ou console (fixture `pageErrors`). Seul l'avertissement `frame-ancestors` de la CSP en `<meta>` est ignoré.
-- `checkA11y()` : audit axe-core WCAG 2.2 A/AA (mêmes règles que `src/test/axe.ts`), **contraste compris** (calculable dans un vrai navigateur, pas sous jsdom).
+- `checkA11y()` : audit axe-core WCAG 2.2 A/AA (mêmes règles que `src/test/axe.ts`), **contraste compris** (calculable dans un vrai navigateur, pas sous jsdom). Il attend d'abord la fin des animations (ouverture des modales), pour ne pas mesurer un texte en plein fondu.
 
 Parcours (`e2e/`) : entrée en démo et tableau de bord, Mon mois (mois précédent/suivant), ajout d'une dépense, import du relevé d'exemple (doublon ignoré, transactions créées), création d'un budget, recherche du header (desktop seulement : pas de champ de recherche sous 600 px).
 

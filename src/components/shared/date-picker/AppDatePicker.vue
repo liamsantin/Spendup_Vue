@@ -5,7 +5,7 @@
  */
 defineOptions({ name: 'AppDatePicker' });
 
-import { computed, ref } from 'vue';
+import { computed, isRef, ref, type ComponentPublicInstance } from 'vue';
 import { CalendarIcon } from 'vue-tabler-icons';
 import { i18n } from '@/plugins/i18n';
 import { isoToVuetifyFirstDayOfWeek, resolveFormatLocale, userFirstDayOfWeek } from '@/features/user-settings/display-preferences';
@@ -100,14 +100,41 @@ function onPick(value: unknown) {
 }
 
 /**
- * Props d'activation du menu pour le champ texte (WCAG 4.1.2, règles axe `aria-allowed-attr` et
- * `aria-valid-attr-value`) : `aria-expanded` n'est pas permis sur un textbox, et `aria-owns` désigne un
- * menu qui n'existe dans la page qu'ouvert. Le champ annonce le calendrier par `aria-haspopup="dialog"`.
+ * Rôle combobox posé sur l'input seul : la prop `role` de Vuetify le recopierait aussi sur le conteneur
+ * du champ, qui n'a ni `aria-expanded` ni `aria-controls`. Vuetify ne repose pas l'attribut ensuite.
+ */
+function applyComboboxRole(field: unknown): void {
+    const root = (field as ComponentPublicInstance | null)?.$el as HTMLElement | undefined;
+    root?.querySelector?.('input')?.setAttribute('role', 'combobox');
+}
+
+/**
+ * Ref de l'activateur : celle de Vuetify (positionnement du menu) est conservée, et le champ reçoit son
+ * rôle dès qu'il existe. Mémorisée pour que Vue ne la rappelle pas à chaque rendu.
+ */
+let forwardedRef: unknown;
+let composedRef: ((field: unknown) => void) | undefined;
+function activatorFieldRef(vuetifyRef: unknown): (field: unknown) => void {
+    if (!composedRef || forwardedRef !== vuetifyRef) {
+        forwardedRef = vuetifyRef;
+        composedRef = (field: unknown) => {
+            if (isRef(vuetifyRef)) vuetifyRef.value = field;
+            else if (typeof vuetifyRef === 'function') vuetifyRef(field);
+            applyComboboxRole(field);
+        };
+    }
+    return composedRef;
+}
+
+/**
+ * Props d'activation du menu pour le champ (WCAG 4.1.2) : le champ est une combobox qui ouvre un calendrier
+ * (`aria-haspopup="dialog"`, `aria-expanded`). `aria-controls` ne désigne le calendrier que lorsqu'il est
+ * dans la page (ouvert) ; `aria-owns` est retiré, il rattacherait le calendrier au champ texte.
  */
 function fieldActivatorProps(activatorProps: Record<string, unknown>): Record<string, unknown> {
-    const rest = { ...activatorProps };
-    delete rest['aria-expanded'];
-    if (!menuOpen.value) delete rest['aria-owns'];
+    const rest: Record<string, unknown> = { ...activatorProps, ref: activatorFieldRef(activatorProps.ref) };
+    delete rest['aria-owns'];
+    if (!menuOpen.value) delete rest['aria-controls'];
     return rest;
 }
 
@@ -140,14 +167,16 @@ function clear() {
             </v-text-field>
         </template>
 
-        <v-date-picker
-            :model-value="pickerValue"
-            :color="color"
-            :min="min"
-            :max="max"
-            :show-adjacent-months="showAdjacentMonths"
-            :first-day-of-week="firstDayOfWeek"
-            @update:model-value="onPick"
-        />
+        <div role="dialog" :aria-label="label || placeholder">
+            <v-date-picker
+                :model-value="pickerValue"
+                :color="color"
+                :min="min"
+                :max="max"
+                :show-adjacent-months="showAdjacentMonths"
+                :first-day-of-week="firstDayOfWeek"
+                @update:model-value="onPick"
+            />
+        </div>
     </v-menu>
 </template>

@@ -33,4 +33,8 @@ test('le relevé d’exemple s’analyse, signale le doublon et crée les transa
     await navigateInApp(page, '/finances/transactions', 'Transactions');
     await expect(page.getByText('Librairie Payot')).toBeVisible();
     await expect(page.getByText('Café de la Gare')).toHaveCount(1);
+
+    // L'historique reste cohérent après la navigation interne : retour à l'import validé.
+    await page.goBack();
+    await expect(page.getByRole('heading', { level: 1, name: 'releve-exemple.csv' })).toBeVisible();
 });

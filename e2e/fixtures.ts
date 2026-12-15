@@ -32,6 +32,7 @@ export const test = base.extend<Fixtures>({
     ],
     checkA11y: async ({ page }, use) => {
         await use(async (include?: string) => {
+            await waitForAnimations(page);
             let builder = new AxeBuilder({ page }).withTags(AXE_TAGS);
             if (include) builder = builder.include(include);
             const { violations } = await builder.analyze();
@@ -45,6 +46,22 @@ export const test = base.extend<Fixtures>({
 
 export { expect };
 
+/**
+ * Attend la fin des animations et transitions finies (ouverture des modales, fondus) : pendant un fondu,
+ * axe mesurerait le contraste sur un texte encore à moitié transparent. Les animations sans fin (chargement)
+ * sont ignorées.
+ */
+async function waitForAnimations(page: Page): Promise<void> {
+    await page.evaluate(() =>
+        Promise.all(
+            document
+                .getAnimations()
+                .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+                .map((animation) => animation.finished.catch(() => undefined))
+        )
+    );
+}
+
 /** Ouvre une page de la démo et attend son titre principal. */
 export async function openDemoPage(page: Page, path: string, heading: string | RegExp): Promise<void> {
     await page.goto(path);
@@ -53,12 +70,13 @@ export async function openDemoPage(page: Page, path: string, heading: string | R
 
 /**
  * Navigation interne sans recharger la page : un rechargement remet la démo à zéro
- * (les données créées pendant le parcours seraient perdues).
+ * (les données créées pendant le parcours seraient perdues). L'entrée d'historique est poussée sans état :
+ * vue-router reconstruit alors le sien pour la nouvelle adresse (retour arrière cohérent).
  */
 export async function navigateInApp(page: Page, path: string, heading: string | RegExp): Promise<void> {
     await page.evaluate((target) => {
-        window.history.pushState(window.history.state, '', target);
-        window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+        window.history.pushState(null, '', target);
+        window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
     }, path);
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
 }

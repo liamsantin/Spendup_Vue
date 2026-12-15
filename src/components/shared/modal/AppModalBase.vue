@@ -10,7 +10,7 @@
  */
 defineOptions({ name: 'AppModalBase' });
 
-import { computed, nextTick, ref, useId } from 'vue';
+import { computed, nextTick, ref, useId, watch } from 'vue';
 import { XIcon } from 'vue-tabler-icons';
 import { useI18n } from 'vue-i18n';
 import { useDisplay } from 'vuetify';
@@ -83,11 +83,29 @@ const isFullscreen = computed(() => smAndDown.value && props.mobileLayout === 'f
 const isSheet = computed(() => smAndDown.value && props.mobileLayout === 'sheet');
 const usePerfectScrollbar = computed(() => props.scrollable && !smAndDown.value);
 const fillConstrainedBody = computed(() => (isFullscreen.value || isSheet.value) && props.fixedHeight);
-/**
- * Corps défilant nativement (téléphone) : focusable pour défiler au clavier quand le contenu n'a
- * aucun champ (WCAG 2.1.1, règle axe `scrollable-region-focusable`).
- */
+/** Corps défilant nativement (téléphone). */
 const nativeScrollBody = computed(() => smAndDown.value && !fillConstrainedBody.value);
+
+/**
+ * Corps natif qui déborde : il devient atteignable au clavier pour défiler (WCAG 2.1.1, règle axe
+ * `scrollable-region-focusable`), nommé par le titre. Un corps qui ne défile pas n'ajoute aucun arrêt de tabulation.
+ */
+const nativeBodyRef = ref<HTMLElement | null>(null);
+const nativeBodyScrolls = ref(false);
+const keyboardScrollBody = computed(() => nativeScrollBody.value && nativeBodyScrolls.value);
+
+watch(nativeBodyRef, (el, _previous, onCleanup) => {
+    nativeBodyScrolls.value = false;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const measure = () => {
+        nativeBodyScrolls.value = el.scrollHeight > el.clientHeight + 1;
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    measure();
+    onCleanup(() => observer.disconnect());
+});
 
 const heightCap = computed(() => {
     const height = typeof props.height === 'number' ? `${props.height}px` : props.height;
@@ -224,7 +242,10 @@ defineExpose({
                     'app-modal-base__body--static': !scrollable && !isFullscreen && !isSheet,
                     'app-modal-base__body--native': nativeScrollBody
                 }"
-                :tabindex="nativeScrollBody ? 0 : undefined"
+                :ref="(el) => (nativeBodyRef = nativeScrollBody ? (el as HTMLElement | null) : null)"
+                :tabindex="keyboardScrollBody ? 0 : undefined"
+                :role="keyboardScrollBody ? 'region' : undefined"
+                :aria-labelledby="keyboardScrollBody ? titleId : undefined"
             >
                 <div class="app-modal-base__body-inner">
                     <slot />

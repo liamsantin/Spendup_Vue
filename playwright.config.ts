@@ -33,7 +33,8 @@ export default defineConfig({
         // Build démo puis `vite preview` (en-têtes et CSP de production).
         command: `npm run build:demo && npx vite preview --mode demo --port ${PORT} --strictPort`,
         url: BASE_URL,
-        reuseExistingServer: !isCi,
+        // Jamais de serveur déjà lancé : il servirait un ancien build. Port occupé → erreur explicite.
+        reuseExistingServer: false,
         timeout: 240_000,
         stdout: 'ignore',
         stderr: 'pipe'
