@@ -26,6 +26,8 @@ interface ImportMetaEnv {
     readonly VITE_LANDING_URL?: string;
     readonly VITE_DEMO_URL?: string;
     readonly VITE_APP_URL?: string;
+    /** `true` : build de test du banc visuel (`--mode visual`), jamais déployé. */
+    readonly VITE_VISUAL_BENCH?: string;
 }
 
 interface ImportMeta {

@@ -48,6 +48,7 @@ import type { Tag } from '@/features/tags/types';
 import type { Tier } from '@/features/tiers/types';
 import type { Transaction, TransactionMovement, TransactionType } from '@/features/transactions/types';
 import { USER_SETTINGS_DEFAULTS, type UserSettings } from '@/features/user-settings/types';
+import { visualBenchSettings } from '@/utils/helpers/visual-bench-helpers';
 import type { NetWorthHousehold, NetWorthOverview, NetWorthSnapshot } from '@/features/net-worth/types';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
 import { seedDemoCalendarEvents, type DemoCalendarEvent } from '@/features/demo/calendar-events';
@@ -310,7 +311,8 @@ export function createDemoDb(): DemoDb {
         iid: '00240'
     };
     return {
-        settings: { ...USER_SETTINGS_DEFAULTS, hiddenModules: [], navOrder: [] },
+        // Banc visuel : thème et langue imposés par le test (vide hors banc).
+        settings: { ...USER_SETTINGS_DEFAULTS, hiddenModules: [], navOrder: [], ...visualBenchSettings() },
         accounts: [
             account('ACCCOUR', 'Compte courant', 'courant', 4820.4, true, ubs),
             account('ACCSAVE', 'Épargne', 'epargne', 18600, false, ubs),

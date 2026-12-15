@@ -57,6 +57,11 @@ async function send(method: Method, url: string, body?: unknown, extra: SendOpti
     if (isDemoSession()) {
         // Moteur démo (~130 ko) chargé à la demande : absent du bundle initial.
         const { handleDemoRequest } = await import('@/features/demo/handle');
+        // Banc visuel (build de test) : réponses simulées pour les appels que la démo verrouille.
+        if (import.meta.env.VITE_VISUAL_BENCH === 'true') {
+            const { handleWithVisualBench } = await import('@/features/demo/visual-bench');
+            return handleWithVisualBench(handleDemoRequest, method, url, body);
+        }
         return handleDemoRequest(method, url, body);
     }
     const { binary = false, ...axiosExtra } = extra;

@@ -18,6 +18,7 @@
 | Décisions figées                           | [`adr/`](adr/0000-template.md)                                                                   |
 | Déploiement web (`npm run deploy` → SFTP)  | [`runbooks/deploy-web.md`](runbooks/deploy-web.md)                                               |
 | Tests de bout en bout (Playwright, démo)   | [`runbooks/e2e-tests.md`](runbooks/e2e-tests.md)                                                 |
+| Banc visuel (sortie de Vuetify)            | [`runbooks/visual-bench.md`](runbooks/visual-bench.md)                                           |
 | Desktop Tauri                              | [`runbooks/tauri-desktop.md`](runbooks/tauri-desktop.md) · [ADR 0004](adr/0004-tauri-desktop.md) |
 | Mode d'emploi pour les utilisateurs        | [`guide-utilisateur/mode-d-emploi.md`](guide-utilisateur/mode-d-emploi.md)                       |
 

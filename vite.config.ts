@@ -43,7 +43,8 @@ export default defineConfig(({ command, mode }) => {
         plugins: [
             vue(),
             // Vue DevTools : serveur de dev uniquement (ni build, ni Vitest)
-            ...(command === 'serve' && !process.env.VITEST ? [vueDevTools()] : []),
+            // (ni banc visuel : son bouton flottant entrerait dans les captures)
+            ...(command === 'serve' && !process.env.VITEST && mode !== 'visual' ? [vueDevTools()] : []),
             vueTablerIconsTreeshake(),
             vuetify({ autoImport: true }),
             htmlCspMetaPlugin(cspProd),
@@ -70,6 +71,9 @@ export default defineConfig(({ command, mode }) => {
         },
         server: {
             strictPort: true,
+            // Banc visuel : plusieurs passages de tests partagent le serveur ; une mise à jour à chaud
+            // rechargerait leurs pages en cours. Les fichiers modifiés sont servis au chargement suivant.
+            ...(mode === 'visual' ? { hmr: false } : {}),
             headers: {
                 ...SECURITY_HEADERS_BASE,
                 'Content-Security-Policy-Report-Only': CSP_DEV_REPORT_ONLY

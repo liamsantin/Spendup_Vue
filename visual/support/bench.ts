@@ -1,0 +1,405 @@
+import AxeBuilder from '@axe-core/playwright';
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
+
+/**
+ * Outils communs du banc visuel (sortie de Vuetify). Voir docs/runbooks/visual-bench.md.
+ *
+ * Conditions figées pour que deux passages donnent les mêmes pixels :
+ * - horloge fixe (`BENCH_NOW`) : dates de la démo, « aujourd'hui », salutation selon l'heure ;
+ * - hasard déterministe (`Math.random`, `crypto.randomUUID`) ;
+ * - thème et langue imposés à la démo avant son chargement ;
+ * - aucun appel réseau hors du serveur du banc (API réelle → 401, services tiers coupés) ;
+ * - animations coupées et curseur masqué au moment de la capture (config).
+ */
+
+export type BenchTheme = 'light' | 'dark';
+
+export interface BenchOptions {
+    /** Thème des pages de la démo (projets `pages-*-light` / `pages-*-dark`). */
+    benchTheme: BenchTheme;
+}
+
+/** Instant figé du banc. Ne jamais le changer : toute la référence en dépend. */
+export const BENCH_NOW = '2026-12-15T10:00:00+01:00';
+
+export const LIGHT_THEMES = ['BLUE_THEME', 'AQUA_THEME', 'PURPLE_THEME', 'GREEN_THEME', 'CYAN_THEME', 'ORANGE_THEME'] as const;
+export const DARK_THEMES = [
+    'DARK_BLUE_THEME',
+    'DARK_AQUA_THEME',
+    'DARK_PURPLE_THEME',
+    'DARK_GREEN_THEME',
+    'DARK_CYAN_THEME',
+    'DARK_ORANGE_THEME'
+] as const;
+export const ALL_THEMES = [...LIGHT_THEMES, ...DARK_THEMES] as const;
+export type BenchVuetifyTheme = (typeof ALL_THEMES)[number];
+
+const STORAGE_KEY = 'spendup-visual-bench';
+const RANDOM_SEED = 20261215;
+/** `VITE_API_BASE_URL` du `.env` : les pages hors démo (/auth) l'appellent. */
+const API_ORIGIN = 'http://localhost:5124';
+
+export const test = base.extend<BenchOptions & { pageErrors: string[] }>({
+    benchTheme: ['light', { option: true }],
+
+    page: async ({ page, benchTheme, baseURL }, use) => {
+        await page.clock.setFixedTime(new Date(BENCH_NOW));
+        await page.addInitScript(
+            ({ key, themeActive, seed }) => {
+                // Hasard déterministe (mulberry32), repris à chaque chargement de page.
+                let state = seed >>> 0;
+                Math.random = () => {
+                    state = (state + 0x6d2b79f5) >>> 0;
+                    let t = state;
+                    t = Math.imul(t ^ (t >>> 15), t | 1);
+                    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+                };
+                let uuid = 0;
+                if (globalThis.crypto) {
+                    Object.defineProperty(globalThis.crypto, 'randomUUID', {
+                        configurable: true,
+                        value: () => `00000000-0000-4000-8000-${String((uuid += 1)).padStart(12, '0')}`
+                    });
+                }
+                try {
+                    localStorage.setItem(key, JSON.stringify({ settings: { themeActive } }));
+                } catch {
+                    // stockage indisponible : la démo garde ses réglages par défaut
+                }
+            },
+            { key: STORAGE_KEY, themeActive: benchTheme, seed: RANDOM_SEED }
+        );
+        const origin = baseURL ?? '';
+        await page.route(
+            (url) => !url.href.startsWith(origin),
+            (route) => {
+                if (route.request().url().startsWith(API_ORIGIN)) {
+                    return route.fulfill({
+                        status: 401,
+                        contentType: 'application/json',
+                        body: JSON.stringify({ message: 'Banc visuel : aucune API.' })
+                    });
+                }
+                return route.abort();
+            }
+        );
+        await use(page);
+    },
+
+    /** Erreurs de la page : une exception non rattrapée fait échouer le test ; les erreurs console sont jointes au rapport. */
+    pageErrors: [
+        async ({ page }, use, testInfo) => {
+            const uncaught: string[] = [];
+            const consoleErrors: string[] = [];
+            page.on('pageerror', (error) => uncaught.push(error.message));
+            page.on('console', (message) => {
+                if (message.type() === 'error' && !/frame-ancestors/.test(message.text())) consoleErrors.push(message.text());
+            });
+            await use(uncaught);
+            if (consoleErrors.length) {
+                await testInfo.attach('erreurs-console', { body: consoleErrors.join('\n'), contentType: 'text/plain' });
+            }
+            expect(uncaught, 'exception non rattrapée dans la page').toEqual([]);
+        },
+        { auto: true }
+    ]
+});
+
+export { expect };
+
+/** Nom de capture : kebab-case, `--` entre les parties (`comptes--menu-actions`). */
+const NAME = /^[a-z0-9]+(?:-{1,2}[a-z0-9]+)*$/;
+
+function checkName(name: string): void {
+    if (!NAME.test(name)) throw new Error(`Nom de capture invalide « ${name} » : kebab-case, parties séparées par --.`);
+}
+
+/** Attend une page posée : chargements finis, polices prêtes, animations finies, deux images rendues. */
+export async function settle(page: Page): Promise<void> {
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(async () => {
+        await document.fonts.ready;
+        const finite = document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity);
+        await Promise.all(finite.map((animation) => animation.finished.catch(() => undefined)));
+        await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    });
+}
+
+export interface SnapOptions {
+    /** Éléments recouverts d'un aplat (à éviter : seulement pour un contenu réellement instable). */
+    mask?: Locator[];
+    /** Instantané ARIA (et relevé axe pour une page) en plus de l'image (défaut : oui). */
+    aria?: boolean;
+}
+
+const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+/** Projets où axe tourne : clair et sombre (contrastes), large et étroit (mise en page). */
+const AXE_PROJECTS = new Set(['pages-w1280-light', 'pages-w1280-dark', 'pages-w320-dark', 'components', 'components-w320']);
+
+/**
+ * Violations axe (règle, gravité, nombre d'éléments) comparées à la référence : aucune nouvelle violation.
+ * Les sélecteurs ne sont pas relevés (les classes seront renommées en phase 8).
+ */
+export async function expectAxe(page: Page, name: string, include?: string): Promise<void> {
+    checkName(name);
+    if (!AXE_PROJECTS.has(base.info().project.name)) return;
+    let builder = new AxeBuilder({ page }).withTags(AXE_TAGS);
+    if (include) builder = builder.include(include);
+    const { violations } = await builder.analyze();
+    const summary = violations
+        .map((violation) => ({ id: violation.id, impact: violation.impact ?? null, nodes: violation.nodes.length }))
+        .sort((a, b) => a.id.localeCompare(b.id));
+    expect.soft(`${JSON.stringify(summary, null, 1)}\n`, `axe ${name}`).toMatchSnapshot(`${name}.axe.json`);
+}
+
+/** Capture de l'écran visible + instantané ARIA de la page. Échec « soft » : les autres captures du test continuent. */
+export async function snap(page: Page, name: string, options: SnapOptions = {}): Promise<void> {
+    checkName(name);
+    await settle(page);
+    await expect.soft(page, `capture ${name}`).toHaveScreenshot(`${name}.png`, { mask: options.mask });
+    if (options.aria !== false) {
+        await expect.soft(page.locator('body'), `ARIA ${name}`).toMatchAriaSnapshot({ name: `${name}.aria.yml` });
+        await expectAxe(page, name);
+    }
+}
+
+/** Capture d'un élément + son instantané ARIA. */
+export async function snapElement(locator: Locator, name: string, options: SnapOptions = {}): Promise<void> {
+    checkName(name);
+    await settle(locator.page());
+    await expect.soft(locator, `capture ${name}`).toHaveScreenshot(`${name}.png`, { mask: options.mask });
+    if (options.aria !== false) {
+        await expect.soft(locator, `ARIA ${name}`).toMatchAriaSnapshot({ name: `${name}.aria.yml` });
+    }
+}
+
+/**
+ * Capture une page entière par écrans successifs : premier écran `<name>`, puis `<name>--defile-1`, `-2`…
+ * Défile le conteneur principal (le plus grand élément qui défile, ou la page) ou `container`.
+ * Le nombre d'écrans fait partie de la référence : une page plus longue ou plus courte échoue.
+ */
+export async function snapScrolled(page: Page, name: string, options: SnapOptions & { container?: Locator } = {}): Promise<void> {
+    checkName(name);
+    await settle(page);
+    // Repère le conteneur par un attribut (sans effet sur le rendu ni sur l'arbre ARIA).
+    if (options.container) {
+        await options.container.evaluate((el) => el.setAttribute('data-bench-scroller', ''));
+    } else {
+        await page.evaluate(() => {
+            const candidates = [document.scrollingElement, ...Array.from(document.querySelectorAll('*'))].filter((el): el is Element => {
+                if (!el) return false;
+                if (el.scrollHeight <= el.clientHeight + 1 || el.clientHeight < 100) return false;
+                if (el === document.scrollingElement) return true;
+                // perfect-scrollbar (`.ps`) fait défiler un conteneur en overflow: hidden.
+                if (el.classList.contains('ps')) return true;
+                const overflow = getComputedStyle(el).overflowY;
+                return overflow === 'auto' || overflow === 'scroll';
+            });
+            candidates.sort((a, b) => b.clientHeight * b.clientWidth - a.clientHeight * a.clientWidth);
+            (candidates[0] ?? document.scrollingElement ?? document.documentElement).setAttribute('data-bench-scroller', '');
+        });
+    }
+    const scroller = page.locator('[data-bench-scroller]').first();
+    let screens = 0;
+    try {
+        let previous = -1;
+        for (let index = 0; index < 40; index += 1) {
+            const top = await scroller.evaluate((el, step) => {
+                el.scrollTop = step * el.clientHeight;
+                return el.scrollTop;
+            }, index);
+            if (top === previous) break;
+            previous = top;
+            screens += 1;
+            await snap(page, index === 0 ? name : `${name}--defile-${index}`, { ...options, aria: index === 0 && options.aria !== false });
+            const done = await scroller.evaluate((el) => el.scrollTop + el.clientHeight >= el.scrollHeight - 1);
+            if (done) break;
+        }
+    } finally {
+        await scroller.evaluate((el) => {
+            el.scrollTop = 0;
+            el.removeAttribute('data-bench-scroller');
+        });
+    }
+    expect.soft(screens, `écrans de ${name}`).toBeGreaterThan(0);
+}
+
+/** Ouvre une page de la démo (`/demo<path>`) et attend son titre de niveau 1. */
+export async function openDemo(page: Page, path: string, heading?: string | RegExp): Promise<void> {
+    await page.goto(`/demo${path === '/' ? '' : path}`);
+    const h1 = page.getByRole('heading', { level: 1, ...(heading ? { name: heading } : {}) });
+    await expect(h1.first()).toBeVisible();
+    await settle(page);
+}
+
+/** Ouvre une section du banc des composants (`/banc-visuel/<section>`), dans un thème et une langue. */
+export async function openBench(
+    page: Page,
+    section: string,
+    options: { theme?: BenchVuetifyTheme; lang?: 'fr' | 'en' | 'de-CH' | 'it-CH' } = {}
+): Promise<void> {
+    const theme = options.theme ?? 'BLUE_THEME';
+    const lang = options.lang ?? 'fr';
+    await page.goto(`/banc-visuel/${section}?theme=${theme}&lang=${lang}`);
+    await expect(page.getByRole('heading', { level: 1, name: `Banc visuel — ${section}` })).toBeVisible();
+    await settle(page);
+}
+
+/** Scène d'un cas du banc des composants. */
+export function benchStage(page: Page, id: string): Locator {
+    return page.locator(`[data-bench="${id}"] .bench-case__stage`);
+}
+
+/** Valeur ou journal d'événements affiché sous un cas (`value` de `BenchCase`). */
+export function benchOutput(page: Page, id: string): Locator {
+    return page.locator(`[data-bench="${id}"] [data-bench-output]`);
+}
+
+/** Identifiants des cas de la section ouverte, dans l'ordre de la page. */
+export async function benchCaseIds(page: Page): Promise<string[]> {
+    return page.locator('[data-bench]').evaluateAll((els) => els.map((el) => el.getAttribute('data-bench') ?? ''));
+}
+
+/** Capture de la page entière (le banc des composants défile sur le document). */
+export async function snapFullPage(page: Page, name: string): Promise<void> {
+    checkName(name);
+    await settle(page);
+    await expect.soft(page, `capture ${name}`).toHaveScreenshot(`${name}.png`, { fullPage: true });
+}
+
+/**
+ * Balayage standard d'une section du banc (au repos, sans interaction) :
+ * - chaque cas en BLUE_THEME et DARK_BLUE_THEME : image + ARIA de la scène, styles calculés (BLUE_THEME) ;
+ * - la section entière dans les 12 thèmes, puis en allemand (de-CH, BLUE_THEME).
+ * Les états (survol, focus, ouvert, erreur…) se capturent en plus, dans des tests dédiés.
+ */
+export async function sweepSection(page: Page, section: string): Promise<void> {
+    for (const theme of ['BLUE_THEME', 'DARK_BLUE_THEME'] as const) {
+        await openBench(page, section, { theme });
+        await expectAxe(page, theme === 'BLUE_THEME' ? 'section' : 'section--sombre');
+        const ids = await benchCaseIds(page);
+        expect(ids.length, `cas de ${section}`).toBeGreaterThan(0);
+        for (const id of ids) {
+            const stage = benchStage(page, id);
+            await snapElement(stage, theme === 'BLUE_THEME' ? id : `${id}--sombre`);
+            if (theme === 'BLUE_THEME') await expectStyles(stage, id);
+        }
+    }
+    for (const theme of ALL_THEMES) {
+        await openBench(page, section, { theme });
+        await snapFullPage(page, `section--${theme.toLowerCase().replace(/_/g, '-')}`);
+    }
+    await openBench(page, section, { lang: 'de-CH' });
+    await snapFullPage(page, 'section--de-ch');
+}
+
+/** Propriétés relevées par `expectStyles` (styles calculés). */
+export const STYLE_PROPS = [
+    'display',
+    'position',
+    'box-sizing',
+    'width',
+    'height',
+    'min-width',
+    'min-height',
+    'max-width',
+    'max-height',
+    'margin-top',
+    'margin-right',
+    'margin-bottom',
+    'margin-left',
+    'padding-top',
+    'padding-right',
+    'padding-bottom',
+    'padding-left',
+    'border-top',
+    'border-right',
+    'border-bottom',
+    'border-left',
+    'border-radius',
+    'outline',
+    'outline-offset',
+    'box-shadow',
+    'background-color',
+    'background-image',
+    'color',
+    'opacity',
+    'font-family',
+    'font-size',
+    'font-weight',
+    'font-style',
+    'line-height',
+    'letter-spacing',
+    'text-transform',
+    'text-decoration-line',
+    'text-align',
+    'white-space',
+    'gap',
+    'flex-direction',
+    'align-items',
+    'justify-content',
+    'overflow-x',
+    'overflow-y',
+    'z-index',
+    'transform',
+    'transition',
+    'animation-name',
+    'animation-duration',
+    'cursor',
+    'visibility',
+    'fill',
+    'stroke'
+] as const;
+
+/**
+ * Styles calculés d'un élément et de ses descendants (et `::before` / `::after`), comparés à la référence JSON.
+ * Les classes ne sont pas relevées (elles seront renommées en phase 8) ; la balise et la position, si.
+ */
+export async function expectStyles(locator: Locator, name: string): Promise<void> {
+    checkName(name);
+    const data = await locator.evaluate(
+        (root, props) => {
+            const rows: Array<{ path: string; tag: string; pseudo?: string; styles: Record<string, string> }> = [];
+            const read = (style: CSSStyleDeclaration) => Object.fromEntries(props.map((prop) => [prop, style.getPropertyValue(prop)]));
+            const walk = (el: Element, path: string, depth: number) => {
+                rows.push({ path, tag: el.tagName.toLowerCase(), styles: read(getComputedStyle(el)) });
+                for (const pseudo of ['::before', '::after']) {
+                    const style = getComputedStyle(el, pseudo);
+                    if (style.content && style.content !== 'none' && style.content !== 'normal') {
+                        rows.push({ path, tag: el.tagName.toLowerCase(), pseudo, styles: { content: style.content, ...read(style) } });
+                    }
+                }
+                if (depth < 10) Array.from(el.children).forEach((child, i) => walk(child, `${path}/${i}`, depth + 1));
+            };
+            walk(root, '0', 0);
+            return rows;
+        },
+        STYLE_PROPS as unknown as string[]
+    );
+    expect.soft(`${JSON.stringify(data, null, 1)}\n`, `styles ${name}`).toMatchSnapshot(`${name}.styles.json`);
+}
+
+export type ForcedState = 'hover' | 'focus' | 'focus-visible' | 'focus-within' | 'active';
+
+/**
+ * Force un état CSS (survol, focus clavier, appui) sur un élément via le protocole de Chromium,
+ * sans bouger la souris ni le focus. Renvoie la fonction qui rend l'état normal.
+ */
+export async function forceState(locator: Locator, states: ForcedState[]): Promise<() => Promise<void>> {
+    const page = locator.page();
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('DOM.enable');
+    await cdp.send('CSS.enable');
+    const marker = `bench-force-${states.join('-')}`;
+    await locator.evaluate((el, value) => el.setAttribute('data-bench-force', value), marker);
+    const { root } = await cdp.send('DOM.getDocument', { depth: -1 });
+    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: `[data-bench-force="${marker}"]` });
+    await locator.evaluate((el) => el.removeAttribute('data-bench-force'));
+    await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: states });
+    return async () => {
+        await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
+        await cdp.detach();
+    };
+}

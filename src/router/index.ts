@@ -9,6 +9,7 @@ import { isTauri } from '@/utils/helpers/platform-helpers';
 import { SECURITY_PATHS } from '@/features/user-settings/settings-paths';
 import { APP_TARGET, crossHref } from '@/utils/helpers/app-target';
 import { installRouteA11y } from '@/app/a11y/route-a11y';
+import { VISUAL_BENCH } from '@/utils/helpers/visual-bench-helpers';
 
 const tauriHomeRedirect: RouteRecordRaw = {
     path: '/',
@@ -23,6 +24,11 @@ const securityAliasRoutes: RouteRecordRaw[] = [
     { path: SECURITY_PATHS.accessLogAlias, redirect: SECURITY_PATHS.accessLog },
     { path: SECURITY_PATHS.transparencyAlias, redirect: SECURITY_PATHS.transparency }
 ];
+
+/** Banc visuel (build de test `--mode visual` seulement) : galerie des composants. */
+const visualBenchRoutes: RouteRecordRaw[] = VISUAL_BENCH
+    ? [{ path: '/banc-visuel/:section?', name: 'VisualBench', component: () => import('@/views/dev/visual-bench/VisualBenchPage.vue') }]
+    : [];
 
 const notFoundRoute: RouteRecordRaw = {
     path: '/:pathMatch(.*)*',
@@ -45,6 +51,7 @@ function routesForTarget(): RouteRecordRaw[] {
                 DemoRoutes,
                 AuthRoutes,
                 ...securityAliasRoutes,
+                ...visualBenchRoutes,
                 notFoundRoute
             ];
     }

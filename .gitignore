@@ -36,3 +36,6 @@ Thumbs.db
 # Tests de bout en bout (Playwright)
 test-results/
 playwright-report/
+
+# Banc visuel : références (images) régénérables, build et sorties par port
+visual/__reference__/

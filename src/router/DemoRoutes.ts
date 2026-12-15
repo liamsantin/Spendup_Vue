@@ -1,6 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router';
 import AppRoutes from './AppRoutes';
 import { DEMO_PREFIX } from '@/features/demo/session';
+import { VISUAL_BENCH } from '@/utils/helpers/visual-bench-helpers';
 
 /** Pages ouvrables dans la démo. Le reste affiche une invitation à créer un compte. */
 const OPEN_DEMO_PATHS = new Set([
@@ -49,7 +50,8 @@ const OPEN_DEMO_PATHS = new Set([
 
 function toDemoChild(child: RouteRecordRaw): RouteRecordRaw {
     const name = child.name == null ? undefined : `Demo${String(child.name)}`;
-    if (child.redirect != null || OPEN_DEMO_PATHS.has(child.path)) {
+    // Banc visuel (build de test) : toutes les pages ouvertes.
+    if (child.redirect != null || OPEN_DEMO_PATHS.has(child.path) || VISUAL_BENCH) {
         return (name == null ? child : { ...child, name }) as RouteRecordRaw;
     }
     return {
