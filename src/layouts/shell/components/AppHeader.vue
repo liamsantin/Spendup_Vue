@@ -149,19 +149,47 @@ const { t } = useI18n();
     }
 }
 
-/* très petit écran (320 px, zoom 400 %) : le champ n'a plus de place ; au focus il recouvre la barre (WCAG 1.4.10) */
+/* très petit écran (320 px, zoom 400 %) : la recherche se réduit à son icône (32 px) et, au focus,
+   recouvre la barre (WCAG 1.4.10) ; boutons et écarts resserrés pour que tout tienne dans 320 px */
 @media (max-width: 479px) {
-    .bar__search:focus-within {
+    .bar {
+        gap: 2px;
+    }
+
+    .bar .bar__search {
+        flex: none;
+        width: 32px;
+    }
+
+    .bar .bar__search:focus-within {
         position: absolute;
         inset: 0 8px;
         z-index: 2;
         display: flex;
         align-items: center;
+        width: auto;
         background: var(--bg);
     }
 
     .bar__search:focus-within > :deep(.hsearch__field) {
         flex: 1;
+    }
+
+    .bar__sep {
+        display: none;
+    }
+
+    .bar__actions {
+        gap: 4px;
+    }
+
+    .bar__actions :deep(.shortcuts) {
+        gap: 2px;
+    }
+
+    .bar__actions :deep(.shortcuts .su-orb) {
+        width: 32px;
+        height: 32px;
     }
 }
 </style>

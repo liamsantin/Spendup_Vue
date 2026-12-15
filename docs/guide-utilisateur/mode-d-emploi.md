@@ -42,7 +42,7 @@ Depuis le site public, cliquez sur **Essayer la démo**. Vous entrez dans l'espa
 - Un bandeau rappelle : « Démo — rien n'est enregistré sur nos serveurs. »
 - **Réinitialiser** remet les données d'exemple à zéro.
 - **Créer un compte** ouvre l'inscription. **Quitter** revient au site public.
-- Certaines pages ne sont pas dans la démo : Notifications, Tags, les outils de calcul et les paramètres (sauf Calendrier). Elles affichent **Disponible avec un compte**.
+- Certaines pages ne sont pas dans la démo : Notifications, Tags, les outils de calcul et les paramètres (sauf Calendrier et Préférences, où l'on peut changer la langue). Elles affichent **Disponible avec un compte**.
 
 ### 1.2 Créer un compte
 

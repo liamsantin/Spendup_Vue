@@ -7,6 +7,7 @@ defineOptions({ name: 'AppDatePicker' });
 
 import { computed, isRef, ref, type ComponentPublicInstance } from 'vue';
 import { CalendarIcon } from 'vue-tabler-icons';
+import { useLocale } from 'vuetify';
 import { i18n } from '@/plugins/i18n';
 import { isoToVuetifyFirstDayOfWeek, resolveFormatLocale, userFirstDayOfWeek } from '@/features/user-settings/display-preferences';
 
@@ -50,6 +51,17 @@ const emit = defineEmits<{
 }>();
 
 const menuOpen = ref(false);
+
+/** Libellés du calendrier, dans la langue de Vuetify. */
+const { t: vuetifyT } = useLocale();
+
+/**
+ * Nom des boutons mois et année : le libellé de Vuetify suivi du texte affiché (« déc. », « 2026 »),
+ * pour qu'on puisse les désigner par ce qu'on voit (WCAG 2.5.3, « Étiquette dans le nom »).
+ */
+function controlLabel(key: 'selectMonth' | 'selectYear', visibleText: string): string {
+    return `${vuetifyT(`$vuetify.datePicker.ariaLabel.${key}`)}, ${visibleText}`;
+}
 
 /** Locale de format des réglages (`fr-CH`…), alignée sur la langue affichée. */
 const displayFormatter = computed(() => new Intl.DateTimeFormat(resolveFormatLocale(i18n.global.locale.value), { dateStyle: 'medium' }));
@@ -176,7 +188,62 @@ function clear() {
                 :show-adjacent-months="showAdjacentMonths"
                 :first-day-of-week="firstDayOfWeek"
                 @update:model-value="onPick"
-            />
+            >
+                <!-- contrôles de Vuetify (variante « docked ») repris pour nommer les boutons mois et année -->
+                <template
+                    #controls="{ disabled: off, monthText, yearText, prevMonth, nextMonth, prevYear, nextYear, openMonths, openYears }"
+                >
+                    <div class="v-date-picker-controls__month">
+                        <v-btn
+                            icon="$prev"
+                            :disabled="off.includes('prev-month')"
+                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousMonth')"
+                            @click="prevMonth"
+                        />
+                        <v-btn
+                            class="v-date-picker-controls__only-month-btn"
+                            density="default"
+                            rounded
+                            append-icon="$subgroup"
+                            :text="monthText"
+                            :disabled="off.includes('text')"
+                            :aria-label="controlLabel('selectMonth', monthText)"
+                            @click="openMonths"
+                        />
+                        <v-btn
+                            icon="$next"
+                            :disabled="off.includes('next-month')"
+                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextMonth')"
+                            @click="nextMonth"
+                        />
+                    </div>
+                    <v-spacer />
+                    <div class="v-date-picker-controls__year">
+                        <v-btn
+                            icon="$prev"
+                            :disabled="off.includes('prev-year')"
+                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousYear')"
+                            @click="prevYear"
+                        />
+                        <v-btn
+                            class="v-date-picker-controls__only-year-btn"
+                            density="default"
+                            rounded
+                            append-icon="$subgroup"
+                            :text="yearText"
+                            :disabled="off.includes('mode')"
+                            :aria-label="controlLabel('selectYear', yearText)"
+                            @click="openYears"
+                        />
+                        <v-btn
+                            icon="$next"
+                            :disabled="off.includes('next-year')"
+                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextYear')"
+                            @click="nextYear"
+                        />
+                    </div>
+                </template>
+            </v-date-picker>
         </div>
     </v-menu>
 </template>

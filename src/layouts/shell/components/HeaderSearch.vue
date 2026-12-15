@@ -407,4 +407,23 @@ onUnmounted(() => {
         width: calc(100vw - 16px);
     }
 }
+
+/* très petit écran, champ réduit à l'icône (voir AppHeader) : le champ, transparent, couvre toute l'icône
+   et reçoit le toucher ; au focus il reprend sa place et la recherche recouvre la barre */
+@media (max-width: 479px) {
+    .hsearch:not(:focus-within) .hsearch__field {
+        justify-content: center;
+    }
+
+    .hsearch:not(:focus-within) .hsearch__input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        opacity: 0;
+    }
+
+    .hsearch:not(:focus-within) .hsearch__clear {
+        display: none;
+    }
+}
 </style>

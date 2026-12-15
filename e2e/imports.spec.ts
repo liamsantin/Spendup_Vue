@@ -1,6 +1,8 @@
 import { expect, navigateInApp, openDemoPage, test } from './fixtures';
 
 test('le relevé d’exemple s’analyse, signale le doublon et crée les transactions', async ({ page, checkA11y }) => {
+    // Parcours le plus long (analyse, 4 audits axe) : délai triplé, il dépassait 30 s sur une machine chargée.
+    test.slow();
     await openDemoPage(page, '/finances/imports', 'Imports');
     await page.getByRole('main').getByRole('button', { name: 'Importer un relevé' }).click();
 
