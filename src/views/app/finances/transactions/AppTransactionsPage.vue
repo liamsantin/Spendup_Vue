@@ -39,6 +39,8 @@ import { useTagsStore } from '@/features/tags/stores/tags-store';
 import { PAYMENT_METHOD_PAGE_SIZE_MAX, usePaymentMethodsStore } from '@/features/payment-methods';
 import { RECURRING_PAGE_SIZE_MAX, useRecurringPaymentsStore } from '@/features/recurring-payments';
 import { tierSelectItems, useTiersStore } from '@/features/tiers';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 const { t, locale } = useI18n();
 const route = useRoute();
 /** Filtres et tri gardés pour la session si le réglage `rememberListFilters` est actif. */
@@ -716,7 +718,7 @@ watch(
                             <AppAmountRangeFields v-model:min="filterMinAmount" v-model:max="filterMaxAmount" />
                         </div>
                     </AppDropdownFilter>
-                    <v-menu v-model="sortMenuOpen" location="bottom end" :offset="4">
+                    <AppMenu v-model="sortMenuOpen" location="bottom end" :offset="4">
                         <template #activator="{ props: menuProps }">
                             <button
                                 type="button"
@@ -728,7 +730,7 @@ watch(
                                 {{ sortLabel }}
                             </button>
                         </template>
-                        <v-sheet
+                        <AppSheet
                             elevation="0"
                             class="su-menu transactions-sort-menu"
                             role="listbox"
@@ -747,8 +749,8 @@ watch(
                                 <span>{{ t(`transactionsPage.sort.${sort}`) }}</span>
                                 <CheckIcon v-if="listSort === sort" :size="16" stroke-width="2" />
                             </button>
-                        </v-sheet>
-                    </v-menu>
+                        </AppSheet>
+                    </AppMenu>
                 </div>
 
                 <!-- actions de la liste, à droite des filtres -->

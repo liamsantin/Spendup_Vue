@@ -6,6 +6,7 @@ import { getFriendDisplayNameFromItem } from '@/features/friends/display-name';
 import { FRIEND_NICKNAME_MAX_LENGTH, normalizeFriendNickname, validateFriendNickname } from '@/features/friends/nickname';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import type { FriendItem } from '@/features/friends/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -94,7 +95,7 @@ async function removeNickname() {
         </p>
 
         <label class="nickname-modal__label" for="friend-nickname">{{ t('friendsPage.nicknameModal.label') }}</label>
-        <v-text-field
+        <AppTextField
             id="friend-nickname"
             v-model="draft"
             :placeholder="t('friendsPage.nicknameModal.placeholder')"

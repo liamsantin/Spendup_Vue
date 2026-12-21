@@ -21,6 +21,8 @@ import SavingsAccountDetailsFields from '@/features/assets/components/forms/Savi
 import ValuableItemDetailsFields from '@/features/assets/components/forms/ValuableItemDetailsFields.vue';
 import VehicleDetailsFields from '@/features/assets/components/forms/VehicleDetailsFields.vue';
 import type { AssetFieldErrors } from '@/features/assets/components/forms/asset-form-errors';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -72,7 +74,7 @@ const err = (key: string) => props.fieldErrors[key] || undefined;
 <template>
     <div class="asset-form">
         <AssetFormRow :label="t('assetsPage.form.fields.name')" for-id="asset-form-name" required>
-            <v-text-field
+            <AppTextField
                 id="asset-form-name"
                 v-model="form.name"
                 color="primary"
@@ -108,7 +110,7 @@ const err = (key: string) => props.fieldErrors[key] || undefined;
             for-id="asset-form-value"
             :hint="t('assetsPage.form.estimatedValueHint')"
         >
-            <v-text-field
+            <AppTextField
                 id="asset-form-value"
                 v-model="form.estimatedValue"
                 type="text"
@@ -173,7 +175,7 @@ const err = (key: string) => props.fieldErrors[key] || undefined;
                 <AppDatePicker v-model="acquisitionDateModel" :label="t('assetsPage.form.fields.acquisitionDate')" clearable />
             </AssetFormRow>
             <AssetFormRow :label="t('assetsPage.form.fields.acquisitionPrice')" for-id="asset-form-price">
-                <v-text-field
+                <AppTextField
                     id="asset-form-price"
                     v-model="form.acquisitionPrice"
                     type="number"
@@ -188,7 +190,7 @@ const err = (key: string) => props.fieldErrors[key] || undefined;
                 />
             </AssetFormRow>
             <AssetFormRow :label="t('assetsPage.form.fields.description')" for-id="asset-form-description">
-                <v-text-field
+                <AppTextField
                     id="asset-form-description"
                     v-model="form.description"
                     color="primary"
@@ -200,7 +202,7 @@ const err = (key: string) => props.fieldErrors[key] || undefined;
                 />
             </AssetFormRow>
             <AssetFormRow :label="t('assetsPage.form.fields.notes')" for-id="asset-form-notes">
-                <v-textarea
+                <AppTextarea
                     id="asset-form-notes"
                     v-model="form.notes"
                     color="primary"

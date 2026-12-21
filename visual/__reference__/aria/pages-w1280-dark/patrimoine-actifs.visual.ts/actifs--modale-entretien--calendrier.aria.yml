@@ -1,0 +1,196 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine" [expanded]
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/patrimoine
+        - listitem:
+          - link "Actifs":
+            - /url: /app/patrimoine/actifs
+        - listitem:
+          - link "Placements":
+            - /url: /app/patrimoine/placements
+        - listitem:
+          - link "Immobilier":
+            - /url: /app/patrimoine/immobilier
+        - listitem:
+          - link "Dettes":
+            - /url: /app/patrimoine/dettes
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Actif : Volkswagen Golf" [level=1]'
+  - button "Actifs":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections de l’actif":
+    - button "Informations"
+    - button "Valorisations"
+    - button "Relevés"
+    - button "Entretiens"
+    - button "Transactions"
+    - button "Justificatifs"
+  - paragraph: Un entretien avec kilométrage enregistre aussi le relevé de sa date.
+  - button "Ajouter":
+    - img
+    - text: ""
+  - table:
+    - rowgroup:
+      - row "Date Type Kilométrage Garage Coût Prochain":
+        - columnheader "Date"
+        - columnheader "Type"
+        - columnheader "Kilométrage"
+        - columnheader "Garage"
+        - columnheader "Coût"
+        - columnheader "Prochain"
+        - columnheader
+    - rowgroup:
+      - row /\d+ juil\. \d+ Révision Révision annuelle \d+ \d+ km — \d+\.\d+ CHF à \d+ \d+ km Modifier Supprimer/:
+        - cell /\d+ juil\. \d+/
+        - cell "Révision Révision annuelle"
+        - cell /\d+ \d+ km/
+        - cell "—"
+        - cell /\d+\.\d+ CHF/
+        - cell /à \d+ \d+ km/
+        - cell "Modifier Supprimer":
+          - button "Modifier":
+            - img
+          - button "Supprimer":
+            - img
+- status
+- alert
+- dialog "Nouvel entretien":
+  - heading "Nouvel entretien" [level=2]
+  - text: Date, type, garage et coût de l’entretien.
+  - button "Fermer"
+  - separator
+  - text: Date *
+  - combobox "Date" [expanded]: /\d+ déc\. \d+/
+  - img
+  - text: Date Type * Type
+  - combobox "Type": Révision
+  - text: Kilométrage
+  - spinbutton "Kilométrage"
+  - text: km Garage
+  - button "Garage":
+    - text: Aucun garage
+    - img
+  - text: Coût (CHF)
+  - spinbutton "Coût (CHF)"
+  - text: CHF Description
+  - textbox "Description"
+  - text: Prochain entretien Prochain entretien
+  - combobox "Prochain entretien"
+  - img
+  - text: Prochain à (km)
+  - spinbutton "Prochain à (km)"
+  - text: km
+  - heading "Justificatifs" [level=3]
+  - paragraph: PDF ou photo, 5 maximum. Détacher ne supprime pas le fichier de votre bibliothèque.
+  - paragraph: Aucun justificatif.
+  - button "Choisir dans Fichiers" [disabled]:
+    - img
+    - text: ""
+  - button "Ajouter un PDF ou une photo":
+    - img
+    - text: ""
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"
+- dialog "Date":
+  - text: /Sélectionner une date mar\. \d+ déc\./
+  - button "Mois précédent"
+  - button "Sélectionner un mois, déc."
+  - button "Mois suivant" [disabled]
+  - button "Année précédente"
+  - button /Sélectionner une année, \d+/
+  - button "Année suivante" [disabled]
+  - text: L M M J V S D
+  - button /mardi, 1 décembre \d+/
+  - button /mercredi, 2 décembre \d+/
+  - button /jeudi, 3 décembre \d+/
+  - button /vendredi, 4 décembre \d+/
+  - button /samedi, 5 décembre \d+/
+  - button /dimanche, 6 décembre \d+/
+  - button /lundi, 7 décembre \d+/
+  - button /mardi, 8 décembre \d+/
+  - button /mercredi, 9 décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /Aujourd'hui, mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/ [disabled]
+  - button /jeudi, \d+ décembre \d+/ [disabled]
+  - button /vendredi, \d+ décembre \d+/ [disabled]
+  - button /samedi, \d+ décembre \d+/ [disabled]
+  - button /dimanche, \d+ décembre \d+/ [disabled]
+  - button /lundi, \d+ décembre \d+/ [disabled]
+  - button /mardi, \d+ décembre \d+/ [disabled]
+  - button /mercredi, \d+ décembre \d+/ [disabled]
+  - button /jeudi, \d+ décembre \d+/ [disabled]
+  - button /vendredi, \d+ décembre \d+/ [disabled]
+  - button /samedi, \d+ décembre \d+/ [disabled]
+  - button /dimanche, \d+ décembre \d+/ [disabled]
+  - button /lundi, \d+ décembre \d+/ [disabled]
+  - button /mardi, \d+ décembre \d+/ [disabled]
+  - button /mercredi, \d+ décembre \d+/ [disabled]
+  - button /jeudi, \d+ décembre \d+/ [disabled]

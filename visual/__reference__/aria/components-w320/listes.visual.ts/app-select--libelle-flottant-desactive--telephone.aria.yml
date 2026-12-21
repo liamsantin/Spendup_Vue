@@ -1,0 +1,3 @@
+- text: Moyen de paiement par défaut
+- combobox "Moyen de paiement par défaut" [disabled]: Aucun
+- text: Optionnel. Posé sur les lignes dont le fichier n’indique aucun moyen (ex. relevé de carte).

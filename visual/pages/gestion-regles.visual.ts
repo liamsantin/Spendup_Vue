@@ -1,27 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, snap as benchSnap, snapScrolled as benchSnapScrolled, test, type SnapOptions } from '../support/bench';
+import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
 
 /**
  * Gestion › Règles (`/demo/gestion/regles`, verrouillée dans la démo, ouverte par le banc).
  * La démo part sans règle : état vide, puis règles créées par le formulaire (écritures gardées par la démo).
  * L’application aux transactions existantes est simulée par le banc (`routes/gestion-patrimoine.ts`).
  */
-
-/** perfect-scrollbar garde son rail visible 1 s après un défilement : chaque capture attend des rails au repos. */
-async function railsAtRest(page: Page): Promise<void> {
-    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-    await expect(page.locator('.ps--scrolling-x, .ps--scrolling-y')).toHaveCount(0);
-}
-
-async function snap(page: Page, name: string, options?: SnapOptions): Promise<void> {
-    await railsAtRest(page);
-    await benchSnap(page, name, options);
-}
-
-async function snapScrolled(page: Page, name: string, options?: SnapOptions & { container?: Locator }): Promise<void> {
-    await railsAtRest(page);
-    await benchSnapScrolled(page, name, options);
-}
 
 const PATH = '/gestion/regles';
 const TITLE = 'Règles';
@@ -50,12 +34,71 @@ async function closeDialog(dialog: Locator, button = 'Annuler'): Promise<void> {
     await expect(dialog).toBeHidden();
 }
 
+/** Corps de modale qui contient le champ (défilement perfect-scrollbar). */
+function scrollBody(trigger: Locator): Locator {
+    return trigger.locator('xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " app-modal-base__body ")][1]');
+}
+
+/**
+ * Un champ hors de la zone visible de la modale (320 px) : le défilement fait par le clic varie d’un passage à
+ * l’autre. On l’amène d’abord au milieu de la zone visible ; un champ déjà visible ne bouge pas. Renvoie la position
+ * de défilement du corps, que l’ouverture de la liste peut changer (voir `snapList`).
+ */
+async function revealField(trigger: Locator): Promise<number> {
+    return trigger.evaluate((el) => {
+        const body = el.closest('.app-modal-base__body');
+        if (!body) return 0;
+        const field = el.getBoundingClientRect();
+        const view = body.getBoundingClientRect();
+        if (field.top < view.top || field.bottom > view.bottom) el.scrollIntoView({ block: 'center' });
+        // position entière : un défilement fractionnaire décale d’un pixel la bordure du champ
+        body.scrollTop = Math.round(body.scrollTop);
+        return body.scrollTop;
+    });
+}
+
+/**
+ * Vuetify replace un menu après le chargement de ses options, parfois jamais : un événement resize lui fait
+ * recalculer sa place, puis on attend que sa boîte reste immobile pendant dix images.
+ */
+async function overlayAtRest(list: Locator): Promise<void> {
+    await list.evaluate(() => window.dispatchEvent(new Event('resize')));
+    const steady = () =>
+        list.evaluate(
+            (el) =>
+                new Promise<boolean>((resolve) => {
+                    const box = el.closest('.v-overlay__content') ?? el;
+                    const first = JSON.stringify(box.getBoundingClientRect());
+                    let frames = 0;
+                    const tick = () => {
+                        if (JSON.stringify(box.getBoundingClientRect()) !== first) return resolve(false);
+                        if (++frames >= 10) return resolve(true);
+                        requestAnimationFrame(tick);
+                    };
+                    requestAnimationFrame(tick);
+                })
+        );
+    await expect.poll(steady).toBe(true);
+}
+
 /** Ouvre une liste déroulante, la capture, puis la referme par Échap. */
 async function snapList(page: Page, trigger: Locator, label: string, name: string, ready?: Locator): Promise<void> {
+    const top = await revealField(trigger);
     await trigger.click();
     const list = page.getByRole('listbox', { name: label, exact: true });
     await expect(list).toBeVisible();
     if (ready) await expect(ready).toBeVisible();
+    // À 320 px, AppSelect fait défiler l’option choisie en vue (`scrollIntoView`) avant que la liste soit placée :
+    // selon le moment, le corps de la modale défile aussi (voir le rapport). On lui rend sa position d’avant le clic.
+    const body = scrollBody(trigger);
+    if ((await body.count()) > 0) {
+        await body.evaluate((el, value) => {
+            el.scrollTop = value;
+        }, top);
+    }
+    await overlayAtRest(list);
+    // la souris resterait sur le champ, survolé ou non selon la place prise par la liste
+    await page.mouse.move(0, 0);
     await snap(page, name);
     await page.keyboard.press('Escape');
     await expect(list).toBeHidden();

@@ -15,6 +15,7 @@ import type { BankChoice } from '@/features/banks/types';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { useImportsStore } from '@/features/imports/stores/imports-store';
 import { IMPORT_TEMPLATE_NAME_MAX, type ImportTemplate } from '@/features/imports/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -125,7 +126,7 @@ async function onSave() {
     >
         <AppAlert v-if="localError" type="error" class="mb-4" closable @dismiss="localError = null">{{ localError }}</AppAlert>
         <div class="import-template-form">
-            <v-text-field
+            <AppTextField
                 v-model="name"
                 :label="t('importsPage.templateForm.fields.name')"
                 color="primary"

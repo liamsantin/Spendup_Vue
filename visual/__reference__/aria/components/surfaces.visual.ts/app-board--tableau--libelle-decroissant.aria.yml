@@ -1,0 +1,76 @@
+- text: 4 moyens de paiement
+- button "Exporter"
+- button "Ajouter"
+- region "Moyens de paiement":
+  - table "Moyens de paiement":
+    - caption: Moyens de paiement
+    - rowgroup:
+      - row "Libellé Type Compte Numéro Expiration Statut Actions":
+        - columnheader "Libellé":
+          - button "Libellé"
+        - columnheader "Type":
+          - button "Type"
+        - columnheader "Compte":
+          - button "Compte"
+        - columnheader "Numéro"
+        - columnheader "Expiration":
+          - button "Expiration"
+        - columnheader "Statut"
+        - columnheader "Actions"
+    - rowgroup:
+      - row /Visa Postfinance Carte principale Carte Compte courant •••• \d+ \d+ sept\. \d+ Actif Modifier Supprimer/:
+        - cell "Visa Postfinance Carte principale":
+          - img
+          - text: ""
+        - cell "Carte"
+        - cell "Compte courant"
+        - cell /•••• \d+/
+        - cell /\d+ sept\. \d+/
+        - cell "Actif"
+        - cell "Modifier Supprimer":
+          - button "Modifier":
+            - img
+          - button "Supprimer":
+            - img
+      - row "Twint TWINT Compte ménage — — Actif Modifier Supprimer":
+        - cell "Twint":
+          - img
+          - text: ""
+        - cell "TWINT"
+        - cell "Compte ménage"
+        - cell "—"
+        - cell "—"
+        - cell "Actif"
+        - cell "Modifier Supprimer":
+          - button "Modifier":
+            - img
+          - button "Supprimer":
+            - img
+      - row "Prélèvement assurance LSV+ Helvetia Prélèvement Compte ménage — — Inactif Modifier Supprimer":
+        - cell "Prélèvement assurance LSV+ Helvetia":
+          - img
+          - text: ""
+        - cell "Prélèvement"
+        - cell "Compte ménage"
+        - cell "—"
+        - cell "—"
+        - cell "Inactif"
+        - cell "Modifier Supprimer":
+          - button "Modifier":
+            - img
+          - button "Supprimer":
+            - img
+      - row /Mastercard UBS Carte Compte courant •••• \d+ \d+ avr\. \d+ Actif Modifier Supprimer/:
+        - cell "Mastercard UBS":
+          - img
+          - text: ""
+        - cell "Carte"
+        - cell "Compte courant"
+        - cell /•••• \d+/
+        - cell /\d+ avr\. \d+/
+        - cell "Actif"
+        - cell "Modifier Supprimer":
+          - button "Modifier":
+            - img
+          - button "Supprimer":
+            - img

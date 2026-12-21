@@ -1,0 +1,217 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences" [expanded]
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/finances/recurrences
+        - listitem:
+          - link "Charges":
+            - /url: /app/finances/recurrences/charges
+        - listitem:
+          - link "Revenus":
+            - /url: /app/finances/recurrences/revenus
+        - listitem:
+          - link "Échéances":
+            - /url: /app/finances/recurrences/echeances
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Échéances" [level=1]
+  - navigation "Vues des récurrences":
+    - link "Vue d’ensemble":
+      - /url: /app/finances/recurrences
+    - link "Charges":
+      - /url: /app/finances/recurrences/charges
+    - link "Revenus":
+      - /url: /app/finances/recurrences/revenus
+    - link "Échéances":
+      - /url: /app/finances/recurrences/echeances
+  - paragraph: 9 récurrences actives · 1 échéance en décembre
+  - button "Trier"
+  - button "Filtre Tous les comptes Charges et revenus Tous les statuts Montant min. Montant max. Réinitialiser" [expanded]:
+    - text: ""
+    - combobox "Compte": Tous les comptes
+    - combobox "Type": Charges et revenus
+    - combobox "Statut" [expanded]: Tous les statuts
+    - text: ""
+    - textbox "Montant min."
+    - text: ""
+    - textbox "Montant max."
+    - button "Réinitialiser" [disabled]
+  - img
+  - searchbox "Rechercher…"
+  - text: /\d+ échéances/
+  - button "Exporter":
+    - img
+    - text: ""
+  - button "Suggestions":
+    - img
+    - text: ""
+  - paragraph: /\d+/
+  - paragraph: Mardi · déc.
+  - paragraph: 1 échéance
+  - paragraph: /−\d+\.\d+ CHF/
+  - button /Swisscom Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - paragraph: "1"
+  - paragraph: Vendredi · janv.
+  - paragraph: 2 échéances
+  - paragraph: /\+5’\d+\.\d+ CHF/
+  - button /Assurance maladie Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - button /Salaire Compte courant · Prévu Revenu \+6’\d+\.\d+ CHF/
+  - paragraph: "2"
+  - paragraph: Samedi · janv.
+  - paragraph: 1 échéance
+  - paragraph: /−1’\d+\.\d+ CHF/
+  - button /Loyer Compte courant · Prévue Charge −1’\d+\.\d+ CHF/
+  - paragraph: "4"
+  - paragraph: Lundi · janv.
+  - paragraph: 1 échéance
+  - paragraph: /−\d+\.\d+ CHF/
+  - button /Décompte de charges Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - paragraph: "8"
+  - paragraph: Vendredi · janv.
+  - paragraph: 1 échéance
+  - paragraph: /−\d+\.\d+ CHF/
+  - button /Abonnement CFF Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Dimanche · janv.
+  - paragraph: 1 échéance
+  - paragraph: /\+\d+\.\d+ CHF/
+  - button /Allocations familiales Compte courant · Prévu Revenu \+\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Mardi · janv.
+  - paragraph: 1 échéance
+  - paragraph: /−\d+\.\d+ CHF/
+  - button /Netflix Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Vendredi · janv.
+  - paragraph: 1 échéance
+  - paragraph: /−\d+\.\d+ CHF/
+  - button /Swisscom Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - paragraph: "1"
+  - paragraph: Lundi · févr.
+  - paragraph: 2 échéances
+  - paragraph: /\+5’\d+\.\d+ CHF/
+  - button /Assurance maladie Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - button /Salaire Compte courant · Prévu Revenu \+6’\d+\.\d+ CHF/
+  - paragraph: "2"
+  - paragraph: Mardi · févr.
+  - paragraph: 1 échéance
+  - paragraph: /−1’\d+\.\d+ CHF/
+  - button /Loyer Compte courant · Prévue Charge −1’\d+\.\d+ CHF/
+  - paragraph: "8"
+  - paragraph: Lundi · févr.
+  - paragraph: 1 échéance
+  - paragraph: /−\d+\.\d+ CHF/
+  - button /Abonnement CFF Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Mercredi · févr.
+  - paragraph: 1 échéance
+  - paragraph: /\+\d+\.\d+ CHF/
+  - button /Allocations familiales Compte courant · Prévu Revenu \+\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Vendredi · févr.
+  - paragraph: 1 échéance
+  - paragraph: /−\d+\.\d+ CHF/
+  - button /Netflix Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Lundi · févr.
+  - paragraph: 1 échéance
+  - paragraph: /−\d+\.\d+ CHF/
+  - button /Swisscom Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Dimanche · févr.
+  - paragraph: 1 échéance
+  - paragraph: /−2’\d+\.\d+ CHF/
+  - button /Acompte d’impôts Compte courant · Prévue Charge −2’\d+\.\d+ CHF/
+  - paragraph: "1"
+  - paragraph: Lundi · mars
+  - paragraph: 2 échéances
+  - paragraph: /\+5’\d+\.\d+ CHF/
+  - button /Assurance maladie Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - button /Salaire Compte courant · Prévu Revenu \+6’\d+\.\d+ CHF/
+  - paragraph: "2"
+  - paragraph: Mardi · mars
+  - paragraph: 1 échéance
+  - paragraph: /−1’\d+\.\d+ CHF/
+  - button /Loyer Compte courant · Prévue Charge −1’\d+\.\d+ CHF/
+  - paragraph: "8"
+  - paragraph: Lundi · mars
+  - paragraph: 1 échéance
+  - paragraph: /−\d+\.\d+ CHF/
+  - button /Abonnement CFF Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Mercredi · mars
+  - paragraph: 1 échéance
+  - paragraph: /\+\d+\.\d+ CHF/
+  - button /Allocations familiales Compte courant · Prévu Revenu \+\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Vendredi · mars
+  - paragraph: 1 échéance
+  - paragraph: /−\d+\.\d+ CHF/
+  - button /Netflix Compte courant · Prévue Charge −\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Lundi · mars
+  - paragraph: 1 échéance
+  - paragraph: /−\d+\.\d+ CHF/
+  - button /Swisscom Compte courant · Prévue Charge −\d+\.\d+ CHF/
+- status
+- alert
+- listbox "Statut":
+  - option "Tous les statuts" [selected]
+  - option "Prévu"
+  - option "Déjà encaissé"

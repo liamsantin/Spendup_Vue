@@ -6,6 +6,7 @@ import { useAuthStore } from '@/features/auth';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import OtpDigitsInput from '@/components/auth/OtpDigitsInput.vue';
 import { AppError } from '@/utils/errors/app-error';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -72,7 +73,7 @@ function backToLogin() {
         <template v-else>
             <div class="auth-field">
                 <label :for="`${fieldId}-recovery-label`" class="auth-field__label">{{ t('auth.twoStep.recoveryLabel') }}</label>
-                <VTextField :id="`${fieldId}-recovery-label`" v-model="recoveryCode" hide-details="auto" autocomplete="one-time-code" />
+                <AppTextField :id="`${fieldId}-recovery-label`" v-model="recoveryCode" hide-details="auto" autocomplete="one-time-code" />
             </div>
         </template>
 

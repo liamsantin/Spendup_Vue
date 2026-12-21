@@ -1,0 +1,233 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances" [expanded]
+        - list:
+          - listitem:
+            - link "Mon mois":
+              - /url: /app/finances/mois
+          - listitem:
+            - link "Transactions":
+              - /url: /app/finances/transactions
+          - listitem:
+            - link "Comptes":
+              - /url: /app/finances/comptes
+          - listitem:
+            - link "Moyens de paiement":
+              - /url: /app/finances/moyens-de-paiement
+          - listitem:
+            - link "Banques":
+              - /url: /app/finances/banques
+          - listitem:
+            - link "Import":
+              - /url: /app/finances/imports
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs. Un relevé importé est lu dans votre navigateur et n’est jamais envoyé à nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "releve-exemple.csv" [level=1]
+  - link "Imports":
+    - /url: /app/finances/imports
+    - img
+    - text: ""
+  - navigation "Lignes":
+    - button /Tout \d+/
+    - button "À valider 1"
+    - button "Erreurs"
+    - button "Ignorées"
+  - text: /En revue Compte courant · du \d+ nov\. \d+ au \d+ déc\. \d+ · expire le \d+ janv\. \d+/
+  - button "Enregistrer comme modèle":
+    - img
+  - button "Abandonner":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Trier"
+  - button "Actions groupées"
+  - button "Rechercher":
+    - img
+  - button "Colonnes":
+    - img
+  - button "Valider l’import":
+    - img
+  - article:
+    - paragraph:
+      - button "MIGROS LAUSANNE"
+    - paragraph: /Ligne 4 · \d+ nov\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "CFF"
+    - paragraph: /Ligne 5 · \d+ nov\. \d+ · Transports publics · Carte UBS/
+    - text: /−\d+\.\d+ CHF Catégorie suggérée Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Restaurant"
+    - paragraph: /Ligne 6 · 1 déc\. \d+ · Restaurants · Carte UBS/
+    - text: /−\d+\.\d+ CHF Catégorie suggérée Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Swisscom Mobile"
+    - paragraph: /Ligne 7 · 3 déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Remboursement Camille"
+    - paragraph: /Ligne 8 · 5 déc\. \d+/
+    - text: /\+\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Pharmacie du Marché"
+    - paragraph: /Ligne 9 · 6 déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Café de la Gare"
+    - paragraph: /Ligne \d+ · 8 déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Café de la Gare"
+    - paragraph: /Ligne \d+ · 8 déc\. \d+/
+    - text: /−\d+\.\d+ CHF Identique à la ligne \d+ À valider/
+    - button "Valider":
+      - img
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "MIGROS LAUSANNE"
+    - paragraph: /Ligne \d+ · \d+ déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Librairie Payot"
+    - paragraph: /Ligne \d+ · \d+ déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Coop Pronto"
+    - paragraph: /Ligne \d+ · \d+ déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog /Ligne \d+/:
+  - heading /Ligne \d+/ [level=2]
+  - text: À valider
+  - button "Fermer"
+  - separator
+  - region /Ligne \d+/:
+    - alert: /Identique à la ligne \d+ du fichier\. Ce sont souvent deux vraies opérations\./
+    - combobox "Date d’opération *": /8 déc\. \d+/
+    - img
+    - text: Date d’opération * Date de valeur
+    - combobox "Date de valeur"
+    - img
+    - textbox "Libellé *": Café de la Gare
+    - text: Libellé *
+    - textbox "Montant *": /-\d+\.\d+/
+    - text: Montant *
+    - alert: Négatif = dépense, positif = revenu (CHF).
+    - text: Catégorie
+    - combobox "Catégorie": Aucune catégorie
+    - button "Tiers":
+      - text: Aucune
+      - img
+    - text: Moyen de paiement
+    - combobox "Moyen de paiement": Aucun moyen de paiement
+    - text: Échéance récurrente
+    - combobox "Échéance récurrente": /Abonnement CFF · 8 déc\. \d+ · \d+\.\d+ CHF/
+    - text: Réglée par cette ligne à la validation de l’import.
+  - separator
+  - button "Ignorer"
+  - button "Annuler"
+  - button "Valider quand même"

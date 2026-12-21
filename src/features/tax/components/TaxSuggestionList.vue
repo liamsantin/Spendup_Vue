@@ -6,6 +6,8 @@ import { useI18n } from 'vue-i18n';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import { taxSuggestionTargets } from '@/features/tax/paths';
 import type { TaxSuggestion } from '@/features/tax/types';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 defineProps<{
     items: TaxSuggestion[];
@@ -44,13 +46,13 @@ const money = useTaxMoney();
             >
                 {{ t('taxPage.see') }}
             </button>
-            <v-menu v-else-if="taxSuggestionTargets(item).length > 1" location="bottom end" :offset="4">
+            <AppMenu v-else-if="taxSuggestionTargets(item).length > 1" location="bottom end" :offset="4">
                 <template #activator="{ props: menuProps }">
                     <button v-bind="menuProps" type="button" class="su-btn su-btn--ghost" :disabled="saving">
                         {{ t('taxPage.see') }}
                     </button>
                 </template>
-                <v-sheet class="su-menu tax-actions-menu">
+                <AppSheet class="su-menu tax-actions-menu">
                     <button
                         v-for="target in taxSuggestionTargets(item)"
                         :key="target.path"
@@ -60,8 +62,8 @@ const money = useTaxMoney();
                     >
                         <span class="su-menu-item__title">{{ target.name }}</span>
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
             <button type="button" class="su-btn su-btn--ink" :disabled="saving" @click="emit('accept', item)">
                 {{ t('taxPage.accept') }}
             </button>

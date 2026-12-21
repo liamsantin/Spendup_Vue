@@ -21,6 +21,7 @@ import { buildSaveMileagePayload, emptyVehicleMileageFormFields, type AssetPaylo
 import { useAssetsStore } from '@/features/assets/stores/assets-store';
 import type { Asset, VehicleMileage } from '@/features/assets/types';
 import AssetFormRow from '@/features/assets/components/forms/AssetFormRow.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     asset: Asset;
@@ -186,7 +187,7 @@ function sourceLabel(item: VehicleMileage): string {
                     <AppDatePicker v-model="form.statementDate" :label="t('assetsPage.mileages.date')" :max="today" :clearable="false" />
                 </AssetFormRow>
                 <AssetFormRow :label="t('assetsPage.mileages.kilometrage')" for-id="mileage-km" required>
-                    <v-text-field
+                    <AppTextField
                         id="mileage-km"
                         v-model="form.kilometrage"
                         type="number"

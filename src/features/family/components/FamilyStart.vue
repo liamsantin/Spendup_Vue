@@ -19,6 +19,8 @@ import {
 import { useFamilyStore } from '@/features/family/stores/family-store';
 import { getFriendDisplayName } from '@/features/friends/display-name';
 import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const { t, locale } = useI18n();
 const router = useRouter();
@@ -123,7 +125,7 @@ async function decline(invitationPublicId: string) {
                 </header>
                 <form class="family-form" @submit.prevent="create">
                     <label class="family-form__label" for="family-create-name">{{ t('familyPage.fields.name') }}</label>
-                    <v-text-field
+                    <AppTextField
                         id="family-create-name"
                         v-model="name"
                         variant="outlined"
@@ -132,7 +134,7 @@ async function decline(invitationPublicId: string) {
                         :placeholder="t('familyPage.fields.namePlaceholder')"
                     />
                     <label class="family-form__label" for="family-create-description">{{ t('familyPage.fields.description') }}</label>
-                    <v-textarea
+                    <AppTextarea
                         id="family-create-description"
                         v-model="description"
                         variant="outlined"
@@ -175,7 +177,7 @@ async function decline(invitationPublicId: string) {
                 </header>
                 <form class="family-form" @submit.prevent="openCode">
                     <label class="family-form__label" for="family-join-code">{{ t('familyPage.join.codeLabel') }}</label>
-                    <v-text-field
+                    <AppTextField
                         id="family-join-code"
                         v-model="code"
                         variant="outlined"

@@ -2,12 +2,14 @@
 /** Bouton principal « + Ajouter » et son menu Swiss (nature puis type de récurrence). */
 defineOptions({ name: 'RecurringCreateMenu' });
 
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import { ChevronDownIcon, PlusIcon } from 'vue-tabler-icons';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 import RecurringKindOption from '@/features/recurring-payments/components/forms/RecurringKindOption.vue';
 import RecurringTypeChoice, { type RecurringTypePick } from '@/features/recurring-payments/components/forms/RecurringTypeChoice.vue';
 import type { RecurringKind } from '@/features/recurring-payments/types';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 withDefaults(
     defineProps<{
@@ -24,11 +26,11 @@ const emit = defineEmits<{
     pick: [pick: RecurringTypePick];
 }>();
 
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 </script>
 
 <template>
-    <v-menu location="bottom end" :offset="8" scrim>
+    <AppMenu location="bottom end" :offset="8" scrim>
         <template #activator="{ props: menuProps }">
             <button type="button" class="su-btn su-btn--ink app-board__primary" v-bind="menuProps" :disabled="disabled" :aria-label="label">
                 <PlusIcon :size="16" stroke-width="1.6" />
@@ -38,7 +40,7 @@ const { smAndDown } = useDisplay();
                 </template>
             </button>
         </template>
-        <v-sheet width="328" elevation="0" class="su-menu recurring-create-menu">
+        <AppSheet width="328" elevation="0" class="su-menu recurring-create-menu">
             <template v-if="kind">
                 <PerfectScrollbar v-if="!smAndDown" class="recurring-create-menu__types" :options="PERFECT_SCROLLBAR_OPTIONS">
                     <RecurringTypeChoice :kind="kind" variant="menu" @select="emit('pick', $event)" />
@@ -51,8 +53,8 @@ const { smAndDown } = useDisplay();
                 <RecurringKindOption kind="expense" variant="menu" role="listitem" @select="emit('select', 'expense')" />
                 <RecurringKindOption kind="income" variant="menu" role="listitem" @select="emit('select', 'income')" />
             </div>
-        </v-sheet>
-    </v-menu>
+        </AppSheet>
+    </AppMenu>
 </template>
 
 <style scoped>

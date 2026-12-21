@@ -1,0 +1,383 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels" [expanded]
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+      - list:
+        - listitem:
+          - link "Catégories":
+            - /url: /app/gestion/categories
+        - listitem:
+          - link "Tiers":
+            - /url: /app/gestion/tiers
+        - listitem:
+          - link "Tags":
+            - /url: /app/gestion/tags
+        - listitem:
+          - link "Règles":
+            - /url: /app/gestion/regles
+        - listitem:
+          - link "Fichiers":
+            - /url: /app/gestion/files
+        - listitem:
+          - link "Contrats":
+            - /url: /app/gestion/contrats
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Catégories" [level=1]
+  - paragraph: Votre arbre personnel pour classer les transactions.
+  - button "Tout supprimer"
+  - button "Boutique"
+  - button "Ajouter":
+    - img
+    - text: ""
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Courses
+  - text: Dépense 3
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Boulangerie
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Marché
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Supermarché
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Épargne & prévoyance
+  - text: Transfert 1
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: 3e pilier
+  - text: Transfert
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Logement
+  - text: Dépense 3
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Charges
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Entretien
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Loyer
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Salaire
+  - text: Revenu 2
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: 13e salaire
+  - text: Revenu
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Salaire net
+  - text: Revenu
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Santé
+  - text: Dépense 2
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Assurance maladie
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Soins
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Sorties
+  - text: Dépense 2
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Cafés
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Restaurants
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Transports
+  - text: Dépense 2
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Carburant
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Transports publics
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+- status
+- alert
+- dialog "Nouvelle catégorie":
+  - heading "Nouvelle catégorie" [level=2]
+  - text: "Deux niveaux maximum : un domaine et ses sous-catégories."
+  - button "Fermer"
+  - separator
+  - text: Nom
+  - textbox "Nom"
+  - text: Type Type
+  - combobox "Type": Dépense
+  - text: Parent
+  - combobox "Parent": Aucun — catégorie racine
+  - text: Nature fiscale
+  - combobox "Nature fiscale": Aucune
+  - text: Facultatif. Sert à préparer votre déclaration d’impôts ; ne change rien d’autre. Type de dépense
+  - combobox "Type de dépense": Non précisé
+  - text: Sert à la répartition du mois au tableau de bord. Sans choix, une sous-catégorie reprend celui de sa catégorie parente. Couleur
+  - group "Couleur":
+    - button "Aucune couleur" [pressed]:
+      - img
+    - button "#4F46E5"
+    - button "#0EA5E9"
+    - button "#10B981"
+    - button "#F59E0B"
+    - button "#EF4444"
+    - button "#8B5CF6"
+    - button /#[\d,.]+[bkmBKM]+/
+    - button "#2A9D8F"
+  - text: "#"
+  - textbox "RRGGBB"
+  - button "Couleur":
+    - img
+  - text: Icône
+  - group:
+    - button "Aucune icône" [pressed]: —
+    - button "home":
+      - img
+    - button "building-store":
+      - img
+    - button "shopping-cart":
+      - img
+    - button "car":
+      - img
+    - button "bus":
+      - img
+    - button "plane":
+      - img
+    - button "utensils":
+      - img
+    - button "coffee":
+      - img
+    - button "heart":
+      - img
+    - button "gift":
+      - img
+    - button "device-mobile":
+      - img
+    - button "wifi":
+      - img
+    - button "book":
+      - img
+    - button "briefcase":
+      - img
+    - button "cash":
+      - img
+    - button "credit-card":
+      - img
+    - button "wallet":
+      - img
+    - button "pig-money":
+      - img
+    - button "chart-bar":
+      - img
+    - button "arrows-exchange":
+      - img
+    - button "building-bank":
+      - img
+    - button "users":
+      - img
+    - button "user":
+      - img
+    - button "baby-carriage":
+      - img
+    - button "shirt":
+      - img
+    - button "device-gamepad":
+      - img
+    - button "music":
+      - img
+    - button "movie":
+      - img
+    - button "barbell":
+      - img
+    - button "leaf":
+      - img
+    - button "droplet":
+      - img
+    - button "bolt":
+      - img
+    - button "flame":
+      - img
+    - button "tools":
+      - img
+    - button "school":
+      - img
+    - button "world":
+      - img
+    - button "map-pin":
+      - img
+    - button "paw":
+      - img
+    - button "star":
+      - img
+    - button "receipt":
+      - img
+    - button "tag":
+      - img
+  - checkbox "Commun au foyer « Famille Démo »"
+  - text: Commun au foyer « Famille Démo »
+  - paragraph: "Catégorie du foyer : le même classement pour tous les membres. Éteinte par défaut."
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

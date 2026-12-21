@@ -24,6 +24,7 @@ import { useTodayYmd } from '@/utils/helpers/today';
 import { TRANSACTION_LABEL_MAX, type TransactionType } from '@/features/transactions/types';
 import type { TransactionFormFields } from '@/features/transactions/payload';
 import { userCurrency } from '@/features/user-settings/display-preferences';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -231,7 +232,7 @@ function openPaymentMethodCreate(name: string) {
                 <span class="tx-form__req" aria-hidden="true">*</span>
             </label>
             <div class="tx-form__field">
-                <v-text-field
+                <AppTextField
                     id="tx-form-label"
                     v-model="form.label"
                     color="primary"
@@ -249,7 +250,7 @@ function openPaymentMethodCreate(name: string) {
                 <span class="tx-form__req" aria-hidden="true">*</span>
             </label>
             <div class="tx-form__field">
-                <v-text-field
+                <AppTextField
                     id="tx-form-amount"
                     :model-value="form.amount"
                     color="primary"

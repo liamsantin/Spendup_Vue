@@ -1,0 +1,9 @@
+- tablist:
+  - tab:
+    - img
+  - tab [selected]:
+    - img
+  - tab:
+    - img
+- separator
+- text: repartition

@@ -3,16 +3,19 @@
  * Banc visuel — superpositions : `v-menu` (chaque couple position / décalage de l'application, voile, contenu
  * cliquable ou non, désactivé, bords de l'écran, liste trop longue), `v-tooltip` (bouton inactif, aide « parent »),
  * `v-dialog` par `AppModalBase` (dialogue, plein écran, panneau du bas, hauteur fixe, sans pied, non persistante),
- * `AppModalTabs` + `AppModalPanelScroll`, `AppConfirmationModal`, surcouches empilées, `v-bottom-sheet`, `v-overlay` contenu.
+ * `AppModalTabs` (onglets dans la barre d'outils) + `AppModalPanelScroll`, `AppConfirmationModal`, surcouches empilées,
+ * `v-bottom-sheet` (dont la vraie barre d'onglets mobile, `MobileTabBar`), `v-overlay` contenu.
  *
  * Au repos, tout est fermé (les surcouches sont téléportées dans body) : les tests les ouvrent et capturent la page.
  * `value` d'un cas : état ouvert et journal des événements émis, lus par `visual/behavior/superpositions.spec.ts`.
+ * Cas de 272 px au plus (sauf les bords : toute la largeur) : ils tiennent dans un écran de 320 px (états ouverts
+ * capturés aussi sur téléphone).
  */
 defineOptions({ name: 'SuperpositionsBench' });
 
 import { computed, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import {
     AdjustmentsHorizontalIcon,
     ArrowsExchangeIcon,
@@ -48,12 +51,24 @@ import TaxHelpTip from '@/features/tax/components/TaxHelpTip.vue';
 import TierCreateMenu from '@/features/tiers/components/TierCreateMenu.vue';
 import { SETTINGS_PATHS } from '@/features/user-settings/settings-paths';
 import { useHeaderMenuOverlay } from '@/layouts/full/vertical-header/useHeaderMenuOverlay';
+import HeaderShortcuts from '@/layouts/shell/components/HeaderShortcuts.vue';
+import MobileTabBar from '@/layouts/shell/components/MobileTabBar.vue';
+import type { NavItem } from '@/layouts/shell/types/navigation';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 import BenchCase from '../BenchCase.vue';
+import AppBottomSheet from '@/components/shared/bottom-sheet/AppBottomSheet.vue';
+import AppList from '@/components/shared/list/AppList.vue';
+import AppListItem from '@/components/shared/list/AppListItem.vue';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
+import AppTooltip from '@/components/shared/tooltip/AppTooltip.vue';
 
 const { t } = useI18n();
-const { smAndDown } = useDisplay();
+const { smAndDown, width: displayWidth } = useBreakpoints();
 const { scrim: headerScrim, opacity: headerOpacity } = useHeaderMenuOverlay();
+
+/** Cas des bords : toute la largeur de la page (1180 px à 1280, 272 px à 320 : marges de la page déduites). */
+const edgeWidth = computed(() => Math.min(1180, displayWidth.value - 48));
 
 /* ── état ouvert et journal des événements, par cas ───────────────────── */
 
@@ -78,6 +93,15 @@ function show(id: string): void {
 
 function state(id: string): { ouvert: boolean; evenements: string[] } {
     return { ouvert: opened[id] ?? false, evenements: journal[id] ?? [] };
+}
+
+/**
+ * Valeur affichée sous un cas : JSON avec des espaces, pour que le texte passe à la ligne dans la largeur du cas.
+ * Un JSON compact (sans espace) élargit la case à chaque événement noté : les cas voisins se déplacent pendant le
+ * test et un menu déjà placé reste à l'ancienne position de son activateur.
+ */
+function shown(value: unknown): string {
+    return JSON.stringify(value, null, 1).replace(/\n\s*/g, ' ');
 }
 
 /** Cas qui empile plusieurs surcouches : un état par surcouche, un journal commun. */
@@ -173,6 +197,20 @@ const modalRows = [
     ['Identifiant', 'BUD-2027-001']
 ];
 
+/** Raccourci « Gestion » de l'en-tête (HeaderShortcuts), entrées de la démo. */
+const shortcutMenus = computed<NavItem[]>(() => [
+    {
+        id: 'bench-gestion',
+        label: 'Gestion',
+        icon: 'folder',
+        children: [
+            { id: 'bench-tiers', label: 'Tiers', icon: 'contacts', to: '/demo/gestion/tiers' },
+            { id: 'bench-fichiers', label: 'Fichiers', icon: 'folder', to: '/demo/gestion/files' },
+            { id: 'bench-integrations', label: 'Intégrations', icon: 'integrations', disabled: true, caption: 'Bientôt' }
+        ]
+    }
+]);
+
 const filterEntries = ['Type', 'État', 'Compte', 'Période'];
 const longFilterEntries = [
     'Type',
@@ -209,6 +247,14 @@ function toggleAuth(): void {
     note('surcouche--connexion', `actif:${authBusy.value}`);
 }
 
+/* barre d'onglets mobile (MobileTabBar) : l'onglet Menu pilote le volet de la sidebar (v-model:menu-open) */
+const tabBarMenu = ref(false);
+
+function onTabBarMenu(value: boolean): void {
+    tabBarMenu.value = value;
+    note('barre-onglets--mobile', `update:menuOpen:${value}`);
+}
+
 const STACK = 'modale--empilees';
 const STACK_LOOSE = 'modale--empilees-non-persistantes';
 </script>
@@ -217,15 +263,15 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     <!-- ══ v-menu ═══════════════════════════════════════════════════════════════ -->
 
     <!-- actions d'une ligne (AssetListItem, BudgetListItem…) : bottom end, décalage 4 -->
-    <BenchCase id="menu--actions-ligne" :width="260" :value="state('menu--actions-ligne')">
+    <BenchCase id="menu--actions-ligne" :width="260" :value="shown(state('menu--actions-ligne'))">
         <div class="bench-end">
-            <v-menu location="bottom end" :offset="4" @update:model-value="toggled('menu--actions-ligne', $event)">
+            <AppMenu location="bottom end" :offset="4" @update:model-value="toggled('menu--actions-ligne', $event)">
                 <template #activator="{ props: menuProps }">
                     <button v-bind="menuProps" type="button" class="su-orb" :aria-label="t('common.more')">
                         <DotsIcon :size="18" stroke-width="1.75" />
                     </button>
                 </template>
-                <v-sheet class="su-menu bench-actions-menu">
+                <AppSheet class="su-menu bench-actions-menu">
                     <button type="button" class="su-menu-item" @click="note('menu--actions-ligne', 'clic:modifier')">
                         <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                         <span class="su-menu-item__title">{{ t('assetsPage.actions.edit') }}</span>
@@ -238,21 +284,21 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                         <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
                         <span class="su-menu-item__title">{{ t('assetsPage.actions.delete') }}</span>
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
         </div>
     </BenchCase>
 
     <!-- actions d'un tiers (TierListItem) : bottom end, décalage 8 -->
-    <BenchCase id="menu--actions-decalage-8" :width="260" :value="state('menu--actions-decalage-8')">
+    <BenchCase id="menu--actions-decalage-8" :width="260" :value="shown(state('menu--actions-decalage-8'))">
         <div class="bench-end">
-            <v-menu location="bottom end" :offset="8" @update:model-value="toggled('menu--actions-decalage-8', $event)">
+            <AppMenu location="bottom end" :offset="8" @update:model-value="toggled('menu--actions-decalage-8', $event)">
                 <template #activator="{ props: menuProps }">
                     <button v-bind="menuProps" type="button" class="su-orb" :aria-label="t('common.more')">
                         <DotsIcon :size="18" stroke-width="1.75" />
                     </button>
                 </template>
-                <v-sheet class="su-menu bench-actions-menu">
+                <AppSheet class="su-menu bench-actions-menu">
                     <button type="button" class="su-menu-item" @click="note('menu--actions-decalage-8', 'clic:modifier')">
                         <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                         <span class="su-menu-item__title">{{ t('assetsPage.actions.edit') }}</span>
@@ -269,35 +315,35 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                         <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
                         <span class="su-menu-item__title">{{ t('assetsPage.actions.delete') }}</span>
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
         </div>
     </BenchCase>
 
     <!-- menu d'un compte (AccountDetail, SecurityDevicesCard) : bottom end sans décalage, v-list compacte -->
-    <BenchCase id="menu--liste-compacte" :width="260" :value="state('menu--liste-compacte')">
+    <BenchCase id="menu--liste-compacte" :width="260" :value="shown(state('menu--liste-compacte'))">
         <div class="bench-end">
-            <v-menu location="bottom end" @update:model-value="toggled('menu--liste-compacte', $event)">
+            <AppMenu location="bottom end" @update:model-value="toggled('menu--liste-compacte', $event)">
                 <template #activator="{ props: menuProps }">
                     <button v-bind="menuProps" type="button" class="su-orb" :aria-label="t('common.more')">
                         <DotsVerticalIcon size="18" stroke-width="1.75" />
                     </button>
                 </template>
-                <v-list density="compact" min-width="220">
-                    <v-list-item disabled :title="t('comptesPage.actions.archive')" :subtitle="t('comptesPage.hints.primaryNoArchive')" />
-                    <v-list-item :title="t('comptesPage.actions.restore')" @click="note('menu--liste-compacte', 'clic:restaurer')" />
-                    <v-list-item
+                <AppList density="compact" min-width="220">
+                    <AppListItem disabled :title="t('comptesPage.actions.archive')" :subtitle="t('comptesPage.hints.primaryNoArchive')" />
+                    <AppListItem :title="t('comptesPage.actions.restore')" @click="note('menu--liste-compacte', 'clic:restaurer')" />
+                    <AppListItem
                         class="text-error"
                         :title="t('comptesPage.actions.delete')"
                         @click="note('menu--liste-compacte', 'clic:supprimer')"
                     />
-                </v-list>
-            </v-menu>
+                </AppList>
+            </AppMenu>
         </div>
     </BenchCase>
 
     <!-- bouton « Ajouter » de l'encoche (TierCreateMenu dans AppBoard) : bottom end, décalage 8, voile -->
-    <BenchCase id="menu--creation-voile" :width="300" :value="state('menu--creation-voile')">
+    <BenchCase id="menu--creation-voile" :width="272" :value="shown(state('menu--creation-voile'))">
         <AppBoard>
             <template #actions>
                 <TierCreateMenu :label="t('tiersPage.actions.create')" @select="note('menu--creation-voile', `choix:${$event}`)" />
@@ -306,7 +352,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- même menu, bouton carré du téléphone -->
-    <BenchCase id="menu--creation-voile-compact" :width="200" :value="state('menu--creation-voile-compact')">
+    <BenchCase id="menu--creation-voile-compact" :width="200" :value="shown(state('menu--creation-voile-compact'))">
         <AppBoard>
             <template #actions>
                 <TierCreateMenu
@@ -319,8 +365,8 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- recherche repliée (AppAssetsPage…) : bottom start, décalage 8, contenu non refermant -->
-    <BenchCase id="menu--recherche" :width="260" :value="{ ...state('menu--recherche'), recherche: searchText }">
-        <v-menu
+    <BenchCase id="menu--recherche" :width="260" :value="shown({ ...state('menu--recherche'), recherche: searchText })">
+        <AppMenu
             :model-value="opened['menu--recherche'] ?? false"
             location="bottom start"
             :close-on-content-click="false"
@@ -339,7 +385,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     {{ t('assetsPage.actions.search') }}
                 </button>
             </template>
-            <v-sheet elevation="0" class="su-search su-search-pop">
+            <AppSheet elevation="0" class="su-search su-search-pop">
                 <SearchIcon class="su-search__icon" :size="18" stroke-width="1.8" />
                 <input
                     class="su-search__input"
@@ -359,13 +405,13 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                 >
                     <XIcon :size="16" stroke-width="1.8" />
                 </button>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
     </BenchCase>
 
     <!-- recherche de plateau (AppBoardSearch) : bottom start, décalage 8, voile -->
-    <BenchCase id="menu--recherche-voile" :width="200" :value="{ ...state('menu--recherche-voile'), recherche: searchVeilText }">
-        <v-menu
+    <BenchCase id="menu--recherche-voile" :width="200" :value="shown({ ...state('menu--recherche-voile'), recherche: searchVeilText })">
+        <AppMenu
             :model-value="opened['menu--recherche-voile'] ?? false"
             location="bottom start"
             :close-on-content-click="false"
@@ -385,7 +431,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     <SearchIcon :size="16" stroke-width="1.6" />
                 </button>
             </template>
-            <v-sheet elevation="0" class="su-search su-search-pop">
+            <AppSheet elevation="0" class="su-search su-search-pop">
                 <SearchIcon class="su-search__icon" :size="18" stroke-width="1.8" />
                 <input
                     class="su-search__input"
@@ -396,13 +442,13 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     autocomplete="off"
                     @input="onSearchInput('menu--recherche-voile', 'searchVeilText', $event)"
                 />
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
     </BenchCase>
 
     <!-- actions groupées (ImportReviewPanel) : bottom start, décalage 8, v-model -->
-    <BenchCase id="menu--action-groupee" :width="260" :value="state('menu--action-groupee')">
-        <v-menu
+    <BenchCase id="menu--action-groupee" :width="260" :value="shown(state('menu--action-groupee'))">
+        <AppMenu
             :model-value="opened['menu--action-groupee'] ?? false"
             location="bottom start"
             :offset="8"
@@ -415,7 +461,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     <ChevronDownIcon :size="14" stroke-width="1.8" />
                 </button>
             </template>
-            <v-sheet elevation="0" class="su-menu bench-bulk-menu">
+            <AppSheet elevation="0" class="su-menu bench-bulk-menu">
                 <button type="button" class="su-menu-item" @click="note('menu--action-groupee', 'clic:valider')">
                     <span class="su-menu-item__title">{{ t('importsPage.bulk.validateToReview', { count: 3 }, 3) }}</span>
                 </button>
@@ -426,13 +472,13 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     <span class="su-menu-item__title">{{ t('importsPage.bulk.ignoreErrors', { count: 0 }, 0) }}</span>
                 </button>
                 <p class="bench-bulk-menu__hint">{{ t('importsPage.bulk.sameLabelHint') }}</p>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
     </BenchCase>
 
     <!-- échéance d'une ligne (ImportLineRecurringDueMenu) : bottom start, décalage 6, model-value + update -->
-    <BenchCase id="menu--echeance" :width="260" :value="state('menu--echeance')">
-        <v-menu
+    <BenchCase id="menu--echeance" :width="260" :value="shown(state('menu--echeance'))">
+        <AppMenu
             :model-value="opened['menu--echeance'] ?? false"
             location="bottom start"
             :offset="6"
@@ -449,7 +495,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     Loyer du 01.12
                 </button>
             </template>
-            <v-sheet width="300" elevation="0" class="su-menu bench-due-menu">
+            <AppSheet width="300" elevation="0" class="su-menu bench-due-menu">
                 <p class="bench-due-menu__title">{{ t('importsPage.lines.dueMenu.change') }}</p>
                 <button type="button" class="su-menu-item" @click="note('menu--echeance', 'clic:loyer-decembre')">
                     <span class="bench-due-menu__main">
@@ -468,13 +514,13 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     <UnlinkIcon :size="16" stroke-width="1.7" />
                     <span class="su-menu-item__title">{{ t('importsPage.lines.dueMenu.detach') }}</span>
                 </button>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
     </BenchCase>
 
     <!-- liste de choix (AppSelect, BankPicker, TierPicker…) : bottom, décalage 6, content-class app-select-menu -->
-    <BenchCase id="menu--liste-choix" :width="300" :value="{ ...state('menu--liste-choix'), choix: choice }">
-        <v-menu
+    <BenchCase id="menu--liste-choix" :width="272" :value="shown({ ...state('menu--liste-choix'), choix: choice })">
+        <AppMenu
             :model-value="opened['menu--liste-choix'] ?? false"
             :close-on-content-click="false"
             location="bottom"
@@ -488,7 +534,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     <ChevronDownIcon :size="19" stroke-width="1.6" />
                 </button>
             </template>
-            <v-sheet class="app-select-menu__surface">
+            <AppSheet class="app-select-menu__surface">
                 <PerfectScrollbar class="app-select-menu__scroll" :options="PERFECT_SCROLLBAR_OPTIONS">
                     <div class="app-select-menu__options" role="listbox" aria-label="Compte">
                         <button
@@ -508,13 +554,13 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                         </button>
                     </div>
                 </PerfectScrollbar>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
     </BenchCase>
 
     <!-- même liste, menu désactivé (lecture seule) : l'activateur reste cliquable -->
-    <BenchCase id="menu--liste-choix-desactivee" :width="300" :value="state('menu--liste-choix-desactivee')">
-        <v-menu
+    <BenchCase id="menu--liste-choix-desactivee" :width="272" :value="shown(state('menu--liste-choix-desactivee'))">
+        <AppMenu
             :close-on-content-click="false"
             location="bottom"
             content-class="app-select-menu"
@@ -528,18 +574,18 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     <ChevronDownIcon :size="19" stroke-width="1.6" />
                 </button>
             </template>
-            <v-sheet class="app-select-menu__surface">
+            <AppSheet class="app-select-menu__surface">
                 <div class="app-select-menu__options" role="listbox" aria-label="Compte (lecture seule)">
                     <button type="button" class="app-select-menu__option is-selected" role="option" aria-selected="true">
                         <span>Compte courant</span>
                     </button>
                 </div>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
     </BenchCase>
 
     <!-- filtre déroulant (AppDropdownFilter) : bottom end, voile, ferme au clic dans le contenu -->
-    <BenchCase id="menu--filtre" :width="300" :value="{ ...state('menu--filtre'), filtre: statusFilter }">
+    <BenchCase id="menu--filtre" :width="272" :value="shown({ ...state('menu--filtre'), filtre: statusFilter })">
         <div class="bench-end">
             <AppDropdownFilter
                 :label="statusFilter ? t(`importsPage.statuses.${statusFilter}`) : t('importsPage.filters.status')"
@@ -560,7 +606,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- filtre déroulant en panneau du bas sur téléphone (CalendarView, mobile-sheet) -->
-    <BenchCase id="menu--filtre-panneau-mobile" :width="300">
+    <BenchCase id="menu--filtre-panneau-mobile" :width="272">
         <div class="bench-end">
             <AppDropdownFilter :label="t('calendarPage.filters')" :min-width="280" :count="2" mobile-sheet>
                 <AppChoiceList :model-value="'valide'" :items="statusItems" :label="t('calendarPage.filters')" />
@@ -569,8 +615,8 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- « Nouveau » de l'en-tête (NewDD) : position par défaut, décalage 12, voile léger sur tablette et téléphone -->
-    <BenchCase id="menu--en-tete-nouveau" :width="200" :value="state('menu--en-tete-nouveau')">
-        <v-menu
+    <BenchCase id="menu--en-tete-nouveau" :width="200" :value="shown(state('menu--en-tete-nouveau'))">
+        <AppMenu
             :model-value="opened['menu--en-tete-nouveau'] ?? false"
             :close-on-content-click="false"
             :scrim="headerScrim"
@@ -583,7 +629,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     <span aria-hidden="true">+</span> {{ t('header.new.label') }}
                 </button>
             </template>
-            <v-sheet rounded="0" width="300" elevation="0" class="su-menu">
+            <AppSheet rounded="0" width="300" elevation="0" class="su-menu">
                 <button type="button" class="su-menu-item" @click="note('menu--en-tete-nouveau', 'clic:transaction')">
                     <span class="su-menu-item__icon"><ArrowsExchangeIcon :size="18" stroke-width="1.6" /></span>
                     <span class="min-width-0">
@@ -605,14 +651,14 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                         <p class="su-menu-item__desc">{{ t('header.friends.openQr') }}</p>
                     </span>
                 </button>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
     </BenchCase>
 
     <!-- profil (ProfileDD) : bottom end, décalage 12, voile léger sur tablette et téléphone -->
-    <BenchCase id="menu--en-tete-profil" :width="200" :value="state('menu--en-tete-profil')">
+    <BenchCase id="menu--en-tete-profil" :width="200" :value="shown(state('menu--en-tete-profil'))">
         <div class="bench-end">
-            <v-menu
+            <AppMenu
                 :model-value="opened['menu--en-tete-profil'] ?? false"
                 location="bottom end"
                 :offset="12"
@@ -626,7 +672,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                         <UserIcon :size="20" stroke-width="1.5" />
                     </button>
                 </template>
-                <v-sheet rounded="0" width="340" elevation="0" class="su-menu">
+                <AppSheet rounded="0" width="340" elevation="0" class="su-menu">
                     <RouterLink class="su-menu-item" :to="SETTINGS_PATHS.account">
                         <span class="su-menu-item__icon"><SettingsIcon :size="18" stroke-width="1.6" /></span>
                         <span class="min-width-0">
@@ -656,14 +702,14 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                         <span class="su-menu-item__icon"><LogoutIcon :size="18" stroke-width="1.6" /></span>
                         <span class="su-menu-item__title">{{ t('header.profile.logout') }}</span>
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
         </div>
     </BenchCase>
 
     <!-- notifications (NotificationDD) : position par défaut, sans décalage, voile léger sur tablette et téléphone -->
-    <BenchCase id="menu--en-tete-notifications" :width="200" :value="state('menu--en-tete-notifications')">
-        <v-menu
+    <BenchCase id="menu--en-tete-notifications" :width="200" :value="shown(state('menu--en-tete-notifications'))">
+        <AppMenu
             :model-value="opened['menu--en-tete-notifications'] ?? false"
             :close-on-content-click="false"
             :scrim="headerScrim"
@@ -675,7 +721,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     <BellRingingIcon stroke-width="1.5" :size="20" />
                 </button>
             </template>
-            <v-sheet rounded="0" width="380" elevation="0" class="su-menu">
+            <AppSheet rounded="0" width="380" elevation="0" class="su-menu">
                 <div class="px-4 pb-3 pt-3">
                     <div class="d-flex align-center justify-space-between">
                         <h6 class="text-h5">{{ t('header.notifications.title') }}</h6>
@@ -700,14 +746,21 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                         {{ t('header.notifications.viewAll') }}
                     </RouterLink>
                 </div>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
+    </BenchCase>
+
+    <!-- raccourcis de l'en-tête (HeaderShortcuts) : bottom end sans décalage, ferme au clic, voile léger sur tablette et téléphone -->
+    <BenchCase id="menu--en-tete-raccourcis" :width="200">
+        <div class="bench-end">
+            <HeaderShortcuts :menus="shortcutMenus" />
+        </div>
     </BenchCase>
 
     <!-- couleur (AppColorPicker) : bottom end, décalage « 8 » en texte, largeur minimale 0 -->
-    <BenchCase id="menu--largeur-libre-fin" :width="300" :value="state('menu--largeur-libre-fin')">
+    <BenchCase id="menu--largeur-libre-fin" :width="272" :value="shown(state('menu--largeur-libre-fin'))">
         <div class="bench-end">
-            <v-menu
+            <AppMenu
                 :model-value="opened['menu--largeur-libre-fin'] ?? false"
                 :close-on-content-click="false"
                 location="bottom end"
@@ -722,21 +775,21 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                         <ChevronDownIcon :size="16" stroke-width="1.8" />
                     </button>
                 </template>
-                <v-sheet elevation="0" class="su-menu">
+                <AppSheet elevation="0" class="su-menu">
                     <button type="button" class="su-menu-item" @click="note('menu--largeur-libre-fin', 'clic:bleu')">
                         <span class="su-menu-item__title">Bleu</span>
                     </button>
                     <button type="button" class="su-menu-item" @click="note('menu--largeur-libre-fin', 'clic:vert')">
                         <span class="su-menu-item__title">Vert</span>
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
         </div>
     </BenchCase>
 
     <!-- date (AppDatePicker) : bottom start sans décalage, largeur minimale 0 -->
-    <BenchCase id="menu--largeur-libre-debut" :width="300" :value="state('menu--largeur-libre-debut')">
-        <v-menu
+    <BenchCase id="menu--largeur-libre-debut" :width="272" :value="shown(state('menu--largeur-libre-debut'))">
+        <AppMenu
             :model-value="opened['menu--largeur-libre-debut'] ?? false"
             :close-on-content-click="false"
             location="bottom start"
@@ -749,20 +802,20 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     <ChevronDownIcon :size="16" stroke-width="1.8" />
                 </button>
             </template>
-            <v-sheet elevation="0" class="su-menu">
+            <AppSheet elevation="0" class="su-menu">
                 <button type="button" class="su-menu-item" @click="note('menu--largeur-libre-debut', 'clic:aujourdhui')">
                     <span class="su-menu-item__title">Aujourd’hui</span>
                 </button>
                 <button type="button" class="su-menu-item" @click="note('menu--largeur-libre-debut', 'clic:demain')">
                     <span class="su-menu-item__title">Demain</span>
                 </button>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
     </BenchCase>
 
     <!-- liste plus haute que l'écran : hauteur bornée, le contenu défile -->
-    <BenchCase id="menu--longue-liste" :width="260" :value="state('menu--longue-liste')">
-        <v-menu location="bottom start" :offset="4" @update:model-value="toggled('menu--longue-liste', $event)">
+    <BenchCase id="menu--longue-liste" :width="260" :value="shown(state('menu--longue-liste'))">
+        <AppMenu location="bottom start" :offset="4" @update:model-value="toggled('menu--longue-liste', $event)">
             <template #activator="{ props: menuProps }">
                 <button type="button" class="su-btn" v-bind="menuProps">
                     <TagIcon :size="16" stroke-width="1.6" />
@@ -770,7 +823,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     <ChevronDownIcon :size="16" stroke-width="1.8" />
                 </button>
             </template>
-            <v-sheet elevation="0" class="su-menu">
+            <AppSheet elevation="0" class="su-menu">
                 <button
                     v-for="item in longListItems"
                     :key="item"
@@ -781,47 +834,52 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     <span class="su-menu-item__icon"><TagIcon :size="18" stroke-width="1.6" /></span>
                     <span class="su-menu-item__title">{{ item }}</span>
                 </button>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
     </BenchCase>
 
-    <!-- bords de l'écran : bottom end tout à gauche (se retourne), bottom start et centré tout à droite (se retourne, se décale) -->
-    <BenchCase id="menu--bords" :width="1180" :value="state('menu--bords')">
+    <!-- bords de l'écran, toute la largeur de la page : actions d'une ligne (bottom end, 4) tout à gauche (se retourne),
+         liste centrée (bottom, 6) et recherche (bottom start, 8) tout à droite (se décale, se retourne) -->
+    <BenchCase id="menu--bords" :width="edgeWidth" :value="shown(state('menu--bords'))">
         <div class="bench-edges">
-            <v-menu location="bottom end" :offset="4" @update:model-value="toggled('menu--bords', $event)">
+            <AppMenu location="bottom end" :offset="4" @update:model-value="toggled('menu--bords', $event)">
                 <template #activator="{ props: menuProps }">
-                    <button type="button" class="su-btn" v-bind="menuProps">Bord gauche</button>
+                    <button v-bind="menuProps" type="button" class="su-orb" aria-label="Actions au bord gauche">
+                        <DotsIcon :size="18" stroke-width="1.75" />
+                    </button>
                 </template>
-                <v-sheet width="300" elevation="0" class="su-menu">
+                <AppSheet width="300" elevation="0" class="su-menu">
                     <button type="button" class="su-menu-item" @click="note('menu--bords', 'clic:gauche')">
                         <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                         <span class="su-menu-item__title">{{ t('assetsPage.actions.edit') }}</span>
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
             <div class="bench-edges__end">
-                <v-menu location="bottom" :offset="6" @update:model-value="toggled('menu--bords', $event)">
+                <AppMenu location="bottom" :offset="6" @update:model-value="toggled('menu--bords', $event)">
                     <template #activator="{ props: menuProps }">
-                        <button type="button" class="su-btn" v-bind="menuProps">Centré à droite</button>
+                        <button type="button" class="su-btn" v-bind="menuProps">Centré</button>
                     </template>
-                    <v-sheet width="440" elevation="0" class="su-menu">
+                    <AppSheet width="480" elevation="0" class="su-menu">
                         <button type="button" class="su-menu-item" @click="note('menu--bords', 'clic:centre')">
                             <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('assetsPage.actions.edit') }}</span>
                         </button>
-                    </v-sheet>
-                </v-menu>
-                <v-menu location="bottom start" :offset="8" @update:model-value="toggled('menu--bords', $event)">
+                    </AppSheet>
+                </AppMenu>
+                <AppMenu location="bottom start" :offset="8" @update:model-value="toggled('menu--bords', $event)">
                     <template #activator="{ props: menuProps }">
-                        <button type="button" class="su-btn" v-bind="menuProps">Bord droit</button>
+                        <button v-bind="menuProps" type="button" class="su-orb" aria-label="Recherche au bord droit">
+                            <SearchIcon :size="18" stroke-width="1.6" />
+                        </button>
                     </template>
-                    <v-sheet width="300" elevation="0" class="su-menu">
+                    <AppSheet width="300" elevation="0" class="su-menu">
                         <button type="button" class="su-menu-item" @click="note('menu--bords', 'clic:droite')">
                             <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('assetsPage.actions.edit') }}</span>
                         </button>
-                    </v-sheet>
-                </v-menu>
+                    </AppSheet>
+                </AppMenu>
             </div>
         </div>
     </BenchCase>
@@ -829,29 +887,29 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     <!-- ══ v-tooltip ════════════════════════════════════════════════════════════ -->
 
     <!-- bouton inactif mais focalisable (AccountDetail) : top, interactive, activateur en slot -->
-    <BenchCase id="infobulle--bouton-inactif" :width="300">
+    <BenchCase id="infobulle--bouton-inactif" :width="272">
         <div class="bench-row">
-            <v-tooltip location="top" interactive>
+            <AppTooltip location="top" interactive>
                 <template #activator="{ props: tip }">
                     <button v-bind="tip" type="button" class="su-btn" aria-disabled="true">
                         {{ t('comptesPage.actions.archive') }}
                     </button>
                 </template>
                 <span>{{ t('comptesPage.hints.primaryNoArchive') }}</span>
-            </v-tooltip>
-            <v-tooltip location="top" interactive>
+            </AppTooltip>
+            <AppTooltip location="top" interactive>
                 <template #activator="{ props: tip }">
                     <button v-bind="tip" type="button" class="su-btn su-btn--danger" aria-disabled="true">
                         {{ t('comptesPage.actions.delete') }}
                     </button>
                 </template>
                 <span>{{ t('comptesPage.hints.primaryNoDelete') }}</span>
-            </v-tooltip>
+            </AppTooltip>
         </div>
     </BenchCase>
 
     <!-- aide d'une case (TaxHelpTip) : activator="parent", top, open-delay 100, interactive, content-class -->
-    <BenchCase id="infobulle--aide" :width="300">
+    <BenchCase id="infobulle--aide" :width="272">
         <p class="tax-form__label">
             Salaire net
             <TaxHelpTip text="Montant net du certificat de salaire (chiffre 11), après déduction des cotisations sociales." />
@@ -861,7 +919,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     <!-- ══ AppModalBase (v-dialog) ═══════════════════════════════════════════════ -->
 
     <!-- formulaire long (BudgetFormModal…) : défilant, plein écran sur téléphone -->
-    <BenchCase id="modale--formulaire" :width="260" :value="state('modale--formulaire')">
+    <BenchCase id="modale--formulaire" :width="260" :value="shown(state('modale--formulaire'))">
         <button type="button" class="su-btn su-btn--ink" @click="show('modale--formulaire')">
             {{ t('budgetsPage.form.createTitle') }}
         </button>
@@ -892,7 +950,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- corps statique (DeleteAccountModal, PasswordChangeModal…) : dialogue compact sur téléphone -->
-    <BenchCase id="modale--statique" :width="260" :value="state('modale--statique')">
+    <BenchCase id="modale--statique" :width="260" :value="shown(state('modale--statique'))">
         <button type="button" class="su-btn su-btn--danger" @click="show('modale--statique')">{{ t('accounts.deleteModal.title') }}</button>
         <AppModalBase
             :model-value="opened['modale--statique'] ?? false"
@@ -915,7 +973,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- panneau du bas sur téléphone (AccountShareEditModal) -->
-    <BenchCase id="modale--panneau-bas" :width="260" :value="state('modale--panneau-bas')">
+    <BenchCase id="modale--panneau-bas" :width="260" :value="shown(state('modale--panneau-bas'))">
         <button type="button" class="su-btn" @click="show('modale--panneau-bas')">{{ t('comptesPage.share.editTitle') }}</button>
         <AppModalBase
             :model-value="opened['modale--panneau-bas'] ?? false"
@@ -938,7 +996,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- panneau du bas à hauteur fixe sur téléphone (FileEditModal) -->
-    <BenchCase id="modale--panneau-bas-hauteur-fixe" :width="260" :value="state('modale--panneau-bas-hauteur-fixe')">
+    <BenchCase id="modale--panneau-bas-hauteur-fixe" :width="260" :value="shown(state('modale--panneau-bas-hauteur-fixe'))">
         <button type="button" class="su-btn" @click="show('modale--panneau-bas-hauteur-fixe')">{{ t('filesPage.form.editTitle') }}</button>
         <AppModalBase
             :model-value="opened['modale--panneau-bas-hauteur-fixe'] ?? false"
@@ -967,7 +1025,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- hauteur fixe partout (ShareInviteModal) : panneau du bas sur téléphone -->
-    <BenchCase id="modale--hauteur-fixe" :width="260" :value="state('modale--hauteur-fixe')">
+    <BenchCase id="modale--hauteur-fixe" :width="260" :value="shown(state('modale--hauteur-fixe'))">
         <button type="button" class="su-btn" @click="show('modale--hauteur-fixe')">{{ t('comptesPage.share.inviteTitle') }}</button>
         <AppModalBase
             :model-value="opened['modale--hauteur-fixe'] ?? false"
@@ -991,7 +1049,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- aperçu de fichier (TransactionFilePreviewModal) : sans pied, très large, plein écran sur téléphone -->
-    <BenchCase id="modale--sans-pied" :width="260" :value="state('modale--sans-pied')">
+    <BenchCase id="modale--sans-pied" :width="260" :value="shown(state('modale--sans-pied'))">
         <button type="button" class="su-btn" @click="show('modale--sans-pied')">{{ t('filesPage.preview.title') }}</button>
         <AppModalBase
             :model-value="opened['modale--sans-pied'] ?? false"
@@ -1013,7 +1071,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- visionneuse (AvatarCatalogModal) : non persistante, sans pied -->
-    <BenchCase id="modale--non-persistante" :width="260" :value="state('modale--non-persistante')">
+    <BenchCase id="modale--non-persistante" :width="260" :value="shown(state('modale--non-persistante'))">
         <button type="button" class="su-btn" @click="show('modale--non-persistante')">{{ t('accounts.picture.lightbox.title') }}</button>
         <AppModalBase
             :model-value="opened['modale--non-persistante'] ?? false"
@@ -1031,7 +1089,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- modale à onglets (AssetFormModal) : AppModalTabs + AppModalPanelScroll, plein écran sur téléphone -->
-    <BenchCase id="modale--onglets" :width="260" :value="{ ...state('modale--onglets'), onglet: tabsValue }">
+    <BenchCase id="modale--onglets" :width="260" :value="shown({ ...state('modale--onglets'), onglet: tabsValue })">
         <button type="button" class="su-btn" @click="show('modale--onglets')">{{ t('assetsPage.form.editTitle') }}</button>
         <AppModalTabs
             :model-value="opened['modale--onglets'] ?? false"
@@ -1083,7 +1141,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
 
     <!-- surcouches empilées (AssetValuationsPanel dans la fiche) : modale persistante, menu dans la modale,
          confirmation persistante par-dessus -->
-    <BenchCase :id="STACK" :width="260" :value="stackState(STACK, ['modale', 'menu', 'confirmation'])">
+    <BenchCase :id="STACK" :width="260" :value="shown(stackState(STACK, ['modale', 'menu', 'confirmation']))">
         <button type="button" class="su-btn" @click="stackShow(STACK, 'modale')">{{ t('assetsPage.detail.tabs.valuations') }}</button>
         <AppModalBase
             :model-value="opened[`${STACK}::modale`] ?? false"
@@ -1097,13 +1155,13 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
         >
             <div class="bench-line">
                 <span class="bench-line__label">15.12.2026 · 24 500.00 CHF</span>
-                <v-menu location="bottom end" :offset="4" @update:model-value="stackToggled(STACK, 'menu', $event)">
+                <AppMenu location="bottom end" :offset="4" @update:model-value="stackToggled(STACK, 'menu', $event)">
                     <template #activator="{ props: menuProps }">
                         <button v-bind="menuProps" type="button" class="su-orb" :aria-label="t('common.more')">
                             <DotsIcon :size="18" stroke-width="1.75" />
                         </button>
                     </template>
-                    <v-sheet class="su-menu bench-actions-menu">
+                    <AppSheet class="su-menu bench-actions-menu">
                         <button type="button" class="su-menu-item" @click="note(STACK, 'clic:modifier')">
                             <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('assetsPage.actions.edit') }}</span>
@@ -1112,8 +1170,8 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                             <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('assetsPage.actions.delete') }}</span>
                         </button>
-                    </v-sheet>
-                </v-menu>
+                    </AppSheet>
+                </AppMenu>
             </div>
             <AppConfirmationModal
                 :model-value="opened[`${STACK}::confirmation`] ?? false"
@@ -1131,7 +1189,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- surcouches empilées non persistantes : menu, aide et confirmation dans une modale qui se ferme à Échap -->
-    <BenchCase :id="STACK_LOOSE" :width="260" :value="stackState(STACK_LOOSE, ['modale', 'menu', 'confirmation'])">
+    <BenchCase :id="STACK_LOOSE" :width="260" :value="shown(stackState(STACK_LOOSE, ['modale', 'menu', 'confirmation']))">
         <button type="button" class="su-btn" @click="stackShow(STACK_LOOSE, 'modale')">{{ t('accounts.picture.lightbox.title') }}</button>
         <AppModalBase
             :model-value="opened[`${STACK_LOOSE}::modale`] ?? false"
@@ -1146,19 +1204,19 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     Photo actuelle
                     <TaxHelpTip text="Visible par vos amis et les membres de votre foyer." />
                 </span>
-                <v-menu location="bottom end" :offset="4" @update:model-value="stackToggled(STACK_LOOSE, 'menu', $event)">
+                <AppMenu location="bottom end" :offset="4" @update:model-value="stackToggled(STACK_LOOSE, 'menu', $event)">
                     <template #activator="{ props: menuProps }">
                         <button v-bind="menuProps" type="button" class="su-orb" :aria-label="t('common.more')">
                             <DotsIcon :size="18" stroke-width="1.75" />
                         </button>
                     </template>
-                    <v-sheet class="su-menu bench-actions-menu">
+                    <AppSheet class="su-menu bench-actions-menu">
                         <button type="button" class="su-menu-item" @click="note(STACK_LOOSE, 'clic:modifier')">
                             <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('assetsPage.actions.edit') }}</span>
                         </button>
-                    </v-sheet>
-                </v-menu>
+                    </AppSheet>
+                </AppMenu>
             </div>
             <AppConfirmationModal
                 :model-value="opened[`${STACK_LOOSE}::confirmation`] ?? false"
@@ -1181,7 +1239,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     <!-- ══ AppConfirmationModal (v-dialog) ════════════════════════════════════════ -->
 
     <!-- couleur par défaut (primary → bouton encre) -->
-    <BenchCase id="confirmation--defaut" :width="260" :value="state('confirmation--defaut')">
+    <BenchCase id="confirmation--defaut" :width="260" :value="shown(state('confirmation--defaut'))">
         <button type="button" class="su-btn" @click="show('confirmation--defaut')">{{ t('transactionsPage.envelope.remove') }}</button>
         <AppConfirmationModal
             :model-value="opened['confirmation--defaut'] ?? false"
@@ -1194,7 +1252,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- suppression (confirm-color error), le cas le plus fréquent -->
-    <BenchCase id="confirmation--danger" :width="260" :value="state('confirmation--danger')">
+    <BenchCase id="confirmation--danger" :width="260" :value="shown(state('confirmation--danger'))">
         <button type="button" class="su-btn su-btn--danger" @click="show('confirmation--danger')">
             {{ t('assetsPage.actions.delete') }}
         </button>
@@ -1210,7 +1268,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- avertissement (confirm-color warning) -->
-    <BenchCase id="confirmation--avertissement" :width="260" :value="state('confirmation--avertissement')">
+    <BenchCase id="confirmation--avertissement" :width="260" :value="shown(state('confirmation--avertissement'))">
         <button type="button" class="su-btn" @click="show('confirmation--avertissement')">{{ t('importsPage.actions.cancel') }}</button>
         <AppConfirmationModal
             :model-value="opened['confirmation--avertissement'] ?? false"
@@ -1224,7 +1282,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- action en cours (loading) : boutons et fermeture désactivés -->
-    <BenchCase id="confirmation--chargement" :width="260" :value="state('confirmation--chargement')">
+    <BenchCase id="confirmation--chargement" :width="260" :value="shown(state('confirmation--chargement'))">
         <button type="button" class="su-btn su-btn--danger" @click="show('confirmation--chargement')">
             {{ t('budgetsPage.actions.delete') }}
         </button>
@@ -1241,7 +1299,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- sans message, contenu sous le titre (CalendarEventScopeDialog) -->
-    <BenchCase id="confirmation--sans-message" :width="260" :value="state('confirmation--sans-message')">
+    <BenchCase id="confirmation--sans-message" :width="260" :value="shown(state('confirmation--sans-message'))">
         <button type="button" class="su-btn" @click="show('confirmation--sans-message')">{{ t('calendarPage.scope.deleteTitle') }}</button>
         <AppConfirmationModal
             :model-value="opened['confirmation--sans-message'] ?? false"
@@ -1258,7 +1316,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- pied remplacé : trois boutons (FilesDirectory, fichier synchronisé) -->
-    <BenchCase id="confirmation--pied-personnalise" :width="260" :value="state('confirmation--pied-personnalise')">
+    <BenchCase id="confirmation--pied-personnalise" :width="260" :value="shown(state('confirmation--pied-personnalise'))">
         <button type="button" class="su-btn su-btn--danger" @click="show('confirmation--pied-personnalise')">
             {{ t('filesPage.deleteModal.title') }}
         </button>
@@ -1283,7 +1341,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     </BenchCase>
 
     <!-- libellés des deux boutons remplacés (AccountTab) -->
-    <BenchCase id="confirmation--libelles" :width="260" :value="state('confirmation--libelles')">
+    <BenchCase id="confirmation--libelles" :width="260" :value="shown(state('confirmation--libelles'))">
         <button type="button" class="su-btn" @click="show('confirmation--libelles')">{{ t('accounts.cancelConfirmModal.confirm') }}</button>
         <AppConfirmationModal
             :model-value="opened['confirmation--libelles'] ?? false"
@@ -1300,7 +1358,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     <!-- ══ v-bottom-sheet ═════════════════════════════════════════════════════════ -->
 
     <!-- filtres repliés d'un plateau (AppBoard mobile-filters="sheet") -->
-    <BenchCase id="panneau-bas--filtres" :width="260" :value="state('panneau-bas--filtres')">
+    <BenchCase id="panneau-bas--filtres" :width="260" :value="shown(state('panneau-bas--filtres'))">
         <button
             type="button"
             class="su-btn"
@@ -1312,7 +1370,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
             {{ t('common.filters') }}
             <span class="su-btn__count">2</span>
         </button>
-        <v-bottom-sheet
+        <AppBottomSheet
             :model-value="opened['panneau-bas--filtres'] ?? false"
             :aria-label="t('common.filters')"
             @update:model-value="toggled('panneau-bas--filtres', $event)"
@@ -1337,11 +1395,11 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     </button>
                 </div>
             </div>
-        </v-bottom-sheet>
+        </AppBottomSheet>
     </BenchCase>
 
     <!-- liste longue : le panneau plafonne à 80dvh et défile -->
-    <BenchCase id="panneau-bas--liste-longue" :width="260" :value="state('panneau-bas--liste-longue')">
+    <BenchCase id="panneau-bas--liste-longue" :width="260" :value="shown(state('panneau-bas--liste-longue'))">
         <button
             type="button"
             class="su-btn"
@@ -1352,7 +1410,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
             <AdjustmentsHorizontalIcon :size="16" stroke-width="1.6" />
             {{ t('common.filters') }}
         </button>
-        <v-bottom-sheet
+        <AppBottomSheet
             :model-value="opened['panneau-bas--liste-longue'] ?? false"
             :aria-label="`${t('common.filters')} — 12`"
             @update:model-value="toggled('panneau-bas--liste-longue', $event)"
@@ -1377,13 +1435,17 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                     </button>
                 </div>
             </div>
-        </v-bottom-sheet>
+        </AppBottomSheet>
     </BenchCase>
 
     <!-- ══ v-overlay ══════════════════════════════════════════════════════════════ -->
 
     <!-- connexion externe en cours (AuthProcessingOverlay) : contenu dans son panneau, persistant, sans retour arrière -->
-    <BenchCase id="surcouche--connexion" :width="360" :value="{ actif: authBusy, evenements: journal['surcouche--connexion'] ?? [] }">
+    <BenchCase
+        id="surcouche--connexion"
+        :width="272"
+        :value="shown({ actif: authBusy, evenements: journal['surcouche--connexion'] ?? [] })"
+    >
         <button type="button" class="su-btn" :aria-pressed="authBusy" @click="toggleAuth">Simuler la connexion</button>
         <section class="bench-auth" aria-label="Panneau de connexion">
             <p class="bench-auth__title">{{ t('auth.google.signIn') }}</p>
@@ -1397,6 +1459,23 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
                 :subtitle="t('auth.google.finalizingSubtitle')"
             />
         </section>
+    </BenchCase>
+    <!-- ══ barre d'onglets mobile (MobileTabBar : ajout rapide, pages de la section, modale QR) ═══════════ -->
+
+    <!--
+        Vrai composant de la coquille (AppShell), rendu seulement sous 768 px (media query du composant) : vide au-delà.
+        La barre est en position fixe : la scène (transform) la contient, sans couvrir les autres cas. Hors d'une page de
+        section (le banc), aucun onglet n'est actif et l'onglet Menu est surligné ; les pages d'une section se testent dans
+        la démo. Les onglets de section et les actions d'ajout (sauf « Ami ») quittent le banc (router.push).
+    -->
+    <BenchCase
+        id="barre-onglets--mobile"
+        :width="272"
+        :value="shown({ menu: tabBarMenu, evenements: journal['barre-onglets--mobile'] ?? [] })"
+    >
+        <div class="bench-tabbar">
+            <MobileTabBar :menu-open="tabBarMenu" @update:menu-open="onTabBarMenu" />
+        </div>
     </BenchCase>
 </template>
 
@@ -1573,6 +1652,13 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
     color: var(--t-blue-ink);
     font-size: 64px;
     font-weight: 700;
+}
+
+/* scène de la barre d'onglets : contient la barre fixe (transform), à sa hauteur */
+.bench-tabbar {
+    position: relative;
+    height: var(--tabbar-h);
+    transform: translateZ(0);
 }
 
 .bench-auth {

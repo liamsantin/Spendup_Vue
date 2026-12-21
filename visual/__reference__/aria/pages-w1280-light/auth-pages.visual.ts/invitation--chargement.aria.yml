@@ -1,0 +1,29 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - navigation:
+    - link "Accueil":
+      - /url: /
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - link "Démo":
+    - /url: /demo
+  - link "Connexion":
+    - /url: /auth?tab=login
+  - link "Créer un compte":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - complementary:
+    - text: /\d+ Finance personnelle, enfin claire/
+    - heading "Votre plateforme de gestion financière" [level=1]
+    - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
+  - heading "Invitation" [level=2]
+- status
+- alert

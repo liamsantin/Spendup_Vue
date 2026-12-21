@@ -1,0 +1,22 @@
+[
+ {
+  "id": "aria-input-field-name",
+  "impact": "serious",
+  "nodes": 1
+ },
+ {
+  "id": "aria-progressbar-name",
+  "impact": "serious",
+  "nodes": 2
+ },
+ {
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "nodes": 13
+ },
+ {
+  "id": "nested-interactive",
+  "impact": "serious",
+  "nodes": 5
+ }
+]

@@ -21,6 +21,7 @@ import {
 } from '@/features/real-estate/payload';
 import { REAL_ESTATE_DESCRIPTION_MAX, REAL_ESTATE_MAINTENANCE_TYPES, type RealEstateMaintenance } from '@/features/real-estate/types';
 import RealEstateFormRow from '@/features/real-estate/components/forms/RealEstateFormRow.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -126,7 +127,7 @@ async function onSave() {
                 />
             </RealEstateFormRow>
             <RealEstateFormRow :label="t('realEstatePage.form.fields.description')" for-id="re-maint-desc" :error="fieldErrors.description">
-                <v-text-field
+                <AppTextField
                     id="re-maint-desc"
                     v-model="form.description"
                     color="primary"
@@ -137,7 +138,7 @@ async function onSave() {
                 />
             </RealEstateFormRow>
             <RealEstateFormRow :label="t('realEstatePage.form.fields.cost')" for-id="re-maint-cost" :error="fieldErrors.cost">
-                <v-text-field
+                <AppTextField
                     id="re-maint-cost"
                     v-model="form.cost"
                     type="number"

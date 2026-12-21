@@ -1,0 +1,129 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances" [expanded]
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+      - list:
+        - listitem:
+          - link "Mon mois":
+            - /url: /app/finances/mois
+        - listitem:
+          - link "Transactions":
+            - /url: /app/finances/transactions
+        - listitem:
+          - link "Comptes":
+            - /url: /app/finances/comptes
+        - listitem:
+          - link "Moyens de paiement":
+            - /url: /app/finances/moyens-de-paiement
+        - listitem:
+          - link "Banques":
+            - /url: /app/finances/banques
+        - listitem:
+          - link "Import":
+            - /url: /app/finances/imports
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Compte courant" [level=1]
+  - button "Retour":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Détail du compte":
+    - button "Détails"
+    - button "Relevé"
+    - button "Moyens de paiement"
+    - button "Partage"
+    - button "Justificatifs"
+  - paragraph: Courant
+  - heading "Relevés de solde" [level=2]
+  - paragraph: Soldes bancaires déclarés manuellement.
+  - button "Ajouter":
+    - img
+    - text: ""
+  - button "Synthèse Dernier solde déclaré et écart avec le solde calculé à sa date. Écart détecté"
+  - paragraph: Dernier solde déclaré
+  - paragraph: /4’\d+\.\d+ CHF/
+  - paragraph: /1 déc\. \d+/
+  - paragraph: Écart
+  - paragraph: /\+\d+\.\d+ CHF/
+  - paragraph: Écart avec le solde calculé à cette date
+  - paragraph: Historique
+  - paragraph: /1 déc\. \d+/
+  - paragraph: Manuel · Relevé e-banking
+  - paragraph: /4’\d+\.\d+ CHF/
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+- status
+- alert
+- dialog "Corriger le relevé":
+  - heading "Corriger le relevé" [level=2]
+  - text: Le solde calculé du compte ne change pas.
+  - button "Fermer"
+  - separator
+  - spinbutton "Solde constaté": /\d+/
+  - text: Solde constaté
+  - combobox "Date du relevé": /1 déc\. \d+/
+  - img
+  - text: Date du relevé
+  - textbox "Note (optionnel)": Relevé e-banking
+  - text: Note (optionnel)
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

@@ -1,0 +1,12 @@
+- tablist:
+  - tab "Comptes" [selected]:
+    - img
+    - text: ""
+  - tab "Invitations 3":
+    - img
+    - text: ""
+  - tab "Archives" [disabled]:
+    - img
+    - text: ""
+- separator
+- text: 4 comptes actifs dans 2 banques.

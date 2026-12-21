@@ -1,0 +1,51 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - navigation:
+    - link "Accueil":
+      - /url: /
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - link "Démo":
+    - /url: /demo
+  - link "Connexion":
+    - /url: /auth?tab=login
+  - link "Créer un compte":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - complementary:
+    - text: /\d+ Finance personnelle, enfin claire/
+    - heading "Votre plateforme de gestion financière" [level=1]
+    - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
+  - navigation "Bienvenue sur Spend.Up":
+    - button "Connexion"
+    - button "Inscription"
+  - heading "Bon retour" [level=2]
+  - paragraph: Retrouvez vos comptes, budgets et partages.
+  - button "Se connecter avec Google":
+    - img
+    - text: ""
+  - button "Se connecter avec Infomaniak":
+    - img
+    - text: ""
+  - text: ou Nom d’utilisateur / Email
+  - textbox "Nom d’utilisateur / Email" [required]:
+    - /placeholder: Nom d’utilisateur ou e-mail
+  - alert: Champ requis.
+  - text: Mot de passe
+  - textbox "Mot de passe"
+  - button "Afficher le mot de passe":
+    - img
+  - link "Mot de passe oublié ?":
+    - /url: /auth/forgot-password
+  - button "Connexion"
+  - alert: Saisissez votre mot de passe.
+- status
+- alert

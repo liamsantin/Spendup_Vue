@@ -12,6 +12,8 @@ import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { useAuthStore } from '@/features/auth';
 import { useFriendQrGenerate } from '@/features/friends/composables/useFriendQrGenerate';
 import { useFriendQrScan } from '@/features/friends/composables/useFriendQrScan';
+import AppWindow from '@/components/shared/window/AppWindow.vue';
+import AppWindowItem from '@/components/shared/window/AppWindowItem.vue';
 
 type FriendQrView = 'Qr' | 'Add';
 
@@ -100,8 +102,8 @@ watch(
             </div>
         </template>
 
-        <v-window v-model="view">
-            <v-window-item value="Qr">
+        <AppWindow v-model="view">
+            <AppWindowItem value="Qr">
                 <div class="friend-qr-panel d-flex flex-column align-center text-center ga-3 py-2">
                     <AppAlert v-if="generate.qrError" type="error" class="w-100" closable @dismiss="generate.qrError = null">
                         {{ generate.qrError }}
@@ -124,9 +126,9 @@ watch(
                         </p>
                     </template>
                 </div>
-            </v-window-item>
+            </AppWindowItem>
 
-            <v-window-item value="Add">
+            <AppWindowItem value="Add">
                 <div class="friend-qr-panel d-flex flex-column align-center ga-3 py-2">
                     <p class="friend-qr-panel__hint text-center">{{ t('friendsPage.qr.scanHint') }}</p>
 
@@ -152,8 +154,8 @@ watch(
                         />
                     </div>
                 </div>
-            </v-window-item>
-        </v-window>
+            </AppWindowItem>
+        </AppWindow>
 
         <template #footer="{ close }">
             <button type="button" class="su-btn su-btn--ink" @click="close">{{ t('common.close') }}</button>

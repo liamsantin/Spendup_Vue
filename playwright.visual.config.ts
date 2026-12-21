@@ -40,16 +40,7 @@ const PAGE_PROJECTS = [
  */
 const BREAKPOINT_WIDTHS = [599, 600, 767, 959, 960, 1279, 1920] as const;
 
-/**
- * Capture groupée (2026-12-15) : pendant l'écriture des scénarios, seuls 1280 clair et 320 sombre sont actifs.
- * Les autres combinaisons (1280 sombre, 768 clair) sont générées d'un coup par l'orchestrateur, avec `VISUAL_ALL_PROJECTS=1`.
- * Agent qui écrit des scénarios : si une commande les demande, saute cette étape et note-le (ce n'est pas une panne).
- * 768 sombre et 320 clair n'existent plus (décision du 2026-12-15, ci-dessus) : ne pas les générer.
- */
-const ALL_PROJECTS = process.env.VISUAL_ALL_PROJECTS === '1';
-const GROUPED_CAPTURE: ReadonlySet<string> = new Set(['w1280-dark', 'w768-light']);
-
-const pageProjects: Project<BenchOptions>[] = PAGE_PROJECTS.filter((p) => ALL_PROJECTS || !GROUPED_CAPTURE.has(p.name)).map((p) => ({
+const pageProjects: Project<BenchOptions>[] = PAGE_PROJECTS.map((p) => ({
     name: `pages-${p.name}`,
     testDir: './visual/pages',
     use: { ...desktop, viewport: p.viewport, hasTouch: p.hasTouch, benchTheme: p.theme, colorScheme: p.theme }
@@ -87,6 +78,10 @@ export default defineConfig<BenchOptions>({
         locale: 'fr-CH',
         timezoneId: 'Europe/Zurich',
         colorScheme: 'light',
+        // Rastérisation complète des tuiles (2026-12-16) : sans ce réglage, les états forcés (survol, focus) des boutons variaient
+        // de 1 à 2 niveaux de gris sur les coins et contours, jamais les mêmes captures (16 écarts sur 5 rejeux, références neuves).
+        // Avec : 0 écart sur 5 rejeux. Mesuré contre --disable-gpu (5), --disable-gpu-rasterization (19).
+        launchOptions: { args: ['--disable-partial-raster'] },
         trace: 'retain-on-failure',
         screenshot: 'off'
     },

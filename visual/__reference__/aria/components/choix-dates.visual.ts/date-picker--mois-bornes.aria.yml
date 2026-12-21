@@ -1,0 +1,20 @@
+- dialog "Sélectionner une date":
+  - text: Sélectionner une date Entrer une date
+  - button "Mois précédent" [disabled]
+  - button "Sélectionner un mois, déc."
+  - button "Mois suivant" [disabled]
+  - button "Année précédente" [disabled]
+  - button /Sélectionner une année, \d+/
+  - button "Année suivante" [disabled]
+  - button "janvier" [disabled]: janv.
+  - button "février" [disabled]: févr.
+  - button "mars" [disabled]
+  - button "avril": avr.
+  - button "mai"
+  - button "juin"
+  - button "juillet": juil.
+  - button "août"
+  - button "septembre": sept.
+  - button "octobre": oct.
+  - button "novembre": nov.
+  - button "décembre": déc.

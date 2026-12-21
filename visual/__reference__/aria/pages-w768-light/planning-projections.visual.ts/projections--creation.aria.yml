@@ -1,0 +1,106 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Projections" [level=1]
+  - button "Nouvelle projection":
+    - img
+    - text: ""
+  - paragraph: Ton solde sur les mois à venir, selon tes hypothèses
+  - article:
+    - paragraph: /\d+ mois dès le \d+ déc\. \d+/
+    - heading "Si mon contrat s’arrête" [level=3]:
+      - button "Si mon contrat s’arrête"
+    - paragraph: /\d+ lignes/
+    - text: /Départ \d+’\d+\.\d+ CHF Solde final \d+’\d+\.\d+ CHF Point bas \d+’\d+\.\d+ CHF/
+  - article:
+    - paragraph: /\d+ mois dès le \d+ déc\. \d+/
+    - heading "Avec un nouveau loyer" [level=3]:
+      - button "Avec un nouveau loyer"
+    - paragraph: 9 lignes
+    - text: /Départ \d+’\d+\.\d+ CHF Solde final \d+’\d+\.\d+ CHF Point bas 5’\d+\.\d+ CHF/
+  - paragraph: "Projection : hypothèses saisies, pas une prévision."
+- status
+- alert
+- dialog "Nouvelle projection":
+  - heading "Nouvelle projection" [level=2]
+  - text: "Étape 1 sur 2 : nom et durée"
+  - button "Fermer"
+  - separator
+  - text: Nom
+  - textbox "Nom":
+    - /placeholder: Fin de contrat en juin
+  - text: Durée
+  - group "Durée":
+    - button "3 mois"
+    - button "6 mois" [pressed]
+    - button /\d+ mois/
+    - button /\d+ mois/
+    - textbox "Durée en mois": "6"
+    - text: mois
+  - paragraph: /Jusqu’au \d+ juin \d+/
+  - text: Date de départ
+  - combobox "Sélectionner une date": /\d+ déc\. \d+/
+  - img
+  - text: Devise
+  - combobox "Devise": CHF
+  - text: Note (facultative)
+  - textbox "Note (facultative)"
+  - separator
+  - button "Annuler"
+  - button "Suivant"

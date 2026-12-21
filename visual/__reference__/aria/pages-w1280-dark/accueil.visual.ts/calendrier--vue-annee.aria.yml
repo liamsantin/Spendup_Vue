@@ -1,0 +1,478 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - button "Période précédente":
+    - img
+  - heading /\d+/ [level=2]
+  - button "Période suivante":
+    - img
+  - navigation "Vue du calendrier":
+    - button "Jour"
+    - button "Semaine"
+    - button "Mois"
+    - button "Agenda"
+    - button "Année" [pressed]
+  - button "Aujourd’hui"
+  - button "Filtres":
+    - img
+    - text: ""
+  - button "Réglages du calendrier"
+  - button "Nouvel événement"
+  - region /\d+/:
+    - paragraph:
+      - text: Sorties de l’année
+      - strong: /\d+’\d+\.\d+ CHF/
+      - text: Entrées
+      - strong: /\d+’\d+\.\d+ CHF/
+    - text: Montants affichés
+    - combobox "Montants affichés":
+      - option "Prévus et réels" [selected]
+      - option "Prévus seulement"
+      - option "Réels seulement"
+    - article:
+      - button /janvier −2’\d+\.\d+ CHF/
+      - 'button /jeudi 1 janvier : 1 élément, 6’\d+\.\d+ CHF entrant/'
+      - 'button /vendredi 2 janvier : 1 élément, 1’\d+\.\d+ CHF sortant/'
+      - 'button "samedi 3 janvier : aucun élément"'
+      - 'button "dimanche 4 janvier : aucun élément"'
+      - 'button /lundi 5 janvier : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button "mardi 6 janvier : aucun élément"'
+      - 'button "mercredi 7 janvier : aucun élément"'
+      - 'button "jeudi 8 janvier : aucun élément"'
+      - 'button "vendredi 9 janvier : aucun élément"'
+      - 'button /samedi \d+ janvier : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /dimanche \d+ janvier : aucun élément/'
+      - 'button /lundi \d+ janvier : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /mardi \d+ janvier : aucun élément/'
+      - 'button /mercredi \d+ janvier : aucun élément/'
+      - 'button /jeudi \d+ janvier : aucun élément/'
+      - 'button /vendredi \d+ janvier : aucun élément/'
+      - 'button /samedi \d+ janvier : aucun élément/'
+      - 'button /dimanche \d+ janvier : aucun élément/'
+      - 'button /lundi \d+ janvier : aucun élément/'
+      - 'button /mardi \d+ janvier : aucun élément/'
+      - 'button /mercredi \d+ janvier : aucun élément/'
+      - 'button /jeudi \d+ janvier : aucun élément/'
+      - 'button /vendredi \d+ janvier : aucun élément/'
+      - 'button /samedi \d+ janvier : aucun élément/'
+      - 'button /dimanche \d+ janvier : aucun élément/'
+      - 'button /lundi \d+ janvier : aucun élément/'
+      - 'button /mardi \d+ janvier : aucun élément/'
+      - 'button /mercredi \d+ janvier : aucun élément/'
+      - 'button /jeudi \d+ janvier : aucun élément/'
+      - 'button /vendredi \d+ janvier : aucun élément/'
+      - 'button /samedi \d+ janvier : aucun élément/'
+    - article:
+      - button /février −2’\d+\.\d+ CHF/
+      - 'button /dimanche 1 février : 1 élément, 6’\d+\.\d+ CHF entrant/'
+      - 'button /lundi 2 février : 1 élément, 1’\d+\.\d+ CHF sortant/'
+      - 'button "mardi 3 février : aucun élément"'
+      - 'button "mercredi 4 février : aucun élément"'
+      - 'button /jeudi 5 février : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button "vendredi 6 février : aucun élément"'
+      - 'button "samedi 7 février : aucun élément"'
+      - 'button "dimanche 8 février : aucun élément"'
+      - 'button "lundi 9 février : aucun élément"'
+      - 'button /mardi \d+ février : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /mercredi \d+ février : aucun élément/'
+      - 'button /jeudi \d+ février : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /vendredi \d+ février : aucun élément/'
+      - 'button /samedi \d+ février : aucun élément/'
+      - 'button /dimanche \d+ février : aucun élément/'
+      - 'button /lundi \d+ février : aucun élément/'
+      - 'button /mardi \d+ février : aucun élément/'
+      - 'button /mercredi \d+ février : aucun élément/'
+      - 'button /jeudi \d+ février : aucun élément/'
+      - 'button /vendredi \d+ février : aucun élément/'
+      - 'button /samedi \d+ février : aucun élément/'
+      - 'button /dimanche \d+ février : aucun élément/'
+      - 'button /lundi \d+ février : aucun élément/'
+      - 'button /mardi \d+ février : aucun élément/'
+      - 'button /mercredi \d+ février : aucun élément/'
+      - 'button /jeudi \d+ février : aucun élément/'
+      - 'button /vendredi \d+ février : aucun élément/'
+      - 'button /samedi \d+ février : aucun élément/'
+    - article:
+      - button /mars −2’\d+\.\d+ CHF/
+      - 'button /dimanche 1 mars : 1 élément, 6’\d+\.\d+ CHF entrant/'
+      - 'button /lundi 2 mars : 1 élément, 1’\d+\.\d+ CHF sortant/'
+      - 'button "mardi 3 mars : aucun élément"'
+      - 'button "mercredi 4 mars : aucun élément"'
+      - 'button /jeudi 5 mars : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button "vendredi 6 mars : aucun élément"'
+      - 'button "samedi 7 mars : aucun élément"'
+      - 'button "dimanche 8 mars : aucun élément"'
+      - 'button "lundi 9 mars : aucun élément"'
+      - 'button /mardi \d+ mars : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /mercredi \d+ mars : aucun élément/'
+      - 'button /jeudi \d+ mars : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /vendredi \d+ mars : aucun élément/'
+      - 'button /samedi \d+ mars : aucun élément/'
+      - 'button /dimanche \d+ mars : aucun élément/'
+      - 'button /lundi \d+ mars : aucun élément/'
+      - 'button /mardi \d+ mars : aucun élément/'
+      - 'button /mercredi \d+ mars : aucun élément/'
+      - 'button /jeudi \d+ mars : aucun élément/'
+      - 'button /vendredi \d+ mars : aucun élément/'
+      - 'button /samedi \d+ mars : aucun élément/'
+      - 'button /dimanche \d+ mars : aucun élément/'
+      - 'button /lundi \d+ mars : aucun élément/'
+      - 'button /mardi \d+ mars : aucun élément/'
+      - 'button /mercredi \d+ mars : aucun élément/'
+      - 'button /jeudi \d+ mars : aucun élément/'
+      - 'button /vendredi \d+ mars : aucun élément/'
+      - 'button /samedi \d+ mars : aucun élément/'
+      - 'button /dimanche \d+ mars : aucun élément/'
+      - 'button /lundi \d+ mars : aucun élément/'
+      - 'button /mardi \d+ mars : 1 élément, \d+\.\d+ CHF sortant/'
+    - article:
+      - button /avril −2’\d+\.\d+ CHF/
+      - 'button /mercredi 1 avril : 1 élément, 6’\d+\.\d+ CHF entrant/'
+      - 'button /jeudi 2 avril : 1 élément, 1’\d+\.\d+ CHF sortant/'
+      - 'button "vendredi 3 avril : aucun élément"'
+      - 'button "samedi 4 avril : aucun élément"'
+      - 'button /dimanche 5 avril : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button "lundi 6 avril : aucun élément"'
+      - 'button "mardi 7 avril : aucun élément"'
+      - 'button "mercredi 8 avril : aucun élément"'
+      - 'button "jeudi 9 avril : aucun élément"'
+      - 'button /vendredi \d+ avril : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /samedi \d+ avril : aucun élément/'
+      - 'button /dimanche \d+ avril : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /lundi \d+ avril : aucun élément/'
+      - 'button /mardi \d+ avril : aucun élément/'
+      - 'button /mercredi \d+ avril : aucun élément/'
+      - 'button /jeudi \d+ avril : aucun élément/'
+      - 'button /vendredi \d+ avril : aucun élément/'
+      - 'button /samedi \d+ avril : aucun élément/'
+      - 'button /dimanche \d+ avril : aucun élément/'
+      - 'button /lundi \d+ avril : aucun élément/'
+      - 'button /mardi \d+ avril : aucun élément/'
+      - 'button /mercredi \d+ avril : aucun élément/'
+      - 'button /jeudi \d+ avril : aucun élément/'
+      - 'button /vendredi \d+ avril : aucun élément/'
+      - 'button /samedi \d+ avril : aucun élément/'
+      - 'button /dimanche \d+ avril : aucun élément/'
+      - 'button /lundi \d+ avril : aucun élément/'
+      - 'button /mardi \d+ avril : aucun élément/'
+      - 'button /mercredi \d+ avril : aucun élément/'
+      - 'button /jeudi \d+ avril : aucun élément/'
+    - article:
+      - button /mai −2’\d+\.\d+ CHF/
+      - 'button /vendredi 1 mai : 1 élément, 6’\d+\.\d+ CHF entrant/'
+      - 'button /samedi 2 mai : 1 élément, 1’\d+\.\d+ CHF sortant/'
+      - 'button "dimanche 3 mai : aucun élément"'
+      - 'button "lundi 4 mai : aucun élément"'
+      - 'button /mardi 5 mai : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button "mercredi 6 mai : aucun élément"'
+      - 'button "jeudi 7 mai : aucun élément"'
+      - 'button "vendredi 8 mai : aucun élément"'
+      - 'button "samedi 9 mai : aucun élément"'
+      - 'button /dimanche \d+ mai : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /lundi \d+ mai : aucun élément/'
+      - 'button /mardi \d+ mai : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /mercredi \d+ mai : aucun élément/'
+      - 'button /jeudi \d+ mai : aucun élément/'
+      - 'button /vendredi \d+ mai : aucun élément/'
+      - 'button /samedi \d+ mai : aucun élément/'
+      - 'button /dimanche \d+ mai : aucun élément/'
+      - 'button /lundi \d+ mai : aucun élément/'
+      - 'button /mardi \d+ mai : aucun élément/'
+      - 'button /mercredi \d+ mai : aucun élément/'
+      - 'button /jeudi \d+ mai : aucun élément/'
+      - 'button /vendredi \d+ mai : aucun élément/'
+      - 'button /samedi \d+ mai : aucun élément/'
+      - 'button /dimanche \d+ mai : aucun élément/'
+      - 'button /lundi \d+ mai : aucun élément/'
+      - 'button /mardi \d+ mai : aucun élément/'
+      - 'button /mercredi \d+ mai : aucun élément/'
+      - 'button /jeudi \d+ mai : aucun élément/'
+      - 'button /vendredi \d+ mai : aucun élément/'
+      - 'button /samedi \d+ mai : aucun élément/'
+      - 'button /dimanche \d+ mai : aucun élément/'
+    - article:
+      - button /juin −2’\d+\.\d+ CHF/
+      - 'button /lundi 1 juin : 1 élément, 6’\d+\.\d+ CHF entrant/'
+      - 'button /mardi 2 juin : 1 élément, 1’\d+\.\d+ CHF sortant/'
+      - 'button "mercredi 3 juin : aucun élément"'
+      - 'button "jeudi 4 juin : aucun élément"'
+      - 'button /vendredi 5 juin : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button "samedi 6 juin : aucun élément"'
+      - 'button "dimanche 7 juin : aucun élément"'
+      - 'button "lundi 8 juin : aucun élément"'
+      - 'button "mardi 9 juin : aucun élément"'
+      - 'button /mercredi \d+ juin : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /jeudi \d+ juin : aucun élément/'
+      - 'button /vendredi \d+ juin : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /samedi \d+ juin : aucun élément/'
+      - 'button /dimanche \d+ juin : aucun élément/'
+      - 'button /lundi \d+ juin : aucun élément/'
+      - 'button /mardi \d+ juin : aucun élément/'
+      - 'button /mercredi \d+ juin : aucun élément/'
+      - 'button /jeudi \d+ juin : aucun élément/'
+      - 'button /vendredi \d+ juin : aucun élément/'
+      - 'button /samedi \d+ juin : aucun élément/'
+      - 'button /dimanche \d+ juin : aucun élément/'
+      - 'button /lundi \d+ juin : aucun élément/'
+      - 'button /mardi \d+ juin : aucun élément/'
+      - 'button /mercredi \d+ juin : aucun élément/'
+      - 'button /jeudi \d+ juin : aucun élément/'
+      - 'button /vendredi \d+ juin : aucun élément/'
+      - 'button /samedi \d+ juin : aucun élément/'
+      - 'button /dimanche \d+ juin : aucun élément/'
+      - 'button /lundi \d+ juin : aucun élément/'
+      - 'button /mardi \d+ juin : 1 élément/'
+    - article:
+      - button /juillet −2’\d+\.\d+ CHF/
+      - 'button /mercredi 1 juillet : 1 élément, 6’\d+\.\d+ CHF entrant/'
+      - 'button /jeudi 2 juillet : 1 élément, 1’\d+\.\d+ CHF sortant/'
+      - 'button "vendredi 3 juillet : aucun élément"'
+      - 'button "samedi 4 juillet : aucun élément"'
+      - 'button /dimanche 5 juillet : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button "lundi 6 juillet : aucun élément"'
+      - 'button "mardi 7 juillet : aucun élément"'
+      - 'button "mercredi 8 juillet : aucun élément"'
+      - 'button "jeudi 9 juillet : aucun élément"'
+      - 'button /vendredi \d+ juillet : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /samedi \d+ juillet : aucun élément/'
+      - 'button /dimanche \d+ juillet : 2 éléments, \d+\.\d+ CHF sortant/'
+      - 'button /lundi \d+ juillet : aucun élément/'
+      - 'button /mardi \d+ juillet : aucun élément/'
+      - 'button /mercredi \d+ juillet : aucun élément/'
+      - 'button /jeudi \d+ juillet : aucun élément/'
+      - 'button /vendredi \d+ juillet : aucun élément/'
+      - 'button /samedi \d+ juillet : aucun élément/'
+      - 'button /dimanche \d+ juillet : aucun élément/'
+      - 'button /lundi \d+ juillet : aucun élément/'
+      - 'button /mardi \d+ juillet : aucun élément/'
+      - 'button /mercredi \d+ juillet : aucun élément/'
+      - 'button /jeudi \d+ juillet : aucun élément/'
+      - 'button /vendredi \d+ juillet : aucun élément/'
+      - 'button /samedi \d+ juillet : aucun élément/'
+      - 'button /dimanche \d+ juillet : aucun élément/'
+      - 'button /lundi \d+ juillet : aucun élément/'
+      - 'button /mardi \d+ juillet : aucun élément/'
+      - 'button /mercredi \d+ juillet : aucun élément/'
+      - 'button /jeudi \d+ juillet : aucun élément/'
+      - 'button /vendredi \d+ juillet : aucun élément/'
+    - article:
+      - button /août −2’\d+\.\d+ CHF/
+      - 'button /samedi 1 août : 1 élément, 6’\d+\.\d+ CHF entrant/'
+      - 'button /dimanche 2 août : 1 élément, 1’\d+\.\d+ CHF sortant/'
+      - 'button "lundi 3 août : aucun élément"'
+      - 'button "mardi 4 août : aucun élément"'
+      - 'button /mercredi 5 août : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button "jeudi 6 août : aucun élément"'
+      - 'button "vendredi 7 août : aucun élément"'
+      - 'button "samedi 8 août : aucun élément"'
+      - 'button "dimanche 9 août : aucun élément"'
+      - 'button /lundi \d+ août : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /mardi \d+ août : aucun élément/'
+      - 'button /mercredi \d+ août : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /jeudi \d+ août : aucun élément/'
+      - 'button /vendredi \d+ août : aucun élément/'
+      - 'button /samedi \d+ août : aucun élément/'
+      - 'button /dimanche \d+ août : aucun élément/'
+      - 'button /lundi \d+ août : aucun élément/'
+      - 'button /mardi \d+ août : aucun élément/'
+      - 'button /mercredi \d+ août : aucun élément/'
+      - 'button /jeudi \d+ août : aucun élément/'
+      - 'button /vendredi \d+ août : aucun élément/'
+      - 'button /samedi \d+ août : aucun élément/'
+      - 'button /dimanche \d+ août : aucun élément/'
+      - 'button /lundi \d+ août : aucun élément/'
+      - 'button /mardi \d+ août : aucun élément/'
+      - 'button /mercredi \d+ août : aucun élément/'
+      - 'button /jeudi \d+ août : aucun élément/'
+      - 'button /vendredi \d+ août : aucun élément/'
+      - 'button /samedi \d+ août : aucun élément/'
+      - 'button /dimanche \d+ août : aucun élément/'
+      - 'button /lundi \d+ août : aucun élément/'
+    - article:
+      - button /septembre −2’\d+\.\d+ CHF/
+      - 'button /mardi 1 septembre : 1 élément, 6’\d+\.\d+ CHF entrant/'
+      - 'button /mercredi 2 septembre : 1 élément, 1’\d+\.\d+ CHF sortant/'
+      - 'button "jeudi 3 septembre : aucun élément"'
+      - 'button "vendredi 4 septembre : aucun élément"'
+      - 'button /samedi 5 septembre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button "dimanche 6 septembre : aucun élément"'
+      - 'button "lundi 7 septembre : aucun élément"'
+      - 'button "mardi 8 septembre : aucun élément"'
+      - 'button "mercredi 9 septembre : aucun élément"'
+      - 'button /jeudi \d+ septembre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /vendredi \d+ septembre : aucun élément/'
+      - 'button /samedi \d+ septembre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /dimanche \d+ septembre : aucun élément/'
+      - 'button /lundi \d+ septembre : aucun élément/'
+      - 'button /mardi \d+ septembre : aucun élément/'
+      - 'button /mercredi \d+ septembre : aucun élément/'
+      - 'button /jeudi \d+ septembre : aucun élément/'
+      - 'button /vendredi \d+ septembre : aucun élément/'
+      - 'button /samedi \d+ septembre : aucun élément/'
+      - 'button /dimanche \d+ septembre : aucun élément/'
+      - 'button /lundi \d+ septembre : aucun élément/'
+      - 'button /mardi \d+ septembre : aucun élément/'
+      - 'button /mercredi \d+ septembre : aucun élément/'
+      - 'button /jeudi \d+ septembre : aucun élément/'
+      - 'button /vendredi \d+ septembre : aucun élément/'
+      - 'button /samedi \d+ septembre : aucun élément/'
+      - 'button /dimanche \d+ septembre : aucun élément/'
+      - 'button /lundi \d+ septembre : aucun élément/'
+      - 'button /mardi \d+ septembre : aucun élément/'
+      - 'button /mercredi \d+ septembre : aucun élément/'
+    - article:
+      - button /octobre −4’\d+\.\d+ CHF/
+      - 'button /jeudi 1 octobre : 1 élément, 6’\d+\.\d+ CHF entrant/'
+      - 'button /vendredi 2 octobre : 1 élément, 1’\d+\.\d+ CHF sortant/'
+      - 'button "samedi 3 octobre : aucun élément"'
+      - 'button "dimanche 4 octobre : aucun élément"'
+      - 'button /lundi 5 octobre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button "mardi 6 octobre : aucun élément"'
+      - 'button "mercredi 7 octobre : 1 élément"'
+      - 'button "jeudi 8 octobre : aucun élément"'
+      - 'button "vendredi 9 octobre : aucun élément"'
+      - 'button /samedi \d+ octobre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /dimanche \d+ octobre : aucun élément/'
+      - 'button /lundi \d+ octobre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /mardi \d+ octobre : aucun élément/'
+      - 'button /mercredi \d+ octobre : 1 élément/'
+      - 'button /jeudi \d+ octobre : 1 élément, 2’\d+\.\d+ CHF sortant/'
+      - 'button /vendredi \d+ octobre : aucun élément/'
+      - 'button /samedi \d+ octobre : aucun élément/'
+      - 'button /dimanche \d+ octobre : aucun élément/'
+      - 'button /lundi \d+ octobre : aucun élément/'
+      - 'button /mardi \d+ octobre : aucun élément/'
+      - 'button /mercredi \d+ octobre : 1 élément/'
+      - 'button /jeudi \d+ octobre : aucun élément/'
+      - 'button /vendredi \d+ octobre : aucun élément/'
+      - 'button /samedi \d+ octobre : aucun élément/'
+      - 'button /dimanche \d+ octobre : aucun élément/'
+      - 'button /lundi \d+ octobre : aucun élément/'
+      - 'button /mardi \d+ octobre : aucun élément/'
+      - 'button /mercredi \d+ octobre : 1 élément/'
+      - 'button /jeudi \d+ octobre : aucun élément/'
+      - 'button /vendredi \d+ octobre : aucun élément/'
+      - 'button /samedi \d+ octobre : aucun élément/'
+    - article:
+      - button /novembre −5’\d+\.\d+ CHF/
+      - 'button /dimanche 1 novembre : 1 élément, 6’\d+\.\d+ CHF entrant/'
+      - 'button /lundi 2 novembre : 1 élément, 1’\d+\.\d+ CHF sortant/'
+      - 'button "mardi 3 novembre : aucun élément"'
+      - 'button "mercredi 4 novembre : 1 élément"'
+      - 'button /jeudi 5 novembre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button "vendredi 6 novembre : aucun élément"'
+      - 'button "samedi 7 novembre : aucun élément"'
+      - 'button "dimanche 8 novembre : aucun élément"'
+      - 'button /lundi 9 novembre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /mardi \d+ novembre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /mercredi \d+ novembre : 1 élément/'
+      - 'button /jeudi \d+ novembre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /vendredi \d+ novembre : aucun élément/'
+      - 'button /samedi \d+ novembre : aucun élément/'
+      - 'button /dimanche \d+ novembre : aucun élément/'
+      - 'button /lundi \d+ novembre : aucun élément/'
+      - 'button /mardi \d+ novembre : aucun élément/'
+      - 'button /mercredi \d+ novembre : 2 éléments, \d+\.\d+ CHF sortant/'
+      - 'button /jeudi \d+ novembre : aucun élément/'
+      - 'button /vendredi \d+ novembre : 1 élément, 3’\d+\.\d+ CHF sortant/'
+      - 'button /samedi \d+ novembre : aucun élément/'
+      - 'button /dimanche \d+ novembre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /lundi \d+ novembre : aucun élément/'
+      - 'button /mardi \d+ novembre : aucun élément/'
+      - 'button /mercredi \d+ novembre : 1 élément/'
+      - 'button /jeudi \d+ novembre : aucun élément/'
+      - 'button /vendredi \d+ novembre : aucun élément/'
+      - 'button /samedi \d+ novembre : aucun élément/'
+      - 'button /dimanche \d+ novembre : aucun élément/'
+      - 'button /lundi \d+ novembre : 1 élément/'
+    - article:
+      - button /décembre −2’\d+\.\d+ CHF/
+      - 'button /mardi 1 décembre : 2 éléments, \d+\.\d+ CHF sortant, 6’\d+\.\d+ CHF entrant/'
+      - 'button /mercredi 2 décembre : 2 éléments, 1’\d+\.\d+ CHF sortant/'
+      - 'button "jeudi 3 décembre : aucun élément"'
+      - 'button "vendredi 4 décembre : aucun élément"'
+      - 'button /samedi 5 décembre : 2 éléments, \d+\.\d+ CHF sortant, \d+\.\d+ CHF entrant/'
+      - 'button "dimanche 6 décembre : aucun élément"'
+      - 'button "lundi 7 décembre : aucun élément"'
+      - 'button "mardi 8 décembre : aucun élément"'
+      - 'button "mercredi 9 décembre : 2 éléments"'
+      - 'button /jeudi \d+ décembre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /vendredi \d+ décembre : aucun élément/'
+      - 'button /samedi \d+ décembre : 1 élément, \d+\.\d+ CHF sortant/'
+      - 'button /dimanche \d+ décembre : aucun élément/'
+      - 'button /lundi \d+ décembre : aucun élément/'
+      - 'button /mardi \d+ décembre : aucun élément/'
+      - 'button /mercredi \d+ décembre : 1 élément/'
+      - 'button /jeudi \d+ décembre : aucun élément/'
+      - 'button /vendredi \d+ décembre : aucun élément/'
+      - 'button /samedi \d+ décembre : aucun élément/'
+      - 'button /dimanche \d+ décembre : 1 élément/'
+      - 'button /lundi \d+ décembre : 1 élément/'
+      - 'button /mardi \d+ décembre : 1 élément/'
+      - 'button /mercredi \d+ décembre : 1 élément/'
+      - 'button /jeudi \d+ décembre : aucun élément/'
+      - 'button /vendredi \d+ décembre : aucun élément/'
+      - 'button /samedi \d+ décembre : aucun élément/'
+      - 'button /dimanche \d+ décembre : aucun élément/'
+      - 'button /lundi \d+ décembre : aucun élément/'
+      - 'button /mardi \d+ décembre : aucun élément/'
+      - 'button /mercredi \d+ décembre : 1 élément/'
+      - 'button /jeudi \d+ décembre : 1 élément/'
+- status
+- alert

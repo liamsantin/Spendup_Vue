@@ -1,0 +1,378 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels" [expanded]
+        - list:
+          - listitem:
+            - link "Catégories":
+              - /url: /app/gestion/categories
+          - listitem:
+            - link "Tiers":
+              - /url: /app/gestion/tiers
+          - listitem:
+            - link "Tags":
+              - /url: /app/gestion/tags
+          - listitem:
+            - link "Règles":
+              - /url: /app/gestion/regles
+          - listitem:
+            - link "Fichiers":
+              - /url: /app/gestion/files
+          - listitem:
+            - link "Contrats":
+              - /url: /app/gestion/contrats
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Catégories" [level=1]
+  - paragraph: Votre arbre personnel pour classer les transactions.
+  - button "Tout supprimer"
+  - button "Boutique"
+  - button "Ajouter":
+    - img
+    - text: ""
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Courses
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Boulangerie
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Marché
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Supermarché
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Épargne & prévoyance
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: 3e pilier
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Logement
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Charges
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Entretien
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Loyer
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Salaire
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: 13e salaire
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Salaire net
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Santé
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Assurance maladie
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Soins
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Sorties
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Cafés
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Restaurants
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Transports
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Carburant
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Transports publics
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Nouvelle catégorie":
+  - heading "Nouvelle catégorie" [level=2]
+  - text: "Deux niveaux maximum : un domaine et ses sous-catégories."
+  - button "Fermer"
+  - separator
+  - region "Nouvelle catégorie":
+    - text: Nom
+    - textbox "Nom"
+    - text: Type Type
+    - combobox "Type": Dépense
+    - text: Parent
+    - combobox "Parent": Aucun — catégorie racine
+    - text: Nature fiscale
+    - combobox "Nature fiscale": Aucune
+    - text: Facultatif. Sert à préparer votre déclaration d’impôts ; ne change rien d’autre. Type de dépense
+    - combobox "Type de dépense": Non précisé
+    - text: Sert à la répartition du mois au tableau de bord. Sans choix, une sous-catégorie reprend celui de sa catégorie parente. Couleur
+    - group "Couleur":
+      - button "Aucune couleur" [pressed]:
+        - img
+      - button "#4F46E5"
+      - button "#0EA5E9"
+      - button "#10B981"
+      - button "#F59E0B"
+      - button "#EF4444"
+      - button "#8B5CF6"
+      - button /#[\d,.]+[bkmBKM]+/
+      - button "#2A9D8F"
+    - text: "#"
+    - textbox "RRGGBB"
+    - button "Couleur" [expanded]:
+      - img
+      - dialog "Couleur":
+        - banner:
+          - text: Couleur
+          - button "Fermer":
+            - img
+        - slider "Teinte"
+        - text: "#"
+        - textbox "Code hexadécimal":
+          - /placeholder: RRGGBB
+        - button "Aucune couleur"
+        - button "#4F46E5"
+        - button "#0EA5E9"
+        - button "#10B981"
+        - button "#F59E0B"
+        - button "#EF4444"
+        - button "#8B5CF6"
+        - button /#[\d,.]+[bkmBKM]+/
+        - button "#2A9D8F"
+        - contentinfo:
+          - button "Terminé"
+    - text: Icône
+    - group:
+      - button "Aucune icône" [pressed]: —
+      - button "home":
+        - img
+      - button "building-store":
+        - img
+      - button "shopping-cart":
+        - img
+      - button "car":
+        - img
+      - button "bus":
+        - img
+      - button "plane":
+        - img
+      - button "utensils":
+        - img
+      - button "coffee":
+        - img
+      - button "heart":
+        - img
+      - button "gift":
+        - img
+      - button "device-mobile":
+        - img
+      - button "wifi":
+        - img
+      - button "book":
+        - img
+      - button "briefcase":
+        - img
+      - button "cash":
+        - img
+      - button "credit-card":
+        - img
+      - button "wallet":
+        - img
+      - button "pig-money":
+        - img
+      - button "chart-bar":
+        - img
+      - button "arrows-exchange":
+        - img
+      - button "building-bank":
+        - img
+      - button "users":
+        - img
+      - button "user":
+        - img
+      - button "baby-carriage":
+        - img
+      - button "shirt":
+        - img
+      - button "device-gamepad":
+        - img
+      - button "music":
+        - img
+      - button "movie":
+        - img
+      - button "barbell":
+        - img
+      - button "leaf":
+        - img
+      - button "droplet":
+        - img
+      - button "bolt":
+        - img
+      - button "flame":
+        - img
+      - button "tools":
+        - img
+      - button "school":
+        - img
+      - button "world":
+        - img
+      - button "map-pin":
+        - img
+      - button "paw":
+        - img
+      - button "star":
+        - img
+      - button "receipt":
+        - img
+      - button "tag":
+        - img
+    - checkbox "Commun au foyer « Famille Démo »"
+    - text: Commun au foyer « Famille Démo »
+    - paragraph: "Catégorie du foyer : le même classement pour tous les membres. Éteinte par défaut."
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

@@ -7,7 +7,7 @@ defineOptions({ name: 'ShareInviteForm' });
 import { nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { SearchIcon } from 'vue-tabler-icons';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import type { PerfectScrollbarExpose } from 'vue3-perfect-scrollbar';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
@@ -15,6 +15,7 @@ import { useShareInvite } from '@/features/accounts/composables/useShareInvite';
 import ShareInviteFriendList from '@/features/accounts/components/list/ShareInviteFriendList.vue';
 import ShareRolePicker from '@/features/accounts/components/forms/ShareRolePicker.vue';
 import ShareHiddenFieldsPicker from '@/features/accounts/components/forms/ShareHiddenFieldsPicker.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     accountPublicId: string;
@@ -26,7 +27,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 
 const invite = useShareInvite({
     accountPublicId: () => props.accountPublicId,
@@ -81,7 +82,7 @@ defineExpose({
             <label class="share-invite-form__label" for="share-invite-friend-search">
                 {{ t('comptesPage.share.fields.friend') }}
             </label>
-            <v-text-field
+            <AppTextField
                 id="share-invite-friend-search"
                 v-model="invite.friendQuery"
                 :placeholder="t('comptesPage.share.searchFriend')"
@@ -96,7 +97,7 @@ defineExpose({
                 <template #prepend-inner>
                     <SearchIcon stroke-width="1.5" size="18" class="text-medium-emphasis" aria-hidden="true" />
                 </template>
-            </v-text-field>
+            </AppTextField>
 
             <div class="share-invite-form__list">
                 <div v-if="smAndDown" class="share-invite-form__list-scroll">

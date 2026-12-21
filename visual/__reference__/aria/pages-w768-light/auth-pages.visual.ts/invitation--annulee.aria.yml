@@ -1,0 +1,19 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - button "Ouvrir le menu":
+    - img
+  - complementary:
+    - text: /\d+ Finance personnelle, enfin claire/
+    - heading "Votre plateforme de gestion financière" [level=1]
+    - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
+  - heading "Invitation" [level=2]
+  - paragraph: Marc Dubois vous invite
+  - heading "Week-end au Tessin" [level=2]
+  - paragraph: "/Quand : vendredi \\d+ janvier \\d+ – dimanche \\d+ janvier \\d+/"
+  - alert: Cet événement a été annulé.
+  - paragraph: Spendup n’utilise votre adresse que pour cette invitation ; vous n’avez pas besoin de compte.
+- status
+- alert

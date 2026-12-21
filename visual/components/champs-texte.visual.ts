@@ -6,6 +6,7 @@ import {
     expect,
     forceState,
     openBench,
+    snap,
     snapElement,
     sweepSection,
     test,
@@ -20,8 +21,8 @@ import {
  *   le contrôle lui-même (flèches d'un champ nombre, icône d'un champ date).
  * - Focus : Vuetify pose `v-field--focused` en JavaScript à l'événement `focus` ; on focalise donc réellement le champ
  *   (`locator.focus()`), forcer `:focus` ne suffirait pas.
- * - Aucun état « ouvert » dans cette famille (pas de surcouche) ; les sélecteurs qui en ont un (AppDatePicker,
- *   AppColorPicker) sont dans leurs familles.
+ * - État ouvert : le filtre « Montant » (AppDropdownFilter + AppAmountRangeFields), contenu téléporté dans `body`
+ *   (capture de la page). Les sélecteurs à surcouche (AppDatePicker, AppColorPicker) sont dans leurs familles.
  */
 
 const SECTION = 'ChampsTexteBench';
@@ -76,8 +77,11 @@ const HOVER = [
     'text-field--page-rempli',
     'text-field--page-erreur',
     'text-field--page-recherche-remplie',
+    'text-field--tax-form-placeholder',
+    'text-field--public-vide',
     'textarea--vide',
     'textarea--page-vide',
+    'textarea--public-compteur',
     'label--champ-mot-de-passe',
     'text-field--auth-identifiant',
     'auth-password-field--vide',
@@ -112,11 +116,17 @@ const FOCUS = [
     'text-field--page-compteur',
     'text-field--page-lecture-seule',
     'text-field--page-recherche-remplie',
+    'text-field--tax-form-indice',
+    'text-field--tax-form-placeholder',
+    'text-field--public-vide',
+    'text-field--public-erreur',
     'textarea--vide',
     'textarea--indice-compteur',
     'textarea--compteur-depasse',
     'textarea--page-vide',
     'textarea--page-indice-compteur',
+    'textarea--tax-form',
+    'textarea--public-compteur',
     'label--champ-mot-de-passe',
     'text-field--auth-identifiant',
     'auth-password-field--vide',
@@ -136,7 +146,8 @@ const FOCUS_DARK = [
 
 test.describe('Banc — champs texte', () => {
     test('balayage : cas au repos, 12 thèmes, allemand', async ({ page }) => {
-        test.setTimeout(15 * 60_000);
+        // 81 cas × 2 thèmes, 12 thèmes de section et l'allemand.
+        test.setTimeout(30 * 60_000);
         await sweepSection(page, SECTION);
     });
 
@@ -227,6 +238,27 @@ test.describe('Banc — champs texte', () => {
         await snapElement(auto, 'text-field--autofocus--ouvert', { aria: true });
     });
 
+    test('@mobile état ouvert : filtre Montant (AppDropdownFilter), champ rempli puis focalisé', async ({ page }) => {
+        await openBench(page, SECTION);
+        const id = 'amount-range-fields--menu';
+        // Cas en haut de l'écran : le menu s'ouvre dessous, cadrage identique d'un passage à l'autre.
+        await page.locator(`[data-bench="${id}"]`).evaluate((el) => el.scrollIntoView({ block: 'start' }));
+        await benchStage(page, id)
+            .getByRole('button', { name: /Montant/ })
+            .click();
+        const menu = page.locator('.v-overlay__content:has(.app-dropdown-filter)');
+        const min = menu.getByRole('textbox', { name: 'Montant min.' });
+        await expect(min).toBeVisible();
+        await page.mouse.move(0, 0);
+        await snap(page, `${id}--ouvert`);
+        // Champ rempli et focalisé : contour primaire (règles scopées du menu).
+        await min.focus();
+        await expect(min).toBeFocused();
+        await snap(page, `${id}--ouvert--focus`, { aria: false });
+        await page.keyboard.press('Escape');
+        await expect(menu).toHaveCount(0);
+    });
+
     test('@mobile cas au repos et focus à 320 px (police 16 px, écran tactile)', async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== 'components-w320', 'À 1280 px, ces cas sont déjà dans le balayage.');
         test.setTimeout(15 * 60_000);
@@ -234,7 +266,15 @@ test.describe('Banc — champs texte', () => {
         for (const id of await benchCaseIds(page)) {
             await snapElement(benchStage(page, id), `${id}--mobile`, { aria: false });
         }
-        for (const id of ['text-field--vide', 'text-field--libelle', 'text-field--page-vide', 'textarea--vide', 'otp-digits-input--vide']) {
+        for (const id of [
+            'text-field--vide',
+            'text-field--libelle',
+            'text-field--page-vide',
+            'text-field--auth-identifiant',
+            'text-field--public-vide',
+            'textarea--vide',
+            'otp-digits-input--vide'
+        ]) {
             await snapFocused(page, id, `${id}--focus--mobile`);
         }
     });

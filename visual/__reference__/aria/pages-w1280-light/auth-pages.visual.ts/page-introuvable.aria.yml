@@ -1,0 +1,9 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - heading "Oups !" [level=1]
+  - paragraph: La page que vous recherchez est introuvable.
+  - link "Retour à l’accueil":
+    - /url: /
+- status
+- alert

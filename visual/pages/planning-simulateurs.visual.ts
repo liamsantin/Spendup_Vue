@@ -6,13 +6,18 @@ import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
  * retraite). Pages verrouillées dans la démo publique, ouvertes par le banc ; leurs appels sont servis par la démo.
  */
 
+const RAIL_HIDDEN = '.su-body--ps > .ps__rail-y, .app-modal-base__body > .ps__rail-y { visibility: hidden !important; }';
+
 /**
- * Ouvre une page de la démo et masque les rails perfect-scrollbar : leur affichage dépend d'un minuteur d'une seconde
- * (classe `ps--scrolling-y`) et leur taille d'une géométrie recalculée au seul défilement, donc d'un passage à l'autre.
+ * Ouvre une page de la démo et masque le rail perfect-scrollbar du corps de page et du corps des modales. Ce rail
+ * n'apparaît qu'au survol (souris restée sur la page après un clic) et sa taille vient d'une géométrie recalculée à des
+ * instants qui dépendent du minutage (AppPageBodyScroll saute une mise à jour pendant la précédente ; AppModalBase ne
+ * recalcule qu'à l'ouverture et au défilement) : elle varie d'un passage à l'autre. Les rails toujours visibles (listes
+ * AppSelect) restent comparés.
  */
 async function openPage(page: Page, path: string, heading: string): Promise<void> {
     await openDemo(page, path, heading);
-    await page.addStyleTag({ content: '.ps__rail-x, .ps__rail-y { visibility: hidden !important; }' });
+    await page.addStyleTag({ content: RAIL_HIDDEN });
 }
 
 /** Amène l'élément au milieu de la zone qui défile : même position à chaque passage, quel que soit l'état précédent. */
@@ -70,6 +75,19 @@ test.describe('Planning — provision d’impôts', () => {
         await share.click();
         const dialog = page.getByRole('dialog', { name: 'Envoyer ce résultat' });
         await snapModal(page, dialog, 'provision--envoi');
+    });
+});
+
+test.describe('Planning — provision d’impôts, décision de taxation', () => {
+    // Décision 2025 simulée par le banc (src/features/demo/visual-bench/routes/planning.ts) : la démo n'en a pas.
+    test.use({ benchData: ['planning-provision-decision'] });
+
+    test('provision d’après la dernière décision', async ({ page }) => {
+        await openPage(page, '/planning/provision-impots', "Provision d'impôts");
+        const main = page.getByRole('main');
+        await expect(main.getByRole('progressbar', { name: "Part de l'année déjà payée" })).toBeVisible();
+        await expect(main.getByRole('link', { name: 'Voir la déclaration 2025' })).toBeVisible();
+        await snapScrolled(page, 'provision--decision');
     });
 });
 
@@ -166,7 +184,6 @@ test.describe('Planning — calculateur de remboursement', () => {
 
 test.describe('Planning — aides', () => {
     test('catalogue', async ({ page }) => {
-        test.slow();
         await openPage(page, '/planning/aides', 'Catalogue des aides suisses');
         await expect(page.getByRole('main').locator('.aids__card').first()).toBeVisible();
         await snapScrolled(page, 'aides');
@@ -309,6 +326,25 @@ test.describe('Planning — retraite', () => {
         const capture = page.getByRole('dialog', { name: 'Photographier le document' });
         await expect(capture.getByText('Caméra indisponible : choisissez une photo du document.')).toBeVisible();
         await snapModal(page, capture, 'retraite--photo-document');
+    });
+
+    test('certificat LPP : capital projeté et avoir actuel', async ({ page }) => {
+        await openPage(page, '/planning/retraite', 'Simulateur retraite');
+        const main = page.getByRole('main');
+        const mode = main.locator('#retire-lpp-mode');
+        for (const [option, label, name] of [
+            ['Un capital projeté', 'Capital LPP projeté', 'capital'],
+            ['Seulement mon avoir actuel', 'Avoir de vieillesse actuel', 'avoir-actuel']
+        ] as const) {
+            await center(mode);
+            await openSelect(page, mode);
+            await page.getByRole('option', { name: option, exact: true }).click();
+            await expect(mode).toHaveAttribute('aria-expanded', 'false');
+            const capital = main.locator('label[for="retire-lpp-capital"]');
+            await expect(capital).toHaveText(label);
+            await center(capital);
+            await snap(page, `retraite--lpp-${name}`);
+        }
     });
 
     test('résultat, erreur, enregistrement et suppression', async ({ page }) => {

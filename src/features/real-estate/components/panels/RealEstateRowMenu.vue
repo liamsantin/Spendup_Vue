@@ -6,6 +6,8 @@ defineOptions({ name: 'RealEstateRowMenu' });
 
 import { useI18n } from 'vue-i18n';
 import { DotsIcon, PencilIcon, TrashIcon } from 'vue-tabler-icons';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 withDefaults(
     defineProps<{
@@ -27,13 +29,13 @@ const { t } = useI18n();
 </script>
 
 <template>
-    <v-menu location="bottom end" :offset="4">
+    <AppMenu location="bottom end" :offset="4">
         <template #activator="{ props: menuProps }">
             <button v-bind="menuProps" type="button" class="su-orb" :disabled="disabled" :aria-label="t('common.more')">
                 <DotsIcon :size="18" stroke-width="1.75" />
             </button>
         </template>
-        <v-sheet class="su-menu">
+        <AppSheet class="su-menu">
             <button type="button" class="su-menu-item" :disabled="disabled" @click="emit('edit')">
                 <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                 <span class="su-menu-item__title">{{ t('realEstatePage.actions.edit') }}</span>
@@ -42,6 +44,6 @@ const { t } = useI18n();
                 <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
                 <span class="su-menu-item__title">{{ deleteLabel || t('realEstatePage.actions.delete') }}</span>
             </button>
-        </v-sheet>
-    </v-menu>
+        </AppSheet>
+    </AppMenu>
 </template>

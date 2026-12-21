@@ -1,0 +1,175 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels" [expanded]
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+      - list:
+        - listitem:
+          - link "Catégories":
+            - /url: /app/gestion/categories
+        - listitem:
+          - link "Tiers":
+            - /url: /app/gestion/tiers
+        - listitem:
+          - link "Tags":
+            - /url: /app/gestion/tags
+        - listitem:
+          - link "Règles":
+            - /url: /app/gestion/regles
+        - listitem:
+          - link "Fichiers":
+            - /url: /app/gestion/files
+        - listitem:
+          - link "Contrats":
+            - /url: /app/gestion/contrats
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Bail de l’appartement" [level=1]
+  - button "Retour":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - button "Plus d’actions":
+    - img
+  - paragraph: Actif
+  - paragraph: Dernier jour pour résilier
+  - paragraph: /\d+ déc\. \d+/
+  - paragraph: /Dans \d+ jours/
+  - paragraph: Prochaine fin possible
+  - paragraph: /\d+ mars \d+/
+  - paragraph: Échéance de la période
+  - paragraph: Durée indéterminée
+  - text: /Type Bail Fournisseur Régie du Lac N° de contrat ou de police BAIL-\d+-\d+ Début 1 avr\. \d+ Préavis 3 mois Résiliable Pour la fin d’un mois Rappel Par défaut Coût lié 1’\d+\.\d+ CHF \/ mois/
+  - heading "Charges liées" [level=2]
+  - link "Loyer →":
+    - /url: /app/finances/recurrences/charges/REXLOYR
+  - text: /1’\d+\.\d+ CHF/
+  - heading "Documents" [level=2]
+  - button "Ajouter":
+    - img
+    - text: ""
+  - paragraph: /PDF ou photo, \d+ maximum\. Détacher ne supprime pas le fichier de votre bibliothèque\./
+  - paragraph: Aucun justificatif.
+  - paragraph: Résiliation par lettre recommandée, signée par les deux titulaires.
+  - paragraph: "Dates calculées à partir de ce que vous avez saisi. Vérifiez les conditions de votre contrat : Spend.Up n’envoie rien au fournisseur."
+- status
+- alert
+- dialog "Lettre de résiliation":
+  - heading "Lettre de résiliation" [level=2]
+  - text: Bail de l’appartement
+  - button "Fermer"
+  - separator
+  - region "Lettre de résiliation":
+    - paragraph: "Complétez la lettre, puis imprimez-la ou enregistrez-la en PDF. Rien n’est enregistré ni envoyé : envoyez-la vous-même, de préférence en recommandé."
+    - text: Langue de la lettre Langue de la lettre
+    - combobox "Langue de la lettre": Français
+    - text: Expéditeur
+    - textbox "Expéditeur": Sacha Démo
+    - alert: Votre nom et votre adresse complète (NPA et localité compris).
+    - text: Destinataire
+    - textbox "Destinataire": Régie du Lac
+    - alert: Adresse du fournisseur, telle qu’elle figure sur le contrat ou la dernière facture.
+    - text: Lieu
+    - textbox "Lieu"
+    - text: Fin souhaitée
+    - combobox "Fin souhaitée" [expanded]: /\d+ mars \d+/
+    - button "Vider"
+    - img
+    - paragraph: "Vide : « pour la prochaine échéance possible »."
+  - separator
+  - button "Annuler"
+  - button "Afficher la lettre"
+- dialog "Sélectionner une date":
+  - text: /Sélectionner une date mer\. \d+ mars/
+  - button "Mois précédent"
+  - button "Sélectionner un mois, mars"
+  - button "Mois suivant"
+  - button "Année précédente"
+  - button /Sélectionner une année, \d+/
+  - button "Année suivante"
+  - text: L M M J V S D
+  - button /lundi, 1 mars \d+/
+  - button /mardi, 2 mars \d+/
+  - button /mercredi, 3 mars \d+/
+  - button /jeudi, 4 mars \d+/
+  - button /vendredi, 5 mars \d+/
+  - button /samedi, 6 mars \d+/
+  - button /dimanche, 7 mars \d+/
+  - button /lundi, 8 mars \d+/
+  - button /mardi, 9 mars \d+/
+  - button /mercredi, \d+ mars \d+/
+  - button /jeudi, \d+ mars \d+/
+  - button /vendredi, \d+ mars \d+/
+  - button /samedi, \d+ mars \d+/
+  - button /dimanche, \d+ mars \d+/
+  - button /lundi, \d+ mars \d+/
+  - button /mardi, \d+ mars \d+/
+  - button /mercredi, \d+ mars \d+/
+  - button /jeudi, \d+ mars \d+/
+  - button /vendredi, \d+ mars \d+/
+  - button /samedi, \d+ mars \d+/
+  - button /dimanche, \d+ mars \d+/
+  - button /lundi, \d+ mars \d+/
+  - button /mardi, \d+ mars \d+/
+  - button /mercredi, \d+ mars \d+/
+  - button /jeudi, \d+ mars \d+/
+  - button /vendredi, \d+ mars \d+/
+  - button /samedi, \d+ mars \d+/
+  - button /dimanche, \d+ mars \d+/
+  - button /lundi, \d+ mars \d+/
+  - button /mardi, \d+ mars \d+/
+  - button /mercredi, \d+ mars \d+/

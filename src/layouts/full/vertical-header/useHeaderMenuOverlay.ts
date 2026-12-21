@@ -1,5 +1,5 @@
 import { computed } from 'vue';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 
 /** Opacité du scrim header — plus léger qu’une modale Vuetify (~0.32). */
 const HEADER_MENU_SCRIM_OPACITY = 0.16;
@@ -9,7 +9,7 @@ const HEADER_MENU_SCRIM_OPACITY = 0.16;
  * (`mdAndDown`, même breakpoint que le drawer hamburger).
  */
 export function useHeaderMenuOverlay() {
-    const { mdAndDown } = useDisplay();
+    const { mdAndDown } = useBreakpoints();
 
     const scrim = computed(() => mdAndDown.value);
     const opacity = computed(() => (mdAndDown.value ? HEADER_MENU_SCRIM_OPACITY : undefined));

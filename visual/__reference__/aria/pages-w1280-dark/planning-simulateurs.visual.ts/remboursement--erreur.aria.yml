@@ -1,0 +1,86 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Calculateur de remboursement" [level=1]
+  - paragraph: En combien de mois une dette est remboursée, et ce que les intérêts coûtent.
+  - paragraph: Indiquez le capital restant dû, le taux annuel et la mensualité que vous pouvez payer. Le résultat se met à jour pendant la saisie.
+  - heading "1. Vos chiffres" [level=2]
+  - text: Reprendre une dette
+  - combobox "Reprendre une dette": Saisie libre
+  - paragraph: Capital restant, taux et mensualité estimée (part de capital + intérêts du premier mois) sont repris de la dette choisie. Ajustez-les si besoin.
+  - text: Capital restant dû
+  - textbox "Capital restant dû": "-5"
+  - text: Taux annuel (%)
+  - textbox "Taux annuel (%)":
+    - /placeholder: "0"
+    - text: "0"
+  - paragraph: 0 pour un prêt sans intérêt.
+  - text: Mensualité
+  - textbox "Mensualité": /\d+/
+  - alert: /Saisissez un capital et une mensualité positifs, et un taux entre 0 et \d+ %\./
+  - heading "2. Le résultat" [level=2]
+  - paragraph: Saisissez le capital et la mensualité pour voir le résultat.
+  - heading "Comment c'est calculé" [level=2]
+  - list:
+    - listitem: "/Chaque mois : intérêts = restant dû × taux annuel ÷ \\d+, puis la mensualité réduit le restant dû\\. Les paiements ont lieu en fin de mois\\./"
+    - listitem: La dernière mensualité est réduite à ce qu'il reste à payer.
+    - listitem: "Ne sont pas comptés : frais de dossier, assurances, taux variable et remboursements anticipés."
+  - paragraph: "Estimation : seul le plan de votre prêteur fait foi."
+- status
+- alert

@@ -86,6 +86,8 @@ import { useFilesStore } from '@/features/files/stores/files-store';
 import type { FileDto } from '@/features/files/types';
 import { prepareUploadFile } from '@/features/files/validate-upload';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const { t, te, locale } = useI18n();
 const route = useRoute();
@@ -1464,13 +1466,13 @@ async function submitCorrection(payload: TaxCorrectPayload) {
                 <DownloadIcon :size="18" stroke-width="1.6" />
                 {{ t('taxPage.actions.export') }}
             </button>
-            <v-menu location="bottom end" :offset="4">
+            <AppMenu location="bottom end" :offset="4">
                 <template #activator="{ props: menuProps }">
                     <button v-bind="menuProps" type="button" class="su-btn" :disabled="saving" :aria-label="t('common.more')">
                         <DotsIcon :size="18" stroke-width="1.75" />
                     </button>
                 </template>
-                <v-sheet class="su-menu tax-actions-menu">
+                <AppSheet class="su-menu tax-actions-menu">
                     <button
                         v-if="canCreateNextYear(declaration.year)"
                         type="button"
@@ -1491,8 +1493,8 @@ async function submitCorrection(payload: TaxCorrectPayload) {
                         <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
                         <span class="su-menu-item__title">{{ t('taxPage.actions.delete') }}</span>
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
         </template>
 
         <p v-if="error" class="tax-error" role="alert">{{ error }}</p>

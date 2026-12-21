@@ -8,6 +8,7 @@ import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import TaxHelpTip from '@/features/tax/components/TaxHelpTip.vue';
 import { formatTaxDate } from '@/features/tax/format';
 import type { TaxCompetence, TaxCorrection, TaxLine } from '@/features/tax/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     line: TaxLine;
@@ -70,7 +71,7 @@ const corrected = computed(() => {
                 <TaxHelpTip :text="help" />
             </p>
             <div class="tax-form__field tax-form__split">
-                <v-text-field
+                <AppTextField
                     :model-value="shown.cantonal"
                     :label="t('taxPage.cantonal')"
                     :placeholder="t('taxPage.emptyCell')"
@@ -81,7 +82,7 @@ const corrected = computed(() => {
                     @update:model-value="emit('draft', 'cantonal', $event)"
                     @blur="emit('commit', 'cantonal')"
                 />
-                <v-text-field
+                <AppTextField
                     :model-value="shown.federal"
                     :label="t('taxPage.federal')"
                     :placeholder="t('taxPage.emptyCell')"
@@ -120,7 +121,7 @@ const corrected = computed(() => {
                 <TaxHelpTip :text="help" />
             </label>
             <div class="tax-form__field">
-                <v-text-field
+                <AppTextField
                     :id="`tax-line-${line.code}`"
                     :model-value="shown.both"
                     :placeholder="t('taxPage.emptyCell')"

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useFriendAvatarUrl } from '@/features/friends/composables/useFriendAvatarUrl';
+import AppAvatar from '@/components/shared/avatar/AppAvatar.vue';
+import AppImage from '@/components/shared/image/AppImage.vue';
 
 const props = defineProps<{
     photoUrl?: string | null;
@@ -21,7 +23,7 @@ const { avatarSrc } = useFriendAvatarUrl(
 </script>
 
 <template>
-    <v-avatar :size="sizePx" class="su-avatar" :start="start">
-        <v-img :src="avatarSrc" :width="sizePx" :height="sizePx" cover eager :alt="fallbackLabel || 'avatar'" />
-    </v-avatar>
+    <AppAvatar :size="sizePx" class="su-avatar" :start="start">
+        <AppImage :src="avatarSrc" :width="sizePx" :height="sizePx" cover eager :alt="fallbackLabel || 'avatar'" />
+    </AppAvatar>
 </template>

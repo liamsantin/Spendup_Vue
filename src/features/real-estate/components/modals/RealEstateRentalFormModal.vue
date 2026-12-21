@@ -25,6 +25,8 @@ import {
 } from '@/features/real-estate/payload';
 import { REAL_ESTATE_NOTES_MAX, RENTAL_STORED_STATUSES, type RealEstateRental } from '@/features/real-estate/types';
 import RealEstateFormRow from '@/features/real-estate/components/forms/RealEstateFormRow.vue';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -180,7 +182,7 @@ async function onSave() {
                 required
                 :error="fieldErrors.monthlyRent"
             >
-                <v-text-field
+                <AppTextField
                     id="re-rental-rent"
                     v-model="form.monthlyRent"
                     type="number"
@@ -198,7 +200,7 @@ async function onSave() {
                 for-id="re-rental-charges"
                 :error="fieldErrors.monthlyCharges"
             >
-                <v-text-field
+                <AppTextField
                     id="re-rental-charges"
                     v-model="form.monthlyCharges"
                     type="number"
@@ -212,7 +214,7 @@ async function onSave() {
                 />
             </RealEstateFormRow>
             <RealEstateFormRow :label="t('realEstatePage.form.fields.deposit')" for-id="re-rental-deposit" :error="fieldErrors.deposit">
-                <v-text-field
+                <AppTextField
                     id="re-rental-deposit"
                     v-model="form.deposit"
                     type="number"
@@ -247,7 +249,7 @@ async function onSave() {
                 <AppSelect v-model="form.status" :items="statusItems" :label="t('realEstatePage.form.fields.status')" hide-details="auto" />
             </RealEstateFormRow>
             <RealEstateFormRow :label="t('realEstatePage.form.fields.notes')" for-id="re-rental-notes" :error="fieldErrors.notes">
-                <v-textarea
+                <AppTextarea
                     id="re-rental-notes"
                     v-model="form.notes"
                     color="primary"

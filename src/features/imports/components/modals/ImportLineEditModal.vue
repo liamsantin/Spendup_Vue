@@ -45,6 +45,7 @@ import {
     type ImportLineRecurringDue,
     type UpdateImportLinePayload
 } from '@/features/imports/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 /** Après le PATCH : fermer, rester si la ligne est toujours en erreur, ou rester pour continuer. */
 type AfterPatch = 'close' | 'stayIfError' | 'stay';
@@ -438,7 +439,7 @@ const categoryDefaultType = computed(() => ((formAmount.value ?? 0) >= 0 ? 'reve
                     {{ fieldErrors.operationDate || fieldErrors.valueDate }}
                 </p>
 
-                <v-text-field
+                <AppTextField
                     v-model="form.label"
                     :label="`${t('importsPage.fields.label')} *`"
                     color="primary"
@@ -449,7 +450,7 @@ const categoryDefaultType = computed(() => ((formAmount.value ?? 0) >= 0 ? 'reve
                     :error-messages="fieldErrors.label || undefined"
                 />
 
-                <v-text-field
+                <AppTextField
                     :model-value="form.amount"
                     :label="`${t('importsPage.fields.amount')} *`"
                     :hint="t('importsPage.lines.edit.amountHint', { currency: live.currency || currency || '' })"

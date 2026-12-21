@@ -1,0 +1,12 @@
+- tablist:
+  - tab "Comptes":
+    - img
+    - text: ""
+  - tab "Invitations 3" [selected]:
+    - img
+    - text: ""
+  - tab "Archives" [disabled]:
+    - img
+    - text: ""
+- separator
+- text: 3 invitations en attente de réponse.

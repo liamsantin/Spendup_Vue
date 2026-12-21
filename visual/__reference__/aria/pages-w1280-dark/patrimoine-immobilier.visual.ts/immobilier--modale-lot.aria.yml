@@ -1,0 +1,140 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine" [expanded]
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/patrimoine
+        - listitem:
+          - link "Actifs":
+            - /url: /app/patrimoine/actifs
+        - listitem:
+          - link "Placements":
+            - /url: /app/patrimoine/placements
+        - listitem:
+          - link "Immobilier":
+            - /url: /app/patrimoine/immobilier
+        - listitem:
+          - link "Dettes":
+            - /url: /app/patrimoine/dettes
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Immobilier : Appartement Lausanne" [level=1]'
+  - button "Immobilier":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections du bien":
+    - button "Informations"
+    - button "Lots 0"
+    - button "Charges 0"
+    - button "Travaux 0"
+    - button "Documents 0"
+    - button "Baux 0"
+    - button "Transactions"
+  - paragraph: 1 lot
+  - button "Ajouter un lot":
+    - img
+    - text: ""
+  - table:
+    - rowgroup:
+      - row "Lot Type Surface Pièces Étage Occupation Plus d’actions":
+        - columnheader "Lot"
+        - columnheader "Type"
+        - columnheader "Surface"
+        - columnheader "Pièces"
+        - columnheader "Étage"
+        - columnheader "Occupation"
+        - columnheader "Plus d’actions"
+    - rowgroup:
+      - row /Appartement Appartement \d+ m² \d+,\d+ 3 non louable Plus d’actions/:
+        - cell "Appartement"
+        - cell "Appartement"
+        - cell /\d+ m²/
+        - cell /\d+,\d+/
+        - cell "3"
+        - cell "non louable"
+        - cell "Plus d’actions":
+          - button "Plus d’actions":
+            - img
+- status
+- alert
+- dialog "Nouveau lot":
+  - heading "Nouveau lot" [level=2]
+  - text: "Une partie du bien : appartement, chambre, place de parc…"
+  - button "Fermer"
+  - separator
+  - text: Nom
+  - textbox "Nom"
+  - text: Type de lot Type de lot
+  - combobox "Type de lot": Appartement
+  - text: Surface
+  - spinbutton "Surface"
+  - text: m² Pièces
+  - spinbutton "Pièces"
+  - text: Étage
+  - spinbutton "Étage"
+  - text: Louable
+  - checkbox "Louable" [checked]
+  - paragraph: Seul un lot louable peut recevoir un bail.
+  - text: Notes
+  - textbox "Notes"
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

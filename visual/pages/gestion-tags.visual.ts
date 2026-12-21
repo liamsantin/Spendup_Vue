@@ -1,26 +1,10 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, snap as benchSnap, snapScrolled as benchSnapScrolled, test, type SnapOptions } from '../support/bench';
+import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
 
 /**
  * Gestion › Tags (`/demo/gestion/tags`, verrouillée dans la démo, ouverte par le banc) : liste, recherche sans
  * résultat, formulaire, suppression et envoi. La liste est servie par la démo ; aucune écriture n’est envoyée.
  */
-
-/** perfect-scrollbar garde son rail visible 1 s après un défilement : chaque capture attend des rails au repos. */
-async function railsAtRest(page: Page): Promise<void> {
-    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-    await expect(page.locator('.ps--scrolling-x, .ps--scrolling-y')).toHaveCount(0);
-}
-
-async function snap(page: Page, name: string, options?: SnapOptions): Promise<void> {
-    await railsAtRest(page);
-    await benchSnap(page, name, options);
-}
-
-async function snapScrolled(page: Page, name: string, options?: SnapOptions & { container?: Locator }): Promise<void> {
-    await railsAtRest(page);
-    await benchSnapScrolled(page, name, options);
-}
 
 const PATH = '/gestion/tags';
 const TITLE = 'Tags';

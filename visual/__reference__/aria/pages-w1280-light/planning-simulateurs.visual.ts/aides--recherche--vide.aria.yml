@@ -1,0 +1,83 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Catalogue des aides suisses" [level=1]
+  - paragraph: Les aides de la Confédération et des cantons, pour savoir à quoi vous pourriez avoir droit.
+  - paragraph: "Ce catalogue vous oriente vers les organismes qui décident. Il ne dit jamais que vous avez droit à une aide : les conditions complètes, les montants et les délais sont sur la page officielle de chaque organisme."
+  - heading "1. Ce que vous cherchez" [level=2]
+  - text: Canton
+  - combobox "Canton": Vaud (VD)
+  - paragraph: Votre canton est préchoisi quand il figure au catalogue.
+  - text: Thème
+  - combobox "Thème": Tous les thèmes
+  - text: Recherche
+  - textbox "Recherche":
+    - /placeholder: Ex. allocations, bourse, AVS
+    - text: zzz
+  - paragraph: "/Les \\d+ cantons figurent au catalogue, mais pas toutes les aides : une aide dont la page officielle n’a pas pu être confirmée n’est pas listée\\. Le logement n’est pas encore couvert\\./"
+  - heading "2. Les aides" [level=2]
+  - text: 0 aides
+  - paragraph: Aucune aide ne correspond à ces critères.
+  - heading "Comment lire ce catalogue" [level=2]
+  - list:
+    - listitem: "Une aide listée ici n’est ni une promesse ni un droit : l’organisme examine votre situation et décide."
+    - listitem: "Les montants et seuils cantonaux changent chaque année, ils ne sont donc pas recopiés ici : suivez le lien officiel."
+    - listitem: Chaque lien est relu à la date indiquée. Si une page a changé ou disparu, signalez-le nous.
+- status
+- alert

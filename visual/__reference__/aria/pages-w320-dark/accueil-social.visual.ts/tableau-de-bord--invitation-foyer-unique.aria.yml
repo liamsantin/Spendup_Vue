@@ -1,0 +1,4 @@
+- status:
+  - paragraph: Vous êtes invité à rejoindre « Famille Rossi ».
+  - link "Voir":
+    - /url: /app/foyer

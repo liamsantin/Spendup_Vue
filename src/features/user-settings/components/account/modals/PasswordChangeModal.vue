@@ -5,6 +5,8 @@
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLabel from '@/components/shared/label/AppLabel.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 defineProps<{
     open: boolean;
@@ -46,8 +48,8 @@ const { t } = useI18n();
                 {{ error }}
             </AppAlert>
             <template v-if="requiresCurrentPassword">
-                <v-label class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.currentPassword') }}</v-label>
-                <v-text-field
+                <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.currentPassword') }}</AppLabel>
+                <AppTextField
                     :model-value="currentPassword"
                     color="primary"
                     variant="outlined"
@@ -60,8 +62,8 @@ const { t } = useI18n();
                 />
             </template>
             <template v-if="requiresVaultPhrase">
-                <v-label class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.vaultPhrase') }}</v-label>
-                <v-text-field
+                <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.vaultPhrase') }}</AppLabel>
+                <AppTextField
                     :model-value="vaultPhrase ?? ''"
                     color="primary"
                     variant="outlined"
@@ -75,8 +77,8 @@ const { t } = useI18n();
                     @update:model-value="emit('update:vaultPhrase', $event)"
                 />
             </template>
-            <v-label class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.newPassword') }}</v-label>
-            <v-text-field
+            <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.newPassword') }}</AppLabel>
+            <AppTextField
                 :model-value="newPassword"
                 color="primary"
                 variant="outlined"
@@ -87,8 +89,8 @@ const { t } = useI18n();
                 class="mb-2"
                 @update:model-value="emit('update:newPassword', $event)"
             />
-            <v-label class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.confirmPassword') }}</v-label>
-            <v-text-field
+            <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.confirmPassword') }}</AppLabel>
+            <AppTextField
                 :model-value="confirmPassword"
                 color="primary"
                 variant="outlined"

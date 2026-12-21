@@ -13,6 +13,8 @@ import { useTransactionRowDisplay } from '@/features/transactions/composables/us
 import { formatOperationDate } from '@/features/transactions/format';
 import type { Transaction } from '@/features/transactions/types';
 import TagChips from '@/features/tags/components/list/TagChips.vue';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = defineProps<{
     transaction: Transaction;
@@ -219,13 +221,13 @@ function onActivate(event: MouseEvent) {
         </div>
 
         <div v-if="canWrite" class="tx-row__more">
-            <v-menu location="bottom end" :offset="4">
+            <AppMenu location="bottom end" :offset="4">
                 <template #activator="{ props: menuProps }">
                     <button v-bind="menuProps" type="button" class="su-orb" :disabled="acting" :aria-label="t('common.more')" @click.stop>
                         <DotsVerticalIcon :size="18" stroke-width="1.7" />
                     </button>
                 </template>
-                <v-sheet elevation="0" class="su-menu tx-row-menu">
+                <AppSheet elevation="0" class="su-menu tx-row-menu">
                     <button
                         v-if="envelopeAction"
                         type="button"
@@ -253,8 +255,8 @@ function onActivate(event: MouseEvent) {
                         <TrashIcon v-else :size="16" stroke-width="1.6" />
                         {{ endActionLabel }}
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
         </div>
     </div>
 </template>

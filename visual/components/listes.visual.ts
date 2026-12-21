@@ -4,6 +4,7 @@ import {
     expect,
     forceState,
     openBench,
+    scrollLikeApp,
     snap,
     snapElement,
     snapScrolled,
@@ -30,6 +31,9 @@ const PHONE_CASES = [
     'app-select--erreur',
     'app-select--aide',
     'app-select--libelle-flottant',
+    'app-select--libelle-flottant-erreur',
+    'app-select--libelle-flottant-desactive',
+    'app-select--libelle-flottant-recherche',
     'app-select--recherche',
     'app-select--sans-libelle',
     'app-select--texte-long',
@@ -39,11 +43,31 @@ const PHONE_CASES = [
     'app-choice-list--courte-choix',
     'app-choice-list--longue',
     'app-board-search--telephone',
-    'app-board-search--telephone-valeur'
+    'app-board-search--telephone-valeur',
+    'tier-picker--vide',
+    'tier-picker--valeur',
+    'tier-picker--erreur',
+    'tier-picker--desactive',
+    'bank-picker--vide',
+    'bank-picker--sous-titre',
+    'bank-picker--mes-banques',
+    'bank-picker--erreur',
+    'bank-picker--desactive',
+    'instrument-picker--vide',
+    'instrument-picker--valeur',
+    'instrument-picker--erreur',
+    'instrument-picker--desactive',
+    'modale--listes'
 ] as const;
 
 function isPhone(page: Page): boolean {
     return (page.viewportSize()?.width ?? 1280) < 768;
+}
+
+/** Banc ouvert pour les états ouverts : section défilant dans `<main>` (voir `scrollLikeApp`). */
+async function openForMenus(page: Page, options: { theme?: 'BLUE_THEME' | 'DARK_BLUE_THEME' } = {}): Promise<void> {
+    await openBench(page, SECTION, options);
+    await scrollLikeApp(page);
 }
 
 /** Place un cas en haut de l'écran : les menus s'ouvrent dessous, cadrage identique d'un passage à l'autre. */
@@ -87,10 +111,36 @@ async function snapListScrolled(page: Page, root: Locator, name: string): Promis
     await scroller.evaluate((el) => el.removeAttribute('data-listes-defile'));
 }
 
+/**
+ * Ouvre un v-select à puces par son chevron : un clic sur une puce ne l'ouvre pas (la puce arrête l'appui), et le
+ * centre du champ tombe sur une puce dès qu'il y en a une.
+ */
+async function openByChevron(stage: Locator): Promise<void> {
+    await stage.locator('.v-select__menu-icon').click();
+}
+
 const vSelectMenu = (page: Page) => page.locator('.v-select__content');
 const vAutocompleteMenu = (page: Page) => page.locator('.v-autocomplete__content');
 const appSelectMenu = (page: Page) => page.locator('.app-select-menu');
 const dropdownMenu = (page: Page) => page.locator('.v-overlay__content:has(.app-dropdown-filter)');
+
+/**
+ * Banc ouvert en démo (`sessionStorage` `spendup.demo`) : TierPicker, BankPicker et InstrumentPicker lisent la démo,
+ * comme l'application en `/demo`. Hors démo, ouvrir un sélecteur appelle la vraie API et renvoie le banc sur `/auth`.
+ */
+async function openForMenusInDemo(page: Page): Promise<void> {
+    await page.addInitScript(() => sessionStorage.setItem('spendup.demo', '1'));
+    await openForMenus(page);
+}
+
+/** Ouvre un sélecteur à recherche serveur et attend la réponse de la démo (`count` options). */
+async function openPicker(page: Page, id: string, count: number): Promise<Locator> {
+    const stage = await showCase(page, id);
+    await stage.locator('button[aria-haspopup="menu"]').click();
+    const menu = appSelectMenu(page);
+    await expect(menu.getByRole('option')).toHaveCount(count);
+    return menu;
+}
 
 async function closeWithEscape(page: Page, menu: Locator): Promise<void> {
     await page.keyboard.press('Escape');
@@ -99,12 +149,11 @@ async function closeWithEscape(page: Page, menu: Locator): Promise<void> {
 
 test.describe('Banc — listes', () => {
     test('balayage : cas au repos, 12 thèmes, allemand', async ({ page }) => {
-        test.setTimeout(900_000);
+        test.setTimeout(30 * 60_000);
         await sweepSection(page, SECTION);
     });
 
     test('états forcés : survol, focus clavier, appui', async ({ page }) => {
-        test.setTimeout(600_000);
         await openBench(page, SECTION);
 
         // AppSelect : le contrôle porte le survol et le focus (`:focus-within`), le champ le focus clavier.
@@ -179,7 +228,6 @@ test.describe('Banc — listes', () => {
     });
 
     test('focus réel : champs Vuetify (classe de focus posée par JS), AppSelect refermé par Échap', async ({ page }) => {
-        test.setTimeout(300_000);
         await openBench(page, SECTION);
         for (const id of [
             'v-select--puces-vide',
@@ -191,7 +239,8 @@ test.describe('Banc — listes', () => {
             'v-autocomplete--vide',
             'v-autocomplete--valeur'
         ]) {
-            const input = benchStage(page, id).getByRole('combobox');
+            // Le rôle combobox est aussi posé (sans nom) sur le cadre .v-field : le champ est l'input.
+            const input = benchStage(page, id).locator('input[role="combobox"]');
             await input.focus();
             await expect(benchStage(page, id).locator('.v-field--focused')).toHaveCount(1);
             await snapElement(benchStage(page, id), `${id}--focus`, { aria: false });
@@ -212,8 +261,7 @@ test.describe('Banc — listes', () => {
     });
 
     test('v-select (impôts) : listes ouvertes, survol, choix, liste longue', async ({ page }) => {
-        test.setTimeout(600_000);
-        await openBench(page, SECTION);
+        await openForMenus(page);
         const menu = vSelectMenu(page);
 
         // Sans valeur : liste visible, puis un élément survolé.
@@ -260,25 +308,24 @@ test.describe('Banc — listes', () => {
     });
 
     test('v-select (puces) : listes ouvertes, cases cochées, choix multiple @mobile', async ({ page }) => {
-        test.setTimeout(300_000);
-        await openBench(page, SECTION);
+        await openForMenus(page);
         const menu = vSelectMenu(page);
 
         let stage = await showCase(page, 'v-select--puces-vide');
-        await stage.locator('.v-field').click();
+        await openByChevron(stage);
         await expect(menu.getByRole('option')).toHaveCount(5);
         await snap(page, 'v-select--puces-vide--ouvert');
         await closeWithEscape(page, menu);
 
         stage = await showCase(page, 'v-select--puces-plusieurs');
-        await stage.locator('.v-field').click();
+        await openByChevron(stage);
         await expect(menu.getByRole('option', { selected: true })).toHaveCount(4);
         await snap(page, 'v-select--puces-plusieurs--ouvert');
         await closeWithEscape(page, menu);
 
         // Choix multiple : la liste reste ouverte, une puce s'ajoute.
         stage = await showCase(page, 'v-select--puces-une');
-        await stage.locator('.v-field').click();
+        await openByChevron(stage);
         await menu.getByRole('option', { name: 'Compte joint' }).click();
         await expect(stage.locator('.v-chip')).toHaveCount(2);
         await rippleDone(page);
@@ -287,47 +334,48 @@ test.describe('Banc — listes', () => {
     });
 
     test('v-autocomplete : liste, filtre, aucun résultat, chargement @mobile', async ({ page }) => {
-        test.setTimeout(300_000);
-        await openBench(page, SECTION);
+        await openForMenus(page);
         const menu = vAutocompleteMenu(page);
+        // Chevrons SVG des AppSelect voisins (hors sujet), posés à y fractionnaire (426,0625 px) : leur anticrénelage
+        // varie d'un passage à l'autre dans ces captures (1 à 20 px, écart ≤ 5 niveaux, mesuré : 3 échecs sur 11 rejeux).
+        const mask = [page.locator('[data-bench^="app-select"] .app-select__chevron')];
 
         let stage = await showCase(page, 'v-autocomplete--vide');
         await stage.locator('.v-field').click();
         await expect(menu.getByRole('option').first()).toBeVisible();
-        await snap(page, 'v-autocomplete--vide--ouvert');
+        await snap(page, 'v-autocomplete--vide--ouvert', { mask });
 
         // Saisie : liste filtrée, première proposition en surbrillance (auto-select-first).
         await page.keyboard.type('su');
         await expect(menu.getByRole('option')).toHaveCount(2);
-        await snap(page, 'v-autocomplete--vide--filtre');
+        await snap(page, 'v-autocomplete--vide--filtre', { mask });
 
         await page.keyboard.type('x');
         await expect(menu.getByText('Aucun pays disponible')).toBeVisible();
-        await snap(page, 'v-autocomplete--vide--aucun-resultat');
+        await snap(page, 'v-autocomplete--vide--aucun-resultat', { mask });
         await closeWithEscape(page, menu);
 
         stage = await showCase(page, 'v-autocomplete--valeur');
         await stage.locator('.v-field').click();
         await expect(menu.getByRole('option', { selected: true })).toBeVisible();
-        await snap(page, 'v-autocomplete--valeur--ouvert');
+        await snap(page, 'v-autocomplete--valeur--ouvert', { mask });
         await closeWithEscape(page, menu);
 
         stage = await showCase(page, 'v-autocomplete--chargement');
         await stage.locator('.v-field').click();
         await expect(menu.getByRole('option', { selected: true })).toBeVisible();
-        await snap(page, 'v-autocomplete--chargement--ouvert');
+        await snap(page, 'v-autocomplete--chargement--ouvert', { mask });
         await closeWithEscape(page, menu);
 
         stage = await showCase(page, 'v-autocomplete--erreur-chargement');
         await stage.locator('.v-field').click();
         await expect(menu.getByText('Impossible de charger la liste des pays.')).toBeVisible();
-        await snap(page, 'v-autocomplete--erreur-chargement--ouvert');
+        await snap(page, 'v-autocomplete--erreur-chargement--ouvert', { mask });
         await closeWithEscape(page, menu);
     });
 
     test('AppSelect : liste ouverte, survol, clavier, choix, recherche, création @mobile', async ({ page }) => {
-        test.setTimeout(600_000);
-        await openBench(page, SECTION);
+        await openForMenus(page);
         const menu = appSelectMenu(page);
 
         // Sans valeur : première option active.
@@ -393,8 +441,7 @@ test.describe('Banc — listes', () => {
     });
 
     test('AppDropdownFilter : menus ouverts, sélection imbriquée, panneau du bas @mobile', async ({ page }) => {
-        test.setTimeout(600_000);
-        await openBench(page, SECTION);
+        await openForMenus(page);
         const menu = dropdownMenu(page);
 
         // Barre d'outils, aucun filtre : Réinitialiser désactivé ; puis la liste « Période » ouverte par-dessus.
@@ -455,8 +502,7 @@ test.describe('Banc — listes', () => {
     });
 
     test('états ouverts en sombre', async ({ page }) => {
-        test.setTimeout(300_000);
-        await openBench(page, SECTION, { theme: 'DARK_BLUE_THEME' });
+        await openForMenus(page, { theme: 'DARK_BLUE_THEME' });
 
         let stage = await showCase(page, 'v-select--libelle-valeur');
         await stage.locator('.v-field').click();
@@ -465,7 +511,7 @@ test.describe('Banc — listes', () => {
         await closeWithEscape(page, vSelectMenu(page));
 
         stage = await showCase(page, 'v-select--puces-plusieurs');
-        await stage.locator('.v-field').click();
+        await openByChevron(stage);
         await expect(vSelectMenu(page).getByRole('option', { selected: true })).toHaveCount(4);
         await snap(page, 'v-select--puces-plusieurs--ouvert--sombre', { aria: false });
         await closeWithEscape(page, vSelectMenu(page));
@@ -491,7 +537,6 @@ test.describe('Banc — listes', () => {
 
     test('téléphone : cas au repos (police tactile 16 px, recherche repliée en icône) @mobile', async ({ page }) => {
         test.skip(!isPhone(page), 'rendu propre au téléphone : le balayage couvre le grand écran');
-        test.setTimeout(300_000);
         await openBench(page, SECTION);
         for (const id of PHONE_CASES) {
             await snapElement(benchStage(page, id), `${id}--telephone`);
@@ -507,13 +552,19 @@ test.describe('Banc — listes', () => {
 
     test('téléphone : recherche de plateau en popover @mobile', async ({ page }) => {
         test.skip(!isPhone(page), 'le popover remplace le champ sous 1200 px seulement');
-        await openBench(page, SECTION);
+        await openForMenus(page);
         const popover = page.locator('.su-search-pop');
 
+        // À l'ouverture, le focus reste sur la loupe : le champ du popover est focalisé pendant que la transition du
+        // menu le masque encore (voir le test de comportement). On tape donc dans le champ après l'avoir touché.
         let stage = await showCase(page, 'app-board-search--telephone');
-        await stage.getByRole('button', { name: 'Rechercher' }).click();
-        await expect(popover.getByRole('searchbox')).toBeFocused();
+        const trigger = stage.getByRole('button', { name: 'Rechercher' });
+        await trigger.click();
+        await expect(popover.getByRole('searchbox')).toBeVisible();
+        await expect(trigger).toBeFocused();
+        await rippleDone(page);
         await snap(page, 'app-board-search--telephone--popover');
+        await popover.getByRole('searchbox').click();
         await page.keyboard.type('Swiss');
         await expect(popover.getByRole('button', { name: 'Effacer la recherche' })).toBeVisible();
         await snap(page, 'app-board-search--telephone--popover--saisie');
@@ -525,5 +576,84 @@ test.describe('Banc — listes', () => {
         await expect(popover.getByRole('searchbox')).toHaveValue('Swisscom');
         await snap(page, 'app-board-search--telephone-valeur--popover');
         await closeWithEscape(page, popover);
+    });
+
+    test('sélecteurs à recherche serveur (démo) : menus ouverts, recherche, aucun résultat, création @mobile', async ({ page }) => {
+        await openForMenusInDemo(page);
+
+        // TierPicker : « Aucun » + 14 contreparties avec leur nature ; recherche sans résultat et pied « Créer ».
+        let menu = await openPicker(page, 'tier-picker--vide', 15);
+        await snap(page, 'tier-picker--vide--ouvert');
+        await menu.getByRole('searchbox').fill('zzz');
+        await expect(menu.locator('.tier-picker__empty')).toBeVisible();
+        await expect(menu.locator('.app-select-menu__footer')).toHaveText('Créer « zzz »');
+        await snap(page, 'tier-picker--vide--aucun-resultat');
+        await closeWithEscape(page, menu);
+
+        menu = await openPicker(page, 'tier-picker--valeur', 15);
+        await expect(menu.getByRole('option', { selected: true })).toHaveText(/Swisscom/);
+        await snap(page, 'tier-picker--valeur--ouvert');
+        // Pied « Nouvelle contrepartie » : TierFormModal à sa première étape.
+        await menu.locator('.app-select-menu__footer').getByRole('button').click();
+        const dialog = page.getByRole('dialog');
+        await expect(dialog).toContainText('Quel type de tiers ?');
+        await snap(page, 'tier-picker--creer');
+        await dialog.getByRole('button', { name: 'Fermer' }).click();
+        await expect(dialog).toHaveCount(0);
+
+        // BankPicker : pays, « Mes banques », « Toutes les banques » ; banque renommée cochée ; « Mes banques » seules.
+        menu = await openPicker(page, 'bank-picker--vide', 5);
+        await snap(page, 'bank-picker--vide--ouvert');
+        await menu.getByRole('searchbox').fill('zzz');
+        await expect(menu.locator('.bank-picker__empty')).toBeVisible();
+        await snap(page, 'bank-picker--vide--aucun-resultat');
+        await closeWithEscape(page, menu);
+        menu = await openPicker(page, 'bank-picker--sous-titre', 5);
+        await snap(page, 'bank-picker--sous-titre--ouvert');
+        await closeWithEscape(page, menu);
+        menu = await openPicker(page, 'bank-picker--mes-banques', 4);
+        await snap(page, 'bank-picker--mes-banques--ouvert');
+        await closeWithEscape(page, menu);
+
+        // InstrumentPicker : catalogue de la démo, aucun résultat avec « Créer « ZZZ » », valeur cochée.
+        menu = await openPicker(page, 'instrument-picker--vide', 2);
+        await snap(page, 'instrument-picker--vide--ouvert');
+        await menu.getByRole('searchbox').fill('zzz');
+        await expect(menu.locator('.instrument-picker__empty')).toBeVisible();
+        await snap(page, 'instrument-picker--vide--aucun-resultat');
+        await closeWithEscape(page, menu);
+        menu = await openPicker(page, 'instrument-picker--valeur', 2);
+        await snap(page, 'instrument-picker--valeur--ouvert');
+        await closeWithEscape(page, menu);
+    });
+
+    test('modale (AppModalBase) : listes ouvertes au-dessus de la v-dialog @mobile', async ({ page }) => {
+        await openForMenusInDemo(page);
+        const stage = await showCase(page, 'modale--listes');
+        await stage.getByRole('button').click();
+        const dialog = page.getByRole('dialog', { name: 'Nouveau contrat' });
+        await expect(dialog).toBeVisible();
+        await snap(page, 'modale--listes--ouverte');
+
+        await dialog.locator('.v-select__menu-icon').click();
+        await expect(vSelectMenu(page).getByRole('option')).toHaveCount(5);
+        await snap(page, 'modale--listes--v-select');
+        await closeWithEscape(page, vSelectMenu(page));
+
+        await dialog.getByRole('combobox', { name: 'Catégorie' }).click();
+        await expect(appSelectMenu(page)).toBeVisible();
+        await snap(page, 'modale--listes--app-select');
+        await closeWithEscape(page, appSelectMenu(page));
+
+        await dialog.getByRole('combobox', { name: 'Pays', exact: true }).click();
+        await expect(vAutocompleteMenu(page).getByRole('option')).toHaveCount(22);
+        await snap(page, 'modale--listes--v-autocomplete');
+        await closeWithEscape(page, vAutocompleteMenu(page));
+
+        await dialog.getByRole('button', { name: 'Fournisseur' }).click();
+        await expect(appSelectMenu(page).getByRole('option')).toHaveCount(15);
+        await snap(page, 'modale--listes--tier-picker');
+        await closeWithEscape(page, appSelectMenu(page));
+        await expect(dialog).toBeVisible();
     });
 });

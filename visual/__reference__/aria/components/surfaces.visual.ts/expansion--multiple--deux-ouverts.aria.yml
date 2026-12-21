@@ -1,0 +1,5 @@
+- button "Spend.Up est-il gratuit ?" [expanded]
+- text: Oui. L'application est gratuite, sans publicité ni revente de données.
+- button "Puis-je importer les relevés de ma banque ?"
+- button "Peut-on partager un compte avec son foyer ?" [expanded]
+- text: Invitez un proche en lecture ou en édition ; vous choisissez les champs masqués (solde, IBAN, numéro).

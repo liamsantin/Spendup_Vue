@@ -1,0 +1,7 @@
+- text: "#"
+- textbox "Couleur du compte":
+  - /placeholder: RRGGBB
+  - text: 8B5CF6
+- button "Couleur du compte":
+  - img
+- text: Couleur du compte

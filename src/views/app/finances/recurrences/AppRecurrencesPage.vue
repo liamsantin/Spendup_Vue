@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { useRememberedListState } from '@/features/user-settings/remembered-list-state';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import { AbcIcon, ArrowsSortIcon, BuildingBankIcon, CalendarDueIcon, CoinIcon, FileExportIcon, SparklesIcon } from 'vue-tabler-icons';
 import AppChoiceList from '@/components/shared/dropdown-filter/AppChoiceList.vue';
 import AppBoard from '@/components/shared/board/AppBoard.vue';
@@ -58,7 +58,7 @@ const showInactive = ref(true);
 /** Filtres, tri et « inactifs affichés » gardés pour la session si le réglage `rememberListFilters` est actif. */
 useRememberedListState('recurrences', showInactive);
 const suggestionsOpen = ref(false);
-const { width: viewportWidth } = useDisplay();
+const { width: viewportWidth } = useBreakpoints();
 const compactNotch = computed(() => viewportWidth.value < 768);
 
 function queryString(name: string): string {

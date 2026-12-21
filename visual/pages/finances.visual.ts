@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, settle, snap, test } from '../support/bench';
+import { expect, openDemo, settle, snap, type SnapOptions, test } from '../support/bench';
 
 /**
  * Banc visuel — zone « finances » : comptes, transactions, mois, moyens de paiement, banques, imports, récurrences.
@@ -7,9 +7,10 @@ import { expect, openDemo, settle, snap, test } from '../support/bench';
  * confirmations) : les tests restent courts, la machine du banc est partagée. Voir docs/runbooks/visual-bench.md.
  *
  * Écarts aux aides partagées, signalés au rapport de la phase 0 :
- * - sous l'horloge figée du banc, Vue n'exécute que le premier gestionnaire d'un même événement : calendriers
- *   ouverts au clavier (Flèche bas, le clic sur le champ n'atteint pas l'activateur du menu) et entrées de
- *   menu choisies par `chooseMenuEntry` (sinon le menu resterait ouvert derrière la modale) ;
+ * - calendriers ouverts au clavier (Flèche bas) et entrées de menu choisies par `chooseMenuEntry` : écrits quand
+ *   l'horloge du banc figeait aussi Date.now() (Vue n'exécutait alors que le premier gestionnaire d'un même
+ *   événement : le clic sur le champ n'atteignait pas l'activateur du menu, le menu restait ouvert derrière la
+ *   modale) ; ils restent valables avec l'horloge du socle du 2026-12-15 ;
  * - captures après la fin de l'état « en défilement » de perfect-scrollbar (rail affiché une seconde après
  *   chaque défilement, sur une minuterie) : `snapScreens` reprend `snapScrolled` avec cette attente, choisit
  *   le conteneur par sa surface visible et écarte la souris.
@@ -50,7 +51,12 @@ const SCROLLER = 'data-finances-scroller';
  * des barres de défilement, puis capture. Surface visible et non surface totale : sous 960 px, le rail de
  * navigation fermé (hors écran) défile aussi et l'emporterait sur la page.
  */
-async function snapScreens(page: Page, name: string, container?: Locator): Promise<void> {
+async function snapScreens(
+    page: Page,
+    name: string,
+    container?: Locator,
+    tolerance: Pick<SnapOptions, 'maxDiffPixels'> = {}
+): Promise<void> {
     await moveMouseAway(page);
     await settle(page);
     if (container) {
@@ -91,7 +97,7 @@ async function snapScreens(page: Page, name: string, container?: Locator): Promi
             previous = top;
             screens += 1;
             await scrollbarsAtRest(page);
-            await snap(page, index === 0 ? name : `${name}--defile-${index}`, { aria: index === 0 });
+            await snap(page, index === 0 ? name : `${name}--defile-${index}`, { aria: index === 0, ...tolerance });
             const done = await scroller.evaluate((el) => el.scrollTop + el.clientHeight >= el.scrollHeight - 1);
             if (done) break;
         }
@@ -152,6 +158,9 @@ async function cancelDialog(dialog: Locator): Promise<void> {
 /** Onglet d'une modale à onglets (navigation nommée comme la modale). */
 async function dialogTab(dialog: Locator, title: string, label: string): Promise<void> {
     const tab = dialog.getByRole('navigation', { name: title }).getByRole('button', { name: label, exact: true });
+    // Modale encore en train d'entrer : le clic intercepté est rejoué par Playwright avec un autre défilement de la
+    // barre d'onglets (débordante à 320 px), d'où une position variable. On attend la fin des animations.
+    await settle(dialog.page());
     await tab.click();
     await expect(tab).toHaveAttribute('aria-current', 'page');
 }
@@ -178,27 +187,128 @@ async function closeCombobox(page: Page, combobox: Locator): Promise<void> {
     await expect(combobox).toHaveAttribute('aria-expanded', 'false');
 }
 
+/**
+ * Remet en haut les zones défilantes d'une modale. Le vrai clic sur une liste déroulante de la modale de transaction
+ * la fait parfois défiler de 15 px (tantôt 0, tantôt 15 d'un passage à l'autre) : position fixée avant capture.
+ */
+async function scrollScopeToTop(scope: Locator): Promise<void> {
+    await scope.evaluate((root) => {
+        for (const el of [root, ...Array.from(root.querySelectorAll('*'))]) {
+            if (el.scrollTop > 0) el.scrollTop = 0;
+        }
+    });
+}
+
+/**
+ * Avant d'ouvrir une liste de la modale de transaction : un clic intercepté par la liste précédente encore en train
+ * de se refermer (ou par la modale qui entre) est rejoué par Playwright avec un autre défilement de la modale, d'où
+ * une position variable. On attend que rien ne recouvre plus le champ et on part du haut de la modale. Après
+ * ouverture, la souris est écartée (sinon elle survole une ligne de la liste, différente selon le défilement).
+ */
+async function prepareOpen(page: Page, scope: Locator): Promise<void> {
+    await expect(page.getByRole('option')).toHaveCount(0);
+    await settle(page);
+    await scrollScopeToTop(scope);
+}
+
 /** Ouvre chaque liste déroulante nommée d'un formulaire, la capture et la referme. */
-async function snapComboboxes(page: Page, scope: Locator, lists: readonly (readonly [label: string, name: string])[]): Promise<void> {
+async function snapComboboxes(
+    page: Page,
+    scope: Locator,
+    lists: readonly (readonly [label: string, name: string])[],
+    pinScroll = false
+): Promise<void> {
     for (const [label, name] of lists) {
         const combobox = scope.getByRole('combobox', { name: label, exact: true });
+        if (pinScroll) await prepareOpen(page, scope);
         await openCombobox(page, combobox);
+        if (pinScroll) await page.mouse.move(0, 0);
         await shot(page, name);
         await closeCombobox(page, combobox);
     }
+    // Dernière liste finie de se fermer avant la suite : à 320 px, un clic pendant son effacement (bouton « Débit /
+    // crédit » des imports, banc complet du 2026-12-21) arrivait sans effet.
+    await settle(page);
 }
 
-/** Ouvre le sélecteur de tiers (bouton nommé, liste nommée pareil), le capture et le referme. */
-async function snapTierPicker(page: Page, scope: Locator, label: string, name: string): Promise<void> {
+/**
+ * Ouvre le sélecteur de tiers (bouton nommé), le capture et le referme. Liste cherchée dans le menu ouvert : elle
+ * n'a pas de nom quand le champ est nommé par un <label> externe (formulaire des récurrences, voir rapport).
+ */
+async function snapTierPicker(page: Page, scope: Locator, label: string, name: string, pinScroll = false): Promise<void> {
     const trigger = scope.getByRole('button', { name: label, exact: true });
-    await openMenu(trigger);
-    await expect(page.getByRole('listbox', { name: label })).toBeVisible();
+    if (!pinScroll) {
+        const menu = await openMenu(trigger);
+        await expect(menu.getByRole('listbox')).toBeVisible();
+        await shot(page, name);
+        await closeMenu(page, trigger);
+        return;
+    }
+    await openListWellPlaced(page, scope, trigger, async () => {
+        const menu = await openMenu(trigger);
+        return { menu, list: menu.getByRole('listbox') };
+    });
     await shot(page, name);
     await closeMenu(page, trigger);
 }
 
+/**
+ * Ouvre une liste à recherche (tiers, banque) et vérifie son placement. Cause de la course (voir rapport) : les lignes
+ * sont cherchées à chaque ouverture (`runSearch`, asynchrone) et Vuetify place le menu à l'ouverture d'après sa
+ * hauteur du moment. À la première ouverture la liste est encore vide (une ligne) : selon que les lignes arrivent
+ * avant ou après ce calcul, elle se place au-dessus du champ, ou dessous, coupée par le bas de l'écran, sans rail
+ * perfect-scrollbar. Aux ouvertures suivantes les lignes de la recherche précédente sont déjà là : le placement est
+ * calculé sur la vraie hauteur, sans course. On fait donc une première ouverture « à froid » (non capturée) jusqu'à
+ * l'arrivée des lignes, on referme, puis on rouvre une seule fois : le placement est vérifié sans nouvel essai.
+ */
+async function openListWellPlaced(
+    page: Page,
+    scope: Locator,
+    trigger: Locator,
+    open: () => Promise<{ menu: Locator; list: Locator }>
+): Promise<void> {
+    await prepareOpen(page, scope);
+    const cold = await open();
+    await expect(cold.list.getByRole('option').nth(1)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(cold.list).toBeHidden();
+
+    await prepareOpen(page, scope);
+    const { menu, list } = await open();
+    await expect(list.getByRole('option').nth(1)).toBeVisible();
+    await page.mouse.move(0, 0);
+    const stable = async (): Promise<boolean> => {
+        const before = await list.boundingBox();
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        const after = await list.boundingBox();
+        return before !== null && after !== null && before.y === after.y && before.height === after.height;
+    };
+    await expect.poll(stable).toBe(true);
+    const box = await list.boundingBox();
+    const field = await trigger.boundingBox();
+    const viewport = page.viewportSize();
+    const misplaced =
+        box !== null &&
+        field !== null &&
+        viewport !== null &&
+        // Sous 600 px, la liste se place toujours sous le champ (pas de course observée).
+        viewport.width >= 600 &&
+        // Écran tactile (768 px) : la liste s'ouvre en panneau du bas, pleine largeur (mesuré le 2026-12-17, 3 sur 3) ;
+        // pas de placement par rapport au champ.
+        !(box.x === 0 && box.width === viewport.width) &&
+        box.y >= field.y + field.height - 1 &&
+        viewport.height - (field.y + field.height) < field.y;
+    expect(misplaced, `liste placée du côté qui a le moins de place : ${JSON.stringify({ box, field, viewport })}`).toBe(false);
+    const scroller = menu.locator('.ps').first();
+    const overflows = (await scroller.count()) > 0 && (await scroller.evaluate((el) => el.scrollHeight > el.clientHeight + 1));
+    await expect(menu.locator('.ps--active-y'), 'rail de défilement de la liste').toHaveCount(overflows ? 1 : 0);
+}
+
 /** Ouvre le calendrier d'un champ date au clavier (Flèche bas) ; dialogue nommé comme le champ. */
 async function openCalendar(page: Page, field: Locator, label: string): Promise<Locator> {
+    // Modale finie d'ouvrir (2026-12-18) : plein écran sous 960 px, elle est animée depuis le bouton qui l'ouvre (translation
+    // et échelle) ; un calendrier ouvert pendant l'animation garde la position qu'avait le champ à cet instant (2 à 3 px à 768 px).
+    await settle(page);
     await field.focus();
     await page.keyboard.press('ArrowDown');
     await expect(field).toHaveAttribute('aria-expanded', 'true');
@@ -245,10 +355,11 @@ async function closeMenu(page: Page, trigger: Locator): Promise<void> {
 }
 
 /**
- * Choisit une entrée de menu (v-menu refermé au clic sur son contenu). Sous l'horloge figée du banc, Vue
- * n'exécute que le premier gestionnaire d'un événement : un vrai clic déclencherait l'entrée mais pas la
- * fermeture du menu, resté ouvert derrière la modale qu'elle ouvre. Le clic est émis avec un horodatage Vue
- * (`_vts`) postérieur à tous les gestionnaires attachés : l'entrée et le menu réagissent comme dans l'app.
+ * Choisit une entrée de menu (v-menu refermé au clic sur son contenu). Écrit quand l'horloge du banc figeait
+ * Date.now() : Vue n'exécutait que le premier gestionnaire d'un événement, un vrai clic déclenchait l'entrée
+ * mais pas la fermeture du menu, resté ouvert derrière la modale qu'elle ouvre. Le clic est émis avec un
+ * horodatage Vue (`_vts`) postérieur à tous les gestionnaires attachés : l'entrée et le menu réagissent comme
+ * dans l'app.
  */
 async function chooseMenuEntry(entry: Locator, trigger: Locator): Promise<void> {
     await expect(entry).toBeVisible();
@@ -341,9 +452,12 @@ test.describe('Comptes', () => {
 
     test('création : banque et couleur', async ({ page }) => {
         const dialog = await openAccountCreate(page);
-        await dialog.getByRole('button', { name: 'Banque', exact: true }).click();
+        const bank = dialog.getByRole('button', { name: 'Banque', exact: true });
         const banks = page.getByRole('listbox', { name: 'Banque' });
-        await expect(banks.getByRole('option').first()).toBeVisible();
+        await openListWellPlaced(page, dialog, bank, async () => {
+            await bank.click();
+            return { menu: page.locator('.v-overlay__content').filter({ has: banks }), list: banks };
+        });
         await shot(page, 'comptes--creation--banque');
         await page.keyboard.press('Escape');
         await expect(banks).toBeHidden();
@@ -377,6 +491,14 @@ test.describe('Comptes', () => {
         const card = page.getByRole('main').getByRole('article').filter({ hasText: 'Compte courant' });
         await card.getByRole('button', { name: 'Modifier' }).click();
         await snapDialog(page, page.getByRole('dialog', { name: 'Modifier le compte' }), 'comptes--modification');
+    });
+
+    test('création : compte commun du foyer', async ({ page }) => {
+        const dialog = await openAccountCreate(page);
+        const family = dialog.getByRole('checkbox', { name: /^Commun au foyer/ });
+        await family.check();
+        await expect(family).toBeChecked();
+        await snapDialog(page, dialog, 'comptes--creation--foyer');
     });
 });
 
@@ -536,6 +658,147 @@ test.describe('Fiche compte', () => {
         await expect(dialog.getByRole('radio', { name: /^Éditeur/ })).toHaveAttribute('aria-checked', 'true');
         await snapDialog(page, dialog, 'compte--partage--invitation--editeur');
     });
+
+    test('partage : ami choisi et recherche sans résultat', async ({ page }) => {
+        await openDemo(page, '/finances/comptes/ACCCOUR?tab=shares', 'Compte courant');
+        await page.getByRole('main').getByRole('button', { name: 'Inviter' }).click();
+        const dialog = page.getByRole('dialog', { name: 'Partager ce compte' });
+        await expect(dialog.getByRole('radiogroup', { name: 'Rôle' })).toBeVisible();
+        // Lignes d'amis sans rôle ARIA (cliquables à la souris) : repérées par le nom affiché ; la sélection
+        // n'existe qu'en classe (.is-focused) et en coche, sans état ARIA (voir rapport).
+        await dialog.getByText('Chlo', { exact: true }).click();
+        await expect(dialog.locator('.su-person.is-focused')).toContainText('Chlo');
+        // À 320 px, le clic fait défiler la liste d'amis d'une quantité variable d'un passage à l'autre : remise en haut.
+        await settle(page);
+        await scrollScopeToTop(dialog);
+        await snapDialog(page, dialog, 'compte--partage--invitation--ami-choisi');
+
+        await dialog.getByRole('textbox', { name: 'Rechercher un ami' }).fill('zzzz');
+        await expect(dialog.getByText('Aucun ami ne correspond.')).toBeVisible();
+        await snapDialog(page, dialog, 'compte--partage--invitation--recherche-vide');
+    });
+
+    test('compte introuvable', async ({ page }) => {
+        await openDemo(page, '/finances/comptes/ACCINCONNU', 'Détail du compte');
+        await expect(page.getByRole('main').getByText('Détail du compte — 404')).toBeVisible();
+        await shot(page, 'compte-introuvable');
+    });
+});
+
+test.describe('Comptes partagés, archivés et du foyer', () => {
+    // La démo n'a ni compte partagé, ni compte archivé, ni invitation : jeux du banc (src/features/demo/visual-bench/routes/finances.ts).
+    test.use({ benchData: ['finances-comptes-partages', 'finances-invitations'] });
+
+    test('liste complète et invitations reçues @breakpoints', async ({ page }) => {
+        await openDemo(page, '/finances/comptes', 'Comptes');
+        const main = page.getByRole('main');
+        await expect(main.getByText('Épargne voyage', { exact: true }).first()).toBeVisible();
+        await expect(main.getByText('Archivés', { exact: true })).toBeVisible();
+        // Invitations préchargées quand le navigateur est inactif : la pastille de l'onglet arrive après la liste.
+        const invitations = main.getByRole('button', { name: /^Invitations/ });
+        await expect(invitations).toHaveText(/3/);
+        await snapScreens(page, 'comptes-partages');
+
+        await invitations.click();
+        await expect(invitations).toHaveAttribute('aria-current', 'page');
+        // Sous 600 px, les boutons pleine largeur écrasent le nom du compte à 0 px (bug signalé) : on attend les boutons.
+        await expect(main.getByText('Portefeuille titres', { exact: true })).toBeAttached();
+        await expect(main.getByRole('button', { name: 'Accepter', exact: true })).toHaveCount(3);
+        await expect(main.getByRole('button', { name: 'Accepter', exact: true }).first()).toBeVisible();
+        await snapScreens(page, 'comptes-partages--invitations');
+    });
+
+    test('compte partagé en lecture @breakpoints', async ({ page }) => {
+        // Lecteur, IBAN, n° de compte et soldes masqués : onglets Relevé, Partage et Justificatifs grisés.
+        await openDemo(page, '/finances/comptes/ACCSHC1', 'Épargne voyage');
+        await expect(page.getByRole('main').getByText('Lecteur', { exact: true })).toBeVisible();
+        await snapScreens(page, 'compte-partage-lecture');
+        await accountAction(page, 'Quitter');
+        const leave = page.getByRole('dialog', { name: 'Quitter ce partage ?' });
+        await expect(leave).toBeVisible();
+        await shot(page, 'compte-partage-lecture--quitter');
+        await cancelDialog(leave);
+    });
+
+    test('compte partagé en édition', async ({ page }) => {
+        await openDemo(page, '/finances/comptes/ACCSHM1', 'Compte ménage');
+        await expect(page.getByRole('main').getByText('Éditeur', { exact: true })).toBeVisible();
+        await shot(page, 'compte-partage-edition');
+        await page.getByRole('main').getByRole('button', { name: 'Modifier', exact: true }).click();
+        const dialog = page.getByRole('dialog', { name: 'Modifier le compte' });
+        await expect(dialog.getByText('Avec le rôle éditeur, seuls le nom, la couleur et le n° de compte sont modifiables.')).toBeVisible();
+        await snapDialog(page, dialog, 'compte-partage-edition--modification');
+    });
+
+    test('compte archivé', async ({ page }) => {
+        await openDemo(page, '/finances/comptes/ACCARC1', 'Ancien compte jeunesse');
+        await expect(page.getByRole('main').getByText('Archivé', { exact: true })).toBeVisible();
+        await shot(page, 'compte-archive');
+        await accountAction(page, 'Restaurer');
+        const restore = page.getByRole('dialog', { name: 'Restaurer ce compte ?' });
+        await expect(restore).toBeVisible();
+        await shot(page, 'compte-archive--restauration');
+        await cancelDialog(restore);
+    });
+});
+
+test.describe('Partages d’un compte', () => {
+    // La démo répond une liste de partages vide : jeu du banc (éditeur, lecteur à champs masqués, invitation en attente).
+    test.use({ benchData: ['finances-partages'] });
+
+    test('liste, modification et révocation @breakpoints', async ({ page }) => {
+        await openDemo(page, '/finances/comptes/ACCCOUR?tab=shares', 'Compte courant');
+        const main = page.getByRole('main');
+        // Liste rendue mais coupée à l'écran (corps du panneau sans hauteur, voir rapport) : présente dans la page.
+        await expect(main.getByText('En attente · Lecteur')).toBeAttached();
+        await snapScreens(page, 'compte--partage--liste');
+
+        // Lignes dans l'ordre du jeu : Marc (éditeur), Chloé (lecteur), Adam (invitation). Boutons atteints au clavier.
+        await pressButton(page, main.getByRole('button', { name: 'Modifier le partage' }).nth(1));
+        const dialog = page.getByRole('dialog', { name: 'Modifier le partage' });
+        const revoke = dialog.getByRole('button', { name: 'Révoquer', exact: true });
+        await expect(revoke).toBeVisible();
+        await snapDialog(page, dialog, 'compte--partage--modification');
+        await revoke.click();
+        const confirm = page.getByRole('dialog', { name: 'Révoquer l’accès ?' });
+        await expect(confirm).toBeVisible();
+        await expect(dialog).toBeHidden();
+        await shot(page, 'compte--partage--revocation');
+        await cancelDialog(confirm);
+    });
+
+    test('invitation en attente', async ({ page }) => {
+        await openDemo(page, '/finances/comptes/ACCCOUR?tab=shares', 'Compte courant');
+        const main = page.getByRole('main');
+        await expect(main.getByText('En attente · Lecteur')).toBeAttached();
+        await pressButton(page, main.getByRole('button', { name: 'Modifier le partage' }).nth(2));
+        const dialog = page.getByRole('dialog', { name: 'Modifier le partage' });
+        await snapDialog(page, dialog, 'compte--partage--invitation-en-attente');
+        // Deux boutons « Annuler » : celui du corps retire l'invitation, celui du pied ferme la modale.
+        await dialog.getByRole('button', { name: 'Annuler', exact: true }).first().click();
+        const confirm = page.getByRole('dialog', { name: 'Annuler l’invitation ?' });
+        await expect(confirm).toBeVisible();
+        await shot(page, 'compte--partage--annulation-invitation');
+        // Confirmer et renoncer s'appellent tous deux « Annuler » : fermeture par la croix.
+        await closeDialog(confirm);
+    });
+});
+
+test.describe('Compte avec mouvements', () => {
+    // Suppression refusée comme par l'API (400, compte qui a des mouvements) : jeu du banc, rien n'est supprimé.
+    test.use({ benchData: ['finances-suppression-impossible'] });
+
+    test('suppression impossible', async ({ page }) => {
+        await openDemo(page, '/finances/comptes/ACCCASH', 'Espèces');
+        await accountAction(page, 'Supprimer');
+        const remove = page.getByRole('dialog', { name: 'Supprimer ce compte ?' });
+        await remove.getByRole('button', { name: 'Supprimer', exact: true }).click();
+        const blocked = page.getByRole('dialog', { name: 'Suppression impossible' });
+        await expect(blocked).toBeVisible();
+        await expect(remove).toBeHidden();
+        await shot(page, 'compte-especes--suppression-impossible');
+        await cancelDialog(blocked);
+    });
 });
 
 /* ───────────────────────────── Transactions ───────────────────────────── */
@@ -562,9 +825,14 @@ async function openTransactionCreate(page: Page): Promise<Locator> {
 }
 
 test.describe('Transactions', () => {
-    test('liste @breakpoints', async ({ page }) => {
+    test('liste @breakpoints', async ({ page }, testInfo) => {
         await openDemo(page, '/finances/transactions', 'Transactions');
-        await snapScreens(page, 'transactions');
+        // Bruit de dessin de Chrome à 599 et 600 px (2026-12-18 et 2026-12-20) : position du texte « Ajouter » identique au
+        // millième de pixel (y = 417,297) sur 22 passages, mais texte dessiné 1 px plus haut ou plus bas d'un passage à
+        // l'autre (134 ou 267 pixels). À 600 px : les 3 rejeux complets du 2026-12-17 en écart ; à 599 px : le rejeu de
+        // confirmation du 2026-12-18 et 1 passage sur 10. Tolérance limitée à ces deux projets.
+        const noisy = ['pages-bp599', 'pages-bp600'].includes(testInfo.project.name);
+        await snapScreens(page, 'transactions', undefined, noisy ? { maxDiffPixels: 300 } : {});
     });
 
     test('onglets et recherche', async ({ page }) => {
@@ -662,6 +930,9 @@ test.describe('Transactions', () => {
 
     test('création : compte et dates', async ({ page }) => {
         const dialog = await openTransactionCreate(page);
+        // Modale encore en train d'entrer : le clic sur « Compte » serait intercepté et rejoué par Playwright avec un
+        // autre défilement de la modale (94 px à 320 px). On attend la fin de l'entrée avant le clic.
+        await settle(page);
         await snapComboboxes(page, dialog, [['Compte', 'transactions--creation--compte']]);
         const operationDate = dialog.getByRole('combobox', { name: 'Date d’opération' });
         await openCalendar(page, operationDate, 'Date d’opération');
@@ -674,12 +945,16 @@ test.describe('Transactions', () => {
     test('création : transfert', async ({ page }) => {
         const dialog = await openTransactionCreate(page);
         const type = dialog.getByRole('combobox', { name: 'Type' });
+        // Choisir le type fait parfois défiler la modale (0 ou environ 45 px à 320 px d'un passage à l'autre, rejeu du
+        // 2026-12-20) : on ouvre la liste modale finie d'entrer, puis on remet la modale en haut avant les captures.
+        await prepareOpen(page, dialog);
         await openCombobox(page, type);
         await page.getByRole('option', { name: 'Transfert' }).click();
         await expect(type).toHaveAttribute('aria-expanded', 'false');
         await expect(dialog.getByRole('combobox', { name: 'Compte cible' })).toBeVisible();
+        await prepareOpen(page, dialog);
         await snapDialog(page, dialog, 'transactions--creation--transfert');
-        await snapComboboxes(page, dialog, [['Compte cible', 'transactions--creation--transfert--compte-cible']]);
+        await snapComboboxes(page, dialog, [['Compte cible', 'transactions--creation--transfert--compte-cible']], true);
     });
 
     test('création : erreurs', async ({ page }) => {
@@ -705,21 +980,31 @@ test.describe('Transactions', () => {
     test('création : récurrence, moyen de paiement et tags', async ({ page }) => {
         const dialog = await openTransactionCreate(page);
         await dialogTab(dialog, 'Nouvelle transaction', 'Classification');
-        await snapComboboxes(page, dialog, [
-            ['Récurrence', 'transactions--creation--recurrence'],
-            ['Moyen de paiement', 'transactions--creation--moyen-de-paiement'],
-            ['Ajouter un tag', 'transactions--creation--tags']
-        ]);
+        await snapComboboxes(
+            page,
+            dialog,
+            [
+                ['Récurrence', 'transactions--creation--recurrence'],
+                ['Moyen de paiement', 'transactions--creation--moyen-de-paiement'],
+                ['Ajouter un tag', 'transactions--creation--tags']
+            ],
+            true
+        );
     });
 
     test('création : contrepartie, objectif et actif', async ({ page }) => {
         const dialog = await openTransactionCreate(page);
         await dialogTab(dialog, 'Nouvelle transaction', 'Classification');
-        await snapTierPicker(page, dialog, 'Ma contrepartie', 'transactions--creation--contrepartie');
-        await snapComboboxes(page, dialog, [
-            ['Objectif d’épargne', 'transactions--creation--objectif'],
-            ['Actif', 'transactions--creation--actif']
-        ]);
+        await snapTierPicker(page, dialog, 'Ma contrepartie', 'transactions--creation--contrepartie', true);
+        await snapComboboxes(
+            page,
+            dialog,
+            [
+                ['Objectif d’épargne', 'transactions--creation--objectif'],
+                ['Actif', 'transactions--creation--actif']
+            ],
+            true
+        );
     });
 
     test('modification', async ({ page }) => {
@@ -731,6 +1016,58 @@ test.describe('Transactions', () => {
         await snapDialog(page, dialog, 'transactions--modification--classification');
         await dialogTab(dialog, 'Modifier la transaction', 'Justificatifs');
         await snapDialog(page, dialog, 'transactions--modification--justificatifs');
+    });
+
+    test('tri par montant', async ({ page }) => {
+        await openDemo(page, '/finances/transactions', 'Transactions');
+        const sort = page.getByRole('main').getByRole('button', { name: /^Trier/ });
+        await openMenu(sort);
+        await page.getByRole('listbox', { name: 'Trier' }).getByRole('option', { name: 'Montant (décroissant)' }).click();
+        await expect(sort).toHaveAttribute('aria-expanded', 'false');
+        await expect(sort).toHaveText(/Montant \(décroissant\)/);
+        // Hors tri par date : lignes à plat, sans regroupement par jour.
+        await snapScreens(page, 'transactions--tri-montant');
+    });
+
+    test('enveloppe d’un budget', async ({ page }) => {
+        await openDemo(page, '/finances/transactions?budget=BDGFOOD', 'Transactions du budget : Courses');
+        const scopes = page.getByRole('main').getByRole('tablist', { name: 'Transactions de l’enveloppe' });
+        await expect(scopes.getByRole('tab', { name: 'Dans le budget' })).toHaveAttribute('aria-selected', 'true');
+        await snapScreens(page, 'transactions--budget');
+        const out = scopes.getByRole('tab', { name: 'Hors budget' });
+        await out.click();
+        await expect(out).toHaveAttribute('aria-selected', 'true');
+        await expect(page).toHaveURL(/budgetScope=out/);
+        await snapScreens(page, 'transactions--budget--hors-budget');
+    });
+
+    test('modification : ventilation, nature fiscale et règle', async ({ page }) => {
+        await openDemo(page, '/finances/transactions', 'Transactions');
+        await transactionRowAction(page, listRow(page, 'data-transaction-id', 'Migros'), 'Modifier');
+        const dialog = page.getByRole('dialog', { name: 'Modifier la transaction' });
+        await dialogTab(dialog, 'Modifier la transaction', 'Classification');
+
+        const split = dialog.getByRole('region', { name: 'Ventilation' });
+        await split.getByRole('button', { name: 'Ventiler sur plusieurs catégories' }).click();
+        const saveSplit = split.getByRole('button', { name: 'Enregistrer la ventilation' });
+        await expect(saveSplit).toBeVisible();
+        await snapDialog(page, dialog, 'transactions--modification--ventilation');
+        // Parts sans montant ni catégorie : contrôle local, rien n'est envoyé.
+        await saveSplit.click();
+        await expect(split.getByRole('alert')).toBeVisible();
+        await snapDialog(page, dialog, 'transactions--modification--ventilation--erreur');
+        await split.getByRole('button', { name: 'Annuler', exact: true }).click();
+        await expect(saveSplit).toBeHidden();
+
+        const nature = dialog.getByRole('region', { name: 'Nature fiscale' });
+        await nature.getByRole('button', { name: 'Choisir une nature', exact: true }).click();
+        const natures = nature.getByRole('combobox', { name: 'Choisir une nature' });
+        await openCombobox(page, natures);
+        await shot(page, 'transactions--modification--nature-fiscale');
+        await closeCombobox(page, natures);
+
+        await dialog.getByRole('button', { name: 'Créer une règle' }).click();
+        await snapDialog(page, page.getByRole('dialog', { name: 'Nouvelle règle' }), 'transactions--modification--regle');
     });
 });
 
@@ -826,10 +1163,15 @@ test.describe('Moyens de paiement', () => {
     test('création : formulaire', async ({ page }) => {
         const dialog = await openPaymentMethodCreate(page);
         await snapDialog(page, dialog, 'moyens-de-paiement--creation');
-        await snapComboboxes(page, dialog, [
-            ['Compte', 'moyens-de-paiement--creation--compte'],
-            ['Type', 'moyens-de-paiement--creation--type']
-        ]);
+        await snapComboboxes(
+            page,
+            dialog,
+            [
+                ['Compte', 'moyens-de-paiement--creation--compte'],
+                ['Type', 'moyens-de-paiement--creation--type']
+            ],
+            true
+        );
         await openCalendar(page, dialog.getByRole('combobox', { name: 'Date d’expiration' }), 'Date d’expiration');
         await shot(page, 'moyens-de-paiement--creation--calendrier');
     });
@@ -866,6 +1208,26 @@ test.describe('Moyens de paiement', () => {
         const remove = page.getByRole('dialog', { name: 'Supprimer ce moyen de paiement ?' });
         await expect(remove).toBeVisible();
         await shot(page, 'moyens-de-paiement--suppression');
+        await cancelDialog(remove);
+    });
+
+    test('alias : ajout, modification et suppression', async ({ page }) => {
+        const dialog = await openPaymentMethodEdit(page);
+        await dialogTab(dialog, 'Modifier le moyen de paiement', 'Alias');
+        await dialog.getByRole('textbox', { name: 'Nouvel alias' }).fill('UBS VISA 4521');
+        await dialog.getByRole('button', { name: 'Ajouter', exact: true }).click();
+        const alias = dialog.getByRole('listitem').filter({ hasText: 'UBS VISA 4521' });
+        await expect(alias).toBeVisible();
+        await snapDialog(page, dialog, 'moyens-de-paiement--modification--alias-ajoute');
+
+        await alias.getByRole('button', { name: 'Modifier', exact: true }).click();
+        await expect(dialog.getByRole('textbox', { name: 'Modifier l’alias' })).toHaveValue('UBS VISA 4521');
+        await snapDialog(page, dialog, 'moyens-de-paiement--modification--alias-edition');
+
+        await alias.getByRole('button', { name: 'Supprimer', exact: true }).click();
+        const remove = page.getByRole('dialog', { name: 'Supprimer cet alias ?' });
+        await expect(remove).toBeVisible();
+        await shot(page, 'moyens-de-paiement--modification--alias-suppression');
         await cancelDialog(remove);
     });
 });
@@ -950,13 +1312,16 @@ async function openUpload(page: Page): Promise<Locator> {
     return dialog;
 }
 
-/** Importe le relevé d'exemple de la démo (comme e2e/imports.spec.ts) et ouvre sa revue. */
-async function openSampleImport(page: Page): Promise<void> {
+/**
+ * Importe le relevé d'exemple de la démo (comme e2e/imports.spec.ts) et ouvre sa revue. `fileName` : nom affiché
+ * par la revue (`releve-exemple.xlsx` avec le jeu `finances-import-classeur`).
+ */
+async function openSampleImport(page: Page, fileName = 'releve-exemple.csv'): Promise<void> {
     const dialog = await openUpload(page);
     await dialog.getByRole('button', { name: 'Utiliser le relevé d’exemple →' }).click();
     await expect(dialog.getByText('releve-exemple.csv')).toBeVisible();
     await dialog.getByRole('button', { name: 'Analyser le fichier' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'releve-exemple.csv' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: fileName })).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Lignes' }).getByRole('button', { name: 'Tout 11' })).toBeVisible();
     await settle(page);
 }
@@ -969,6 +1334,16 @@ async function commitSampleImport(page: Page): Promise<void> {
     await commit.getByRole('button', { name: /créer \d+ transactions$/i }).click();
     await expect(commit).toBeHidden();
     await expect(page.getByRole('heading', { level: 2, name: /transactions créées/ })).toBeVisible();
+}
+
+/** Ouvre la vue « Colonnes » de la revue du relevé d'exemple ; renvoie la zone principale. */
+async function openMappingView(page: Page, fileName?: string): Promise<Locator> {
+    await openSampleImport(page, fileName);
+    const main = page.getByRole('main');
+    await main.getByRole('button', { name: 'Colonnes' }).click();
+    await expect(main.getByRole('button', { name: 'Retour à la revue' })).toBeVisible();
+    await settle(page);
+    return main;
 }
 
 /** Ligne de la revue d'import (tableau en large, carte en étroit). */
@@ -1054,6 +1429,15 @@ test.describe('Imports', () => {
 
         await duplicate.getByRole('button', { name: 'Ignorer' }).click();
         await expect(duplicate).toContainText('Ignorée');
+        // Défilement laissé par le clic variable d'un passage à l'autre à 320 px : ligne centrée, souris écartée.
+        await duplicate.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+        // À 768 px, la page déborde à l'horizontale (bug relevé) ; pour montrer « Ignorer » en entier, le clic de Playwright
+        // fait parfois défiler le cadre de l'application (`.shell`, overflow: hidden, 16 px ; 2 rejeux sur 3 le 2026-12-17),
+        // ce qu'un doigt ne peut pas faire. On revient à l'état d'un vrai toucher.
+        await page.locator('.shell').evaluate((el) => {
+            el.scrollLeft = 0;
+        });
+        await moveMouseAway(page);
         await shot(page, 'import--ligne-ignoree');
     });
 
@@ -1066,12 +1450,17 @@ test.describe('Imports', () => {
         await openCalendar(page, date, 'Date d’opération');
         await shot(page, 'import--ligne--calendrier');
         await closeCalendar(page, date, 'Date d’opération');
-        await snapComboboxes(page, dialog, [
-            ['Catégorie', 'import--ligne--categorie'],
-            ['Moyen de paiement', 'import--ligne--moyen-de-paiement'],
-            ['Échéance récurrente', 'import--ligne--echeance']
-        ]);
-        await snapTierPicker(page, dialog, 'Tiers', 'import--ligne--tiers');
+        await snapComboboxes(
+            page,
+            dialog,
+            [
+                ['Catégorie', 'import--ligne--categorie'],
+                ['Moyen de paiement', 'import--ligne--moyen-de-paiement'],
+                ['Échéance récurrente', 'import--ligne--echeance']
+            ],
+            true
+        );
+        await snapTierPicker(page, dialog, 'Tiers', 'import--ligne--tiers', true);
     });
 
     test('revue : validation et colonnes', async ({ page }) => {
@@ -1085,6 +1474,68 @@ test.describe('Imports', () => {
         await page.getByRole('main').getByRole('button', { name: 'Colonnes' }).click();
         await expect(page.getByRole('button', { name: 'Retour à la revue' })).toBeVisible();
         await snapScreens(page, 'import--colonnes');
+    });
+
+    test('colonnes : lecture, format et modèle', async ({ page }) => {
+        const main = await openMappingView(page);
+        await snapComboboxes(
+            page,
+            main,
+            [
+                ['Encodage', 'import--colonnes--encodage'],
+                ['Séparateur', 'import--colonnes--separateur'],
+                ['Format de date', 'import--colonnes--format-de-date'],
+                ['Séparateur décimal', 'import--colonnes--separateur-decimal'],
+                ['Moyen de paiement par défaut', 'import--colonnes--moyen-de-paiement'],
+                ['Appliquer un modèle', 'import--colonnes--modele']
+            ],
+            true
+        );
+
+        // Revue en cours (lignes à valider) : relire le fichier perdrait les corrections, d'où la confirmation.
+        await main.getByRole('button', { name: 'Appliquer le mapping' }).click();
+        const confirm = page.getByRole('dialog', { name: 'Relire le fichier ?' });
+        await expect(confirm).toBeVisible();
+        await shot(page, 'import--colonnes--relire');
+        await cancelDialog(confirm);
+    });
+
+    test('colonnes : champs et modes de montant', async ({ page }) => {
+        const main = await openMappingView(page);
+        await snapComboboxes(
+            page,
+            main,
+            [
+                ['Date d’opération *', 'import--colonnes--champ-date'],
+                ['Libellé *', 'import--colonnes--champ-libelle'],
+                ['Montant *', 'import--colonnes--champ-montant'],
+                ['Date de valeur', 'import--colonnes--champ-date-de-valeur'],
+                ['Devise', 'import--colonnes--champ-devise'],
+                ['Solde', 'import--colonnes--champ-solde'],
+                ['Catégorie', 'import--colonnes--champ-categorie'],
+                ['Tiers', 'import--colonnes--champ-tiers'],
+                ['Moyen de paiement', 'import--colonnes--champ-moyen-de-paiement']
+            ],
+            true
+        );
+
+        const modes = main.getByRole('radiogroup', { name: 'Colonnes de montant' });
+        const debitCredit = modes.getByRole('radio', { name: /^Débit \/ crédit/ });
+        await debitCredit.click();
+        await expect(debitCredit).toHaveAttribute('aria-checked', 'true');
+        await expect(main.getByRole('combobox', { name: 'Débit', exact: true })).toBeVisible();
+        await settle(page);
+        await moveMouseAway(page);
+        await shot(page, 'import--colonnes--debit-credit');
+        await snapComboboxes(
+            page,
+            main,
+            [
+                ['Débit', 'import--colonnes--champ-debit'],
+                ['Crédit', 'import--colonnes--champ-credit']
+            ],
+            true
+        );
     });
 
     test('en-tête : modèle, abandon et suppression', async ({ page }) => {
@@ -1126,6 +1577,83 @@ test.describe('Imports', () => {
         await snapScreens(page, 'imports--historique');
         await openFilter(page, 'Statut');
         await shot(page, 'imports--historique--statut');
+        await closeFilter(page);
+        await openFilter(page, 'Compte');
+        await shot(page, 'imports--historique--compte');
+    });
+
+    test('modèle : erreur, enregistrement et gestion', async ({ page }) => {
+        await openSampleImport(page);
+        const main = page.getByRole('main');
+        await main.getByRole('button', { name: 'Enregistrer comme modèle' }).click();
+        const save = page.getByRole('dialog', { name: 'Enregistrer comme modèle' });
+        const name = save.getByRole('textbox', { name: 'Nom' });
+        // Bouton inactif sans nom : l'erreur s'affiche à la validation par Entrée.
+        await name.fill('');
+        await name.press('Enter');
+        await expect(save.getByText('Le nom est obligatoire.')).toBeVisible();
+        await snapDialog(page, save, 'import--modele--erreurs');
+        await save.getByRole('button', { name: 'Banque', exact: true }).click();
+        const banks = page.getByRole('listbox', { name: 'Banque' });
+        await expect(banks.getByRole('option').first()).toBeVisible();
+        await shot(page, 'import--modele--banque');
+        await page.keyboard.press('Escape');
+        await expect(banks).toBeHidden();
+        await name.fill('Relevé UBS');
+        await save.getByRole('button', { name: 'Enregistrer', exact: true }).click();
+        await expect(save).toBeHidden();
+        await expect(main.getByText('Modèle enregistré. Il sera proposé au prochain import.')).toBeVisible();
+        await shot(page, 'import--modele--enregistre');
+
+        // Navigation interne : recharger la page viderait la démo.
+        await main.getByRole('link', { name: 'Imports', exact: true }).click();
+        await expect(page.getByRole('heading', { level: 1, name: 'Imports' })).toBeVisible();
+        await page.getByRole('navigation', { name: 'Vue' }).getByRole('link', { name: 'Modèles' }).click();
+        await expect(main.getByText('Relevé UBS', { exact: true })).toBeVisible();
+        await snapScreens(page, 'imports--modeles--rempli');
+
+        await main.getByRole('button', { name: 'Modifier le modèle' }).click();
+        const edit = page.getByRole('dialog', { name: 'Modifier le modèle' });
+        await expect(edit.getByRole('checkbox', { name: 'Proposer ce modèle à l’import' })).toBeChecked();
+        await snapDialog(page, edit, 'imports--modeles--modification');
+        await closeDialog(edit);
+
+        await main.getByRole('button', { name: 'Supprimer le modèle' }).click();
+        const remove = page.getByRole('dialog', { name: 'Supprimer ce modèle ?' });
+        await expect(remove).toBeVisible();
+        await shot(page, 'imports--modeles--suppression');
+        await cancelDialog(remove);
+    });
+
+    test('import introuvable', async ({ page }) => {
+        await openDemo(page, '/finances/imports/IMPINCONNU', 'Import');
+        await expect(
+            page.getByText('Cet import n’est plus disponible. Il a peut-être été supprimé depuis un autre appareil.')
+        ).toBeVisible();
+        await shot(page, 'import-introuvable');
+    });
+});
+
+test.describe('Imports : échéances récurrentes', () => {
+    // La démo ne propose aucune échéance à rapprocher : jeu du banc (Swisscom en retard, CFF et Netflix).
+    test.use({ benchData: ['finances-echeances-import'] });
+
+    test('revue : échéance récurrente d’une ligne', async ({ page }) => {
+        await openSampleImport(page);
+        await importLine(page, 'Identique à la ligne 10').getByRole('button', { name: 'Corriger' }).click();
+        const dialog = page.getByRole('dialog', { name: /^Ligne \d+$/ });
+        await expect(dialog).toBeVisible();
+        const due = dialog.getByRole('combobox', { name: 'Échéance récurrente', exact: true });
+        await openCombobox(page, due);
+        const option = page.getByRole('option', { name: /^Abonnement CFF/ });
+        await expect(option).toBeVisible();
+        await expect(page.getByRole('option')).toHaveCount(4);
+        await shot(page, 'import--ligne--echeance--candidates');
+
+        await option.click();
+        await expect(due).toHaveAttribute('aria-expanded', 'false');
+        await expect(dialog.getByText('Réglée par cette ligne à la validation de l’import.')).toBeVisible();
+        await snapDialog(page, dialog, 'import--ligne--echeance-choisie');
     });
 });
 
@@ -1249,10 +1777,15 @@ test.describe('Récurrences', () => {
 
     test('création d’une charge : compte, type et fin', async ({ page }) => {
         const dialog = await openExpenseCreate(page);
-        await snapComboboxes(page, dialog, [
-            ['Compte', 'recurrences--creation--compte'],
-            ['Type de charge', 'recurrences--creation--type-de-charge']
-        ]);
+        await snapComboboxes(
+            page,
+            dialog,
+            [
+                ['Compte', 'recurrences--creation--compte'],
+                ['Type de charge', 'recurrences--creation--type-de-charge']
+            ],
+            true
+        );
         await openCalendar(page, dialog.getByRole('combobox', { name: 'Fin', exact: true }), 'Fin');
         await shot(page, 'recurrences--creation--calendrier-fin');
     });
@@ -1260,11 +1793,16 @@ test.describe('Récurrences', () => {
     test('création d’une charge : listes de classification', async ({ page }) => {
         const dialog = await openExpenseCreate(page);
         await dialogTab(dialog, 'Nouvelle charge récurrente', 'Classification');
-        await snapComboboxes(page, dialog, [
-            ['Moyen de paiement', 'recurrences--creation--moyen-de-paiement'],
-            ['Ajouter un tag', 'recurrences--creation--tags']
-        ]);
-        await snapTierPicker(page, dialog, 'Tiers', 'recurrences--creation--tiers');
+        await snapComboboxes(
+            page,
+            dialog,
+            [
+                ['Moyen de paiement', 'recurrences--creation--moyen-de-paiement'],
+                ['Ajouter un tag', 'recurrences--creation--tags']
+            ],
+            true
+        );
+        await snapTierPicker(page, dialog, 'Tiers', 'recurrences--creation--tiers', true);
     });
 
     test('revenus @breakpoints', async ({ page }) => {
@@ -1312,6 +1850,38 @@ test.describe('Récurrences', () => {
         const state = page.getByRole('combobox', { name: 'Statut' });
         await openCombobox(page, state);
         await shot(page, 'recurrences-echeances--filtre--statut');
+    });
+
+    test('création d’une charge : pause et changement de tarif', async ({ page }) => {
+        const dialog = await openExpenseCreate(page);
+        await dialog.getByRole('checkbox', { name: 'Actif', exact: true }).uncheck();
+        await expect(dialog.getByText('Les échéances déjà prévues restent à traiter.')).toBeVisible();
+        await dialog.getByRole('button', { name: 'Ajouter un changement de tarif' }).click();
+        await expect(dialog.getByRole('button', { name: 'Retirer ce tarif' })).toBeVisible();
+        await snapDialog(page, dialog, 'recurrences--creation--pause-et-tarif');
+    });
+
+    test('création d’une charge : virement permanent et facture unique', async ({ page }) => {
+        await openDemo(page, '/finances/recurrences/charges', 'Charges');
+        const menu = await openMenu(recurringCreate(page));
+        await chooseMenuEntry(listItem(menu, 'Virement permanent'), recurringCreate(page));
+        const dialog = page.getByRole('dialog', { name: 'Nouvelle charge récurrente' });
+        await expect(dialog.getByRole('combobox', { name: 'Compte crédité' })).toBeVisible();
+        await snapDialog(page, dialog, 'recurrences--creation--virement');
+        await snapComboboxes(page, dialog, [['Compte crédité', 'recurrences--creation--virement--compte-credite']]);
+        const oneOff = dialog.getByRole('checkbox', { name: 'Une seule échéance (facture)' });
+        await oneOff.check();
+        await expect(oneOff).toBeChecked();
+        await snapDialog(page, dialog, 'recurrences--creation--facture-unique');
+    });
+
+    test('création d’un revenu : formulaire', async ({ page }) => {
+        await openDemo(page, '/finances/recurrences/revenus', 'Revenus');
+        const menu = await openMenu(recurringCreate(page));
+        await chooseMenuEntry(listItem(menu, 'Salaire'), recurringCreate(page));
+        const dialog = page.getByRole('dialog', { name: 'Nouveau revenu récurrent' });
+        await snapDialog(page, dialog, 'recurrences-revenus--creation');
+        await snapComboboxes(page, dialog, [['Type de revenu', 'recurrences-revenus--creation--type']]);
     });
 });
 
@@ -1379,5 +1949,74 @@ test.describe('Fiche récurrence', () => {
         await snapScreens(page, 'recurrence-revenu--echeances');
         await page.getByRole('main').getByRole('button', { name: 'Confirmer' }).first().click();
         await snapDialog(page, page.getByRole('dialog', { name: 'Confirmer l’encaissement' }), 'recurrence-revenu--confirmation');
+    });
+
+    test('charge : échéances repliées et envoi', async ({ page }) => {
+        await openDemo(page, '/finances/recurrences/charges/REXLOYR?tab=dues', 'Loyer');
+        const main = page.getByRole('main');
+        // Loyer : seulement des échéances à venir (aucune transaction existante liée).
+        const upcoming = main.getByRole('button', { name: /^Transactions à venir/ });
+        await upcoming.click();
+        await expect(upcoming).toHaveAttribute('aria-expanded', 'false');
+        await shot(page, 'recurrence-charge--echeances--repliees');
+
+        await main.getByRole('button', { name: 'Envoyer à…' }).click();
+        const send = page.getByRole('dialog', { name: 'Envoyer une charge récurrente' });
+        await snapDialog(page, send, 'recurrence-charge--envoi');
+        await snapComboboxes(page, send, [['Destinataire', 'recurrence-charge--envoi--destinataire']]);
+    });
+
+    test('facture QR : échéance et référence de paiement', async ({ page }) => {
+        await openDemo(page, '/finances/recurrences/charges/REXQRBL?tab=dues', 'Décompte de charges');
+        await expect(page.getByRole('main').getByText(/RF18 5390 0754 7034/)).toBeVisible();
+        await snapScreens(page, 'recurrence-facture--echeances');
+    });
+
+    test('assurance maladie : modification', async ({ page }) => {
+        await openDemo(page, '/finances/recurrences/charges/REXCSS1', 'Assurance maladie');
+        await page.getByRole('main').getByRole('button', { name: 'Modifier', exact: true }).click();
+        const dialog = page.getByRole('dialog', { name: 'Modifier la charge' });
+        const insurance = dialog.getByRole('combobox', { name: 'Type d’assurance' });
+        await expect(insurance).toBeVisible();
+        await snapDialog(page, dialog, 'recurrence-assurance--modification');
+        await openCombobox(page, insurance);
+        await shot(page, 'recurrence-assurance--modification--type');
+    });
+
+    test('récurrence introuvable', async ({ page }) => {
+        await openDemo(page, '/finances/recurrences/charges/REXINCONNU', 'Récurrences');
+        await expect(page.getByText('Charge, revenu ou échéance introuvable.')).toBeVisible();
+        await shot(page, 'recurrence-introuvable');
+    });
+});
+
+/* ───────────────────────────── Justificatifs remplis ───────────────────────────── */
+
+test.describe('Justificatifs remplis', () => {
+    // La démo n'a aucun fichier : jeu du banc (trois justificatifs sur un compte, deux sur un revenu récurrent).
+    test.use({ benchData: ['finances-justificatifs'] });
+
+    test('compte', async ({ page }) => {
+        await openDemo(page, '/finances/comptes/ACCCOUR?tab=documents', 'Compte courant');
+        await expect(page.getByRole('main').getByText('carte-debit-recto.jpg')).toBeVisible();
+        await snapScreens(page, 'compte--justificatifs--rempli');
+    });
+
+    test('revenu récurrent', async ({ page }) => {
+        await openDemo(page, '/finances/recurrences/revenus/RINSAL1', 'Salaire');
+        await pageTab(page, DETAIL_TABS, 'Justificatifs');
+        await expect(page.getByRole('main').getByText('contrat-ouverture-compte.pdf')).toBeVisible();
+        await snapScreens(page, 'recurrence-revenu--justificatifs');
+    });
+});
+
+test.describe('Imports : classeur Excel', () => {
+    // La démo n'accepte que le CSV : jeu du banc qui présente le relevé d'exemple comme un classeur à deux feuilles.
+    test.use({ benchData: ['finances-import-classeur'] });
+
+    test('colonnes : feuille', async ({ page }) => {
+        const main = await openMappingView(page, 'releve-exemple.xlsx');
+        await expect(main.getByRole('combobox', { name: 'Encodage', exact: true })).toHaveCount(0);
+        await snapComboboxes(page, main, [['Feuille', 'import--colonnes--feuille']], true);
     });
 });

@@ -1,0 +1,44 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - navigation:
+    - link "Accueil":
+      - /url: /
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - link "Démo":
+    - /url: /demo
+  - link "Connexion":
+    - /url: /auth?tab=login
+  - link "Créer un compte":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - complementary:
+    - text: /\d+ Finance personnelle, enfin claire/
+    - heading "Votre plateforme de gestion financière" [level=1]
+    - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
+  - heading "Réinitialiser le mot de passe" [level=2]
+  - paragraph: Choisissez un nouveau mot de passe pour votre compte.
+  - text: Nouveau mot de passe
+  - textbox "Nouveau mot de passe"
+  - button "Afficher le mot de passe":
+    - img
+  - text: Confirmer le mot de passe
+  - textbox "Confirmer le mot de passe"
+  - button "Afficher le mot de passe":
+    - img
+  - alert: "Aucun code de récupération n’a été généré pour ce compte : les champs chiffrés de votre Coffre (IBAN, numéros de compte, plaques, notes…) seront définitivement perdus. Le compte lui-même est récupéré."
+  - checkbox "Je comprends que les champs du Coffre seront perdus." [checked]
+  - text: Je comprends que les champs du Coffre seront perdus.
+  - button "Réinitialiser"
+  - link "Retour à la connexion":
+    - /url: /auth
+- status
+- alert

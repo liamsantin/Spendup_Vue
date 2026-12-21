@@ -1,0 +1,4 @@
+- textbox "Surnom":
+  - /placeholder: Ex. Mon pote
+  - text: Anna
+- alert

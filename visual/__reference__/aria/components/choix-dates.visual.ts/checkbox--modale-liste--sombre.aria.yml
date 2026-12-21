@@ -1,0 +1,6 @@
+- checkbox "Courses" [checked]
+- text: Courses
+- checkbox "Loisirs et sorties"
+- text: Loisirs et sorties
+- checkbox "Transports publics" [checked]
+- text: Transports publics

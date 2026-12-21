@@ -1,0 +1,4 @@
+- text: Ligne d’en-tête
+- textbox "Ligne d’en-tête":
+  - /placeholder: Détection automatique
+- alert: Numéro de ligne affiché. 0 = fichier sans en-tête. Vide = recherche automatique.

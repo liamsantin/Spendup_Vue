@@ -1,0 +1,7 @@
+- radiogroup:
+  - radio "Cet événement" [disabled]
+  - text: Cet événement
+  - radio "Cet événement et les suivants" [checked]
+  - text: Cet événement et les suivants
+  - radio "Tous les événements"
+  - text: Tous les événements

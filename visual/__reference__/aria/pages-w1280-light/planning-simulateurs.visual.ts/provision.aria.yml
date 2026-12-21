@@ -1,0 +1,79 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Provision d'impôts" [level=1]
+  - paragraph: Une estimation de ce qu'il faut mettre de côté chaque mois pour payer vos impôts.
+  - region "Provision d'impôts":
+    - paragraph: Aucune décision de taxation enregistrée. Saisissez un montant annuel d'impôts pour obtenir une provision mensuelle.
+    - text: Montant annuel d'impôts (CHF)
+    - textbox "Montant annuel d'impôts (CHF)":
+      - /placeholder: Ex. 9 711
+    - button "Enregistrer"
+    - paragraph: "Estimation, non contractuelle : ce n'est pas un impôt calculé ni un montant fixé par l'administration."
+  - heading "Comment c'est établi" [level=2]
+  - list:
+    - listitem: La base est le total d'impôt (cantonal et fédéral) de votre dernière décision de taxation, tel que l'administration l'a notifié.
+    - listitem: /La provision mensuelle est cette base divisée par \d+\. Le restant de l'année est la base moins les tranches déjà payées\./
+    - listitem: "Sans décision, vous pouvez saisir vous-même un montant annuel d'impôts : il sert de base tant qu'aucune décision n'est enregistrée."
+    - listitem: "Spendup ne calcule aucun impôt : seuls les montants que vous saisissez ou que l'administration a notifiés sont utilisés."
+  - paragraph:
+    - link "Enregistrer une décision de taxation →":
+      - /url: /app/planning/impots
+- status
+- alert

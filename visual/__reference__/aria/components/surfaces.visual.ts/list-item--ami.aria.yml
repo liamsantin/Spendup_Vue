@@ -1,0 +1,4 @@
+- img /chloe[\d,.]+[bkmBKM]+/:
+  - img /chloe[\d,.]+[bkmBKM]+/
+- heading /chloe[\d,.]+[bkmBKM]+/ [level=6]
+- paragraph: /Amie depuis mars \d+/

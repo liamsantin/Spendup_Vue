@@ -1,0 +1,75 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Provision d'impôts" [level=1]
+  - paragraph: Une estimation de ce qu'il faut mettre de côté chaque mois pour payer vos impôts.
+  - region "Provision d'impôts":
+    - paragraph: Aucune décision de taxation enregistrée. Saisissez un montant annuel d'impôts pour obtenir une provision mensuelle.
+    - text: Montant annuel d'impôts (CHF)
+    - textbox "Montant annuel d'impôts (CHF)":
+      - /placeholder: Ex. 9 711
+    - button "Enregistrer"
+    - paragraph: "Estimation, non contractuelle : ce n'est pas un impôt calculé ni un montant fixé par l'administration."
+  - heading "Comment c'est établi" [level=2]
+  - list:
+    - listitem: La base est le total d'impôt (cantonal et fédéral) de votre dernière décision de taxation, tel que l'administration l'a notifié.
+    - listitem: /La provision mensuelle est cette base divisée par \d+\. Le restant de l'année est la base moins les tranches déjà payées\./
+    - listitem: "Sans décision, vous pouvez saisir vous-même un montant annuel d'impôts : il sert de base tant qu'aucune décision n'est enregistrée."
+    - listitem: "Spendup ne calcule aucun impôt : seuls les montants que vous saisissez ou que l'administration a notifiés sont utilisés."
+  - paragraph:
+    - link "Enregistrer une décision de taxation →":
+      - /url: /app/planning/impots
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

@@ -14,6 +14,7 @@ import CategoryFormModal from '@/features/categories/components/modals/CategoryF
 import type { Category } from '@/features/categories/types';
 import { BUDGET_CURRENCIES, BUDGET_NAME_MAX, BUDGET_PERIODES, BUDGET_ROLLOVERS } from '@/features/budgets/types';
 import type { BudgetFormFields } from '@/features/budgets/payload';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -87,7 +88,7 @@ function onCategoryCreated(category: Category) {
         <div class="budget-form__row">
             <label class="budget-form__label" for="budget-form-name">{{ t('budgetsPage.form.fields.name') }} *</label>
             <div class="budget-form__field">
-                <v-text-field
+                <AppTextField
                     id="budget-form-name"
                     v-model="form.name"
                     color="primary"
@@ -103,7 +104,7 @@ function onCategoryCreated(category: Category) {
         <div class="budget-form__row">
             <label class="budget-form__label" for="budget-form-amount">{{ t('budgetsPage.form.fields.limitAmount') }} *</label>
             <div class="budget-form__field">
-                <v-text-field
+                <AppTextField
                     id="budget-form-amount"
                     v-model="form.limitAmount"
                     type="number"

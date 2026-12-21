@@ -1,0 +1,12 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "nodes": 9
+ },
+ {
+  "id": "label",
+  "impact": "critical",
+  "nodes": 2
+ }
+]

@@ -9,6 +9,8 @@ import GoogleSignInButton from '@/components/auth/GoogleSignInButton.vue';
 import InfomaniakSignInButton from '@/components/auth/InfomaniakSignInButton.vue';
 import type { InfomaniakCodeProof } from '@/features/auth/types';
 import { useStepUpStore } from '@/features/auth/stores/step-up-store';
+import AppLabel from '@/components/shared/label/AppLabel.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const { t } = useI18n();
 const store = useStepUpStore();
@@ -89,8 +91,8 @@ function onOpenChange(value: boolean) {
         </AppAlert>
 
         <div v-if="needsPassword" class="mb-4">
-            <v-label class="mb-1 font-weight-medium">{{ t('auth.stepUp.fields.password') }}</v-label>
-            <v-text-field
+            <AppLabel class="mb-1 font-weight-medium">{{ t('auth.stepUp.fields.password') }}</AppLabel>
+            <AppTextField
                 v-model="password"
                 type="password"
                 variant="outlined"
@@ -101,7 +103,7 @@ function onOpenChange(value: boolean) {
         </div>
 
         <div v-if="needsOtp" class="mb-4">
-            <v-label class="mb-2 font-weight-medium">{{ t('auth.stepUp.fields.otp') }}</v-label>
+            <AppLabel class="mb-2 font-weight-medium">{{ t('auth.stepUp.fields.otp') }}</AppLabel>
             <OtpDigitsInput v-model="otp" />
         </div>
 

@@ -1,0 +1,23 @@
+- region "Dépenses par catégorie":
+  - table "Dépenses par catégorie":
+    - caption: Dépenses par catégorie
+    - rowgroup:
+      - row "Catégorie Type Montant":
+        - columnheader "Catégorie":
+          - button "Catégorie"
+        - columnheader "Type"
+        - columnheader "Montant":
+          - button "Montant"
+    - rowgroup:
+      - row /Alimentation Dépense -1 \d+\.\d+/:
+        - cell "Alimentation"
+        - cell "Dépense"
+        - cell /-1 \d+\.\d+/
+      - row /Salaire Revenu 7 \d+\.\d+/:
+        - cell "Salaire"
+        - cell "Revenu"
+        - cell /7 \d+\.\d+/
+      - row /Logement Dépense -2 \d+\.\d+/:
+        - cell "Logement"
+        - cell "Dépense"
+        - cell /-2 \d+\.\d+/

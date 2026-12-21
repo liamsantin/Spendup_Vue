@@ -1,0 +1,3 @@
+- text: Date d’opération *
+- combobox "Date d’opération *" [invalid]: Aucune colonne
+- text: Associez la colonne de date d’opération.

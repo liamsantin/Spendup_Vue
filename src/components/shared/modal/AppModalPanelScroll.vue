@@ -4,10 +4,10 @@
  */
 defineOptions({ name: 'AppModalPanelScroll' });
 
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 </script>
 
 <template>

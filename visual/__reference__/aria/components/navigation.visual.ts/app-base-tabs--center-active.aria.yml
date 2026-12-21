@@ -1,0 +1,8 @@
+- tablist:
+  - tab "Vue d’ensemble"
+  - tab "Transactions"
+  - tab "Budgets"
+  - tab "Catégories"
+  - tab "Règles" [selected]
+  - tab "Tiers"
+  - tab "Fichiers"

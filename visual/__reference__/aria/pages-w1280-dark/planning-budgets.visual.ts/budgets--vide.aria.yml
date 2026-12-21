@@ -1,0 +1,92 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification" [expanded]
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+      - list:
+        - listitem:
+          - link "Budgets":
+            - /url: /app/planning/budgets
+        - listitem:
+          - link "Objectifs":
+            - /url: /app/planning/objectifs
+        - listitem:
+          - link "Prévisions":
+            - /url: /app/planning/previsions
+        - listitem:
+          - link "Impôts":
+            - /url: /app/planning/impots
+        - listitem:
+          - link "Dossier pour mes proches":
+            - /url: /app/planning/dossier-proches
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Budgets" [level=1]
+  - navigation "Statut des budgets":
+    - button "Tous"
+    - button "Actifs"
+    - button "En pause"
+  - paragraph: /Budget de décembre · \d+ jours restants/
+  - img
+  - searchbox "Rechercher un budget"
+  - button "Filtrer":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - paragraph: Aucun budget pour l’instant. Créez une première enveloppe.
+- status
+- alert

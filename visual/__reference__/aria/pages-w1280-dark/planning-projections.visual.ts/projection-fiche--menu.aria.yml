@@ -1,0 +1,309 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Si mon contrat s’arrête" [level=1]
+  - button "Retour":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - button "Plus d’actions" [expanded]:
+    - img
+    - button "Dupliquer"
+    - button "Supprimer"
+  - paragraph: /\d+ mois, du \d+ déc\. \d+ au \d+ déc\. \d+/
+  - paragraph: "Fin de contrat au printemps : combien de temps le solde tient-il avec le chômage ?"
+  - paragraph: Solde de départ
+  - paragraph: /\d+’\d+\.\d+ CHF/
+  - paragraph: /Comptes Compte courant, Épargne, figé le \d+ déc\. \d+/
+  - button "Reprendre le solde actuel":
+    - img
+    - text: ""
+  - paragraph: Solde final
+  - paragraph: /\d+’\d+\.\d+ CHF/
+  - paragraph: /Au \d+ déc\. \d+/
+  - paragraph: Variation
+  - paragraph: /−2’\d+\.\d+ CHF/
+  - paragraph: /Entrées \d+’\d+\.\d+ CHF, sorties \d+’\d+\.\d+ CHF/
+  - paragraph: Point bas
+  - paragraph: /\d+’\d+\.\d+ CHF/
+  - paragraph: /Le 2 déc\. \d+/
+  - heading "Évolution du solde" [level=2]
+  - 'img /Solde projeté : départ \d+’\d+\.\d+ CHF, fin \d+’\d+\.\d+ CHF, point bas \d+’\d+\.\d+ CHF le 2 déc\. \d+\./': /\d+’\d+\.\d+ CHF déc\. \d+ févr\. \d+ avr\. \d+ juin \d+ août \d+ oct\. \d+ déc\. \d+/
+  - paragraph: "/Point bas de la projection : \\d+’\\d+\\.\\d+ CHF le 2 déc\\. \\d+/"
+  - group: Voir les données du graphique
+  - heading "Lignes" [level=2]
+  - button "Importer depuis mes récurrences":
+    - img
+    - text: ""
+  - button "Ajouter une ligne":
+    - img
+    - text: ""
+  - heading "Entrées" [level=3]
+  - list:
+    - listitem:
+      - paragraph: Salaire
+      - paragraph: /Mensuel dès le 1 janv\. \d+, jusqu’au \d+ juin \d+/
+      - paragraph: "Importé de : Salaire"
+      - paragraph: /\+6’\d+\.\d+ CHF/
+      - checkbox "Salaire comptée dans la projection" [checked]
+      - button "Modifier Salaire":
+        - img
+      - button "Dupliquer Salaire":
+        - img
+      - button "Supprimer Salaire":
+        - img
+    - listitem:
+      - paragraph: 13e salaire
+      - paragraph: /Une fois, le \d+ janv\. \d+/
+      - paragraph: /\+6’\d+\.\d+ CHF/
+      - checkbox "13e salaire comptée dans la projection" [checked]
+      - button "Modifier 13e salaire":
+        - img
+      - button "Dupliquer 13e salaire":
+        - img
+      - button "Supprimer 13e salaire":
+        - img
+    - listitem:
+      - paragraph: /Indemnités de chômage \(\d+ %\)/
+      - paragraph: /Mensuel dès le 5 août \d+/
+      - paragraph: /\+4’\d+\.\d+ CHF/
+      - checkbox /Indemnités de chômage \(\d+ %\) comptée dans la projection/ [checked]
+      - button /Modifier Indemnités de chômage \(\d+ %\)/:
+        - img
+      - button /Dupliquer Indemnités de chômage \(\d+ %\)/:
+        - img
+      - button /Supprimer Indemnités de chômage \(\d+ %\)/:
+        - img
+  - heading "Sorties" [level=3]
+  - list:
+    - listitem:
+      - paragraph: Loyer
+      - paragraph: /Mensuel dès le 2 janv\. \d+/
+      - paragraph: "Importé de : Loyer"
+      - paragraph: /−1’\d+\.\d+ CHF/
+      - checkbox "Loyer comptée dans la projection" [checked]
+      - button "Modifier Loyer":
+        - img
+      - button "Dupliquer Loyer":
+        - img
+      - button "Supprimer Loyer":
+        - img
+    - listitem:
+      - paragraph: Assurance maladie
+      - paragraph: /Mensuel dès le 1 janv\. \d+/
+      - paragraph: "Importé de : Assurance maladie"
+      - paragraph: /−\d+\.\d+ CHF/
+      - checkbox "Assurance maladie comptée dans la projection" [checked]
+      - button "Modifier Assurance maladie":
+        - img
+      - button "Dupliquer Assurance maladie":
+        - img
+      - button "Supprimer Assurance maladie":
+        - img
+    - listitem:
+      - paragraph: Abonnement CFF
+      - paragraph: /Mensuel dès le 8 janv\. \d+/
+      - paragraph: "Importé de : Abonnement CFF"
+      - paragraph: /−\d+\.\d+ CHF/
+      - checkbox "Abonnement CFF comptée dans la projection" [checked]
+      - button "Modifier Abonnement CFF":
+        - img
+      - button "Dupliquer Abonnement CFF":
+        - img
+      - button "Supprimer Abonnement CFF":
+        - img
+    - listitem:
+      - paragraph: Swisscom
+      - paragraph: /Mensuel dès le \d+ déc\. \d+/
+      - paragraph: "Importé de : Swisscom"
+      - paragraph: /−\d+\.\d+ CHF/
+      - checkbox "Swisscom comptée dans la projection" [checked]
+      - button "Modifier Swisscom":
+        - img
+      - button "Dupliquer Swisscom":
+        - img
+      - button "Supprimer Swisscom":
+        - img
+    - listitem:
+      - paragraph: Netflix
+      - paragraph: /Mensuel dès le \d+ janv\. \d+/
+      - paragraph: "Importé de : Netflix"
+      - paragraph: /−\d+\.\d+ CHF/
+      - checkbox "Netflix comptée dans la projection" [checked]
+      - button "Modifier Netflix":
+        - img
+      - button "Dupliquer Netflix":
+        - img
+      - button "Supprimer Netflix":
+        - img
+    - listitem:
+      - paragraph: Acompte d’impôts
+      - paragraph: /Trimestriel dès le \d+ déc\. \d+/
+      - paragraph: "Importé de : Acompte d’impôts"
+      - paragraph: /−2’\d+\.\d+ CHF/
+      - checkbox "Acompte d’impôts comptée dans la projection" [checked]
+      - button "Modifier Acompte d’impôts":
+        - img
+      - button "Dupliquer Acompte d’impôts":
+        - img
+      - button "Supprimer Acompte d’impôts":
+        - img
+    - listitem:
+      - paragraph: Dépenses courantes (estimation)
+      - paragraph: /Mensuel dès le \d+ déc\. \d+/
+      - paragraph: /−2’\d+\.\d+ CHF/
+      - checkbox "Dépenses courantes (estimation) comptée dans la projection" [checked]
+      - button "Modifier Dépenses courantes (estimation)":
+        - img
+      - button "Dupliquer Dépenses courantes (estimation)":
+        - img
+      - button "Supprimer Dépenses courantes (estimation)":
+        - img
+  - heading "Mois par mois" [level=2]
+  - table:
+    - rowgroup:
+      - row "Mois Entrées Sorties Solde fin de mois":
+        - columnheader "Mois"
+        - columnheader "Entrées"
+        - columnheader "Sorties"
+        - columnheader "Solde fin de mois"
+    - rowgroup:
+      - row /déc\. \d+ — 4’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+        - rowheader /déc\. \d+/:
+          - button /déc\. \d+/
+        - cell "—"
+        - cell /4’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF/
+      - row /janv\. \d+ \d+’\d+\.\d+ CHF 4’\d+\.\d+ CHF \d+’\d+\.\d+ CHF point bas \d+’\d+\.\d+ CHF le \d+ janv\. \d+/:
+        - rowheader /janv\. \d+/:
+          - button /janv\. \d+/
+        - cell /\d+’\d+\.\d+ CHF/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF point bas \d+’\d+\.\d+ CHF le \d+ janv\. \d+/
+      - row /févr\. \d+ 6’\d+\.\d+ CHF 4’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+        - rowheader /févr\. \d+/:
+          - button /févr\. \d+/
+        - cell /6’\d+\.\d+ CHF/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF/
+      - row /mars \d+ 6’\d+\.\d+ CHF 6’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+        - rowheader /mars \d+/:
+          - button /mars \d+/
+        - cell /6’\d+\.\d+ CHF/
+        - cell /6’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF/
+      - row /avr\. \d+ 6’\d+\.\d+ CHF 4’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+        - rowheader /avr\. \d+/:
+          - button /avr\. \d+/
+        - cell /6’\d+\.\d+ CHF/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF/
+      - row /mai \d+ 6’\d+\.\d+ CHF 4’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+        - rowheader /mai \d+/:
+          - button /mai \d+/
+        - cell /6’\d+\.\d+ CHF/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF/
+      - row /juin \d+ 6’\d+\.\d+ CHF 6’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+        - rowheader /juin \d+/:
+          - button /juin \d+/
+        - cell /6’\d+\.\d+ CHF/
+        - cell /6’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF/
+      - row /juil\. \d+ — 4’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+        - rowheader /juil\. \d+/:
+          - button /juil\. \d+/
+        - cell "—"
+        - cell /4’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF/
+      - row /août \d+ 4’\d+\.\d+ CHF 4’\d+\.\d+ CHF \d+’\d+\.\d+ CHF point bas \d+’\d+\.\d+ CHF le 2 août \d+/:
+        - rowheader /août \d+/:
+          - button /août \d+/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF point bas \d+’\d+\.\d+ CHF le 2 août \d+/
+      - row /sept\. \d+ 4’\d+\.\d+ CHF 6’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+        - rowheader /sept\. \d+/:
+          - button /sept\. \d+/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /6’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF/
+      - row /oct\. \d+ 4’\d+\.\d+ CHF 4’\d+\.\d+ CHF \d+’\d+\.\d+ CHF point bas \d+’\d+\.\d+ CHF le 2 oct\. \d+/:
+        - rowheader /oct\. \d+/:
+          - button /oct\. \d+/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF point bas \d+’\d+\.\d+ CHF le 2 oct\. \d+/
+      - row /nov\. \d+ 4’\d+\.\d+ CHF 4’\d+\.\d+ CHF \d+’\d+\.\d+ CHF point bas \d+’\d+\.\d+ CHF le 2 nov\. \d+/:
+        - rowheader /nov\. \d+/:
+          - button /nov\. \d+/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF point bas \d+’\d+\.\d+ CHF le 2 nov\. \d+/
+      - row /déc\. \d+ 4’\d+\.\d+ CHF 2’\d+\.\d+ CHF \d+’\d+\.\d+ CHF point bas \d+’\d+\.\d+ CHF le 2 déc\. \d+/:
+        - rowheader /déc\. \d+/:
+          - button /déc\. \d+/
+        - cell /4’\d+\.\d+ CHF/
+        - cell /2’\d+\.\d+ CHF/
+        - cell /\d+’\d+\.\d+ CHF point bas \d+’\d+\.\d+ CHF le 2 déc\. \d+/
+  - paragraph: "Projection : hypothèses saisies, pas une prévision."
+- status
+- alert

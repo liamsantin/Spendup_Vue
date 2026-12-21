@@ -1,0 +1,4 @@
+- link "Créer un compte":
+  - /url: /auth?tab=register
+  - text: ""
+  - img

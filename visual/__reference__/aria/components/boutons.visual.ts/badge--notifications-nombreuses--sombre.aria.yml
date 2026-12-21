@@ -1,0 +1,3 @@
+- button /Notifications, \d+ non lues/:
+  - img
+  - status "Badge": /\d+/

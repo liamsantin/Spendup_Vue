@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { APP_HOME_ROUTE, useAuthStore } from '@/features/auth';
 import { useAppHomeTarget } from '@/utils/helpers/navigation-helpers';
+import AppButton from '@/components/shared/button/AppButton.vue';
 
 const { t } = useI18n();
 const auth = useAuthStore();
@@ -17,8 +18,8 @@ const retryTo = computed(() => (auth.isAuthenticated ? auth.returnUrl || APP_HOM
             <img src="@/assets/images/backgrounds/maintenance.svg" width="500" alt="" />
             <h1 class="text-h1">{{ t('auth.pages.errorTitle') }}</h1>
             <p class="text-h4 my-8">{{ t('auth.pages.maintenanceBody') }}</p>
-            <v-btn v-if="retryTo" flat color="primary" class="mb-4 mr-2" :to="retryTo">{{ t('common.retry') }}</v-btn>
-            <v-btn flat :color="retryTo ? undefined : 'primary'" class="mb-4" :to="homeTo">{{ t('auth.pages.backHome') }}</v-btn>
+            <AppButton v-if="retryTo" flat color="primary" class="mb-4 mr-2" :to="retryTo">{{ t('common.retry') }}</AppButton>
+            <AppButton flat :color="retryTo ? undefined : 'primary'" class="mb-4" :to="homeTo">{{ t('auth.pages.backHome') }}</AppButton>
         </div>
     </div>
 </template>

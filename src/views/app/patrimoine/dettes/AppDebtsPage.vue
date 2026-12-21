@@ -67,6 +67,8 @@ import {
     useSharedDebtsStore
 } from '@/features/shared-debts';
 import { readReturnTo } from '@/utils/helpers/navigation-helpers';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const SEARCH_DEBOUNCE_MS = 300;
 const SEARCH_MAX = LIABILITY_NAME_MAX;
@@ -534,7 +536,7 @@ onUnmounted(() => {
                 </button>
             </label>
             <span v-if="countLabel" class="su-toolbar__count debts-toolbar__count">{{ countLabel }}</span>
-            <v-menu v-model="searchOpen" location="bottom start" :close-on-content-click="false" :offset="8" class="debts-search--mobile">
+            <AppMenu v-model="searchOpen" location="bottom start" :close-on-content-click="false" :offset="8" class="debts-search--mobile">
                 <template #activator="{ props: menuProps }">
                     <button
                         type="button"
@@ -547,7 +549,7 @@ onUnmounted(() => {
                         {{ t('debtsPage.actions.search') }}
                     </button>
                 </template>
-                <v-sheet elevation="0" class="su-search su-search-pop">
+                <AppSheet elevation="0" class="su-search su-search-pop">
                     <SearchIcon class="su-search__icon" :size="18" stroke-width="1.8" />
                     <input
                         ref="searchFieldRef"
@@ -569,8 +571,8 @@ onUnmounted(() => {
                     >
                         <XIcon :size="16" stroke-width="1.8" />
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
             <div class="su-toolbar__actions">
                 <AppDropdownFilter
                     :label="t('debtsPage.actions.filter')"

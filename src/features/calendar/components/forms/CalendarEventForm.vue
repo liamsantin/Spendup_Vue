@@ -15,6 +15,8 @@ import { addDaysYmd, parseYmd } from '@/features/calendar/dates';
 import { EVENT_REMINDERS_MAX, EVENT_TITLE_MAX, type CalendarEventFormFields } from '@/features/calendar/payload';
 import { REPEAT_COUNT_MAX, REPEAT_PRESETS, type RepeatEnd } from '@/features/calendar/recurrence';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 export type CalendarEventFormFieldErrors = Partial<Record<keyof CalendarEventFormFields, string | null>>;
 
@@ -105,7 +107,7 @@ function onStartTime(value: string) {
         <div class="cal-form__row">
             <label class="cal-form__label" for="cal-form-title">{{ t('calendarPage.form.fields.title') }} *</label>
             <div class="cal-form__field">
-                <v-text-field
+                <AppTextField
                     id="cal-form-title"
                     v-model="form.title"
                     color="primary"
@@ -145,7 +147,7 @@ function onStartTime(value: string) {
             <label class="cal-form__label" for="cal-form-start">{{ t('calendarPage.form.fields.start') }} *</label>
             <div class="cal-form__field cal-form__when">
                 <AppDatePicker id="cal-form-start" :model-value="form.startDate" :clearable="false" @update:model-value="onStartDate" />
-                <v-text-field
+                <AppTextField
                     v-if="!form.isFullDay"
                     :model-value="form.startTime"
                     type="time"
@@ -167,7 +169,7 @@ function onStartTime(value: string) {
             <label class="cal-form__label" for="cal-form-end">{{ t('calendarPage.form.fields.end') }}</label>
             <div class="cal-form__field cal-form__when">
                 <AppDatePicker id="cal-form-end" v-model="form.endDate" :min="form.startDate ?? undefined" :clearable="false" />
-                <v-text-field
+                <AppTextField
                     v-if="!form.isFullDay"
                     v-model="form.endTime"
                     type="time"
@@ -213,7 +215,7 @@ function onStartTime(value: string) {
                     :min="form.startDate ?? undefined"
                     :clearable="false"
                 />
-                <v-text-field
+                <AppTextField
                     v-else-if="form.repeatEnd === 'count'"
                     v-model="form.repeatCount"
                     type="number"
@@ -234,7 +236,7 @@ function onStartTime(value: string) {
         <div class="cal-form__row">
             <label class="cal-form__label" for="cal-form-lieu">{{ t('calendarPage.form.fields.lieu') }}</label>
             <div class="cal-form__field">
-                <v-text-field
+                <AppTextField
                     id="cal-form-lieu"
                     v-model="form.lieu"
                     color="primary"
@@ -249,7 +251,7 @@ function onStartTime(value: string) {
         <div class="cal-form__row cal-form__row--top">
             <label class="cal-form__label" for="cal-form-description">{{ t('calendarPage.form.fields.description') }}</label>
             <div class="cal-form__field">
-                <v-textarea
+                <AppTextarea
                     id="cal-form-description"
                     v-model="form.description"
                     color="primary"

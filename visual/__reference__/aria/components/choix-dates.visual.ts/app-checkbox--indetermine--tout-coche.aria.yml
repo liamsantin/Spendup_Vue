@@ -1,0 +1,8 @@
+- checkbox "Tout cocher" [checked]
+- text: Tout cocher
+- checkbox "Swisscom inOne mobile" [checked]
+- text: Swisscom inOne mobile
+- checkbox "Helsana assurance maladie" [checked]
+- text: Helsana assurance maladie
+- checkbox "Netflix Standard" [checked]
+- text: Netflix Standard

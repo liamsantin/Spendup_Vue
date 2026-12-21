@@ -1,0 +1,6 @@
+- checkbox "L’essentiel" [checked]
+- text: L’essentiel
+- checkbox "Documents originaux"
+- text: Documents originaux
+- checkbox "Comptes et placements" [checked]
+- text: Comptes et placements

@@ -11,6 +11,7 @@ import { LoginIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { cancelInfomaniakOAuth, infomaniakErrorKey, isInfomaniakConfigured, requestInfomaniakCode } from '@/features/auth/infomaniak-oauth';
 import type { InfomaniakCodeProof } from '@/features/auth/types';
+import AppButton from '@/components/shared/button/AppButton.vue';
 
 const props = withDefaults(defineProps<{ label?: string; showUnavailable?: boolean }>(), {
     label: undefined,
@@ -55,9 +56,9 @@ onUnmounted(() => {
         </button>
         <div v-if="waiting" class="infomaniak-signin__status d-flex align-center ga-3 mt-3 pa-3 rounded" role="status" aria-live="polite">
             <span class="text-body-2">{{ t('auth.infomaniak.waiting') }}</span>
-            <v-btn class="ms-auto text-none" variant="text" size="small" color="primary" @click="cancelInfomaniakOAuth">
+            <AppButton class="ms-auto text-none" variant="text" size="small" color="primary" @click="cancelInfomaniakOAuth">
                 {{ t('common.cancel') }}
-            </v-btn>
+            </AppButton>
         </div>
         <AppAlert v-if="error" type="warning" class="mt-2">{{ error }}</AppAlert>
     </div>

@@ -37,6 +37,7 @@ import { applyPensionReading, pensionProposalValues, type RetirementDocument } f
 import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
 import { clampToolLines } from '@/features/exchanges/format';
 import type { ExchangeToolLine } from '@/features/exchanges/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const { t, locale } = useI18n();
 const settings = useUserSettingsStore();
@@ -346,7 +347,7 @@ const ageText = computed(() => {
                 <div class="retire__grid">
                     <div class="su-field">
                         <label for="retire-birth" class="su-field__label">{{ t('retirement.birthYearLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="retire-birth"
                             v-model="birthYearText"
                             inputmode="numeric"
@@ -363,7 +364,7 @@ const ageText = computed(() => {
                     </div>
                     <div class="su-field">
                         <label for="retire-salary" class="su-field__label">{{ t('retirement.salaryLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="retire-salary"
                             v-model="salaryText"
                             inputmode="decimal"
@@ -411,7 +412,7 @@ const ageText = computed(() => {
                 <div class="retire__grid">
                     <div class="su-field">
                         <label for="retire-avs" class="su-field__label">{{ t('retirement.avsLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="retire-avs"
                             v-model="avsText"
                             inputmode="decimal"
@@ -428,7 +429,7 @@ const ageText = computed(() => {
                     </div>
                     <div v-if="lppMode === 'pension'" class="su-field">
                         <label for="retire-lpp-pension" class="su-field__label">{{ t('retirement.lppPensionLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="retire-lpp-pension"
                             v-model="lppPensionText"
                             inputmode="decimal"
@@ -444,7 +445,7 @@ const ageText = computed(() => {
                             <label for="retire-lpp-capital" class="su-field__label">
                                 {{ lppMode === 'current' ? t('retirement.lppCurrentCapitalLabel') : t('retirement.lppCapitalLabel') }}
                             </label>
-                            <v-text-field
+                            <AppTextField
                                 id="retire-lpp-capital"
                                 v-model="lppCapitalText"
                                 inputmode="decimal"
@@ -459,7 +460,7 @@ const ageText = computed(() => {
                         </div>
                         <div class="su-field">
                             <label for="retire-lpp-rate" class="su-field__label">{{ t('retirement.lppRateLabel') }}</label>
-                            <v-text-field
+                            <AppTextField
                                 id="retire-lpp-rate"
                                 v-model="lppRateText"
                                 inputmode="decimal"
@@ -475,7 +476,7 @@ const ageText = computed(() => {
                     </template>
                     <div class="su-field">
                         <label for="retire-3a" class="su-field__label">{{ t('retirement.pillar3aLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="retire-3a"
                             v-model="pillar3aText"
                             inputmode="decimal"
@@ -502,7 +503,7 @@ const ageText = computed(() => {
                     </div>
                     <div class="su-field">
                         <label for="retire-3a-contribution" class="su-field__label">{{ t('retirement.pillar3aContributionLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="retire-3a-contribution"
                             v-model="pillar3aContributionText"
                             inputmode="decimal"
@@ -515,7 +516,7 @@ const ageText = computed(() => {
                     </div>
                     <div class="su-field">
                         <label for="retire-3a-return" class="su-field__label">{{ t('retirement.pillar3aReturnLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="retire-3a-return"
                             v-model="pillar3aReturnText"
                             inputmode="decimal"
@@ -528,7 +529,7 @@ const ageText = computed(() => {
                     </div>
                     <div class="su-field">
                         <label for="retire-spread" class="su-field__label">{{ t('retirement.spreadLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="retire-spread"
                             v-model="spreadText"
                             inputmode="numeric"
@@ -544,7 +545,7 @@ const ageText = computed(() => {
                 <div class="retire__grid">
                     <div class="su-field">
                         <label for="retire-expenses" class="su-field__label">{{ t('retirement.expensesLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="retire-expenses"
                             v-model="expensesText"
                             inputmode="decimal"
@@ -558,7 +559,7 @@ const ageText = computed(() => {
                     </div>
                     <div class="su-field">
                         <label for="retire-return" class="su-field__label">{{ t('retirement.returnLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="retire-return"
                             v-model="returnText"
                             inputmode="decimal"
@@ -571,7 +572,7 @@ const ageText = computed(() => {
                     </div>
                     <div class="su-field">
                         <label for="retire-inflation" class="su-field__label">{{ t('retirement.inflationLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="retire-inflation"
                             v-model="inflationText"
                             inputmode="decimal"

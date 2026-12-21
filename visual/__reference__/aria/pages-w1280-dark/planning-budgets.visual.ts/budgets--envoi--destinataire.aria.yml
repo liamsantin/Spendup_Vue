@@ -1,0 +1,139 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification" [expanded]
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+      - list:
+        - listitem:
+          - link "Budgets":
+            - /url: /app/planning/budgets
+        - listitem:
+          - link "Objectifs":
+            - /url: /app/planning/objectifs
+        - listitem:
+          - link "Prévisions":
+            - /url: /app/planning/previsions
+        - listitem:
+          - link "Impôts":
+            - /url: /app/planning/impots
+        - listitem:
+          - link "Dossier pour mes proches":
+            - /url: /app/planning/dossier-proches
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Budgets" [level=1]
+  - navigation "Statut des budgets":
+    - button "Tous"
+    - button "Actifs"
+    - button "En pause"
+  - paragraph: /Budget de décembre · \d+ jours restants/
+  - img
+  - searchbox "Rechercher un budget"
+  - text: 2 budgets
+  - button "Filtrer":
+    - img
+    - text: ""
+  - button "Envoyer à…":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - region "Budget de décembre":
+    - paragraph: Budget de décembre
+    - paragraph: /\d+ %/
+    - img /\d+,\d+ %/
+    - text: /Dépensé \d+\.\d+ CHF Budget \d+\.\d+ CHF Reste \d+\.\d+ CHF Disponible par jour \d+\.\d+ CHF/
+    - paragraph: Total des budgets mensuels en cours
+  - heading "Par catégorie" [level=2]
+  - paragraph:
+    - button "Courses"
+  - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
+  - button "Plus d’actions":
+    - img
+  - img /\d+,\d+ %/
+  - text: /Reste \d+\.\d+ CHF Courses · Mensuel · 1 déc\. \d+ → \d+ déc\. \d+/
+  - paragraph:
+    - button "Sorties"
+  - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
+  - button "Plus d’actions":
+    - img
+  - img /\d+,\d+ %/
+  - text: /Reste \d+\.\d+ CHF Sorties · Mensuel · 1 déc\. \d+ → \d+ déc\. \d+/
+- status
+- alert
+- dialog "Envoyer un modèle de budget":
+  - heading "Envoyer un modèle de budget" [level=2]
+  - button "Fermer"
+  - separator
+  - combobox "Destinataire" [expanded]
+  - group "Budgets":
+    - text: ""
+    - checkbox "Courses"
+    - text: Courses
+    - checkbox "Sorties"
+    - text: Sorties
+  - paragraph: "Part : nom, montant, devise, période, report et chemin de la catégorie. La personne revoit chaque ligne avant de créer ses budgets."
+  - text: Note (facultative)
+  - textbox "Note (facultative)"
+  - alert
+  - paragraph: Une copie sera remise. Vous ne pourrez pas la reprendre une fois acceptée.
+  - separator
+  - button "Annuler"
+  - button "Envoyer" [disabled]
+- listbox "Destinataire":
+  - option "marc · Ami et foyer"
+  - option "Chlo · Ami et foyer"
+  - option "Adam bureau · Ami"

@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { shouldVirtualize } from '@/utils/helpers/list-virtualization';
 import { useUserSettingsStore } from '@/features/user-settings';
@@ -14,6 +14,7 @@ import type { Account } from '@/features/accounts/types';
 import AccountFormModal from '@/features/accounts/components/modals/AccountFormModal.vue';
 import AccountListItem from '@/features/accounts/components/list/AccountListItem.vue';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import AppVirtualScroll from '@/components/shared/virtual-scroll/AppVirtualScroll.vue';
 
 /** Hauteur d'un bloc compte en liste virtualisée (une colonne). */
 const VIRTUAL_ITEM_HEIGHT = 196;
@@ -22,7 +23,7 @@ const VIRTUAL_ITEM_HEIGHT = 196;
 const FALLBACK_SEGMENT_COLORS = ['var(--blue)', 'var(--violet)', 'color-mix(in srgb, var(--blue) 32%, var(--bg))', 'var(--ink)'];
 
 const { t, locale } = useI18n();
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 const router = useRouter();
 const store = useAccountsStore();
 const settings = useUserSettingsStore();
@@ -148,7 +149,7 @@ defineExpose({ openCreate });
                 </div>
                 <template v-else>
                     <div v-if="store.activeOwnedAccounts.length" class="accounts-list">
-                        <v-virtual-scroll
+                        <AppVirtualScroll
                             v-if="useVirtualList(store.activeOwnedAccounts.length)"
                             :items="store.activeOwnedAccounts"
                             height="520"
@@ -158,7 +159,7 @@ defineExpose({ openCreate });
                             <template #default="{ item }">
                                 <AccountListItem :account="item" class="accounts-list__virtual-item" @open="openDetail" @edit="openEdit" />
                             </template>
-                        </v-virtual-scroll>
+                        </AppVirtualScroll>
                         <TransitionGroup v-else name="account-move" tag="div" class="accounts-grid">
                             <AccountListItem
                                 v-for="account in store.activeOwnedAccounts"
@@ -171,7 +172,7 @@ defineExpose({ openCreate });
                     </div>
                     <div v-if="store.archivedOwnedAccounts.length" class="accounts-archived">
                         <p class="su-section-label">{{ t('comptesPage.sections.archived') }}</p>
-                        <v-virtual-scroll
+                        <AppVirtualScroll
                             v-if="useVirtualList(store.archivedOwnedAccounts.length)"
                             :items="store.archivedOwnedAccounts"
                             height="400"
@@ -181,7 +182,7 @@ defineExpose({ openCreate });
                             <template #default="{ item }">
                                 <AccountListItem :account="item" class="accounts-list__virtual-item" @open="openDetail" @edit="openEdit" />
                             </template>
-                        </v-virtual-scroll>
+                        </AppVirtualScroll>
                         <div v-else class="accounts-grid">
                             <AccountListItem
                                 v-for="account in store.archivedOwnedAccounts"
@@ -204,7 +205,7 @@ defineExpose({ openCreate });
                 <div v-else-if="!store.sharedAccounts.length" class="su-empty">
                     {{ t('comptesPage.empty.shared') }}
                 </div>
-                <v-virtual-scroll
+                <AppVirtualScroll
                     v-else-if="useVirtualList(store.sharedAccounts.length)"
                     :items="store.sharedAccounts"
                     height="520"
@@ -214,7 +215,7 @@ defineExpose({ openCreate });
                     <template #default="{ item }">
                         <AccountListItem :account="item" class="accounts-list__virtual-item" @open="openDetail" @edit="openEdit" />
                     </template>
-                </v-virtual-scroll>
+                </AppVirtualScroll>
                 <div v-else class="accounts-grid">
                     <AccountListItem
                         v-for="account in store.sharedAccounts"

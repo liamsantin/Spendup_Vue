@@ -1,0 +1,31 @@
+- text: Nature du projet
+- heading "Construit dans la transparence" [level=2]
+- paragraph: Spend.Up ne cherche pas à séduire — il cherche à être utile, honnête et libre d'évoluer.
+- img
+- heading "Projet expérimental" [level=3]
+- paragraph: Spend.Up est un terrain d'essai. Les fonctionnalités et l'interface peuvent changer à tout moment, sans préavis.
+- separator
+- list:
+  - listitem:
+    - img
+    - text: Aucun engagement de disponibilité continue.
+  - listitem:
+    - img
+    - text: Les bugs font partie du processus — les retours sont les bienvenus.
+  - listitem:
+    - img
+    - text: L'interface évolue au fil des apprentissages.
+- img
+- heading "À but non lucratif" [level=3]
+- paragraph: Aucun modèle commercial derrière Spend.Up — ni maintenant, ni à terme.
+- separator
+- list:
+  - listitem:
+    - img
+    - text: Pas de publicité, pas de revente de données.
+  - listitem:
+    - img
+    - text: L'application est et restera gratuite.
+  - listitem:
+    - img
+    - text: Projet personnel orienté apprentissage et utilité.

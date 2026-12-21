@@ -6,6 +6,7 @@ import SwissFlag from '@/components/frontpages/shared/SwissFlag.vue';
 import infomaniakLogo from '@/assets/images/front-pages/infomaniak-logo.svg';
 import { APP_SCREENSHOTS_PATH as SHOTS } from '@/data/front-pages/spendup-additional-domains';
 import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+import AppButton from '@/components/shared/button/AppButton.vue';
 
 const { t } = useLandingI18n();
 const showPricing = isPricingPageEnabled();
@@ -122,13 +123,19 @@ const demoPoints = computed(() => entries('home.demo.points', ['filled', 'edit',
                             {{ t('landing.home.hero.lead') }}
                         </p>
                         <div class="s-actions su-hero-in" style="--su-in-delay: 180ms">
-                            <v-btn color="primary" size="x-large" flat class="text-none" :href="$crossHref('app', '/auth?tab=register')">
+                            <AppButton
+                                color="primary"
+                                size="x-large"
+                                flat
+                                class="text-none"
+                                :href="$crossHref('app', '/auth?tab=register')"
+                            >
                                 {{ t('landing.common.startFree') }}
                                 <ArrowRightIcon size="18" class="ms-3" />
-                            </v-btn>
-                            <v-btn variant="outlined" size="x-large" flat class="text-none" :href="$crossHref('demo', '/demo')">{{
+                            </AppButton>
+                            <AppButton variant="outlined" size="x-large" flat class="text-none" :href="$crossHref('demo', '/demo')">{{
                                 t('landing.common.tryDemo')
-                            }}</v-btn>
+                            }}</AppButton>
                             <RouterLink to="/fonctionnalites" class="home-link">{{ t('landing.common.seeFeatures') }}</RouterLink>
                         </div>
                         <p class="home-hero__note su-hero-in" style="--su-in-delay: 240ms">
@@ -310,10 +317,16 @@ const demoPoints = computed(() => entries('home.demo.points', ['filled', 'edit',
                     <div class="tax-note__copy">
                         <h3>{{ t('landing.home.tax.noteTitle') }}</h3>
                         <div class="s-actions">
-                            <v-btn color="white" size="large" flat class="text-none" :href="$crossHref('demo', '/demo/planning/impots')">
+                            <AppButton
+                                color="white"
+                                size="large"
+                                flat
+                                class="text-none"
+                                :href="$crossHref('demo', '/demo/planning/impots')"
+                            >
                                 {{ t('landing.common.tryInDemo') }}
                                 <ArrowRightIcon size="18" class="ms-3" />
-                            </v-btn>
+                            </AppButton>
                             <RouterLink to="/fonctionnalites#impots" class="tax-note__link">{{ t('landing.common.seeDetail') }}</RouterLink>
                         </div>
                     </div>
@@ -339,10 +352,10 @@ const demoPoints = computed(() => entries('home.demo.points', ['filled', 'edit',
                         </h2>
                         <p>{{ t('landing.home.calendar.text') }}</p>
                         <div class="s-actions">
-                            <v-btn color="primary" size="large" flat class="text-none" :href="$crossHref('demo', '/demo/calendrier')">
+                            <AppButton color="primary" size="large" flat class="text-none" :href="$crossHref('demo', '/demo/calendrier')">
                                 {{ t('landing.common.tryInDemo') }}
                                 <ArrowRightIcon size="18" class="ms-3" />
-                            </v-btn>
+                            </AppButton>
                             <RouterLink to="/fonctionnalites#calendrier" class="home-link">{{ t('landing.common.seeDetail') }}</RouterLink>
                         </div>
                     </div>
@@ -386,10 +399,10 @@ const demoPoints = computed(() => entries('home.demo.points', ['filled', 'edit',
                         <h2 class="s-h2">{{ t('landing.home.anywhere.title') }}</h2>
                         <p>{{ t('landing.home.anywhere.text') }}</p>
                         <div class="s-actions">
-                            <v-btn color="primary" size="large" flat class="text-none" :href="windowsDownloadUrl" download>
+                            <AppButton color="primary" size="large" flat class="text-none" :href="windowsDownloadUrl" download>
                                 <BrandWindowsIcon size="18" class="me-2" />
                                 {{ t('landing.home.anywhere.download') }}
-                            </v-btn>
+                            </AppButton>
                             <a :href="$crossHref('app', '/app')" class="home-link">{{ t('landing.home.anywhere.openWeb') }}</a>
                         </div>
                     </div>
@@ -412,10 +425,10 @@ const demoPoints = computed(() => entries('home.demo.points', ['filled', 'edit',
                         <h2 class="s-h2">{{ t('landing.home.demo.title') }}</h2>
                         <p>{{ t('landing.home.demo.text') }}</p>
                         <div class="s-actions">
-                            <v-btn color="primary" size="x-large" flat class="text-none" :href="$crossHref('demo', '/demo')">
+                            <AppButton color="primary" size="x-large" flat class="text-none" :href="$crossHref('demo', '/demo')">
                                 {{ t('landing.common.tryDemo') }}
                                 <ArrowRightIcon size="18" class="ms-3" />
-                            </v-btn>
+                            </AppButton>
                         </div>
                     </div>
                     <ul class="demo__points">
@@ -438,10 +451,10 @@ const demoPoints = computed(() => entries('home.demo.points', ['filled', 'edit',
                     <div class="home-final__side">
                         <p>{{ t(showPricing ? 'landing.home.final.textPricing' : 'landing.home.final.text') }}</p>
                         <div class="s-actions">
-                            <v-btn color="white" size="x-large" flat class="text-none" :href="$crossHref('app', '/auth?tab=register')">
+                            <AppButton color="white" size="x-large" flat class="text-none" :href="$crossHref('app', '/auth?tab=register')">
                                 {{ t('landing.common.startFree') }}
                                 <ArrowRightIcon size="18" class="ms-3" />
-                            </v-btn>
+                            </AppButton>
                             <RouterLink v-if="showPricing" to="/tarifs" class="home-final__link">{{
                                 t('landing.common.seePricing')
                             }}</RouterLink>

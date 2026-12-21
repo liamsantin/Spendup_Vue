@@ -15,6 +15,7 @@ import { formatCalendarDate, formatPrice } from '@/features/investments/format';
 import { buildSetPricePayload, emptyPriceFormFields, type PriceFormFields } from '@/features/investments/payload';
 import { useInstrumentsStore } from '@/features/investments/stores/instruments-store';
 import type { Instrument } from '@/features/investments/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -116,7 +117,7 @@ async function onSave() {
                     <span v-if="instrument" class="price-form__unit">{{ instrument.currency }}</span>
                 </label>
                 <div class="price-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="price-form-price"
                         v-model="form.price"
                         inputmode="decimal"

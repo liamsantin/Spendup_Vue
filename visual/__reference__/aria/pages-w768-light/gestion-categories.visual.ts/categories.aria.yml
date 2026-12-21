@@ -1,0 +1,261 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels" [expanded]
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+      - list:
+        - listitem:
+          - link "Catégories":
+            - /url: /app/gestion/categories
+        - listitem:
+          - link "Tiers":
+            - /url: /app/gestion/tiers
+        - listitem:
+          - link "Tags":
+            - /url: /app/gestion/tags
+        - listitem:
+          - link "Règles":
+            - /url: /app/gestion/regles
+        - listitem:
+          - link "Fichiers":
+            - /url: /app/gestion/files
+        - listitem:
+          - link "Contrats":
+            - /url: /app/gestion/contrats
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Catégories" [level=1]
+  - paragraph: Votre arbre personnel pour classer les transactions.
+  - button "Tout supprimer"
+  - button "Boutique"
+  - button "Ajouter":
+    - img
+    - text: ""
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Courses
+  - text: Dépense 3
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Boulangerie
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Marché
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Supermarché
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Épargne & prévoyance
+  - text: Transfert 1
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: 3e pilier
+  - text: Transfert
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Logement
+  - text: Dépense 3
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Charges
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Entretien
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Loyer
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Salaire
+  - text: Revenu 2
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: 13e salaire
+  - text: Revenu
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Salaire net
+  - text: Revenu
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Santé
+  - text: Dépense 2
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Assurance maladie
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Soins
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Sorties
+  - text: Dépense 2
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Cafés
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Restaurants
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Transports
+  - text: Dépense 2
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Carburant
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Transports publics
+  - text: Dépense
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+- status
+- alert

@@ -1,0 +1,309 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres" [expanded]
+        - list:
+          - listitem:
+            - link "Profil":
+              - /url: /app/parametres/compte
+          - listitem:
+            - link "Préférences":
+              - /url: /app/parametres/preferences
+          - listitem:
+            - link "Calendrier":
+              - /url: /app/parametres/calendrier
+          - listitem:
+            - link "Notifications":
+              - /url: /app/parametres/notifications
+          - listitem:
+            - link "Confidentialité":
+              - /url: /app/parametres/confidentialite
+          - listitem:
+            - link "Sécurité":
+              - /url: /app/parametres/securite
+          - listitem:
+            - link "Transparence":
+              - /url: /app/parametres/securite/transparence
+          - listitem:
+            - button "Abonnement Bientôt" [disabled]
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Calendrier" [level=1]
+  - button "Annuler" [disabled]
+  - button "Enregistrer" [disabled]
+  - paragraph: Affichage, création, finance, invitations, partage et notifications.
+  - heading "Affichage" [level=2]
+  - paragraph: La vue à l’ouverture, la semaine et la plage horaire de la grille.
+  - text: Vue par défaut
+  - combobox "Vue par défaut": Mois
+  - text: La semaine commence le
+  - combobox "La semaine commence le": lundi
+  - text: Début de la plage
+  - combobox "Début de la plage": /\d+/
+  - text: Fin de la plage
+  - combobox "Fin de la plage": /\d+/
+  - text: Afficher les week-ends
+  - checkbox "Afficher les week-ends" [checked]
+  - text: Numéros de semaine
+  - checkbox "Numéros de semaine"
+  - text: /Format \d+ heures/
+  - checkbox /Format \d+ heures/ [checked]
+  - heading "Création" [level=2]
+  - paragraph: Valeurs proposées pour un nouvel événement. Ce qui est saisi l’emporte.
+  - text: Calendrier par défaut
+  - combobox "Calendrier par défaut": Le premier calendrier
+  - text: Durée par défaut
+  - combobox "Durée par défaut": /\d+ min/
+  - text: Visibilité par défaut
+  - combobox "Visibilité par défaut": Privé
+  - text: Rappel par défaut
+  - combobox "Rappel par défaut": /\d+ min avant/
+  - heading "Finance" [level=2]
+  - paragraph: Les montants des sources financières dans le calendrier.
+  - text: Mode discret
+  - paragraph: Masque tous les montants (utile en présentant votre écran). Rien n’est envoyé par le serveur.
+  - checkbox "Mode discret"
+  - text: Solde projeté
+  - paragraph: Affiche, sous chaque jour du mois, le solde estimé de vos comptes (charges, revenus et impôts à venir). Un solde sous votre solde plancher (Préférences, 0 par défaut) est signalé.
+  - checkbox "Solde projeté"
+  - text: Compte de référence
+  - combobox "Compte de référence" [disabled]: Tous les comptes
+  - text: Le solde projeté ne tient compte que de ce compte.
+  - heading "Social" [level=2]
+  - paragraph: Qui peut vous inviter et comment s'affichent les invitations.
+  - text: Qui peut m'inviter
+  - combobox "Qui peut m'inviter": Mes amis
+  - text: Les membres de votre famille peuvent toujours vous inviter, sauf « Personne ». Accepter d'office les invitations de la famille
+  - paragraph: L'événement s'ajoute directement à votre agenda.
+  - checkbox "Accepter d'office les invitations de la famille"
+  - text: Garder les invitations refusées
+  - paragraph: Elles restent visibles dans l'agenda.
+  - checkbox "Garder les invitations refusées"
+  - heading "Notifications" [level=2]
+  - paragraph: Résumé de vos journées ou de vos semaines.
+  - text: Résumé du calendrier
+  - combobox "Résumé du calendrier": Aucun
+  - text: "Envoyé à 7 h : événements et échéances à payer de la journée, ou des 7 jours le premier jour de la semaine."
+  - paragraph:
+    - text: Les rappels et le résumé arrivent dans l’application et par e-mail selon vos réglages de notifications.
+    - link "Gérer les canaux":
+      - /url: /app/parametres/notifications
+  - heading "Fuseau horaire" [level=2]
+  - paragraph: Utilisé quand un événement n’en précise pas. Le second fuseau s’affiche à côté des heures.
+  - text: Fuseau horaire
+  - combobox "Fuseau horaire": Europe/Zurich
+  - text: Second fuseau
+  - combobox "Second fuseau": Aucun
+  - heading "Sources du calendrier" [level=2]
+  - paragraph: Choisissez ce que les autres modules affichent dans votre calendrier. Chaque réglage s’applique tout de suite.
+  - text: Profil de départ
+  - combobox "Profil de départ": Équilibré
+  - paragraph: Choisir un profil remplace les réglages par source.
+  - article:
+    - text: Dépense récurrente
+    - checkbox "Dépense récurrente" [checked]
+    - text: Affichage
+    - combobox "Affichage": Détaillé
+    - text: Montant minimum
+    - spinbutton "Montant minimum": /\d+/
+    - text: CHF Rappel
+    - combobox "Rappel": Aucun rappel
+    - text: Comptes
+    - combobox:
+      - combobox "Comptes"
+    - text: Catégories
+    - combobox:
+      - combobox "Catégories"
+    - text: Partager avec la famille
+    - checkbox "Partager avec la famille"
+    - button /Aperçu des \d+ prochains jours →/
+  - article:
+    - text: Revenu récurrent
+    - checkbox "Revenu récurrent" [checked]
+    - text: Affichage
+    - combobox "Affichage": Détaillé
+    - text: Montant minimum
+    - spinbutton "Montant minimum"
+    - text: CHF Rappel
+    - combobox "Rappel": Aucun rappel
+    - text: Comptes
+    - combobox:
+      - combobox "Comptes"
+    - text: Catégories
+    - combobox:
+      - combobox "Catégories"
+    - text: Partager avec la famille
+    - checkbox "Partager avec la famille"
+    - button /Aperçu des \d+ prochains jours →/
+  - article:
+    - text: Objectif d’épargne
+    - checkbox "Objectif d’épargne" [checked]
+    - text: Affichage
+    - combobox "Affichage": Détaillé
+    - text: Montant minimum
+    - spinbutton "Montant minimum"
+    - text: CHF Rappel
+    - combobox "Rappel": Aucun rappel
+    - text: Partager avec la famille
+    - checkbox "Partager avec la famille"
+    - button /Aperçu des \d+ prochains jours →/
+  - article:
+    - text: Dette partagée
+    - checkbox "Dette partagée" [checked]
+    - text: Affichage
+    - combobox "Affichage": Détaillé
+    - text: Montant minimum
+    - spinbutton "Montant minimum"
+    - text: CHF Rappel
+    - combobox "Rappel": Aucun rappel
+    - text: Partager avec la famille
+    - checkbox "Partager avec la famille"
+    - button /Aperçu des \d+ prochains jours →/
+  - article:
+    - text: Prêt entre proches
+    - checkbox "Prêt entre proches" [checked]
+    - text: Affichage
+    - combobox "Affichage": Détaillé
+    - text: Montant minimum
+    - spinbutton "Montant minimum"
+    - text: CHF Rappel
+    - combobox "Rappel": Aucun rappel
+    - text: Partager avec la famille
+    - checkbox "Partager avec la famille"
+    - button /Aperçu des \d+ prochains jours →/
+  - article:
+    - text: Dette
+    - checkbox "Dette" [checked]
+    - text: Affichage
+    - combobox "Affichage": Détaillé
+    - text: Montant minimum
+    - spinbutton "Montant minimum"
+    - text: CHF Rappel
+    - combobox "Rappel": Aucun rappel
+    - text: Partager avec la famille
+    - checkbox "Partager avec la famille"
+    - button /Aperçu des \d+ prochains jours →/
+  - article:
+    - text: Contrats et assurances
+    - checkbox "Contrats et assurances" [checked]
+    - text: Affichage
+    - combobox "Affichage": Détaillé
+    - text: Montant minimum
+    - spinbutton "Montant minimum"
+    - text: CHF Rappel
+    - combobox "Rappel": Aucun rappel
+    - text: Partager avec la famille
+    - checkbox "Partager avec la famille"
+    - button /Aperçu des \d+ prochains jours →/
+  - heading "Partage" [level=2]
+  - paragraph: Partagez un calendrier avec un ami ou avec votre famille, et gérez les calendriers qu'on vous partage. Les calendriers Famille sont visibles de tous les membres.
+  - alert: Disponible avec un compte.
+  - heading "Personnel" [level=3]
+  - paragraph: Partagé avec personne.
+  - text: Famille « Famille Démo »
+  - combobox "Niveau": Non partagé
+  - combobox "Ami": Marc Engel
+  - combobox "Niveau": Lecture
+  - button "Partager"
+  - heading "Calendriers Famille" [level=3]
+  - paragraph: Visibles et modifiables par tous les membres de « Famille Démo ».
+  - paragraph: Aucun calendrier Famille.
+  - textbox "Nom du calendrier"
+  - button "Créer" [disabled]
+  - heading "Flux d’abonnement" [level=2]
+  - paragraph: "Affichez votre calendrier Spendup dans Google Agenda, Outlook ou Apple Calendrier. L’adresse d’un flux est secrète : toute personne qui la connaît voit son contenu. Révoquez-la en cas de doute."
+  - textbox "Nom du flux":
+    - /placeholder: Nom (ex. Téléphone)
+  - text: Afficher les montants
+  - checkbox "Afficher les montants"
+  - button "Créer un flux"
+  - paragraph: Aucun flux actif.
+  - heading "Sources incluses" [level=3]
+  - paragraph: Vos événements sont toujours inclus. Cochez les éléments financiers à ajouter aux flux ; les montants n’apparaissent que dans les flux qui les affichent.
+  - text: Dépense récurrente
+  - checkbox "Dépense récurrente"
+  - text: Revenu récurrent
+  - checkbox "Revenu récurrent"
+  - text: Objectif d’épargne
+  - checkbox "Objectif d’épargne"
+  - text: Dette partagée
+  - checkbox "Dette partagée"
+  - text: Prêt entre proches
+  - checkbox "Prêt entre proches"
+  - text: Dette
+  - checkbox "Dette"
+  - text: Contrats et assurances
+  - checkbox "Contrats et assurances"
+  - heading "Abonnements à d’autres calendriers" [level=2]
+  - paragraph: Affichez dans Spendup les jours fériés de votre canton ou un calendrier externe (agenda pro, vacances scolaires…). Ces calendriers sont en lecture seule et se mettent à jour tout seuls.
+  - combobox "Type": Jours fériés d’un canton
+  - combobox "Canton"
+  - textbox "Nom":
+    - /placeholder: Nom (facultatif)
+  - button "S’abonner" [disabled]
+  - paragraph: Calculés par Spendup, sans aucun appel à un service extérieur. Les fêtes propres à une commune ne sont pas incluses.
+  - paragraph: Aucun abonnement.
+  - heading "Importer et exporter" [level=2]
+  - paragraph: Échangez vos événements avec Google Agenda, Outlook ou Apple Calendrier au format .ics.
+  - heading "Exporter un calendrier" [level=3]
+  - combobox "Calendrier": Personnel
+  - button "Télécharger (.ics)"
+  - heading "Importer un fichier .ics" [level=3]
+  - paragraph: /Les événements déjà importés sont ignorés\. 1 Mo et \d+ événements au plus ; les rappels, participants et occurrences modifiées ne sont pas repris\./
+  - combobox "Calendrier cible": Personnel
+  - button "Fichier .ics"
+  - button "Importer" [disabled]
+  - heading "Éléments masqués" [level=2]
+  - paragraph: Ces éléments n’apparaissent plus dans votre calendrier. Les réafficher ne modifie pas leur module d’origine.
+  - paragraph: Aucun élément masqué.
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

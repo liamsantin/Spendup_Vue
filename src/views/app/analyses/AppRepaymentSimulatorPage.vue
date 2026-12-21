@@ -20,6 +20,7 @@ import { useUserSettingsStore } from '@/features/user-settings/stores/user-setti
 import { userCurrency } from '@/features/user-settings/display-preferences';
 import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
 import type { ExchangeToolLine } from '@/features/exchanges/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -149,7 +150,7 @@ onMounted(() => void load());
 
                 <div class="su-field repay__field">
                     <label for="repay-principal" class="su-field__label">{{ t('repaymentSimulator.principalLabel') }}</label>
-                    <v-text-field
+                    <AppTextField
                         id="repay-principal"
                         v-model="principalText"
                         inputmode="decimal"
@@ -161,7 +162,7 @@ onMounted(() => void load());
                 </div>
                 <div class="su-field repay__field">
                     <label for="repay-rate" class="su-field__label">{{ t('repaymentSimulator.rateLabel') }}</label>
-                    <v-text-field
+                    <AppTextField
                         id="repay-rate"
                         v-model="rateText"
                         inputmode="decimal"
@@ -175,7 +176,7 @@ onMounted(() => void load());
                 </div>
                 <div class="su-field repay__field">
                     <label for="repay-payment" class="su-field__label">{{ t('repaymentSimulator.paymentLabel') }}</label>
-                    <v-text-field
+                    <AppTextField
                         id="repay-payment"
                         v-model="paymentText"
                         inputmode="decimal"

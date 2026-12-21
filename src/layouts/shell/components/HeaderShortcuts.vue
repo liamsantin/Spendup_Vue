@@ -5,6 +5,8 @@ import { RouterLink, useRoute } from 'vue-router';
 import { useHeaderMenuOverlay } from '@/layouts/full/vertical-header/useHeaderMenuOverlay';
 import ShellNavIcon from './ShellNavIcon.vue';
 import type { NavItem, NavLeaf } from '../types/navigation';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 withDefaults(
     defineProps<{
@@ -54,7 +56,7 @@ function onMenuToggle(id: string, open: boolean) {
             <ShellNavIcon :icon="link.icon" :size="20" />
         </RouterLink>
 
-        <v-menu
+        <AppMenu
             v-for="menu in menus"
             :key="menu.id"
             :model-value="openMenuId === menu.id"
@@ -77,7 +79,7 @@ function onMenuToggle(id: string, open: boolean) {
                     <ShellNavIcon :icon="menu.icon" :size="20" />
                 </button>
             </template>
-            <v-sheet class="su-menu shortcuts__menu" rounded="0" width="280" elevation="0">
+            <AppSheet class="su-menu shortcuts__menu" rounded="0" width="280" elevation="0">
                 <p class="shortcuts__title">{{ menu.label }}</p>
                 <component
                     :is="leaf.disabled || !leaf.to ? 'span' : RouterLink"
@@ -93,8 +95,8 @@ function onMenuToggle(id: string, open: boolean) {
                     <span class="shortcuts__label">{{ leaf.label }}</span>
                     <span v-if="leaf.caption" class="shortcuts__caption">{{ leaf.caption }}</span>
                 </component>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
     </nav>
 </template>
 

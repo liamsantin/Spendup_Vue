@@ -1,0 +1,148 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - navigation:
+    - link "Accueil":
+      - /url: /
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - link "Démo":
+    - /url: /demo
+  - link "Connexion":
+    - /url: /auth?tab=login
+  - link "Créer un compte":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - text: Contact
+  - heading "Une question ? Parlons‑en." [level=1]
+  - paragraph: "Support, données personnelles, presse ou partenariat : écrivez-nous, une personne de l’équipe Spend.Up vous répond directement."
+  - complementary:
+    - article:
+      - img
+      - heading "Écrivez-nous" [level=3]
+      - paragraph: Une question, une idée, un retour ? Nous lisons chaque message.
+      - button "contact@example.invalid Copier l’adresse":
+        - text: ""
+        - img
+        - text: ""
+    - article:
+      - img
+      - heading "Déjà utilisateur ?" [level=3]
+      - paragraph: "Précisez l’adresse e-mail de votre compte : nous retrouverons plus vite votre espace."
+      - link "Se connecter":
+        - /url: /auth?tab=login
+        - text: ""
+        - img
+    - article:
+      - img
+      - heading "Vos données personnelles" [level=3]
+      - paragraph: Chiffrement, hébergement en Suisse et vos droits au sens de la nLPD, expliqués simplement.
+      - link "Protection des données":
+        - /url: /protection-des-donnees
+        - text: ""
+        - img
+    - article:
+      - img
+      - heading "Suivez-nous" [level=3]
+      - paragraph: Les nouveautés et les coulisses de Spend.Up, sur Instagram.
+      - link "@spendupapp":
+        - /url: https://www.instagram.com/spendupapp/
+        - text: ""
+        - img
+    - strong: Une équipe et des données en Suisse
+    - img
+    - text: Hébergement chez Infomaniak, à Genève
+  - heading "Envoyer un message" [level=2]
+  - paragraph: Tous les champs sont nécessaires pour vous répondre.
+  - group "Votre demande concerne":
+    - text: ""
+    - radio "Question générale"
+    - text: Question générale
+    - radio "Aide à l’utilisation" [checked]
+    - img
+    - text: Aide à l’utilisation
+    - radio "Import d’un relevé"
+    - text: Import d’un relevé
+    - radio "Mes données personnelles"
+    - text: Mes données personnelles
+    - radio "Presse & partenariats"
+    - text: Presse & partenariats
+  - textbox "Nom et prénom": Sacha Démo
+  - text: Nom et prénom
+  - alert
+  - textbox "Adresse e-mail": sacha@example.ch
+  - text: Adresse e-mail
+  - alert
+  - textbox "Votre message": Bonjour, comment importer le relevé CSV de ma banque cantonale ? Merci d’avance.
+  - text: Votre message
+  - alert
+  - checkbox "J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la page Protection des données)." [checked]
+  - text: J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la
+  - link "page Protection des données":
+    - /url: /protection-des-donnees
+  - text: ).
+  - alert
+  - button "Envoyer le message" [disabled]:
+    - img
+    - text: ""
+    - progressbar:
+      - img
+  - text: Votre message nous parvient directement, sans ouvrir votre messagerie.
+  - paragraph: Toute votre vie financière, au même endroit.
+  - list:
+    - listitem:
+      - link "contact@example.invalid":
+        - /url: mailto:contact@example.invalid
+        - img
+        - text: ""
+    - listitem:
+      - link "@spendupapp (Instagram, nouvel onglet)":
+        - /url: https://www.instagram.com/spendupapp/
+        - img
+        - text: ""
+        - img
+        - text: ""
+  - link "Nous écrire":
+    - /url: /contact
+    - text: ""
+    - img
+  - link "Spend.Up sur Instagram (nouvel onglet)":
+    - /url: https://www.instagram.com/spendupapp/
+    - img
+  - navigation "Langue du site":
+    - button "Deutsch": DE
+    - button "Français" [pressed]: FR
+    - button "Italiano": IT
+    - button "English": EN
+  - navigation "Produit":
+    - heading "Produit" [level=3]
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "Créer un compte":
+      - /url: /auth?tab=register
+    - link "Se connecter":
+      - /url: /auth?tab=login
+  - navigation "Spend.Up":
+    - heading "Spend.Up" [level=3]
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - navigation "Légal":
+    - heading "Légal" [level=3]
+    - link "Conditions d’utilisation":
+      - /url: /conditions-utilisation
+    - link "Protection des données":
+      - /url: /protection-des-donnees
+    - link "Mentions légales":
+      - /url: /mentions-legales
+  - paragraph: /© \d+ Spend\.Up · Tous droits réservés · Développé en Suisse/
+- status
+- alert

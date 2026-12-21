@@ -1,0 +1,11 @@
+- text: Comptes
+- combobox:
+  - text: Compte courant
+  - button "Fermer"
+  - text: Compte épargne
+  - button "Fermer"
+  - text: Compte joint
+  - button "Fermer"
+  - text: Pilier 3a
+  - button "Fermer"
+  - combobox "Comptes": Compte courant, Compte épargne, Compte joint, Pilier 3a

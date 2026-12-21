@@ -1,0 +1,5 @@
+- tablist:
+  - tab "Comptes"
+  - tab "Invitations 3" [selected]
+  - tab "Archives" [disabled]
+- text: Invitations

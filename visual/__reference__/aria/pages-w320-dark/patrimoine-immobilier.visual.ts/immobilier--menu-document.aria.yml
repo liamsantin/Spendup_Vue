@@ -1,0 +1,159 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine" [expanded]
+        - list:
+          - listitem:
+            - link "Vue d’ensemble":
+              - /url: /app/patrimoine
+          - listitem:
+            - link "Actifs":
+              - /url: /app/patrimoine/actifs
+          - listitem:
+            - link "Placements":
+              - /url: /app/patrimoine/placements
+          - listitem:
+            - link "Immobilier":
+              - /url: /app/patrimoine/immobilier
+          - listitem:
+            - link "Dettes":
+              - /url: /app/patrimoine/dettes
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Immobilier : Appartement Lausanne" [level=1]'
+  - button "Immobilier":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections du bien":
+    - button "Informations"
+    - button "Lots 0"
+    - button "Charges 0"
+    - button "Travaux 0"
+    - button "Documents 0"
+    - button "Baux 0"
+    - button "Transactions"
+  - paragraph: 4 documents
+  - button "Ajouter un document":
+    - img
+    - text: ""
+  - table:
+    - rowgroup:
+      - row "Document Type Date Lot Taille Plus d’actions":
+        - columnheader "Document"
+        - columnheader "Type"
+        - columnheader "Date"
+        - columnheader "Lot"
+        - columnheader "Taille"
+        - columnheader "Plus d’actions"
+    - rowgroup:
+      - row /Ouvrir Acte de vente acte-vente-lausanne\.pdf Acte de vente \d+ juin \d+ Bien entier 2\.4 Mo Plus d’actions/:
+        - cell "Ouvrir Acte de vente acte-vente-lausanne.pdf":
+          - button "Ouvrir Acte de vente":
+            - img
+            - text: ""
+          - text: ""
+        - cell "Acte de vente"
+        - cell /\d+ juin \d+/
+        - cell "Bien entier"
+        - cell "2.4 Mo"
+        - cell "Plus d’actions":
+          - button "Plus d’actions" [expanded]:
+            - img
+            - button "Modifier":
+              - img
+              - text: ""
+            - button "Délier":
+              - img
+              - text: ""
+      - row /Ouvrir bail-dubois-\d+\.pdf Contrat de bail \d+ mars \d+ Appartement \d+\.\d+ Ko Plus d’actions/:
+        - cell /Ouvrir bail-dubois-\d+\.pdf/:
+          - button /Ouvrir bail-dubois-\d+\.pdf/:
+            - img
+            - text: ""
+        - cell "Contrat de bail"
+        - cell /\d+ mars \d+/
+        - cell "Appartement"
+        - cell /\d+\.\d+ Ko/
+        - cell "Plus d’actions":
+          - button "Plus d’actions":
+            - img
+      - row /Ouvrir Police bâtiment \d+ police-assurance-\d+\.pdf Assurance 5 janv\. \d+ Bien entier \d+\.\d+ Ko Plus d’actions/:
+        - cell /Ouvrir Police bâtiment \d+ police-assurance-\d+\.pdf/:
+          - button /Ouvrir Police bâtiment \d+/:
+            - img
+            - text: ""
+          - text: ""
+        - cell "Assurance"
+        - cell /5 janv\. \d+/
+        - cell "Bien entier"
+        - cell /\d+\.\d+ Ko/
+        - cell "Plus d’actions":
+          - button "Plus d’actions":
+            - img
+      - row "Ouvrir Plan du 3e étage plan-etage-3.jpg Plan — Appartement 1.1 Mo Plus d’actions":
+        - cell "Ouvrir Plan du 3e étage plan-etage-3.jpg":
+          - button "Ouvrir Plan du 3e étage":
+            - img
+            - text: ""
+          - text: ""
+        - cell "Plan"
+        - cell "—"
+        - cell "Appartement"
+        - cell "1.1 Mo"
+        - cell "Plus d’actions":
+          - button "Plus d’actions":
+            - img
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

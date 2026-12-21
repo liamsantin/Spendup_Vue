@@ -1,0 +1,10 @@
+- text: Nom d’utilisateur / Email
+- textbox "Nom d’utilisateur / Email" [required]:
+  - /placeholder: Nom d’utilisateur ou e-mail
+- alert: Saisissez un nom d’utilisateur ou un e-mail.
+- text: Mot de passe
+- textbox "Mot de passe"
+- button "Afficher le mot de passe":
+  - img
+- alert: Le mot de passe doit contenir au moins 8 caractères, une lettre, un chiffre et un caractère spécial.
+- button "Créer un compte"

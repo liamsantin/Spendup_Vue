@@ -1,0 +1,158 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - button "Période précédente":
+    - img
+  - heading /Décembre \d+/ [level=2]
+  - button "Période suivante":
+    - img
+  - navigation "Vue du calendrier":
+    - button "Jour"
+    - button "Semaine"
+    - button "Mois" [pressed]
+    - button "Agenda"
+    - button "Année"
+  - button "Aujourd’hui"
+  - button "Filtres":
+    - img
+    - text: ""
+  - button "Réglages du calendrier"
+  - button "Nouvel événement"
+  - region /Décembre \d+/:
+    - grid:
+      - 'row /\d+ · 1 événement Dernier jour pour résilier : Assurance maladie \(LAMal\) 1 · 2 événements Prime assurance maladie Salaire novembre \+5’\d+\.\d+ CHF 2 · 2 événements Loyer Cours de natation −1’\d+\.\d+ CHF 3 · aucun événement 4 · aucun événement 5 · 2 événements Migros Remboursement CSS \+\d+\.\d+ CHF 6 · aucun événement/':
+        - 'gridcell /\d+ · 1 événement Dernier jour pour résilier : Assurance maladie \(LAMal\)/'
+        - gridcell /1 · 2 événements Prime assurance maladie Salaire novembre \+5’\d+\.\d+ CHF/
+        - gridcell /2 · 2 événements Loyer Cours de natation −1’\d+\.\d+ CHF/
+        - gridcell "3 · aucun événement"
+        - gridcell "4 · aucun événement"
+        - gridcell /5 · 2 événements Migros Remboursement CSS \+\d+\.\d+ CHF/
+        - gridcell "6 · aucun événement"
+      - row /7 · aucun événement 8 · aucun événement 9 · 2 événements Dentiste Cours de natation \d+ · 1 événement Restaurant −\d+\.\d+ CHF \d+ · aucun événement \d+ · 1 événement Versement vacances −\d+\.\d+ CHF \d+ · aucun événement/:
+        - gridcell "7 · aucun événement"
+        - gridcell "8 · aucun événement"
+        - gridcell "9 · 2 événements Dentiste Cours de natation"
+        - gridcell /\d+ · 1 événement Restaurant −\d+\.\d+ CHF/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · 1 événement Versement vacances −\d+\.\d+ CHF/
+        - gridcell /\d+ · aucun événement/
+      - row /\d+ · aucun événement \d+ · aucun événement \d+ · 1 événement Cours de natation \d+ · aucun événement \d+ · aucun événement \d+ · aucun événement \d+ · 1 événement Week-end au Tessin/:
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/ [selected]
+        - gridcell /\d+ · 1 événement Cours de natation/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · 1 événement Week-end au Tessin/
+      - row /\d+ · 1 événement Week-end au Tessin \d+ · 1 événement Week-end au Tessin \d+ · 1 événement Cours de natation \d+ · aucun événement \d+ · aucun événement \d+ · aucun événement \d+ · aucun événement/:
+        - gridcell /\d+ · 1 événement Week-end au Tessin/
+        - gridcell /\d+ · 1 événement Week-end au Tessin/
+        - gridcell /\d+ · 1 événement Cours de natation/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+      - row /\d+ · aucun événement \d+ · aucun événement \d+ · 1 événement Cours de natation \d+ · 1 événement Échéance du contrat Assurance maladie \(LAMal\) 1 · 1 événement Salaire janvier \+6’\d+\.\d+ CHF 2 · 1 événement Loyer −1’\d+\.\d+ CHF 3 · aucun événement/:
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · 1 événement Cours de natation/
+        - gridcell /\d+ · 1 événement Échéance du contrat Assurance maladie \(LAMal\)/
+        - gridcell /1 · 1 événement Salaire janvier \+6’\d+\.\d+ CHF/
+        - gridcell /2 · 1 événement Loyer −1’\d+\.\d+ CHF/
+        - gridcell "3 · aucun événement"
+- status
+- alert
+- dialog "Nouvel événement":
+  - heading "Nouvel événement" [level=2]
+  - button "Fermer"
+  - separator
+  - text: Saisie rapide
+  - textbox "Saisie rapide":
+    - /placeholder: Ex. « Dîner chez Léa demain 19h30 » puis Entrée
+  - group:
+    - text: Titre *
+    - textbox "Titre *"
+    - text: Journée entière
+    - checkbox "Journée entière"
+    - text: Début *
+    - combobox "Début *": /\d+ déc\. \d+/
+    - img
+    - textbox "Heure de début": /\d+:\d+/
+    - text: Fin
+    - combobox "Fin": /\d+ déc\. \d+/
+    - img
+    - textbox "Heure de fin": /\d+:\d+/
+    - text: Répétition Répétition
+    - combobox "Répétition": Ne se répète pas
+    - text: Lieu
+    - textbox "Lieu"
+    - text: Description
+    - textbox "Description"
+    - paragraph: Rappels
+    - list:
+      - listitem:
+        - text: /\d+ min avant/
+        - button /Retirer le rappel « \d+ min avant »/:
+          - img
+    - combobox "Ajouter un rappel"
+  - region "Budget":
+    - button "Ajouter un budget →"
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

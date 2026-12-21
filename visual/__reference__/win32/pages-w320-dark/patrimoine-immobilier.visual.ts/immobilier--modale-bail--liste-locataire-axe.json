@@ -1,0 +1,17 @@
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "nodes": 1
+ },
+ {
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "nodes": 1
+ },
+ {
+  "id": "target-size",
+  "impact": "serious",
+  "nodes": 1
+ }
+]

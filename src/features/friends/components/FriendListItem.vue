@@ -4,6 +4,9 @@ import { useFriendAvatarUrl } from '@/features/friends/composables/useFriendAvat
 import { getFriendDisplayName, getFriendProfileLabel } from '@/features/friends/display-name';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import type { FriendUser } from '@/features/friends/types';
+import AppAvatar from '@/components/shared/avatar/AppAvatar.vue';
+import AppImage from '@/components/shared/image/AppImage.vue';
+import AppListItem from '@/components/shared/list/AppListItem.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -58,7 +61,7 @@ const { avatarSrc } = useFriendAvatarUrl(
         </div>
     </div>
     <!-- `link` active le hover Vuetify (comme les items notifications cliquables). -->
-    <v-list-item
+    <AppListItem
         v-else
         link
         color="primary"
@@ -69,9 +72,9 @@ const { avatarSrc } = useFriendAvatarUrl(
         @click.prevent
     >
         <template #prepend>
-            <v-avatar size="46" class="mr-3" color="lightprimary">
-                <v-img :src="avatarSrc" width="46" height="46" cover eager :alt="title" />
-            </v-avatar>
+            <AppAvatar size="46" class="mr-3" color="lightprimary">
+                <AppImage :src="avatarSrc" width="46" height="46" cover eager :alt="title" />
+            </AppAvatar>
         </template>
 
         <div class="d-flex align-start justify-space-between ga-2 w-100">
@@ -85,7 +88,7 @@ const { avatarSrc } = useFriendAvatarUrl(
                 <slot name="actions" />
             </div>
         </div>
-    </v-list-item>
+    </AppListItem>
 </template>
 
 <style scoped>

@@ -1,0 +1,172 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances" [expanded]
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+      - list:
+        - listitem:
+          - link "Mon mois":
+            - /url: /app/finances/mois
+        - listitem:
+          - link "Transactions":
+            - /url: /app/finances/transactions
+        - listitem:
+          - link "Comptes":
+            - /url: /app/finances/comptes
+        - listitem:
+          - link "Moyens de paiement":
+            - /url: /app/finances/moyens-de-paiement
+        - listitem:
+          - link "Banques":
+            - /url: /app/finances/banques
+        - listitem:
+          - link "Import":
+            - /url: /app/finances/imports
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Comptes" [level=1]
+  - navigation "Comptes":
+    - button "Comptes"
+    - button "Invitations 3"
+  - paragraph: 7 comptes · 4 banques
+  - button "Nouveau compte":
+    - img
+    - text: ""
+  - region "Valeur nette":
+    - paragraph: Valeur nette CHF
+    - paragraph: /\d+’\d+\.\d+/
+    - text: /Compte courant \d+% Épargne \d+% Compte titres \d+% Compte commun 7%/
+  - heading "Mes comptes" [level=2]
+  - article:
+    - button "Compte courant"
+    - heading "Compte courant" [level=3]
+    - paragraph: UBS · CHF
+    - paragraph: /4’\d+\.\d+ CHF/
+    - paragraph: /CH93 \d+ \d+ \d+ \d+ 7/
+    - paragraph: Principal
+    - button "Modifier":
+      - img
+    - button "Détail du compte":
+      - img
+  - article:
+    - button "Épargne"
+    - heading "Épargne" [level=3]
+    - paragraph: UBS · CHF
+    - paragraph: /\d+’\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Détail du compte":
+      - img
+  - article:
+    - button "Espèces"
+    - heading "Espèces" [level=3]
+    - paragraph: Espèces · CHF
+    - paragraph: /\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Détail du compte":
+      - img
+  - article:
+    - button "Compte titres"
+    - heading "Compte titres" [level=3]
+    - paragraph: UBS · CHF
+    - paragraph: /3’\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Détail du compte":
+      - img
+  - article:
+    - button "Compte commun"
+    - heading "Compte commun" [level=3]
+    - paragraph: BCV · CHF
+    - paragraph: /2’\d+\.\d+ CHF/
+    - paragraph: /CH18 \d+ \d+ K512 \d+ 7/
+    - paragraph: Foyer
+    - button "Modifier":
+      - img
+    - button "Détail du compte":
+      - img
+  - paragraph: Archivés
+  - article:
+    - button "Ancien compte jeunesse"
+    - heading "Ancien compte jeunesse" [level=3]
+    - paragraph: /PostFinance · CHF · N° \d+-\d+-3/
+    - paragraph: /\d+\.\d+ CHF/
+    - paragraph: Archivé
+    - button "Détail du compte":
+      - img
+  - heading "Partagés avec moi" [level=2]
+  - article:
+    - button "Compte ménage"
+    - heading "Compte ménage" [level=3]
+    - paragraph: PostFinance · CHF
+    - paragraph: /1’\d+\.\d+ CHF/
+    - paragraph: /CH56 \d+ \d+ \d+ \d+ 3/
+    - paragraph: Éditeur
+    - button "Modifier":
+      - img
+    - button "Détail du compte":
+      - img
+  - article:
+    - button "Épargne voyage"
+    - heading "Épargne voyage" [level=3]
+    - paragraph: Raiffeisen Lausanne · CHF · N° caché
+    - paragraph: — Caché
+    - paragraph: Caché
+    - paragraph: Lecteur
+    - button "Détail du compte":
+      - img
+- status
+- alert

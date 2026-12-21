@@ -103,7 +103,7 @@ const open = ref(false);
 </script>
 
 <template>
-    <v-btn color="primary" flat @click="open = true">Ouvrir</v-btn>
+    <AppButton color="primary" flat @click="open = true">Ouvrir</AppButton>
 
     <AppModalBase
         v-model="open"
@@ -116,9 +116,9 @@ const open = ref(false);
         <p v-for="n in 20" :key="n" class="mb-3">Ligne de contenu {{ n }}</p>
 
         <template #footer="{ close }">
-            <v-btn variant="text" flat @click="close">Annuler</v-btn>
-            <v-spacer />
-            <v-btn color="primary" flat @click="close">Confirmer</v-btn>
+            <AppButton variant="text" flat @click="close">Annuler</AppButton>
+            <AppSpacer />
+            <AppButton color="primary" flat @click="close">Confirmer</AppButton>
         </template>
     </AppModalBase>
 </template>
@@ -131,9 +131,9 @@ const open = ref(false);
     <p class="text-body-1">Voulez-vous continuer ?</p>
 
     <template #footer="{ close }">
-        <v-btn variant="text" flat @click="close">Annuler</v-btn>
-        <v-spacer />
-        <v-btn color="primary" flat @click="close">OK</v-btn>
+        <AppButton variant="text" flat @click="close">Annuler</AppButton>
+        <AppSpacer />
+        <AppButton color="primary" flat @click="close">OK</AppButton>
     </template>
 </AppModalBase>
 ```

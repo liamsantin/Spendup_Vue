@@ -1,0 +1,83 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Calendrier" [level=1]
+  - navigation "Vue du calendrier":
+    - button "Jour" [pressed]
+    - button "Semaine"
+    - button "Mois"
+    - button "Agenda"
+    - button "Année"
+  - button "Période précédente":
+    - img
+  - heading /Mardi, \d+ décembre \d+/ [level=2]
+  - button "Période suivante":
+    - img
+  - button "Aujourd’hui"
+  - button "Filtres":
+    - img
+    - text: ""
+  - button "Réglages du calendrier"
+  - button "Nouvel événement"
+  - region /Mardi, \d+ décembre \d+/:
+    - text: /mar\. \d+ Journée/
+    - dialog "Création rapide":
+      - paragraph: /mar\. \d+ déc\. · \d+:\d+/
+      - textbox "Titre":
+        - /placeholder: Ajouter un titre
+      - button "Plus d’options"
+      - button "Créer" [disabled]
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

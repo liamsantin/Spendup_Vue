@@ -1,0 +1,39 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - navigation:
+    - link "Accueil":
+      - /url: /
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - link "Démo":
+    - /url: /demo
+  - link "Connexion":
+    - /url: /auth?tab=login
+  - link "Créer un compte":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - complementary:
+    - text: /\d+ Finance personnelle, enfin claire/
+    - heading "Votre plateforme de gestion financière" [level=1]
+    - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
+  - heading "Vérification en deux étapes" [level=2]
+  - paragraph: Saisissez le code de votre application d’authentification, ou un code de récupération.
+  - text: Code de récupération
+  - textbox "Code de récupération"
+  - button "Vérifier"
+  - alert: Saisissez le code à 6 chiffres.
+  - paragraph:
+    - button "Revenir au code à 6 chiffres"
+  - paragraph:
+    - text: Un problème ?
+    - button "Retour à la connexion"
+- status
+- alert

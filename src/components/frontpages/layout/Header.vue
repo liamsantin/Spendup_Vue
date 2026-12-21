@@ -7,6 +7,11 @@ import { ArrowRightIcon, Menu2Icon, XIcon } from 'vue-tabler-icons';
 import { isTauri } from '@/utils/helpers/platform-helpers';
 import { useAuthStore } from '@/features/auth';
 import { applyInitialPublicLocale, useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+import AppButton from '@/components/shared/button/AppButton.vue';
+import AppContainer from '@/components/shared/grid/AppContainer.vue';
+import AppNavigationDrawer from '@/components/shared/navigation-drawer/AppNavigationDrawer.vue';
+import AppToolbar from '@/components/shared/toolbar/AppToolbar.vue';
+import AppTopBar from '@/components/shared/top-bar/AppTopBar.vue';
 
 const { t } = useLandingI18n();
 
@@ -68,7 +73,7 @@ watch(
 
 <template>
     <div class="front-header">
-        <v-app-bar
+        <AppTopBar
             :height="HEADER_HEIGHT"
             class="front-lp-header"
             :color="isScrolled || menuOpen ? 'white' : 'transparent'"
@@ -77,8 +82,8 @@ watch(
             elevation="0"
             :class="{ 'front-lp-header--scrolled': isScrolled || menuOpen }"
         >
-            <v-container class="py-0 max-content">
-                <v-toolbar class="d-flex align-center">
+            <AppContainer class="py-0 max-content">
+                <AppToolbar class="d-flex align-center">
                     <div class="flex-shrink-0">
                         <Logo home-to="/" />
                     </div>
@@ -88,23 +93,23 @@ watch(
                     </div>
 
                     <div v-if="!desktop" class="header-actions ms-auto d-flex align-center ga-2">
-                        <v-btn
+                        <AppButton
                             class="header-login d-md-flex d-none text-none h-43 px-4 flex-shrink-0"
                             variant="text"
                             color="textPrimary"
                             :href="$crossHref('demo', '/demo')"
                         >
                             {{ t('landing.header.demo') }}
-                        </v-btn>
-                        <v-btn
+                        </AppButton>
+                        <AppButton
                             class="header-login d-md-flex d-none text-none h-43 px-4 flex-shrink-0"
                             variant="text"
                             color="textPrimary"
                             :href="$crossHref('app', '/auth?tab=login')"
                         >
                             {{ t('landing.header.login') }}
-                        </v-btn>
-                        <v-btn
+                        </AppButton>
+                        <AppButton
                             class="header-cta d-md-flex d-none text-none h-43 px-5 flex-shrink-0"
                             color="primary"
                             flat
@@ -112,10 +117,10 @@ watch(
                         >
                             {{ t('landing.header.register') }}
                             <ArrowRightIcon size="17" class="ms-2" />
-                        </v-btn>
+                        </AppButton>
 
                         <!-- Bouton du menu : visible mobile & tablette (d-lg-none), masqué en PC -->
-                        <v-btn
+                        <AppButton
                             variant="text"
                             class="front-nav-burger d-lg-none flex-shrink-0"
                             icon
@@ -126,10 +131,10 @@ watch(
                         >
                             <XIcon v-if="menuOpen" size="24" stroke-width="1.6" />
                             <Menu2Icon v-else size="24" stroke-width="1.6" />
-                        </v-btn>
+                        </AppButton>
 
                         <!-- Bouton drawer legacy (si réactivation de useDrawerNav) -->
-                        <v-btn
+                        <AppButton
                             v-if="useDrawerNav"
                             variant="text"
                             class="hidden-lg-and-up flex-shrink-0"
@@ -138,11 +143,11 @@ watch(
                             @click.stop="appsdrawer = !appsdrawer"
                         >
                             <Menu2Icon size="22" stroke-width="1.5" />
-                        </v-btn>
+                        </AppButton>
                     </div>
-                </v-toolbar>
-            </v-container>
-        </v-app-bar>
+                </AppToolbar>
+            </AppContainer>
+        </AppTopBar>
 
         <!-- Menu mobile : panneau plein écran, grands liens alignés à gauche -->
         <Transition v-if="!desktop" name="front-mobile-menu">
@@ -152,9 +157,9 @@ watch(
         </Transition>
 
         <!-- Drawer latéral — conservé pour usage futur -->
-        <v-navigation-drawer v-if="useDrawerNav" v-model="appsdrawer" class="lp-drawer" location="left" temporary width="300">
+        <AppNavigationDrawer v-if="useDrawerNav" v-model="appsdrawer" class="lp-drawer" location="left" temporary width="300">
             <Navigations mobile />
-        </v-navigation-drawer>
+        </AppNavigationDrawer>
     </div>
 </template>
 

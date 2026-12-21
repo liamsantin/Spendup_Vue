@@ -1,8 +1,12 @@
 <script setup lang="ts">
 /**
- * Banc visuel — listes : v-select, v-autocomplete, AppSelect, AppDropdownFilter, AppChoiceList, AppBoardSearch.
+ * Banc visuel — listes : v-select, v-autocomplete, AppSelect, AppDropdownFilter, AppChoiceList, AppBoardSearch,
+ * sélecteurs à recherche serveur (TierPicker, BankPicker, InstrumentPicker) et listes dans une vraie modale (AppModalBase).
  * Mêmes props, classes et enveloppes que dans l'application (`.su-page`, `.su-field`, `.tax-form__*`, AppBoard…).
  * Chaque cas interactif affiche sa valeur et le journal des événements émis (`benchOutput` dans les tests).
+ * Les sélecteurs à recherche serveur lisent la démo (`/api/tiers`, `/api/banks`, `/api/instruments`) : au repos ils
+ * n'appellent rien (valeur affichée par `fallbackLabel` ou `modelValue.name`) ; les tests qui ouvrent leur menu
+ * entrent d'abord en démo (`sessionStorage` `spendup.demo`), comme l'application en `/demo`.
  * Voir docs/runbooks/visual-bench.md.
  */
 defineOptions({ name: 'ListesBench' });
@@ -14,15 +18,22 @@ import AppBoard from '@/components/shared/board/AppBoard.vue';
 import AppBoardSearch from '@/components/shared/board/AppBoardSearch.vue';
 import AppChoiceList from '@/components/shared/dropdown-filter/AppChoiceList.vue';
 import AppDropdownFilter from '@/components/shared/dropdown-filter/AppDropdownFilter.vue';
+import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { CURRENCIES } from '@/features/accounts/types';
+import BankPicker from '@/features/banks/components/BankPicker.vue';
+import type { BankChoice } from '@/features/banks/types';
 import { BUDGET_PERIODES } from '@/features/budgets/types';
 import { RULE_SENS } from '@/features/categorization-rules/types';
 import type { Country } from '@/features/countries';
 import { IMPORT_STATUSES } from '@/features/imports/types';
+import InstrumentPicker from '@/features/investments/components/forms/InstrumentPicker.vue';
 import { formatPlannedAmount } from '@/features/recurring-payments/format';
+import TierPicker from '@/features/tiers/components/forms/TierPicker.vue';
 import { TIER_ROLES } from '@/features/tiers/types';
 import BenchCase from '../BenchCase.vue';
+import AppAutocomplete from '@/components/shared/autocomplete/AppAutocomplete.vue';
+import AppSelectField from '@/components/shared/select-field/AppSelectField.vue';
 
 const { t, locale } = useI18n();
 
@@ -141,6 +152,30 @@ const currencyItems = CURRENCIES.map((value) => ({ title: value, value }));
 
 const sensItems = computed(() => RULE_SENS.map((value) => ({ title: t(`rulesPage.sens.${value}`), value })));
 
+/** Colonnes d'un fichier importé (ImportMappingPanel) : « Aucune colonne » puis `Colonne n · en-tête`. */
+const columnItems = computed(() => [
+    { title: t('importsPage.mapping.noColumn'), value: '' },
+    ...['Date', 'Texte', 'Débit', 'Crédit', 'Solde'].map((name, index) => ({
+        title: t('importsPage.mapping.columnNamed', { n: index + 1, name }),
+        value: `col-${index + 1}`
+    }))
+]);
+
+/** Moyens de paiement d'un import (ImportUploadModal) : « Aucun » puis les moyens actifs du compte. */
+const importPaymentMethodItems = computed(() => [
+    { title: t('importsPage.upload.noPaymentMethod'), value: '' },
+    { title: 'Carte Visa', value: 'pm-visa' },
+    { title: 'Carte de débit PostFinance', value: 'pm-debit' },
+    { title: 'TWINT', value: 'pm-twint' }
+]);
+
+/** Modèles d'import (ImportMappingPanel) : aucune entrée vide, le champ montre le texte d'aide de la recherche. */
+const templateItems = computed(() => [
+    { title: `PostFinance · ${t('importsPage.templates.system')}`, value: 'tpl-postfinance' },
+    { title: `UBS · ${t('importsPage.templates.system')}`, value: 'tpl-ubs' },
+    { title: 'Export Raiffeisen du ménage', value: 'tpl-raiffeisen' }
+]);
+
 /** Catégories avec sous-catégories (`categorySelectItems` : « ↳ » et retrait), première entrée vide. */
 const CATEGORY_TREE: [string, string[]][] = [
     ['Alimentation', ['Courses', 'Restaurants']],
@@ -197,6 +232,17 @@ const roleItems = computed(() => [
 
 /* ── état des cas : valeur (v-model) et journal des événements, lus par les tests ── */
 
+/* ── sélecteurs à recherche serveur (données de la démo : TIERSWC = Swisscom, TIERUBS = UBS, INSNESN = Nestlé) ── */
+
+/** Banque « Mes banques » renommée (AccountForm) : nom choisi + nom officiel SIX en sous-titre. */
+const UBS_RENAMED: BankChoice = {
+    kind: 'tier',
+    tierPublicId: 'TIERUBS',
+    name: 'Mon UBS',
+    bankPublicId: 'bank-00240',
+    bankName: 'UBS Switzerland AG'
+};
+
 const m = reactive({
     'v-select--puces-vide': [] as string[],
     'v-select--puces-une': ['cpt-courant'] as string[],
@@ -220,6 +266,9 @@ const m = reactive({
     'app-select--erreur': '' as string,
     'app-select--aide': 'cpt-courant' as string,
     'app-select--libelle-flottant': 'debit' as string,
+    'app-select--libelle-flottant-erreur': '' as string,
+    'app-select--libelle-flottant-desactive': '' as string,
+    'app-select--libelle-flottant-recherche': '' as string,
     'app-select--recherche': '' as string,
     'app-select--aucun-resultat': '' as string,
     'app-select--creation-budget': '' as string,
@@ -237,7 +286,27 @@ const m = reactive({
     'app-board-search--vide': '' as string,
     'app-board-search--valeur': 'Swisscom' as string,
     'app-board-search--telephone': '' as string,
-    'app-board-search--telephone-valeur': 'Swisscom' as string
+    'app-board-search--telephone-valeur': 'Swisscom' as string,
+    'tier-picker--vide': '' as string,
+    'tier-picker--valeur': 'TIERSWC' as string,
+    'tier-picker--erreur': '' as string,
+    'tier-picker--desactive': 'TIERSWC' as string,
+    'bank-picker--vide': null as BankChoice | null,
+    'bank-picker--sous-titre': UBS_RENAMED as BankChoice | null,
+    'bank-picker--mes-banques': null as BankChoice | null,
+    'bank-picker--erreur': null as BankChoice | null,
+    'bank-picker--desactive': UBS_RENAMED as BankChoice | null,
+    'instrument-picker--vide': '' as string,
+    'instrument-picker--valeur': 'INSNESN' as string,
+    'instrument-picker--erreur': '' as string,
+    'instrument-picker--desactive': 'INSNESN' as string,
+    'modale--listes': {
+        ouverte: false,
+        depenses: ['exp-loyer'] as string[],
+        categorie: '' as string,
+        pays: SWITZERLAND_ID as number | null,
+        tiers: '' as string
+    }
 });
 
 type CaseId = keyof typeof m;
@@ -301,6 +370,13 @@ function onSearchClear(id: BoardSearchId) {
     m[id] = '';
     note(id, 'clear');
 }
+
+/* ── listes dans une vraie modale (ContractFormModal : AppModalBase, v-dialog persistante) ── */
+
+function setModalOpen(value: boolean) {
+    m['modale--listes'].ouverte = value;
+    note('modale--listes', 'modale:update:modelValue', value);
+}
 </script>
 
 <template>
@@ -309,7 +385,7 @@ function onSearchClear(id: BoardSearchId) {
         <div class="su-page su-page--embedded">
             <div class="su-field">
                 <label class="su-field__label" for="listes-puces-vide">{{ t('calendarPage.settings.sourceFilters.accounts') }}</label>
-                <v-select
+                <AppSelectField
                     id="listes-puces-vide"
                     v-model="m['v-select--puces-vide']"
                     :items="accountItems"
@@ -329,7 +405,7 @@ function onSearchClear(id: BoardSearchId) {
         <div class="su-page su-page--embedded">
             <div class="su-field">
                 <label class="su-field__label" for="listes-puces-une">{{ t('calendarPage.settings.sourceFilters.accounts') }}</label>
-                <v-select
+                <AppSelectField
                     id="listes-puces-une"
                     v-model="m['v-select--puces-une']"
                     :items="accountItems"
@@ -349,7 +425,7 @@ function onSearchClear(id: BoardSearchId) {
         <div class="su-page su-page--embedded">
             <div class="su-field">
                 <label class="su-field__label" for="listes-puces-plusieurs">{{ t('calendarPage.settings.sourceFilters.accounts') }}</label>
-                <v-select
+                <AppSelectField
                     id="listes-puces-plusieurs"
                     v-model="m['v-select--puces-plusieurs']"
                     :items="accountItems"
@@ -369,7 +445,7 @@ function onSearchClear(id: BoardSearchId) {
         <div class="su-page su-page--embedded">
             <div class="su-field">
                 <label class="su-field__label" for="listes-puces-desactive">{{ t('calendarPage.settings.sourceFilters.accounts') }}</label>
-                <v-select
+                <AppSelectField
                     id="listes-puces-desactive"
                     v-model="m['v-select--puces-desactive']"
                     :items="accountItems"
@@ -389,7 +465,7 @@ function onSearchClear(id: BoardSearchId) {
     <BenchCase id="v-select--puces-modale" :width="400" :value="out('v-select--puces-modale')">
         <div class="su-modal">
             <label class="su-field__label" for="listes-puces-modale">{{ t('contractsPage.form.fields.expenses') }}</label>
-            <v-select
+            <AppSelectField
                 id="listes-puces-modale"
                 v-model="m['v-select--puces-modale']"
                 :items="expenseItems"
@@ -410,7 +486,7 @@ function onSearchClear(id: BoardSearchId) {
     <BenchCase id="v-select--libelle-vide" :width="400" :value="out('v-select--libelle-vide')">
         <div class="su-page su-page--embedded">
             <div class="tax-form__field">
-                <v-select
+                <AppSelectField
                     v-model="m['v-select--libelle-vide']"
                     :items="paymentItems"
                     :label="t('taxPage.assessments.pick')"
@@ -426,7 +502,7 @@ function onSearchClear(id: BoardSearchId) {
     <BenchCase id="v-select--libelle-valeur" :width="400" :value="out('v-select--libelle-valeur')">
         <div class="su-page su-page--embedded">
             <div class="tax-form__field">
-                <v-select
+                <AppSelectField
                     v-model="m['v-select--libelle-valeur']"
                     :items="paymentItems"
                     :label="t('taxPage.assessments.pick')"
@@ -444,7 +520,7 @@ function onSearchClear(id: BoardSearchId) {
             <div class="tax-form__row">
                 <label for="listes-kind-label" class="tax-form__label">{{ t('taxPage.assessments.kindLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-select
+                    <AppSelectField
                         id="listes-kind-label"
                         v-model="m['v-select--sans-libelle']"
                         :items="kindItems"
@@ -462,7 +538,7 @@ function onSearchClear(id: BoardSearchId) {
             <div class="tax-form__row">
                 <label for="listes-file-vide" class="tax-form__label">{{ t('taxPage.assessments.fileLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-select
+                    <AppSelectField
                         id="listes-file-vide"
                         v-model="m['v-select--effacable-vide']"
                         :items="fileItems"
@@ -481,7 +557,7 @@ function onSearchClear(id: BoardSearchId) {
             <div class="tax-form__row">
                 <label for="listes-file-valeur" class="tax-form__label">{{ t('taxPage.assessments.fileLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-select
+                    <AppSelectField
                         id="listes-file-valeur"
                         v-model="m['v-select--effacable-valeur']"
                         :items="fileItems"
@@ -500,7 +576,7 @@ function onSearchClear(id: BoardSearchId) {
             <div class="tax-form__row">
                 <label for="listes-deviation-line" class="tax-form__label">{{ t('taxPage.assessments.deviationLine') }}</label>
                 <div class="tax-form__field">
-                    <v-select
+                    <AppSelectField
                         id="listes-deviation-line"
                         v-model="m['v-select--liste-longue']"
                         :items="lineItems"
@@ -519,7 +595,7 @@ function onSearchClear(id: BoardSearchId) {
         <div class="su-page su-page--embedded">
             <div class="su-field">
                 <label class="su-field__label" for="listes-country-vide">{{ t('accounts.personal.fields.country') }}</label>
-                <v-autocomplete
+                <AppAutocomplete
                     id="listes-country-vide"
                     v-model="m['v-autocomplete--vide']"
                     :items="COUNTRIES"
@@ -542,7 +618,7 @@ function onSearchClear(id: BoardSearchId) {
         <div class="su-page su-page--embedded">
             <div class="su-field">
                 <label class="su-field__label" for="listes-country-valeur">{{ t('accounts.personal.fields.country') }}</label>
-                <v-autocomplete
+                <AppAutocomplete
                     id="listes-country-valeur"
                     v-model="m['v-autocomplete--valeur']"
                     :items="COUNTRIES"
@@ -565,7 +641,7 @@ function onSearchClear(id: BoardSearchId) {
         <div class="su-page su-page--embedded">
             <div class="su-field">
                 <label class="su-field__label" for="listes-country-chargement">{{ t('accounts.personal.fields.country') }}</label>
-                <v-autocomplete
+                <AppAutocomplete
                     id="listes-country-chargement"
                     v-model="m['v-autocomplete--chargement']"
                     :items="COUNTRIES"
@@ -589,7 +665,7 @@ function onSearchClear(id: BoardSearchId) {
             <div class="su-field">
                 <label class="su-field__label" for="listes-country-desactive">{{ t('accounts.personal.fields.country') }}</label>
                 <!-- liste pas encore chargée : désactivé pendant le chargement (`countriesLoading && !countries.length`) -->
-                <v-autocomplete
+                <AppAutocomplete
                     id="listes-country-desactive"
                     v-model="m['v-autocomplete--desactive']"
                     :items="NO_COUNTRIES"
@@ -613,7 +689,7 @@ function onSearchClear(id: BoardSearchId) {
             <div class="su-field">
                 <label class="su-field__label" for="listes-country-erreur">{{ t('accounts.personal.fields.country') }}</label>
                 <!-- chargement en échec : liste vide, texte « impossible de charger » -->
-                <v-autocomplete
+                <AppAutocomplete
                     id="listes-country-erreur"
                     v-model="m['v-autocomplete--erreur-chargement']"
                     :items="NO_COUNTRIES"
@@ -717,6 +793,50 @@ function onSearchClear(id: BoardSearchId) {
             float-label
             hide-details="auto"
             @update:model-value="note('app-select--libelle-flottant', 'update:modelValue', $event)"
+        />
+    </BenchCase>
+    <BenchCase id="app-select--libelle-flottant-erreur" :width="272" :value="out('app-select--libelle-flottant-erreur')">
+        <!-- ImportMappingPanel : colonne obligatoire non associée, libellé flottant en rouge -->
+        <AppSelect
+            v-model="m['app-select--libelle-flottant-erreur']"
+            :items="columnItems"
+            :label="`${t('importsPage.fields.operationDate')} *`"
+            float-label
+            hide-details="auto"
+            :error="true"
+            :error-messages="t('importsPage.mapping.errors.operationDateRequired')"
+            @update:model-value="note('app-select--libelle-flottant-erreur', 'update:modelValue', $event)"
+        />
+    </BenchCase>
+    <BenchCase id="app-select--libelle-flottant-desactive" :width="272" :value="out('app-select--libelle-flottant-desactive')">
+        <!-- ImportUploadModal : moyen de paiement inactif tant qu'aucun compte n'est choisi -->
+        <AppSelect
+            v-model="m['app-select--libelle-flottant-desactive']"
+            :items="importPaymentMethodItems"
+            :label="t('importsPage.upload.paymentMethod')"
+            disabled
+            :hint="t('importsPage.upload.paymentMethodHint')"
+            persistent-hint
+            float-label
+            searchable
+            :search-placeholder="t('importsPage.lines.edit.paymentMethodSearch')"
+            @update:model-value="note('app-select--libelle-flottant-desactive', 'update:modelValue', $event)"
+        />
+    </BenchCase>
+    <BenchCase id="app-select--libelle-flottant-recherche" :width="272" :value="out('app-select--libelle-flottant-recherche')">
+        <!-- ImportMappingPanel : « Appliquer un modèle », sans entrée vide : le texte d'aide de la recherche s'affiche -->
+        <AppSelect
+            :model-value="m['app-select--libelle-flottant-recherche']"
+            :items="templateItems"
+            :label="t('importsPage.mapping.applyTemplate')"
+            float-label
+            hide-details
+            searchable
+            :search-placeholder="t('importsPage.upload.templateSearch')"
+            @update:model-value="
+                m['app-select--libelle-flottant-recherche'] = '';
+                note('app-select--libelle-flottant-recherche', 'update:modelValue', $event);
+            "
         />
     </BenchCase>
     <BenchCase id="app-select--recherche" :width="272" :value="out('app-select--recherche')">
@@ -1057,5 +1177,265 @@ function onSearchClear(id: BoardSearchId) {
                 />
             </template>
         </AppBoard>
+    </BenchCase>
+
+    <!-- ── TierPicker : contrepartie (ContractFormModal, VehicleMaintenanceFormModal, RuleFormModal…) ── -->
+    <BenchCase id="tier-picker--vide" :width="272" :value="out('tier-picker--vide')">
+        <div class="su-field">
+            <label class="su-field__label" for="listes-tier-vide">{{ t('contractsPage.form.fields.tier') }}</label>
+            <TierPicker
+                id="listes-tier-vide"
+                v-model="m['tier-picker--vide']"
+                :label="t('contractsPage.form.fields.tier')"
+                :none-label="t('contractsPage.form.noTier')"
+                hide-details="auto"
+                @update:model-value="note('tier-picker--vide', 'update:modelValue', $event)"
+            />
+        </div>
+    </BenchCase>
+    <BenchCase id="tier-picker--valeur" :width="272" :value="out('tier-picker--valeur')">
+        <div class="su-field">
+            <label class="su-field__label" for="listes-tier-valeur">{{ t('assetsPage.maintenances.fields.garage') }}</label>
+            <TierPicker
+                id="listes-tier-valeur"
+                v-model="m['tier-picker--valeur']"
+                :label="t('assetsPage.maintenances.fields.garage')"
+                :none-label="t('assetsPage.maintenances.noGarage')"
+                fallback-label="Swisscom"
+                hide-details="auto"
+                @update:model-value="note('tier-picker--valeur', 'update:modelValue', $event)"
+            />
+        </div>
+    </BenchCase>
+    <BenchCase id="tier-picker--erreur" :width="272" :value="out('tier-picker--erreur')">
+        <div class="su-field">
+            <label class="su-field__label" for="listes-tier-erreur">{{ t('assetsPage.maintenances.fields.garage') }}</label>
+            <TierPicker
+                id="listes-tier-erreur"
+                v-model="m['tier-picker--erreur']"
+                :label="t('assetsPage.maintenances.fields.garage')"
+                :none-label="t('assetsPage.maintenances.noGarage')"
+                hide-details="auto"
+                error
+                :error-messages="t('auth.login.errors.required')"
+                @update:model-value="note('tier-picker--erreur', 'update:modelValue', $event)"
+            />
+        </div>
+    </BenchCase>
+    <BenchCase id="tier-picker--desactive" :width="272" :value="out('tier-picker--desactive')">
+        <div class="su-field">
+            <label class="su-field__label" for="listes-tier-desactive">{{ t('contractsPage.form.fields.tier') }}</label>
+            <TierPicker
+                id="listes-tier-desactive"
+                v-model="m['tier-picker--desactive']"
+                :label="t('contractsPage.form.fields.tier')"
+                fallback-label="Swisscom"
+                hide-details="auto"
+                disabled
+                @update:model-value="note('tier-picker--desactive', 'update:modelValue', $event)"
+            />
+        </div>
+    </BenchCase>
+
+    <!-- ── BankPicker : banque (AccountForm, ImportTemplateFormModal, FamilySharedResources) ── -->
+    <BenchCase id="bank-picker--vide" :width="272" :value="out('bank-picker--vide')">
+        <div class="su-field">
+            <label class="su-field__label" for="listes-bank-vide">{{ t('comptesPage.form.fields.bank') }}</label>
+            <BankPicker
+                id="listes-bank-vide"
+                v-model="m['bank-picker--vide']"
+                :label="t('comptesPage.form.fields.bank')"
+                :none-label="t('comptesPage.form.noBank')"
+                :placeholder="t('comptesPage.form.bankPlaceholder')"
+                @update:model-value="note('bank-picker--vide', 'update:modelValue', $event)"
+            />
+        </div>
+    </BenchCase>
+    <BenchCase id="bank-picker--sous-titre" :width="272" :value="out('bank-picker--sous-titre')">
+        <div class="su-field">
+            <label class="su-field__label" for="listes-bank-sous-titre">{{ t('comptesPage.form.fields.bank') }}</label>
+            <BankPicker
+                id="listes-bank-sous-titre"
+                v-model="m['bank-picker--sous-titre']"
+                :label="t('comptesPage.form.fields.bank')"
+                :none-label="t('comptesPage.form.noBank')"
+                :placeholder="t('comptesPage.form.bankPlaceholder')"
+                @update:model-value="note('bank-picker--sous-titre', 'update:modelValue', $event)"
+            />
+        </div>
+    </BenchCase>
+    <BenchCase id="bank-picker--mes-banques" :width="272" :value="out('bank-picker--mes-banques')">
+        <BankPicker
+            v-model="m['bank-picker--mes-banques']"
+            :label="t('importsPage.templateForm.fields.bank')"
+            :show-registry="false"
+            :none-label="t('importsPage.templateForm.noBank')"
+            :hint="t('importsPage.templateForm.bankHint')"
+            persistent-hint
+            hide-details="auto"
+            @update:model-value="note('bank-picker--mes-banques', 'update:modelValue', $event)"
+        />
+    </BenchCase>
+    <BenchCase id="bank-picker--erreur" :width="272" :value="out('bank-picker--erreur')">
+        <div class="su-field">
+            <label class="su-field__label" for="listes-bank-erreur">{{ t('comptesPage.form.fields.bank') }}</label>
+            <BankPicker
+                id="listes-bank-erreur"
+                v-model="m['bank-picker--erreur']"
+                :label="t('comptesPage.form.fields.bank')"
+                :allow-none="false"
+                :none-label="t('comptesPage.form.noBank')"
+                :placeholder="t('comptesPage.form.bankPlaceholder')"
+                :error-messages="t('comptesPage.form.errors.bankRequired')"
+                :hint="t('comptesPage.form.bankRequiredHint')"
+                @update:model-value="note('bank-picker--erreur', 'update:modelValue', $event)"
+            />
+        </div>
+    </BenchCase>
+    <BenchCase id="bank-picker--desactive" :width="272" :value="out('bank-picker--desactive')">
+        <BankPicker
+            v-model="m['bank-picker--desactive']"
+            :label="t('familyPage.shared.bank')"
+            :show-my-banks="false"
+            :allow-none="false"
+            hide-details
+            disabled
+            @update:model-value="note('bank-picker--desactive', 'update:modelValue', $event)"
+        />
+    </BenchCase>
+
+    <!-- ── InstrumentPicker : instrument d'une opération (OperationFormModal) ── -->
+    <BenchCase id="instrument-picker--vide" :width="272" :value="out('instrument-picker--vide')">
+        <div class="su-field">
+            <label class="su-field__label" for="listes-instrument-vide">{{ t('investmentsPage.operationForm.fields.instrument') }}</label>
+            <InstrumentPicker
+                id="listes-instrument-vide"
+                v-model="m['instrument-picker--vide']"
+                :label="t('investmentsPage.operationForm.fields.instrument')"
+                default-currency="CHF"
+                @update:model-value="note('instrument-picker--vide', 'update:modelValue', $event)"
+                @created="note('instrument-picker--vide', 'created', $event.publicId)"
+            />
+        </div>
+    </BenchCase>
+    <BenchCase id="instrument-picker--valeur" :width="272" :value="out('instrument-picker--valeur')">
+        <div class="su-field">
+            <label class="su-field__label" for="listes-instrument-valeur">{{ t('investmentsPage.operationForm.fields.instrument') }}</label>
+            <InstrumentPicker
+                id="listes-instrument-valeur"
+                v-model="m['instrument-picker--valeur']"
+                :label="t('investmentsPage.operationForm.fields.instrument')"
+                fallback-label="NESN · Nestlé"
+                default-currency="CHF"
+                @update:model-value="note('instrument-picker--valeur', 'update:modelValue', $event)"
+                @created="note('instrument-picker--valeur', 'created', $event.publicId)"
+            />
+        </div>
+    </BenchCase>
+    <BenchCase id="instrument-picker--erreur" :width="272" :value="out('instrument-picker--erreur')">
+        <div class="su-field">
+            <label class="su-field__label" for="listes-instrument-erreur">{{ t('investmentsPage.operationForm.fields.instrument') }}</label>
+            <InstrumentPicker
+                id="listes-instrument-erreur"
+                v-model="m['instrument-picker--erreur']"
+                :label="t('investmentsPage.operationForm.fields.instrument')"
+                :error-messages="t('investmentsPage.errors.instrumentRequired')"
+                default-currency="CHF"
+                @update:model-value="note('instrument-picker--erreur', 'update:modelValue', $event)"
+            />
+        </div>
+    </BenchCase>
+    <BenchCase id="instrument-picker--desactive" :width="272" :value="out('instrument-picker--desactive')">
+        <div class="su-field">
+            <label class="su-field__label" for="listes-instrument-desactive">{{
+                t('investmentsPage.operationForm.fields.instrument')
+            }}</label>
+            <InstrumentPicker
+                id="listes-instrument-desactive"
+                v-model="m['instrument-picker--desactive']"
+                :label="t('investmentsPage.operationForm.fields.instrument')"
+                fallback-label="NESN · Nestlé"
+                disabled
+                @update:model-value="note('instrument-picker--desactive', 'update:modelValue', $event)"
+            />
+        </div>
+    </BenchCase>
+
+    <!-- ── listes dans une vraie modale (AppModalBase → v-dialog persistante, plein écran sur téléphone) ── -->
+    <BenchCase id="modale--listes" :width="272" :value="out('modale--listes')">
+        <button type="button" class="su-btn su-btn--ink" @click="setModalOpen(true)">{{ t('contractsPage.form.createTitle') }}</button>
+        <AppModalBase
+            :model-value="m['modale--listes'].ouverte"
+            :title="t('contractsPage.form.createTitle')"
+            :subtitle="t('contractsPage.form.subtitle')"
+            :max-width="640"
+            :height="820"
+            scrollable
+            mobile-layout="fullscreen"
+            @update:model-value="setModalOpen"
+        >
+            <div class="su-field">
+                <label class="su-field__label" for="listes-modale-depenses">{{ t('contractsPage.form.fields.expenses') }}</label>
+                <AppSelectField
+                    id="listes-modale-depenses"
+                    v-model="m['modale--listes'].depenses"
+                    :items="expenseItems"
+                    multiple
+                    chips
+                    closable-chips
+                    :placeholder="t('contractsPage.form.noExpense')"
+                    color="primary"
+                    variant="outlined"
+                    hide-details
+                    @update:model-value="note('modale--listes', 'depenses', $event)"
+                />
+                <p class="text-caption mb-0 mt-1">{{ t('contractsPage.form.expensesHint') }}</p>
+            </div>
+            <div class="su-field mt-4">
+                <label class="su-field__label" for="listes-modale-categorie">{{ t('transactionsPage.form.fields.category') }}</label>
+                <AppSelect
+                    id="listes-modale-categorie"
+                    v-model="m['modale--listes'].categorie"
+                    :items="categoryItems"
+                    :label="t('transactionsPage.form.fields.category')"
+                    hide-details="auto"
+                    searchable
+                    :search-placeholder="t('transactionsPage.form.categorySearchPlaceholder')"
+                    :no-results-label="t('transactionsPage.form.categoryNoResults')"
+                    @update:model-value="note('modale--listes', 'categorie', $event)"
+                />
+            </div>
+            <div class="su-field mt-4">
+                <label class="su-field__label" for="listes-modale-pays">{{ t('accounts.personal.fields.country') }}</label>
+                <AppAutocomplete
+                    id="listes-modale-pays"
+                    v-model="m['modale--listes'].pays"
+                    :items="COUNTRIES"
+                    item-title="name"
+                    item-value="id"
+                    color="primary"
+                    variant="outlined"
+                    hide-details
+                    clearable
+                    auto-select-first
+                    :no-data-text="t('accounts.personal.noCountries')"
+                    @update:model-value="note('modale--listes', 'pays', $event)"
+                />
+            </div>
+            <div class="su-field mt-4">
+                <label class="su-field__label" for="listes-modale-tiers">{{ t('contractsPage.form.fields.tier') }}</label>
+                <TierPicker
+                    id="listes-modale-tiers"
+                    v-model="m['modale--listes'].tiers"
+                    :label="t('contractsPage.form.fields.tier')"
+                    :none-label="t('contractsPage.form.noTier')"
+                    hide-details="auto"
+                    @update:model-value="note('modale--listes', 'tiers', $event)"
+                />
+            </div>
+            <template #footer="{ close }">
+                <button type="button" class="su-btn" @click="close">{{ t('common.cancel') }}</button>
+            </template>
+        </AppModalBase>
     </BenchCase>
 </template>

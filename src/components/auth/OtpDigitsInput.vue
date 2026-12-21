@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -100,7 +101,7 @@ function onPaste(event: ClipboardEvent) {
         :aria-labelledby="labelledby"
         @paste="onPaste"
     >
-        <VTextField
+        <AppTextField
             v-for="(_, i) in digits"
             :key="i"
             :ref="(el) => setInputRef(el, i)"

@@ -1,0 +1,169 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine" [expanded]
+        - list:
+          - listitem:
+            - link "Vue d’ensemble":
+              - /url: /app/patrimoine
+          - listitem:
+            - link "Actifs":
+              - /url: /app/patrimoine/actifs
+          - listitem:
+            - link "Placements":
+              - /url: /app/patrimoine/placements
+          - listitem:
+            - link "Immobilier":
+              - /url: /app/patrimoine/immobilier
+          - listitem:
+            - link "Dettes":
+              - /url: /app/patrimoine/dettes
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Patrimoine" [level=1]
+  - button "Actualiser":
+    - img
+    - text: ""
+  - paragraph: Comptes, actifs, placements et passifs en un seul chiffre
+  - paragraph: /Patrimoine net · au \d+ déc\. \d+/
+  - paragraph: /\d+’\d+\.\d+ CHF/
+  - paragraph: /\+1’\d+\.\d+ CHF depuis le 1 nov\. \d+/
+  - group "Chiffres clés du patrimoine":
+    - paragraph: Comptes
+    - paragraph: /\d+’\d+\.\d+ CHF/
+    - paragraph: Actifs
+    - paragraph: /\d+’\d+\.\d+ CHF/
+    - paragraph: Passifs
+    - paragraph: /−\d+’\d+\.\d+ CHF/
+    - paragraph: Placements
+    - paragraph: /3’\d+\.\d+ CHF/
+  - region "Patrimoine du foyer":
+    - paragraph: Patrimoine du foyer
+    - paragraph: /\d+\.\d+ CHF CHF/
+    - paragraph: Compté une fois, identique pour chaque membre. Absent de votre patrimoine personnel.
+  - heading "Répartition" [level=2]
+  - paragraph: Comptes, actifs, placements et passifs
+  - img "Répartition du patrimoine"
+  - list:
+    - listitem: /Comptes \d+,\d+ %/
+    - listitem: /Actifs \d+,\d+ %/
+    - listitem: /Placements \d+,\d+ %/
+    - listitem: /Passifs \d+,\d+ %/
+  - heading "Actifs par type" [level=3]
+  - list:
+    - listitem: /Véhicule × 1 \d+’\d+\.\d+ CHF/
+    - listitem: /Immobilier × 1 \d+’\d+\.\d+ CHF/
+    - listitem: /Épargne × 1 \d+’\d+\.\d+ CHF/
+  - paragraph:
+    - link "Tous les actifs →":
+      - /url: /app/patrimoine/actifs
+    - link "Immobilier →":
+      - /url: /app/patrimoine/immobilier
+  - heading "Passifs par type" [level=3]
+  - list:
+    - listitem: /Hypothèque × 1 −\d+’\d+\.\d+ CHF/
+    - listitem: /Leasing × 1 −6’\d+\.\d+ CHF/
+  - paragraph:
+    - link "Tous les passifs →":
+      - /url: /app/patrimoine/dettes
+  - heading "Comptes par type" [level=3]
+  - list:
+    - listitem: /Courant × 1 4’\d+\.\d+ CHF/
+    - listitem: /Épargne × 1 \d+’\d+\.\d+ CHF/
+    - listitem: /Espèces × 1 \d+\.\d+ CHF/
+  - paragraph:
+    - link "Tous les comptes →":
+      - /url: /app/finances/comptes
+    - link "Placements →":
+      - /url: /app/patrimoine/placements
+  - heading "Dettes partagées" [level=2]
+  - link "Tout voir →":
+    - /url: /app/patrimoine/dettes/amis
+  - text: /On me doit \+\d+\.\d+ CHF Je dois \d+\.\d+ CHF/
+  - heading "Évolution" [level=2]
+  - button "Photographier maintenant":
+    - img
+    - text: ""
+  - 'img /Patrimoine net : \d+’\d+\.\d+ CHF en juil\. \d+, \d+’\d+\.\d+ CHF en déc\. \d+\./': /\d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF juil\. \d+ sept\. \d+ nov\. \d+ aujourd’hui/
+  - group:
+    - text: Voir les données du graphique
+    - table "Courbe d’évolution du patrimoine net":
+      - caption: Courbe d’évolution du patrimoine net
+      - rowgroup:
+        - row "Mois Patrimoine net":
+          - columnheader "Mois"
+          - columnheader "Patrimoine net"
+      - rowgroup:
+        - row /juil\. \d+ \d+’\d+\.\d+ CHF/:
+          - rowheader /juil\. \d+/
+          - cell /\d+’\d+\.\d+ CHF/
+        - row /août \d+ \d+’\d+\.\d+ CHF/:
+          - rowheader /août \d+/
+          - cell /\d+’\d+\.\d+ CHF/
+        - row /sept\. \d+ \d+’\d+\.\d+ CHF/:
+          - rowheader /sept\. \d+/
+          - cell /\d+’\d+\.\d+ CHF/
+        - row /oct\. \d+ \d+’\d+\.\d+ CHF/:
+          - rowheader /oct\. \d+/
+          - cell /\d+’\d+\.\d+ CHF/
+        - row /nov\. \d+ \d+’\d+\.\d+ CHF/:
+          - rowheader /nov\. \d+/
+          - cell /\d+’\d+\.\d+ CHF/
+        - row /déc\. \d+ \d+’\d+\.\d+ CHF/:
+          - rowheader /déc\. \d+/
+          - cell /\d+’\d+\.\d+ CHF/
+  - paragraph: Un snapshot est recalculé chaque jour pour le mois en cours.
+  - heading "Dernier snapshot" [level=2]
+  - paragraph: /Mois du 1 déc\. \d+/
+  - text: /Revenus du mois \+6’\d+\.\d+ CHF Dépenses du mois −2’\d+\.\d+ CHF Taux d’épargne \d+ %/
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

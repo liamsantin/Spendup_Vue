@@ -6,6 +6,7 @@ import { Form } from 'vee-validate';
 import AuthPasswordField from '@/components/auth/AuthPasswordField.vue';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -54,7 +55,7 @@ function validate(_values: Record<string, unknown>, { setErrors }: { setErrors: 
                     <span class="auth-label-sep"> / </span>
                     <span :class="{ 'text-primary': identifierTrimmed.includes('@') }">{{ t('auth.login.email') }}</span>
                 </label>
-                <VTextField
+                <AppTextField
                     :id="`${fieldId}-username`"
                     v-model="identifier"
                     :rules="identifierRules"

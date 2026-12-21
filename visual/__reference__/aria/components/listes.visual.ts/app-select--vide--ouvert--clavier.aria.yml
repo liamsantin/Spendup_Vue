@@ -1,0 +1,407 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - heading "Banc visuel — ListesBench" [level=1]
+  - region "v-select--puces-vide":
+    - heading "v-select--puces-vide" [level=2]
+    - text: Comptes
+    - combobox:
+      - combobox "Comptes"
+    - status "v-select--puces-vide — valeur": "{\"valeur\":[],\"evenements\":[]}"
+  - region "v-select--puces-une":
+    - heading "v-select--puces-une" [level=2]
+    - text: Comptes
+    - combobox:
+      - text: Compte courant
+      - button "Fermer"
+      - combobox "Comptes": Compte courant
+    - status "v-select--puces-une — valeur": "{\"valeur\":[\"cpt-courant\"],\"evenements\":[]}"
+  - region "v-select--puces-plusieurs":
+    - heading "v-select--puces-plusieurs" [level=2]
+    - text: Comptes
+    - combobox:
+      - text: Compte courant
+      - button "Fermer"
+      - text: Compte épargne
+      - button "Fermer"
+      - text: Compte joint
+      - button "Fermer"
+      - text: Pilier 3a
+      - button "Fermer"
+      - combobox "Comptes": Compte courant, Compte épargne, Compte joint, Pilier 3a
+    - status "v-select--puces-plusieurs — valeur": "{\"valeur\":[\"cpt-courant\",\"cpt-epargne\",\"cpt-joint\",\"cpt-3a\"],\"evenements\":[]}"
+  - region "v-select--puces-desactive":
+    - heading "v-select--puces-desactive" [level=2]
+    - text: Comptes
+    - combobox:
+      - text: Compte courant Compte joint
+      - combobox "Comptes" [disabled]: Compte courant, Compte joint
+    - status "v-select--puces-desactive — valeur": "{\"valeur\":[\"cpt-courant\",\"cpt-joint\"],\"evenements\":[]}"
+  - region "v-select--puces-modale":
+    - heading "v-select--puces-modale" [level=2]
+    - text: Charges liées
+    - combobox:
+      - text: /Loyer · 1’\d+\.\d+ CHF/
+      - button "Fermer"
+      - text: /Abonnement Swisscom · \d+\.\d+ CHF/
+      - button "Fermer"
+      - combobox "Charges liées": /Loyer · 1’\d+\.\d+ CHF, Abonnement Swisscom · \d+\.\d+ CHF/
+    - paragraph: L’argent du contrat reste dans ses charges récurrentes. Une charge n’a qu’un contrat.
+    - status "v-select--puces-modale — valeur": "{\"valeur\":[\"exp-loyer\",\"exp-swisscom\"],\"evenements\":[]}"
+  - region "v-select--libelle-vide":
+    - heading "v-select--libelle-vide" [level=2]
+    - combobox:
+      - text: Paiement à rapprocher
+      - combobox "Paiement à rapprocher"
+    - status "v-select--libelle-vide — valeur": "{\"valeur\":null,\"evenements\":[]}"
+  - region "v-select--libelle-valeur":
+    - heading "v-select--libelle-valeur" [level=2]
+    - combobox:
+      - text: /Acompte ICC · \d+\.\d+\.\d+ · CHF 2’\d+\.\d+/
+      - combobox "Paiement à rapprocher": /Acompte ICC · \d+\.\d+\.\d+ · CHF 2’\d+\.\d+/
+      - button "Vider Paiement à rapprocher"
+      - text: Paiement à rapprocher
+    - status "v-select--libelle-valeur — valeur": "{\"valeur\":\"tx-icc-1\",\"evenements\":[]}"
+  - region "v-select--sans-libelle":
+    - heading "v-select--sans-libelle" [level=2]
+    - text: Document
+    - combobox:
+      - text: Décision de taxation
+      - combobox "Document": Décision de taxation
+    - status "v-select--sans-libelle — valeur": "{\"valeur\":\"assessment\",\"evenements\":[]}"
+  - region "v-select--effacable-vide":
+    - heading "v-select--effacable-vide" [level=2]
+    - text: Fichier reçu
+    - combobox:
+      - combobox "Fichier reçu"
+    - status "v-select--effacable-vide — valeur": "{\"valeur\":null,\"evenements\":[]}"
+  - region "v-select--effacable-valeur":
+    - heading "v-select--effacable-valeur" [level=2]
+    - text: Fichier reçu
+    - combobox:
+      - text: /Décision de taxation \d+\.pdf/
+      - combobox "Fichier reçu": /Décision de taxation \d+\.pdf/
+      - button "Vider"
+    - status "v-select--effacable-valeur — valeur": "{\"valeur\":\"fic-decision\",\"evenements\":[]}"
+  - region "v-select--liste-longue":
+    - heading "v-select--liste-longue" [level=2]
+    - text: Ligne
+    - combobox:
+      - text: /\d+ · Cotisations 3e pilier A/
+      - combobox "Ligne": /\d+ · Cotisations 3e pilier A/
+    - status "v-select--liste-longue — valeur": "/\\{\"valeur\":\"\\d+\",\"evenements\":\\[\\]\\}/"
+  - region "v-autocomplete--vide":
+    - heading "v-autocomplete--vide" [level=2]
+    - text: Pays
+    - combobox:
+      - combobox "Pays"
+    - status "v-autocomplete--vide — valeur": "{\"valeur\":null,\"evenements\":[]}"
+  - region "v-autocomplete--valeur":
+    - heading "v-autocomplete--valeur" [level=2]
+    - text: Pays
+    - combobox:
+      - text: Suisse
+      - combobox "Pays"
+      - button "Vider"
+    - status "v-autocomplete--valeur — valeur": "/\\{\"valeur\":\\d+,\"evenements\":\\[\\]\\}/"
+  - region "v-autocomplete--chargement":
+    - heading "v-autocomplete--chargement" [level=2]
+    - text: Pays
+    - combobox:
+      - progressbar
+      - text: Suisse
+      - combobox "Pays"
+      - button "Vider"
+    - status "v-autocomplete--chargement — valeur": "/\\{\"valeur\":\\d+,\"evenements\":\\[\\]\\}/"
+  - region "v-autocomplete--desactive":
+    - heading "v-autocomplete--desactive" [level=2]
+    - text: Pays
+    - combobox:
+      - progressbar
+      - combobox "Pays" [disabled]
+    - status "v-autocomplete--desactive — valeur": "{\"valeur\":null,\"evenements\":[]}"
+  - region "v-autocomplete--erreur-chargement":
+    - heading "v-autocomplete--erreur-chargement" [level=2]
+    - text: Pays
+    - combobox:
+      - combobox "Pays"
+    - status "v-autocomplete--erreur-chargement — valeur": "{\"valeur\":null,\"evenements\":[]}"
+  - region "app-select--vide":
+    - heading "app-select--vide" [level=2]
+    - text: Type
+    - combobox "Type" [expanded]
+    - status "app-select--vide — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-select--valeur":
+    - heading "app-select--valeur" [level=2]
+    - text: Type Type
+    - combobox "Type": Véhicule
+    - status "app-select--valeur — valeur": "{\"valeur\":\"vehicule\",\"evenements\":[]}"
+  - region "app-select--desactive":
+    - heading "app-select--desactive" [level=2]
+    - text: Devise Devise
+    - combobox "Devise" [disabled] [required]: CHF
+    - text: La devise ne peut plus être modifiée après la création du compte.
+    - status "app-select--desactive — valeur": "{\"valeur\":\"CHF\",\"evenements\":[]}"
+  - region "app-select--erreur":
+    - heading "app-select--erreur" [level=2]
+    - text: Compte
+    - combobox "Compte" [invalid]
+    - text: Choisissez un compte.
+    - status "app-select--erreur — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-select--aide":
+    - heading "app-select--aide" [level=2]
+    - text: Compte de référence Compte de référence
+    - combobox "Compte de référence": Compte courant
+    - text: Le solde projeté ne tient compte que de ce compte.
+    - status "app-select--aide — valeur": "{\"valeur\":\"cpt-courant\",\"evenements\":[]}"
+  - region "app-select--libelle-flottant":
+    - heading "app-select--libelle-flottant" [level=2]
+    - text: Sur
+    - combobox "Sur": Dépenses
+    - status "app-select--libelle-flottant — valeur": "{\"valeur\":\"debit\",\"evenements\":[]}"
+  - region "app-select--libelle-flottant-erreur":
+    - heading "app-select--libelle-flottant-erreur" [level=2]
+    - text: Date d’opération *
+    - combobox "Date d’opération *" [invalid]: Aucune colonne
+    - text: Associez la colonne de date d’opération.
+    - status "app-select--libelle-flottant-erreur — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-select--libelle-flottant-desactive":
+    - heading "app-select--libelle-flottant-desactive" [level=2]
+    - text: Moyen de paiement par défaut
+    - combobox "Moyen de paiement par défaut" [disabled]: Aucun
+    - text: Optionnel. Posé sur les lignes dont le fichier n’indique aucun moyen (ex. relevé de carte).
+    - status "app-select--libelle-flottant-desactive — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-select--libelle-flottant-recherche":
+    - heading "app-select--libelle-flottant-recherche" [level=2]
+    - text: Appliquer un modèle
+    - combobox "Appliquer un modèle"
+    - status "app-select--libelle-flottant-recherche — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-select--recherche":
+    - heading "app-select--recherche" [level=2]
+    - text: Ma catégorie
+    - combobox "Ma catégorie": Aucune
+    - status "app-select--recherche — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-select--aucun-resultat":
+    - heading "app-select--aucun-resultat" [level=2]
+    - text: Récurrence
+    - combobox "Récurrence": Aucune
+    - status "app-select--aucun-resultat — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-select--creation-budget":
+    - heading "app-select--creation-budget" [level=2]
+    - text: Catégorie
+    - combobox "Catégorie": Toutes les catégories
+    - status "app-select--creation-budget — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-select--sans-libelle":
+    - heading "app-select--sans-libelle" [level=2]
+    - text: Devise
+    - combobox "Devise": CHF
+    - status "app-select--sans-libelle — valeur": "{\"valeur\":\"CHF\",\"evenements\":[]}"
+  - region "app-select--texte-long":
+    - heading "app-select--texte-long" [level=2]
+    - text: Compte Compte
+    - combobox "Compte": Compte épargne logement — Banque Cantonale Vaudoise
+    - status "app-select--texte-long — valeur": "{\"valeur\":\"cpt-bcv-logement\",\"evenements\":[]}"
+  - region "app-select--filtre-tous":
+    - heading "app-select--filtre-tous" [level=2]
+    - combobox "Compte": Tous les comptes
+    - status "app-select--filtre-tous — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-dropdown-filter--defaut":
+    - heading "app-dropdown-filter--defaut" [level=2]
+    - button "Filtrer":
+      - img
+      - text: ""
+    - status "app-dropdown-filter--defaut — valeur": "{\"valeur\":{\"periode\":\"\",\"categorie\":\"\"},\"evenements\":[]}"
+  - region "app-dropdown-filter--compteur":
+    - heading "app-dropdown-filter--compteur" [level=2]
+    - button "Filtrer 2":
+      - img
+      - text: ""
+    - status "app-dropdown-filter--compteur — valeur": "{\"valeur\":{\"periode\":\"mensuel\",\"categorie\":\"cat-loisirs\"},\"evenements\":[]}"
+  - region "app-dropdown-filter--icone":
+    - heading "app-dropdown-filter--icone" [level=2]
+    - button "Compte":
+      - img
+      - text: ""
+    - status "app-dropdown-filter--icone — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-dropdown-filter--plateau":
+    - heading "app-dropdown-filter--plateau" [level=2]
+    - button "En revue 1"
+    - button "Compte"
+    - status "app-dropdown-filter--plateau — valeur": "{\"valeur\":{\"statut\":\"aValider\",\"compte\":\"\"},\"evenements\":[]}"
+  - region "app-dropdown-filter--panneau":
+    - heading "app-dropdown-filter--panneau" [level=2]
+    - button "Filtres 1":
+      - img
+      - text: ""
+    - status "app-dropdown-filter--panneau — valeur": "{\"valeur\":{\"compte\":\"cpt-courant\",\"categorie\":\"\",\"periode\":\"\"},\"evenements\":[]}"
+  - region "app-choice-list--courte-tous":
+    - heading "app-choice-list--courte-tous" [level=2]
+    - listbox "Statut":
+      - option "Tous les statuts" [selected]:
+        - text: ""
+        - img
+      - option "Colonnes à associer"
+      - option "En revue"
+      - option "Validé"
+      - option "Annulé"
+    - status "app-choice-list--courte-tous — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-choice-list--courte-choix":
+    - heading "app-choice-list--courte-choix" [level=2]
+    - listbox "Statut":
+      - option "Tous les statuts"
+      - option "Colonnes à associer"
+      - option "En revue" [selected]:
+        - text: ""
+        - img
+      - option "Validé"
+      - option "Annulé"
+    - status "app-choice-list--courte-choix — valeur": "{\"valeur\":\"aValider\",\"evenements\":[]}"
+  - region "app-choice-list--longue":
+    - heading "app-choice-list--longue" [level=2]
+    - listbox "Rôle":
+      - option "Tous les rôles"
+      - option "Contact personnel"
+      - option "Banque" [selected]:
+        - text: ""
+        - img
+      - option "Assurance"
+      - option "Employeur"
+      - option "Bailleur"
+      - option "Service"
+      - option "Fournisseur"
+      - option "Administration"
+      - option "Médecin"
+      - option "Prêteur"
+      - option "Emprunteur"
+      - option "Autre"
+    - status "app-choice-list--longue — valeur": "{\"valeur\":\"banque\",\"evenements\":[]}"
+  - region "app-board-search--vide":
+    - heading "app-board-search--vide" [level=2]
+    - img
+    - searchbox "Rechercher un contrat, un fournisseur, un numéro"
+    - status "app-board-search--vide — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-board-search--valeur":
+    - heading "app-board-search--valeur" [level=2]
+    - img
+    - searchbox "Rechercher un contrat, un fournisseur, un numéro": Swisscom
+    - button "Effacer la recherche":
+      - img
+    - status "app-board-search--valeur — valeur": "{\"valeur\":\"Swisscom\",\"evenements\":[]}"
+  - region "app-board-search--telephone":
+    - heading "app-board-search--telephone" [level=2]
+    - img
+    - searchbox "Rechercher…"
+    - status "app-board-search--telephone — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "app-board-search--telephone-valeur":
+    - heading "app-board-search--telephone-valeur" [level=2]
+    - img
+    - searchbox "Rechercher…": Swisscom
+    - button "Effacer la recherche":
+      - img
+    - status "app-board-search--telephone-valeur — valeur": "{\"valeur\":\"Swisscom\",\"evenements\":[]}"
+  - region "tier-picker--vide":
+    - heading "tier-picker--vide" [level=2]
+    - text: Fournisseur
+    - button "Fournisseur":
+      - text: Aucun fournisseur
+      - img
+    - status "tier-picker--vide — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "tier-picker--valeur":
+    - heading "tier-picker--valeur" [level=2]
+    - text: Garage
+    - button "Garage":
+      - text: Swisscom
+      - img
+    - status "tier-picker--valeur — valeur": "{\"valeur\":\"TIERSWC\",\"evenements\":[]}"
+  - region "tier-picker--erreur":
+    - heading "tier-picker--erreur" [level=2]
+    - text: Garage
+    - button "Garage":
+      - text: Aucun garage
+      - img
+    - text: Champ requis.
+    - status "tier-picker--erreur — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "tier-picker--desactive":
+    - heading "tier-picker--desactive" [level=2]
+    - text: Fournisseur
+    - button "Fournisseur" [disabled]:
+      - text: Swisscom
+      - img
+    - status "tier-picker--desactive — valeur": "{\"valeur\":\"TIERSWC\",\"evenements\":[]}"
+  - region "bank-picker--vide":
+    - heading "bank-picker--vide" [level=2]
+    - text: Banque
+    - button "Banque":
+      - text: Aucune
+      - img
+    - status "bank-picker--vide — valeur": "{\"valeur\":null,\"evenements\":[]}"
+  - region "bank-picker--sous-titre":
+    - heading "bank-picker--sous-titre" [level=2]
+    - text: Banque
+    - button "Banque":
+      - text: Mon UBS UBS Switzerland AG
+      - img
+    - status "bank-picker--sous-titre — valeur": "/\\{\"valeur\":\\{\"kind\":\"tier\",\"tierPublicId\":\"TIERUBS\",\"name\":\"Mon UBS\",\"bankPublicId\":\"bank-\\d+\",\"bankName\":\"UBS Switzerland AG\"\\},\"evenements\":\\[\\]\\}/"
+  - region "bank-picker--mes-banques":
+    - heading "bank-picker--mes-banques" [level=2]
+    - button "Banque":
+      - text: Aucune
+      - img
+    - text: "Optionnel : une de vos banques. Le modèle sera proposé en premier pour ses comptes."
+    - status "bank-picker--mes-banques — valeur": "{\"valeur\":null,\"evenements\":[]}"
+  - region "bank-picker--erreur":
+    - heading "bank-picker--erreur" [level=2]
+    - text: Banque
+    - button "Banque":
+      - text: Choisir une banque
+      - img
+    - text: "Une banque est obligatoire pour un compte courant ou d’épargne : choisissez-la, ou saisissez un IBAN suisse."
+    - status "bank-picker--erreur — valeur": "{\"valeur\":null,\"evenements\":[]}"
+  - region "bank-picker--desactive":
+    - heading "bank-picker--desactive" [level=2]
+    - button "Banque" [disabled]:
+      - text: Mon UBS UBS Switzerland AG
+      - img
+    - status "bank-picker--desactive — valeur": "/\\{\"valeur\":\\{\"kind\":\"tier\",\"tierPublicId\":\"TIERUBS\",\"name\":\"Mon UBS\",\"bankPublicId\":\"bank-\\d+\",\"bankName\":\"UBS Switzerland AG\"\\},\"evenements\":\\[\\]\\}/"
+  - region "instrument-picker--vide":
+    - heading "instrument-picker--vide" [level=2]
+    - text: ""
+    - button "Instrument":
+      - text: Choisir un instrument
+      - img
+    - status "instrument-picker--vide — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "instrument-picker--valeur":
+    - heading "instrument-picker--valeur" [level=2]
+    - text: ""
+    - button "Instrument":
+      - text: NESN · Nestlé
+      - img
+    - status "instrument-picker--valeur — valeur": "{\"valeur\":\"INSNESN\",\"evenements\":[]}"
+  - region "instrument-picker--erreur":
+    - heading "instrument-picker--erreur" [level=2]
+    - text: ""
+    - button "Instrument":
+      - text: Choisir un instrument
+      - img
+    - text: Choisissez un instrument.
+    - status "instrument-picker--erreur — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
+  - region "instrument-picker--desactive":
+    - heading "instrument-picker--desactive" [level=2]
+    - text: ""
+    - button "Instrument" [disabled]:
+      - text: NESN · Nestlé
+      - img
+    - status "instrument-picker--desactive — valeur": "{\"valeur\":\"INSNESN\",\"evenements\":[]}"
+  - region "modale--listes":
+    - heading "modale--listes" [level=2]
+    - button "Nouveau contrat"
+    - status "modale--listes — valeur": "/\\{\"valeur\":\\{\"ouverte\":false,\"depenses\":\\[\"exp-loyer\"\\],\"categorie\":\"\",\"pays\":\\d+,\"tiers\":\"\"\\},\"evenements\":\\[\\]\\}/"
+- status
+- alert
+- listbox "Type":
+  - option "Véhicule"
+  - option "Immobilier"
+  - option "Crypto"
+  - option "Objet de valeur"
+  - option "Épargne"
+  - option "Autre"

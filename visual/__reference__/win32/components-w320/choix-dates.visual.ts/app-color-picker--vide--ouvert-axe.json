@@ -1,0 +1,12 @@
+[
+ {
+  "id": "aria-conditional-attr",
+  "impact": "serious",
+  "nodes": 1
+ },
+ {
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "nodes": 16
+ }
+]

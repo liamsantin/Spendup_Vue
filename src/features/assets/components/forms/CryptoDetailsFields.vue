@@ -10,6 +10,7 @@ import { useI18n } from 'vue-i18n';
 import type { CryptoFormFields } from '@/features/assets/payload';
 import AssetFormRow from '@/features/assets/components/forms/AssetFormRow.vue';
 import type { AssetFieldErrors } from '@/features/assets/components/forms/asset-form-errors';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -31,7 +32,7 @@ function onSymbolInput(value: string) {
 
 <template>
     <AssetFormRow :label="t('assetsPage.form.fields.cryptoName')" for-id="asset-crypto-name" required>
-        <v-text-field
+        <AppTextField
             id="asset-crypto-name"
             v-model="fields.name"
             color="primary"
@@ -42,7 +43,7 @@ function onSymbolInput(value: string) {
         />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.symbol')" for-id="asset-crypto-symbol" required>
-        <v-text-field
+        <AppTextField
             id="asset-crypto-symbol"
             :model-value="fields.symbol"
             maxlength="20"
@@ -55,7 +56,7 @@ function onSymbolInput(value: string) {
         />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.quantity')" for-id="asset-crypto-quantity" required>
-        <v-text-field
+        <AppTextField
             id="asset-crypto-quantity"
             v-model="fields.quantity"
             inputmode="decimal"
@@ -67,7 +68,7 @@ function onSymbolInput(value: string) {
         />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.averagePurchasePrice')" for-id="asset-crypto-average">
-        <v-text-field
+        <AppTextField
             id="asset-crypto-average"
             v-model="fields.averagePurchasePrice"
             type="number"
@@ -82,9 +83,9 @@ function onSymbolInput(value: string) {
         />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.platform')" for-id="asset-crypto-platform">
-        <v-text-field id="asset-crypto-platform" v-model="fields.platform" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-crypto-platform" v-model="fields.platform" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.walletAddress')" for-id="asset-crypto-wallet">
-        <v-text-field id="asset-crypto-wallet" v-model="fields.walletAddress" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-crypto-wallet" v-model="fields.walletAddress" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
 </template>

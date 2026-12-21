@@ -1,0 +1,4 @@
+- link "Démo":
+  - /url: /demo
+- link "Créer un compte":
+  - /url: /auth?tab=register

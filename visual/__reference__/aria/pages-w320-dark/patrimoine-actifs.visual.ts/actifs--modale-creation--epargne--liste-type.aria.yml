@@ -1,0 +1,158 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine" [expanded]
+        - list:
+          - listitem:
+            - link "Vue d’ensemble":
+              - /url: /app/patrimoine
+          - listitem:
+            - link "Actifs":
+              - /url: /app/patrimoine/actifs
+          - listitem:
+            - link "Placements":
+              - /url: /app/patrimoine/placements
+          - listitem:
+            - link "Immobilier":
+              - /url: /app/patrimoine/immobilier
+          - listitem:
+            - link "Dettes":
+              - /url: /app/patrimoine/dettes
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Actifs" [level=1]
+  - navigation "Types d’actifs":
+    - button "Tous"
+    - button "Véhicules"
+    - button "Crypto"
+    - button "Objets de valeur"
+    - button "Épargne"
+    - button "Autres"
+  - paragraph: /2 actifs · valeur totale \d+’\d+\.\d+ CHF/
+  - img
+  - searchbox "Rechercher un actif"
+  - button "Filtrer":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - article:
+    - button "Plus d’actions":
+      - img
+    - heading "Volkswagen Golf" [level=3]:
+      - button "Volkswagen Golf"
+    - paragraph: Véhicule · Volkswagen Golf
+    - paragraph: /\d+’\d+\.\d+ CHF/
+    - text: /valorisé le 1 nov\. \d+ Financé/
+  - article:
+    - button "Plus d’actions":
+      - img
+    - heading "Pilier 3a Raiffeisen" [level=3]:
+      - button "Pilier 3a Raiffeisen"
+    - paragraph: Épargne · 3e pilier A
+    - paragraph: /\d+’\d+\.\d+ CHF/
+    - text: /valorisé le \d+ nov\. \d+/
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Nouvel actif":
+  - heading "Nouvel actif" [level=2]
+  - text: Valeur estimée, acquisition et détails selon le type.
+  - button "Fermer"
+  - separator
+  - region "Nouvel actif":
+    - checkbox "Commun au foyer « Famille Démo »"
+    - text: Commun au foyer « Famille Démo »
+    - paragraph: Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.
+    - text: Nom *
+    - textbox "Nom *"
+    - text: Type * Type
+    - combobox "Type": Épargne
+    - text: Valeur estimée
+    - textbox "Valeur estimée"
+    - text: CHF
+    - paragraph: Une valorisation datée d’aujourd’hui est enregistrée avec cette valeur.
+    - text: Devise Devise
+    - combobox "Devise": CHF
+    - paragraph: "Par défaut : CHF. La devise ne pourra plus être modifiée."
+    - paragraph: Épargne
+    - text: Type d’épargne * Type d’épargne
+    - combobox "Type d’épargne" [expanded]: Épargne classique
+    - text: Compte lié
+    - combobox "Compte lié": Aucun compte
+    - paragraph: Comptes actifs dont vous êtes propriétaire. La valeur de l’actif suivra leur solde.
+    - text: Taux d’intérêt (%)
+    - textbox "Taux d’intérêt (%)"
+    - text: "% Fonds bloqués"
+    - checkbox "Fonds bloqués"
+    - text: Date de libération Date de libération
+    - combobox "Date de libération"
+    - img
+    - text: Date d’acquisition Date d’acquisition
+    - combobox "Date d’acquisition"
+    - img
+    - text: Prix d’acquisition
+    - spinbutton "Prix d’acquisition"
+    - text: CHF Description
+    - textbox "Description"
+    - text: Notes
+    - textbox "Notes"
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"
+- listbox "Type d’épargne":
+  - option "Épargne classique" [selected]
+  - option "3e pilier A"
+  - option "3e pilier B"
+  - option "Compte jeunesse"
+  - option "Compte projet"
+  - option "Autre"

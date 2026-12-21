@@ -1,34 +1,32 @@
 import { createVuetify } from 'vuetify';
 import 'vuetify/styles';
-import { aliases, mdi } from 'vuetify/iconsets/mdi-svg';
-import { de, en, fr, it } from 'vuetify/locale';
+// Copie maison des règles de `vuetify/styles` utilisées (base, typographie, utilitaires), juste après l'original :
+// même place dans la cascade. Générée par `scripts/build-vuetify-base-css.mjs` (phases 1.3 et 1.4).
+import '@/scss/vuetify-base.css';
+import { mdi } from 'vuetify/iconsets/mdi-svg';
 import { DEFAULT_LOCALE } from '@/plugins/i18n';
 
-import { BLUE_THEME, AQUA_THEME, PURPLE_THEME, GREEN_THEME, CYAN_THEME, ORANGE_THEME } from '@/theme/LightTheme';
-import {
-    DARK_BLUE_THEME,
-    DARK_AQUA_THEME,
-    DARK_ORANGE_THEME,
-    DARK_PURPLE_THEME,
-    DARK_GREEN_THEME,
-    DARK_CYAN_THEME
-} from '@/theme/DarkTheme';
+import { VUETIFY_MESSAGES } from '@/utils/locales/vuetify-messages';
+import { MDI_ALIASES } from '@/theme/icons';
+import { APP_THEMES, DEFAULT_THEME } from '@/theme/themes';
 
 /**
- * Icônes Vuetify en SVG inline (aliases) — pas de webfont `@mdi/font` (~1 Mo+).
+ * Icônes Vuetify en SVG inline (aliases) — pas de webfont `@mdi/font` (~1 Mo+). Tracés maison (`theme/icons`, phase 1.5) :
+ * ceux de `vuetify/iconsets/mdi-svg` que les composants utilisés appellent, repris tels quels.
  * Composants / directives auto-importés via `vite-plugin-vuetify`.
  */
 const vuetify = createVuetify({
     icons: {
         defaultSet: 'mdi',
-        aliases,
+        aliases: MDI_ALIASES,
         sets: { mdi }
     },
 
     locale: {
         locale: DEFAULT_LOCALE,
         fallback: 'en',
-        messages: { fr, en, 'de-CH': de, 'it-CH': it }
+        // Textes de Vuetify utilisés, repris tels quels (phase 1.6).
+        messages: VUETIFY_MESSAGES
     },
 
     // Locales de format par défaut (la région des réglages les remplace : `applyVuetifyDateLocale`).
@@ -41,23 +39,10 @@ const vuetify = createVuetify({
         }
     },
 
+    // Mêmes thèmes que le moteur maison (`theme/engine`), qui produit la même feuille (phase 1.2).
     theme: {
-        defaultTheme: 'BLUE_THEME',
-        themes: {
-            BLUE_THEME,
-            AQUA_THEME,
-            PURPLE_THEME,
-            GREEN_THEME,
-            CYAN_THEME,
-            ORANGE_THEME,
-
-            DARK_BLUE_THEME,
-            DARK_AQUA_THEME,
-            DARK_ORANGE_THEME,
-            DARK_PURPLE_THEME,
-            DARK_GREEN_THEME,
-            DARK_CYAN_THEME
-        }
+        defaultTheme: DEFAULT_THEME,
+        themes: APP_THEMES
     },
     defaults: {
         VCard: {

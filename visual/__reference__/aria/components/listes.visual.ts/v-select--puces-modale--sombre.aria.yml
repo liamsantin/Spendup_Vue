@@ -1,0 +1,8 @@
+- text: Charges liées
+- combobox:
+  - text: /Loyer · 1’\d+\.\d+ CHF/
+  - button "Fermer"
+  - text: /Abonnement Swisscom · \d+\.\d+ CHF/
+  - button "Fermer"
+  - combobox "Charges liées": /Loyer · 1’\d+\.\d+ CHF, Abonnement Swisscom · \d+\.\d+ CHF/
+- paragraph: L’argent du contrat reste dans ses charges récurrentes. Une charge n’a qu’un contrat.

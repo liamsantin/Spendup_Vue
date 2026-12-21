@@ -1,0 +1,12 @@
+[
+ {
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "nodes": 3
+ },
+ {
+  "id": "nested-interactive",
+  "impact": "serious",
+  "nodes": 1
+ }
+]

@@ -14,6 +14,7 @@ import { VaultCryptoError } from '@/features/vault/crypto';
 import { isValidRecoveryCode } from '@/features/vault/recovery-code';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{ modelValue: boolean }>();
 const emit = defineEmits<{ 'update:modelValue': [value: boolean]; restored: [] }>();
@@ -80,7 +81,7 @@ async function restore() {
     >
         <form class="vault-restore" @submit.prevent="restore">
             <label class="vault-restore__label" for="vault-restore-code">{{ t('vault.restore.codeLabel') }}</label>
-            <v-text-field
+            <AppTextField
                 id="vault-restore-code"
                 v-model="code"
                 :placeholder="t('vault.restore.codePlaceholder')"

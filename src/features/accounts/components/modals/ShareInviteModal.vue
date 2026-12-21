@@ -7,7 +7,7 @@ defineOptions({ name: 'ShareInviteModal' });
 
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import ShareInviteForm from '@/features/accounts/components/forms/ShareInviteForm.vue';
@@ -22,7 +22,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 const store = useAccountsStore();
 const formRef = ref<{ submit: () => Promise<void> } | null>(null);
 

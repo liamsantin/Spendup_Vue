@@ -7,6 +7,8 @@ import { useRouter } from 'vue-router';
 import { ArrowsExchangeIcon, FilesIcon, UserPlusIcon } from 'vue-tabler-icons';
 import { FriendQrModal, useFriendsStore } from '@/features/friends';
 import { useHeaderMenuOverlay } from './useHeaderMenuOverlay';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const { t } = useI18n();
 const router = useRouter();
@@ -42,14 +44,14 @@ async function onQrScanned(publicId: string) {
 </script>
 
 <template>
-    <v-menu v-model="menuOpen" :close-on-content-click="false" :scrim="scrim" :opacity="opacity" :offset="12">
+    <AppMenu v-model="menuOpen" :close-on-content-click="false" :scrim="scrim" :opacity="opacity" :offset="12">
         <template #activator="{ props }">
             <button type="button" class="su-btn" v-bind="props" :title="t('header.new.open')">
                 <span aria-hidden="true">+</span> {{ t('header.new.label') }}
             </button>
         </template>
 
-        <v-sheet rounded="0" width="300" elevation="0" class="su-menu">
+        <AppSheet rounded="0" width="300" elevation="0" class="su-menu">
             <!-- nom accessible = texte visible (titre + description), WCAG 2.5.3 -->
             <button type="button" class="su-menu-item" @click="goTo('/app/finances/transactions', { create: '1' })">
                 <span class="su-menu-item__icon"><ArrowsExchangeIcon :size="18" stroke-width="1.6" /></span>
@@ -72,8 +74,8 @@ async function onQrScanned(publicId: string) {
                     <p class="su-menu-item__desc">{{ t('header.friends.openQr') }}</p>
                 </span>
             </button>
-        </v-sheet>
-    </v-menu>
+        </AppSheet>
+    </AppMenu>
 
     <FriendQrModal v-model="qrOpen" @scanned="onQrScanned" />
 </template>

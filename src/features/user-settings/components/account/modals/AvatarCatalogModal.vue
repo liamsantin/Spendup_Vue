@@ -5,6 +5,8 @@
 import { useI18n } from 'vue-i18n';
 import { CATALOG_AVATARS, DEFAULT_AVATAR_SRC, catalogAvatarSrc } from '@/features/auth';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppAvatar from '@/components/shared/avatar/AppAvatar.vue';
+import AppImage from '@/components/shared/image/AppImage.vue';
 
 defineProps<{
     lightboxOpen: boolean;
@@ -35,7 +37,7 @@ const { t } = useI18n();
         @update:model-value="emit('update:lightboxOpen', $event)"
     >
         <div class="d-flex justify-center">
-            <v-img
+            <AppImage
                 :src="avatarSrc || DEFAULT_AVATAR_SRC"
                 :alt="t('accounts.picture.alt')"
                 max-width="100%"
@@ -64,9 +66,9 @@ const { t } = useI18n();
                 :aria-pressed="avatarDraft === path"
                 @click="emit('update:avatarDraft', path)"
             >
-                <v-avatar size="64" color="lightprimary">
-                    <v-img :src="catalogAvatarSrc(path)" :alt="path" cover />
-                </v-avatar>
+                <AppAvatar size="64" color="lightprimary">
+                    <AppImage :src="catalogAvatarSrc(path)" :alt="path" cover />
+                </AppAvatar>
             </button>
         </div>
 

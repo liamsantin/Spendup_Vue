@@ -14,6 +14,7 @@ import BankPicker from '@/features/banks/components/BankPicker.vue';
 import type { BankChoice } from '@/features/banks/types';
 import { TIER_NAME_MAX } from '@/features/tiers/types';
 import type { TierFormFields } from '@/features/tiers/payload';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 export type TierBankFormFieldErrors = {
     bank?: string | null;
@@ -95,7 +96,7 @@ function setBankMode(mode: 'registry' | 'custom') {
                 <div class="tier-bank-form__row">
                     <label class="tier-bank-form__label" for="tier-form-bic">{{ t('tiersPage.form.fields.bic') }}</label>
                     <div class="tier-bank-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="tier-form-bic"
                             v-model="form.bank.bic"
                             color="primary"
@@ -112,7 +113,7 @@ function setBankMode(mode: 'registry' | 'custom') {
                 <div class="tier-bank-form__row">
                     <label class="tier-bank-form__label" for="tier-form-iid">{{ t('tiersPage.form.fields.iid') }}</label>
                     <div class="tier-bank-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="tier-form-iid"
                             v-model="form.bank.iid"
                             color="primary"

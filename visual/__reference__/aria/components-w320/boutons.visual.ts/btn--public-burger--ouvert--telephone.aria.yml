@@ -1,0 +1,3 @@
+- text: Spend.Up
+- button "Fermer le menu" [expanded]:
+  - img

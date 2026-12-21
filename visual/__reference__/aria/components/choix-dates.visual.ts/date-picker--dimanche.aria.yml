@@ -1,0 +1,40 @@
+- dialog "Sélectionner une date":
+  - text: Sélectionner une date Entrer une date
+  - button "Mois précédent"
+  - button "Sélectionner un mois, déc."
+  - button "Mois suivant"
+  - button "Année précédente"
+  - button /Sélectionner une année, \d+/
+  - button "Année suivante"
+  - text: D L M M J V S
+  - button /mardi, 1 décembre \d+/
+  - button /mercredi, 2 décembre \d+/
+  - button /jeudi, 3 décembre \d+/
+  - button /vendredi, 4 décembre \d+/
+  - button /samedi, 5 décembre \d+/
+  - button /dimanche, 6 décembre \d+/
+  - button /lundi, 7 décembre \d+/
+  - button /mardi, 8 décembre \d+/
+  - button /mercredi, 9 décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /Aujourd'hui, mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/

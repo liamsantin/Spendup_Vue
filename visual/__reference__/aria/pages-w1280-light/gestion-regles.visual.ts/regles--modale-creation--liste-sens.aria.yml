@@ -1,0 +1,130 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels" [expanded]
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+      - list:
+        - listitem:
+          - link "Catégories":
+            - /url: /app/gestion/categories
+        - listitem:
+          - link "Tiers":
+            - /url: /app/gestion/tiers
+        - listitem:
+          - link "Tags":
+            - /url: /app/gestion/tags
+        - listitem:
+          - link "Règles":
+            - /url: /app/gestion/regles
+        - listitem:
+          - link "Fichiers":
+            - /url: /app/gestion/files
+        - listitem:
+          - link "Contrats":
+            - /url: /app/gestion/contrats
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Règles" [level=1]
+  - paragraph: "Rangez automatiquement les transactions qui se ressemblent : à l’import, puis d’un clic sur l’existant."
+  - img
+  - searchbox "Rechercher une règle"
+  - button "Appliquer" [disabled]:
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - paragraph: Aucune règle pour l’instant. Créez-en une, par exemple « MIGROS » rangé en Courses.
+- status
+- alert
+- dialog "Nouvelle règle":
+  - heading "Nouvelle règle" [level=2]
+  - text: Quand le libellé contient ce texte, la règle pose ce que vous choisissez. Elle s’applique aux prochains imports.
+  - button "Fermer"
+  - separator
+  - paragraph: Quand
+  - text: Le libellé contient *
+  - textbox "Le libellé contient *"
+  - alert: Casse, accents et ponctuation ignorés.
+  - text: Sur
+  - combobox "Sur" [expanded]: Dépenses et revenus
+  - text: Montant minimal
+  - textbox "Montant minimal"
+  - text: Montant maximal
+  - textbox "Montant maximal"
+  - paragraph: Alors
+  - text: Catégorie
+  - combobox "Catégorie": Ne pas changer
+  - button "Tier":
+    - text: Aucune
+    - img
+  - text: Nature fiscale
+  - combobox "Nature fiscale": Ne pas changer
+  - text: Confirmée sur les transactions de vos propres comptes.
+  - paragraph: Réglages
+  - text: Nom de la règle *
+  - textbox "Nom de la règle *"
+  - textbox "Priorité": "0"
+  - text: Priorité
+  - alert: /De 0 à \d+\. La plus haute l’emporte ; à égalité, le texte le plus long\./
+  - checkbox "Règle active" [checked]
+  - text: Règle active
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"
+- listbox "Sur":
+  - option "Dépenses et revenus" [selected]
+  - option "Dépenses"
+  - option "Revenus"

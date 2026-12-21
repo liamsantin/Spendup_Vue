@@ -1,0 +1,37 @@
+- article:
+  - button "Compte n° 1"
+  - heading "Compte n° 1" [level=3]
+  - paragraph: Courant · CHF
+  - paragraph: /1’\d+\.\d+ CHF/
+  - paragraph: Principal
+  - button "Modifier":
+    - img
+  - button "Détail du compte":
+    - img
+- article:
+  - button "Compte n° 2"
+  - heading "Compte n° 2" [level=3]
+  - paragraph: Épargne · CHF
+  - paragraph: /1’\d+\.\d+ CHF/
+  - button "Modifier":
+    - img
+  - button "Détail du compte":
+    - img
+- article:
+  - button "Compte n° 3"
+  - heading "Compte n° 3" [level=3]
+  - paragraph: Crédit · CHF
+  - paragraph: /1’\d+\.\d+ CHF/
+  - button "Modifier":
+    - img
+  - button "Détail du compte":
+    - img
+- article:
+  - button "Compte n° 4"
+  - heading "Compte n° 4" [level=3]
+  - paragraph: Espèces · CHF
+  - paragraph: /2’\d+\.\d+ CHF/
+  - button "Modifier":
+    - img
+  - button "Détail du compte":
+    - img

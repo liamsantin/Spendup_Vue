@@ -1,0 +1,142 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine" [expanded]
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/patrimoine
+        - listitem:
+          - link "Actifs":
+            - /url: /app/patrimoine/actifs
+        - listitem:
+          - link "Placements":
+            - /url: /app/patrimoine/placements
+        - listitem:
+          - link "Immobilier":
+            - /url: /app/patrimoine/immobilier
+        - listitem:
+          - link "Dettes":
+            - /url: /app/patrimoine/dettes
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Actifs" [level=1]
+  - navigation "Types d’actifs":
+    - button "Tous"
+    - button "Véhicules"
+    - button "Crypto"
+    - button "Objets de valeur"
+    - button "Épargne"
+    - button "Autres"
+  - paragraph: /2 actifs · valeur totale \d+’\d+\.\d+ CHF/
+  - img
+  - searchbox "Rechercher un actif"
+  - text: 2 actifs
+  - button "Filtrer":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - article:
+    - button "Plus d’actions":
+      - img
+    - heading "Volkswagen Golf" [level=3]:
+      - button "Volkswagen Golf"
+    - paragraph: Véhicule · Volkswagen Golf
+    - paragraph: /\d+’\d+\.\d+ CHF/
+    - text: /valorisé le 1 nov\. \d+ Financé/
+  - article:
+    - button "Plus d’actions":
+      - img
+    - heading "Pilier 3a Raiffeisen" [level=3]:
+      - button "Pilier 3a Raiffeisen"
+    - paragraph: Épargne · 3e pilier A
+    - paragraph: /\d+’\d+\.\d+ CHF/
+    - text: /valorisé le \d+ nov\. \d+/
+- status
+- alert
+- dialog "Nouvel actif":
+  - heading "Nouvel actif" [level=2]
+  - text: Valeur estimée, acquisition et détails selon le type.
+  - button "Fermer"
+  - separator
+  - checkbox "Commun au foyer « Famille Démo »"
+  - text: Commun au foyer « Famille Démo »
+  - paragraph: Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.
+  - text: Nom *
+  - textbox "Nom *"
+  - text: Type *
+  - combobox "Type" [invalid]
+  - text: Choisissez un type d’actif. Valeur estimée
+  - textbox "Valeur estimée"
+  - text: CHF
+  - paragraph: Une valorisation datée d’aujourd’hui est enregistrée avec cette valeur.
+  - text: Devise Devise
+  - combobox "Devise": CHF
+  - paragraph: "Par défaut : CHF. La devise ne pourra plus être modifiée."
+  - text: Date d’acquisition Date d’acquisition
+  - combobox "Date d’acquisition"
+  - img
+  - text: Prix d’acquisition
+  - spinbutton "Prix d’acquisition"
+  - text: CHF Description
+  - textbox "Description"
+  - text: Notes
+  - textbox "Notes"
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

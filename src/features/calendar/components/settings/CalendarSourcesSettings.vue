@@ -23,6 +23,8 @@ import {
     type UpdateCalendarSourcePayload
 } from '@/features/calendar/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import AppSelectField from '@/components/shared/select-field/AppSelectField.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const { t } = useI18n();
 
@@ -247,7 +249,7 @@ onMounted(async () => {
                         <label class="su-field__label" :for="`cal-source-min-${source.key}`">{{
                             t('calendarPage.settings.minAmount')
                         }}</label>
-                        <v-text-field
+                        <AppTextField
                             :id="`cal-source-min-${source.key}`"
                             :model-value="source.minAmount ?? ''"
                             type="number"
@@ -282,7 +284,7 @@ onMounted(async () => {
                             <label class="su-field__label" :for="`cal-source-accounts-${source.key}`">{{
                                 t('calendarPage.settings.sourceFilters.accounts')
                             }}</label>
-                            <v-select
+                            <AppSelectField
                                 :id="`cal-source-accounts-${source.key}`"
                                 :model-value="source.accountIds ?? []"
                                 :items="accountItems"
@@ -301,7 +303,7 @@ onMounted(async () => {
                             <label class="su-field__label" :for="`cal-source-categories-${source.key}`">{{
                                 t('calendarPage.settings.sourceFilters.categories')
                             }}</label>
-                            <v-select
+                            <AppSelectField
                                 :id="`cal-source-categories-${source.key}`"
                                 :model-value="source.categoryIds ?? []"
                                 :items="categoryItems[source.key]"

@@ -21,6 +21,8 @@ import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { todayInTimeZone } from '@/utils/helpers/today';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import AppSelectField from '@/components/shared/select-field/AppSelectField.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -201,7 +203,7 @@ watch(() => props.publicId, load);
                     </li>
                 </ul>
                 <div v-if="candidateItems.length && item.status !== 'paid'" class="tax-form__field">
-                    <v-select
+                    <AppSelectField
                         v-model="picked[item.publicId]"
                         :items="candidateItems"
                         :label="t('taxPage.installments.pick')"
@@ -248,7 +250,7 @@ watch(() => props.publicId, load);
             <div class="tax-form__row">
                 <label :for="`${fieldId}-competence-label`" class="tax-form__label">{{ t('taxPage.installments.competenceLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-select
+                    <AppSelectField
                         :id="`${fieldId}-competence-label`"
                         v-model="draft.competence"
                         :items="competenceItems"
@@ -261,7 +263,7 @@ watch(() => props.publicId, load);
             <div class="tax-form__row">
                 <label :for="`${fieldId}-due-label`" class="tax-form__label">{{ t('taxPage.installments.dueLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field
+                    <AppTextField
                         :id="`${fieldId}-due-label`"
                         v-model="draft.dueDate"
                         type="date"
@@ -274,7 +276,7 @@ watch(() => props.publicId, load);
             <div class="tax-form__row">
                 <label :for="`${fieldId}-amount-label`" class="tax-form__label">{{ t('taxPage.installments.amountLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field
+                    <AppTextField
                         :id="`${fieldId}-amount-label`"
                         v-model="draft.amount"
                         inputmode="decimal"
@@ -287,7 +289,7 @@ watch(() => props.publicId, load);
             <div class="tax-form__row">
                 <label :for="`${fieldId}-note-label`" class="tax-form__label">{{ t('taxPage.installments.noteLabel') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field
+                    <AppTextField
                         :id="`${fieldId}-note-label`"
                         v-model="draft.note"
                         maxlength="255"

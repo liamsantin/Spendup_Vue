@@ -1,0 +1,160 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine" [expanded]
+        - list:
+          - listitem:
+            - link "Vue d’ensemble":
+              - /url: /app/patrimoine
+          - listitem:
+            - link "Actifs":
+              - /url: /app/patrimoine/actifs
+          - listitem:
+            - link "Placements":
+              - /url: /app/patrimoine/placements
+          - listitem:
+            - link "Immobilier":
+              - /url: /app/patrimoine/immobilier
+          - listitem:
+            - link "Dettes":
+              - /url: /app/patrimoine/dettes
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Actif : Volkswagen Golf" [level=1]'
+  - button "Actifs":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections de l’actif":
+    - button "Informations"
+    - button "Valorisations"
+    - button "Relevés"
+    - button "Entretiens"
+    - button "Transactions"
+    - button "Justificatifs"
+  - group "Chiffres clés":
+    - paragraph: Valeur estimée
+    - paragraph: /\d+’\d+\.\d+ CHF/
+    - paragraph: /valorisé le 1 nov\. \d+/
+    - paragraph: Kilométrage actuel
+    - paragraph: /\d+ \d+ km/
+    - paragraph: Prix d’acquisition
+    - paragraph: /\d+’\d+\.\d+ CHF/
+  - text: /Type de véhicule Voiture Marque Volkswagen Modèle Golf Carburant Essence 1re mise en circulation \d+ Plaque VD \d+ Date d’acquisition 1 juil\. \d+/
+  - heading "Financement" [level=2]
+  - paragraph: Restant dû
+  - paragraph: /6’\d+\.\d+ CHF/
+  - paragraph: Valeur nette
+  - paragraph: /\d+’\d+\.\d+ CHF/
+  - paragraph: Valeur estimée moins le restant dû
+  - list:
+    - listitem:
+      - link "Leasing Golf →":
+        - /url: /app/patrimoine/dettes/LIALEAS
+      - text: /Leasing · Valeur résiduelle 4’\d+\.\d+ CHF 6’\d+\.\d+ CHF/
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Volkswagen Golf":
+  - heading "Volkswagen Golf" [level=2]
+  - text: Valeur estimée, acquisition et détails selon le type.
+  - button "Fermer"
+  - separator
+  - region "Volkswagen Golf":
+    - text: Nom *
+    - textbox "Nom *": Volkswagen Golf
+    - text: Type * Type
+    - combobox "Type" [disabled]: Véhicule
+    - paragraph: Le type d’un actif ne peut pas être modifié.
+    - text: Valeur estimée
+    - textbox "Valeur estimée": /\d+/
+    - text: CHF
+    - paragraph: Une valorisation datée d’aujourd’hui est enregistrée avec cette valeur.
+    - text: Devise Devise
+    - combobox "Devise" [disabled]: CHF
+    - paragraph: La devise d’un actif ne peut pas être modifiée.
+    - paragraph: Véhicule
+    - text: Marque *
+    - textbox "Marque *": Volkswagen
+    - text: Modèle *
+    - textbox "Modèle *": Golf
+    - text: Type de véhicule * Type de véhicule
+    - combobox "Type de véhicule": Voiture
+    - text: Carburant Carburant
+    - combobox "Carburant": Essence
+    - text: 1re mise en circulation
+    - spinbutton "1re mise en circulation": /\d+/
+    - text: Plaque
+    - textbox "Plaque": /VD \d+/
+    - text: Numéro de châssis
+    - textbox "Numéro de châssis"
+    - text: Kilométrage actuel
+    - spinbutton "Kilométrage actuel": /\d+/
+    - text: km
+    - paragraph: Enregistre aussi le relevé kilométrique du jour.
+    - text: Date d’acquisition
+    - combobox "Date d’acquisition": /1 juil\. \d+/
+    - button "Vider Date d’acquisition"
+    - img
+    - text: Date d’acquisition Prix d’acquisition
+    - spinbutton "Prix d’acquisition": /\d+/
+    - text: CHF Description
+    - textbox "Description"
+    - text: Notes
+    - textbox "Notes"
+    - text: Cédé ou vendu
+    - checkbox "Cédé ou vendu"
+    - paragraph: Un actif cédé reste dans la liste « Cédés » mais sort du patrimoine net.
+  - separator
+  - button "Annuler"
+  - button "Enregistrer" [disabled]

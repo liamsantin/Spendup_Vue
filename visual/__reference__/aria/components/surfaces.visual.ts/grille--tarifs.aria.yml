@@ -1,0 +1,66 @@
+- heading "Des forfaits simples, sans surprise" [level=2]
+- heading "Offre Gratuite" [level=4]
+- paragraph: Commencez sans engagement — parfait pour découvrir la plateforme.
+- separator
+- heading /CHF \d+\.\d+/ [level=2]
+- text: /mois
+- list:
+  - listitem:
+    - img
+    - text: Gestion des revenus
+  - listitem:
+    - img
+    - text: Gestion des dépenses
+  - listitem:
+    - img
+    - text: Catégories personnalisées
+  - listitem:
+    - img
+    - text: Tableau de bord financier
+  - listitem:
+    - img
+    - text: Statistiques de base
+  - listitem:
+    - img
+    - text: Gestion du profil utilisateur
+  - listitem:
+    - img
+    - text: Authentification sécurisée
+  - listitem:
+    - img
+    - text: Accès multi-appareils
+- link "Créer un compte":
+  - /url: /auth?tab=register
+- heading "Offre Premium" [level=4]
+- text: Bientôt
+- paragraph: Pour aller plus loin dans la gestion financière.
+- separator
+- heading /CHF \d+\.\d+/ [level=2]
+- text: /mois
+- list:
+  - listitem:
+    - img
+    - text: Toutes les fonctionnalités de l'offre Gratuite
+  - listitem:
+    - img
+    - text: Budgets avancés
+  - listitem:
+    - img
+    - text: Objectifs financiers illimités
+  - listitem:
+    - img
+    - text: Statistiques détaillées
+  - listitem:
+    - img
+    - text: Rapports financiers avancés
+  - listitem:
+    - img
+    - text: Historique étendu
+  - listitem:
+    - img
+    - text: Fonctionnalités exclusives à venir
+  - listitem:
+    - img
+    - text: Assistance prioritaire
+- link "Être informé":
+  - /url: /auth?tab=register

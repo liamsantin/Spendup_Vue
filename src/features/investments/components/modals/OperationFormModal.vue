@@ -42,6 +42,8 @@ import DocumentDemoSample from '@/features/ocr/components/DocumentDemoSample.vue
 import ReadValueHint from '@/features/ocr/components/ReadValueHint.vue';
 import { readSecurities } from '@/features/ocr/readers/securities';
 import { useDocumentReading } from '@/features/ocr/useDocumentReading';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -434,7 +436,7 @@ async function onSave() {
                         >{{ t('investmentsPage.operationForm.fields.quantity') }} *</label
                     >
                     <div class="inv-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="operation-form-quantity"
                             v-model="form.quantity"
                             inputmode="decimal"
@@ -453,7 +455,7 @@ async function onSave() {
                         <span v-if="instrumentCurrency" class="inv-form__unit">{{ instrumentCurrency }}</span>
                     </label>
                     <div class="inv-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="operation-form-price"
                             v-model="form.unitPrice"
                             inputmode="decimal"
@@ -473,7 +475,7 @@ async function onSave() {
                     <span v-if="instrumentCurrency" class="inv-form__unit">{{ instrumentCurrency }}</span>
                 </label>
                 <div class="inv-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="operation-form-total"
                         :model-value="form.totalAmount"
                         inputmode="decimal"
@@ -491,7 +493,7 @@ async function onSave() {
             <div class="inv-form__row inv-form__row--top">
                 <label class="inv-form__label" for="operation-form-notes">{{ t('investmentsPage.operationForm.fields.notes') }}</label>
                 <div class="inv-form__field">
-                    <v-textarea
+                    <AppTextarea
                         id="operation-form-notes"
                         v-model="form.notes"
                         color="primary"

@@ -8,6 +8,7 @@ import { UploadIcon } from 'vue-tabler-icons';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { useCantonItems } from '@/features/tax/cantons';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 export interface TaxImportPayload {
     /** `null` si aucun fichier n'est choisi : à signaler à la personne. */
@@ -70,7 +71,7 @@ function submit() {
             <div class="tax-form__row">
                 <label class="tax-form__label" for="tax-import-name">{{ t('taxPage.name') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="tax-import-name"
                         v-model="name"
                         color="primary"
@@ -84,7 +85,7 @@ function submit() {
             <div class="tax-form__row">
                 <label class="tax-form__label" for="tax-import-year">{{ t('taxPage.year') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="tax-import-year"
                         v-model.number="year"
                         type="number"

@@ -33,6 +33,8 @@ import { secretHintsOf } from '@/features/legacy/secret-check';
 import { useLegacyStore } from '@/features/legacy/stores/legacy-store';
 import type { LegacyItem, LegacySection } from '@/features/legacy/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -162,7 +164,7 @@ async function onSave() {
 
             <div class="legacy-editor__row">
                 <label :for="`${fieldId}-title`" class="legacy-editor__label">{{ t('legacyPage.editor.fields.title') }} *</label>
-                <v-text-field
+                <AppTextField
                     v-if="isLegacyCipher(form.title)"
                     :id="`${fieldId}-title`"
                     :model-value="lockedLabel"
@@ -170,7 +172,7 @@ async function onSave() {
                     hide-details
                     disabled
                 />
-                <v-text-field
+                <AppTextField
                     v-else
                     :id="`${fieldId}-title`"
                     v-model="form.title"
@@ -186,7 +188,7 @@ async function onSave() {
 
             <div class="legacy-editor__row">
                 <label :for="`${fieldId}-location`" class="legacy-editor__label">{{ t('legacyPage.editor.fields.location') }}</label>
-                <v-text-field
+                <AppTextField
                     v-if="isLegacyCipher(form.location)"
                     :id="`${fieldId}-location`"
                     :model-value="lockedLabel"
@@ -194,7 +196,7 @@ async function onSave() {
                     hide-details
                     disabled
                 />
-                <v-textarea
+                <AppTextarea
                     v-else
                     :id="`${fieldId}-location`"
                     v-model="form.location"
@@ -214,7 +216,7 @@ async function onSave() {
 
             <div class="legacy-editor__row">
                 <label :for="`${fieldId}-body`" class="legacy-editor__label">{{ t('legacyPage.editor.fields.body') }}</label>
-                <v-text-field
+                <AppTextField
                     v-if="isLegacyCipher(form.body)"
                     :id="`${fieldId}-body`"
                     :model-value="lockedLabel"
@@ -222,7 +224,7 @@ async function onSave() {
                     hide-details
                     disabled
                 />
-                <v-textarea
+                <AppTextarea
                     v-else
                     :id="`${fieldId}-body`"
                     v-model="form.body"

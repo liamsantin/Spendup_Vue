@@ -1,0 +1,184 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine" [expanded]
+        - list:
+          - listitem:
+            - link "Vue d’ensemble":
+              - /url: /app/patrimoine
+          - listitem:
+            - link "Actifs":
+              - /url: /app/patrimoine/actifs
+          - listitem:
+            - link "Placements":
+              - /url: /app/patrimoine/placements
+          - listitem:
+            - link "Immobilier":
+              - /url: /app/patrimoine/immobilier
+          - listitem:
+            - link "Dettes":
+              - /url: /app/patrimoine/dettes
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Placements" [level=1]
+  - navigation "Comptes de placement":
+    - link "Compte titres":
+      - /url: /app/patrimoine/placements/ACCINV1
+  - paragraph: Compte titres · CHF
+  - button "Nouvel instrument":
+    - img
+    - text: ""
+  - button "Nouvelle opération":
+    - img
+    - text: ""
+  - heading "Positions" [level=2]
+  - checkbox "Positions soldées"
+  - text: Positions soldées
+  - group "Totaux des positions":
+    - paragraph: Coût total
+    - paragraph: /3’\d+\.\d+ CHF/
+    - paragraph: Valeur de marché
+    - paragraph: /3’\d+\.\d+ CHF/
+    - paragraph: Plus-value latente
+    - paragraph: /\+\d+\.\d+ CHF/
+    - paragraph: /\+\d+\.\d+ %/
+  - table:
+    - rowgroup:
+      - row "Instrument Quantité PRU Dernier cours Valeur +/− value Actions":
+        - columnheader "Instrument"
+        - columnheader "Quantité"
+        - columnheader "PRU"
+        - columnheader "Dernier cours"
+        - columnheader "Valeur"
+        - columnheader "+/− value"
+        - columnheader "Actions"
+    - rowgroup:
+      - row /NESN Nestlé Action \d+ \d+\.\d+ CHF \d+\.\d+ CHF \d+ déc\. \d+ 1’\d+\.\d+ CHF \+\d+\.\d+ CHF \+\d+\.\d+ % Mettre à jour le cours de NESN Modifier l’instrument NESN/:
+        - cell "NESN Nestlé Action"
+        - cell /\d+/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF \d+ déc\. \d+/
+        - cell /1’\d+\.\d+ CHF/
+        - cell /\+\d+\.\d+ CHF \+\d+\.\d+ %/
+        - cell "Mettre à jour le cours de NESN Modifier l’instrument NESN":
+          - button "Mettre à jour le cours de NESN":
+            - img
+          - button "Modifier l’instrument NESN":
+            - img
+      - row /CHSPI iShares Core SPI ETF \d+ \d+\.\d+ CHF \d+\.\d+ CHF \d+ déc\. \d+ 2’\d+\.\d+ CHF \+\d+\.\d+ CHF \+\d+\.\d+ % Mettre à jour le cours de CHSPI Modifier l’instrument CHSPI/:
+        - cell "CHSPI iShares Core SPI ETF"
+        - cell /\d+/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF \d+ déc\. \d+/
+        - cell /2’\d+\.\d+ CHF/
+        - cell /\+\d+\.\d+ CHF \+\d+\.\d+ %/
+        - cell "Mettre à jour le cours de CHSPI Modifier l’instrument CHSPI":
+          - button "Mettre à jour le cours de CHSPI":
+            - img
+          - button "Modifier l’instrument CHSPI":
+            - img
+  - heading "Journal des opérations" [level=2]
+  - text: 2 opérations
+  - combobox "Instrument": Tous les instruments
+  - combobox "Type": Tous les types
+  - button "Période":
+    - img
+    - text: ""
+  - table:
+    - rowgroup:
+      - row "Date Instrument Type Quantité Prix unitaire Montant Actions":
+        - columnheader "Date"
+        - columnheader "Instrument"
+        - columnheader "Type"
+        - columnheader "Quantité"
+        - columnheader "Prix unitaire"
+        - columnheader "Montant"
+        - columnheader "Actions"
+    - rowgroup:
+      - row /\d+ avr\. \d+ NESN Nestlé Achat \d+ \d+\.\d+ CHF −1’\d+\.\d+ CHF Actions sur l’opération NESN/:
+        - cell /\d+ avr\. \d+/
+        - cell "NESN Nestlé"
+        - cell "Achat"
+        - cell /\d+/
+        - cell /\d+\.\d+ CHF/
+        - cell /−1’\d+\.\d+ CHF/
+        - cell "Actions sur l’opération NESN":
+          - button "Actions sur l’opération NESN":
+            - img
+      - row /2 juil\. \d+ CHSPI iShares Core SPI Achat \d+ \d+\.\d+ CHF −1’\d+\.\d+ CHF Actions sur l’opération CHSPI/:
+        - cell /2 juil\. \d+/
+        - cell "CHSPI iShares Core SPI"
+        - cell "Achat"
+        - cell /\d+/
+        - cell /\d+\.\d+ CHF/
+        - cell /−1’\d+\.\d+ CHF/
+        - cell "Actions sur l’opération CHSPI":
+          - button "Actions sur l’opération CHSPI":
+            - img
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Cours de NESN":
+  - heading "Cours de NESN" [level=2]
+  - text: Nestlé
+  - button "Fermer"
+  - separator
+  - paragraph: "/Dernier cours : \\d+\\.\\d+ CHF le \\d+ déc\\. \\d+/"
+  - text: Cours * CHF
+  - textbox "Cours * CHF"
+  - text: Date
+  - combobox "Date": /\d+ déc\. \d+/
+  - img
+  - text: Date
+  - paragraph: Pas de date future.
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

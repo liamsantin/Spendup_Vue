@@ -1,0 +1,259 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification" [expanded]
+        - list:
+          - listitem:
+            - link "Budgets":
+              - /url: /app/planning/budgets
+          - listitem:
+            - link "Objectifs":
+              - /url: /app/planning/objectifs
+          - listitem:
+            - link "Prévisions":
+              - /url: /app/planning/previsions
+          - listitem:
+            - link "Impôts":
+              - /url: /app/planning/impots
+          - listitem:
+            - link "Dossier pour mes proches":
+              - /url: /app/planning/dossier-proches
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading /\d+ · VD/ [level=1]
+  - button "Toutes les déclarations":
+    - img
+    - text: ""
+  - button "Annuler le dépôt":
+    - img
+    - text: ""
+  - button "Exporter…":
+    - img
+    - text: ""
+  - button "Plus d’actions":
+    - img
+  - navigation "Étapes de la déclaration":
+    - button "1 Situation, Étape à faire"
+    - button "2 Revenus, Étape à faire"
+    - button "3 Prévoyance, Étape à faire"
+    - button "4 Santé (Assurances et santé), Étape à faire"
+    - button "5 Famille, Étape à faire"
+    - button "6 Déductions (Autres déductions), Étape à faire"
+    - button "7 Fortune, Étape à faire"
+    - button "8 Dettes, Étape à faire"
+    - button "9 À part (Imposés à part), Étape à faire"
+    - button /\d+ Pièces \(Pièces attendues\), Étape à faire/
+    - button /\d+ Paiements \(Paiements de l'impôt\), Étape à faire/ [pressed]
+  - paragraph: Brouillon à recopier dans la déclaration cantonale. Seuls les montants que vous saisissez y entrent.
+  - status: "/Déposée le \\d+ déc\\. \\d+ : les montants sont verrouillés\\. Pour en changer un, utilisez « Corriger » sur la ligne ; chaque correction est journalisée avec son motif\\./"
+  - heading "Paiements de l'impôt" [level=2]
+  - paragraph: "Information seulement : recopiez les tranches de votre facture (échéance et montant). Rien n'est calculé ni proposé, et rien n'est transmis au canton."
+  - paragraph: /Prévu 1 \d+\.\d+ CHF · payé \d+\.\d+ CHF · reste \d+\.\d+ CHF/
+  - article:
+    - paragraph: Canton et commune, tranche 1
+    - paragraph: /échéance le \d+\.\d+\.\d+ · payée/
+    - list:
+      - listitem:
+        - text: /Acompte impôts \d+ · \d+\.\d+\.\d+ · \d+\.\d+ CHF/
+        - button "Retirer"
+    - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
+    - button "Supprimer"
+  - article:
+    - paragraph: Canton et commune, tranche 2
+    - paragraph: /échéance le \d+\.\d+\.\d+ · à payer/
+    - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
+    - button "Marquer comme payée"
+    - button "Supprimer"
+  - article:
+    - paragraph: Impôt fédéral, tranche 1
+    - paragraph: /échéance le \d+\.\d+\.\d+ · à payer · Impôt fédéral direct/
+    - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
+    - button "Marquer comme payée"
+    - button "Supprimer"
+  - text: Impôt
+  - combobox:
+    - text: Canton et commune
+    - combobox "Impôt": Canton et commune
+  - text: Échéance
+  - textbox "Échéance"
+  - text: Montant
+  - textbox "Montant"
+  - text: Note
+  - textbox "Note"
+  - button "Ajouter la tranche"
+  - heading "Décision de taxation" [level=2]
+  - paragraph: "Information seulement : recopiez ce que l'administration a retenu (décision, décompte). L'application ne calcule rien et compare seulement au déclaré."
+  - paragraph: Aucune décision saisie.
+  - button "Lire le PDF de la décision"
+  - paragraph: "Le PDF (original de l'administration, pas un scan) est lu sur votre appareil : rien n'est envoyé pour la lecture. Seules les cases vides sont remplies ; relisez avant d'enregistrer."
+  - text: Document
+  - combobox:
+    - text: Décision de taxation
+    - combobox "Document": Décision de taxation
+  - text: Impôt
+  - combobox:
+    - text: Canton et commune
+    - combobox "Impôt": Canton et commune
+  - text: Date du document
+  - textbox "Date du document"
+  - text: Revenu imposable
+  - textbox "Revenu imposable"
+  - text: Fortune imposable
+  - textbox "Fortune imposable"
+  - text: Impôt total
+  - textbox "Impôt total"
+  - text: Acomptes déduits
+  - textbox "Acomptes déduits"
+  - alert: "Laissé vide : la somme des tranches payées saisies."
+  - text: "Intérêts (négatif : en votre faveur)"
+  - 'textbox "Intérêts (négatif : en votre faveur)"'
+  - text: "Solde (négatif : à rembourser)"
+  - 'textbox "Solde (négatif : à rembourser)"'
+  - alert: "Laissé vide, le solde est calculé : impôt + intérêts − acomptes."
+  - text: Délai de paiement
+  - textbox "Délai de paiement"
+  - text: Note
+  - textbox "Note"
+  - text: Fichier reçu
+  - combobox:
+    - combobox "Fichier reçu"
+  - text: Ligne
+  - combobox [expanded]:
+    - combobox "Ligne" [expanded]
+    - listbox:
+      - option "Salaire et revenus d'une activité dépendante"
+      - option "Revenus d'une activité indépendante"
+      - option "Bénéfice de liquidation"
+      - option "Rentes AVS"
+      - option "Rentes AI"
+      - option "Indemnités de chômage et pour perte de gain"
+      - option "Allocations pour enfants et familiales"
+      - option "Pensions alimentaires reçues"
+      - option "Revenus des avoirs et des titres"
+      - option "Droit à l'impôt anticipé"
+      - option "Revenus immobiliers"
+      - option "Autres revenus"
+      - option "Cotisations au 2e pilier"
+      - option "Rachats dans le 2e pilier"
+      - option "Cotisations au 3e pilier a"
+      - option "Primes d'assurance et intérêts de capitaux d'épargne"
+      - option "Frais de maladie et d'accident, brut"
+      - option "Remboursements de frais de maladie et d'accident"
+      - option "Frais de maladie et d'accident déductibles"
+      - option "Frais liés à un handicap"
+      - option "Pensions alimentaires versées"
+      - option "Frais de garde par des tiers"
+      - option "Déductions sociales"
+      - option "Frais professionnels"
+      - option "Intérêts des dettes"
+      - option "Frais de formation et de perfectionnement"
+      - option "Dons"
+      - option "Cotisations et dons aux partis politiques"
+      - option "Autres déductions"
+      - option "Avoirs et titres"
+      - option "Valeur fiscale des immeubles"
+      - option "Participations qualifiées, fortune privée"
+      - option "Participations qualifiées, fortune commerciale"
+      - option "Cryptomonnaies"
+      - option "Autres éléments de fortune"
+      - option "Déductions générales sur la fortune"
+      - option "Dettes"
+      - option "Prestation en capital du 2e pilier"
+      - option "Prestation en capital du 3e pilier a"
+      - option "Prestation en capital de libre passage"
+  - text: Montant retenu
+  - textbox "Montant retenu"
+  - button "Retirer"
+  - button "Ajouter un écart"
+  - button "Enregistrer le document"
+  - button "Valider Paiements"
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip

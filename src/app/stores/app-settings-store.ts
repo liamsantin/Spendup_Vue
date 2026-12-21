@@ -2,24 +2,13 @@ import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import config from '@/config';
 import { isAppLocale, setI18nLocale, type AppLocale } from '@/plugins/i18n';
+import { APP_THEMES } from '@/theme/themes';
 
 /** Ancienne clé locale (thème et mise en page) : n'est plus lue, supprimée au démarrage. */
 const LEGACY_STORAGE_KEY = 'spendup_app_settings';
 
-export const KNOWN_THEMES = new Set([
-    'BLUE_THEME',
-    'AQUA_THEME',
-    'PURPLE_THEME',
-    'GREEN_THEME',
-    'CYAN_THEME',
-    'ORANGE_THEME',
-    'DARK_BLUE_THEME',
-    'DARK_AQUA_THEME',
-    'DARK_PURPLE_THEME',
-    'DARK_GREEN_THEME',
-    'DARK_CYAN_THEME',
-    'DARK_ORANGE_THEME'
-]);
+/** Les 12 thèmes de l'application (source unique : `theme/themes.ts`, partagée avec Vuetify et le moteur maison). */
+export const KNOWN_THEMES: ReadonlySet<string> = new Set(Object.keys(APP_THEMES));
 
 /**
  * État d'affichage d'exécution (thème Vuetify courant, langue de l'interface).

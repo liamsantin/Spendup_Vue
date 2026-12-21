@@ -17,6 +17,8 @@ import {
     TrashIcon
 } from 'vue-tabler-icons';
 import type { TaxReturnListItem, TaxStatus } from '@/features/tax/types';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = defineProps<{
     item: TaxReturnListItem;
@@ -57,13 +59,13 @@ function onActivate(event: MouseEvent) {
         <div class="tax-card__head">
             <p class="tax-card__kicker">{{ item.canton }}</p>
             <div class="tax-card__actions" @click.stop>
-                <v-menu location="bottom end" :offset="4">
+                <AppMenu location="bottom end" :offset="4">
                     <template #activator="{ props: menuProps }">
                         <button v-bind="menuProps" type="button" class="su-orb" :disabled="saving" :aria-label="t('common.more')">
                             <DotsIcon :size="18" stroke-width="1.75" />
                         </button>
                     </template>
-                    <v-sheet class="su-menu tax-actions-menu">
+                    <AppSheet class="su-menu tax-actions-menu">
                         <button type="button" class="su-menu-item" :disabled="saving" @click="emit('open')">
                             <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('taxPage.actions.open') }}</span>
@@ -126,8 +128,8 @@ function onActivate(event: MouseEvent) {
                             <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('taxPage.actions.delete') }}</span>
                         </button>
-                    </v-sheet>
-                </v-menu>
+                    </AppSheet>
+                </AppMenu>
             </div>
         </div>
         <h3 class="tax-card__name">

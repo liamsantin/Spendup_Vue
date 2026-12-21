@@ -20,6 +20,7 @@ import { vAnnounce } from '@/app/a11y/announcer';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
 import type { ExchangeToolLine } from '@/features/exchanges/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const PRIMINFO_URL = 'https://www.priminfo.admin.ch';
 /** Repères de saisie (exemples, pas des montants légaux). */
@@ -213,7 +214,7 @@ onMounted(() => void load());
                     </header>
                     <div class="su-field lamal__field">
                         <label for="lamal-expected" class="su-field__label">{{ t('lamalComparison.expectedLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="lamal-expected"
                             v-model="expected"
                             inputmode="decimal"
@@ -298,7 +299,7 @@ onMounted(() => void load());
                                         }}</span>
                                     </th>
                                     <td class="lamal__input">
-                                        <v-text-field
+                                        <AppTextField
                                             v-model="premiums[franchise]"
                                             inputmode="decimal"
                                             color="primary"

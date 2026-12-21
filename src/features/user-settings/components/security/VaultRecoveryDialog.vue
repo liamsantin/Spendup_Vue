@@ -13,6 +13,7 @@ import { VaultCryptoError } from '@/features/vault/crypto';
 import { normalizeRecoveryCode } from '@/features/vault/recovery-code';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 /** Caractères du code à ressaisir pour confirmer qu’il a été noté. */
 const CONFIRM_LENGTH = 4;
@@ -143,7 +144,7 @@ onUnmounted(() => {
             </div>
             <p class="vault-recovery__warning">{{ t('security.vault.dialog.oneTimeWarning') }}</p>
             <label class="vault-recovery__confirm-label" for="vault-recovery-confirm">{{ t('security.vault.dialog.confirmLabel') }}</label>
-            <v-text-field
+            <AppTextField
                 id="vault-recovery-confirm"
                 v-model="confirmInput"
                 :placeholder="t('security.vault.dialog.confirmPlaceholder')"

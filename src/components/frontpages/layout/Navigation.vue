@@ -5,6 +5,8 @@ import Logo from '@/layouts/full/logo/Logo.vue';
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
 import { APP_TARGET, crossHref } from '@/utils/helpers/app-target';
 import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+import AppButton from '@/components/shared/button/AppButton.vue';
+import AppChip from '@/components/shared/chip/AppChip.vue';
 
 const { t } = useLandingI18n();
 
@@ -56,7 +58,7 @@ const linkClass = (href: string) => [
             :class="linkClass(item.href)"
         >
             {{ item.menu }}
-            <v-chip v-if="item.badge" rounded="md" class="font-weight-semibold h-23" color="primary" size="small" label> New </v-chip>
+            <AppChip v-if="item.badge" rounded="md" class="font-weight-semibold h-23" color="primary" size="small" label> New </AppChip>
         </component>
     </nav>
 
@@ -76,19 +78,25 @@ const linkClass = (href: string) => [
         </ul>
 
         <div class="front-nav-dropdown__actions">
-            <v-btn
+            <AppButton
                 class="text-none"
                 size="x-large"
                 variant="outlined"
                 block
                 :href="$crossHref('demo', '/demo')"
                 @click="emit('navigate')"
-                >{{ t('landing.header.demo') }}</v-btn
+                >{{ t('landing.header.demo') }}</AppButton
             >
-            <v-btn class="text-none" size="x-large" flat block :href="$crossHref('app', '/auth?tab=register')" @click="emit('navigate')">{{
-                t('landing.header.register')
-            }}</v-btn>
-            <v-btn
+            <AppButton
+                class="text-none"
+                size="x-large"
+                flat
+                block
+                :href="$crossHref('app', '/auth?tab=register')"
+                @click="emit('navigate')"
+                >{{ t('landing.header.register') }}</AppButton
+            >
+            <AppButton
                 class="text-none"
                 size="x-large"
                 variant="outlined"
@@ -97,7 +105,7 @@ const linkClass = (href: string) => [
                 @click="emit('navigate')"
             >
                 {{ t('landing.header.login') }}
-            </v-btn>
+            </AppButton>
         </div>
     </nav>
 
@@ -114,16 +122,16 @@ const linkClass = (href: string) => [
             :class="linkClass(item.href)"
         >
             {{ item.menu }}
-            <v-chip v-if="item.badge" rounded="md" class="font-weight-semibold h-23" color="primary" size="small" label> New </v-chip>
+            <AppChip v-if="item.badge" rounded="md" class="font-weight-semibold h-23" color="primary" size="small" label> New </AppChip>
         </component>
 
-        <v-btn
+        <AppButton
             class="custom-hover-primary bg-primary d-flex w-100 text-white h-43 px-5 transform-none mt-2"
             flat
             :href="$crossHref('app', '/auth?tab=login')"
         >
             <span class="text-white">{{ t('landing.header.login') }}</span>
-        </v-btn>
+        </AppButton>
     </div>
 </template>
 

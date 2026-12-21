@@ -1,0 +1,316 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Catalogue des aides suisses" [level=1]
+  - paragraph: Les aides de la Confédération et des cantons, pour savoir à quoi vous pourriez avoir droit.
+  - paragraph: "Ce catalogue vous oriente vers les organismes qui décident. Il ne dit jamais que vous avez droit à une aide : les conditions complètes, les montants et les délais sont sur la page officielle de chaque organisme."
+  - heading "1. Ce que vous cherchez" [level=2]
+  - text: Canton
+  - combobox "Canton": Vaud (VD)
+  - paragraph: Votre canton est préchoisi quand il figure au catalogue.
+  - text: Thème
+  - combobox "Thème": Tous les thèmes
+  - text: Recherche
+  - textbox "Recherche":
+    - /placeholder: Ex. allocations, bourse, AVS
+  - paragraph: "/Les \\d+ cantons figurent au catalogue, mais pas toutes les aides : une aide dont la page officielle n’a pas pu être confirmée n’est pas listée\\. Le logement n’est pas encore couvert\\./"
+  - heading "2. Les aides" [level=2]
+  - text: /\d+ aides/
+  - heading "Santé" [level=3]
+  - article:
+    - heading "Comparer les primes d’assurance-maladie (Priminfo)" [level=4]
+    - text: Confédération
+    - paragraph: "Comparateur officiel de la Confédération : primes par assureur, franchise et modèle d’assurance. Changer d’assureur ou de franchise peut réduire sensiblement vos primes."
+    - text: /Franchise ordinaire LAMal \d+ CHF\/an Franchises à option LAMal \d+ \/ 1 \d+ \/ 1 \d+ \/ 2 \d+ \/ 2 \d+ CHF\/an Quote-part LAMal \d+ % Plafond annuel de la quote-part, adulte \d+ CHF\/an/
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: L’assurance de base est obligatoire pour toute personne domiciliée en Suisse
+      - listitem: Le changement d’assureur se prépare en général avant la fin novembre, pour le 1er janvier
+    - paragraph: Organisme Office fédéral de la santé publique (OFSP)
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.priminfo.admin.ch/fr
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - article:
+    - heading "Subside à l’assurance-maladie" [level=4]
+    - text: Vaud
+    - paragraph: Aide du canton pour payer les primes de l’assurance de base, versée directement à l’assureur. Elle dépend du revenu et de la fortune du ménage.
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Être domicilié dans le canton de Vaud et assuré à la LAMal
+      - listitem: Avoir un revenu et une fortune sous les limites fixées chaque année
+      - listitem: Demander le subside en ligne ou auprès de l’agence d’assurances sociales de votre région
+    - paragraph: Organisme Office vaudois de l’assurance-maladie (OVAM)
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.vd.ch/sante-soins-et-handicap/assurance-maladie/subside-a-lassurance-maladie
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - heading "Famille" [level=3]
+  - article:
+    - heading "Allocations familiales" [level=4]
+    - text: Confédération
+    - paragraph: "Allocation mensuelle par enfant, allocation de formation pour les jeunes en formation, et allocation de naissance ou d’adoption selon le canton. Les montants indiqués sont les minimums fédéraux : de nombreux cantons versent davantage."
+    - text: /Allocation pour enfant, minimum fédéral \d+ CHF\/mois Allocation de formation, minimum fédéral \d+ CHF\/mois/
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Être salarié·e ou indépendant·e, ou sans activité avec un revenu modeste (plafond fixé par le canton)
+      - listitem: Avoir un enfant à charge
+      - listitem: La demande se fait à la caisse d’allocations familiales, en général par l’intermédiaire de l’employeur
+    - paragraph: Organisme Caisse d’allocations familiales (employeur ou caisse de compensation cantonale)
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.bsv.admin.ch/bsv/fr/home/assurances-sociales/famz.html
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - article:
+    - heading "Allocation de maternité" [level=4]
+    - text: Confédération
+    - paragraph: "/Compensation du revenu après l’accouchement : une part du revenu moyen, plafonnée par jour, pendant \\d+ semaines \\(\\d+ jours\\)\\. Taux et plafond sur la page officielle\\./"
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Avoir été assurée à l’AVS pendant les 9 mois précédant l’accouchement
+      - listitem: Avoir exercé une activité lucrative pendant au moins 5 mois durant cette période
+      - listitem: La demande se fait à la caisse de compensation, par l’employeur si vous êtes salariée
+    - paragraph: Organisme Caisse de compensation AVS (via l’employeur)
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.ahv-iv.ch/fr/Assurances-sociales/Prestations-du-régime-des-APG-AMat-AAP-APC-AAdop/Allocation-de-maternité
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - article:
+    - heading "Allocations familiales vaudoises" [level=4]
+    - text: Vaud
+    - paragraph: "Le canton verse des allocations plus élevées que le minimum fédéral : allocation pour enfant, allocation de formation, et allocation de naissance ou d’adoption."
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Être salarié·e, indépendant·e ou sans activité (sous conditions de revenu)
+      - listitem: La demande passe par l’employeur ou la caisse d’allocations familiales, ou par l’agence d’assurances sociales
+    - paragraph: "Les montants sont indexés : consultez la page officielle."
+    - paragraph: Organisme Caisse cantonale vaudoise de compensation (allocations familiales)
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.vd.ch/aides-financieres-et-soutien-social/aides-financieres-et-comment-les-demander/allocations-familiales
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - article:
+    - heading "Avances sur pensions alimentaires" [level=4]
+    - text: Vaud
+    - paragraph: Si une pension alimentaire n’est pas payée ou seulement en partie, le canton peut aider à la recouvrer et avancer tout ou partie des montants selon le revenu et la fortune.
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Être séparé·e ou divorcé·e, avec une pension fixée et non versée
+      - listitem: Être domicilié·e dans le canton de Vaud et avoir un titre de séjour
+      - listitem: "L’avance ne porte que sur les pensions dues dès le mois du dépôt de la demande : agir sans attendre"
+    - paragraph: Organisme Bureau de recouvrement et d’avances sur pensions alimentaires (BRAPA)
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.vd.ch/prestation/demander-des-avances-sur-pensions-alimentaires
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - heading "Logement" [level=3]
+  - article:
+    - heading "Aide individuelle au logement (AIL)" [level=4]
+    - text: Vaud
+    - paragraph: Aide financière pour les familles locataires, calculée selon la situation familiale, le revenu et le loyer. Elle n’est octroyée que dans certaines communes vaudoises.
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: "Habiter une commune qui applique l’AIL : renseignez-vous auprès de la vôtre"
+      - listitem: Ne pas toucher l’aide sociale ni de prestations complémentaires
+      - listitem: /L’aide est accordée pour \d+ mois renouvelables, sur décision de la municipalité/
+    - paragraph: Organisme Municipalité de votre commune, avec le canton de Vaud
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.vd.ch/aides-financieres-et-soutien-social/aides-financieres-et-comment-les-demander/aide-au-logement
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - heading "Formation" [level=3]
+  - article:
+    - heading "Bourses et prêts d’études ou d’apprentissage" [level=4]
+    - text: Vaud
+    - paragraph: Aide pour financer des études ou un apprentissage. Une bourse n’est pas remboursable ; si les critères de la bourse ne sont pas tous remplis, un prêt peut être proposé.
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Avoir terminé la scolarité obligatoire
+      - listitem: Ne pas pouvoir financer la formation avec sa situation financière ou celle de ses parents
+      - listitem: Déposer la demande en ligne, dans les délais qui varient selon le type de formation
+    - paragraph: Organisme Office cantonal des bourses d’études et d’apprentissage (OCBE)
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.vd.ch/formation/aides-financieres-aux-etudes-et-a-la-formation-professionnelle-bourses-ou-prets
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - heading "Chômage" [level=3]
+  - article:
+    - heading "Indemnités de chômage" [level=4]
+    - text: Confédération
+    - paragraph: "Indemnités journalières pendant la recherche d’un emploi : une part du gain assuré, plus élevée dans certains cas (par exemple avec des enfants à charge ou un faible revenu). Taux sur la page officielle."
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Être domicilié en Suisse et apte au placement
+      - listitem: /Avoir cotisé au moins \d+ mois durant les 2 années qui précèdent l’inscription, ou en être libéré/
+      - listitem: S’inscrire à l’office régional de placement (ORP) au plus tard le premier jour pour lequel vous demandez l’indemnité
+      - listitem: Rechercher activement un emploi
+    - paragraph: Organisme Office régional de placement (ORP) et caisse de chômage
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://arbeit.swiss/fr/demandeurs-demploi/prestations
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - heading "Retraite et invalidité" [level=3]
+  - article:
+    - heading "Rente de vieillesse AVS" [level=4]
+    - text: Confédération
+    - paragraph: Rente mensuelle versée à partir de l’âge de référence, calculée selon vos années de cotisation et votre revenu moyen. La rente complète se situe entre un minimum et un maximum fixés chaque année.
+    - text: /Rente AVS complète minimale 1 \d+ CHF\/mois Rente AVS complète maximale 2 \d+ CHF\/mois Plafond des deux rentes d’un couple 3 \d+ CHF\/mois/
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Avoir cotisé à l’AVS au moins une année complète
+      - listitem: Avoir atteint l’âge de référence (l’anticipation et l’ajournement sont possibles)
+      - listitem: Déposer la demande à la caisse de compensation 3 à 4 mois avant l’âge de référence
+    - paragraph: Organisme Caisse de compensation AVS compétente
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.ahv-iv.ch/fr/Assurances-sociales/Assurance-vieillesse-et-survivants-AVS/Rentes-de-vieillesse
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - article:
+    - heading "Assurance-invalidité (AI)" [level=4]
+    - text: Confédération
+    - paragraph: Mesures de réadaptation pour rester ou retourner dans l’emploi et, si elles ne suffisent pas, rente d’invalidité. La réadaptation passe avant la rente.
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Avoir une atteinte à la santé qui limite durablement la capacité de travail ou de gain
+      - listitem: Avoir cotisé au moins 3 années complètes pour prétendre à une rente
+      - listitem: Déposer la demande à l’office AI de votre canton, de préférence sans attendre
+    - paragraph: Organisme Office AI du canton de domicile
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.ahv-iv.ch/fr/Assurances-sociales/Assurance-invalidité-AI
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - article:
+    - heading "Allocation pour impotent (AVS/AI)" [level=4]
+    - text: Confédération
+    - paragraph: Versement mensuel pour les personnes qui ont besoin de l’aide d’autrui pour les actes de la vie quotidienne (s’habiller, se laver, manger, se déplacer…).
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Avoir besoin d’une aide régulière et importante depuis au moins 6 mois
+      - listitem: Être domicilié en Suisse
+      - listitem: "À l’AVS : toucher une rente de vieillesse ou des prestations complémentaires"
+      - listitem: Faire la demande à la caisse de compensation (AVS) ou à l’office AI
+    - paragraph: Organisme Caisse de compensation AVS ou office AI
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.ahv-iv.ch/fr/Assurances-sociales/Assurance-vieillesse-et-survivants-AVS/Allocations-pour-impotents
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - article:
+    - heading "Prestations complémentaires (PC) à l’AVS et à l’AI" [level=4]
+    - text: Confédération
+    - paragraph: Aide versée par le canton quand la rente AVS ou AI et vos autres revenus ne couvrent pas les besoins vitaux. Elle comprend aussi le remboursement de certains frais de maladie et d’invalidité.
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Être domicilié et résider en Suisse
+      - listitem: Percevoir en règle générale une rente AVS ou AI
+      - listitem: Avoir un revenu et une fortune inférieurs aux limites légales
+      - listitem: "Faire la demande auprès de l’organe PC de votre canton : le droit n’est pas accordé automatiquement"
+    - paragraph: Organisme Organe cantonal des prestations complémentaires (souvent la caisse de compensation cantonale)
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.ahv-iv.ch/fr/Assurances-sociales/Prestations-complémentaires-PC
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - heading "Aide sociale" [level=3]
+  - article:
+    - heading "Revenu d’insertion (RI)" [level=4]
+    - text: Vaud
+    - paragraph: "Aide sociale vaudoise : aide financière, appui social et mesures d’insertion pour les personnes qui ne peuvent pas subvenir à leurs besoins. Elle intervient après les autres aides possibles."
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Être majeur et domicilié dans le canton
+      - listitem: Avoir une fortune limitée et des ressources inférieures au barème cantonal
+      - listitem: Prendre contact avec le centre social régional de votre commune
+    - paragraph: Organisme Centre social régional (CSR) de votre commune
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.vd.ch/aides-financieres-et-soutien-social/aides-financieres-et-comment-les-demander/revenu-dinsertion-ri
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - heading "Énergie" [level=3]
+  - article:
+    - heading "Subventions de rénovation énergétique (Programme Bâtiments)" [level=4]
+    - text: Confédération
+    - paragraph: Aides financières pour isoler un bâtiment, remplacer un chauffage fossile ou électrique par une solution renouvelable et d’autres mesures d’efficacité énergétique. Les montants dépendent du canton.
+    - heading "Conditions indicatives" [level=5]
+    - list:
+      - listitem: Être propriétaire du bâtiment, ou mandaté par le propriétaire
+      - listitem: Déposer la demande dans le canton du bâtiment, en règle générale avant le début des travaux
+      - listitem: Respecter les exigences techniques du canton
+    - paragraph: Organisme Service cantonal de l’énergie (Programme Bâtiments, Confédération et cantons)
+    - paragraph:
+      - link "Voir la page officielle →":
+        - /url: https://www.leprogrammebatiments.ch/fr
+      - text: /Page relue le \d+ novembre \d+/
+    - button "Envoyer à un ami"
+  - paragraph: /Montants légaux de \d+, issus de l’OFAS et de l’OFSP\./
+  - heading "Comment lire ce catalogue" [level=2]
+  - list:
+    - listitem: "Une aide listée ici n’est ni une promesse ni un droit : l’organisme examine votre situation et décide."
+    - listitem: "Les montants et seuils cantonaux changent chaque année, ils ne sont donc pas recopiés ici : suivez le lien officiel."
+    - listitem: Chaque lien est relu à la date indiquée. Si une page a changé ou disparu, signalez-le nous.
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

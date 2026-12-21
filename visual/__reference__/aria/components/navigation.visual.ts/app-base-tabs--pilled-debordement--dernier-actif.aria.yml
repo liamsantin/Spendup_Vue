@@ -1,0 +1,10 @@
+- button "Previous tabs"
+- tablist:
+  - tab "Vue d’ensemble"
+  - tab "Transactions"
+  - tab "Budgets"
+  - tab "Catégories"
+  - tab "Règles"
+  - tab "Tiers"
+  - tab "Fichiers" [selected]
+- button "Next tabs" [disabled]

@@ -5,7 +5,7 @@ vi.mock('vue-i18n', async (importOriginal) => ({
     ...(await importOriginal<typeof import('vue-i18n')>()),
     useI18n: () => ({ t: (key: string) => key, locale: { value: 'fr' } })
 }));
-vi.mock('vuetify', () => ({ useDisplay: () => ({ smAndDown: { value: true } }) }));
+vi.mock('@/app/composables/useBreakpoints', () => ({ useBreakpoints: () => ({ smAndDown: { value: true } }) }));
 
 import AppDataTable from '@/components/shared/data-table/AppDataTable.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';

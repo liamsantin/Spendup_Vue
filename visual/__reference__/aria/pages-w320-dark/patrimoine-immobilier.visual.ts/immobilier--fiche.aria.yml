@@ -1,0 +1,103 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine" [expanded]
+        - list:
+          - listitem:
+            - link "Vue d’ensemble":
+              - /url: /app/patrimoine
+          - listitem:
+            - link "Actifs":
+              - /url: /app/patrimoine/actifs
+          - listitem:
+            - link "Placements":
+              - /url: /app/patrimoine/placements
+          - listitem:
+            - link "Immobilier":
+              - /url: /app/patrimoine/immobilier
+          - listitem:
+            - link "Dettes":
+              - /url: /app/patrimoine/dettes
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Immobilier : Appartement Lausanne" [level=1]'
+  - button "Immobilier":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections du bien":
+    - button "Informations"
+    - button "Lots 0"
+    - button "Charges 0"
+    - button "Travaux 0"
+    - button "Documents 0"
+    - button "Baux 0"
+    - button "Transactions"
+  - group "Synthèse du bien":
+    - paragraph: Valeur estimée
+    - paragraph: /\d+’\d+\.\d+ CHF/
+    - paragraph: /estimée le 1 oct\. \d+/
+    - paragraph: Hypothèque restante
+    - paragraph: /−\d+’\d+\.\d+ CHF/
+    - paragraph: Fonds propres
+    - paragraph: /\d+’\d+\.\d+ CHF/
+    - paragraph: Charges mensuelles
+    - paragraph: /\d+\.\d+ CHF/
+    - paragraph: charges en cours, par mois
+    - paragraph: Total des travaux
+    - paragraph: /\d+\.\d+ CHF/
+    - paragraph: aucun travail
+  - text: /Type de bien Appartement Adresse Avenue de Cour \d+ · \d+ Lausanne Pays CH Surface habitable \(m²\) \d+ Pièces \d+,\d+ Chambres 2 Salles d’eau 1 Étage 3 Année de construction \d+ Année de rénovation \d+ Ascenseur Oui Balcon Oui Cave Oui Date d’acquisition \d+ avr\. \d+ Prix d’acquisition \d+’\d+\.\d+ CHF Valeur fiscale \d+’\d+\.\d+ CHF/
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

@@ -1,0 +1,959 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - heading "Banc visuel — ChoixDatesBench" [level=1]
+  - region "date-picker--annees":
+    - heading "date-picker--annees" [level=2]
+    - dialog "Sélectionner une date":
+      - text: Sélectionner une date Entrer une date
+      - button "Mois précédent" [disabled]
+      - button "Sélectionner un mois, déc."
+      - button "Mois suivant" [disabled]
+      - button "Année précédente" [disabled]
+      - button /Sélectionner une année, \d+/
+      - button "Année suivante" [disabled]
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+  - region "date-picker--annees-max":
+    - heading "date-picker--annees-max" [level=2]
+    - dialog "Sélectionner une date":
+      - text: Sélectionner une date Entrer une date
+      - button "Mois précédent" [disabled]
+      - button "Sélectionner un mois, déc."
+      - button "Mois suivant" [disabled]
+      - button "Année précédente" [disabled]
+      - button /Sélectionner une année, \d+/
+      - button "Année suivante" [disabled]
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+      - button /\d+/
+  - region "date-picker--jours":
+    - heading "date-picker--jours" [level=2]
+    - dialog "Sélectionner une date":
+      - text: Sélectionner une date Entrer une date
+      - button "Mois précédent"
+      - button "Sélectionner un mois, déc."
+      - button "Mois suivant"
+      - button "Année précédente"
+      - button /Sélectionner une année, \d+/
+      - button "Année suivante"
+      - text: L M M J V S D
+      - button /mardi, 1 décembre \d+/
+      - button /mercredi, 2 décembre \d+/
+      - button /jeudi, 3 décembre \d+/
+      - button /vendredi, 4 décembre \d+/
+      - button /samedi, 5 décembre \d+/
+      - button /dimanche, 6 décembre \d+/
+      - button /lundi, 7 décembre \d+/
+      - button /mardi, 8 décembre \d+/
+      - button /mercredi, 9 décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /Aujourd'hui, mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+  - region "date-picker--selection":
+    - heading "date-picker--selection" [level=2]
+    - dialog "Sélectionner une date":
+      - text: Sélectionner une date jeu. 3 déc.
+      - button "Mois précédent"
+      - button "Sélectionner un mois, déc."
+      - button "Mois suivant"
+      - button "Année précédente"
+      - button /Sélectionner une année, \d+/
+      - button "Année suivante"
+      - text: L M M J V S D
+      - button /mardi, 1 décembre \d+/
+      - button /mercredi, 2 décembre \d+/
+      - button /jeudi, 3 décembre \d+/
+      - button /vendredi, 4 décembre \d+/
+      - button /samedi, 5 décembre \d+/
+      - button /dimanche, 6 décembre \d+/
+      - button /lundi, 7 décembre \d+/
+      - button /mardi, 8 décembre \d+/
+      - button /mercredi, 9 décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /Aujourd'hui, mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+  - region "date-picker--jours-adjacents":
+    - heading "date-picker--jours-adjacents" [level=2]
+    - dialog "Sélectionner une date":
+      - text: Sélectionner une date Entrer une date
+      - button "Mois précédent"
+      - button "Sélectionner un mois, déc."
+      - button "Mois suivant"
+      - button "Année précédente"
+      - button /Sélectionner une année, \d+/
+      - button "Année suivante"
+      - text: L M M J V S D
+      - button /lundi, \d+ novembre \d+/
+      - button /mardi, 1 décembre \d+/
+      - button /mercredi, 2 décembre \d+/
+      - button /jeudi, 3 décembre \d+/
+      - button /vendredi, 4 décembre \d+/
+      - button /samedi, 5 décembre \d+/
+      - button /dimanche, 6 décembre \d+/
+      - button /lundi, 7 décembre \d+/
+      - button /mardi, 8 décembre \d+/
+      - button /mercredi, 9 décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /Aujourd'hui, mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, 1 janvier \d+/
+      - button /samedi, 2 janvier \d+/
+      - button /dimanche, 3 janvier \d+/
+      - button /lundi, 4 janvier \d+/
+      - button /mardi, 5 janvier \d+/
+      - button /mercredi, 6 janvier \d+/
+      - button /jeudi, 7 janvier \d+/
+      - button /vendredi, 8 janvier \d+/
+      - button /samedi, 9 janvier \d+/
+      - button /dimanche, \d+ janvier \d+/
+  - region "date-picker--dimanche":
+    - heading "date-picker--dimanche" [level=2]
+    - dialog "Sélectionner une date":
+      - text: Sélectionner une date Entrer une date
+      - button "Mois précédent"
+      - button "Sélectionner un mois, déc."
+      - button "Mois suivant"
+      - button "Année précédente"
+      - button /Sélectionner une année, \d+/
+      - button "Année suivante"
+      - text: D L M M J V S
+      - button /mardi, 1 décembre \d+/
+      - button /mercredi, 2 décembre \d+/
+      - button /jeudi, 3 décembre \d+/
+      - button /vendredi, 4 décembre \d+/
+      - button /samedi, 5 décembre \d+/
+      - button /dimanche, 6 décembre \d+/
+      - button /lundi, 7 décembre \d+/
+      - button /mardi, 8 décembre \d+/
+      - button /mercredi, 9 décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /Aujourd'hui, mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+  - region "date-picker--max":
+    - heading "date-picker--max" [level=2]
+    - dialog "Sélectionner une date":
+      - text: Sélectionner une date mar. 1 déc.
+      - button "Mois précédent"
+      - button "Sélectionner un mois, déc."
+      - button "Mois suivant" [disabled]
+      - button "Année précédente"
+      - button /Sélectionner une année, \d+/
+      - button "Année suivante" [disabled]
+      - text: L M M J V S D
+      - button /mardi, 1 décembre \d+/
+      - button /mercredi, 2 décembre \d+/
+      - button /jeudi, 3 décembre \d+/
+      - button /vendredi, 4 décembre \d+/
+      - button /samedi, 5 décembre \d+/
+      - button /dimanche, 6 décembre \d+/
+      - button /lundi, 7 décembre \d+/
+      - button /mardi, 8 décembre \d+/
+      - button /mercredi, 9 décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /Aujourd'hui, mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/ [disabled]
+      - button /jeudi, \d+ décembre \d+/ [disabled]
+      - button /vendredi, \d+ décembre \d+/ [disabled]
+      - button /samedi, \d+ décembre \d+/ [disabled]
+      - button /dimanche, \d+ décembre \d+/ [disabled]
+      - button /lundi, \d+ décembre \d+/ [disabled]
+      - button /mardi, \d+ décembre \d+/ [disabled]
+      - button /mercredi, \d+ décembre \d+/ [disabled]
+      - button /jeudi, \d+ décembre \d+/ [disabled]
+      - button /vendredi, \d+ décembre \d+/ [disabled]
+      - button /samedi, \d+ décembre \d+/ [disabled]
+      - button /dimanche, \d+ décembre \d+/ [disabled]
+      - button /lundi, \d+ décembre \d+/ [disabled]
+      - button /mardi, \d+ décembre \d+/ [disabled]
+      - button /mercredi, \d+ décembre \d+/ [disabled]
+      - button /jeudi, \d+ décembre \d+/ [disabled]
+  - region "date-picker--min":
+    - heading "date-picker--min" [level=2]
+    - dialog "Sélectionner une date":
+      - text: Sélectionner une date Entrer une date
+      - button "Mois précédent" [disabled]
+      - button "Sélectionner un mois, déc."
+      - button "Mois suivant"
+      - button "Année précédente" [disabled]
+      - button /Sélectionner une année, \d+/
+      - button "Année suivante"
+      - text: L M M J V S D
+      - button /mardi, 1 décembre \d+/ [disabled]
+      - button /mercredi, 2 décembre \d+/ [disabled]
+      - button /jeudi, 3 décembre \d+/ [disabled]
+      - button /vendredi, 4 décembre \d+/ [disabled]
+      - button /samedi, 5 décembre \d+/ [disabled]
+      - button /dimanche, 6 décembre \d+/ [disabled]
+      - button /lundi, 7 décembre \d+/ [disabled]
+      - button /mardi, 8 décembre \d+/ [disabled]
+      - button /mercredi, 9 décembre \d+/ [disabled]
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /Aujourd'hui, mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+  - region "date-picker--mois":
+    - heading "date-picker--mois" [level=2]
+    - dialog "Sélectionner une date":
+      - text: Sélectionner une date jeu. 3 déc.
+      - button "Mois précédent" [disabled]
+      - button "Sélectionner un mois, déc."
+      - button "Mois suivant" [disabled]
+      - button "Année précédente" [disabled]
+      - button /Sélectionner une année, \d+/
+      - button "Année suivante" [disabled]
+      - button "janvier": janv.
+      - button "février": févr.
+      - button "mars"
+      - button "avril": avr.
+      - button "mai"
+      - button "juin"
+      - button "juillet": juil.
+      - button "août"
+      - button "septembre": sept.
+      - button "octobre": oct.
+      - button "novembre": nov.
+      - button "décembre": déc.
+  - region "date-picker--mois-bornes":
+    - heading "date-picker--mois-bornes" [level=2]
+    - dialog "Sélectionner une date":
+      - text: Sélectionner une date Entrer une date
+      - button "Mois précédent" [disabled]
+      - button "Sélectionner un mois, déc."
+      - button "Mois suivant" [disabled]
+      - button "Année précédente" [disabled]
+      - button /Sélectionner une année, \d+/
+      - button "Année suivante" [disabled]
+      - button "janvier" [disabled]: janv.
+      - button "février" [disabled]: févr.
+      - button "mars" [disabled]
+      - button "avril": avr.
+      - button "mai"
+      - button "juin"
+      - button "juillet": juil.
+      - button "août"
+      - button "septembre": sept.
+      - button "octobre": oct.
+      - button "novembre": nov.
+      - button "décembre": déc.
+  - region "date-picker--interactif":
+    - heading "date-picker--interactif" [level=2]
+    - dialog "Date du relevé":
+      - text: Sélectionner une date Entrer une date
+      - button "Mois précédent"
+      - button "Sélectionner un mois, déc."
+      - button "Mois suivant" [disabled]
+      - button "Année précédente"
+      - button /Sélectionner une année, \d+/
+      - button "Année suivante" [disabled]
+      - text: L M M J V S D
+      - button /mardi, 1 décembre \d+/
+      - button /mercredi, 2 décembre \d+/
+      - button /jeudi, 3 décembre \d+/
+      - button /vendredi, 4 décembre \d+/
+      - button /samedi, 5 décembre \d+/
+      - button /dimanche, 6 décembre \d+/
+      - button /lundi, 7 décembre \d+/
+      - button /mardi, 8 décembre \d+/
+      - button /mercredi, 9 décembre \d+/
+      - button /jeudi, \d+ décembre \d+/
+      - button /vendredi, \d+ décembre \d+/
+      - button /samedi, \d+ décembre \d+/
+      - button /dimanche, \d+ décembre \d+/
+      - button /lundi, \d+ décembre \d+/
+      - button /Aujourd'hui, mardi, \d+ décembre \d+/
+      - button /mercredi, \d+ décembre \d+/ [disabled]
+      - button /jeudi, \d+ décembre \d+/ [disabled]
+      - button /vendredi, \d+ décembre \d+/ [disabled]
+      - button /samedi, \d+ décembre \d+/ [disabled]
+      - button /dimanche, \d+ décembre \d+/ [disabled]
+      - button /lundi, \d+ décembre \d+/ [disabled]
+      - button /mardi, \d+ décembre \d+/ [disabled]
+      - button /mercredi, \d+ décembre \d+/ [disabled]
+      - button /jeudi, \d+ décembre \d+/ [disabled]
+      - button /vendredi, \d+ décembre \d+/ [disabled]
+      - button /samedi, \d+ décembre \d+/ [disabled]
+      - button /dimanche, \d+ décembre \d+/ [disabled]
+      - button /lundi, \d+ décembre \d+/ [disabled]
+      - button /mardi, \d+ décembre \d+/ [disabled]
+      - button /mercredi, \d+ décembre \d+/ [disabled]
+      - button /jeudi, \d+ décembre \d+/ [disabled]
+    - status "date-picker--interactif — valeur": "{\"modele\":null,\"emis\":[]}"
+  - region "checkbox--compact":
+    - heading "checkbox--compact" [level=2]
+    - checkbox "Inclure la note du tiers"
+    - text: Inclure la note du tiers
+    - status "checkbox--compact — valeur": "{\"modele\":false,\"emis\":[]}"
+  - region "checkbox--compact-coche":
+    - heading "checkbox--compact-coche" [level=2]
+    - checkbox "Cet organisme reçoit des dons déductibles" [checked]
+    - text: Cet organisme reçoit des dons déductibles
+  - region "checkbox--libelle-long":
+    - heading "checkbox--libelle-long" [level=2]
+    - checkbox "Créer « Vacances d’été en famille au Tessin et au bord du lac Majeur »"
+    - text: Créer « Vacances d’été en famille au Tessin et au bord du lac Majeur »
+  - region "checkbox--modale-liste":
+    - heading "checkbox--modale-liste" [level=2]
+    - checkbox "Courses" [checked]
+    - text: Courses
+    - checkbox "Loisirs et sorties"
+    - text: Loisirs et sorties
+    - checkbox "Transports publics" [checked]
+    - text: Transports publics
+    - status "checkbox--modale-liste — valeur": "{\"modele\":[\"courses\",\"transports\"],\"emis\":[]}"
+  - region "checkbox--auth-conditions":
+    - heading "checkbox--auth-conditions" [level=2]
+    - checkbox "J’accepte les conditions générales d’utilisation et la page Protection des données."
+    - text: J’accepte les
+    - link "conditions générales d’utilisation":
+      - /url: /conditions-utilisation
+    - text: et la
+    - link "page Protection des données":
+      - /url: /protection-des-donnees
+    - text: .
+    - status "checkbox--auth-conditions — valeur": "{\"modele\":false,\"emis\":[]}"
+  - region "checkbox--public-consentement":
+    - heading "checkbox--public-consentement" [level=2]
+    - checkbox "J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la page Protection des données)."
+    - text: J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la
+    - link "page Protection des données":
+      - /url: /protection-des-donnees
+    - text: ).
+    - alert
+    - status "checkbox--public-consentement — valeur": "{\"modele\":false,\"emis\":[]}"
+  - region "checkbox--public-consentement-erreur":
+    - heading "checkbox--public-consentement-erreur" [level=2]
+    - checkbox "J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la page Protection des données)."
+    - text: J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la
+    - link "page Protection des données":
+      - /url: /protection-des-donnees
+    - text: ).
+    - alert: Votre accord est nécessaire pour que nous puissions vous répondre.
+  - region "app-checkbox--non-coche":
+    - heading "app-checkbox--non-coche" [level=2]
+    - checkbox "J’ai enregistré mes codes de récupération"
+    - text: J’ai enregistré mes codes de récupération
+    - status "app-checkbox--non-coche — valeur": "{\"modele\":false,\"emis\":[]}"
+  - region "app-checkbox--coche":
+    - heading "app-checkbox--coche" [level=2]
+    - checkbox "Règle active" [checked]
+    - text: Règle active
+  - region "app-checkbox--indetermine":
+    - heading "app-checkbox--indetermine" [level=2]
+    - checkbox "Tout cocher"
+    - text: Tout cocher
+    - checkbox "Swisscom inOne mobile"
+    - text: Swisscom inOne mobile
+    - checkbox "Helsana assurance maladie" [checked]
+    - text: Helsana assurance maladie
+    - checkbox "Netflix Standard"
+    - text: Netflix Standard
+    - status "app-checkbox--indetermine — valeur": "{\"choisies\":[\"helsana\"],\"toutes\":false,\"indetermine\":true,\"emis\":[]}"
+  - region "app-checkbox--desactive":
+    - heading "app-checkbox--desactive" [level=2]
+    - checkbox "IBAN" [disabled]
+    - text: IBAN
+  - region "app-checkbox--desactive-coche":
+    - heading "app-checkbox--desactive-coche" [level=2]
+    - checkbox "Soldes" [checked] [disabled]
+    - text: Soldes
+  - region "app-checkbox--sans-libelle":
+    - heading "app-checkbox--sans-libelle" [level=2]
+    - checkbox "Sélectionner Migros Genève Cornavin"
+    - status "app-checkbox--sans-libelle — valeur": "{\"modele\":false,\"emis\":[]}"
+  - region "app-checkbox--sans-libelle-coche":
+    - heading "app-checkbox--sans-libelle-coche" [level=2]
+    - checkbox "Sélectionner Loyer décembre" [checked]
+  - region "app-checkbox--libelle-long":
+    - heading "app-checkbox--libelle-long" [level=2]
+    - checkbox "Appliquer aussi aux lignes au même libellé que « TWINT *COOP PRONTO LAUSANNE GARE »"
+    - text: Appliquer aussi aux lignes au même libellé que « TWINT *COOP PRONTO LAUSANNE GARE »
+  - region "app-checkbox--slot-libelle":
+    - heading "app-checkbox--slot-libelle" [level=2]
+    - checkbox /Compte courant UBS12’\d+\.\d+ CHF/ [checked]
+    - text: /Compte courant UBS12’\d+\.\d+ CHF/
+  - region "app-checkbox--erreur":
+    - heading "app-checkbox--erreur" [level=2]
+    - checkbox "J’ai enregistré mes codes de récupération"
+    - text: J’ai enregistré mes codes de récupération
+    - alert: Confirmez avoir enregistré vos codes.
+  - region "app-checkbox--modale-liste":
+    - heading "app-checkbox--modale-liste" [level=2]
+    - checkbox "L’essentiel" [checked]
+    - text: L’essentiel
+    - checkbox "Documents originaux"
+    - text: Documents originaux
+    - checkbox "Comptes et placements" [checked]
+    - text: Comptes et placements
+    - status "app-checkbox--modale-liste — valeur": "{\"modele\":[\"essentials\",\"accounts\"],\"emis\":[]}"
+  - region "app-checkbox--auth-perte":
+    - heading "app-checkbox--auth-perte" [level=2]
+    - checkbox "Je comprends que les champs du Coffre seront perdus."
+    - text: Je comprends que les champs du Coffre seront perdus.
+  - region "app-switch--ligne-reglage":
+    - heading "app-switch--ligne-reglage" [level=2]
+    - text: Afficher les centimes
+    - paragraph: Sinon, les montants affichés sont arrondis à l’unité (la saisie et les exports gardent les centimes).
+    - checkbox "Afficher les centimes" [checked]
+    - status "app-switch--ligne-reglage — valeur": "{\"modele\":true,\"emis\":[]}"
+  - region "app-switch--ligne-reglage-inactif":
+    - heading "app-switch--ligne-reglage-inactif" [level=2]
+    - text: Garder les filtres des listes
+    - paragraph: Filtres, tri et éléments inactifs retrouvés en revenant sur la liste, pendant la session.
+    - checkbox "Garder les filtres des listes"
+  - region "app-switch--desactive":
+    - heading "app-switch--desactive" [level=2]
+    - text: Exiger la 2FA pour les actions sensibles
+    - checkbox "Exiger la 2FA pour les actions sensibles" [disabled]
+  - region "app-switch--desactive-actif":
+    - heading "app-switch--desactive-actif" [level=2]
+    - text: Tableau de bord
+    - checkbox "Tableau de bord" [checked] [disabled]
+  - region "app-switch--libelle":
+    - heading "app-switch--libelle" [level=2]
+    - checkbox "Proposer ce modèle à l’import" [checked]
+    - text: Proposer ce modèle à l’import
+    - status "app-switch--libelle — valeur": "{\"modele\":true,\"emis\":[]}"
+  - region "app-switch--libelle-inactif":
+    - heading "app-switch--libelle-inactif" [level=2]
+    - checkbox "Afficher les inactifs"
+    - text: Afficher les inactifs
+  - region "app-switch--sans-libelle":
+    - heading "app-switch--sans-libelle" [level=2]
+    - checkbox "Actif" [checked]
+    - status "app-switch--sans-libelle — valeur": "{\"modele\":true,\"emis\":[]}"
+  - region "app-switch--sans-libelle-inactif":
+    - heading "app-switch--sans-libelle-inactif" [level=2]
+    - checkbox "Actif"
+  - region "app-switch--modale":
+    - heading "app-switch--modale" [level=2]
+    - text: Actif
+    - checkbox "Actif" [checked]
+    - status "app-switch--modale — valeur": "{\"modele\":true,\"emis\":[]}"
+  - region "app-radio--option-desactivee":
+    - heading "app-radio--option-desactivee" [level=2]
+    - radiogroup:
+      - radio "Cet événement" [disabled]
+      - text: Cet événement
+      - radio "Cet événement et les suivants" [checked]
+      - text: Cet événement et les suivants
+      - radio "Tous les événements"
+      - text: Tous les événements
+    - status "app-radio--option-desactivee — valeur": "{\"modele\":\"following\",\"emis\":[]}"
+  - region "app-radio--modale":
+    - heading "app-radio--modale" [level=2]
+    - radiogroup "Solde de départ":
+      - radio "Partir de 0" [checked]
+      - text: Partir de 0
+      - radio "Saisir un montant"
+      - text: Saisir un montant
+      - radio "Reprendre le solde de mes comptes"
+      - text: Reprendre le solde de mes comptes
+    - status "app-radio--modale — valeur": "{\"modele\":\"zero\",\"emis\":[]}"
+  - region "app-radio--inline":
+    - heading "app-radio--inline" [level=2]
+    - radiogroup "Entrée ou sortie":
+      - radio "Sortie" [checked]
+      - text: Sortie
+      - radio "Entrée"
+      - text: ""
+    - status "app-radio--inline — valeur": "{\"modele\":false,\"emis\":[]}"
+  - region "app-radio--hors-modale":
+    - heading "app-radio--hors-modale" [level=2]
+    - radiogroup "Solde de départ":
+      - radio "Partir de 0"
+      - text: Partir de 0
+      - radio "Saisir un montant" [checked]
+      - text: Saisir un montant
+      - radio "Reprendre le solde de mes comptes"
+      - text: Reprendre le solde de mes comptes
+  - region "app-radio--sans-selection":
+    - heading "app-radio--sans-selection" [level=2]
+    - radiogroup "Solde de départ":
+      - radio "Partir de 0"
+      - text: Partir de 0
+      - radio "Saisir un montant"
+      - text: Saisir un montant
+      - radio "Reprendre le solde de mes comptes"
+      - text: Reprendre le solde de mes comptes
+  - region "app-radio--desactive":
+    - heading "app-radio--desactive" [level=2]
+    - radiogroup "Solde de départ":
+      - radio "Partir de 0" [checked] [disabled]
+      - text: Partir de 0
+      - radio "Saisir un montant" [disabled]
+      - text: Saisir un montant
+      - radio "Reprendre le solde de mes comptes" [disabled]
+      - text: Reprendre le solde de mes comptes
+  - region "app-color-picker--vide":
+    - heading "app-color-picker--vide" [level=2]
+    - text: "#"
+    - textbox "RRGGBB"
+    - button "Couleur":
+      - img
+    - status "app-color-picker--vide — valeur": "{\"modele\":null,\"emis\":[]}"
+  - region "app-color-picker--rempli":
+    - heading "app-color-picker--rempli" [level=2]
+    - text: "#"
+    - textbox "RRGGBB": 0EA5E9
+    - button "Couleur":
+      - img
+    - status "app-color-picker--rempli — valeur": "{\"modele\":\"#0EA5E9\",\"emis\":[]}"
+  - region "app-color-picker--libelle":
+    - heading "app-color-picker--libelle" [level=2]
+    - text: "#"
+    - textbox "Couleur du compte":
+      - /placeholder: RRGGBB
+      - text: 8B5CF6
+    - button "Couleur du compte":
+      - img
+    - text: Couleur du compte
+  - region "app-color-picker--alpha":
+    - heading "app-color-picker--alpha" [level=2]
+    - text: "#"
+    - textbox "RRGGBB": EF444480
+    - button "Couleur":
+      - img
+  - region "app-color-picker--desactive":
+    - heading "app-color-picker--desactive" [level=2]
+    - text: "#"
+    - textbox "RRGGBB" [disabled]: F59E0B
+    - button "Couleur" [disabled]:
+      - img
+  - region "app-color-picker--modale":
+    - heading "app-color-picker--modale" [level=2]
+    - text: "#"
+    - textbox "RRGGBB": 10B981
+    - button "Couleur":
+      - img
+    - status "app-color-picker--modale — valeur": "{\"modele\":\"#10B981\",\"emis\":[]}"
+  - region "app-date-picker--libelle":
+    - heading "app-date-picker--libelle" [level=2]
+    - text: Date d’acquisition
+    - combobox "Date d’acquisition"
+    - img
+    - status "app-date-picker--libelle — valeur": "{\"modele\":null,\"emis\":[]}"
+  - region "app-date-picker--placeholder":
+    - heading "app-date-picker--placeholder" [level=2]
+    - combobox "Sélectionner une date"
+    - img
+  - region "app-date-picker--placeholder-personnalise":
+    - heading "app-date-picker--placeholder-personnalise" [level=2]
+    - combobox "Date d’opération"
+    - img
+    - status "app-date-picker--placeholder-personnalise — valeur": "{\"modele\":null,\"emis\":[]}"
+  - region "app-date-picker--rempli":
+    - heading "app-date-picker--rempli" [level=2]
+    - combobox "Date du relevé": /\d+ déc\. \d+/
+    - img
+    - text: Date du relevé
+    - status "app-date-picker--rempli — valeur": "/\\{\"modele\":\"\\d+-\\d+-\\d+\",\"emis\":\\[\\]\\}/"
+  - region "app-date-picker--rempli-effacable":
+    - heading "app-date-picker--rempli-effacable" [level=2]
+    - combobox "Date de fin": /\d+ mars \d+/
+    - button "Vider Date de fin"
+    - img
+    - text: Date de fin
+    - status "app-date-picker--rempli-effacable — valeur": "/\\{\"modele\":\"\\d+-\\d+-\\d+\",\"emis\":\\[\\]\\}/"
+  - region "app-date-picker--desactive":
+    - heading "app-date-picker--desactive" [level=2]
+    - combobox "Sélectionner une date" [disabled]: /\d+ juin \d+/
+    - img
+  - region "app-date-picker--erreur":
+    - heading "app-date-picker--erreur" [level=2]
+    - text: Début
+    - combobox "Début"
+    - img
+  - region "app-date-picker--aria-label":
+    - heading "app-date-picker--aria-label" [level=2]
+    - combobox "Sélectionner une date": /1 janv\. \d+/
+    - img
+    - status "app-date-picker--aria-label — valeur": "/\\{\"modele\":\"\\d+-\\d+-\\d+\",\"emis\":\\[\\]\\}/"
+  - region "app-date-picker--modale":
+    - heading "app-date-picker--modale" [level=2]
+    - combobox "Date d’acquisition": /1 sept\. \d+/
+    - button "Vider Date d’acquisition"
+    - img
+    - text: Date d’acquisition
+    - status "app-date-picker--modale — valeur": "/\\{\"modele\":\"\\d+-\\d+-\\d+\",\"emis\":\\[\\]\\}/"
+  - region "app-date-picker--modale-vide":
+    - heading "app-date-picker--modale-vide" [level=2]
+    - text: Date de fin
+    - combobox "Date de fin"
+    - img
+  - region "app-date-picker--page-filtre":
+    - heading "app-date-picker--page-filtre" [level=2]
+    - text: Du
+    - combobox "Du"
+    - img
+  - region "app-date-picker--vraie-modale":
+    - heading "app-date-picker--vraie-modale" [level=2]
+    - button "Nouvel entretien"
+    - status "app-date-picker--vraie-modale — valeur": "/\\{\"ouverte\":true,\"date\":\"\\d+-\\d+-\\d+\",\"prochaine\":null,\"emis\":\\[\\[\"declencheur\"\\],\\[\"modale:after-enter\"\\]\\]\\}/"
+  - region "app-color-picker--vraie-modale":
+    - heading "app-color-picker--vraie-modale" [level=2]
+    - button "Nouvelle catégorie"
+    - status "app-color-picker--vraie-modale — valeur": "{\"ouverte\":false,\"couleur\":\"#10B981\",\"emis\":[]}"
+- status
+- alert
+- dialog "Nouvel entretien":
+  - heading "Nouvel entretien" [level=2]
+  - text: Date, type, garage et coût de l’entretien.
+  - button "Fermer"
+  - separator
+  - text: Date *
+  - combobox "Date": /\d+ nov\. \d+/
+  - img
+  - text: Date Prochain entretien Prochain entretien
+  - combobox "Prochain entretien"
+  - img
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

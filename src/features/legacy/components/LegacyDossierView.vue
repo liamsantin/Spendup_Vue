@@ -27,6 +27,7 @@ import { itemsOfSection, LEGACY_SECTIONS } from '@/features/legacy/sections';
 import { useLegacyStore } from '@/features/legacy/stores/legacy-store';
 import type { LegacyProposal } from '@/features/legacy/prefill/types';
 import type { LegacyItem, LegacySection } from '@/features/legacy/types';
+import AppProgressLinear from '@/components/shared/progress/AppProgressLinear.vue';
 
 const { t } = useI18n();
 const store = useLegacyStore();
@@ -184,7 +185,7 @@ async function deleteDossier() {
                         <p>{{ t('legacyPage.summary.items', { count: store.items.length }, store.items.length) }}</p>
                     </div>
                 </header>
-                <v-progress-linear
+                <AppProgressLinear
                     :model-value="progress"
                     color="primary"
                     height="6"

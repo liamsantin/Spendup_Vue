@@ -1,0 +1,162 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine" [expanded]
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/patrimoine
+        - listitem:
+          - link "Actifs":
+            - /url: /app/patrimoine/actifs
+        - listitem:
+          - link "Placements":
+            - /url: /app/patrimoine/placements
+        - listitem:
+          - link "Immobilier":
+            - /url: /app/patrimoine/immobilier
+        - listitem:
+          - link "Dettes":
+            - /url: /app/patrimoine/dettes
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Dettes" [level=1]
+  - navigation "Types de dettes":
+    - link "Passifs":
+      - /url: /app/patrimoine/dettes
+    - link "Prêts":
+      - /url: /app/patrimoine/dettes/prets
+    - link "Entre personnes":
+      - /url: /app/patrimoine/dettes/amis
+  - paragraph: "Crédits, hypothèques et cartes : seuls les passifs en cours entrent dans le patrimoine net."
+  - img
+  - searchbox "Rechercher un passif ou un prêteur"
+  - text: 2 passifs
+  - button "Filtres":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - article:
+    - paragraph: /\d+ % remboursé/
+    - button "Plus d’actions":
+      - img
+    - heading "Hypothèque Lausanne" [level=3]:
+      - button "Hypothèque Lausanne"
+    - paragraph: UBS · Hypothèque
+    - img /\d+ %/
+    - text: /Restant \d+’\d+\.\d+ CHF Montant initial \d+’\d+\.\d+ CHF Taux \d+,\d+ % Fin prévue 1 mai \d+/
+    - paragraph: Finance Appartement Lausanne
+  - article:
+    - paragraph: /\d+,\d+ % remboursé/
+    - button "Plus d’actions":
+      - img
+    - heading "Leasing Golf" [level=3]:
+      - button "Leasing Golf"
+    - paragraph: UBS · Leasing
+    - img /\d+,\d+ %/
+    - text: /Restant 6’\d+\.\d+ CHF Montant initial \d+’\d+\.\d+ CHF Taux \d+,\d+ % Fin prévue 1 juil\. \d+/
+    - paragraph: Finance Volkswagen Golf
+- status
+- alert
+- dialog "Nouveau passif":
+  - heading "Nouveau passif" [level=2]
+  - text: Crédit, hypothèque, leasing, carte ou dette envers un prêteur
+  - button "Fermer"
+  - separator
+  - button "Lire le contrat"
+  - button "Essayer avec un document d’exemple →"
+  - button "Photographier le document →"
+  - text: Contrat de prêt ou contrat hypothécaire, lu sur votre appareil.
+  - checkbox "Commun au foyer « Famille Démo »"
+  - text: Commun au foyer « Famille Démo »
+  - paragraph: Crédit ou hypothèque du foyer, rattaché à un bien du foyer. Éteint par défaut.
+  - text: Nom *
+  - textbox "Nom *"
+  - text: Type *
+  - combobox "Type"
+  - text: Prêteur
+  - button "Prêteur":
+    - text: Aucun prêteur
+    - img
+  - paragraph: Banque ou prêteur, parmi vos tiers.
+  - text: Montant initial *
+  - spinbutton "Montant initial *"
+  - text: Restant dû
+  - spinbutton "Restant dû"
+  - paragraph: Vide = le montant initial.
+  - text: Taux annuel
+  - spinbutton "Taux annuel"
+  - text: "% Début"
+  - combobox "Début": /\d+ déc\. \d+/
+  - button "Vider Début"
+  - img
+  - text: Début Fin prévue Fin prévue
+  - combobox "Fin prévue"
+  - img
+  - text: Actif financé
+  - combobox "Actif financé": Aucun actif
+  - paragraph: Le bien ou le véhicule financé, pour sa synthèse.
+  - text: Mensualité
+  - combobox "Mensualité": Aucune charge récurrente
+  - paragraph: La charge récurrente qui rembourse ce passif. Chaque échéance payée diminue le restant dû.
+  - text: Devise Devise
+  - combobox "Devise": CHF
+  - paragraph: Par défaut CHF. Figée après la création.
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

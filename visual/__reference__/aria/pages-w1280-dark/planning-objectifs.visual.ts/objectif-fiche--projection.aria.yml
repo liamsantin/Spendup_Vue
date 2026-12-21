@@ -1,0 +1,110 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification" [expanded]
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+      - list:
+        - listitem:
+          - link "Budgets":
+            - /url: /app/planning/budgets
+        - listitem:
+          - link "Objectifs":
+            - /url: /app/planning/objectifs
+        - listitem:
+          - link "Prévisions":
+            - /url: /app/planning/previsions
+        - listitem:
+          - link "Impôts":
+            - /url: /app/planning/impots
+        - listitem:
+          - link "Dossier pour mes proches":
+            - /url: /app/planning/dossier-proches
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Vacances d’été" [level=1]
+  - button "Retour":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections de l’objectif":
+    - button "Informations"
+    - button "Projection"
+    - button "Transactions"
+  - paragraph: /Si vous continuez à épargner chaque mois, voici ce que votre objectif vaudrait, en partant de 1’\d+\.\d+ CHF déjà épargnés\./
+  - text: Versement mensuel
+  - textbox "Versement mensuel": /\d+\.\d+/
+  - paragraph: Rythme des 3 derniers mois (versements liés à l’objectif). Modifiez-le pour tester un autre montant.
+  - text: Rendement annuel supposé (%)
+  - textbox "Rendement annuel supposé (%)":
+    - /placeholder: "0"
+  - paragraph: Une hypothèse de votre part, pas une promesse. Laissez vide pour 0 %.
+  - text: Horizon
+  - combobox "Horizon": /\d+ ans/
+  - paragraph: /Valeur dans \d+ ans/
+  - paragraph: /9’\d+\.\d+ CHF/
+  - paragraph: Total versé (départ compris)
+  - paragraph: /9’\d+\.\d+ CHF/
+  - paragraph: Intérêts
+  - paragraph: /\d+\.\d+ CHF/
+  - 'img /Dans \d+ ans : valeur projetée 9’\d+\.\d+ CHF, dont 9’\d+\.\d+ CHF versés\./': /9’\d+\.\d+ CHF Aujourd’hui 1 an 2 ans 3 ans 4 ans 5 ans 6 ans 7 ans 8 ans 9 ans \d+ ans/
+  - paragraph: Valeur projetée Total versé
+  - group: Voir les données du graphique
+  - link "Ouvrir dans le calculateur d’intérêts composés →":
+    - /url: /app/planning/interets-composes?years=10&target=3000&initial=1000&contribution=66.67
+  - paragraph: "Hypothèse : sans frais, impôts ni inflation, versements en fin de mois. Ce n’est ni une prévision ni un conseil en placement."
+- status
+- alert

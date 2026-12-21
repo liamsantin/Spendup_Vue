@@ -1,0 +1,3 @@
+- textbox "Priorité": /\d+/
+- text: Priorité
+- alert: /De 0 à \d+\. La plus haute l’emporte ; à égalité, le texte le plus long\./

@@ -13,6 +13,7 @@ import { VEHICLE_FUELS, VEHICLE_TYPES } from '@/features/assets/types';
 import type { VehicleFormFields } from '@/features/assets/payload';
 import AssetFormRow from '@/features/assets/components/forms/AssetFormRow.vue';
 import type { AssetFieldErrors } from '@/features/assets/components/forms/asset-form-errors';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -35,7 +36,7 @@ const err = (key: string) => props.errors[`vehicle.${key}`] || undefined;
 
 <template>
     <AssetFormRow :label="t('assetsPage.form.fields.brand')" for-id="asset-vehicle-brand" required>
-        <v-text-field
+        <AppTextField
             id="asset-vehicle-brand"
             v-model="fields.brand"
             color="primary"
@@ -46,7 +47,7 @@ const err = (key: string) => props.errors[`vehicle.${key}`] || undefined;
         />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.model')" for-id="asset-vehicle-model" required>
-        <v-text-field
+        <AppTextField
             id="asset-vehicle-model"
             v-model="fields.model"
             color="primary"
@@ -79,7 +80,7 @@ const err = (key: string) => props.errors[`vehicle.${key}`] || undefined;
         />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.firstRegistrationYear')" for-id="asset-vehicle-year">
-        <v-text-field
+        <AppTextField
             id="asset-vehicle-year"
             v-model="fields.firstRegistrationYear"
             type="number"
@@ -93,17 +94,17 @@ const err = (key: string) => props.errors[`vehicle.${key}`] || undefined;
         />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.plate')" for-id="asset-vehicle-plate">
-        <v-text-field id="asset-vehicle-plate" v-model="fields.plate" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-vehicle-plate" v-model="fields.plate" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.chassisNumber')" for-id="asset-vehicle-chassis">
-        <v-text-field id="asset-vehicle-chassis" v-model="fields.chassisNumber" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-vehicle-chassis" v-model="fields.chassisNumber" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
     <AssetFormRow
         :label="t('assetsPage.form.fields.currentMileage')"
         for-id="asset-vehicle-mileage"
         :hint="fields.currentMileage.trim() ? t('assetsPage.form.mileageHint') : null"
     >
-        <v-text-field
+        <AppTextField
             id="asset-vehicle-mileage"
             v-model="fields.currentMileage"
             type="number"

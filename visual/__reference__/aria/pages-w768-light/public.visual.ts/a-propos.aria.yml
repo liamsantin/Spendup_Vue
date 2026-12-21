@@ -1,0 +1,155 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - button "Ouvrir le menu":
+    - img
+  - heading "Construire l’outil financier que j’aurais aimé avoir." [level=1]
+  - paragraph: "Spend.Up est né d’un besoin simple : comprendre toute sa vie financière sans multiplier les fichiers, les applications et les compromis, et sans confier ses accès bancaires à qui que ce soit."
+  - link "Commencer gratuitement":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - link "Voir les fonctionnalités":
+    - /url: /fonctionnalites
+  - list "Sections de la page":
+    - listitem:
+      - link /\d+ Pourquoi Spend\.Up existe/:
+        - /url: "#pourquoi"
+    - listitem:
+      - link /\d+ Nos principes/:
+        - /url: "#principes"
+    - listitem:
+      - link /\d+ Ancré en Suisse/:
+        - /url: "#suisse"
+    - listitem:
+      - link /\d+ Transparence/:
+        - /url: "#transparence"
+  - figure:
+    - img "Liam Santin, fondateur et développeur de Spend.Up"
+    - text: Développé par
+    - paragraph: Liam Santin
+    - text: Fondateur et développeur, en Suisse
+  - text: /\d+ Pourquoi Spend\.Up existe/
+  - heading "Une meilleure décision commence par une meilleure vision." [level=2]
+  - paragraph: Les finances personnelles ne se résument pas à une liste de dépenses. Elles relient le quotidien, les projets, la famille et le patrimoine.
+  - list:
+    - listitem:
+      - heading "Le constat" [level=3]
+      - paragraph: Comptes, contrats, objectifs et biens vivent souvent dans des outils séparés, qui ne racontent jamais toute l’histoire.
+    - listitem:
+      - heading "L’idée" [level=3]
+      - paragraph: "Un carnet de bord financier alimenté par vos propres relevés : simple au quotidien, assez complet pour tout réunir, et durable puisqu’il ne dépend d’aucune banque."
+    - listitem:
+      - heading "L’ambition" [level=3]
+      - paragraph: Aider chacun à comprendre sa situation, anticiper les prochaines étapes et décider avec davantage de confiance.
+  - text: /\d+ Nos principes/
+  - heading "Des choix de produit guidés par l’essentiel." [level=2]
+  - paragraph: Quatre règles décident de ce qui entre dans Spend.Up, et de ce qui n’y entrera pas.
+  - list:
+    - listitem:
+      - heading "Rendre simple ce qui ne l’est pas" [level=3]
+      - paragraph: Transformer des données financières dispersées en informations claires et directement utiles.
+    - listitem:
+      - heading "Vous laisser le contrôle" [level=3]
+      - paragraph: "Spend.Up ne se connecte jamais à votre banque : vous décidez de ce que vous importez, et quand."
+    - listitem:
+      - heading "Protéger par défaut" [level=3]
+      - paragraph: Double authentification et chiffrement de vos données sensibles, pour tout le monde.
+    - listitem:
+      - heading "Évoluer avec vos besoins" [level=3]
+      - paragraph: Du budget du mois au patrimoine familial, la plateforme grandit à votre rythme.
+  - text: /\d+ Ancré en Suisse/
+  - heading "Conçu localement. Pensé pour durer." [level=2]
+  - paragraph: Spend.Up est développé en Suisse et vos données y sont hébergées. Cette proximité guide nos exigences de confidentialité, de fiabilité et de transparence.
+  - link "Protection des données":
+    - /url: /protection-des-donnees
+    - text: ""
+    - img
+  - list:
+    - listitem:
+      - heading "Développé en Suisse" [level=3]
+      - paragraph: Conçu, développé et maintenu en Suisse, de façon indépendante.
+    - listitem:
+      - heading "Hébergé chez Infomaniak" [level=3]
+      - paragraph: Vos données, vos documents et les sauvegardes restent en Suisse.
+    - listitem:
+      - heading "Sous la loi suisse" [level=3]
+      - paragraph: Loi fédérale sur la protection des données (nLPD).
+    - listitem:
+      - heading "Chiffré dans votre navigateur" [level=3]
+      - paragraph: Vos IBAN et numéros de compte sont illisibles pour tout le monde, même pour nous.
+  - text: /\d+ Transparence/
+  - heading "Un projet indépendant, encore en mouvement." [level=2]
+  - paragraph: "Spend.Up est en version bêta. La plateforme évolue vite, au fil des retours, avec une priorité constante : rester utile, fiable et honnête."
+  - list:
+    - listitem:
+      - heading "Aucun accès à votre banque" [level=3]
+      - paragraph: Spend.Up ne vous demandera jamais vos identifiants bancaires.
+    - listitem:
+      - heading "Aucune revente de données" [level=3]
+      - paragraph: Vos données servent uniquement à faire fonctionner Spend.Up.
+    - listitem:
+      - heading "Vos données restent les vôtres" [level=3]
+      - paragraph: Vous pouvez supprimer votre compte et toutes vos données à tout moment.
+    - listitem:
+      - heading "Une bêta assumée" [level=3]
+      - paragraph: Les limites de la version bêta sont annoncées clairement, sans promesse en l’air.
+  - heading "Construisez une vision plus claire de vos finances." [level=2]
+  - paragraph: Il ne vous faut qu’une adresse e-mail pour commencer.
+  - link "Créer mon espace":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - paragraph: Toute votre vie financière, au même endroit.
+  - list:
+    - listitem:
+      - link "contact@example.invalid":
+        - /url: mailto:contact@example.invalid
+        - img
+        - text: ""
+    - listitem:
+      - link "@spendupapp (Instagram, nouvel onglet)":
+        - /url: https://www.instagram.com/spendupapp/
+        - img
+        - text: ""
+        - img
+        - text: ""
+  - link "Nous écrire":
+    - /url: /contact
+    - text: ""
+    - img
+  - link "Spend.Up sur Instagram (nouvel onglet)":
+    - /url: https://www.instagram.com/spendupapp/
+    - img
+  - navigation "Langue du site":
+    - button "Deutsch": DE
+    - button "Français" [pressed]: FR
+    - button "Italiano": IT
+    - button "English": EN
+  - navigation "Produit":
+    - heading "Produit" [level=3]
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "Créer un compte":
+      - /url: /auth?tab=register
+    - link "Se connecter":
+      - /url: /auth?tab=login
+  - navigation "Spend.Up":
+    - heading "Spend.Up" [level=3]
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - navigation "Légal":
+    - heading "Légal" [level=3]
+    - link "Conditions d’utilisation":
+      - /url: /conditions-utilisation
+    - link "Protection des données":
+      - /url: /protection-des-donnees
+    - link "Mentions légales":
+      - /url: /mentions-legales
+  - paragraph: /© \d+ Spend\.Up · Tous droits réservés · Développé en Suisse/
+- status
+- alert

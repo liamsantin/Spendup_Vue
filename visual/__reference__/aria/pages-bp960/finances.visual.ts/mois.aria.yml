@@ -1,0 +1,164 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances" [expanded]
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+      - list:
+        - listitem:
+          - link "Mon mois":
+            - /url: /app/finances/mois
+        - listitem:
+          - link "Transactions":
+            - /url: /app/finances/transactions
+        - listitem:
+          - link "Comptes":
+            - /url: /app/finances/comptes
+        - listitem:
+          - link "Moyens de paiement":
+            - /url: /app/finances/moyens-de-paiement
+        - listitem:
+          - link "Banques":
+            - /url: /app/finances/banques
+        - listitem:
+          - link "Import":
+            - /url: /app/finances/imports
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Mon mois" [level=1]
+  - paragraph: Ce qui est entré, ce qui est sorti et ce qu’il reste à dépenser, mois par mois.
+  - navigation "Mon mois":
+    - button "Mois précédent":
+      - img
+    - heading /décembre \d+/ [level=2]
+    - button "Mois suivant":
+      - img
+    - group "Périmètre":
+      - button "Tout ce que je vois" [pressed]
+      - button "Personnel"
+      - button "Foyer"
+  - region "Reste à dépenser":
+    - text: Constaté
+    - paragraph: /3’\d+\.\d+ CHF/
+    - heading "Constaté" [level=3]
+    - term: Revenus
+    - definition: /6’\d+\.\d+ CHF/
+    - term: Sorties
+    - definition: /2’\d+\.\d+ CHF/
+    - term: Reste
+    - definition: /3’\d+\.\d+ CHF/
+    - term: Taux d’épargne
+    - definition: /\d+%/
+    - paragraph: 7 opérations
+    - heading "Prévu" [level=3]
+    - term: Revenus
+    - definition: /\d+\.\d+ CHF/
+    - term: Sorties
+    - definition: /\d+\.\d+ CHF/
+    - term: Reste
+    - definition: /−\d+\.\d+ CHF/
+    - term: Taux d’épargne
+    - definition: —
+    - paragraph: 1 opération
+    - heading "Total" [level=3]
+    - term: Revenus
+    - definition: /6’\d+\.\d+ CHF/
+    - term: Sorties
+    - definition: /2’\d+\.\d+ CHF/
+    - term: Reste
+    - definition: /3’\d+\.\d+ CHF/
+    - term: Taux d’épargne
+    - definition: /\d+%/
+    - paragraph: "Constaté + prévu : le solde attendu en fin de mois."
+  - heading "Sorties par type de dépense" [level=2]
+  - paragraph: Sorties constatées, regroupées selon le type de leur catégorie.
+  - link "Voir les dépenses du mois →":
+    - /url: /app/finances/transactions?type=depense&from=2026-12-01&to=2026-12-31
+  - img "Répartition des sorties"
+  - article:
+    - heading /Obligatoire \d+% 2’\d+\.\d+ CHF/ [level=3]
+    - list:
+      - listitem:
+        - link "Voir les dépenses « Loyer » du mois":
+          - /url: /app/finances/transactions?type=depense&from=2026-12-01&to=2026-12-31&category=CATLOYR
+          - text: ""
+        - text: /1’\d+\.\d+ CHF/
+      - listitem:
+        - link "Voir les dépenses « Assurance maladie » du mois":
+          - /url: /app/finances/transactions?type=depense&from=2026-12-01&to=2026-12-31&category=CATHINS
+          - text: ""
+        - text: /\d+\.\d+ CHF/
+      - listitem:
+        - link "Voir les dépenses « Supermarché » du mois":
+          - /url: /app/finances/transactions?type=depense&from=2026-12-01&to=2026-12-31&category=CATGROC
+          - text: ""
+        - text: /\d+\.\d+ CHF/
+      - listitem:
+        - link "Voir les dépenses « Transports publics » du mois":
+          - /url: /app/finances/transactions?type=depense&from=2026-12-01&to=2026-12-31&category=CATPUBL
+          - text: ""
+        - text: /\d+\.\d+ CHF/
+  - article:
+    - heading /Plaisir 3% \d+\.\d+ CHF/ [level=3]
+    - list:
+      - listitem:
+        - link "Voir les dépenses « Restaurants » du mois":
+          - /url: /app/finances/transactions?type=depense&from=2026-12-01&to=2026-12-31&category=CATREST
+          - text: ""
+        - text: /\d+\.\d+ CHF/
+  - heading "À savoir" [level=2]
+  - list:
+    - listitem: "/Viré vers l’épargne : \\d+\\.\\d+ CHF \\(non compté dans les sorties\\)/"
+- status
+- alert

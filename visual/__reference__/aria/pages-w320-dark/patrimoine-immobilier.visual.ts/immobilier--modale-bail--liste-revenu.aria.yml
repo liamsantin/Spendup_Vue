@@ -1,0 +1,133 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine" [expanded]
+        - list:
+          - listitem:
+            - link "Vue d’ensemble":
+              - /url: /app/patrimoine
+          - listitem:
+            - link "Actifs":
+              - /url: /app/patrimoine/actifs
+          - listitem:
+            - link "Placements":
+              - /url: /app/patrimoine/placements
+          - listitem:
+            - link "Immobilier":
+              - /url: /app/patrimoine/immobilier
+          - listitem:
+            - link "Dettes":
+              - /url: /app/patrimoine/dettes
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Immobilier : Appartement Lausanne" [level=1]'
+  - button "Immobilier":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections du bien":
+    - button "Informations"
+    - button "Lots 0"
+    - button "Charges 0"
+    - button "Travaux 0"
+    - button "Documents 0"
+    - button "Baux 0"
+    - button "Transactions"
+  - paragraph
+  - combobox "Statut": Tous les statuts
+  - button "Ajouter un bail":
+    - img
+    - text: ""
+  - paragraph: Aucun bail pour ce bien.
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Nouveau bail":
+  - heading "Nouveau bail" [level=2]
+  - text: Location du bien entier ou d’un lot louable.
+  - button "Fermer"
+  - separator
+  - region "Nouveau bail":
+    - text: Locataire
+    - button "Locataire":
+      - text: Choisir un locataire
+      - img
+    - paragraph: Le rôle locataire est ajouté automatiquement au tiers.
+    - text: Lot
+    - combobox "Lot": Bien entier
+    - paragraph: Sans lot, le bail couvre le bien entier.
+    - text: Début
+    - combobox "Début": /\d+ déc\. \d+/
+    - button "Vider Début"
+    - img
+    - text: Début Fin Fin
+    - combobox "Fin"
+    - img
+    - text: Loyer mensuel
+    - spinbutton "Loyer mensuel"
+    - text: CHF Charges mensuelles
+    - spinbutton "Charges mensuelles"
+    - text: CHF Dépôt de garantie
+    - spinbutton "Dépôt de garantie"
+    - text: CHF Revenu récurrent
+    - combobox "Revenu récurrent" [expanded]: Aucun
+    - paragraph: Le revenu récurrent qui encaisse ce loyer, à créer d’abord dans Récurrences.
+    - text: Notes
+    - textbox "Notes"
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"
+- listbox "Revenu récurrent":
+  - option "Aucun" [selected]
+  - option "Salaire"
+  - option "Allocations familiales"

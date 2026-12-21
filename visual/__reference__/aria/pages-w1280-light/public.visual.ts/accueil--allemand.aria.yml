@@ -1,0 +1,319 @@
+- link "Zum Inhalt springen":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - navigation:
+    - link "Startseite":
+      - /url: /
+    - link "Funktionen":
+      - /url: /fonctionnalites
+    - link "Über uns":
+      - /url: /a-propos
+    - link "Kontakt":
+      - /url: /contact
+  - link "Demo":
+    - /url: /demo
+  - link "Anmelden":
+    - /url: /auth?tab=login
+  - link "Konto erstellen":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - heading /Die künftige Plattform für Ihre Finanzen, \d+ % Schweiz\.Drapeau suisse/ [level=1]:
+    - text: ""
+    - img "Drapeau suisse"
+  - paragraph: "Spend.Up vereint Ihr ganzes Finanzleben an einem Ort: Konten, Budgets, Ziele und Vermögen. Ohne je auf Ihre Bankkonten zuzugreifen."
+  - link "Kostenlos starten":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - link "Demo ausprobieren":
+    - /url: /demo
+  - link "Funktionen ansehen":
+    - /url: /fonctionnalites
+  - paragraph: Ohne Bankverbindung · Web, Smartphone und Windows
+  - 'img "Spend.Up-Dashboard: sichtbarer Saldo, Einnahmen und Ausgaben des Monats, Ausgaben nach Kategorie und Konten"'
+  - img "Dasselbe Dashboard auf dem Smartphone"
+  - text: /\d+ Hosting/
+  - heading "Ihre Daten bleiben in der Schweiz, bei Infomaniak." [level=2]
+  - paragraph: Ausnahmslos alles.
+  - img "Drapeau suisse"
+  - img "Infomaniak"
+  - link "infomaniak.com":
+    - /url: https://www.infomaniak.com
+    - text: ""
+    - img
+  - list:
+    - listitem:
+      - text: Was gehostet wird
+      - strong: Konten, Transaktionen, Dokumente und Backups
+    - listitem:
+      - text: Der Hoster
+      - strong: /Infomaniak, unabhängig, \d+ in Genf gegründet/
+    - listitem:
+      - text: Der rechtliche Rahmen
+      - strong: Bundesgesetz über den Datenschutz (revDSG)
+    - listitem:
+      - text: Im Ausland
+      - strong: Keine Kopie, keine fremde Cloud
+  - text: /\d+ Verschlüsselung/
+  - heading "Ihre sensiblen Daten, selbst für uns unlesbar." [level=2]
+  - paragraph: Ihre sensibelsten Informationen werden in Ihrem Browser verschlüsselt, mit einem Schlüssel, den unsere Server nicht besitzen. Niemand ausser Ihnen kann sie lesen, nicht einmal ein Administrator.
+  - link "Alles zum Datenschutz":
+    - /url: /protection-des-donnees
+    - text: ""
+    - img
+  - list:
+    - listitem:
+      - img
+      - text: Auf Ihrem Gerät
+      - heading "Sensible Daten verschlüsselt" [level=3]
+      - paragraph: "/IBAN, Kontonummern, Kontrollschilder und andere sensible Daten: mit AES-\\d+ in Ihrem Browser verschlüsselt, bevor etwas gesendet wird\\. Der Schlüssel wird aus Ihrem Passwort abgeleitet, und unsere Server erhalten ihn nie im Klartext\\./"
+    - listitem:
+      - img
+      - text: Zwischen Ihnen und uns
+      - heading "Verschlüsselte Verbindung" [level=3]
+      - paragraph: Der gesamte Austausch mit unseren Servern läuft über eine verschlüsselte HTTPS-Verbindung. Ihre sensiblen Daten, bereits auf Ihrem Gerät verschlüsselt, reisen so unter zwei Schutzschichten.
+    - listitem:
+      - img
+      - text: Auf unseren Servern
+      - heading "Verschlüsselte Datenbank" [level=3]
+      - paragraph: Die gesamte Datenbank ist im Ruhezustand verschlüsselt, auf der Festplatte, in den Rechenzentren von Infomaniak in der Schweiz. Eine kopierte oder gestohlene Festplatte bliebe unlesbar.
+    - listitem:
+      - img
+      - text: In den Backups
+      - heading "Verschlüsselte Backups" [level=3]
+      - paragraph: Jedes Backup wird vor dem Speichern verschlüsselt. Ihre sensiblen Daten werden unverändert kopiert, weiterhin mit Ihrem Schlüssel verschlüsselt.
+  - text: /\d+ Was Sie davon haben/
+  - heading "Ein klarer Überblick, heute und für morgen." [level=2]
+  - list:
+    - listitem:
+      - text: /\d+/
+      - heading "Klar sehen" [level=3]
+      - paragraph: Jede Ausgabe nach Kategorie, Konto und Gegenpartei geordnet.
+      - img "Die Spend.Up-Transaktionen auf dem Smartphone, nach Tag geordnet"
+    - listitem:
+      - text: /\d+/
+      - heading "Vorausplanen" [level=3]
+      - paragraph: "Miete, Lohn, Abos: Ihre Fälligkeiten vor Monatsende."
+      - img "Die anstehenden Fälligkeiten in Spend.Up auf dem Smartphone"
+    - listitem:
+      - text: /\d+/
+      - heading "Aufbauen" [level=3]
+      - paragraph: Budgets und Ziele, die mit jedem Import vorankommen.
+      - img "Die Spend.Up-Budgets auf dem Smartphone mit ihrem Fortschritt"
+  - text: /\d+ So funktioniert es/
+  - heading "In drei Schritten bereit." [level=2]
+  - paragraph: "Keine Bankverbindung einzurichten, keine Partnerschaft abzuwarten: Die Dateien aus Ihrem E-Banking genügen."
+  - list:
+    - listitem:
+      - text: "1"
+      - heading "Erstellen Sie Ihren Bereich" [level=3]
+      - paragraph: Eine E-Mail-Adresse oder Ihr Google-Konto genügt. Mit einem Passwort entsteht Ihr Tresor gleich mit, ohne Einstellungen.
+    - listitem:
+      - text: "2"
+      - heading "Importieren Sie Ihre Kontoauszüge" [level=3]
+      - paragraph: Exportieren Sie eine CSV- oder Excel-Datei aus Ihrem E-Banking, ordnen Sie die Spalten einmal zu und behalten Sie sie als Vorlage für die nächsten Importe. Sie prüfen jede Zeile, bevor Sie sie bestätigen.
+    - listitem:
+      - text: "3"
+      - heading "Steuern Sie" [level=3]
+      - paragraph: Budgets, Sparziele, wiederkehrende Zahlungen und Vermögen an einem Ort. Eine Warnung meldet sich, wenn ein Budget sein Limit erreicht.
+  - text: /\d+ Steuern/
+  - heading "Ihre Steuererklärung, das ganze Jahr vorbereitet." [level=2]
+  - paragraph: /Was Sie bereits in Spend\.Up erfassen, wird zum Entwurf Ihrer Steuererklärung, pro Jahr und für alle \d+ Kantone\. Sie bestätigen jeden Betrag und übertragen ihn dann in die offizielle Software\./
+  - list:
+    - listitem:
+      - text: "1"
+      - heading "Vorbereiten" [level=3]
+      - paragraph: "Eine Erklärung pro Jahr und Kanton, für eine oder zwei Personen. Starten Sie mit dem PDF einer bestehenden Erklärung oder der des Vorjahres: Situation und Formulare werden übernommen, nie die Beträge."
+    - listitem:
+      - text: "2"
+      - heading "Ausfüllen" [level=3]
+      - paragraph: "Einkommen, Vorsorge, Gesundheit, Familie, Abzüge, Vermögen und Schulden: kurze Schritte, mit den ausgefüllten Feldern und denen, die noch fehlen."
+    - listitem:
+      - text: "3"
+      - heading "Einreichen" [level=3]
+      - paragraph: Exportieren Sie die Zusammenfassung zum Übertragen in die offizielle Software, mit Ihren nummerierten Belegen. Sobald die Erklärung als eingereicht markiert ist, sind ihre Beträge gesperrt und jede Korrektur wird protokolliert.
+    - listitem:
+      - text: "4"
+      - heading "Verfolgen" [level=3]
+      - paragraph: "Veranlagung, Abweichungen von Ihrer Erklärung, Raten und Schlussrechnung: Jede Rate wird mit Ihren Zahlungen abgeglichen, bis das Dossier abgeschlossen ist."
+  - text: Der Status jedes Dossiers
+  - list:
+    - listitem: In Arbeit
+    - listitem: Bereit zum Übertragen
+    - listitem: Eingereicht
+    - listitem: Veranlagt
+    - listitem: Abgeschlossen
+  - heading "Vorgeschlagen aus Ihren Daten" [level=3]
+  - paragraph: Ihre Buchungen, Versicherungen und Ihr Vermögen liefern Vorschläge, Zeile für Zeile. Belege, die bereits einer Transaktion angehängt sind, ordnen Sie mit einem Klick der richtigen Zeile zu.
+  - list:
+    - listitem: Löhne
+    - listitem: Anlagen und Dividenden
+    - listitem: Liegenschaften
+    - listitem: Schulden und Zinsen
+    - listitem: Säule 3a
+    - listitem: Versicherungsprämien
+    - listitem: Krankheitskosten und Rückerstattungen
+    - listitem: Kinderbetreuungskosten
+    - listitem: Spenden
+    - listitem: Weiterbildung
+    - listitem: Arbeitsweg
+    - listitem: Geleistete Unterhaltsbeiträge
+  - heading "Was Sie mitnehmen" [level=3]
+  - term: PDF-Zusammenfassung
+  - definition: In der Reihenfolge des Formulars, zum Übertragen
+  - term: Belege (ZIP)
+  - definition: Nummerierte Belege, mit Inhaltsverzeichnis
+  - term: Tabelle (CSV)
+  - definition: Ein Betrag pro Zeile
+  - term: Daten (JSON)
+  - definition: Vollständige Sicherung des Dossiers
+  - heading "Ein Arbeitsentwurf, keine offizielle Software." [level=3]
+  - link "In der Demo ausprobieren":
+    - /url: /demo/planning/impots
+    - text: ""
+    - img
+  - link "Details ansehen":
+    - /url: /fonctionnalites#impots
+  - list:
+    - listitem:
+      - heading "Keine Steuerberechnung" [level=4]
+      - paragraph: Spend.Up zählt Ihre Beträge zusammen und vergleicht sie mit der erhaltenen Veranlagung. Die Berechnung bleibt Sache des Kantons.
+    - listitem:
+      - heading "Nichts wird übermittelt" [level=4]
+      - paragraph: "Keine Übermittlung an die Steuerverwaltung: Sie übertragen selbst in die offizielle Software."
+    - listitem:
+      - heading "Nichts ohne Ihre Zustimmung" [level=4]
+      - paragraph: Ein Vorschlag zählt erst, wenn er angenommen ist, und eine Ausgabe erst, wenn ihre Art bestätigt ist.
+  - text: /\d+ Kalender/
+  - heading "Ihr Kalender, mit Ihren Finanzen am richtigen Tag." [level=2]
+  - paragraph: Ihre Termine und Fälligkeiten in einem einzigen Kalender, in der Tages-, Wochen-, Monats-, Jahres- oder Listenansicht. Sie wählen, was angezeigt wird.
+  - link "In der Demo ausprobieren":
+    - /url: /demo/calendrier
+    - text: ""
+    - img
+  - link "Details ansehen":
+    - /url: /fonctionnalites#calendrier
+  - list:
+    - listitem:
+      - heading "Ihre Termine und Ihre Finanzen" [level=3]
+      - paragraph: Termine, Geburtstage und Ferien, neben Lohn, Miete und Steuerraten.
+    - listitem:
+      - heading "Erinnerungen im richtigen Moment" [level=3]
+      - paragraph: Vor einem Termin oder einer Fälligkeit, und eine Warnung, wenn der erwartete Saldo nicht reicht.
+    - listitem:
+      - heading "Gemeinsam" [level=3]
+      - paragraph: Laden Sie Ihre Freunde ein, teilen Sie einen Kalender oder führen Sie den der Familie.
+    - listitem:
+      - heading "Mit Ihren anderen Kalendern" [level=3]
+      - paragraph: Ein Abo-Link für Google Kalender oder Outlook, und Import oder Export von .ics-Dateien.
+  - text: /\d+ Ohne Bankverbindung/
+  - heading "Spend.Up verbindet sich nicht mit Ihrer Bank. Und das ist gewollt." [level=2]
+  - list:
+    - listitem:
+      - heading "Keine Bank-Zugangsdaten" [level=3]
+      - paragraph: Spend.Up kann Ihr Geld weder einsehen noch bewegen.
+    - listitem:
+      - heading "Sie bestimmen, was hineinkommt" [level=3]
+      - paragraph: Nichts gelangt ohne Ihren Import in Ihren Bereich.
+    - listitem:
+      - heading "Alle Banken" [level=3]
+      - paragraph: Ein CSV- oder Excel-Export genügt, ohne auf eine Partnerschaft zu warten.
+    - listitem:
+      - heading "2FA inklusive" [level=3]
+      - paragraph: Zwei-Faktor-Authentifizierung und Geräteverwaltung für jedes Konto.
+  - text: /\d+ Überall verfügbar/
+  - heading "Im Web, auf dem Smartphone und auf Ihrem Computer." [level=2]
+  - paragraph: Ihre Daten bleiben von Gerät zu Gerät synchronisiert.
+  - link "Für Windows herunterladen":
+    - /url: /downloads/SpendUp-Setup-x64.msi
+    - img
+    - text: ""
+  - link "Web-App öffnen":
+    - /url: /app
+  - term: Browser
+  - definition: Chrome, Edge, Firefox, Safari
+  - term: Smartphone
+  - definition: iPhone und Android, über den Browser
+  - term: Computer
+  - definition: /Windows-App \d+\/\d+ · \d+ Bit/
+  - text: /\d+ Demo ausprobieren/
+  - heading "Entdecken Sie Spend.Up, bevor Sie ein Konto erstellen." [level=2]
+  - paragraph: "Ein Beispielhaushalt ist bereits ausgefüllt: Konten, Transaktionen, Budgets, wiederkehrende Posten und Vermögen. Sie können Ihren eigenen Kontoauszug importieren. Nichts wird auf unseren Servern gespeichert."
+  - link "Demo ausprobieren":
+    - /url: /demo
+    - text: ""
+    - img
+  - list:
+    - listitem:
+      - heading "Ein bereits ausgefüllter Haushalt" [level=3]
+      - paragraph: Sacha hat Konten, Transaktionen, Freunde und Vermögen.
+    - listitem:
+      - heading "Sie können ändern" [level=3]
+      - paragraph: "Fügen Sie eine Ausgabe, ein Budget oder eine Datei hinzu: höchstens drei PDF."
+    - listitem:
+      - heading "Importieren Sie Ihren Kontoauszug" [level=3]
+      - paragraph: Eine CSV-Datei Ihrer Bank oder unser Beispielauszug. Die Datei wird in Ihrem Browser gelesen und nie an unsere Server gesendet.
+    - listitem:
+      - heading "Nichts wird gespeichert" [level=3]
+      - paragraph: Laden Sie die Seite neu oder setzen Sie zurück, um zum Ausgangsbeispiel zurückzukehren.
+  - heading "Starten Sie einfach. Wachsen Sie in Ihrem Tempo." [level=2]
+  - paragraph: "Erstellen Sie Ihren Bereich: Sie brauchen nur eine E-Mail-Adresse."
+  - link "Kostenlos starten":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - paragraph: "Beta-Version: Die Daten können in dieser Phase zurückgesetzt werden."
+  - paragraph: Ihr ganzes Finanzleben, an einem Ort.
+  - list:
+    - listitem:
+      - link "contact@example.invalid":
+        - /url: mailto:contact@example.invalid
+        - img
+        - text: ""
+    - listitem:
+      - link "@spendupapp (Instagram, neuer Tab)":
+        - /url: https://www.instagram.com/spendupapp/
+        - img
+        - text: ""
+        - img
+        - text: ""
+  - link "Schreiben Sie uns":
+    - /url: /contact
+    - text: ""
+    - img
+  - link "Spend.Up auf Instagram (neuer Tab)":
+    - /url: https://www.instagram.com/spendupapp/
+    - img
+  - navigation "Sprache der Website":
+    - button "Deutsch" [pressed]: DE
+    - button "Français": FR
+    - button "Italiano": IT
+    - button "English": EN
+  - navigation "Produkt":
+    - heading "Produkt" [level=3]
+    - link "Funktionen":
+      - /url: /fonctionnalites
+    - link "Konto erstellen":
+      - /url: /auth?tab=register
+    - link "Anmelden":
+      - /url: /auth?tab=login
+  - navigation "Spend.Up":
+    - heading "Spend.Up" [level=3]
+    - link "Über uns":
+      - /url: /a-propos
+    - link "Kontakt":
+      - /url: /contact
+  - navigation "Rechtliches":
+    - heading "Rechtliches" [level=3]
+    - link "Nutzungsbedingungen":
+      - /url: /conditions-utilisation
+    - link "Datenschutz":
+      - /url: /protection-des-donnees
+    - link "Impressum":
+      - /url: /mentions-legales
+  - paragraph: /© \d+ Spend\.Up · Alle Rechte vorbehalten · Entwickelt in der Schweiz/
+- status
+- alert

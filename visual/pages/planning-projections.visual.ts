@@ -1,18 +1,35 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
+import { expect, openDemo, settle, snap, snapScrolled, test } from '../support/bench';
 
 /**
  * Zone « planning » : projections de solde. Démo : « Si mon contrat s’arrête » (PRJCTR1, solde repris des comptes)
  * et « Avec un nouveau loyer » (PRJLOY1, solde saisi).
  */
 
+const RAIL_HIDDEN = '.su-body--ps > .ps__rail-y, .app-modal-base__body > .ps__rail-y { visibility: hidden !important; }';
+
 /**
- * Ouvre une page de la démo et masque les rails perfect-scrollbar : leur affichage dépend d'un minuteur d'une seconde
- * (classe `ps--scrolling-y`) et leur taille d'une géométrie recalculée au seul défilement, donc d'un passage à l'autre.
+ * Ouvre une page de la démo et masque le rail perfect-scrollbar du corps de page et du corps des modales. Ce rail
+ * n'apparaît qu'au survol (souris restée sur la page après un clic) et sa taille vient d'une géométrie recalculée à des
+ * instants qui dépendent du minutage (AppPageBodyScroll saute une mise à jour pendant la précédente ; AppModalBase ne
+ * recalcule qu'à l'ouverture et au défilement) : elle varie d'un passage à l'autre. Les rails toujours visibles (listes
+ * AppSelect) restent comparés.
  */
 async function openPage(page: Page, path: string, heading: string): Promise<void> {
     await openDemo(page, path, heading);
-    await page.addStyleTag({ content: '.ps__rail-x, .ps__rail-y { visibility: hidden !important; }' });
+    await page.addStyleTag({ content: RAIL_HIDDEN });
+}
+
+/**
+ * À 320 px, un clic sur une ligne (bouton ou interrupteur) fait parfois défiler à l'horizontale un conteneur en
+ * overflow-x: hidden (`.su-page`), selon la position atteinte : la page est ramenée à gauche, telle qu'elle s'affiche.
+ */
+async function unshift(page: Page): Promise<void> {
+    await page.evaluate(() => {
+        for (const el of Array.from(document.querySelectorAll('*'))) {
+            if (el.scrollLeft && getComputedStyle(el).overflowX === 'hidden') el.scrollLeft = 0;
+        }
+    });
 }
 
 /** Amène l'élément au milieu de la zone qui défile : même position à chaque passage, quel que soit l'état précédent. */
@@ -39,15 +56,10 @@ async function closeSelect(page: Page, combo: Locator): Promise<void> {
     await expect(page.getByRole('listbox')).toBeHidden();
 }
 
-/**
- * Choisit une entrée d'un menu Vuetify et attend sa fermeture. Horloge figée du banc : Vue n'exécute que le premier
- * gestionnaire du clic, le menu resterait ouvert ; le clic est rejoué sur le contenu du menu (sans effet sinon).
- */
+/** Choisit une entrée d'un menu Vuetify et attend sa fermeture : le clic referme le menu, comme dans l'application. */
 async function chooseInMenu(item: Locator): Promise<void> {
     const content = item.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-overlay__content ")][1]');
-    const handle = await content.elementHandle();
     await item.click();
-    await handle?.evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     await expect(content).toBeHidden();
 }
 
@@ -61,11 +73,14 @@ async function snapModal(page: Page, dialog: Locator, name: string): Promise<voi
 }
 
 /**
- * Ouvre le calendrier d'un champ date, capture les jours (et les années), puis le referme. Horloge figée du banc :
- * le clic sur le champ n'atteint pas l'activateur du menu, d'où le focus suivi d'un clic sur la racine du champ.
+ * Ouvre le calendrier d'un champ date, capture les jours (et les années), puis le referme. Ouverture par le focus suivi
+ * d'un clic sur la racine du champ (activateur du menu) : la souris ne survole pas le champ.
  */
 async function snapCalendar(page: Page, field: Locator, name: string, years = false): Promise<void> {
     await center(field);
+    // Modale finie d'ouvrir (2026-12-18) : plein écran sous 960 px, elle est animée depuis le bouton qui l'ouvre (translation
+    // et échelle) ; un calendrier ouvert pendant l'animation garde la position qu'avait le champ à cet instant (2 à 3 px à 768 px).
+    await settle(page);
     await field.focus();
     await field.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-input ")][1]').dispatchEvent('click');
     await expect(field).toHaveAttribute('aria-expanded', 'true');
@@ -201,6 +216,7 @@ test.describe('Planning — projections', () => {
         await main.getByRole('button', { name: 'Supprimer 13e salaire' }).click();
         const confirm = page.getByRole('dialog', { name: 'Supprimer la ligne ?' });
         await expect(confirm).toBeVisible();
+        await unshift(page);
         await snap(page, 'projection-fiche--ligne-suppression');
         await confirm.getByRole('button', { name: 'Annuler' }).click();
         await expect(confirm).toBeHidden();
@@ -209,6 +225,10 @@ test.describe('Planning — projections', () => {
         await toggle.uncheck();
         await expect(main.getByText('désactivée', { exact: true })).toBeVisible();
         await center(toggle);
+        // Souris écartée : après le défilement, Chrome recalcule le survol avec un délai, et la capture prenait selon
+        // la charge le halo de l'interrupteur et l'ombre du bouton d'import (banc complet de la phase 2, 2026-12-21).
+        await page.mouse.move(0, 0);
+        await unshift(page);
         await snap(page, 'projection-fiche--ligne-desactivee');
     });
 
@@ -242,6 +262,32 @@ test.describe('Planning — projections', () => {
         await month.click();
         await expect(month).toHaveAttribute('aria-expanded', 'true');
         await snap(page, 'projection-fiche--mois-ouvert');
+    });
+
+    test('fiche : modification d’une ligne', async ({ page }) => {
+        await openDetail(page);
+        await showPart(page, 'Lignes');
+        await page.getByRole('main').getByRole('button', { name: 'Modifier 13e salaire' }).click();
+        const edit = page.getByRole('dialog', { name: 'Modifier la ligne' });
+        await expect(edit.locator('#pj-line-label')).toHaveValue('13e salaire');
+        await snapModal(page, edit, 'projection-fiche--ligne-modification');
+    });
+
+    test('liste vide', async ({ page }) => {
+        await openPage(page, '/planning/projections', 'Projections');
+        const main = page.getByRole('main');
+        for (const name of [NAME, 'Avec un nouveau loyer']) {
+            await main.getByRole('button', { name }).first().click();
+            await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+            await main.getByRole('button', { name: 'Plus d’actions' }).click();
+            const menu = page.locator('.v-overlay__content .su-menu');
+            await chooseInMenu(menu.getByRole('button', { name: 'Supprimer', exact: true }));
+            const confirm = page.getByRole('dialog', { name: 'Supprimer la projection ?' });
+            await confirm.getByRole('button', { name: 'Supprimer', exact: true }).click();
+            await expect(page.getByRole('heading', { level: 1, name: 'Projections' })).toBeVisible();
+        }
+        await expect(main.getByText(/^Projette ton solde/)).toBeVisible();
+        await snapScrolled(page, 'projections--vide');
     });
 
     test('fiche introuvable', async ({ page }) => {

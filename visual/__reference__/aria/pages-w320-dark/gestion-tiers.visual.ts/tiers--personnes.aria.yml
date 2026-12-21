@@ -1,0 +1,111 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels" [expanded]
+        - list:
+          - listitem:
+            - link "Catégories":
+              - /url: /app/gestion/categories
+          - listitem:
+            - link "Tiers":
+              - /url: /app/gestion/tiers
+          - listitem:
+            - link "Tags":
+              - /url: /app/gestion/tags
+          - listitem:
+            - link "Règles":
+              - /url: /app/gestion/regles
+          - listitem:
+            - link "Fichiers":
+              - /url: /app/gestion/files
+          - listitem:
+            - link "Contrats":
+              - /url: /app/gestion/contrats
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Tiers" [level=1]
+  - navigation "Type de tiers":
+    - button /Tous \d+/
+    - button "Personnes 2" [pressed]
+    - button "Entreprises 7"
+    - button "Organisations 1"
+    - button "Administrations 1"
+    - button "Non précisés 0"
+  - button "Rechercher":
+    - img
+  - button "Rôle · Tous"
+  - button "Exporter":
+    - img
+  - button "Ajouter":
+    - img
+  - paragraph:
+    - button "Dr Alain Rochat"
+  - paragraph: Alain Rochat
+  - paragraph: Personne · Médecin
+  - button "Plus d’actions":
+    - img
+  - paragraph:
+    - button "Marie Dubois"
+  - paragraph: Personne · Contact personnel
+  - paragraph:
+    - link "marie.dubois@example.ch":
+      - /url: mailto:marie.dubois@example.ch
+      - img
+      - text: ""
+    - link /\+\d+ \d+ \d+ \d+ \d+/:
+      - /url: tel:+41790000000
+      - img
+      - text: ""
+  - button "Plus d’actions":
+    - img
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

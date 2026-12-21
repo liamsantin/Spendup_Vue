@@ -1,0 +1,200 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification" [expanded]
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+      - list:
+        - listitem:
+          - link "Budgets":
+            - /url: /app/planning/budgets
+        - listitem:
+          - link "Objectifs":
+            - /url: /app/planning/objectifs
+        - listitem:
+          - link "Prévisions":
+            - /url: /app/planning/previsions
+        - listitem:
+          - link "Impôts":
+            - /url: /app/planning/impots
+        - listitem:
+          - link "Dossier pour mes proches":
+            - /url: /app/planning/dossier-proches
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading /\d+ · VD/ [level=1]
+  - button "Toutes les déclarations":
+    - img
+    - text: ""
+  - button "Marquer comme déposée":
+    - img
+    - text: ""
+  - button "Exporter…":
+    - img
+    - text: ""
+  - button "Plus d’actions":
+    - img
+  - navigation "Étapes de la déclaration":
+    - button "1 Situation, Étape à faire"
+    - button "2 Revenus, Étape à faire"
+    - button "3 Prévoyance, Étape à faire"
+    - button "4 Santé (Assurances et santé), Étape à faire" [pressed]
+    - button "5 Famille, Étape à faire"
+    - button "6 Déductions (Autres déductions), Étape à faire"
+    - button "7 Fortune, Étape à faire"
+    - button "8 Dettes, Étape à faire"
+    - button "9 À part (Imposés à part), Étape à faire"
+    - button /\d+ Pièces \(Pièces attendues\), Étape à faire/
+    - button /\d+ Paiements \(Paiements de l'impôt\), Étape à faire/
+  - paragraph: Brouillon à recopier dans la déclaration cantonale. Seuls les montants que vous saisissez y entrent.
+  - button "Lire une attestation"
+  - button "Photographier le document →"
+  - text: Don, frais de garde, primes d’assurance maladie ou intérêts, lus sur votre appareil.
+  - heading /Frais médicaux \d+/ [level=2]
+  - paragraph: "Information seulement : la déduction dépend du seuil de votre canton."
+  - paragraph: "/Brut : \\d+\\.\\d+ CHF · Remboursé : \\d+\\.\\d+ CHF · À charge : \\d+\\.\\d+ CHF/"
+  - list:
+    - listitem: /Dentiste · \d+\.\d+ CHF \(remboursé \d+\.\d+ CHF\)/
+  - heading "Pièces trouvées dans vos opérations" [level=2]
+  - paragraph: "Déjà jointes à une transaction ou à une assurance : un geste suffit pour les ranger sur la bonne ligne."
+  - article:
+    - paragraph: facture-dentiste.pdf
+    - paragraph: "Jointe à : Dentiste"
+    - button "Ranger"
+  - heading "Pièces" [level=2]
+  - text: Ligne concernée (facultatif)
+  - combobox "Ligne"
+  - button "Joindre un fichier":
+    - img
+    - text: ""
+  - button "Sélectionner":
+    - img
+    - text: ""
+  - paragraph:
+    - text: Primes d'assurance et intérêts de capitaux d'épargne
+    - button "Primes d’assurance maladie, accidents et vie, et intérêts de vos comptes d’épargne. Le canton applique en général un plafond ou un forfait."
+  - text: Canton
+  - textbox "Canton":
+    - /placeholder: Non déclaré
+  - text: Confédération
+  - textbox "Confédération":
+    - /placeholder: Non déclaré
+  - text: Frais de maladie et d'accident, brut
+  - 'button "Les frais de maladie et d’accident que vous avez payés, avant remboursement : médecin, dentiste, médicaments, lunettes…"'
+  - 'textbox "Frais de maladie et d''accident, brut Les frais de maladie et d’accident que vous avez payés, avant remboursement : médecin, dentiste, médicaments, lunettes…"':
+    - /placeholder: Non déclaré
+  - text: Remboursements de frais de maladie et d'accident
+  - button "Ce que votre assurance vous a remboursé pour ces frais."
+  - textbox "Remboursements de frais de maladie et d'accident Ce que votre assurance vous a remboursé pour ces frais.":
+    - /placeholder: Non déclaré
+  - paragraph:
+    - text: Frais de maladie et d'accident déductibles
+    - button "Les frais de maladie et d’accident restant à votre charge. Seule la part au-delà d’un seuil (en général un pourcentage du revenu net) est déductible."
+  - text: Canton
+  - textbox "Canton":
+    - /placeholder: Non déclaré
+  - text: Confédération
+  - textbox "Confédération":
+    - /placeholder: Non déclaré
+  - paragraph:
+    - text: Frais liés à un handicap
+    - button "Les frais liés à un handicap (soins, aides, adaptations), si vous êtes reconnu·e en situation de handicap."
+  - text: Canton
+  - textbox "Canton":
+    - /placeholder: Non déclaré
+  - text: Confédération
+  - textbox "Confédération":
+    - /placeholder: Non déclaré
+  - button "Valider les assurances et la santé"
+- status
+- alert
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip

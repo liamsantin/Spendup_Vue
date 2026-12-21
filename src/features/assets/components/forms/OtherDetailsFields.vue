@@ -9,6 +9,7 @@ defineOptions({ name: 'OtherDetailsFields' });
 import { useI18n } from 'vue-i18n';
 import type { OtherFormFields } from '@/features/assets/payload';
 import AssetFormRow from '@/features/assets/components/forms/AssetFormRow.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 defineProps<{
     fields: OtherFormFields;
@@ -19,6 +20,6 @@ const { t } = useI18n();
 
 <template>
     <AssetFormRow :label="t('assetsPage.form.fields.customType')" for-id="asset-other-type" :hint="t('assetsPage.form.customTypeHint')">
-        <v-text-field id="asset-other-type" v-model="fields.customType" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-other-type" v-model="fields.customType" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
 </template>

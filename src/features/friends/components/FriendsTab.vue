@@ -13,6 +13,8 @@ import type { FriendItem } from '@/features/friends/types';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
 import { exchangeConversationPath } from '@/features/exchanges/paths';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const { t, locale } = useI18n();
 const store = useFriendsStore();
@@ -109,14 +111,14 @@ async function confirmRemoveFriend() {
                         :title="t('exchanges.badge', { count: exchanges.badgeFor(friend.user.publicId) })"
                         >{{ exchanges.badgeFor(friend.user.publicId) }}</span
                     >
-                    <v-menu location="bottom end">
+                    <AppMenu location="bottom end">
                         <template #activator="{ props: menuProps }">
                             <button v-bind="menuProps" class="su-orb" type="button" :disabled="store.acting" :aria-label="t('common.more')">
                                 <DotsVerticalIcon size="18" stroke-width="1.75" />
                             </button>
                         </template>
                         <!-- Menu Swiss (maquette 09) : icône dans un carré teinté + titre 700. -->
-                        <v-sheet class="su-menu friend-actions-menu">
+                        <AppSheet class="su-menu friend-actions-menu">
                             <button type="button" class="su-menu-item" @click="openFriend(friend)">
                                 <span class="su-menu-item__icon"><MessagesIcon :size="18" stroke-width="1.6" /></span>
                                 <span class="su-menu-item__title">{{ t('friendsPage.actions.exchanges') }}</span>
@@ -141,8 +143,8 @@ async function confirmRemoveFriend() {
                                 /></span>
                                 <span class="su-menu-item__title">{{ t('friendsPage.actions.block') }}</span>
                             </button>
-                        </v-sheet>
-                    </v-menu>
+                        </AppSheet>
+                    </AppMenu>
                 </template>
             </FriendListItem>
             <div v-if="store.hasMoreFriends" class="su-more">

@@ -1,0 +1,146 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine" [expanded]
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/patrimoine
+        - listitem:
+          - link "Actifs":
+            - /url: /app/patrimoine/actifs
+        - listitem:
+          - link "Placements":
+            - /url: /app/patrimoine/placements
+        - listitem:
+          - link "Immobilier":
+            - /url: /app/patrimoine/immobilier
+        - listitem:
+          - link "Dettes":
+            - /url: /app/patrimoine/dettes
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Dettes" [level=1]
+  - navigation "Types de dettes":
+    - link "Passifs":
+      - /url: /app/patrimoine/dettes
+    - link "Prêts":
+      - /url: /app/patrimoine/dettes/prets
+    - link "Entre personnes":
+      - /url: /app/patrimoine/dettes/amis
+  - paragraph: L’argent prêté ou emprunté à quelqu’un hors Spend.Up.
+  - img
+  - searchbox "Rechercher une personne ou un libellé"
+  - text: 1 prêt
+  - button "Filtres":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - group "Totaux des prêts en cours":
+    - paragraph: Je prête
+    - paragraph: /\d+\.\d+ CHF/
+    - paragraph: Restant des prêts en cours
+    - paragraph: J’emprunte
+    - paragraph: /\d+\.\d+ CHF/
+    - paragraph: Restant des prêts en cours
+  - article:
+    - paragraph: /Je prête · \d+ % remboursé/
+    - button "Plus d’actions":
+      - img
+    - heading "Marie Dubois" [level=3]:
+      - button "Marie Dubois"
+    - paragraph: Avance vacances
+    - img /\d+ %/
+    - text: /Restant \d+\.\d+ CHF Montant initial \d+\.\d+ CHF Échéance \d+ janv\. \d+/
+- status
+- alert
+- dialog "Nouveau prêt":
+  - heading "Nouveau prêt" [level=2]
+  - text: De l’argent prêté ou emprunté à quelqu’un hors Spend.Up
+  - button "Fermer"
+  - separator
+  - text: Sens * Sens
+  - combobox "Sens": Je prête
+  - text: Contrepartie *
+  - button "Contrepartie":
+    - text: Aucune
+    - img
+  - paragraph: Une personne de vos tiers. Pour un ami ou un membre du foyer, utilisez l’onglet Entre personnes.
+  - text: Libellé
+  - textbox "Libellé":
+    - /placeholder: Ex. voiture de Marc
+  - text: Montant initial *
+  - spinbutton "Montant initial *"
+  - text: Restant dû
+  - spinbutton "Restant dû"
+  - paragraph: Vide = le montant initial.
+  - text: Début *
+  - combobox "Début": /\d+ déc\. \d+/
+  - button "Vider Début"
+  - img
+  - text: Début Échéance Échéance
+  - combobox "Échéance"
+  - img
+  - text: Devise Devise
+  - combobox "Devise": CHF
+  - paragraph: Par défaut CHF. Figée après la création.
+  - text: Notes
+  - textbox "Notes"
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

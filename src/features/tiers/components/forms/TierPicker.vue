@@ -13,6 +13,8 @@ import { sortTiers } from '@/features/tiers/format';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { TIER_NAME_MAX, TIER_SEARCH_MAX, type Tier } from '@/features/tiers/types';
 import TierFormModal from '@/features/tiers/components/modals/TierFormModal.vue';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const SEARCH_DEBOUNCE_MS = 250;
 
@@ -151,7 +153,7 @@ onUnmounted(() => {
 
 <template>
     <div class="tier-picker" :class="{ 'tier-picker--disabled': disabled, 'tier-picker--error': hasError }">
-        <v-menu
+        <AppMenu
             v-model="open"
             :close-on-content-click="false"
             location="bottom"
@@ -174,7 +176,7 @@ onUnmounted(() => {
                 </button>
             </template>
 
-            <v-sheet class="app-select-menu__surface tier-picker__menu">
+            <AppSheet class="app-select-menu__surface tier-picker__menu">
                 <label class="tier-picker__search">
                     <SearchIcon :size="16" stroke-width="1.8" class="tier-picker__search-icon" />
                     <input
@@ -236,8 +238,8 @@ onUnmounted(() => {
                         <span class="text-truncate">{{ t('transactionsPage.form.tierCreateNew') }}</span>
                     </button>
                 </div>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
 
         <div v-if="showDetails" class="tier-picker__details" :class="{ 'tier-picker__details--error': hasError }">
             {{ messages[0] || hint }}

@@ -1,0 +1,4 @@
+- alert:
+  - text: Impossible de charger le bien.
+  - button "Réessayer →"
+  - button "Fermer"

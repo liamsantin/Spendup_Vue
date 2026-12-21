@@ -3,13 +3,18 @@ import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
 
 /** Zone « planning » : dossier pour mes proches (sections, proches de confiance, impressions, dossiers confiés). */
 
+const RAIL_HIDDEN = '.su-body--ps > .ps__rail-y, .app-modal-base__body > .ps__rail-y { visibility: hidden !important; }';
+
 /**
- * Ouvre une page de la démo et masque les rails perfect-scrollbar : leur affichage dépend d'un minuteur d'une seconde
- * (classe `ps--scrolling-y`) et leur taille d'une géométrie recalculée au seul défilement, donc d'un passage à l'autre.
+ * Ouvre une page de la démo et masque le rail perfect-scrollbar du corps de page et du corps des modales. Ce rail
+ * n'apparaît qu'au survol (souris restée sur la page après un clic) et sa taille vient d'une géométrie recalculée à des
+ * instants qui dépendent du minutage (AppPageBodyScroll saute une mise à jour pendant la précédente ; AppModalBase ne
+ * recalcule qu'à l'ouverture et au défilement) : elle varie d'un passage à l'autre. Les rails toujours visibles (listes
+ * AppSelect) restent comparés.
  */
 async function openPage(page: Page, path: string, heading: string): Promise<void> {
     await openDemo(page, path, heading);
-    await page.addStyleTag({ content: '.ps__rail-x, .ps__rail-y { visibility: hidden !important; }' });
+    await page.addStyleTag({ content: RAIL_HIDDEN });
 }
 
 /** Amène l'élément au milieu de la zone qui défile : même position à chaque passage, quel que soit l'état précédent. */
@@ -46,6 +51,20 @@ async function snapModal(page: Page, dialog: Locator, name: string): Promise<voi
 
 /* ── fin des aides communes ── */
 
+/**
+ * À 320 px, la carte d'un proche est plus large que l'écran (`.su-page` en overflow-x: hidden ; signalé) : ses boutons
+ * Modifier et Retirer sont hors de l'écran et `locator.click()` fait défiler la page à l'horizontale pour les atteindre,
+ * ce qu'un doigt ne peut pas faire. Une fois la fenêtre ouverte (elle n'est pas attachée au bouton), la page est ramenée
+ * à gauche : derrière la fenêtre, on voit la page telle qu'elle s'affiche.
+ */
+async function unshift(page: Page): Promise<void> {
+    await page.evaluate(() => {
+        for (const el of Array.from(document.querySelectorAll('*'))) {
+            if (el.scrollLeft && getComputedStyle(el).overflowX === 'hidden') el.scrollLeft = 0;
+        }
+    });
+}
+
 /** Capture d'un aperçu d'impression (calque plein écran qui défile), puis le referme. */
 async function snapPrint(page: Page, label: string, name: string): Promise<void> {
     const overlay = page.getByRole('dialog', { name: label });
@@ -80,7 +99,6 @@ async function openNewItem(page: Page): Promise<Locator> {
 
 test.describe('Planning — dossier pour mes proches', () => {
     test('dossier complet', async ({ page }) => {
-        test.slow();
         await openPage(page, '/planning/dossier-proches', TITLE);
         await expect(page.getByRole('main').getByRole('heading', { name: 'Dossiers qui me sont confiés' })).toBeVisible();
         await snapScrolled(page, 'dossier');
@@ -106,14 +124,12 @@ test.describe('Planning — dossier pour mes proches', () => {
     });
 
     test('aperçu du dossier à imprimer', async ({ page }) => {
-        test.slow();
         await openPage(page, '/planning/dossier-proches', TITLE);
         await page.getByRole('main').getByRole('button', { name: 'Imprimer le dossier' }).click();
         await snapPrint(page, 'Aperçu du dossier à imprimer', 'dossier--impression');
     });
 
     test('export pour le notaire et kit de récupération', async ({ page }) => {
-        test.slow();
         await openPage(page, '/planning/dossier-proches', TITLE);
         const main = page.getByRole('main');
         await main.getByRole('button', { name: 'Export pour le notaire' }).click();
@@ -159,6 +175,8 @@ test.describe('Planning — dossier pour mes proches', () => {
         const main = page.getByRole('main');
         await main.getByRole('button', { name: 'Modifier les réglages de Marc' }).click();
         const settings = page.getByRole('dialog', { name: 'Réglages du proche' });
+        await expect(settings).toBeVisible();
+        await unshift(page);
         await snapModal(page, settings, 'dossier--reglages-proche');
         await settings.getByRole('button', { name: 'Fermer' }).click();
         await expect(settings).toBeHidden();
@@ -166,6 +184,7 @@ test.describe('Planning — dossier pour mes proches', () => {
         await main.getByRole('button', { name: 'Retirer Marc' }).click();
         const revoke = page.getByRole('dialog', { name: 'Retirer ce proche ?' });
         await expect(revoke).toBeVisible();
+        await unshift(page);
         await snap(page, 'dossier--retrait-proche');
         await revoke.getByRole('button', { name: 'Annuler' }).click();
         await expect(revoke).toBeHidden();
@@ -200,6 +219,10 @@ test.describe('Planning — dossier pour mes proches', () => {
             const combo = dialog.getByRole('combobox', { name: label });
             await center(combo);
             await openSelect(page, combo);
+            // À 320 px, l'ouverture de la liste fait parfois défiler le corps de la modale : le champ est recentré, et la
+            // souris écartée (le champ passait ou non sous elle, bordure survolée ou non).
+            await center(combo);
+            await page.mouse.move(0, 0);
             await snap(page, `dossier--element--${name}`);
             await closeSelect(page, combo);
         }

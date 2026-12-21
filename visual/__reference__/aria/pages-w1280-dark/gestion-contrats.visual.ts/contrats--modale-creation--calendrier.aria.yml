@@ -1,0 +1,202 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels" [expanded]
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+      - list:
+        - listitem:
+          - link "Catégories":
+            - /url: /app/gestion/categories
+        - listitem:
+          - link "Tiers":
+            - /url: /app/gestion/tiers
+        - listitem:
+          - link "Tags":
+            - /url: /app/gestion/tags
+        - listitem:
+          - link "Règles":
+            - /url: /app/gestion/regles
+        - listitem:
+          - link "Fichiers":
+            - /url: /app/gestion/files
+        - listitem:
+          - link "Contrats":
+            - /url: /app/gestion/contrats
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Contrats" [level=1]
+  - navigation "Contrats":
+    - button "En cours 3" [pressed]
+    - button "Terminés 1"
+  - img
+  - searchbox "Rechercher un contrat, un fournisseur, un numéro"
+  - button "Type · Tous"
+  - button "Ajouter":
+    - img
+    - text: ""
+  - text: 3 charges n’ont pas de contrat.
+  - button "Les reprendre →"
+  - heading "À résilier bientôt" [level=2]
+  - article:
+    - paragraph: /Résilier avant le \d+ déc\. \d+ · dans \d+ jours/
+    - heading "Bail de l’appartement" [level=3]:
+      - button "Bail de l’appartement"
+    - paragraph: Bail · Régie du Lac
+    - text: /Prochaine fin possible \d+ mars \d+ Préavis 3 mois · Pour la fin d’un mois Coût lié 1’\d+\.\d+ CHF \/ mois/
+  - heading "Autres contrats" [level=2]
+  - article:
+    - paragraph: /Résilier avant le 1 mars \d+ · dans \d+ jours/
+    - heading "Abonnement mobile" [level=3]:
+      - button "Abonnement mobile"
+    - paragraph: Abonnement · Swisscom
+    - text: /Prochaine fin possible \d+ avr\. \d+ Préavis \d+ jours · Pour l’échéance Coût lié \d+\.\d+ CHF \/ mois/
+  - article:
+    - paragraph: /Résilier avant le \d+ nov\. \d+ · dans \d+ jours/
+    - heading "Assurance maladie (LAMal)" [level=3]:
+      - button "Assurance maladie (LAMal)"
+    - paragraph: Assurance · CSS Assurance
+    - text: /Prochaine fin possible \d+ déc\. \d+ Préavis 1 mois · Pour l’échéance Coût lié \d+\.\d+ CHF \/ mois/
+- status
+- alert
+- dialog "Nouveau contrat":
+  - heading "Nouveau contrat" [level=2]
+  - text: Les dates et le préavis donnent le dernier jour pour résilier.
+  - button "Fermer"
+  - separator
+  - checkbox "Commun au foyer « Famille Démo »"
+  - text: Commun au foyer « Famille Démo »
+  - paragraph: Contrat du foyer (bail, assurance ménage), lié à des charges du foyer. Éteint par défaut.
+  - text: Nom *
+  - textbox "Nom *"
+  - text: Type *
+  - combobox "Type"
+  - text: Fournisseur
+  - button "Fournisseur":
+    - text: Aucun fournisseur
+    - img
+  - text: N° de contrat ou de police
+  - textbox "N° de contrat ou de police"
+  - text: Début *
+  - combobox "Début *" [expanded]: /\d+ déc\. \d+/
+  - button "Vider"
+  - img
+  - text: Fin de la période en cours
+  - combobox "Fin de la période en cours"
+  - img
+  - paragraph: Vide pour un contrat à durée indéterminée (bail, abonnement résiliable chaque mois).
+  - text: Reconduction tacite
+  - checkbox "Reconduction tacite"
+  - text: Préavis
+  - spinbutton "Préavis"
+  - text: Unité du préavis
+  - combobox "Unité du préavis": jours
+  - paragraph: "Vide si vous ne le connaissez pas : aucune date limite ne sera calculée."
+  - text: Résiliable
+  - combobox "Résiliable": Déduit (échéance s’il y a une fin, sinon à tout moment)
+  - text: Charges liées
+  - combobox:
+    - combobox "Charges liées"
+  - paragraph: L’argent du contrat reste dans ses charges récurrentes. Une charge n’a qu’un contrat.
+  - text: Revenus liés
+  - combobox:
+    - combobox "Revenus liés"
+  - paragraph: Par exemple la part d’un colocataire, une sous-location ou la rétribution d’une installation solaire. Un revenu n’a qu’un contrat.
+  - text: Rappel
+  - spinbutton "Rappel"
+  - text: jours avant le dernier jour Notes
+  - textbox "Notes"
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"
+- dialog "Sélectionner une date":
+  - text: /Sélectionner une date mar\. \d+ déc\./
+  - button "Mois précédent"
+  - button "Sélectionner un mois, déc."
+  - button "Mois suivant"
+  - button "Année précédente"
+  - button /Sélectionner une année, \d+/
+  - button "Année suivante"
+  - text: L M M J V S D
+  - button /mardi, 1 décembre \d+/
+  - button /mercredi, 2 décembre \d+/
+  - button /jeudi, 3 décembre \d+/
+  - button /vendredi, 4 décembre \d+/
+  - button /samedi, 5 décembre \d+/
+  - button /dimanche, 6 décembre \d+/
+  - button /lundi, 7 décembre \d+/
+  - button /mardi, 8 décembre \d+/
+  - button /mercredi, 9 décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /Aujourd'hui, mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/

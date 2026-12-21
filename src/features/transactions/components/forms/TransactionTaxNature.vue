@@ -11,6 +11,7 @@ import { taxNaturesApi } from '@/features/categories/api';
 import { taxNatureCodesForType } from '@/features/categories/tax-natures';
 import { resolveTaxNature, type SetTransactionTaxNaturePayload, type TransactionTaxNatureStatus } from '@/features/transactions/tax-nature';
 import type { TransactionType } from '@/features/transactions/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     taxNature: string | null | undefined;
@@ -156,7 +157,7 @@ function reset() {
         <p v-else class="tx-tax-nature__hint">{{ t('transactionsPage.taxNature.noneHint') }}</p>
 
         <div v-if="isChildcare" class="tx-tax-nature__choose" data-test="tx-tax-beneficiary">
-            <v-text-field
+            <AppTextField
                 v-model="beneficiary"
                 color="primary"
                 variant="outlined"

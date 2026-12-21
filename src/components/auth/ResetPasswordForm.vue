@@ -17,6 +17,7 @@ import type { VaultResetParams, VaultWrapRequest } from '@/features/vault/types'
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppCheckbox from '@/components/shared/checkbox/AppCheckbox.vue';
 import AuthPasswordField from '@/components/auth/AuthPasswordField.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -159,7 +160,7 @@ async function submit() {
             <AppAlert type="info" class="mb-4">{{ t('auth.resetPassword.manualTokenHint') }}</AppAlert>
             <div class="auth-field">
                 <label :for="`${fieldId}-token`" class="auth-field__label">{{ t('auth.resetPassword.token') }}</label>
-                <VTextField :id="`${fieldId}-token`" v-model="token" :rules="tokenRules" hide-details="auto" autocomplete="off" />
+                <AppTextField :id="`${fieldId}-token`" v-model="token" :rules="tokenRules" hide-details="auto" autocomplete="off" />
             </div>
         </template>
 
@@ -181,7 +182,7 @@ async function submit() {
             <template v-if="vaultHasRecovery">
                 <div class="auth-field" data-test="reset-vault-recovery">
                     <label :for="`${fieldId}-code-label`" class="auth-field__label">{{ t('auth.resetPassword.vault.codeLabel') }}</label>
-                    <VTextField
+                    <AppTextField
                         :id="`${fieldId}-code-label`"
                         v-model="recoveryCode"
                         :placeholder="t('auth.resetPassword.vault.codePlaceholder')"

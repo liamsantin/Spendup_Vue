@@ -1,0 +1,2 @@
+- link "Créer mon compte":
+  - /url: /auth?tab=register

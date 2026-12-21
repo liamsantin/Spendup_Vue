@@ -9,6 +9,9 @@ import type { AppNotification } from '@/features/notifications';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 import { useHeaderMenuOverlay } from './useHeaderMenuOverlay';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import AppBadge from '@/components/shared/badge/AppBadge.vue';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const { t, locale } = useI18n();
 const router = useRouter();
@@ -90,15 +93,15 @@ async function onItemClick(item: AppNotification) {
 </script>
 
 <template>
-    <v-menu :model-value="menuOpen" :close-on-content-click="false" :scrim="scrim" :opacity="opacity" @update:model-value="onMenuUpdate">
+    <AppMenu :model-value="menuOpen" :close-on-content-click="false" :scrim="scrim" :opacity="opacity" @update:model-value="onMenuUpdate">
         <template #activator="{ props }">
             <button type="button" class="su-orb" v-bind="props" :aria-label="bellLabel">
-                <v-badge class="header-notif-badge" :content="notifications.badgeContent" :model-value="notifications.hasUnread">
+                <AppBadge class="header-notif-badge" :content="notifications.badgeContent" :model-value="notifications.hasUnread">
                     <BellRingingIcon stroke-width="1.5" :size="20" />
-                </v-badge>
+                </AppBadge>
             </button>
         </template>
-        <v-sheet rounded="0" width="380" elevation="0" class="su-menu">
+        <AppSheet rounded="0" width="380" elevation="0" class="su-menu">
             <div class="px-4 pb-3 pt-3">
                 <div class="d-flex align-center justify-space-between">
                     <h6 class="text-h5">{{ t('header.notifications.title') }}</h6>
@@ -156,8 +159,8 @@ async function onItemClick(item: AppNotification) {
                     {{ t('header.notifications.viewAll') }}
                 </router-link>
             </div>
-        </v-sheet>
-    </v-menu>
+        </AppSheet>
+    </AppMenu>
 </template>
 
 <style scoped>

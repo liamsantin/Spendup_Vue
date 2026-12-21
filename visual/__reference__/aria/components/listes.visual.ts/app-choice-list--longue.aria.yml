@@ -1,0 +1,16 @@
+- listbox "Rôle":
+  - option "Tous les rôles"
+  - option "Contact personnel"
+  - option "Banque" [selected]:
+    - text: ""
+    - img
+  - option "Assurance"
+  - option "Employeur"
+  - option "Bailleur"
+  - option "Service"
+  - option "Fournisseur"
+  - option "Administration"
+  - option "Médecin"
+  - option "Prêteur"
+  - option "Emprunteur"
+  - option "Autre"

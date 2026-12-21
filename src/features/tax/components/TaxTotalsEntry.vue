@@ -11,6 +11,7 @@ import { useI18n } from 'vue-i18n';
 import type { TaxAmountItem } from '@/features/tax/api';
 import { buildGuidedItems, guidedLines, parseGuidedAmount } from '@/features/tax/guided-totals';
 import type { TaxLine, TaxPerson } from '@/features/tax/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     lines: TaxLine[];
@@ -71,7 +72,7 @@ function submit() {
                     <small v-if="line.splitsCompetence" class="tax-line__hint">{{ t('taxPage.guided.both') }}</small>
                 </label>
                 <div class="tax-form__field">
-                    <v-text-field
+                    <AppTextField
                         :id="`tax-guided-${line.code}`"
                         v-model="values[line.code]"
                         :placeholder="t('taxPage.emptyCell')"

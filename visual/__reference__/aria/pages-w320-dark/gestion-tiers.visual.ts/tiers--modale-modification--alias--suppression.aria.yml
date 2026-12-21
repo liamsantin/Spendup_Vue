@@ -1,0 +1,220 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels" [expanded]
+        - list:
+          - listitem:
+            - link "Catégories":
+              - /url: /app/gestion/categories
+          - listitem:
+            - link "Tiers":
+              - /url: /app/gestion/tiers
+          - listitem:
+            - link "Tags":
+              - /url: /app/gestion/tags
+          - listitem:
+            - link "Règles":
+              - /url: /app/gestion/regles
+          - listitem:
+            - link "Fichiers":
+              - /url: /app/gestion/files
+          - listitem:
+            - link "Contrats":
+              - /url: /app/gestion/contrats
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Tiers" [level=1]
+  - navigation "Type de tiers":
+    - button /Tous \d+/ [pressed]
+    - button "Personnes 2"
+    - button "Entreprises 7"
+    - button "Organisations 1"
+    - button "Administrations 1"
+    - button "Non précisés 0"
+  - button "Rechercher":
+    - img
+  - button "Rôle · Tous"
+  - button "Exporter":
+    - img
+  - button "Ajouter":
+    - img
+  - paragraph:
+    - button "Administration cantonale des impôts"
+  - paragraph: Administration · Administration
+  - button "Plus d’actions":
+    - img
+  - paragraph:
+    - button "Atelier Horizon"
+  - paragraph: Atelier Horizon SA
+  - paragraph: Entreprise · Employeur
+  - paragraph:
+    - link "rh@atelier-horizon.ch":
+      - /url: mailto:rh@atelier-horizon.ch
+      - img
+      - text: ""
+  - button "Plus d’actions":
+    - img
+  - paragraph:
+    - button "CFF"
+  - paragraph: Chemins de fer fédéraux
+  - paragraph: Entreprise · Service
+  - paragraph:
+    - link "cff.ch":
+      - /url: https://www.cff.ch
+      - img
+      - text: ""
+  - button "Plus d’actions":
+    - img
+  - paragraph:
+    - button "Croix-Rouge vaudoise"
+  - paragraph: Croix-Rouge vaudoise · association
+  - paragraph: Organisation · Autre
+  - button "Plus d’actions":
+    - img
+  - paragraph:
+    - button "CSS Assurance"
+  - paragraph: Entreprise · Assurance
+  - paragraph:
+    - link "css.ch":
+      - /url: https://www.css.ch
+      - img
+      - text: ""
+  - button "Plus d’actions":
+    - img
+  - paragraph:
+    - button "Dr Alain Rochat"
+  - paragraph: Alain Rochat
+  - paragraph: Personne · Médecin
+  - button "Plus d’actions":
+    - img
+  - paragraph:
+    - button "Marie Dubois"
+  - paragraph: Personne · Contact personnel
+  - paragraph:
+    - link "marie.dubois@example.ch":
+      - /url: mailto:marie.dubois@example.ch
+      - img
+      - text: ""
+    - link /\+\d+ \d+ \d+ \d+ \d+/:
+      - /url: tel:+41790000000
+      - img
+      - text: ""
+  - button "Plus d’actions":
+    - img
+  - paragraph:
+    - button "Migros"
+  - paragraph: Entreprise · Fournisseur
+  - button "Plus d’actions":
+    - img
+  - paragraph:
+    - button "Netflix"
+  - paragraph: Netflix International
+  - paragraph: Entreprise · Fournisseur
+  - button "Plus d’actions":
+    - img
+  - paragraph:
+    - button "Régie du Lac"
+  - paragraph: Entreprise · Bailleur
+  - button "Plus d’actions":
+    - img
+  - paragraph:
+    - button "Swisscom"
+  - paragraph: Swisscom SA
+  - paragraph: Entreprise · Service
+  - paragraph:
+    - link "swisscom.ch":
+      - /url: https://www.swisscom.ch
+      - img
+      - text: ""
+  - button "Plus d’actions":
+    - img
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Modifier le tiers":
+  - heading "Modifier le tiers" [level=2]
+  - text: La nature détermine le volet de détails. Les rôles sont libres et cumulables.
+  - button "Fermer"
+  - separator
+  - navigation "Modifier le tiers":
+    - button "Détails"
+    - button "Banque"
+    - button "Alias 1"
+  - heading "Reconnaissance à l’import" [level=2]
+  - img /Recherchés dans la colonne Tiers, sinon dans le libellé\. Casse, accents et ponctuation ignorés \(« COOP-\d+ » = « coop \d+ »\)\./
+  - paragraph: Textes qui désignent ce tiers dans vos relevés.
+  - list:
+    - listitem:
+      - text: SWISSCOM (SCHWEIZ) AG Exact
+      - checkbox "Actif" [checked]
+      - button "Modifier":
+        - img
+      - button "Supprimer":
+        - img
+  - text: Nouvel alias
+  - textbox "Nouvel alias":
+    - /placeholder: ex. COOP-4521, twint
+  - text: Correspondance
+  - combobox "Correspondance": Exact
+  - button "Options avancées →"
+  - button "Ajouter" [disabled]:
+    - img
+    - text: ""
+  - paragraph: S’applique aux prochains imports, pas aux transactions existantes.
+  - separator
+  - button "Fermer"
+- dialog "Supprimer cet alias ?":
+  - heading "Supprimer cet alias ?" [level=2]
+  - paragraph: « SWISSCOM (SCHWEIZ) AG » ne sera plus reconnu lors des prochains imports.
+  - button "Fermer"
+  - separator
+  - button "Annuler"
+  - button "Supprimer"

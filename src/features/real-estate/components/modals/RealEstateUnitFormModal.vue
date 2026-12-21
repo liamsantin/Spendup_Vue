@@ -18,6 +18,8 @@ import {
 } from '@/features/real-estate/payload';
 import { REAL_ESTATE_NAME_MAX, REAL_ESTATE_NOTES_MAX, UNIT_TYPES, type RealEstateUnit } from '@/features/real-estate/types';
 import RealEstateFormRow from '@/features/real-estate/components/forms/RealEstateFormRow.vue';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -87,7 +89,7 @@ async function onSave() {
 
         <div class="re-form">
             <RealEstateFormRow :label="t('realEstatePage.form.fields.name')" for-id="re-unit-name" required :error="fieldErrors.name">
-                <v-text-field
+                <AppTextField
                     id="re-unit-name"
                     v-model="form.name"
                     color="primary"
@@ -106,7 +108,7 @@ async function onSave() {
                 />
             </RealEstateFormRow>
             <RealEstateFormRow :label="t('realEstatePage.form.fields.surfaceM2')" for-id="re-unit-surface" :error="fieldErrors.surfaceM2">
-                <v-text-field
+                <AppTextField
                     id="re-unit-surface"
                     v-model="form.surfaceM2"
                     type="number"
@@ -120,7 +122,7 @@ async function onSave() {
                 />
             </RealEstateFormRow>
             <RealEstateFormRow :label="t('realEstatePage.form.fields.rooms')" for-id="re-unit-rooms" :error="fieldErrors.rooms">
-                <v-text-field
+                <AppTextField
                     id="re-unit-rooms"
                     v-model="form.rooms"
                     type="number"
@@ -133,7 +135,7 @@ async function onSave() {
                 />
             </RealEstateFormRow>
             <RealEstateFormRow :label="t('realEstatePage.form.fields.floor')" for-id="re-unit-floor" :error="fieldErrors.floor">
-                <v-text-field
+                <AppTextField
                     id="re-unit-floor"
                     v-model="form.floor"
                     type="number"
@@ -152,7 +154,7 @@ async function onSave() {
                 <AppSwitch id="re-unit-rentable" v-model="form.isRentable" />
             </RealEstateFormRow>
             <RealEstateFormRow :label="t('realEstatePage.form.fields.notes')" for-id="re-unit-notes" :error="fieldErrors.notes">
-                <v-textarea
+                <AppTextarea
                     id="re-unit-notes"
                     v-model="form.notes"
                     color="primary"

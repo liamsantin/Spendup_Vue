@@ -8,6 +8,9 @@ import LegalLanguageNotice from '@/components/frontpages/legal/LegalLanguageNoti
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { LEGAL_LAST_UPDATE, LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
 import { isLegalNoticePageEnabled } from '@/utils/helpers/legal-notice-helpers';
+import AppButton from '@/components/shared/button/AppButton.vue';
+import AppContainer from '@/components/shared/grid/AppContainer.vue';
+import AppDivider from '@/components/shared/divider/AppDivider.vue';
 
 const operator = LEGAL_OPERATOR;
 const showLegalNotice = isLegalNoticePageEnabled();
@@ -19,7 +22,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
         <Header />
 
         <section class="legal-hero">
-            <v-container class="max-width-1218">
+            <AppContainer class="max-width-1218">
                 <div class="legal-hero__icon"><FileTextIcon size="30" stroke-width="1.5" /></div>
                 <span class="legal-kicker">Accès et utilisation de Spend.Up</span>
                 <LegalLanguageNotice />
@@ -31,11 +34,11 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     <span><ShieldCheckIcon size="16" /> Document officiel</span>
                     <span><LockIcon size="16" /> Vos données restent les vôtres</span>
                 </div>
-            </v-container>
+            </AppContainer>
         </section>
 
         <div class="legal-main">
-            <v-container class="max-width-1218 terms-body">
+            <AppContainer class="max-width-1218 terms-body">
                 <LegalToc />
                 <div class="legal-intro">
                     <strong>En bref</strong>
@@ -70,7 +73,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">2. Création et gestion du compte</h2>
@@ -90,7 +93,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">3. Utilisation du service</h2>
@@ -106,7 +109,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     </ul>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">4. Vos données</h2>
@@ -121,7 +124,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">5. Partage avec vos proches</h2>
@@ -134,7 +137,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">6. Sécurité et Coffre</h2>
@@ -152,7 +155,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     </AppAlert>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">7. Disponibilité et version bêta</h2>
@@ -166,7 +169,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">8. Suspension ou suppression du compte</h2>
@@ -183,7 +186,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     </ul>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">9. Limitation de responsabilité</h2>
@@ -199,7 +202,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">10. Évolution des conditions</h2>
@@ -216,7 +219,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">11. Droit applicable et for</h2>
@@ -228,7 +231,7 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-4">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">12. Contact</h2>
@@ -240,10 +243,10 @@ const showLegalNotice = isLegalNoticePageEnabled();
                 </section>
 
                 <div class="d-flex flex-wrap ga-3 mt-12">
-                    <v-btn color="primary" flat class="text-none" to="/protection-des-donnees">Protection des données</v-btn>
-                    <v-btn variant="outlined" color="primary" class="text-none" to="/">Retour à l’accueil</v-btn>
+                    <AppButton color="primary" flat class="text-none" to="/protection-des-donnees">Protection des données</AppButton>
+                    <AppButton variant="outlined" color="primary" class="text-none" to="/">Retour à l’accueil</AppButton>
                 </div>
-            </v-container>
+            </AppContainer>
         </div>
 
         <Footer />

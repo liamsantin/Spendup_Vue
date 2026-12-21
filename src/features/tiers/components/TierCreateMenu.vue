@@ -8,6 +8,8 @@ import { ChevronDownIcon, PlusIcon } from 'vue-tabler-icons';
 import { TIER_CREATE_NATURES } from '@/features/tiers/natureUi';
 import type { TierNature } from '@/features/tiers/types';
 import TierNatureOption from '@/features/tiers/components/forms/TierNatureOption.vue';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 withDefaults(
     defineProps<{
@@ -25,7 +27,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-    <v-menu location="bottom end" :offset="8" scrim>
+    <AppMenu location="bottom end" :offset="8" scrim>
         <template #activator="{ props: menuProps }">
             <button
                 type="button"
@@ -43,7 +45,7 @@ const emit = defineEmits<{
                 </template>
             </button>
         </template>
-        <v-sheet elevation="0" class="su-menu tier-create-menu">
+        <AppSheet elevation="0" class="su-menu tier-create-menu">
             <div class="tier-create-menu__list" role="list">
                 <TierNatureOption
                     v-for="nature in TIER_CREATE_NATURES"
@@ -54,8 +56,8 @@ const emit = defineEmits<{
                     @select="emit('select', nature)"
                 />
             </div>
-        </v-sheet>
-    </v-menu>
+        </AppSheet>
+    </AppMenu>
 </template>
 
 <style scoped>

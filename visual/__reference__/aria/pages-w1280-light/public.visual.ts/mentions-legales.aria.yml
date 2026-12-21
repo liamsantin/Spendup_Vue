@@ -1,0 +1,144 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - navigation:
+    - link "Accueil":
+      - /url: /
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - link "Démo":
+    - /url: /demo
+  - link "Connexion":
+    - /url: /auth?tab=login
+  - link "Créer un compte":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - text: Qui édite Spend.Up
+  - heading "Mentions légales" [level=1]
+  - paragraph: L’éditeur du site et de l’application, son adresse et l’hébergeur du service.
+  - img
+  - text: Édité en Suisse
+  - img
+  - text: Droit suisse
+  - navigation "Sommaire":
+    - paragraph: Sommaire
+    - list:
+      - listitem:
+        - link "1. Éditeur":
+          - /url: "#1-editeur"
+      - listitem:
+        - link "2. Hébergement":
+          - /url: "#2-hebergement"
+      - listitem:
+        - link "3. Protection des données":
+          - /url: "#3-protection-des-donnees"
+      - listitem:
+        - link "4. Propriété intellectuelle":
+          - /url: "#4-propriete-intellectuelle"
+      - listitem:
+        - link "5. Liens externes":
+          - /url: "#5-liens-externes"
+      - listitem:
+        - link "6. Droit applicable":
+          - /url: "#6-droit-applicable"
+  - heading "1. Éditeur" [level=2]
+  - paragraph: "Spend.Up (site spendup.ch et application) est édité par une personne physique :"
+  - strong: Liam Santin
+  - text: /Sur la Maille 9 \d+ Alle Suisse/
+  - paragraph:
+    - img
+    - link "contact@spendup.ch":
+      - /url: mailto:contact@spendup.ch
+    - text: ", ou la page"
+    - link "Contact":
+      - /url: /contact
+    - text: .
+  - heading "2. Hébergement" [level=2]
+  - paragraph: "Le site, l’application, la base de données, les fichiers et les sauvegardes sont hébergés en Suisse par :"
+  - strong: Infomaniak Network SA
+  - text: /Rue Eugène-Marziano \d+ \d+ Les Acacias \(Genève\) Suisse/
+  - link "infomaniak.com":
+    - /url: https://www.infomaniak.com
+  - heading "3. Protection des données" [level=2]
+  - paragraph:
+    - text: L’éditeur est le responsable du traitement de vos données personnelles. Ce qui est collecté, où, pour combien de temps et avec qui c’est partagé figure sur la page
+    - link "Protection des données":
+      - /url: /protection-des-donnees
+    - text: .
+  - heading "4. Propriété intellectuelle" [level=2]
+  - paragraph:
+    - text: Le nom Spend.Up, le logo, les textes et le code du site et de l’application appartiennent à l’éditeur. Les données que vous saisissez restent les vôtres (voir les
+    - link "Conditions d’utilisation":
+      - /url: /conditions-utilisation
+    - text: ).
+  - heading "5. Liens externes" [level=2]
+  - paragraph: "Le site renvoie vers des sites tiers (administrations cantonales, réseaux sociaux). Ce sont de simples liens : aucun contenu de ces sites n’est chargé tant que vous ne cliquez pas, et l’éditeur ne répond pas de leur contenu."
+  - heading "6. Droit applicable" [level=2]
+  - paragraph:
+    - text: Le site et ces mentions sont soumis au droit suisse. Les règles de for figurent dans les
+    - link "Conditions d’utilisation":
+      - /url: /conditions-utilisation
+    - text: .
+  - paragraph: "/Dernière mise à jour : \\d+ décembre \\d+/"
+  - link "Protection des données":
+    - /url: /protection-des-donnees
+  - link "Retour à l’accueil":
+    - /url: /
+  - paragraph: Toute votre vie financière, au même endroit.
+  - list:
+    - listitem:
+      - link "contact@example.invalid":
+        - /url: mailto:contact@example.invalid
+        - img
+        - text: ""
+    - listitem:
+      - link "@spendupapp (Instagram, nouvel onglet)":
+        - /url: https://www.instagram.com/spendupapp/
+        - img
+        - text: ""
+        - img
+        - text: ""
+  - link "Nous écrire":
+    - /url: /contact
+    - text: ""
+    - img
+  - link "Spend.Up sur Instagram (nouvel onglet)":
+    - /url: https://www.instagram.com/spendupapp/
+    - img
+  - navigation "Langue du site":
+    - button "Deutsch": DE
+    - button "Français" [pressed]: FR
+    - button "Italiano": IT
+    - button "English": EN
+  - navigation "Produit":
+    - heading "Produit" [level=3]
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "Créer un compte":
+      - /url: /auth?tab=register
+    - link "Se connecter":
+      - /url: /auth?tab=login
+  - navigation "Spend.Up":
+    - heading "Spend.Up" [level=3]
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - navigation "Légal":
+    - heading "Légal" [level=3]
+    - link "Conditions d’utilisation":
+      - /url: /conditions-utilisation
+    - link "Protection des données":
+      - /url: /protection-des-donnees
+    - link "Mentions légales":
+      - /url: /mentions-legales
+  - paragraph: /© \d+ Spend\.Up · Tous droits réservés · Développé en Suisse/
+- status
+- alert

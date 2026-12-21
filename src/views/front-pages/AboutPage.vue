@@ -12,6 +12,7 @@ import Header from '@/components/frontpages/layout/Header.vue';
 import Footer from '@/components/frontpages/layout/Footer.vue';
 import founderPhoto from '@/assets/images/profile/avatar/user-26.jpg';
 import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+import AppButton from '@/components/shared/button/AppButton.vue';
 
 const { t } = useLandingI18n();
 const showPricing = isPricingPageEnabled();
@@ -89,7 +90,7 @@ const sections = computed(() =>
                                 {{ t('landing.about.hero.lead') }}
                             </p>
                             <div class="s-actions su-hero-in" style="--su-in-delay: 180ms">
-                                <v-btn
+                                <AppButton
                                     color="primary"
                                     size="x-large"
                                     flat
@@ -98,7 +99,7 @@ const sections = computed(() =>
                                 >
                                     {{ t('landing.common.startFree') }}
                                     <ArrowRightIcon size="18" class="ms-3" />
-                                </v-btn>
+                                </AppButton>
                                 <RouterLink to="/fonctionnalites" class="page-block__link">{{
                                     t('landing.common.seeFeatures')
                                 }}</RouterLink>
@@ -174,10 +175,16 @@ const sections = computed(() =>
                         <div class="page-final__side">
                             <p>{{ t(showPricing ? 'landing.about.final.textPricing' : 'landing.about.final.text') }}</p>
                             <div class="s-actions">
-                                <v-btn color="white" size="x-large" flat class="text-none" :href="$crossHref('app', '/auth?tab=register')">
+                                <AppButton
+                                    color="white"
+                                    size="x-large"
+                                    flat
+                                    class="text-none"
+                                    :href="$crossHref('app', '/auth?tab=register')"
+                                >
                                     {{ t('landing.common.createSpace') }}
                                     <ArrowRightIcon size="18" class="ms-3" />
-                                </v-btn>
+                                </AppButton>
                                 <RouterLink v-if="showPricing" to="/tarifs" class="page-final__link">{{
                                     t('landing.about.final.offers')
                                 }}</RouterLink>

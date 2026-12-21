@@ -1,0 +1,163 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine" [expanded]
+        - list:
+          - listitem:
+            - link "Vue d’ensemble":
+              - /url: /app/patrimoine
+          - listitem:
+            - link "Actifs":
+              - /url: /app/patrimoine/actifs
+          - listitem:
+            - link "Placements":
+              - /url: /app/patrimoine/placements
+          - listitem:
+            - link "Immobilier":
+              - /url: /app/patrimoine/immobilier
+          - listitem:
+            - link "Dettes":
+              - /url: /app/patrimoine/dettes
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Actif : Volkswagen Golf" [level=1]'
+  - button "Actifs":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections de l’actif":
+    - button "Informations"
+    - button "Valorisations"
+    - button "Relevés"
+    - button "Entretiens"
+    - button "Transactions"
+    - button "Justificatifs"
+  - button "Lier":
+    - img
+    - text: ""
+  - button "Délier" [disabled]:
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - paragraph: Aucune transaction liée à cet actif.
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Lier des transactions":
+  - heading "Lier des transactions" [level=2]
+  - text: Écritures qui ne sont pas encore rattachées à un actif. La devise peut différer de celle de l’actif.
+  - button "Fermer"
+  - separator
+  - region "Lier des transactions":
+    - img
+    - searchbox "Rechercher une transaction"
+    - text: 0 sélectionnée
+    - button "Tout sélectionner"
+    - button "Tout désélectionner" [disabled]
+    - list:
+      - listitem:
+        - checkbox "Versement vacances"
+        - text: /Versement vacances \d+ déc\. \d+ · Transfert · Compte courant \d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Restaurant"
+        - text: /Restaurant \d+ déc\. \d+ · Dépense · Compte courant \d+\.\d+ CHF/
+      - listitem:
+        - checkbox "CFF"
+        - text: /CFF 8 déc\. \d+ · Dépense · Compte courant \d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Remboursement CSS"
+        - text: /Remboursement CSS 5 déc\. \d+ · Revenu · Compte courant \d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Migros"
+        - text: /Migros 5 déc\. \d+ · Dépense · Compte courant \d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Loyer"
+        - text: /Loyer 2 déc\. \d+ · Dépense · Compte courant 1’\d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Prime assurance maladie"
+        - text: /Prime assurance maladie 1 déc\. \d+ · Dépense · Compte courant \d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Salaire novembre"
+        - text: /Salaire novembre 1 déc\. \d+ · Revenu · Compte courant 6’\d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Dr Martin"
+        - text: /Dr Martin \d+ nov\. \d+ · Dépense · Compte courant \d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Rachat 2e pilier"
+        - text: /Rachat 2e pilier \d+ nov\. \d+ · Dépense · Compte courant 3’\d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Migros"
+        - text: /Migros \d+ nov\. \d+ · Dépense · Compte courant \d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Dentiste"
+        - text: /Dentiste 9 nov\. \d+ · Dépense · Compte courant \d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Loyer"
+        - text: /Loyer 2 nov\. \d+ · Dépense · Compte courant 1’\d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Salaire octobre"
+        - text: /Salaire octobre 1 nov\. \d+ · Revenu · Compte courant 6’\d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Versement 3e pilier a"
+        - text: /Versement 3e pilier a \d+ oct\. \d+ · Dépense · Compte courant 2’\d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Don Croix-Rouge"
+        - text: /Don Croix-Rouge \d+ juil\. \d+ · Dépense · Compte courant \d+\.\d+ CHF/
+      - listitem:
+        - checkbox /Acompte impôts \d+/
+        - text: /Acompte impôts \d+ \d+ mars \d+ · Dépense · Compte courant \d+\.\d+ CHF/
+  - separator
+  - button "Annuler"
+  - button "Lier 0 transaction" [disabled]

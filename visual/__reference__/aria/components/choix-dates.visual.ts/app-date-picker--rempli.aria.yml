@@ -1,0 +1,3 @@
+- combobox "Date du relevé": /\d+ déc\. \d+/
+- img
+- text: Date du relevé

@@ -1,0 +1,4 @@
+- text: Fournisseur
+- button "Fournisseur":
+  - text: Aucun fournisseur
+  - img

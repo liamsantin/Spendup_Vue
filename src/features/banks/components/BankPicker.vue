@@ -24,6 +24,8 @@ import {
     type BankChoice,
     type BankCountry
 } from '@/features/banks/types';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const SEARCH_DEBOUNCE_MS = 250;
 const REGISTRY_PAGE_SIZE = 30;
@@ -181,7 +183,7 @@ onUnmounted(() => {
 
 <template>
     <div class="bank-picker" :class="{ 'bank-picker--disabled': disabled, 'bank-picker--error': hasError }">
-        <v-menu
+        <AppMenu
             v-model="open"
             :close-on-content-click="false"
             location="bottom"
@@ -207,7 +209,7 @@ onUnmounted(() => {
                 </button>
             </template>
 
-            <v-sheet class="app-select-menu__surface bank-picker__menu">
+            <AppSheet class="app-select-menu__surface bank-picker__menu">
                 <label class="bank-picker__search">
                     <SearchIcon :size="16" stroke-width="1.8" class="bank-picker__search-icon" />
                     <input
@@ -300,8 +302,8 @@ onUnmounted(() => {
                         </div>
                     </div>
                 </PerfectScrollbar>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
 
         <div v-if="showDetails" class="bank-picker__details" :class="{ 'bank-picker__details--error': hasError }">
             {{ messages[0] || hint }}

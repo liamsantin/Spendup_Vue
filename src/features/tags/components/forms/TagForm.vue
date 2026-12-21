@@ -12,6 +12,7 @@ import { XIcon } from 'vue-tabler-icons';
 import AppColorPicker from '@/components/shared/color-picker/AppColorPicker.vue';
 import { TAG_COLOR_PRESETS, TAG_NAME_MAX } from '@/features/tags/types';
 import type { TagFormFields } from '@/features/tags/payload';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 export type TagFormFieldErrors = {
     name?: string | null;
@@ -49,7 +50,7 @@ function isPresetSelected(preset: string): boolean {
                 {{ t('tagsPage.form.fields.name') }} <span class="tag-form__req" aria-hidden="true">*</span>
             </label>
             <div class="tag-form__field">
-                <v-text-field
+                <AppTextField
                     id="tag-form-name"
                     v-model="form.name"
                     color="primary"

@@ -1,0 +1,327 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - navigation:
+    - link "Accueil":
+      - /url: /
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - link "Démo":
+    - /url: /demo
+  - link "Connexion":
+    - /url: /auth?tab=login
+  - link "Créer un compte":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - text: Vos données, vos droits
+  - heading "Protection des données" [level=1]
+  - paragraph: Ce que Spend.Up conserve, où vos données sont hébergées, comment elles sont chiffrées et ce que vous pouvez en faire.
+  - img
+  - text: Hébergé en Suisse
+  - img
+  - text: Chiffré dans votre navigateur
+  - img
+  - text: Loi suisse (nLPD)
+  - navigation "Sommaire":
+    - paragraph: Sommaire
+    - list:
+      - listitem:
+        - link "1. Responsable du traitement":
+          - /url: "#1-responsable-du-traitement"
+      - listitem:
+        - link "2. Données traitées":
+          - /url: "#2-donnees-traitees"
+      - listitem:
+        - link "3. Hébergement en Suisse":
+          - /url: "#3-hebergement-en-suisse"
+      - listitem:
+        - link "4. Chiffrement":
+          - /url: "#4-chiffrement"
+      - listitem:
+        - link "5. Qui peut accéder à vos données":
+          - /url: "#5-qui-peut-acceder-a-vos-donnees"
+      - listitem:
+        - link "6. Finalités et bases légales":
+          - /url: "#6-finalites-et-bases-legales"
+      - listitem:
+        - link "7. Partage des données":
+          - /url: "#7-partage-des-donnees"
+      - listitem:
+        - link "8. Conservation":
+          - /url: "#8-conservation"
+      - listitem:
+        - link "9. Cookies et stockage local":
+          - /url: "#9-cookies-et-stockage-local"
+      - listitem:
+        - link /\d+\. Sécurité du compte/:
+          - /url: "#10-securite-du-compte"
+      - listitem:
+        - link /\d+\. Vos droits/:
+          - /url: "#11-vos-droits"
+      - listitem:
+        - link /\d+\. Suppression du compte/:
+          - /url: "#12-suppression-du-compte"
+      - listitem:
+        - link /\d+\. Modifications et contact/:
+          - /url: "#13-modifications-et-contact"
+  - strong: En bref
+  - paragraph: "Spend.Up ne se connecte jamais à votre banque et ne vend jamais vos données. Elles sont hébergées en Suisse, chez Infomaniak, et chiffrées sur nos serveurs. Vos informations les plus sensibles sont en plus chiffrées dans votre navigateur : personne d’autre que vous ne peut les lire, pas même nous."
+  - heading "1. Responsable du traitement" [level=2]
+  - paragraph:
+    - text: "/Le responsable du traitement est l’éditeur de Spend\\.Up : Liam Santin, Sur la Maille 9, \\d+ Alle, Suisse\\. Pour toute question sur vos données, écrivez à/"
+    - link "contact@spendup.ch":
+      - /url: mailto:contact@spendup.ch
+    - text: ou depuis la page
+    - link "Contact":
+      - /url: /contact
+    - text: .
+  - paragraph:
+    - text: Cette page explique comment vos données personnelles sont collectées, utilisées, protégées et conservées. Nous les traitons conformément à la loi fédérale sur la protection des données (nLPD) et, lorsqu’il s’applique, au Règlement général sur la protection des données (RGPD). Voir aussi les
+    - link "Mentions légales":
+      - /url: /mentions-legales
+    - text: .
+  - heading "2. Données traitées" [level=2]
+  - paragraph: Spend.Up n’a aucun accès à vos comptes bancaires. Tout ce qui se trouve dans votre espace, vous l’avez saisi ou importé vous-même.
+  - heading "Votre compte" [level=3]
+  - list:
+    - listitem: Nom, prénom, nom d’utilisateur et adresse e-mail
+    - listitem: Photo de profil, si vous en ajoutez une
+    - listitem: Préférences d’affichage, de langue et de notifications
+  - heading "Votre authentification" [level=3]
+  - list:
+    - listitem: Mot de passe, conservé uniquement sous forme hachée
+    - listitem: Réglages de la vérification en deux étapes
+    - listitem: Sessions actives et appareils connectés
+  - heading "Vos finances" [level=3]
+  - list:
+    - listitem: Comptes, transactions, catégories, étiquettes et budgets
+    - listitem: Paiements récurrents, abonnements et objectifs d’épargne
+    - listitem: "Contrats : fournisseur, numéro de contrat ou de police, dates, préavis, résiliation et documents. La lettre de résiliation est préparée sur votre appareil ; ni elle ni les adresses que vous y saisissez ne sont enregistrées"
+    - listitem: "Projections : les scénarios de solde que vous construisez (solde de départ saisi ou relevé sur les comptes que vous choisissez, lignes saisies ou reprises de vos paiements récurrents) ; elles ne sont partagées avec personne"
+    - listitem: "Patrimoine : biens immobiliers, véhicules, placements, cryptomonnaies et objets de valeur"
+    - listitem: Dettes, prêts entre particuliers et dépenses partagées
+    - listitem: Tiers que vous enregistrez, avec leurs coordonnées
+    - listitem: Documents PDF, photos de justificatifs et relevés que vous importez
+  - paragraph: "Une photo de justificatif est réduite sur votre appareil avant l’envoi, ce qui retire ses métadonnées, position GPS comprise. La lecture d’un document se fait aussi sur votre appareil : photo de ticket (montant et date), facture, police d’assurance, décompte de prestations, certificat de salaire ou de prévoyance, document fiscal, relevé de compte, de carte ou de portefeuille, contrat de prêt ou hypothécaire, avis d’exécution, bail ou avis de hausse de loyer. Ni la photo ni le document ne sont envoyés à personne pour cela. D’un relevé en PDF, seules les opérations lues, que vous revoyez avant de valider, sont envoyées : le PDF lui-même ne l’est pas. Pour reconnaître un document déposé et le retrouver par un mot qu’il contient, son texte est lu et gardé sur votre appareil seulement : jamais envoyé, chiffré s’il vient de votre Coffre, effacé avec le document et à la déconnexion. Une page photographiée avec la caméra pour être lue est redressée sur votre appareil et n’est gardée que si vous l’ajoutez vous-même à vos documents. Dans l’app de bureau, la lecture peut passer par la reconnaissance de texte du système d’exploitation, qui travaille elle aussi sur l’appareil."
+  - heading "Les personnes que vous mentionnez" [level=3]
+  - paragraph: Vos tiers, les membres de votre foyer ou les personnes avec qui vous partagez une dépense peuvent figurer dans vos données. Vous les saisissez sous votre responsabilité, pour votre propre usage. Spend.Up ne contacte jamais ces personnes, sauf celles que vous invitez vous-même à rejoindre l’application ou à un événement de votre calendrier. Une personne sans compte invitée à un événement reçoit un e-mail d’invitation (le fichier de l’événement et un lien pour répondre, aussi au sondage de dates s’il y en a un), puis un e-mail seulement si l’événement change ou est annulé ; son adresse et ses réponses ne servent qu’à cette invitation et disparaissent quand vous la retirez, annulez l’événement ou effacez votre compte.
+  - heading "Vos relations dans Spend.Up" [level=3]
+  - list:
+    - listitem: Liste d’amis, demandes envoyées et reçues, utilisateurs bloqués
+    - listitem: Ressources que vous choisissez de partager, et avec qui
+    - listitem: "Échanges avec un ami ou un membre de votre foyer : ce que vous vous envoyez (un fichier, une fiche tiers, un modèle de catégories, de budget ou d’import, des règles de catégorisation, des tags, une charge récurrente, un objectif d’épargne, un modèle de contrat, une dépense à partager, le résultat d’un outil), une note courte facultative, les rappels et remboursements déclarés d’une dette, et les accusés de lecture"
+    - listitem: "Proches de confiance de votre dossier pour vos proches : l’adresse e-mail que vous saisissez pour les inviter (effacée dès qu’ils acceptent), leur lien avec vous et les réglages que vous choisissez pour eux. Votre Coffre crée aussi une clé personnelle : sa partie publique est conservée en clair pour que vos proches puissent vous confier un accès, sa partie privée est chiffrée par la clé du Coffre."
+  - heading "Données techniques" [level=3]
+  - list:
+    - listitem: Adresse IP, type d’appareil et de navigateur
+    - listitem: Dates et heures de connexion
+    - listitem: Date de votre dernière activité (connexion ou session renouvelée, notée au plus une fois par jour), utilisée seulement par l’option d’inactivité de votre dossier pour vos proches
+    - listitem: Événements de sécurité liés à votre compte
+  - heading "3. Hébergement en Suisse" [level=2]
+  - paragraph: "Vos données sont hébergées en Suisse par Infomaniak, un hébergeur indépendant fondé à Genève. Cela concerne :"
+  - list:
+    - listitem: Le serveur de l’application et sa base de données
+    - listitem: Vos documents PDF, vos photos de justificatifs et vos imports
+    - listitem: Les sauvegardes
+    - listitem: Les e-mails que nous vous envoyons
+    - listitem: Le site et les fichiers de l’interface, polices comprises
+  - paragraph: La seule exception est la connexion avec Google, si vous la choisissez (voir la section 7).
+  - heading "4. Chiffrement" [level=2]
+  - paragraph: Vos données sont protégées par plusieurs couches de chiffrement, de votre appareil jusqu’aux sauvegardes.
+  - heading "Pendant le transfert" [level=3]
+  - paragraph: Tous les échanges entre votre appareil et nos serveurs passent par une connexion HTTPS chiffrée.
+  - heading "Sur nos serveurs" [level=3]
+  - list:
+    - listitem: La base de données est entièrement chiffrée au repos, sur le disque.
+    - listitem: Vos documents sont stockés dans un espace privé, chiffré au repos par notre hébergeur suisse.
+    - listitem: Les sauvegardes sont chiffrées chaque nuit, avant de quitter le serveur. Leur clé de déchiffrement est conservée hors du serveur.
+  - paragraph: Ce chiffrement protège vos données si un disque ou une sauvegarde venait à être copié ou dérobé. Comme ses clés sont sur nos serveurs, il ne suffit pas, à lui seul, à rendre vos données illisibles pour nous. C’est le rôle du Coffre.
+  - 'heading "Dans votre navigateur : le Coffre" [level=3]'
+  - paragraph: Le Coffre chiffre vos informations les plus sensibles directement dans votre navigateur, avant tout envoi. Il est créé automatiquement à l’inscription, sans réglage à faire.
+  - list:
+    - listitem: /Une clé AES-\d+ est générée sur votre appareil\./
+    - listitem: /Cette clé est elle-même protégée par une clé dérivée de votre mot de passe \(PBKDF2-SHA-\d+, \d+ \d+ itérations\)\./
+    - listitem: Nos serveurs ne conservent qu’une version protégée de la clé, qu’ils ne peuvent pas ouvrir. Ni votre mot de passe ni la clé ne leur parviennent en clair.
+  - paragraph: "Le Coffre chiffre, pour tous les comptes :"
+  - list:
+    - listitem: Les IBAN et numéros de compte
+    - listitem: Les plaques d’immatriculation et numéros de châssis
+    - listitem: Les adresses de portefeuilles crypto et les numéros de série
+  - paragraph: "Il peut aussi chiffrer, selon votre compte :"
+  - list:
+    - listitem: Vos notes et descriptions
+    - listitem: Les adresses de vos biens immobiliers et le lieu de rangement de vos objets de valeur
+    - listitem: Les noms et coordonnées de vos tiers, numéros de TVA et IDE compris
+    - listitem: Vos documents PDF et vos photos de justificatifs, contenu et nom du fichier
+    - listitem: "Le contenu de votre dossier pour vos proches : il est chiffré sur votre appareil avec sa propre clé, elle-même protégée par la clé du Coffre, et nous ne pouvons pas le lire. Cela vaut aussi pour la copie datée des données de votre compte que vous choisissez d’y reprendre."
+  - paragraph: "Les montants, dates, libellés et catégories ne sont pas chiffrés par le Coffre : ils servent aux calculs, aux budgets et aux alertes. Ils restent protégés par le chiffrement de nos serveurs."
+  - paragraph: Si vous vous connectez uniquement avec Google, le Coffre s’active dès que vous définissez une phrase de Coffre ou un mot de passe, dans Paramètres, Sécurité. Les champs du Coffre ne sont jamais partagés avec vos amis.
+  - heading "Code de récupération" [level=3]
+  - paragraph: "Dans Paramètres, Sécurité, vous pouvez générer un code de récupération. Il est affiché une seule fois : conservez-le en lieu sûr. En cas d’oubli du mot de passe, il permet de rouvrir votre Coffre."
+  - alert: Sans code de récupération, un mot de passe oublié rend les champs du Coffre définitivement illisibles. Nous ne pouvons pas les récupérer à votre place. Votre compte, vos montants et vos libellés, eux, sont conservés.
+  - heading "5. Qui peut accéder à vos données" [level=2]
+  - paragraph: Personne ne consulte vos données au quotidien. Notre console d’administration n’affiche que des statistiques globales, sans données individuelles.
+  - paragraph: "Un accès technique à votre espace reste exceptionnel, par exemple pour répondre à une demande d’assistance. Il suit une procédure stricte :"
+  - list:
+    - listitem: Il est limité dans le temps et se fait en lecture seule.
+    - listitem: Sa raison est enregistrée et chaque action est journalisée.
+    - listitem: Vous êtes prévenu par e-mail avant que la moindre donnée ne s’affiche.
+    - listitem: Les champs chiffrés par le Coffre restent illisibles, même pendant cet accès.
+  - paragraph: Vous retrouvez chaque accès dans Paramètres, Sécurité, Accès techniques. Le registre de transparence, au même endroit, publie aussi les visites de la console d’administration.
+  - heading "6. Finalités et bases légales" [level=2]
+  - paragraph: "Vos données servent uniquement à :"
+  - list:
+    - listitem: Fournir les fonctionnalités de Spend.Up et gérer votre compte
+    - listitem: Calculer vos soldes, budgets, statistiques et alertes
+    - listitem: "Vous rappeler les aides auxquelles vous pourriez avoir droit : subsides d’assurance maladie, calculés à partir de vos revenus et de vos primes LAMal, et allocations familiales"
+    - listitem: Sécuriser votre compte et prévenir les accès frauduleux
+    - listitem: Répondre à vos demandes d’assistance
+    - listitem: Respecter nos obligations légales
+  - paragraph: "Ces rappels sont calculés automatiquement, sur nos serveurs, avec vos seules données. Ce sont des indications, pas une décision : seul votre canton détermine vos droits. Vous pouvez les couper dans Paramètres, Notifications, en désactivant les alertes financières."
+  - paragraph: Ces traitements reposent sur l’exécution de notre contrat avec vous, sur nos obligations légales, sur notre intérêt légitime à sécuriser le service et, lorsqu’il est requis, sur votre consentement. Vos données ne sont jamais utilisées à des fins publicitaires.
+  - heading "7. Partage des données" [level=2]
+  - paragraph: "Vos données ne sont ni vendues ni cédées à des fins commerciales. Elles ne sont communiquées qu’aux prestataires strictement nécessaires au service :"
+  - list:
+    - listitem:
+      - strong: Infomaniak Network SA, en Suisse
+      - text: ": hébergement du site et de l’application, base de données, stockage des fichiers, sauvegardes et envoi des e-mails, dans ses centres de données en Suisse. Si vous cliquez sur « Se connecter avec Infomaniak », la page de connexion d’Infomaniak s’ouvre dans une fenêtre ; si vous vous connectez, Infomaniak nous transmet votre identifiant Infomaniak, votre nom et votre adresse e-mail, avec l’indication qu’elle a été vérifiée. Nous ne recevons pas votre mot de passe Infomaniak."
+    - listitem:
+      - strong: Google LLC, aux États-Unis
+      - text: ", uniquement si vous cliquez sur « Continuer avec Google ». Le module de connexion de Google n’est chargé qu’à ce moment : Google reçoit alors votre adresse IP et les informations de votre navigateur. Si vous vous connectez, Google nous transmet votre nom, votre adresse e-mail et votre photo de profil. Google LLC est certifiée selon le Swiss-U.S. Data Privacy Framework, que la Suisse reconnaît comme garantissant un niveau de protection adéquat."
+  - paragraph: Lorsque vous partagez une ressource avec un ami, il voit ce que vous avez choisi de lui montrer. Les champs chiffrés par le Coffre restent masqués pour lui.
+  - paragraph: "Dans les échanges, vous pouvez envoyer à un ami ou à un membre de votre foyer une copie d’un fichier, d’une fiche tiers, d’un plan de catégories ou de budgets, d’un modèle d’import, de règles de catégorisation, de tags, d’une charge récurrente ou d’un objectif d’épargne, un modèle de contrat, le résultat d’un outil pour information, ou lui proposer de partager une dépense. Il ne reçoit que ce qui est montré à l’envoi : jamais vos soldes, vos comptes ni les champs chiffrés par votre Coffre ; d’un contrat, ni le numéro, ni les dates, ni la note, ni les documents ; de vos transactions, seulement le libellé, la date et le montant de la dépense que vous choisissez de partager ; la note d’une fiche tiers seulement si vous la cochez. Rien n’entre chez lui sans son accord. Une fois acceptée, la copie lui appartient, comme un document remis en main propre : elle reste chez lui si vous supprimez l’original ou votre compte. Vous pouvez refuser tout envoi et tout rappel de dette dans Paramètres, Confidentialité, ou bloquer la personne, ce qui vide le fil des deux côtés. L’e-mail qui annonce un envoi, si vous l’activez, ne contient ni la note ni le nom du fichier."
+  - paragraph: "Si vous désignez des proches de confiance pour votre dossier, chacun reçoit un e-mail d’invitation à l’adresse que vous saisissez, avec votre nom et sans rien du contenu du dossier. Après avoir accepté, un proche voit seulement que le dossier existe et les réglages qui le concernent, jamais son contenu. Vous êtes prévenu quand il accepte, refuse ou se retire ; il est prévenu si vous le retirez. S’il demande l’ouverture, vous êtes averti et le délai que vous avez choisi ne commence qu’à cet avis. Passé ce délai, il reçoit la clé scellée et les seules parties que vous lui avez ouvertes : il peut les lire et les imprimer, et chaque lecture est inscrite au journal. Vous pouvez refuser la demande, ou retirer l’accès à tout moment. Un compte signalé ne reçoit plus ces avis ; le signalement n’ouvre rien par lui-même."
+  - paragraph: "/L’option d’inactivité est désactivée par défaut\\. Si vous l’activez \\(6 ou \\d+ mois\\), nous vous écrivons \\d+ jours, 7 jours et la veille de l’échéance ; sans connexion de votre part, vos proches de confiance reçoivent un e-mail avec votre nom et la durée, qui leur dit qu’ils peuvent demander l’accès\\. L’inactivité n’ouvre rien : leur demande suit le délai que vous avez choisi et vous pouvez la refuser\\./"
+  - paragraph: "Quand votre dossier est ouvert pour un décès, les proches qui y ont accès partagent une liste des démarches des premiers jours : nous conservons seulement quelle démarche est cochée, par qui et quand, sans aucun texte. L’export pour le notaire est préparé sur leur appareil et ne nous est pas envoyé."
+  - heading "8. Conservation" [level=2]
+  - paragraph: "Vos données financières sont conservées tant que votre compte existe, puis supprimées. Les données techniques sont effacées automatiquement, chaque jour, une fois leur durée écoulée :"
+  - list:
+    - listitem: "/Tentatives de connexion \\(adresse e-mail, IP, navigateur\\) : \\d+ jours/"
+    - listitem: "/Sessions de connexion : \\d+ jours après leur fin ; une session ouverte n’est jamais effacée/"
+    - listitem: "/Appareils connectés : après \\d+ mois sans connexion/"
+    - listitem: "/Journal d’accès et de sécurité de votre compte : \\d+ mois/"
+    - listitem: "/Historique technique des modifications : \\d+ mois/"
+    - listitem: "Liens de vérification et de réinitialisation : 7 jours après leur expiration"
+    - listitem: "/Compteurs anti-abus des envois d’e-mails : \\d+ heures/"
+    - listitem: "/Accès techniques à votre espace et journal de l’administration : \\d+ mois/"
+    - listitem: "/Notifications lues : \\d+ jours/"
+    - listitem: "/Échanges avec un ami ou un membre de votre foyer : \\d+ jours après l’envoi, accepté ou non ; un fichier en attente de réponse est effacé dès l’acceptation, le refus, le retrait ou l’expiration\\. Ce que vous avez accepté est à vous et reste avec vos données/"
+    - listitem: "/Invitation d’un proche de confiance qui n’a pas été acceptée : \\d+ jours/"
+    - listitem: "/Demande d’accès au dossier : tant que le dossier existe ; après un refus, une nouvelle demande est bloquée \\d+ jours/"
+    - listitem: "/Dossier pour vos proches ouvert pour un décès, avec ses proches, ses demandes et la liste des démarches : effacé \\d+ mois après la première ouverture, les proches qui y ont accès étant prévenus \\d+ jours avant ; sans une telle ouverture, il est conservé tant que votre compte existe/"
+    - listitem: "Messages envoyés à notre adresse de contact ou par la page Contact, et suivi de vos demandes : 2 ans après notre dernière réponse"
+    - listitem: "/Fichier et données brutes d’un import : supprimés dès que l’import est validé, annulé ou supprimé ; un import jamais validé expire après \\d+ jours/"
+    - listitem: "/Journaux du serveur : \\d+ jours/"
+    - listitem: "/Sauvegardes : les quotidiennes sont gardées \\d+ jours et les mensuelles \\d+ mois, puis effacées/"
+  - paragraph: L’historique des corrections d’une déclaration d’impôts est gardé aussi longtemps que la déclaration elle-même.
+  - paragraph: "Spend.Up est en version bêta : pendant cette phase, les données peuvent être réinitialisées."
+  - heading "9. Cookies et stockage local" [level=2]
+  - paragraph: "Spend.Up n’utilise aucun cookie publicitaire ni aucun outil de mesure d’audience. Votre navigateur conserve seulement ce qui est nécessaire au fonctionnement, sans consentement à donner :"
+  - list:
+    - listitem: "/Les cookies de session : un jeton d’accès valable \\d+ minutes, un jeton de renouvellement valable jusqu’à \\d+ jours et un jeton anti-falsification\\. Ils sont effacés à la déconnexion\\./"
+    - listitem: Un identifiant d’appareil, gardé dans le navigateur, pour reconnaître vos appareils et vous alerter d’une connexion inhabituelle
+    - listitem: Vos préférences d’affichage
+    - listitem: La clé de votre Coffre, non exportable, effacée à la déconnexion
+    - listitem: Le texte de vos documents lu pour la recherche, effacé à la déconnexion
+  - paragraph: "Les polices et l’interface sont servies par Spend.Up : aucune page n’appelle un service tiers tant que vous ne cliquez pas sur « Continuer avec Google » ou « Se connecter avec Infomaniak »."
+  - heading /\d+\. Sécurité du compte/ [level=2]
+  - paragraph: "En plus du chiffrement, votre compte est protégé par :"
+  - list:
+    - listitem: La vérification de votre adresse e-mail
+    - listitem: La vérification en deux étapes, si vous l’activez
+    - listitem: La détection des tentatives de connexion suspectes
+    - listitem: La déconnexion automatique après une période d’inactivité
+    - listitem: La liste de vos sessions actives, que vous pouvez révoquer à tout moment
+  - alert: Malgré toutes ces précautions, aucun système informatique ne peut garantir une sécurité absolue.
+  - heading /\d+\. Vos droits/ [level=2]
+  - paragraph: "Selon la nLPD et, le cas échéant, le RGPD, vous pouvez :"
+  - list:
+    - listitem: Obtenir une copie des données qui vous concernent
+    - listitem: Corriger des informations inexactes, directement dans l’application
+    - listitem: "Recevoir vos données dans un format réutilisable : téléchargement direct dans Paramètres, Confidentialité (« Exporter mes données », un export par heure), ou sur demande"
+    - listitem: Vous opposer à un traitement ou demander sa limitation
+    - listitem: Supprimer votre compte et vos données
+  - paragraph:
+    - text: Pour exercer ces droits, écrivez à
+    - link "contact@spendup.ch":
+      - /url: mailto:contact@spendup.ch
+    - text: depuis l’adresse de votre compte, ou depuis la page
+    - link "Contact":
+      - /url: /contact
+    - text: /\. La réponse est gratuite et vous parvient dans les \d+ jours\. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence \(PFPDT\)\./
+  - heading /\d+\. Suppression du compte/ [level=2]
+  - paragraph: "Vous pouvez supprimer votre compte vous-même, dans Paramètres, Compte. La suppression est définitive : votre compte et toutes les données associées sont effacés."
+  - paragraph: /Vos échanges sont effacés avec votre compte\. Ce qu’un ami ou un membre de votre foyer a accepté de vous avant la suppression reste chez lui\. Une copie peut subsister dans les sauvegardes chiffrées jusqu’à leur expiration, au plus tard \d+ mois après\./
+  - heading /\d+\. Modifications et contact/ [level=2]
+  - paragraph: Cette page évolue avec le service et la réglementation. La date de sa dernière mise à jour figure ci-dessous.
+  - paragraph:
+    - text: Pour toute question sur vos données, écrivez à
+    - link "contact@spendup.ch":
+      - /url: mailto:contact@spendup.ch
+    - text: ou depuis la page
+    - link "Contact":
+      - /url: /contact
+    - text: .
+  - paragraph: "/Dernière mise à jour : \\d+ décembre \\d+/"
+  - link "Conditions d’utilisation":
+    - /url: /conditions-utilisation
+  - link "Retour à l’accueil":
+    - /url: /
+  - paragraph: Toute votre vie financière, au même endroit.
+  - list:
+    - listitem:
+      - link "contact@example.invalid":
+        - /url: mailto:contact@example.invalid
+        - img
+        - text: ""
+    - listitem:
+      - link "@spendupapp (Instagram, nouvel onglet)":
+        - /url: https://www.instagram.com/spendupapp/
+        - img
+        - text: ""
+        - img
+        - text: ""
+  - link "Nous écrire":
+    - /url: /contact
+    - text: ""
+    - img
+  - link "Spend.Up sur Instagram (nouvel onglet)":
+    - /url: https://www.instagram.com/spendupapp/
+    - img
+  - navigation "Langue du site":
+    - button "Deutsch": DE
+    - button "Français" [pressed]: FR
+    - button "Italiano": IT
+    - button "English": EN
+  - navigation "Produit":
+    - heading "Produit" [level=3]
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "Créer un compte":
+      - /url: /auth?tab=register
+    - link "Se connecter":
+      - /url: /auth?tab=login
+  - navigation "Spend.Up":
+    - heading "Spend.Up" [level=3]
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - navigation "Légal":
+    - heading "Légal" [level=3]
+    - link "Conditions d’utilisation":
+      - /url: /conditions-utilisation
+    - link "Protection des données":
+      - /url: /protection-des-donnees
+    - link "Mentions légales":
+      - /url: /mentions-legales
+  - paragraph: /© \d+ Spend\.Up · Tous droits réservés · Développé en Suisse/
+- status
+- alert

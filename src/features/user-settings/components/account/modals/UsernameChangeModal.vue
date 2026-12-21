@@ -5,6 +5,8 @@
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLabel from '@/components/shared/label/AppLabel.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 defineProps<{
     open: boolean;
@@ -41,8 +43,8 @@ const { t } = useI18n();
             <AppAlert v-if="error" type="error" class="mb-4" closable @dismiss="emit('update:error', null)">
                 {{ error }}
             </AppAlert>
-            <v-label class="mb-2 font-weight-medium">{{ t('accounts.usernameModal.fields.username') }}</v-label>
-            <v-text-field
+            <AppLabel class="mb-2 font-weight-medium">{{ t('accounts.usernameModal.fields.username') }}</AppLabel>
+            <AppTextField
                 :model-value="usernameDraft"
                 color="primary"
                 variant="outlined"
@@ -53,8 +55,8 @@ const { t } = useI18n();
             />
             <template v-if="includesPassword">
                 <div class="text-caption text-medium-emphasis mb-2">{{ t('accounts.usernameModal.usernameHint') }}</div>
-                <v-label class="mb-1 font-weight-medium">{{ t('accounts.usernameModal.fields.password') }}</v-label>
-                <v-text-field
+                <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.usernameModal.fields.password') }}</AppLabel>
+                <AppTextField
                     :model-value="usernamePassword"
                     color="primary"
                     variant="outlined"
@@ -65,8 +67,8 @@ const { t } = useI18n();
                     class="mb-2"
                     @update:model-value="emit('update:usernamePassword', $event)"
                 />
-                <v-label class="mb-1 font-weight-medium">{{ t('accounts.usernameModal.fields.confirmPassword') }}</v-label>
-                <v-text-field
+                <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.usernameModal.fields.confirmPassword') }}</AppLabel>
+                <AppTextField
                     :model-value="usernamePasswordConfirm"
                     color="primary"
                     variant="outlined"

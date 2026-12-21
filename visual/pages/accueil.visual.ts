@@ -15,13 +15,16 @@ function modalBody(dialog: Locator): Locator {
 
 /**
  * Calendrier : dès 768 px le titre de page est masqué (la barre du calendrier en tient lieu),
- * on attend donc la barre et les événements de la démo.
+ * le repère d'ouverture est donc un événement de la démo (affiché dans toutes les vues par défaut).
  */
 async function openCalendar(page: Page): Promise<void> {
-    await page.goto('/demo/calendrier');
-    await expect(page.getByRole('navigation', { name: 'Vue du calendrier' })).toBeVisible();
-    await expect(page.getByText('Cours de natation').first()).toBeVisible();
+    await openDemo(page, '/calendrier', page.getByText('Cours de natation'));
+}
+
+/** Amène un élément en haut de son conteneur qui défile (section d'une longue fenêtre), une fois la page posée. */
+async function scrollToTop(page: Page, locator: Locator): Promise<void> {
     await settle(page);
+    await locator.evaluate((el) => el.scrollIntoView({ block: 'start' }));
 }
 
 /** Bascule sur une vue du calendrier (boutons à bascule de la barre). */
@@ -43,9 +46,10 @@ async function selectDay(page: Page, cell: RegExp, title: string): Promise<Locat
 }
 
 /**
- * Cloche de l'en-tête une fois sa pastille partie (tout lu, tout supprimé) : attend la fin de la transition
- * de sortie et renvoie la cloche, à masquer. Son anti-crénelage varie alors d'un passage à l'autre
- * (quelques pixels là où était la pastille, signalé) ; son nom, sans compteur, reste dans l'instantané ARIA.
+ * Cloche de l'en-tête une fois sa pastille partie (tout lu, tout supprimé) : attend la fin de la transition de sortie
+ * et renvoie la cloche, à masquer. Son anti-crénelage varie encore d'un passage à l'autre sur ce PC (mesuré le
+ * 2026-12-16 : 3 écarts sur 7 passages, quelques pixels du contour de la cloche) ; son nom, sans compteur, reste dans
+ * l'instantané ARIA.
  */
 async function bellWithoutBadge(page: Page): Promise<Locator> {
     const bell = page.getByRole('banner').getByRole('button', { name: /^Notifications/ });
@@ -64,6 +68,11 @@ async function openTrip(page: Page): Promise<Locator> {
     const dialog = page.getByRole('dialog', { name: 'Modifier l’événement' });
     // Budget simulé par le banc (src/features/demo/visual-bench/routes/accueil-social.ts).
     await expect(dialog.getByText('Logement', { exact: true }).first()).toBeVisible();
+    // Sections chargées (partage, objectif) et ouverture animée finie avant toute action : un clic sur un élément qui
+    // bouge encore est retenté par Playwright, et chaque essai fait défiler la modale autrement (fin, centre, début).
+    await expect(dialog.getByRole('combobox', { name: 'Rôle', exact: true }).first()).toBeVisible();
+    await expect(dialog.getByRole('combobox', { name: 'Lier un objectif existant', exact: true }).first()).toBeVisible();
+    await settle(page);
     return dialog;
 }
 
@@ -73,6 +82,8 @@ async function openNewEvent(page: Page): Promise<Locator> {
     await page.getByRole('button', { name: 'Nouvel événement' }).click();
     const dialog = page.getByRole('dialog', { name: 'Nouvel événement' });
     await expect(dialog.getByRole('textbox', { name: 'Titre *' })).toBeVisible();
+    // Ouverture animée finie avant toute action (voir openTrip).
+    await settle(page);
     return dialog;
 }
 
@@ -261,5 +272,120 @@ test.describe('Accueil', () => {
             await expect(list).toBeHidden();
         }
         await expect(dialog).toBeVisible();
+    });
+});
+
+/*
+ * Invitations du calendrier : la démo n'a ni invitation reçue, ni invité, ni sondage de dates (listes vides).
+ * Jeu de données du banc `accueil-calendrier-invitations` (src/features/demo/visual-bench/routes/accueil-social.ts) :
+ * trois invitations reçues, les invités de l'anniversaire de Marc (chaque réponse), deux sondages. Les invités du voyage
+ * sont servis aussi mais restent invisibles tant que la section Invités de l'organisateur échoue (bug du rapport).
+ */
+test.describe('Accueil — invitations du calendrier', () => {
+    test.use({ benchData: ['accueil-calendrier-invitations'] });
+
+    /** Ligne d'une invitation du bandeau, par titre d'événement. */
+    function invitation(page: Page, title: string): Locator {
+        return page.getByRole('listitem').filter({ hasText: title });
+    }
+
+    test('calendrier : invitations reçues (bandeau, réponses)', async ({ page }) => {
+        await openCalendar(page);
+        await expect(page.getByText('Vous avez 3 invitations', { exact: true })).toBeVisible();
+        // Bandeau seul (le calendrier sous lui est déjà photographié) : un écran ; sous 768 px, il en prend deux.
+        await snap(page, 'calendrier--invitations');
+        if (isNarrow(page)) {
+            await scrollToTop(page, invitation(page, 'Marché de Noël de Montreux'));
+            await snap(page, 'calendrier--invitations--suite');
+        }
+
+        // Réponses enregistrées : chaque invitation quitte le bandeau, le titre passe au singulier.
+        await invitation(page, 'Marché de Noël de Montreux').getByRole('button', { name: 'Accepter' }).click();
+        await expect(page.getByText('Vous avez 2 invitations', { exact: true })).toBeVisible();
+        await invitation(page, 'Journée ski à Villars').getByRole('button', { name: 'Refuser' }).click();
+        const one = page.getByText('Vous avez une invitation', { exact: true });
+        await expect(one).toBeVisible();
+        // À 320 px, les clics ont fait défiler la page sous le titre du bandeau : on le ramène à l'écran.
+        await one.scrollIntoViewIfNeeded();
+        await page.mouse.move(0, 0);
+        await snap(page, 'calendrier--invitations--une');
+    });
+
+    test('calendrier : invitation reçue (lecture seule, réponse, sondage de dates)', async ({ page }) => {
+        await openCalendar(page);
+        await invitation(page, 'Anniversaire de Marc').getByRole('button', { name: 'Voir' }).click();
+        // Calendrier de Marc : formulaire en lecture seule, réponse attendue, vote du sondage.
+        const dialog = page.getByRole('dialog', { name: 'Modifier l’événement' });
+        await expect(dialog.getByText('Inès Barbosa', { exact: true })).toBeVisible();
+        await expect(dialog.getByRole('group', { name: 'Votre disponibilité' }).first()).toBeVisible();
+        await expect(dialog.getByRole('button', { name: 'Supprimer', exact: true })).toBeHidden();
+        await snapScrolled(page, 'calendrier--invitation', { container: modalBody(dialog) });
+
+        const answer = dialog.getByRole('group', { name: 'Votre réponse' });
+        const maybe = answer.getByRole('button', { name: 'Peut-être' });
+        await maybe.click();
+        await expect(maybe).toHaveAttribute('aria-pressed', 'true');
+        await page.mouse.move(0, 0);
+        await scrollToTop(page, dialog.getByRole('region', { name: 'Invités' }));
+        await snap(page, 'calendrier--invitation--reponse');
+
+        await dialog.getByRole('button', { name: 'Annuler' }).click();
+        await expect(dialog).toBeHidden();
+    });
+
+    test('calendrier : sondage de dates d’un événement organisé', async ({ page }) => {
+        const dialog = await openTrip(page);
+        const poll = dialog.getByRole('region', { name: 'Sondage de dates' });
+        await expect(poll.getByText('2 oui · 1 peut-être · 0 non', { exact: true })).toBeVisible();
+        // Bug de l'application (voir le rapport) : l'exemple « prenom@exemple.ch » du formulaire d'invitation fait
+        // échouer le rendu de la section Invités de l'organisateur (vue-i18n « SyntaxError: 10 ») : photographiée sans.
+        await expect(dialog.getByRole('region', { name: 'Invités' })).toHaveCount(0);
+        await scrollToTop(page, poll);
+        await snap(page, 'calendrier--evenement--sondage');
+
+        await poll.getByRole('button', { name: 'Modifier les créneaux' }).click();
+        const send = poll.getByRole('button', { name: 'Envoyer le sondage' });
+        await expect(send).toBeVisible();
+        await page.mouse.move(0, 0);
+        await scrollToTop(page, poll);
+        await snap(page, 'calendrier--evenement--sondage--modification');
+        await poll.getByRole('button', { name: 'Annuler', exact: true }).click();
+        await expect(send).toBeHidden();
+    });
+});
+
+/*
+ * Création rapide : clic sur un créneau vide de la vue Jour (mardi 15 décembre, grille ouverte à 7 h). La démo
+ * enregistre l'événement ; le jeu `accueil-calendrier-creation-refusee` (src/features/demo/visual-bench/routes/accueil-social.ts)
+ * renvoie une erreur de l'API pour photographier le message.
+ */
+test.describe('Accueil — création rapide du calendrier', () => {
+    test.use({ benchData: ['accueil-calendrier-creation-refusee'] });
+
+    test('calendrier : création rapide sur un créneau (popover, erreur)', async ({ page }) => {
+        await openCalendar(page);
+        await showView(page, 'Jour');
+        await settle(page);
+        // Clic sur le créneau de 8 h (repère : son libellé dans la colonne des heures, amené au milieu de l'écran comme le
+        // ferait un défilement), souris relâchée sans bouger. Souris plutôt que locator.click : celui-ci ferait d'abord
+        // défiler la colonne du jour, plus large que l'écran à 320 px.
+        const hour = page.getByText('08:00', { exact: true }).first();
+        await hour.evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }));
+        await settle(page);
+        const column = await page.locator('.cal-week__col').first().boundingBox();
+        const label = await hour.boundingBox();
+        if (!column || !label) throw new Error('Grille du jour absente');
+        // Libellé centré sur la ligne de l'heure : 8 px sous son milieu, le créneau commence à 8 h.
+        await page.mouse.click(column.x + 40, label.y + label.height / 2 + 8);
+        const quick = page.getByRole('dialog', { name: 'Création rapide' });
+        const title = quick.getByRole('textbox', { name: 'Titre' });
+        await expect(title).toBeFocused();
+        await expect(quick.getByRole('button', { name: 'Créer', exact: true })).toBeDisabled();
+        await snap(page, 'calendrier--creation-rapide');
+
+        await title.fill('Café avec Marc');
+        await title.press('Enter');
+        await expect(quick.getByRole('alert')).toHaveText('Calendrier introuvable.');
+        await snap(page, 'calendrier--creation-rapide--erreur');
     });
 });

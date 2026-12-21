@@ -1,0 +1,2 @@
+- text: Tableau de bord
+- checkbox "Tableau de bord" [checked] [disabled]

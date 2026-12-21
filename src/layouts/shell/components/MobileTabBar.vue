@@ -22,6 +22,7 @@ import {
 import BaseIcon from './BaseIcon.vue';
 import ShellNavIcon from './ShellNavIcon.vue';
 import type { NavIcon, NavItem, NavLeaf } from '../types/navigation';
+import AppBottomSheet from '@/components/shared/bottom-sheet/AppBottomSheet.vue';
 
 /**
  * Barre d'onglets fixée en bas, réservée au mobile (masquée par le CSS au-delà du
@@ -261,7 +262,7 @@ const quickActions = computed<{ id: string; icon: Component; label: string; run:
     </nav>
 
     <!-- ajout rapide -->
-    <v-bottom-sheet v-model="addOpen" :aria-label="t('nav.quickAdd.title')">
+    <AppBottomSheet v-model="addOpen" :aria-label="t('nav.quickAdd.title')">
         <div class="sheet">
             <div class="sheet__grip" aria-hidden="true" />
             <header class="sheet__head">
@@ -279,10 +280,10 @@ const quickActions = computed<{ id: string; icon: Component; label: string; run:
                 </li>
             </ul>
         </div>
-    </v-bottom-sheet>
+    </AppBottomSheet>
 
     <!-- pages de la section courante -->
-    <v-bottom-sheet
+    <AppBottomSheet
         :model-value="!!pagesSheet"
         :aria-label="pagesSheet ? t('nav.tabBar.pagesOf', { section: pagesSheet.label }) : undefined"
         @update:model-value="!$event && (pagesSheet = null)"
@@ -315,7 +316,7 @@ const quickActions = computed<{ id: string; icon: Component; label: string; run:
                 </ul>
             </section>
         </div>
-    </v-bottom-sheet>
+    </AppBottomSheet>
 
     <FriendQrModal v-model="qrOpen" @scanned="onQrScanned" />
 </template>

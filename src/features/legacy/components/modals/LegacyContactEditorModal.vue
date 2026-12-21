@@ -25,6 +25,7 @@ import { LEGACY_SECTIONS } from '@/features/legacy/sections';
 import { useLegacyContactsStore } from '@/features/legacy/stores/legacy-contacts-store';
 import type { LegacySection } from '@/features/legacy/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{ modelValue: boolean; contact: LegacyContact | null }>();
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
@@ -116,7 +117,7 @@ async function onSave() {
         />
         <form class="legacy-contact-editor" novalidate @submit.prevent="onSave">
             <template v-if="inviting">
-                <v-text-field
+                <AppTextField
                     :id="`${fieldId}-email`"
                     v-model="email"
                     data-test="legacy-contact-email"

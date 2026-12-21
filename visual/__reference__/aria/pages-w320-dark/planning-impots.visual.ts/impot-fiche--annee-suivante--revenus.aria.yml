@@ -1,0 +1,227 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification" [expanded]
+        - list:
+          - listitem:
+            - link "Budgets":
+              - /url: /app/planning/budgets
+          - listitem:
+            - link "Objectifs":
+              - /url: /app/planning/objectifs
+          - listitem:
+            - link "Prévisions":
+              - /url: /app/planning/previsions
+          - listitem:
+            - link "Impôts":
+              - /url: /app/planning/impots
+          - listitem:
+            - link "Dossier pour mes proches":
+              - /url: /app/planning/dossier-proches
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading /\d+ · VD/ [level=1]
+  - button "Toutes les déclarations":
+    - img
+    - text: ""
+  - button "Marquer comme déposée":
+    - img
+    - text: ""
+  - button "Exporter…":
+    - img
+    - text: ""
+  - button "Plus d’actions":
+    - img
+  - navigation "Étapes de la déclaration":
+    - button "1 Situation, Étape à faire"
+    - button "2 Revenus, Étape à faire" [pressed]
+    - button "3 Prévoyance, Étape à faire"
+    - button "4 Santé (Assurances et santé), Étape à faire"
+    - button "5 Famille, Étape à faire"
+    - button "6 Déductions (Autres déductions), Étape à faire"
+    - button "7 Fortune, Étape à faire"
+    - button "8 Dettes, Étape à faire"
+    - button "9 À part (Imposés à part), Étape à faire"
+    - button /\d+ Pièces \(Pièces attendues\), Étape à faire/
+    - button /\d+ Paiements \(Paiements de l'impôt\), Étape à faire/
+  - paragraph: Brouillon à recopier dans la déclaration cantonale. Seuls les montants que vous saisissez y entrent.
+  - button "Lire le certificat de salaire"
+  - button "Photographier le document →"
+  - text: /Formulaire \d+ \(PDF, scan ou photo\), lu par cases sur votre appareil\./
+  - heading "Propositions" [level=2]
+  - article:
+    - paragraph: Allocations pour enfants et familiales
+    - paragraph: "Revenu récurrent : échéances de l’année, entre sa date de début et sa date de fin. À vérifier avec le certificat."
+    - paragraph: /3 \d+\.\d+ CHF/
+    - button "Voir"
+    - button "Accepter"
+  - article:
+    - paragraph: Salaire et revenus d'une activité dépendante
+    - paragraph: "Revenu récurrent : échéances de l’année, entre sa date de début et sa date de fin. À vérifier avec le certificat."
+    - paragraph: /\d+ \d+\.\d+ CHF/
+    - button "Voir"
+    - button "Accepter"
+  - heading "Pièces" [level=2]
+  - text: Ligne concernée (facultatif)
+  - combobox "Ligne"
+  - button "Joindre un fichier":
+    - img
+    - text: ""
+  - button "Sélectionner":
+    - img
+    - text: ""
+  - text: /Importer un relevé eCH-\d+/
+  - button /Importer un relevé eCH-\d+/
+  - heading "Emploi" [level=2]
+  - article:
+    - paragraph: Atelier Horizon
+    - paragraph: /Certificat de salaire \d+/
+    - button "Retirer"
+  - text: Intitulé
+  - textbox "Intitulé"
+  - text: Précision
+  - textbox "Précision"
+  - text: Salaire
+  - textbox "Salaire"
+  - button "Ajouter"
+  - button "Reporter le total sur les lignes"
+  - text: Salaire et revenus d'une activité dépendante
+  - button "Votre salaire net de l’année, tel qu’indiqué sur le certificat de salaire de chaque employeur."
+  - textbox "Salaire et revenus d'une activité dépendante Votre salaire net de l’année, tel qu’indiqué sur le certificat de salaire de chaque employeur.":
+    - /placeholder: Non déclaré
+  - paragraph: "/An dernier : \\d+ \\d+\\.\\d+ CHF/"
+  - text: Revenus d'une activité indépendante
+  - button "Le résultat net de votre activité indépendante, selon votre comptabilité ou votre décompte annuel."
+  - textbox "Revenus d'une activité indépendante Le résultat net de votre activité indépendante, selon votre comptabilité ou votre décompte annuel.":
+    - /placeholder: Non déclaré
+  - text: Bénéfice de liquidation
+  - button "Le bénéfice réalisé lors de la cessation ou de la vente de votre activité indépendante."
+  - textbox "Bénéfice de liquidation Le bénéfice réalisé lors de la cessation ou de la vente de votre activité indépendante.":
+    - /placeholder: Non déclaré
+  - text: Rentes AVS
+  - 'button "Les rentes AVS perçues dans l’année, rentes pour enfants comprises : voir l’attestation de la caisse de compensation."'
+  - 'textbox "Rentes AVS Les rentes AVS perçues dans l’année, rentes pour enfants comprises : voir l’attestation de la caisse de compensation."':
+    - /placeholder: Non déclaré
+  - text: Rentes AI
+  - 'button "Les rentes AI perçues dans l’année : voir l’attestation de l’office AI ou de la caisse."'
+  - 'textbox "Rentes AI Les rentes AI perçues dans l’année : voir l’attestation de l’office AI ou de la caisse."':
+    - /placeholder: Non déclaré
+  - text: Indemnités de chômage et pour perte de gain
+  - 'button "Chômage, indemnités journalières (maladie, accident, maternité) et perte de gain reçues dans l’année : voir les attestations des caisses."'
+  - 'textbox "Indemnités de chômage et pour perte de gain Chômage, indemnités journalières (maladie, accident, maternité) et perte de gain reçues dans l’année : voir les attestations des caisses."':
+    - /placeholder: Non déclaré
+  - text: Allocations pour enfants et familiales
+  - 'button "Allocations pour enfants et de formation reçues. Elles figurent parfois déjà sur le certificat de salaire : vérifiez pour ne pas les compter deux fois."'
+  - 'textbox "Allocations pour enfants et familiales Allocations pour enfants et de formation reçues. Elles figurent parfois déjà sur le certificat de salaire : vérifiez pour ne pas les compter deux fois."':
+    - /placeholder: Non déclaré
+  - text: Pensions alimentaires reçues
+  - button "Pensions alimentaires reçues, pour vous ou pour vos enfants, selon jugement ou convention."
+  - textbox "Pensions alimentaires reçues Pensions alimentaires reçues, pour vous ou pour vos enfants, selon jugement ou convention.":
+    - /placeholder: Non déclaré
+  - text: Revenus des avoirs et des titres
+  - 'button "Intérêts de comptes et dividendes de vos titres : voir le relevé fiscal de votre banque."'
+  - 'textbox "Revenus des avoirs et des titres Intérêts de comptes et dividendes de vos titres : voir le relevé fiscal de votre banque."':
+    - /placeholder: Non déclaré
+  - text: Droit à l'impôt anticipé
+  - 'button "L’impôt anticipé retenu sur vos intérêts et dividendes : il figure sur le relevé fiscal de votre banque."'
+  - 'textbox "Droit à l''impôt anticipé L’impôt anticipé retenu sur vos intérêts et dividendes : il figure sur le relevé fiscal de votre banque."':
+    - /placeholder: Non déclaré
+  - text: Revenus immobiliers
+  - button "Loyers encaissés et, selon le canton, valeur locative d’un logement dont vous êtes propriétaire."
+  - textbox "Revenus immobiliers Loyers encaissés et, selon le canton, valeur locative d’un logement dont vous êtes propriétaire.":
+    - /placeholder: Non déclaré
+  - text: Autres revenus
+  - button "Tout autre revenu imposable qui ne rentre dans aucune des cases ci-dessus."
+  - textbox "Autres revenus Tout autre revenu imposable qui ne rentre dans aucune des cases ci-dessus.":
+    - /placeholder: Non déclaré
+  - button "Valider les revenus"
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip

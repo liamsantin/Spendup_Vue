@@ -11,6 +11,8 @@ import {
     requestGoogleIdTokenDesktop
 } from '@/features/auth/google-desktop-oauth';
 import { isTauri } from '@/utils/helpers/platform-helpers';
+import AppButton from '@/components/shared/button/AppButton.vue';
+import AppProgressCircular from '@/components/shared/progress/AppProgressCircular.vue';
 
 const props = defineProps<{
     label?: string;
@@ -258,9 +260,9 @@ onUnmounted(() => {
                 role="status"
                 aria-live="polite"
             >
-                <v-progress-circular indeterminate size="22" width="2" color="primary" />
+                <AppProgressCircular indeterminate size="22" width="2" color="primary" />
                 <span class="text-body-2">{{ desktopStatusText }}</span>
-                <v-btn
+                <AppButton
                     v-if="desktopPhase === 'browser'"
                     class="ms-auto text-none"
                     variant="text"
@@ -270,7 +272,7 @@ onUnmounted(() => {
                     @click="cancelDesktopFlow"
                 >
                     {{ t('auth.google.desktopCancel') }}
-                </v-btn>
+                </AppButton>
             </div>
         </template>
         <template v-else>

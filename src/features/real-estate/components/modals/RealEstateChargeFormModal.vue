@@ -19,6 +19,7 @@ import {
 } from '@/features/real-estate/payload';
 import { CHARGE_PERIODICITIES, CHARGE_TYPES, REAL_ESTATE_NAME_MAX, type RealEstateCharge } from '@/features/real-estate/types';
 import RealEstateFormRow from '@/features/real-estate/components/forms/RealEstateFormRow.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -108,7 +109,7 @@ async function onSave() {
 
         <div class="re-form">
             <RealEstateFormRow :label="t('realEstatePage.form.fields.name')" for-id="re-charge-name" required :error="fieldErrors.name">
-                <v-text-field
+                <AppTextField
                     id="re-charge-name"
                     v-model="form.name"
                     color="primary"
@@ -133,7 +134,7 @@ async function onSave() {
                 required
                 :error="fieldErrors.amount"
             >
-                <v-text-field
+                <AppTextField
                     id="re-charge-amount"
                     v-model="form.amount"
                     type="number"

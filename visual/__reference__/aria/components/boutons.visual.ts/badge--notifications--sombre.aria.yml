@@ -1,0 +1,3 @@
+- button "Notifications, 3 non lues":
+  - img
+  - status "Badge": "3"

@@ -14,6 +14,7 @@ import { VALUABLE_ITEM_TYPES } from '@/features/assets/types';
 import type { ValuableItemFormFields } from '@/features/assets/payload';
 import AssetFormRow from '@/features/assets/components/forms/AssetFormRow.vue';
 import type { AssetFieldErrors } from '@/features/assets/components/forms/asset-form-errors';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -44,22 +45,22 @@ const err = (key: string) => props.errors[`valuableItem.${key}`] || undefined;
         />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.brand')" for-id="asset-valuable-brand">
-        <v-text-field id="asset-valuable-brand" v-model="fields.brand" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-valuable-brand" v-model="fields.brand" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.model')" for-id="asset-valuable-model">
-        <v-text-field id="asset-valuable-model" v-model="fields.model" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-valuable-model" v-model="fields.model" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.serialNumber')" for-id="asset-valuable-serial">
-        <v-text-field id="asset-valuable-serial" v-model="fields.serialNumber" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-valuable-serial" v-model="fields.serialNumber" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.storageLocation')" for-id="asset-valuable-storage">
-        <v-text-field id="asset-valuable-storage" v-model="fields.storageLocation" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-valuable-storage" v-model="fields.storageLocation" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.isInsured')" for-id="asset-valuable-insured">
         <AppSwitch id="asset-valuable-insured" v-model="fields.isInsured" />
     </AssetFormRow>
     <AssetFormRow v-if="fields.isInsured" :label="t('assetsPage.form.fields.insuredValue')" for-id="asset-valuable-insured-value">
-        <v-text-field
+        <AppTextField
             id="asset-valuable-insured-value"
             v-model="fields.insuredValue"
             type="number"

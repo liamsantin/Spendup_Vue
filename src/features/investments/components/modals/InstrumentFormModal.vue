@@ -32,6 +32,7 @@ import {
     type Instrument,
     type InstrumentCurrency
 } from '@/features/investments/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -161,7 +162,7 @@ async function onSave() {
                     >{{ t('investmentsPage.instrumentForm.fields.symbol') }} *</label
                 >
                 <div class="inv-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="instrument-form-symbol"
                         v-model="form.symbol"
                         color="primary"
@@ -177,7 +178,7 @@ async function onSave() {
             <div class="inv-form__row">
                 <label class="inv-form__label" for="instrument-form-name">{{ t('investmentsPage.instrumentForm.fields.name') }} *</label>
                 <div class="inv-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="instrument-form-name"
                         v-model="form.name"
                         color="primary"
@@ -225,7 +226,7 @@ async function onSave() {
             <div class="inv-form__row">
                 <label class="inv-form__label" for="instrument-form-isin">{{ t('investmentsPage.instrumentForm.fields.isin') }}</label>
                 <div class="inv-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="instrument-form-isin"
                         v-model="form.isin"
                         color="primary"
@@ -245,7 +246,7 @@ async function onSave() {
                         t('investmentsPage.instrumentForm.fields.lastPrice')
                     }}</label>
                     <div class="inv-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="instrument-form-price"
                             v-model="form.lastPrice"
                             inputmode="decimal"

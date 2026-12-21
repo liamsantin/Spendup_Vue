@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+
 import AxeBuilder from '@axe-core/playwright';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
@@ -6,9 +8,11 @@ import { test as base, expect, type Locator, type Page } from '@playwright/test'
  *
  * Conditions figées pour que deux passages donnent les mêmes pixels :
  * - horloge fixe (`BENCH_NOW`) : dates de la démo, « aujourd'hui », salutation selon l'heure ;
+ *   `Date.now()` avance seulement d'un 4096e de milliseconde à chaque appel (voir le fixture `page`) ;
  * - hasard déterministe (`Math.random`, `crypto.randomUUID`) ;
  * - thème et langue imposés à la démo avant son chargement ;
  * - aucun appel réseau hors du serveur du banc (API réelle → 401, services tiers coupés) ;
+ * - défilements instantanés (aucun défilement doux) ;
  * - animations coupées et curseur masqué au moment de la capture (config).
  */
 
@@ -17,6 +21,12 @@ export type BenchTheme = 'light' | 'dark';
 export interface BenchOptions {
     /** Thème des pages de la démo (projets `pages-*-light` / `pages-*-dark`). */
     benchTheme: BenchTheme;
+    /**
+     * Jeux de données du banc qui remplacent des réponses que la démo donne déjà (200), par exemple une liste vide :
+     * routes `BenchRoute` marquées `replaces: '<nom>'` (`src/features/demo/visual-bench/routes/<zone>.ts`).
+     * Par défaut aucun : la démo répond. S'active pour un groupe de tests avec `test.use({ benchData: ['<nom>'] })`.
+     */
+    benchData: string[];
 }
 
 /** Instant figé du banc. Ne jamais le changer : toute la référence en dépend. */
@@ -41,11 +51,21 @@ const API_ORIGIN = 'http://localhost:5124';
 
 export const test = base.extend<BenchOptions & { pageErrors: string[] }>({
     benchTheme: ['light', { option: true }],
+    benchData: [[], { option: true }],
 
-    page: async ({ page, benchTheme, baseURL }, use) => {
+    page: async ({ page, benchTheme, benchData, baseURL }, use) => {
+        // Enregistrée avant le script ci-dessous, l'horloge de Playwright est en place quand il s'exécute.
         await page.clock.setFixedTime(new Date(BENCH_NOW));
         await page.addInitScript(
-            ({ key, themeActive, seed }) => {
+            ({ key, themeActive, data, seed, now }) => {
+                // Horloge : `new Date()` reste figé sur BENCH_NOW, mais `Date.now()` doit avancer. Vue n'exécute un
+                // gestionnaire d'événement que si l'événement est postérieur à son attachement (`e._vts`, lu sur
+                // `Date.now()`) : avec une horloge immobile, seul le premier gestionnaire d'un événement tournait (clic
+                // sur un champ date sans effet, menu resté ouvert…). Un 4096e de ms par appel (un pas exact à cette
+                // échelle) : les dates affichées, arrondies à la ms, ne bougent pas.
+                let calls = 0;
+                Date.now = () => now + (calls += 1) / 4096;
+
                 // Hasard déterministe (mulberry32), repris à chaque chargement de page.
                 let state = seed >>> 0;
                 Math.random = () => {
@@ -62,13 +82,46 @@ export const test = base.extend<BenchOptions & { pageErrors: string[] }>({
                         value: () => `00000000-0000-4000-8000-${String((uuid += 1)).padStart(12, '0')}`
                     });
                 }
+
+                // Défilements instantanés : l'application défile en douceur à plusieurs endroits (onglets qui débordent,
+                // routeur, scrollIntoView des listes, CSS `scroll-behavior: smooth`) ; une capture pendant le
+                // mouvement varierait d'un passage à l'autre. L'état final reste celui de l'application.
+                const instant = (args: unknown[]): unknown[] => {
+                    const [options] = args;
+                    if (args.length === 1 && options && typeof options === 'object' && (options as ScrollOptions).behavior === 'smooth') {
+                        return [{ ...(options as ScrollOptions), behavior: 'instant' }];
+                    }
+                    return args;
+                };
+                const targets: Array<[object, string[]]> = [
+                    [Element.prototype, ['scroll', 'scrollTo', 'scrollBy', 'scrollIntoView']],
+                    [window, ['scroll', 'scrollTo', 'scrollBy']]
+                ];
+                for (const [target, names] of targets) {
+                    for (const name of names) {
+                        const original = (target as Record<string, unknown>)[name];
+                        if (typeof original !== 'function') continue;
+                        Object.defineProperty(target, name, {
+                            configurable: true,
+                            writable: true,
+                            value(this: unknown, ...args: unknown[]) {
+                                return (original as (...a: unknown[]) => unknown).apply(this, instant(args));
+                            }
+                        });
+                    }
+                }
+                // Feuille construite (hors CSP) : neutralise `scroll-behavior: smooth`, y compris pour `el.scrollTop = …`.
+                const sheet = new CSSStyleSheet();
+                sheet.replaceSync('* { scroll-behavior: auto !important; }');
+                document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+
                 try {
-                    localStorage.setItem(key, JSON.stringify({ settings: { themeActive } }));
+                    localStorage.setItem(key, JSON.stringify({ settings: { themeActive }, data }));
                 } catch {
                     // stockage indisponible : la démo garde ses réglages par défaut
                 }
             },
-            { key: STORAGE_KEY, themeActive: benchTheme, seed: RANDOM_SEED }
+            { key: STORAGE_KEY, themeActive: benchTheme, data: benchData, seed: RANDOM_SEED, now: new Date(BENCH_NOW).getTime() }
         );
         const origin = baseURL ?? '';
         await page.route(
@@ -115,15 +168,102 @@ function checkName(name: string): void {
     if (!NAME.test(name)) throw new Error(`Nom de capture invalide « ${name} » : kebab-case, parties séparées par --.`);
 }
 
-/** Attend une page posée : chargements finis, polices prêtes, animations finies, deux images rendues. */
+/** Délai maximal d'attente du repos dans `settle` (au-delà : échec explicite, jamais une capture au hasard). */
+const SETTLE_TIMEOUT_MS = 20_000;
+
+/**
+ * Attend une page posée, avant chaque capture :
+ * - chargements finis (premier chargement), images visibles chargées et décodées (avatars apparus ensuite : onglet,
+ *   recherche ; `networkidle` n'est atteint qu'une fois), polices prêtes ;
+ * - repos : positions de défilement inchangées sur deux images (défilements animés en JavaScript), rail de
+ *   perfect-scrollbar rangé (`.ps--scrolling-x|y`, environ 1 s après un défilement, sur une minuterie), effet d'onde
+ *   de Vuetify fini (`.v-ripple__animation`, après un clic) ;
+ * - animations et transitions finies, puis deux images rendues.
+ */
 export async function settle(page: Page): Promise<void> {
     await page.waitForLoadState('networkidle');
-    await page.evaluate(async () => {
+    await page.evaluate(async (timeout) => {
+        if (Date.now() === Date.now()) throw new Error('Horloge du banc inactive : Date.now() doit avancer à chaque appel (fixture page).');
+        const started = performance.now();
+        const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        const inViewport = (el: Element) => {
+            const rect = el.getBoundingClientRect();
+            return rect.bottom > 0 && rect.right > 0 && rect.top < window.innerHeight && rect.left < window.innerWidth;
+        };
+
+        const images = Array.from(document.images).filter(
+            (image) => (image.currentSrc || image.src) && (image.loading !== 'lazy' || inViewport(image))
+        );
+        let imagesTimer = 0;
+        await Promise.race([
+            Promise.all(images.map((image) => image.decode().catch(() => undefined))),
+            new Promise((_, reject) => {
+                imagesTimer = window.setTimeout(() => {
+                    const pending = images.filter((image) => !image.complete).map((image) => image.currentSrc || image.src);
+                    reject(new Error(`Images jamais chargées (${timeout} ms) : ${pending.join(', ')}`));
+                }, timeout);
+            })
+        ]);
+        window.clearTimeout(imagesTimer);
         await document.fonts.ready;
+
+        const scrollSignature = () => {
+            const parts: number[] = [];
+            const all = document.querySelectorAll('*');
+            for (let index = 0; index < all.length; index += 1) {
+                const el = all[index];
+                if (el.scrollTop || el.scrollLeft) parts.push(index, el.scrollTop, el.scrollLeft);
+            }
+            return parts.join(',');
+        };
+        let previous: string | null = null;
+        for (;;) {
+            const busy = [
+                document.querySelector('.ps--scrolling-x, .ps--scrolling-y') ? 'rail perfect-scrollbar visible' : '',
+                document.querySelector('.v-ripple__animation') ? "effet d'onde en cours" : ''
+            ].filter(Boolean);
+            const current = scrollSignature();
+            if (!busy.length && current === previous) break;
+            if (performance.now() - started > timeout) {
+                throw new Error(`Page jamais au repos (${timeout} ms) : ${busy.join(', ') || 'défilement en cours'}.`);
+            }
+            previous = current;
+            await frame();
+            await frame();
+        }
+
         const finite = document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity);
         await Promise.all(finite.map((animation) => animation.finished.catch(() => undefined)));
-        await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
-    });
+        await frame();
+        await frame();
+    }, SETTLE_TIMEOUT_MS);
+}
+
+/**
+ * Attend qu'un élément reste immobile (même boîte sur 4 images de suite, animations en cours finies), avant un clic.
+ * `settle` n'attend que les animations déjà commencées : une modale dont l'entrée démarre une image plus tard bouge
+ * encore au clic. Playwright juge alors la cible instable et réessaie en la faisant défiler à chaque essai (bord bas,
+ * centre, puis haut de son conteneur) : à 320 px, jusqu'à 125 px de défilement selon la charge (sonde du 2026-12-21).
+ */
+export async function untilStill(locator: Locator): Promise<void> {
+    await locator.evaluate(async (el, timeout) => {
+        const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        const started = performance.now();
+        let previous = '';
+        let still = 0;
+        while (still < 4) {
+            const running = document
+                .getAnimations()
+                .filter((animation) => animation.playState === 'running' && animation.effect?.getComputedTiming().endTime !== Infinity);
+            await Promise.all(running.map((animation) => animation.finished.catch(() => undefined)));
+            await frame();
+            const box = el.getBoundingClientRect();
+            const current = `${box.x},${box.y},${box.width},${box.height}`;
+            still = current === previous ? still + 1 : 0;
+            previous = current;
+            if (performance.now() - started > timeout) throw new Error(`Élément jamais immobile (${timeout} ms).`);
+        }
+    }, SETTLE_TIMEOUT_MS);
 }
 
 export interface SnapOptions {
@@ -131,6 +271,16 @@ export interface SnapOptions {
     mask?: Locator[];
     /** Instantané ARIA (et relevé axe pour une page) en plus de l'image (défaut : oui). */
     aria?: boolean;
+    /**
+     * Pixels différents tolérés (défaut : 0). Seulement pour un bruit de dessin de Chrome établi par passages répétés
+     * (mise en page identique au millième de pixel, image variable), jamais pour un contenu instable. Valeur mesurée,
+     * justifiée en commentaire à l'appel et limitée au projet où l'écart a été mesuré.
+     */
+    maxDiffPixels?: number;
+}
+
+function screenshotOptions(options: SnapOptions): { mask?: Locator[]; maxDiffPixels?: number } {
+    return options.maxDiffPixels ? { mask: options.mask, maxDiffPixels: options.maxDiffPixels } : { mask: options.mask };
 }
 
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -154,13 +304,39 @@ export async function expectAxe(page: Page, name: string, include?: string): Pro
     expect.soft(`${JSON.stringify(summary, null, 1)}\n`, `axe ${name}`).toMatchSnapshot(`${name}.axe.json`);
 }
 
+/**
+ * Délai d'un instantané ARIA. Pour écrire une référence (`--update-snapshots=all`, ou référence absente en `missing`),
+ * Playwright 1.66 compare la page à un modèle impossible jusqu'à expiration du délai d'expect (20 s) : 20 s perdues par
+ * instantané. Le premier relevé n'est pas borné par ce délai (il va toujours à son terme) et la page est déjà au repos
+ * (settle) : 1 s suffit. Une comparaison à une référence existante garde le délai normal.
+ */
+const ARIA_BASELINE_TIMEOUT_MS = 1_000;
+
+function ariaOptions(name: string): { name: string; timeout?: number } {
+    const file = `${name}.aria.yml`;
+    const info = base.info();
+    const mode = info.config.updateSnapshots;
+    const writes = mode === 'all' || ((mode === 'missing' || mode === 'default') && !existsSync(info.snapshotPath(file, { kind: 'aria' })));
+    return writes ? { name: file, timeout: ARIA_BASELINE_TIMEOUT_MS } : { name: file };
+}
+
+/**
+ * Instantané ARIA de `locator`, sauf si son arbre accessible est vide (scène purement décorative) : Playwright écrirait
+ * alors un fichier `.aria.yml` de 0 octet, qu'il tient ensuite pour absent à chaque rejeu (« A snapshot doesn't
+ * exist… writing actual »). La capture et axe restent faits par l'appelant.
+ */
+async function expectAria(locator: Locator, name: string): Promise<void> {
+    if ((await locator.ariaSnapshot()).trim() === '') return;
+    await expect.soft(locator, `ARIA ${name}`).toMatchAriaSnapshot(ariaOptions(name));
+}
+
 /** Capture de l'écran visible + instantané ARIA de la page. Échec « soft » : les autres captures du test continuent. */
 export async function snap(page: Page, name: string, options: SnapOptions = {}): Promise<void> {
     checkName(name);
     await settle(page);
-    await expect.soft(page, `capture ${name}`).toHaveScreenshot(`${name}.png`, { mask: options.mask });
+    await expect.soft(page, `capture ${name}`).toHaveScreenshot(`${name}.png`, screenshotOptions(options));
     if (options.aria !== false) {
-        await expect.soft(page.locator('body'), `ARIA ${name}`).toMatchAriaSnapshot({ name: `${name}.aria.yml` });
+        await expectAria(page.locator('body'), name);
         await expectAxe(page, name);
     }
 }
@@ -169,35 +345,47 @@ export async function snap(page: Page, name: string, options: SnapOptions = {}):
 export async function snapElement(locator: Locator, name: string, options: SnapOptions = {}): Promise<void> {
     checkName(name);
     await settle(locator.page());
-    await expect.soft(locator, `capture ${name}`).toHaveScreenshot(`${name}.png`, { mask: options.mask });
+    await expect.soft(locator, `capture ${name}`).toHaveScreenshot(`${name}.png`, screenshotOptions(options));
     if (options.aria !== false) {
-        await expect.soft(locator, `ARIA ${name}`).toMatchAriaSnapshot({ name: `${name}.aria.yml` });
+        await expectAria(locator, name);
     }
 }
 
 /**
  * Capture une page entière par écrans successifs : premier écran `<name>`, puis `<name>--defile-1`, `-2`…
- * Défile le conteneur principal (le plus grand élément qui défile, ou la page) ou `container`.
+ * Défile `container`, ou sinon le conteneur qui défile ayant la plus grande surface visible dans la fenêtre (ou la page) :
+ * surface visible et non totale, car sous 960 px le rail de navigation fermé (hors écran) défile aussi.
+ * La souris est d'abord ramenée en (0, 0) : aucun survol ne dépend du dernier clic ni de ce qui passe sous elle.
  * Le nombre d'écrans fait partie de la référence : une page plus longue ou plus courte échoue.
  */
 export async function snapScrolled(page: Page, name: string, options: SnapOptions & { container?: Locator } = {}): Promise<void> {
     checkName(name);
+    await page.mouse.move(0, 0);
     await settle(page);
     // Repère le conteneur par un attribut (sans effet sur le rendu ni sur l'arbre ARIA).
     if (options.container) {
         await options.container.evaluate((el) => el.setAttribute('data-bench-scroller', ''));
     } else {
         await page.evaluate(() => {
+            const visibleArea = (el: Element): number => {
+                if (el === document.scrollingElement) return window.innerWidth * window.innerHeight;
+                if (getComputedStyle(el).visibility === 'hidden') return 0;
+                const rect = el.getBoundingClientRect();
+                const width = Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0);
+                const height = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+                return width > 0 && height > 0 ? width * height : 0;
+            };
             const candidates = [document.scrollingElement, ...Array.from(document.querySelectorAll('*'))].filter((el): el is Element => {
                 if (!el) return false;
                 if (el.scrollHeight <= el.clientHeight + 1 || el.clientHeight < 100) return false;
+                if (visibleArea(el) === 0) return false;
                 if (el === document.scrollingElement) return true;
                 // perfect-scrollbar (`.ps`) fait défiler un conteneur en overflow: hidden.
                 if (el.classList.contains('ps')) return true;
                 const overflow = getComputedStyle(el).overflowY;
                 return overflow === 'auto' || overflow === 'scroll';
             });
-            candidates.sort((a, b) => b.clientHeight * b.clientWidth - a.clientHeight * a.clientWidth);
+            candidates.sort((a, b) => visibleArea(b) - visibleArea(a));
             (candidates[0] ?? document.scrollingElement ?? document.documentElement).setAttribute('data-bench-scroller', '');
         });
     }
@@ -226,11 +414,19 @@ export async function snapScrolled(page: Page, name: string, options: SnapOption
     expect.soft(screens, `écrans de ${name}`).toBeGreaterThan(0);
 }
 
-/** Ouvre une page de la démo (`/demo<path>`) et attend son titre de niveau 1. */
-export async function openDemo(page: Page, path: string, heading?: string | RegExp): Promise<void> {
+/**
+ * Ouvre une page de la démo (`/demo<path>`) et attend un repère visible avant de la poser :
+ * - texte ou expression : le titre de niveau 1 de ce nom ; rien : le premier titre de niveau 1 ;
+ * - `Locator` : cet élément, pour une page dont le titre est masqué à certaines largeurs (calendrier dès 768 px,
+ *   fil d'échanges jusqu'à 899 px). Ex. `openDemo(page, '/calendrier', page.getByRole('navigation', { name: 'Vue du calendrier' }))`.
+ */
+export async function openDemo(page: Page, path: string, ready?: string | RegExp | Locator): Promise<void> {
     await page.goto(`/demo${path === '/' ? '' : path}`);
-    const h1 = page.getByRole('heading', { level: 1, ...(heading ? { name: heading } : {}) });
-    await expect(h1.first()).toBeVisible();
+    const marker =
+        ready === undefined || typeof ready === 'string' || ready instanceof RegExp
+            ? page.getByRole('heading', { level: 1, ...(ready !== undefined ? { name: ready } : {}) })
+            : ready;
+    await expect(marker.first()).toBeVisible();
     await settle(page);
 }
 
@@ -245,6 +441,26 @@ export async function openBench(
     await page.goto(`/banc-visuel/${section}?theme=${theme}&lang=${lang}`);
     await expect(page.getByRole('heading', { level: 1, name: `Banc visuel — ${section}` })).toBeVisible();
     await settle(page);
+}
+
+/**
+ * Défilement comme dans l'application : la section du banc défile dans `<main>`, jamais le document (AppShell : 100dvh,
+ * overflow hidden). VMenu place ses surcouches par rapport au document : sur un document défilé (le banc), un menu ouvert
+ * plus bas que le premier écran serait placé hors de vue, AppSelect (≥ 960 px) ramènerait la page en haut avant de placer
+ * sa liste, et le panneau du bas d'AppDropdownFilter resterait en bas du premier écran du document.
+ * - `space: 'after'` : un écran vide après la section (les derniers cas peuvent venir en haut de l'écran) ;
+ * - `space: 'before'` : un écran vide avant la section (n'importe quel cas peut venir en bas de l'écran : menus ouverts
+ *   au-dessus de leur activateur). S'ajoute à un appel précédent : la règle de `<main>` est simplement répétée.
+ * Attend ensuite que le document ne défile plus.
+ */
+export async function scrollLikeApp(page: Page, options: { space?: 'before' | 'after' } = {}): Promise<void> {
+    const space = options.space ? ` .visual-bench__main::${options.space} { content: ""; display: block; height: 100vh; }` : '';
+    await page.addStyleTag({ content: `.visual-bench__main { box-sizing: border-box; height: 100vh; overflow-y: auto; }${space}` });
+    await expect
+        .poll(() => page.evaluate(() => (document.scrollingElement?.scrollHeight ?? 0) <= window.innerHeight), {
+            message: 'le document ne défile plus'
+        })
+        .toBe(true);
 }
 
 /** Scène d'un cas du banc des composants. */
@@ -356,11 +572,20 @@ export const STYLE_PROPS = [
 /**
  * Styles calculés d'un élément et de ses descendants (et `::before` / `::after`), comparés à la référence JSON.
  * Les classes ne sont pas relevées (elles seront renommées en phase 8) ; la balise et la position, si.
+ * Animations infinies suspendues pendant le relevé (valeurs de base, hors effet d'animation), puis rendues dans leur
+ * état : `toHaveScreenshot` relance (`play()`) toutes les animations infinies, même celles que le CSS met en pause
+ * (traits de la barre de chargement cachée de chaque `v-field`), et leur effet dépendrait de l'instant du relevé.
  */
 export async function expectStyles(locator: Locator, name: string): Promise<void> {
     checkName(name);
+    await settle(locator.page());
     const data = await locator.evaluate(
         (root, props) => {
+            const infinite = root
+                .getAnimations({ subtree: true })
+                .filter((animation) => animation.effect?.getComputedTiming().endTime === Infinity)
+                .map((animation) => ({ animation, state: animation.playState, time: animation.currentTime }));
+            infinite.forEach(({ animation }) => animation.cancel());
             const rows: Array<{ path: string; tag: string; pseudo?: string; styles: Record<string, string> }> = [];
             const read = (style: CSSStyleDeclaration) => Object.fromEntries(props.map((prop) => [prop, style.getPropertyValue(prop)]));
             const walk = (el: Element, path: string, depth: number) => {
@@ -373,7 +598,16 @@ export async function expectStyles(locator: Locator, name: string): Promise<void
                 }
                 if (depth < 10) Array.from(el.children).forEach((child, i) => walk(child, `${path}/${i}`, depth + 1));
             };
-            walk(root, '0', 0);
+            try {
+                walk(root, '0', 0);
+            } finally {
+                for (const { animation, state, time } of infinite) {
+                    if (state === 'idle') continue;
+                    if (state === 'paused') animation.pause();
+                    else animation.play();
+                    animation.currentTime = time;
+                }
+            }
             return rows;
         },
         STYLE_PROPS as unknown as string[]

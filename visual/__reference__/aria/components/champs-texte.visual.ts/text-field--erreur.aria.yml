@@ -1,0 +1,2 @@
+- textbox "Nom du compte" [required]
+- alert: Le nom est obligatoire.

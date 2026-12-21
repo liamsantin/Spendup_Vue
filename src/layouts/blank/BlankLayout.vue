@@ -1,11 +1,12 @@
 <!-- ===============================|| Blank Layout ||=============================== -->
 <template>
-    <v-app>
+    <AppRoot>
         <main id="main-content" tabindex="-1">
             <RouterView />
         </main>
-    </v-app>
+    </AppRoot>
 </template>
 <script setup lang="ts">
 import { RouterView } from 'vue-router';
+import AppRoot from '@/components/shared/root/AppRoot.vue';
 </script>

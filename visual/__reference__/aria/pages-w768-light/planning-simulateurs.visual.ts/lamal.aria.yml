@@ -1,0 +1,175 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Comparateur LAMal" [level=1]
+  - paragraph: Quelle franchise coûte le moins sur l'année, selon vos frais de santé prévus.
+  - paragraph:
+    - text: À l'automne, quand votre assureur annonce les primes de l'année suivante, comparez les franchises avant de choisir. Il vous faut la prime mensuelle de chaque franchise, que vous trouvez dans la lettre de votre assureur ou sur Priminfo.
+    - link "Ouvrir Priminfo (primes officielles) →":
+      - /url: https://www.priminfo.admin.ch
+  - group "Pour qui comparer":
+    - button "Adulte" [pressed]
+    - button "Enfant"
+  - heading "1. Vos frais de santé de l'année" [level=2]
+  - text: Frais de santé prévus à votre charge sur l'année, primes exclues (CHF)
+  - textbox "Frais de santé prévus à votre charge sur l'année, primes exclues (CHF)":
+    - /placeholder: Ex. 1 000
+  - group "Repères":
+    - button /Peu de frais · \d+/
+    - button /Frais moyens · 1 \d+/
+    - button /Frais élevés · 3 \d+/
+  - paragraph: "Aucun frais médical confirmé l'an dernier : choisissez un repère ou saisissez une estimation."
+  - heading "2. Les primes de vos devis" [level=2]
+  - paragraph: Saisissez la prime mensuelle de chaque devis. Une franchise sans prime n'est pas comparée.
+  - paragraph:
+    - text: Prime et franchise actuelles reprises de « Assurance maladie ».
+    - link "Voir l'assurance →":
+      - /url: /app/finances/recurrences/charges/REXCSS1
+  - table:
+    - rowgroup:
+      - row "Ma franchise Franchise Prime par mois (CHF) Coût estimé (an) Coût maximal (an) Écart vs ma franchise":
+        - columnheader "Ma franchise"
+        - columnheader "Franchise"
+        - columnheader "Prime par mois (CHF)"
+        - columnheader "Coût estimé (an)"
+        - columnheader "Coût maximal (an)"
+        - columnheader "Écart vs ma franchise"
+    - rowgroup:
+      - row /Franchise \d+ — Ma franchise \d+ — — —/:
+        - cell /Franchise \d+ — Ma franchise/:
+          - radio /Franchise \d+ — Ma franchise/
+        - rowheader /\d+/
+        - cell:
+          - textbox /Prime mensuelle, franchise \d+/:
+            - /placeholder: Prime
+        - cell "—"
+        - cell "—"
+        - cell "—"
+      - row /Franchise \d+ — Ma franchise \d+ — — —/:
+        - cell /Franchise \d+ — Ma franchise/:
+          - radio /Franchise \d+ — Ma franchise/
+        - rowheader /\d+/
+        - cell:
+          - textbox /Prime mensuelle, franchise \d+/:
+            - /placeholder: Prime
+        - cell "—"
+        - cell "—"
+        - cell "—"
+      - row /Franchise 1 \d+ — Ma franchise 1 \d+ — — —/:
+        - cell /Franchise 1 \d+ — Ma franchise/:
+          - radio /Franchise 1 \d+ — Ma franchise/
+        - rowheader /1 \d+/
+        - cell:
+          - textbox /Prime mensuelle, franchise 1 \d+/:
+            - /placeholder: Prime
+        - cell "—"
+        - cell "—"
+        - cell "—"
+      - row /Franchise 1 \d+ — Ma franchise 1 \d+ — — —/:
+        - cell /Franchise 1 \d+ — Ma franchise/:
+          - radio /Franchise 1 \d+ — Ma franchise/
+        - rowheader /1 \d+/
+        - cell:
+          - textbox /Prime mensuelle, franchise 1 \d+/:
+            - /placeholder: Prime
+        - cell "—"
+        - cell "—"
+        - cell "—"
+      - row /Franchise 2 \d+ — Ma franchise 2 \d+ — — —/:
+        - cell /Franchise 2 \d+ — Ma franchise/:
+          - radio /Franchise 2 \d+ — Ma franchise/
+        - rowheader /2 \d+/
+        - cell:
+          - textbox /Prime mensuelle, franchise 2 \d+/:
+            - /placeholder: Prime
+        - cell "—"
+        - cell "—"
+        - cell "—"
+      - row /Franchise 2 \d+ — Ma franchise 2 \d+ la moins chère \d+\.\d+ 5’\d+\.\d+ CHF 8’\d+\.\d+ CHF \d+\.\d+ CHF/:
+        - cell /Franchise 2 \d+ — Ma franchise/:
+          - radio /Franchise 2 \d+ — Ma franchise/ [checked]
+        - rowheader /2 \d+ la moins chère/
+        - cell /\d+\.\d+/:
+          - textbox /Prime mensuelle, franchise 2 \d+/:
+            - /placeholder: Prime
+            - text: /\d+\.\d+/
+        - cell /5’\d+\.\d+ CHF/
+        - cell /8’\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+  - radio "Ma franchise actuelle n'est pas dans la liste"
+  - text: Ma franchise actuelle n'est pas dans la liste
+  - heading "3. Le résultat" [level=2]
+  - button "Envoyer à un ami"
+  - paragraph:
+    - strong: "/Franchise la moins chère : 2 \\d+ CHF/"
+    - text: — c'est déjà votre franchise actuelle ou une franchise aussi chère
+  - paragraph: /Avec cette franchise, de très gros frais vous coûteraient jusqu'à 8’\d+\.\d+ CHF par an \(primes comprises\)\./
+  - paragraph: "Une seule prime saisie : ajoutez-en d'autres pour comparer."
+  - paragraph: "/Quote-part : \\d+ % des frais au-delà de la franchise, plafonnée à \\d+\\.\\d+ CHF par an\\./"
+  - button "Enregistrer cette comparaison"
+  - paragraph: L'enregistrement garde vos frais prévus et vos primes pour l'année, afin de les retrouver. Il ne change rien chez votre assureur.
+  - heading "Comment c'est calculé" [level=2]
+  - list:
+    - listitem: /Coût de l'année = \d+ primes \+ vos frais jusqu'à la franchise \+ la quote-part\. Le coût maximal suppose des frais très élevés\./
+    - listitem: "Ne sont pas comptés : la contribution hospitalière journalière et la quote-part majorée de certains médicaments."
+    - listitem: Les primes sont celles de vos devis, que vous saisissez vous-même. Les franchises et la quote-part sont les montants légaux de l'année.
+    - listitem: "Spendup ne change rien chez votre assureur : annoncez-lui la nouvelle franchise, puis mettez à jour votre fiche d'assurance."
+  - paragraph: "Estimation, non contractuelle : seuls votre assureur et vos devis font foi."
+- status
+- alert

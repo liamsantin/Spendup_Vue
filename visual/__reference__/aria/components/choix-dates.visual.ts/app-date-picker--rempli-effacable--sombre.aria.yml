@@ -1,0 +1,4 @@
+- combobox "Date de fin": /\d+ mars \d+/
+- button "Vider Date de fin"
+- img
+- text: Date de fin

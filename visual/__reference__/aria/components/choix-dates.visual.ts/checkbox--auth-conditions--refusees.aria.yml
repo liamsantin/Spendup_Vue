@@ -1,0 +1,9 @@
+- checkbox "J’accepte les conditions générales d’utilisation et la page Protection des données."
+- text: J’accepte les
+- link "conditions générales d’utilisation":
+  - /url: /conditions-utilisation
+- text: et la
+- link "page Protection des données":
+  - /url: /protection-des-donnees
+- text: .
+- alert: Vous devez accepter les conditions générales d’utilisation pour créer un compte.

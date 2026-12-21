@@ -1,0 +1,2 @@
+- spinbutton "Montant": /\d+/
+- text: Montant

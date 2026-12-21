@@ -1,0 +1,171 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification" [expanded]
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+      - list:
+        - listitem:
+          - link "Budgets":
+            - /url: /app/planning/budgets
+        - listitem:
+          - link "Objectifs":
+            - /url: /app/planning/objectifs
+        - listitem:
+          - link "Prévisions":
+            - /url: /app/planning/previsions
+        - listitem:
+          - link "Impôts":
+            - /url: /app/planning/impots
+        - listitem:
+          - link "Dossier pour mes proches":
+            - /url: /app/planning/dossier-proches
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading /\d+ · VD/ [level=1]
+  - button "Toutes les déclarations":
+    - img
+    - text: ""
+  - button "Marquer comme déposée":
+    - img
+    - text: ""
+  - button "Exporter…":
+    - img
+    - text: ""
+  - button "Plus d’actions":
+    - img
+  - navigation "Étapes de la déclaration":
+    - button "1 Situation, Étape à faire"
+    - button "2 Revenus, Étape à faire"
+    - button "3 Prévoyance, Étape à faire"
+    - button "4 Santé (Assurances et santé), Étape à faire"
+    - button "5 Famille, Étape à faire"
+    - button "6 Déductions (Autres déductions), Étape à faire"
+    - button "7 Fortune, Étape à faire"
+    - button "8 Dettes, Étape à faire"
+    - button "9 À part (Imposés à part), Étape à faire" [pressed]
+    - button /\d+ Pièces \(Pièces attendues\), Étape à faire/
+    - button /\d+ Paiements \(Paiements de l'impôt\), Étape à faire/
+  - paragraph: Brouillon à recopier dans la déclaration cantonale. Seuls les montants que vous saisissez y entrent.
+  - heading "Pièces" [level=2]
+  - text: Ligne concernée (facultatif)
+  - combobox "Ligne"
+  - button "Joindre un fichier":
+    - img
+    - text: ""
+  - button "Sélectionner":
+    - img
+    - text: ""
+  - text: Prestation en capital du 2e pilier
+  - 'button "Le capital reçu de votre caisse de pension (2e pilier), imposé à part : voir l’attestation de versement."'
+  - 'textbox "Prestation en capital du 2e pilier Le capital reçu de votre caisse de pension (2e pilier), imposé à part : voir l’attestation de versement."':
+    - /placeholder: Non déclaré
+  - text: Prestation en capital du 3e pilier a
+  - 'button "Le capital retiré de votre 3e pilier a, imposé à part : voir l’attestation de la banque ou de l’assurance."'
+  - 'textbox "Prestation en capital du 3e pilier a Le capital retiré de votre 3e pilier a, imposé à part : voir l’attestation de la banque ou de l’assurance."':
+    - /placeholder: Non déclaré
+  - text: Prestation en capital de libre passage
+  - button "Le capital d’une prestation de libre passage versée dans l’année."
+  - textbox "Prestation en capital de libre passage Le capital d’une prestation de libre passage versée dans l’année.":
+    - /placeholder: Non déclaré
+  - text: Autres prestations en capital
+  - button "Les autres prestations en capital reçues dans l’année (indemnités, prestations d’assurance…)."
+  - textbox "Autres prestations en capital Les autres prestations en capital reçues dans l’année (indemnités, prestations d’assurance…).":
+    - /placeholder: Non déclaré
+  - text: Donations, avances d'hoirie et successions
+  - button "Donations, avances d’hoirie et successions reçues dans l’année. Selon le canton, elles sont imposées ou exonérées."
+  - textbox "Donations, avances d'hoirie et successions Donations, avances d’hoirie et successions reçues dans l’année. Selon le canton, elles sont imposées ou exonérées.":
+    - /placeholder: Non déclaré
+  - button "Valider les montants à part"
+- status
+- alert
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip

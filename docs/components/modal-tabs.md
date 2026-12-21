@@ -69,8 +69,8 @@ Défauts modal : `maxWidth=640`, `height=720`.
     <template #panel-details>…</template>
     <template #panel-shares>…</template>
     <template #footer="{ close }">
-        <v-spacer />
-        <v-btn color="primary" flat @click="close">Fermer</v-btn>
+        <AppSpacer />
+        <AppButton color="primary" flat @click="close">Fermer</AppButton>
     </template>
 </AppModalTabs>
 ```

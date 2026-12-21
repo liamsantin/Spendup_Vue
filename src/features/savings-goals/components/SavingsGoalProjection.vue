@@ -23,6 +23,7 @@ import {
 } from '@/features/savings-goals/projection';
 import type { SavingsGoal } from '@/features/savings-goals/types';
 import { userForecastAverageMonths } from '@/features/user-settings/display-preferences';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{ goal: SavingsGoal }>();
 
@@ -98,7 +99,7 @@ watch(
             <div class="sg-proj__inputs">
                 <div class="su-field">
                     <label for="sg-proj-monthly" class="su-field__label">{{ t('savingsGoalsPage.projection.monthlyLabel') }}</label>
-                    <v-text-field
+                    <AppTextField
                         id="sg-proj-monthly"
                         v-model="monthlyText"
                         inputmode="decimal"
@@ -117,7 +118,7 @@ watch(
                 </div>
                 <div class="su-field">
                     <label for="sg-proj-rate" class="su-field__label">{{ t('savingsGoalsPage.projection.rateLabel') }}</label>
-                    <v-text-field
+                    <AppTextField
                         id="sg-proj-rate"
                         v-model="rateText"
                         inputmode="decimal"

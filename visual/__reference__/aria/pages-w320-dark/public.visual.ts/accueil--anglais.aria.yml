@@ -1,0 +1,303 @@
+- link "Skip to content":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - button "Open the menu":
+    - img
+  - heading /The upcoming personal finance platform, \d+ % Swiss\.Drapeau suisse/ [level=1]:
+    - text: ""
+    - img "Drapeau suisse"
+  - paragraph: "Spend.Up brings your whole financial life together in one place: accounts, budgets, goals and assets. Without ever accessing your bank accounts."
+  - link "Get started for free":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - link "Try the demo":
+    - /url: /demo
+  - link "See the features":
+    - /url: /fonctionnalites
+  - paragraph: No bank connection · Web, smartphone and Windows
+  - 'img "Spend.Up dashboard: visible balance, the month''s income and expenses, spending by category and accounts"'
+  - text: /\d+ Hosting/
+  - heading "Your data stays in Switzerland, with Infomaniak." [level=2]
+  - paragraph: Absolutely everything, without exception.
+  - img "Drapeau suisse"
+  - img "Infomaniak"
+  - link "infomaniak.com":
+    - /url: https://www.infomaniak.com
+    - text: ""
+    - img
+  - list:
+    - listitem:
+      - text: What is hosted
+      - strong: Accounts, transactions, documents and backups
+    - listitem:
+      - text: The host
+      - strong: /Infomaniak, independent, founded in Geneva in \d+/
+    - listitem:
+      - text: The legal framework
+      - strong: Swiss Federal Act on Data Protection (FADP)
+    - listitem:
+      - text: Abroad
+      - strong: No copies, no third-party cloud
+  - text: /\d+ Encryption/
+  - heading "Your sensitive data, unreadable even to us." [level=2]
+  - paragraph: Your most sensitive information is encrypted in your browser, with a key our servers do not have. Nobody but you can read it, not even an administrator.
+  - link "All about data protection":
+    - /url: /protection-des-donnees
+    - text: ""
+    - img
+  - list:
+    - listitem:
+      - img
+      - text: On your device
+      - heading "Sensitive data encrypted" [level=3]
+      - paragraph: "/IBANs, account numbers, licence plates and other sensitive data: encrypted with AES-\\d+ in your browser before anything is sent\\. The key is derived from your password and our servers never receive it in clear text\\./"
+    - listitem:
+      - img
+      - text: Between you and us
+      - heading "Encrypted connection" [level=3]
+      - paragraph: Every exchange with our servers goes through an encrypted HTTPS connection. Your sensitive data, already encrypted on your device, travels under two layers of protection.
+    - listitem:
+      - img
+      - text: On our servers
+      - heading "Encrypted database" [level=3]
+      - paragraph: The whole database is encrypted at rest, on disk, in Infomaniak's data centres in Switzerland. A copied or stolen disk would remain unreadable.
+    - listitem:
+      - img
+      - text: In backups
+      - heading "Encrypted backups" [level=3]
+      - paragraph: Every backup is encrypted before it is stored. Your sensitive data is copied as is, still encrypted with your key.
+  - text: /\d+ What you get/
+  - heading "A clear view, today and for what comes next." [level=2]
+  - list:
+    - listitem:
+      - text: /\d+/
+      - heading "See clearly" [level=3]
+      - paragraph: Every expense sorted by category, account and counterparty.
+      - img "Spend.Up transactions on a smartphone, sorted by day"
+    - listitem:
+      - text: /\d+/
+      - heading "Plan ahead" [level=3]
+      - paragraph: "Rent, salary, subscriptions: your due dates before the end of the month."
+      - img "Upcoming due dates in Spend.Up on a smartphone"
+    - listitem:
+      - text: /\d+/
+      - heading "Build" [level=3]
+      - paragraph: Budgets and goals that move forward with every import.
+      - img "Spend.Up budgets on a smartphone with their progress"
+  - text: /\d+ How it works/
+  - heading "Ready in three steps." [level=2]
+  - paragraph: "No bank connection to set up, no partnership to wait for: the files from your e-banking are enough."
+  - list:
+    - listitem:
+      - text: "1"
+      - heading "Create your space" [level=3]
+      - paragraph: An email address or your Google account is enough. With a password, your Vault is created along the way, with nothing to set up.
+    - listitem:
+      - text: "2"
+      - heading "Import your statements" [level=3]
+      - paragraph: Export a CSV or Excel file from your e-banking and map its columns once, then keep them as a template for the next imports. You review every line before confirming it.
+    - listitem:
+      - text: "3"
+      - heading "Take control" [level=3]
+      - paragraph: Budgets, savings goals, recurring payments and assets, in one place. An alert warns you when a budget nears its limit.
+  - text: /\d+ Taxes/
+  - heading "Your tax return, prepared all year round." [level=2]
+  - paragraph: /What you already track in Spend\.Up becomes a draft tax return, per year and for all \d+ cantons\. You confirm every amount, then copy it into the official software\./
+  - list:
+    - listitem:
+      - text: "1"
+      - heading "Prepare" [level=3]
+      - paragraph: "One return per year and per canton, for one or two people. Start from the PDF of an existing return or from last year's: your situation and records are carried over, never the amounts."
+    - listitem:
+      - text: "2"
+      - heading "Fill in" [level=3]
+      - paragraph: "Income, pension provision, health, family, deductions, assets and debts: short steps, showing the boxes already filled and those still to complete."
+    - listitem:
+      - text: "3"
+      - heading "File" [level=3]
+      - paragraph: Export the summary to copy into the official software, with your numbered supporting documents. Once the return is marked as filed, its amounts are locked and every correction is logged.
+    - listitem:
+      - text: "4"
+      - heading "Follow up" [level=3]
+      - paragraph: "Tax assessment, differences from what you declared, instalments and balance: each instalment is matched with your payments, until the file is settled."
+  - text: The status of each file
+  - list:
+    - listitem: In progress
+    - listitem: Ready to copy
+    - listitem: Filed
+    - listitem: Assessed
+    - listitem: Settled
+  - heading "Suggested from your data" [level=3]
+  - paragraph: Your transactions, insurance policies and assets feed suggestions, line by line. Documents already attached to a transaction are filed on the right line in one click.
+  - list:
+    - listitem: Salaries
+    - listitem: Investments and dividends
+    - listitem: Real estate
+    - listitem: Debts and interest
+    - listitem: Pillar 3a
+    - listitem: Insurance premiums
+    - listitem: Medical costs and reimbursements
+    - listitem: Childcare costs
+    - listitem: Donations
+    - listitem: Training
+    - listitem: Commuting
+    - listitem: Maintenance paid
+  - heading "What you take with you" [level=3]
+  - term: PDF summary
+  - definition: In the order of the form, ready to copy
+  - term: Supporting documents (ZIP)
+  - definition: Numbered documents, with a table of contents
+  - term: Spreadsheet (CSV)
+  - definition: One amount per line
+  - term: Data (JSON)
+  - definition: Full backup of the file
+  - heading "A working draft, not official software." [level=3]
+  - link "Try it in the demo":
+    - /url: /demo/planning/impots
+    - text: ""
+    - img
+  - link "See the details":
+    - /url: /fonctionnalites#impots
+  - list:
+    - listitem:
+      - heading "No tax calculated" [level=4]
+      - paragraph: Spend.Up adds up your amounts and compares them with the assessment you receive. The calculation remains the canton's.
+    - listitem:
+      - heading "Nothing is sent" [level=4]
+      - paragraph: "Nothing goes to the tax authorities: you copy the figures into the official software yourself."
+    - listitem:
+      - heading "Nothing without your consent" [level=4]
+      - paragraph: A suggestion only counts once accepted, and an expense only once its nature is confirmed.
+  - text: /\d+ Calendar/
+  - heading "Your calendar, with your finances on the right day." [level=2]
+  - paragraph: Your events and due dates in a single calendar, in day, week, month, year or list view. You choose what it shows.
+  - link "Try it in the demo":
+    - /url: /demo/calendrier
+    - text: ""
+    - img
+  - link "See the details":
+    - /url: /fonctionnalites#calendrier
+  - list:
+    - listitem:
+      - heading "Your agenda and your finances" [level=3]
+      - paragraph: Appointments, birthdays and holidays, next to your salary, rent and tax instalments.
+    - listitem:
+      - heading "Reminders at the right time" [level=3]
+      - paragraph: Before an event or a due date, and an alert when the forecast balance is not enough.
+    - listitem:
+      - heading "Together" [level=3]
+      - paragraph: Invite your friends, share a calendar or keep the family one.
+    - listitem:
+      - heading "With your other calendars" [level=3]
+      - paragraph: A subscription link for Google Calendar or Outlook, and import or export of .ics files.
+  - text: /\d+ No bank connection/
+  - heading "Spend.Up does not connect to your bank. And that is deliberate." [level=2]
+  - list:
+    - listitem:
+      - heading "No bank credentials" [level=3]
+      - paragraph: Spend.Up can neither view nor move your money.
+    - listitem:
+      - heading "You choose what comes in" [level=3]
+      - paragraph: Nothing reaches your space without your import.
+    - listitem:
+      - heading "Every bank" [level=3]
+      - paragraph: A CSV or Excel export is enough, no partnership to wait for.
+    - listitem:
+      - heading "2FA included" [level=3]
+      - paragraph: Two-factor authentication and device management for every account.
+  - text: /\d+ Available everywhere/
+  - heading "On the web, on your smartphone and on your computer." [level=2]
+  - paragraph: Your data stays in sync from one device to another.
+  - link "Download for Windows":
+    - /url: /downloads/SpendUp-Setup-x64.msi
+    - img
+    - text: ""
+  - link "Open the web app":
+    - /url: /app
+  - term: Browser
+  - definition: Chrome, Edge, Firefox, Safari
+  - term: Smartphone
+  - definition: iPhone and Android, from the browser
+  - term: Computer
+  - definition: /Windows \d+\/\d+ app · \d+-bit/
+  - text: /\d+ Try the demo/
+  - heading "Explore Spend.Up before creating an account." [level=2]
+  - paragraph: "A sample household is already filled in: accounts, transactions, budgets, recurring items and assets. You can import your own statement into it. Nothing is saved on our servers."
+  - link "Try the demo":
+    - /url: /demo
+    - text: ""
+    - img
+  - list:
+    - listitem:
+      - heading "A household already filled in" [level=3]
+      - paragraph: Sacha has accounts, transactions, friends and assets.
+    - listitem:
+      - heading "You can make changes" [level=3]
+      - paragraph: "Add an expense, a budget or a file: three PDFs at most."
+    - listitem:
+      - heading "Import your statement" [level=3]
+      - paragraph: A CSV from your bank, or our sample statement. The file is read in your browser and is never sent to our servers.
+    - listitem:
+      - heading "Nothing is kept" [level=3]
+      - paragraph: Reload the page or reset to get back to the original example.
+  - heading "Start simply. Grow at your own pace." [level=2]
+  - paragraph: "Create your space: all you need is an email address."
+  - link "Get started for free":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - paragraph: "Beta version: data may be reset during this phase."
+  - paragraph: Your whole financial life, in one place.
+  - list:
+    - listitem:
+      - link "contact@example.invalid":
+        - /url: mailto:contact@example.invalid
+        - img
+        - text: ""
+    - listitem:
+      - link "@spendupapp (Instagram, new tab)":
+        - /url: https://www.instagram.com/spendupapp/
+        - img
+        - text: ""
+        - img
+        - text: ""
+  - link "Write to us":
+    - /url: /contact
+    - text: ""
+    - img
+  - link "Spend.Up on Instagram (new tab)":
+    - /url: https://www.instagram.com/spendupapp/
+    - img
+  - navigation "Site language":
+    - button "Deutsch": DE
+    - button "Français": FR
+    - button "Italiano": IT
+    - button "English" [pressed]: EN
+  - navigation "Product":
+    - heading "Product" [level=3]
+    - link "Features":
+      - /url: /fonctionnalites
+    - link "Create an account":
+      - /url: /auth?tab=register
+    - link "Log in":
+      - /url: /auth?tab=login
+  - navigation "Spend.Up":
+    - heading "Spend.Up" [level=3]
+    - link "About":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - navigation "Legal":
+    - heading "Legal" [level=3]
+    - link "Terms of use":
+      - /url: /conditions-utilisation
+    - link "Data protection":
+      - /url: /protection-des-donnees
+    - link "Legal notice":
+      - /url: /mentions-legales
+  - paragraph: /© \d+ Spend\.Up · All rights reserved · Made in Switzerland/
+- status
+- alert

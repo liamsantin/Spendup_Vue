@@ -1,0 +1,136 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine" [expanded]
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/patrimoine
+        - listitem:
+          - link "Actifs":
+            - /url: /app/patrimoine/actifs
+        - listitem:
+          - link "Placements":
+            - /url: /app/patrimoine/placements
+        - listitem:
+          - link "Immobilier":
+            - /url: /app/patrimoine/immobilier
+        - listitem:
+          - link "Dettes":
+            - /url: /app/patrimoine/dettes
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Prêt : Avance vacances" [level=1]'
+  - button "Dettes":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections de la dette":
+    - button "Informations"
+    - button "Justificatifs"
+  - group "Montants":
+    - paragraph: Restant dû
+    - paragraph: /\d+\.\d+ CHF/
+    - paragraph: /\d+ % remboursé/
+    - paragraph: Montant initial
+    - paragraph: /\d+\.\d+ CHF/
+    - paragraph: Déjà remboursé
+    - paragraph: /\d+\.\d+ CHF/
+  - text: /Sens Je prête Contrepartie Marie Dubois Début 1 août \d+ Échéance \d+ janv\. \d+ Devise CHF Statut En cours/
+- status
+- alert
+- dialog "Avance vacances":
+  - heading "Avance vacances" [level=2]
+  - text: De l’argent prêté ou emprunté à quelqu’un hors Spend.Up
+  - button "Fermer"
+  - separator
+  - text: Annulé
+  - checkbox "Annulé"
+  - paragraph: Un prêt annulé sort des totaux et le reste.
+  - text: Sens * Sens
+  - combobox "Sens": Je prête
+  - text: Contrepartie *
+  - button "Contrepartie":
+    - text: Marie Dubois
+    - img
+  - paragraph: Une personne de vos tiers. Pour un ami ou un membre du foyer, utilisez l’onglet Entre personnes.
+  - text: Libellé
+  - textbox "Libellé":
+    - /placeholder: Ex. voiture de Marc
+    - text: Avance vacances
+  - text: Montant initial *
+  - spinbutton "Montant initial *": /\d+/
+  - text: Restant dû *
+  - spinbutton "Restant dû *": /\d+/
+  - paragraph: "/Déjà remboursé : \\d+\\.\\d+ CHF\\./"
+  - text: Début *
+  - combobox "Début": /1 août \d+/
+  - button "Vider Début"
+  - img
+  - text: Début Échéance
+  - combobox "Échéance": /\d+ janv\. \d+/
+  - button "Vider Échéance"
+  - img
+  - text: Échéance Devise Devise
+  - combobox "Devise" [disabled]: CHF
+  - paragraph: La devise est figée après la création.
+  - text: Notes
+  - textbox "Notes"
+  - separator
+  - button "Annuler"
+  - button "Enregistrer" [disabled]

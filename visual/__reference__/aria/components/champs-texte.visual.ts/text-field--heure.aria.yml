@@ -1,0 +1,1 @@
+- textbox "Heure de début": /\d+:\d+/

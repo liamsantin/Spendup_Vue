@@ -1,0 +1,301 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - navigation:
+    - link "Accueil":
+      - /url: /
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - link "Démo":
+    - /url: /demo
+  - link "Connexion":
+    - /url: /auth?tab=login
+  - link "Créer un compte":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - heading "Tout ce qu’il faut pour piloter votre vie financière." [level=1]
+  - paragraph: Du premier budget au patrimoine familial, Spend.Up relie chaque donnée pour vous donner une vision claire, en francs suisses. Sans jamais se connecter à votre banque.
+  - link "Commencer gratuitement":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - list "Sections de la page":
+    - listitem:
+      - link /\d+ Au quotidien/:
+        - /url: "#quotidien"
+    - listitem:
+      - link /\d+ Organiser/:
+        - /url: "#organiser"
+    - listitem:
+      - link /\d+ Vos documents/:
+        - /url: "#documents"
+    - listitem:
+      - link /\d+ Planifier/:
+        - /url: "#planifier"
+    - listitem:
+      - link /\d+ Patrimoine/:
+        - /url: "#patrimoine"
+    - listitem:
+      - link /\d+ Impôts/:
+        - /url: "#impots"
+    - listitem:
+      - link /\d+ Calendrier/:
+        - /url: "#calendrier"
+    - listitem:
+      - link /\d+ Partager/:
+        - /url: "#partager"
+    - listitem:
+      - link /\d+ Pour vos proches/:
+        - /url: "#proches"
+    - listitem:
+      - link /\d+ Sécurité/:
+        - /url: "#securite"
+  - img "Comptes, cartes, TWINT, relevés, justificatifs, abonnements, salaire et patrimoine réunis dans Spend.Up": /Compte courant \d+ \d+\.\d+ CHF Carte de crédit •••• \d+ TWINT − \d+\.\d+ CHF Abonnement \d+\.\d+ CHF \/ mois Justificatif facture-mai\.pdf Salaire \+ 6 \d+\.\d+ CHF Relevé importé releve\.csv · \d+ lignes Patrimoine Immobilier · Placements Spend\.Up Patrimoine net \d+ \d+ CHF/
+  - text: /\d+ Au quotidien/
+  - heading "Comprenez chaque mouvement de votre argent." [level=2]
+  - paragraph: "Importez les relevés de votre e-banking : Spend.Up les lit, vous les relisez, puis tout est classé. Banques, cartes, TWINT et espèces se retrouvent dans une seule vue."
+  - figure:
+    - img "Liste des transactions Spend.Up avec compte, catégorie, contrepartie et montant"
+  - list:
+    - listitem:
+      - heading "Tous vos comptes" [level=3]
+      - paragraph: Comptes bancaires, cartes, TWINT et espèces, en francs suisses, en euros, en dollars ou en livres.
+    - listitem:
+      - heading "Imports de relevés" [level=3]
+      - paragraph: Fichiers CSV, Excel ou PDF. Vous associez les colonnes une fois et les gardez comme modèle pour votre banque.
+    - listitem:
+      - heading "Relecture avant validation" [level=3]
+      - paragraph: Chaque ligne importée se vérifie et se corrige avant d’entrer dans vos comptes. Une ligne déjà importée est signalée.
+    - listitem:
+      - heading "Reconnaissance qui apprend" [level=3]
+      - paragraph: Tiers et moyens de paiement sont retrouvés automatiquement, grâce aux corrections que vous avez déjà faites.
+  - text: /\d+ Organiser/
+  - heading "Des données propres, classées, fiables." [level=2]
+  - paragraph: Catégories, étiquettes et tiers donnent à chaque opération sa place. Vos justificatifs restent rangés à côté.
+  - figure:
+    - 'img "Arbre des catégories Spend.Up : alimentation, logement, loisirs, salaire, santé"'
+  - list:
+    - listitem:
+      - heading "Catégories" [level=3]
+      - paragraph: Votre propre arbre de catégories, pour les dépenses comme pour les revenus.
+    - listitem:
+      - heading "Étiquettes" [level=3]
+      - paragraph: "Un projet, un voyage, une personne : des repères qui traversent les catégories."
+    - listitem:
+      - heading "Tiers" [level=3]
+      - paragraph: Employeur, commerces, administrations et proches, avec leurs coordonnées.
+    - listitem:
+      - heading "Justificatifs PDF" [level=3]
+      - paragraph: Factures, reçus et contrats joints à vos opérations, toujours sous la main.
+  - text: /\d+ Vos documents/
+  - heading "Un document suisse déposé remplit le formulaire." [level=2]
+  - paragraph: "Photographiez ou déposez une facture, une police ou un certificat : Spend.Up propose les valeurs, montre d’où elles viennent, et vous validez. La lecture se fait sur votre appareil, rien n’est envoyé pour être lu."
+  - list:
+    - listitem:
+      - heading "QR-facture" [level=3]
+      - paragraph: "Le QR code du bulletin, en photo, en PDF ou en capture d’écran : créancier, IBAN, montant, référence et échéance, prêts à payer dans votre e-banking. Le paiement se retrouve ensuite à l’import grâce à sa référence."
+    - listitem:
+      - heading "Tickets et justificatifs" [level=3]
+      - paragraph: Total, date, commerçant et moyen de paiement lus sur le ticket, avec une ventilation proposée selon ses lignes.
+    - listitem:
+      - heading "Documents suisses" [level=3]
+      - paragraph: Polices et LAMal, décomptes de prestations, certificats de salaire, LPP et 3a, estimation AVS, bail, avis de hausse, contrats de prêt et avis de bourse.
+    - listitem:
+      - heading "Relevés en PDF" [level=3]
+      - paragraph: Un relevé de compte ou de carte en PDF devient des lignes d’import, relues comme un CSV. Seules les opérations validées sont envoyées, jamais le PDF.
+    - listitem:
+      - heading "Prise de vue guidée" [level=3]
+      - paragraph: Bords du document repérés, page redressée, plusieurs pages réunies en un PDF. Sur Windows, l’application utilise le moteur de lecture du système.
+    - listitem:
+      - heading "Vos fichiers, retrouvés" [level=3]
+      - paragraph: Type de document reconnu au dépôt, nom et rattachement proposés, recherche dans le contenu. Le texte lu reste sur votre appareil.
+  - text: /\d+ Planifier/
+  - heading "Donnez une direction à votre budget." [level=2]
+  - paragraph: "Passez du suivi à l’anticipation : des limites claires, des projets chiffrés et les échéances à venir sous les yeux."
+  - figure:
+    - 'img "Budgets Spend.Up : alimentation et budget mensuel avec progression"'
+  - list:
+    - listitem:
+      - heading "Budgets mensuels" [level=3]
+      - paragraph: Une enveloppe par catégorie, avec ce qu’il reste à dépenser. Une alerte vous prévient avant le dépassement.
+    - listitem:
+      - heading "Objectifs d’épargne" [level=3]
+      - paragraph: "Vacances, fonds d’urgence ou achat important : suivez vos progrès vers chaque projet."
+    - listitem:
+      - heading "Revenus et charges récurrents" [level=3]
+      - paragraph: Salaire, loyer, crédits et abonnements, avec leurs prochaines échéances.
+    - listitem:
+      - heading "Dans le calendrier" [level=3]
+      - paragraph: Budgets, objectifs et échéances apparaissent aussi au bon jour dans votre calendrier.
+  - text: /\d+ Patrimoine/
+  - heading "Pilotez votre patrimoine dans son ensemble." [level=2]
+  - paragraph: Ce que vous possédez, ce que vous devez et ce que vous préparez, réunis dans un patrimoine net toujours à jour.
+  - list:
+    - listitem:
+      - heading "Immobilier" [level=3]
+      - paragraph: Vos biens, leurs hypothèques et les loyers perçus.
+    - listitem:
+      - heading "Placements et crypto" [level=3]
+      - paragraph: Portefeuilles, positions, opérations et dividendes.
+    - listitem:
+      - heading "Véhicules et objets de valeur" [level=3]
+      - paragraph: Ce qui compte dans votre patrimoine, avec sa valeur au fil du temps.
+    - listitem:
+      - heading "Dettes et prêts" [level=3]
+      - paragraph: Crédits, prêts entre particuliers et remboursements, jusqu’au solde.
+  - text: /\d+ Impôts/
+  - heading "Préparez votre déclaration, sans repartir de zéro." [level=2]
+  - paragraph: Spend.Up prépare un brouillon par année et par canton, que vous recopiez ensuite dans la déclaration officielle. Seuls les montants que vous validez y figurent.
+  - list:
+    - listitem:
+      - heading "Une déclaration par année" [level=3]
+      - paragraph: "/Les \\d+ cantons, une ou deux personnes, et un statut : en cours, prête à recopier ou archivée\\./"
+    - listitem:
+      - heading "Étapes guidées" [level=3]
+      - paragraph: Situation, revenus, déductions, fortune et dettes, avec les cases remplies et celles qu’il reste à compléter.
+    - listitem:
+      - heading "Propositions tirées de vos données" [level=3]
+      - paragraph: Salaires, placements, immeubles et dettes déjà dans Spend.Up sont proposés. Rien n’est repris sans votre accord.
+    - listitem:
+      - heading "Fiches, pièces et PDF" [level=3]
+      - paragraph: /Emplois, enfants, immeubles et établissements en fiches, justificatifs joints, relevé eCH-\d+ importé, brouillon exporté en PDF\./
+  - text: /\d+ Calendrier/
+  - heading "Votre agenda et vos finances, au même endroit." [level=2]
+  - paragraph: Rendez-vous, anniversaires et vacances à côté du salaire et du loyer, en vue jour, semaine, mois, année ou liste. Vous choisissez ce qui s’affiche, source par source.
+  - list:
+    - listitem:
+      - heading "Événements et répétitions" [level=3]
+      - paragraph: Une heure, une journée ou plusieurs jours, répétés chaque semaine, chaque mois ou à votre rythme. Glissez-déposez pour déplacer.
+    - listitem:
+      - heading "Vos finances au bon jour" [level=3]
+      - paragraph: Revenus et charges récurrents, acomptes d’impôts, contrats, dettes, objectifs et budgets, avec le solde prévu du mois.
+    - listitem:
+      - heading "Rappels" [level=3]
+      - paragraph: Dans l’application ou par e-mail, avant un événement ou une échéance. Une alerte vous prévient si le solde prévu ne suffit pas.
+    - listitem:
+      - heading "Un budget par événement" [level=3]
+      - paragraph: "Vacances ou mariage : budget prévu et réel, postes, dépenses rattachées, frais partagés entre participants et bilan PDF."
+    - listitem:
+      - heading "À plusieurs" [level=3]
+      - paragraph: Invitez vos amis et suivez leurs réponses, partagez un calendrier en lecture ou en modification, tenez celui de la famille.
+    - listitem:
+      - heading "Avec vos autres agendas" [level=3]
+      - paragraph: Un lien d’abonnement pour Google Agenda ou Outlook, montants masqués si vous le souhaitez, et l’import ou l’export de fichiers .ics.
+  - text: /\d+ Partager/
+  - heading "Gérez ensemble, sans tout mélanger." [level=2]
+  - paragraph: "Couple, famille ou colocation : partagez ce qui est commun, et gardez le reste pour vous."
+  - list:
+    - listitem:
+      - heading "Amis" [level=3]
+      - paragraph: Ajoutez vos proches et choisissez qui peut vous trouver et vous envoyer une demande.
+    - listitem:
+      - heading "Comptes partagés" [level=3]
+      - paragraph: En lecture seule ou en modification, au choix. Vous décidez des champs visibles, l’IBAN compris.
+    - listitem:
+      - heading "Dépenses entre amis" [level=3]
+      - paragraph: Qui a avancé quoi, qui doit combien à qui, et les remboursements jusqu’au solde.
+    - listitem:
+      - heading "Foyer" [level=3]
+      - paragraph: Jusqu’à 5 personnes, par invitation, lien ou QR code. Calendriers Famille et agendas partagés ; chacun garde son espace.
+  - text: /\d+ Pour vos proches/
+  - heading "Ce que vos proches devront retrouver, déjà rassemblé." [level=2]
+  - paragraph: "Un dossier qui dit où est quoi et quoi faire, en cas de décès ou d’incapacité. Il ne remplace ni un testament ni un mandat pour cause d’inaptitude : il dit où ils se trouvent."
+  - list:
+    - listitem:
+      - heading "Pré-rempli par vos données" [level=3]
+      - paragraph: Comptes, polices, prévoyance, dettes et contrats déjà dans Spend.Up sont proposés. Vous ajoutez où sont les originaux, qui prévenir et vos consignes.
+    - listitem:
+      - heading "Chiffré, sans mot de passe" [level=3]
+      - paragraph: Le dossier est chiffré dans votre navigateur. Il ne contient jamais de mot de passe ni de code.
+    - listitem:
+      - heading "Toujours à jour" [level=3]
+      - paragraph: Ce qui a changé depuis votre dernière revue est signalé, et une revue vous est rappelée chaque année.
+    - listitem:
+      - heading "À imprimer, à confier" [level=3]
+      - paragraph: Un document daté, généré sur votre appareil, avec la liste des premiers jours et un kit de récupération du Coffre. Vous désignez aussi vos proches de confiance.
+  - text: /\d+ Sécurité/
+  - heading "Protégé par défaut. Contrôlé par vous." [level=2]
+  - paragraph: Spend.Up n’a aucun accès à vos comptes bancaires. La sécurité est incluse par défaut, pour tout le monde.
+  - link "Protection des données":
+    - /url: /protection-des-donnees
+    - text: ""
+    - img
+  - figure:
+    - 'img "Paramètres de sécurité Spend.Up : authentification à deux facteurs et appareils connectés"'
+  - list:
+    - listitem:
+      - heading "Aucun identifiant bancaire" [level=3]
+      - paragraph: Rien n’entre dans votre espace sans votre import.
+    - listitem:
+      - heading "Chiffré dans votre navigateur" [level=3]
+      - paragraph: Vos IBAN et numéros sont illisibles pour tout le monde, même pour nous.
+    - listitem:
+      - heading "Double authentification" [level=3]
+      - paragraph: Un code en plus du mot de passe, et la liste de vos appareils connectés.
+    - listitem:
+      - heading "Hébergé en Suisse" [level=3]
+      - paragraph: Chez Infomaniak, sous la loi suisse sur la protection des données.
+  - heading "Découvrez une autre façon de gérer vos finances." [level=2]
+  - paragraph: Il ne vous faut qu’une adresse e-mail.
+  - link "Créer mon espace":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - paragraph: Toute votre vie financière, au même endroit.
+  - list:
+    - listitem:
+      - link "contact@example.invalid":
+        - /url: mailto:contact@example.invalid
+        - img
+        - text: ""
+    - listitem:
+      - link "@spendupapp (Instagram, nouvel onglet)":
+        - /url: https://www.instagram.com/spendupapp/
+        - img
+        - text: ""
+        - img
+        - text: ""
+  - link "Nous écrire":
+    - /url: /contact
+    - text: ""
+    - img
+  - link "Spend.Up sur Instagram (nouvel onglet)":
+    - /url: https://www.instagram.com/spendupapp/
+    - img
+  - navigation "Langue du site":
+    - button "Deutsch": DE
+    - button "Français" [pressed]: FR
+    - button "Italiano": IT
+    - button "English": EN
+  - navigation "Produit":
+    - heading "Produit" [level=3]
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "Créer un compte":
+      - /url: /auth?tab=register
+    - link "Se connecter":
+      - /url: /auth?tab=login
+  - navigation "Spend.Up":
+    - heading "Spend.Up" [level=3]
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - navigation "Légal":
+    - heading "Légal" [level=3]
+    - link "Conditions d’utilisation":
+      - /url: /conditions-utilisation
+    - link "Protection des données":
+      - /url: /protection-des-donnees
+    - link "Mentions légales":
+      - /url: /mentions-legales
+  - paragraph: /© \d+ Spend\.Up · Tous droits réservés · Développé en Suisse/
+- status
+- alert

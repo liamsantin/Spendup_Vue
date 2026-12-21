@@ -13,6 +13,7 @@ import { useCantonItems } from '@/features/tax/cantons';
 import TaxIdentityFields from '@/features/tax/components/TaxIdentityFields.vue';
 import { cleanIdentity, emptyIdentity } from '@/features/tax/identity';
 import type { TaxIdentity } from '@/features/tax/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 export interface TaxCreatePayload {
     year: number;
@@ -119,7 +120,7 @@ function submit() {
             <div class="tax-form__row">
                 <label class="tax-form__label" for="tax-create-name">{{ t('taxPage.name') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="tax-create-name"
                         v-model="name"
                         color="primary"
@@ -133,7 +134,7 @@ function submit() {
             <div class="tax-form__row">
                 <label class="tax-form__label" for="tax-create-year">{{ t('taxPage.year') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="tax-create-year"
                         v-model.number="year"
                         type="number"

@@ -37,5 +37,6 @@ Thumbs.db
 test-results/
 playwright-report/
 
-# Banc visuel : références (images) régénérables, build et sorties par port
-visual/__reference__/
+# Banc visuel : images de référence (propres à la machine, régénérées sur chaque PC depuis le commit Vuetify),
+# build et sorties par port. Les instantanés texte (ARIA, styles, axe) sont versionnés (décidé le 2026-12-18).
+visual/__reference__/**/*.png

@@ -1,0 +1,5 @@
+- text: Fichier reçu
+- combobox:
+  - text: /Décision de taxation \d+\.pdf/
+  - combobox "Fichier reçu": /Décision de taxation \d+\.pdf/
+  - button "Vider"

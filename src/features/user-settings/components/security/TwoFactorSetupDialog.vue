@@ -8,6 +8,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppCheckbox from '@/components/shared/checkbox/AppCheckbox.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import OtpDigitsInput from '@/components/auth/OtpDigitsInput.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -155,7 +156,7 @@ async function enable(submittedCode?: string) {
 
             <label class="two-factor-setup__label" for="two-factor-secret">{{ t('security.setupDialog.secretLabel') }}</label>
             <div class="two-factor-setup__secret">
-                <v-text-field
+                <AppTextField
                     id="two-factor-secret"
                     :model-value="setup.secret"
                     variant="outlined"

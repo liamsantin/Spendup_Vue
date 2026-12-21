@@ -1,0 +1,3 @@
+- text: Enfant concerné
+- textbox "Enfant concerné" [disabled]:
+  - /placeholder: Prénom de l’enfant gardé

@@ -1,0 +1,175 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau" [expanded]
+        - list:
+          - listitem:
+            - link "Amis":
+              - /url: /app/friends
+          - listitem:
+            - link "Échanges":
+              - /url: /app/echanges
+          - listitem:
+            - link "Foyer":
+              - /url: /app/foyer
+          - listitem:
+            - link "Partages":
+              - /url: /app/partages
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - button "Retour":
+    - img
+  - img "marc"
+  - paragraph: marc Ami Foyer
+  - paragraph:
+    - link /Vous doit \d+\.\d+ CHF/:
+      - /url: /app/patrimoine/dettes/amis
+    - link "Aucun partage":
+      - /url: /app/partages
+  - paragraph: /Les échanges s’effacent après \d+ jours\./
+  - text: /Samedi \d+ décembre/
+  - article:
+    - paragraph:
+      - img
+      - text: marc vous a envoyé un résultat.
+    - paragraph: Intérêts composés · 3e pilier
+    - term: Total versé
+    - definition: /\d+ \d+ CHF/
+    - term: Capital final
+    - definition: /\d+ \d+ CHF/
+    - group: Paramètres
+    - link "Refaire le calcul":
+      - /url: /app/planning/interets-composes
+    - paragraph: /Ce que donne mon 3e pilier sur \d+ ans\./
+    - time: /\d+:\d+/
+    - group "Répondre":
+      - button "Reçu"
+      - button "Merci"
+      - button "Je m’en occupe"
+  - text: /Dimanche \d+ décembre/
+  - article:
+    - paragraph:
+      - img
+      - text: marc vous a envoyé un fichier.
+    - paragraph: /ticket-restaurant\.pdf · PDF · \d+ o/
+    - paragraph: Le ticket du resto, pour tes comptes.
+    - button "Aperçu"
+    - button "Accepter"
+    - button "Refuser"
+    - time: /\d+:\d+/
+  - article:
+    - paragraph:
+      - img
+      - text: marc vous a envoyé un modèle de budget.
+    - list:
+      - listitem:
+        - strong: Courses
+        - text: /\d+\.\d+ CHF · Mensuel · Courses/
+      - listitem:
+        - strong: Sport
+        - text: /\d+\.\d+ CHF · Mensuel · Loisirs › Sport/
+    - paragraph: Mes budgets du mois, si ça peut t’aider.
+    - button "Revoir et accepter"
+    - button "Refuser"
+    - time: /\d+:\d+/
+  - text: /Lundi \d+ décembre/
+  - article:
+    - paragraph:
+      - img
+      - text: /marc dit vous avoir remboursé \d+\.\d+ CHF \(Restaurant\)\./
+    - time: /\d+:\d+/
+    - group "Répondre":
+      - button "Reçu"
+      - button "Merci"
+      - button "Je m’en occupe"
+  - group "Quoi envoyer":
+    - button "Un fichier":
+      - img
+    - button "Une dépense à partager":
+      - img
+    - button "Une charge récurrente":
+      - img
+    - button "Une fiche tiers":
+      - img
+    - button "Des catégories":
+      - img
+  - button "Envoyer quelque chose à marc…"
+  - button "Envoyer":
+    - img
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Envoyer un fichier":
+  - heading "Envoyer un fichier" [level=2]
+  - button "Fermer"
+  - separator
+  - paragraph: À marc
+  - radiogroup "Quoi envoyer":
+    - radio "Un fichier" [checked]
+    - radio "Une fiche tiers"
+    - radio "Des catégories"
+    - radio "Des budgets"
+    - radio "Un modèle d’import"
+    - radio "Des règles"
+    - radio "Une charge récurrente"
+    - radio "Une dépense à partager"
+    - radio "Un objectif d’épargne"
+    - radio "Des tags"
+    - radio "Un modèle de contrat"
+  - combobox "Fichier"
+  - paragraph: Aucun fichier à envoyer. Les fichiers du Coffre et ceux gardés sur l’appareil ne partent pas.
+  - text: Note (facultative)
+  - textbox "Note (facultative)"
+  - alert
+  - paragraph: Une copie sera remise. Vous ne pourrez pas la reprendre une fois acceptée.
+  - separator
+  - button "Annuler"
+  - button "Envoyer" [disabled]

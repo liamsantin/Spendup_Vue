@@ -21,6 +21,8 @@ import {
     isSharedDebtOverdue
 } from '@/features/shared-debts/format';
 import type { SharedDebt } from '@/features/shared-debts/types';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = defineProps<{
     sharedDebt: SharedDebt;
@@ -102,13 +104,13 @@ function onActivate(event: MouseEvent) {
         <span class="shared-debt-row__status" :class="{ 'su-over': overdue }">{{ statusText }}</span>
         <span class="su-person__amount shared-debt-row__amount" :class="amountTone">{{ amountText }}</span>
         <span v-if="hasMenu" class="su-person__actions" @click.stop>
-            <v-menu location="bottom end" :offset="4">
+            <AppMenu location="bottom end" :offset="4">
                 <template #activator="{ props: menuProps }">
                     <button v-bind="menuProps" type="button" class="su-orb" :disabled="acting" :aria-label="t('common.more')">
                         <DotsIcon :size="18" stroke-width="1.75" />
                     </button>
                 </template>
-                <v-sheet class="su-menu shared-debt-menu">
+                <AppSheet class="su-menu shared-debt-menu">
                     <button v-if="showSettle" type="button" class="su-menu-item" :disabled="acting" @click="emit('settle', sharedDebt)">
                         <span class="su-menu-item__icon"><CashIcon :size="18" stroke-width="1.6" /></span>
                         <span class="su-menu-item__title">{{ t('sharedDebtsPage.actions.settle') }}</span>
@@ -131,8 +133,8 @@ function onActivate(event: MouseEvent) {
                         <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
                         <span class="su-menu-item__title">{{ t('sharedDebtsPage.actions.delete') }}</span>
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
         </span>
     </article>
 </template>

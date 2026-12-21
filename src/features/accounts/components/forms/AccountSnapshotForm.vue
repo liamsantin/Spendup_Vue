@@ -11,6 +11,7 @@ import { useI18n } from 'vue-i18n';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { useTodayYmd } from '@/utils/helpers/today';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 export type AccountSnapshotFormFields = {
     balance: number;
@@ -39,7 +40,7 @@ const snapshotAtModel = computed({
 
 <template>
     <div>
-        <v-text-field
+        <AppTextField
             v-model.number="form.balance"
             :label="t('comptesPage.snapshots.fields.balance')"
             type="number"
@@ -61,7 +62,7 @@ const snapshotAtModel = computed({
                 :clearable="false"
             />
         </div>
-        <v-text-field
+        <AppTextField
             v-model="form.note"
             :label="t('comptesPage.snapshots.fields.note')"
             variant="outlined"

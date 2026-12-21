@@ -6,6 +6,8 @@ import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton.vue';
+import AppLabel from '@/components/shared/label/AppLabel.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 defineProps<{
     open: boolean;
@@ -45,10 +47,10 @@ const { t } = useI18n();
             <AppAlert v-if="error" type="error" class="mb-3" closable @dismiss="emit('update:error', null)">
                 {{ error }}
             </AppAlert>
-            <v-label class="mb-1 font-weight-medium">{{
+            <AppLabel class="mb-1 font-weight-medium">{{
                 currentEmail ? t('accounts.emailModal.fields.newEmail') : t('accounts.emailModal.fields.email')
-            }}</v-label>
-            <v-text-field
+            }}</AppLabel>
+            <AppTextField
                 :model-value="emailDraft"
                 color="primary"
                 variant="outlined"
@@ -61,8 +63,8 @@ const { t } = useI18n();
                 @update:model-value="emit('update:emailDraft', $event)"
             />
             <template v-if="showEmailPassword">
-                <v-label class="mb-1 font-weight-medium">{{ t('accounts.emailModal.fields.currentPassword') }}</v-label>
-                <v-text-field
+                <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.emailModal.fields.currentPassword') }}</AppLabel>
+                <AppTextField
                     :model-value="emailCurrentPassword"
                     color="primary"
                     variant="outlined"

@@ -47,6 +47,8 @@ import {
     type ImportLineSort,
     type ImportLineStatus
 } from '@/features/imports/types';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 type BulkShortcut = { key: string; label: string; count: number; payload: BulkUpdateImportLinesPayload; confirm?: string };
 
@@ -308,7 +310,7 @@ function confirmBulk() {
                         <AppSortChoices v-model="sortModel" :groups="sortGroups" :label="t('importsPage.lines.sort.label')" />
                     </div>
                 </AppDropdownFilter>
-                <v-menu v-model="bulkMenuOpen" location="bottom start" :offset="8">
+                <AppMenu v-model="bulkMenuOpen" location="bottom start" :offset="8">
                     <template #activator="{ props: menuProps }">
                         <button
                             type="button"
@@ -322,7 +324,7 @@ function confirmBulk() {
                             <ChevronDownIcon :size="14" stroke-width="1.8" />
                         </button>
                     </template>
-                    <v-sheet elevation="0" class="su-menu import-review__bulk-menu">
+                    <AppSheet elevation="0" class="su-menu import-review__bulk-menu">
                         <button
                             v-for="shortcut in bulkShortcuts"
                             :key="shortcut.key"
@@ -334,8 +336,8 @@ function confirmBulk() {
                             {{ shortcut.label }}
                         </button>
                         <p class="import-review__bulk-hint">{{ t('importsPage.bulk.sameLabelHint') }}</p>
-                    </v-sheet>
-                </v-menu>
+                    </AppSheet>
+                </AppMenu>
             </template>
             <template #bar>
                 <AppBoardSearch

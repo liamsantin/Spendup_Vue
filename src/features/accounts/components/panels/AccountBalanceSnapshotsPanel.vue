@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { PlusIcon, Receipt2Icon } from 'vue-tabler-icons';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import type { PerfectScrollbarExpose } from 'vue3-perfect-scrollbar';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppAccordion from '@/components/shared/accordion/AppAccordion.vue';
@@ -24,7 +24,7 @@ const props = defineProps<{
 }>();
 
 const { t, locale } = useI18n();
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 const store = useAccountsStore();
 const auth = useAuthStore();
 const settings = useUserSettingsStore();

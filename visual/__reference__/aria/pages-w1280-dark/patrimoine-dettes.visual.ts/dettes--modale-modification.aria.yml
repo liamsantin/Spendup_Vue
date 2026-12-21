@@ -1,0 +1,139 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine" [expanded]
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/patrimoine
+        - listitem:
+          - link "Actifs":
+            - /url: /app/patrimoine/actifs
+        - listitem:
+          - link "Placements":
+            - /url: /app/patrimoine/placements
+        - listitem:
+          - link "Immobilier":
+            - /url: /app/patrimoine/immobilier
+        - listitem:
+          - link "Dettes":
+            - /url: /app/patrimoine/dettes
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Dette : Hypothèque Lausanne" [level=1]'
+  - button "Dettes":
+    - img
+    - text: ""
+  - button "Mettre à jour le restant":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections de la dette":
+    - button "Informations"
+    - button "Justificatifs"
+  - button "Ajouter":
+    - img
+    - text: ""
+  - paragraph: /PDF ou photo, \d+ maximum\. Détacher ne supprime pas le fichier de votre bibliothèque\./
+  - paragraph: Aucun justificatif.
+- status
+- alert
+- dialog "Hypothèque Lausanne":
+  - heading "Hypothèque Lausanne" [level=2]
+  - text: Crédit, hypothèque, leasing, carte ou dette envers un prêteur
+  - button "Fermer"
+  - separator
+  - text: Annulé
+  - checkbox "Annulé"
+  - paragraph: Un passif annulé sort du patrimoine net et le reste.
+  - text: Nom *
+  - textbox "Nom *": Hypothèque Lausanne
+  - text: Type * Type
+  - combobox "Type": Hypothèque
+  - text: Prêteur
+  - button "Prêteur":
+    - text: UBS
+    - img
+  - paragraph: Banque ou prêteur, parmi vos tiers.
+  - text: Montant initial *
+  - spinbutton "Montant initial *": /\d+/
+  - text: Restant dû *
+  - spinbutton "Restant dû *": /\d+/
+  - paragraph: "/Déjà remboursé : \\d+’\\d+\\.\\d+ CHF\\./"
+  - text: Taux annuel
+  - spinbutton "Taux annuel": /\d+\.\d+/
+  - text: "% Début"
+  - combobox "Début": /1 mai \d+/
+  - button "Vider Début"
+  - img
+  - text: Début Fin prévue
+  - combobox "Fin prévue": /1 mai \d+/
+  - button "Vider Fin prévue"
+  - img
+  - text: Fin prévue Actif financé Actif financé
+  - combobox "Actif financé": Appartement Lausanne · Immobilier
+  - paragraph: Le bien ou le véhicule financé, pour sa synthèse.
+  - text: Mensualité
+  - combobox "Mensualité": Aucune charge récurrente
+  - paragraph: La charge récurrente qui rembourse ce passif. Chaque échéance payée diminue le restant dû.
+  - text: Devise Devise
+  - combobox "Devise" [disabled]: CHF
+  - paragraph: La devise est figée après la création.
+  - separator
+  - button "Annuler"
+  - button "Enregistrer" [disabled]

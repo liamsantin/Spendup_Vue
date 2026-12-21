@@ -1,0 +1,2 @@
+- spinbutton "Solde initial": /\d+\.\d+/
+- text: CHF

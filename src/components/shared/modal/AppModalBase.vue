@@ -13,7 +13,7 @@ defineOptions({ name: 'AppModalBase' });
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { XIcon } from 'vue-tabler-icons';
 import { useI18n } from 'vue-i18n';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import type { PerfectScrollbarExpose } from 'vue3-perfect-scrollbar';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 
@@ -24,7 +24,7 @@ const { t } = useI18n();
 // Nom et description de la boîte de dialogue (WCAG 4.1.2) : `role="dialog"` est posé par v-dialog.
 const titleId = useId();
 const subtitleId = `${titleId}-subtitle`;
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 
 const props = withDefaults(
     defineProps<{

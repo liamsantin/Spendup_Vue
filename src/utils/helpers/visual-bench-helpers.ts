@@ -13,14 +13,32 @@ export const VISUAL_BENCH_STORAGE_KEY = 'spendup-visual-bench';
 
 export type VisualBenchSettings = Partial<Pick<UserSettings, 'themeActive' | 'themeColor' | 'themeDarkColor' | 'locale'>>;
 
-/** Réglages d'affichage imposés par le test (thème, langue) ; vide hors banc ou sans réglage posé. */
-export function visualBenchSettings(): VisualBenchSettings {
-    if (!VISUAL_BENCH || typeof localStorage === 'undefined') return {};
+interface VisualBenchStorage {
+    settings?: VisualBenchSettings;
+    /** Jeux de données demandés par le test (option `benchData` du banc). */
+    data?: unknown;
+}
+
+function readStorage(): VisualBenchStorage | null {
+    if (!VISUAL_BENCH || typeof localStorage === 'undefined') return null;
     try {
         const raw = localStorage.getItem(VISUAL_BENCH_STORAGE_KEY);
-        const parsed = raw ? (JSON.parse(raw) as { settings?: VisualBenchSettings }) : null;
-        return parsed?.settings ?? {};
+        return raw ? (JSON.parse(raw) as VisualBenchStorage) : null;
     } catch {
-        return {};
+        return null;
     }
+}
+
+/** Réglages d'affichage imposés par le test (thème, langue) ; vide hors banc ou sans réglage posé. */
+export function visualBenchSettings(): VisualBenchSettings {
+    return readStorage()?.settings ?? {};
+}
+
+/**
+ * Jeux de données du banc demandés par le test : réponses simulées qui remplacent celles que la démo donne déjà
+ * (`BenchRoute.replaces`). Vide hors banc ou sans demande.
+ */
+export function visualBenchData(): string[] {
+    const data = readStorage()?.data;
+    return Array.isArray(data) ? data.filter((name): name is string => typeof name === 'string') : [];
 }

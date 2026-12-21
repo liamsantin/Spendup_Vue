@@ -35,6 +35,7 @@ import { getErrorMessage } from '@/utils/errors/app-error';
 import { vAnnounce } from '@/app/a11y/announcer';
 import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
 import type { ExchangeToolLine } from '@/features/exchanges/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -324,7 +325,7 @@ onMounted(() => {
                 <div class="compound__grid">
                     <div class="su-field">
                         <label for="compound-initial" class="su-field__label">{{ t('compoundInterest.initialLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="compound-initial"
                             v-model="initialText"
                             inputmode="decimal"
@@ -336,7 +337,7 @@ onMounted(() => {
                     </div>
                     <div class="su-field">
                         <label for="compound-contribution" class="su-field__label">{{ t('compoundInterest.contributionLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="compound-contribution"
                             v-model="contributionText"
                             inputmode="decimal"
@@ -356,7 +357,7 @@ onMounted(() => {
                     </div>
                     <div class="su-field">
                         <label for="compound-rate" class="su-field__label">{{ t('compoundInterest.rateLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="compound-rate"
                             v-model="rateText"
                             inputmode="decimal"
@@ -369,7 +370,7 @@ onMounted(() => {
                     </div>
                     <div class="su-field">
                         <label for="compound-years" class="su-field__label">{{ t('compoundInterest.yearsLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="compound-years"
                             v-model="yearsText"
                             inputmode="numeric"
@@ -384,7 +385,7 @@ onMounted(() => {
                 <h3 class="compound__subhead">{{ t('compoundInterest.goalTitle') }}</h3>
                 <div class="su-field compound__field">
                     <label for="compound-target" class="su-field__label">{{ t('compoundInterest.goalLabel') }}</label>
-                    <v-text-field
+                    <AppTextField
                         id="compound-target"
                         v-model="targetText"
                         inputmode="decimal"
@@ -411,7 +412,7 @@ onMounted(() => {
                 <div class="compound__grid">
                     <div class="su-field">
                         <label for="compound-fee" class="su-field__label">{{ t('compoundInterest.feeLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="compound-fee"
                             v-model="feeText"
                             inputmode="decimal"
@@ -424,7 +425,7 @@ onMounted(() => {
                     </div>
                     <div class="su-field">
                         <label for="compound-inflation" class="su-field__label">{{ t('compoundInterest.inflationLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="compound-inflation"
                             v-model="inflationText"
                             inputmode="decimal"
@@ -437,7 +438,7 @@ onMounted(() => {
                     </div>
                     <div class="su-field">
                         <label for="compound-growth" class="su-field__label">{{ t('compoundInterest.growthLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="compound-growth"
                             v-model="growthText"
                             inputmode="decimal"
@@ -573,7 +574,7 @@ onMounted(() => {
                 </header>
                 <div class="su-field compound__field">
                     <label for="compound-name" class="su-field__label">{{ t('compoundInterest.nameLabel') }}</label>
-                    <v-text-field
+                    <AppTextField
                         id="compound-name"
                         v-model="name"
                         color="primary"

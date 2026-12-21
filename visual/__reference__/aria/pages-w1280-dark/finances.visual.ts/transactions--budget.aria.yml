@@ -1,0 +1,129 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances" [expanded]
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+      - list:
+        - listitem:
+          - link "Mon mois":
+            - /url: /app/finances/mois
+        - listitem:
+          - link "Transactions":
+            - /url: /app/finances/transactions
+        - listitem:
+          - link "Comptes":
+            - /url: /app/finances/comptes
+        - listitem:
+          - link "Moyens de paiement":
+            - /url: /app/finances/moyens-de-paiement
+        - listitem:
+          - link "Banques":
+            - /url: /app/finances/banques
+        - listitem:
+          - link "Import":
+            - /url: /app/finances/imports
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Transactions du budget : Courses" [level=1]'
+  - paragraph: /Décembre \d+ · 1 opération/
+  - img
+  - searchbox "Rechercher"
+  - button "Filtre · 1"
+  - button "Période"
+  - button "Montant"
+  - button "Trier"
+  - button "Repérer les virements internes":
+    - img
+    - text: ""
+  - button "Exporter":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - region "Enveloppe du budget":
+    - paragraph: Courses
+    - paragraph: /1 déc\. \d+ → \d+ déc\. \d+/
+    - button "Quitter le budget":
+      - img
+    - tablist "Transactions de l’enveloppe":
+      - tab "Dans le budget" [selected]
+      - tab "Hors budget"
+  - paragraph: Revenus
+  - paragraph: /\d+\.\d+ CHF/
+  - paragraph: 0 opération
+  - paragraph: Achats
+  - paragraph: /−\d+\.\d+ CHF/
+  - paragraph: 1 opération
+  - paragraph: Solde net
+  - paragraph: /−\d+\.\d+ CHF/
+  - paragraph: 1 opération
+  - paragraph: "5"
+  - paragraph: Samedi
+  - paragraph: 1 opération
+  - paragraph: /−\d+\.\d+ CHF/
+  - paragraph: Migros
+  - paragraph: Compte courant · Migros Courses
+  - button "Retirer du budget":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Supermarché −\d+\.\d+ CHF/
+- status
+- alert

@@ -13,6 +13,7 @@ import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { todayUtcYmd } from '@/features/payment-methods/format';
 import { PAYMENT_METHOD_LABEL_MAX, PAYMENT_METHOD_REFERENCE_MAX, type PaymentMethodType } from '@/features/payment-methods/types';
 import type { PaymentMethodFormFields } from '@/features/payment-methods/payload';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 export type PaymentMethodFormFieldErrors = {
     accountPublicId?: string | null;
@@ -105,7 +106,7 @@ function onLastFourInput(value: string) {
                 {{ t('paymentMethodsPage.form.fields.label') }} <span class="payment-method-form__required" aria-hidden="true">*</span>
             </label>
             <div class="payment-method-form__field">
-                <v-text-field
+                <AppTextField
                     id="pm-form-label"
                     v-model="form.label"
                     color="primary"
@@ -121,7 +122,7 @@ function onLastFourInput(value: string) {
         <div class="payment-method-form__row">
             <label class="payment-method-form__label" for="pm-form-reference">{{ t('paymentMethodsPage.form.fields.reference') }}</label>
             <div class="payment-method-form__field">
-                <v-text-field
+                <AppTextField
                     id="pm-form-reference"
                     v-model="form.reference"
                     color="primary"
@@ -138,7 +139,7 @@ function onLastFourInput(value: string) {
         <div class="payment-method-form__row">
             <label class="payment-method-form__label" for="pm-form-last4">{{ t('paymentMethodsPage.form.fields.lastFourDigits') }}</label>
             <div class="payment-method-form__field">
-                <v-text-field
+                <AppTextField
                     id="pm-form-last4"
                     :model-value="form.lastFourDigits"
                     color="primary"

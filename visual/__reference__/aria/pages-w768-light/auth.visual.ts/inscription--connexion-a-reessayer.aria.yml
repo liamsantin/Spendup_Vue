@@ -1,0 +1,27 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - button "Ouvrir le menu":
+    - img
+  - complementary:
+    - text: /\d+ Finance personnelle, enfin claire/
+    - heading "Votre plateforme de gestion financière" [level=1]
+    - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
+  - heading "Vérifiez votre e-mail" [level=2]
+  - paragraph: Un code à 6 chiffres a été envoyé à sacha@example.ch. Vérifiez votre boîte de réception (et les spams).
+  - paragraph: Saisissez votre code à 6 chiffres
+  - group "Saisissez votre code à 6 chiffres":
+    - textbox "Chiffre 1 sur 6" [disabled]: "3"
+    - textbox "Chiffre 2 sur 6" [disabled]: "0"
+    - textbox "Chiffre 3 sur 6" [disabled]: "5"
+    - textbox "Chiffre 4 sur 6" [disabled]: "7"
+    - textbox "Chiffre 5 sur 6" [disabled]: "1"
+    - textbox "Chiffre 6 sur 6" [disabled]: "8"
+  - button "Réessayer la connexion"
+  - alert: Une erreur interne est survenue.
+  - link "Retour à la connexion":
+    - /url: /auth
+- status
+- alert

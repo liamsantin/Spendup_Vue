@@ -7,6 +7,8 @@ import { useI18n } from 'vue-i18n';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import type { TaxCompetence, TaxLine } from '@/features/tax/types';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 export interface TaxCorrectPayload {
     competence: TaxCompetence;
@@ -106,7 +108,7 @@ function submit() {
             <div class="tax-form__row">
                 <label class="tax-form__label" for="tax-correct-amount">{{ t('taxPage.correctModal.amount') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="tax-correct-amount"
                         v-model="amount"
                         :placeholder="t('taxPage.emptyCell')"
@@ -119,7 +121,7 @@ function submit() {
             <div class="tax-form__row">
                 <label class="tax-form__label" for="tax-correct-reason">{{ t('taxPage.correctModal.reason') }}</label>
                 <div class="tax-form__field tax-form__field--wide">
-                    <v-textarea
+                    <AppTextarea
                         id="tax-correct-reason"
                         v-model="reason"
                         :maxlength="REASON_MAX"

@@ -17,6 +17,7 @@ import BankPicker from '@/features/banks/components/BankPicker.vue';
 import type { BankChoice } from '@/features/banks/types';
 import { safeAccountColor } from '@/features/accounts/format';
 import { ACCOUNT_COLOR_PRESETS, type AccountType, type Currency } from '@/features/accounts/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 export type AccountFormFields = {
     name: string;
@@ -119,7 +120,7 @@ function selectSwatch(value: string) {
                 {{ t('comptesPage.form.fields.name') }} <span class="account-form__required" aria-hidden="true">*</span>
             </label>
             <div class="account-form__field">
-                <v-text-field
+                <AppTextField
                     id="account-form-name"
                     v-model="form.name"
                     color="primary"
@@ -173,7 +174,7 @@ function selectSwatch(value: string) {
                 {{ t('comptesPage.form.fields.initialBalance') }} <span class="account-form__required" aria-hidden="true">*</span>
             </label>
             <div class="account-form__field">
-                <v-text-field
+                <AppTextField
                     id="account-form-initial-balance"
                     v-model.number="form.initialBalance"
                     type="number"
@@ -194,7 +195,7 @@ function selectSwatch(value: string) {
         <div class="account-form__row">
             <label class="account-form__label" for="account-form-iban">{{ t('comptesPage.form.fields.iban') }}</label>
             <div class="account-form__field">
-                <v-text-field
+                <AppTextField
                     id="account-form-iban"
                     v-model="form.iban"
                     color="primary"
@@ -211,7 +212,7 @@ function selectSwatch(value: string) {
         <div class="account-form__row">
             <label class="account-form__label" for="account-form-account-number">{{ t('comptesPage.form.fields.accountNumber') }}</label>
             <div class="account-form__field">
-                <v-text-field
+                <AppTextField
                     id="account-form-account-number"
                     v-model="form.accountNumber"
                     color="primary"
@@ -230,7 +231,7 @@ function selectSwatch(value: string) {
                 >
             </label>
             <div class="account-form__field">
-                <v-text-field
+                <AppTextField
                     v-if="ownerFieldsLocked"
                     id="account-form-bank"
                     :model-value="bankLockedName || t('comptesPage.form.noBank')"

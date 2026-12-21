@@ -12,6 +12,7 @@ import AppSelect from '@/components/shared/select/AppSelect.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { SAVINGS_GOAL_CURRENCIES, SAVINGS_GOAL_NAME_MAX } from '@/features/savings-goals/types';
 import type { SavingsGoalFormFields } from '@/features/savings-goals/payload';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -73,7 +74,7 @@ const targetDateModel = computed({
         <div class="savings-goal-form__row">
             <label class="savings-goal-form__label" for="savings-goal-form-name"> {{ t('savingsGoalsPage.form.fields.name') }} * </label>
             <div class="savings-goal-form__field">
-                <v-text-field
+                <AppTextField
                     id="savings-goal-form-name"
                     v-model="form.name"
                     color="primary"
@@ -91,7 +92,7 @@ const targetDateModel = computed({
                 {{ t('savingsGoalsPage.form.fields.targetAmount') }} *
             </label>
             <div class="savings-goal-form__field">
-                <v-text-field
+                <AppTextField
                     id="savings-goal-form-target"
                     v-model="form.targetAmount"
                     type="number"
@@ -111,7 +112,7 @@ const targetDateModel = computed({
                 {{ t('savingsGoalsPage.form.fields.openingAmount') }}
             </label>
             <div class="savings-goal-form__field">
-                <v-text-field
+                <AppTextField
                     id="savings-goal-form-opening"
                     v-model="form.openingAmount"
                     type="text"
@@ -132,7 +133,7 @@ const targetDateModel = computed({
                 {{ t('savingsGoalsPage.form.fields.expectedReturnRate') }}
             </label>
             <div class="savings-goal-form__field">
-                <v-text-field
+                <AppTextField
                     id="savings-goal-form-rate"
                     v-model="form.expectedReturnRate"
                     type="text"

@@ -7,10 +7,12 @@
  */
 defineOptions({ name: 'VisualBenchPage' });
 
-import { computed, defineAsyncComponent, watch, type Component } from 'vue';
+import { computed, defineAsyncComponent, ref, watch, type Component } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { KNOWN_THEMES, useAppSettingsStore } from '@/app/stores/app-settings-store';
-import { isAppLocale } from '@/plugins/i18n';
+import { i18n, isAppLocale, type AppLocale } from '@/plugins/i18n';
+import AppLocaleProvider from '@/components/shared/locale-provider/AppLocaleProvider.vue';
+import AppRoot from '@/components/shared/root/AppRoot.vue';
 
 const loaders = import.meta.glob<{ default: Component }>('./sections/*.vue');
 
@@ -28,25 +30,35 @@ const current = computed(() => {
     return loader ? defineAsyncComponent(loader) : null;
 });
 
+const wantedLocale = ref<AppLocale>('fr');
+
 watch(
     () => [route.query.theme, route.query.lang],
     ([theme, lang]) => {
         const nextTheme = typeof theme === 'string' && KNOWN_THEMES.has(theme) ? theme : 'BLUE_THEME';
         appSettings.SET_THEME(nextTheme);
         const nextLang = typeof lang === 'string' && isAppLocale(lang) ? lang : 'fr';
+        wantedLocale.value = nextLang;
         appSettings.SET_LOCALE(nextLang);
     },
     { immediate: true }
 );
+
+/**
+ * La section ne se monte qu'une fois sa langue appliquée. Les messages des langues autres que le français arrivent en
+ * différé (`loadLocaleMessages`) : une section qui traduit des libellés à sa création (listes d'onglets, d'items) les
+ * gardait en français ou en allemand selon le chargement fini le premier (banc complet du 2026-12-21, NavigationBench).
+ */
+const localeReady = computed(() => i18n.global.locale.value === wantedLocale.value);
 </script>
 
 <template>
-    <v-locale-provider :locale="appSettings.locale">
-        <v-app :theme="appSettings.actTheme" class="visual-bench" :class="appSettings.actTheme">
+    <AppLocaleProvider :locale="appSettings.locale">
+        <AppRoot :theme="appSettings.actTheme" class="visual-bench" :class="appSettings.actTheme">
             <main id="main-content" class="visual-bench__main">
                 <h1 class="visual-bench__title">Banc visuel{{ sectionName ? ` — ${sectionName}` : '' }}</h1>
-                <component :is="current" v-if="current" />
-                <nav v-else aria-label="Sections du banc">
+                <component :is="current" v-if="current && localeReady" />
+                <nav v-else-if="!current" aria-label="Sections du banc">
                     <ul>
                         <li v-for="name in SECTIONS" :key="name">
                             <RouterLink :to="`/banc-visuel/${name}`">{{ name }}</RouterLink>
@@ -54,8 +66,8 @@ watch(
                     </ul>
                 </nav>
             </main>
-        </v-app>
-    </v-locale-provider>
+        </AppRoot>
+    </AppLocaleProvider>
 </template>
 
 <style scoped>

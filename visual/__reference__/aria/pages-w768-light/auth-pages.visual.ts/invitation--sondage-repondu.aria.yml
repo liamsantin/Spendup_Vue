@@ -1,0 +1,42 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - button "Ouvrir le menu":
+    - img
+  - complementary:
+    - text: /\d+ Finance personnelle, enfin claire/
+    - heading "Votre plateforme de gestion financière" [level=1]
+    - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
+  - heading "Invitation" [level=2]
+  - paragraph: Marc Dubois vous invite
+  - heading "Apéro de fin d’année" [level=2]
+  - paragraph: "/Quand : samedi \\d+ décembre \\d+, \\d+:\\d+ – \\d+:\\d+/"
+  - paragraph: "Où : Café du Commerce, Lausanne"
+  - paragraph: "Événement répété : votre réponse vaut pour toutes les dates."
+  - group "Votre réponse":
+    - button "Accepter" [pressed]
+    - button "Peut-être"
+    - button "Refuser"
+  - status: Réponse enregistrée. L’organisateur est prévenu.
+  - heading "Sondage de dates" [level=3]
+  - paragraph: Indiquez vos disponibilités pour chaque créneau proposé.
+  - text: /ven\. \d+ déc\. · \d+:\d+ – \d+:\d+/
+  - group "Votre disponibilité":
+    - button "Oui" [pressed]
+    - button "Peut-être"
+    - button "Non"
+  - text: /sam\. \d+ déc\. · \d+:\d+ – \d+:\d+/
+  - group "Votre disponibilité":
+    - button "Oui"
+    - button "Peut-être"
+    - button "Non"
+  - text: /mar\. \d+ déc\. · \d+:\d+ – \d+:\d+/
+  - group "Votre disponibilité":
+    - button "Oui"
+    - button "Peut-être"
+    - button "Non"
+  - paragraph: Spendup n’utilise votre adresse que pour cette invitation ; vous n’avez pas besoin de compte.
+- status
+- alert

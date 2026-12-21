@@ -15,6 +15,8 @@ import { recurringDueKey } from '@/features/imports/payload';
 import { useImportsStore } from '@/features/imports/stores/imports-store';
 import type { ImportLine, ImportLineRecurringDue } from '@/features/imports/types';
 import { formatOperationDate } from '@/features/transactions/format';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = defineProps<{
     line: ImportLine & { recurringDue: ImportLineRecurringDue };
@@ -82,7 +84,7 @@ async function apply(due: ImportLineRecurringDue | null) {
 </script>
 
 <template>
-    <v-menu v-if="editable" :model-value="open" location="bottom start" :offset="6" @update:model-value="onToggle">
+    <AppMenu v-if="editable" :model-value="open" location="bottom start" :offset="6" @update:model-value="onToggle">
         <template #activator="{ props: menuProps }">
             <button
                 type="button"
@@ -97,7 +99,7 @@ async function apply(due: ImportLineRecurringDue | null) {
                 {{ label }}
             </button>
         </template>
-        <v-sheet width="300" elevation="0" class="su-menu import-due-menu" @click.stop>
+        <AppSheet width="300" elevation="0" class="su-menu import-due-menu" @click.stop>
             <p class="import-due-menu__title">{{ t('importsPage.lines.dueMenu.change') }}</p>
             <ul class="import-due-menu__list">
                 <li v-for="due in options" :key="recurringDueKey(due)">
@@ -122,8 +124,8 @@ async function apply(due: ImportLineRecurringDue | null) {
                 <UnlinkIcon :size="16" stroke-width="1.7" />
                 <span class="import-due-menu__name">{{ t('importsPage.lines.dueMenu.detach') }}</span>
             </button>
-        </v-sheet>
-    </v-menu>
+        </AppSheet>
+    </AppMenu>
     <span v-else class="su-chip import-line-badge" :title="label">{{ label }}</span>
 </template>
 

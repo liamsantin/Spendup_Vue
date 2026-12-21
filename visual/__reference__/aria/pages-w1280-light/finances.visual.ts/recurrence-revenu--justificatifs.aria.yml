@@ -1,0 +1,113 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences" [expanded]
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/finances/recurrences
+        - listitem:
+          - link "Charges":
+            - /url: /app/finances/recurrences/charges
+        - listitem:
+          - link "Revenus":
+            - /url: /app/finances/recurrences/revenus
+        - listitem:
+          - link "Échéances":
+            - /url: /app/finances/recurrences/echeances
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Salaire" [level=1]
+  - button "Retour":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections de la récurrence":
+    - button "Informations"
+    - button "Échéances"
+    - button "Transactions"
+    - button "Justificatifs"
+  - paragraph: Revenu
+  - button "Ajouter":
+    - img
+    - text: ""
+  - heading "Sur la récurrence" [level=2]
+  - paragraph: /PDF ou photo, \d+ maximum\. Détacher ne supprime pas le fichier de votre bibliothèque\./
+  - list:
+    - listitem:
+      - button /releve-novembre-\d+\.pdf \d+ Ko/:
+        - img
+        - text: ""
+      - button "Détacher":
+        - img
+    - listitem:
+      - button /contrat-ouverture-compte\.pdf \d+ Ko/:
+        - img
+        - text: ""
+      - button "Détacher":
+        - img
+  - heading "Sur les transactions" [level=2]
+  - article:
+    - button /Dentiste 9 nov\. \d+/
+    - list:
+      - listitem:
+        - button /facture-dentiste\.pdf \d+\.\d+ Ko/:
+          - img
+          - text: ""
+- status
+- alert

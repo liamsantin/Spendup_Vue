@@ -1,0 +1,5 @@
+- text: Instrument
+- button "Instrument":
+  - text: Choisir un instrument
+  - img
+- text: Choisissez un instrument.

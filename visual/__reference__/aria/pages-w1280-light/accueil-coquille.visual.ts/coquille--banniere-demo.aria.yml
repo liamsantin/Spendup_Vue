@@ -1,0 +1,6 @@
+- status:
+  - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+  - button "Réinitialiser →"
+  - link "Créer un compte →":
+    - /url: /auth?tab=register
+  - button "Quitter →"

@@ -1,0 +1,9 @@
+- img
+- text: Application bureau
+- heading "Téléchargez notre application bureau Windows" [level=2]
+- paragraph: Installez Spend.Up sur votre PC Windows pour accéder à votre espace financier depuis le bureau, avec la même expérience sécurisée que sur le web.
+- link "Télécharger pour Windows":
+  - /url: /downloads/SpendUp-Setup-x64.msi
+  - img
+  - text: ""
+- paragraph: /Installeur \.msi — Windows \d+\/\d+ \(\d+ bits\)/

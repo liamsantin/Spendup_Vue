@@ -1,0 +1,4 @@
+- img
+- searchbox "Rechercher un contrat, un fournisseur, un numéro": Swisscom
+- button "Effacer la recherche":
+  - img

@@ -8,6 +8,8 @@ import { useI18n } from 'vue-i18n';
 import { DotsIcon, PencilIcon, TrashIcon } from 'vue-tabler-icons';
 import { formatCalendarDate, formatPercentRepaid, formatPersonalLoanAmount, personalLoanBarWidth } from '@/features/personal-loans/format';
 import type { PersonalLoan } from '@/features/personal-loans/types';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = defineProps<{
     loan: PersonalLoan;
@@ -64,13 +66,13 @@ function onActivate(event: MouseEvent) {
                 {{ directionText }} · {{ t('personalLoansPage.list.repaidPercent', { percent: percentText }) }}
             </p>
             <div class="loan-card__actions" @click.stop>
-                <v-menu location="bottom end" :offset="4">
+                <AppMenu location="bottom end" :offset="4">
                     <template #activator="{ props: menuProps }">
                         <button v-bind="menuProps" type="button" class="su-orb" :disabled="acting" :aria-label="t('common.more')">
                             <DotsIcon :size="18" stroke-width="1.75" />
                         </button>
                     </template>
-                    <v-sheet class="su-menu loan-actions-menu">
+                    <AppSheet class="su-menu loan-actions-menu">
                         <button type="button" class="su-menu-item" :disabled="acting" @click="emit('edit', loan)">
                             <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('personalLoansPage.actions.edit') }}</span>
@@ -84,8 +86,8 @@ function onActivate(event: MouseEvent) {
                             <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('personalLoansPage.actions.delete') }}</span>
                         </button>
-                    </v-sheet>
-                </v-menu>
+                    </AppSheet>
+                </AppMenu>
             </div>
         </div>
         <h3 class="loan-card__name">

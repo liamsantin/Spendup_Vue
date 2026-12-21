@@ -35,6 +35,7 @@ import {
     type AliasTarget,
     type UpdateAliasPayload
 } from '@/features/aliases/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     target: AliasTarget;
@@ -320,7 +321,7 @@ watch(
 
         <form v-if="!readonly" class="alias-manager__form" @submit.prevent="onSubmit">
             <div class="alias-manager__row">
-                <v-text-field
+                <AppTextField
                     v-model="form.value"
                     class="alias-manager__input"
                     :label="editing ? t('aliases.editValue') : t('aliases.newValue')"
@@ -346,7 +347,7 @@ watch(
             <p v-if="form.matchType !== 'exact'" class="alias-manager__hint">{{ t(`aliases.matchTypeHints.${form.matchType}`) }}</p>
 
             <div v-if="advanced" class="alias-manager__row">
-                <v-text-field
+                <AppTextField
                     v-model="form.priority"
                     class="alias-manager__priority"
                     :label="t('aliases.priority')"

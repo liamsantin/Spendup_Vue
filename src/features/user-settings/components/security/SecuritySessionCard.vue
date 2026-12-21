@@ -11,6 +11,7 @@ import {
     USER_SETTINGS_DEFAULTS,
     type UserSettings
 } from '@/features/user-settings/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const draft = defineModel<UserSettings>({ required: true });
 const props = defineProps<{
@@ -76,7 +77,7 @@ function onTrustedDaysBlur() {
             </div>
             <div class="su-field">
                 <label class="su-field__label" for="security-idle-minutes">{{ t('security.session.idleLogoutMinutes') }}</label>
-                <v-text-field
+                <AppTextField
                     id="security-idle-minutes"
                     v-model.number="draft.idleLogoutMinutes"
                     type="number"
@@ -93,7 +94,7 @@ function onTrustedDaysBlur() {
             </div>
             <div class="su-field">
                 <label class="su-field__label" for="security-trusted-days">{{ t('security.session.trustedDeviceDurationDays') }}</label>
-                <v-text-field
+                <AppTextField
                     id="security-trusted-days"
                     v-model.number="draft.trustedDeviceDurationDays"
                     type="number"

@@ -1,0 +1,27 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - button "Ouvrir le menu":
+    - img
+  - complementary:
+    - text: /\d+ Finance personnelle, enfin claire/
+    - heading "Votre plateforme de gestion financière" [level=1]
+    - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
+  - heading "Réinitialiser le mot de passe" [level=2]
+  - paragraph: Choisissez un nouveau mot de passe pour votre compte.
+  - text: Nouveau mot de passe
+  - textbox "Nouveau mot de passe": /Sacha-\d+/
+  - button "Afficher le mot de passe":
+    - img
+  - text: Confirmer le mot de passe
+  - textbox "Confirmer le mot de passe": /Sacha-\d+/
+  - button "Afficher le mot de passe":
+    - img
+  - button "Réinitialiser"
+  - alert: Jeton de réinitialisation invalide ou expiré.
+  - link "Retour à la connexion":
+    - /url: /auth
+- status
+- alert

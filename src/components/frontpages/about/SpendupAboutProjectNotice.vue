@@ -1,5 +1,14 @@
 <script setup lang="ts">
 import { WandIcon, HeartIcon, CircleCheckIcon } from 'vue-tabler-icons';
+import AppCard from '@/components/shared/card/AppCard.vue';
+import AppChip from '@/components/shared/chip/AppChip.vue';
+import AppCol from '@/components/shared/grid/AppCol.vue';
+import AppContainer from '@/components/shared/grid/AppContainer.vue';
+import AppDivider from '@/components/shared/divider/AppDivider.vue';
+import AppList from '@/components/shared/list/AppList.vue';
+import AppListItem from '@/components/shared/list/AppListItem.vue';
+import AppListItemTitle from '@/components/shared/list/AppListItemTitle.vue';
+import AppRow from '@/components/shared/grid/AppRow.vue';
 
 const cards = [
     {
@@ -27,24 +36,24 @@ const cards = [
 
 <template>
     <section class="py-12 py-md-16 bg-surface">
-        <v-container class="max-width-1218">
+        <AppContainer class="max-width-1218">
             <!-- En-tête -->
-            <v-row justify="center" class="mb-10 mb-md-12">
-                <v-col cols="12" md="8" class="text-center">
-                    <v-chip color="primary" variant="tonal" rounded="md" class="mb-4 font-weight-semibold text-14">
+            <AppRow justify="center" class="mb-10 mb-md-12">
+                <AppCol cols="12" md="8" class="text-center">
+                    <AppChip color="primary" variant="tonal" rounded="md" class="mb-4 font-weight-semibold text-14">
                         Nature du projet
-                    </v-chip>
+                    </AppChip>
                     <h2 class="text-h3 text-md-h2 font-weight-bold textPrimary mb-4">Construit dans la transparence</h2>
                     <p class="text-18 text-medium-emphasis">
                         Spend.Up ne cherche pas à séduire — il cherche à être utile, honnête et libre d'évoluer.
                     </p>
-                </v-col>
-            </v-row>
+                </AppCol>
+            </AppRow>
 
             <!-- Cards côte à côte -->
-            <v-row class="justify-center">
-                <v-col v-for="card in cards" :key="card.title" cols="12" md="6">
-                    <v-card elevation="2" rounded="xl" class="notice-card border h-100 pa-1 pa-sm-2">
+            <AppRow class="justify-center">
+                <AppCol v-for="card in cards" :key="card.title" cols="12" md="6">
+                    <AppCard elevation="2" rounded="xl" class="notice-card border h-100 pa-1 pa-sm-2">
                         <!-- En-tête de la card -->
                         <div class="pa-5 pb-3 d-flex align-center ga-4">
                             <div class="notice-icon d-flex align-center justify-center rounded-xl flex-shrink-0">
@@ -56,11 +65,11 @@ const cards = [
                             </div>
                         </div>
 
-                        <v-divider class="mx-3 border-opacity-25" />
+                        <AppDivider class="mx-3 border-opacity-25" />
 
                         <!-- Liste -->
-                        <v-list bg="transparent" class="pa-2">
-                            <v-list-item
+                        <AppList bg="transparent" class="pa-2">
+                            <AppListItem
                                 v-for="(item, i) in card.items"
                                 :key="i"
                                 class="notice-list-item rounded-lg mb-2 px-3 py-3"
@@ -71,15 +80,15 @@ const cards = [
                                         <CircleCheckIcon size="18" class="text-primary" stroke-width="1.5" />
                                     </div>
                                 </template>
-                                <v-list-item-title class="text-body-2 font-weight-regular text-wrap text-high-emphasis">
+                                <AppListItemTitle class="text-body-2 font-weight-regular text-wrap text-high-emphasis">
                                     {{ item }}
-                                </v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-card>
-                </v-col>
-            </v-row>
-        </v-container>
+                                </AppListItemTitle>
+                            </AppListItem>
+                        </AppList>
+                    </AppCard>
+                </AppCol>
+            </AppRow>
+        </AppContainer>
     </section>
 </template>
 

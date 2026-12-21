@@ -1,0 +1,3 @@
+- text: Devise Devise
+- combobox "Devise" [disabled] [required]: CHF
+- text: La devise ne peut plus être modifiée après la création du compte.

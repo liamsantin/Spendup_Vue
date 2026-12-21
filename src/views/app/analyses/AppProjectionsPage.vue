@@ -25,6 +25,8 @@ import { PROJECTIONS_PATH, projectionDetailPath, projectionPublicIdFromPath } fr
 import { useProjectionsStore } from '@/features/projections/stores/projections-store';
 import { PROJECTION_MAX_SAVED, type ProjectionDetail, type ProjectionLine, type ProjectionSummary } from '@/features/projections/types';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -171,13 +173,13 @@ const quotaReached = computed(() => store.items.length >= PROJECTION_MAX_SAVED);
                 <PencilIcon :size="16" stroke-width="1.6" />
                 {{ t('projections.actions.edit') }}
             </button>
-            <v-menu v-if="detail" location="bottom end" :offset="4">
+            <AppMenu v-if="detail" location="bottom end" :offset="4">
                 <template #activator="{ props: menuProps }">
                     <button v-bind="menuProps" type="button" class="su-btn" :disabled="store.acting" :aria-label="t('common.more')">
                         <DotsIcon :size="16" stroke-width="1.75" />
                     </button>
                 </template>
-                <v-sheet class="su-menu">
+                <AppSheet class="su-menu">
                     <button type="button" class="su-menu-item" data-test="projection-duplicate" @click="duplicateProjection">
                         <span class="su-menu-item__title">{{ t('projections.actions.duplicate') }}</span>
                     </button>
@@ -189,8 +191,8 @@ const quotaReached = computed(() => store.items.length >= PROJECTION_MAX_SAVED);
                     >
                         <span class="su-menu-item__title">{{ t('projections.actions.delete') }}</span>
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
         </template>
 
         <PlanUpsell

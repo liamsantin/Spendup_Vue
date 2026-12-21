@@ -1,0 +1,21 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - button "Ouvrir le menu":
+    - img
+  - complementary:
+    - text: /\d+ Finance personnelle, enfin claire/
+    - heading "Votre plateforme de gestion financière" [level=1]
+    - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
+  - heading "Mot de passe oublié ?" [level=2]
+  - paragraph: "Indiquez l’e-mail associé à votre compte : nous vous enverrons un lien pour réinitialiser votre mot de passe."
+  - alert: La réinitialisation nécessite un e-mail vérifié lié au compte.
+  - text: Adresse e-mail
+  - textbox "Adresse e-mail" [required]: sacha@example.ch
+  - button "Envoyer le lien" [disabled]
+  - link "Retour à la connexion":
+    - /url: /auth
+- status
+- alert

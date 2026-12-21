@@ -1,0 +1,4 @@
+- text: Montant min.
+- textbox "Montant min."
+- text: Montant max.
+- textbox "Montant max."

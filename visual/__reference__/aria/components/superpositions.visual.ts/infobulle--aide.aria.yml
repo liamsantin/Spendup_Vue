@@ -1,0 +1,3 @@
+- paragraph:
+  - text: Salaire net
+  - button /Montant net du certificat de salaire \(chiffre \d+\), après déduction des cotisations sociales\./

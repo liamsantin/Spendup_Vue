@@ -1,0 +1,5 @@
+- radiogroup "Entrée ou sortie":
+  - radio "Sortie" [checked]
+  - text: Sortie
+  - radio "Entrée"
+  - text: ""

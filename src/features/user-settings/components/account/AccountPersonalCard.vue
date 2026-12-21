@@ -6,6 +6,8 @@ import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import type { Country } from '@/features/countries';
 import { useCantonItems } from '@/features/tax/cantons';
+import AppAutocomplete from '@/components/shared/autocomplete/AppAutocomplete.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     loading: boolean;
@@ -69,7 +71,7 @@ const birthDateModel = computed({
             </AppAlert>
             <div class="su-field">
                 <label class="su-field__label" for="account-first-name">{{ t('accounts.personal.fields.firstName') }}</label>
-                <v-text-field
+                <AppTextField
                     id="account-first-name"
                     v-model="firstName"
                     autocomplete="given-name"
@@ -81,7 +83,7 @@ const birthDateModel = computed({
             </div>
             <div class="su-field">
                 <label class="su-field__label" for="account-name">{{ t('accounts.personal.fields.name') }}</label>
-                <v-text-field
+                <AppTextField
                     id="account-name"
                     v-model="name"
                     autocomplete="family-name"
@@ -93,7 +95,7 @@ const birthDateModel = computed({
             </div>
             <div class="su-field">
                 <label class="su-field__label" for="account-phone">{{ t('accounts.personal.fields.phone') }}</label>
-                <v-text-field
+                <AppTextField
                     id="account-phone"
                     v-model="phone"
                     autocomplete="tel"
@@ -117,7 +119,7 @@ const birthDateModel = computed({
             </div>
             <div class="su-field">
                 <label class="su-field__label" for="account-street">{{ t('accounts.personal.fields.street') }}</label>
-                <v-text-field
+                <AppTextField
                     id="account-street"
                     v-model="street"
                     autocomplete="address-line1"
@@ -129,7 +131,7 @@ const birthDateModel = computed({
             </div>
             <div class="su-field">
                 <label class="su-field__label" for="account-street-number">{{ t('accounts.personal.fields.streetNumber') }}</label>
-                <v-text-field
+                <AppTextField
                     id="account-street-number"
                     v-model="streetNumber"
                     color="primary"
@@ -143,7 +145,7 @@ const birthDateModel = computed({
                 <AppAlert v-if="countriesError" type="error" class="mb-2">
                     {{ countriesError }}
                 </AppAlert>
-                <v-autocomplete
+                <AppAutocomplete
                     id="account-country"
                     v-model="countryId"
                     :items="countries"

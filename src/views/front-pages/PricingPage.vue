@@ -12,6 +12,7 @@ import Header from '@/components/frontpages/layout/Header.vue';
 import Footer from '@/components/frontpages/layout/Footer.vue';
 import { APP_SCREENSHOTS_PATH } from '@/data/front-pages/spendup-additional-domains';
 import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+import AppButton from '@/components/shared/button/AppButton.vue';
 
 const { t } = useLandingI18n();
 
@@ -188,7 +189,7 @@ function yearlyTotal(plan: Pick<PlanConfig, 'priceYearly'>): string {
                                 {{ t('landing.pricing.hero.lead') }}
                             </p>
                             <div class="s-actions su-hero-in" style="--su-in-delay: 180ms">
-                                <v-btn
+                                <AppButton
                                     color="primary"
                                     size="x-large"
                                     flat
@@ -197,7 +198,7 @@ function yearlyTotal(plan: Pick<PlanConfig, 'priceYearly'>): string {
                                 >
                                     {{ t('landing.common.startFree') }}
                                     <ArrowRightIcon size="18" class="ms-3" />
-                                </v-btn>
+                                </AppButton>
                             </div>
                             <ol
                                 class="page-hero__index su-hero-in"
@@ -292,7 +293,7 @@ function yearlyTotal(plan: Pick<PlanConfig, 'priceYearly'>): string {
                                         </template>
                                     </div>
 
-                                    <v-btn
+                                    <AppButton
                                         :color="plan.popular ? 'primary' : undefined"
                                         :variant="plan.popular ? 'flat' : 'outlined'"
                                         block
@@ -300,7 +301,7 @@ function yearlyTotal(plan: Pick<PlanConfig, 'priceYearly'>): string {
                                         :href="$crossHref('app', '/auth?tab=register')"
                                     >
                                         {{ plan.cta }}
-                                    </v-btn>
+                                    </AppButton>
 
                                     <div class="plan-card__features">
                                         <p v-if="plan.lead" class="plan-card__lead">{{ plan.lead }}</p>
@@ -455,10 +456,16 @@ function yearlyTotal(plan: Pick<PlanConfig, 'priceYearly'>): string {
                         <div class="page-final__side">
                             <p>{{ t('landing.pricing.final.text') }}</p>
                             <div class="s-actions">
-                                <v-btn color="white" size="x-large" flat class="text-none" :href="$crossHref('app', '/auth?tab=register')">
+                                <AppButton
+                                    color="white"
+                                    size="x-large"
+                                    flat
+                                    class="text-none"
+                                    :href="$crossHref('app', '/auth?tab=register')"
+                                >
                                     {{ t('landing.common.createSpace') }}
                                     <ArrowRightIcon size="18" class="ms-3" />
-                                </v-btn>
+                                </AppButton>
                             </div>
                         </div>
                     </div>

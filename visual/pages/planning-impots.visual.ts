@@ -3,13 +3,18 @@ import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
 
 /** Zone « planning » : déclarations d'impôts (liste, fiche en 11 étapes, modales). Démo : déclaration 2026 VD (TAX2026). */
 
+const RAIL_HIDDEN = '.su-body--ps > .ps__rail-y, .app-modal-base__body > .ps__rail-y { visibility: hidden !important; }';
+
 /**
- * Ouvre une page de la démo et masque les rails perfect-scrollbar : leur affichage dépend d'un minuteur d'une seconde
- * (classe `ps--scrolling-y`) et leur taille d'une géométrie recalculée au seul défilement, donc d'un passage à l'autre.
+ * Ouvre une page de la démo et masque le rail perfect-scrollbar du corps de page et du corps des modales. Ce rail
+ * n'apparaît qu'au survol (souris restée sur la page après un clic) et sa taille vient d'une géométrie recalculée à des
+ * instants qui dépendent du minutage (AppPageBodyScroll saute une mise à jour pendant la précédente ; AppModalBase ne
+ * recalcule qu'à l'ouverture et au défilement) : elle varie d'un passage à l'autre. Les rails toujours visibles (listes
+ * AppSelect) restent comparés.
  */
 async function openPage(page: Page, path: string, heading: string): Promise<void> {
     await openDemo(page, path, heading);
-    await page.addStyleTag({ content: '.ps__rail-x, .ps__rail-y { visibility: hidden !important; }' });
+    await page.addStyleTag({ content: RAIL_HIDDEN });
 }
 
 /** Amène l'élément au milieu de la zone qui défile : même position à chaque passage, quel que soit l'état précédent. */
@@ -36,25 +41,29 @@ async function closeSelect(page: Page, combo: Locator): Promise<void> {
     await expect(page.getByRole('listbox')).toBeHidden();
 }
 
-/**
- * Choisit une entrée d'un menu Vuetify et attend sa fermeture. Horloge figée du banc : Vue n'exécute que le premier
- * gestionnaire du clic, le menu resterait ouvert ; le clic est rejoué sur le contenu du menu (sans effet sinon).
- */
+/** Choisit une entrée d'un menu Vuetify et attend sa fermeture : le clic referme le menu, comme dans l'application. */
 async function chooseInMenu(item: Locator): Promise<void> {
     const content = item.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-overlay__content ")][1]');
-    const handle = await content.elementHandle();
     await item.click();
-    await handle?.evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     await expect(content).toBeHidden();
 }
 
 /** Capture d'une modale : écran visible, ou défilement de son corps quand il dépasse. */
-async function snapModal(page: Page, dialog: Locator, name: string): Promise<void> {
+async function snapModal(page: Page, dialog: Locator, name: string, mask?: Locator[]): Promise<void> {
     await expect(dialog).toBeVisible();
     const body = dialog.locator('.app-modal-base__body').first();
     const scrolls = (await body.count()) > 0 && (await body.evaluate((el) => el.scrollHeight > el.clientHeight + 1));
-    if (scrolls) await snapScrolled(page, name, { container: body });
-    else await snap(page, name);
+    if (scrolls) await snapScrolled(page, name, { container: body, mask });
+    else await snap(page, name, { mask });
+}
+
+/**
+ * Raccourci « Amis » de l'en-tête, masqué sous les modales de création et d'import des impôts : le bord gauche de son
+ * icône sort sous deux anticrénelages (20 pixels, x 1023-1026) d'un passage à l'autre, mesuré au rejeu (--repeat-each=3 :
+ * 2 échecs sur 3 avec une référence prise au rejeu, 5 sur 5 avec une référence prise en génération). Seulement à 1280 px.
+ */
+function amisMask(page: Page): Locator[] {
+    return [page.getByRole('navigation', { name: 'Raccourcis' }).getByRole('link', { name: 'Amis' })];
 }
 
 /* ── fin des aides communes ── */
@@ -99,29 +108,54 @@ test.describe('Planning — impôts, liste', () => {
         await expect(confirm).toBeHidden();
     });
 
+    test('carte : prête à recopier, archivée, liste vide', async ({ page }) => {
+        await openPage(page, '/planning/impots', 'Impôts');
+        const main = page.getByRole('main');
+        const card = main.locator('.tax-card').first();
+        const menu = page.locator('.tax-actions-menu');
+        for (const [action, status, name] of [
+            ['Marquer prête à recopier', 'Prête à recopier', 'prete'],
+            ['Archiver', 'Archivée', 'archivee']
+        ] as const) {
+            await card.getByRole('button', { name: 'Plus d’actions' }).click();
+            await expect(menu).toBeVisible();
+            await chooseInMenu(menu.getByRole('button', { name: action, exact: true }));
+            await expect(card.locator('.tax-card__sub')).toHaveText(status);
+            await page.mouse.move(0, 0);
+            await snap(page, `impots--${name}`);
+        }
+
+        await card.getByRole('button', { name: 'Plus d’actions' }).click();
+        await chooseInMenu(menu.getByRole('button', { name: 'Supprimer', exact: true }));
+        const confirm = page.getByRole('dialog', { name: 'Supprimer la déclaration 2026 (VD) ?' });
+        await confirm.getByRole('button', { name: 'Supprimer', exact: true }).click();
+        await expect(confirm).toBeHidden();
+        await expect(main.getByText('Aucune déclaration. Créez-en une pour l’année en cours.')).toBeVisible();
+        await snap(page, 'impots--vide');
+    });
+
     test('nouvelle déclaration et import', async ({ page }) => {
         await openPage(page, '/planning/impots', 'Impôts');
         const main = page.getByRole('main');
         await main.getByRole('button', { name: 'Nouvelle déclaration' }).click();
         const create = page.getByRole('dialog', { name: 'Nouvelle déclaration' });
         await expect(create.locator('#tax-create-joint')).toBeVisible();
-        await snapModal(page, create, 'impots--creation');
+        await snapModal(page, create, 'impots--creation', amisMask(page));
         const canton = create.getByRole('combobox', { name: 'Canton' });
         await openSelect(page, canton);
-        await snap(page, 'impots--creation--canton');
+        await snap(page, 'impots--creation--canton', { mask: amisMask(page) });
         await closeSelect(page, canton);
         await create.getByRole('button', { name: 'Fermer' }).click();
         await expect(create).toBeHidden();
 
         await main.getByRole('button', { name: 'Importer une déclaration existante' }).click();
         const imported = page.getByRole('dialog', { name: 'Importer une déclaration existante' });
-        await snapModal(page, imported, 'impots--import');
+        await snapModal(page, imported, 'impots--import', amisMask(page));
     });
 });
 
 test.describe('Planning — impôts, fiche', () => {
     test('situation @breakpoints', async ({ page }) => {
-        test.slow();
         await openPage(page, DETAIL, TITLE);
         await snapScrolled(page, 'impot-fiche--situation');
     });
@@ -143,46 +177,53 @@ test.describe('Planning — impôts, fiche', () => {
     });
 
     test('revenus et aide', async ({ page }) => {
-        test.slow();
         await openPage(page, DETAIL, TITLE);
         await snapStep(page, 1, 'revenus');
         const help = page.getByRole('main').locator('.tax-help__btn').first();
         await center(help);
         await help.hover();
-        await expect(page.locator('.tax-help__tip:visible')).toHaveCount(1);
+        const tip = page.locator('.tax-help__tip:visible');
+        await expect(tip).toHaveCount(1);
+        // Placée pendant sa transition d’ouverture (échelle retirée par calcul), la bulle prend une largeur, donc des
+        // retours à la ligne, qui varient d’un passage à l’autre (mesuré à 320 px). Fin de la transition, puis nouveau
+        // calcul de sa place (événement resize) à partir d’une boîte exacte.
+        await tip.evaluate((el) =>
+            Promise.all(
+                el
+                    .getAnimations({ subtree: true })
+                    .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+                    .map((animation) => animation.finished.catch(() => undefined))
+            )
+        );
+        await tip.evaluate(() => window.dispatchEvent(new Event('resize')));
         await snap(page, 'impot-fiche--revenus--aide');
     });
 
     test('prévoyance et santé', async ({ page }) => {
-        test.slow();
         await openPage(page, DETAIL, TITLE);
         await snapStep(page, 2, 'prevoyance');
         await snapStep(page, 3, 'sante');
     });
 
     test('famille et déductions', async ({ page }) => {
-        test.slow();
         await openPage(page, DETAIL, TITLE);
         await snapStep(page, 4, 'famille');
         await snapStep(page, 5, 'deductions');
     });
 
     test('fortune et dettes', async ({ page }) => {
-        test.slow();
         await openPage(page, DETAIL, TITLE);
         await snapStep(page, 6, 'fortune');
         await snapStep(page, 7, 'dettes');
     });
 
     test('à part et pièces', async ({ page }) => {
-        test.slow();
         await openPage(page, DETAIL, TITLE);
         await snapStep(page, 8, 'a-part');
         await snapStep(page, 9, 'pieces');
     });
 
     test('paiements', async ({ page }) => {
-        test.slow();
         await openPage(page, DETAIL, TITLE);
         await snapStep(page, 10, 'paiements');
         const competence = page.getByRole('main').locator('[data-test="tax-installments"] .v-select').first();
@@ -210,6 +251,10 @@ test.describe('Planning — impôts, fiche', () => {
 
         await main.getByRole('button', { name: 'Exporter…' }).click();
         const exported = page.getByRole('dialog', { name: 'Exporter la déclaration 2026' });
+        await expect(exported).toBeVisible();
+        // La modale s’ouvre sous la souris restée sur « Exporter… » : le survol d’un choix (bordure, transition de
+        // 0,15 s) n’arrive qu’au mouvement de souris simulé par Chromium après la mise en page, à un instant variable.
+        await page.mouse.move(0, 0);
         await snapModal(page, exported, 'impot-fiche--export');
     });
 
@@ -272,6 +317,24 @@ async function fileReturn(page: Page): Promise<void> {
 }
 
 test.describe('Planning — impôts, compléments', () => {
+    test('année suivante : confirmation, situation, revenus et pièces', async ({ page }) => {
+        await openPage(page, DETAIL, TITLE);
+        const main = page.getByRole('main');
+        await main.getByRole('button', { name: 'Plus d’actions' }).click();
+        const menu = page.locator('.tax-actions-menu');
+        await expect(menu).toBeVisible();
+        await chooseInMenu(menu.getByRole('button', { name: 'Créer 2027', exact: true }));
+        const confirm = page.getByRole('dialog', { name: 'Créer la déclaration 2027 ?' });
+        await expect(confirm).toBeVisible();
+        await snap(page, 'impot-fiche--annee-suivante');
+        await confirm.getByRole('button', { name: 'Créer', exact: true }).click();
+        await expect(page.getByRole('heading', { level: 1, name: '2027 · VD' })).toBeVisible();
+        await expect(main.locator('.su-loading')).toHaveCount(0);
+        await snapScrolled(page, 'impot-fiche--annee-suivante--situation');
+        await snapStep(page, 1, 'annee-suivante--revenus');
+        await snapStep(page, 9, 'annee-suivante--pieces');
+    });
+
     test('nouvelle déclaration : couple et déclaration commune', async ({ page }) => {
         await openPage(page, '/planning/impots', 'Impôts');
         await page.getByRole('main').getByRole('button', { name: 'Nouvelle déclaration' }).click();
@@ -280,7 +343,7 @@ test.describe('Planning — impôts, compléments', () => {
         const couple = create.locator('#tax-create-couple');
         await couple.check();
         await expect(create.getByRole('heading', { name: 'Personne 2' })).toBeVisible();
-        await snapModal(page, create, 'impots--creation--couple');
+        await snapModal(page, create, 'impots--creation--couple', amisMask(page));
         await couple.uncheck();
         await expect(create.getByRole('heading', { name: 'Personne 2' })).toBeHidden();
 
@@ -289,9 +352,9 @@ test.describe('Planning — impôts, compléments', () => {
         await joint.check();
         const partner = create.locator('#tax-create-partner');
         await expect(partner).toBeVisible();
-        await snapModal(page, create, 'impots--creation--commune');
+        await snapModal(page, create, 'impots--creation--commune', amisMask(page));
         await openSelect(page, partner);
-        await snap(page, 'impots--creation--commune--second-adulte');
+        await snap(page, 'impots--creation--commune--second-adulte', { mask: amisMask(page) });
         await closeSelect(page, partner);
     });
 
@@ -311,7 +374,6 @@ test.describe('Planning — impôts, compléments', () => {
     });
 
     test('fiche déposée : paiements et décision', async ({ page }) => {
-        test.slow();
         await openPage(page, DETAIL, TITLE);
         await fileReturn(page);
         await snapStep(page, 10, 'paiements--deposee');

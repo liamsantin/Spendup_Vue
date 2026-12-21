@@ -5,6 +5,7 @@ defineOptions({ name: 'TaxIdentityFields' });
 import { useI18n } from 'vue-i18n';
 import type { TaxIdentity } from '@/features/tax/types';
 import { isCipher } from '@/features/vault/crypto';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 type IdentityField = keyof TaxIdentity;
 
@@ -35,7 +36,7 @@ const META: Record<IdentityField, { suffix: string; label: string; maxlength: nu
         <label class="tax-form__label" :for="`${idPrefix}-${META[field].suffix}`">{{ t(META[field].label) }}</label>
         <div class="tax-form__field">
             <!-- chiffré par le Coffre mais illisible (Coffre fermé) : affiché verrouillé, renvoyé tel quel -->
-            <v-text-field
+            <AppTextField
                 v-if="isCipher(identity[field])"
                 :id="`${idPrefix}-${META[field].suffix}`"
                 :model-value="`🔒 ${t('vault.unreadable')}`"
@@ -43,7 +44,7 @@ const META: Record<IdentityField, { suffix: string; label: string; maxlength: nu
                 hide-details="auto"
                 disabled
             />
-            <v-text-field
+            <AppTextField
                 v-else
                 :id="`${idPrefix}-${META[field].suffix}`"
                 v-model="identity[field]"

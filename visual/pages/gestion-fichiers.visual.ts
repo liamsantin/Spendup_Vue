@@ -1,29 +1,11 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, snap as benchSnap, snapScrolled as benchSnapScrolled, test, type SnapOptions } from '../support/bench';
+import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
 
 /**
  * Gestion › Fichiers (`/demo/gestion/files/:publicId?`) : bibliothèque vide (tri, dossier du foyer), puis un fichier
  * déposé (image 16 × 16, convertie en JPEG par l’application) : liste, modale de modification (feuille sur mobile),
  * suppression, envoi et fiche d’aperçu. La démo part sans fichier.
- *
- * Horloge figée du banc : un champ date ne s'ouvre pas au clic (rattrapé ici, voir le rapport).
  */
-
-/** perfect-scrollbar garde son rail visible 1 s après un défilement : chaque capture attend des rails au repos. */
-async function railsAtRest(page: Page): Promise<void> {
-    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-    await expect(page.locator('.ps--scrolling-x, .ps--scrolling-y')).toHaveCount(0);
-}
-
-async function snap(page: Page, name: string, options?: SnapOptions): Promise<void> {
-    await railsAtRest(page);
-    await benchSnap(page, name, options);
-}
-
-async function snapScrolled(page: Page, name: string, options?: SnapOptions & { container?: Locator }): Promise<void> {
-    await railsAtRest(page);
-    await benchSnapScrolled(page, name, options);
-}
 
 const PATH = '/gestion/files';
 const TITLE = 'Fichiers';
@@ -142,7 +124,7 @@ test.describe('Gestion — fichiers', () => {
         await expect(save).toBeEnabled();
         await snap(page, 'fichiers--modale-modification--remplie');
 
-        // champ date : focus + clic sur la racine du champ (horloge figée)
+        // champ date : focus puis clic sur la racine du champ, qui porte l’ouverture du calendrier (même état qu’un vrai clic)
         const date = dialog.getByRole('combobox', { name: 'Date du document' });
         await date.focus();
         await date.locator(FIELD_ROOT).dispatchEvent('click');

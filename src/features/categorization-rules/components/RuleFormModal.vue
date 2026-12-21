@@ -24,6 +24,7 @@ import {
     type RuleSeed
 } from '@/features/categorization-rules/payload';
 import { RULE_LABEL_MAX, RULE_NAME_MAX, RULE_SENS, type CategorizationRule } from '@/features/categorization-rules/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -139,7 +140,7 @@ async function onSave() {
 
         <div class="rule-form">
             <p class="rule-form__section">{{ t('rulesPage.form.when') }}</p>
-            <v-text-field
+            <AppTextField
                 v-model="form.labelContains"
                 :label="`${t('rulesPage.form.labelContains')} *`"
                 :hint="t('rulesPage.form.labelHint')"
@@ -153,7 +154,7 @@ async function onSave() {
             />
             <AppSelect v-model="form.sens" :items="sensItems" :label="t('rulesPage.form.sens')" float-label hide-details="auto" />
             <div class="rule-form__pair">
-                <v-text-field
+                <AppTextField
                     v-model="form.minAmount"
                     :label="t('rulesPage.form.minAmount')"
                     color="primary"
@@ -164,7 +165,7 @@ async function onSave() {
                     :error="!!fieldErrors.minAmount"
                     :error-messages="fieldErrors.minAmount || undefined"
                 />
-                <v-text-field
+                <AppTextField
                     v-model="form.maxAmount"
                     :label="t('rulesPage.form.maxAmount')"
                     color="primary"
@@ -199,7 +200,7 @@ async function onSave() {
             />
 
             <p class="rule-form__section">{{ t('rulesPage.form.settings') }}</p>
-            <v-text-field
+            <AppTextField
                 v-model="form.name"
                 :label="`${t('rulesPage.form.name')} *`"
                 color="primary"
@@ -209,7 +210,7 @@ async function onSave() {
                 :error="!!fieldErrors.name"
                 :error-messages="fieldErrors.name || undefined"
             />
-            <v-text-field
+            <AppTextField
                 v-model="form.priority"
                 :label="t('rulesPage.form.priority')"
                 :hint="t('rulesPage.form.priorityHint')"

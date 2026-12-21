@@ -29,6 +29,9 @@ import {
     type TierRole
 } from '@/features/tiers/types';
 import type { TierFormFields } from '@/features/tiers/payload';
+import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 export type TierFormFieldErrors = {
     name?: string | null;
@@ -129,7 +132,7 @@ function toggleRole(role: TierRole) {
                 {{ t('tiersPage.form.fields.name') }} <span class="tier-form__req" aria-hidden="true">*</span>
             </label>
             <div class="tier-form__field">
-                <v-text-field
+                <AppTextField
                     id="tier-form-name"
                     v-model="form.name"
                     color="primary"
@@ -209,7 +212,7 @@ function toggleRole(role: TierRole) {
                 <div class="tier-form__row">
                     <label class="tier-form__label" for="tier-form-first-name">{{ t('tiersPage.form.fields.firstName') }}</label>
                     <div class="tier-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="tier-form-first-name"
                             v-model="form.person.firstName"
                             color="primary"
@@ -225,7 +228,7 @@ function toggleRole(role: TierRole) {
                 <div class="tier-form__row">
                     <label class="tier-form__label" for="tier-form-last-name">{{ t('tiersPage.form.fields.lastName') }}</label>
                     <div class="tier-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="tier-form-last-name"
                             v-model="form.person.lastName"
                             color="primary"
@@ -259,7 +262,7 @@ function toggleRole(role: TierRole) {
                 <div class="tier-form__row">
                     <label class="tier-form__label" for="tier-form-legal-name">{{ t('tiersPage.form.fields.legalName') }}</label>
                     <div class="tier-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="tier-form-legal-name"
                             v-model="form.company.legalName"
                             color="primary"
@@ -275,7 +278,7 @@ function toggleRole(role: TierRole) {
                 <div class="tier-form__row">
                     <label class="tier-form__label" for="tier-form-vat">{{ t('tiersPage.form.fields.vatNumber') }}</label>
                     <div class="tier-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="tier-form-vat"
                             v-model="form.company.vatNumber"
                             color="primary"
@@ -294,7 +297,7 @@ function toggleRole(role: TierRole) {
                         {{ t('tiersPage.form.fields.companyRegistrationNumber') }}
                     </label>
                     <div class="tier-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="tier-form-registration"
                             v-model="form.company.companyRegistrationNumber"
                             color="primary"
@@ -314,7 +317,7 @@ function toggleRole(role: TierRole) {
                 <div class="tier-form__row">
                     <label class="tier-form__label" for="tier-form-official-name">{{ t('tiersPage.form.fields.officialName') }}</label>
                     <div class="tier-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="tier-form-official-name"
                             v-model="form.organization.officialName"
                             color="primary"
@@ -332,7 +335,7 @@ function toggleRole(role: TierRole) {
                         {{ t('tiersPage.form.fields.organizationType') }}
                     </label>
                     <div class="tier-form__field">
-                        <v-text-field
+                        <AppTextField
                             id="tier-form-organization-type"
                             v-model="form.organization.organizationType"
                             color="primary"
@@ -349,7 +352,7 @@ function toggleRole(role: TierRole) {
                 <div class="tier-form__row">
                     <span class="tier-form__label">{{ t('tiersPage.form.fields.donationEligible') }}</span>
                     <div class="tier-form__field">
-                        <v-checkbox
+                        <AppCheckboxField
                             v-model="form.donationEligible"
                             color="primary"
                             hide-details
@@ -367,7 +370,7 @@ function toggleRole(role: TierRole) {
         <div class="tier-form__row">
             <label class="tier-form__label" for="tier-form-email">{{ t('tiersPage.form.fields.email') }}</label>
             <div class="tier-form__field">
-                <v-text-field
+                <AppTextField
                     id="tier-form-email"
                     v-model="form.email"
                     type="email"
@@ -386,7 +389,7 @@ function toggleRole(role: TierRole) {
         <div class="tier-form__row">
             <label class="tier-form__label" for="tier-form-phone">{{ t('tiersPage.form.fields.phone') }}</label>
             <div class="tier-form__field">
-                <v-text-field
+                <AppTextField
                     id="tier-form-phone"
                     v-model="form.phone"
                     type="tel"
@@ -405,7 +408,7 @@ function toggleRole(role: TierRole) {
         <div class="tier-form__row">
             <label class="tier-form__label" for="tier-form-website">{{ t('tiersPage.form.fields.website') }}</label>
             <div class="tier-form__field">
-                <v-text-field
+                <AppTextField
                     id="tier-form-website"
                     v-model="form.website"
                     type="url"
@@ -423,7 +426,7 @@ function toggleRole(role: TierRole) {
         <div class="tier-form__row">
             <label class="tier-form__label" for="tier-form-iban">{{ t('tiersPage.form.fields.iban') }}</label>
             <div class="tier-form__field">
-                <v-text-field
+                <AppTextField
                     id="tier-form-iban"
                     v-model="form.iban"
                     color="primary"
@@ -443,7 +446,7 @@ function toggleRole(role: TierRole) {
         <div class="tier-form__row tier-form__row--top">
             <label class="tier-form__label" for="tier-form-notes">{{ t('tiersPage.form.fields.notes') }}</label>
             <div class="tier-form__field">
-                <v-textarea
+                <AppTextarea
                     id="tier-form-notes"
                     v-model="form.notes"
                     color="primary"

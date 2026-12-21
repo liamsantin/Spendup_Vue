@@ -21,6 +21,7 @@ import { buildSaveValuationPayload, emptyAssetValuationFormFields, type AssetPay
 import { useAssetsStore } from '@/features/assets/stores/assets-store';
 import type { Asset, AssetValuation } from '@/features/assets/types';
 import AssetFormRow from '@/features/assets/components/forms/AssetFormRow.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     asset: Asset;
@@ -187,7 +188,7 @@ function sourceLabel(item: AssetValuation): string {
                     <AppDatePicker v-model="form.valuationDate" :label="t('assetsPage.valuations.date')" :max="today" :clearable="false" />
                 </AssetFormRow>
                 <AssetFormRow :label="t('assetsPage.valuations.value')" for-id="valuation-value" required>
-                    <v-text-field
+                    <AppTextField
                         id="valuation-value"
                         v-model="form.value"
                         type="number"

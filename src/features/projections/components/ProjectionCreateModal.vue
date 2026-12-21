@@ -32,6 +32,8 @@ import {
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { todayInTimeZone } from '@/utils/helpers/today';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{ modelValue: boolean }>();
 const emit = defineEmits<{ 'update:modelValue': [value: boolean]; created: [projection: ProjectionDetail] }>();
@@ -177,7 +179,7 @@ async function submit() {
         <div v-if="step === 1" class="pj-form">
             <div class="su-field">
                 <label for="pj-create-name" class="su-field__label">{{ t('projections.fields.name') }}</label>
-                <v-text-field
+                <AppTextField
                     id="pj-create-name"
                     v-model="name"
                     variant="outlined"
@@ -203,7 +205,7 @@ async function submit() {
                     >
                         {{ t('projections.horizon.months', { n: preset }, preset) }}
                     </button>
-                    <v-text-field
+                    <AppTextField
                         v-model="horizonText"
                         class="pj-form__horizon"
                         inputmode="numeric"
@@ -237,7 +239,7 @@ async function submit() {
 
             <div class="su-field">
                 <label for="pj-create-note" class="su-field__label">{{ t('projections.fields.description') }}</label>
-                <v-textarea
+                <AppTextarea
                     id="pj-create-note"
                     v-model="description"
                     variant="outlined"
@@ -255,7 +257,7 @@ async function submit() {
 
             <div v-if="source === 'manual'" class="su-field">
                 <label for="pj-create-amount" class="su-field__label">{{ t('projections.fields.amount') }}</label>
-                <v-text-field
+                <AppTextField
                     id="pj-create-amount"
                     v-model="amountText"
                     inputmode="decimal"

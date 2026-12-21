@@ -1,0 +1,5 @@
+- text: Banque
+- button "Banque":
+  - text: Choisir une banque
+  - img
+- text: "Une banque est obligatoire pour un compte courant ou d’épargne : choisissez-la, ou saisissez un IBAN suisse."

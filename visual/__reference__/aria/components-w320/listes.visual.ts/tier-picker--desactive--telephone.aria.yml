@@ -1,0 +1,4 @@
+- text: Fournisseur
+- button "Fournisseur" [disabled]:
+  - text: Swisscom
+  - img

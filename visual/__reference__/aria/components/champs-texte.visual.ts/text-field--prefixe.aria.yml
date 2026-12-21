@@ -1,0 +1,5 @@
+- text: "#"
+- textbox "Couleur":
+  - /placeholder: RRGGBB
+  - text: 5D87FF
+- text: Couleur

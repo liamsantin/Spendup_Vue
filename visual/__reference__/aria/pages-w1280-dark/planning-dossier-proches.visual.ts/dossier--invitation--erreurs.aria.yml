@@ -1,0 +1,468 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification" [expanded]
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+      - list:
+        - listitem:
+          - link "Budgets":
+            - /url: /app/planning/budgets
+        - listitem:
+          - link "Objectifs":
+            - /url: /app/planning/objectifs
+        - listitem:
+          - link "Prévisions":
+            - /url: /app/planning/previsions
+        - listitem:
+          - link "Impôts":
+            - /url: /app/planning/impots
+        - listitem:
+          - link "Dossier pour mes proches":
+            - /url: /app/planning/dossier-proches
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Dossier pour mes proches" [level=1]
+  - paragraph: Ce que vos proches devront savoir et où le trouver, chiffré sur votre appareil.
+  - note:
+    - strong: Ce dossier n’est pas un testament
+    - text: "Il indique où se trouvent vos documents et ce que vos proches devront faire. Il ne remplace ni un testament, ni un mandat pour cause d’inaptitude, ni des directives anticipées : seuls les originaux établis dans les formes légales font foi. N’y notez aucun mot de passe, code PIN ou phrase de récupération."
+  - heading /7 \/ \d+ parties remplies/ [level=2]
+  - paragraph: 9 éléments
+  - progressbar /7 \/ \d+ parties remplies/
+  - alert:
+    - strong: Votre compte a changé depuis la dernière mise à jour du dossier
+    - list:
+      - listitem: /\d+ nouvelles entités à reprendre/
+  - heading "Revue du dossier" [level=2]
+  - paragraph: Relisez votre dossier de temps en temps pour qu’il reste à jour. Nous vous le rappelons à la période choisie.
+  - term: Dernière revue
+  - definition: Pas encore revu
+  - term: Prochaine revue
+  - definition: /2 nov\. \d+/
+  - text: Rappel
+  - combobox "Rappel": /tous les \d+ mois/
+  - button "Marquer comme revu"
+  - heading "Inactivité" [level=2]
+  - paragraph: "/Facultatif\\. Si vous ne vous connectez plus pendant la durée choisie, nous vous écrivons \\d+ jours, 7 jours et la veille avant ; sans connexion de votre part, vos proches de confiance sont prévenus qu’ils peuvent demander l’accès\\. Rien ne s’ouvre : le délai d’attente s’applique et vous pouvez refuser\\./"
+  - paragraph: Désactivée.
+  - text: Prévenir mes proches
+  - combobox "Prévenir mes proches": Jamais (désactivé)
+  - button "Enregistrer" [disabled]
+  - heading "Imprimer pour vos proches" [level=2]
+  - paragraph: Un document daté, préparé sur cet appareil, que vous rangez avec vos papiers ou confiez vous-même. Rien n’est envoyé à Spend.Up.
+  - list:
+    - listitem: Rangez-le avec votre testament ou vos autres documents importants.
+    - listitem: Ou déposez-le chez votre notaire avec vos dispositions.
+    - listitem: Ou remettez-le directement à une personne de confiance.
+    - listitem: "Une impression vieillit : réimprimez-la après chaque revue et détruisez l’ancienne."
+  - button "Imprimer le dossier"
+  - button "Export pour le notaire"
+  - paragraph: Le dossier complet, avec la liste des pièces de la bibliothèque qu’il cite, à remettre au notaire ou à l’autorité chargée de la succession.
+  - heading "Kit de récupération du Coffre" [level=3]
+  - paragraph: "Un document séparé, sur lequel vous recopiez à la main votre code de récupération : sans lui, personne, pas même Spend.Up, ne peut retrouver les champs du Coffre si le mot de passe est perdu."
+  - button "Imprimer le kit de récupération"
+  - heading "Proches de confiance" [level=2]
+  - paragraph: Les personnes qui pourront demander l’ouverture du dossier. Tant qu’il n’est pas ouvert, elles n’en voient que l’existence et les réglages que vous choisissez.
+  - button "Inviter un proche"
+  - list:
+    - listitem:
+      - strong: Marc
+      - text: Conjoint ou partenaire Accepté
+      - paragraph: /\d+ parties sur \d+ · délai de 7 jours · décès, incapacité/
+      - paragraph:
+        - text: "Empreinte de sa clé :"
+        - code: 30A8 D033 37F9 65B8 4F7B C08C C2BD 1CBB
+      - paragraph: Accès préparé pour sa clé actuelle.
+      - button "Ouvrir (décès)"
+      - button "Ouvrir (incapacité)"
+      - button "Modifier les réglages de Marc"
+      - button "Retirer Marc"
+    - listitem:
+      - strong: chloe@example.ch
+      - text: Enfant Invitation envoyée
+      - paragraph: /4 parties sur \d+ · délai de \d+ jours · décès/
+      - paragraph: /Invitation valable jusqu’au \d+ janv\. \d+/
+      - button "Modifier les réglages de chloe@example.ch"
+      - button "Retirer chloe@example.ch"
+  - paragraph: Comparez chaque empreinte avec celle que votre proche voit sur son propre écran, de vive voix ou en personne. Si elles diffèrent, retirez ce proche.
+  - heading "Mot d’introduction" [level=2]
+  - button "Modifier le mot"
+  - paragraph: "Marc, Chloé : tout est rangé dans le classeur bleu du bureau. Commencez par la partie « L’essentiel »."
+  - region "L’essentiel":
+    - heading "L’essentiel" [level=2]
+    - paragraph: Les consignes à lire d’abord et la personne à appeler en premier.
+    - text: Remplie 2 éléments
+    - list:
+      - listitem:
+        - paragraph: Appeler Marc en premier
+        - paragraph: Il connaît notre conseiller et a la clé du coffre bancaire.
+        - button "Monter « Appeler Marc en premier »" [disabled]
+        - button "Descendre « Appeler Marc en premier »"
+        - button "Modifier « Appeler Marc en premier »"
+        - button "Supprimer « Appeler Marc en premier »"
+      - listitem:
+        - paragraph: Prévenir mon employeur
+        - paragraph: Service RH, le numéro est dans mes contacts sous « RH ».
+        - button "Monter « Prévenir mon employeur »"
+        - button "Descendre « Prévenir mon employeur »" [disabled]
+        - button "Modifier « Prévenir mon employeur »"
+        - button "Supprimer « Prévenir mon employeur »"
+    - button "Ajouter"
+  - region "Documents originaux":
+    - heading "Documents originaux" [level=2]
+    - paragraph: "Testament, pacte successoral, contrat de mariage, mandat pour cause d’inaptitude, directives anticipées : où ils sont, chez qui."
+    - text: Remplie 1 élément
+    - list:
+      - listitem:
+        - paragraph: Testament olographe
+        - paragraph: "Où trouver l’original : Classeur bleu, tiroir du haut du bureau"
+        - paragraph: Daté et signé à la main. Une copie est chez le notaire.
+        - button "Monter « Testament olographe »" [disabled]
+        - button "Descendre « Testament olographe »" [disabled]
+        - button "Modifier « Testament olographe »"
+        - button "Supprimer « Testament olographe »"
+    - button "Ajouter"
+  - region "Comptes et placements":
+    - heading "Comptes et placements" [level=2]
+    - paragraph: Établissements, types de comptes, références, titulaires et procurations.
+    - text: Remplie 2 éléments
+    - list:
+      - listitem:
+        - paragraph: Compte courant PostFinance
+        - paragraph: "Où trouver l’original : Relevés dans le classeur bleu"
+        - paragraph: Compte joint avec Marc, procuration à Chloé.
+        - button "Monter « Compte courant PostFinance »" [disabled]
+        - button "Descendre « Compte courant PostFinance »"
+        - button "Modifier « Compte courant PostFinance »"
+        - button "Supprimer « Compte courant PostFinance »"
+      - listitem:
+        - paragraph: Compte épargne UBS
+        - paragraph: Épargne pour les études de Chloé.
+        - button "Monter « Compte épargne UBS »"
+        - button "Descendre « Compte épargne UBS »" [disabled]
+        - button "Modifier « Compte épargne UBS »"
+        - button "Supprimer « Compte épargne UBS »"
+    - paragraph: 6 propositions tirées de votre compte
+    - list:
+      - listitem:
+        - text: /Compte courant Compte · UBS · 4 \d+\.\d+ CHF/
+        - button "Ajouter « Compte courant » au dossier"
+        - button "Écarter « Compte courant » pour cette fois"
+      - listitem:
+        - text: /Épargne Compte · UBS · \d+ \d+\.\d+ CHF/
+        - button "Ajouter « Épargne » au dossier"
+        - button "Écarter « Épargne » pour cette fois"
+      - listitem:
+        - text: /Espèces Compte · \d+\.\d+ CHF/
+        - button "Ajouter « Espèces » au dossier"
+        - button "Écarter « Espèces » pour cette fois"
+      - listitem:
+        - text: /Compte titres Compte · UBS · 3 \d+\.\d+ CHF/
+        - button "Ajouter « Compte titres » au dossier"
+        - button "Écarter « Compte titres » pour cette fois"
+      - listitem:
+        - text: /Nestlé Position de placement · UBS · 1 \d+\.\d+ CHF/
+        - button "Ajouter « Nestlé » au dossier"
+        - button "Écarter « Nestlé » pour cette fois"
+      - listitem:
+        - text: /iShares Core SPI Position de placement · UBS · 2 \d+\.\d+ CHF/
+        - button "Ajouter « iShares Core SPI » au dossier"
+        - button "Écarter « iShares Core SPI » pour cette fois"
+    - button "Ajouter"
+  - region "Prévoyance":
+    - heading "Prévoyance" [level=2]
+    - paragraph: /AVS \(caisse de compensation\), LPP \(caisse, numéro d’assuré\), 3a et [\d,.]+[bkmBKM]+, et où est la clause bénéficiaire\./
+    - text: Remplie 1 élément
+    - list:
+      - listitem:
+        - paragraph: Compte 3a Raiffeisen
+        - paragraph: "Où trouver l’original : Clause bénéficiaire : classeur bleu, onglet « Prévoyance »"
+        - button "Monter « Compte 3a Raiffeisen »" [disabled]
+        - button "Descendre « Compte 3a Raiffeisen »" [disabled]
+        - button "Modifier « Compte 3a Raiffeisen »"
+        - button "Supprimer « Compte 3a Raiffeisen »"
+    - paragraph: 1 proposition tirée de votre compte
+    - list:
+      - listitem:
+        - text: /Pilier 3a Raiffeisen Actif · \d+ \d+\.\d+ CHF/
+        - button "Ajouter « Pilier 3a Raiffeisen » au dossier"
+        - button "Écarter « Pilier 3a Raiffeisen » pour cette fois"
+    - button "Ajouter"
+  - region "Assurances":
+    - heading "Assurances" [level=2]
+    - paragraph: Compagnies, types, numéros de police, échéances, agents.
+    - text: Remplie 1 élément
+    - list:
+      - listitem:
+        - paragraph: Assurance ménage et RC
+        - paragraph: "Où trouver l’original : Police dans le classeur bleu"
+        - button "Monter « Assurance ménage et RC »" [disabled]
+        - button "Descendre « Assurance ménage et RC »" [disabled]
+        - button "Modifier « Assurance ménage et RC »"
+        - button "Supprimer « Assurance ménage et RC »"
+    - paragraph: 1 proposition tirée de votre compte
+    - list:
+      - listitem:
+        - text: /Assurance maladie \(LAMal\) Contrat · CSS Assurance · \d+\.\d+ CHF/
+        - button "Ajouter « Assurance maladie (LAMal) » au dossier"
+        - button "Écarter « Assurance maladie (LAMal) » pour cette fois"
+    - button "Ajouter"
+  - region "Immobilier et logement":
+    - heading "Immobilier et logement" [level=2]
+    - paragraph: Biens, hypothèques, bail, clés, coffre bancaire.
+    - text: À compléter 0 élément
+    - paragraph: Rien pour l’instant.
+    - paragraph: 4 propositions tirées de votre compte
+    - list:
+      - listitem:
+        - text: /Appartement Lausanne Actif · \d+ \d+\.\d+ CHF/
+        - button "Ajouter « Appartement Lausanne » au dossier"
+        - button "Écarter « Appartement Lausanne » pour cette fois"
+      - listitem:
+        - text: /Hypothèque Lausanne Passif · UBS · \d+ \d+\.\d+ CHF/
+        - button "Ajouter « Hypothèque Lausanne » au dossier"
+        - button "Écarter « Hypothèque Lausanne » pour cette fois"
+      - listitem:
+        - text: /Décompte de charges Charge récurrente · Régie du Lac · \d+\.\d+ CHF/
+        - button "Ajouter « Décompte de charges » au dossier"
+        - button "Écarter « Décompte de charges » pour cette fois"
+      - listitem:
+        - text: /Bail de l’appartement Contrat · Régie du Lac · 1 \d+\.\d+ CHF/
+        - button "Ajouter « Bail de l’appartement » au dossier"
+        - button "Écarter « Bail de l’appartement » pour cette fois"
+    - button "Ajouter"
+  - region "Dettes et créances":
+    - heading "Dettes et créances" [level=2]
+    - paragraph: Crédits, leasing, prêts entre particuliers dans les deux sens.
+    - text: À compléter 0 élément
+    - paragraph: Rien pour l’instant.
+    - paragraph: 3 propositions tirées de votre compte
+    - list:
+      - listitem:
+        - text: /Leasing Golf Passif · UBS · 6 \d+\.\d+ CHF/
+        - button "Ajouter « Leasing Golf » au dossier"
+        - button "Écarter « Leasing Golf » pour cette fois"
+      - listitem:
+        - text: /Avance vacances Prêt entre particuliers · Marie Dubois · \d+\.\d+ CHF/
+        - button "Ajouter « Avance vacances » au dossier"
+        - button "Écarter « Avance vacances » pour cette fois"
+      - listitem:
+        - text: /Restaurant Dette partagée · Marc Engel · \d+\.\d+ CHF/
+        - button "Ajouter « Restaurant » au dossier"
+        - button "Écarter « Restaurant » pour cette fois"
+    - button "Ajouter"
+  - region "Contrats et abonnements":
+    - heading "Contrats et abonnements" [level=2]
+    - paragraph: À résilier ou à reprendre, avec les délais de résiliation.
+    - text: À compléter 0 élément
+    - paragraph: Rien pour l’instant.
+    - paragraph: 4 propositions tirées de votre compte
+    - list:
+      - listitem:
+        - text: /Abonnement CFF Charge récurrente · CFF · \d+\.\d+ CHF/
+        - button "Ajouter « Abonnement CFF » au dossier"
+        - button "Écarter « Abonnement CFF » pour cette fois"
+      - listitem:
+        - text: /Netflix Charge récurrente · Netflix · \d+\.\d+ CHF/
+        - button "Ajouter « Netflix » au dossier"
+        - button "Écarter « Netflix » pour cette fois"
+      - listitem:
+        - text: /Acompte d’impôts Charge récurrente · Administration cantonale des impôts · 2 \d+\.\d+ CHF/
+        - button "Ajouter « Acompte d’impôts » au dossier"
+        - button "Écarter « Acompte d’impôts » pour cette fois"
+      - listitem:
+        - text: /Abonnement mobile Contrat · Swisscom · \d+\.\d+ CHF/
+        - button "Ajouter « Abonnement mobile » au dossier"
+        - button "Écarter « Abonnement mobile » pour cette fois"
+    - button "Ajouter"
+  - region "Biens de valeur":
+    - heading "Biens de valeur" [level=2]
+    - paragraph: Véhicules, objets, cryptomonnaies (où est rangée la phrase de récupération, jamais la phrase elle-même).
+    - text: À compléter 0 élément
+    - paragraph: Rien pour l’instant.
+    - paragraph: 1 proposition tirée de votre compte
+    - list:
+      - listitem:
+        - text: /Volkswagen Golf Actif · \d+ \d+\.\d+ CHF/
+        - button "Ajouter « Volkswagen Golf » au dossier"
+        - button "Écarter « Volkswagen Golf » pour cette fois"
+    - button "Ajouter"
+  - region "Vie numérique":
+    - heading "Vie numérique" [level=2]
+    - paragraph: Comptes en ligne et ce que vous souhaitez en faire ; gestionnaire de mots de passe et son accès d’urgence.
+    - text: Remplie 1 élément
+    - list:
+      - listitem:
+        - paragraph: Gestionnaire de mots de passe
+        - paragraph: "Où trouver l’original : Accès d’urgence configuré pour Marc dans le gestionnaire"
+        - paragraph: "Aucun mot de passe ici : passez par l’accès d’urgence du gestionnaire."
+        - button "Monter « Gestionnaire de mots de passe »" [disabled]
+        - button "Descendre « Gestionnaire de mots de passe »" [disabled]
+        - button "Modifier « Gestionnaire de mots de passe »"
+        - button "Supprimer « Gestionnaire de mots de passe »"
+    - button "Ajouter"
+  - region "Personnes et conseillers":
+    - heading "Personnes et conseillers" [level=2]
+    - paragraph: "À prévenir : famille, employeur, amis ; notaire, fiduciaire, conseiller bancaire, médecin."
+    - text: Remplie 1 élément
+    - list:
+      - listitem:
+        - paragraph: Notaire
+        - paragraph: Étude du centre-ville, le dossier est à mon nom.
+        - button "Monter « Notaire »" [disabled]
+        - button "Descendre « Notaire »" [disabled]
+        - button "Modifier « Notaire »"
+        - button "Supprimer « Notaire »"
+    - paragraph: 3 propositions tirées de votre compte
+    - list:
+      - listitem:
+        - text: Atelier Horizon Contact · Atelier Horizon SA
+        - button "Ajouter « Atelier Horizon » au dossier"
+        - button "Écarter « Atelier Horizon » pour cette fois"
+      - listitem:
+        - text: Marie Dubois Contact
+        - button "Ajouter « Marie Dubois » au dossier"
+        - button "Écarter « Marie Dubois » pour cette fois"
+      - listitem:
+        - text: Dr Alain Rochat Contact
+        - button "Ajouter « Dr Alain Rochat » au dossier"
+        - button "Écarter « Dr Alain Rochat » pour cette fois"
+    - button "Ajouter"
+  - region "Donations faites":
+    - heading "Donations faites" [level=2]
+    - paragraph: Date, bénéficiaire, montant et pièce justificative.
+    - text: À compléter 0 élément
+    - paragraph: Rien pour l’instant.
+    - button "Ajouter"
+  - region "Volontés":
+    - heading "Volontés" [level=2]
+    - paragraph: Obsèques, dons d’organes (renvoi au registre officiel), animaux, objets personnels.
+    - text: À compléter 0 élément
+    - paragraph: Rien pour l’instant.
+    - button "Ajouter"
+  - region "Incapacité":
+    - heading "Incapacité" [level=2]
+    - paragraph: Mandataire, directives anticipées, médecin traitant, ce qui doit continuer.
+    - text: À compléter 0 élément
+    - paragraph: Rien pour l’instant.
+    - button "Ajouter"
+  - button "Supprimer le dossier"
+  - heading "Dossiers qui me sont confiés" [level=2]
+  - paragraph: Des personnes vous ont désigné comme proche de confiance. Tant que l’accès n’est pas ouvert, vous ne voyez ni le contenu ni la clé, seulement que le dossier existe et vos réglages.
+  - list:
+    - listitem:
+      - strong: Dossier de Hélène
+      - text: Invitation reçue
+      - paragraph: /Enfant · \d+ parties sur \d+ · délai de 7 jours · décès, incapacité/
+      - paragraph: /Invitation valable jusqu’au \d+ janv\. \d+/
+      - button "Accepter"
+      - button "Refuser"
+  - paragraph: "Accepter demande que votre Coffre soit ouvert sur cet appareil : une clé personnelle y est créée, et son empreinte est à comparer avec celle que voit la personne qui vous a désigné."
+- status
+- alert
+- dialog "Inviter un proche":
+  - heading "Inviter un proche" [level=2]
+  - button "Fermer"
+  - separator
+  - textbox "Adresse e-mail": marc@
+  - text: Adresse e-mail
+  - alert: Adresse e-mail invalide.
+  - text: Lien avec vous
+  - combobox "Lien avec vous": Autre membre de la famille
+  - group "Parties qu’il ou elle pourra lire":
+    - text: ""
+    - paragraph: Après une ouverture seulement, jamais avant.
+    - checkbox "L’essentiel"
+    - text: L’essentiel
+    - checkbox "Documents originaux"
+    - text: Documents originaux
+    - checkbox "Comptes et placements"
+    - text: Comptes et placements
+    - checkbox "Prévoyance"
+    - text: Prévoyance
+    - checkbox "Assurances"
+    - text: Assurances
+    - checkbox "Immobilier et logement"
+    - text: Immobilier et logement
+    - checkbox "Dettes et créances"
+    - text: Dettes et créances
+    - checkbox "Contrats et abonnements"
+    - text: Contrats et abonnements
+    - checkbox "Biens de valeur"
+    - text: Biens de valeur
+    - checkbox "Vie numérique"
+    - text: Vie numérique
+    - checkbox "Personnes et conseillers"
+    - text: Personnes et conseillers
+    - checkbox "Donations faites"
+    - text: Donations faites
+    - checkbox "Volontés"
+    - text: Volontés
+    - checkbox "Incapacité"
+    - text: Incapacité
+    - paragraph: Choisissez au moins une partie.
+  - text: Délai avant ouverture
+  - combobox "Délai avant ouverture": 7 jours
+  - text: Le temps dont vous disposez pour refuser une demande.
+  - group "Motifs de demande autorisés":
+    - text: ""
+    - checkbox "décès"
+    - text: décès
+    - checkbox "incapacité"
+    - text: incapacité
+    - paragraph: Choisissez au moins un motif.
+  - separator
+  - button "Annuler"
+  - button "Envoyer l’invitation" [disabled]

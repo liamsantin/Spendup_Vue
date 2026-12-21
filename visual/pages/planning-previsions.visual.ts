@@ -3,13 +3,18 @@ import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
 
 /** Zone « planning » : prévisions de l'année (périmètre, navigation par année, détail d'un mois). */
 
+const RAIL_HIDDEN = '.su-body--ps > .ps__rail-y, .app-modal-base__body > .ps__rail-y { visibility: hidden !important; }';
+
 /**
- * Ouvre une page de la démo et masque les rails perfect-scrollbar : leur affichage dépend d'un minuteur d'une seconde
- * (classe `ps--scrolling-y`) et leur taille d'une géométrie recalculée au seul défilement, donc d'un passage à l'autre.
+ * Ouvre une page de la démo et masque le rail perfect-scrollbar du corps de page et du corps des modales. Ce rail
+ * n'apparaît qu'au survol (souris restée sur la page après un clic) et sa taille vient d'une géométrie recalculée à des
+ * instants qui dépendent du minutage (AppPageBodyScroll saute une mise à jour pendant la précédente ; AppModalBase ne
+ * recalcule qu'à l'ouverture et au défilement) : elle varie d'un passage à l'autre. Les rails toujours visibles (listes
+ * AppSelect) restent comparés.
  */
 async function openPage(page: Page, path: string, heading: string): Promise<void> {
     await openDemo(page, path, heading);
-    await page.addStyleTag({ content: '.ps__rail-x, .ps__rail-y { visibility: hidden !important; }' });
+    await page.addStyleTag({ content: RAIL_HIDDEN });
 }
 
 /** Amène l'élément au milieu de la zone qui défile : même position à chaque passage, quel que soit l'état précédent. */

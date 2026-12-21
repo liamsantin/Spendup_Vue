@@ -36,6 +36,9 @@ import {
     CONTRACT_TYPES,
     type Contract
 } from '@/features/contracts/types';
+import AppSelectField from '@/components/shared/select-field/AppSelectField.vue';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -210,7 +213,7 @@ async function onSave() {
             <div class="contract-form__row">
                 <label class="contract-form__label" :for="`${fieldId}-name`">{{ t('contractsPage.form.fields.name') }} *</label>
                 <div class="contract-form__field">
-                    <v-text-field
+                    <AppTextField
                         :id="`${fieldId}-name`"
                         v-model="form.name"
                         color="primary"
@@ -253,7 +256,7 @@ async function onSave() {
             <div class="contract-form__row">
                 <label class="contract-form__label" :for="`${fieldId}-number`">{{ t('contractsPage.form.fields.contractNumber') }}</label>
                 <div class="contract-form__field">
-                    <v-text-field
+                    <AppTextField
                         :id="`${fieldId}-number`"
                         v-model="form.contractNumber"
                         color="primary"
@@ -287,7 +290,7 @@ async function onSave() {
                 <div class="contract-form__field contract-form__inline">
                     <AppSwitch :id="`${fieldId}-renewal`" v-model="form.renewalAuto" />
                     <template v-if="form.renewalAuto">
-                        <v-text-field
+                        <AppTextField
                             v-model="form.renewalMonths"
                             class="contract-form__short"
                             type="number"
@@ -307,7 +310,7 @@ async function onSave() {
                 <label class="contract-form__label" :for="`${fieldId}-notice`">{{ t('contractsPage.form.fields.notice') }}</label>
                 <div class="contract-form__field">
                     <div class="contract-form__inline">
-                        <v-text-field
+                        <AppTextField
                             :id="`${fieldId}-notice`"
                             v-model="form.noticeValue"
                             class="contract-form__short"
@@ -348,7 +351,7 @@ async function onSave() {
             <div class="contract-form__row">
                 <label class="contract-form__label" :for="`${fieldId}-expenses`">{{ t('contractsPage.form.fields.expenses') }}</label>
                 <div class="contract-form__field">
-                    <v-select
+                    <AppSelectField
                         :id="`${fieldId}-expenses`"
                         v-model="form.expensePublicIds"
                         :items="expenseItems"
@@ -367,7 +370,7 @@ async function onSave() {
             <div class="contract-form__row">
                 <label class="contract-form__label" :for="`${fieldId}-incomes`">{{ t('contractsPage.form.fields.incomes') }}</label>
                 <div class="contract-form__field">
-                    <v-select
+                    <AppSelectField
                         :id="`${fieldId}-incomes`"
                         v-model="form.incomePublicIds"
                         :items="incomeItems"
@@ -387,7 +390,7 @@ async function onSave() {
             <div class="contract-form__row">
                 <label class="contract-form__label" :for="`${fieldId}-reminder`">{{ t('contractsPage.form.fields.reminder') }}</label>
                 <div class="contract-form__field contract-form__inline">
-                    <v-text-field
+                    <AppTextField
                         :id="`${fieldId}-reminder`"
                         v-model="form.reminderDaysBefore"
                         class="contract-form__reminder"
@@ -406,7 +409,7 @@ async function onSave() {
             <div class="contract-form__row contract-form__row--top">
                 <label class="contract-form__label" :for="`${fieldId}-notes`">{{ t('contractsPage.form.fields.notes') }}</label>
                 <div class="contract-form__field">
-                    <v-textarea
+                    <AppTextarea
                         :id="`${fieldId}-notes`"
                         v-model="form.notes"
                         rows="3"

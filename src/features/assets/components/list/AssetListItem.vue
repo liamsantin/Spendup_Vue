@@ -9,6 +9,8 @@ import { useI18n } from 'vue-i18n';
 import { DotsIcon, PencilIcon, TrashIcon } from 'vue-tabler-icons';
 import { assetTypeIcon, assetTypeTile, formatAssetAmount, formatCalendarDate, formatCryptoQuantity } from '@/features/assets/format';
 import type { Asset } from '@/features/assets/types';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = defineProps<{
     asset: Asset;
@@ -81,13 +83,13 @@ function onActivate(event: MouseEvent) {
                 <component :is="icon" :size="18" stroke-width="1.6" />
             </span>
             <div class="asset-card__actions" @click.stop>
-                <v-menu location="bottom end" :offset="4">
+                <AppMenu location="bottom end" :offset="4">
                     <template #activator="{ props: menuProps }">
                         <button v-bind="menuProps" type="button" class="su-orb" :disabled="acting" :aria-label="t('common.more')">
                             <DotsIcon :size="18" stroke-width="1.75" />
                         </button>
                     </template>
-                    <v-sheet class="su-menu asset-actions-menu">
+                    <AppSheet class="su-menu asset-actions-menu">
                         <button type="button" class="su-menu-item" :disabled="acting" @click="emit('edit', asset)">
                             <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('assetsPage.actions.edit') }}</span>
@@ -101,8 +103,8 @@ function onActivate(event: MouseEvent) {
                             <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('assetsPage.actions.delete') }}</span>
                         </button>
-                    </v-sheet>
-                </v-menu>
+                    </AppSheet>
+                </AppMenu>
             </div>
         </div>
         <h3 class="asset-card__name">

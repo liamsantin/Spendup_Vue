@@ -1,15 +1,20 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
+import { expect, openDemo, settle, snap, snapScrolled, test, untilStill } from '../support/bench';
 
 /** Zone « planning » : budgets (liste, fiche, modales). Démo : « Courses » (BDGFOOD) et « Sorties » (BDGFUN1). */
 
+const RAIL_HIDDEN = '.su-body--ps > .ps__rail-y, .app-modal-base__body > .ps__rail-y { visibility: hidden !important; }';
+
 /**
- * Ouvre une page de la démo et masque les rails perfect-scrollbar : leur affichage dépend d'un minuteur d'une seconde
- * (classe `ps--scrolling-y`) et leur taille d'une géométrie recalculée au seul défilement, donc d'un passage à l'autre.
+ * Ouvre une page de la démo et masque le rail perfect-scrollbar du corps de page et du corps des modales. Ce rail
+ * n'apparaît qu'au survol (souris restée sur la page après un clic) et sa taille vient d'une géométrie recalculée à des
+ * instants qui dépendent du minutage (AppPageBodyScroll saute une mise à jour pendant la précédente ; AppModalBase ne
+ * recalcule qu'à l'ouverture et au défilement) : elle varie d'un passage à l'autre. Les rails toujours visibles (listes
+ * AppSelect) restent comparés.
  */
 async function openPage(page: Page, path: string, heading: string): Promise<void> {
     await openDemo(page, path, heading);
-    await page.addStyleTag({ content: '.ps__rail-x, .ps__rail-y { visibility: hidden !important; }' });
+    await page.addStyleTag({ content: RAIL_HIDDEN });
 }
 
 /** Amène l'élément au milieu de la zone qui défile : même position à chaque passage, quel que soit l'état précédent. */
@@ -33,15 +38,10 @@ async function closeSelect(page: Page, combo: Locator): Promise<void> {
     await expect(page.getByRole('listbox')).toBeHidden();
 }
 
-/**
- * Choisit une entrée d'un menu Vuetify et attend sa fermeture. Horloge figée du banc : Vue n'exécute que le premier
- * gestionnaire du clic, le menu resterait ouvert ; le clic est rejoué sur le contenu du menu (sans effet sinon).
- */
+/** Choisit une entrée d'un menu Vuetify et attend sa fermeture : le clic referme le menu, comme dans l'application. */
 async function chooseInMenu(item: Locator): Promise<void> {
     const content = item.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-overlay__content ")][1]');
-    const handle = await content.elementHandle();
     await item.click();
-    await handle?.evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     await expect(content).toBeHidden();
 }
 
@@ -55,11 +55,14 @@ async function snapModal(page: Page, dialog: Locator, name: string): Promise<voi
 }
 
 /**
- * Ouvre le calendrier d'un champ date, capture les jours (et les années), puis le referme. Horloge figée du banc :
- * le clic sur le champ n'atteint pas l'activateur du menu, d'où le focus suivi d'un clic sur la racine du champ.
+ * Ouvre le calendrier d'un champ date, capture les jours (et les années), puis le referme. Ouverture par le focus suivi
+ * d'un clic sur la racine du champ (activateur du menu) : la souris ne survole pas le champ.
  */
 async function snapCalendar(page: Page, field: Locator, name: string, years = false): Promise<void> {
     await center(field);
+    // Modale finie d'ouvrir (2026-12-18) : plein écran sous 960 px, elle est animée depuis le bouton qui l'ouvre (translation
+    // et échelle) ; un calendrier ouvert pendant l'animation garde la position qu'avait le champ à cet instant (2 à 3 px à 768 px).
+    await settle(page);
     await field.focus();
     await field.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-input ")][1]').dispatchEvent('click');
     await expect(field).toHaveAttribute('aria-expanded', 'true');
@@ -78,6 +81,59 @@ async function snapCalendar(page: Page, field: Locator, name: string, years = fa
 
 /* ── fin des aides communes ── */
 
+/**
+ * Clic de souris au centre de la partie visible de l'élément, après un défilement vertical seulement (s'il est en partie caché). À 320 px, la page
+ * des budgets est plus large que l'écran (`.su-page` en overflow-x: hidden, barre d'outils trop large ; signalé) : le
+ * bouton « Ajouter » et le ⋯ d'une ligne sont en partie coupés, et `locator.click()` ferait défiler la page à
+ * l'horizontale pour les montrer en entier, ce qu'un doigt ne peut pas faire.
+ */
+async function tap(page: Page, locator: Locator): Promise<void> {
+    await expect(locator).toBeVisible();
+    await expect(locator).toBeEnabled();
+    let point = { x: 0, y: 0, shown: false, hit: false };
+    await expect
+        .poll(async () => {
+            point = await locator.evaluate((el) => {
+                const clip = () => {
+                    const rect = el.getBoundingClientRect();
+                    const box = {
+                        left: Math.max(rect.left, 0),
+                        right: Math.min(rect.right, window.innerWidth),
+                        top: Math.max(rect.top, 0),
+                        bottom: Math.min(rect.bottom, window.innerHeight)
+                    };
+                    for (let node = el.parentElement; node; node = node.parentElement) {
+                        const style = getComputedStyle(node);
+                        const r = node.getBoundingClientRect();
+                        if (style.overflowX !== 'visible')
+                            [box.left, box.right] = [Math.max(box.left, r.left), Math.min(box.right, r.right)];
+                        if (style.overflowY !== 'visible')
+                            [box.top, box.bottom] = [Math.max(box.top, r.top), Math.min(box.bottom, r.bottom)];
+                    }
+                    return { rect, box };
+                };
+                const aim = () => {
+                    const { rect, box } = clip();
+                    const x = (box.left + box.right) / 2;
+                    const y = (box.top + box.bottom) / 2;
+                    const target = document.elementFromPoint(x, y);
+                    const shown = box.top <= rect.top + 0.5 && box.bottom >= rect.bottom - 0.5;
+                    return { x, y, shown, hit: box.right > box.left && !!target && el.contains(target) };
+                };
+                const first = aim();
+                if (first.shown && first.hit) return first;
+                const lefts: Array<[Element, number]> = [];
+                for (let node = el.parentElement; node; node = node.parentElement) lefts.push([node, node.scrollLeft]);
+                el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+                for (const [node, left] of lefts) node.scrollLeft = left;
+                return aim();
+            });
+            return point.hit;
+        })
+        .toBe(true);
+    await page.mouse.click(point.x, point.y);
+}
+
 function budgetRow(page: Page, name: string): Locator {
     return page
         .getByRole('main')
@@ -92,14 +148,14 @@ async function openList(page: Page): Promise<void> {
 
 async function openCreate(page: Page): Promise<Locator> {
     await openList(page);
-    await page.getByRole('main').getByRole('button', { name: 'Ajouter' }).click();
+    await tap(page, page.getByRole('main').getByRole('button', { name: 'Ajouter' }));
     const dialog = page.getByRole('dialog', { name: 'Nouveau budget' });
     await expect(dialog).toBeVisible();
     return dialog;
 }
 
 async function openRowMenu(page: Page, name: string): Promise<Locator> {
-    await budgetRow(page, name).getByRole('button', { name: 'Plus d’actions' }).click();
+    await tap(page, budgetRow(page, name).getByRole('button', { name: 'Plus d’actions' }));
     const menu = page.locator('.budget-actions-menu');
     await expect(menu).toBeVisible();
     return menu;
@@ -223,7 +279,12 @@ test.describe('Planning — budgets', () => {
             const dialog = await openCreate(page);
             for (const [label, name] of combos) {
                 const combo = dialog.getByRole('combobox', { name: label, exact: true });
+                // Modale finie d'entrer, liste précédente finie de se fermer, champ immobile (2026-12-20 et 21) : cliqué
+                // pendant l'animation, le champ défile d'une quantité variable (à 320 px, « Période » en haut de la modale
+                // ou au milieu ; voir `untilStill`).
+                await settle(page);
                 await center(combo);
+                await untilStill(combo);
                 await openSelect(page, combo);
                 await snap(page, `budgets--creation--${name}`);
                 await closeSelect(page, combo);
@@ -295,6 +356,40 @@ test.describe('Planning — budgets', () => {
         await row.click();
         await expect(row).toHaveClass(/is-selected/);
         await snapModal(page, dialog, 'budget-fiche--liaison--selection');
+    });
+
+    test('fiche : transactions, sélection, déliaison et ajout', async ({ page }) => {
+        await openPage(page, '/planning/budgets/BDGFOOD?tab=transactions', 'Courses');
+        const main = page.getByRole('main');
+        const select = main.getByRole('checkbox', { name: /^Sélectionner / }).first();
+        await select.check();
+        await expect(select).toBeChecked();
+        await snap(page, 'budget-fiche--transactions--selection');
+
+        await main.getByRole('button', { name: 'Délier', exact: true }).click();
+        const confirm = page.getByRole('dialog', { name: /^Délier 1 transaction/ });
+        await expect(confirm).toBeVisible();
+        await snap(page, 'budget-fiche--transactions--deliaison');
+        await confirm.getByRole('button', { name: 'Annuler' }).click();
+        await expect(confirm).toBeHidden();
+
+        await main.getByRole('button', { name: 'Ajouter', exact: true }).click();
+        const create = page.getByRole('dialog', { name: 'Nouvelle transaction' });
+        await snapModal(page, create, 'budget-fiche--transactions--ajout');
+    });
+
+    test('liste vide', async ({ page }) => {
+        await openList(page);
+        for (const name of ['Sorties', 'Courses']) {
+            const menu = await openRowMenu(page, name);
+            await chooseInMenu(menu.getByRole('button', { name: 'Supprimer', exact: true }));
+            const confirm = page.getByRole('dialog', { name: 'Supprimer ce budget ?' });
+            await confirm.getByRole('button', { name: 'Supprimer', exact: true }).click();
+            await expect(confirm).toBeHidden();
+            await expect(budgetRow(page, name)).toHaveCount(0);
+        }
+        await expect(page.getByRole('main').getByText('Aucun budget pour l’instant. Créez une première enveloppe.')).toBeVisible();
+        await snapScrolled(page, 'budgets--vide');
     });
 
     test('fiche introuvable', async ({ page }) => {

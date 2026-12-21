@@ -11,6 +11,7 @@ import {
     type DashboardWidget,
     type UserSettings
 } from '@/features/user-settings/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const draft = defineModel<UserSettings>({ required: true });
 const { t } = useI18n();
@@ -109,7 +110,7 @@ const dashboardViewItems = computed(() => [
             </div>
             <div v-for="field in layoutFields" :key="field.key" class="su-field">
                 <label class="su-field__label" :for="field.id">{{ t(`userSettings.dashboard.${field.key}`) }}</label>
-                <v-text-field
+                <AppTextField
                     :id="field.id"
                     v-model.number="draft[field.key]"
                     type="number"

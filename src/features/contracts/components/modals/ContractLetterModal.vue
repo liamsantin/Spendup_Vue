@@ -20,6 +20,8 @@ import {
     type ContractLetterLang
 } from '@/features/contracts/letter';
 import type { Contract } from '@/features/contracts/types';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{ modelValue: boolean; contract: Contract | null }>();
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
@@ -93,7 +95,7 @@ function showLetter() {
         </div>
         <div class="su-field">
             <label class="su-field__label" :for="`${fieldId}-sender`">{{ t('contractsPage.letter.sender') }}</label>
-            <v-textarea
+            <AppTextarea
                 :id="`${fieldId}-sender`"
                 v-model="form.sender"
                 rows="3"
@@ -107,7 +109,7 @@ function showLetter() {
         </div>
         <div class="su-field">
             <label class="su-field__label" :for="`${fieldId}-recipient`">{{ t('contractsPage.letter.recipient') }}</label>
-            <v-textarea
+            <AppTextarea
                 :id="`${fieldId}-recipient`"
                 v-model="form.recipient"
                 rows="3"
@@ -121,7 +123,7 @@ function showLetter() {
         </div>
         <div class="su-field">
             <label class="su-field__label" :for="`${fieldId}-place`">{{ t('contractsPage.letter.place') }}</label>
-            <v-text-field
+            <AppTextField
                 :id="`${fieldId}-place`"
                 v-model="form.place"
                 color="primary"

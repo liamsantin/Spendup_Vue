@@ -1,0 +1,4 @@
+- button "Envoyer le message" [disabled]:
+  - text: ""
+  - progressbar:
+    - img

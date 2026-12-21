@@ -8,6 +8,7 @@ import FriendListItem from '@/features/friends/components/FriendListItem.vue';
 import { getFriendDisplayName } from '@/features/friends/display-name';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import type { FriendSearchItem } from '@/features/friends/types';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
 
 const { t } = useI18n();
 const store = useFriendsStore();
@@ -119,7 +120,7 @@ async function confirmSendRequest() {
             @update:model-value="onRequestOpenChange"
         >
             <label class="discover-request__label" for="friend-request-message">{{ t('friendsPage.discover.messagePlaceholder') }}</label>
-            <v-textarea
+            <AppTextarea
                 id="friend-request-message"
                 v-model="requestMessage"
                 :placeholder="t('friendsPage.discover.messagePlaceholder')"

@@ -1,0 +1,202 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification" [expanded]
+        - list:
+          - listitem:
+            - link "Budgets":
+              - /url: /app/planning/budgets
+          - listitem:
+            - link "Objectifs":
+              - /url: /app/planning/objectifs
+          - listitem:
+            - link "Prévisions":
+              - /url: /app/planning/previsions
+          - listitem:
+            - link "Impôts":
+              - /url: /app/planning/impots
+          - listitem:
+            - link "Dossier pour mes proches":
+              - /url: /app/planning/dossier-proches
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading /\d+ · VD/ [level=1]
+  - button "Toutes les déclarations":
+    - img
+    - text: ""
+  - button "Marquer comme déposée":
+    - img
+    - text: ""
+  - button "Exporter…":
+    - img
+    - text: ""
+  - button "Plus d’actions":
+    - img
+  - navigation "Étapes de la déclaration":
+    - button "1 Situation, Étape à faire" [pressed]
+    - button "2 Revenus, Étape à faire"
+    - button "3 Prévoyance, Étape à faire"
+    - button "4 Santé (Assurances et santé), Étape à faire"
+    - button "5 Famille, Étape à faire"
+    - button "6 Déductions (Autres déductions), Étape à faire"
+    - button "7 Fortune, Étape à faire"
+    - button "8 Dettes, Étape à faire"
+    - button "9 À part (Imposés à part), Étape à faire"
+    - button /\d+ Pièces \(Pièces attendues\), Étape à faire/
+    - button /\d+ Paiements \(Paiements de l'impôt\), Étape à faire/
+  - paragraph: Brouillon à recopier dans la déclaration cantonale. Seuls les montants que vous saisissez y entrent.
+  - text: Nom
+  - textbox "Nom":
+    - /placeholder: "Par exemple : canton, conjoint, simulation"
+  - text: Statut Statut
+  - combobox "Statut": En cours
+  - text: Canton Canton
+  - combobox "Canton" [disabled]: Vaud
+  - text: Couple (personne 2)
+  - checkbox "Couple (personne 2)"
+  - text: /État civil \(au \d+\.\d+\)/
+  - combobox /État civil \(au \d+\.\d+\)/ [expanded]: Non indiqué
+  - text: Mode de taxation Mode de taxation
+  - combobox "Mode de taxation": Ordinaire
+  - text: N° de contribuable
+  - textbox "N° de contribuable"
+  - text: Notes
+  - textbox "Notes"
+  - heading "Personne 1" [level=2]
+  - text: Nom
+  - textbox "Nom": Démo
+  - text: Prénom
+  - textbox "Prénom": Sacha
+  - text: N° AVS
+  - textbox "N° AVS"
+  - text: Commune
+  - textbox "Commune": Lausanne
+  - text: Profession
+  - textbox "Profession": Responsable atelier
+  - heading "Sous-totaux des cases remplies" [level=2]
+  - article:
+    - heading "Canton" [level=3]
+    - text: /Revenus \d+ \d+\.\d+ CHF Déductions 9 \d+\.\d+ CHF Revenu net \d+ \d+\.\d+ CHF Fortune \d+ \d+\.\d+ CHF Dettes — Fortune nette \d+ \d+\.\d+ CHF/
+  - article:
+    - heading "Confédération" [level=3]
+    - text: /Revenus \d+ \d+\.\d+ CHF Déductions 9 \d+\.\d+ CHF Revenu net \d+ \d+\.\d+ CHF Fortune \d+ \d+\.\d+ CHF Dettes — Fortune nette \d+ \d+\.\d+ CHF/
+  - paragraph: /\d+ cases encore vides/
+  - heading "À faire avant de déclarer" [level=2]
+  - list:
+    - listitem: "/2 dépenses à confirmer \\(\\d+\\.\\d+ CHF\\) : leur catégorie suggère une nature fiscale, elles ne comptent pas tant que vous ne les avez pas confirmées\\./"
+    - listitem: "/Pièce manquante : Attestations de dons \\(\\d+\\.\\d+ CHF d’après vos opérations confirmées\\)\\./"
+    - listitem: "/Pièce manquante : Justificatifs des frais de maladie et d'accident \\(\\d+\\.\\d+ CHF d’après vos opérations confirmées\\)\\./"
+    - listitem: "/Pièce manquante : Attestation de rachat dans le 2e pilier \\(3 \\d+\\.\\d+ CHF d’après vos opérations confirmées\\)\\./"
+    - listitem: "/Pièce manquante : Attestation du 3e pilier a \\(2 \\d+\\.\\d+ CHF d’après vos opérations confirmées\\)\\./"
+  - heading "Pièces" [level=2]
+  - button "Joindre un fichier":
+    - img
+    - text: ""
+  - button "Sélectionner":
+    - img
+    - text: ""
+  - heading "Enfant" [level=2]
+  - text: Intitulé
+  - textbox "Intitulé"
+  - text: Précision
+  - textbox "Précision"
+  - button "Ajouter"
+  - button "Enregistrer la situation"
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- listbox /État civil \(au \d+\.\d+\)/:
+  - option "Non indiqué" [selected]
+  - option "Célibataire"
+  - option "Marié·e"
+  - option "Partenariat enregistré"
+  - option "Séparé·e"
+  - option "Divorcé·e"
+  - option "Veuf·ve"

@@ -1,0 +1,199 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles" [expanded]:
+    - img
+    - status "Badge": "2"
+    - heading "Notifications" [level=6]
+    - text: ""
+    - button "Tout lire":
+      - img
+    - button /Budget Courses \d+\.\d+\.\d+ \d+:\d+ il y a 2j Budget Courses Novembre/:
+      - img "Budget Courses":
+        - img "Budget Courses"
+      - paragraph: /\d+\.\d+\.\d+ \d+:\d+/
+      - paragraph: il y a 2j
+      - paragraph: Budget Courses
+      - paragraph: Novembre
+    - 'button /Bienvenue dans la démo \d+\.\d+\.\d+ \d+:\d+ il y a 1j Bienvenue dans la démo Ajoutez une transaction : elle reste dans ce navigateur\./':
+      - img "Bienvenue dans la démo":
+        - img "Bienvenue dans la démo"
+      - paragraph: /\d+\.\d+\.\d+ \d+:\d+/
+      - paragraph: il y a 1j
+      - paragraph: Bienvenue dans la démo
+      - paragraph: "Ajoutez une transaction : elle reste dans ce navigateur."
+    - link "Toutes les notifications":
+      - /url: /app/notifications
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Tableau de bord" [level=1]
+  - paragraph: Vos comptes, vos dépenses du mois et ce qui arrive.
+  - group "Périmètre":
+    - button "Tout ce que je vois" [pressed]
+    - button "Personnel"
+    - button "Foyer"
+  - paragraph: /Solde visible · mardi \d+ décembre/
+  - paragraph: /\d+’\d+\.\d+ CHF/
+  - paragraph: 4 comptes actifs
+  - group "Chiffres de décembre":
+    - paragraph: Revenus de décembre
+    - paragraph: /6’\d+\.\d+ CHF/
+    - paragraph: +2 % vs nov.
+    - paragraph: Dépenses de décembre
+    - paragraph: /2’\d+\.\d+ CHF/
+    - paragraph: /\+\d+ % vs nov\./
+    - paragraph: Solde du mois
+    - paragraph: /\+3’\d+\.\d+ CHF/
+    - paragraph: 7 opérations
+    - paragraph: /À payer sous \d+ jours/
+    - paragraph: /2’\d+\.\d+ CHF/
+    - paragraph: 6 échéances
+  - navigation "À traiter":
+    - link "2 demandes d’ami":
+      - /url: /app/friends
+    - link "2 notifications non lues":
+      - /url: /app/notifications
+  - region "Reste à dépenser":
+    - heading "Reste à dépenser" [level=2]
+    - link "Voir le détail du mois →":
+      - /url: /app/finances/mois
+    - text: Constaté
+    - paragraph: /3’\d+\.\d+ CHF/
+    - paragraph: Revenus
+    - paragraph: /6’\d+\.\d+ CHF/
+    - paragraph: Sorties
+    - paragraph: /2’\d+\.\d+ CHF/
+    - paragraph: Taux d’épargne
+    - paragraph: /\d+%/
+    - paragraph: Répartition des sorties
+    - img "Répartition des sorties"
+    - list:
+      - listitem: /Obligatoire \d+% 2’\d+\.\d+ CHF/
+      - listitem: /Plaisir 3% \d+\.\d+ CHF/
+    - text: Prévu
+    - paragraph: "/Solde prévu en fin de mois : 3’\\d+\\.\\d+ CHF/"
+  - heading "Dernières transactions" [level=2]
+  - link "Tout voir →":
+    - /url: /app/finances/transactions
+  - link /Versement vacances \d+ déc\. \d+ · Compte courant Transfert \d+\.\d+ CHF/:
+    - /url: /app/finances/transactions
+  - link /Restaurant \d+ déc\. \d+ · Compte courant Restaurants −\d+\.\d+ CHF/:
+    - /url: /app/finances/transactions
+  - link /CFF 8 déc\. \d+ · Compte courant Transports publics −\d+\.\d+ CHF/:
+    - /url: /app/finances/transactions
+  - link /Migros 5 déc\. \d+ · Compte courant Supermarché −\d+\.\d+ CHF/:
+    - /url: /app/finances/transactions
+  - link /Remboursement CSS 5 déc\. \d+ · Compte courant Revenu \+\d+\.\d+ CHF/:
+    - /url: /app/finances/transactions
+  - heading "Dépenses par catégorie" [level=2]
+  - paragraph: En décembre, jusqu’à aujourd’hui.
+  - list:
+    - listitem: /Loyer \d+% 1’\d+\.\d+ CHF/
+    - listitem: /Assurance maladie \d+% \d+\.\d+ CHF/
+    - listitem: /Supermarché 4% \d+\.\d+ CHF/
+    - listitem: /Restaurants 3% \d+\.\d+ CHF/
+    - listitem: /Transports publics 2% \d+\.\d+ CHF/
+  - heading "Prochaines échéances" [level=2]
+  - link "Tout voir →":
+    - /url: /app/finances/recurrences/echeances
+  - list:
+    - listitem: /\d+\.\d+ Swisscom aujourd’hui −\d+\.\d+ CHF/
+    - listitem: /\d+\.\d+ Assurance maladie dans \d+ jours −\d+\.\d+ CHF/
+    - listitem: /\d+\.\d+ Salaire dans \d+ jours \+6’\d+\.\d+ CHF/
+    - listitem: /\d+\.\d+ Loyer dans \d+ jours −1’\d+\.\d+ CHF/
+    - listitem: /\d+\.\d+ Décompte de charges dans \d+ jours −\d+\.\d+ CHF/
+  - heading "Prochains événements" [level=2]
+  - link "Tout voir →":
+    - /url: /app/calendrier
+  - list:
+    - listitem: /\d+\.\d+ Cours de natation \d+:\d+/
+    - listitem: /\d+\.\d+ Week-end au Tessin Journée entière/
+  - heading "À résilier bientôt" [level=2]
+  - link "Tout voir →":
+    - /url: /app/gestion/contrats
+  - list:
+    - listitem:
+      - link /Bail de l’appartement Résilier avant le \d+ déc\. \d+ · dans \d+ jours/:
+        - /url: /app/gestion/contrats/CTRBAIL
+  - heading "Mes comptes" [level=2]
+  - link "Tout voir →":
+    - /url: /app/finances/comptes
+  - list:
+    - listitem: /Compte courant Courant · UBS 4’\d+\.\d+ CHF/
+    - listitem: /Compte titres Investissement · UBS 3’\d+\.\d+ CHF/
+    - listitem: /Épargne Épargne · UBS \d+’\d+\.\d+ CHF/
+    - listitem: /Espèces Espèces \d+\.\d+ CHF/
+  - heading "Budgets" [level=2]
+  - link "Tout voir →":
+    - /url: /app/planning/budgets
+  - paragraph: Budget en cours · décembre
+  - paragraph: /\d+%/
+  - img /\d+ %/
+  - paragraph: /\d+\.\d+ CHF dépensé sur \d+\.\d+ CHF · reste \d+\.\d+ CHF/
+  - list:
+    - listitem:
+      - link /Courses \d+,\d+ % utilisé/:
+        - /url: /app/planning/budgets/BDGFOOD
+    - listitem:
+      - link /Sorties \d+,\d+ % utilisé/:
+        - /url: /app/planning/budgets/BDGFUN1
+  - heading "Objectifs d’épargne" [level=2]
+  - link "Tout voir →":
+    - /url: /app/planning/objectifs
+  - list:
+    - listitem:
+      - link /Vacances d’été \d+,\d+ % atteint/:
+        - /url: /app/planning/objectifs/GOALVAC
+- status
+- alert

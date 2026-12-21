@@ -3,6 +3,7 @@ import shape from '@/assets/images/front-pages/background/transparent-elilpse.pn
 import { XIcon } from 'vue-tabler-icons';
 import { ref } from 'vue';
 import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+import AppButton from '@/components/shared/button/AppButton.vue';
 
 const { t } = useLandingI18n();
 
@@ -22,7 +23,9 @@ const hideOfferBar = () => {
         class="bg-primary py-2 offerbar d-sm-flex justify-center gap-4 align-center position-relative px-4 overflow-hidden"
     >
         <div class="d-flex ga-sm-4 ga-2 align-center">
-            <v-btn class="white-btn" size="small" :href="$crossHref('app', '/auth?tab=register')">{{ t('landing.announce.badge') }}</v-btn>
+            <AppButton class="white-btn" size="small" :href="$crossHref('app', '/auth?tab=register')">{{
+                t('landing.announce.badge')
+            }}</AppButton>
             <p class="text-13 font-weight-medium position-relative z-1 pr-md-0 pr-5">
                 {{ t('landing.announce.text') }}
             </p>

@@ -1,0 +1,7 @@
+- radiogroup "Solde de départ":
+  - radio "Partir de 0" [checked] [disabled]
+  - text: Partir de 0
+  - radio "Saisir un montant" [disabled]
+  - text: Saisir un montant
+  - radio "Reprendre le solde de mes comptes" [disabled]
+  - text: Reprendre le solde de mes comptes

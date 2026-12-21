@@ -32,6 +32,8 @@ import {
 import { assetTypeIcon, assetTypeTone } from '@/features/assets/format';
 import { useUserSettingsStore } from '@/features/user-settings';
 import { readReturnTo } from '@/utils/helpers/navigation-helpers';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -295,7 +297,7 @@ watch(searchOpen, (open) => {
             <span v-if="store.initialized && visibleCount" class="su-toolbar__count assets-toolbar__count">
                 {{ t('assetsPage.count', { count: visibleCount }, visibleCount) }}
             </span>
-            <v-menu v-model="searchOpen" location="bottom start" :close-on-content-click="false" :offset="8" class="assets-search--mobile">
+            <AppMenu v-model="searchOpen" location="bottom start" :close-on-content-click="false" :offset="8" class="assets-search--mobile">
                 <template #activator="{ props: menuProps }">
                     <button
                         type="button"
@@ -308,7 +310,7 @@ watch(searchOpen, (open) => {
                         {{ t('assetsPage.actions.search') }}
                     </button>
                 </template>
-                <v-sheet elevation="0" class="su-search su-search-pop">
+                <AppSheet elevation="0" class="su-search su-search-pop">
                     <SearchIcon class="su-search__icon" :size="18" stroke-width="1.8" />
                     <input
                         ref="searchFieldRef"
@@ -330,8 +332,8 @@ watch(searchOpen, (open) => {
                     >
                         <XIcon :size="16" stroke-width="1.8" />
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
             <div class="su-toolbar__actions">
                 <AppDropdownFilter
                     :label="t('assetsPage.actions.filter')"

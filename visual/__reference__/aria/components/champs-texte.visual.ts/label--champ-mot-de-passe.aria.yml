@@ -1,0 +1,5 @@
+- text: Nouveau mot de passe
+- textbox
+- text: Phrase du coffre
+- textbox
+- alert: La phrase choisie à la création du coffre.

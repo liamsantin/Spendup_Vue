@@ -28,6 +28,8 @@ import {
 } from '@/features/real-estate/payload';
 import { DOCUMENT_TYPES, REAL_ESTATE_NAME_MAX, REAL_ESTATE_NOTES_MAX, type RealEstateDocument } from '@/features/real-estate/types';
 import RealEstateFormRow from '@/features/real-estate/components/forms/RealEstateFormRow.vue';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -213,7 +215,7 @@ async function onSave() {
                 :error="fieldErrors.name"
                 :hint="t('realEstatePage.form.document.nameHint')"
             >
-                <v-text-field
+                <AppTextField
                     id="re-doc-name"
                     v-model="form.name"
                     color="primary"
@@ -234,7 +236,7 @@ async function onSave() {
                 <AppSelect v-model="form.unitPublicId" :items="units" :label="t('realEstatePage.form.fields.unit')" hide-details="auto" />
             </RealEstateFormRow>
             <RealEstateFormRow :label="t('realEstatePage.form.fields.notes')" for-id="re-doc-notes" :error="fieldErrors.notes">
-                <v-textarea
+                <AppTextarea
                     id="re-doc-notes"
                     v-model="form.notes"
                     color="primary"

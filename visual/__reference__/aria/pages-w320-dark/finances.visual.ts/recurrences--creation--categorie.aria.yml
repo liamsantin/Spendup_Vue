@@ -1,0 +1,197 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences" [expanded]
+        - list:
+          - listitem:
+            - link "Vue d’ensemble":
+              - /url: /app/finances/recurrences
+          - listitem:
+            - link "Charges":
+              - /url: /app/finances/recurrences/charges
+          - listitem:
+            - link "Revenus":
+              - /url: /app/finances/recurrences/revenus
+          - listitem:
+            - link "Échéances":
+              - /url: /app/finances/recurrences/echeances
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Charges" [level=1]
+  - navigation "Vues des récurrences":
+    - link "Vue d’ensemble":
+      - /url: /app/finances/recurrences
+    - link "Charges":
+      - /url: /app/finances/recurrences/charges
+    - link "Revenus":
+      - /url: /app/finances/recurrences/revenus
+    - link "Échéances":
+      - /url: /app/finances/recurrences/echeances
+  - paragraph: 7 récurrences actives · 1 échéance en décembre
+  - button "Filtres"
+  - button "Rechercher":
+    - img
+  - button "Exporter":
+    - img
+  - button "Suggestions":
+    - img
+  - button "Ajouter":
+    - img
+  - region "Charges fixes":
+    - heading "Charges fixes" [level=2]
+    - text: /−4’\d+\.\d+ CHF/
+    - paragraph:
+      - button "Assurance maladie"
+    - text: /Mensuel · le 1 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+    - paragraph:
+      - button "Loyer"
+    - text: /Mensuel · le 2 · Prochaine \d+\.\d+ −1’\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+    - paragraph:
+      - button "Décompte de charges"
+    - text: /Mensuel · le 4 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+    - paragraph:
+      - button "Acompte d’impôts"
+    - text: /Trimestriel · le \d+ · Prochaine \d+\.\d+ −2’\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+  - region "Abonnements":
+    - heading "Abonnements" [level=2]
+    - text: /−\d+\.\d+ CHF/
+    - paragraph:
+      - button "Swisscom"
+    - text: /Mensuel · le \d+ · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+    - paragraph:
+      - button "Abonnement CFF"
+    - text: /Mensuel · le 8 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+    - paragraph:
+      - button "Netflix"
+    - text: /Mensuel · le \d+ · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+  - complementary:
+    - term: Charges fixes / mois
+    - definition: /3’\d+\.\d+ CHF/
+    - term: Abonnements / mois
+    - definition: /\d+\.\d+ CHF/
+    - term: 3 abonnements / an
+    - definition: /3’\d+\.\d+ CHF/
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Nouvelle charge récurrente":
+  - heading "Nouvelle charge récurrente" [level=2]
+  - text: Les échéances sont générées par le serveur. Confirmez-les ensuite.
+  - button "Fermer"
+  - separator
+  - navigation "Nouvelle charge récurrente":
+    - button "Récurrence"
+    - button "Classification"
+  - text: Moyen de paiement
+  - combobox "Moyen de paiement": Aucun
+  - text: Catégorie
+  - combobox "Catégorie" [expanded]: Aucune
+  - text: Tags
+  - combobox "Ajouter un tag"
+  - text: Tiers
+  - button "Tiers":
+    - text: Aucune
+    - img
+  - text: Notes
+  - textbox "Notes"
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"
+- listbox "Catégorie":
+  - option "Aucune" [selected]
+  - option "Courses"
+  - option "↳ Boulangerie"
+  - option "↳ Marché"
+  - option "↳ Supermarché"
+  - option "Logement"
+  - option "↳ Charges"
+  - option "↳ Entretien"
+  - option "↳ Loyer"
+  - option "Santé"
+  - option "↳ Assurance maladie"
+  - option "↳ Soins"
+  - option "Sorties"
+  - option "↳ Cafés"
+  - option "↳ Restaurants"
+  - option "Transports"
+  - option "↳ Carburant"
+  - option "↳ Transports publics"
+- button "Nouvelle catégorie":
+  - img
+  - text: ""

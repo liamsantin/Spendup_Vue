@@ -1,0 +1,185 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Calculateur de remboursement" [level=1]
+  - paragraph: En combien de mois une dette est remboursée, et ce que les intérêts coûtent.
+  - paragraph: Indiquez le capital restant dû, le taux annuel et la mensualité que vous pouvez payer. Le résultat se met à jour pendant la saisie.
+  - heading "1. Vos chiffres" [level=2]
+  - text: Reprendre une dette
+  - combobox "Reprendre une dette": Saisie libre
+  - paragraph: Capital restant, taux et mensualité estimée (part de capital + intérêts du premier mois) sont repris de la dette choisie. Ajustez-les si besoin.
+  - text: Capital restant dû
+  - textbox "Capital restant dû": /\d+/
+  - text: Taux annuel (%)
+  - textbox "Taux annuel (%)":
+    - /placeholder: "0"
+    - text: "5"
+  - paragraph: 0 pour un prêt sans intérêt.
+  - text: Mensualité
+  - textbox "Mensualité": /\d+/
+  - heading "2. Le résultat" [level=2]
+  - button "Envoyer à un ami"
+  - paragraph:
+    - strong: /\d+ mois pour tout rembourser/
+  - paragraph: Total remboursé
+  - paragraph: /1’\d+\.\d+ CHF/
+  - paragraph: Coût des intérêts
+  - paragraph: /\d+\.\d+ CHF/
+  - paragraph: 2 % du total remboursé
+  - paragraph: Dernière mensualité
+  - paragraph: /\d+\.\d+ CHF/
+  - paragraph: Intérêts du premier mois
+  - paragraph: /\d+\.\d+ CHF/
+  - heading "Tableau d’amortissement" [level=3]
+  - table:
+    - rowgroup:
+      - row "Année Versé Intérêts Capital remboursé Restant dû":
+        - columnheader "Année"
+        - columnheader "Versé"
+        - columnheader "Intérêts"
+        - columnheader "Capital remboursé"
+        - columnheader "Restant dû"
+    - rowgroup:
+      - row /1 1’\d+\.\d+ CHF \d+\.\d+ CHF 1’\d+\.\d+ CHF \d+\.\d+ CHF/:
+        - cell "1"
+        - cell /1’\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /1’\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+  - group:
+    - text: Voir le détail mois par mois
+    - table:
+      - rowgroup:
+        - row "Mois Versé Intérêts Capital remboursé Restant dû":
+          - columnheader "Mois"
+          - columnheader "Versé"
+          - columnheader "Intérêts"
+          - columnheader "Capital remboursé"
+          - columnheader "Restant dû"
+      - rowgroup:
+        - row /1 \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+          - cell "1"
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+        - row /2 \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+          - cell "2"
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+        - row /3 \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+          - cell "3"
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+        - row /4 \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+          - cell "4"
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+        - row /5 \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+          - cell "5"
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+        - row /6 \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+          - cell "6"
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+        - row /7 \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+          - cell "7"
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+        - row /8 \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+          - cell "8"
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+        - row /9 \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+          - cell "9"
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+        - row /\d+ \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+          - cell /\d+/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+        - row /\d+ \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+          - cell /\d+/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+          - cell /\d+\.\d+ CHF/
+  - heading "Comment c'est calculé" [level=2]
+  - list:
+    - listitem: "/Chaque mois : intérêts = restant dû × taux annuel ÷ \\d+, puis la mensualité réduit le restant dû\\. Les paiements ont lieu en fin de mois\\./"
+    - listitem: La dernière mensualité est réduite à ce qu'il reste à payer.
+    - listitem: "Ne sont pas comptés : frais de dossier, assurances, taux variable et remboursements anticipés."
+  - paragraph: "Estimation : seul le plan de votre prêteur fait foi."
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

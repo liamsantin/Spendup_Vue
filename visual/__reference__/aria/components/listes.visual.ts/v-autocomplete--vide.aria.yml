@@ -1,0 +1,3 @@
+- text: Pays
+- combobox:
+  - combobox "Pays"

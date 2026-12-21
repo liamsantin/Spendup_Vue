@@ -10,6 +10,9 @@ import Footer from '@/components/frontpages/layout/Footer.vue';
 import LegalToc from '@/components/frontpages/legal/LegalToc.vue';
 import LegalLanguageNotice from '@/components/frontpages/legal/LegalLanguageNotice.vue';
 import { LEGAL_HOST, LEGAL_LAST_UPDATE, LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
+import AppButton from '@/components/shared/button/AppButton.vue';
+import AppContainer from '@/components/shared/grid/AppContainer.vue';
+import AppDivider from '@/components/shared/divider/AppDivider.vue';
 
 const operator = LEGAL_OPERATOR;
 const host = LEGAL_HOST;
@@ -21,7 +24,7 @@ const host = LEGAL_HOST;
         <Header />
 
         <section class="legal-hero">
-            <v-container class="max-width-1218">
+            <AppContainer class="max-width-1218">
                 <div class="legal-hero__icon"><BuildingIcon size="30" stroke-width="1.5" /></div>
                 <span class="legal-kicker">Qui édite Spend.Up</span>
                 <LegalLanguageNotice />
@@ -31,11 +34,11 @@ const host = LEGAL_HOST;
                     <span><MapPinIcon size="16" /> Édité en Suisse</span>
                     <span><ScaleIcon size="16" /> Droit suisse</span>
                 </div>
-            </v-container>
+            </AppContainer>
         </section>
 
         <div class="legal-main">
-            <v-container class="max-width-1218 legal-notice-body">
+            <AppContainer class="max-width-1218 legal-notice-body">
                 <LegalToc />
 
                 <section class="mb-10">
@@ -57,7 +60,7 @@ const host = LEGAL_HOST;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">2. Hébergement</h2>
@@ -74,7 +77,7 @@ const host = LEGAL_HOST;
                     </address>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">3. Protection des données</h2>
@@ -85,7 +88,7 @@ const host = LEGAL_HOST;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">4. Propriété intellectuelle</h2>
@@ -96,7 +99,7 @@ const host = LEGAL_HOST;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">5. Liens externes</h2>
@@ -106,7 +109,7 @@ const host = LEGAL_HOST;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-4">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">6. Droit applicable</h2>
@@ -118,10 +121,10 @@ const host = LEGAL_HOST;
                 </section>
 
                 <div class="d-flex flex-wrap ga-3 mt-12">
-                    <v-btn color="primary" flat class="text-none" to="/protection-des-donnees">Protection des données</v-btn>
-                    <v-btn variant="outlined" color="primary" class="text-none" to="/">Retour à l’accueil</v-btn>
+                    <AppButton color="primary" flat class="text-none" to="/protection-des-donnees">Protection des données</AppButton>
+                    <AppButton variant="outlined" color="primary" class="text-none" to="/">Retour à l’accueil</AppButton>
                 </div>
-            </v-container>
+            </AppContainer>
         </div>
 
         <Footer />

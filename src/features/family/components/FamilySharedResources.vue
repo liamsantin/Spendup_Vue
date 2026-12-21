@@ -21,6 +21,7 @@ import { useNotificationsStore } from '@/features/notifications';
 import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 type Kind = 'account' | 'budget' | 'goal';
 
@@ -246,14 +247,14 @@ onBeforeUnmount(() => {
                         :label="t('familyPage.shared.kind')"
                         hide-details
                     />
-                    <v-text-field
+                    <AppTextField
                         v-model="name"
                         variant="outlined"
                         hide-details="auto"
                         :maxlength="150"
                         :label="t('familyPage.shared.name')"
                     />
-                    <v-text-field
+                    <AppTextField
                         v-model="amount"
                         variant="outlined"
                         hide-details="auto"

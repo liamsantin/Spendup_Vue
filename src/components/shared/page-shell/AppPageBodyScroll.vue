@@ -9,11 +9,11 @@
 defineOptions({ name: 'AppPageBodyScroll' });
 
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import type { PerfectScrollbarExpose } from 'vue3-perfect-scrollbar';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 const scrollbarRef = ref<PerfectScrollbarExpose | null>(null);
 const contentRef = ref<HTMLElement | null>(null);
 const scrollbarOptions = {

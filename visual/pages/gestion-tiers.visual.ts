@@ -1,29 +1,12 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, snap as benchSnap, snapScrolled as benchSnapScrolled, test, type SnapOptions } from '../support/bench';
+import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
 
 /**
  * Gestion › Tiers (`/demo/gestion/tiers/:publicId?`) : annuaire (tableau dès 768 px, liste en dessous), filtres,
  * menu de création, modales (Swisscom), fiches (banque UBS, commerçant Migros, personne Marie Dubois) et fiche introuvable.
  *
- * Horloge figée du banc : un menu Vuetify ne se referme pas seul après un clic sur une entrée (rattrapé ici).
  * Le formulaire d’un tiers s’affiche vide (erreur vue-i18n au rendu) : photographié tel quel, voir le rapport.
  */
-
-/** perfect-scrollbar garde son rail visible 1 s après un défilement : chaque capture attend des rails au repos. */
-async function railsAtRest(page: Page): Promise<void> {
-    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-    await expect(page.locator('.ps--scrolling-x, .ps--scrolling-y')).toHaveCount(0);
-}
-
-async function snap(page: Page, name: string, options?: SnapOptions): Promise<void> {
-    await railsAtRest(page);
-    await benchSnap(page, name, options);
-}
-
-async function snapScrolled(page: Page, name: string, options?: SnapOptions & { container?: Locator }): Promise<void> {
-    await railsAtRest(page);
-    await benchSnapScrolled(page, name, options);
-}
 
 const LIST = '/gestion/tiers';
 const TITLE = 'Tiers';
@@ -41,12 +24,6 @@ function isWide(page: Page): boolean {
     return (page.viewportSize()?.width ?? 1280) >= 768;
 }
 
-/** Referme un menu Vuetify resté ouvert après le clic sur une entrée (horloge figée). */
-async function closeMenu(item: Locator): Promise<void> {
-    await item.evaluate((el) => el.closest('.v-overlay__content')?.dispatchEvent(new MouseEvent('click', { bubbles: true })));
-    await expect(item).toBeHidden();
-}
-
 /** Action d’une ligne : bouton du tableau (≥ 768 px) ou entrée du menu « Plus d’actions » de la liste. */
 async function rowAction(page: Page, name: RegExp, text: string, action: 'Modifier' | 'Supprimer', menuSnap?: string): Promise<void> {
     if (isWide(page)) {
@@ -59,8 +36,9 @@ async function rowAction(page: Page, name: RegExp, text: string, action: 'Modifi
     const entry = menu.getByRole('button', { name: action, exact: true });
     await expect(entry).toBeVisible();
     if (menuSnap) await snap(page, menuSnap);
+    // le menu se referme au clic sur son entrée
     await entry.click();
-    await closeMenu(menu);
+    await expect(menu).toBeHidden();
 }
 
 test.describe('Gestion — tiers', () => {
@@ -101,7 +79,7 @@ test.describe('Gestion — tiers', () => {
         await expect(company).toBeVisible();
         await snap(page, 'tiers--menu-creation');
         await company.click();
-        await closeMenu(company);
+        await expect(company).toBeHidden();
         const dialog = page.getByRole('dialog', { name: 'Nouvelle entreprise' });
         await expect(dialog.getByRole('button', { name: 'Détails' })).toBeVisible();
         await snap(page, 'tiers--modale-creation');
@@ -201,5 +179,18 @@ test.describe('Gestion — tiers', () => {
         await openDemo(page, `${LIST}/TIERZZZ`, TITLE);
         await expect(page.getByText('Tiers introuvable.')).toBeVisible();
         await snap(page, 'tiers--fiche-introuvable');
+    });
+
+    test('suppression refusée : tiers utilisé', async ({ page }) => {
+        await openList(page);
+        await rowAction(page, /^Migros /, 'Migros', 'Supprimer');
+        const confirm = page.getByRole('dialog', { name: 'Supprimer ce tiers ?' });
+        await expect(confirm).toBeVisible();
+        // Migros porte des transactions : la démo refuse, la confirmation devient un avertissement (rien n’est supprimé)
+        await confirm.getByRole('button', { name: 'Supprimer', exact: true }).click();
+        const blocked = page.getByRole('dialog', { name: 'Tiers utilisé' });
+        await expect(blocked.getByRole('button', { name: 'Voir les transactions', exact: true })).toBeVisible();
+        await snap(page, 'tiers--suppression-refusee');
+        await closeDialog(blocked);
     });
 });

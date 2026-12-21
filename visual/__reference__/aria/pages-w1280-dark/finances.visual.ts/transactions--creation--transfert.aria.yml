@@ -1,0 +1,347 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances" [expanded]
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+      - list:
+        - listitem:
+          - link "Mon mois":
+            - /url: /app/finances/mois
+        - listitem:
+          - link "Transactions":
+            - /url: /app/finances/transactions
+        - listitem:
+          - link "Comptes":
+            - /url: /app/finances/comptes
+        - listitem:
+          - link "Moyens de paiement":
+            - /url: /app/finances/moyens-de-paiement
+        - listitem:
+          - link "Banques":
+            - /url: /app/finances/banques
+        - listitem:
+          - link "Import":
+            - /url: /app/finances/imports
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Transactions" [level=1]
+  - navigation "Type":
+    - button "Toutes" [pressed]
+    - button "Achats"
+    - button "Revenus"
+    - button "Virements"
+  - paragraph: /\d+ opérations/
+  - img
+  - searchbox "Rechercher"
+  - button "Filtre"
+  - button "Période"
+  - button "Montant"
+  - button "Trier"
+  - button "Repérer les virements internes":
+    - img
+    - text: ""
+  - button "Exporter":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - paragraph: Revenus
+  - paragraph: /\+\d+’\d+\.\d+ CHF/
+  - paragraph: 3 opérations
+  - paragraph: Achats
+  - paragraph: /−\d+’\d+\.\d+ CHF/
+  - paragraph: /\d+ opérations/
+  - paragraph: Solde net
+  - paragraph: /\+2’\d+\.\d+ CHF/
+  - paragraph: /\d+ opérations/
+  - paragraph: /\d+/
+  - paragraph: Samedi
+  - paragraph: 1 opération
+  - paragraph: Versement vacances
+  - paragraph: Compte courant → Épargne
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Jeudi
+  - paragraph: 1 opération
+  - paragraph: /−\d+\.\d+ CHF/
+  - paragraph: Restaurant
+  - paragraph: Compte courant
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Restaurants −\d+\.\d+ CHF/
+  - paragraph: "8"
+  - paragraph: Mardi
+  - paragraph: 1 opération
+  - paragraph: /−\d+\.\d+ CHF/
+  - paragraph: CFF
+  - paragraph: Compte courant
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Transports publics −\d+\.\d+ CHF/
+  - paragraph: "5"
+  - paragraph: Samedi
+  - paragraph: 2 opérations
+  - paragraph: /\+\d+\.\d+ CHF/
+  - paragraph: Migros
+  - paragraph: Compte courant · Migros Courses
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Supermarché −\d+\.\d+ CHF/
+  - paragraph: Remboursement CSS
+  - paragraph: Compte courant
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /\+\d+\.\d+ CHF/
+  - paragraph: "2"
+  - paragraph: Mercredi
+  - paragraph: 1 opération
+  - paragraph: /−1’\d+\.\d+ CHF/
+  - paragraph: Loyer
+  - paragraph: Compte courant · Régie du Lac Maison
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Loyer −1’\d+\.\d+ CHF/
+  - paragraph: "1"
+  - paragraph: Mardi
+  - paragraph: 2 opérations
+  - paragraph: /\+5’\d+\.\d+ CHF/
+  - paragraph: Salaire novembre
+  - paragraph: Compte courant
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Salaire net \+6’\d+\.\d+ CHF/
+  - paragraph: Prime assurance maladie
+  - paragraph: Compte courant
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Assurance maladie −\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Dimanche
+  - paragraph: 1 opération
+  - paragraph: /−\d+\.\d+ CHF/
+  - paragraph: Dr Martin
+  - paragraph: Compte courant
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Soins −\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Vendredi
+  - paragraph: 1 opération
+  - paragraph: /−3’\d+\.\d+ CHF/
+  - paragraph: Rachat 2e pilier
+  - paragraph: Compte courant
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /−3’\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Mercredi
+  - paragraph: 1 opération
+  - paragraph: /−\d+\.\d+ CHF/
+  - paragraph: Migros
+  - paragraph: Compte courant · Migros
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Supermarché −\d+\.\d+ CHF/
+  - paragraph: "9"
+  - paragraph: Lundi
+  - paragraph: 1 opération
+  - paragraph: /−\d+\.\d+ CHF/
+  - paragraph:
+    - text: Dentiste
+    - img
+    - text: "1"
+  - paragraph: Compte courant
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Soins −\d+\.\d+ CHF/
+  - paragraph: "2"
+  - paragraph: Lundi
+  - paragraph: 1 opération
+  - paragraph: /−1’\d+\.\d+ CHF/
+  - paragraph: Loyer
+  - paragraph: Compte courant · Régie du Lac
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Loyer −1’\d+\.\d+ CHF/
+  - paragraph: "1"
+  - paragraph: Dimanche
+  - paragraph: 1 opération
+  - paragraph: /\+6’\d+\.\d+ CHF/
+  - paragraph: Salaire octobre
+  - paragraph: Compte courant
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /Salaire net \+6’\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Jeudi
+  - paragraph: 1 opération
+  - paragraph: /−2’\d+\.\d+ CHF/
+  - paragraph: Versement 3e pilier a
+  - paragraph: Compte courant
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /3e pilier −2’\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Dimanche
+  - paragraph: 1 opération
+  - paragraph: /−\d+\.\d+ CHF/
+  - paragraph: Don Croix-Rouge
+  - paragraph: Compte courant
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /−\d+\.\d+ CHF/
+  - paragraph: /\d+/
+  - paragraph: Mardi
+  - paragraph: 1 opération
+  - paragraph: /−\d+\.\d+ CHF/
+  - paragraph: /Acompte impôts \d+/
+  - paragraph: Compte courant
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - text: /−\d+\.\d+ CHF/
+- status
+- alert
+- dialog "Nouvelle transaction":
+  - heading "Nouvelle transaction" [level=2]
+  - text: Le type et les comptes ne peuvent pas être changés après création.
+  - button "Fermer"
+  - navigation "Nouvelle transaction":
+    - button "Opération"
+    - button "Classification"
+    - button "Justificatifs"
+  - text: Type Type
+  - combobox "Type": Transfert
+  - text: Compte source Compte
+  - combobox "Compte": Compte courant
+  - text: Compte cible
+  - combobox "Compte cible"
+  - text: Libellé
+  - textbox "Libellé"
+  - text: Montant
+  - textbox "Montant":
+    - /placeholder: "42.50"
+  - text: CHF Date d’opération
+  - combobox "Date d’opération": /\d+ déc\. \d+/
+  - button "Vider"
+  - img
+  - text: Date de valeur
+  - combobox "Date de valeur"
+  - img
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

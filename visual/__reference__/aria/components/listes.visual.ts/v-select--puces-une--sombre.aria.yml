@@ -1,0 +1,5 @@
+- text: Comptes
+- combobox:
+  - text: Compte courant
+  - button "Fermer"
+  - combobox "Comptes": Compte courant

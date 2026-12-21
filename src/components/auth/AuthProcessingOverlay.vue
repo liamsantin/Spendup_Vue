@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppOverlay from '@/components/shared/overlay/AppOverlay.vue';
 defineProps<{
     active: boolean;
     title: string;
@@ -7,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-    <v-overlay
+    <AppOverlay
         :model-value="active"
         contained
         persistent
@@ -22,7 +23,7 @@ defineProps<{
             <div class="auth-processing-overlay__title">{{ title }}</div>
             <div v-if="subtitle" class="auth-processing-overlay__subtitle">{{ subtitle }}</div>
         </div>
-    </v-overlay>
+    </AppOverlay>
 </template>
 
 <style scoped lang="scss">

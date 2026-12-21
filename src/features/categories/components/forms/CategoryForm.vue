@@ -23,6 +23,7 @@ import {
 } from '@/features/categories/types';
 import type { CategoryFormFields } from '@/features/categories/payload';
 import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 export type CategoryFormFieldErrors = {
     name?: string | null;
@@ -107,7 +108,7 @@ function isPresetSelected(preset: string): boolean {
                 {{ t('categoriesPage.form.fields.name') }} <span class="category-form__req" aria-hidden="true">*</span>
             </label>
             <div class="category-form__field">
-                <v-text-field
+                <AppTextField
                     id="category-form-name"
                     v-model="form.name"
                     color="primary"

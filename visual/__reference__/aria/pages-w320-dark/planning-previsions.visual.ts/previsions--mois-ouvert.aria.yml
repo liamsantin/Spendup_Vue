@@ -1,0 +1,206 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification" [expanded]
+        - list:
+          - listitem:
+            - link "Budgets":
+              - /url: /app/planning/budgets
+          - listitem:
+            - link "Objectifs":
+              - /url: /app/planning/objectifs
+          - listitem:
+            - link "Prévisions":
+              - /url: /app/planning/previsions
+          - listitem:
+            - link "Impôts":
+              - /url: /app/planning/impots
+          - listitem:
+            - link "Dossier pour mes proches":
+              - /url: /app/planning/dossier-proches
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Prévisions" [level=1]
+  - paragraph: "Votre année, mois par mois : le réel pour les mois passés, le prévu pour les mois à venir."
+  - group "Périmètre":
+    - button "Tout ce que je vois" [pressed]
+    - button "Personnel"
+    - button "Foyer"
+  - navigation "Prévisions":
+    - button "Année précédente":
+      - img
+    - heading /\d+/ [level=2]
+    - button "Année suivante":
+      - img
+  - heading "Cumul depuis janvier" [level=2]
+  - paragraph: Somme des restes de chaque mois ; ce n’est pas le solde de vos comptes.
+  - img "Cumul depuis janvier"
+  - paragraph: "Estimation : les mois à venir reposent sur vos récurrences, vos budgets et la moyenne de vos 3 derniers mois."
+  - table:
+    - rowgroup:
+      - row "Mois Revenus Sorties Reste Cumul":
+        - columnheader "Mois"
+        - columnheader "Revenus"
+        - columnheader "Sorties"
+        - columnheader "Reste"
+        - columnheader "Cumul"
+    - rowgroup:
+      - row /janvier Réel \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+        - rowheader "janvier Réel":
+          - button "janvier"
+          - text: ""
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+      - row /février Réel \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF/:
+        - rowheader "février Réel":
+          - button "février"
+          - text: ""
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+      - row /mars Réel \d+\.\d+ CHF \d+\.\d+ CHF −\d+\.\d+ CHF −\d+\.\d+ CHF/:
+        - rowheader "mars Réel":
+          - button "mars"
+          - text: ""
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /−\d+\.\d+ CHF/
+        - cell /−\d+\.\d+ CHF/
+      - row /avril Réel \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF −\d+\.\d+ CHF/:
+        - rowheader "avril Réel":
+          - button "avril"
+          - text: ""
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /−\d+\.\d+ CHF/
+      - row /mai Réel \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF −\d+\.\d+ CHF/:
+        - rowheader "mai Réel":
+          - button "mai"
+          - text: ""
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /−\d+\.\d+ CHF/
+      - row /juin Réel \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF −\d+\.\d+ CHF/:
+        - rowheader "juin Réel":
+          - button "juin"
+          - text: ""
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /−\d+\.\d+ CHF/
+      - row /juillet Réel \d+\.\d+ CHF \d+\.\d+ CHF −\d+\.\d+ CHF −\d+\.\d+ CHF/:
+        - rowheader "juillet Réel":
+          - button "juillet"
+          - text: ""
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /−\d+\.\d+ CHF/
+        - cell /−\d+\.\d+ CHF/
+      - row /août Réel \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF −\d+\.\d+ CHF/:
+        - rowheader "août Réel":
+          - button "août"
+          - text: ""
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /−\d+\.\d+ CHF/
+      - row /septembre Réel \d+\.\d+ CHF \d+\.\d+ CHF \d+\.\d+ CHF −\d+\.\d+ CHF/:
+        - rowheader "septembre Réel":
+          - button "septembre"
+          - text: ""
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /−\d+\.\d+ CHF/
+      - row /octobre Réel \d+\.\d+ CHF 2’\d+\.\d+ CHF −2’\d+\.\d+ CHF −2’\d+\.\d+ CHF/:
+        - rowheader "octobre Réel":
+          - button "octobre"
+          - text: ""
+        - cell /\d+\.\d+ CHF/
+        - cell /2’\d+\.\d+ CHF/
+        - cell /−2’\d+\.\d+ CHF/
+        - cell /−2’\d+\.\d+ CHF/
+      - row /novembre Réel 6’\d+\.\d+ CHF 5’\d+\.\d+ CHF \d+\.\d+ CHF −1’\d+\.\d+ CHF/:
+        - rowheader "novembre Réel":
+          - button "novembre"
+          - text: ""
+        - cell /6’\d+\.\d+ CHF/
+        - cell /5’\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /−1’\d+\.\d+ CHF/
+      - row /décembre En cours 6’\d+\.\d+ CHF 2’\d+\.\d+ CHF dont 3% prévu 3’\d+\.\d+ CHF 1’\d+\.\d+ CHF/:
+        - rowheader "décembre En cours":
+          - button "décembre" [expanded]
+          - text: ""
+        - cell /6’\d+\.\d+ CHF/
+        - cell /2’\d+\.\d+ CHF dont 3% prévu/
+        - cell /3’\d+\.\d+ CHF/
+        - cell /1’\d+\.\d+ CHF/
+      - row /Revenusconstaté \+6’\d+\.\d+ CHF Loyerconstaté −1’\d+\.\d+ CHF Assurance maladieconstaté −\d+\.\d+ CHF Supermarchéconstaté −\d+\.\d+ CHF Restaurantsconstaté −\d+\.\d+ CHF Transports publicsconstaté −\d+\.\d+ CHF Sans catégorierécurrence −\d+\.\d+ CHF Voir le détail du mois →/:
+        - cell /Revenusconstaté \+6’\d+\.\d+ CHF Loyerconstaté −1’\d+\.\d+ CHF Assurance maladieconstaté −\d+\.\d+ CHF Supermarchéconstaté −\d+\.\d+ CHF Restaurantsconstaté −\d+\.\d+ CHF Transports publicsconstaté −\d+\.\d+ CHF Sans catégorierécurrence −\d+\.\d+ CHF Voir le détail du mois →/:
+          - list:
+            - listitem: /Revenusconstaté \+6’\d+\.\d+ CHF/
+            - listitem: /Loyerconstaté −1’\d+\.\d+ CHF/
+            - listitem: /Assurance maladieconstaté −\d+\.\d+ CHF/
+            - listitem: /Supermarchéconstaté −\d+\.\d+ CHF/
+            - listitem: /Restaurantsconstaté −\d+\.\d+ CHF/
+            - listitem: /Transports publicsconstaté −\d+\.\d+ CHF/
+            - listitem: /Sans catégorierécurrence −\d+\.\d+ CHF/
+          - link "Voir le détail du mois →":
+            - /url: /app/finances/mois
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

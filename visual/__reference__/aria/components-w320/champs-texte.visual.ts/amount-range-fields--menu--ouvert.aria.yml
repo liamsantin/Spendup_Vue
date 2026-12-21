@@ -1,0 +1,393 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - heading "Banc visuel — ChampsTexteBench" [level=1]
+  - region "text-field--vide":
+    - heading "text-field--vide" [level=2]
+    - textbox "Nom du compte"
+    - status "text-field--vide — valeur": "{\"modele\":\"\",\"emis\":[]}"
+  - region "text-field--rempli":
+    - heading "text-field--rempli" [level=2]
+    - textbox "Nom du compte": Compte courant
+  - region "text-field--placeholder":
+    - heading "text-field--placeholder" [level=2]
+    - textbox "Prime mensuelle":
+      - /placeholder: Prime
+  - region "text-field--libelle":
+    - heading "text-field--libelle" [level=2]
+    - text: Libellé contient
+    - textbox "Libellé contient"
+    - status "text-field--libelle — valeur": "{\"modele\":\"\",\"emis\":[]}"
+  - region "text-field--libelle-rempli":
+    - heading "text-field--libelle-rempli" [level=2]
+    - textbox "Nom de la règle": Abonnement Swisscom
+    - text: Nom de la règle
+  - region "text-field--libelle-placeholder":
+    - heading "text-field--libelle-placeholder" [level=2]
+    - text: Canton
+    - textbox "Canton":
+      - /placeholder: Non déclaré
+  - region "text-field--libelle-long":
+    - heading "text-field--libelle-long" [level=2]
+    - text: Montant estimé de la valeur de rachat de la police d’assurance
+    - textbox "Montant estimé de la valeur de rachat de la police d’assurance"
+  - region "text-field--suffixe":
+    - heading "text-field--suffixe" [level=2]
+    - spinbutton "Solde initial": /\d+\.\d+/
+    - text: CHF
+    - status "text-field--suffixe — valeur": "/\\{\"modele\":\\d+\\.\\d+,\"emis\":\\[\\]\\}/"
+  - region "text-field--suffixe-pourcent":
+    - heading "text-field--suffixe-pourcent" [level=2]
+    - textbox "Rendement attendu": "2.5"
+    - text: "%"
+  - region "text-field--prefixe":
+    - heading "text-field--prefixe" [level=2]
+    - text: "#"
+    - textbox "Couleur":
+      - /placeholder: RRGGBB
+      - text: 5D87FF
+    - text: Couleur
+  - region "text-field--erreur":
+    - heading "text-field--erreur" [level=2]
+    - textbox "Nom du compte" [required]
+    - alert: Le nom est obligatoire.
+  - region "text-field--erreur-libelle":
+    - heading "text-field--erreur-libelle" [level=2]
+    - textbox "Nom de la règle": Loyer
+    - text: Nom de la règle
+    - alert: Une règle porte déjà ce nom.
+  - region "text-field--erreur-sans-message":
+    - heading "text-field--erreur-sans-message" [level=2]
+    - textbox /Prime pour une franchise de \d+ CHF/:
+      - /placeholder: Prime
+  - region "text-field--erreur-message-long":
+    - heading "text-field--erreur-message-long" [level=2]
+    - textbox "Montant": /\d+,\d+\.\d+/
+    - alert: /Le montant doit être un nombre positif avec au plus deux décimales, par exemple \d+\.\d+\./
+  - region "text-field--indice-persistant":
+    - heading "text-field--indice-persistant" [level=2]
+    - textbox "Priorité": /\d+/
+    - text: Priorité
+    - alert: /De 0 à \d+\. La plus haute l’emporte ; à égalité, le texte le plus long\./
+  - region "text-field--indice-au-focus":
+    - heading "text-field--indice-au-focus" [level=2]
+    - textbox "IBAN"
+    - status "text-field--indice-au-focus — valeur": "{\"modele\":\"\",\"emis\":[]}"
+  - region "text-field--compteur":
+    - heading "text-field--compteur" [level=2]
+    - textbox "Surnom":
+      - /placeholder: Ex. Mon pote
+      - text: Anna
+    - alert
+    - status "text-field--compteur — valeur": "{\"modele\":\"Anna\",\"emis\":[]}"
+  - region "text-field--desactive":
+    - heading "text-field--desactive" [level=2]
+    - textbox "Numéro de contribuable" [disabled]: 🔒 Illisible
+    - status "text-field--desactive — valeur": "{\"modele\":\"🔒 Illisible\",\"emis\":[]}"
+  - region "text-field--lecture-seule":
+    - heading "text-field--lecture-seule" [level=2]
+    - textbox "Confédération":
+      - /placeholder: Non déclaré
+      - text: /1 \d+\.\d+/
+    - text: Confédération
+    - status "text-field--lecture-seule — valeur": "/\\{\"modele\":\"1 \\d+\\.\\d+\",\"emis\":\\[\\]\\}/"
+  - region "text-field--texte-long":
+    - heading "text-field--texte-long" [level=2]
+    - textbox "Libellé": Remboursement des frais de déplacement — séminaire annuel de l’équipe à Lausanne
+  - region "text-field--mot-de-passe":
+    - heading "text-field--mot-de-passe" [level=2]
+    - textbox "Mot de passe actuel": /Spendup-\d+/
+  - region "text-field--email":
+    - heading "text-field--email" [level=2]
+    - textbox "E-mail": anna.muller@exemple.ch
+    - text: E-mail
+  - region "text-field--nombre":
+    - heading "text-field--nombre" [level=2]
+    - spinbutton "Quantité": "3"
+    - status "text-field--nombre — valeur": "{\"modele\":3,\"emis\":[]}"
+  - region "text-field--date":
+    - heading "text-field--date" [level=2]
+    - textbox "Date d’émission": /\d+-\d+-\d+/
+  - region "text-field--date-vide":
+    - heading "text-field--date-vide" [level=2]
+    - textbox "Échéance"
+  - region "text-field--heure":
+    - heading "text-field--heure" [level=2]
+    - textbox "Heure de début": /\d+:\d+/
+  - region "text-field--compact":
+    - heading "text-field--compact" [level=2]
+    - spinbutton "Montant": /\d+/
+    - text: Montant
+  - region "text-field--compact-suffixe":
+    - heading "text-field--compact-suffixe" [level=2]
+    - textbox "Horizon personnalisé": /\d+/
+    - text: mois
+  - region "text-field--compact-placeholder":
+    - heading "text-field--compact-placeholder" [level=2]
+    - text: Enfant concerné
+    - textbox "Enfant concerné":
+      - /placeholder: Prénom de l’enfant gardé
+  - region "text-field--recherche":
+    - heading "text-field--recherche" [level=2]
+    - textbox "Rechercher un ami"
+  - region "text-field--recherche-remplie":
+    - heading "text-field--recherche-remplie" [level=2]
+    - textbox "Rechercher un ami": Anna
+    - button "Vider"
+    - status "text-field--recherche-remplie — valeur": "{\"modele\":\"Anna\",\"emis\":[]}"
+  - region "text-field--recherche-desactivee":
+    - heading "text-field--recherche-desactivee" [level=2]
+    - textbox "Rechercher un ami" [disabled]
+  - region "text-field--autofocus":
+    - heading "text-field--autofocus" [level=2]
+    - button "Afficher le champ"
+    - status "text-field--autofocus — valeur": "{\"ouvert\":false,\"modele\":\"\",\"emis\":[]}"
+  - region "text-field--page-vide":
+    - heading "text-field--page-vide" [level=2]
+    - textbox "Nom du compte"
+  - region "text-field--page-rempli":
+    - heading "text-field--page-rempli" [level=2]
+    - textbox "Nom du compte": Compte courant
+  - region "text-field--page-placeholder":
+    - heading "text-field--page-placeholder" [level=2]
+    - textbox "Montant":
+      - /placeholder: "0"
+  - region "text-field--page-libelle-rempli":
+    - heading "text-field--page-libelle-rempli" [level=2]
+    - textbox "Nom de la règle": Abonnement Swisscom
+    - text: Nom de la règle
+  - region "text-field--page-suffixe":
+    - heading "text-field--page-suffixe" [level=2]
+    - spinbutton "Solde initial": /\d+\.\d+/
+    - text: CHF
+  - region "text-field--page-erreur":
+    - heading "text-field--page-erreur" [level=2]
+    - textbox "Nom du compte" [required]
+    - alert: Le nom est obligatoire.
+  - region "text-field--page-erreur-sans-message":
+    - heading "text-field--page-erreur-sans-message" [level=2]
+    - textbox /Prime pour une franchise de \d+ CHF/:
+      - /placeholder: Prime
+  - region "text-field--page-indice-persistant":
+    - heading "text-field--page-indice-persistant" [level=2]
+    - text: Ligne d’en-tête
+    - textbox "Ligne d’en-tête":
+      - /placeholder: Détection automatique
+    - alert: Numéro de ligne affiché. 0 = fichier sans en-tête. Vide = recherche automatique.
+  - region "text-field--page-compteur":
+    - heading "text-field--page-compteur" [level=2]
+    - textbox "Titre": Testament
+    - alert
+  - region "text-field--page-desactive":
+    - heading "text-field--page-desactive" [level=2]
+    - textbox "Banque" [disabled]: UBS Switzerland AG
+  - region "text-field--page-lecture-seule":
+    - heading "text-field--page-lecture-seule" [level=2]
+    - textbox "Clé secrète": JBSWY3DPEHPK3PXP
+  - region "text-field--page-texte-long":
+    - heading "text-field--page-texte-long" [level=2]
+    - textbox "Libellé": Remboursement des frais de déplacement — séminaire annuel de l’équipe à Lausanne
+  - region "text-field--page-recherche-remplie":
+    - heading "text-field--page-recherche-remplie" [level=2]
+    - textbox "Rechercher un ami": Anna
+    - button "Vider"
+  - region "text-field--page-date":
+    - heading "text-field--page-date" [level=2]
+    - textbox "Date du document": /\d+-\d+-\d+/
+  - region "text-field--page-compact":
+    - heading "text-field--page-compact" [level=2]
+    - spinbutton "Montant": /\d+/
+    - text: Montant
+  - region "text-field--modale-compact-desactive":
+    - heading "text-field--modale-compact-desactive" [level=2]
+    - text: Enfant concerné
+    - textbox "Enfant concerné" [disabled]:
+      - /placeholder: Prénom de l’enfant gardé
+  - region "text-field--tax-form-indice":
+    - heading "text-field--tax-form-indice" [level=2]
+    - textbox "Acomptes déduits"
+    - alert: "Laissé vide : la somme des tranches payées saisies."
+  - region "text-field--tax-form-verrouille":
+    - heading "text-field--tax-form-verrouille" [level=2]
+    - textbox "Numéro de contribuable" [disabled]: 🔒 Illisible
+  - region "text-field--tax-form-placeholder":
+    - heading "text-field--tax-form-placeholder" [level=2]
+    - textbox "Nouveau montant":
+      - /placeholder: Non déclaré
+  - region "textarea--tax-form":
+    - heading "textarea--tax-form" [level=2]
+    - textbox "Motif":
+      - /placeholder: Ex. certificat de salaire rectifié par l’employeur
+  - region "textarea--vide":
+    - heading "textarea--vide" [level=2]
+    - textbox "Notes"
+    - status "textarea--vide — valeur": "{\"modele\":\"\",\"emis\":[]}"
+  - region "textarea--rempli":
+    - heading "textarea--rempli" [level=2]
+    - textbox "Notes": Contrat signé le 3 mars.
+  - region "textarea--multiligne":
+    - heading "textarea--multiligne" [level=2]
+    - textbox "Notes": "/Contrat signé le 3 mars\\. Résiliation possible chaque année au \\d+ décembre\\. Préavis : trois mois\\. Interlocutrice : Mme Rochat\\. Numéro de police : \\d+-\\d+-\\d+\\. Documents scannés dans le coffre\\./"
+  - region "textarea--placeholder":
+    - heading "textarea--placeholder" [level=2]
+    - textbox "Description":
+      - /placeholder: Notes, contexte, référence…
+  - region "textarea--erreur":
+    - heading "textarea--erreur" [level=2]
+    - textbox "Notes": Prêt accordé à Marc pour l’achat de son vélo.
+    - alert: /Les notes ne peuvent pas dépasser \d+ caractères\./
+  - region "textarea--indice-compteur":
+    - heading "textarea--indice-compteur" [level=2]
+    - textbox "Introduction": Commencez par le classeur bleu du bureau, puis appelez Me Favre.
+    - alert: "Quelques lignes à lire en premier : par où commencer, qui appeler."
+  - region "textarea--fixe":
+    - heading "textarea--fixe" [level=2]
+    - textbox "Notes": "/Contrat signé le 3 mars\\. Résiliation possible chaque année au \\d+ décembre\\. Préavis : trois mois\\. Interlocutrice : Mme Rochat\\. Numéro de police : \\d+-\\d+-\\d+\\. Documents scannés dans le coffre\\./"
+    - status "textarea--fixe — valeur": "/\\{\"modele\":\"Contrat signé le 3 mars\\.\\\\nRésiliation possible chaque année au \\d+ décembre\\.\\\\nPréavis : trois mois\\.\\\\nInterlocutrice : Mme Rochat\\.\\\\nNuméro de police : \\d+-\\d+-\\d+\\.\\\\nDocuments scannés dans le coffre\\.\",\"emis\":\\[\\]\\}/"
+  - region "textarea--compteur-depasse":
+    - heading "textarea--compteur-depasse" [level=2]
+    - textbox "Note": Merci pour le repas de dimanche !
+    - alert
+    - status "textarea--compteur-depasse — valeur": "{\"modele\":\"Merci pour le repas de dimanche !\",\"emis\":[]}"
+  - region "textarea--page-vide":
+    - heading "textarea--page-vide" [level=2]
+    - textbox "Notes"
+  - region "textarea--page-multiligne":
+    - heading "textarea--page-multiligne" [level=2]
+    - textbox "Notes": "/Contrat signé le 3 mars\\. Résiliation possible chaque année au \\d+ décembre\\. Préavis : trois mois\\. Interlocutrice : Mme Rochat\\. Numéro de police : \\d+-\\d+-\\d+\\. Documents scannés dans le coffre\\./"
+  - region "textarea--page-erreur":
+    - heading "textarea--page-erreur" [level=2]
+    - textbox "Description"
+    - alert: La description est obligatoire.
+  - region "textarea--page-indice-compteur":
+    - heading "textarea--page-indice-compteur" [level=2]
+    - textbox "Expéditeur": Votre nom et votre adresse complète.
+    - alert: Votre nom et votre adresse complète (NPA et localité compris).
+  - region "label--champ-mot-de-passe":
+    - heading "label--champ-mot-de-passe" [level=2]
+    - text: Nouveau mot de passe
+    - textbox
+    - text: Phrase du coffre
+    - textbox
+    - alert: La phrase choisie à la création du coffre.
+  - region "text-field--public-vide":
+    - heading "text-field--public-vide" [level=2]
+    - text: Nom et prénom
+    - textbox "Nom et prénom"
+    - alert
+  - region "text-field--public-erreur":
+    - heading "text-field--public-erreur" [level=2]
+    - textbox "Adresse e-mail": anna.muller@exemple
+    - text: Adresse e-mail
+    - alert: Indiquez une adresse e-mail valide.
+  - region "textarea--public-compteur":
+    - heading "textarea--public-compteur" [level=2]
+    - textbox "Votre message": Bonjour, comment exporter mes transactions ?
+    - text: Votre message
+    - alert
+    - status "textarea--public-compteur — valeur": "{\"modele\":\"Bonjour, comment exporter mes transactions ?\",\"emis\":[]}"
+  - region "textarea--public-erreur":
+    - heading "textarea--public-erreur" [level=2]
+    - textbox "Votre message": Bonjour
+    - text: Votre message
+    - alert: /Votre message doit compter au moins \d+ caractères\./
+  - region "text-field--auth-identifiant":
+    - heading "text-field--auth-identifiant" [level=2]
+    - text: Nom d’utilisateur / Email
+    - textbox "Nom d’utilisateur / Email" [required]:
+      - /placeholder: Nom d’utilisateur ou e-mail
+  - region "auth-password-field--vide":
+    - heading "auth-password-field--vide" [level=2]
+    - text: Mot de passe
+    - textbox "Mot de passe"
+    - button "Afficher le mot de passe":
+      - img
+    - status "auth-password-field--vide — valeur": "{\"modele\":\"\",\"emis\":[]}"
+  - region "auth-password-field--rempli-indice":
+    - heading "auth-password-field--rempli-indice" [level=2]
+    - text: Mot de passe
+    - textbox "Mot de passe": /Spendup-\d+/
+    - button "Afficher le mot de passe":
+      - img
+    - paragraph: 8 caractères minimum, dont une lettre, un chiffre et un caractère spécial.
+  - region "otp-digits-input--vide":
+    - heading "otp-digits-input--vide" [level=2]
+    - paragraph: Saisissez votre code à 6 chiffres
+    - group "Saisissez votre code à 6 chiffres":
+      - textbox "Chiffre 1 sur 6"
+      - textbox "Chiffre 2 sur 6"
+      - textbox "Chiffre 3 sur 6"
+      - textbox "Chiffre 4 sur 6"
+      - textbox "Chiffre 5 sur 6"
+      - textbox "Chiffre 6 sur 6"
+    - status "otp-digits-input--vide — valeur": "{\"modele\":\"\",\"emis\":[]}"
+  - region "otp-digits-input--partiel":
+    - heading "otp-digits-input--partiel" [level=2]
+    - paragraph: Saisissez votre code à 6 chiffres
+    - group "Saisissez votre code à 6 chiffres":
+      - textbox "Chiffre 1 sur 6": "4"
+      - textbox "Chiffre 2 sur 6": "8"
+      - textbox "Chiffre 3 sur 6": "2"
+      - textbox "Chiffre 4 sur 6"
+      - textbox "Chiffre 5 sur 6"
+      - textbox "Chiffre 6 sur 6"
+  - region "otp-digits-input--complet":
+    - heading "otp-digits-input--complet" [level=2]
+    - paragraph: Saisissez votre code à 6 chiffres
+    - group "Saisissez votre code à 6 chiffres":
+      - textbox "Chiffre 1 sur 6": "4"
+      - textbox "Chiffre 2 sur 6": "8"
+      - textbox "Chiffre 3 sur 6": "2"
+      - textbox "Chiffre 4 sur 6": "9"
+      - textbox "Chiffre 5 sur 6": "1"
+      - textbox "Chiffre 6 sur 6": "3"
+  - region "otp-digits-input--desactive":
+    - heading "otp-digits-input--desactive" [level=2]
+    - paragraph: Code de confirmation
+    - group "Code de confirmation":
+      - textbox "Chiffre 1 sur 6" [disabled]
+      - textbox "Chiffre 2 sur 6" [disabled]
+      - textbox "Chiffre 3 sur 6" [disabled]
+      - textbox "Chiffre 4 sur 6" [disabled]
+      - textbox "Chiffre 5 sur 6" [disabled]
+      - textbox "Chiffre 6 sur 6" [disabled]
+  - region "otp-digits-input--modale":
+    - heading "otp-digits-input--modale" [level=2]
+    - text: Code d’authentification
+    - group:
+      - textbox "Chiffre 1 sur 6": "7"
+      - textbox "Chiffre 2 sur 6": "3"
+      - textbox "Chiffre 3 sur 6"
+      - textbox "Chiffre 4 sur 6"
+      - textbox "Chiffre 5 sur 6"
+      - textbox "Chiffre 6 sur 6"
+  - region "form--validation":
+    - heading "form--validation" [level=2]
+    - text: Nom d’utilisateur / Email
+    - textbox "Nom d’utilisateur / Email" [required]:
+      - /placeholder: Nom d’utilisateur ou e-mail
+    - text: Mot de passe
+    - textbox "Mot de passe"
+    - button "Afficher le mot de passe":
+      - img
+    - button "Créer un compte"
+    - status "form--validation — valeur": "{\"valide\":null,\"identifiant\":\"\",\"motDePasse\":\"\",\"envois\":0,\"emis\":[]}"
+  - region "amount-range-fields--vide":
+    - heading "amount-range-fields--vide" [level=2]
+    - text: Montant min.
+    - textbox "Montant min."
+    - text: Montant max.
+    - textbox "Montant max."
+    - status "amount-range-fields--vide — valeur": "{\"min\":\"\",\"max\":\"\",\"emis\":[]}"
+  - region "amount-range-fields--menu":
+    - heading "amount-range-fields--menu" [level=2]
+    - button /Montant 1 \d+ Montant min\. Montant max\. Réinitialiser/ [expanded]:
+      - img
+      - text: ""
+      - textbox "Montant min.": /\d+/
+      - text: ""
+      - textbox "Montant max."
+      - button "Réinitialiser"
+    - status "amount-range-fields--menu — valeur": "/\\{\"min\":\"\\d+\",\"max\":\"\",\"emis\":\\[\\]\\}/"
+- status
+- alert

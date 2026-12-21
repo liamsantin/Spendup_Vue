@@ -14,6 +14,8 @@ import { instrumentLabel } from '@/features/investments/format';
 import { useInstrumentsStore } from '@/features/investments/stores/instruments-store';
 import { INSTRUMENT_SEARCH_MAX, INSTRUMENT_SYMBOL_MAX, type Instrument, type InstrumentCurrency } from '@/features/investments/types';
 import InstrumentFormModal from '@/features/investments/components/modals/InstrumentFormModal.vue';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const SEARCH_DEBOUNCE_MS = 250;
 
@@ -138,7 +140,7 @@ onUnmounted(() => {
 
 <template>
     <div class="instrument-picker" :class="{ 'instrument-picker--disabled': disabled, 'instrument-picker--error': hasError }">
-        <v-menu
+        <AppMenu
             v-model="open"
             :close-on-content-click="false"
             location="bottom"
@@ -163,7 +165,7 @@ onUnmounted(() => {
                 </button>
             </template>
 
-            <v-sheet class="app-select-menu__surface instrument-picker__menu">
+            <AppSheet class="app-select-menu__surface instrument-picker__menu">
                 <label class="instrument-picker__search">
                     <SearchIcon :size="16" stroke-width="1.8" class="instrument-picker__search-icon" />
                     <input
@@ -219,8 +221,8 @@ onUnmounted(() => {
                         </span>
                     </button>
                 </div>
-            </v-sheet>
-        </v-menu>
+            </AppSheet>
+        </AppMenu>
 
         <div
             v-if="messages.length || hint"

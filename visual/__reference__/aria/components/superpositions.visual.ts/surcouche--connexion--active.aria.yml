@@ -1,0 +1,6 @@
+- button "Simuler la connexion" [pressed]
+- region "Panneau de connexion":
+  - paragraph: Se connecter avec Google
+  - paragraph: Votre compte Google sert seulement à vous identifier.
+  - button "Continuer"
+  - status: Connexion en cours… Finalisation de votre connexion Google.

@@ -23,6 +23,7 @@ import {
 } from '@/features/transactions/split';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
 import type { Transaction } from '@/features/transactions/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     transaction: Transaction;
@@ -188,7 +189,7 @@ watch(
                     hide-details
                     searchable
                 />
-                <v-text-field
+                <AppTextField
                     v-model="row.amount"
                     class="tx-split__value"
                     :label="t('transactionsPage.split.amount')"
@@ -198,7 +199,7 @@ watch(
                     autocomplete="off"
                     hide-details
                 />
-                <v-text-field
+                <AppTextField
                     v-model="row.note"
                     class="tx-split__memo"
                     :label="t('transactionsPage.split.note')"

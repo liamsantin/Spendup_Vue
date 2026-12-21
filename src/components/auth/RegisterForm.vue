@@ -5,6 +5,9 @@ import { useAuthStore, isValidUsername, normalizeUsername } from '@/features/aut
 import AuthLegalLink from '@/components/auth/AuthLegalLink.vue';
 import AuthPasswordField from '@/components/auth/AuthPasswordField.vue';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
+import AppForm from '@/components/shared/form/AppForm.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -106,14 +109,14 @@ onMounted(() => {
 
 <template>
     <div class="auth-form">
-        <v-form v-model="formValid" @submit.prevent="onSubmit">
+        <AppForm v-model="formValid" @submit.prevent="onSubmit">
             <div class="auth-field">
                 <label :for="`${fieldId}-username`" class="auth-field__label">
                     <span :class="{ 'text-primary': !isEmailMode && !!identifierTrimmed }">{{ t('auth.register.username') }}</span>
                     <span class="auth-label-sep"> / </span>
                     <span :class="{ 'text-primary': isEmailMode && !!identifierTrimmed }">{{ t('auth.register.email') }}</span>
                 </label>
-                <VTextField
+                <AppTextField
                     :id="`${fieldId}-username`"
                     v-model="identifier"
                     :rules="identifierRules"
@@ -140,7 +143,7 @@ onMounted(() => {
                 autocomplete="new-password"
             />
 
-            <v-checkbox
+            <AppCheckboxField
                 v-model="acceptTerms"
                 :rules="acceptTermsRules"
                 color="primary"
@@ -158,7 +161,7 @@ onMounted(() => {
                         </template>
                     </i18n-t>
                 </template>
-            </v-checkbox>
+            </AppCheckboxField>
 
             <button type="submit" class="su-btn su-btn--ink auth-submit" :disabled="loading">
                 <span v-if="loading" class="su-spin" aria-hidden="true" />
@@ -167,6 +170,6 @@ onMounted(() => {
 
             <AppAlert v-if="error" type="error" class="mt-3">{{ error }}</AppAlert>
             <AppAlert v-if="success" type="success" class="mt-3">{{ success }}</AppAlert>
-        </v-form>
+        </AppForm>
     </div>
 </template>

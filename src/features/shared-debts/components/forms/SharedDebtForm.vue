@@ -13,6 +13,7 @@ import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { SHARED_DEBT_CURRENCIES, SHARED_DEBT_LABEL_MAX } from '@/features/shared-debts/types';
 import type { SharedDebtFormFields } from '@/features/shared-debts/payload';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -113,7 +114,7 @@ const dueDateModel = computed({
         <div class="shared-debt-form__row">
             <label class="shared-debt-form__label" for="shared-debt-form-amount">{{ t('sharedDebtsPage.form.fields.amount') }} *</label>
             <div class="shared-debt-form__field">
-                <v-text-field
+                <AppTextField
                     id="shared-debt-form-amount"
                     v-model="form.amount"
                     type="number"
@@ -133,7 +134,7 @@ const dueDateModel = computed({
                 {{ t('sharedDebtsPage.form.fields.label') }}<template v-if="isEdit || !form.transactionPublicId"> *</template>
             </label>
             <div class="shared-debt-form__field">
-                <v-text-field
+                <AppTextField
                     id="shared-debt-form-label"
                     v-model="form.label"
                     color="primary"

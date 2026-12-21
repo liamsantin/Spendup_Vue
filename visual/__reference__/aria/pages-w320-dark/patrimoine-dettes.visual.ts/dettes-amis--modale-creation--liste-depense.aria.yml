@@ -1,0 +1,147 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine" [expanded]
+        - list:
+          - listitem:
+            - link "Vue d’ensemble":
+              - /url: /app/patrimoine
+          - listitem:
+            - link "Actifs":
+              - /url: /app/patrimoine/actifs
+          - listitem:
+            - link "Placements":
+              - /url: /app/patrimoine/placements
+          - listitem:
+            - link "Immobilier":
+              - /url: /app/patrimoine/immobilier
+          - listitem:
+            - link "Dettes":
+              - /url: /app/patrimoine/dettes
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Dettes" [level=1]
+  - navigation "Types de dettes":
+    - link "Passifs":
+      - /url: /app/patrimoine/dettes
+    - link "Prêts":
+      - /url: /app/patrimoine/dettes/prets
+    - link "Entre personnes":
+      - /url: /app/patrimoine/dettes/amis
+  - paragraph: Ce qu’un ami ou un membre de votre foyer vous doit, et ce que vous leur devez.
+  - img
+  - searchbox "Rechercher une personne ou un libellé"
+  - button "Filtres":
+    - img
+    - text: ""
+  - button "Nouvelle dette":
+    - img
+    - text: ""
+  - paragraph: On me doit
+  - paragraph: /\+\d+\.\d+ CHF/
+  - paragraph: reste à rembourser
+  - paragraph: Je dois
+  - paragraph: /\d+\.\d+ CHF/
+  - paragraph: reste à rembourser
+  - navigation "Point de vue":
+    - link "Je suis créancier":
+      - /url: /app/patrimoine/dettes/amis
+    - link "Je suis débiteur":
+      - /url: /app/patrimoine/dettes/amis?role=debtor
+  - article:
+    - img "marc":
+      - img "marc"
+    - button "marc"
+    - text: /Restaurant · \d+ déc\. \d+ · échéance \d+ déc\. \d+ À rembourser \+\d+\.\d+ CHF/
+    - button "Plus d’actions":
+      - img
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Nouvelle dette":
+  - heading "Nouvelle dette" [level=2]
+  - text: "Vous avez payé pour un ami ou un membre de votre foyer : il vous doit cette somme."
+  - button "Fermer"
+  - separator
+  - region "Nouvelle dette":
+    - text: Débiteur *
+    - combobox "Débiteur"
+    - text: Dépense liée
+    - combobox "Dépense liée" [expanded]: Aucune
+    - paragraph: "Facultatif : la devise et le libellé reprennent ceux de la dépense."
+    - text: Montant *
+    - spinbutton "Montant *"
+    - text: Libellé *
+    - textbox "Libellé *"
+    - text: Devise Devise
+    - combobox "Devise": CHF
+    - paragraph: "Par défaut : CHF."
+    - text: Échéance Échéance
+    - combobox "Échéance"
+    - img
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"
+- listbox "Dépense liée":
+  - option "Aucune" [selected]
+  - option /Restaurant · \d+ déc\. \d+ · \d+\.\d+ CHF/
+  - option /CFF · 8 déc\. \d+ · \d+\.\d+ CHF/
+  - option /Migros · 5 déc\. \d+ · \d+\.\d+ CHF/
+  - option /Loyer · 2 déc\. \d+ · 1’\d+\.\d+ CHF/
+  - option /Prime assurance maladie · 1 déc\. \d+ · \d+\.\d+ CHF/
+  - option /Dr Martin · \d+ nov\. \d+ · \d+\.\d+ CHF/
+  - option /Rachat 2e pilier · \d+ nov\. \d+ · 3’\d+\.\d+ CHF/
+  - option /Migros · \d+ nov\. \d+ · \d+\.\d+ CHF/
+  - option /Dentiste · 9 nov\. \d+ · \d+\.\d+ CHF/
+  - option /Loyer · 2 nov\. \d+ · 1’\d+\.\d+ CHF/
+  - option /Versement 3e pilier a · \d+ oct\. \d+ · 2’\d+\.\d+ CHF/
+  - option /Don Croix-Rouge · \d+ juil\. \d+ · \d+\.\d+ CHF/
+  - option /Acompte impôts \d+ · \d+ mars \d+ · \d+\.\d+ CHF/

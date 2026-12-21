@@ -1,0 +1,230 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification" [expanded]
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+      - list:
+        - listitem:
+          - link "Budgets":
+            - /url: /app/planning/budgets
+        - listitem:
+          - link "Objectifs":
+            - /url: /app/planning/objectifs
+        - listitem:
+          - link "Prévisions":
+            - /url: /app/planning/previsions
+        - listitem:
+          - link "Impôts":
+            - /url: /app/planning/impots
+        - listitem:
+          - link "Dossier pour mes proches":
+            - /url: /app/planning/dossier-proches
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading /\d+ · VD/ [level=1]
+  - button "Toutes les déclarations":
+    - img
+    - text: ""
+  - button "Marquer comme déposée":
+    - img
+    - text: ""
+  - button "Exporter…":
+    - img
+    - text: ""
+  - button "Plus d’actions":
+    - img
+  - navigation "Étapes de la déclaration":
+    - button "1 Situation, Étape à faire"
+    - button "2 Revenus, Étape à faire"
+    - button "3 Prévoyance, Étape à faire"
+    - button "4 Santé (Assurances et santé), Étape à faire"
+    - button "5 Famille, Étape à faire"
+    - button "6 Déductions (Autres déductions), Étape à faire" [pressed]
+    - button "7 Fortune, Étape à faire"
+    - button "8 Dettes, Étape à faire"
+    - button "9 À part (Imposés à part), Étape à faire"
+    - button /\d+ Pièces \(Pièces attendues\), Étape à faire/
+    - button /\d+ Paiements \(Paiements de l'impôt\), Étape à faire/
+  - paragraph: Brouillon à recopier dans la déclaration cantonale. Seuls les montants que vous saisissez y entrent.
+  - button "Lire une attestation"
+  - button "Photographier le document →"
+  - text: Don, frais de garde, primes d’assurance maladie ou intérêts, lus sur votre appareil.
+  - heading /Totaux de l’année \d+/ [level=2]
+  - paragraph: "Information seulement : les plafonds du canton ne sont pas appliqués. Seules les natures confirmées sur une transaction comptent."
+  - article:
+    - paragraph: /Dons · \d+\.\d+ CHF/
+    - list:
+      - listitem: /Don Croix-Rouge · \d+\.\d+ CHF/
+    - paragraph: "Pièce attendue : Attestations de dons"
+  - article:
+    - paragraph: /Partis politiques · \d+\.\d+ CHF/
+    - paragraph: Aucune dépense confirmée pour ce thème.
+    - paragraph: "Pièce attendue : Attestation des cotisations ou dons au parti"
+  - article:
+    - paragraph: /Formation · \d+\.\d+ CHF/
+    - paragraph: Aucune dépense confirmée pour ce thème.
+    - paragraph: "Pièce attendue : Justificatifs des frais de formation"
+  - article:
+    - paragraph: /Trajet domicile-travail · \d+\.\d+ CHF/
+    - paragraph: Aucune dépense confirmée pour ce thème.
+    - paragraph: "Pièce attendue : Justificatifs des frais professionnels (abonnement de transport, repas, matériel)"
+  - article:
+    - paragraph: /Autres frais professionnels · \d+\.\d+ CHF/
+    - paragraph: Aucune dépense confirmée pour ce thème.
+    - paragraph: "Pièce attendue : Justificatifs des frais professionnels (abonnement de transport, repas, matériel)"
+  - heading "Propositions" [level=2]
+  - article:
+    - paragraph: Intérêts des dettes Canton
+    - paragraph: "Intérêts estimés : capital restant moyen de l’année × taux, au prorata de la période. À vérifier avec les attestations."
+    - paragraph: /9 \d+\.\d+ CHF/
+    - button "Voir"
+    - button "Accepter"
+  - article:
+    - paragraph: Intérêts des dettes Confédération
+    - paragraph: "Intérêts estimés : capital restant moyen de l’année × taux, au prorata de la période. À vérifier avec les attestations."
+    - paragraph: /9 \d+\.\d+ CHF/
+    - button "Voir"
+    - button "Accepter"
+  - heading "Pièces" [level=2]
+  - text: Ligne concernée (facultatif)
+  - combobox "Ligne"
+  - button "Joindre un fichier":
+    - img
+    - text: ""
+  - button "Sélectionner":
+    - img
+    - text: ""
+  - paragraph:
+    - text: Frais professionnels
+    - 'button "Frais de déplacement, de repas et autres frais liés à votre emploi. Selon le canton : un forfait ou les frais effectifs."'
+  - textbox "Canton":
+    - /placeholder: Non déclaré
+    - text: /\d+/
+  - text: Canton
+  - textbox "Confédération":
+    - /placeholder: Non déclaré
+    - text: /\d+/
+  - text: Confédération
+  - paragraph:
+    - text: Intérêts des dettes
+    - 'button "Les intérêts payés sur vos dettes (hypothèque, crédit…) : voir le relevé d’intérêts de votre banque."'
+  - text: Canton
+  - textbox "Canton":
+    - /placeholder: Non déclaré
+  - text: Confédération
+  - textbox "Confédération":
+    - /placeholder: Non déclaré
+  - paragraph:
+    - text: Frais de formation et de perfectionnement
+    - button "Les frais de formation continue ou de perfectionnement liés à votre profession. La formation initiale n’est pas déductible. Un plafond s’applique."
+  - text: Canton
+  - textbox "Canton":
+    - /placeholder: Non déclaré
+  - text: Confédération
+  - textbox "Confédération":
+    - /placeholder: Non déclaré
+  - text: Dons
+  - 'button "Les dons à des institutions d’utilité publique exonérées d’impôt : conservez vos justificatifs. Un minimum et un plafond s’appliquent."'
+  - 'textbox "Dons Les dons à des institutions d’utilité publique exonérées d’impôt : conservez vos justificatifs. Un minimum et un plafond s’appliquent."':
+    - /placeholder: Non déclaré
+  - text: Cotisations et dons aux partis politiques
+  - textbox "Cotisations et dons aux partis politiques":
+    - /placeholder: Non déclaré
+  - text: Autres déductions
+  - button "Toute autre déduction autorisée qui ne rentre dans aucune des cases ci-dessus."
+  - textbox "Autres déductions Toute autre déduction autorisée qui ne rentre dans aucune des cases ci-dessus.":
+    - /placeholder: Non déclaré
+  - button "Valider les autres déductions"
+- status
+- alert
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip

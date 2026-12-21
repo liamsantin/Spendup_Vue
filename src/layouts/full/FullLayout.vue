@@ -9,6 +9,8 @@ import AppShell from '@/layouts/shell/components/AppShell.vue';
 import { useShellNav } from '@/layouts/shell/composables/useShellNav';
 import DemoBanner from '@/features/demo/DemoBanner.vue';
 import { demoActive } from '@/features/demo/session';
+import AppLocaleProvider from '@/components/shared/locale-provider/AppLocaleProvider.vue';
+import AppRoot from '@/components/shared/root/AppRoot.vue';
 
 const appSettings = useAppSettingsStore();
 useIdleLogout();
@@ -17,8 +19,8 @@ const { open, openId, activeId, primaryNav, secondaryNav, headerLinks, headerMen
 </script>
 
 <template>
-    <v-locale-provider :locale="appSettings.locale">
-        <v-app :theme="appSettings.actTheme" class="app-shell-host" :class="appSettings.actTheme">
+    <AppLocaleProvider :locale="appSettings.locale">
+        <AppRoot :theme="appSettings.actTheme" class="app-shell-host" :class="appSettings.actTheme">
             <AppShell
                 v-model:open="open"
                 v-model:open-id="openId"
@@ -40,8 +42,8 @@ const { open, openId, activeId, primaryNav, secondaryNav, headerLinks, headerMen
             <StepUpDialog />
             <PlanSelectorHost />
             <VaultHost />
-        </v-app>
-    </v-locale-provider>
+        </AppRoot>
+    </AppLocaleProvider>
 </template>
 
 <style scoped>

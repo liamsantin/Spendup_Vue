@@ -2,6 +2,7 @@
 import { computed, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { EyeIcon, EyeOffIcon } from 'vue-tabler-icons';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -35,7 +36,7 @@ const toggleLabel = computed(() => (visible.value ? t('auth.pages.hidePassword')
 <template>
     <div class="auth-field">
         <label :for="`${fieldId}-field`" class="auth-field__label">{{ label }}</label>
-        <VTextField
+        <AppTextField
             :id="`${fieldId}-field`"
             :model-value="modelValue"
             :rules="rules"
@@ -58,7 +59,7 @@ const toggleLabel = computed(() => (visible.value ? t('auth.pages.hidePassword')
                     <EyeIcon v-else :size="18" stroke-width="1.7" />
                 </button>
             </template>
-        </VTextField>
+        </AppTextField>
         <p v-if="hint" class="auth-field__hint">{{ hint }}</p>
     </div>
 </template>

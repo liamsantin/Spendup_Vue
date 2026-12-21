@@ -5,7 +5,7 @@
  */
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import { ChevronDownIcon, ChevronUpIcon } from 'vue-tabler-icons';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 
@@ -58,7 +58,7 @@ function ariaSort(column: AppDataTableColumn): 'ascending' | 'descending' | 'non
     return props.sortDirection === 'asc' ? 'ascending' : 'descending';
 }
 
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 
 /** Bureau : perfect-scrollbar ; mobile : défilement natif. Une seule table dans les deux cas. */
 const scroller = computed(() =>

@@ -13,6 +13,7 @@ import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { TierPicker } from '@/features/tiers';
 import { LIABILITY_CURRENCIES, LIABILITY_NAME_MAX, LIABILITY_TYPES } from '@/features/liabilities/types';
 import type { LiabilityFormFields } from '@/features/liabilities/payload';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -85,7 +86,7 @@ const plannedEndDateModel = computed({
         <div class="liability-form__row">
             <label class="liability-form__label" for="liability-form-name">{{ t('liabilitiesPage.form.fields.name') }} *</label>
             <div class="liability-form__field">
-                <v-text-field
+                <AppTextField
                     id="liability-form-name"
                     v-model="form.name"
                     color="primary"
@@ -132,7 +133,7 @@ const plannedEndDateModel = computed({
         <div class="liability-form__row">
             <label class="liability-form__label" for="liability-form-initial">{{ t('liabilitiesPage.form.fields.initialAmount') }} *</label>
             <div class="liability-form__field">
-                <v-text-field
+                <AppTextField
                     id="liability-form-initial"
                     v-model="form.initialAmount"
                     type="number"
@@ -152,7 +153,7 @@ const plannedEndDateModel = computed({
                 {{ t('liabilitiesPage.form.fields.remainingAmount') }}<template v-if="isEdit"> *</template>
             </label>
             <div class="liability-form__field">
-                <v-text-field
+                <AppTextField
                     id="liability-form-remaining"
                     v-model="form.remainingAmount"
                     type="number"
@@ -171,7 +172,7 @@ const plannedEndDateModel = computed({
         <div class="liability-form__row">
             <label class="liability-form__label" for="liability-form-rate">{{ t('liabilitiesPage.form.fields.interestRate') }}</label>
             <div class="liability-form__field">
-                <v-text-field
+                <AppTextField
                     id="liability-form-rate"
                     v-model="form.interestRate"
                     type="number"
@@ -237,7 +238,7 @@ const plannedEndDateModel = computed({
         <div v-if="form.type === 'leasing'" class="liability-form__row">
             <label class="liability-form__label" for="liability-form-residual">{{ t('liabilitiesPage.form.fields.residualValue') }}</label>
             <div class="liability-form__field">
-                <v-text-field
+                <AppTextField
                     id="liability-form-residual"
                     v-model="form.residualValue"
                     type="number"
@@ -277,7 +278,7 @@ const plannedEndDateModel = computed({
                 t('liabilitiesPage.form.fields.amortizationPerDue')
             }}</label>
             <div class="liability-form__field">
-                <v-text-field
+                <AppTextField
                     id="liability-form-amortization"
                     v-model="form.amortizationPerDue"
                     type="number"

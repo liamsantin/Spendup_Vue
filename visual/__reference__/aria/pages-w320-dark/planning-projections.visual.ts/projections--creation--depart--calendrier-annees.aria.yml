@@ -1,0 +1,264 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Projections" [level=1]
+  - button "Nouvelle projection":
+    - img
+    - text: ""
+  - paragraph: Ton solde sur les mois à venir, selon tes hypothèses
+  - article:
+    - paragraph: /\d+ mois dès le \d+ déc\. \d+/
+    - heading "Si mon contrat s’arrête" [level=3]:
+      - button "Si mon contrat s’arrête"
+    - paragraph: /\d+ lignes/
+    - text: /Départ \d+’\d+\.\d+ CHF Solde final \d+’\d+\.\d+ CHF Point bas \d+’\d+\.\d+ CHF/
+  - article:
+    - paragraph: /\d+ mois dès le \d+ déc\. \d+/
+    - heading "Avec un nouveau loyer" [level=3]:
+      - button "Avec un nouveau loyer"
+    - paragraph: 9 lignes
+    - text: /Départ \d+’\d+\.\d+ CHF Solde final \d+’\d+\.\d+ CHF Point bas 5’\d+\.\d+ CHF/
+  - paragraph: "Projection : hypothèses saisies, pas une prévision."
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Nouvelle projection":
+  - heading "Nouvelle projection" [level=2]
+  - text: "Étape 1 sur 2 : nom et durée"
+  - button "Fermer"
+  - separator
+  - region "Nouvelle projection":
+    - text: Nom
+    - textbox "Nom":
+      - /placeholder: Fin de contrat en juin
+    - text: Durée
+    - group "Durée":
+      - button "3 mois"
+      - button "6 mois" [pressed]
+      - button /\d+ mois/
+      - button /\d+ mois/
+      - textbox "Durée en mois": "6"
+      - text: mois
+    - paragraph: /Jusqu’au \d+ juin \d+/
+    - text: Date de départ
+    - combobox "Sélectionner une date" [expanded]: /\d+ déc\. \d+/
+    - img
+    - text: Devise
+    - combobox "Devise": CHF
+    - text: Note (facultative)
+    - textbox "Note (facultative)"
+  - separator
+  - button "Annuler"
+  - button "Suivant"
+- dialog "Sélectionner une date":
+  - text: /Sélectionner une date mar\. \d+ déc\./
+  - button "Mois précédent" [disabled]
+  - button "Sélectionner un mois, déc."
+  - button "Mois suivant" [disabled]
+  - button "Année précédente" [disabled]
+  - button /Sélectionner une année, \d+/
+  - button "Année suivante" [disabled]
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/
+  - button /\d+/

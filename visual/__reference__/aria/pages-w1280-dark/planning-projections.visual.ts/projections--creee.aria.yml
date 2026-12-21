@@ -1,0 +1,150 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Congé sabbatique" [level=1]
+  - button "Retour":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - button "Plus d’actions":
+    - img
+  - paragraph: /6 mois, du \d+ déc\. \d+ au \d+ juin \d+/
+  - paragraph: Solde de départ
+  - paragraph: /\d+\.\d+ CHF/
+  - paragraph: Départ à 0
+  - button "Prendre le solde de mes comptes":
+    - img
+    - text: ""
+  - paragraph: Solde final
+  - paragraph: /\d+\.\d+ CHF/
+  - paragraph: /Au \d+ juin \d+/
+  - paragraph: Variation
+  - paragraph: /\d+\.\d+ CHF/
+  - paragraph: /Entrées \d+\.\d+ CHF, sorties \d+\.\d+ CHF/
+  - paragraph: Point bas
+  - paragraph: /\d+\.\d+ CHF/
+  - paragraph: /Le \d+ déc\. \d+/
+  - heading "Évolution du solde" [level=2]
+  - 'img /Solde projeté : départ \d+\.\d+ CHF, fin \d+\.\d+ CHF, point bas \d+\.\d+ CHF le \d+ déc\. \d+\./': /0 \d+\.\d+ CHF déc\. \d+ janv\. \d+ févr\. \d+ mars \d+ avr\. \d+ mai \d+ juin \d+/
+  - paragraph: "/Point bas de la projection : \\d+\\.\\d+ CHF le \\d+ déc\\. \\d+/"
+  - group: Voir les données du graphique
+  - heading "Lignes" [level=2]
+  - button "Importer depuis mes récurrences":
+    - img
+    - text: ""
+  - button "Ajouter une ligne":
+    - img
+    - text: ""
+  - paragraph: "Aucune ligne pour l’instant : le solde reste plat. Ajoute un salaire, un loyer ou un montant ponctuel."
+  - heading "Mois par mois" [level=2]
+  - table:
+    - rowgroup:
+      - row "Mois Entrées Sorties Solde fin de mois":
+        - columnheader "Mois"
+        - columnheader "Entrées"
+        - columnheader "Sorties"
+        - columnheader "Solde fin de mois"
+    - rowgroup:
+      - row /déc\. \d+ — — \d+\.\d+ CHF/:
+        - rowheader /déc\. \d+/:
+          - button /déc\. \d+/ [disabled]
+        - cell "—"
+        - cell "—"
+        - cell /\d+\.\d+ CHF/
+      - row /janv\. \d+ — — \d+\.\d+ CHF/:
+        - rowheader /janv\. \d+/:
+          - button /janv\. \d+/ [disabled]
+        - cell "—"
+        - cell "—"
+        - cell /\d+\.\d+ CHF/
+      - row /févr\. \d+ — — \d+\.\d+ CHF/:
+        - rowheader /févr\. \d+/:
+          - button /févr\. \d+/ [disabled]
+        - cell "—"
+        - cell "—"
+        - cell /\d+\.\d+ CHF/
+      - row /mars \d+ — — \d+\.\d+ CHF/:
+        - rowheader /mars \d+/:
+          - button /mars \d+/ [disabled]
+        - cell "—"
+        - cell "—"
+        - cell /\d+\.\d+ CHF/
+      - row /avr\. \d+ — — \d+\.\d+ CHF/:
+        - rowheader /avr\. \d+/:
+          - button /avr\. \d+/ [disabled]
+        - cell "—"
+        - cell "—"
+        - cell /\d+\.\d+ CHF/
+      - row /mai \d+ — — \d+\.\d+ CHF/:
+        - rowheader /mai \d+/:
+          - button /mai \d+/ [disabled]
+        - cell "—"
+        - cell "—"
+        - cell /\d+\.\d+ CHF/
+      - row /juin \d+ — — \d+\.\d+ CHF/:
+        - rowheader /juin \d+/:
+          - button /juin \d+/ [disabled]
+        - cell "—"
+        - cell "—"
+        - cell /\d+\.\d+ CHF/
+  - paragraph: "Projection : hypothèses saisies, pas une prévision."
+- status
+- alert

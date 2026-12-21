@@ -1,0 +1,161 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels" [expanded]
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+      - list:
+        - listitem:
+          - link "Catégories":
+            - /url: /app/gestion/categories
+        - listitem:
+          - link "Tiers":
+            - /url: /app/gestion/tiers
+        - listitem:
+          - link "Tags":
+            - /url: /app/gestion/tags
+        - listitem:
+          - link "Règles":
+            - /url: /app/gestion/regles
+        - listitem:
+          - link "Fichiers":
+            - /url: /app/gestion/files
+        - listitem:
+          - link "Contrats":
+            - /url: /app/gestion/contrats
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Bail de l’appartement" [level=1]
+  - button "Retour":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - button "Plus d’actions":
+    - img
+  - paragraph: Actif
+  - paragraph: Dernier jour pour résilier
+  - paragraph: /\d+ déc\. \d+/
+  - paragraph: /Dans \d+ jours/
+  - paragraph: Prochaine fin possible
+  - paragraph: /\d+ mars \d+/
+  - paragraph: Échéance de la période
+  - paragraph: Durée indéterminée
+  - text: /Type Bail Fournisseur Régie du Lac N° de contrat ou de police BAIL-\d+-\d+ Début 1 avr\. \d+ Préavis 3 mois Résiliable Pour la fin d’un mois Rappel Par défaut Coût lié 1’\d+\.\d+ CHF \/ mois/
+  - heading "Charges liées" [level=2]
+  - link "Loyer →":
+    - /url: /app/finances/recurrences/charges/REXLOYR
+  - text: /1’\d+\.\d+ CHF/
+  - heading "Documents" [level=2]
+  - button "Ajouter":
+    - img
+    - text: ""
+  - paragraph: /PDF ou photo, \d+ maximum\. Détacher ne supprime pas le fichier de votre bibliothèque\./
+  - paragraph: Aucun justificatif.
+  - paragraph: Résiliation par lettre recommandée, signée par les deux titulaires.
+  - paragraph: "Dates calculées à partir de ce que vous avez saisi. Vérifiez les conditions de votre contrat : Spend.Up n’envoie rien au fournisseur."
+- status
+- alert
+- dialog "Bail de l’appartement":
+  - heading "Bail de l’appartement" [level=2]
+  - text: Les dates et le préavis donnent le dernier jour pour résilier.
+  - button "Fermer"
+  - separator
+  - region "Bail de l’appartement":
+    - text: Nom *
+    - textbox "Nom *": Bail de l’appartement
+    - text: Type * Type
+    - combobox "Type": Bail
+    - text: Fournisseur
+    - button "Fournisseur":
+      - text: Régie du Lac
+      - img
+    - text: N° de contrat ou de police
+    - textbox "N° de contrat ou de police": /BAIL-\d+-\d+/
+    - text: Début *
+    - combobox "Début *": /1 avr\. \d+/
+    - button "Vider"
+    - img
+    - text: Fin de la période en cours
+    - combobox "Fin de la période en cours"
+    - img
+    - paragraph: Vide pour un contrat à durée indéterminée (bail, abonnement résiliable chaque mois).
+    - text: Reconduction tacite
+    - checkbox "Reconduction tacite"
+    - text: Préavis
+    - spinbutton "Préavis": "3"
+    - text: Unité du préavis
+    - combobox "Unité du préavis": mois
+    - paragraph: "Vide si vous ne le connaissez pas : aucune date limite ne sera calculée."
+    - text: Résiliable Résiliable
+    - combobox "Résiliable": Pour la fin d’un mois
+    - paragraph: "/Dernier jour pour résilier : \\d+ déc\\. \\d+ \\(dans \\d+ jours\\), pour une fin le \\d+ mars \\d+\\./"
+    - text: Charges liées
+    - combobox:
+      - text: /Loyer · 1’\d+\.\d+ CHF/
+      - button "Fermer"
+      - combobox "Charges liées": /Loyer · 1’\d+\.\d+ CHF/
+    - paragraph: L’argent du contrat reste dans ses charges récurrentes. Une charge n’a qu’un contrat.
+    - text: Revenus liés
+    - combobox:
+      - combobox "Revenus liés"
+    - paragraph: Par exemple la part d’un colocataire, une sous-location ou la rétribution d’une installation solaire. Un revenu n’a qu’un contrat.
+    - text: Rappel
+    - spinbutton "Rappel"
+    - text: jours avant le dernier jour Notes
+    - textbox "Notes": Résiliation par lettre recommandée, signée par les deux titulaires.
+  - separator
+  - button "Annuler"
+  - button "Enregistrer" [disabled]

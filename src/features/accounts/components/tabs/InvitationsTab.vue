@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { shouldVirtualize } from '@/utils/helpers/list-virtualization';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import IncomingShareListItem from '@/features/accounts/components/list/IncomingShareListItem.vue';
+import AppVirtualScroll from '@/components/shared/virtual-scroll/AppVirtualScroll.vue';
 
 const { t } = useI18n();
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 const store = useAccountsStore();
 
 function useVirtualList(length: number) {
@@ -37,7 +38,7 @@ function useVirtualList(length: number) {
             <div v-else-if="!store.incomingShares.length" class="su-empty">
                 {{ t('comptesPage.empty.invitations') }}
             </div>
-            <v-virtual-scroll
+            <AppVirtualScroll
                 v-else-if="useVirtualList(store.incomingShares.length)"
                 :items="store.incomingShares"
                 height="480"
@@ -47,7 +48,7 @@ function useVirtualList(length: number) {
                 <template #default="{ item }">
                     <IncomingShareListItem :invite="item" />
                 </template>
-            </v-virtual-scroll>
+            </AppVirtualScroll>
             <div v-else class="invitations-list">
                 <IncomingShareListItem v-for="invite in store.incomingShares" :key="invite.publicId" :invite="invite" />
             </div>

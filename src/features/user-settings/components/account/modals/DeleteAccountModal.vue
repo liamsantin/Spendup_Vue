@@ -6,6 +6,8 @@ import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton.vue';
+import AppLabel from '@/components/shared/label/AppLabel.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 defineProps<{
     open: boolean;
@@ -76,8 +78,8 @@ const { t } = useI18n();
                 </button>
 
                 <template v-if="passwordExpanded && !googleIdToken">
-                    <v-label class="mb-1 font-weight-medium">{{ t('accounts.deleteModal.fields.currentPassword') }}</v-label>
-                    <v-text-field
+                    <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.deleteModal.fields.currentPassword') }}</AppLabel>
+                    <AppTextField
                         :model-value="password"
                         color="primary"
                         variant="outlined"

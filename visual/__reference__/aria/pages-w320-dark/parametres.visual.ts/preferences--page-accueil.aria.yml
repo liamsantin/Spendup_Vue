@@ -1,0 +1,242 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres" [expanded]
+        - list:
+          - listitem:
+            - link "Profil":
+              - /url: /app/parametres/compte
+          - listitem:
+            - link "Préférences":
+              - /url: /app/parametres/preferences
+          - listitem:
+            - link "Calendrier":
+              - /url: /app/parametres/calendrier
+          - listitem:
+            - link "Notifications":
+              - /url: /app/parametres/notifications
+          - listitem:
+            - link "Confidentialité":
+              - /url: /app/parametres/confidentialite
+          - listitem:
+            - link "Sécurité":
+              - /url: /app/parametres/securite
+          - listitem:
+            - link "Transparence":
+              - /url: /app/parametres/securite/transparence
+          - listitem:
+            - button "Abonnement Bientôt" [disabled]
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Préférences" [level=1]
+  - button "Annuler" [disabled]
+  - button "Enregistrer" [disabled]
+  - paragraph: Région, thème et tableau de bord.
+  - heading "Région" [level=2]
+  - paragraph: Langue, fuseau, devise et calendrier.
+  - text: Langue
+  - combobox "Langue": Français (Suisse)
+  - text: Fuseau horaire
+  - combobox "Fuseau horaire": Europe/Zurich
+  - text: Devise par défaut
+  - combobox "Devise par défaut": CHF
+  - text: Premier jour de la semaine
+  - combobox "Premier jour de la semaine": Lundi
+  - heading "Couleurs du thème" [level=2]
+  - paragraph: Choisissez le mode d’affichage et une couleur prédéfinie pour le mode jour et le mode nuit.
+  - text: Mode d’affichage
+  - combobox "Mode d’affichage": Sombre
+  - group "Couleur du thème (jour)":
+    - text: ""
+    - button "blue" [pressed]
+    - button "aqua"
+    - button "purple"
+    - button "green"
+    - button "cyan"
+    - button "orange"
+  - group "Couleur du thème (nuit)":
+    - text: ""
+    - button "dark-blue" [pressed]
+    - button "dark-aqua"
+    - button "dark-purple"
+    - button "dark-green"
+    - button "dark-cyan"
+    - button "dark-orange"
+  - heading "Tableau de bord" [level=2]
+  - paragraph: Vue par défaut et affichage des montants.
+  - text: Vue par défaut
+  - combobox "Vue par défaut": Vue d’ensemble
+  - text: Page d’accueil
+  - combobox "Page d’accueil" [expanded]: Tableau de bord
+  - paragraph: Page ouverte après la connexion.
+  - text: Afficher le solde
+  - checkbox "Afficher le solde" [checked]
+  - text: Masquer les montants sensibles
+  - checkbox "Masquer les montants sensibles"
+  - text: Éléments par liste
+  - spinbutton "Éléments par liste": "5"
+  - paragraph: /Transactions récentes, catégories, échéances, comptes et calendrier\. Entre 3 et \d+\./
+  - text: Horizon des échéances
+  - spinbutton "Horizon des échéances": /\d+/
+  - text: jours
+  - paragraph: /Jours couverts par « Prochaines échéances » et le total à venir\. Entre 7 et \d+ jours\./
+  - paragraph: Widgets affichés
+  - text: Reste du mois
+  - checkbox "Reste du mois" [checked]
+  - text: Transactions récentes
+  - checkbox "Transactions récentes" [checked]
+  - text: Dépenses par catégorie
+  - checkbox "Dépenses par catégorie" [checked]
+  - text: Prochaines échéances
+  - checkbox "Prochaines échéances" [checked]
+  - text: Calendrier
+  - checkbox "Calendrier" [checked]
+  - text: À résilier bientôt
+  - checkbox "À résilier bientôt" [checked]
+  - text: Comptes
+  - checkbox "Comptes" [checked]
+  - text: Budgets
+  - checkbox "Budgets" [checked]
+  - text: Objectifs d’épargne
+  - checkbox "Objectifs d’épargne" [checked]
+  - heading "Alertes et calculs" [level=2]
+  - paragraph: Seuils des alertes, échéances proches, moyennes des prévisions et début du mois.
+  - text: Seuil d’alerte des budgets
+  - spinbutton "Seuil d’alerte des budgets": /\d+/
+  - text: "%"
+  - paragraph: /Un budget est signalé dès que ce pourcentage est consommé\. Entre \d+ et \d+ %\./
+  - text: Solde plancher
+  - spinbutton "Solde plancher": "0"
+  - text: CHF
+  - paragraph: "Un solde projeté sous ce montant (CHF) est signalé. 0 : dès qu’il passe sous zéro."
+  - text: Échéance proche
+  - spinbutton "Échéance proche": "7"
+  - text: jours
+  - paragraph: /Jours avant une échéance pour la signaler comme proche\. Entre 1 et \d+ jours\./
+  - text: Moyenne des prévisions
+  - spinbutton "Moyenne des prévisions": "3"
+  - text: mois
+  - paragraph: /Mois écoulés pris pour estimer les mois à venir\. Entre 1 et \d+ mois\./
+  - text: Début du mois financier
+  - spinbutton "Début du mois financier": "1"
+  - paragraph: "/Jour où commence votre mois \\(ex\\. jour du salaire\\), pour la vue Mois et le tableau de bord\\. 1 : mois civil\\. Entre 1 et \\d+\\./"
+  - text: Jours de grâce
+  - spinbutton "Jours de grâce": "0"
+  - text: jours
+  - paragraph: "/Jours après la date prévue avant qu’une échéance récurrente non réglée passe « en retard »\\. 0 : dès le lendemain\\. Entre 0 et \\d+ jours\\./"
+  - text: Heure d’envoi des rappels
+  - spinbutton "Heure d’envoi des rappels": "8"
+  - text: h
+  - paragraph: /Heure locale des rappels d’échéance, du récapitulatif et des bilans d’événement\. Entre 0 et \d+ h\./
+  - text: Scénarios des intérêts composés
+  - spinbutton "Scénarios des intérêts composés": "2"
+  - text: points
+  - paragraph: /Écart de rendement des scénarios pessimiste et optimiste\. Entre 1 et \d+ points\./
+  - text: Consommation du 3e pilier
+  - spinbutton "Consommation du 3e pilier": /\d+/
+  - text: ans
+  - paragraph: /Années sur lesquelles le capital 3a est réparti par défaut dans le simulateur retraite\. Entre 1 et \d+ ans\./
+  - group: "Avancé : rapprochement à l’import"
+  - heading "Saisie" [level=2]
+  - paragraph: Valeurs proposées pour une nouvelle transaction.
+  - text: Catégorie d’une dépense
+  - combobox "Catégorie d’une dépense": Aucune
+  - text: Moyen de paiement
+  - combobox "Moyen de paiement": Aucune
+  - paragraph: Proposé seulement sur le compte de ce moyen de paiement.
+  - text: Période d’un nouveau budget
+  - combobox "Période d’un nouveau budget": Mensuel
+  - heading "Affichage et listes" [level=2]
+  - paragraph: Montants, listes et messages.
+  - text: Afficher les centimes
+  - paragraph: Sinon, les montants affichés sont arrondis à l’unité (la saisie et les exports gardent les centimes).
+  - checkbox "Afficher les centimes" [checked]
+  - text: Garder les filtres des listes
+  - paragraph: Filtres, tri et éléments inactifs retrouvés en revenant sur la liste, pendant la session.
+  - checkbox "Garder les filtres des listes"
+  - text: Éléments par page
+  - spinbutton "Éléments par page": /\d+/
+  - paragraph: /Transactions chargées à la fois\. Entre \d+ et \d+\./
+  - text: Durée des messages
+  - spinbutton "Durée des messages": /\d+/
+  - text: "%"
+  - paragraph: /Durée d’affichage des messages et du délai d’annulation, en % de la durée normale\. Entre \d+ et \d+ %\./
+  - text: Période du patrimoine
+  - spinbutton "Période du patrimoine": /\d+/
+  - text: mois
+  - paragraph: /Mois affichés par défaut dans l’évolution du patrimoine\. Entre 3 et \d+ mois\./
+  - heading "Modules visibles" [level=2]
+  - paragraph: Sections affichées dans le menu. Une section masquée reste accessible par son adresse.
+  - text: Tableau de bord
+  - paragraph: Toujours visible
+  - checkbox "Tableau de bord" [checked] [disabled]
+  - text: Finances
+  - checkbox "Finances" [checked]
+  - text: Récurrences
+  - checkbox "Récurrences" [checked]
+  - text: Planification
+  - checkbox "Planification" [checked]
+  - text: Patrimoine
+  - checkbox "Patrimoine" [checked]
+  - text: Référentiels
+  - checkbox "Référentiels" [checked]
+  - text: Réseau
+  - checkbox "Réseau" [checked]
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- listbox "Page d’accueil":
+  - option "Tableau de bord" [selected]
+  - option "Calendrier"
+  - option "Transactions"
+  - option "Comptes"
+  - option "Budgets"
+  - option "Échéances"

@@ -1,0 +1,160 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine" [expanded]
+        - list:
+          - listitem:
+            - link "Vue d’ensemble":
+              - /url: /app/patrimoine
+          - listitem:
+            - link "Actifs":
+              - /url: /app/patrimoine/actifs
+          - listitem:
+            - link "Placements":
+              - /url: /app/patrimoine/placements
+          - listitem:
+            - link "Immobilier":
+              - /url: /app/patrimoine/immobilier
+          - listitem:
+            - link "Dettes":
+              - /url: /app/patrimoine/dettes
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Actif : Volkswagen Golf" [level=1]'
+  - button "Actifs":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections de l’actif":
+    - button "Informations"
+    - button "Valorisations"
+    - button "Relevés"
+    - button "Entretiens"
+    - button "Transactions"
+    - button "Justificatifs"
+  - paragraph: Un relevé par jour. Le kilométrage actuel est le relevé le plus récent.
+  - button "Ajouter":
+    - img
+    - text: ""
+  - table:
+    - rowgroup:
+      - row "Date Kilométrage Source":
+        - columnheader "Date"
+        - columnheader "Kilométrage"
+        - columnheader "Source"
+        - columnheader
+    - rowgroup:
+      - row /1 nov\. \d+ \d+ \d+ km Manuel Supprimer la ligne/:
+        - cell /1 nov\. \d+/
+        - cell /\d+ \d+ km/
+        - cell "Manuel"
+        - cell "Supprimer la ligne":
+          - button "Supprimer la ligne":
+            - img
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Nouveau relevé":
+  - heading "Nouveau relevé" [level=2]
+  - text: Un relevé par jour. Le kilométrage actuel est le relevé le plus récent.
+  - button "Fermer"
+  - separator
+  - text: Date *
+  - combobox "Date" [expanded]: /\d+ déc\. \d+/
+  - img
+  - text: Date Kilométrage *
+  - spinbutton "Kilométrage *"
+  - text: km
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"
+- dialog "Date":
+  - text: /Sélectionner une date mar\. \d+ déc\./
+  - button "Mois précédent"
+  - button "Sélectionner un mois, déc."
+  - button "Mois suivant" [disabled]
+  - button "Année précédente"
+  - button /Sélectionner une année, \d+/
+  - button "Année suivante" [disabled]
+  - text: L M M J V S D
+  - button /mardi, 1 décembre \d+/
+  - button /mercredi, 2 décembre \d+/
+  - button /jeudi, 3 décembre \d+/
+  - button /vendredi, 4 décembre \d+/
+  - button /samedi, 5 décembre \d+/
+  - button /dimanche, 6 décembre \d+/
+  - button /lundi, 7 décembre \d+/
+  - button /mardi, 8 décembre \d+/
+  - button /mercredi, 9 décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /Aujourd'hui, mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/ [disabled]
+  - button /jeudi, \d+ décembre \d+/ [disabled]
+  - button /vendredi, \d+ décembre \d+/ [disabled]
+  - button /samedi, \d+ décembre \d+/ [disabled]
+  - button /dimanche, \d+ décembre \d+/ [disabled]
+  - button /lundi, \d+ décembre \d+/ [disabled]
+  - button /mardi, \d+ décembre \d+/ [disabled]
+  - button /mercredi, \d+ décembre \d+/ [disabled]
+  - button /jeudi, \d+ décembre \d+/ [disabled]
+  - button /vendredi, \d+ décembre \d+/ [disabled]
+  - button /samedi, \d+ décembre \d+/ [disabled]
+  - button /dimanche, \d+ décembre \d+/ [disabled]
+  - button /lundi, \d+ décembre \d+/ [disabled]
+  - button /mardi, \d+ décembre \d+/ [disabled]
+  - button /mercredi, \d+ décembre \d+/ [disabled]
+  - button /jeudi, \d+ décembre \d+/ [disabled]

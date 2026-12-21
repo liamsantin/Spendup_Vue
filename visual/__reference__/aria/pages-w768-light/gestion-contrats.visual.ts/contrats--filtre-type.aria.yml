@@ -1,0 +1,125 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels" [expanded]
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+      - list:
+        - listitem:
+          - link "Catégories":
+            - /url: /app/gestion/categories
+        - listitem:
+          - link "Tiers":
+            - /url: /app/gestion/tiers
+        - listitem:
+          - link "Tags":
+            - /url: /app/gestion/tags
+        - listitem:
+          - link "Règles":
+            - /url: /app/gestion/regles
+        - listitem:
+          - link "Fichiers":
+            - /url: /app/gestion/files
+        - listitem:
+          - link "Contrats":
+            - /url: /app/gestion/contrats
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Contrats" [level=1]
+  - navigation "Contrats":
+    - button "En cours 3" [pressed]
+    - button "Terminés 1"
+  - button "Rechercher":
+    - img
+  - button "Type · Tous Tous les types Réinitialiser" [expanded]:
+    - text: ""
+    - listbox "Type":
+      - option "Tous les types" [selected]:
+        - text: ""
+        - img
+      - option "Assurance"
+      - option "Abonnement"
+      - option "Bail"
+      - option "Leasing"
+      - option "Crédit"
+      - option "Service"
+      - option "Autre"
+    - button "Réinitialiser" [disabled]
+  - button "Ajouter":
+    - img
+    - text: ""
+  - text: 3 charges n’ont pas de contrat.
+  - button "Les reprendre →"
+  - heading "À résilier bientôt" [level=2]
+  - article:
+    - paragraph: /Résilier avant le \d+ déc\. \d+ · dans \d+ jours/
+    - heading "Bail de l’appartement" [level=3]:
+      - button "Bail de l’appartement"
+    - paragraph: Bail · Régie du Lac
+    - text: /Prochaine fin possible \d+ mars \d+ Préavis 3 mois · Pour la fin d’un mois Coût lié 1’\d+\.\d+ CHF \/ mois/
+  - heading "Autres contrats" [level=2]
+  - article:
+    - paragraph: /Résilier avant le 1 mars \d+ · dans \d+ jours/
+    - heading "Abonnement mobile" [level=3]:
+      - button "Abonnement mobile"
+    - paragraph: Abonnement · Swisscom
+    - text: /Prochaine fin possible \d+ avr\. \d+ Préavis \d+ jours · Pour l’échéance Coût lié \d+\.\d+ CHF \/ mois/
+  - article:
+    - paragraph: /Résilier avant le \d+ nov\. \d+ · dans \d+ jours/
+    - heading "Assurance maladie (LAMal)" [level=3]:
+      - button "Assurance maladie (LAMal)"
+    - paragraph: Assurance · CSS Assurance
+    - text: /Prochaine fin possible \d+ déc\. \d+ Préavis 1 mois · Pour l’échéance Coût lié \d+\.\d+ CHF \/ mois/
+- status
+- alert

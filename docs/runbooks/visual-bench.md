@@ -13,8 +13,9 @@ avec Vuetify, avec une tolérance de zéro pixel.
 | Comportement                 | `visual/behavior/*.spec.ts`                                              | clavier, souris, focus, ARIA, `v-model`, événements            |
 
 Références : `visual/__reference__/<plateforme>/<projet>/<fichier>/` (images, styles, axe) et `visual/__reference__/aria/` (ARIA).
-Elles sont ignorées par git (versionnement à trancher, roadmap 5.1) et dépendent de la machine (polices, rendu) : sur un autre PC, les
-générer depuis le même commit avant de comparer quoi que ce soit.
+Dans git (décidé le 2026-12-18) : les instantanés texte (ARIA, styles, axe), comparables d'une machine à l'autre. Les images restent hors
+de git (`.gitignore`) : elles dépendent de la machine (polices, rendu). Sur un autre PC, les générer depuis le dernier commit qui utilise
+encore Vuetify avant de comparer quoi que ce soit.
 
 ## Le build de test
 
@@ -24,6 +25,9 @@ générer depuis le même commit avant de comparer quoi que ce soit.
     - toutes les pages de la démo sont ouvertes (`src/router/DemoRoutes.ts`) ;
     - un appel que la démo verrouille (403 « Disponible avec un compte. ») reçoit une réponse simulée de
       `src/features/demo/visual-bench/routes/<zone>.ts` (données fixes, typées comme l'API) ;
+    - une route marquée `replaces: '<nom>'` remplace une réponse que la démo donne déjà (200, ex. liste vide de partages
+      ou d'invitations), mais seulement dans les tests qui demandent ce jeu de données : `test.use({ benchData: ['<nom>'] })`
+      dans un `test.describe` ; les autres tests gardent la réponse de la démo (état vide) ;
     - le test impose le thème de la démo (`localStorage` lu à la création des données, `src/utils/helpers/visual-bench-helpers.ts`) ;
     - la galerie `/banc-visuel/<Section>?theme=<THEME>&lang=<langue>` est disponible.
 
@@ -50,11 +54,70 @@ npm run test:visual
 
 ## Conditions figées (`visual/support/bench.ts`)
 
-- Horloge fixe : `BENCH_NOW` = 2026-12-15 10:00 (Zurich). `Math.random` et `crypto.randomUUID` déterministes.
+- Horloge fixe : `BENCH_NOW` = 2026-12-15 10:00 (Zurich) pour `new Date()`. `Date.now()` avance d'un 4096e de milliseconde
+  à chaque appel (dates affichées inchangées) : Vue n'exécute un gestionnaire que pour un événement postérieur à son
+  attachement, et une horloge immobile ne laissait tourner que le premier gestionnaire de chaque événement (clic sur un
+  champ date sans effet, menu resté ouvert…). Corrigé le 2026-12-15 : un clic se comporte comme dans l'application.
+- `Math.random` et `crypto.randomUUID` déterministes.
 - Aucun appel hors du serveur du banc : l'API réelle répond 401, le reste est coupé.
+- Défilements instantanés : `scrollTo`, `scrollBy`, `scrollIntoView` (y compris le routeur) et `scroll-behavior: smooth`
+  du CSS sont ramenés à un saut immédiat ; l'état final est celui de l'application.
 - Polices : aucune police web (CSP `font-src 'self' data:`), rendu en police système de la machine.
-- Animations et transitions coupées, curseur masqué au moment de la capture ; `settle()` attend chargements, polices et animations.
+- Animations et transitions coupées, curseur masqué au moment de la capture.
+- `settle()`, appelé avant chaque capture, attend : premier chargement, images visibles chargées et décodées (avatars
+  apparus après coup), polices, positions de défilement immobiles sur deux images, rail de perfect-scrollbar rangé
+  (`.ps--scrolling-*`, environ 1 s après un défilement), effet d'onde fini (`.v-ripple__animation`), animations finies.
+  Au-delà de 20 s, échec explicite (jamais une capture au hasard).
+- Instantanés ARIA : pour écrire une référence (`--update-snapshots=all`, ou référence absente), Playwright 1.66 compare
+  la page à un modèle impossible jusqu'à expiration du délai d'expect (20 s par instantané). `snap` et `snapElement`
+  ramènent ce délai à 1 s dans ce cas (le premier relevé va toujours à son terme ; la page est au repos) : une génération
+  dure à peu près un rejeu. Une comparaison à une référence existante garde 20 s. Une cible dont l'arbre accessible est
+  vide (`locator.ariaSnapshot()` vide, scène purement décorative) n'a pas d'instantané ARIA (2026-12-16) : Playwright
+  écrivait un `.aria.yml` de 0 octet, tenu pour absent à chaque rejeu (« A snapshot doesn't exist… writing actual ») ;
+  la capture et axe restent faits. Aucun `.aria.yml` de 0 octet ne doit exister dans `visual/__reference__/aria`.
+- Défiler comme l'application : `scrollLikeApp(page, { space })` (2026-12-16). L'application défile dans `<main>`
+  (AppShell : 100dvh, overflow hidden), le banc sur le document ; VMenu place ses surcouches par rapport au document.
+  L'aide fait défiler `.visual-bench__main` (hauteur 100vh) et attend que le document ne défile plus. `space: 'after'`
+  ajoute un écran vide après la section (derniers cas amenés en haut de l'écran, choix-dates), `space: 'before'` un
+  écran vide avant (cas amenés en bas de l'écran, menus ouverts au-dessus de leur activateur, superpositions). Seule
+  aide pour les états ouverts des familles superpositions, listes et choix-dates : pas de copie locale.
+- Styles calculés (`expectStyles`) : animations infinies suspendues pendant le relevé (valeurs de base), puis rendues
+  dans leur état. `toHaveScreenshot` relance (`play()`) toutes les animations infinies, même celles que le CSS met en
+  pause (traits de la barre de chargement cachée de chaque `v-field`) : sans cela, les largeurs relevées changeaient
+  d'un passage à l'autre.
 - Une exception JavaScript non rattrapée fait échouer le test ; les erreurs console sont jointes au rapport.
+- Chromium est lancé avec `--disable-partial-raster` (2026-12-16) : la rastérisation partielle des tuiles faisait varier
+  de 1 à 2 niveaux de gris les coins et contours des états forcés (survol, focus) des boutons, jamais les mêmes captures.
+  Mesuré sur les 4 tests « états forcés » des boutons, 5 rejeux, machine au repos : sans réglage 16 écarts (références
+  neuves), `--disable-gpu` 5, `--disable-gpu-rasterization --disable-gpu-compositing` 19, `--disable-partial-raster` 0.
+  `--disable-threaded-compositing` empêche Chromium de fonctionner. Toutes les références sont prises avec ce réglage.
+- Tolérance mesurée (`maxDiffPixels` de `snap`, `snapElement`, `snapScrolled`), 2026-12-18 : seule exception à la
+  tolérance zéro, pour un bruit de dessin de Chrome établi par passages répétés. Il faut une mise en page identique au
+  millième de pixel et une image qui varie quand même. Jamais pour un contenu instable. La valeur est mesurée, justifiée
+  en commentaire à l'appel et limitée au projet où l'écart a été vu. Trois cas aujourd'hui :
+    - transactions à 599 et 600 px (300 px) : texte « Ajouter » dessiné 1 px plus haut ou plus bas ;
+    - interrupteur des paramètres du calendrier à 768 px (60 px) : anticrénelage du rond ;
+    - liste des amis à 320 px (4 px), 2026-12-21 : rééchantillonnage d'un avatar, qui dépend des images déjà décodées
+      par le navigateur (vu au banc complet, pas avec le fichier seul).
+- Ouvrir une superposition accrochée à un champ (calendrier) seulement quand la modale a fini de s'ouvrir (`settle`) :
+  sous 960 px, une modale plein écran est animée depuis son bouton ; un menu ouvert pendant l'animation garde la
+  position que le champ avait à cet instant (calendriers décalés de 2 à 3 px à 768 px, 2026-12-17).
+- Dans une modale, cliquer un champ seulement quand il est immobile : `untilStill(champ)`, après `settle`. `settle`
+  n'attend que les animations déjà commencées ; si l'entrée de la modale démarre une image plus tard, le clic part
+  pendant le mouvement. Playwright juge alors la cible instable et réessaie en la faisant défiler à chaque essai (bord
+  bas, centre, puis haut de son conteneur) : à 320 px, la modale finit défilée de 0 à 125 px selon la charge de la
+  machine (listes des catégories et des budgets, 2026-12-21).
+- Après une liste refermée (Échap), attendre la fin de son effacement (`settle`) avant de cliquer ailleurs. Au banc
+  complet du 2026-12-21, à 320 px, la liste en cours d'effacement recouvrait le bouton « Débit / crédit » des imports au
+  point du clic, et le clic est resté sans effet (cause exacte non établie) ; `snapComboboxes` finit désormais par
+  `settle`.
+- Galerie : la section ne se monte qu'une fois sa langue appliquée (`VisualBenchPage`). Les messages allemands arrivent
+  en différé ; une section qui traduit des libellés à sa création (onglets de `NavigationBench`) les gardait en
+  français ou en allemand selon le chargement fini le premier (2026-12-21).
+- Après un clic suivi d'un défilement (`center`, `scrollIntoView`), écarter la souris (`page.mouse.move(0, 0)`) avant
+  la capture. Chrome recalcule le survol avec un délai après un défilement : l'élément arrivé sous la souris (bouton,
+  interrupteur) était capturé survolé ou non selon la charge (fiche des projections à 768 px, banc complet de la
+  phase 2, 2026-12-21 ; référence refaite sans survol).
 
 ## Écrire un scénario de page
 
@@ -70,6 +133,10 @@ test('comptes', async ({ page }) => {
 });
 ```
 
+- `openDemo(page, chemin, repère)` : le repère est le nom du titre de niveau 1, ou un `Locator` quand ce titre est masqué
+  à certaines largeurs (calendrier dès 768 px, fil d'échanges jusqu'à 899 px).
+- `snapScrolled` ramène d'abord la souris en (0, 0), puis défile `container` ou, sinon, le conteneur qui défile ayant la plus
+  grande surface visible (le rail de navigation fermé, hors écran sous 960 px, est écarté).
 - Un test par page (ou par onglet d'une page) ; il ouvre ensuite chaque état : menus, modales (création, édition,
   confirmation), listes déroulantes, calendriers, infobulles, panneaux du bas (320), tiroir de navigation, onglets,
   panneaux dépliés, messages d'erreur d'un formulaire envoyé vide, états vides joignables.

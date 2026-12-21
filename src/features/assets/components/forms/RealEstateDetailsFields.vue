@@ -15,6 +15,7 @@ import { PROPERTY_TYPES } from '@/features/assets/types';
 import type { RealEstateFormFields } from '@/features/assets/payload';
 import AssetFormRow from '@/features/assets/components/forms/AssetFormRow.vue';
 import type { AssetFieldErrors } from '@/features/assets/components/forms/asset-form-errors';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -67,19 +68,19 @@ function onCountryInput(value: string) {
         />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.addressLine1')" for-id="asset-re-address1">
-        <v-text-field id="asset-re-address1" v-model="fields.addressLine1" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-re-address1" v-model="fields.addressLine1" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.addressLine2')" for-id="asset-re-address2">
-        <v-text-field id="asset-re-address2" v-model="fields.addressLine2" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-re-address2" v-model="fields.addressLine2" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.postalCode')" for-id="asset-re-postal">
-        <v-text-field id="asset-re-postal" v-model="fields.postalCode" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-re-postal" v-model="fields.postalCode" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.city')" for-id="asset-re-city">
-        <v-text-field id="asset-re-city" v-model="fields.city" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField id="asset-re-city" v-model="fields.city" color="primary" variant="outlined" hide-details="auto" />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.country')" for-id="asset-re-country" :hint="t('assetsPage.form.countryHint')">
-        <v-text-field
+        <AppTextField
             id="asset-re-country"
             :model-value="fields.country"
             maxlength="2"
@@ -92,7 +93,7 @@ function onCountryInput(value: string) {
         />
     </AssetFormRow>
     <AssetFormRow v-for="row in numericRows" :key="row.key" :label="t(`assetsPage.form.fields.${row.key}`)" :for-id="`asset-re-${row.key}`">
-        <v-text-field
+        <AppTextField
             :id="`asset-re-${row.key}`"
             v-model="fields[row.key]"
             :type="row.decimal ? 'text' : 'number'"
@@ -111,7 +112,7 @@ function onCountryInput(value: string) {
         <AppSwitch :id="`asset-re-${key}`" v-model="fields[key]" />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.taxValue')" for-id="asset-re-tax" :hint="t('assetsPage.form.taxValueHint')">
-        <v-text-field
+        <AppTextField
             id="asset-re-tax"
             v-model="fields.taxValue"
             type="number"

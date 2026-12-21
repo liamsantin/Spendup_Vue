@@ -1,0 +1,3 @@
+- text: Garder les filtres des listes
+- paragraph: Filtres, tri et éléments inactifs retrouvés en revenant sur la liste, pendant la session.
+- checkbox "Garder les filtres des listes"

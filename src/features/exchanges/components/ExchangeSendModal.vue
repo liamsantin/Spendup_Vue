@@ -48,6 +48,8 @@ import {
     type ExchangeToolResult,
     type SendExchangeRequest
 } from '@/features/exchanges/types';
+import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
 
 /** Nature affichée : celles qu’on choisit, plus le résultat d’outil fixé par l’outil. */
 type ModalKind = ExchangeSendKind | 'toolResult';
@@ -537,7 +539,7 @@ async function onSend() {
             <template v-else-if="kind === 'budgetTemplate'">
                 <fieldset class="exchange-send__budgets" data-test="exchange-send-budgets">
                     <legend class="exchange-send__label">{{ t('exchanges.send.budgets') }}</legend>
-                    <v-checkbox
+                    <AppCheckboxField
                         v-for="item in budgetItems"
                         :key="item.value"
                         :model-value="budgetPublicIds.includes(item.value)"
@@ -577,7 +579,7 @@ async function onSend() {
             <template v-else-if="kind === 'categorizationRules'">
                 <fieldset class="exchange-send__budgets" data-test="exchange-send-rules">
                     <legend class="exchange-send__label">{{ t('exchanges.send.rules') }}</legend>
-                    <v-checkbox
+                    <AppCheckboxField
                         v-for="item in ruleItems"
                         :key="item.value"
                         :model-value="rulePublicIds.includes(item.value)"
@@ -686,7 +688,7 @@ async function onSend() {
             <template v-else-if="kind === 'tags'">
                 <fieldset class="exchange-send__budgets" data-test="exchange-send-tags">
                     <legend class="exchange-send__label">{{ t('exchanges.send.tags') }}</legend>
-                    <v-checkbox
+                    <AppCheckboxField
                         v-for="item in tagItems"
                         :key="item.value"
                         :model-value="tagPublicIds.includes(item.value)"
@@ -726,7 +728,7 @@ async function onSend() {
                     />
                     <p v-if="!loadingChoices && !tierItems.length" class="exchange-send__hint">{{ t('exchanges.send.noTier') }}</p>
                 </div>
-                <v-checkbox
+                <AppCheckboxField
                     v-if="showIncludeNote"
                     v-model="includeNote"
                     color="primary"
@@ -740,7 +742,7 @@ async function onSend() {
 
             <div class="exchange-send__field">
                 <label class="exchange-send__label" for="exchange-send-note">{{ t('exchanges.send.note') }}</label>
-                <v-textarea
+                <AppTextarea
                     id="exchange-send-note"
                     v-model="note"
                     variant="outlined"

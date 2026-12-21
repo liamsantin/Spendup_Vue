@@ -1,0 +1,179 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances" [expanded]
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+      - list:
+        - listitem:
+          - link "Mon mois":
+            - /url: /app/finances/mois
+        - listitem:
+          - link "Transactions":
+            - /url: /app/finances/transactions
+        - listitem:
+          - link "Comptes":
+            - /url: /app/finances/comptes
+        - listitem:
+          - link "Moyens de paiement":
+            - /url: /app/finances/moyens-de-paiement
+        - listitem:
+          - link "Banques":
+            - /url: /app/finances/banques
+        - listitem:
+          - link "Import":
+            - /url: /app/finances/imports
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Moyens de paiement" [level=1]
+  - button "Type"
+  - button "Filtre"
+  - button "Rechercher":
+    - img
+  - text: 3 moyens de paiement
+  - button "Exporter":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - region "Moyens de paiement":
+    - table "Moyens de paiement":
+      - caption: Moyens de paiement
+      - rowgroup:
+        - row "Libellé Type Compte Numéro Expiration Statut Actions":
+          - columnheader "Libellé":
+            - button "Libellé"
+          - columnheader "Type":
+            - button "Type"
+          - columnheader "Compte":
+            - button "Compte"
+          - columnheader "Numéro"
+          - columnheader "Expiration":
+            - button "Expiration"
+          - columnheader "Statut"
+          - columnheader "Actions"
+      - rowgroup:
+        - row /Carte UBS Carte Compte courant •••• \d+ \d+ sept\. \d+ Actif Modifier Supprimer/:
+          - cell "Carte UBS":
+            - img
+            - text: ""
+          - cell "Carte"
+          - cell "Compte courant"
+          - cell /•••• \d+/
+          - cell /\d+ sept\. \d+/
+          - cell "Actif"
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row "Prélèvement loyer Régie du Lac Prélèvement Compte courant — — Actif Modifier Supprimer":
+          - cell "Prélèvement loyer Régie du Lac":
+            - img
+            - text: ""
+          - cell "Prélèvement"
+          - cell "Compte courant"
+          - cell "—"
+          - cell "—"
+          - cell "Actif"
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row "TWINT TWINT Compte courant — — Actif Modifier Supprimer":
+          - cell "TWINT":
+            - img
+            - text: ""
+          - cell "TWINT"
+          - cell "Compte courant"
+          - cell "—"
+          - cell "—"
+          - cell "Actif"
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+- status
+- alert
+- dialog "Nouveau moyen de paiement":
+  - heading "Nouveau moyen de paiement" [level=2]
+  - text: Les numéros de carte complets ne sont jamais demandés.
+  - button "Fermer"
+  - separator
+  - navigation "Nouveau moyen de paiement":
+    - button "Détails"
+    - button "Alias"
+  - text: Actif
+  - checkbox "Actif" [checked]
+  - text: Compte Compte
+  - combobox "Compte": Compte courant
+  - text: Type Type
+  - combobox "Type": Carte
+  - text: Libellé
+  - textbox "Libellé"
+  - text: Référence
+  - textbox "Référence":
+    - /placeholder: IBAN, e-mail PayPal… (pas un numéro de carte)
+  - text: 4 derniers chiffres
+  - textbox "4 derniers chiffres":
+    - /placeholder: "4242"
+  - text: Expiration
+  - combobox "Date d’expiration"
+  - img
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

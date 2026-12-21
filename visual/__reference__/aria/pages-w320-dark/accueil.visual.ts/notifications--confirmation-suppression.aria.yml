@@ -1,0 +1,81 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Notifications" [level=1]
+  - paragraph: Historique de vos alertes et messages.
+  - text: 2 non lues
+  - button "Tout lire"
+  - button "Tout supprimer"
+  - button /Budget Courses Budget Courses Novembre \d+\.\d+ Non lu/:
+    - img "Budget Courses":
+      - img "Budget Courses"
+    - paragraph: Budget Courses
+    - paragraph: Novembre
+    - text: ""
+  - 'button /Bienvenue dans la démo Bienvenue dans la démo Ajoutez une transaction : elle reste dans ce navigateur\. \d+\.\d+ Non lu/':
+    - img "Bienvenue dans la démo":
+      - img "Bienvenue dans la démo"
+    - paragraph: Bienvenue dans la démo
+    - paragraph: "Ajoutez une transaction : elle reste dans ce navigateur."
+    - text: ""
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Supprimer toutes les notifications ?":
+  - heading "Supprimer toutes les notifications ?" [level=2]
+  - paragraph: Cette action est définitive. Toutes vos notifications seront effacées.
+  - button "Fermer"
+  - separator
+  - button "Annuler"
+  - button "Tout supprimer"

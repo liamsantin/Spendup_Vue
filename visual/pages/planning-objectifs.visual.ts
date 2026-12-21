@@ -1,15 +1,20 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
+import { expect, openDemo, settle, snap, snapScrolled, test } from '../support/bench';
 
 /** Zone « planning » : objectifs d'épargne (liste, fiche, modales). Démo : « Vacances d’été » (GOALVAC). */
 
+const RAIL_HIDDEN = '.su-body--ps > .ps__rail-y, .app-modal-base__body > .ps__rail-y { visibility: hidden !important; }';
+
 /**
- * Ouvre une page de la démo et masque les rails perfect-scrollbar : leur affichage dépend d'un minuteur d'une seconde
- * (classe `ps--scrolling-y`) et leur taille d'une géométrie recalculée au seul défilement, donc d'un passage à l'autre.
+ * Ouvre une page de la démo et masque le rail perfect-scrollbar du corps de page et du corps des modales. Ce rail
+ * n'apparaît qu'au survol (souris restée sur la page après un clic) et sa taille vient d'une géométrie recalculée à des
+ * instants qui dépendent du minutage (AppPageBodyScroll saute une mise à jour pendant la précédente ; AppModalBase ne
+ * recalcule qu'à l'ouverture et au défilement) : elle varie d'un passage à l'autre. Les rails toujours visibles (listes
+ * AppSelect) restent comparés.
  */
 async function openPage(page: Page, path: string, heading: string): Promise<void> {
     await openDemo(page, path, heading);
-    await page.addStyleTag({ content: '.ps__rail-x, .ps__rail-y { visibility: hidden !important; }' });
+    await page.addStyleTag({ content: RAIL_HIDDEN });
 }
 
 /** Amène l'élément au milieu de la zone qui défile : même position à chaque passage, quel que soit l'état précédent. */
@@ -33,15 +38,10 @@ async function closeSelect(page: Page, combo: Locator): Promise<void> {
     await expect(page.getByRole('listbox')).toBeHidden();
 }
 
-/**
- * Choisit une entrée d'un menu Vuetify et attend sa fermeture. Horloge figée du banc : Vue n'exécute que le premier
- * gestionnaire du clic, le menu resterait ouvert ; le clic est rejoué sur le contenu du menu (sans effet sinon).
- */
+/** Choisit une entrée d'un menu Vuetify et attend sa fermeture : le clic referme le menu, comme dans l'application. */
 async function chooseInMenu(item: Locator): Promise<void> {
     const content = item.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-overlay__content ")][1]');
-    const handle = await content.elementHandle();
     await item.click();
-    await handle?.evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     await expect(content).toBeHidden();
 }
 
@@ -55,11 +55,14 @@ async function snapModal(page: Page, dialog: Locator, name: string): Promise<voi
 }
 
 /**
- * Ouvre le calendrier d'un champ date, capture les jours (et les années), puis le referme. Horloge figée du banc :
- * le clic sur le champ n'atteint pas l'activateur du menu, d'où le focus suivi d'un clic sur la racine du champ.
+ * Ouvre le calendrier d'un champ date, capture les jours (et les années), puis le referme. Ouverture par le focus suivi
+ * d'un clic sur la racine du champ (activateur du menu) : la souris ne survole pas le champ.
  */
 async function snapCalendar(page: Page, field: Locator, name: string, years = false): Promise<void> {
     await center(field);
+    // Modale finie d'ouvrir (2026-12-18) : plein écran sous 960 px, elle est animée depuis le bouton qui l'ouvre (translation
+    // et échelle) ; un calendrier ouvert pendant l'animation garde la position qu'avait le champ à cet instant (2 à 3 px à 768 px).
+    await settle(page);
     await field.focus();
     await field.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-input ")][1]').dispatchEvent('click');
     await expect(field).toHaveAttribute('aria-expanded', 'true');
@@ -254,6 +257,17 @@ test.describe('Planning — objectifs', () => {
         await expect(dialog).toBeVisible();
         await expect(dialog.locator('.su-loading')).toHaveCount(0);
         await snapModal(page, dialog, 'objectif-fiche--liaison');
+    });
+
+    test('liste vide', async ({ page }) => {
+        await openList(page);
+        const menu = await openCardMenu(page);
+        await chooseInMenu(menu.getByRole('button', { name: 'Supprimer', exact: true }));
+        const confirm = page.getByRole('dialog', { name: 'Supprimer cet objectif ?' });
+        await confirm.getByRole('button', { name: 'Supprimer', exact: true }).click();
+        await expect(confirm).toBeHidden();
+        await expect(page.getByRole('main').getByText('Aucun objectif pour l’instant. Créez un premier projet d’épargne.')).toBeVisible();
+        await snapScrolled(page, 'objectifs--vide');
     });
 
     test('fiche introuvable', async ({ page }) => {

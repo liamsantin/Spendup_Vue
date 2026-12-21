@@ -3,7 +3,7 @@ defineOptions({ name: 'AccountSnapshotAddModal' });
 
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
@@ -27,7 +27,7 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 const settings = useUserSettingsStore();
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 const store = useAccountsStore();
 
 const open = computed({

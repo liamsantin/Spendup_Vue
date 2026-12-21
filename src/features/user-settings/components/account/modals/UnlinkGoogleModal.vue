@@ -7,6 +7,8 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLabel from '@/components/shared/label/AppLabel.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -45,8 +47,8 @@ const formId = computed(() => `account-unlink-${props.provider}-form`);
             <AppAlert v-if="error" type="error" class="mb-3" closable @dismiss="emit('update:error', null)">
                 {{ error }}
             </AppAlert>
-            <v-label class="mb-1 font-weight-medium">{{ t(`${keys}.fields.currentPassword`) }}</v-label>
-            <v-text-field
+            <AppLabel class="mb-1 font-weight-medium">{{ t(`${keys}.fields.currentPassword`) }}</AppLabel>
+            <AppTextField
                 :model-value="password"
                 color="primary"
                 variant="outlined"

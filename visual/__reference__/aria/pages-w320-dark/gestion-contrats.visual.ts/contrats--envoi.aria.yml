@@ -1,0 +1,120 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels" [expanded]
+        - list:
+          - listitem:
+            - link "Catégories":
+              - /url: /app/gestion/categories
+          - listitem:
+            - link "Tiers":
+              - /url: /app/gestion/tiers
+          - listitem:
+            - link "Tags":
+              - /url: /app/gestion/tags
+          - listitem:
+            - link "Règles":
+              - /url: /app/gestion/regles
+          - listitem:
+            - link "Fichiers":
+              - /url: /app/gestion/files
+          - listitem:
+            - link "Contrats":
+              - /url: /app/gestion/contrats
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Bail de l’appartement" [level=1]
+  - button "Retour":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - button "Plus d’actions":
+    - img
+  - paragraph: Actif
+  - paragraph: Dernier jour pour résilier
+  - paragraph: /\d+ déc\. \d+/
+  - paragraph: /Dans \d+ jours/
+  - paragraph: Prochaine fin possible
+  - paragraph: /\d+ mars \d+/
+  - paragraph: Échéance de la période
+  - paragraph: Durée indéterminée
+  - text: /Type Bail Fournisseur Régie du Lac N° de contrat ou de police BAIL-\d+-\d+ Début 1 avr\. \d+ Préavis 3 mois Résiliable Pour la fin d’un mois Rappel Par défaut Coût lié 1’\d+\.\d+ CHF \/ mois/
+  - heading "Charges liées" [level=2]
+  - link "Loyer →":
+    - /url: /app/finances/recurrences/charges/REXLOYR
+  - text: /1’\d+\.\d+ CHF/
+  - heading "Documents" [level=2]
+  - button "Ajouter":
+    - img
+    - text: ""
+  - paragraph: /PDF ou photo, \d+ maximum\. Détacher ne supprime pas le fichier de votre bibliothèque\./
+  - paragraph: Aucun justificatif.
+  - paragraph: Résiliation par lettre recommandée, signée par les deux titulaires.
+  - paragraph: "Dates calculées à partir de ce que vous avez saisi. Vérifiez les conditions de votre contrat : Spend.Up n’envoie rien au fournisseur."
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Envoyer un modèle de contrat":
+  - heading "Envoyer un modèle de contrat" [level=2]
+  - button "Fermer"
+  - separator
+  - combobox "Destinataire"
+  - paragraph: "Objet : Bail de l’appartement"
+  - paragraph: "Part : nom, type, nom du fournisseur, durée, reconduction, préavis et terme. Ni numéro, ni dates, ni note, ni documents."
+  - text: Note (facultative)
+  - textbox "Note (facultative)"
+  - alert
+  - paragraph: Une copie sera remise. Vous ne pourrez pas la reprendre une fois acceptée.
+  - separator
+  - button "Annuler"
+  - button "Envoyer" [disabled]

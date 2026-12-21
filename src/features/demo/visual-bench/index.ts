@@ -1,4 +1,5 @@
 import { AppError } from '@/utils/errors/app-error';
+import { visualBenchData } from '@/utils/helpers/visual-bench-helpers';
 
 /**
  * Banc visuel (build de test `--mode visual`, jamais déployé) : réponses simulées pour les appels
@@ -15,6 +16,13 @@ export interface BenchRoute {
     pattern: string;
     /** Corps renvoyé, déjà dépaqueté (même contrat que `handleDemoRequest`). */
     respond: (params: Record<string, string>, query: URLSearchParams, body: unknown) => unknown;
+    /**
+     * Nom d'un jeu de données : la route remplace alors une réponse que la démo donne déjà (200, ex. une liste
+     * vide de partages ou d'invitations), mais seulement dans les tests qui le demandent
+     * (`test.use({ benchData: ['<nom>'] })`) ; les autres gardent la réponse de la démo (état vide).
+     * Sans ce champ, la route ne répond qu'à la place d'un appel verrouillé (403).
+     */
+    replaces?: string;
 }
 
 const modules = import.meta.glob<{ routes: BenchRoute[] }>('./routes/*.ts', { eager: true });
@@ -41,19 +49,44 @@ function match(path: string, pattern: string): Record<string, string> | null {
 
 type DemoHandler = (method: string, url: string, body?: unknown) => unknown;
 
-/** Démo d'abord ; si elle verrouille l'appel (403), réponse simulée du banc quand il y en a une. */
-export function handleWithVisualBench(handle: DemoHandler, method: string, url: string, body?: unknown): unknown {
+function findRoute(
+    routes: readonly BenchRoute[],
+    verb: string,
+    path: string,
+    accept: (route: BenchRoute) => boolean
+): { route: BenchRoute; params: Record<string, string> } | null {
+    for (const route of routes) {
+        if (route.method !== verb || !accept(route)) continue;
+        const params = match(path, route.pattern);
+        if (params) return { route, params };
+    }
+    return null;
+}
+
+/**
+ * Réponse simulée d'abord quand le test a demandé son jeu de données (`replaces`) ; sinon la démo, puis,
+ * si elle verrouille l'appel (403), la réponse simulée du banc quand il y en a une.
+ */
+export function handleWithVisualBench(
+    handle: DemoHandler,
+    method: string,
+    url: string,
+    body?: unknown,
+    routes: readonly BenchRoute[] = ROUTES
+): unknown {
+    const verb = method.toUpperCase();
+    const { path, query } = pathOf(url);
+    const data = visualBenchData();
+    if (data.length) {
+        const replaced = findRoute(routes, verb, path, (route) => route.replaces !== undefined && data.includes(route.replaces));
+        if (replaced) return replaced.route.respond(replaced.params, query, body);
+    }
     try {
         return handle(method, url, body);
     } catch (error) {
         if (!(error instanceof AppError) || error.status !== 403) throw error;
-        const verb = method.toUpperCase();
-        const { path, query } = pathOf(url);
-        for (const route of ROUTES) {
-            if (route.method !== verb) continue;
-            const params = match(path, route.pattern);
-            if (params) return route.respond(params, query, body);
-        }
+        const locked = findRoute(routes, verb, path, (route) => route.replaces === undefined);
+        if (locked) return locked.route.respond(locked.params, query, body);
         throw error;
     }
 }

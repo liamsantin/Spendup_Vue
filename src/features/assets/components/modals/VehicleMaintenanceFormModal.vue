@@ -38,6 +38,7 @@ import {
 } from '@/features/assets/types';
 import AssetFormRow from '@/features/assets/components/forms/AssetFormRow.vue';
 import type { AssetFieldErrors } from '@/features/assets/components/forms/asset-form-errors';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -263,7 +264,7 @@ async function onSave() {
                 />
             </AssetFormRow>
             <AssetFormRow :label="t('assetsPage.maintenances.fields.kilometrage')" for-id="maintenance-km">
-                <v-text-field
+                <AppTextField
                     id="maintenance-km"
                     v-model="form.kilometrage"
                     type="number"
@@ -289,7 +290,7 @@ async function onSave() {
                 />
             </AssetFormRow>
             <AssetFormRow :label="t('assetsPage.maintenances.fields.cost', { currency: asset.currency })" for-id="maintenance-cost">
-                <v-text-field
+                <AppTextField
                     id="maintenance-cost"
                     v-model="form.cost"
                     type="number"
@@ -304,7 +305,7 @@ async function onSave() {
                 />
             </AssetFormRow>
             <AssetFormRow :label="t('assetsPage.maintenances.fields.description')" for-id="maintenance-description">
-                <v-text-field
+                <AppTextField
                     id="maintenance-description"
                     v-model="form.description"
                     :maxlength="VEHICLE_MAINTENANCE_DESCRIPTION_MAX"
@@ -324,7 +325,7 @@ async function onSave() {
                 />
             </AssetFormRow>
             <AssetFormRow :label="t('assetsPage.maintenances.fields.nextMaintenanceKm')" for-id="maintenance-next-km">
-                <v-text-field
+                <AppTextField
                     id="maintenance-next-km"
                     v-model="form.nextMaintenanceKm"
                     type="number"

@@ -17,6 +17,7 @@ import { lineFieldsToPayload, lineToFields, projectionLineIssue, type Projection
 import { useProjectionsStore } from '@/features/projections/stores/projections-store';
 import { PROJECTION_LABEL_MAX, PROJECTION_RECURRENCES, type ProjectionDetail, type ProjectionLine } from '@/features/projections/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{ modelValue: boolean; projection: ProjectionDetail | null; line?: ProjectionLine | null }>();
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
@@ -111,7 +112,7 @@ async function submit() {
         <div class="pj-form">
             <div class="su-field">
                 <label for="pj-line-label" class="su-field__label">{{ t('projections.line.label') }}</label>
-                <v-text-field
+                <AppTextField
                     id="pj-line-label"
                     v-model="fields.label"
                     variant="outlined"
@@ -128,7 +129,7 @@ async function submit() {
             <div class="pj-form__row">
                 <div class="su-field">
                     <label for="pj-line-amount" class="su-field__label">{{ t('projections.line.amount') }}</label>
-                    <v-text-field
+                    <AppTextField
                         id="pj-line-amount"
                         v-model="fields.amountText"
                         inputmode="decimal"
@@ -146,7 +147,7 @@ async function submit() {
 
             <div v-if="fields.recurrence === 'moisPersonnalise'" class="su-field pj-form__narrow">
                 <label for="pj-line-interval" class="su-field__label">{{ t('projections.line.interval') }}</label>
-                <v-text-field
+                <AppTextField
                     id="pj-line-interval"
                     v-model="fields.intervalText"
                     inputmode="numeric"

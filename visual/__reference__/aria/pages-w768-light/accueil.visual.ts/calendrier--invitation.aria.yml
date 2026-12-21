@@ -1,0 +1,211 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - alert:
+    - paragraph: Vous avez 3 invitations
+    - list:
+      - listitem:
+        - strong: Anniversaire de Marc
+        - text: /\d+ déc\. \d+, \d+:\d+ · de Marc Engel « Apéro puis souper, on compte sur toi ! »/
+        - button "Accepter"
+        - button "Refuser"
+        - button "Voir →"
+      - listitem:
+        - strong: Marché de Noël de Montreux
+        - text: /\d+ déc\. \d+, \d+:\d+ · de Adam Rossi/
+        - button "Accepter"
+        - button "Refuser"
+        - button "Voir →"
+      - listitem:
+        - strong: Journée ski à Villars
+        - text: /\d+ déc\. \d+ · de Chloé Nguyen « Départ en train à 7 h \d+\. »/
+        - button "Accepter"
+        - button "Refuser"
+        - button "Voir →"
+  - button "Période précédente":
+    - img
+  - heading /Décembre \d+/ [level=2]
+  - button "Période suivante":
+    - img
+  - navigation "Vue du calendrier":
+    - button "Jour"
+    - button "Semaine"
+    - button "Mois" [pressed]
+    - button "Agenda"
+    - button "Année"
+  - button "Aujourd’hui"
+  - button "Filtres":
+    - img
+    - text: ""
+  - button "Réglages du calendrier"
+  - button "Nouvel événement"
+  - region /Décembre \d+/:
+    - grid:
+      - 'row /\d+ · 1 événement Dernier jour pour résilier : Assurance maladie \(LAMal\) 1 · 2 événements Prime assurance maladie Salaire novembre \+5’\d+\.\d+ CHF 2 · 2 événements Loyer Cours de natation −1’\d+\.\d+ CHF 3 · aucun événement 4 · aucun événement 5 · 2 événements Migros Remboursement CSS \+\d+\.\d+ CHF 6 · aucun événement/':
+        - 'gridcell /\d+ · 1 événement Dernier jour pour résilier : Assurance maladie \(LAMal\)/'
+        - gridcell /1 · 2 événements Prime assurance maladie Salaire novembre \+5’\d+\.\d+ CHF/
+        - gridcell /2 · 2 événements Loyer Cours de natation −1’\d+\.\d+ CHF/
+        - gridcell "3 · aucun événement"
+        - gridcell "4 · aucun événement"
+        - gridcell /5 · 2 événements Migros Remboursement CSS \+\d+\.\d+ CHF/
+        - gridcell "6 · aucun événement"
+      - row /7 · aucun événement 8 · aucun événement 9 · 2 événements Dentiste Cours de natation \d+ · 1 événement Restaurant −\d+\.\d+ CHF \d+ · aucun événement \d+ · 1 événement Versement vacances −\d+\.\d+ CHF \d+ · aucun événement/:
+        - gridcell "7 · aucun événement"
+        - gridcell "8 · aucun événement"
+        - gridcell "9 · 2 événements Dentiste Cours de natation"
+        - gridcell /\d+ · 1 événement Restaurant −\d+\.\d+ CHF/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · 1 événement Versement vacances −\d+\.\d+ CHF/
+        - gridcell /\d+ · aucun événement/
+      - row /\d+ · aucun événement \d+ · aucun événement \d+ · 1 événement Cours de natation \d+ · aucun événement \d+ · aucun événement \d+ · aucun événement \d+ · 1 événement Week-end au Tessin/:
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/ [selected]
+        - gridcell /\d+ · 1 événement Cours de natation/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · 1 événement Week-end au Tessin/
+      - row /\d+ · 1 événement Week-end au Tessin \d+ · 1 événement Week-end au Tessin \d+ · 1 événement Cours de natation \d+ · aucun événement \d+ · aucun événement \d+ · aucun événement \d+ · aucun événement/:
+        - gridcell /\d+ · 1 événement Week-end au Tessin/
+        - gridcell /\d+ · 1 événement Week-end au Tessin/
+        - gridcell /\d+ · 1 événement Cours de natation/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+      - row /\d+ · aucun événement \d+ · aucun événement \d+ · 1 événement Cours de natation \d+ · 1 événement Échéance du contrat Assurance maladie \(LAMal\) 1 · 1 événement Salaire janvier \+6’\d+\.\d+ CHF 2 · 1 événement Loyer −1’\d+\.\d+ CHF 3 · aucun événement/:
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · 1 événement Cours de natation/
+        - gridcell /\d+ · 1 événement Échéance du contrat Assurance maladie \(LAMal\)/
+        - gridcell /1 · 1 événement Salaire janvier \+6’\d+\.\d+ CHF/
+        - gridcell /2 · 1 événement Loyer −1’\d+\.\d+ CHF/
+        - gridcell "3 · aucun événement"
+- status
+- alert
+- dialog "Modifier l’événement":
+  - heading "Modifier l’événement" [level=2]
+  - button "Fermer"
+  - separator
+  - region "Modifier l’événement":
+    - group:
+      - text: Titre *
+      - textbox "Titre *" [disabled]: Anniversaire de Marc
+      - text: Journée entière
+      - checkbox "Journée entière" [disabled]
+      - paragraph: Le calendrier et le type (horaire ou journée entière) ne changent plus après la création.
+      - text: Début *
+      - combobox "Début *" [disabled]: /\d+ déc\. \d+/
+      - img
+      - textbox "Heure de début" [disabled]: /\d+:\d+/
+      - text: Fin
+      - combobox "Fin" [disabled]: /\d+ déc\. \d+/
+      - img
+      - textbox "Heure de fin" [disabled]: /\d+:\d+/
+      - text: Répétition Répétition
+      - combobox "Répétition" [disabled]: Ne se répète pas
+      - text: Lieu
+      - textbox "Lieu" [disabled]: Café du Grütli, Lausanne
+      - text: Description
+      - textbox "Description" [disabled]: Apéro puis souper au bord du lac.
+      - paragraph: Rappels
+      - combobox "Ajouter un rappel" [disabled]
+    - region "Invités":
+      - heading "Invités" [level=3]
+      - text: 2 oui · 1 peut-être · 2 en attente
+      - group "Votre réponse":
+        - button "Accepter"
+        - button "Peut-être"
+        - button "Refuser"
+      - list:
+        - listitem: Sacha Démo En attente
+        - listitem: Chloé Nguyen Accepté
+        - listitem: Adam Rossi Peut-être
+        - listitem: Inès Barbosa Refusé
+        - listitem: lea.morel@exemple.ch par e-mail En attente
+    - region "Sondage de dates":
+      - heading "Sondage de dates" [level=3]
+      - list:
+        - listitem:
+          - text: /ven\. \d+ déc\. · \d+:\d+ – \d+:\d+ 2 oui · 1 peut-être · 0 non/
+          - group "Votre disponibilité":
+            - button "Oui"
+            - button "Peut-être" [pressed]
+            - button "Non"
+        - listitem:
+          - text: /sam\. \d+ déc\. · \d+:\d+ – \d+:\d+ 3 oui · 0 peut-être · 1 non/
+          - group "Votre disponibilité":
+            - button "Oui" [pressed]
+            - button "Peut-être"
+            - button "Non"
+        - listitem:
+          - text: /dim\. \d+ déc\. · \d+:\d+ – \d+:\d+ 0 oui · 1 peut-être · 3 non/
+          - group "Votre disponibilité":
+            - button "Oui"
+            - button "Peut-être"
+            - button "Non" [pressed]
+    - button "Ajouter":
+      - img
+      - text: ""
+    - heading "Pièces jointes (billets, réservations) — visibles par vous seul" [level=2]
+    - paragraph: /PDF ou photo, \d+ maximum\. Détacher ne supprime pas le fichier de votre bibliothèque\./
+    - paragraph: Aucun justificatif.
+  - separator
+  - button "Exporter (.ics)"
+  - button "Annuler"

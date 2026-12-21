@@ -1,0 +1,147 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine" [expanded]
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/patrimoine
+        - listitem:
+          - link "Actifs":
+            - /url: /app/patrimoine/actifs
+        - listitem:
+          - link "Placements":
+            - /url: /app/patrimoine/placements
+        - listitem:
+          - link "Immobilier":
+            - /url: /app/patrimoine/immobilier
+        - listitem:
+          - link "Dettes":
+            - /url: /app/patrimoine/dettes
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Immobilier : Appartement Lausanne" [level=1]'
+  - button "Immobilier":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections du bien":
+    - button "Informations"
+    - button "Lots 0"
+    - button "Charges 0"
+    - button "Travaux 0"
+    - button "Documents 0"
+    - button "Baux 0"
+    - button "Transactions"
+  - paragraph: 1 intervention
+  - button "Ajouter des travaux":
+    - img
+    - text: ""
+  - table:
+    - rowgroup:
+      - row "Date Type Description Lot Prestataire Coût Prochaine échéance Plus d’actions":
+        - columnheader "Date"
+        - columnheader "Type"
+        - columnheader "Description"
+        - columnheader "Lot"
+        - columnheader "Prestataire"
+        - columnheader "Coût"
+        - columnheader "Prochaine échéance"
+        - columnheader "Plus d’actions"
+    - rowgroup:
+      - row /\d+ oct\. \d+ Peinture Séjour Appartement — 2’\d+\.\d+ CHF — Plus d’actions/:
+        - cell /\d+ oct\. \d+/
+        - cell "Peinture"
+        - cell "Séjour"
+        - cell "Appartement"
+        - cell "—"
+        - cell /2’\d+\.\d+ CHF/
+        - cell "—"
+        - cell "Plus d’actions":
+          - button "Plus d’actions":
+            - img
+  - text: /Total des travaux 2’\d+\.\d+ CHF/
+- status
+- alert
+- dialog "Nouveaux travaux":
+  - heading "Nouveaux travaux" [level=2]
+  - text: Intervention passée sur le bien ou sur un lot.
+  - button "Fermer"
+  - separator
+  - text: Date
+  - combobox "Date": /\d+ déc\. \d+/
+  - button "Vider Date"
+  - img
+  - text: Date Type de travaux Type de travaux
+  - combobox "Type de travaux": Réparation
+  - text: Description
+  - textbox "Description"
+  - text: Coût
+  - spinbutton "Coût"
+  - text: CHF Prochaine échéance Prochaine échéance
+  - combobox "Prochaine échéance"
+  - img
+  - text: Lot
+  - combobox "Lot": Bien entier
+  - text: Prestataire
+  - button "Prestataire":
+    - text: Aucun
+    - img
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

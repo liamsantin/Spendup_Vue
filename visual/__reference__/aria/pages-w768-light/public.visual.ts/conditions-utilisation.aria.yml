@@ -1,0 +1,140 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - button "Ouvrir le menu":
+    - img
+  - text: Accès et utilisation de Spend.Up
+  - heading "Conditions d’utilisation" [level=1]
+  - paragraph: Les règles essentielles pour utiliser Spend.Up de manière sûre, responsable et transparente.
+  - img
+  - text: Document officiel
+  - img
+  - text: Vos données restent les vôtres
+  - strong: En bref
+  - paragraph: Vous restez propriétaire de vos données et responsable de votre compte, de votre mot de passe et de votre code de récupération. Spend.Up met en œuvre les mesures nécessaires pour offrir un service fiable et sécurisé.
+  - heading "1. Objet" [level=2]
+  - paragraph: Spend.Up est une plateforme de gestion financière personnelle. Elle permet de suivre vos comptes, vos dépenses, vos budgets et votre patrimoine, seul ou avec vos proches, sans aucune connexion à votre banque.
+  - paragraph: Spend.Up est un outil de suivi. Il ne fournit aucun conseil financier, fiscal ou juridique, et n’exécute aucune opération bancaire.
+  - paragraph:
+    - text: Spend.Up est édité par Liam Santin, à Alle (Suisse), ci-après « l’éditeur ». Ses coordonnées complètes figurent dans les
+    - link "Mentions légales":
+      - /url: /mentions-legales
+    - text: .
+  - paragraph: En utilisant le service, vous acceptez les présentes conditions d’utilisation.
+  - heading "2. Création et gestion du compte" [level=2]
+  - paragraph: L’utilisation de Spend.Up nécessite un compte, créé avec une adresse e-mail et un mot de passe, ou avec Google ou Infomaniak.
+  - paragraph: "Vous vous engagez à :"
+  - list:
+    - listitem: Fournir des informations exactes et à jour
+    - listitem: Garder vos identifiants de connexion confidentiels
+    - listitem: Nous signaler toute utilisation non autorisée de votre compte
+  - paragraph: L’éditeur ne peut être tenu responsable des conséquences d’une divulgation volontaire ou négligente de vos identifiants.
+  - heading "3. Utilisation du service" [level=2]
+  - paragraph: "Vous vous engagez à utiliser Spend.Up conformément aux lois et réglementations en vigueur. Il est notamment interdit de :"
+  - list:
+    - listitem: Tenter d’accéder à des données ou à des fonctionnalités sans autorisation
+    - listitem: Perturber le fonctionnement du service
+    - listitem: Utiliser Spend.Up à des fins frauduleuses, illicites ou malveillantes
+    - listitem: Contourner les mécanismes de sécurité mis en place
+  - heading "4. Vos données" [level=2]
+  - paragraph: Vous restez propriétaire des données que vous saisissez ou importez dans Spend.Up, et responsable de leur exactitude.
+  - paragraph:
+    - text: Elles sont hébergées en Suisse et traitées uniquement pour fournir le service, conformément à la loi fédérale sur la protection des données (nLPD). Le détail figure sur la page
+    - link "Protection des données":
+      - /url: /protection-des-donnees
+    - text: .
+  - heading "5. Partage avec vos proches" [level=2]
+  - paragraph: Vous pouvez ajouter des amis et partager avec eux certaines ressources, comme un compte ou une dépense commune. Vous choisissez ce que vous partagez.
+  - paragraph: Vous êtes responsable de ce que vous partagez. Les informations chiffrées par le Coffre ne sont jamais partagées.
+  - heading "6. Sécurité et Coffre" [level=2]
+  - paragraph: Des mesures de sécurité protègent les comptes et les données. Vos informations les plus sensibles sont en plus chiffrées dans votre navigateur par le Coffre, avec une clé dérivée de votre mot de passe que Spend.Up ne détient pas.
+  - paragraph: Vous restez responsable de la sécurité de votre appareil, de votre mot de passe et de votre code de récupération.
+  - alert: Si vous oubliez votre mot de passe sans disposer de votre code de récupération, les informations chiffrées par le Coffre deviennent définitivement illisibles. Spend.Up ne peut pas les récupérer.
+  - heading "7. Disponibilité et version bêta" [level=2]
+  - paragraph: L’éditeur s’efforce d’assurer la disponibilité du service, sans garantir un accès continu et sans interruption. La maintenance, les mises à jour ou un incident technique peuvent l’interrompre temporairement.
+  - paragraph: Spend.Up est actuellement en version bêta. Pendant cette phase, des fonctionnalités peuvent changer et les données peuvent être réinitialisées.
+  - heading "8. Suspension ou suppression du compte" [level=2]
+  - paragraph: Vous pouvez supprimer votre compte à tout moment, dans Paramètres, Compte. La suppression est définitive.
+  - paragraph: "L’éditeur se réserve le droit de suspendre ou de supprimer un compte en cas :"
+  - list:
+    - listitem: De non-respect des présentes conditions
+    - listitem: D’utilisation frauduleuse ou abusive du service
+    - listitem: D’activité susceptible de compromettre la sécurité ou l’intégrité de Spend.Up
+  - heading "9. Limitation de responsabilité" [level=2]
+  - paragraph: Spend.Up est fourni « en l’état ».
+  - paragraph: Dans les limites autorisées par la loi, l’éditeur ne peut être tenu responsable des dommages indirects, pertes de données, pertes financières ou interruptions d’activité résultant de l’utilisation du service, ni des décisions prises sur la base des informations qui y figurent.
+  - paragraph: /Cette limitation ne s’applique pas aux dommages causés intentionnellement ou par une faute grave de l’éditeur \(art\. \d+ du Code des obligations\)\./
+  - heading /\d+\. Évolution des conditions/ [level=2]
+  - paragraph: Ces conditions peuvent être modifiées pour tenir compte de l’évolution du service, des exigences légales ou des améliorations de sécurité.
+  - paragraph: /Un changement important vous est annoncé par e-mail au moins \d+ jours avant d’entrer en vigueur\. Pendant ce délai, vous pouvez supprimer votre compte si vous ne l’acceptez pas\./
+  - paragraph: Continuer à utiliser Spend.Up après l’entrée en vigueur vaut acceptation des nouvelles conditions.
+  - heading /\d+\. Droit applicable et for/ [level=2]
+  - paragraph: Les présentes conditions sont soumises au droit suisse.
+  - paragraph: Le for est au domicile de l’éditeur, à Alle (canton du Jura). Si vous utilisez Spend.Up à titre privé, vous pouvez aussi agir devant le tribunal de votre domicile, et les règles impératives de protection des consommateurs de votre pays de résidence restent réservées.
+  - heading /\d+\. Contact/ [level=2]
+  - paragraph:
+    - text: Pour toute question sur ces conditions, écrivez à
+    - link "contact@spendup.ch":
+      - /url: mailto:contact@spendup.ch
+    - text: ou depuis la page
+    - link "Contact":
+      - /url: /contact
+    - text: .
+  - paragraph: "/Dernière mise à jour : \\d+ décembre \\d+/"
+  - link "Protection des données":
+    - /url: /protection-des-donnees
+  - link "Retour à l’accueil":
+    - /url: /
+  - paragraph: Toute votre vie financière, au même endroit.
+  - list:
+    - listitem:
+      - link "contact@example.invalid":
+        - /url: mailto:contact@example.invalid
+        - img
+        - text: ""
+    - listitem:
+      - link "@spendupapp (Instagram, nouvel onglet)":
+        - /url: https://www.instagram.com/spendupapp/
+        - img
+        - text: ""
+        - img
+        - text: ""
+  - link "Nous écrire":
+    - /url: /contact
+    - text: ""
+    - img
+  - link "Spend.Up sur Instagram (nouvel onglet)":
+    - /url: https://www.instagram.com/spendupapp/
+    - img
+  - navigation "Langue du site":
+    - button "Deutsch": DE
+    - button "Français" [pressed]: FR
+    - button "Italiano": IT
+    - button "English": EN
+  - navigation "Produit":
+    - heading "Produit" [level=3]
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "Créer un compte":
+      - /url: /auth?tab=register
+    - link "Se connecter":
+      - /url: /auth?tab=login
+  - navigation "Spend.Up":
+    - heading "Spend.Up" [level=3]
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - navigation "Légal":
+    - heading "Légal" [level=3]
+    - link "Conditions d’utilisation":
+      - /url: /conditions-utilisation
+    - link "Protection des données":
+      - /url: /protection-des-donnees
+    - link "Mentions légales":
+      - /url: /mentions-legales
+  - paragraph: /© \d+ Spend\.Up · Tous droits réservés · Développé en Suisse/
+- status
+- alert

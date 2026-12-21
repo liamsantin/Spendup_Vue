@@ -1,0 +1,13 @@
+- navigation:
+  - navigation "Menu du site":
+    - link "Fonctionnalités":
+      - /url: "#"
+    - link "Tarifs":
+      - /url: "#"
+    - link "À propos":
+      - /url: "#"
+    - link "Contact":
+      - /url: "#"
+- button "Ouvrir le menu latéral":
+  - img
+- paragraph: Spend.Up — vos finances en clair.

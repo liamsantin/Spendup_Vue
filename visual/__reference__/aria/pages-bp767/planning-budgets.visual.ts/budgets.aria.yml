@@ -1,0 +1,111 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification" [expanded]
+        - list:
+          - listitem:
+            - link "Budgets":
+              - /url: /app/planning/budgets
+          - listitem:
+            - link "Objectifs":
+              - /url: /app/planning/objectifs
+          - listitem:
+            - link "Prévisions":
+              - /url: /app/planning/previsions
+          - listitem:
+            - link "Impôts":
+              - /url: /app/planning/impots
+          - listitem:
+            - link "Dossier pour mes proches":
+              - /url: /app/planning/dossier-proches
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Budgets" [level=1]
+  - navigation "Statut des budgets":
+    - button "Tous"
+    - button "Actifs"
+    - button "En pause"
+  - paragraph: /Budget de décembre · \d+ jours restants/
+  - img
+  - searchbox "Rechercher un budget"
+  - button "Filtrer":
+    - img
+    - text: ""
+  - button "Envoyer à…":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+  - region "Budget de décembre":
+    - paragraph: Budget de décembre
+    - paragraph: /\d+ %/
+    - img /\d+,\d+ %/
+    - text: /Dépensé \d+\.\d+ CHF Budget \d+\.\d+ CHF Reste \d+\.\d+ CHF Disponible par jour \d+\.\d+ CHF/
+    - paragraph: Total des budgets mensuels en cours
+  - heading "Par catégorie" [level=2]
+  - paragraph:
+    - button "Courses"
+  - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
+  - button "Plus d’actions":
+    - img
+  - img /\d+,\d+ %/
+  - text: /Reste \d+\.\d+ CHF Courses · Mensuel · 1 déc\. \d+ → \d+ déc\. \d+/
+  - paragraph:
+    - button "Sorties"
+  - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
+  - button "Plus d’actions":
+    - img
+  - img /\d+,\d+ %/
+  - text: /Reste \d+\.\d+ CHF Sorties · Mensuel · 1 déc\. \d+ → \d+ déc\. \d+/
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

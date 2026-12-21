@@ -1,0 +1,8 @@
+- listbox "Statut":
+  - option "Tous les statuts" [selected]:
+    - text: ""
+    - img
+  - option "Colonnes à associer"
+  - option "En revue"
+  - option "Validé"
+  - option "Annulé"

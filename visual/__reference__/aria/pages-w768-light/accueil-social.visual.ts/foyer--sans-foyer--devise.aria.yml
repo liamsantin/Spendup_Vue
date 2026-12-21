@@ -1,0 +1,99 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau" [expanded]
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+      - list:
+        - listitem:
+          - link "Amis":
+            - /url: /app/friends
+        - listitem:
+          - link "Échanges":
+            - /url: /app/echanges
+        - listitem:
+          - link "Foyer":
+            - /url: /app/foyer
+        - listitem:
+          - link "Partages":
+            - /url: /app/partages
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Foyer" [level=1]
+  - paragraph: "Les personnes avec qui vous partagez votre quotidien : jusqu'à 5, propriétaire compris."
+  - heading "Créer mon foyer" [level=2]
+  - paragraph: Vous en serez le propriétaire.
+  - text: Nom du foyer
+  - textbox "Nom du foyer":
+    - /placeholder: Ex. Famille Martin
+  - text: Description (facultatif)
+  - textbox "Description (facultatif)"
+  - text: Devise
+  - combobox "Devise" [expanded]: CHF
+  - paragraph: Vous pourrez ensuite inviter vos amis ou partager un code.
+  - button "Créer le foyer" [disabled]
+  - heading "Rejoindre un foyer" [level=2]
+  - paragraph: Avec le code ou le lien reçu d'un membre.
+  - text: Code d'invitation
+  - textbox "Code d'invitation":
+    - /placeholder: ABCD-EFGH
+  - paragraph: 8 caractères ; tirets et espaces ignorés.
+  - button "Voir le foyer" [disabled]
+- status
+- alert
+- listbox "Devise":
+  - option "CHF" [selected]
+  - option "EUR"
+  - option "USD"
+  - option "GBP"

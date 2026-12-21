@@ -1,0 +1,12 @@
+[
+ {
+  "id": "label",
+  "impact": "critical",
+  "nodes": 2
+ },
+ {
+  "id": "label-content-name-mismatch",
+  "impact": "serious",
+  "nodes": 2
+ }
+]

@@ -1,0 +1,176 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine" [expanded]
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/patrimoine
+        - listitem:
+          - link "Actifs":
+            - /url: /app/patrimoine/actifs
+        - listitem:
+          - link "Placements":
+            - /url: /app/patrimoine/placements
+        - listitem:
+          - link "Immobilier":
+            - /url: /app/patrimoine/immobilier
+        - listitem:
+          - link "Dettes":
+            - /url: /app/patrimoine/dettes
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Dettes" [level=1]
+  - navigation "Types de dettes":
+    - link "Passifs":
+      - /url: /app/patrimoine/dettes
+    - link "Prêts":
+      - /url: /app/patrimoine/dettes/prets
+    - link "Entre personnes":
+      - /url: /app/patrimoine/dettes/amis
+  - paragraph: Ce qu’un ami ou un membre de votre foyer vous doit, et ce que vous leur devez.
+  - img
+  - searchbox "Rechercher une personne ou un libellé"
+  - button "Filtres":
+    - img
+    - text: ""
+  - button "Nouvelle dette":
+    - img
+    - text: ""
+  - paragraph: On me doit
+  - paragraph: /\+\d+\.\d+ CHF/
+  - paragraph: reste à rembourser
+  - paragraph: Je dois
+  - paragraph: /\d+\.\d+ CHF/
+  - paragraph: reste à rembourser
+  - navigation "Point de vue":
+    - link "Je suis créancier":
+      - /url: /app/patrimoine/dettes/amis
+    - link "Je suis débiteur":
+      - /url: /app/patrimoine/dettes/amis?role=debtor
+  - article:
+    - img "marc":
+      - img "marc"
+    - button "marc"
+    - text: /Restaurant · \d+ déc\. \d+ · échéance \d+ déc\. \d+ À rembourser \+\d+\.\d+ CHF/
+    - button "Plus d’actions":
+      - img
+- status
+- alert
+- dialog "Nouvelle dette":
+  - heading "Nouvelle dette" [level=2]
+  - text: "Vous avez payé pour un ami ou un membre de votre foyer : il vous doit cette somme."
+  - button "Fermer"
+  - separator
+  - text: Débiteur *
+  - combobox "Débiteur"
+  - text: Dépense liée
+  - combobox "Dépense liée": Aucune
+  - paragraph: "Facultatif : la devise et le libellé reprennent ceux de la dépense."
+  - text: Montant *
+  - spinbutton "Montant *"
+  - text: Libellé *
+  - textbox "Libellé *"
+  - text: Devise Devise
+  - combobox "Devise": CHF
+  - paragraph: "Par défaut : CHF."
+  - text: Échéance
+  - combobox "Échéance" [expanded]
+  - img
+  - text: Échéance
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"
+- dialog "Échéance":
+  - text: Sélectionner une date Entrer une date
+  - button "Mois précédent"
+  - button "Sélectionner un mois, déc."
+  - button "Mois suivant"
+  - button "Année précédente"
+  - button /Sélectionner une année, \d+/
+  - button "Année suivante"
+  - text: L M M J V S D
+  - button /mardi, 1 décembre \d+/
+  - button /mercredi, 2 décembre \d+/
+  - button /jeudi, 3 décembre \d+/
+  - button /vendredi, 4 décembre \d+/
+  - button /samedi, 5 décembre \d+/
+  - button /dimanche, 6 décembre \d+/
+  - button /lundi, 7 décembre \d+/
+  - button /mardi, 8 décembre \d+/
+  - button /mercredi, 9 décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /Aujourd'hui, mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/

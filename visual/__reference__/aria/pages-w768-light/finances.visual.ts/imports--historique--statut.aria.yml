@@ -1,0 +1,109 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances" [expanded]
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+      - list:
+        - listitem:
+          - link "Mon mois":
+            - /url: /app/finances/mois
+        - listitem:
+          - link "Transactions":
+            - /url: /app/finances/transactions
+        - listitem:
+          - link "Comptes":
+            - /url: /app/finances/comptes
+        - listitem:
+          - link "Moyens de paiement":
+            - /url: /app/finances/moyens-de-paiement
+        - listitem:
+          - link "Banques":
+            - /url: /app/finances/banques
+        - listitem:
+          - link "Import":
+            - /url: /app/finances/imports
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs. Un relevé importé est lu dans votre navigateur et n’est jamais envoyé à nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Imports" [level=1]
+  - navigation "Vue":
+    - link "Historique":
+      - /url: /app/finances/imports
+    - link "Modèles":
+      - /url: /app/finances/imports/modeles
+  - paragraph: Importez un relevé CSV, vérifiez les lignes, puis créez les transactions en une fois.
+  - button "Statut Tous les statuts Réinitialiser" [expanded]:
+    - text: ""
+    - listbox "Statut":
+      - option "Tous les statuts" [selected]:
+        - text: ""
+        - img
+      - option "Colonnes à associer"
+      - option "En revue"
+      - option "Validé"
+      - option "Annulé"
+    - button "Réinitialiser" [disabled]
+  - button "Compte"
+  - text: 1 import
+  - button "Importer un relevé":
+    - img
+    - text: ""
+  - link /releve-exemple\.csv Compte courant · du \d+ nov\. \d+ au \d+ déc\. \d+ · \d+ déc\. \d+ \d+ transactions créées Validé/:
+    - img
+    - paragraph: releve-exemple.csv
+    - paragraph: /Compte courant · du \d+ nov\. \d+ au \d+ déc\. \d+ · \d+ déc\. \d+/
+    - paragraph: /\d+ transactions créées/
+    - text: ""
+- status
+- alert

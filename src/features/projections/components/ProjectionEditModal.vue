@@ -28,6 +28,8 @@ import {
     type ProjectionStartBalanceRequest
 } from '@/features/projections/types';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{ modelValue: boolean; projection: ProjectionDetail | null }>();
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
@@ -118,7 +120,7 @@ async function submit() {
         <div class="pj-form">
             <div class="su-field">
                 <label for="pj-edit-name" class="su-field__label">{{ t('projections.fields.name') }}</label>
-                <v-text-field
+                <AppTextField
                     id="pj-edit-name"
                     v-model="name"
                     variant="outlined"
@@ -142,7 +144,7 @@ async function submit() {
                     >
                         {{ t('projections.horizon.months', { n: preset }, preset) }}
                     </button>
-                    <v-text-field
+                    <AppTextField
                         v-model="horizonText"
                         class="pj-form__horizon"
                         inputmode="numeric"
@@ -177,7 +179,7 @@ async function submit() {
             <div class="su-field">
                 <span class="su-field__label">{{ t('projections.fields.startBalance') }}</span>
                 <AppRadioButton v-model="balance" :items="balanceItems" :aria-label="t('projections.fields.startBalance')" />
-                <v-text-field
+                <AppTextField
                     v-if="balance === 'manual'"
                     v-model="amountText"
                     inputmode="decimal"
@@ -191,7 +193,7 @@ async function submit() {
 
             <div class="su-field">
                 <label for="pj-edit-note" class="su-field__label">{{ t('projections.fields.description') }}</label>
-                <v-textarea
+                <AppTextarea
                     id="pj-edit-note"
                     v-model="description"
                     variant="outlined"

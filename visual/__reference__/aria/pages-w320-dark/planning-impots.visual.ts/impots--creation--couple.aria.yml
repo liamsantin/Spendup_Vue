@@ -1,0 +1,125 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification" [expanded]
+        - list:
+          - listitem:
+            - link "Budgets":
+              - /url: /app/planning/budgets
+          - listitem:
+            - link "Objectifs":
+              - /url: /app/planning/objectifs
+          - listitem:
+            - link "Prévisions":
+              - /url: /app/planning/previsions
+          - listitem:
+            - link "Impôts":
+              - /url: /app/planning/impots
+          - listitem:
+            - link "Dossier pour mes proches":
+              - /url: /app/planning/dossier-proches
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Impôts" [level=1]
+  - button "Importer une déclaration existante":
+    - img
+    - text: ""
+  - button "Nouvelle déclaration":
+    - img
+    - text: ""
+  - paragraph: Brouillon à recopier dans la déclaration cantonale. Seuls les montants que vous saisissez y entrent.
+  - article:
+    - paragraph: VD
+    - button "Plus d’actions":
+      - img
+    - heading /\d+/ [level=3]:
+      - button /\d+/
+    - paragraph: En cours
+    - img /4 cases remplies sur \d+/
+    - text: /4 cases remplies sur \d+ \d+%/
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Nouvelle déclaration":
+  - heading "Nouvelle déclaration" [level=2]
+  - text: Choisissez l’année et le canton, puis indiquez qui déclare. Tout reste modifiable ensuite.
+  - button "Fermer"
+  - separator
+  - region "Nouvelle déclaration":
+    - text: Nom
+    - textbox "Nom":
+      - /placeholder: "Par exemple : canton, conjoint, simulation"
+    - text: Année
+    - spinbutton "Année": /\d+/
+    - text: Canton Canton
+    - combobox "Canton": Vaud
+    - text: Déclaration commune
+    - checkbox "Déclaration commune"
+    - paragraph: Un autre adulte du foyer doit accepter. Avant cela, ses comptes ne sont pas lus.
+    - text: Couple (personne 2)
+    - checkbox "Couple (personne 2)" [checked]
+    - heading "Personne 1" [level=3]
+    - text: Nom
+    - textbox "Nom"
+    - text: Prénom
+    - textbox "Prénom"
+    - text: Commune
+    - textbox "Commune"
+    - text: Profession
+    - textbox "Profession"
+    - heading "Personne 2" [level=3]
+    - text: Nom
+    - textbox "Nom"
+    - text: Prénom
+    - textbox "Prénom"
+  - separator
+  - button "Annuler"
+  - button "Créer"

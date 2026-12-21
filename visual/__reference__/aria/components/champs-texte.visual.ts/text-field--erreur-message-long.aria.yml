@@ -1,0 +1,2 @@
+- textbox "Montant": /\d+,\d+\.\d+/
+- alert: /Le montant doit être un nombre positif avec au plus deux décimales, par exemple \d+\.\d+\./

@@ -7,9 +7,14 @@
  * de classes globales (les règles qui retouchent `.v-field` en dépendent) :
  * - aucun contexte : rendu Vuetify seul (défauts `outlined` / `comfortable` / `primary` et SCSS globaux) ;
  * - `.su-page` : pages de l'application (règles identiques à celles des modales `.app-modal-base.su-modal`) ;
- * - `.app-modal-base.su-modal` : modales des réglages (v-label au-dessus du champ) ;
- * - `.auth-shell` : pages d'authentification ;
- * - `.su-menu` : contenu des filtres (AppDropdownFilter).
+ * - `.app-modal-base.su-modal` : modales (v-label au-dessus du champ des réglages, champ compact) ;
+ * - `.tax-form__field` : formulaires du module Impôts (champ de 42 px, `_tax.scss`) ;
+ * - `.front-wraper.auth-shell` : pages d'authentification (AuthShell) ; `.front-wraper` : site public (formulaire
+ *   de contact). Ces pages sont toujours en BLUE_THEME (BlankLayout) : leurs captures sombres ne sont pas des états
+ *   réels. `min-height: 0` neutralise la hauteur d'écran de `.front-wraper` (règle de page, sans effet sur les champs) ;
+ *   `padding-top` garde dans la capture le libellé flottant, qui y dépasse au-dessus du champ ;
+ * - `.su-menu` : contenu des filtres ; AppAmountRangeFields aussi dans un vrai AppDropdownFilter (règles scopées du
+ *   menu : contour primaire d'un champ rempli), ouvert par les tests.
  *
  * Les cas interactifs affichent leur journal sous la scène (`value`) : modèle et événements émis, lus par
  * `visual/behavior/champs-texte.spec.ts`.
@@ -17,11 +22,16 @@
 defineOptions({ name: 'ChampsTexteBench' });
 
 import { reactive } from 'vue';
-import { SearchIcon } from 'vue-tabler-icons';
+import { CoinIcon, SearchIcon } from 'vue-tabler-icons';
 import AppAmountRangeFields from '@/components/shared/dropdown-filter/AppAmountRangeFields.vue';
+import AppDropdownFilter from '@/components/shared/dropdown-filter/AppDropdownFilter.vue';
 import AuthPasswordField from '@/components/auth/AuthPasswordField.vue';
 import OtpDigitsInput from '@/components/auth/OtpDigitsInput.vue';
 import BenchCase from '../BenchCase.vue';
+import AppForm from '@/components/shared/form/AppForm.vue';
+import AppLabel from '@/components/shared/label/AppLabel.vue';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 /** Événement émis : nom, puis valeur s'il en porte une. */
 type Emis = [string] | [string, unknown];
@@ -59,10 +69,23 @@ const notesFixes = reactive({ modele: NOTES_MULTILIGNE as string | null, emis: [
 const NOTE_MAX = 20;
 const noteEchange = reactive({ modele: 'Merci pour le repas de dimanche !' as string | null, emis: [] as Emis[] });
 
+/** Message du formulaire de contact public : le compteur affiche la longueur sans les espaces de bord (counter-value). */
+const CONTACT_MESSAGE_MAX = 2000;
+const MESSAGE_TROP_COURT = 'Bonjour';
+const messageContact = reactive({ modele: 'Bonjour, comment exporter mes transactions ?' as string | null, emis: [] as Emis[] });
+
 // Enveloppes maison
 const motDePasse = reactive({ modele: '', emis: [] as Emis[] });
 const otp = reactive({ modele: '', emis: [] as Emis[] });
 const montants = reactive({ min: '', max: '', emis: [] as Emis[] });
+/** Filtre « Montant » des récurrences (AppDropdownFilter + AppAmountRangeFields), un minimum déjà saisi. */
+const montantsMenu = reactive({ min: '50', max: '', emis: [] as Emis[] });
+
+function reinitialiserMontants(): void {
+    noter(montantsMenu, 'reset');
+    montantsMenu.min = '';
+    montantsMenu.max = '';
+}
 
 function majMotDePasse(valeur: string): void {
     motDePasse.modele = valeur;
@@ -92,7 +115,7 @@ function envoyer(): void {
 <template>
     <!-- ── v-text-field, rendu Vuetify seul ─────────────────────────────────────── -->
     <BenchCase id="text-field--vide" :width="320" :value="saisie">
-        <v-text-field
+        <AppTextField
             v-model="saisie.modele"
             aria-label="Nom du compte"
             color="primary"
@@ -105,10 +128,10 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--rempli" :width="320">
-        <v-text-field model-value="Compte courant" aria-label="Nom du compte" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField model-value="Compte courant" aria-label="Nom du compte" color="primary" variant="outlined" hide-details="auto" />
     </BenchCase>
     <BenchCase id="text-field--placeholder" :width="320">
-        <v-text-field
+        <AppTextField
             model-value=""
             aria-label="Prime mensuelle"
             placeholder="Prime"
@@ -119,7 +142,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--libelle" :width="320" :value="libelle">
-        <v-text-field
+        <AppTextField
             v-model="libelle.modele"
             label="Libellé contient"
             color="primary"
@@ -129,13 +152,13 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--libelle-rempli" :width="320">
-        <v-text-field model-value="Abonnement Swisscom" label="Nom de la règle" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField model-value="Abonnement Swisscom" label="Nom de la règle" color="primary" variant="outlined" hide-details="auto" />
     </BenchCase>
     <BenchCase id="text-field--libelle-placeholder" :width="320">
-        <v-text-field model-value="" label="Canton" placeholder="Non déclaré" color="primary" variant="outlined" hide-details />
+        <AppTextField model-value="" label="Canton" placeholder="Non déclaré" color="primary" variant="outlined" hide-details />
     </BenchCase>
     <BenchCase id="text-field--libelle-long" :width="320">
-        <v-text-field
+        <AppTextField
             model-value=""
             label="Montant estimé de la valeur de rachat de la police d’assurance"
             color="primary"
@@ -144,7 +167,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--suffixe" :width="320" :value="suffixe">
-        <v-text-field
+        <AppTextField
             v-model.number="suffixe.modele"
             aria-label="Solde initial"
             type="number"
@@ -158,7 +181,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--suffixe-pourcent" :width="320">
-        <v-text-field
+        <AppTextField
             model-value="2.5"
             aria-label="Rendement attendu"
             type="text"
@@ -170,7 +193,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--prefixe" :width="320">
-        <v-text-field
+        <AppTextField
             model-value="5D87FF"
             label="Couleur"
             prefix="#"
@@ -184,7 +207,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--erreur" :width="320">
-        <v-text-field
+        <AppTextField
             model-value=""
             aria-label="Nom du compte"
             color="primary"
@@ -196,7 +219,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--erreur-libelle" :width="320">
-        <v-text-field
+        <AppTextField
             model-value="Loyer"
             label="Nom de la règle"
             color="primary"
@@ -207,7 +230,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--erreur-sans-message" :width="320">
-        <v-text-field
+        <AppTextField
             model-value=""
             aria-label="Prime pour une franchise de 300 CHF"
             placeholder="Prime"
@@ -219,7 +242,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--erreur-message-long" :width="320">
-        <v-text-field
+        <AppTextField
             model-value="12,345.678"
             aria-label="Montant"
             inputmode="decimal"
@@ -231,7 +254,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--indice-persistant" :width="320">
-        <v-text-field
+        <AppTextField
             model-value="10"
             label="Priorité"
             hint="De 0 à 1000. La plus haute l’emporte ; à égalité, le texte le plus long."
@@ -244,7 +267,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--indice-au-focus" :width="320" :value="indiceFocus">
-        <v-text-field
+        <AppTextField
             v-model="indiceFocus.modele"
             aria-label="IBAN"
             hint="Format suisse : CH suivi de 19 chiffres."
@@ -257,7 +280,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--compteur" :width="320" :value="compteur">
-        <v-text-field
+        <AppTextField
             v-model="compteur.modele"
             aria-label="Surnom"
             placeholder="Ex. Mon pote"
@@ -269,7 +292,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--desactive" :width="320" :value="desactive">
-        <v-text-field
+        <AppTextField
             v-model="desactive.modele"
             aria-label="Numéro de contribuable"
             variant="outlined"
@@ -279,7 +302,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--lecture-seule" :width="320" :value="lectureSeule">
-        <v-text-field
+        <AppTextField
             v-model="lectureSeule.modele"
             label="Confédération"
             placeholder="Non déclaré"
@@ -291,10 +314,10 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--texte-long" :width="320">
-        <v-text-field :model-value="LONG_TEXT" aria-label="Libellé" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField :model-value="LONG_TEXT" aria-label="Libellé" color="primary" variant="outlined" hide-details="auto" />
     </BenchCase>
     <BenchCase id="text-field--mot-de-passe" :width="320">
-        <v-text-field
+        <AppTextField
             model-value="Spendup-2026"
             aria-label="Mot de passe actuel"
             color="primary"
@@ -307,7 +330,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--email" :width="320">
-        <v-text-field
+        <AppTextField
             model-value="anna.muller@exemple.ch"
             type="email"
             autocomplete="email"
@@ -318,7 +341,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--nombre" :width="320" :value="nombre">
-        <v-text-field
+        <AppTextField
             v-model.number="nombre.modele"
             aria-label="Quantité"
             type="number"
@@ -331,16 +354,16 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--date" :width="320">
-        <v-text-field model-value="2026-12-15" aria-label="Date d’émission" type="date" color="primary" variant="outlined" hide-details />
+        <AppTextField model-value="2026-12-15" aria-label="Date d’émission" type="date" color="primary" variant="outlined" hide-details />
     </BenchCase>
     <BenchCase id="text-field--date-vide" :width="320">
-        <v-text-field model-value="" aria-label="Échéance" type="date" color="primary" variant="outlined" hide-details />
+        <AppTextField model-value="" aria-label="Échéance" type="date" color="primary" variant="outlined" hide-details />
     </BenchCase>
     <BenchCase id="text-field--heure" :width="320">
-        <v-text-field model-value="09:30" aria-label="Heure de début" type="time" color="primary" variant="outlined" hide-details="auto" />
+        <AppTextField model-value="09:30" aria-label="Heure de début" type="time" color="primary" variant="outlined" hide-details="auto" />
     </BenchCase>
     <BenchCase id="text-field--compact" :width="320">
-        <v-text-field
+        <AppTextField
             model-value="500"
             type="number"
             min="0"
@@ -353,7 +376,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--compact-suffixe" :width="200">
-        <v-text-field
+        <AppTextField
             model-value="24"
             inputmode="numeric"
             variant="outlined"
@@ -365,7 +388,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--compact-placeholder" :width="320">
-        <v-text-field
+        <AppTextField
             model-value=""
             color="primary"
             variant="outlined"
@@ -377,7 +400,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="text-field--recherche" :width="320">
-        <v-text-field
+        <AppTextField
             model-value=""
             placeholder="Rechercher un ami"
             aria-label="Rechercher un ami"
@@ -389,10 +412,10 @@ function envoyer(): void {
             <template #prepend-inner>
                 <SearchIcon stroke-width="1.5" size="18" class="text-medium-emphasis" aria-hidden="true" />
             </template>
-        </v-text-field>
+        </AppTextField>
     </BenchCase>
     <BenchCase id="text-field--recherche-remplie" :width="320" :value="recherche">
-        <v-text-field
+        <AppTextField
             v-model="recherche.modele"
             placeholder="Rechercher un ami"
             aria-label="Rechercher un ami"
@@ -406,10 +429,10 @@ function envoyer(): void {
             <template #prepend-inner>
                 <SearchIcon stroke-width="1.5" size="18" class="text-medium-emphasis" aria-hidden="true" />
             </template>
-        </v-text-field>
+        </AppTextField>
     </BenchCase>
     <BenchCase id="text-field--recherche-desactivee" :width="320">
-        <v-text-field
+        <AppTextField
             model-value=""
             placeholder="Rechercher un ami"
             aria-label="Rechercher un ami"
@@ -422,13 +445,13 @@ function envoyer(): void {
             <template #prepend-inner>
                 <SearchIcon stroke-width="1.5" size="18" class="text-medium-emphasis" aria-hidden="true" />
             </template>
-        </v-text-field>
+        </AppTextField>
     </BenchCase>
     <BenchCase id="text-field--autofocus" :width="320" :value="autofocus">
         <button type="button" class="su-btn" @click="autofocus.ouvert = !autofocus.ouvert">
             {{ autofocus.ouvert ? 'Masquer le champ' : 'Afficher le champ' }}
         </button>
-        <v-text-field
+        <AppTextField
             v-if="autofocus.ouvert"
             v-model="autofocus.modele"
             label="Nom du modèle"
@@ -445,17 +468,17 @@ function envoyer(): void {
     <!-- ── v-text-field dans une page de l'application (.su-page ; mêmes règles dans les modales) ── -->
     <BenchCase id="text-field--page-vide" :width="320">
         <div class="su-page">
-            <v-text-field model-value="" aria-label="Nom du compte" color="primary" variant="outlined" hide-details="auto" />
+            <AppTextField model-value="" aria-label="Nom du compte" color="primary" variant="outlined" hide-details="auto" />
         </div>
     </BenchCase>
     <BenchCase id="text-field--page-rempli" :width="320">
         <div class="su-page">
-            <v-text-field model-value="Compte courant" aria-label="Nom du compte" color="primary" variant="outlined" hide-details="auto" />
+            <AppTextField model-value="Compte courant" aria-label="Nom du compte" color="primary" variant="outlined" hide-details="auto" />
         </div>
     </BenchCase>
     <BenchCase id="text-field--page-placeholder" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 model-value=""
                 aria-label="Montant"
                 placeholder="0"
@@ -468,7 +491,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="text-field--page-libelle-rempli" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 model-value="Abonnement Swisscom"
                 label="Nom de la règle"
                 color="primary"
@@ -479,7 +502,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="text-field--page-suffixe" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 :model-value="1250.5"
                 aria-label="Solde initial"
                 type="number"
@@ -493,7 +516,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="text-field--page-erreur" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 model-value=""
                 aria-label="Nom du compte"
                 color="primary"
@@ -507,7 +530,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="text-field--page-erreur-sans-message" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 model-value=""
                 aria-label="Prime pour une franchise de 300 CHF"
                 placeholder="Prime"
@@ -522,7 +545,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="text-field--page-indice-persistant" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 model-value=""
                 label="Ligne d’en-tête"
                 hint="Numéro de ligne affiché. 0 = fichier sans en-tête. Vide = recherche automatique."
@@ -537,7 +560,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="text-field--page-compteur" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 model-value="Testament"
                 aria-label="Titre"
                 variant="outlined"
@@ -550,7 +573,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="text-field--page-desactive" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 model-value="UBS Switzerland AG"
                 aria-label="Banque"
                 color="primary"
@@ -563,7 +586,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="text-field--page-lecture-seule" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 model-value="JBSWY3DPEHPK3PXP"
                 aria-label="Clé secrète"
                 variant="outlined"
@@ -575,12 +598,12 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="text-field--page-texte-long" :width="320">
         <div class="su-page">
-            <v-text-field :model-value="LONG_TEXT" aria-label="Libellé" color="primary" variant="outlined" hide-details="auto" />
+            <AppTextField :model-value="LONG_TEXT" aria-label="Libellé" color="primary" variant="outlined" hide-details="auto" />
         </div>
     </BenchCase>
     <BenchCase id="text-field--page-recherche-remplie" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 model-value="Anna"
                 placeholder="Rechercher un ami"
                 aria-label="Rechercher un ami"
@@ -592,12 +615,12 @@ function envoyer(): void {
                 <template #prepend-inner>
                     <SearchIcon stroke-width="1.5" size="18" class="text-medium-emphasis" aria-hidden="true" />
                 </template>
-            </v-text-field>
+            </AppTextField>
         </div>
     </BenchCase>
     <BenchCase id="text-field--page-date" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 model-value="2026-12-15"
                 aria-label="Date du document"
                 type="date"
@@ -609,7 +632,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="text-field--page-compact" :width="320">
         <div class="su-page">
-            <v-text-field
+            <AppTextField
                 model-value="500"
                 type="number"
                 min="0"
@@ -623,9 +646,87 @@ function envoyer(): void {
         </div>
     </BenchCase>
 
+    <!-- ── v-text-field dans une modale (.app-modal-base.su-modal) ───────────────── -->
+    <BenchCase id="text-field--modale-compact-desactive" :width="320">
+        <div class="app-modal-base su-modal">
+            <AppTextField
+                model-value=""
+                color="primary"
+                variant="outlined"
+                density="compact"
+                hide-details
+                maxlength="100"
+                label="Enfant concerné"
+                placeholder="Prénom de l’enfant gardé"
+                disabled
+            />
+        </div>
+    </BenchCase>
+
+    <!-- ── formulaires du module Impôts (.tax-form__field : 42 px) ─────────────────── -->
+    <BenchCase id="text-field--tax-form-indice" :width="400">
+        <div class="su-page">
+            <div class="tax-form__field">
+                <AppTextField
+                    model-value=""
+                    aria-label="Acomptes déduits"
+                    inputmode="decimal"
+                    hint="Laissé vide : la somme des tranches payées saisies."
+                    persistent-hint
+                    color="primary"
+                    variant="outlined"
+                />
+            </div>
+        </div>
+    </BenchCase>
+    <BenchCase id="text-field--tax-form-verrouille" :width="400">
+        <div class="su-page">
+            <div class="tax-form__field">
+                <AppTextField
+                    model-value="🔒 Illisible"
+                    aria-label="Numéro de contribuable"
+                    variant="outlined"
+                    hide-details="auto"
+                    disabled
+                />
+            </div>
+        </div>
+    </BenchCase>
+    <BenchCase id="text-field--tax-form-placeholder" :width="400">
+        <div class="app-modal-base su-modal">
+            <div class="tax-form__field">
+                <AppTextField
+                    model-value=""
+                    aria-label="Nouveau montant"
+                    placeholder="Non déclaré"
+                    color="primary"
+                    variant="outlined"
+                    hide-details
+                />
+            </div>
+        </div>
+    </BenchCase>
+    <BenchCase id="textarea--tax-form" :width="400">
+        <div class="app-modal-base su-modal">
+            <div class="tax-form__field tax-form__field--wide">
+                <AppTextarea
+                    model-value=""
+                    aria-label="Motif"
+                    maxlength="500"
+                    placeholder="Ex. certificat de salaire rectifié par l’employeur"
+                    rows="3"
+                    auto-grow
+                    color="primary"
+                    variant="outlined"
+                    hide-details
+                />
+            </div>
+        </div>
+    </BenchCase>
+
     <!-- ── v-textarea ─────────────────────────────────────────────────────────── -->
     <BenchCase id="textarea--vide" :width="360" :value="notes">
-        <v-textarea
+        <AppTextarea
             v-model="notes.modele"
             aria-label="Notes"
             color="primary"
@@ -639,7 +740,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="textarea--rempli" :width="360">
-        <v-textarea
+        <AppTextarea
             model-value="Contrat signé le 3 mars."
             aria-label="Notes"
             color="primary"
@@ -651,7 +752,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="textarea--multiligne" :width="360">
-        <v-textarea
+        <AppTextarea
             :model-value="NOTES_MULTILIGNE"
             aria-label="Notes"
             color="primary"
@@ -663,7 +764,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="textarea--placeholder" :width="360">
-        <v-textarea
+        <AppTextarea
             model-value=""
             aria-label="Description"
             variant="outlined"
@@ -675,7 +776,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="textarea--erreur" :width="360">
-        <v-textarea
+        <AppTextarea
             model-value="Prêt accordé à Marc pour l’achat de son vélo."
             aria-label="Notes"
             color="primary"
@@ -689,7 +790,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="textarea--indice-compteur" :width="360">
-        <v-textarea
+        <AppTextarea
             model-value="Commencez par le classeur bleu du bureau, puis appelez Me Favre."
             aria-label="Introduction"
             variant="outlined"
@@ -704,7 +805,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="textarea--fixe" :width="360" :value="notesFixes">
-        <v-textarea
+        <AppTextarea
             v-model="notesFixes.modele"
             aria-label="Notes"
             color="primary"
@@ -717,7 +818,7 @@ function envoyer(): void {
         />
     </BenchCase>
     <BenchCase id="textarea--compteur-depasse" :width="360" :value="noteEchange">
-        <v-textarea
+        <AppTextarea
             v-model="noteEchange.modele"
             aria-label="Note"
             variant="outlined"
@@ -732,7 +833,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="textarea--page-vide" :width="360">
         <div class="su-page">
-            <v-textarea
+            <AppTextarea
                 model-value=""
                 aria-label="Notes"
                 color="primary"
@@ -746,7 +847,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="textarea--page-multiligne" :width="360">
         <div class="su-page">
-            <v-textarea
+            <AppTextarea
                 :model-value="NOTES_MULTILIGNE"
                 aria-label="Notes"
                 color="primary"
@@ -760,7 +861,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="textarea--page-erreur" :width="360">
         <div class="su-page">
-            <v-textarea
+            <AppTextarea
                 model-value=""
                 aria-label="Description"
                 color="primary"
@@ -775,7 +876,7 @@ function envoyer(): void {
     </BenchCase>
     <BenchCase id="textarea--page-indice-compteur" :width="360">
         <div class="su-page">
-            <v-textarea
+            <AppTextarea
                 model-value="Votre nom et votre adresse complète."
                 aria-label="Expéditeur"
                 variant="outlined"
@@ -794,8 +895,8 @@ function envoyer(): void {
     <!-- ── v-label au-dessus d'un champ (modales des réglages) ─────────────────────── -->
     <BenchCase id="label--champ-mot-de-passe" :width="360">
         <div class="app-modal-base su-modal">
-            <v-label class="mb-1 font-weight-medium">Nouveau mot de passe</v-label>
-            <v-text-field
+            <AppLabel class="mb-1 font-weight-medium">Nouveau mot de passe</AppLabel>
+            <AppTextField
                 model-value=""
                 color="primary"
                 variant="outlined"
@@ -805,8 +906,8 @@ function envoyer(): void {
                 hide-details
                 class="mb-2"
             />
-            <v-label class="mb-1 font-weight-medium">Phrase du coffre</v-label>
-            <v-text-field
+            <AppLabel class="mb-1 font-weight-medium">Phrase du coffre</AppLabel>
+            <AppTextField
                 model-value=""
                 color="primary"
                 variant="outlined"
@@ -820,12 +921,64 @@ function envoyer(): void {
         </div>
     </BenchCase>
 
-    <!-- ── authentification (.auth-shell) ─────────────────────────────────────── -->
+    <!-- ── site public : formulaire de contact (.front-wraper, sans hide-details) ─────────── -->
+    <BenchCase id="text-field--public-vide" :width="400">
+        <div class="front-wraper" style="min-height: 0; padding-top: 12px">
+            <AppTextField model-value="" label="Nom et prénom" variant="outlined" color="primary" autocomplete="name" maxlength="100" />
+        </div>
+    </BenchCase>
+    <BenchCase id="text-field--public-erreur" :width="400">
+        <div class="front-wraper" style="min-height: 0; padding-top: 12px">
+            <AppTextField
+                model-value="anna.muller@exemple"
+                label="Adresse e-mail"
+                type="email"
+                variant="outlined"
+                color="primary"
+                autocomplete="email"
+                error-messages="Indiquez une adresse e-mail valide."
+            />
+        </div>
+    </BenchCase>
+    <BenchCase id="textarea--public-compteur" :width="400" :value="messageContact">
+        <div class="front-wraper" style="min-height: 0; padding-top: 12px">
+            <AppTextarea
+                v-model="messageContact.modele"
+                label="Votre message"
+                variant="outlined"
+                color="primary"
+                rows="6"
+                auto-grow
+                :maxlength="CONTACT_MESSAGE_MAX"
+                :counter="CONTACT_MESSAGE_MAX"
+                :counter-value="() => (messageContact.modele ?? '').trim().length"
+                @update:model-value="noter(messageContact, 'update:modelValue', $event)"
+            />
+        </div>
+    </BenchCase>
+    <BenchCase id="textarea--public-erreur" :width="400">
+        <div class="front-wraper" style="min-height: 0; padding-top: 12px">
+            <AppTextarea
+                :model-value="MESSAGE_TROP_COURT"
+                label="Votre message"
+                variant="outlined"
+                color="primary"
+                rows="6"
+                auto-grow
+                :maxlength="CONTACT_MESSAGE_MAX"
+                :counter="CONTACT_MESSAGE_MAX"
+                :counter-value="() => MESSAGE_TROP_COURT.trim().length"
+                error-messages="Votre message doit compter au moins 10 caractères."
+            />
+        </div>
+    </BenchCase>
+
+    <!-- ── authentification (AuthShell : .front-wraper.auth-shell) ─────────────────────── -->
     <BenchCase id="text-field--auth-identifiant" :width="400">
-        <div class="auth-shell">
+        <div class="front-wraper auth-shell" style="min-height: 0">
             <div class="auth-field">
                 <label for="banc-auth-identifiant" class="auth-field__label">Nom d’utilisateur / Email</label>
-                <VTextField
+                <AppTextField
                     id="banc-auth-identifiant"
                     model-value=""
                     placeholder="Nom d’utilisateur ou e-mail"
@@ -838,12 +991,12 @@ function envoyer(): void {
         </div>
     </BenchCase>
     <BenchCase id="auth-password-field--vide" :width="400" :value="motDePasse">
-        <div class="auth-shell">
+        <div class="front-wraper auth-shell" style="min-height: 0">
             <AuthPasswordField :model-value="motDePasse.modele" label="Mot de passe" @update:model-value="majMotDePasse" />
         </div>
     </BenchCase>
     <BenchCase id="auth-password-field--rempli-indice" :width="400">
-        <div class="auth-shell">
+        <div class="front-wraper auth-shell" style="min-height: 0">
             <AuthPasswordField
                 model-value="Spendup-2026"
                 label="Mot de passe"
@@ -853,7 +1006,7 @@ function envoyer(): void {
         </div>
     </BenchCase>
     <BenchCase id="otp-digits-input--vide" :width="400" :value="otp">
-        <div class="auth-shell">
+        <div class="front-wraper auth-shell" style="min-height: 0">
             <p id="banc-otp-libelle" class="auth-field__label">Saisissez votre code à 6 chiffres</p>
             <OtpDigitsInput
                 v-model="otp.modele"
@@ -865,19 +1018,19 @@ function envoyer(): void {
         </div>
     </BenchCase>
     <BenchCase id="otp-digits-input--partiel" :width="400">
-        <div class="auth-shell">
+        <div class="front-wraper auth-shell" style="min-height: 0">
             <p id="banc-otp-partiel-libelle" class="auth-field__label">Saisissez votre code à 6 chiffres</p>
             <OtpDigitsInput model-value="482" labelledby="banc-otp-partiel-libelle" field-class="two-step-otp" />
         </div>
     </BenchCase>
     <BenchCase id="otp-digits-input--complet" :width="400">
-        <div class="auth-shell">
+        <div class="front-wraper auth-shell" style="min-height: 0">
             <p id="banc-otp-complet-libelle" class="auth-field__label">Saisissez votre code à 6 chiffres</p>
             <OtpDigitsInput model-value="482913" labelledby="banc-otp-complet-libelle" field-class="two-step-otp" />
         </div>
     </BenchCase>
     <BenchCase id="otp-digits-input--desactive" :width="400">
-        <div class="auth-shell">
+        <div class="front-wraper auth-shell" style="min-height: 0">
             <p id="banc-otp-desactive-libelle" class="auth-field__label">Code de confirmation</p>
             <OtpDigitsInput model-value="" labelledby="banc-otp-desactive-libelle" field-class="confirm-email-otp" disabled />
         </div>
@@ -885,22 +1038,22 @@ function envoyer(): void {
     <BenchCase id="otp-digits-input--modale" :width="400">
         <div class="app-modal-base su-modal">
             <div class="mb-4">
-                <v-label class="mb-2 font-weight-medium">Code d’authentification</v-label>
+                <AppLabel class="mb-2 font-weight-medium">Code d’authentification</AppLabel>
                 <OtpDigitsInput model-value="73" />
             </div>
         </div>
     </BenchCase>
     <BenchCase id="form--validation" :width="400" :value="formulaire">
-        <div class="auth-shell">
+        <div class="front-wraper auth-shell" style="min-height: 0">
             <div class="auth-form">
-                <v-form
+                <AppForm
                     v-model="formulaire.valide"
                     @update:model-value="noter(formulaire, 'update:modelValue', $event)"
                     @submit.prevent="envoyer"
                 >
                     <div class="auth-field">
                         <label for="banc-form-identifiant" class="auth-field__label">Nom d’utilisateur / Email</label>
-                        <VTextField
+                        <AppTextField
                             id="banc-form-identifiant"
                             v-model="formulaire.identifiant"
                             :rules="reglesIdentifiant"
@@ -918,7 +1071,7 @@ function envoyer(): void {
                         autocomplete="new-password"
                     />
                     <button type="submit" class="su-btn su-btn--ink auth-submit">Créer un compte</button>
-                </v-form>
+                </AppForm>
             </div>
         </div>
     </BenchCase>
@@ -934,9 +1087,24 @@ function envoyer(): void {
             />
         </div>
     </BenchCase>
-    <BenchCase id="amount-range-fields--rempli" :width="320">
-        <div class="su-menu pa-3">
-            <AppAmountRangeFields min="50" max="1200.50" />
-        </div>
+    <!-- Vrai menu de filtre (récurrences) : contenu téléporté, capturé ouvert par les tests (snap de la page). -->
+    <BenchCase id="amount-range-fields--menu" :width="320" :value="montantsMenu">
+        <AppDropdownFilter
+            label="Montant"
+            :icon="CoinIcon"
+            :min-width="320"
+            :count="[montantsMenu.min, montantsMenu.max].filter(Boolean).length"
+            :reset-disabled="!montantsMenu.min && !montantsMenu.max"
+            @reset="reinitialiserMontants"
+        >
+            <div class="pa-3">
+                <AppAmountRangeFields
+                    v-model:min="montantsMenu.min"
+                    v-model:max="montantsMenu.max"
+                    @update:min="noter(montantsMenu, 'update:min', $event)"
+                    @update:max="noter(montantsMenu, 'update:max', $event)"
+                />
+            </div>
+        </AppDropdownFilter>
     </BenchCase>
 </template>

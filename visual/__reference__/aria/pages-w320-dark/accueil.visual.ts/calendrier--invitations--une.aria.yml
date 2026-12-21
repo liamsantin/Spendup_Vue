@@ -1,0 +1,161 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Calendrier" [level=1]
+  - navigation "Vue du calendrier":
+    - button "Jour"
+    - button "Semaine"
+    - button "Mois"
+    - button "Agenda" [pressed]
+    - button "Année"
+  - alert:
+    - paragraph: Vous avez une invitation
+    - list:
+      - listitem:
+        - strong: Anniversaire de Marc
+        - text: /\d+ déc\. \d+, \d+:\d+ · de Marc Engel « Apéro puis souper, on compte sur toi ! »/
+        - button "Accepter"
+        - button "Refuser"
+        - button "Voir →"
+  - button "Période précédente":
+    - img
+  - heading /\d+ déc\. \d+ – \d+ janv\. \d+/ [level=2]
+  - button "Période suivante":
+    - img
+  - button "Aujourd’hui"
+  - button "Filtres":
+    - img
+    - text: ""
+  - button "Réglages du calendrier"
+  - button "Nouvel événement"
+  - region /\d+ déc\. \d+ – \d+ janv\. \d+/:
+    - list:
+      - listitem:
+        - text: /\d+ mer\. · déc\. \d+/
+        - list:
+          - listitem:
+            - button /Cours de natation \d+:\d+ – \d+:\d+/
+      - listitem:
+        - text: /\d+ dim\. · déc\. \d+/
+        - list:
+          - listitem:
+            - button "Week-end au Tessin Journée entière"
+      - listitem:
+        - text: /\d+ lun\. · déc\. \d+/
+        - list:
+          - listitem:
+            - button "Week-end au Tessin Journée entière"
+      - listitem:
+        - text: /\d+ mar\. · déc\. \d+/
+        - list:
+          - listitem:
+            - button "Week-end au Tessin Journée entière"
+      - listitem:
+        - text: /\d+ mer\. · déc\. \d+/
+        - list:
+          - listitem:
+            - button /Cours de natation \d+:\d+ – \d+:\d+/
+      - listitem:
+        - text: /\d+ mer\. · déc\. \d+/
+        - list:
+          - listitem:
+            - button /Cours de natation \d+:\d+ – \d+:\d+/
+      - listitem:
+        - text: /\d+ jeu\. · déc\. \d+/
+        - list:
+          - listitem:
+            - button "Échéance du contrat Assurance maladie (LAMal) Journée entière · Contrats et assurances"
+      - listitem:
+        - text: /1 ven\. · janv\. \d+/
+        - list:
+          - listitem:
+            - button /Salaire janvier Journée entière · Revenu récurrent \+6’\d+\.\d+ CHF/
+            - button "Ajouter une note, un rappel ou des invités"
+      - listitem:
+        - text: /2 sam\. · janv\. \d+/
+        - list:
+          - listitem:
+            - button /Loyer Journée entière · Dépense récurrente −1’\d+\.\d+ CHF/
+            - button "Ajouter une note, un rappel ou des invités"
+      - listitem:
+        - text: /5 mar\. · janv\. \d+/
+        - list:
+          - listitem:
+            - button /Migros Journée entière · Dépense récurrente −\d+\.\d+ CHF/
+            - button "Ajouter une note, un rappel ou des invités"
+      - listitem:
+        - text: /6 mer\. · janv\. \d+/
+        - list:
+          - listitem:
+            - button /Cours de natation \d+:\d+ – \d+:\d+/
+      - listitem:
+        - text: /\d+ dim\. · janv\. \d+/
+        - list:
+          - listitem:
+            - button /Restaurant Journée entière · Dépense récurrente −\d+\.\d+ CHF/
+            - button "Ajouter une note, un rappel ou des invités"
+      - listitem:
+        - text: /\d+ mar\. · janv\. \d+/
+        - list:
+          - listitem:
+            - button /Versement vacances Journée entière · Objectif d’épargne −\d+\.\d+ CHF/
+      - listitem:
+        - text: /\d+ mer\. · janv\. \d+/
+        - list:
+          - listitem:
+            - button /Cours de natation \d+:\d+ – \d+:\d+/
+    - button "Afficher la suite"
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

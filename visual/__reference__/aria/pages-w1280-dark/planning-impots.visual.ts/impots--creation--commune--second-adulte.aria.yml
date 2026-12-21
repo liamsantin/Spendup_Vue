@@ -1,0 +1,126 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification" [expanded]
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+      - list:
+        - listitem:
+          - link "Budgets":
+            - /url: /app/planning/budgets
+        - listitem:
+          - link "Objectifs":
+            - /url: /app/planning/objectifs
+        - listitem:
+          - link "Prévisions":
+            - /url: /app/planning/previsions
+        - listitem:
+          - link "Impôts":
+            - /url: /app/planning/impots
+        - listitem:
+          - link "Dossier pour mes proches":
+            - /url: /app/planning/dossier-proches
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Impôts" [level=1]
+  - button "Importer une déclaration existante":
+    - img
+    - text: ""
+  - button "Nouvelle déclaration":
+    - img
+    - text: ""
+  - paragraph: Brouillon à recopier dans la déclaration cantonale. Seuls les montants que vous saisissez y entrent.
+  - article:
+    - paragraph: VD
+    - button "Plus d’actions":
+      - img
+    - heading /\d+/ [level=3]:
+      - button /\d+/
+    - paragraph: En cours
+    - img /4 cases remplies sur \d+/
+    - text: /4 cases remplies sur \d+ \d+%/
+- status
+- alert
+- dialog "Nouvelle déclaration":
+  - heading "Nouvelle déclaration" [level=2]
+  - text: Choisissez l’année et le canton, puis indiquez qui déclare. Tout reste modifiable ensuite.
+  - button "Fermer"
+  - separator
+  - text: Nom
+  - textbox "Nom":
+    - /placeholder: "Par exemple : canton, conjoint, simulation"
+  - text: Année
+  - spinbutton "Année": /\d+/
+  - text: Canton Canton
+  - combobox "Canton": Vaud
+  - text: Déclaration commune
+  - checkbox "Déclaration commune" [checked]
+  - paragraph: Un autre adulte du foyer doit accepter. Avant cela, ses comptes ne sont pas lus.
+  - text: Second adulte
+  - combobox "Second adulte" [expanded]
+  - heading "Personne 1" [level=3]
+  - text: Nom
+  - textbox "Nom"
+  - text: Prénom
+  - textbox "Prénom"
+  - text: Commune
+  - textbox "Commune"
+  - text: Profession
+  - textbox "Profession"
+  - separator
+  - button "Annuler"
+  - button "Créer" [disabled]
+- listbox "Second adulte":
+  - option "marc"
+  - option "chloe"

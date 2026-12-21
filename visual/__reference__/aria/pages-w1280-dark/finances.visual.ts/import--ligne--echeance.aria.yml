@@ -1,0 +1,304 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances" [expanded]
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+      - list:
+        - listitem:
+          - link "Mon mois":
+            - /url: /app/finances/mois
+        - listitem:
+          - link "Transactions":
+            - /url: /app/finances/transactions
+        - listitem:
+          - link "Comptes":
+            - /url: /app/finances/comptes
+        - listitem:
+          - link "Moyens de paiement":
+            - /url: /app/finances/moyens-de-paiement
+        - listitem:
+          - link "Banques":
+            - /url: /app/finances/banques
+        - listitem:
+          - link "Import":
+            - /url: /app/finances/imports
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs. Un relevé importé est lu dans votre navigateur et n’est jamais envoyé à nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "releve-exemple.csv" [level=1]
+  - link "Imports":
+    - /url: /app/finances/imports
+    - img
+    - text: ""
+  - navigation "Lignes":
+    - button /Tout \d+/
+    - button "À valider 1"
+    - button "Erreurs"
+    - button "Ignorées"
+  - text: /En revue Compte courant · du \d+ nov\. \d+ au \d+ déc\. \d+ · expire le \d+ janv\. \d+/
+  - button "Enregistrer comme modèle":
+    - img
+    - text: ""
+  - button "Abandonner":
+    - img
+    - text: ""
+  - button "Supprimer":
+    - img
+  - button "Trier"
+  - button "Actions groupées"
+  - img
+  - searchbox "Rechercher un libellé"
+  - text: /\d+ lignes/
+  - button "Colonnes":
+    - img
+    - text: ""
+  - button "Valider l’import":
+    - img
+    - text: ""
+  - region "Imports":
+    - table "Imports":
+      - caption: Imports
+      - rowgroup:
+        - row "Ligne Date Libellé Catégorie Tiers Montant Statut Actions":
+          - columnheader "Ligne":
+            - button "Ligne"
+          - columnheader "Date":
+            - button "Date"
+          - columnheader "Libellé"
+          - columnheader "Catégorie"
+          - columnheader "Tiers"
+          - columnheader "Montant":
+            - button "Montant"
+          - columnheader "Statut":
+            - button "Statut"
+          - columnheader "Actions"
+      - rowgroup:
+        - row /4 \d+ nov\. \d+ MIGROS LAUSANNE — Migros −\d+\.\d+ CHF Validée Ignorer Corriger/:
+          - cell "4"
+          - cell /\d+ nov\. \d+/
+          - cell "MIGROS LAUSANNE"
+          - cell "—"
+          - cell "Migros"
+          - cell /−\d+\.\d+ CHF/
+          - cell "Validée"
+          - cell "Ignorer Corriger":
+            - button "Ignorer":
+              - img
+            - button "Corriger":
+              - img
+        - row /5 \d+ nov\. \d+ CFF Catégorie suggérée Transports publics — Carte UBS −\d+\.\d+ CHF Validée Ignorer Corriger/:
+          - cell "5"
+          - cell /\d+ nov\. \d+/
+          - cell "CFF Catégorie suggérée"
+          - cell "Transports publics"
+          - cell "— Carte UBS"
+          - cell /−\d+\.\d+ CHF/
+          - cell "Validée"
+          - cell "Ignorer Corriger":
+            - button "Ignorer":
+              - img
+            - button "Corriger":
+              - img
+        - row /6 1 déc\. \d+ Restaurant Catégorie suggérée Restaurants — Carte UBS −\d+\.\d+ CHF Validée Ignorer Corriger/:
+          - cell "6"
+          - cell /1 déc\. \d+/
+          - cell "Restaurant Catégorie suggérée"
+          - cell "Restaurants"
+          - cell "— Carte UBS"
+          - cell /−\d+\.\d+ CHF/
+          - cell "Validée"
+          - cell "Ignorer Corriger":
+            - button "Ignorer":
+              - img
+            - button "Corriger":
+              - img
+        - row /7 3 déc\. \d+ Swisscom Mobile — — −\d+\.\d+ CHF Validée Ignorer Corriger/:
+          - cell "7"
+          - cell /3 déc\. \d+/
+          - cell "Swisscom Mobile"
+          - cell "—"
+          - cell "—"
+          - cell /−\d+\.\d+ CHF/
+          - cell "Validée"
+          - cell "Ignorer Corriger":
+            - button "Ignorer":
+              - img
+            - button "Corriger":
+              - img
+        - row /8 5 déc\. \d+ Remboursement Camille — — \+\d+\.\d+ CHF Validée Ignorer Corriger/:
+          - cell "8"
+          - cell /5 déc\. \d+/
+          - cell "Remboursement Camille"
+          - cell "—"
+          - cell "—"
+          - cell /\+\d+\.\d+ CHF/
+          - cell "Validée"
+          - cell "Ignorer Corriger":
+            - button "Ignorer":
+              - img
+            - button "Corriger":
+              - img
+        - row /9 6 déc\. \d+ Pharmacie du Marché — — −\d+\.\d+ CHF Validée Ignorer Corriger/:
+          - cell "9"
+          - cell /6 déc\. \d+/
+          - cell "Pharmacie du Marché"
+          - cell "—"
+          - cell "—"
+          - cell /−\d+\.\d+ CHF/
+          - cell "Validée"
+          - cell "Ignorer Corriger":
+            - button "Ignorer":
+              - img
+            - button "Corriger":
+              - img
+        - row /\d+ 8 déc\. \d+ Café de la Gare — — −\d+\.\d+ CHF Validée Ignorer Corriger/:
+          - cell /\d+/
+          - cell /8 déc\. \d+/
+          - cell "Café de la Gare"
+          - cell "—"
+          - cell "—"
+          - cell /−\d+\.\d+ CHF/
+          - cell "Validée"
+          - cell "Ignorer Corriger":
+            - button "Ignorer":
+              - img
+            - button "Corriger":
+              - img
+        - row /\d+ 8 déc\. \d+ Café de la Gare Identique à la ligne \d+ — — −\d+\.\d+ CHF À valider Valider Ignorer Corriger/:
+          - cell /\d+/
+          - cell /8 déc\. \d+/
+          - cell /Café de la Gare Identique à la ligne \d+/
+          - cell "—"
+          - cell "—"
+          - cell /−\d+\.\d+ CHF/
+          - cell "À valider"
+          - cell "Valider Ignorer Corriger":
+            - button "Valider":
+              - img
+            - button "Ignorer":
+              - img
+            - button "Corriger":
+              - img
+        - row /\d+ \d+ déc\. \d+ MIGROS LAUSANNE — Migros −\d+\.\d+ CHF Validée Ignorer Corriger/:
+          - cell /\d+/
+          - cell /\d+ déc\. \d+/
+          - cell "MIGROS LAUSANNE"
+          - cell "—"
+          - cell "Migros"
+          - cell /−\d+\.\d+ CHF/
+          - cell "Validée"
+          - cell "Ignorer Corriger":
+            - button "Ignorer":
+              - img
+            - button "Corriger":
+              - img
+        - row /\d+ \d+ déc\. \d+ Librairie Payot — — −\d+\.\d+ CHF Validée Ignorer Corriger/:
+          - cell /\d+/
+          - cell /\d+ déc\. \d+/
+          - cell "Librairie Payot"
+          - cell "—"
+          - cell "—"
+          - cell /−\d+\.\d+ CHF/
+          - cell "Validée"
+          - cell "Ignorer Corriger":
+            - button "Ignorer":
+              - img
+            - button "Corriger":
+              - img
+        - row /\d+ \d+ déc\. \d+ Coop Pronto — — −\d+\.\d+ CHF Validée Ignorer Corriger/:
+          - cell /\d+/
+          - cell /\d+ déc\. \d+/
+          - cell "Coop Pronto"
+          - cell "—"
+          - cell "—"
+          - cell /−\d+\.\d+ CHF/
+          - cell "Validée"
+          - cell "Ignorer Corriger":
+            - button "Ignorer":
+              - img
+            - button "Corriger":
+              - img
+- status
+- alert
+- dialog /Ligne \d+/:
+  - heading /Ligne \d+/ [level=2]
+  - text: À valider
+  - button "Fermer"
+  - separator
+  - alert: /Identique à la ligne \d+ du fichier\. Ce sont souvent deux vraies opérations\./
+  - combobox "Date d’opération *": /8 déc\. \d+/
+  - img
+  - text: Date d’opération * Date de valeur
+  - combobox "Date de valeur"
+  - img
+  - textbox "Libellé *": Café de la Gare
+  - text: Libellé *
+  - textbox "Montant *": /-\d+\.\d+/
+  - text: Montant *
+  - alert: Négatif = dépense, positif = revenu (CHF).
+  - text: Catégorie
+  - combobox "Catégorie": Aucune catégorie
+  - button "Tiers":
+    - text: Aucune
+    - img
+  - text: Moyen de paiement
+  - combobox "Moyen de paiement": Aucun moyen de paiement
+  - text: Échéance récurrente
+  - combobox "Échéance récurrente" [expanded]: Aucune échéance
+  - separator
+  - button "Ignorer"
+  - button "Annuler"
+  - button "Valider quand même"
+- listbox "Échéance récurrente":
+  - option "Aucune échéance" [selected]

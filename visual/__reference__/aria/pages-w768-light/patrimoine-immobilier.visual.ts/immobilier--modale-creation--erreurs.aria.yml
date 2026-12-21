@@ -1,0 +1,164 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine" [expanded]
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/patrimoine
+        - listitem:
+          - link "Actifs":
+            - /url: /app/patrimoine/actifs
+        - listitem:
+          - link "Placements":
+            - /url: /app/patrimoine/placements
+        - listitem:
+          - link "Immobilier":
+            - /url: /app/patrimoine/immobilier
+        - listitem:
+          - link "Dettes":
+            - /url: /app/patrimoine/dettes
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Immobilier" [level=1]
+  - navigation "État des biens":
+    - button "Actifs"
+    - button "Cédés"
+  - img
+  - searchbox "Rechercher un bien, une ville, une adresse"
+  - button "Ajouter un bien":
+    - img
+    - text: ""
+  - list:
+    - listitem:
+      - button /Appartement Lausanne Avenue de Cour \d+ · \d+ Lausanne Appartement \d+ m² habitables · \d+,\d+ pièces \d+’\d+\.\d+ CHF/
+- status
+- alert
+- dialog "Nouvel actif":
+  - heading "Nouvel actif" [level=2]
+  - text: Valeur estimée, acquisition et détails selon le type.
+  - button "Fermer"
+  - separator
+  - region "Nouvel actif":
+    - checkbox "Commun au foyer « Famille Démo »"
+    - text: Commun au foyer « Famille Démo »
+    - paragraph: Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.
+    - text: Nom *
+    - textbox "Nom *"
+    - alert: Le nom est obligatoire.
+    - text: Type * Type
+    - combobox "Type" [disabled]: Immobilier
+    - text: Valeur estimée
+    - textbox "Valeur estimée"
+    - text: CHF
+    - paragraph: Une valorisation datée d’aujourd’hui est enregistrée avec cette valeur.
+    - text: Devise Devise
+    - combobox "Devise": CHF
+    - paragraph: "Par défaut : CHF. La devise ne pourra plus être modifiée."
+    - paragraph: Immobilier
+    - text: Type de bien * Type de bien
+    - combobox "Type de bien": Appartement
+    - text: Adresse
+    - textbox "Adresse"
+    - text: Complément d’adresse
+    - textbox "Complément d’adresse"
+    - text: NPA
+    - textbox "NPA"
+    - text: Localité
+    - textbox "Localité"
+    - text: Pays
+    - textbox "Pays": CH
+    - paragraph: Code pays à 2 lettres (ex. CH).
+    - text: Surface habitable (m²)
+    - textbox "Surface habitable (m²)"
+    - text: m² Surface du terrain (m²)
+    - textbox "Surface du terrain (m²)"
+    - text: m² Pièces
+    - textbox "Pièces"
+    - text: Chambres
+    - spinbutton "Chambres"
+    - text: Salles d’eau
+    - spinbutton "Salles d’eau"
+    - text: Étage
+    - spinbutton "Étage"
+    - text: Année de construction
+    - spinbutton "Année de construction"
+    - text: Année de rénovation
+    - spinbutton "Année de rénovation"
+    - text: Ascenseur
+    - checkbox "Ascenseur"
+    - text: Balcon
+    - checkbox "Balcon"
+    - text: Cave
+    - checkbox "Cave"
+    - text: Garage
+    - checkbox "Garage"
+    - text: Valeur fiscale
+    - spinbutton "Valeur fiscale"
+    - text: CHF
+    - paragraph: Information seulement, jamais comptée dans le patrimoine.
+    - text: Date d’acquisition Date d’acquisition
+    - combobox "Date d’acquisition"
+    - img
+    - text: Prix d’acquisition
+    - spinbutton "Prix d’acquisition"
+    - text: CHF Description
+    - textbox "Description"
+    - text: Notes
+    - textbox "Notes"
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

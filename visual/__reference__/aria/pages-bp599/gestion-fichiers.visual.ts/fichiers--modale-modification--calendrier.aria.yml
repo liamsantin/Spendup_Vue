@@ -1,0 +1,168 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels" [expanded]
+        - list:
+          - listitem:
+            - link "Catégories":
+              - /url: /app/gestion/categories
+          - listitem:
+            - link "Tiers":
+              - /url: /app/gestion/tiers
+          - listitem:
+            - link "Tags":
+              - /url: /app/gestion/tags
+          - listitem:
+            - link "Règles":
+              - /url: /app/gestion/regles
+          - listitem:
+            - link "Fichiers":
+              - /url: /app/gestion/files
+          - listitem:
+            - link "Contrats":
+              - /url: /app/gestion/contrats
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Fichiers" [level=1]
+  - button "Trier"
+  - group "Dossier":
+    - button "Mes fichiers" [pressed]
+    - button "Foyer"
+  - button "Rechercher":
+    - img
+  - button "Exporter":
+    - img
+  - button "Ajouter un fichier":
+    - img
+  - paragraph: Déposer le fichier ici
+  - paragraph: /Un fichier à la fois, \d+ Mo maximum\./
+  - button "Ajouter un fichier"
+  - paragraph: Le texte de ce scan ou de cette photo n'a pas encore été lu.
+  - button "Lire le texte"
+  - button "Ignorer →"
+  - paragraph: Lu sur votre appareil ; rien n'est envoyé. Le texte est gardé sur cet appareil pour la recherche, jusqu'à la déconnexion.
+  - text: /0\.0 Mo \/ \d+ Mo 1 document · 1 fichier unique/
+  - progressbar /0\.0 Mo \/ \d+ Mo/
+  - button "Lire les scans et photos (1) →"
+  - paragraph: facture-electricite.jpg
+  - paragraph: /JPG · \d+ o · ajouté le \d+ déc\. \d+/
+  - button "Aperçu":
+    - img
+  - button "Télécharger":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status: Envoi de facture-electricite.jpg… 0 %
+- alert
+- dialog "Modifier le fichier":
+  - heading "Modifier le fichier" [level=2]
+  - text: Ces informations n’apparaissent que dans Spend.Up.
+  - button "Fermer"
+  - separator
+  - text: Nom
+  - textbox "Nom":
+    - /placeholder: Nom du fichier
+    - text: Facture électricité novembre.jpg
+  - text: Date du document
+  - combobox "Date du document" [expanded]
+  - img
+  - text: Description
+  - textbox "Description":
+    - /placeholder: Notes, contexte, référence…
+    - text: Romande Energie, relevé de novembre
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"
+- dialog "Date du document":
+  - text: Sélectionner une date Entrer une date
+  - button "Mois précédent"
+  - button "Sélectionner un mois, déc."
+  - button "Mois suivant"
+  - button "Année précédente"
+  - button /Sélectionner une année, \d+/
+  - button "Année suivante"
+  - text: L M M J V S D
+  - button /mardi, 1 décembre \d+/
+  - button /mercredi, 2 décembre \d+/
+  - button /jeudi, 3 décembre \d+/
+  - button /vendredi, 4 décembre \d+/
+  - button /samedi, 5 décembre \d+/
+  - button /dimanche, 6 décembre \d+/
+  - button /lundi, 7 décembre \d+/
+  - button /mardi, 8 décembre \d+/
+  - button /mercredi, 9 décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /Aujourd'hui, mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/
+  - button /vendredi, \d+ décembre \d+/
+  - button /samedi, \d+ décembre \d+/
+  - button /dimanche, \d+ décembre \d+/
+  - button /lundi, \d+ décembre \d+/
+  - button /mardi, \d+ décembre \d+/
+  - button /mercredi, \d+ décembre \d+/
+  - button /jeudi, \d+ décembre \d+/

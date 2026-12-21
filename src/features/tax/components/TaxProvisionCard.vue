@@ -15,6 +15,7 @@ import { hasProvision, paidShare, taxProvisionApi, type TaxProvision } from '@/f
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
 import type { ExchangeToolLine } from '@/features/exchanges/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 /** `shareable` : bouton « Envoyer à un ami » (roadmap Échanges, phase 8), sur la page Provision seulement. */
 const props = withDefaults(defineProps<{ showHead?: boolean; shareable?: boolean }>(), { showHead: true, shareable: false });
@@ -141,7 +142,7 @@ onMounted(() => void load());
             <form v-if="!withDecision" class="provision__form" @submit.prevent="submit">
                 <label for="tax-provision-reference" class="su-field__label">{{ t('taxProvision.referenceLabel') }}</label>
                 <div class="provision__row">
-                    <v-text-field
+                    <AppTextField
                         id="tax-provision-reference"
                         v-model="draft"
                         inputmode="decimal"

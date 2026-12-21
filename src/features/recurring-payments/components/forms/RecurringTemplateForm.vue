@@ -35,6 +35,9 @@ import TierPicker from '@/features/tiers/components/forms/TierPicker.vue';
 import { formatCalendarDate } from '@/features/contracts/format';
 import { contractDetailPath } from '@/features/contracts/paths';
 import type { Contract } from '@/features/contracts/types';
+import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -259,7 +262,7 @@ function openPaymentMethodCreate(name: string) {
         <div v-if="showTemplate" class="recurring-form__row">
             <label class="recurring-form__label" for="rec-form-name">{{ t('recurrencesPage.form.fields.name') }} *</label>
             <div class="recurring-form__field">
-                <v-text-field
+                <AppTextField
                     id="rec-form-name"
                     v-model="form.name"
                     color="primary"
@@ -327,7 +330,7 @@ function openPaymentMethodCreate(name: string) {
         <div v-if="showTemplate && showPaymentDay" class="recurring-form__row">
             <label class="recurring-form__label" for="rec-form-payment-day">{{ t('recurrencesPage.form.fields.paymentDay') }}</label>
             <div class="recurring-form__field">
-                <v-text-field
+                <AppTextField
                     id="rec-form-payment-day"
                     :model-value="form.paymentDay"
                     color="primary"
@@ -344,7 +347,7 @@ function openPaymentMethodCreate(name: string) {
         <div v-if="showTemplate" class="recurring-form__row">
             <label class="recurring-form__label" for="rec-form-amount">{{ t('recurrencesPage.form.fields.plannedAmount') }} *</label>
             <div class="recurring-form__field">
-                <v-text-field
+                <AppTextField
                     id="rec-form-amount"
                     :model-value="form.plannedAmount"
                     color="primary"
@@ -381,7 +384,7 @@ function openPaymentMethodCreate(name: string) {
                     :error="!!fieldErrors.endDate"
                     :error-messages="fieldErrors.endDate || undefined"
                 />
-                <v-checkbox
+                <AppCheckboxField
                     v-if="isExpense"
                     v-model="oneOffModel"
                     color="primary"
@@ -397,7 +400,7 @@ function openPaymentMethodCreate(name: string) {
                 t('recurrencesPage.form.fields.paymentReference')
             }}</label>
             <div class="recurring-form__field">
-                <v-text-field
+                <AppTextField
                     :id="`${fieldId}-reference`"
                     v-model="form.paymentReference"
                     color="primary"
@@ -421,7 +424,7 @@ function openPaymentMethodCreate(name: string) {
                         :max="form.endDate || undefined"
                         :label="t('recurrencesPage.form.priceFrom')"
                     />
-                    <v-text-field
+                    <AppTextField
                         :model-value="row.amount"
                         color="primary"
                         variant="outlined"
@@ -473,7 +476,7 @@ function openPaymentMethodCreate(name: string) {
                     t('recurrencesPage.form.insurance.grossPremium')
                 }}</label>
                 <div class="recurring-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="rec-form-insurance-gross"
                         v-model="form.insuranceGrossPremium"
                         color="primary"
@@ -491,7 +494,7 @@ function openPaymentMethodCreate(name: string) {
                     t('recurrencesPage.form.insurance.premiumSubsidy')
                 }}</label>
                 <div class="recurring-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="rec-form-insurance-subsidy"
                         v-model="form.insurancePremiumSubsidy"
                         color="primary"
@@ -509,7 +512,7 @@ function openPaymentMethodCreate(name: string) {
                     t('recurrencesPage.form.insurance.franchise')
                 }}</label>
                 <div class="recurring-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="rec-form-insurance-franchise"
                         v-model="form.insuranceFranchise"
                         color="primary"
@@ -542,7 +545,7 @@ function openPaymentMethodCreate(name: string) {
                     t('recurrencesPage.form.insurance.policyNumber')
                 }}</label>
                 <div class="recurring-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="rec-form-insurance-policy"
                         v-model="form.insurancePolicyNumber"
                         color="primary"
@@ -619,7 +622,7 @@ function openPaymentMethodCreate(name: string) {
         <div v-if="showClassification" class="recurring-form__row">
             <label class="recurring-form__label" for="rec-form-notes">{{ t('recurrencesPage.form.fields.notes') }}</label>
             <div class="recurring-form__field">
-                <v-textarea
+                <AppTextarea
                     id="rec-form-notes"
                     v-model="form.notes"
                     color="primary"

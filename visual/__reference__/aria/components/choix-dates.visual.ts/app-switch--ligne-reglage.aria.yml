@@ -1,0 +1,3 @@
+- text: Afficher les centimes
+- paragraph: Sinon, les montants affichés sont arrondis à l’unité (la saisie et les exports gardent les centimes).
+- checkbox "Afficher les centimes" [checked]

@@ -1,0 +1,4 @@
+- text: "#"
+- textbox "RRGGBB": 10B981
+- button "Couleur":
+  - img

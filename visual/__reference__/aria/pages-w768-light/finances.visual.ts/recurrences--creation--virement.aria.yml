@@ -1,0 +1,234 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences" [expanded]
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/finances/recurrences
+        - listitem:
+          - link "Charges":
+            - /url: /app/finances/recurrences/charges
+        - listitem:
+          - link "Revenus":
+            - /url: /app/finances/recurrences/revenus
+        - listitem:
+          - link "Échéances":
+            - /url: /app/finances/recurrences/echeances
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Charges" [level=1]
+  - navigation "Vues des récurrences":
+    - link "Vue d’ensemble":
+      - /url: /app/finances/recurrences
+    - link "Charges":
+      - /url: /app/finances/recurrences/charges
+    - link "Revenus":
+      - /url: /app/finances/recurrences/revenus
+    - link "Échéances":
+      - /url: /app/finances/recurrences/echeances
+  - paragraph: 7 récurrences actives · 1 échéance en décembre
+  - button "Trier"
+  - button "Montant"
+  - button "Compte"
+  - checkbox "Actif"
+  - text: Actif
+  - button "Rechercher":
+    - img
+  - text: 7 récurrences
+  - button "Exporter":
+    - img
+    - text: ""
+  - button "Suggestions":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+    - img
+  - region "Charges fixes":
+    - heading "Charges fixes" [level=2]
+    - text: /−4’\d+\.\d+ CHF/
+    - paragraph:
+      - button "Assurance maladie"
+    - paragraph: Assurance · Compte courant
+    - text: /Mensuel · le 1 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+    - paragraph:
+      - button "Loyer"
+    - paragraph: Loyer · Compte courant Maison
+    - text: /Mensuel · le 2 · Prochaine \d+\.\d+ −1’\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+    - paragraph:
+      - button "Décompte de charges"
+    - paragraph: Loyer · Compte courant Maison
+    - text: /Mensuel · le 4 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+    - paragraph:
+      - button "Acompte d’impôts"
+    - paragraph: Impôt · Compte courant
+    - text: /Trimestriel · le \d+ · Prochaine \d+\.\d+ −2’\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+  - region "Abonnements":
+    - heading "Abonnements" [level=2]
+    - text: /−\d+\.\d+ CHF/
+    - paragraph:
+      - button "Swisscom"
+    - paragraph: Abonnement · Compte courant
+    - text: /Mensuel · le \d+ · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+    - paragraph:
+      - button "Abonnement CFF"
+    - paragraph: Abonnement · Compte courant
+    - text: /Mensuel · le 8 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+    - paragraph:
+      - button "Netflix"
+    - paragraph: Abonnement · Compte courant
+    - text: /Mensuel · le \d+ · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - button "Modifier":
+      - img
+    - button "Supprimer":
+      - img
+  - complementary:
+    - heading "Par mois" [level=2]
+    - term: Charges fixes / mois
+    - definition: /3’\d+\.\d+ CHF/
+    - term: Abonnements / mois
+    - definition: /\d+\.\d+ CHF/
+    - paragraph: Équivalent mensuel des récurrences actives
+    - heading "À surveiller" [level=2]
+    - term: 3 abonnements / an
+    - definition: /3’\d+\.\d+ CHF/
+    - paragraph: Rien à signaler.
+    - heading "Prochaines échéances" [level=2]
+    - list:
+      - listitem:
+        - button /\d+\.\d+ Swisscom −\d+\.\d+ CHF/
+      - listitem:
+        - button /\d+\.\d+ Assurance maladie −\d+\.\d+ CHF/
+      - listitem:
+        - button /\d+\.\d+ Loyer −1’\d+\.\d+ CHF/
+      - listitem:
+        - button /\d+\.\d+ Décompte de charges −\d+\.\d+ CHF/
+      - listitem:
+        - button /\d+\.\d+ Abonnement CFF −\d+\.\d+ CHF/
+    - link "Toutes les échéances →":
+      - /url: /app/finances/recurrences/echeances
+- status
+- alert
+- dialog "Nouvelle charge récurrente":
+  - heading "Nouvelle charge récurrente" [level=2]
+  - text: Les échéances sont générées par le serveur. Confirmez-les ensuite.
+  - button "Fermer"
+  - separator
+  - navigation "Nouvelle charge récurrente":
+    - button "Récurrence"
+    - button "Classification"
+  - button "Lire une facture"
+  - button "Photographier le document →"
+  - text: "Photo, PDF ou capture : lu sur votre appareil, rien n’est envoyé."
+  - checkbox "Commun au foyer « Famille Démo »"
+  - text: Commun au foyer « Famille Démo »
+  - paragraph: Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.
+  - text: Actif
+  - checkbox "Actif" [checked]
+  - text: Compte * Compte
+  - combobox "Compte": Compte courant
+  - text: Compte crédité *
+  - combobox "Compte crédité"
+  - text: Un autre de tes comptes, dans la même devise. Chaque échéance confirmée crée un virement ; il ne compte pas comme une dépense. Nom *
+  - textbox "Nom *"
+  - text: Type de charge * Type de charge
+  - combobox "Type de charge": Virement permanent
+  - text: Fréquence * Fréquence
+  - combobox "Fréquence": Mensuel
+  - text: Montant prévu *
+  - textbox "Montant prévu *"
+  - text: Début *
+  - combobox "Début": /\d+ déc\. \d+/
+  - button "Vider Début"
+  - img
+  - text: Début Fin Fin
+  - combobox "Fin"
+  - img
+  - checkbox "Une seule échéance (facture)"
+  - text: Une seule échéance (facture) Évolution du tarif
+  - paragraph: "Hausse de loyer ou de prime : à partir de la date indiquée, chaque échéance prend le nouveau montant."
+  - button "Ajouter un changement de tarif":
+    - img
+    - text: ""
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

@@ -1,0 +1,161 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau" [expanded]
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+      - list:
+        - listitem:
+          - link "Amis":
+            - /url: /app/friends
+        - listitem:
+          - link "Échanges":
+            - /url: /app/echanges
+        - listitem:
+          - link "Foyer":
+            - /url: /app/foyer
+        - listitem:
+          - link "Partages":
+            - /url: /app/partages
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Échanges" [level=1]
+  - complementary:
+    - img
+    - searchbox "Rechercher une personne"
+    - link "Chlo 3 en attente de votre réponse 3":
+      - /url: /app/echanges/FRDCHLO
+    - link "marc 3 en attente de votre réponse 3":
+      - /url: /app/echanges/FRDMARC
+    - link "Adam bureau Ami":
+      - /url: /app/echanges/FRDADAM
+  - img "marc"
+  - paragraph: marc Ami Foyer
+  - paragraph:
+    - link /Vous doit \d+\.\d+ CHF/:
+      - /url: /app/patrimoine/dettes/amis
+    - link "Aucun partage":
+      - /url: /app/partages
+  - paragraph: /Les échanges s’effacent après \d+ jours\./
+  - text: /Samedi \d+ décembre/
+  - article:
+    - paragraph:
+      - img
+      - text: marc vous a envoyé un résultat.
+    - paragraph: Intérêts composés · 3e pilier
+    - term: Total versé
+    - definition: /\d+ \d+ CHF/
+    - term: Capital final
+    - definition: /\d+ \d+ CHF/
+    - group: Paramètres
+    - link "Refaire le calcul":
+      - /url: /app/planning/interets-composes
+    - paragraph: /Ce que donne mon 3e pilier sur \d+ ans\./
+    - time: /\d+:\d+/
+    - group "Répondre":
+      - button "Reçu"
+      - button "Merci"
+      - button "Je m’en occupe"
+  - text: /Dimanche \d+ décembre/
+  - article:
+    - paragraph:
+      - img
+      - text: marc vous a envoyé un fichier.
+    - paragraph: /ticket-restaurant\.pdf · PDF · \d+ o/
+    - paragraph: Le ticket du resto, pour tes comptes.
+    - button "Aperçu"
+    - button "Accepter"
+    - button "Refuser"
+    - time: /\d+:\d+/
+  - article:
+    - paragraph:
+      - img
+      - text: marc vous a envoyé un modèle de budget.
+    - list:
+      - listitem:
+        - strong: Courses
+        - text: /\d+\.\d+ CHF · Mensuel · Courses/
+      - listitem:
+        - strong: Sport
+        - text: /\d+\.\d+ CHF · Mensuel · Loisirs › Sport/
+    - paragraph: Mes budgets du mois, si ça peut t’aider.
+    - button "Revoir et accepter"
+    - button "Refuser"
+    - time: /\d+:\d+/
+  - text: /Lundi \d+ décembre/
+  - article:
+    - paragraph:
+      - img
+      - text: /marc dit vous avoir remboursé \d+\.\d+ CHF \(Restaurant\)\./
+    - time: /\d+:\d+/
+    - group "Répondre":
+      - button "Reçu"
+      - button "Merci"
+      - button "Je m’en occupe"
+  - group "Quoi envoyer":
+    - button "Un fichier":
+      - img
+    - button "Une dépense à partager":
+      - img
+    - button "Une charge récurrente":
+      - img
+    - button "Une fiche tiers":
+      - img
+    - button "Des catégories":
+      - img
+  - button "Envoyer quelque chose à marc…"
+  - button "Envoyer":
+    - img
+- status
+- alert

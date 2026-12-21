@@ -1,0 +1,233 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - heading "Banc visuel — SuperpositionsBench" [level=1]
+  - region "menu--actions-ligne":
+    - heading "menu--actions-ligne" [level=2]
+    - button "Plus d’actions":
+      - img
+    - status "menu--actions-ligne — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--actions-decalage-8":
+    - heading "menu--actions-decalage-8" [level=2]
+    - button "Plus d’actions":
+      - img
+    - status "menu--actions-decalage-8 — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--liste-compacte":
+    - heading "menu--liste-compacte" [level=2]
+    - button "Plus d’actions":
+      - img
+    - status "menu--liste-compacte — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--creation-voile":
+    - heading "menu--creation-voile" [level=2]
+    - button "Ajouter":
+      - img
+      - text: ""
+      - img
+    - status "menu--creation-voile — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--creation-voile-compact":
+    - heading "menu--creation-voile-compact" [level=2]
+    - button "Ajouter":
+      - img
+    - status "menu--creation-voile-compact — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--recherche":
+    - heading "menu--recherche" [level=2]
+    - button "Rechercher":
+      - img
+      - text: ""
+    - status "menu--recherche — valeur": "{ \"ouvert\": false, \"evenements\": [], \"recherche\": \"\" }"
+  - region "menu--recherche-voile":
+    - heading "menu--recherche-voile" [level=2]
+    - button "Rechercher":
+      - img
+    - status "menu--recherche-voile — valeur": "{ \"ouvert\": false, \"evenements\": [], \"recherche\": \"\" }"
+  - region "menu--action-groupee":
+    - heading "menu--action-groupee" [level=2]
+    - button "Actions groupées":
+      - img
+      - text: ""
+      - img
+    - status "menu--action-groupee — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--echeance":
+    - heading "menu--echeance" [level=2]
+    - 'button /Échéance rapprochée : Loyer du \d+\.\d+\. Cliquer pour changer ou détacher\./'
+    - status "menu--echeance — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--liste-choix":
+    - heading "menu--liste-choix" [level=2]
+    - button "Compte":
+      - text: Compte épargne
+      - img
+    - status "menu--liste-choix — valeur": "{ \"ouvert\": false, \"evenements\": [], \"choix\": \"epargne\" }"
+  - region "menu--liste-choix-desactivee":
+    - heading "menu--liste-choix-desactivee" [level=2]
+    - button "Compte (lecture seule)":
+      - text: Compte courant
+      - img
+    - status "menu--liste-choix-desactivee — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--filtre":
+    - heading "menu--filtre" [level=2]
+    - button "Statut":
+      - img
+      - text: ""
+    - status "menu--filtre — valeur": "{ \"ouvert\": false, \"evenements\": [], \"filtre\": \"\" }"
+  - region "menu--filtre-panneau-mobile":
+    - heading "menu--filtre-panneau-mobile" [level=2]
+    - button "Filtres 2":
+      - img
+      - text: ""
+  - region "menu--en-tete-nouveau":
+    - heading "menu--en-tete-nouveau" [level=2]
+    - button "Nouveau"
+    - status "menu--en-tete-nouveau — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--en-tete-profil":
+    - heading "menu--en-tete-profil" [level=2]
+    - button "Profil utilisateur":
+      - img
+    - status "menu--en-tete-profil — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--en-tete-notifications":
+    - heading "menu--en-tete-notifications" [level=2]
+    - button "Notifications":
+      - img
+    - status "menu--en-tete-notifications — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--en-tete-raccourcis":
+    - heading "menu--en-tete-raccourcis" [level=2]
+    - navigation "Raccourcis":
+      - button "Gestion"
+  - region "menu--largeur-libre-fin":
+    - heading "menu--largeur-libre-fin" [level=2]
+    - 'button "Couleur : bleu"':
+      - text: Bleu
+      - img
+    - status "menu--largeur-libre-fin — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--largeur-libre-debut":
+    - heading "menu--largeur-libre-debut" [level=2]
+    - 'button /Date : \d+\.\d+\.\d+/':
+      - text: ""
+      - img
+    - status "menu--largeur-libre-debut — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--longue-liste":
+    - heading "menu--longue-liste" [level=2]
+    - button "Catégorie":
+      - img
+      - text: ""
+      - img
+    - status "menu--longue-liste — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "menu--bords":
+    - heading "menu--bords" [level=2]
+    - button "Actions au bord gauche":
+      - img
+    - button "Centré"
+    - button "Recherche au bord droit":
+      - img
+    - status "menu--bords — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "infobulle--bouton-inactif":
+    - heading "infobulle--bouton-inactif" [level=2]
+    - button "Archiver" [disabled]
+    - button "Supprimer" [disabled]
+  - region "infobulle--aide":
+    - heading "infobulle--aide" [level=2]
+    - paragraph:
+      - text: Salaire net
+      - button /Montant net du certificat de salaire \(chiffre \d+\), après déduction des cotisations sociales\./
+  - region "modale--formulaire":
+    - heading "modale--formulaire" [level=2]
+    - button "Nouveau budget"
+    - status "modale--formulaire — valeur": "{ \"ouvert\": true, \"evenements\": [ \"declencheur\", \"after-enter\" ] }"
+  - region "modale--statique":
+    - heading "modale--statique" [level=2]
+    - button "Supprimer définitivement le compte"
+    - status "modale--statique — valeur": "{ \"ouvert\": false, \"evenements\": [ \"declencheur\", \"after-enter\", \"update:modelValue:false\", \"after-leave\" ] }"
+  - region "modale--panneau-bas":
+    - heading "modale--panneau-bas" [level=2]
+    - button "Modifier le partage"
+    - status "modale--panneau-bas — valeur": "{ \"ouvert\": false, \"evenements\": [ \"declencheur\", \"after-enter\", \"update:modelValue:false\", \"after-leave\" ] }"
+  - region "modale--panneau-bas-hauteur-fixe":
+    - heading "modale--panneau-bas-hauteur-fixe" [level=2]
+    - button "Modifier le fichier"
+    - status "modale--panneau-bas-hauteur-fixe — valeur": "{ \"ouvert\": false, \"evenements\": [ \"declencheur\", \"after-enter\", \"update:modelValue:false\", \"after-leave\" ] }"
+  - region "modale--hauteur-fixe":
+    - heading "modale--hauteur-fixe" [level=2]
+    - button "Partager ce compte"
+    - status "modale--hauteur-fixe — valeur": "{ \"ouvert\": false, \"evenements\": [ \"declencheur\", \"after-enter\", \"update:modelValue:false\", \"after-leave\" ] }"
+  - region "modale--sans-pied":
+    - heading "modale--sans-pied" [level=2]
+    - button "Aperçu"
+    - status "modale--sans-pied — valeur": "{ \"ouvert\": false, \"evenements\": [ \"declencheur\", \"after-enter\", \"update:modelValue:false\", \"after-leave\" ] }"
+  - region "modale--non-persistante":
+    - heading "modale--non-persistante" [level=2]
+    - button "Photo de profil"
+    - status "modale--non-persistante — valeur": "{ \"ouvert\": false, \"evenements\": [ \"declencheur\", \"after-enter\", \"update:modelValue:false\", \"after-leave\" ] }"
+  - region "modale--onglets":
+    - heading "modale--onglets" [level=2]
+    - button "Actif"
+    - status "modale--onglets — valeur": "{ \"ouvert\": false, \"evenements\": [], \"onglet\": \"details\" }"
+  - region "modale--empilees":
+    - heading "modale--empilees" [level=2]
+    - button "Valorisations"
+    - status "modale--empilees — valeur": "{ \"modale\": false, \"menu\": false, \"confirmation\": false, \"evenements\": [] }"
+  - region "modale--empilees-non-persistantes":
+    - heading "modale--empilees-non-persistantes" [level=2]
+    - button "Photo de profil"
+    - status "modale--empilees-non-persistantes — valeur": "{ \"modale\": false, \"menu\": false, \"confirmation\": false, \"evenements\": [] }"
+  - region "confirmation--defaut":
+    - heading "confirmation--defaut" [level=2]
+    - button "Retirer du budget"
+    - status "confirmation--defaut — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "confirmation--danger":
+    - heading "confirmation--danger" [level=2]
+    - button "Supprimer"
+    - status "confirmation--danger — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "confirmation--avertissement":
+    - heading "confirmation--avertissement" [level=2]
+    - button "Abandonner"
+    - status "confirmation--avertissement — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "confirmation--chargement":
+    - heading "confirmation--chargement" [level=2]
+    - button "Supprimer"
+    - status "confirmation--chargement — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "confirmation--sans-message":
+    - heading "confirmation--sans-message" [level=2]
+    - button "Supprimer un événement récurrent"
+    - status "confirmation--sans-message — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "confirmation--pied-personnalise":
+    - heading "confirmation--pied-personnalise" [level=2]
+    - button "Supprimer ce fichier ?"
+    - status "confirmation--pied-personnalise — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "confirmation--libelles":
+    - heading "confirmation--libelles" [level=2]
+    - button "Annuler les modifications"
+    - status "confirmation--libelles — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "panneau-bas--filtres":
+    - heading "panneau-bas--filtres" [level=2]
+    - button "Filtres 2":
+      - img
+      - text: ""
+    - status "panneau-bas--filtres — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "panneau-bas--liste-longue":
+    - heading "panneau-bas--liste-longue" [level=2]
+    - button "Filtres":
+      - img
+      - text: ""
+    - status "panneau-bas--liste-longue — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
+  - region "surcouche--connexion":
+    - heading "surcouche--connexion" [level=2]
+    - button "Simuler la connexion"
+    - region "Panneau de connexion":
+      - paragraph: Se connecter avec Google
+      - paragraph: Votre compte Google sert seulement à vous identifier.
+      - button "Continuer"
+    - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+- status
+- alert
+- tooltip
+- tooltip
+- tooltip
+- dialog "Nouveau budget":
+  - heading "Nouveau budget" [level=2]
+  - text: Une enveloppe récurrente. Le consommé est calculé à chaque lecture.
+  - button "Fermer"
+  - separator
+  - paragraph: Vérifiez l’enveloppe avant de l’enregistrer. Chaque valeur reste modifiable ensuite.
+  - text: /Catégorie Alimentation Période Mensuelle Montant \d+\.\d+ CHF Date de début \d+\.\d+\.\d+ Report du solde Oui, chaque mois Alerte À \d+ % du montant Compte Compte courant Partage Foyer Martin Visibilité Tous les membres Étiquettes Courses, Marché Notes Courses de la semaine et marché du samedi Créé le \d+\.\d+\.\d+ Modifié le \d+\.\d+\.\d+ Identifiant BUD-\d+-\d+/
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

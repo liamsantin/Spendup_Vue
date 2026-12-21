@@ -11,6 +11,7 @@ import FeaturesHeroVisual from '@/components/frontpages/features/FeaturesHeroVis
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
 import { APP_SCREENSHOTS_PATH as SHOTS } from '@/data/front-pages/spendup-additional-domains';
 import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+import AppButton from '@/components/shared/button/AppButton.vue';
 
 const { t } = useLandingI18n();
 const showPricing = isPricingPageEnabled();
@@ -125,13 +126,19 @@ const sections = computed(() =>
                             {{ t('landing.features.hero.lead') }}
                         </p>
                         <div class="s-actions su-hero-in" style="--su-in-delay: 180ms">
-                            <v-btn color="primary" size="x-large" flat class="text-none" :href="$crossHref('app', '/auth?tab=register')">
+                            <AppButton
+                                color="primary"
+                                size="x-large"
+                                flat
+                                class="text-none"
+                                :href="$crossHref('app', '/auth?tab=register')"
+                            >
                                 {{ t('landing.common.startFree') }}
                                 <ArrowRightIcon size="18" class="ms-3" />
-                            </v-btn>
-                            <v-btn v-if="showPricing" size="x-large" variant="outlined" class="text-none" to="/tarifs">{{
+                            </AppButton>
+                            <AppButton v-if="showPricing" size="x-large" variant="outlined" class="text-none" to="/tarifs">{{
                                 t('landing.common.seePricing')
-                            }}</v-btn>
+                            }}</AppButton>
                         </div>
                         <ol
                             class="page-hero__index su-hero-in"
@@ -220,10 +227,10 @@ const sections = computed(() =>
                     <div class="page-final__side">
                         <p>{{ t(showPricing ? 'landing.common.startFreeNoCommitment' : 'landing.common.onlyEmail') }}</p>
                         <div class="s-actions">
-                            <v-btn color="white" size="x-large" flat class="text-none" :href="$crossHref('app', '/auth?tab=register')">
+                            <AppButton color="white" size="x-large" flat class="text-none" :href="$crossHref('app', '/auth?tab=register')">
                                 {{ t('landing.common.createSpace') }}
                                 <ArrowRightIcon size="18" class="ms-3" />
-                            </v-btn>
+                            </AppButton>
                             <RouterLink v-if="showPricing" to="/tarifs" class="page-final__link">{{
                                 t('landing.features.final.compare')
                             }}</RouterLink>

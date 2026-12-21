@@ -1,0 +1,3 @@
+- alert:
+  - text: L’invitation n’a pas pu être envoyée.
+  - button "Fermer"

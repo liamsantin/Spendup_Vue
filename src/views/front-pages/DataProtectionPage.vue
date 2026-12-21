@@ -14,6 +14,9 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { LEGAL_LAST_UPDATE, LEGAL_OPERATOR } from '@/components/frontpages/legal/legal-operator';
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
 import { isLegalNoticePageEnabled } from '@/utils/helpers/legal-notice-helpers';
+import AppButton from '@/components/shared/button/AppButton.vue';
+import AppContainer from '@/components/shared/grid/AppContainer.vue';
+import AppDivider from '@/components/shared/divider/AppDivider.vue';
 
 const showPricing = isPricingPageEnabled();
 const showLegalNotice = isLegalNoticePageEnabled();
@@ -26,7 +29,7 @@ const operator = LEGAL_OPERATOR;
         <Header />
 
         <section class="legal-hero">
-            <v-container class="max-width-1218">
+            <AppContainer class="max-width-1218">
                 <div class="legal-hero__icon"><LockIcon size="30" stroke-width="1.5" /></div>
                 <span class="legal-kicker">Vos données, vos droits</span>
                 <LegalLanguageNotice />
@@ -39,11 +42,11 @@ const operator = LEGAL_OPERATOR;
                     <span><ShieldLockIcon size="16" /> Chiffré dans votre navigateur</span>
                     <span><ScaleIcon size="16" /> Loi suisse (nLPD)</span>
                 </div>
-            </v-container>
+            </AppContainer>
         </section>
 
         <div class="legal-main">
-            <v-container class="max-width-1218 data-protection-body">
+            <AppContainer class="max-width-1218 data-protection-body">
                 <LegalToc />
                 <div class="legal-intro">
                     <strong>En bref</strong>
@@ -71,7 +74,7 @@ const operator = LEGAL_OPERATOR;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">2. Données traitées</h2>
@@ -166,7 +169,7 @@ const operator = LEGAL_OPERATOR;
                     </ul>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">3. Hébergement en Suisse</h2>
@@ -185,7 +188,7 @@ const operator = LEGAL_OPERATOR;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">4. Chiffrement</h2>
@@ -267,7 +270,7 @@ const operator = LEGAL_OPERATOR;
                     </AppAlert>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">5. Qui peut accéder à vos données</h2>
@@ -291,7 +294,7 @@ const operator = LEGAL_OPERATOR;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">6. Finalités et bases légales</h2>
@@ -319,7 +322,7 @@ const operator = LEGAL_OPERATOR;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">7. Partage des données</h2>
@@ -383,7 +386,7 @@ const operator = LEGAL_OPERATOR;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">8. Conservation</h2>
@@ -435,7 +438,7 @@ const operator = LEGAL_OPERATOR;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">9. Cookies et stockage local</h2>
@@ -462,7 +465,7 @@ const operator = LEGAL_OPERATOR;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">10. Sécurité du compte</h2>
@@ -479,7 +482,7 @@ const operator = LEGAL_OPERATOR;
                     </AppAlert>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">11. Vos droits</h2>
@@ -502,7 +505,7 @@ const operator = LEGAL_OPERATOR;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">12. Suppression du compte</h2>
@@ -517,7 +520,7 @@ const operator = LEGAL_OPERATOR;
                     </p>
                 </section>
 
-                <v-divider class="my-10" />
+                <AppDivider class="my-10" />
 
                 <section class="mb-4">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">13. Modifications et contact</h2>
@@ -532,10 +535,10 @@ const operator = LEGAL_OPERATOR;
                 </section>
 
                 <div class="d-flex flex-wrap ga-3 mt-12">
-                    <v-btn color="primary" flat class="text-none" to="/conditions-utilisation">Conditions d’utilisation</v-btn>
-                    <v-btn variant="outlined" color="primary" class="text-none" to="/">Retour à l’accueil</v-btn>
+                    <AppButton color="primary" flat class="text-none" to="/conditions-utilisation">Conditions d’utilisation</AppButton>
+                    <AppButton variant="outlined" color="primary" class="text-none" to="/">Retour à l’accueil</AppButton>
                 </div>
-            </v-container>
+            </AppContainer>
         </div>
 
         <Footer />

@@ -1,0 +1,5 @@
+- tablist:
+  - tab "Comptes" [selected]
+  - tab "Invitations 3"
+  - tab "Archives" [disabled]
+- text: 4 comptes actifs dans 2 banques.

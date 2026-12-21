@@ -1,0 +1,148 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau" [expanded]
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+      - list:
+        - listitem:
+          - link "Amis":
+            - /url: /app/friends
+        - listitem:
+          - link "Échanges":
+            - /url: /app/echanges
+        - listitem:
+          - link "Foyer":
+            - /url: /app/foyer
+        - listitem:
+          - link "Partages":
+            - /url: /app/partages
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Famille Démo" [level=1]
+  - paragraph: "Les personnes avec qui vous partagez votre quotidien : jusqu'à 5, propriétaire compris."
+  - heading "Famille Démo" [level=2]
+  - paragraph: Le foyer de Sacha, Marc et Chloé.
+  - button "Modifier"
+  - term: Places
+  - definition: 3 / 5
+  - term: Propriétaire
+  - definition: sacha
+  - term: Mon rôle
+  - definition: Propriétaire
+  - term: Devise
+  - definition: CHF
+  - heading "En commun" [level=2]
+  - paragraph: Comptes, budgets et objectifs du foyer, visibles par tous les membres.
+  - paragraph: "Rien en commun pour l’instant : créez un compte, un budget ou un objectif commun ci-dessous."
+  - heading "Créer en commun" [level=3]
+  - text: Type
+  - combobox "Type": Compte
+  - text: Nom
+  - textbox "Nom"
+  - text: Solde initial (CHF)
+  - textbox "Solde initial (CHF)"
+  - button "Banque":
+    - text: Choisir une banque
+    - img
+  - button "Créer" [disabled]
+  - paragraph: Compte courant dans la devise du foyer. Tous les membres y saisissent des transactions.
+  - heading "Mettre un de vos comptes en commun" [level=3]
+  - combobox "Compte"
+  - button "Mettre en commun" [disabled]
+  - paragraph: Il devient un compte du foyer. Chaque récurrence qui le retient est convertie au foyer ou détachée. Un compte partagé à un ami, ou lié à un objectif ou un bien, est refusé.
+  - heading "Membres" [level=2]
+  - paragraph: "Nom, rôle et date d'arrivée : rien d'autre n'est visible."
+  - img "sacha"
+  - paragraph: sacha
+  - paragraph: /Propriétaire · depuis le 1 févr\. \d+/
+  - text: Vous
+  - img "marc"
+  - paragraph: marc
+  - paragraph: /Admin · depuis le 3 févr\. \d+/
+  - text: "3"
+  - button "Échanges"
+  - button "Retirer admin"
+  - button "Exclure"
+  - img "chloe"
+  - paragraph: chloe
+  - paragraph: /Membre · depuis le \d+ mars \d+/
+  - text: "3"
+  - button "Échanges"
+  - button "Nommer admin"
+  - button "Exclure"
+  - heading "Inviter" [level=2]
+  - paragraph: Encore 2 place(s), invitations en attente comprises.
+  - heading "Un ami" [level=3]
+  - combobox "Ami" [expanded]
+  - button "Inviter" [disabled]
+  - heading "Code, lien ou QR" [level=3]
+  - paragraph: "Toute personne qui a le code entre directement : partagez-le seulement avec vos proches."
+  - paragraph: Le code est désactivé.
+  - text: Valable
+  - combobox "Valable": 7 jours
+  - button "Activer le code"
+  - heading "Zone sensible" [level=2]
+  - paragraph: Pour quitter le foyer, transférez d’abord la propriété ou dissolvez-le.
+  - heading "Transférer la propriété" [level=3]
+  - paragraph: Le nouveau propriétaire obtient tous les droits ; vous devenez admin et pouvez ensuite quitter le foyer.
+  - combobox "Nouveau propriétaire"
+  - button "Transférer" [disabled]
+  - heading "Dissoudre le foyer" [level=3]
+  - paragraph: Tous les membres en sortent et en sont avertis ; les calendriers Famille deviennent vos calendriers personnels.
+  - button "Dissoudre le foyer"
+- status
+- alert
+- listbox "Ami":
+  - option "Adam bureau"

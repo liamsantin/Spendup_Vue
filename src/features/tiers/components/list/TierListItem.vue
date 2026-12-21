@@ -9,6 +9,8 @@ import { useRowTap } from '@/components/shared/board/useRowTap';
 import { TIER_NATURE_ICONS, tierNatureTileClass } from '@/features/tiers/natureUi';
 import type { Tier } from '@/features/tiers/types';
 import { isCipher } from '@/features/vault/crypto';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = defineProps<{
     tier: Tier;
@@ -163,7 +165,7 @@ const tap = useRowTap(
                     <TrashIcon :size="16" stroke-width="1.6" />
                 </button>
             </div>
-            <v-menu location="bottom end" :offset="8">
+            <AppMenu location="bottom end" :offset="8">
                 <template #activator="{ props: menuProps }">
                     <button
                         v-bind="menuProps"
@@ -175,7 +177,7 @@ const tap = useRowTap(
                         <DotsVerticalIcon :size="18" stroke-width="1.7" />
                     </button>
                 </template>
-                <v-sheet elevation="0" class="su-menu tier-actions-menu">
+                <AppSheet elevation="0" class="su-menu tier-actions-menu">
                     <button type="button" class="su-btn su-btn--ink" :disabled="acting" @click="emit('edit', tier)">
                         <PencilIcon :size="16" stroke-width="1.6" />
                         {{ t('tiersPage.actions.edit') }}
@@ -184,8 +186,8 @@ const tap = useRowTap(
                         <TrashIcon :size="16" stroke-width="1.6" />
                         {{ t('tiersPage.actions.delete') }}
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
         </div>
     </div>
 </template>

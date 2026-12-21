@@ -19,6 +19,8 @@ import {
 } from '@/features/budgets/format';
 import { BUDGET_ALERT_OVER_PERCENT, type Budget } from '@/features/budgets/types';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = defineProps<{
     budget: Budget;
@@ -99,13 +101,13 @@ function onActivate(event: MouseEvent) {
                 <span class="budget-row__limit"> / {{ limitText }}</span>
             </p>
             <div class="budget-row__actions" @click.stop>
-                <v-menu location="bottom end" :offset="4">
+                <AppMenu location="bottom end" :offset="4">
                     <template #activator="{ props: menuProps }">
                         <button v-bind="menuProps" type="button" class="su-orb" :disabled="acting" :aria-label="t('common.more')">
                             <DotsIcon :size="18" stroke-width="1.75" />
                         </button>
                     </template>
-                    <v-sheet class="su-menu budget-actions-menu">
+                    <AppSheet class="su-menu budget-actions-menu">
                         <button type="button" class="su-menu-item" :disabled="acting" @click="emit('toggleActive', budget)">
                             <span class="su-menu-item__icon su-menu-item__icon--gray">
                                 <PlayerPauseIcon v-if="budget.isActive" :size="18" stroke-width="1.6" />
@@ -128,8 +130,8 @@ function onActivate(event: MouseEvent) {
                             <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('budgetsPage.actions.delete') }}</span>
                         </button>
-                    </v-sheet>
-                </v-menu>
+                    </AppSheet>
+                </AppMenu>
             </div>
         </div>
         <div class="su-gauge budget-row__gauge" role="img" :aria-label="percentText">

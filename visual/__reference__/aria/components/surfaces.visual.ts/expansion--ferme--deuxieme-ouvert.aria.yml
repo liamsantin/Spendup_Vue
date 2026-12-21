@@ -1,0 +1,4 @@
+- button "Spend.Up est-il gratuit ?"
+- button "Puis-je importer les relevés de ma banque ?" [expanded]
+- text: "/Importez un fichier CAMT\\.\\d+, CSV ou PDF : les opérations sont reconnues, puis classées par vos règles\\./"
+- button "Peut-on partager un compte avec son foyer ?"

@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import AppExpansionPanel from '@/components/shared/expansion-panels/AppExpansionPanel.vue';
+import AppExpansionPanels from '@/components/shared/expansion-panels/AppExpansionPanels.vue';
+import AppExpansionPanelText from '@/components/shared/expansion-panels/AppExpansionPanelText.vue';
+import AppExpansionPanelTitle from '@/components/shared/expansion-panels/AppExpansionPanelTitle.vue';
 export interface SpendupExpansionPanelItem {
     key: string | number;
     disabled?: boolean;
@@ -26,22 +30,22 @@ withDefaults(
 <template>
     <!-- Même structure que FAQ.vue + ui-components/expansionpanel/Basic.vue -->
     <div class="lp-faq spendup-expansion-panels">
-        <v-expansion-panels elevation="0" :multiple="multiple" :class="panelsClass">
-            <v-expansion-panel
+        <AppExpansionPanels elevation="0" :multiple="multiple" :class="panelsClass">
+            <AppExpansionPanel
                 v-for="(item, index) in items"
                 :key="item.key"
                 :elevation="panelElevation"
                 :disabled="item.disabled"
                 class="mb-4"
             >
-                <v-expansion-panel-title :class="titleClass" collapse-icon="$minus" expand-icon="$plus">
+                <AppExpansionPanelTitle :class="titleClass" collapse-icon="$minus" expand-icon="$plus">
                     <slot name="title" :item="item" :index="index" />
-                </v-expansion-panel-title>
-                <v-expansion-panel-text :class="textClass">
+                </AppExpansionPanelTitle>
+                <AppExpansionPanelText :class="textClass">
                     <slot name="text" :item="item" :index="index" />
-                </v-expansion-panel-text>
-            </v-expansion-panel>
-        </v-expansion-panels>
+                </AppExpansionPanelText>
+            </AppExpansionPanel>
+        </AppExpansionPanels>
     </div>
 </template>
 

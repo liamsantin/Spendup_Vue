@@ -15,6 +15,7 @@ import { SAVINGS_TYPES } from '@/features/assets/types';
 import type { SavingsAccountFormFields } from '@/features/assets/payload';
 import AssetFormRow from '@/features/assets/components/forms/AssetFormRow.vue';
 import type { AssetFieldErrors } from '@/features/assets/components/forms/asset-form-errors';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -64,7 +65,7 @@ const err = (key: string) => props.errors[`savingsAccount.${key}`] || undefined;
         />
     </AssetFormRow>
     <AssetFormRow :label="t('assetsPage.form.fields.interestRate')" for-id="asset-savings-rate">
-        <v-text-field
+        <AppTextField
             id="asset-savings-rate"
             v-model="fields.interestRate"
             inputmode="decimal"

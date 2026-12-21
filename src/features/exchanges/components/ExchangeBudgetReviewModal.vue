@@ -17,6 +17,8 @@ import { useUserSettingsStore } from '@/features/user-settings';
 import { todayInTimeZone } from '@/utils/helpers/today';
 import { budgetCurrentPeriodStart, budgetLinePathLabel, defaultBudgetLineChoices, findBudgetConflict } from '@/features/exchanges/format';
 import type { ExchangeAcceptChoice, ExchangeBudgetLine, ExchangeEntry } from '@/features/exchanges/types';
+import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{ modelValue: boolean; entry: ExchangeEntry | null; acting?: boolean }>();
 const emit = defineEmits<{
@@ -140,7 +142,7 @@ function onSubmit() {
                 :class="{ 'is-skipped': !row.create }"
                 :data-test="`exchange-review-line-${index}`"
             >
-                <v-checkbox
+                <AppCheckboxField
                     v-model="row.create"
                     color="primary"
                     hide-details
@@ -157,7 +159,7 @@ function onSubmit() {
                         hide-details="auto"
                     />
                     <div class="exchange-review__amount">
-                        <v-text-field
+                        <AppTextField
                             :id="`exchange-review-limit-${index}`"
                             v-model="row.limit"
                             type="number"

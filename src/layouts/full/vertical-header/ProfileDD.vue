@@ -22,6 +22,8 @@ import { useAuthStore, useProfileAvatarUrl } from '@/features/auth';
 import { isDemoSession } from '@/features/demo/session';
 import { APP_TARGET, crossHref } from '@/utils/helpers/app-target';
 import { useHeaderMenuOverlay } from './useHeaderMenuOverlay';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const { t } = useI18n();
 const authStore = useAuthStore();
@@ -105,14 +107,14 @@ async function onLogout() {
 </script>
 
 <template>
-    <v-menu v-model="menuOpen" location="bottom end" :offset="12" :close-on-content-click="false" :scrim="scrim" :opacity="opacity">
+    <AppMenu v-model="menuOpen" location="bottom end" :offset="12" :close-on-content-click="false" :scrim="scrim" :opacity="opacity">
         <template #activator="{ props }">
             <button type="button" class="su-orb profile-dd__trigger" v-bind="props" :aria-label="t('header.profile.title')">
                 <img :src="avatarSrc" width="40" height="40" alt="" class="profile-dd__orb-photo" />
             </button>
         </template>
 
-        <v-sheet rounded="0" width="340" elevation="0" class="su-menu profile-dd">
+        <AppSheet rounded="0" width="340" elevation="0" class="su-menu profile-dd">
             <div class="profile-dd__identity">
                 <img :src="avatarSrc" width="64" height="64" alt="" class="profile-dd__photo" />
                 <div class="profile-dd__who">
@@ -149,8 +151,8 @@ async function onLogout() {
                 </span>
                 <span class="su-menu-item__title">{{ demo ? t('header.profile.backHome') : t('header.profile.logout') }}</span>
             </button>
-        </v-sheet>
-    </v-menu>
+        </AppSheet>
+    </AppMenu>
 </template>
 
 <style scoped>

@@ -21,6 +21,8 @@ import {
 } from '@/features/investments/format';
 import type { OperationsFilters, OperationsPage } from '@/features/investments/stores/internal/investments-state';
 import { OPERATION_TYPES, type Instrument, type InvestmentOperation } from '@/features/investments/types';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -210,7 +212,7 @@ function amountClass(operation: InvestmentOperation): string {
                             </td>
                             <td v-if="canWrite">
                                 <div class="operations__actions">
-                                    <v-menu location="bottom end" :offset="4">
+                                    <AppMenu location="bottom end" :offset="4">
                                         <template #activator="{ props: menuProps }">
                                             <button
                                                 v-bind="menuProps"
@@ -222,7 +224,7 @@ function amountClass(operation: InvestmentOperation): string {
                                                 <DotsIcon :size="18" stroke-width="1.75" />
                                             </button>
                                         </template>
-                                        <v-sheet class="su-menu operations-menu">
+                                        <AppSheet class="su-menu operations-menu">
                                             <button type="button" class="su-menu-item" :disabled="acting" @click="emit('edit', operation)">
                                                 <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                                                 <span class="su-menu-item__title">{{ t('investmentsPage.actions.edit') }}</span>
@@ -238,8 +240,8 @@ function amountClass(operation: InvestmentOperation): string {
                                                 </span>
                                                 <span class="su-menu-item__title">{{ t('investmentsPage.actions.delete') }}</span>
                                             </button>
-                                        </v-sheet>
-                                    </v-menu>
+                                        </AppSheet>
+                                    </AppMenu>
                                 </div>
                             </td>
                         </tr>

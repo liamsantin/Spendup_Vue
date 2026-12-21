@@ -1,0 +1,36 @@
+- article:
+  - button /Compte n° \d+/
+  - heading /Compte n° \d+/ [level=3]
+  - paragraph: Épargne · CHF
+  - paragraph: /9’\d+\.\d+ CHF/
+  - button "Modifier":
+    - img
+  - button "Détail du compte":
+    - img
+- article:
+  - button /Compte n° \d+/
+  - heading /Compte n° \d+/ [level=3]
+  - paragraph: Crédit · CHF
+  - paragraph: /9’\d+\.\d+ CHF/
+  - button "Modifier":
+    - img
+  - button "Détail du compte":
+    - img
+- article:
+  - button /Compte n° \d+/
+  - heading /Compte n° \d+/ [level=3]
+  - paragraph: Espèces · CHF
+  - paragraph: /\d+’\d+\.\d+ CHF/
+  - button "Modifier":
+    - img
+  - button "Détail du compte":
+    - img
+- article:
+  - button /Compte n° \d+/
+  - heading /Compte n° \d+/ [level=3]
+  - paragraph: Investissement · CHF
+  - paragraph: /\d+’\d+\.\d+ CHF/
+  - button "Modifier":
+    - img
+  - button "Détail du compte":
+    - img

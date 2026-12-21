@@ -1,0 +1,1 @@
+- alert: "/\\d+ lignes n’ont pas de catégorie : elles seront importées sans catégorie\\./"

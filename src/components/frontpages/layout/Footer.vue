@@ -7,6 +7,7 @@ import { isLegalNoticePageEnabled } from '@/utils/helpers/legal-notice-helpers';
 import { contactEmail } from '@/components/frontpages/contact/contact-form';
 import { PUBLIC_LOCALES, setPublicLocale, useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
 import type { AppLocale } from '@/plugins/i18n';
+import AppContainer from '@/components/shared/grid/AppContainer.vue';
 
 /**
  * Footer des landing pages : bloc marque (accroche, e-mail, Instagram, langue du site) à gauche,
@@ -53,7 +54,7 @@ function chooseLocale(code: AppLocale) {
 
 <template>
     <footer class="landing-footer">
-        <v-container class="max-width-1218 landing-footer__content">
+        <AppContainer class="max-width-1218 landing-footer__content">
             <div class="footer-main">
                 <div class="footer-brand">
                     <p class="footer-brand__claim">
@@ -128,7 +129,7 @@ function chooseLocale(code: AppLocale) {
                 </svg>
                 {{ t('landing.footer.rights', { year }) }}
             </p>
-        </v-container>
+        </AppContainer>
 
         <!-- Dernière ligne : le logotype collé en bas à gauche, la mention dans le coin bas droit -->
         <div class="footer-bottom">

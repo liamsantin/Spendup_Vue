@@ -1,0 +1,133 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Simulateur retraite" [level=1]
+  - paragraph: Vos rentes AVS, LPP et 3a projetées face à votre train de vie actuel.
+  - paragraph: "Saisissez les chiffres de vos documents officiels : l’extrait de compte AVS, le certificat de votre caisse de pension et vos avoirs de 3e pilier a. Le simulateur compare le total à vos dépenses mensuelles et indique ce qui manque, le cas échéant."
+  - note: "Estimation sans valeur légale : les caisses AVS et LPP font foi. Ce n’est pas un conseil en prévoyance."
+  - heading "1. Vous" [level=2]
+  - text: Année de naissance
+  - textbox "Année de naissance":
+    - /placeholder: "1970"
+    - text: /\d+/
+  - text: Sexe
+  - combobox "Sexe": Homme
+  - paragraph: Utilisé uniquement pour l’âge de référence AVS.
+  - text: Salaire annuel brut (AVS)
+  - textbox "Salaire annuel brut (AVS)": /\d+/
+  - text: CHF
+  - paragraph: Facultatif. Sert à projeter votre avoir LPP obligatoire et à plafonner vos versements 3a. Laissez vide si vous ne le connaissez pas.
+  - heading "2. Vos rentes et avoirs connus" [level=2]
+  - button "Lire un document"
+  - button "Photographier le document →"
+  - text: Certificat LPP, attestation 3a ou estimation AVS, lu sur votre appareil. Rente AVS mensuelle estimée
+  - textbox "Rente AVS mensuelle estimée": /\d+/
+  - text: CHF
+  - paragraph: /Montant mensuel de votre extrait de compte AVS\. La 13e rente est ajoutée au calcul \(× \d+ \/ \d+\)\./
+  - text: Votre certificat LPP indique
+  - combobox "Votre certificat LPP indique": Une rente annuelle projetée
+  - text: Rente LPP annuelle projetée
+  - textbox "Rente LPP annuelle projetée": /\d+/
+  - text: CHF
+  - paragraph: Rente annuelle à l’âge de la retraite, selon votre certificat. Laissez vide si vous n’avez pas de LPP.
+  - text: Capital 3e pilier a
+  - textbox "Capital 3e pilier a": /\d+/
+  - text: CHF
+  - paragraph: Total de vos avoirs 3a, actuel ou projeté. Laissez vide si vous n’en avez pas.
+  - text: Versement 3a par an
+  - textbox "Versement 3a par an"
+  - text: CHF
+  - paragraph: Facultatif. Versé chaque année jusqu’à la retraite, au plus le maximum déductible de l’année.
+  - text: Rendement annuel supposé du 3a (%)
+  - textbox "Rendement annuel supposé du 3a (%)":
+    - /placeholder: "0"
+  - paragraph: "Compte 3a ou titres 3a : une hypothèse, pas une promesse. Laissez vide pour 0 %."
+  - text: Répartition du capital (années)
+  - textbox "Répartition du capital (années)": /\d+/
+  - paragraph: /Le capital 3a est réparti sur cette durée \(\d+ ans par défaut\)\. Elle sert aussi à calculer le capital manquant\./
+  - heading "Options (facultatives)" [level=3]
+  - text: Dépenses mensuelles
+  - textbox "Dépenses mensuelles":
+    - /placeholder: Moyenne de vos dépenses
+    - text: /\d+/
+  - text: CHF
+  - paragraph: /Laissez vide pour utiliser la moyenne de vos dépenses constatées \(jusqu’à \d+ mois\)\./
+  - text: Rendement annuel supposé de l’épargne (%)
+  - textbox "Rendement annuel supposé de l’épargne (%)":
+    - /placeholder: "0"
+  - paragraph: Pour calculer l’épargne mensuelle à ajouter. Une hypothèse, pas une promesse. Laissez vide pour 0 %.
+  - text: Renchérissement annuel supposé (%)
+  - textbox "Renchérissement annuel supposé (%)":
+    - /placeholder: "0"
+  - paragraph: Les montants sont alors exprimés en francs d’aujourd’hui. Laissez vide pour 0 %.
+  - alert: "Vérifiez vos chiffres : année de naissance plausible, montants positifs, taux de conversion renseigné si vous saisissez un capital LPP."
+  - heading "3. Le résultat" [level=2]
+  - paragraph: Indiquez au moins votre année de naissance pour voir le résultat.
+  - heading "4. Enregistrer ma saisie" [level=2]
+  - paragraph: "Un seul profil est conservé : l’enregistrer remplace le précédent."
+  - button "Mettre à jour" [disabled]
+  - button "Confirmer la suppression"
+  - button "Annuler →"
+  - paragraph: Saisie enregistrée.
+  - heading "Comment c’est calculé" [level=2]
+  - list:
+    - listitem: /Rente totale par mois = AVS × \d+ \/ \d+, plus la rente LPP divisée par \d+ \(ou capital × taux de conversion\), plus le capital 3e pilier a projeté, réparti sur la durée choisie\./
+    - listitem: "/Avoir LPP actuel : projeté mois par mois avec les bonifications de vieillesse légales \\(7, \\d+, \\d+ puis \\d+ % du salaire coordonné selon l’âge\\) et l’intérêt minimal fixé par le Conseil fédéral, puis converti en rente\\. Seuils et taux viennent des paramètres légaux suisses de l’année\\./"
+    - listitem: /Les dépenses sont la moyenne de vos mois écoulés \(jusqu’à \d+, à partir du premier mois avec des dépenses\), sauf si vous en saisissez\./
+    - listitem: /Capital manquant = écart mensuel × \d+ × années de répartition\. L’épargne mensuelle est un versement constant jusqu’à l’âge de référence, au rendement supposé\./
+    - listitem: "Non pris en compte : calcul de la rente AVS depuis vos années de cotisation, couple, retraite anticipée ou ajournée, rachats LPP, part surobligatoire, impôt sur les prestations en capital."
+  - paragraph: "Estimation sans valeur légale : les caisses AVS et LPP font foi. Ce n’est pas un conseil en prévoyance."
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status: Saisie enregistrée.
+- alert

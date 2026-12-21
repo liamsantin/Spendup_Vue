@@ -1,0 +1,5 @@
+- status:
+  - progressbar:
+    - img
+  - text: Terminez la connexion dans votre navigateur…
+  - button "Annuler"

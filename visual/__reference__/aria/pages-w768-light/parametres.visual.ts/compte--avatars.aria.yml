@@ -1,0 +1,229 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres" [expanded]
+      - list:
+        - listitem:
+          - link "Profil":
+            - /url: /app/parametres/compte
+        - listitem:
+          - link "Préférences":
+            - /url: /app/parametres/preferences
+        - listitem:
+          - link "Calendrier":
+            - /url: /app/parametres/calendrier
+        - listitem:
+          - link "Notifications":
+            - /url: /app/parametres/notifications
+        - listitem:
+          - link "Confidentialité":
+            - /url: /app/parametres/confidentialite
+        - listitem:
+          - link "Sécurité":
+            - /url: /app/parametres/securite
+        - listitem:
+          - link "Transparence":
+            - /url: /app/parametres/securite/transparence
+        - listitem:
+          - button "Abonnement Bientôt" [disabled]
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Profil" [level=1]
+  - button "Annuler" [disabled]
+  - button "Enregistrer" [disabled]
+  - paragraph: Photo, informations personnelles et identifiants.
+  - heading "Photo de profil" [level=2]
+  - paragraph: Avatar catalogue, ou JPEG / PNG / WebP · max. 2 Mo
+  - button "Agrandir la photo de profil"
+  - button "Avatar"
+  - button "Téléverser"
+  - button "Réinitialiser" [disabled]
+  - heading "Informations personnelles" [level=2]
+  - paragraph: Enregistrez via la barre d’actions en bas de page.
+  - 'button "ID #DEMO001"'
+  - alert:
+    - text: "Mode démo : aucune requête ne sort du navigateur (GET /api/auth/me)."
+    - button "Fermer"
+  - text: Prénom
+  - textbox "Prénom": Sacha
+  - text: Nom
+  - textbox "Nom": Démo
+  - text: Téléphone
+  - textbox "Téléphone"
+  - text: Date de naissance
+  - combobox "Date de naissance"
+  - img
+  - text: Rue
+  - textbox "Rue"
+  - text: N°
+  - textbox "N°"
+  - text: Pays
+  - combobox:
+    - combobox "Pays"
+  - heading "Informations du compte" [level=2]
+  - paragraph: Identifiants de connexion. Modifiez-les via l’icône crayon.
+  - text: Nom d’utilisateur
+  - button "Nom d’utilisateur": sacha
+  - text: E-mail
+  - button "E-mail": sacha@demo.spendup.ch
+  - text: Mot de passe
+  - button "Mot de passe": ••••••••
+  - heading "Zone danger" [level=2]
+  - paragraph: Cette action est définitive. Toutes vos données seront irrémédiablement effacées.
+  - heading "Supprimer mon compte" [level=3]
+  - paragraph: Vous ne pourrez plus vous connecter ni récupérer votre historique après suppression.
+  - button "Supprimer mon compte"
+- status
+- alert
+- dialog "Choisir un avatar":
+  - heading "Choisir un avatar" [level=2]
+  - text: Sélectionnez un avatar du catalogue.
+  - button "Fermer"
+  - separator
+  - region "Choisir un avatar":
+    - button "/avatar/user-1":
+      - img "/avatar/user-1":
+        - img "/avatar/user-1"
+    - button "/avatar/user-2":
+      - img "/avatar/user-2":
+        - img "/avatar/user-2"
+    - button "/avatar/user-3":
+      - img "/avatar/user-3":
+        - img "/avatar/user-3"
+    - button "/avatar/user-4":
+      - img "/avatar/user-4":
+        - img "/avatar/user-4"
+    - button "/avatar/user-5":
+      - img "/avatar/user-5":
+        - img "/avatar/user-5"
+    - button "/avatar/user-6":
+      - img "/avatar/user-6":
+        - img "/avatar/user-6"
+    - button "/avatar/user-7":
+      - img "/avatar/user-7":
+        - img "/avatar/user-7"
+    - button "/avatar/user-8":
+      - img "/avatar/user-8":
+        - img "/avatar/user-8"
+    - button "/avatar/user-9":
+      - img "/avatar/user-9":
+        - img "/avatar/user-9"
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+    - button /\/avatar\/user-\d+/:
+      - img /\/avatar\/user-\d+/:
+        - img /\/avatar\/user-\d+/
+  - separator
+  - button "Annuler"
+  - button "Appliquer" [disabled]

@@ -35,6 +35,7 @@ import {
     type ImportMappingField,
     type ReparseImportPayload
 } from '@/features/imports/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     item: Import;
@@ -319,7 +320,7 @@ void store.loadTemplates().catch(() => undefined);
                         float-label
                         hide-details
                     />
-                    <v-text-field
+                    <AppTextField
                         v-model="form.headerRow"
                         :label="t('importsPage.mapping.headerRow')"
                         :hint="t('importsPage.mapping.headerRowHint')"

@@ -29,6 +29,11 @@ import {
 } from './contact-form';
 import { vAnnounce } from '@/app/a11y/announcer';
 import { useLandingI18n } from '@/components/frontpages/i18n/landing-i18n';
+import AppButton from '@/components/shared/button/AppButton.vue';
+import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
+import AppContainer from '@/components/shared/grid/AppContainer.vue';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const { t } = useLandingI18n();
 
@@ -152,7 +157,7 @@ const channels = computed<ContactChannel[]>(() => [
 <template>
     <div class="contact-page">
         <section class="contact-main">
-            <v-container class="max-width-1218">
+            <AppContainer class="max-width-1218">
                 <div class="contact-layout">
                     <div class="contact-intro">
                         <div class="contact-hero__copy">
@@ -222,9 +227,9 @@ const channels = computed<ContactChannel[]>(() => [
                                 <strong>{{ form.email.trim() }}</strong
                                 >{{ t('landing.contact.sent.after') }}
                             </p>
-                            <v-btn color="primary" variant="outlined" size="large" class="text-none" @click="resetForm">
+                            <AppButton color="primary" variant="outlined" size="large" class="text-none" @click="resetForm">
                                 {{ t('landing.contact.sent.again') }}
-                            </v-btn>
+                            </AppButton>
                         </div>
 
                         <form v-else class="contact-form" novalidate @submit.prevent="onSubmit">
@@ -248,7 +253,7 @@ const channels = computed<ContactChannel[]>(() => [
                             </fieldset>
 
                             <div class="contact-form__row">
-                                <v-text-field
+                                <AppTextField
                                     v-model="form.name"
                                     :label="t('landing.contact.form.name')"
                                     variant="outlined"
@@ -258,7 +263,7 @@ const channels = computed<ContactChannel[]>(() => [
                                     :error-messages="errorText('name')"
                                     @update:model-value="revalidate"
                                 />
-                                <v-text-field
+                                <AppTextField
                                     v-model="form.email"
                                     :label="t('landing.contact.form.email')"
                                     type="email"
@@ -270,7 +275,7 @@ const channels = computed<ContactChannel[]>(() => [
                                 />
                             </div>
 
-                            <v-textarea
+                            <AppTextarea
                                 v-model="form.message"
                                 :label="t('landing.contact.form.message')"
                                 variant="outlined"
@@ -284,7 +289,7 @@ const channels = computed<ContactChannel[]>(() => [
                                 @update:model-value="revalidate"
                             />
 
-                            <v-checkbox
+                            <AppCheckboxField
                                 v-model="form.consent"
                                 color="primary"
                                 density="comfortable"
@@ -300,7 +305,7 @@ const channels = computed<ContactChannel[]>(() => [
                                         </template>
                                     </i18n-t>
                                 </template>
-                            </v-checkbox>
+                            </AppCheckboxField>
 
                             <!-- Champ piège : hors écran, ignoré des lecteurs d'écran et du remplissage automatique -->
                             <div class="contact-trap" aria-hidden="true">
@@ -316,7 +321,7 @@ const channels = computed<ContactChannel[]>(() => [
                             </p>
 
                             <div class="contact-form__actions">
-                                <v-btn
+                                <AppButton
                                     type="submit"
                                     color="primary"
                                     size="x-large"
@@ -327,13 +332,13 @@ const channels = computed<ContactChannel[]>(() => [
                                 >
                                     <SendIcon size="18" class="me-2" />
                                     {{ t('landing.contact.form.send') }}
-                                </v-btn>
+                                </AppButton>
                                 <span class="contact-form__hint">{{ t('landing.contact.form.hint') }}</span>
                             </div>
                         </form>
                     </div>
                 </div>
-            </v-container>
+            </AppContainer>
         </section>
     </div>
 </template>

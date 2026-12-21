@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { DotsVerticalIcon, LockIcon } from 'vue-tabler-icons';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
@@ -30,6 +30,11 @@ import AccountFormModal from '@/features/accounts/components/modals/AccountFormM
 import { AccountPaymentMethodsPanel } from '@/features/payment-methods';
 import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
 import { AccountLinkedSavingsGoalsModal, isLinkedSavingsGoalAccountError, useSavingsGoalsStore } from '@/features/savings-goals';
+import AppList from '@/components/shared/list/AppList.vue';
+import AppListItem from '@/components/shared/list/AppListItem.vue';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppProgressLinear from '@/components/shared/progress/AppProgressLinear.vue';
+import AppTooltip from '@/components/shared/tooltip/AppTooltip.vue';
 
 defineOptions({ name: 'AccountDetail' });
 
@@ -44,7 +49,7 @@ const emit = defineEmits<{
 }>();
 
 const { t, locale } = useI18n();
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 const router = useRouter();
 const store = useAccountsStore();
 const savingsGoalsStore = useSavingsGoalsStore();
@@ -314,7 +319,7 @@ function seeAllTransactions() {
 
 <template>
     <div class="account-detail">
-        <v-progress-linear v-if="store.loadingDetail && account" indeterminate color="primary" class="mb-3 flex-shrink-0" height="2" />
+        <AppProgressLinear v-if="store.loadingDetail && account" indeterminate color="primary" class="mb-3 flex-shrink-0" height="2" />
 
         <div v-if="store.loadingDetail && !account" class="su-loading">
             <span class="su-spin" />
@@ -413,14 +418,14 @@ function seeAllTransactions() {
 
                     <template v-if="!smAndDown">
                         <!-- bouton inactif mais focalisable (aria-disabled) : la raison s'affiche aussi au clavier -->
-                        <v-tooltip v-if="isPrimaryActionBlocked(account)" location="top" interactive>
+                        <AppTooltip v-if="isPrimaryActionBlocked(account)" location="top" interactive>
                             <template #activator="{ props: tip }">
                                 <button v-bind="tip" type="button" class="su-btn" aria-disabled="true">
                                     {{ t('comptesPage.actions.archive') }}
                                 </button>
                             </template>
                             <span>{{ t('comptesPage.hints.primaryNoArchive') }}</span>
-                        </v-tooltip>
+                        </AppTooltip>
                         <button
                             v-else-if="canArchiveAccount(account)"
                             type="button"
@@ -439,14 +444,14 @@ function seeAllTransactions() {
                         >
                             {{ t('comptesPage.actions.restore') }}
                         </button>
-                        <v-tooltip v-if="isPrimaryActionBlocked(account) && account.isOwned" location="top" interactive>
+                        <AppTooltip v-if="isPrimaryActionBlocked(account) && account.isOwned" location="top" interactive>
                             <template #activator="{ props: tip }">
                                 <button v-bind="tip" type="button" class="su-btn su-btn--danger" aria-disabled="true">
                                     {{ t('comptesPage.actions.delete') }}
                                 </button>
                             </template>
                             <span>{{ t('comptesPage.hints.primaryNoDelete') }}</span>
-                        </v-tooltip>
+                        </AppTooltip>
                         <button
                             v-else-if="canDeleteAccount(account)"
                             type="button"
@@ -467,49 +472,49 @@ function seeAllTransactions() {
                         </button>
                     </template>
 
-                    <v-menu v-else-if="hasOverflowActions" location="bottom end">
+                    <AppMenu v-else-if="hasOverflowActions" location="bottom end">
                         <template #activator="{ props: menuProps }">
                             <button v-bind="menuProps" type="button" class="su-orb" :aria-label="t('common.more')" :disabled="store.acting">
                                 <DotsVerticalIcon size="18" stroke-width="1.75" />
                             </button>
                         </template>
-                        <v-list density="compact" min-width="220">
-                            <v-list-item
+                        <AppList density="compact" min-width="220">
+                            <AppListItem
                                 v-if="isPrimaryActionBlocked(account)"
                                 disabled
                                 :title="t('comptesPage.actions.archive')"
                                 :subtitle="t('comptesPage.hints.primaryNoArchive')"
                             />
-                            <v-list-item
+                            <AppListItem
                                 v-else-if="canArchiveAccount(account)"
                                 :title="t('comptesPage.actions.archive')"
                                 @click="requestArchive"
                             />
-                            <v-list-item
+                            <AppListItem
                                 v-if="canRestoreAccount(account)"
                                 :title="t('comptesPage.actions.restore')"
                                 @click="restoreOpen = true"
                             />
-                            <v-list-item
+                            <AppListItem
                                 v-if="isPrimaryActionBlocked(account) && account.isOwned"
                                 disabled
                                 :title="t('comptesPage.actions.delete')"
                                 :subtitle="t('comptesPage.hints.primaryNoDelete')"
                             />
-                            <v-list-item
+                            <AppListItem
                                 v-else-if="canDeleteAccount(account)"
                                 class="text-error"
                                 :title="t('comptesPage.actions.delete')"
                                 @click="requestDelete"
                             />
-                            <v-list-item
+                            <AppListItem
                                 v-if="canLeaveAccountShare(account)"
                                 class="text-error"
                                 :title="t('comptesPage.actions.leave')"
                                 @click="leaveOpen = true"
                             />
-                        </v-list>
-                    </v-menu>
+                        </AppList>
+                    </AppMenu>
                 </div>
 
                 <div class="account-detail__link">

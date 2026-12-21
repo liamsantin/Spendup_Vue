@@ -1,0 +1,4 @@
+- tablist:
+  - tab "Revenus"
+  - tab "Dépenses" [selected]
+  - tab "Épargne"

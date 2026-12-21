@@ -10,6 +10,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { clampPlanningValue, isValidPlanningValue } from '@/features/user-settings/planning';
 import { PLANNING_SETTING_BOUNDS, type PlanningSettingKey, type UserSettings } from '@/features/user-settings/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const draft = defineModel<UserSettings>({ required: true });
 const { t } = useI18n();
@@ -72,7 +73,7 @@ function onBlur(key: PlanningSettingKey) {
         <div class="su-settings__fields">
             <div v-for="field in fields" :key="field.key" class="su-field">
                 <label class="su-field__label" :for="field.id">{{ t(`userSettings.planning.${field.key}`) }}</label>
-                <v-text-field
+                <AppTextField
                     :id="field.id"
                     v-model.number="draft[field.key]"
                     type="number"
@@ -93,7 +94,7 @@ function onBlur(key: PlanningSettingKey) {
                 <div class="su-settings__fields">
                     <div v-for="field in advancedFields" :key="field.key" class="su-field">
                         <label class="su-field__label" :for="field.id">{{ t(`userSettings.planning.${field.key}`) }}</label>
-                        <v-text-field
+                        <AppTextField
                             :id="field.id"
                             v-model.number="draft[field.key]"
                             type="number"

@@ -10,6 +10,8 @@ import TaxIdentityFields from '@/features/tax/components/TaxIdentityFields.vue';
 import { isCipher } from '@/features/vault/crypto';
 import type { TaxHeaderState } from '@/features/tax/identity';
 import { TAX_CIVIL_STATUSES } from '@/features/tax/types';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const header = defineModel<TaxHeaderState>({ required: true });
 
@@ -38,7 +40,7 @@ const taxationItems = computed(() =>
         <div class="tax-form__row">
             <label class="tax-form__label" for="tax-name">{{ t('taxPage.name') }}</label>
             <div class="tax-form__field">
-                <v-text-field
+                <AppTextField
                     id="tax-name"
                     v-model="header.name"
                     color="primary"
@@ -103,7 +105,7 @@ const taxationItems = computed(() =>
             <label class="tax-form__label" for="tax-taxpayer">{{ t('taxPage.taxpayerNumber') }}</label>
             <div class="tax-form__field">
                 <!-- chiffré par le Coffre mais illisible (Coffre fermé) : affiché verrouillé, renvoyé tel quel -->
-                <v-text-field
+                <AppTextField
                     v-if="isCipher(header.taxpayerNumber)"
                     id="tax-taxpayer"
                     :model-value="`🔒 ${t('vault.unreadable')}`"
@@ -111,7 +113,7 @@ const taxationItems = computed(() =>
                     hide-details="auto"
                     disabled
                 />
-                <v-text-field
+                <AppTextField
                     v-else
                     id="tax-taxpayer"
                     v-model="header.taxpayerNumber"
@@ -125,7 +127,7 @@ const taxationItems = computed(() =>
         <div class="tax-form__row">
             <label class="tax-form__label" for="tax-notes">{{ t('taxPage.notes') }}</label>
             <div class="tax-form__field tax-form__field--wide">
-                <v-text-field
+                <AppTextField
                     v-if="isCipher(header.notes)"
                     id="tax-notes"
                     :model-value="`🔒 ${t('vault.unreadable')}`"
@@ -133,7 +135,7 @@ const taxationItems = computed(() =>
                     hide-details="auto"
                     disabled
                 />
-                <v-textarea
+                <AppTextarea
                     v-else
                     id="tax-notes"
                     v-model="header.notes"

@@ -1,0 +1,6 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - paragraph: Connexion transmise. Vous pouvez fermer cette fenêtre.
+- status
+- alert

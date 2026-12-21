@@ -21,6 +21,7 @@ import {
 } from '@/features/shared-debts/payload';
 import { useSharedDebtsStore } from '@/features/shared-debts/stores/shared-debts-store';
 import type { SharedDebt } from '@/features/shared-debts/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -141,7 +142,7 @@ async function onSettle() {
                     t('sharedDebtsPage.settle.fields.amount')
                 }}</label>
                 <div class="shared-debt-settle__field">
-                    <v-text-field
+                    <AppTextField
                         id="shared-debt-settle-amount"
                         v-model="form.amount"
                         type="number"

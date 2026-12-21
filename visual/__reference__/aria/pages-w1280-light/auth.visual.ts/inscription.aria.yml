@@ -1,0 +1,68 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - navigation:
+    - link "Accueil":
+      - /url: /
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - link "Démo":
+    - /url: /demo
+  - link "Connexion":
+    - /url: /auth?tab=login
+  - link "Créer un compte":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - complementary:
+    - text: /\d+ Finance personnelle, enfin claire/
+    - heading "Votre plateforme de gestion financière" [level=1]
+    - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
+  - navigation "Bienvenue sur Spend.Up":
+    - button "Connexion"
+    - button "Inscription"
+  - heading "Créer votre espace" [level=2]
+  - paragraph: Moins d’une minute. Sans carte bancaire.
+  - button "S’inscrire avec Google":
+    - img
+    - text: ""
+  - button "S’inscrire avec Infomaniak":
+    - img
+    - text: ""
+  - paragraph:
+    - text: En continuant avec Google ou Infomaniak, vous acceptez nos
+    - link "conditions générales d’utilisation":
+      - /url: /conditions-utilisation
+    - text: et notre
+    - link "page Protection des données":
+      - /url: /protection-des-donnees
+    - text: .
+  - text: ou Nom d’utilisateur / Email
+  - textbox "Nom d’utilisateur / Email" [required]:
+    - /placeholder: Nom d’utilisateur ou e-mail
+  - text: Mot de passe
+  - textbox "Mot de passe"
+  - button "Afficher le mot de passe":
+    - img
+  - paragraph: 8 caractères minimum, dont une lettre, un chiffre et un caractère spécial.
+  - text: Confirmation du mot de passe
+  - textbox "Confirmation du mot de passe"
+  - button "Afficher le mot de passe":
+    - img
+  - checkbox "J’accepte les conditions générales d’utilisation et la page Protection des données."
+  - text: J’accepte les
+  - link "conditions générales d’utilisation":
+    - /url: /conditions-utilisation
+  - text: et la
+  - link "page Protection des données":
+    - /url: /protection-des-donnees
+  - text: .
+  - button "Créer un compte"
+- status
+- alert

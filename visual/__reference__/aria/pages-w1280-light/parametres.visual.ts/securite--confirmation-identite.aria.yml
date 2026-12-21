@@ -1,0 +1,173 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres" [expanded]
+      - list:
+        - listitem:
+          - link "Profil":
+            - /url: /app/parametres/compte
+        - listitem:
+          - link "Préférences":
+            - /url: /app/parametres/preferences
+        - listitem:
+          - link "Calendrier":
+            - /url: /app/parametres/calendrier
+        - listitem:
+          - link "Notifications":
+            - /url: /app/parametres/notifications
+        - listitem:
+          - link "Confidentialité":
+            - /url: /app/parametres/confidentialite
+        - listitem:
+          - link "Sécurité":
+            - /url: /app/parametres/securite
+        - listitem:
+          - link "Transparence":
+            - /url: /app/parametres/securite/transparence
+        - listitem:
+          - button "Abonnement Bientôt" [disabled]
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Sécurité" [level=1]
+  - button "Annuler" [disabled]
+  - button "Enregistrer" [disabled]
+  - paragraph: Double authentification, appareils et session.
+  - heading "Authentification à deux facteurs" [level=2]
+  - paragraph: Ajoutez une couche de sécurité supplémentaire à votre compte en activant l’authentification à deux facteurs via une application (TOTP).
+  - text: Désactivée
+  - paragraph: Utilisez une application d’authentification pour générer un code à usage unique à chaque connexion.
+  - button "Activer"
+  - heading "Appareils" [level=2]
+  - paragraph: Gérez les appareils connectés à votre compte.
+  - button "Déconnecter tous les appareils" [disabled]
+  - alert:
+    - text: "Mode démo : aucune requête ne sort du navigateur (GET /api/auth/devices)."
+    - button "Fermer"
+  - text: Aucun appareil connecté.
+  - heading "Coffre" [level=2]
+  - paragraph: Vos IBAN, numéros de compte, plaques et numéros de série sont chiffrés dans votre navigateur.
+  - text: Aucun Coffre sur ce compte
+  - paragraph: "Le serveur ne conserve ces champs que chiffrés, avec une clé qu’il ne possède pas : même l’opérateur ne peut pas les lire. Votre mot de passe ouvre le Coffre à chaque connexion ; rien d’autre à faire."
+  - paragraph: Les comptes connectés avec Google seulement n’ont pas encore de Coffre.
+  - button "Définir une phrase de Coffre"
+  - heading "Code d’assistance" [level=2]
+  - paragraph: Autorisez le support à consulter votre compte, uniquement à votre demande.
+  - alert:
+    - text: "Mode démo : aucune requête ne sort du navigateur (GET /api/auth/security/support-code)."
+    - button "Fermer"
+  - paragraph: /Ce code permet au support de consulter votre compte en lecture seule pendant \d+ minutes\. Vous serez prévenu par e-mail à l’ouverture et à la fin de la consultation\. Ne le donnez que pour une demande que vous avez faite vous-même\./
+  - button "Générer un code"
+  - heading "Accès à vos données" [level=2]
+  - paragraph: Qui a consulté vos données, et ce que fait l’opérateur sur le serveur.
+  - paragraph: Accès techniques
+  - paragraph: Chaque consultation de vos données par le support, avec sa raison et les écrans ouverts.
+  - link "Ouvrir →":
+    - /url: /app/parametres/securite/acces-techniques
+  - paragraph: Transparence
+  - paragraph: Le registre d’activité de l’opérateur, identique pour tous les utilisateurs.
+  - link "Ouvrir →":
+    - /url: /app/parametres/securite/transparence
+  - heading "Session" [level=2]
+  - paragraph: Déconnexion après inactivité, appareils de confiance et 2FA sensible.
+  - text: Déconnexion après inactivité
+  - paragraph: Appliqué côté serveur (refresh et API) et localement pour une déconnexion immédiate.
+  - checkbox "Déconnexion après inactivité"
+  - text: Minutes d’inactivité
+  - spinbutton "Minutes d’inactivité" [disabled]
+  - paragraph: /Entre 5 et \d+ minutes\./
+  - text: Durée de confiance des appareils (jours)
+  - spinbutton "Durée de confiance des appareils (jours)": /\d+/
+  - paragraph: /Durée appliquée à chaque « Faire confiance » \(1–\d+ jours\)\./
+  - text: Exiger la 2FA pour les actions sensibles
+  - paragraph: Activez d’abord la double authentification pour utiliser cette option.
+  - checkbox "Exiger la 2FA pour les actions sensibles" [disabled]
+- status
+- alert
+- dialog "Définir une phrase de Coffre":
+  - heading "Définir une phrase de Coffre" [level=2]
+  - text: "Votre compte se connecte avec Google : une phrase, connue de vous seul, protégera la clé qui chiffre vos champs sensibles dans le navigateur."
+  - button "Fermer"
+  - separator
+  - text: ""
+  - textbox "Phrase de Coffre": le chat dort sur le canapé
+  - button "Afficher le mot de passe":
+    - img
+  - text: Confirmer la phrase
+  - textbox "Confirmer la phrase": le chat dort sur le canapé
+  - button "Afficher le mot de passe":
+    - img
+  - paragraph: "/Au moins \\d+ caractères\\. Sans cette phrase ni code de récupération, les champs du Coffre seront perdus : notez-la\\./"
+  - separator
+  - button "Annuler" [disabled]
+  - button "Créer le Coffre" [disabled]
+- dialog "Confirmation requise":
+  - heading "Confirmation requise" [level=2]
+  - text: Cette action sensible nécessite une vérification supplémentaire.
+  - button "Fermer"
+  - separator
+  - text: Mot de passe actuel
+  - textbox
+  - text: Code d’authentification
+  - group:
+    - textbox "Chiffre 1 sur 6"
+    - textbox "Chiffre 2 sur 6"
+    - textbox "Chiffre 3 sur 6"
+    - textbox "Chiffre 4 sur 6"
+    - textbox "Chiffre 5 sur 6"
+    - textbox "Chiffre 6 sur 6"
+  - separator
+  - button "Annuler"
+  - button "Confirmer" [disabled]

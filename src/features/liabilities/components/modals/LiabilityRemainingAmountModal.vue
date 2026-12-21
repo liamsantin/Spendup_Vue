@@ -11,6 +11,7 @@ import { formatLiabilityAmount } from '@/features/liabilities/format';
 import { buildSetRemainingAmountPayload, type LiabilityRemainingAmountFields } from '@/features/liabilities/payload';
 import { useLiabilitiesStore } from '@/features/liabilities/stores/liabilities-store';
 import type { Liability } from '@/features/liabilities/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -89,7 +90,7 @@ async function onSave() {
                 >{{ t('liabilitiesPage.form.fields.remainingAmount') }} *</label
             >
             <div class="remaining-form__field">
-                <v-text-field
+                <AppTextField
                     id="liability-remaining-amount"
                     v-model="form.remainingAmount"
                     type="number"

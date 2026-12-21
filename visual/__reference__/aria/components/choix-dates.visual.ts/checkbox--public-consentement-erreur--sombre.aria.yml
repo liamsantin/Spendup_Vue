@@ -1,0 +1,6 @@
+- checkbox "J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la page Protection des données)."
+- text: J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la
+- link "page Protection des données":
+  - /url: /protection-des-donnees
+- text: ).
+- alert: Votre accord est nécessaire pour que nous puissions vous répondre.

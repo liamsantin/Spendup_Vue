@@ -16,6 +16,8 @@ import type { BudgetPeriode } from '@/features/budgets/types';
 import BudgetDetail, { type BudgetDetailTab } from '@/features/budgets/components/BudgetDetail.vue';
 import { budgetPublicIdFromPath } from '@/features/budgets/paths';
 import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -297,7 +299,13 @@ if (!categoriesStore.initialized) {
             <span v-if="store.initialized && visibleCount" class="su-toolbar__count budgets-toolbar__count">
                 {{ t('budgetsPage.count', { count: visibleCount }, visibleCount) }}
             </span>
-            <v-menu v-model="searchOpen" location="bottom start" :close-on-content-click="false" :offset="8" class="budgets-search--mobile">
+            <AppMenu
+                v-model="searchOpen"
+                location="bottom start"
+                :close-on-content-click="false"
+                :offset="8"
+                class="budgets-search--mobile"
+            >
                 <template #activator="{ props: menuProps }">
                     <button
                         type="button"
@@ -310,7 +318,7 @@ if (!categoriesStore.initialized) {
                         {{ t('budgetsPage.actions.search') }}
                     </button>
                 </template>
-                <v-sheet elevation="0" class="su-search su-search-pop">
+                <AppSheet elevation="0" class="su-search su-search-pop">
                     <SearchIcon class="su-search__icon" :size="18" stroke-width="1.8" />
                     <input
                         ref="searchFieldRef"
@@ -332,8 +340,8 @@ if (!categoriesStore.initialized) {
                     >
                         <XIcon :size="16" stroke-width="1.8" />
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
             <div class="su-toolbar__actions">
                 <AppDropdownFilter
                     :label="t('budgetsPage.actions.filter')"

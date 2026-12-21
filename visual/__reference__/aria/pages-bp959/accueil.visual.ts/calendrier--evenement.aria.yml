@@ -1,0 +1,261 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - button "Période précédente":
+    - img
+  - heading /Décembre \d+/ [level=2]
+  - button "Période suivante":
+    - img
+  - navigation "Vue du calendrier":
+    - button "Jour"
+    - button "Semaine"
+    - button "Mois" [pressed]
+    - button "Agenda"
+    - button "Année"
+  - button "Aujourd’hui"
+  - button "Filtres":
+    - img
+    - text: ""
+  - button "Réglages du calendrier"
+  - button "Nouvel événement"
+  - region /Décembre \d+/:
+    - grid:
+      - 'row /\d+ · 1 événement Dernier jour pour résilier : Assurance maladie \(LAMal\) 1 · 2 événements Prime assurance maladie Salaire novembre \+5’\d+\.\d+ CHF 2 · 2 événements Loyer Cours de natation −1’\d+\.\d+ CHF 3 · aucun événement 4 · aucun événement 5 · 2 événements Migros Remboursement CSS \+\d+\.\d+ CHF 6 · aucun événement/':
+        - 'gridcell /\d+ · 1 événement Dernier jour pour résilier : Assurance maladie \(LAMal\)/'
+        - gridcell /1 · 2 événements Prime assurance maladie Salaire novembre \+5’\d+\.\d+ CHF/
+        - gridcell /2 · 2 événements Loyer Cours de natation −1’\d+\.\d+ CHF/
+        - gridcell "3 · aucun événement"
+        - gridcell "4 · aucun événement"
+        - gridcell /5 · 2 événements Migros Remboursement CSS \+\d+\.\d+ CHF/
+        - gridcell "6 · aucun événement"
+      - row /7 · aucun événement 8 · aucun événement 9 · 2 événements Dentiste Cours de natation \d+ · 1 événement Restaurant −\d+\.\d+ CHF \d+ · aucun événement \d+ · 1 événement Versement vacances −\d+\.\d+ CHF \d+ · aucun événement/:
+        - gridcell "7 · aucun événement"
+        - gridcell "8 · aucun événement"
+        - gridcell "9 · 2 événements Dentiste Cours de natation"
+        - gridcell /\d+ · 1 événement Restaurant −\d+\.\d+ CHF/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · 1 événement Versement vacances −\d+\.\d+ CHF/
+        - gridcell /\d+ · aucun événement/
+      - row /\d+ · aucun événement \d+ · aucun événement \d+ · 1 événement Cours de natation \d+ · aucun événement \d+ · aucun événement \d+ · aucun événement \d+ · 1 événement Week-end au Tessin/:
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · 1 événement Cours de natation/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · 1 événement Week-end au Tessin/ [selected]
+      - row /\d+ · 1 événement Week-end au Tessin \d+ · 1 événement Week-end au Tessin \d+ · 1 événement Cours de natation \d+ · aucun événement \d+ · aucun événement \d+ · aucun événement \d+ · aucun événement/:
+        - gridcell /\d+ · 1 événement Week-end au Tessin/
+        - gridcell /\d+ · 1 événement Week-end au Tessin/
+        - gridcell /\d+ · 1 événement Cours de natation/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+      - row /\d+ · aucun événement \d+ · aucun événement \d+ · 1 événement Cours de natation \d+ · 1 événement Échéance du contrat Assurance maladie \(LAMal\) 1 · 1 événement Salaire janvier \+6’\d+\.\d+ CHF 2 · 1 événement Loyer −1’\d+\.\d+ CHF 3 · aucun événement/:
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · aucun événement/
+        - gridcell /\d+ · 1 événement Cours de natation/
+        - gridcell /\d+ · 1 événement Échéance du contrat Assurance maladie \(LAMal\)/
+        - gridcell /1 · 1 événement Salaire janvier \+6’\d+\.\d+ CHF/
+        - gridcell /2 · 1 événement Loyer −1’\d+\.\d+ CHF/
+        - gridcell "3 · aucun événement"
+  - complementary:
+    - paragraph: Jour sélectionné
+    - heading /Dimanche \d+ décembre/ [level=2]
+    - paragraph: 1 élément
+    - button "Fermer le détail du jour"
+    - list:
+      - listitem:
+        - button "Week-end au Tessin Journée entière"
+    - button "Voir tout le jour"
+- status
+- alert
+- dialog "Modifier l’événement":
+  - heading "Modifier l’événement" [level=2]
+  - button "Fermer"
+  - separator
+  - region "Modifier l’événement":
+    - group:
+      - text: Titre *
+      - textbox "Titre *": Week-end au Tessin
+      - text: Journée entière
+      - checkbox "Journée entière" [checked] [disabled]
+      - paragraph: Le calendrier et le type (horaire ou journée entière) ne changent plus après la création.
+      - text: Début *
+      - combobox "Début *": /\d+ déc\. \d+/
+      - img
+      - text: Fin
+      - combobox "Fin": /\d+ déc\. \d+/
+      - img
+      - text: Répétition Répétition
+      - combobox "Répétition": Ne se répète pas
+      - text: Lieu
+      - textbox "Lieu"
+      - text: Description
+      - textbox "Description"
+      - paragraph: Rappels
+      - combobox "Ajouter un rappel"
+    - region "Budget":
+      - heading "Budget" [level=3]
+      - button "Modifier →"
+      - paragraph:
+        - strong: /\d+\.\d+ CHF/
+        - text: /\/ \d+\.\d+ CHF \d+ %/
+      - progressbar
+      - paragraph: /Il reste \d+\.\d+ CHF/
+      - heading "Postes" [level=4]
+      - list:
+        - listitem:
+          - text: /Transport \d+\.\d+ CHF \/ \d+\.\d+ CHF/
+          - button "Modifier →"
+          - button "Supprimer →"
+          - progressbar "Transport"
+        - listitem:
+          - text: /Logement \d+\.\d+ CHF \/ \d+\.\d+ CHF/
+          - button "Modifier →"
+          - button "Supprimer →"
+          - progressbar "Logement"
+        - listitem:
+          - text: /Repas \d+\.\d+ CHF \/ \d+\.\d+ CHF/
+          - button "Modifier →"
+          - button "Supprimer →"
+          - progressbar "Repas"
+      - button "Ajouter un poste →"
+      - paragraph: "/Hors poste : \\d+\\.\\d+ CHF/"
+      - heading "Dépenses rattachées" [level=4]
+      - list:
+        - listitem:
+          - text: /\d+-\d+-\d+ CFF — Lausanne ⇄ Lugano \d+\.\d+ CHF/
+          - combobox "Poste de la dépense":
+            - option "Hors poste"
+            - option "Transport" [selected]
+            - option "Logement"
+            - option "Repas"
+          - button "Détacher →"
+        - listitem:
+          - text: /\d+-\d+-\d+ Hôtel Lago — acompte \d+\.\d+ CHF/
+          - combobox "Poste de la dépense":
+            - option "Hors poste"
+            - option "Transport"
+            - option "Logement" [selected]
+            - option "Repas"
+          - button "Détacher →"
+        - listitem:
+          - text: /\d+-\d+-\d+ Librairie Payot — guide du Tessin \d+\.\d+ CHF/
+          - combobox "Poste de la dépense":
+            - option "Hors poste" [selected]
+            - option "Transport"
+            - option "Logement"
+            - option "Repas"
+          - button "Détacher →"
+      - heading "Partage des frais" [level=4]
+      - list:
+        - listitem: /Sacha Démo payé \d+\.\d+ CHF · part \d+\.\d+ CHF Organisateur \+\d+\.\d+ CHF/
+        - listitem:
+          - text: /Marc Engel payé \d+\.\d+ CHF · part \d+\.\d+ CHF Rôle/
+          - combobox "Rôle": Participant
+          - combobox "Part":
+            - option "Part égale" [selected]
+            - option "Pourcentage"
+            - option "Montant fixe"
+          - text: /−\d+\.\d+ CHF/
+        - listitem:
+          - text: /Chloé Nguyen payé \d+\.\d+ CHF · part \d+\.\d+ CHF Rôle/
+          - combobox "Rôle": Participant
+          - combobox "Part":
+            - option "Part égale" [selected]
+            - option "Pourcentage"
+            - option "Montant fixe"
+          - text: /−\d+\.\d+ CHF/
+        - listitem:
+          - text: /Léa Morel payé \d+\.\d+ CHF · part \d+\.\d+ CHF Rôle/
+          - combobox "Rôle": Bénéficiaire
+          - combobox "Part":
+            - option "Part égale"
+            - option "Pourcentage"
+            - option "Montant fixe" [selected]
+          - spinbutton "Valeur de la part": /\d+/
+          - text: /−\d+\.\d+ CHF/
+      - heading "Remboursements" [level=4]
+      - list:
+        - listitem: /Marc Engel doit \d+\.\d+ CHF à Sacha Démo/
+        - listitem: /Chloé Nguyen doit \d+\.\d+ CHF à Sacha Démo/
+        - listitem: /Léa Morel doit \d+\.\d+ CHF à Sacha Démo · pas un ami ni un membre du foyer/
+      - text: Échéance (facultative)
+      - textbox "Échéance (facultative)"
+      - button "Créer les 2 dettes"
+      - button "Télécharger le bilan (PDF) →"
+      - heading "Objectif d'épargne" [level=4]
+      - paragraph: /Épargner \d+\.\d+ CHF d'ici le \d+ déc\. \d+, soit \d+\.\d+ CHF par mois\./
+      - button "Créer l'objectif"
+      - combobox "Lier un objectif existant"
+      - button "Lier" [disabled]
+      - button "Supprimer le budget →"
+    - button "Ajouter":
+      - img
+      - text: ""
+    - heading "Pièces jointes (billets, réservations) — visibles par vous seul" [level=2]
+    - paragraph: /PDF ou photo, \d+ maximum\. Détacher ne supprime pas le fichier de votre bibliothèque\./
+    - paragraph: Aucun justificatif.
+  - separator
+  - button "Supprimer"
+  - button "Exporter (.ics)"
+  - button "Annuler"
+  - button "Enregistrer" [disabled]

@@ -1,0 +1,4 @@
+- combobox "Date d’acquisition": /1 sept\. \d+/
+- button "Vider Date d’acquisition"
+- img
+- text: Date d’acquisition

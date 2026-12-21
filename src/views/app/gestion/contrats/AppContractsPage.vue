@@ -32,6 +32,8 @@ import { CONTRACTS_PATH, contractDetailPath, contractPublicIdFromPath } from '@/
 import type { ContractFormFields } from '@/features/contracts/payload';
 import { useContractsStore } from '@/features/contracts/stores/contracts-store';
 import { CONTRACT_NAME_MAX, CONTRACT_TYPES, type Contract, type ContractSuggestion } from '@/features/contracts/types';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -268,13 +270,13 @@ onMounted(() => void (queryString('revenu') ? openFromIncome() : openFromExpense
                 <PencilIcon :size="16" stroke-width="1.6" />
                 {{ t('contractsPage.actions.edit') }}
             </button>
-            <v-menu v-if="!notFound && menuItems.length" location="bottom end" :offset="4">
+            <AppMenu v-if="!notFound && menuItems.length" location="bottom end" :offset="4">
                 <template #activator="{ props: menuProps }">
                     <button v-bind="menuProps" type="button" class="su-btn" :disabled="store.acting" :aria-label="t('common.more')">
                         <DotsIcon :size="16" stroke-width="1.75" />
                     </button>
                 </template>
-                <v-sheet class="su-menu contracts-page__menu">
+                <AppSheet class="su-menu contracts-page__menu">
                     <button
                         v-for="item in menuItems"
                         :key="item.id"
@@ -286,8 +288,8 @@ onMounted(() => void (queryString('revenu') ? openFromIncome() : openFromExpense
                     >
                         <span class="su-menu-item__title">{{ item.label }}</span>
                     </button>
-                </v-sheet>
-            </v-menu>
+                </AppSheet>
+            </AppMenu>
         </template>
 
         <AppAlert v-if="actionError" type="error" class="su-alert" closable @dismiss="actionError = null">{{ actionError }}</AppAlert>

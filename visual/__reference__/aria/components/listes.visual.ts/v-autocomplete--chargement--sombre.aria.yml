@@ -1,0 +1,6 @@
+- text: Pays
+- combobox:
+  - progressbar
+  - text: Suisse
+  - combobox "Pays"
+  - button "Vider"

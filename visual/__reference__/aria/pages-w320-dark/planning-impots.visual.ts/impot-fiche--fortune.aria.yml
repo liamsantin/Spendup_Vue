@@ -1,0 +1,206 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification" [expanded]
+        - list:
+          - listitem:
+            - link "Budgets":
+              - /url: /app/planning/budgets
+          - listitem:
+            - link "Objectifs":
+              - /url: /app/planning/objectifs
+          - listitem:
+            - link "Prévisions":
+              - /url: /app/planning/previsions
+          - listitem:
+            - link "Impôts":
+              - /url: /app/planning/impots
+          - listitem:
+            - link "Dossier pour mes proches":
+              - /url: /app/planning/dossier-proches
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading /\d+ · VD/ [level=1]
+  - button "Toutes les déclarations":
+    - img
+    - text: ""
+  - button "Marquer comme déposée":
+    - img
+    - text: ""
+  - button "Exporter…":
+    - img
+    - text: ""
+  - button "Plus d’actions":
+    - img
+  - navigation "Étapes de la déclaration":
+    - button "1 Situation, Étape à faire"
+    - button "2 Revenus, Étape à faire"
+    - button "3 Prévoyance, Étape à faire"
+    - button "4 Santé (Assurances et santé), Étape à faire"
+    - button "5 Famille, Étape à faire"
+    - button "6 Déductions (Autres déductions), Étape à faire"
+    - button "7 Fortune, Étape à faire" [pressed]
+    - button "8 Dettes, Étape à faire"
+    - button "9 À part (Imposés à part), Étape à faire"
+    - button /\d+ Pièces \(Pièces attendues\), Étape à faire/
+    - button /\d+ Paiements \(Paiements de l'impôt\), Étape à faire/
+  - paragraph: Brouillon à recopier dans la déclaration cantonale. Seuls les montants que vous saisissez y entrent.
+  - heading "Propositions" [level=2]
+  - article:
+    - paragraph: Valeur fiscale des immeubles
+    - paragraph: Valeur estimée des immeubles, pas la valeur fiscale. À vérifier.
+    - paragraph: /\d+ \d+\.\d+ CHF/
+    - button "Voir"
+    - button "Accepter"
+  - heading "Pièces" [level=2]
+  - text: Ligne concernée (facultatif)
+  - combobox "Ligne"
+  - button "Joindre un fichier":
+    - img
+    - text: ""
+  - button "Sélectionner":
+    - img
+    - text: ""
+  - text: /Importer un relevé eCH-\d+/
+  - button /Importer un relevé eCH-\d+/
+  - heading "Immeuble" [level=2]
+  - text: Intitulé
+  - textbox "Intitulé"
+  - text: Précision
+  - textbox "Précision"
+  - text: Valeur fiscale
+  - textbox "Valeur fiscale"
+  - text: Revenu immobilier
+  - textbox "Revenu immobilier"
+  - button "Ajouter"
+  - button "Reporter le total sur les lignes"
+  - heading "Établissement" [level=2]
+  - text: Intitulé
+  - textbox "Intitulé"
+  - text: Précision
+  - textbox "Précision"
+  - text: Valeur des avoirs et titres
+  - textbox "Valeur des avoirs et titres"
+  - text: Revenu des avoirs et titres
+  - textbox "Revenu des avoirs et titres"
+  - button "Ajouter"
+  - button "Reporter le total sur les lignes"
+  - text: Avoirs et titres
+  - 'button /Le solde de vos comptes et la valeur de vos titres au \d+ décembre : voir le relevé fiscal de votre banque\./'
+  - 'textbox /Avoirs et titres Le solde de vos comptes et la valeur de vos titres au \d+ décembre : voir le relevé fiscal de votre banque\./':
+    - /placeholder: Non déclaré
+    - text: /\d+/
+  - text: Valeur fiscale des immeubles
+  - 'button "La valeur fiscale de vos immeubles, fixée par le canton : voir votre dernier avis de taxation."'
+  - 'textbox "Valeur fiscale des immeubles La valeur fiscale de vos immeubles, fixée par le canton : voir votre dernier avis de taxation."':
+    - /placeholder: Non déclaré
+  - text: Participations qualifiées, fortune privée
+  - button /Vos participations d’au moins \d+ % dans une société, détenues dans votre fortune privée\./
+  - textbox /Participations qualifiées, fortune privée Vos participations d’au moins \d+ % dans une société, détenues dans votre fortune privée\./:
+    - /placeholder: Non déclaré
+  - text: Participations qualifiées, fortune commerciale
+  - button "Vos participations qualifiées détenues dans la fortune commerciale d’une activité indépendante."
+  - textbox "Participations qualifiées, fortune commerciale Vos participations qualifiées détenues dans la fortune commerciale d’une activité indépendante.":
+    - /placeholder: Non déclaré
+  - text: Cryptomonnaies
+  - button /La valeur de vos cryptomonnaies au \d+ décembre, selon le cours indiqué par l’administration fiscale\./
+  - textbox /Cryptomonnaies La valeur de vos cryptomonnaies au \d+ décembre, selon le cours indiqué par l’administration fiscale\./:
+    - /placeholder: Non déclaré
+  - text: Autres éléments de fortune
+  - 'button "Autres éléments de fortune : véhicules, objets de valeur, assurances avec valeur de rachat… Selon le canton."'
+  - 'textbox "Autres éléments de fortune Autres éléments de fortune : véhicules, objets de valeur, assurances avec valeur de rachat… Selon le canton."':
+    - /placeholder: Non déclaré
+  - text: Déductions générales sur la fortune
+  - textbox "Déductions générales sur la fortune":
+    - /placeholder: Non déclaré
+  - button "Valider la fortune"
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip
+- tooltip

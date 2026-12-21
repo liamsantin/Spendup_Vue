@@ -1,0 +1,343 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels" [expanded]
+        - list:
+          - listitem:
+            - link "Catégories":
+              - /url: /app/gestion/categories
+          - listitem:
+            - link "Tiers":
+              - /url: /app/gestion/tiers
+          - listitem:
+            - link "Tags":
+              - /url: /app/gestion/tags
+          - listitem:
+            - link "Règles":
+              - /url: /app/gestion/regles
+          - listitem:
+            - link "Fichiers":
+              - /url: /app/gestion/files
+          - listitem:
+            - link "Contrats":
+              - /url: /app/gestion/contrats
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Catégories" [level=1]
+  - paragraph: Votre arbre personnel pour classer les transactions.
+  - button "Tout supprimer"
+  - button "Boutique"
+  - button "Ajouter":
+    - img
+    - text: ""
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Courses
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Boulangerie
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Marché
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Supermarché
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Épargne & prévoyance
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: 3e pilier
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Logement
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Charges
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Entretien
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Loyer
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Salaire
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: 13e salaire
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Salaire net
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Santé
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Assurance maladie
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Soins
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Sorties
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Cafés
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Restaurants
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - button "Replier" [expanded]:
+    - img
+  - paragraph: Transports
+  - button "Ajouter une sous-catégorie":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Carburant
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - paragraph: Transports publics
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Boutique de catégories":
+  - heading "Boutique de catégories" [level=2]
+  - text: Ajoutez uniquement les domaines dont vous avez besoin.
+  - button "Fermer"
+  - separator
+  - region "Boutique de catégories":
+    - paragraph: Cochez un ou plusieurs domaines. Vous pourrez revenir plus tard pour en ajouter d’autres. Les catégories déjà présentes (même nom et type) sont ignorées.
+    - text: 1 sélectionné
+    - button "Tout sélectionner"
+    - button "Tout désélectionner"
+    - list:
+      - listitem:
+        - checkbox "Sélectionner Logement"
+        - button "Logement Déjà présent Dépense"
+        - list:
+          - listitem: Loyer
+          - listitem: Hypothèque
+          - listitem: Charges
+          - listitem: Entretien & rénovation
+          - listitem: Assurance ménage
+      - listitem:
+        - checkbox "Sélectionner Alimentation"
+        - button "Alimentation 3 sous-catégories Dépense"
+        - list:
+          - listitem: Courses
+          - listitem: Restaurants
+          - listitem: Cafés
+      - listitem:
+        - checkbox "Sélectionner Transport" [checked]
+        - button "Transport 5 sous-catégories Dépense" [expanded]
+        - list:
+          - listitem: CFF & transports publics
+          - listitem: Carburant
+          - listitem: Parking
+          - listitem: Entretien véhicule
+          - listitem: Assurance véhicule
+      - listitem:
+        - checkbox "Sélectionner Santé"
+        - button "Santé Déjà présent Dépense"
+        - list:
+          - listitem: Assurance maladie
+          - listitem: Assurance complémentaire
+          - listitem: Franchise & soins
+          - listitem: Pharmacie
+          - listitem: Dentiste
+      - listitem:
+        - checkbox "Sélectionner Impôts & taxes"
+        - button "Impôts & taxes 3 sous-catégories Dépense"
+        - list:
+          - listitem: Impôts
+          - listitem: Acomptes provisionnels
+          - listitem: Taxes & amendes
+      - listitem:
+        - checkbox "Sélectionner Loisirs & vacances"
+        - button "Loisirs & vacances 4 sous-catégories Dépense"
+        - list:
+          - listitem: Sorties
+          - listitem: Sport & fitness
+          - listitem: Vacances
+          - listitem: Culture & hobbies
+      - listitem:
+        - checkbox "Sélectionner Shopping"
+        - button "Shopping 3 sous-catégories Dépense"
+        - list:
+          - listitem: Vêtements
+          - listitem: Maison & équipement
+          - listitem: Électronique
+      - listitem:
+        - checkbox "Sélectionner Abonnements"
+        - button "Abonnements 3 sous-catégories Dépense"
+        - list:
+          - listitem: Télécom
+          - listitem: Streaming
+          - listitem: Logiciels
+      - listitem:
+        - checkbox "Sélectionner Famille"
+        - button "Famille 3 sous-catégories Dépense"
+        - list:
+          - listitem: Garde d’enfants
+          - listitem: École & activités
+          - listitem: Animaux
+      - listitem:
+        - checkbox "Sélectionner Banque & dons"
+        - button "Banque & dons 2 sous-catégories Dépense"
+        - list:
+          - listitem: Frais bancaires
+          - listitem: Dons
+      - listitem:
+        - checkbox "Sélectionner Revenus"
+        - button "Revenus 7 sous-catégories Revenu"
+        - list:
+          - listitem: Salaire
+          - listitem: 13e salaire & bonus
+          - listitem: Indépendant
+          - listitem: Allocations
+          - listitem: Rentes (AVS / 2e pilier)
+          - listitem: Remboursements santé
+          - listitem: Autres revenus
+      - listitem:
+        - checkbox "Sélectionner Épargne & prévoyance"
+        - button "Épargne & prévoyance Déjà présent Transfert"
+        - list:
+          - listitem: 3e pilier
+          - listitem: Épargne
+          - listitem: Virement interne
+  - separator
+  - button "Annuler"
+  - button "Ajouter 1 domaine"

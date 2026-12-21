@@ -1,0 +1,142 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres" [expanded]
+        - list:
+          - listitem:
+            - link "Profil":
+              - /url: /app/parametres/compte
+          - listitem:
+            - link "Préférences":
+              - /url: /app/parametres/preferences
+          - listitem:
+            - link "Calendrier":
+              - /url: /app/parametres/calendrier
+          - listitem:
+            - link "Notifications":
+              - /url: /app/parametres/notifications
+          - listitem:
+            - link "Confidentialité":
+              - /url: /app/parametres/confidentialite
+          - listitem:
+            - link "Sécurité":
+              - /url: /app/parametres/securite
+          - listitem:
+            - link "Transparence":
+              - /url: /app/parametres/securite/transparence
+          - listitem:
+            - button "Abonnement Bientôt" [disabled]
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - searchbox "Rechercher une page…"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Profil" [level=1]
+  - button "Annuler" [disabled]
+  - button "Enregistrer" [disabled]
+  - paragraph: Photo, informations personnelles et identifiants.
+  - heading "Photo de profil" [level=2]
+  - paragraph: Avatar catalogue, ou JPEG / PNG / WebP · max. 2 Mo
+  - button "Agrandir la photo de profil"
+  - button "Avatar"
+  - button "Téléverser"
+  - button "Réinitialiser" [disabled]
+  - heading "Informations personnelles" [level=2]
+  - paragraph: Enregistrez via la barre d’actions en bas de page.
+  - 'button "ID #DEMO001"'
+  - alert:
+    - text: "Mode démo : aucune requête ne sort du navigateur (GET /api/auth/me)."
+    - button "Fermer"
+  - text: Prénom
+  - textbox "Prénom": Sacha
+  - text: Nom
+  - textbox "Nom": Démo
+  - text: Téléphone
+  - textbox "Téléphone"
+  - text: Date de naissance
+  - combobox "Date de naissance"
+  - img
+  - text: Rue
+  - textbox "Rue"
+  - text: N°
+  - textbox "N°"
+  - text: Pays
+  - combobox:
+    - combobox "Pays"
+  - heading "Informations du compte" [level=2]
+  - paragraph: Identifiants de connexion. Modifiez-les via l’icône crayon.
+  - text: Nom d’utilisateur
+  - button "Nom d’utilisateur": sacha
+  - text: E-mail
+  - button "E-mail": sacha@demo.spendup.ch
+  - text: Mot de passe
+  - button "Mot de passe": ••••••••
+  - heading "Zone danger" [level=2]
+  - paragraph: Cette action est définitive. Toutes vos données seront irrémédiablement effacées.
+  - heading "Supprimer mon compte" [level=3]
+  - paragraph: Vous ne pourrez plus vous connecter ni récupérer votre historique après suppression.
+  - button "Supprimer mon compte"
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert
+- dialog "Changer l’e-mail":
+  - heading "Changer l’e-mail" [level=2]
+  - text: Un code de confirmation sera envoyé à la nouvelle adresse.
+  - button "Fermer"
+  - separator
+  - alert:
+    - text: Saisissez une adresse e-mail valide.
+    - button "Fermer"
+  - text: Nouvel e-mail
+  - textbox
+  - paragraph: "Compte Google : confirmez avec Google pour changer l’e-mail."
+  - button "Se connecter avec Google":
+    - img
+    - text: ""
+  - separator
+  - button "Annuler"

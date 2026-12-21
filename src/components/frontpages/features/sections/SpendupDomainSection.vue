@@ -2,6 +2,11 @@
 import type { Component } from 'vue';
 import { CircleCheckIcon } from 'vue-tabler-icons';
 import type { DomainCard } from '@/data/front-pages/spendup-additional-domains';
+import AppCard from '@/components/shared/card/AppCard.vue';
+import AppCol from '@/components/shared/grid/AppCol.vue';
+import AppContainer from '@/components/shared/grid/AppContainer.vue';
+import AppRow from '@/components/shared/grid/AppRow.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 defineProps<{
     icon: Component;
@@ -20,7 +25,7 @@ defineProps<{
 
 <template>
     <section class="py-12 py-md-16" :class="bgClass">
-        <v-container class="max-width-1218">
+        <AppContainer class="max-width-1218">
             <div class="su-domain-layout" :class="{ 'su-domain-layout--reversed': reversed }">
                 <div class="su-domain-layout__image">
                     <img :src="image" :alt="imageAlt" :class="['w-100 rounded-xl su-domain-layout-img', imageClass]" loading="lazy" />
@@ -40,9 +45,9 @@ defineProps<{
                             {{ footer }}
                         </p>
                     </div>
-                    <v-row v-if="cards?.length" class="su-domain-cards">
-                        <v-col v-for="(card, idx) in cards" :key="idx" cols="12" :md="cards.length === 1 ? 12 : 6">
-                            <v-sheet v-if="card.sheetClass" rounded="xl" :class="[card.sheetClass, 'pa-6 h-100']">
+                    <AppRow v-if="cards?.length" class="su-domain-cards">
+                        <AppCol v-for="(card, idx) in cards" :key="idx" cols="12" :md="cards.length === 1 ? 12 : 6">
+                            <AppSheet v-if="card.sheetClass" rounded="xl" :class="[card.sheetClass, 'pa-6 h-100']">
                                 <div class="su-icon-wrap rounded-lg mb-4" :class="{ 'su-icon-wrap--surface': card.sheetClass }">
                                     <component :is="card.icon" size="22" :class="card.toneClass ?? 'text-primary'" stroke-width="1.5" />
                                 </div>
@@ -57,9 +62,9 @@ defineProps<{
                                     </div>
                                     <p class="text-14 text-medium-emphasis lh-lg mb-0">{{ text }}</p>
                                 </div>
-                            </v-sheet>
+                            </AppSheet>
 
-                            <v-card v-else class="su-card pa-6 rounded-xl border h-100" elevation="0">
+                            <AppCard v-else class="su-card pa-6 rounded-xl border h-100" elevation="0">
                                 <div class="su-icon-wrap rounded-lg mb-4">
                                     <component :is="card.icon" size="22" class="text-primary" stroke-width="1.5" />
                                 </div>
@@ -71,29 +76,29 @@ defineProps<{
                                     </div>
                                     <p class="text-14 text-medium-emphasis lh-lg mb-0">{{ text }}</p>
                                 </div>
-                            </v-card>
-                        </v-col>
+                            </AppCard>
+                        </AppCol>
 
-                        <v-col v-if="items?.length" cols="12" class="mt-4">
-                            <v-card class="su-card pa-6 rounded-xl border h-100" elevation="0">
+                        <AppCol v-if="items?.length" cols="12" class="mt-4">
+                            <AppCard class="su-card pa-6 rounded-xl border h-100" elevation="0">
                                 <div v-for="(text, i) in items" :key="i" class="d-flex align-start ga-3 mb-2">
                                     <div class="su-check-bubble rounded-md flex-shrink-0 d-flex align-center justify-center">
                                         <CircleCheckIcon size="16" class="text-primary" stroke-width="1.5" />
                                     </div>
                                     <p class="text-14 text-medium-emphasis lh-lg mb-0">{{ text }}</p>
                                 </div>
-                            </v-card>
-                        </v-col>
-                    </v-row>
+                            </AppCard>
+                        </AppCol>
+                    </AppRow>
 
-                    <v-card v-else-if="items?.length" class="su-card pa-6 rounded-xl border w-100" elevation="0">
+                    <AppCard v-else-if="items?.length" class="su-card pa-6 rounded-xl border w-100" elevation="0">
                         <div v-for="(text, i) in items" :key="i" class="d-flex align-start ga-3 mb-2">
                             <div class="su-check-bubble rounded-md flex-shrink-0 d-flex align-center justify-center">
                                 <CircleCheckIcon size="16" class="text-primary" stroke-width="1.5" />
                             </div>
                             <p class="text-14 text-medium-emphasis lh-lg mb-0">{{ text }}</p>
                         </div>
-                    </v-card>
+                    </AppCard>
 
                     <p
                         v-if="footer && (cards?.length || items?.length)"
@@ -103,7 +108,7 @@ defineProps<{
                     </p>
                 </div>
             </div>
-        </v-container>
+        </AppContainer>
     </section>
 </template>
 

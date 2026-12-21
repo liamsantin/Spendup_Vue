@@ -19,6 +19,8 @@ import {
     PERSONAL_LOAN_NOTES_MAX
 } from '@/features/personal-loans/types';
 import type { PersonalLoanFormFields } from '@/features/personal-loans/payload';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -120,7 +122,7 @@ const plannedEndDateModel = computed({
         <div class="loan-form__row">
             <label class="loan-form__label" for="loan-form-label">{{ t('personalLoansPage.form.fields.label') }}</label>
             <div class="loan-form__field">
-                <v-text-field
+                <AppTextField
                     id="loan-form-label"
                     v-model="form.label"
                     color="primary"
@@ -137,7 +139,7 @@ const plannedEndDateModel = computed({
         <div class="loan-form__row">
             <label class="loan-form__label" for="loan-form-initial">{{ t('personalLoansPage.form.fields.initialAmount') }} *</label>
             <div class="loan-form__field">
-                <v-text-field
+                <AppTextField
                     id="loan-form-initial"
                     v-model="form.initialAmount"
                     type="number"
@@ -157,7 +159,7 @@ const plannedEndDateModel = computed({
                 {{ t('personalLoansPage.form.fields.remainingAmount') }}<template v-if="isEdit"> *</template>
             </label>
             <div class="loan-form__field">
-                <v-text-field
+                <AppTextField
                     id="loan-form-remaining"
                     v-model="form.remainingAmount"
                     type="number"
@@ -221,7 +223,7 @@ const plannedEndDateModel = computed({
         <div class="loan-form__row loan-form__row--top">
             <label class="loan-form__label" for="loan-form-notes">{{ t('personalLoansPage.form.fields.notes') }}</label>
             <div class="loan-form__field">
-                <v-textarea
+                <AppTextarea
                     id="loan-form-notes"
                     v-model="form.notes"
                     color="primary"

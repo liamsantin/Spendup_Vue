@@ -1,0 +1,153 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine" [expanded]
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+      - list:
+        - listitem:
+          - link "Vue d’ensemble":
+            - /url: /app/patrimoine
+        - listitem:
+          - link "Actifs":
+            - /url: /app/patrimoine/actifs
+        - listitem:
+          - link "Placements":
+            - /url: /app/patrimoine/placements
+        - listitem:
+          - link "Immobilier":
+            - /url: /app/patrimoine/immobilier
+        - listitem:
+          - link "Dettes":
+            - /url: /app/patrimoine/dettes
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - 'heading "Immobilier : Appartement Lausanne" [level=1]'
+  - button "Immobilier":
+    - img
+    - text: ""
+  - button "Modifier":
+    - img
+    - text: ""
+  - navigation "Sections du bien":
+    - button "Informations"
+    - button "Lots 0"
+    - button "Charges 0"
+    - button "Travaux 0"
+    - button "Documents 0"
+    - button "Baux 0"
+    - button "Transactions"
+  - paragraph: 4 baux
+  - combobox "Statut": Tous les statuts
+  - button "Ajouter un bail":
+    - img
+    - text: ""
+  - table:
+    - rowgroup:
+      - row "Locataire Lot Période Loyer Charges Dépôt Statut Plus d’actions":
+        - columnheader "Locataire"
+        - columnheader "Lot"
+        - columnheader "Période"
+        - columnheader "Loyer"
+        - columnheader "Charges"
+        - columnheader "Dépôt"
+        - columnheader "Statut"
+        - columnheader "Plus d’actions"
+    - rowgroup:
+      - row /Marie Dubois revenu récurrent lié Appartement 1 avr\. \d+ – 1’\d+\.\d+ CHF \d+\.\d+ CHF 5’\d+\.\d+ CHF Actif Plus d’actions/:
+        - cell "Marie Dubois revenu récurrent lié"
+        - cell "Appartement"
+        - cell /1 avr\. \d+ –/
+        - cell /1’\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /5’\d+\.\d+ CHF/
+        - cell "Actif"
+        - cell "Plus d’actions":
+          - button "Plus d’actions":
+            - img
+      - row /Dr Alain Rochat Bien entier 1 janv\. \d+ – \d+ déc\. \d+ 2’\d+\.\d+ CHF \d+\.\d+ CHF 6’\d+\.\d+ CHF À venir Plus d’actions/:
+        - cell "Dr Alain Rochat"
+        - cell "Bien entier"
+        - cell /1 janv\. \d+ – \d+ déc\. \d+/
+        - cell /2’\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /6’\d+\.\d+ CHF/
+        - cell "À venir"
+        - cell "Plus d’actions":
+          - button "Plus d’actions":
+            - img
+      - row /Croix-Rouge vaudoise Appartement 1 mars \d+ – \d+\.\d+ CHF — — Suspendu Plus d’actions/:
+        - cell "Croix-Rouge vaudoise"
+        - cell "Appartement"
+        - cell /1 mars \d+ –/
+        - cell /\d+\.\d+ CHF/
+        - cell "—"
+        - cell "—"
+        - cell "Suspendu"
+        - cell "Plus d’actions":
+          - button "Plus d’actions":
+            - img
+      - row /Marie Dubois Appartement 1 avr\. \d+ – \d+ mars \d+ 1’\d+\.\d+ CHF \d+\.\d+ CHF 5’\d+\.\d+ CHF Terminé Plus d’actions/:
+        - cell "Marie Dubois"
+        - cell "Appartement"
+        - cell /1 avr\. \d+ – \d+ mars \d+/
+        - cell /1’\d+\.\d+ CHF/
+        - cell /\d+\.\d+ CHF/
+        - cell /5’\d+\.\d+ CHF/
+        - cell "Terminé"
+        - cell "Plus d’actions":
+          - button "Plus d’actions":
+            - img
+- status
+- alert

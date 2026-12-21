@@ -9,6 +9,9 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { useSecurityDevices } from '@/features/user-settings/composables/useSecurityDevices';
+import AppList from '@/components/shared/list/AppList.vue';
+import AppListItem from '@/components/shared/list/AppListItem.vue';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
 
 const emit = defineEmits<{
     success: [message: string];
@@ -88,7 +91,7 @@ const devices = useSecurityDevices({
                             <button type="button" class="su-btn su-btn--sm" @click="devices.openDeviceDetails(device)">
                                 {{ t('security.devices.menu.viewDetails') }}
                             </button>
-                            <v-menu location="bottom end">
+                            <AppMenu location="bottom end">
                                 <template #activator="{ props: menuProps }">
                                     <button
                                         type="button"
@@ -103,24 +106,24 @@ const devices = useSecurityDevices({
                                         <DotsVerticalIcon :size="18" stroke-width="1.75" />
                                     </button>
                                 </template>
-                                <v-list density="compact" min-width="220">
-                                    <v-list-item
+                                <AppList density="compact" min-width="220">
+                                    <AppListItem
                                         :title="t('security.devices.menu.viewDetails')"
                                         @click="devices.openDeviceDetails(device)"
                                     />
-                                    <v-list-item
+                                    <AppListItem
                                         v-if="!devices.isDeviceTrusted(device)"
                                         :title="t('security.devices.menu.trust')"
                                         @click="devices.setDeviceTrust(device, true)"
                                     />
-                                    <v-list-item
+                                    <AppListItem
                                         v-else
                                         :title="t('security.devices.menu.untrust')"
                                         @click="devices.setDeviceTrust(device, false)"
                                     />
-                                    <v-list-item :title="t('security.devices.menu.disconnect')" @click="devices.openRevokeDevice(device)" />
-                                </v-list>
-                            </v-menu>
+                                    <AppListItem :title="t('security.devices.menu.disconnect')" @click="devices.openRevokeDevice(device)" />
+                                </AppList>
+                            </AppMenu>
                         </div>
                     </div>
                 </div>

@@ -1,28 +1,10 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, snap as benchSnap, snapScrolled as benchSnapScrolled, test, type SnapOptions } from '../support/bench';
+import { expect, openDemo, settle, snap, snapScrolled, test } from '../support/bench';
 
 /**
  * Patrimoine › Placements (`/demo/patrimoine/placements/:accountPublicId?`) : compte titres ACCINV1 (NESN, CHSPI),
  * positions, journal des opérations et ses filtres, modales instrument, cours et opération.
- *
- * Horloge figée du banc : un menu Vuetify ne se referme pas seul après un clic sur une entrée (rattrapé ici).
  */
-
-/** perfect-scrollbar garde son rail visible 1 s après un défilement : chaque capture attend des rails au repos. */
-async function railsAtRest(page: Page): Promise<void> {
-    await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-    await expect(page.locator('.ps--scrolling-x, .ps--scrolling-y')).toHaveCount(0);
-}
-
-async function snap(page: Page, name: string, options?: SnapOptions): Promise<void> {
-    await railsAtRest(page);
-    await benchSnap(page, name, options);
-}
-
-async function snapScrolled(page: Page, name: string, options?: SnapOptions & { container?: Locator }): Promise<void> {
-    await railsAtRest(page);
-    await benchSnapScrolled(page, name, options);
-}
 
 const LIST = '/patrimoine/placements';
 const TITLE = 'Placements';
@@ -36,17 +18,98 @@ async function closeDialog(dialog: Locator, button = 'Annuler'): Promise<void> {
     await expect(dialog).toBeHidden();
 }
 
+/**
+ * Après une modale refermée, le clic suivant fait parfois défiler la page d’une quantité variable d’un passage à
+ * l’autre : tout conteneur hors modale est ramené en haut avant la capture, et la souris est écartée.
+ */
+async function pageAtTop(page: Page): Promise<void> {
+    const reset = () =>
+        page.evaluate(() => {
+            let moved = 0;
+            for (const el of [document.scrollingElement, ...Array.from(document.querySelectorAll('*'))]) {
+                if (!el || el.closest('.v-overlay')) continue;
+                if (el.scrollTop > 0 || el.scrollLeft > 0) {
+                    moved += 1;
+                    el.scrollTop = 0;
+                    el.scrollLeft = 0;
+                }
+            }
+            return moved;
+        });
+    await expect.poll(reset).toBe(0);
+    await page.mouse.move(0, 0);
+}
+
 async function openPage(page: Page, path = LIST): Promise<void> {
     await openDemo(page, path, TITLE);
     await expect(page.getByRole('main').getByRole('button', { name: 'Mettre à jour le cours de NESN' })).toBeVisible();
 }
 
+/** Corps de modale qui contient le champ (défilement perfect-scrollbar). */
+function scrollBody(trigger: Locator): Locator {
+    return trigger.locator('xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " app-modal-base__body ")][1]');
+}
+
+/**
+ * Un champ hors de la zone visible de la modale (320 px) : le défilement fait par le clic varie d’un passage à
+ * l’autre. On l’amène d’abord au milieu de la zone visible ; un champ déjà visible ne bouge pas. Renvoie la position
+ * de défilement du corps, que l’ouverture de la liste peut changer (voir `snapList`).
+ */
+async function revealField(trigger: Locator): Promise<number> {
+    return trigger.evaluate((el) => {
+        const body = el.closest('.app-modal-base__body');
+        if (!body) return 0;
+        const field = el.getBoundingClientRect();
+        const view = body.getBoundingClientRect();
+        if (field.top < view.top || field.bottom > view.bottom) el.scrollIntoView({ block: 'center' });
+        // position entière : un défilement fractionnaire décale d’un pixel la bordure du champ
+        body.scrollTop = Math.round(body.scrollTop);
+        return body.scrollTop;
+    });
+}
+
+/**
+ * Vuetify replace un menu après le chargement de ses options, parfois jamais : un événement resize lui fait
+ * recalculer sa place, puis on attend que sa boîte reste immobile pendant dix images.
+ */
+async function overlayAtRest(list: Locator): Promise<void> {
+    await list.evaluate(() => window.dispatchEvent(new Event('resize')));
+    const steady = () =>
+        list.evaluate(
+            (el) =>
+                new Promise<boolean>((resolve) => {
+                    const box = el.closest('.v-overlay__content') ?? el;
+                    const first = JSON.stringify(box.getBoundingClientRect());
+                    let frames = 0;
+                    const tick = () => {
+                        if (JSON.stringify(box.getBoundingClientRect()) !== first) return resolve(false);
+                        if (++frames >= 10) return resolve(true);
+                        requestAnimationFrame(tick);
+                    };
+                    requestAnimationFrame(tick);
+                })
+        );
+    await expect.poll(steady).toBe(true);
+}
+
 /** Ouvre une liste déroulante, la capture, puis la referme par Échap. */
 async function snapList(page: Page, trigger: Locator, label: string, name: string, ready?: Locator): Promise<void> {
+    const top = await revealField(trigger);
     await trigger.click();
     const list = page.getByRole('listbox', { name: label, exact: true });
     await expect(list).toBeVisible();
     if (ready) await expect(ready).toBeVisible();
+    // À 320 px, AppSelect fait défiler l’option choisie en vue (`scrollIntoView`) avant que la liste soit placée :
+    // selon le moment, le corps de la modale défile aussi (voir le rapport). On lui rend sa position d’avant le clic.
+    const body = scrollBody(trigger);
+    if ((await body.count()) > 0) {
+        await body.evaluate((el, value) => {
+            el.scrollTop = value;
+        }, top);
+    }
+    await overlayAtRest(list);
+    // la souris resterait sur le champ, survolé ou non selon la place prise par la liste
+    await page.mouse.move(0, 0);
     await snap(page, name);
     await page.keyboard.press('Escape');
     await expect(list).toBeHidden();
@@ -61,14 +124,27 @@ async function openDialog(page: Page, button: string, title: string): Promise<Lo
 
 const OPERATION_MENU = '.operations-menu';
 
-/** Ouvre le menu d’une opération et choisit une entrée, puis referme le menu (horloge figée). */
+/** Ouvre le menu d’une opération et choisit une entrée (le menu se referme au clic sur l’entrée). */
 async function chooseOperationAction(page: Page, item: string): Promise<void> {
     await page.getByRole('main').getByRole('button', { name: 'Actions sur l’opération NESN' }).click();
     const menu = page.locator(OPERATION_MENU);
     await expect(menu).toBeVisible();
     await menu.getByRole('button', { name: item, exact: true }).click();
-    await menu.evaluate((el) => el.closest('.v-overlay__content')?.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     await expect(menu).toBeHidden();
+}
+
+/** Ouvre le calendrier d’un champ date (clic), le capture, puis le referme par Échap. */
+async function snapCalendar(page: Page, field: Locator, name: string): Promise<void> {
+    // Modale finie d'ouvrir (2026-12-18) : plein écran sous 960 px, elle est animée depuis le bouton qui l'ouvre (translation
+    // et échelle) ; un calendrier ouvert pendant l'animation garde la position qu'avait le champ à cet instant (2 à 3 px à 768 px).
+    await settle(page);
+    await field.click();
+    await expect(field).toHaveAttribute('aria-expanded', 'true');
+    const calendar = page.locator(`[id="${await field.getAttribute('aria-controls')}"]`);
+    await expect(calendar.getByRole('button', { name: /^Sélectionner un mois, / })).toBeVisible();
+    await snap(page, name);
+    await page.keyboard.press('Escape');
+    await expect(field).toHaveAttribute('aria-expanded', 'false');
 }
 
 test.describe('Patrimoine — placements', () => {
@@ -102,6 +178,7 @@ test.describe('Patrimoine — placements', () => {
         await closeDialog(edit);
 
         const price = await openDialog(page, 'Mettre à jour le cours de NESN', 'Cours de NESN');
+        await pageAtTop(page);
         await snap(page, 'placements--modale-cours');
         await closeDialog(price);
     });
@@ -159,13 +236,48 @@ test.describe('Patrimoine — placements', () => {
         await chooseOperationAction(page, 'Modifier');
         const edit = page.getByRole('dialog', { name: 'Modifier l’opération' });
         await expect(edit).toBeVisible();
+        await pageAtTop(page);
         await snapScrolled(page, 'placements--modale-operation-modification', { container: modalBody(edit) });
         await closeDialog(edit);
 
         await chooseOperationAction(page, 'Supprimer');
         const remove = page.getByRole('dialog', { name: 'Supprimer l’opération ?' });
         await expect(remove).toBeVisible();
+        await pageAtTop(page);
         await snap(page, 'placements--suppression-operation');
         await closeDialog(remove);
+    });
+
+    test('instrument : devise, cours initial et sa date', async ({ page }) => {
+        await openPage(page);
+        const dialog = await openDialog(page, 'Nouvel instrument', 'Nouvel instrument');
+        await snapList(
+            page,
+            dialog.getByRole('combobox', { name: 'Devise', exact: true }),
+            'Devise',
+            'placements--modale-instrument--liste-devise'
+        );
+        // la date du cours n’apparaît qu’une fois un cours initial saisi
+        await dialog.getByRole('textbox', { name: 'Cours initial', exact: true }).fill('98.50');
+        const date = dialog.getByRole('combobox', { name: /^Date du cours/ });
+        await expect(date).toBeVisible();
+        await snapCalendar(page, date, 'placements--modale-instrument--calendrier');
+        await closeDialog(dialog);
+    });
+
+    test('calendriers : cours, opération, période', async ({ page }) => {
+        await openPage(page);
+        const price = await openDialog(page, 'Mettre à jour le cours de NESN', 'Cours de NESN');
+        await snapCalendar(page, price.getByRole('combobox', { name: /^Date/ }), 'placements--modale-cours--calendrier');
+        await closeDialog(price);
+
+        const operation = await openDialog(page, 'Nouvelle opération', 'Nouvelle opération');
+        await snapCalendar(page, operation.getByRole('combobox', { name: /^Date/ }), 'placements--modale-operation--calendrier');
+        await closeDialog(operation);
+
+        await page.getByRole('main').getByRole('button', { name: 'Période', exact: true }).click();
+        await snapCalendar(page, page.getByRole('combobox', { name: 'Du', exact: true }), 'placements--filtre-periode--calendrier');
+        await page.keyboard.press('Escape');
+        await expect(page.getByRole('combobox', { name: 'Du', exact: true })).toBeHidden();
     });
 });

@@ -1,0 +1,118 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels"
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Calculateur d’intérêts composés" [level=1]
+  - paragraph: Ce que vaut une épargne régulière au fil des années, avec rendement, frais et inflation.
+  - paragraph: Indiquez un capital de départ, un versement régulier, un rendement supposé et une durée. Le résultat se met à jour pendant la saisie.
+  - heading "1. Vos chiffres" [level=2]
+  - text: Capital de départ
+  - textbox "Capital de départ": /\d+/
+  - text: CHF Versement régulier
+  - textbox "Versement régulier"
+  - text: CHF Fréquence des versements
+  - combobox "Fréquence des versements": Chaque mois
+  - text: Moment du versement
+  - combobox "Moment du versement": En fin de période
+  - text: Rendement annuel supposé (%)
+  - textbox "Rendement annuel supposé (%)":
+    - /placeholder: "0"
+    - text: /\d+/
+  - paragraph: Une hypothèse de votre part, pas une promesse. Laissez vide pour 0 %.
+  - text: Durée (années)
+  - textbox "Durée (années)": /\d+/
+  - paragraph: /De 1 à \d+ ans\./
+  - heading "Objectif à atteindre" [level=3]
+  - text: Montant visé
+  - textbox "Montant visé"
+  - text: CHF
+  - paragraph: "Laissez la durée ou le versement de côté : un bouton calcule la valeur qui manque."
+  - button "Trouver le versement"
+  - button "Trouver la durée"
+  - heading "Options (facultatives)" [level=3]
+  - text: Frais annuels (%)
+  - textbox "Frais annuels (%)":
+    - /placeholder: "0"
+  - paragraph: Retranchés du rendement (gestion, courtage…). Laissez vide si aucun.
+  - text: Inflation annuelle supposée (%)
+  - textbox "Inflation annuelle supposée (%)":
+    - /placeholder: "0"
+  - paragraph: Sert à afficher la valeur en pouvoir d’achat d’aujourd’hui. Laissez vide pour l’ignorer.
+  - text: Hausse annuelle des versements (%)
+  - textbox "Hausse annuelle des versements (%)":
+    - /placeholder: "0"
+  - paragraph: Pour des versements qui suivent votre salaire. Laissez vide pour des versements constants.
+  - text: Capitalisation des intérêts
+  - combobox "Capitalisation des intérêts": Chaque mois
+  - alert: /Le rendement doit être compris entre -\d+ et \d+ %\./
+  - heading "2. Le résultat" [level=2]
+  - paragraph: Saisissez les chiffres pour voir le résultat.
+  - heading "3. Enregistrer ce calcul" [level=2]
+  - text: Nom du calcul
+  - textbox "Nom du calcul":
+    - /placeholder: Ex. Retraite, études des enfants
+  - paragraph: "Seuls les paramètres sont enregistrés : le résultat est recalculé à l’ouverture."
+  - button "Enregistrer" [disabled]
+  - heading "Comment c’est calculé" [level=2]
+  - list:
+    - listitem: "Le calcul avance mois par mois : le taux net est le rendement moins les frais, et les intérêts de chaque mois s’ajoutent à la valeur selon la capitalisation choisie."
+    - listitem: /Un versement « en fin de période » s’ajoute après les intérêts du mois, « au début » avant\. Les versements trimestriels tombent aux mois 3, 6, 9, \d+ \(ou 1, 4, 7, \d+\), les annuels au mois \d+ \(ou 1\)\./
+    - listitem: "Ne sont pas comptés : impôts sur les gains, frais d’entrée, rendements variables et retraits."
+  - paragraph: "Hypothèse, pas une promesse : aucun rendement n’est garanti. Ce n’est ni une prévision ni un conseil en placement."
+- status
+- alert

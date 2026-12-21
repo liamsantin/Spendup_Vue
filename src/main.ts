@@ -22,6 +22,7 @@ import { setNativeNotificationNavigate } from '@/features/notifications';
 import { isTauri } from '@/utils/helpers/platform-helpers';
 import { revealDirective } from '@/directives/reveal';
 import { crossHref } from '@/utils/helpers/app-target';
+import { appThemePlugin } from '@/theme/appTheme';
 
 const app = createApp(App);
 app.use(createPinia());
@@ -47,4 +48,5 @@ watchEffect(() => {
     applyVuetifyDateLocale(appLocale, resolveFormatLocale(appLocale));
 });
 
-app.use(vuetify).mount('#app');
+// Feuille des thèmes maison juste après celle de Vuetify : même texte, même place dans la cascade (phase 1.2).
+app.use(vuetify).use(appThemePlugin).mount('#app');

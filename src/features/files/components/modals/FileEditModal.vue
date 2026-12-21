@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useDisplay } from 'vuetify';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
@@ -15,6 +15,8 @@ import {
     type FileFormFields
 } from '@/features/files/payload';
 import type { FileDto } from '@/features/files/types';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -27,7 +29,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const { smAndDown } = useDisplay();
+const { smAndDown } = useBreakpoints();
 const store = useFilesStore();
 
 const localError = reactive({ message: null as string | null });
@@ -116,7 +118,7 @@ async function onSave() {
                     {{ t('filesPage.form.fields.nameOriginal') }} <span class="file-edit-form__req" aria-hidden="true">*</span>
                 </label>
                 <div class="file-edit-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="file-form-name"
                         v-model="form.nameOriginal"
                         variant="outlined"
@@ -144,7 +146,7 @@ async function onSave() {
             <div class="file-edit-form__row file-edit-form__row--top">
                 <label class="file-edit-form__label" for="file-form-description">{{ t('filesPage.form.fields.description') }}</label>
                 <div class="file-edit-form__field">
-                    <v-textarea
+                    <AppTextarea
                         id="file-form-description"
                         v-model="form.description"
                         variant="outlined"

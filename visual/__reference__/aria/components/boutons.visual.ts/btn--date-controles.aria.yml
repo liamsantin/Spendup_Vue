@@ -1,0 +1,6 @@
+- button "Mois précédent"
+- button "Sélectionner un mois, déc."
+- button "Mois suivant"
+- button "Année précédente"
+- button /Sélectionner une année, \d+/
+- button "Année suivante" [disabled]

@@ -1,0 +1,3 @@
+- text: Nom d’utilisateur / Email
+- textbox "Nom d’utilisateur / Email" [required]:
+  - /placeholder: Nom d’utilisateur ou e-mail

@@ -5,6 +5,7 @@ defineOptions({ name: 'TaxFileModal' });
 import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const open = defineModel<boolean>({ required: true });
 
@@ -47,7 +48,7 @@ function submit() {
             <div class="tax-form__row">
                 <label class="tax-form__label" for="tax-file-date">{{ t('taxPage.fileModal.date') }}</label>
                 <div class="tax-form__field">
-                    <v-text-field
+                    <AppTextField
                         id="tax-file-date"
                         v-model="date"
                         type="date"

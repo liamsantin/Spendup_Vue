@@ -1,0 +1,4 @@
+- textbox "Confédération":
+  - /placeholder: Non déclaré
+  - text: /1 \d+\.\d+/
+- text: Confédération

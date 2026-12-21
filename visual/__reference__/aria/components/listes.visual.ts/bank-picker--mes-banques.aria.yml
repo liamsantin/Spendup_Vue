@@ -1,0 +1,4 @@
+- button "Banque":
+  - text: Aucune
+  - img
+- text: "Optionnel : une de vos banques. Le modèle sera proposé en premier pour ses comptes."

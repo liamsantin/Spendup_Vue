@@ -1,0 +1,8 @@
+- heading "Amis" [level=1]
+- navigation "Amis":
+  - button "Mes amis"
+  - button "Demandes 4"
+  - button "Découvrir"
+  - button "Bloqués"
+- paragraph: Retrouvez vos proches, les demandes en attente et de nouvelles personnes.
+- paragraph: Léa Martin, Noah Favre et 3 autres amis.

@@ -27,6 +27,7 @@ import { resolveFormatLocale } from '@/features/user-settings/display-preference
 import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
 import { clampToolLines } from '@/features/exchanges/format';
 import type { ExchangeToolLine } from '@/features/exchanges/types';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const { t, locale } = useI18n();
 const auth = useAuthStore();
@@ -141,7 +142,7 @@ onMounted(() => void loadLegal());
                     </div>
                     <div class="su-field">
                         <label for="aids-search" class="su-field__label">{{ t('aids.searchLabel') }}</label>
-                        <v-text-field
+                        <AppTextField
                             id="aids-search"
                             v-model="query"
                             color="primary"

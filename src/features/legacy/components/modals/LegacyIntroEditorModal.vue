@@ -12,6 +12,7 @@ import { buildLegacyIntro, LEGACY_INTRO_MAX } from '@/features/legacy/payload';
 import { looksLikeSecret } from '@/features/legacy/secret-check';
 import { useLegacyStore } from '@/features/legacy/stores/legacy-store';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
 
 const props = defineProps<{ modelValue: boolean; intro: string | null }>();
 const emit = defineEmits<{ 'update:modelValue': [value: boolean]; saved: [] }>();
@@ -74,7 +75,7 @@ async function onSave() {
         />
         <form class="legacy-intro" novalidate @submit.prevent="onSave">
             <label :for="`${fieldId}-intro`" class="legacy-intro__label">{{ t('legacyPage.intro.label') }}</label>
-            <v-textarea
+            <AppTextarea
                 :id="`${fieldId}-intro`"
                 v-model="text"
                 data-test="legacy-intro-text"

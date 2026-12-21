@@ -9,6 +9,8 @@ import { DotsIcon, PencilIcon, SendIcon, TrashIcon } from 'vue-tabler-icons';
 import { formatCalendarDate, formatPercentReached, formatSavingsGoalAmount, savingsGoalBarWidth } from '@/features/savings-goals/format';
 import type { SavingsGoal } from '@/features/savings-goals/types';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = defineProps<{
     savingsGoal: SavingsGoal;
@@ -80,13 +82,13 @@ function onActivate(event: MouseEvent) {
         <div class="goal-card__head">
             <p class="goal-card__percent">{{ percentText }}</p>
             <div class="goal-card__actions" @click.stop>
-                <v-menu location="bottom end" :offset="4">
+                <AppMenu location="bottom end" :offset="4">
                     <template #activator="{ props: menuProps }">
                         <button v-bind="menuProps" type="button" class="su-orb" :disabled="acting" :aria-label="t('common.more')">
                             <DotsIcon :size="18" stroke-width="1.75" />
                         </button>
                     </template>
-                    <v-sheet class="su-menu goal-actions-menu">
+                    <AppSheet class="su-menu goal-actions-menu">
                         <button type="button" class="su-menu-item" :disabled="acting" @click="emit('edit', savingsGoal)">
                             <span class="su-menu-item__icon"><PencilIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('savingsGoalsPage.actions.edit') }}</span>
@@ -110,8 +112,8 @@ function onActivate(event: MouseEvent) {
                             <span class="su-menu-item__icon su-menu-item__icon--danger"><TrashIcon :size="18" stroke-width="1.6" /></span>
                             <span class="su-menu-item__title">{{ t('savingsGoalsPage.actions.delete') }}</span>
                         </button>
-                    </v-sheet>
-                </v-menu>
+                    </AppSheet>
+                </AppMenu>
             </div>
         </div>
         <h3 class="goal-card__name">
