@@ -7,6 +7,8 @@
 defineOptions({ name: 'AppAlert', inheritAttrs: false });
 
 import { computed, onBeforeUnmount, onMounted, ref, useAttrs, useSlots, watch } from 'vue';
+import KitAlert from '@/components/shared/alert/KitAlert';
+import AppIcon from '@/components/shared/icon/AppIcon.vue';
 
 const ALERT_TYPES = ['error', 'warning', 'info', 'success'] as const;
 type AlertType = (typeof ALERT_TYPES)[number];
@@ -142,14 +144,14 @@ onBeforeUnmount(() => {
 
 <template>
     <div v-if="visible" class="app-alert-wrap" :class="attrs.class" :style="attrs.style">
-        <v-alert variant="tonal" density="default" :type="resolvedType" :closable="closable" v-bind="alertAttrs" @click:close="dismiss">
+        <KitAlert variant="tonal" density="default" :type="resolvedType" :closable="closable" v-bind="alertAttrs" @click:close="dismiss">
             <template v-if="defaultPrependIcon" #prepend>
-                <v-icon class="text-24" :icon="defaultPrependIcon" />
+                <AppIcon class="text-24" :icon="defaultPrependIcon" />
             </template>
             <template v-for="(_, name) in $slots" #[name]="slotData">
                 <slot :name="name" v-bind="slotData || {}" />
             </template>
-        </v-alert>
+        </KitAlert>
         <div v-if="dismissMs" class="app-alert-wrap__progress" :style="progressStyle" />
     </div>
 </template>

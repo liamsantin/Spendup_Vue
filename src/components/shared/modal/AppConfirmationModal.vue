@@ -8,6 +8,8 @@ defineOptions({ name: 'AppConfirmationModal' });
 import { computed, useId } from 'vue';
 import { XIcon } from 'vue-tabler-icons';
 import { useI18n } from 'vue-i18n';
+import AppCard from '@/components/shared/card/AppCard.vue';
+import AppDivider from '@/components/shared/divider/AppDivider.vue';
 
 const { t } = useI18n();
 
@@ -85,7 +87,7 @@ defineExpose({ close });
         :aria-labelledby="titleId"
         :aria-describedby="message ? messageId : undefined"
     >
-        <v-card rounded="md" class="app-confirmation-modal su-modal">
+        <AppCard rounded="md" class="app-confirmation-modal su-modal">
             <div class="app-confirmation-modal__header">
                 <div class="pr-12">
                     <h2 :id="titleId" class="text-h5">{{ title }}</h2>
@@ -103,7 +105,7 @@ defineExpose({ close });
                 </button>
             </div>
 
-            <v-divider class="flex-grow-0" />
+            <AppDivider class="flex-grow-0" />
 
             <div class="app-confirmation-modal__footer">
                 <slot name="footer" :close="close" :confirm="onConfirm">
@@ -122,7 +124,7 @@ defineExpose({ close });
                     </button>
                 </slot>
             </div>
-        </v-card>
+        </AppCard>
     </v-dialog>
 </template>
 

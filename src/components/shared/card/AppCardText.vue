@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Enveloppe de `v-card-text` (sortie de Vuetify, phase 2) : rend `VCardText` tel quel (voir `wrapVuetify`).
- * Usages relevés : docs/components/catalog.md.
+ * Texte de carte (`v-card-text`), maison (sortie de Vuetify, phase 3) : reprise de `VCardText` de Vuetify 3.12.8
+ * (licence MIT). Pas de styles propres : ceux de la carte (`VCard.css`, chargé par `AppCard`), comme Vuetify.
+ * Usages : docs/components/vuetify-wrappers.md.
  */
-import { VCardText } from 'vuetify/components/VCard';
-import { wrapVuetify } from '@/components/shared/vuetify-wrapper/wrapVuetify';
+import { defineCardText } from './cardParts';
 
-export default wrapVuetify('AppCardText', VCardText);
+export default defineCardText('AppCardText');
 </script>

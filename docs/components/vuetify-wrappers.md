@@ -34,6 +34,27 @@ Chaque enveloppe est faite par `wrapVuetify(nom, composant)` et rend le composan
 L'API à reproduire quand l'intérieur sera remplacé (phases 3 à 6) est celle que le code utilise : relevé ci-dessous,
 mesuré le 2026-12-21 sur les usages directs migrés (hors `src/components/shared`).
 
+## Composants maison (phase 3)
+
+Depuis la phase 3 (2026-12-21), ces composants ne passent plus par Vuetify : `AppSpacer`, `AppLabel`, `AppDivider`,
+`AppContainer`, `AppRow`, `AppCol`, `AppSheet`, `AppIcon`, `AppImage`, `AppAvatar`, `AppBadge`,
+`AppProgressLinear`, `AppProgressCircular`, `AppCard`, `AppCardText`, `AppButton`, `AppToolbar`, `AppList`,
+`AppListItem`, `AppListItemTitle`, et l'intérieur de `AppChip`, `AppAlert` et `AppBreadcrumb` (`KitChip`,
+`KitAlert`, `KitBreadcrumbs`).
+
+- Copie fidèle de Vuetify 3.12.8 (licence MIT) : même HTML, mêmes classes `v-…`, mêmes props, slots et événements ;
+  fonctions de rendu en TypeScript, outils communs dans `src/components/shared/kit/` (défauts, thème, couleurs, lien,
+  onde, observateurs, transitions, groupes, arborescence de liste).
+- Styles : chaque composant importe la feuille compilée de Vuetify (`vuetify/lib/components/V…/V….css`), dans l'ordre où
+  Vuetify les charge, jusqu'à la phase 7 qui les remplacera par des copies.
+- Cohabitation : mêmes clés d'injection que Vuetify (`Symbol.for('vuetify:…')` : défauts, thème, textes, groupes de
+  boutons et de puces, liste et arborescence). Les défauts globaux de `src/plugins/vuetify.ts` (`VCard`, `VListItem`…)
+  et ceux posés par un composant de Vuetify parent s'appliquent toujours ; un composant de Vuetify enfant voit les défauts
+  et le groupe d'un composant maison.
+- `Kit<Nom>` : pièce interne d'un composant maison, à ne pas utiliser dans les pages.
+- Écart : `AppList` ne reprend pas la liste par données (`items`, aucun usage) ; un avertissement le signale en
+  développement.
+
 ## Enveloppes
 
 | Enveloppe                | Vuetify                                            | Fichier                                       | Usages migrés (balises / fichiers) |

@@ -16,6 +16,8 @@ import { useI18n } from 'vue-i18n';
 import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import type { PerfectScrollbarExpose } from 'vue3-perfect-scrollbar';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
+import AppCard from '@/components/shared/card/AppCard.vue';
+import AppDivider from '@/components/shared/divider/AppDivider.vue';
 
 export type AppModalMobileLayout = 'dialog' | 'fullscreen' | 'sheet';
 
@@ -202,7 +204,7 @@ defineExpose({
         @after-enter="onAfterEnter"
         @after-leave="emit('after-leave')"
     >
-        <v-card
+        <AppCard
             :rounded="cardRounded"
             class="app-modal-base su-modal"
             :class="{
@@ -223,7 +225,7 @@ defineExpose({
                 </button>
             </div>
 
-            <v-divider class="flex-grow-0" />
+            <AppDivider class="flex-grow-0" />
 
             <div v-if="$slots.toolbar" class="app-modal-base__toolbar flex-grow-0">
                 <slot name="toolbar" />
@@ -253,12 +255,12 @@ defineExpose({
             </div>
 
             <template v-if="showFooter">
-                <v-divider class="flex-grow-0" />
+                <AppDivider class="flex-grow-0" />
                 <div class="app-modal-base__footer">
                     <slot name="footer" :close="close" />
                 </div>
             </template>
-        </v-card>
+        </AppCard>
     </v-dialog>
 </template>
 

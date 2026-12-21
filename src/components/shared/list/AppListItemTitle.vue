@@ -1,10 +1,9 @@
 <script lang="ts">
 /**
- * Enveloppe de `v-list-item-title` (sortie de Vuetify, phase 2) : rend `VListItemTitle` tel quel (voir `wrapVuetify`).
- * Usages relevés : docs/components/catalog.md.
+ * Titre d'élément de liste (`v-list-item-title`), maison (sortie de Vuetify, phase 3) : reprise de `VListItemTitle`
+ * de Vuetify 3.12.8 (licence MIT). Usages : docs/components/vuetify-wrappers.md.
  */
-import { VListItemTitle } from 'vuetify/components/VList';
-import { wrapVuetify } from '@/components/shared/vuetify-wrapper/wrapVuetify';
+import { createSimpleFunctional } from '@/components/shared/kit/simpleFunctional';
 
-export default wrapVuetify('AppListItemTitle', VListItemTitle);
+export default createSimpleFunctional('v-list-item-title', 'div', 'VListItemTitle', 'AppListItemTitle');
 </script>

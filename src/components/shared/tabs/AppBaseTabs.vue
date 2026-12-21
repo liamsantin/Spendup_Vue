@@ -6,6 +6,10 @@ defineOptions({ name: 'AppBaseTabs' });
 
 import { computed, ref, watch, type Component } from 'vue';
 import { useAppBaseTabsOverflow } from '@/components/shared/tabs/useAppBaseTabsOverflow';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
+import KitChip from '@/components/shared/chip/KitChip';
+import AppDivider from '@/components/shared/divider/AppDivider.vue';
+import AppCardText from '@/components/shared/card/AppCardText.vue';
 
 export type AppBaseTabsPreset =
     | 'basic'
@@ -207,7 +211,7 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
 </script>
 
 <template>
-    <v-sheet ref="rootRef" elevation="0" class="app-base-tabs" :class="{ 'app-base-tabs--pilled': isPilled }">
+    <AppSheet ref="rootRef" elevation="0" class="app-base-tabs" :class="{ 'app-base-tabs--pilled': isPilled }">
         <div
             v-if="isPilled"
             class="app-base-tabs__nav"
@@ -289,9 +293,9 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                             :class="iconClass(item)"
                         />
                         <span v-if="item.label" class="app-base-tabs__label" :data-label="item.label">{{ item.label }}</span>
-                        <v-chip v-if="hasChip(item)" class="app-base-tabs__chip" size="x-small" variant="tonal">
+                        <KitChip v-if="hasChip(item)" class="app-base-tabs__chip" size="x-small" variant="tonal">
                             {{ item.chip }}
-                        </v-chip>
+                        </KitChip>
                     </v-tab>
                 </v-tabs>
             </div>
@@ -345,16 +349,16 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                         :class="iconClass(item)"
                     />
                     <span v-if="item.label" class="app-base-tabs__label">{{ item.label }}</span>
-                    <v-chip v-if="hasChip(item)" class="app-base-tabs__chip" color="primary" size="x-small" variant="flat">
+                    <KitChip v-if="hasChip(item)" class="app-base-tabs__chip" color="primary" size="x-small" variant="flat">
                         {{ item.chip }}
-                    </v-chip>
+                    </KitChip>
                 </v-tab>
             </v-tabs>
         </template>
 
-        <v-divider v-if="resolvedShowDivider" class="app-base-tabs__divider" />
+        <AppDivider v-if="resolvedShowDivider" class="app-base-tabs__divider" />
 
-        <v-card-text v-if="resolvedShowPanels" :class="resolvedContentClass">
+        <AppCardText v-if="resolvedShowPanels" :class="resolvedContentClass">
             <div :class="resolvedPanelClass">
                 <v-window v-model="currentValue">
                     <v-window-item v-for="item in props.tabs" :key="item.value" :value="item.value">
@@ -364,6 +368,6 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                     </v-window-item>
                 </v-window>
             </div>
-        </v-card-text>
-    </v-sheet>
+        </AppCardText>
+    </AppSheet>
 </template>

@@ -60,7 +60,7 @@ describe('AppSelect — combobox', () => {
                         template:
                             '<div><slot name="activator" :props="{ \'aria-expanded\': \'false\', onClick: () => {} }" /><slot v-if="modelValue" /></div>'
                     },
-                    VSheet: { template: '<div><slot /></div>' },
+                    AppSheet: { template: '<div><slot /></div>' },
                     PerfectScrollbar: { template: '<div><slot /></div>' }
                 }
             }
@@ -124,7 +124,7 @@ describe('axe-core — composants partagés', () => {
             global: {
                 stubs: {
                     VMenu: { template: '<div><slot name="activator" :props="{}" /></div>' },
-                    VSheet: true,
+                    AppSheet: true,
                     PerfectScrollbar: { template: '<div><slot /></div>' }
                 }
             }

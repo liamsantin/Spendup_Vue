@@ -9,6 +9,7 @@ import {
     isSameSelectTitle,
     selectCreateMode
 } from '@/components/shared/select/select-completion';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 defineOptions({ name: 'AppSelect', inheritAttrs: false });
 
@@ -448,7 +449,7 @@ watch(open, (value) => {
                 </div>
             </template>
 
-            <v-sheet class="app-select-menu__surface" :class="{ 'app-select__menu': searchable }">
+            <AppSheet class="app-select-menu__surface" :class="{ 'app-select__menu': searchable }">
                 <PerfectScrollbar class="app-select-menu__scroll" :options="PERFECT_SCROLLBAR_OPTIONS">
                     <div :id="listboxId" class="app-select-menu__options" role="listbox" :aria-label="label">
                         <button
@@ -490,7 +491,7 @@ watch(open, (value) => {
                         <span class="text-truncate">{{ createButtonLabel }}</span>
                     </button>
                 </div>
-            </v-sheet>
+            </AppSheet>
         </v-menu>
 
         <!-- Zone vivante permanente : l'erreur qui apparaît est annoncée et reliée au champ (WCAG 3.3.1, 4.1.3). -->

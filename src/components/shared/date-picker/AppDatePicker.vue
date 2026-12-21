@@ -10,6 +10,8 @@ import { CalendarIcon } from 'vue-tabler-icons';
 import { useLocale } from 'vuetify';
 import { i18n } from '@/plugins/i18n';
 import { isoToVuetifyFirstDayOfWeek, resolveFormatLocale, userFirstDayOfWeek } from '@/features/user-settings/display-preferences';
+import AppButton from '@/components/shared/button/AppButton.vue';
+import AppSpacer from '@/components/shared/spacer/AppSpacer.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -194,13 +196,13 @@ function clear() {
                     #controls="{ disabled: off, monthText, yearText, prevMonth, nextMonth, prevYear, nextYear, openMonths, openYears }"
                 >
                     <div class="v-date-picker-controls__month">
-                        <v-btn
+                        <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-month')"
                             :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousMonth')"
                             @click="prevMonth"
                         />
-                        <v-btn
+                        <AppButton
                             class="v-date-picker-controls__only-month-btn"
                             density="default"
                             rounded
@@ -210,22 +212,22 @@ function clear() {
                             :aria-label="controlLabel('selectMonth', monthText)"
                             @click="openMonths"
                         />
-                        <v-btn
+                        <AppButton
                             icon="$next"
                             :disabled="off.includes('next-month')"
                             :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextMonth')"
                             @click="nextMonth"
                         />
                     </div>
-                    <v-spacer />
+                    <AppSpacer />
                     <div class="v-date-picker-controls__year">
-                        <v-btn
+                        <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-year')"
                             :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousYear')"
                             @click="prevYear"
                         />
-                        <v-btn
+                        <AppButton
                             class="v-date-picker-controls__only-year-btn"
                             density="default"
                             rounded
@@ -235,7 +237,7 @@ function clear() {
                             :aria-label="controlLabel('selectYear', yearText)"
                             @click="openYears"
                         />
-                        <v-btn
+                        <AppButton
                             icon="$next"
                             :disabled="off.includes('next-year')"
                             :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextYear')"

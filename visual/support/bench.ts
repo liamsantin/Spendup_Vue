@@ -612,6 +612,12 @@ export async function expectStyles(locator: Locator, name: string): Promise<void
         },
         STYLE_PROPS as unknown as string[]
     );
+    // Animation déclarée dans un style `scoped` : Vue suffixe son nom par l'identifiant du fichier, qui change dès que le
+    // fichier change (constaté en phase 3 sur `AppAlert`). Ce suffixe n'a pas d'effet visible : il n'est pas relevé.
+    for (const row of data) {
+        const animation = row.styles['animation-name'];
+        if (animation) row.styles['animation-name'] = animation.replace(/-[0-9a-f]{8}(?=,|$)/g, '');
+    }
     expect.soft(`${JSON.stringify(data, null, 1)}\n`, `styles ${name}`).toMatchSnapshot(`${name}.styles.json`);
 }
 

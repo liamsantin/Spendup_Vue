@@ -84,7 +84,9 @@ npm run test:visual
 - Styles calculés (`expectStyles`) : animations infinies suspendues pendant le relevé (valeurs de base), puis rendues
   dans leur état. `toHaveScreenshot` relance (`play()`) toutes les animations infinies, même celles que le CSS met en
   pause (traits de la barre de chargement cachée de chaque `v-field`) : sans cela, les largeurs relevées changeaient
-  d'un passage à l'autre.
+  d'un passage à l'autre. Noms d'animation relevés sans le suffixe `scoped` (`-` et 8 caractères hexadécimaux) que Vue
+  ajoute aux animations d'un style `scoped` : il change dès que le fichier du composant change (2026-12-21, phase 3,
+  `AppAlert`), sans effet visible.
 - Une exception JavaScript non rattrapée fait échouer le test ; les erreurs console sont jointes au rapport.
 - Chromium est lancé avec `--disable-partial-raster` (2026-12-16) : la rastérisation partielle des tuiles faisait varier
   de 1 à 2 niveaux de gris les coins et contours des états forcés (survol, focus) des boutons, jamais les mêmes captures.

@@ -6,6 +6,7 @@ defineOptions({ name: 'AppBoardSearch' });
 
 import { nextTick, ref, watch } from 'vue';
 import { SearchIcon, XIcon } from 'vue-tabler-icons';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -67,7 +68,7 @@ watch(popoverOpen, (open) => {
                 <SearchIcon :size="16" stroke-width="1.6" />
             </button>
         </template>
-        <v-sheet elevation="0" class="su-search su-search-pop">
+        <AppSheet elevation="0" class="su-search su-search-pop">
             <SearchIcon class="su-search__icon" :size="18" stroke-width="1.8" />
             <input
                 ref="popoverFieldRef"
@@ -83,7 +84,7 @@ watch(popoverOpen, (open) => {
             <button v-if="modelValue" type="button" class="su-search__orb" :aria-label="clearLabel" @click="emit('clear')">
                 <XIcon :size="16" stroke-width="1.8" />
             </button>
-        </v-sheet>
+        </AppSheet>
     </v-menu>
 </template>
 

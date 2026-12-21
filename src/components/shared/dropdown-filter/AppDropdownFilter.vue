@@ -9,6 +9,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { Anchor } from 'vuetify';
 import { AdjustmentsHorizontalIcon } from 'vue-tabler-icons';
+import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -63,7 +64,7 @@ function onReset() {
                 <span v-if="count > 0" class="su-btn__count">{{ count }}</span>
             </button>
         </template>
-        <v-sheet
+        <AppSheet
             rounded="0"
             elevation="0"
             class="su-menu app-dropdown-filter"
@@ -82,7 +83,7 @@ function onReset() {
                     {{ t('common.reset') }}
                 </button>
             </div>
-        </v-sheet>
+        </AppSheet>
     </v-menu>
 </template>
 

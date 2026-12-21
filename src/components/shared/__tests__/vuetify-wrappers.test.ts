@@ -9,7 +9,10 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { defineComponent, nextTick, type Component } from 'vue';
 import { createVuetify } from 'vuetify';
 import * as components from 'vuetify/components';
+import { mdi } from 'vuetify/iconsets/mdi-svg';
+import { MDI_ALIASES } from '@/theme/icons';
 
+import KitAlert, { KitAlertTitle } from '@/components/shared/alert/KitAlert';
 import AppAutocomplete from '@/components/shared/autocomplete/AppAutocomplete.vue';
 import AppAvatar from '@/components/shared/avatar/AppAvatar.vue';
 import AppBadge from '@/components/shared/badge/AppBadge.vue';
@@ -17,6 +20,7 @@ import AppBottomSheet from '@/components/shared/bottom-sheet/AppBottomSheet.vue'
 import AppButton from '@/components/shared/button/AppButton.vue';
 import AppCard from '@/components/shared/card/AppCard.vue';
 import AppCardText from '@/components/shared/card/AppCardText.vue';
+import KitBreadcrumbs from '@/components/shared/breadcrumb/KitBreadcrumbs';
 import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
 import AppChip from '@/components/shared/chip/AppChip.vue';
 import AppCalendar from '@/components/shared/date-picker/AppCalendar.vue';
@@ -102,12 +106,18 @@ const WRAPPERS: Record<string, [string, Component]> = {
     'v-layout': ['AppLayout', AppLayout],
     'v-locale-provider': ['AppLocaleProvider', AppLocaleProvider],
     'v-defaults-provider': ['AppDefaultsProvider', AppDefaultsProvider],
-    'v-date-picker': ['AppCalendar', AppCalendar]
+    'v-date-picker': ['AppCalendar', AppCalendar],
+    // Phase 3 : pièces internes des composants maison (pas d'enveloppe publique).
+    'v-alert': ['KitAlert', KitAlert],
+    'v-alert-title': ['KitAlertTitle', KitAlertTitle],
+    'v-breadcrumbs': ['KitBreadcrumbs', KitBreadcrumbs]
 };
 
 /** Mêmes défauts globaux que `src/plugins/vuetify.ts` (ils doivent toujours s'appliquer à travers l'enveloppe). */
 const vuetify = createVuetify({
     components,
+    // Icônes de l'application (plugins/vuetify.ts) : tracés SVG, pas de police.
+    icons: { defaultSet: 'mdi', aliases: MDI_ALIASES, sets: { mdi } },
     defaults: {
         VCard: { rounded: 'md' },
         VTextField: { variant: 'outlined', density: 'comfortable', color: 'primary' },
@@ -358,6 +368,148 @@ const CASES: Array<[string, string, Record<string, unknown>?]> = [
             <template #controls="{ monthText, yearText }"><div class="controles">{{ monthText }} {{ yearText }}</div></template>
          </v-date-picker>`,
         { jour: new Date(2026, 11, 21) }
+    ],
+    // --- Phase 3 : composants simples maison (variantes relevées à l'inventaire) ---
+    [
+        'boutons (variantes)',
+        `<div>
+            <v-btn variant="text" size="large" color="white">A</v-btn>
+            <v-btn variant="outlined" size="x-large" color="textPrimary" rounded="xl">B</v-btn>
+            <v-btn variant="flat" color="primary" elevation="4" height="48" min-width="120">C</v-btn>
+            <v-btn download href="/export.csv">D</v-btn>
+            <v-btn icon size="small" variant="text" aria-label="Suivant"><v-icon icon="$next" /></v-btn>
+            <v-btn append-icon="$subgroup" prepend-icon="$prev" slim stacked>E</v-btn>
+            <v-btn :active="true" class="actif" border>F</v-btn>
+            <v-btn loading variant="outlined"><template #loader><span>…</span></template>G</v-btn>
+            <v-btn variant="plain" :ripple="false" density="compact" @click="() => {}">H</v-btn>
+         </div>`
+    ],
+    [
+        'cartes (variantes)',
+        `<div>
+            <v-card elevation="2" rounded="xl" title="Titre" subtitle="Sous-titre" text="Texte" />
+            <v-card variant="outlined" href="https://example.org" class="lien">Lien</v-card>
+            <v-card loading>Chargement</v-card>
+            <v-card prepend-icon="$next" append-avatar="/a.png" title="T"><template #actions><v-btn>Ok</v-btn></template></v-card>
+            <v-card disabled flat hover color="primary" @click="() => {}">X</v-card>
+         </div>`
+    ],
+    [
+        'feuilles et séparateurs (variantes)',
+        `<div>
+            <v-sheet elevation="0" rounded="xl" min-width="120" role="listbox" color="primary">A</v-sheet>
+            <v-sheet rounded="0" border height="40" max-width="300">B</v-sheet>
+            <v-divider class="my-10 flex-grow-0" />
+            <v-divider vertical thickness="2" color="primary" opacity="0.5" />
+            <v-divider inset length="40" />
+         </div>`
+    ],
+    [
+        'listes (variantes)',
+        `<div>
+            <v-list nav bg-color="transparent" lines="three" slim>
+                <v-list-item prepend-icon="$next" append-icon="$prev" title="A" />
+                <v-list-item prepend-avatar="/a.png" title="B" :active="true" active-class="actif" color="primary" rounded="md" />
+                <v-list-item href="https://example.org" title="Lien" subtitle="Sous" />
+                <v-list-item title="Clic" @click="() => {}"><template #append><span>›</span></template></v-list-item>
+            </v-list>
+            <v-list v-model:selected="choisis" selectable density="comfortable">
+                <v-list-item value="x" title="X" />
+                <v-list-item value="y" title="Y" disabled />
+            </v-list>
+            <v-list-item title="Seul" subtitle="Hors liste" lines="two" />
+         </div>`,
+        { choisis: ['x'] }
+    ],
+    [
+        'grille (variantes)',
+        `<v-container fluid class="pa-0">
+            <v-row no-gutters dense justify="space-between" align="start">
+                <v-col cols="auto" offset="1" order="2" sm="3" xl="2" align-self="end">A</v-col>
+                <v-col>B</v-col>
+            </v-row>
+         </v-container>`
+    ],
+    [
+        'images et avatars (variantes)',
+        `<div>
+            <v-img src="/a.png" contain max-height="100" max-width="200" aspect-ratio="1.5" />
+            <v-img src="/b.png" cover height="120" gradient="to top, rgba(0,0,0,.5), transparent"><div>Sur</div></v-img>
+            <v-avatar size="46" color="lightprimary" image="/a.png" />
+            <v-avatar size="64" rounded="lg" variant="tonal" icon="$next" />
+            <v-avatar size="x-small" start><v-img src="/c.png" /></v-avatar>
+         </div>`
+    ],
+    [
+        'pastilles et icônes (variantes)',
+        `<div>
+            <v-badge dot color="error" location="top start" offset-x="4"><span>A</span></v-badge>
+            <v-badge content="120" max="99" inline bordered floating color="primary" />
+            <v-badge :model-value="false" content="1"><span>B</span></v-badge>
+            <v-badge icon="$next" label="Notif"><span>C</span></v-badge>
+            <v-icon size="20" color="error" end disabled>$next</v-icon>
+            <v-icon icon="mdi-close" size="small" start />
+         </div>`
+    ],
+    [
+        'progression (variantes)',
+        `<div>
+            <v-progress-linear model-value="30" buffer-value="60" stream striped bg-color="grey" bg-opacity="0.3" reverse height="10" />
+            <v-progress-linear :model-value="50" chunk-count="5" chunk-gap="4" />
+            <v-progress-linear :model-value="70"><template #default="{ value }">{{ value }}%</template></v-progress-linear>
+            <v-progress-circular :model-value="75" size="64" width="6" rotate="90" bg-color="grey">75</v-progress-circular>
+            <v-progress-circular indeterminate="disable-shrink" size="small" />
+         </div>`
+    ],
+    [
+        'puces (variantes)',
+        `<div>
+            <v-chip closable prepend-icon="$next" append-avatar="/a.png" variant="outlined">A</v-chip>
+            <v-chip href="https://example.org" link size="x-small" density="compact">B</v-chip>
+            <v-chip filter :model-value="true" pill color="success" text="C" />
+            <v-chip prepend-avatar="/b.png" label disabled>D</v-chip>
+         </div>`
+    ],
+    [
+        'alertes',
+        `<div>
+            <v-alert type="success" variant="tonal" density="default" closable title="Titre" text="Texte" />
+            <v-alert type="error" variant="outlined" border="start" prominent icon="$next">Erreur</v-alert>
+            <v-alert color="primary" :icon="false" density="compact">
+                <v-alert-title>Titre</v-alert-title>Contenu<template #append><span>›</span></template>
+            </v-alert>
+         </div>`
+    ],
+    [
+        "fils d'Ariane",
+        `<div>
+            <v-breadcrumbs :items="chemin" class="pa-0" divider="/" />
+            <v-breadcrumbs :items="chemin" density="compact" color="primary" active-color="secondary" icon="$next">
+                <template #divider><span>.</span></template>
+                <template #title="{ item }"><h6>{{ item.title }}</h6></template>
+            </v-breadcrumbs>
+            <v-breadcrumbs :items="['A', 'B']" />
+         </div>`,
+        {
+            chemin: [
+                { title: 'Accueil', href: '/' },
+                { title: 'Page', disabled: true }
+            ]
+        }
+    ],
+    [
+        "barres d'outils (variantes)",
+        `<div>
+            <v-toolbar class="d-flex align-center" color="primary" density="compact" title="Titre" flat>
+                <template #prepend><v-btn icon="$prev" aria-label="Retour" /></template>
+                <v-btn>Action</v-btn>
+                <template #append><v-btn icon="$next" aria-label="Suite" /></template>
+            </v-toolbar>
+            <v-toolbar extended extension-height="40" rounded floating border collapse>
+                <template #extension><span>Ext</span></template>
+            </v-toolbar>
+            <v-toolbar height="80" absolute image="/fond.png">Image</v-toolbar>
+         </div>`
     ]
 ];
 

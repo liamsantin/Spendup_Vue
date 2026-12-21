@@ -1,16 +1,17 @@
 <script setup lang="ts">
 /**
- * Wrapper autour de `v-chip` (Vuetify).
+ * Puce (`v-chip`) : enveloppe de la puce maison `KitChip` (sortie de Vuetify, phase 3).
  * Props Spend.Up : `closable` + `visible` (présence du chip, distinct de la sélection).
  * Autres props / attrs / slots de `v-chip` passent telles quelles.
  */
 defineOptions({ name: 'AppChip', inheritAttrs: false });
 
 import { computed, ref } from 'vue';
+import KitChip from '@/components/shared/chip/KitChip';
 
 const props = withDefaults(
     defineProps<{
-        /** Affiche l’icône de fermeture (v-chip closable). */
+        /** Affiche l’icône de fermeture (`closable` de la puce). */
         closable?: boolean;
         /**
          * Présence du chip (optionnel).
@@ -46,9 +47,9 @@ function onClose(event: MouseEvent) {
 </script>
 
 <template>
-    <v-chip v-if="isVisible" :closable="closable" v-bind="$attrs" @click:close="onClose">
+    <KitChip v-if="isVisible" :closable="closable" v-bind="$attrs" @click:close="onClose">
         <template v-for="(_, name) in $slots" #[name]="slotData">
             <slot :name="name" v-bind="slotData || {}" />
         </template>
-    </v-chip>
+    </KitChip>
 </template>
