@@ -12,6 +12,7 @@ import { i18n } from '@/plugins/i18n';
 import { isoToVuetifyFirstDayOfWeek, resolveFormatLocale, userFirstDayOfWeek } from '@/features/user-settings/display-preferences';
 import AppButton from '@/components/shared/button/AppButton.vue';
 import AppSpacer from '@/components/shared/spacer/AppSpacer.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -160,7 +161,7 @@ function clear() {
 <template>
     <v-menu v-model="menuOpen" :close-on-content-click="false" location="bottom start" min-width="0" :disabled="disabled || readonly">
         <template #activator="{ props: activatorProps }">
-            <v-text-field
+            <AppTextField
                 :id="id"
                 :model-value="displayValue"
                 :label="label"
@@ -178,7 +179,7 @@ function clear() {
                 <template #append-inner>
                     <CalendarIcon size="18" stroke-width="1.5" class="text-medium-emphasis" />
                 </template>
-            </v-text-field>
+            </AppTextField>
         </template>
 
         <div role="dialog" :aria-label="label || placeholder">

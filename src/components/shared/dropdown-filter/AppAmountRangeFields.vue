@@ -2,6 +2,7 @@
 defineOptions({ name: 'AppAmountRangeFields' });
 
 import { useI18n } from 'vue-i18n';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const min = defineModel<string>('min', { default: '' });
 const max = defineModel<string>('max', { default: '' });
@@ -11,7 +12,7 @@ const { t } = useI18n();
 
 <template>
     <div class="app-amount-range">
-        <v-text-field
+        <AppTextField
             v-model="min"
             :label="t('common.minAmount')"
             color="primary"
@@ -21,7 +22,7 @@ const { t } = useI18n();
             inputmode="decimal"
             autocomplete="off"
         />
-        <v-text-field
+        <AppTextField
             v-model="max"
             :label="t('common.maxAmount')"
             color="primary"

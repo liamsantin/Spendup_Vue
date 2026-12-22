@@ -4,6 +4,7 @@
  */
 import { ColorPickerIcon, XIcon } from 'vue-tabler-icons';
 import { useAppColorPicker } from '@/components/shared/color-picker/useAppColorPicker';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -59,7 +60,7 @@ const {
 
 <template>
     <div class="app-color-picker" :class="{ 'app-color-picker--disabled': disabled }">
-        <v-text-field
+        <AppTextField
             :model-value="hexInput"
             :label="hideLabel ? undefined : label"
             :disabled="disabled"
@@ -197,6 +198,6 @@ const {
                     </div>
                 </v-menu>
             </template>
-        </v-text-field>
+        </AppTextField>
     </div>
 </template>

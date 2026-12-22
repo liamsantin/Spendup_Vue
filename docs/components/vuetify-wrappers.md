@@ -55,6 +55,25 @@ Depuis la phase 3 (2026-12-21), ces composants ne passent plus par Vuetify : `Ap
 - Écart : `AppList` ne reprend pas la liste par données (`items`, aucun usage) ; un avertissement le signale en
   développement.
 
+## Composants maison (phase 4)
+
+Depuis la phase 4 (2026-12-22), les champs de saisie ne passent plus par Vuetify : `AppTextField`, `AppTextarea`,
+`AppForm`, `AppCheckboxField`, `AppSelectField`, `AppAutocomplete`, `AppVirtualScroll` (prévu en phase 6, avancé : les
+deux listes de choix l'emploient), et l'intérieur de `AppCheckbox`, `AppRadioButton` et `AppSwitch`. Mêmes règles que la
+phase 3 (copie fidèle, mêmes classes, props, slots et événements, feuilles compilées de Vuetify).
+
+- Pièces internes, à ne pas utiliser dans les pages : `input/` (cadre, libellé flottant, messages, compteur),
+  `selection-control/` (case, radio, interrupteur et leur groupe), `KitCheckboxBtn`, `KitRadio`, `KitRadioGroup`,
+  `KitSwitch`, `KitListSubheader`, et dans `select-field/` les éléments, le filtre, le clavier et le rendu du menu,
+  communs à la liste de choix et à l'autocomplétion.
+- Validation : `kit/validation.ts`, même clé d'injection que Vuetify (`Symbol.for('vuetify:form')`) ; un champ de Vuetify
+  dans un `AppForm` y est validé, et inversement.
+- Une référence de modèle (`ref`) posée sur un champ donne toujours `focus()`, `select()`, `validate()`,
+  `resetValidation()`… et l'élément `<input>`.
+- Le menu des listes reste `AppMenu`, encore rendu par Vuetify jusqu'à la phase 5.
+- Preuve : `src/components/shared/__tests__/vuetify-wrappers.test.ts` compare le HTML des deux versions, au repos (variantes)
+  et après chaque étape de dix parcours (focus, saisie, effacement, validation, menu ouvert, filtre, puces, clavier).
+
 ## Enveloppes
 
 | Enveloppe                | Vuetify                                            | Fichier                                       | Usages migrés (balises / fichiers) |

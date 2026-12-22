@@ -23,6 +23,7 @@ import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import KitDefaultsProvider from '@/components/shared/kit/DefaultsProvider';
 import { ExpandXTransition } from '@/components/shared/kit/expandTransition';
 import { groupItemProps, useGroupItem } from '@/components/shared/kit/group';
+import { forwardedKeys } from '@/components/shared/kit/inputHelpers';
 import { routerProps, useLink } from '@/components/shared/kit/link';
 import { useProxiedModel } from '@/components/shared/kit/observers';
 import {
@@ -54,42 +55,46 @@ const SLIDE_GROUP_SYMBOL = Symbol.for('vuetify:v-slide-group');
 
 type EventHandler = ((e: MouseEvent | KeyboardEvent) => void) | ((e: MouseEvent | KeyboardEvent) => void)[];
 
+export const kitChipProps = {
+    activeClass: String,
+    appendAvatar: String,
+    appendIcon: IconValueProp,
+    baseColor: String,
+    closable: Boolean,
+    closeIcon: { type: IconValueProp, default: '$delete' },
+    closeLabel: { type: String, default: '$vuetify.close' },
+    draggable: Boolean,
+    filter: Boolean,
+    filterIcon: { type: IconValueProp, default: '$complete' },
+    label: Boolean,
+    link: { type: Boolean, default: undefined },
+    pill: Boolean,
+    prependAvatar: String,
+    prependIcon: IconValueProp,
+    ripple: { type: [Boolean, Object] as PropType<boolean | { class?: string }>, default: true },
+    text: { type: [String, Number, Boolean], default: undefined },
+    modelValue: { type: Boolean, default: true },
+    onClick: [Function, Array] as PropType<EventHandler>,
+    onClickOnce: [Function, Array] as PropType<EventHandler>,
+    ...borderProps,
+    ...componentProps,
+    ...densityProps(),
+    ...elevationProps,
+    ...groupItemProps,
+    ...roundedProps,
+    ...routerProps,
+    ...sizeProps(),
+    tag: { type: [String, Object, Function] as PropType<string | object>, default: 'span' },
+    ...themeProps,
+    ...variantProps('tonal')
+};
+
+/** Props qu'un élément de liste donne à sa puce (`VChip.filterProps`). */
+export const KIT_CHIP_KEYS = forwardedKeys(kitChipProps);
+
 export default defineComponent({
     name: 'KitChip',
-    props: {
-        activeClass: String,
-        appendAvatar: String,
-        appendIcon: IconValueProp,
-        baseColor: String,
-        closable: Boolean,
-        closeIcon: { type: IconValueProp, default: '$delete' },
-        closeLabel: { type: String, default: '$vuetify.close' },
-        draggable: Boolean,
-        filter: Boolean,
-        filterIcon: { type: IconValueProp, default: '$complete' },
-        label: Boolean,
-        link: { type: Boolean, default: undefined },
-        pill: Boolean,
-        prependAvatar: String,
-        prependIcon: IconValueProp,
-        ripple: { type: [Boolean, Object] as PropType<boolean | { class?: string }>, default: true },
-        text: { type: [String, Number, Boolean], default: undefined },
-        modelValue: { type: Boolean, default: true },
-        onClick: [Function, Array] as PropType<EventHandler>,
-        onClickOnce: [Function, Array] as PropType<EventHandler>,
-        ...borderProps,
-        ...componentProps,
-        ...densityProps(),
-        ...elevationProps,
-        ...groupItemProps,
-        ...roundedProps,
-        ...routerProps,
-        ...sizeProps(),
-        tag: { type: [String, Object, Function] as PropType<string | object>, default: 'span' },
-        ...themeProps,
-        ...variantProps('tonal'),
-        ...asProp
-    },
+    props: { ...kitChipProps, ...asProp },
     emits: ['click:close', 'update:modelValue', 'group:selected', 'click'],
     setup(rawProps, { attrs, emit, slots }) {
         const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VChip');

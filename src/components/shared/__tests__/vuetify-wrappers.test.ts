@@ -5,7 +5,7 @@
  * être identiques ; le parent porte un `scopeId` pour vérifier que ses styles `scoped` atteignent toujours la racine.
  */
 import { mount } from '@vue/test-utils';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { defineComponent, nextTick, type Component } from 'vue';
 import { createVuetify } from 'vuetify';
 import * as components from 'vuetify/components';
@@ -48,9 +48,12 @@ import AppOverlay from '@/components/shared/overlay/AppOverlay.vue';
 import AppProgressCircular from '@/components/shared/progress/AppProgressCircular.vue';
 import AppProgressLinear from '@/components/shared/progress/AppProgressLinear.vue';
 import AppRoot from '@/components/shared/root/AppRoot.vue';
+import KitRadio from '@/components/shared/radio/KitRadio';
+import KitRadioGroup from '@/components/shared/radio/KitRadioGroup';
 import AppSelectField from '@/components/shared/select-field/AppSelectField.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 import AppSpacer from '@/components/shared/spacer/AppSpacer.vue';
+import KitSwitch from '@/components/shared/switch/KitSwitch';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
 import AppToolbar from '@/components/shared/toolbar/AppToolbar.vue';
@@ -110,7 +113,11 @@ const WRAPPERS: Record<string, [string, Component]> = {
     // Phase 3 : pièces internes des composants maison (pas d'enveloppe publique).
     'v-alert': ['KitAlert', KitAlert],
     'v-alert-title': ['KitAlertTitle', KitAlertTitle],
-    'v-breadcrumbs': ['KitBreadcrumbs', KitBreadcrumbs]
+    'v-breadcrumbs': ['KitBreadcrumbs', KitBreadcrumbs],
+    // Phase 4 : idem pour les champs.
+    'v-radio-group': ['KitRadioGroup', KitRadioGroup],
+    'v-radio': ['KitRadio', KitRadio],
+    'v-switch': ['KitSwitch', KitSwitch]
 };
 
 /** Mêmes défauts globaux que `src/plugins/vuetify.ts` (ils doivent toujours s'appliquer à travers l'enveloppe). */
@@ -510,8 +517,446 @@ const CASES: Array<[string, string, Record<string, unknown>?]> = [
             </v-toolbar>
             <v-toolbar height="80" absolute image="/fond.png">Image</v-toolbar>
          </div>`
+    ],
+    // --- Phase 4 : champs de saisie maison ---
+    [
+        'champs texte (variantes)',
+        `<div>
+            <v-text-field v-model="texte" label="Libellé" variant="filled" prefix="+" suffix="CHF" clearable persistent-clear />
+            <v-text-field label="Vide" variant="underlined" persistent-placeholder placeholder="Exemple" />
+            <v-text-field v-model="texte" label="Solo" variant="solo" flat loading bg-color="grey" rounded="lg" />
+            <v-text-field label="Simple" variant="plain" single-line reverse density="compact" base-color="error" />
+            <v-text-field prepend-icon="$next" append-icon="$prev" prepend-inner-icon="$next" append-inner-icon="$prev"
+                icon-color="primary" label="Icônes" @click:append="() => {}" @click:prepend-inner="() => {}" />
+            <v-text-field type="date" label="Jour" name="jour" autocomplete="bday" />
+            <v-text-field type="number" min="0" step="0.05" hide-spin-buttons model-value="3" autofocus />
+            <v-text-field messages="Message" label="A" active /><v-text-field :messages="['Un', 'Deux']" theme="dark" />
+            <v-text-field hint="Aide" persistent-hint counter="10" persistent-counter model-value="onze lettres" />
+            <v-text-field error label="Erreur" color="secondary" hide-details="auto" width="200" max-width="300" />
+            <v-text-field :error-messages="['Un', 'Deux', 'Trois']" max-errors="2" hide-details="auto" />
+            <v-text-field v-model="nombre" center-affix data-test="nombre" style="color: red" tabindex="3" role="combobox" />
+            <v-text-field label="Slots" counter loading="primary" clearable model-value="x">
+                <template #label="{ label }"><b>{{ label }}</b></template>
+                <template #prepend><i>av</i></template>
+                <template #append><i>ap</i></template>
+                <template #append-inner="{ isFocused }"><i>{{ isFocused.value }}</i></template>
+                <template #clear="{ props }"><button v-bind="props">×</button></template>
+                <template #details="{ isValid }"><i>{{ isValid.value }}</i></template>
+                <template #counter="{ value, max }"><i>{{ value }}/{{ max }}</i></template>
+                <template #default><i>dans</i></template>
+            </v-text-field>
+         </div>`,
+        { texte: 'Bonjour', nombre: 0 }
+    ],
+    [
+        'zones de texte (variantes)',
+        `<div>
+            <v-textarea v-model="texte" label="Note" rows="1" auto-grow max-rows="4" counter="20" clearable />
+            <v-textarea label="Vide" no-resize max-height="120" variant="filled" prefix="A" suffix="B" />
+            <v-textarea :error-messages="['Requis']" disabled model-value="x" density="compact" hide-details="auto" />
+            <v-textarea readonly persistent-placeholder placeholder="Texte" autofocus name="note" autocomplete="off" />
+         </div>`,
+        { texte: 'Une note' }
+    ],
+    [
+        'cases à cocher (variantes)',
+        `<div>
+            <v-checkbox label="Simple" /><v-checkbox v-model="coche" label="Couleur" color="error" density="comfortable" />
+            <v-checkbox label="Mixte" indeterminate indeterminate-icon="$minus" /><v-checkbox label="Off" disabled :model-value="true" />
+            <v-checkbox label="Lecture" readonly :model-value="true" base-color="secondary" />
+            <v-checkbox v-model="choix" value="a" label="A" /><v-checkbox v-model="choix" value="b" label="B" hint="Aide" persistent-hint />
+            <v-checkbox true-value="oui" false-value="non" model-value="oui" error :error-messages="['Requis']" name="accord" />
+            <v-checkbox false-icon="svg:M0,0Z" true-icon="$complete" id="cgu" class="cgu" data-test="cgu" :ripple="false" />
+            <v-checkbox><template #label="{ props }"><span v-bind="props">Slot</span></template></v-checkbox>
+         </div>`,
+        { coche: true, choix: ['b'] }
+    ],
+    [
+        'boutons radio',
+        `<div>
+            <v-radio-group v-model="choix" color="primary" inline hide-details density="compact">
+                <v-radio label="Un" value="un" /><v-radio label="Deux" value="deux" /><v-radio label="Trois" value="trois" disabled />
+            </v-radio-group>
+            <v-radio-group label="Groupe" :error-messages="['Requis']" name="groupe" disabled>
+                <v-radio label="Un" :value="1" /><v-radio :value="2"><template #label><b>Deux</b></template></v-radio>
+            </v-radio-group>
+            <v-radio label="Seul" value="x" model-value="x" color="error" />
+         </div>`,
+        { choix: 'deux' }
+    ],
+    [
+        'interrupteurs',
+        `<div>
+            <v-switch v-model="actif" inset color="primary" hide-details density="default" label="Actif" class="interrupteur" />
+            <v-switch label="Simple" /><v-switch loading="primary" label="Charge" flat /><v-switch disabled :model-value="true" color="error" />
+            <v-switch indeterminate label="Mixte" true-icon="$complete" false-icon="$minus" :model-value="true" />
+            <v-switch :error-messages="['Requis']" true-value="oui" false-value="non" model-value="oui" color="success">
+                <template #track-true>O</template><template #track-false>N</template><template #thumb="{ icon }">{{ icon }}·</template>
+            </v-switch>
+         </div>`,
+        { actif: true }
+    ],
+    [
+        'listes de choix (variantes)',
+        `<div>
+            <v-select v-model="choix" :items="villes" label="Ville" clearable name="ville" hint="Aide" persistent-hint counter />
+            <v-select v-model="multiple" :items="villes" multiple chips closable-chips label="Villes" variant="underlined" />
+            <v-select v-model="multiple" :items="villes" multiple hide-details density="compact" append-inner-icon="$next" menu-icon="$prev" />
+            <v-select v-model="objet" :items="pays" item-title="nom.court" item-value="code" return-object :item-props="(p) => ({ subtitle: p.code })" />
+            <v-select :items="['A', 'B']" model-value="absent" disabled /><v-select :items="[]" placeholder="Rien" menu-icon="" />
+            <v-select v-model="multiple" :items="villes" multiple :error-messages="['Requis']">
+                <template #selection="{ item, index }"><i v-if="index < 1">{{ item.title }}</i></template>
+                <template #append-inner><b>ap</b></template><template #prepend-inner><b>av</b></template>
+            </v-select>
+            <v-select v-model="multiple" :items="villes" multiple closable-chips>
+                <template #chip="{ item, props }"><v-chip v-bind="props" closable color="primary">{{ item.title }}!</v-chip></template>
+            </v-select>
+         </div>`,
+        {
+            choix: 'b',
+            multiple: ['a', 'c', 'absent'],
+            objet: { code: 'CH', nom: { court: 'Suisse' } },
+            pays: [
+                { code: 'CH', nom: { court: 'Suisse' } },
+                { code: 'FR', nom: { court: 'France' } }
+            ],
+            villes: [
+                { title: 'Aigle', value: 'a' },
+                { title: 'Bulle', value: 'b' },
+                { title: 'Coppet', value: 'c', props: { disabled: true } }
+            ]
+        }
+    ],
+    [
+        'autocomplétions (variantes)',
+        `<div>
+            <v-autocomplete v-model="choix" :items="pays" item-title="name" item-value="id" label="Pays" clearable auto-select-first />
+            <v-autocomplete v-model="multiple" :items="pays" item-title="name" item-value="id" multiple chips closable-chips loading />
+            <v-autocomplete v-model="multiple" :items="pays" item-title="name" item-value="id" multiple readonly counter density="compact" />
+            <v-autocomplete :items="[]" placeholder="Chercher" disabled no-data-text="Rien" append-inner-icon="$next" />
+         </div>`,
+        {
+            choix: 2,
+            multiple: [1, 2],
+            pays: [
+                { id: 1, name: 'Suisse' },
+                { id: 2, name: 'France' }
+            ]
+        }
+    ],
+    [
+        'listes virtualisées',
+        `<div>
+            <v-virtual-scroll :items="nombres" height="200" item-height="40" class="defile" max-width="300">
+                <template #default="{ item, index }"><p>{{ index }} : {{ item }}</p></template>
+            </v-virtual-scroll>
+            <v-virtual-scroll :items="objets" item-key="id" height="100"><template #default="{ item }">{{ item.id }}</template></v-virtual-scroll>
+         </div>`,
+        { nombres: Array.from({ length: 100 }, (_, i) => i * 2), objets: [{ id: 'x' }, { id: 'y' }] }
+    ],
+    [
+        'formulaire désactivé ou en lecture seule',
+        `<div>
+            <v-form disabled validate-on="submit"><v-text-field label="A" /><v-textarea label="B" /><v-checkbox label="C" /><v-switch label="D" /></v-form>
+            <v-form readonly validate-on="blur"><v-text-field label="A" model-value="x" /><v-checkbox label="C" /><v-switch label="D" /></v-form>
+            <v-form v-slot="{ isValid }" fast-fail><i>{{ String(isValid.value) }}</i><v-text-field :rules="['Toujours']" validate-on="eager" /></v-form>
+         </div>`
     ]
 ];
+
+/**
+ * Parcours joués sur les deux rendus : le HTML et les données de la page doivent rester identiques après chaque étape
+ * (focus, saisie, effacement, validation, clic sur le libellé, clavier).
+ */
+type Step = (
+    find: <E extends HTMLElement = HTMLInputElement>(selector: string) => E,
+    instance: { $refs: Record<string, unknown> }
+) => unknown;
+
+function type(el: HTMLInputElement | HTMLTextAreaElement, value: string) {
+    el.value = value;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+const press = (el: HTMLElement, key: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+const mousedown = (el: HTMLElement) => el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+
+/** Ouverture ou fermeture d'un menu : plusieurs images d'animation. */
+const MENU_DELAY = 90;
+const VILLES = [
+    { title: 'Aigle', value: 'a' },
+    { title: 'Bulle', value: 'b' },
+    { title: 'Coppet', value: 'c' },
+    { title: 'Cully', value: 'd', props: { disabled: true } },
+    { title: 'Prilly', value: 'p' }
+];
+
+const JOURNEYS: Array<[string, string, Record<string, unknown>, Step[], number?]> = [
+    [
+        'champ texte : focus, saisie, effacement, règle',
+        `<div>
+            <v-text-field id="a" v-model="texte" label="Nom" clearable counter="5" hint="Aide" :rules="[(v) => !!v || 'Requis']"
+                @focus="noter('focus')" @blur="noter('blur')" @keydown.enter="noter('entrée')" @click:clear="noter('effacé')"
+                @update:focused="(v) => noter('focused ' + v)" @click:control="noter('clic')" @mousedown:control="noter('souris')" />
+            <button id="ailleurs">Ailleurs</button>
+         </div>`,
+        { texte: '', journal: [] },
+        [
+            (find) => mousedown(find('.v-field')),
+            (find) => find('.v-field').click(),
+            (find) => type(find('#a'), 'Bonjour'),
+            (find) => press(find('#a'), 'Enter'),
+            (find) => find<HTMLElement>('.v-field__clearable .v-icon').click(),
+            (find) => type(find('#a'), 'x'),
+            (find) => type(find('#a'), ''),
+            (find) => find<HTMLButtonElement>('#ailleurs').focus(),
+            (find) => press(find('.v-field__clearable .v-icon'), 'Enter')
+        ]
+    ],
+    [
+        'champ texte : v-model.trim et valeur non contrôlée',
+        `<div>
+            <v-text-field id="a" v-model.trim="texte" /><v-text-field id="b" model-value="fixe" @update:model-value="(v) => noter(v)" />
+            <v-text-field id="c" /><v-text-field id="d" :model-value="texte" readonly />
+         </div>`,
+        { texte: '', journal: [] },
+        [
+            (find) => type(find('#a'), '  un mot '),
+            (find) => type(find('#b'), 'autre'),
+            (find) => type(find('#c'), 'libre'),
+            (find) => find('#d').focus()
+        ]
+    ],
+    [
+        'zone de texte : saisie, effacement, compteur',
+        `<div><v-textarea id="a" v-model="texte" auto-grow clearable counter label="Note" @click:clear="noter('effacé')" /></div>`,
+        { texte: 'Une\nnote', journal: [] },
+        [
+            (find) => find('.v-field').click(),
+            (find) => type(find('#a'), 'Une note plus longue'),
+            (find) => find<HTMLElement>('.v-field__clearable .v-icon').click(),
+            (find) => find('#a').blur()
+        ]
+    ],
+    [
+        'case à cocher : clic, libellé, mixte, tableau, lecture seule',
+        `<div>
+            <v-checkbox id="a" v-model="coche" label="A" :rules="[(v) => !!v || 'Requis']" @update:model-value="(v) => noter(v)" />
+            <v-checkbox id="b" v-model="mixte" indeterminate label="B" @update:indeterminate="(v) => noter('mixte ' + v)" />
+            <v-checkbox id="c" v-model="choix" value="c" label="C" /><v-checkbox id="d" v-model="choix" value="d" label="D" />
+            <v-checkbox id="e" readonly :model-value="false" label="E" />
+         </div>`,
+        { coche: false, mixte: false, choix: ['d'], journal: [] },
+        [
+            (find) => find('#a').click(),
+            (find) => find<HTMLElement>('label[for="a"]').click(),
+            (find) => find('#b').click(),
+            (find) => find('#c').click(),
+            (find) => find('#d').click(),
+            (find) => find('#e').click(),
+            (find) => find('#a').focus(),
+            (find) => find('#a').blur()
+        ]
+    ],
+    [
+        'boutons radio et interrupteur',
+        `<div>
+            <v-radio-group v-model="choix" @update:model-value="(v) => noter(v)">
+                <v-radio id="un" label="Un" value="un" /><v-radio id="deux" label="Deux" value="deux" />
+            </v-radio-group>
+            <v-switch id="s" v-model="actif" label="S" @update:model-value="(v) => noter(v)" />
+         </div>`,
+        { choix: null, actif: false, journal: [] },
+        [
+            (find) => find('#deux').click(),
+            (find) => find('#un').click(),
+            (find) => find('#s').click(),
+            (find) => find<HTMLElement>('.v-switch__track').click(),
+            (find) => find('#s').focus()
+        ]
+    ],
+    [
+        'liste de choix : ouverture, choix, première lettre, effacement',
+        `<div>
+            <v-select id="a" v-model="choix" :items="villes" label="Ville" clearable :rules="[(v) => !!v || 'Requis']"
+                @update:menu="(v) => noter('menu ' + v)" @update:model-value="(v) => noter(v)">
+                <template #prepend-item><p>Avant</p></template>
+            </v-select>
+         </div>`,
+        { choix: null, villes: VILLES, journal: [] },
+        [
+            (find) => mousedown(find('.v-field')),
+            (find) => find<HTMLElement>('.v-overlay .v-list-item:nth-of-type(3)').click(),
+            (find) => press(find('#a'), 'ArrowDown'),
+            (find) => press(find('#a'), 'c'),
+            (find) => press(find('.v-overlay .v-list-item'), 'b'),
+            (find) => press(find('.v-overlay .v-list'), 'Tab'),
+            (find) => press(find('#a'), 'Escape'),
+            (find) => press(find('#a'), 'Backspace')
+        ],
+        MENU_DELAY
+    ],
+    [
+        'liste de choix multiple : puces, cases, recherche, éléments masqués',
+        `<div>
+            <v-select id="a" v-model="choix" v-model:search="recherche" :items="villes" multiple chips closable-chips
+                @update:model-value="(v) => noter([...v])">
+                <template #menu-header><input id="chercher" v-model="recherche"></template>
+                <template #menu-footer><button id="pied">Pied</button></template>
+            </v-select>
+            <v-select id="b" v-model="choix" :items="villes" multiple hide-selected hide-no-data />
+         </div>`,
+        { choix: ['a'], recherche: '', villes: VILLES, journal: [] },
+        [
+            (find) => mousedown(find('.v-field')),
+            (find) => find<HTMLElement>('.v-overlay .v-list-item[aria-posinset="2"]').click(),
+            (find) => find<HTMLElement>('.v-overlay .v-list-item[aria-posinset="1"]').click(),
+            (find) => type(find('#chercher'), 'pe'),
+            (find) => press(find('#chercher'), 'Tab'),
+            (find) => type(find('#chercher'), 'zzz'),
+            (find) => find<HTMLElement>('.v-chip__close').click(),
+            (find) => press(find('#a'), 'Escape'),
+            (find) => mousedown(find('.v-select:nth-of-type(2) .v-field'))
+        ],
+        MENU_DELAY
+    ],
+    [
+        'autocomplétion : filtre, premier résultat, effacement',
+        `<div>
+            <v-autocomplete id="a" v-model="choix" :items="villes" label="Ville" clearable auto-select-first
+                @update:search="(v) => noter('recherche ' + v)" @update:model-value="(v) => noter(v)" />
+            <button id="ailleurs">Ailleurs</button>
+         </div>`,
+        { choix: 'b', villes: VILLES, journal: [] },
+        [
+            (find) => mousedown(find('.v-field')),
+            (find) => type(find('#a'), 'le'),
+            (find) => press(find('#a'), 'Enter'),
+            (find) => type(find('#a'), 'introuvable'),
+            (find) => type(find('#a'), 'c'),
+            (find) => find<HTMLElement>('.v-overlay .v-list-item').click(),
+            (find) => mousedown(find('.v-autocomplete__menu-icon')),
+            (find) => find<HTMLElement>('.v-field__clearable .v-icon').click(),
+            (find) => find<HTMLButtonElement>('#ailleurs').focus()
+        ],
+        MENU_DELAY
+    ],
+    [
+        'autocomplétion multiple : puces au clavier, séparateurs, slots',
+        `<div>
+            <v-autocomplete id="a" v-model="choix" :items="groupes" multiple chips closable-chips clear-on-select color="primary"
+                @update:model-value="(v) => noter([...v])">
+                <template #item="{ item, props, index }"><v-list-item v-bind="props" :subtitle="'n° ' + index" /></template>
+            </v-autocomplete>
+            <v-autocomplete id="b" v-model="choix" :items="groupes" multiple />
+         </div>`,
+        {
+            choix: ['a', 'p'],
+            groupes: [
+                { type: 'subheader', title: 'Vaud' },
+                ...VILLES,
+                { type: 'divider' },
+                { type: 'subheader', title: 'Valais', color: 'primary' },
+                { title: 'Sion', value: 's', props: { prependIcon: '$next', prependAvatar: '/s.png' } }
+            ],
+            journal: []
+        },
+        [
+            (find) => mousedown(find('.v-field')),
+            (find) => type(find('#a'), 'sio'),
+            (find) => find<HTMLElement>('.v-overlay .v-list-item').click(),
+            (find) => press(find('#a'), 'ArrowLeft'),
+            (find) => press(find('#a'), 'ArrowLeft'),
+            (find) => press(find('#a'), 'Backspace'),
+            (find) => press(find('#a'), 'ArrowRight'),
+            (find) => press(find('#a'), 'Escape'),
+            (find) => mousedown(find('.v-autocomplete:nth-of-type(2) .v-field'))
+        ],
+        MENU_DELAY
+    ],
+    [
+        'formulaire : validation, remise à zéro, soumission',
+        `<v-form ref="formulaire" v-model="valide" @submit.prevent="async (e) => noter((await e).valid)">
+            <v-text-field id="a" v-model="texte" validate-on="blur" :rules="[(v) => !!v || 'Requis', (v) => v?.length > 2 || 'Trop court']" />
+            <v-textarea id="b" v-model="note" validate-on="lazy input" :rules="[async (v) => v === 'ok' || 'Pas ok']" />
+            <v-checkbox id="c" v-model="coche" :rules="[(v) => v || 'À cocher']" validate-on="submit" />
+            <button id="envoyer" type="submit">Envoyer</button><button id="vider" type="reset">Vider</button>
+         </v-form>`,
+        { texte: '', note: '', coche: false, valide: null, journal: [] },
+        [
+            (find) => find('#envoyer').click(),
+            (find) => find('#a').focus(),
+            (find) => type(find('#a'), 'ab'),
+            (find) => find('#a').blur(),
+            (find) => type(find('#a'), 'abc'),
+            (find) => type(find('#b'), 'ok'),
+            (find) => find('#c').click(),
+            (find) => find('#envoyer').click(),
+            (_find, page) => (page.$refs.formulaire as { resetValidation: () => void }).resetValidation(),
+            (find) => find('#vider').click()
+        ]
+    ]
+];
+
+async function play(
+    template: string,
+    data: Record<string, unknown>,
+    steps: Step[],
+    delay: number,
+    withWrappers: boolean
+): Promise<string[]> {
+    const Parent = defineComponent({
+        name: 'Parent',
+        components: withWrappers ? wrapperComponents : {},
+        data: () => structuredClone(data) as Record<string, unknown> & { journal: unknown[] },
+        methods: {
+            noter(value: unknown) {
+                this.journal.push(value);
+            }
+        },
+        template: withWrappers ? wrap(template) : template
+    });
+    document.body.innerHTML = '';
+    // jsdom ne met rien en page : tout élément est dit visible, sinon aucun élément de liste ne prend le focus.
+    const visible = vi.spyOn(HTMLElement.prototype, 'offsetParent', 'get').mockImplementation(function (this: HTMLElement) {
+        return this.parentElement;
+    });
+    const wrapper = mount(Parent, {
+        attachTo: document.body,
+        // Vraies transitions pour les menus (leur ouverture en dépend) ; ailleurs, celles que simule la bibliothèque de test.
+        global: { plugins: [vuetify], stubs: delay < MENU_DELAY ? {} : { transition: false, 'transition-group': false } }
+    });
+    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    async function settle() {
+        await wait(delay);
+        // L'état est relevé une fois les animations finies (DOM stable : libellé flottant, menu), jamais au milieu.
+        for (let i = 0, last = ''; i < 25; i++) {
+            const html = document.body.innerHTML;
+            if (html === last && !/visibility: hidden|-(enter|leave)-active/.test(html)) return;
+            last = html;
+            await wait(delay < MENU_DELAY ? 20 : 40);
+        }
+        throw new Error('DOM jamais stable');
+    }
+    const states: string[] = [];
+    const record = async () => {
+        await settle();
+        const active = document.activeElement?.id ?? '';
+        const values = [...document.querySelectorAll<HTMLInputElement>('input, textarea')].map((el) => [el.value, el.checked]);
+        states.push(JSON.stringify([wrapper.vm.$data, active, values]) + document.body.innerHTML);
+    };
+    await record();
+    for (const step of steps) {
+        await step((selector) => {
+            const el = document.querySelector(selector);
+            if (!el) throw new Error('introuvable : ' + selector);
+            return el as never;
+        }, wrapper.vm as never);
+        await record();
+    }
+    wrapper.unmount();
+    visible.mockRestore();
+    return states;
+}
 
 describe('enveloppes Vuetify (phase 2) : même HTML que le composant enveloppé', () => {
     it('le gabarit des cas couvre toutes les enveloppes', () => {
@@ -539,5 +984,14 @@ describe('enveloppes Vuetify (phase 2) : même HTML que le composant enveloppé'
         const wrapped = await render(template, data, true);
         expect(raw).toContain('data-v-parent');
         expect(wrapped).toBe(raw);
+    });
+
+    it.each(JOURNEYS)('parcours identique — %s', async (_name, template, data, steps, delay = 25) => {
+        const raw = await play(template, data, steps, delay, false);
+        const wrapped = await play(template, data, steps, delay, true);
+        expect(raw).toHaveLength(steps.length + 1);
+        // Chaque étape a un effet visible : un parcours qui ne ferait rien ne prouverait rien.
+        expect(new Set(raw).size).toBeGreaterThan(2);
+        wrapped.forEach((state, index) => expect(state, `étape ${index}`).toBe(raw[index]));
     });
 });

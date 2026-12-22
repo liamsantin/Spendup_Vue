@@ -1,9 +1,11 @@
 <script setup lang="ts">
 /**
- * Wrapper autour de `v-radio-group` / `v-radio` (Vuetify).
- * Fournit un rendu simple base sur une liste d'options, avec les
- * conventions Spend.Up (couleur primaire du thème).
+ * Boutons radio Spend.Up : rendu simple basé sur une liste d'options (couleur primaire du thème).
+ * Pièces internes maison (`KitRadioGroup`, `KitRadio`) ; autres props / attrs / slots passent tels quels.
  */
+import KitRadio from './KitRadio';
+import KitRadioGroup from './KitRadioGroup';
+
 defineOptions({ name: 'AppRadioButton', inheritAttrs: false });
 
 type RadioItem = {
@@ -35,7 +37,7 @@ const model = defineModel<string | number | boolean | null>({ default: null });
 </script>
 
 <template>
-    <v-radio-group
+    <KitRadioGroup
         v-model="model"
         :color="color"
         :inline="inline"
@@ -45,11 +47,11 @@ const model = defineModel<string | number | boolean | null>({ default: null });
         v-bind="$attrs"
     >
         <template v-for="item in items" :key="String(item.value)">
-            <v-radio :label="item.title" :value="item.value" :disabled="disabled || item.disabled" />
+            <KitRadio :label="item.title" :value="item.value" :disabled="disabled || item.disabled" />
         </template>
 
         <template v-for="(_, name) in $slots" #[name]="slotData">
             <slot :name="name" v-bind="slotData || {}" />
         </template>
-    </v-radio-group>
+    </KitRadioGroup>
 </template>

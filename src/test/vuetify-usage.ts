@@ -3,7 +3,8 @@ import path from 'node:path';
 
 /**
  * Ce que l'application prend à Vuetify (sortie de Vuetify, phases 1.5 et 1.6), lu dans le code : fichiers du code
- * (hors tests) et fichiers des composants Vuetify qu'il utilise (balises `v-*`), dépendances comprises.
+ * (hors tests) et fichiers des composants Vuetify qu'il utilise (balises `v-*` et imports des enveloppes), dépendances
+ * comprises.
  */
 
 export const ROOT = path.resolve(__dirname, '../..');
@@ -37,8 +38,13 @@ export function usedVuetifyFiles(): string[] {
     const pascal = (tag: string) => tag.replace(/(^|-)([a-z])/g, (_, __, c: string) => c.toUpperCase());
     const queue: string[] = [];
     for (const file of appSourceFiles()) {
-        for (const match of fs.readFileSync(file, 'utf8').matchAll(/<(v-[a-z-]+)/g)) {
-            const component = componentFiles.get(pascal(match[1]));
+        const text = fs.readFileSync(file, 'utf8');
+        const tags = [...text.matchAll(/<(v-[a-z-]+)/g)].map((match) => pascal(match[1]));
+        const imports = [...text.matchAll(/import \{([^}]+)\} from ['"]vuetify\/components/g)].flatMap((match) =>
+            match[1].split(',').map((name) => name.trim())
+        );
+        for (const name of [...tags, ...imports]) {
+            const component = componentFiles.get(name);
             if (component) queue.push(component);
         }
     }

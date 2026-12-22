@@ -37,7 +37,7 @@ const SwitchStub = {
 
 function mountSettings() {
     return mount(CalendarSourcesSettings, {
-        global: { stubs: { AppSwitch: SwitchStub, AppSelect: true, 'v-text-field': true, 'v-select': true } }
+        global: { stubs: { AppSwitch: SwitchStub, AppSelect: true, AppTextField: true, AppSelectField: true } }
     });
 }
 

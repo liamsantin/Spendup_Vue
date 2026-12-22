@@ -96,7 +96,7 @@ export default defineComponent({
         'click:activate',
         'click:select'
     ],
-    setup(rawProps, { attrs, slots }) {
+    setup(rawProps, { attrs, slots, expose }) {
         const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VList');
         // Liste par données non reprise : aucune entrée (voir l'écart en tête de fichier).
         const items = shallowRef([]);
@@ -215,6 +215,8 @@ export default defineComponent({
         function focus(location?: 'next' | 'prev' | 'first' | 'last' | number, options?: FocusOptions) {
             if (contentRef.value) return focusChild(contentRef.value, location, options);
         }
+
+        expose({ focus });
         provideSubDefaults();
 
         return () => {

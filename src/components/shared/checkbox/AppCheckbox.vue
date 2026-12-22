@@ -1,8 +1,10 @@
 <script setup lang="ts">
 /**
  * Case à cocher Spend.Up : carré arrondi, coche blanche, couleur primaire.
- * Autres props / attrs / slots de `v-checkbox` passent tels quels.
+ * Autres props / attrs / slots de `AppCheckboxField` passent tels quels.
  */
+import AppCheckboxField from './AppCheckboxField.vue';
+
 defineOptions({ name: 'AppCheckbox', inheritAttrs: false });
 
 withDefaults(
@@ -26,7 +28,7 @@ const model = defineModel<boolean | null>({ default: false });
 </script>
 
 <template>
-    <v-checkbox
+    <AppCheckboxField
         class="app-checkbox"
         v-model="model"
         :color="color"
@@ -42,7 +44,7 @@ const model = defineModel<boolean | null>({ default: false });
         <template v-for="(_, name) in $slots" #[name]="slotData">
             <slot :name="name" v-bind="slotData || {}" />
         </template>
-    </v-checkbox>
+    </AppCheckboxField>
 </template>
 
 <style scoped>

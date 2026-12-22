@@ -56,7 +56,7 @@ export function useList(): ListContext | null {
 
 // --- Focus (utilitaires de Vuetify) -----------------------------------------------------------------------------------
 
-function focusableChildren(el: Element, filterByTabIndex = true): HTMLElement[] {
+export function focusableChildren(el: Element, filterByTabIndex = true): HTMLElement[] {
     const targets = [
         'button',
         '[href]',

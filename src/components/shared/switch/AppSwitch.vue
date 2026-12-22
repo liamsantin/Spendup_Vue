@@ -1,9 +1,11 @@
 <script setup lang="ts">
 /**
- * Wrapper autour de `v-switch` (Vuetify).
+ * Interrupteur Spend.Up (pièce interne maison `KitSwitch`).
  * Piste verre, curseur blanc, couleur active = primaire du thème.
- * Autres props / attrs / slots de `v-switch` passent tels quels.
+ * Autres props / attrs / slots passent tels quels.
  */
+import KitSwitch from './KitSwitch';
+
 defineOptions({ name: 'AppSwitch', inheritAttrs: false });
 
 withDefaults(
@@ -29,7 +31,7 @@ const model = defineModel<boolean>({ default: false });
 </script>
 
 <template>
-    <v-switch
+    <KitSwitch
         class="app-switch"
         v-model="model"
         :inset="inset"
@@ -41,7 +43,7 @@ const model = defineModel<boolean>({ default: false });
         <template v-for="(_, name) in $slots" #[name]="slotData">
             <slot :name="name" v-bind="slotData || {}" />
         </template>
-    </v-switch>
+    </KitSwitch>
 </template>
 
 <style scoped>

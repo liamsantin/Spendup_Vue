@@ -29,7 +29,7 @@ function mountNature(props: Record<string, unknown> = {}) {
             transactionType: 'depense',
             ...props
         },
-        global: { stubs: { AppSelect: true, 'v-text-field': true } }
+        global: { stubs: { AppSelect: true, AppTextField: true } }
     });
 }
 
