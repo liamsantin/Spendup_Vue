@@ -13,11 +13,14 @@ const ORIGINALS: Record<keyof typeof VUETIFY_MESSAGES, object> = { fr, en, 'de-C
 
 /** Clés composées par le code (gabarits) : chaque famille et ses valeurs possibles. */
 const DYNAMIC_KEYS: Record<string, string[]> = {
-    // VInput / InputIcon : `$vuetify.input.${localeKey}`
-    '$vuetify.input.${localeKey}': ['input.clear', 'input.prependAction', 'input.appendAction'],
-    // VDatePickerMonth : jour sélectionnable ou jour courant
-    '$vuetify.datePicker.ariaLabel.${localeKey}': ['datePicker.ariaLabel.selectDate', 'datePicker.ariaLabel.currentDate'],
-    // AppDatePicker et banc : `controlLabel('selectMonth' | 'selectYear', …)`
+    // Icônes des champs (`inputIcon.ts`)
+    '$vuetify.input.${LOCALE_KEYS[name]}': ['input.clear', 'input.prependAction', 'input.appendAction'],
+    // Case d'un jour (`KitCalendarDays.ts`)
+    "$vuetify.datePicker.ariaLabel.${day.isToday ? 'currentDate' : 'selectDate'}": [
+        'datePicker.ariaLabel.selectDate',
+        'datePicker.ariaLabel.currentDate'
+    ],
+    // Boutons du mois et de l'année (`KitCalendarControls.ts`, AppDatePicker et banc)
     '$vuetify.datePicker.ariaLabel.${key}': ['datePicker.ariaLabel.selectMonth', 'datePicker.ariaLabel.selectYear']
 };
 
@@ -37,7 +40,7 @@ function calledKeys(files: string[]): { keys: Set<string>; unknownTemplates: str
     for (const file of files) {
         const text = fs.readFileSync(file, 'utf8');
         for (const match of text.matchAll(/["'`]\$vuetify\.([\w.]+)["'`]/g)) keys.add(match[1]);
-        for (const match of text.matchAll(/`(\$vuetify\.[\w.]*\$\{\w+\})`/g)) {
+        for (const match of text.matchAll(/`(\$vuetify\.[\w.]*\$\{[^}]+\})`/g)) {
             const family = DYNAMIC_KEYS[match[1]];
             if (family) family.forEach((key) => keys.add(key));
             else unknownTemplates.push(`${file} : ${match[1]}`);

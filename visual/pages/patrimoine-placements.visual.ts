@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, settle, snap, snapScrolled, test } from '../support/bench';
+import { expect, openDemo, scrollToStart, settle, snap, snapScrolled, test } from '../support/bench';
 
 /**
  * Patrimoine › Placements (`/demo/patrimoine/placements/:accountPublicId?`) : compte titres ACCINV1 (NESN, CHSPI),
@@ -145,6 +145,8 @@ async function snapCalendar(page: Page, field: Locator, name: string): Promise<v
     await snap(page, name);
     await page.keyboard.press('Escape');
     await expect(field).toHaveAttribute('aria-expanded', 'false');
+    // Calendrier entièrement refermé : un second Échap envoyé trop tôt ne ferme pas toujours le filtre qui le contient.
+    await expect(calendar).toBeHidden();
 }
 
 test.describe('Patrimoine — placements', () => {
@@ -271,6 +273,7 @@ test.describe('Patrimoine — placements', () => {
         await snapCalendar(page, price.getByRole('combobox', { name: /^Date/ }), 'placements--modale-cours--calendrier');
         await closeDialog(price);
 
+        await scrollToStart(page.getByRole('main').getByRole('button', { name: 'Nouvelle opération', exact: true }));
         const operation = await openDialog(page, 'Nouvelle opération', 'Nouvelle opération');
         await snapCalendar(page, operation.getByRole('combobox', { name: /^Date/ }), 'placements--modale-operation--calendrier');
         await closeDialog(operation);

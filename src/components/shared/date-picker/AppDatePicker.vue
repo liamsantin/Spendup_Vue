@@ -5,10 +5,11 @@
  */
 defineOptions({ name: 'AppDatePicker' });
 
+import AppCalendar from '@/components/shared/date-picker/AppCalendar.vue';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import { computed, isRef, ref, type ComponentPublicInstance } from 'vue';
 import { CalendarIcon } from 'vue-tabler-icons';
-import { useLocale } from 'vuetify';
+import { useLocale } from '@/components/shared/kit/theme';
 import { i18n } from '@/plugins/i18n';
 import { isoToVuetifyFirstDayOfWeek, resolveFormatLocale, userFirstDayOfWeek } from '@/features/user-settings/display-preferences';
 import AppButton from '@/components/shared/button/AppButton.vue';
@@ -184,7 +185,7 @@ function clear() {
         </template>
 
         <div role="dialog" :aria-label="label || placeholder">
-            <v-date-picker
+            <AppCalendar
                 :model-value="pickerValue"
                 :color="color"
                 :min="min"
@@ -247,7 +248,7 @@ function clear() {
                         />
                     </div>
                 </template>
-            </v-date-picker>
+            </AppCalendar>
         </div>
     </AppMenu>
 </template>

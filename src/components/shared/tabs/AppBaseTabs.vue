@@ -4,6 +4,10 @@
  */
 defineOptions({ name: 'AppBaseTabs' });
 
+import KitTabs from '@/components/shared/tabs/KitTabs';
+import KitTab from '@/components/shared/tabs/KitTab';
+import AppWindow from '@/components/shared/window/AppWindow.vue';
+import AppWindowItem from '@/components/shared/window/AppWindowItem.vue';
 import { computed, ref, watch, type Component } from 'vue';
 import { useAppBaseTabsOverflow } from '@/components/shared/tabs/useAppBaseTabsOverflow';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
@@ -256,7 +260,7 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                     aria-hidden="true"
                 />
 
-                <v-tabs
+                <KitTabs
                     v-model="currentValue"
                     class="app-base-tabs__list"
                     :bg-color="resolvedBgColor"
@@ -272,7 +276,7 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                     density="comfortable"
                     selected-class="app-base-tabs__tab--active"
                 >
-                    <v-tab
+                    <KitTab
                         v-for="item in props.tabs"
                         :key="item.value"
                         class="app-base-tabs__tab"
@@ -296,8 +300,8 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                         <KitChip v-if="hasChip(item)" class="app-base-tabs__chip" size="x-small" variant="tonal">
                             {{ item.chip }}
                         </KitChip>
-                    </v-tab>
-                </v-tabs>
+                    </KitTab>
+                </KitTabs>
             </div>
 
             <button
@@ -315,7 +319,7 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
         </div>
 
         <template v-else>
-            <v-tabs
+            <KitTabs
                 v-model="currentValue"
                 class="app-base-tabs__list"
                 :bg-color="resolvedBgColor"
@@ -329,7 +333,7 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                 :next-icon="props.nextIcon"
                 :prev-icon="props.prevIcon"
             >
-                <v-tab
+                <KitTab
                     v-for="item in props.tabs"
                     :key="item.value"
                     class="app-base-tabs__tab"
@@ -352,21 +356,21 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                     <KitChip v-if="hasChip(item)" class="app-base-tabs__chip" color="primary" size="x-small" variant="flat">
                         {{ item.chip }}
                     </KitChip>
-                </v-tab>
-            </v-tabs>
+                </KitTab>
+            </KitTabs>
         </template>
 
         <AppDivider v-if="resolvedShowDivider" class="app-base-tabs__divider" />
 
         <AppCardText v-if="resolvedShowPanels" :class="resolvedContentClass">
             <div :class="resolvedPanelClass">
-                <v-window v-model="currentValue">
-                    <v-window-item v-for="item in props.tabs" :key="item.value" :value="item.value">
+                <AppWindow v-model="currentValue">
+                    <AppWindowItem v-for="item in props.tabs" :key="item.value" :value="item.value">
                         <slot :name="`panel-${item.value}`" :tab="item" :active-tab="currentValue">
                             {{ item.label || item.value }}
                         </slot>
-                    </v-window-item>
-                </v-window>
+                    </AppWindowItem>
+                </AppWindow>
             </div>
         </AppCardText>
     </AppSheet>

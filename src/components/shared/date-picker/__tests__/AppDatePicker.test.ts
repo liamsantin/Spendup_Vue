@@ -70,13 +70,13 @@ describe('AppDatePicker — accessibilité', () => {
 describe('AppDatePicker et réglages régionaux', () => {
     it('passe le premier jour de semaine des réglages à Vuetify (ISO 1 = lundi → 1)', () => {
         setDisplayPreferences({ firstDayOfWeek: 1 });
-        const picker = mountPicker().findComponent({ name: 'VDatePicker' });
+        const picker = mountPicker().findComponent({ name: 'AppCalendar' });
         expect(Number(picker.props('firstDayOfWeek'))).toBe(1);
     });
 
     it('convertit dimanche (ISO 7) en 0 pour Vuetify', () => {
         setDisplayPreferences({ firstDayOfWeek: 7 });
-        const picker = mountPicker().findComponent({ name: 'VDatePicker' });
+        const picker = mountPicker().findComponent({ name: 'AppCalendar' });
         expect(Number(picker.props('firstDayOfWeek'))).toBe(0);
     });
 

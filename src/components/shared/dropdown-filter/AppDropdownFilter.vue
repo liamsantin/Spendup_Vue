@@ -8,7 +8,6 @@ defineOptions({ name: 'AppDropdownFilter' });
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { Anchor } from 'vuetify';
 import { AdjustmentsHorizontalIcon } from 'vue-tabler-icons';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
@@ -18,7 +17,8 @@ const props = withDefaults(
         label: string;
         /** Icône vue-tabler à gauche du libellé. */
         icon?: unknown;
-        location?: Anchor;
+        /** Côté puis alignement, comme `AppMenu` (`bottom`, `bottom end`…). */
+        location?: string;
         minWidth?: number | string;
         resetDisabled?: boolean;
         closeOnContentClick?: boolean;

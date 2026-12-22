@@ -6,32 +6,26 @@
  */
 import 'vuetify/lib/components/VToolbar/VToolbar.css';
 import AppImage from '@/components/shared/image/AppImage.vue';
-import { computed, defineComponent, h, shallowRef, type PropType } from 'vue';
+import { computed, defineComponent, h, shallowRef } from 'vue';
 import { asProp, provideDefaults, useComponentDefaults } from '@/components/shared/kit/defaults';
 import KitDefaultsProvider from '@/components/shared/kit/DefaultsProvider';
 import { ExpandTransition } from '@/components/shared/kit/expandTransition';
 import {
-    borderProps,
     componentProps,
     convertToUnit,
-    elevationProps,
-    locationProps,
-    roundedProps,
+    tagProps,
     useBackgroundColor,
     useBorder,
     useElevation,
     useLocation,
     useRounded
 } from '@/components/shared/kit/styling';
-import { provideTheme, themeProps, useRtl } from '@/components/shared/kit/theme';
-
-type ToolbarDensity = null | 'prominent' | 'default' | 'comfortable' | 'compact';
-const ALLOWED_DENSITIES = [null, 'prominent', 'default', 'comfortable', 'compact'];
-const tagProp = (tag: string) => ({ tag: { type: [String, Object, Function] as PropType<string | object>, default: tag } });
+import { provideTheme, useRtl } from '@/components/shared/kit/theme';
+import { toolbarProps } from './toolbarProps';
 
 const KitToolbarTitle = defineComponent({
     name: 'KitToolbarTitle',
-    props: { text: String, ...componentProps, ...tagProp('div'), ...asProp },
+    props: { text: String, ...componentProps, ...tagProps(), ...asProp },
     setup(rawProps, { slots }) {
         const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VToolbarTitle');
         provideSubDefaults();
@@ -54,32 +48,10 @@ const KitToolbarTitle = defineComponent({
 export default defineComponent({
     name: 'AppToolbar',
     props: {
-        absolute: Boolean,
-        collapse: Boolean,
-        collapsePosition: { type: String, default: 'start' },
-        color: String,
-        density: {
-            type: String as PropType<ToolbarDensity>,
-            default: 'default',
-            validator: (v: unknown) => ALLOWED_DENSITIES.includes(v as string)
-        },
-        extended: { type: Boolean, default: null },
-        extensionHeight: { type: [Number, String], default: 48 },
-        flat: Boolean,
-        floating: Boolean,
-        height: { type: [Number, String], default: 64 },
-        image: String,
-        title: String,
-        ...borderProps,
-        ...componentProps,
-        ...elevationProps,
-        ...locationProps(),
-        ...roundedProps,
-        ...tagProp('header'),
-        ...themeProps,
+        ...toolbarProps,
         ...asProp
     },
-    setup(rawProps, { slots }) {
+    setup(rawProps, { slots, expose }) {
         const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VToolbar');
         const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.color);
         const { borderClasses } = useBorder(props, 'v-toolbar');
@@ -114,6 +86,7 @@ export default defineComponent({
                 : 0
         );
         provideDefaults({ VBtn: { variant: 'text' } });
+        expose({ contentHeight, extensionHeight });
         provideSubDefaults();
 
         return () => {

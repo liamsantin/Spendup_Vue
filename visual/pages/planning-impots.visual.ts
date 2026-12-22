@@ -286,7 +286,6 @@ test.describe('Planning — impôts, fiche', () => {
         await snapModal(page, correction, 'impot-fiche--correction');
         await correction.getByRole('button', { name: 'Fermer' }).click();
         await expect(correction).toBeHidden();
-        await scrimGone(page);
 
         await main.getByRole('button', { name: 'Annuler le dépôt' }).click();
         const unfile = page.getByRole('dialog', { name: 'Annuler le dépôt de la déclaration 2026 ?' });
@@ -306,15 +305,6 @@ async function snapVSelect(page: Page, scope: Locator, idSuffix: string, name: s
     await expect(page.locator('.v-select__content')).toHaveCount(0);
 }
 
-/**
- * Attend la fin du fondu du voile, une fois la modale fermée. Jusque-là, il intercepte le clic suivant : Playwright
- * recommence en faisant défiler le cadre de l'application (`.shell`, overflow: hidden, 16 px à 768 px), ce qu'un doigt ne
- * peut pas faire. Captures décalées d'un passage à l'autre le 2026-12-22, avec ou sans Vuetify.
- */
-async function scrimGone(page: Page): Promise<void> {
-    await expect(page.locator('.v-overlay__scrim')).toHaveCount(0);
-}
-
 /** Marque la déclaration comme déposée (verrouillée) : la décision de taxation devient saisissable. */
 async function fileReturn(page: Page): Promise<void> {
     const main = page.getByRole('main');
@@ -323,7 +313,6 @@ async function fileReturn(page: Page): Promise<void> {
     await expect(file).toBeVisible();
     await file.getByRole('button', { name: 'Marquer comme déposée' }).click();
     await expect(file).toBeHidden();
-    await scrimGone(page);
     await expect(main.getByRole('button', { name: 'Annuler le dépôt' })).toBeVisible();
 }
 

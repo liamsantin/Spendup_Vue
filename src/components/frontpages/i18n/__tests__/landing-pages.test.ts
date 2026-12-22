@@ -33,7 +33,7 @@ async function render(page: object) {
             plugins: [i18n, vuetify, router],
             directives: { reveal: {} },
             mocks: { $crossHref: crossHref },
-            stubs: { HomeIntro: true, Teleport: true, VAppBar: { template: '<div><slot /></div>' } }
+            stubs: { HomeIntro: true, Teleport: true, AppTopBar: { template: '<div><slot /></div>' } }
         }
     });
     await flushPromises();

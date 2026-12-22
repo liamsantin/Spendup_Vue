@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, settle, snap, type SnapOptions, test, untilStill } from '../support/bench';
+import { expect, openDemo, scrollToStart, settle, snap, type SnapOptions, test, untilStill } from '../support/bench';
 
 /**
  * Banc visuel — zone « finances » : comptes, transactions, mois, moyens de paiement, banques, imports, récurrences.
@@ -1620,7 +1620,9 @@ test.describe('Imports', () => {
         await snapDialog(page, edit, 'imports--modeles--modification');
         await closeDialog(edit);
 
-        await main.getByRole('button', { name: 'Supprimer le modèle' }).click();
+        const removeButton = main.getByRole('button', { name: 'Supprimer le modèle' });
+        await scrollToStart(removeButton);
+        await removeButton.click();
         const remove = page.getByRole('dialog', { name: 'Supprimer ce modèle ?' });
         await expect(remove).toBeVisible();
         await shot(page, 'imports--modeles--suppression');

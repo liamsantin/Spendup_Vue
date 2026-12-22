@@ -5,6 +5,8 @@ import { createVuetify } from 'vuetify';
 import * as components from 'vuetify/components';
 import { mdi } from 'vuetify/iconsets/mdi-svg';
 import { MDI_ALIASES } from '@/theme/icons';
+import { APP_THEMES, DEFAULT_THEME } from '@/theme/themes';
+import { VUETIFY_MESSAGES } from '@/utils/locales/vuetify-messages';
 
 import KitAlert, { KitAlertTitle } from '@/components/shared/alert/KitAlert';
 import AppAutocomplete from '@/components/shared/autocomplete/AppAutocomplete.vue';
@@ -48,6 +50,8 @@ import KitRadioGroup from '@/components/shared/radio/KitRadioGroup';
 import AppSelectField from '@/components/shared/select-field/AppSelectField.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 import AppSpacer from '@/components/shared/spacer/AppSpacer.vue';
+import KitTab from '@/components/shared/tabs/KitTab';
+import KitTabs from '@/components/shared/tabs/KitTabs';
 import KitSwitch from '@/components/shared/switch/KitSwitch';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
@@ -119,7 +123,10 @@ export const WRAPPERS: Record<string, [string, Component]> = {
     // Phase 4 : idem pour les champs.
     'v-radio-group': ['KitRadioGroup', KitRadioGroup],
     'v-radio': ['KitRadio', KitRadio],
-    'v-switch': ['KitSwitch', KitSwitch]
+    'v-switch': ['KitSwitch', KitSwitch],
+    // Phase 6 : idem pour les onglets.
+    'v-tabs': ['KitTabs', KitTabs],
+    'v-tab': ['KitTab', KitTab]
 };
 
 /** Mêmes défauts globaux que `src/plugins/vuetify.ts` (ils doivent toujours s'appliquer à travers l'enveloppe). */
@@ -127,6 +134,9 @@ export const vuetify = createVuetify({
     components,
     // Icônes de l'application (plugins/vuetify.ts) : tracés SVG, pas de police.
     icons: { defaultSet: 'mdi', aliases: MDI_ALIASES, sets: { mdi } },
+    locale: { locale: 'fr', fallback: 'en', messages: VUETIFY_MESSAGES },
+    theme: { defaultTheme: DEFAULT_THEME, themes: APP_THEMES },
+    date: { locale: { fr: 'fr-CH', en: 'en-US', 'de-CH': 'de-CH', 'it-CH': 'it-CH' } },
     defaults: {
         VCard: { rounded: 'md' },
         VTextField: { variant: 'outlined', density: 'comfortable', color: 'primary' },

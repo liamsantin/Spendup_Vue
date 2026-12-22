@@ -79,7 +79,7 @@ export default defineComponent({
         ...asProp
     },
     emits: ['group:selected'],
-    setup(rawProps, { attrs, slots }) {
+    setup(rawProps, { attrs, slots, expose }) {
         const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VBtn');
         const { themeClasses } = provideTheme(props);
         const { borderClasses } = useBorder(props, 'v-btn');
@@ -129,6 +129,7 @@ export default defineComponent({
             }
         }
         useSelectLink(link, group?.select);
+        expose({ group });
         provideSubDefaults();
 
         return () => {

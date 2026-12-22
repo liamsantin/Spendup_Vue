@@ -1,10 +1,9 @@
 <script lang="ts">
 /**
- * Enveloppe de `v-defaults-provider` (sortie de Vuetify, phase 2) : rend `VDefaultsProvider` tel quel (voir `wrapVuetify`).
- * Usages relevés : docs/components/catalog.md.
+ * Valeurs par défaut des composants d'une partie de la page (`v-defaults-provider`), maison (sortie de Vuetify, phase 6) :
+ * le fournisseur interne `KitDefaultsProvider`, sans élément rendu.
  */
-import { VDefaultsProvider } from 'vuetify/components/VDefaultsProvider';
-import { wrapVuetify } from '@/components/shared/vuetify-wrapper/wrapVuetify';
+import KitDefaultsProvider from '@/components/shared/kit/DefaultsProvider';
 
-export default wrapVuetify('AppDefaultsProvider', VDefaultsProvider);
+export default KitDefaultsProvider;
 </script>

@@ -87,6 +87,21 @@ règles que les phases 3 et 4.
 - Preuve : `vuetify-wrappers-surcouches.test.ts` compare HTML et comportement (souris, clavier, Échap, retour arrière,
   surcouches imbriquées) ; `overlay-placement.test.ts` compare la position calculée, au pixel, pour chaque emplacement.
 
+## Composants maison (phase 6)
+
+Depuis la phase 6 (2026-12-22), plus aucun composant de Vuetify n'est rendu : `AppRoot`, `AppLayout`, `AppTopBar`,
+`AppNavigationDrawer`, `AppWindow`, `AppWindowItem`, `AppExpansionPanels` et ses pièces, `AppLocaleProvider`,
+`AppDefaultsProvider`, `AppCalendar`, et l'intérieur de `AppBaseTabs` et des onglets de modale (`KitTabs`, `KitTab`,
+`KitSlideGroup`). Il reste de Vuetify son plugin (défauts, textes, écran) et ses feuilles de style, retirés en phase 7.
+
+- Pièces communes ajoutées dans `kit/` : groupe à choix (`groupRoot`), écran (`display`), gestes tactiles (`touch`),
+  défilement animé (`scrollTo`). Mise en page de la coquille : `layout/layout.ts`. Dates du calendrier :
+  `date-picker/dateAdapter.ts`.
+- Non repris, faute d'usage (dit en tête de chaque fichier) : flèches de `AppWindow`, tiroir réduit (`rail`), barre du haut
+  qui se cache au défilement, choix multiple et numéros de semaine du calendrier.
+- Preuve : `vuetify-wrappers-coquille.test.ts` (clavier, balayage au doigt, largeurs d'écran, changement de page) et
+  `vuetify-wrappers-calendrier.test.ts` (tous les mois de 2024 à 2027, bornes, langues).
+
 ## Enveloppes
 
 | Enveloppe                | Vuetify                                            | Fichier                                       | Usages migrés (balises / fichiers) |

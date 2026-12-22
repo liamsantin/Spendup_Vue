@@ -22,7 +22,8 @@ function isObject(obj: unknown): obj is Record<string, unknown> {
 
 function onlyDefinedProps(props: Record<string, unknown>): Record<string, unknown> {
     const out: Record<string, unknown> = {};
-    for (const key in props) if (props[key] !== undefined) out[key] = props[key];
+    // `disabled` à faux est écarté aussi : il finirait en attribut sur l'élément animé.
+    for (const key in props) if (key === 'disabled' ? props[key] : props[key] !== undefined) out[key] = props[key];
     return out;
 }
 

@@ -115,6 +115,9 @@ npm run test:visual
 - Même règle après un changement d'onglet dans une modale : le panneau glisse pendant 300 ms, et une liste ouverte avant
   l'arrêt garde la position du moment (« Correspondance » d'un tiers décalée de 14 px, 2026-12-22 ; même écart avec le
   menu de Vuetify).
+- Clic juste après la fermeture d'une modale : rien à ajouter, le socle attend la fin du voile (`addLocatorHandler` dans
+  `visual/support/bench.ts`). Sans cela, Playwright fait défiler la page pour atteindre le bouton (décalage de 16 px à
+  768 px, un passage sur trois).
 - Après une liste refermée (Échap), attendre la fin de son effacement (`settle`) avant de cliquer ailleurs. Au banc
   complet du 2026-12-21, à 320 px, la liste en cours d'effacement recouvrait le bouton « Débit / crédit » des imports au
   point du clic, et le clic est resté sans effet (cause exacte non établie) ; `snapComboboxes` finit désormais par

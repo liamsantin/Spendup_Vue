@@ -9,8 +9,7 @@ import { APP_THEMES, DEFAULT_THEME } from '@/theme/themes';
  * - La feuille des 12 thèmes est injectée par `appThemePlugin`, juste après celle de Vuetify (installé juste avant) :
  *   même texte, même place dans la cascade. Les deux cohabitent jusqu'au retrait des styles de Vuetify (phase 7).
  * - Le thème courant vient de `useAppSettingsStore` (`actTheme`, choisi par `features/user-settings/mappers.ts`).
- *   Sa classe est encore posée par `<v-app :theme>` (coquille et banc) jusqu'au remplacement de `v-app` (phase 6) :
- *   `useAppTheme().themeClass` la donnera alors.
+ *   Sa classe est posée par `<AppRoot :theme>` (coquille et banc) et reprise par les surcouches.
  */
 
 export const THEME_STYLESHEET_ID = 'app-theme-stylesheet';

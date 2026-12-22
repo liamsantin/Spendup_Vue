@@ -1,4 +1,5 @@
 import { computed, inject, nextTick, onScopeDispose, ref, shallowRef, watch, watchEffect, type Ref } from 'vue';
+import { DISPLAY_KEY } from '@/components/shared/kit/display';
 import { getPropertyFromItem, itemProperty, type ItemProperty } from '@/components/shared/kit/itemProperty';
 import { clamp, useResizeObserver } from '@/components/shared/kit/observers';
 
@@ -11,7 +12,6 @@ const UP = -1;
 const DOWN = 1;
 /** Marge rendue au-dessus et au-dessous de la zone visible. */
 const BUFFER_PX = 100;
-const DISPLAY_KEY = Symbol.for('vuetify:display');
 
 export const virtualProps = {
     itemHeight: { type: [Number, String], default: null },

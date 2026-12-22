@@ -176,6 +176,11 @@ const CASES: Case[] = [
          </v-virtual-scroll>`
     ],
     [
+        'v-tabs',
+        `<v-tabs v-model="onglet" color="primary" grow><v-tab value="un">Un</v-tab><v-tab value="deux" disabled>Deux</v-tab></v-tabs>`,
+        { onglet: 'un' }
+    ],
+    [
         'v-window',
         `<v-window v-model="onglet">
             <v-window-item value="un">Un</v-window-item>

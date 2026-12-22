@@ -22,17 +22,8 @@ describe('icônes maison (tracés mdi de Vuetify)', () => {
         }
     });
 
-    it('couvre les alias appelés par les composants Vuetify utilisés', () => {
-        const called = new Set<string>();
-        for (const file of usedVuetifyFiles()) {
-            const text = fs.readFileSync(file, 'utf8');
-            citedAliases(text).forEach((name) => called.add(name));
-            // VAlert : icône du type (`$${props.type}`).
-            if (text.includes('`$${props.type}`')) ['success', 'info', 'warning', 'error'].forEach((name) => called.add(name));
-        }
-        // Baisse à chaque phase (7 en phase 4) : les composants maison citent leurs alias eux-mêmes (cas suivant).
-        expect(called.size).toBeGreaterThan(0);
-        expect([...called].filter((name) => !(name in MDI_ALIASES))).toEqual([]);
+    it("n'utilise plus aucun composant de Vuetify (phase 6) : les composants maison citent leurs alias eux-mêmes", () => {
+        expect(usedVuetifyFiles()).toEqual([]);
     });
 
     it("couvre les alias cités par l'application", () => {

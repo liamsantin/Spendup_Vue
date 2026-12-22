@@ -1,10 +1,32 @@
 <script lang="ts">
 /**
- * Enveloppe de `v-layout` (sortie de Vuetify, phase 2) : rend `VLayout` tel quel (voir `wrapVuetify`).
- * Usages relevés : docs/components/catalog.md.
+ * Mise en page imbriquée (`v-layout`), maison (sortie de Vuetify, phase 6) : reprise de `VLayout` de Vuetify 3.12.8
+ * (licence MIT). Place les `AppTopBar` et `AppNavigationDrawer` qu'elle contient.
  */
-import { VLayout } from 'vuetify/components/VLayout';
-import { wrapVuetify } from '@/components/shared/vuetify-wrapper/wrapVuetify';
+import 'vuetify/lib/components/VLayout/VLayout.css';
+import { defineComponent, h } from 'vue';
+import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
+import { componentProps, dimensionProps, useDimension } from '@/components/shared/kit/styling';
+import { createLayout } from './layout';
 
-export default wrapVuetify('AppLayout', VLayout);
+export default defineComponent({
+    name: 'AppLayout',
+    props: { ...componentProps, ...dimensionProps, fullHeight: Boolean, ...asProp },
+    setup(rawProps, { slots }) {
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VLayout');
+        const { layoutClasses, layoutStyles, layoutRef } = createLayout(props);
+        const { dimensionStyles } = useDimension(props);
+        provideSubDefaults();
+        return () =>
+            h(
+                'div',
+                {
+                    ref: layoutRef,
+                    class: [layoutClasses.value, props.class],
+                    style: [dimensionStyles.value, layoutStyles.value, props.style]
+                },
+                [slots.default?.()]
+            );
+    }
+});
 </script>

@@ -137,6 +137,10 @@ export const test = base.extend<BenchOptions & { pageErrors: string[] }>({
                 return route.abort();
             }
         );
+        // Voile d'une modale qui se ferme : pendant son fondu, il intercepte encore le clic suivant. Playwright recommence
+        // alors en faisant défiler la page, un nombre de fois variable (captures décalées, 2026-12-22, avec ou sans Vuetify).
+        // Chaque action attend donc la fin du fondu.
+        await page.addLocatorHandler(page.locator('.v-overlay__scrim.fade-transition-leave-active').first(), async () => {});
         await use(page);
     },
 
@@ -237,6 +241,14 @@ export async function settle(page: Page): Promise<void> {
         await frame();
         await frame();
     }, SETTLE_TIMEOUT_MS);
+}
+
+/**
+ * Amène un élément en haut à gauche de la zone qui défile. Pour les références prises juste après la fermeture d'une modale :
+ * Playwright, gêné par le voile encore visible, y avait fait défiler la page avant de cliquer (voir `page` plus haut).
+ */
+export async function scrollToStart(locator: Locator): Promise<void> {
+    await locator.evaluate((el) => el.scrollIntoView({ block: 'start', inline: 'start', behavior: 'instant' }));
 }
 
 /**

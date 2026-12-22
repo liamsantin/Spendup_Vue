@@ -1,9 +1,9 @@
-import { inject, provide, toRef, type Ref } from 'vue';
+import { computed, inject, provide, toRef, type Ref } from 'vue';
 
 /**
  * Thème et sens d'écriture lus par les composants maison (sortie de Vuetify, phase 3) : reprise de `provideTheme`,
  * `useTheme` et `useRtl` de Vuetify 3.12.8 (licence MIT), sur les mêmes clés d'injection. Le thème vient du plus proche
- * fournisseur (`<v-app :theme>`, prop `theme` d'un composant), comme pour les composants de Vuetify.
+ * fournisseur (`<AppRoot :theme>`, prop `theme` d'un composant).
  */
 
 export const THEME_KEY = Symbol.for('vuetify:theme');
@@ -40,6 +40,22 @@ export function provideTheme(props: { theme?: string }): ThemeInstance {
 interface LocaleInstance {
     isRtl: Readonly<Ref<boolean>>;
     rtlClasses: Readonly<Ref<string>>;
+}
+
+interface LocaleRoot extends LocaleInstance {
+    rtl: Ref<Record<string, boolean>>;
+    provide: (props: Record<string, unknown>) => { current: Ref<string> } & Record<string, unknown>;
+}
+
+/** `provideLocale` de Vuetify : autre langue (textes, dates, sens d'écriture) pour les composants contenus. */
+export function provideLocale(props: { locale?: string; rtl?: boolean; [key: string]: unknown }): LocaleInstance {
+    const locale = inject<LocaleRoot | null>(LOCALE_KEY, null);
+    if (!locale) throw new Error('[App] Langue introuvable (Vuetify non installé)');
+    const i18n = locale.provide(props);
+    const isRtl = computed(() => props.rtl ?? locale.rtl.value[i18n.current.value] ?? false);
+    const rtlClasses = toRef(() => `v-locale--is-${isRtl.value ? 'rtl' : 'ltr'}`);
+    provide(LOCALE_KEY, { ...i18n, isRtl, rtl: locale.rtl, rtlClasses });
+    return { isRtl, rtlClasses };
 }
 
 export function useRtl(): LocaleInstance {

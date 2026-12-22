@@ -5,6 +5,8 @@
  */
 defineOptions({ name: 'AppModalTabs' });
 
+import AppWindow from '@/components/shared/window/AppWindow.vue';
+import AppWindowItem from '@/components/shared/window/AppWindowItem.vue';
 import { computed, ref, watch } from 'vue';
 import type { AppBaseTabsItem, AppBaseTabsPreset } from '../tabs/AppBaseTabs.vue';
 import AppModalBase from './AppModalBase.vue';
@@ -130,11 +132,11 @@ const currentTab = computed({
         <div class="app-modal-tabs__body">
             <slot :active-tab="currentTab" />
 
-            <v-window v-model="currentTab" class="app-modal-tabs__window">
-                <v-window-item v-for="item in tabs" :key="item.value" :value="item.value" class="app-modal-tabs__item">
+            <AppWindow v-model="currentTab" class="app-modal-tabs__window">
+                <AppWindowItem v-for="item in tabs" :key="item.value" :value="item.value" class="app-modal-tabs__item">
                     <slot :name="`panel-${item.value}`" :tab="item" :active-tab="currentTab" />
-                </v-window-item>
-            </v-window>
+                </AppWindowItem>
+            </AppWindow>
         </div>
 
         <template v-if="$slots.footer" #footer="{ close }">

@@ -1,7 +1,7 @@
 import { defineComponent, h, Transition, TransitionGroup } from 'vue';
 
 /**
- * Transitions CSS des champs maison (sortie de Vuetify, phase 4) : reprise de `createCssTransition` de Vuetify 3.12.8
+ * Transitions CSS des composants maison (sortie de Vuetify, phase 4) : reprise de `createCssTransition` de Vuetify 3.12.8
  * (licence MIT). Le nom donne les classes (`slide-y-transition-*`…), chargées avec les styles de base.
  */
 
@@ -66,5 +66,6 @@ function createCssTransition(name: string, origin?: string, mode?: string) {
     });
 }
 
+export const FadeTransition = createCssTransition('fade-transition');
 export const SlideYTransition = createCssTransition('slide-y-transition');
 export const ScaleTransition = createCssTransition('scale-transition');
