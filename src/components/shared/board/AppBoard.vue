@@ -14,6 +14,7 @@
  */
 defineOptions({ name: 'AppBoard' });
 
+import AppBottomSheet from '@/components/shared/bottom-sheet/AppBottomSheet.vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { AdjustmentsHorizontalIcon } from 'vue-tabler-icons';
@@ -64,7 +65,7 @@ const sheetOpen = ref(false);
         </div>
     </section>
 
-    <v-bottom-sheet v-if="filtersCollapsed" v-model="sheetOpen" :aria-label="t('common.filters')">
+    <AppBottomSheet v-if="filtersCollapsed" v-model="sheetOpen" :aria-label="t('common.filters')">
         <div class="app-board-sheet">
             <span class="app-board-sheet__handle" aria-hidden="true" />
             <header class="app-board-sheet__head">
@@ -77,7 +78,7 @@ const sheetOpen = ref(false);
                 <slot name="filters" />
             </div>
         </div>
-    </v-bottom-sheet>
+    </AppBottomSheet>
 </template>
 
 <!-- Non scopé : s’applique aux composants passés en slot (filtres, recherche, boutons). -->

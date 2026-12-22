@@ -10,6 +10,7 @@
  */
 defineOptions({ name: 'AppModalBase' });
 
+import AppDialog from '@/components/shared/dialog/AppDialog.vue';
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { XIcon } from 'vue-tabler-icons';
 import { useI18n } from 'vue-i18n';
@@ -190,7 +191,7 @@ defineExpose({
 
 <template>
     <!-- Fade (pas de scale) : marges/tabs ne “respirent” plus à l’ouverture. -->
-    <v-dialog
+    <AppDialog
         v-model="open"
         :fullscreen="isFullscreen"
         :max-width="dialogMaxWidth"
@@ -261,7 +262,7 @@ defineExpose({
                 </div>
             </template>
         </AppCard>
-    </v-dialog>
+    </AppDialog>
 </template>
 
 <style scoped>

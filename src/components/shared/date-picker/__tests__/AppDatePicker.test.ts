@@ -10,12 +10,12 @@ import { setDisplayPreferences } from '@/features/user-settings/display-preferen
 const vuetify = createVuetify({ components });
 
 /** Menu toujours ouvert : le sélecteur est rendu sans clic. */
-const VMenuOpen = { template: '<div><slot name="activator" :props="{}" /><slot /></div>' };
+const MenuOpen = { template: '<div><slot name="activator" :props="{}" /><slot /></div>' };
 
 function mountPicker(modelValue = '2026-01-05') {
     return mount(AppDatePicker, {
         props: { modelValue },
-        global: { plugins: [vuetify], stubs: { VMenu: VMenuOpen } }
+        global: { plugins: [vuetify], stubs: { AppMenu: MenuOpen } }
     });
 }
 
@@ -32,7 +32,7 @@ describe('AppDatePicker — accessibilité', () => {
             global: {
                 plugins: [vuetify],
                 stubs: {
-                    VMenu: {
+                    AppMenu: {
                         props: ['modelValue'],
                         emits: ['update:modelValue'],
                         mounted(this: { $emit: (event: string, value: boolean) => void }) {

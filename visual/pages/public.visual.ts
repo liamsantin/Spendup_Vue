@@ -2,9 +2,9 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, settle, snap, snapScrolled, test } from '../support/bench';
 
 /**
- * Site public (src/router/FrontPagesRoutes.ts) : accueil (et son intro animée), fonctionnalités, à propos, contact,
- * pages légales, langues du pied de page, menu mobile. Hors démo : l'API (http://localhost:5124) répond 401 par
- * défaut, le formulaire de contact reçoit ici des réponses simulées (`page.route`).
+ * Site public (src/router/FrontPagesRoutes.ts) : accueil (et son intro animée), fonctionnalités, à propos,
+ * téléchargements, contact, pages légales, langues du pied de page, menu mobile. Hors démo : l'API
+ * (http://localhost:5124) répond 401 par défaut, le formulaire de contact reçoit ici des réponses simulées (`page.route`).
  */
 
 /**
@@ -151,6 +151,11 @@ test.describe('Site public', () => {
     test('à propos', async ({ page }) => {
         await openPublic(page, '/a-propos', /^Construire l’outil financier/);
         await snapScrolled(page, 'a-propos');
+    });
+
+    test('téléchargements', async ({ page }) => {
+        await openPublic(page, '/telechargements', 'Téléchargements');
+        await snapScrolled(page, 'telechargements');
     });
 
     test('tarifs : page désactivée dans ce build (introuvable)', async ({ page }) => {

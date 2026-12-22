@@ -87,14 +87,18 @@ export function focusableChildren(el: Element, filterByTabIndex = true): HTMLEle
         );
 }
 
-function getNextElement(elements: HTMLElement[], location: 'next' | 'prev'): HTMLElement | undefined {
+export function getNextElement(
+    elements: HTMLElement[],
+    location: 'next' | 'prev',
+    condition: (el: HTMLElement) => boolean = () => true
+): HTMLElement | undefined {
     let el: HTMLElement | undefined;
     let idx = elements.indexOf(document.activeElement as HTMLElement);
     const inc = location === 'next' ? 1 : -1;
     do {
         idx += inc;
         el = elements[idx];
-    } while ((!el || el.offsetParent == null) && idx < elements.length && idx >= 0);
+    } while ((!el || el.offsetParent == null || !condition(el)) && idx < elements.length && idx >= 0);
     return el;
 }
 

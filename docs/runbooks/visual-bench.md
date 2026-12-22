@@ -41,6 +41,9 @@ npm run test:visual
 - Plusieurs passages en parallèle : un port par passage (`VISUAL_PORT=4321`, `4322`…). Build, résultats et rapport vont dans
   des dossiers suffixés par le port.
 - `VISUAL_SKIP_BUILD=1` : réutilise le build du port (aucun fichier de `src/` modifié depuis).
+- Sans traces (`--trace=off`) : 40 % de temps en moins, mêmes images (mesuré le 2026-12-22, 5 passages en parallèle). Les
+  garder pour `visual/behavior` : deux parcours comptent sur ce délai et échouent sans, avec ou sans Vuetify (palette de
+  couleurs au clavier dans une modale, flèches des onglets).
 - Un fichier, un projet : `npx playwright test --config playwright.visual.config.ts visual/pages/finances.visual.ts --project=pages-w1280-light`.
 - Créer une référence manquante : `--update-snapshots=all`. Jamais pendant le chantier sans accord (roadmap, 5.5).
 
@@ -109,6 +112,9 @@ npm run test:visual
   pendant le mouvement. Playwright juge alors la cible instable et réessaie en la faisant défiler à chaque essai (bord
   bas, centre, puis haut de son conteneur) : à 320 px, la modale finit défilée de 0 à 125 px selon la charge de la
   machine (listes des catégories et des budgets, 2026-12-21).
+- Même règle après un changement d'onglet dans une modale : le panneau glisse pendant 300 ms, et une liste ouverte avant
+  l'arrêt garde la position du moment (« Correspondance » d'un tiers décalée de 14 px, 2026-12-22 ; même écart avec le
+  menu de Vuetify).
 - Après une liste refermée (Échap), attendre la fin de son effacement (`settle`) avant de cliquer ailleurs. Au banc
   complet du 2026-12-21, à 320 px, la liste en cours d'effacement recouvrait le bouton « Débit / crédit » des imports au
   point du clic, et le clic est resté sans effet (cause exacte non établie) ; `snapComboboxes` finit désormais par

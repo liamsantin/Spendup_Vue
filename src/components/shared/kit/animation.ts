@@ -1,13 +1,16 @@
 /**
- * Mesures et animations des champs maison (sortie de Vuetify, phase 4) : reprise de `Box`, `nullifyTransforms`,
- * `animate` et `standardEasing` de Vuetify 3.12.8 (licence MIT). Sert au libellé flottant.
+ * Mesures et animations (sortie de Vuetify, phases 4 et 5) : reprise de `util/box`, `nullifyTransforms`, `animate` et
+ * `standardEasing` de Vuetify 3.12.8 (licence MIT). Sert au libellé flottant et aux surcouches.
  */
 
 export const standardEasing = 'cubic-bezier(0.4, 0, 0.2, 1)';
 
-interface Rect {
+export interface Point {
     x: number;
     y: number;
+}
+
+interface Rect extends Point {
     width: number;
     height: number;
 }
@@ -27,6 +30,48 @@ export class Box implements Rect {
         this.width = width * factor;
         this.height = height * factor;
     }
+    get top(): number {
+        return this.y;
+    }
+    get bottom(): number {
+        return this.y + this.height;
+    }
+    get left(): number {
+        return this.x;
+    }
+    get right(): number {
+        return this.x + this.width;
+    }
+}
+
+/** Dépassement de `a` hors de `b`, de chaque côté. */
+export function getOverflow(a: Box, b: Box) {
+    return {
+        x: { before: Math.max(0, b.left - a.left), after: Math.max(0, a.right - b.right) },
+        y: { before: Math.max(0, b.top - a.top), after: Math.max(0, a.bottom - b.bottom) }
+    };
+}
+
+/** Boîte d'un élément ou d'un point de l'écran. */
+export function getTargetBox(target: HTMLElement | [x: number, y: number]): Box {
+    if (!Array.isArray(target)) return new Box(target);
+    const pageScale = (document.body as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
+    const factor = 1 + (1 - pageScale) / pageScale;
+    return new Box({ x: target[0] * factor, y: target[1] * factor, width: 0, height: 0 });
+}
+
+/** Boîte d'un élément qui défile ; pour la page, la partie visible (zoom tactile compris). */
+export function getElementBox(el: HTMLElement): Box {
+    if (el !== document.documentElement) return new Box(el);
+    const viewport = window.visualViewport;
+    if (!viewport) return new Box({ x: 0, y: 0, width: el.clientWidth, height: el.clientHeight });
+    const pageScale = (document.body as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
+    return new Box({
+        x: viewport.scale > 1 ? 0 : viewport.offsetLeft,
+        y: viewport.scale > 1 ? 0 : viewport.offsetTop,
+        width: (viewport.width * viewport.scale) / pageScale,
+        height: (viewport.height * viewport.scale) / pageScale
+    });
 }
 
 /** Boîte d'un élément sans sa transformation CSS (https://stackoverflow.com/a/57876601). */

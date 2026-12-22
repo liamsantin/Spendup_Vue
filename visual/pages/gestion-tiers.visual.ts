@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, snap, snapScrolled, test } from '../support/bench';
+import { expect, openDemo, snap, snapScrolled, test, untilStill } from '../support/bench';
 
 /**
  * Gestion › Tiers (`/demo/gestion/tiers/:publicId?`) : annuaire (tableau dès 768 px, liste en dessous), filtres,
@@ -118,6 +118,8 @@ test.describe('Gestion — tiers', () => {
         await expect(edit.getByText('Aucun alias.', { exact: false })).toBeVisible();
 
         const match = edit.getByRole('combobox', { name: 'Correspondance', exact: true });
+        // Le panneau de l'onglet glisse pendant 300 ms : une liste ouverte avant l'arrêt garde la position du moment.
+        await untilStill(match);
         await match.click();
         const list = page.getByRole('listbox', { name: 'Correspondance', exact: true });
         await expect(list).toBeVisible();

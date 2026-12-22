@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T extends string | number | null">
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import { computed, nextTick, ref, useAttrs, useId, watch } from 'vue';
 import { CheckIcon, ChevronDownIcon, PlusIcon } from 'vue-tabler-icons';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
@@ -391,7 +392,7 @@ watch(open, (value) => {
         }"
     >
         <label v-if="showsFloatLabel" class="app-select__legend" :for="inputId">{{ label }}</label>
-        <v-menu
+        <AppMenu
             v-model="open"
             :close-on-content-click="false"
             :open-on-click="false"
@@ -492,7 +493,7 @@ watch(open, (value) => {
                     </button>
                 </div>
             </AppSheet>
-        </v-menu>
+        </AppMenu>
 
         <!-- Zone vivante permanente : l'erreur qui apparaît est annoncée et reliée au champ (WCAG 3.3.1, 4.1.3). -->
         <div :id="detailsId" aria-live="polite">

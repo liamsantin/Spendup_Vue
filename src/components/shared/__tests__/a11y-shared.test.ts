@@ -55,7 +55,7 @@ describe('AppSelect — combobox', () => {
             props: { modelValue: 'home', items, label: 'Catégorie', ...props },
             global: {
                 stubs: {
-                    VMenu: {
+                    AppMenu: {
                         props: ['modelValue'],
                         template:
                             '<div><slot name="activator" :props="{ \'aria-expanded\': \'false\', onClick: () => {} }" /><slot v-if="modelValue" /></div>'
@@ -123,7 +123,7 @@ describe('axe-core — composants partagés', () => {
             props: { modelValue: 'home', items: [{ title: 'Logement', value: 'home' }], label: 'Catégorie', errorMessages: 'Requis' },
             global: {
                 stubs: {
-                    VMenu: { template: '<div><slot name="activator" :props="{}" /></div>' },
+                    AppMenu: { template: '<div><slot name="activator" :props="{}" /></div>' },
                     AppSheet: true,
                     PerfectScrollbar: { template: '<div><slot /></div>' }
                 }

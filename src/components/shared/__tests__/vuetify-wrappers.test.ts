@@ -5,189 +5,31 @@
  * être identiques ; le parent porte un `scopeId` pour vérifier que ses styles `scoped` atteignent toujours la racine.
  */
 import { mount } from '@vue/test-utils';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { defineComponent, nextTick, type Component } from 'vue';
-import { createVuetify } from 'vuetify';
-import * as components from 'vuetify/components';
-import { mdi } from 'vuetify/iconsets/mdi-svg';
-import { MDI_ALIASES } from '@/theme/icons';
-
-import KitAlert, { KitAlertTitle } from '@/components/shared/alert/KitAlert';
-import AppAutocomplete from '@/components/shared/autocomplete/AppAutocomplete.vue';
-import AppAvatar from '@/components/shared/avatar/AppAvatar.vue';
-import AppBadge from '@/components/shared/badge/AppBadge.vue';
-import AppBottomSheet from '@/components/shared/bottom-sheet/AppBottomSheet.vue';
-import AppButton from '@/components/shared/button/AppButton.vue';
-import AppCard from '@/components/shared/card/AppCard.vue';
-import AppCardText from '@/components/shared/card/AppCardText.vue';
-import KitBreadcrumbs from '@/components/shared/breadcrumb/KitBreadcrumbs';
-import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
-import AppChip from '@/components/shared/chip/AppChip.vue';
-import AppCalendar from '@/components/shared/date-picker/AppCalendar.vue';
-import AppDefaultsProvider from '@/components/shared/defaults-provider/AppDefaultsProvider.vue';
-import AppDivider from '@/components/shared/divider/AppDivider.vue';
-import AppExpansionPanel from '@/components/shared/expansion-panels/AppExpansionPanel.vue';
-import AppExpansionPanelText from '@/components/shared/expansion-panels/AppExpansionPanelText.vue';
-import AppExpansionPanelTitle from '@/components/shared/expansion-panels/AppExpansionPanelTitle.vue';
-import AppExpansionPanels from '@/components/shared/expansion-panels/AppExpansionPanels.vue';
+import { afterEach, describe, expect, it } from 'vitest';
+import { defineComponent } from 'vue';
 import AppForm from '@/components/shared/form/AppForm.vue';
-import AppCol from '@/components/shared/grid/AppCol.vue';
-import AppContainer from '@/components/shared/grid/AppContainer.vue';
-import AppRow from '@/components/shared/grid/AppRow.vue';
-import AppIcon from '@/components/shared/icon/AppIcon.vue';
-import AppImage from '@/components/shared/image/AppImage.vue';
-import AppLabel from '@/components/shared/label/AppLabel.vue';
-import AppLayout from '@/components/shared/layout/AppLayout.vue';
-import AppList from '@/components/shared/list/AppList.vue';
-import AppListItem from '@/components/shared/list/AppListItem.vue';
-import AppListItemTitle from '@/components/shared/list/AppListItemTitle.vue';
-import AppLocaleProvider from '@/components/shared/locale-provider/AppLocaleProvider.vue';
-import AppMenu from '@/components/shared/menu/AppMenu.vue';
-import AppNavigationDrawer from '@/components/shared/navigation-drawer/AppNavigationDrawer.vue';
-import AppOverlay from '@/components/shared/overlay/AppOverlay.vue';
-import AppProgressCircular from '@/components/shared/progress/AppProgressCircular.vue';
-import AppProgressLinear from '@/components/shared/progress/AppProgressLinear.vue';
-import AppRoot from '@/components/shared/root/AppRoot.vue';
-import KitRadio from '@/components/shared/radio/KitRadio';
-import KitRadioGroup from '@/components/shared/radio/KitRadioGroup';
-import AppSelectField from '@/components/shared/select-field/AppSelectField.vue';
-import AppSheet from '@/components/shared/sheet/AppSheet.vue';
-import AppSpacer from '@/components/shared/spacer/AppSpacer.vue';
-import KitSwitch from '@/components/shared/switch/KitSwitch';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
-import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
-import AppToolbar from '@/components/shared/toolbar/AppToolbar.vue';
-import AppTooltip from '@/components/shared/tooltip/AppTooltip.vue';
-import AppTopBar from '@/components/shared/top-bar/AppTopBar.vue';
-import AppVirtualScroll from '@/components/shared/virtual-scroll/AppVirtualScroll.vue';
-import AppWindow from '@/components/shared/window/AppWindow.vue';
-import AppWindowItem from '@/components/shared/window/AppWindowItem.vue';
-
-/** Balise Vuetify → enveloppe (même table que le codemod de la phase 2.2). */
-const WRAPPERS: Record<string, [string, Component]> = {
-    'v-text-field': ['AppTextField', AppTextField],
-    'v-textarea': ['AppTextarea', AppTextarea],
-    'v-select': ['AppSelectField', AppSelectField],
-    'v-autocomplete': ['AppAutocomplete', AppAutocomplete],
-    'v-checkbox': ['AppCheckboxField', AppCheckboxField],
-    'v-form': ['AppForm', AppForm],
-    'v-btn': ['AppButton', AppButton],
-    'v-menu': ['AppMenu', AppMenu],
-    'v-tooltip': ['AppTooltip', AppTooltip],
-    'v-bottom-sheet': ['AppBottomSheet', AppBottomSheet],
-    'v-overlay': ['AppOverlay', AppOverlay],
-    'v-sheet': ['AppSheet', AppSheet],
-    'v-card': ['AppCard', AppCard],
-    'v-card-text': ['AppCardText', AppCardText],
-    'v-divider': ['AppDivider', AppDivider],
-    'v-spacer': ['AppSpacer', AppSpacer],
-    'v-list': ['AppList', AppList],
-    'v-list-item': ['AppListItem', AppListItem],
-    'v-list-item-title': ['AppListItemTitle', AppListItemTitle],
-    'v-label': ['AppLabel', AppLabel],
-    'v-container': ['AppContainer', AppContainer],
-    'v-row': ['AppRow', AppRow],
-    'v-col': ['AppCol', AppCol],
-    'v-img': ['AppImage', AppImage],
-    'v-avatar': ['AppAvatar', AppAvatar],
-    'v-badge': ['AppBadge', AppBadge],
-    'v-icon': ['AppIcon', AppIcon],
-    'v-chip': ['AppChip', AppChip],
-    'v-progress-linear': ['AppProgressLinear', AppProgressLinear],
-    'v-progress-circular': ['AppProgressCircular', AppProgressCircular],
-    'v-virtual-scroll': ['AppVirtualScroll', AppVirtualScroll],
-    'v-window': ['AppWindow', AppWindow],
-    'v-window-item': ['AppWindowItem', AppWindowItem],
-    'v-expansion-panels': ['AppExpansionPanels', AppExpansionPanels],
-    'v-expansion-panel': ['AppExpansionPanel', AppExpansionPanel],
-    'v-expansion-panel-title': ['AppExpansionPanelTitle', AppExpansionPanelTitle],
-    'v-expansion-panel-text': ['AppExpansionPanelText', AppExpansionPanelText],
-    'v-toolbar': ['AppToolbar', AppToolbar],
-    'v-app-bar': ['AppTopBar', AppTopBar],
-    'v-navigation-drawer': ['AppNavigationDrawer', AppNavigationDrawer],
-    'v-app': ['AppRoot', AppRoot],
-    'v-layout': ['AppLayout', AppLayout],
-    'v-locale-provider': ['AppLocaleProvider', AppLocaleProvider],
-    'v-defaults-provider': ['AppDefaultsProvider', AppDefaultsProvider],
-    'v-date-picker': ['AppCalendar', AppCalendar],
-    // Phase 3 : pièces internes des composants maison (pas d'enveloppe publique).
-    'v-alert': ['KitAlert', KitAlert],
-    'v-alert-title': ['KitAlertTitle', KitAlertTitle],
-    'v-breadcrumbs': ['KitBreadcrumbs', KitBreadcrumbs],
-    // Phase 4 : idem pour les champs.
-    'v-radio-group': ['KitRadioGroup', KitRadioGroup],
-    'v-radio': ['KitRadio', KitRadio],
-    'v-switch': ['KitSwitch', KitSwitch]
-};
-
-/** Mêmes défauts globaux que `src/plugins/vuetify.ts` (ils doivent toujours s'appliquer à travers l'enveloppe). */
-const vuetify = createVuetify({
-    components,
-    // Icônes de l'application (plugins/vuetify.ts) : tracés SVG, pas de police.
-    icons: { defaultSet: 'mdi', aliases: MDI_ALIASES, sets: { mdi } },
-    defaults: {
-        VCard: { rounded: 'md' },
-        VTextField: { variant: 'outlined', density: 'comfortable', color: 'primary' },
-        VTextarea: { variant: 'outlined', density: 'comfortable', color: 'primary' },
-        VSelect: { variant: 'outlined', density: 'comfortable', color: 'primary' },
-        VListItem: { minHeight: '45px' },
-        VTooltip: { location: 'top' }
-    }
-});
-
-/** Remplace chaque balise Vuetify par son enveloppe (ouvrante, fermante, auto-fermante). */
-function wrap(template: string): string {
-    return template.replace(/<(\/?)(v-[a-z-]+)(?=[\s/>])/g, (all, slash: string, tag: string) =>
-        WRAPPERS[tag] ? `<${slash}${WRAPPERS[tag][0]}` : all
-    );
-}
-
-const wrapperComponents = Object.fromEntries(Object.values(WRAPPERS));
-
-async function render(template: string, data: Record<string, unknown>, withWrappers: boolean): Promise<string> {
-    const Parent = defineComponent({
-        name: 'Parent',
-        __scopeId: 'data-v-parent',
-        components: withWrappers ? wrapperComponents : {},
-        data: () => structuredClone(data),
-        template: withWrappers ? wrap(template) : template
-    });
-    // Conteneur des surcouches de Vuetify compris : chaque rendu part d'une page vide.
-    document.body.innerHTML = '';
-    const wrapper = mount(Parent, { attachTo: document.body, global: { plugins: [vuetify] } });
-    await nextTick();
-    await nextTick();
-    const html = document.body.innerHTML;
-    wrapper.unmount();
-    return html;
-}
-
-/** jsdom n'a pas de `ResizeObserver` (champ de texte multiligne, défilement virtuel, mise en page). */
-globalThis.ResizeObserver ??= class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-};
-
-globalThis.visualViewport ??= Object.assign(new EventTarget(), {
-    width: 1024,
-    height: 768,
-    offsetLeft: 0,
-    offsetTop: 0,
-    pageLeft: 0,
-    pageTop: 0,
-    scale: 1,
-    onresize: null,
-    onscroll: null,
-    onscrollend: null
-}) as unknown as VisualViewport;
+import {
+    expectSameHtml,
+    expectSameJourney,
+    JOURNEY_TIMEOUT,
+    MENU_DELAY,
+    mousedown,
+    press,
+    type,
+    VILLES,
+    vuetify,
+    WRAPPERS,
+    type Case,
+    type Journey
+} from './wrappersHarness';
 
 afterEach(() => {
     document.body.innerHTML = '';
 });
 
 /** Cas tirés de l'inventaire des usages (attributs les plus fréquents, attributs nus, slots). */
-const CASES: Array<[string, string, Record<string, unknown>?]> = [
+const CASES: Case[] = [
     [
         'v-text-field',
         `<v-text-field id="montant" v-model="texte" variant="outlined" hide-details color="primary" type="text" inputmode="decimal"
@@ -274,6 +116,7 @@ const CASES: Array<[string, string, Record<string, unknown>?]> = [
             </v-menu>
          </v-card>`
     ],
+    ['v-dialog', `<v-dialog :model-value="true" max-width="400" aria-label="Fenêtre"><div>Fenêtre</div></v-dialog>`],
     ['v-bottom-sheet', `<v-bottom-sheet :model-value="true" aria-label="Actions"><div>Feuille</div></v-bottom-sheet>`],
     [
         'v-overlay',
@@ -664,33 +507,7 @@ const CASES: Array<[string, string, Record<string, unknown>?]> = [
     ]
 ];
 
-/**
- * Parcours joués sur les deux rendus : le HTML et les données de la page doivent rester identiques après chaque étape
- * (focus, saisie, effacement, validation, clic sur le libellé, clavier).
- */
-type Step = (
-    find: <E extends HTMLElement = HTMLInputElement>(selector: string) => E,
-    instance: { $refs: Record<string, unknown> }
-) => unknown;
-
-function type(el: HTMLInputElement | HTMLTextAreaElement, value: string) {
-    el.value = value;
-    el.dispatchEvent(new Event('input', { bubbles: true }));
-}
-const press = (el: HTMLElement, key: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
-const mousedown = (el: HTMLElement) => el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
-
-/** Ouverture ou fermeture d'un menu : plusieurs images d'animation. */
-const MENU_DELAY = 90;
-const VILLES = [
-    { title: 'Aigle', value: 'a' },
-    { title: 'Bulle', value: 'b' },
-    { title: 'Coppet', value: 'c' },
-    { title: 'Cully', value: 'd', props: { disabled: true } },
-    { title: 'Prilly', value: 'p' }
-];
-
-const JOURNEYS: Array<[string, string, Record<string, unknown>, Step[], number?]> = [
+const JOURNEYS: Journey[] = [
     [
         'champ texte : focus, saisie, effacement, règle',
         `<div>
@@ -897,67 +714,6 @@ const JOURNEYS: Array<[string, string, Record<string, unknown>, Step[], number?]
     ]
 ];
 
-async function play(
-    template: string,
-    data: Record<string, unknown>,
-    steps: Step[],
-    delay: number,
-    withWrappers: boolean
-): Promise<string[]> {
-    const Parent = defineComponent({
-        name: 'Parent',
-        components: withWrappers ? wrapperComponents : {},
-        data: () => structuredClone(data) as Record<string, unknown> & { journal: unknown[] },
-        methods: {
-            noter(value: unknown) {
-                this.journal.push(value);
-            }
-        },
-        template: withWrappers ? wrap(template) : template
-    });
-    document.body.innerHTML = '';
-    // jsdom ne met rien en page : tout élément est dit visible, sinon aucun élément de liste ne prend le focus.
-    const visible = vi.spyOn(HTMLElement.prototype, 'offsetParent', 'get').mockImplementation(function (this: HTMLElement) {
-        return this.parentElement;
-    });
-    const wrapper = mount(Parent, {
-        attachTo: document.body,
-        // Vraies transitions pour les menus (leur ouverture en dépend) ; ailleurs, celles que simule la bibliothèque de test.
-        global: { plugins: [vuetify], stubs: delay < MENU_DELAY ? {} : { transition: false, 'transition-group': false } }
-    });
-    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-    async function settle() {
-        await wait(delay);
-        // L'état est relevé une fois les animations finies (DOM stable : libellé flottant, menu), jamais au milieu.
-        for (let i = 0, last = ''; i < 25; i++) {
-            const html = document.body.innerHTML;
-            if (html === last && !/visibility: hidden|-(enter|leave)-active/.test(html)) return;
-            last = html;
-            await wait(delay < MENU_DELAY ? 20 : 40);
-        }
-        throw new Error('DOM jamais stable');
-    }
-    const states: string[] = [];
-    const record = async () => {
-        await settle();
-        const active = document.activeElement?.id ?? '';
-        const values = [...document.querySelectorAll<HTMLInputElement>('input, textarea')].map((el) => [el.value, el.checked]);
-        states.push(JSON.stringify([wrapper.vm.$data, active, values]) + document.body.innerHTML);
-    };
-    await record();
-    for (const step of steps) {
-        await step((selector) => {
-            const el = document.querySelector(selector);
-            if (!el) throw new Error('introuvable : ' + selector);
-            return el as never;
-        }, wrapper.vm as never);
-        await record();
-    }
-    wrapper.unmount();
-    visible.mockRestore();
-    return states;
-}
-
 describe('enveloppes Vuetify (phase 2) : même HTML que le composant enveloppé', () => {
     it('le gabarit des cas couvre toutes les enveloppes', () => {
         const covered = new Set(CASES.flatMap(([, template]) => [...template.matchAll(/<(v-[a-z-]+)/g)].map((m) => m[1])));
@@ -980,18 +736,14 @@ describe('enveloppes Vuetify (phase 2) : même HTML que le composant enveloppé'
     });
 
     it.each(CASES)('%s', async (_name, template, data = {}) => {
-        const raw = await render(template, data, false);
-        const wrapped = await render(template, data, true);
-        expect(raw).toContain('data-v-parent');
-        expect(wrapped).toBe(raw);
+        await expectSameHtml(template, data);
     });
 
-    it.each(JOURNEYS)('parcours identique — %s', async (_name, template, data, steps, delay = 25) => {
-        const raw = await play(template, data, steps, delay, false);
-        const wrapped = await play(template, data, steps, delay, true);
-        expect(raw).toHaveLength(steps.length + 1);
-        // Chaque étape a un effet visible : un parcours qui ne ferait rien ne prouverait rien.
-        expect(new Set(raw).size).toBeGreaterThan(2);
-        wrapped.forEach((state, index) => expect(state, `étape ${index}`).toBe(raw[index]));
-    });
+    it.each(JOURNEYS)(
+        'parcours identique — %s',
+        async (_name, template, data, steps, delay = 25) => {
+            await expectSameJourney(template, data, steps, delay);
+        },
+        JOURNEY_TIMEOUT
+    );
 });

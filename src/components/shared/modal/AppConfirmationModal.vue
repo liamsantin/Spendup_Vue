@@ -5,6 +5,7 @@
  */
 defineOptions({ name: 'AppConfirmationModal' });
 
+import AppDialog from '@/components/shared/dialog/AppDialog.vue';
 import { computed, useId } from 'vue';
 import { XIcon } from 'vue-tabler-icons';
 import { useI18n } from 'vue-i18n';
@@ -79,7 +80,7 @@ defineExpose({ close });
 </script>
 
 <template>
-    <v-dialog
+    <AppDialog
         v-model="open"
         :max-width="maxWidth"
         :persistent="persistent"
@@ -125,7 +126,7 @@ defineExpose({ close });
                 </slot>
             </div>
         </AppCard>
-    </v-dialog>
+    </AppDialog>
 </template>
 
 <style scoped>

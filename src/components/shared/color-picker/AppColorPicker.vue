@@ -2,6 +2,7 @@
 /**
  * Sélecteur de couleur Spend.Up — presets + panneau HSV/hex ancré sur l’icône.
  */
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import { ColorPickerIcon, XIcon } from 'vue-tabler-icons';
 import { useAppColorPicker } from '@/components/shared/color-picker/useAppColorPicker';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
@@ -85,7 +86,7 @@ const {
                 />
             </template>
             <template #append-inner>
-                <v-menu
+                <AppMenu
                     v-model="isOpen"
                     :close-on-content-click="false"
                     :disabled="disabled"
@@ -196,7 +197,7 @@ const {
                             </button>
                         </footer>
                     </div>
-                </v-menu>
+                </AppMenu>
             </template>
         </AppTextField>
     </div>

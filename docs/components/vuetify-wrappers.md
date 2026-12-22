@@ -70,9 +70,22 @@ phase 3 (copie fidèle, mêmes classes, props, slots et événements, feuilles c
   dans un `AppForm` y est validé, et inversement.
 - Une référence de modèle (`ref`) posée sur un champ donne toujours `focus()`, `select()`, `validate()`,
   `resetValidation()`… et l'élément `<input>`.
-- Le menu des listes reste `AppMenu`, encore rendu par Vuetify jusqu'à la phase 5.
 - Preuve : `src/components/shared/__tests__/vuetify-wrappers.test.ts` compare le HTML des deux versions, au repos (variantes)
   et après chaque étape de dix parcours (focus, saisie, effacement, validation, menu ouvert, filtre, puces, clavier).
+
+## Composants maison (phase 5)
+
+Depuis la phase 5 (2026-12-22), les surcouches ne passent plus par Vuetify : `AppOverlay`, `AppMenu`, `AppTooltip`,
+`AppBottomSheet`, et `AppDialog`, nouveau, sur lequel reposent les modales (`AppModalBase`, `AppConfirmationModal` : à
+employer de préférence). Les composants partagés n'écrivent plus `<v-menu>`, `<v-dialog>` ni `<v-bottom-sheet>`. Mêmes
+règles que les phases 3 et 4.
+
+- Moteur commun dans `overlay/` : pile et ordre d'empilement (`overlayStack`), élément qui ouvre (`activator`), position
+  (`placement`), défilement de la page (`scrollStrategy`), clic à côté (`clickOutside`), focus gardé et rendu
+  (`focusTrap`), rendu en fin de page, retour arrière et styles `scoped` du parent (`overlayTools`).
+- Cohabitation : même pile et même clé de menu que Vuetify (`Symbol.for('vuetify:stack')`, `'vuetify:v-menu'`).
+- Preuve : `vuetify-wrappers-surcouches.test.ts` compare HTML et comportement (souris, clavier, Échap, retour arrière,
+  surcouches imbriquées) ; `overlay-placement.test.ts` compare la position calculée, au pixel, pour chaque emplacement.
 
 ## Enveloppes
 

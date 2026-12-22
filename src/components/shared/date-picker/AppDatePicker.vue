@@ -5,6 +5,7 @@
  */
 defineOptions({ name: 'AppDatePicker' });
 
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import { computed, isRef, ref, type ComponentPublicInstance } from 'vue';
 import { CalendarIcon } from 'vue-tabler-icons';
 import { useLocale } from 'vuetify';
@@ -159,7 +160,7 @@ function clear() {
 </script>
 
 <template>
-    <v-menu v-model="menuOpen" :close-on-content-click="false" location="bottom start" min-width="0" :disabled="disabled || readonly">
+    <AppMenu v-model="menuOpen" :close-on-content-click="false" location="bottom start" min-width="0" :disabled="disabled || readonly">
         <template #activator="{ props: activatorProps }">
             <AppTextField
                 :id="id"
@@ -248,5 +249,5 @@ function clear() {
                 </template>
             </v-date-picker>
         </div>
-    </v-menu>
+    </AppMenu>
 </template>

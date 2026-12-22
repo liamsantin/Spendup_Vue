@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, settle, snap, type SnapOptions, test } from '../support/bench';
+import { expect, openDemo, settle, snap, type SnapOptions, test, untilStill } from '../support/bench';
 
 /**
  * Banc visuel — zone « finances » : comptes, transactions, mois, moyens de paiement, banques, imports, récurrences.
@@ -176,6 +176,8 @@ async function pageTab(page: Page, navigation: string, label: string | RegExp): 
 
 /** Ouvre une liste déroulante (combobox) et attend ses options. */
 async function openCombobox(page: Page, combobox: Locator): Promise<void> {
+    // Le panneau d'un onglet de modale glisse pendant 300 ms : une liste ouverte avant l'arrêt garde la position du moment.
+    await untilStill(combobox);
     await combobox.click();
     await expect(combobox).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('option').first()).toBeVisible();

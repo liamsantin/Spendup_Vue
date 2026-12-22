@@ -1,0 +1,153 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- main:
+  - link "Spend.Up":
+    - /url: /
+  - button "Ouvrir le menu":
+    - img
+  - heading "Téléchargements" [level=1]
+  - paragraph: Spend.Up existe aussi en application de bureau pour Windows. Vous y retrouvez votre espace, avec le même compte que dans le navigateur.
+  - link "Télécharger pour Windows":
+    - /url: /downloads/SpendUp-Setup-x64.msi
+    - img
+    - text: ""
+  - link "Mac, Linux ou téléphone ?":
+    - /url: "#autres-appareils"
+  - list "Ce qu’il vous faut":
+    - listitem: /Windows \d+ ou \d+, \d+ bits/
+    - listitem: /Installeur \.msi, environ \d+ Mo/
+    - listitem: Une autorisation d’administrateur pour l’installation
+    - listitem: Une connexion Internet
+  - list "Sections de la page":
+    - listitem:
+      - link /\d+ Installation/:
+        - /url: "#installation"
+    - listitem:
+      - link /\d+ Bon à savoir/:
+        - /url: "#bon-a-savoir"
+    - listitem:
+      - link /\d+ L’application/:
+        - /url: "#application"
+    - listitem:
+      - link /\d+ Mises à jour/:
+        - /url: "#mises-a-jour"
+  - text: /\d+ Installation/
+  - heading "Installer Spend.Up en quatre étapes." [level=2]
+  - paragraph: Téléchargez le fichier, ouvrez-le et suivez l’assistant. Spend.Up s’ouvre ensuite comme vos autres applications.
+  - list:
+    - listitem:
+      - heading "Téléchargez le fichier" [level=3]
+      - paragraph: Le bouton de cette page enregistre l’installeur sur votre PC, en général dans le dossier Téléchargements.
+    - listitem:
+      - heading "Ouvrez-le" [level=3]
+      - paragraph: Double-cliquez sur le fichier. Windows peut afficher un avertissement, puis demander une autorisation d’administrateur.
+    - listitem:
+      - heading "Suivez l’assistant" [level=3]
+      - paragraph: Gardez le dossier d’installation proposé ou choisissez-en un autre, puis lancez l’installation.
+    - listitem:
+      - heading "Connectez-vous" [level=3]
+      - paragraph: Ouvrez Spend.Up depuis le bureau ou le menu Démarrer, avec le compte que vous utilisez dans le navigateur.
+  - text: /\d+ Bon à savoir/
+  - heading "Avant d’ouvrir le fichier." [level=2]
+  - paragraph: Quatre points à connaître pour que rien ne vous surprenne pendant l’installation.
+  - list:
+    - listitem:
+      - heading "Un avertissement de Windows" [level=3]
+      - paragraph: "Notre installeur n’est pas signé numériquement : Windows peut donc indiquer que l’éditeur est inconnu. Continuez seulement si le fichier vient de cette page. En cas de doute, fermez la fenêtre et utilisez Spend.Up dans le navigateur. Vous n’avez aucune protection à désactiver."
+    - listitem:
+      - heading "Une autorisation d’administrateur" [level=3]
+      - paragraph: L’application s’installe pour tous les comptes du PC. Sur un ordinateur professionnel, adressez-vous à la personne qui le gère.
+    - listitem:
+      - heading "Un assistant en anglais" [level=3]
+      - paragraph: "Les écrans de l’installeur sont en anglais : « Next » pour continuer, « Install » pour installer, « Finish » pour terminer."
+    - listitem:
+      - heading "Un composant de Microsoft" [level=3]
+      - paragraph: L’application s’appuie sur Microsoft Edge WebView2. S’il manque sur votre PC, l’installeur le télécharge chez Microsoft.
+  - text: /\d+ L’application/
+  - heading "Ce qu’elle ajoute au navigateur." [level=2]
+  - paragraph: Votre espace reste le même. L’application y ajoute ce que permet un programme installé sur votre PC.
+  - list:
+    - listitem:
+      - heading "Sa propre fenêtre" [level=3]
+      - paragraph: Spend.Up s’ouvre depuis le bureau ou le menu Démarrer, sans onglet à retrouver.
+    - listitem:
+      - heading "Les notifications de Windows" [level=3]
+      - paragraph: Tant que l’application est ouverte, vos alertes s’affichent dans Windows, selon vos réglages de notifications.
+    - listitem:
+      - heading "Vos documents sur votre PC" [level=3]
+      - paragraph: Les documents ajoutés depuis l’application sont gardés dans un dossier de votre ordinateur, que vous pouvez choisir. Ceux que votre Coffre chiffre y restent chiffrés.
+    - listitem:
+      - heading "Google, dans votre navigateur" [level=3]
+      - paragraph: Si vous vous connectez avec Google, l’autorisation se fait dans votre navigateur habituel, puis vous revenez dans l’application.
+  - text: /\d+ Mises à jour/
+  - heading "Une nouvelle version s’installe à la main." [level=2]
+  - paragraph: L’application ne se met pas à jour toute seule et ne vous prévient pas. Dans le navigateur, vous utilisez toujours la dernière version.
+  - list:
+    - listitem:
+      - heading "Revenez sur cette page" [level=3]
+      - paragraph: L’installeur proposé ici est le dernier que nous avons publié.
+    - listitem:
+      - heading "Installez-le par-dessus" [level=3]
+      - paragraph: "La nouvelle version remplace l’ancienne : inutile de la désinstaller d’abord."
+    - listitem:
+      - heading "Retrouvez vos données" [level=3]
+      - paragraph: Comptes, transactions et budgets sont enregistrés dans votre espace en ligne, pas dans le programme.
+  - heading "Mac, Linux ou téléphone ? Ouvrez votre navigateur." [level=2]
+  - paragraph: L’application de bureau existe seulement pour Windows. Ailleurs, utilisez Spend.Up dans Chrome, Edge, Firefox ou Safari, sans rien installer.
+  - link "Créer mon espace":
+    - /url: /auth?tab=register
+    - text: ""
+    - img
+  - link "Se connecter":
+    - /url: /auth?tab=login
+  - paragraph: Toute votre vie financière, au même endroit.
+  - list:
+    - listitem:
+      - link "contact@example.invalid":
+        - /url: mailto:contact@example.invalid
+        - img
+        - text: ""
+    - listitem:
+      - link "@spendupapp (Instagram, nouvel onglet)":
+        - /url: https://www.instagram.com/spendupapp/
+        - img
+        - text: ""
+        - img
+        - text: ""
+  - link "Nous écrire":
+    - /url: /contact
+    - text: ""
+    - img
+  - link "Spend.Up sur Instagram (nouvel onglet)":
+    - /url: https://www.instagram.com/spendupapp/
+    - img
+  - navigation "Langue du site":
+    - button "Deutsch": DE
+    - button "Français" [pressed]: FR
+    - button "Italiano": IT
+    - button "English": EN
+  - navigation "Produit":
+    - heading "Produit" [level=3]
+    - link "Fonctionnalités":
+      - /url: /fonctionnalites
+    - link "Créer un compte":
+      - /url: /auth?tab=register
+    - link "Se connecter":
+      - /url: /auth?tab=login
+  - navigation "Spend.Up":
+    - heading "Spend.Up" [level=3]
+    - link "À propos":
+      - /url: /a-propos
+    - link "Contact":
+      - /url: /contact
+  - navigation "Légal":
+    - heading "Légal" [level=3]
+    - link "Conditions d’utilisation":
+      - /url: /conditions-utilisation
+    - link "Protection des données":
+      - /url: /protection-des-donnees
+    - link "Mentions légales":
+      - /url: /mentions-legales
+  - paragraph: /© \d+ Spend\.Up · Tous droits réservés · Développé en Suisse/
+- status
+- alert

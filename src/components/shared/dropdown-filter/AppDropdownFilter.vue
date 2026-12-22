@@ -5,6 +5,7 @@
  */
 defineOptions({ name: 'AppDropdownFilter' });
 
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { Anchor } from 'vuetify';
@@ -56,7 +57,7 @@ function onReset() {
 </script>
 
 <template>
-    <v-menu v-model="open" :location="location" :close-on-content-click="closeOnContentClick" scrim>
+    <AppMenu v-model="open" :location="location" :close-on-content-click="closeOnContentClick" scrim>
         <template #activator="{ props: menuProps }">
             <button type="button" class="su-btn" :class="{ 'su-btn--ghost': variant === 'ghost' }" v-bind="menuProps">
                 <component :is="resolvedIcon" v-if="variant !== 'ghost'" :size="16" stroke-width="1.6" />
@@ -84,7 +85,7 @@ function onReset() {
                 </button>
             </div>
         </AppSheet>
-    </v-menu>
+    </AppMenu>
 </template>
 
 <style scoped>

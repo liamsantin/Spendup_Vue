@@ -4,6 +4,7 @@
  */
 defineOptions({ name: 'AppBoardSearch' });
 
+import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import { nextTick, ref, watch } from 'vue';
 import { SearchIcon, XIcon } from 'vue-tabler-icons';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
@@ -55,7 +56,7 @@ watch(popoverOpen, (open) => {
             <XIcon :size="16" stroke-width="1.8" />
         </button>
     </label>
-    <v-menu v-model="popoverOpen" location="bottom start" :close-on-content-click="false" :offset="8" scrim>
+    <AppMenu v-model="popoverOpen" location="bottom start" :close-on-content-click="false" :offset="8" scrim>
         <template #activator="{ props: menuProps }">
             <button
                 type="button"
@@ -85,7 +86,7 @@ watch(popoverOpen, (open) => {
                 <XIcon :size="16" stroke-width="1.8" />
             </button>
         </AppSheet>
-    </v-menu>
+    </AppMenu>
 </template>
 
 <style>

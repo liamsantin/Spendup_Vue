@@ -30,7 +30,7 @@ function adapterLocale(): string {
 }
 
 /** Menu toujours ouvert : le sélecteur est rendu sans clic. */
-const VMenuOpen = { template: '<div><slot name="activator" :props="{}" /><slot /></div>' };
+const MenuOpen = { template: '<div><slot name="activator" :props="{}" /><slot /></div>' };
 
 let stop: WatchStopHandle | null = null;
 
@@ -89,7 +89,7 @@ describe('locale des dates Vuetify alignée sur le réglage `locale`', () => {
 
         const wrapper = mount(AppDatePicker, {
             props: { modelValue: '2026-01-05' },
-            global: { plugins: [vuetify], components, stubs: { VMenu: VMenuOpen } }
+            global: { plugins: [vuetify], components, stubs: { AppMenu: MenuOpen } }
         });
         await nextTick();
         const header = wrapper.get('.v-date-picker-header').text();

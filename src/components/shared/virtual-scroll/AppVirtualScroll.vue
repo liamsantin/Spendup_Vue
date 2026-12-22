@@ -8,6 +8,7 @@ import 'vuetify/lib/components/VVirtualScroll/VVirtualScroll.css';
 import { defineComponent, Fragment, getCurrentInstance, h, mergeProps, onMounted, onScopeDispose, toRef, watch, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { useResizeObserver, useToggleScope } from '@/components/shared/kit/observers';
+import { getScrollParent } from '@/components/shared/kit/scrollParent';
 import { componentProps, convertToUnit, dimensionProps, useDimension } from '@/components/shared/kit/styling';
 import { useVirtual, virtualProps } from './virtual';
 
@@ -37,16 +38,6 @@ const KitVirtualScrollItem = defineComponent({
                   );
     }
 });
-
-/** Plus proche parent qui défile, même s'il n'a pas encore de barre de défilement (`getScrollParent`). */
-function getScrollParent(start: Node | null): HTMLElement {
-    let el = start as HTMLElement | null;
-    while (el) {
-        if (el.nodeType === Node.ELEMENT_NODE && ['scroll', 'auto'].includes(window.getComputedStyle(el).overflowY)) return el;
-        el = el.parentElement;
-    }
-    return document.scrollingElement as HTMLElement;
-}
 
 export default defineComponent({
     name: 'AppVirtualScroll',
@@ -87,7 +78,7 @@ export default defineComponent({
                     target?.[method]('scrollend', handleScrollend);
                 }
                 onMounted(() => {
-                    containerRef.value = getScrollParent(vm?.vnode.el as Node | null);
+                    containerRef.value = getScrollParent(vm?.vnode.el as Node | null, true);
                     handleListeners(true);
                 });
                 onScopeDispose(() => handleListeners());

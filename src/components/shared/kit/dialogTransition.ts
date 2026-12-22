@@ -1,5 +1,5 @@
 import { defineComponent, h, Transition, type PropType } from 'vue';
-import { animate, Box, nullifyTransforms, standardEasing } from './animation';
+import { animate, getTargetBox, nullifyTransforms, standardEasing } from './animation';
 import { PREFERS_REDUCED_MOTION } from './observers';
 
 /**
@@ -19,13 +19,6 @@ const deceleratedEasing = 'cubic-bezier(0.0, 0, 0.2, 1)';
 const acceleratedEasing = 'cubic-bezier(0.4, 0, 1, 1)';
 const saved = new WeakMap<Element, Dimensions>();
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
-
-function getTargetBox(target: Target): Box {
-    if (!Array.isArray(target)) return new Box(target);
-    const pageScale = (document.body as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
-    const factor = 1 + (1 - pageScale) / pageScale;
-    return new Box({ x: target[0] * factor, y: target[1] * factor, width: 0, height: 0 });
-}
 
 /** Contenu animé en fondu (carte, feuille, liste). */
 function getChildren(el: Element): Element[] | undefined {
