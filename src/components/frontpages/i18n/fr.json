@@ -896,5 +896,116 @@
             "messageTooLong": "{max} caractères au maximum.",
             "consentRequired": "Votre accord est nécessaire pour que nous puissions vous répondre."
         }
+    },
+    "download": {
+        "hero": {
+            "title": "Téléchargements",
+            "lead": "Spend.Up existe aussi en application de bureau pour Windows. Vous y retrouvez votre espace, avec le même compte que dans le navigateur.",
+            "button": "Télécharger pour Windows",
+            "otherDevices": "Mac, Linux ou téléphone ?",
+            "requirementsLabel": "Ce qu’il vous faut",
+            "requirements": {
+                "system": "Windows 10 ou 11, 64 bits",
+                "file": "Installeur .msi, environ {size} Mo",
+                "rights": "Une autorisation d’administrateur pour l’installation",
+                "internet": "Une connexion Internet"
+            }
+        },
+        "sections": {
+            "install": {
+                "kicker": "Installation",
+                "title": "Installer Spend.Up en quatre étapes.",
+                "lead": "Téléchargez le fichier, ouvrez-le et suivez l’assistant. Spend.Up s’ouvre ensuite comme vos autres applications.",
+                "items": {
+                    "download": {
+                        "title": "Téléchargez le fichier",
+                        "text": "Le bouton de cette page enregistre l’installeur sur votre PC, en général dans le dossier Téléchargements."
+                    },
+                    "open": {
+                        "title": "Ouvrez-le",
+                        "text": "Double-cliquez sur le fichier. Windows peut afficher un avertissement, puis demander une autorisation d’administrateur."
+                    },
+                    "wizard": {
+                        "title": "Suivez l’assistant",
+                        "text": "Gardez le dossier d’installation proposé ou choisissez-en un autre, puis lancez l’installation."
+                    },
+                    "signIn": {
+                        "title": "Connectez-vous",
+                        "text": "Ouvrez Spend.Up depuis le bureau ou le menu Démarrer, avec le compte que vous utilisez dans le navigateur."
+                    }
+                }
+            },
+            "notes": {
+                "kicker": "Bon à savoir",
+                "title": "Avant d’ouvrir le fichier.",
+                "lead": "Quatre points à connaître pour que rien ne vous surprenne pendant l’installation.",
+                "items": {
+                    "warning": {
+                        "title": "Un avertissement de Windows",
+                        "text": "Notre installeur n’est pas signé numériquement : Windows peut donc indiquer que l’éditeur est inconnu. Continuez seulement si le fichier vient de cette page. En cas de doute, fermez la fenêtre et utilisez Spend.Up dans le navigateur. Vous n’avez aucune protection à désactiver."
+                    },
+                    "admin": {
+                        "title": "Une autorisation d’administrateur",
+                        "text": "L’application s’installe pour tous les comptes du PC. Sur un ordinateur professionnel, adressez-vous à la personne qui le gère."
+                    },
+                    "english": {
+                        "title": "Un assistant en anglais",
+                        "text": "Les écrans de l’installeur sont en anglais : « Next » pour continuer, « Install » pour installer, « Finish » pour terminer."
+                    },
+                    "webview": {
+                        "title": "Un composant de Microsoft",
+                        "text": "L’application s’appuie sur Microsoft Edge WebView2. S’il manque sur votre PC, l’installeur le télécharge chez Microsoft."
+                    }
+                }
+            },
+            "app": {
+                "kicker": "L’application",
+                "title": "Ce qu’elle ajoute au navigateur.",
+                "lead": "Votre espace reste le même. L’application y ajoute ce que permet un programme installé sur votre PC.",
+                "items": {
+                    "window": {
+                        "title": "Sa propre fenêtre",
+                        "text": "Spend.Up s’ouvre depuis le bureau ou le menu Démarrer, sans onglet à retrouver."
+                    },
+                    "notifications": {
+                        "title": "Les notifications de Windows",
+                        "text": "Tant que l’application est ouverte, vos alertes s’affichent dans Windows, selon vos réglages de notifications."
+                    },
+                    "documents": {
+                        "title": "Vos documents sur votre PC",
+                        "text": "Les documents ajoutés depuis l’application sont gardés dans un dossier de votre ordinateur, que vous pouvez choisir. Ceux que votre Coffre chiffre y restent chiffrés."
+                    },
+                    "google": {
+                        "title": "Google, dans votre navigateur",
+                        "text": "Si vous vous connectez avec Google, l’autorisation se fait dans votre navigateur habituel, puis vous revenez dans l’application."
+                    }
+                }
+            },
+            "updates": {
+                "kicker": "Mises à jour",
+                "title": "Une nouvelle version s’installe à la main.",
+                "lead": "L’application ne se met pas à jour toute seule et ne vous prévient pas. Dans le navigateur, vous utilisez toujours la dernière version.",
+                "items": {
+                    "download": {
+                        "title": "Revenez sur cette page",
+                        "text": "L’installeur proposé ici est le dernier que nous avons publié."
+                    },
+                    "replace": {
+                        "title": "Installez-le par-dessus",
+                        "text": "La nouvelle version remplace l’ancienne : inutile de la désinstaller d’abord."
+                    },
+                    "data": {
+                        "title": "Retrouvez vos données",
+                        "text": "Comptes, transactions et budgets sont enregistrés dans votre espace en ligne, pas dans le programme."
+                    }
+                }
+            }
+        },
+        "final": {
+            "title": "Mac, Linux ou téléphone ?",
+            "titleAccent": "Ouvrez votre navigateur.",
+            "text": "L’application de bureau existe seulement pour Windows. Ailleurs, utilisez Spend.Up dans Chrome, Edge, Firefox ou Safari, sans rien installer.",
+            "logIn": "Se connecter"
+        }
     }
 }

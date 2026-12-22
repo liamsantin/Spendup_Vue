@@ -5,11 +5,9 @@ import AppCard from '@/components/shared/card/AppCard.vue';
 import AppCol from '@/components/shared/grid/AppCol.vue';
 import AppContainer from '@/components/shared/grid/AppContainer.vue';
 import AppRow from '@/components/shared/grid/AppRow.vue';
+import { getWindowsDownloadUrl } from '@/utils/helpers/windows-installer-helpers';
 
-/** Installeur servi depuis `public/downloads/` — nom stable pour ne pas casser le lien à chaque release. */
-const INSTALLER_PATH = '/downloads/SpendUp-Setup-x64.msi';
-
-const windowsDownloadUrl = (import.meta.env.VITE_WINDOWS_APP_DOWNLOAD_URL as string | undefined)?.trim() || INSTALLER_PATH;
+const windowsDownloadUrl = getWindowsDownloadUrl();
 </script>
 
 <template>

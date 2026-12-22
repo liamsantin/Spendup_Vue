@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { isPricingPageEnabled } from '@/utils/helpers/pricing-helpers';
+import { getWindowsDownloadUrl } from '@/utils/helpers/windows-installer-helpers';
 import { ArrowRightIcon, BrandWindowsIcon, ExternalLinkIcon, LockIcon } from 'vue-tabler-icons';
 import SwissFlag from '@/components/frontpages/shared/SwissFlag.vue';
 import infomaniakLogo from '@/assets/images/front-pages/infomaniak-logo.svg';
@@ -11,8 +12,7 @@ import AppButton from '@/components/shared/button/AppButton.vue';
 const { t } = useLandingI18n();
 const showPricing = isPricingPageEnabled();
 
-const INSTALLER_PATH = '/downloads/SpendUp-Setup-x64.msi';
-const windowsDownloadUrl = (import.meta.env.VITE_WINDOWS_APP_DOWNLOAD_URL as string | undefined)?.trim() || INSTALLER_PATH;
+const windowsDownloadUrl = getWindowsDownloadUrl();
 
 /** Textes d'une liste : `title` et `text` (et `alt` s'il y a une capture) sous `landing.<base>.<clé>`. */
 function entries(base: string, keys: readonly string[]) {

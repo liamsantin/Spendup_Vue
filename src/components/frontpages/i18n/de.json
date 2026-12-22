@@ -899,5 +899,116 @@
             "messageTooLong": "Höchstens {max} Zeichen.",
             "consentRequired": "Ihr Einverständnis ist nötig, damit wir Ihnen antworten können."
         }
+    },
+    "download": {
+        "hero": {
+            "title": "Downloads",
+            "lead": "Spend.Up gibt es auch als Desktop-App für Windows. Sie finden darin Ihren Bereich, mit demselben Konto wie im Browser.",
+            "button": "Für Windows herunterladen",
+            "otherDevices": "Mac, Linux oder Smartphone?",
+            "requirementsLabel": "Was Sie brauchen",
+            "requirements": {
+                "system": "Windows 10 oder 11, 64 Bit",
+                "file": "Installationsdatei .msi, rund {size} MB",
+                "rights": "Eine Administratorfreigabe für die Installation",
+                "internet": "Eine Internetverbindung"
+            }
+        },
+        "sections": {
+            "install": {
+                "kicker": "Installation",
+                "title": "Spend.Up in vier Schritten installieren.",
+                "lead": "Laden Sie die Datei herunter, öffnen Sie sie und folgen Sie dem Assistenten. Danach öffnen Sie Spend.Up wie Ihre anderen Programme.",
+                "items": {
+                    "download": {
+                        "title": "Datei herunterladen",
+                        "text": "Die Schaltfläche auf dieser Seite speichert die Installationsdatei auf Ihrem PC, in der Regel im Ordner «Downloads»."
+                    },
+                    "open": {
+                        "title": "Datei öffnen",
+                        "text": "Doppelklicken Sie auf die Datei. Windows zeigt eventuell eine Warnung an und fragt dann nach einer Administratorfreigabe."
+                    },
+                    "wizard": {
+                        "title": "Dem Assistenten folgen",
+                        "text": "Behalten Sie den vorgeschlagenen Installationsordner oder wählen Sie einen anderen, und starten Sie die Installation."
+                    },
+                    "signIn": {
+                        "title": "Anmelden",
+                        "text": "Öffnen Sie Spend.Up über den Desktop oder das Startmenü, mit dem Konto, das Sie im Browser verwenden."
+                    }
+                }
+            },
+            "notes": {
+                "kicker": "Gut zu wissen",
+                "title": "Bevor Sie die Datei öffnen.",
+                "lead": "Vier Punkte, damit Sie bei der Installation nichts überrascht.",
+                "items": {
+                    "warning": {
+                        "title": "Eine Warnung von Windows",
+                        "text": "Unsere Installationsdatei ist nicht digital signiert: Windows kann deshalb melden, dass der Herausgeber unbekannt ist. Fahren Sie nur fort, wenn die Datei von dieser Seite stammt. Schliessen Sie im Zweifel das Fenster und verwenden Sie Spend.Up im Browser. Sie müssen keine Schutzfunktion ausschalten."
+                    },
+                    "admin": {
+                        "title": "Eine Administratorfreigabe",
+                        "text": "Die App wird für alle Benutzerkonten des PCs installiert. Wenden Sie sich bei einem Geschäftscomputer an die Person, die ihn verwaltet."
+                    },
+                    "english": {
+                        "title": "Ein Assistent auf Englisch",
+                        "text": "Die Installation läuft auf Englisch: «Next» für weiter, «Install» zum Installieren, «Finish» zum Abschliessen."
+                    },
+                    "webview": {
+                        "title": "Eine Komponente von Microsoft",
+                        "text": "Die App nutzt Microsoft Edge WebView2. Fehlt die Komponente auf Ihrem PC, wird sie bei der Installation von Microsoft heruntergeladen."
+                    }
+                }
+            },
+            "app": {
+                "kicker": "Die App",
+                "title": "Was sie zusätzlich zum Browser bietet.",
+                "lead": "Ihr Bereich bleibt derselbe. Dazu kommt, was ein auf Ihrem PC installiertes Programm möglich macht.",
+                "items": {
+                    "window": {
+                        "title": "Ein eigenes Fenster",
+                        "text": "Spend.Up öffnet sich über den Desktop oder das Startmenü, ohne Suche nach dem richtigen Tab."
+                    },
+                    "notifications": {
+                        "title": "Windows-Benachrichtigungen",
+                        "text": "Solange die App geöffnet ist, erscheinen Ihre Meldungen in Windows, gemäss Ihren Benachrichtigungseinstellungen."
+                    },
+                    "documents": {
+                        "title": "Ihre Dokumente auf Ihrem PC",
+                        "text": "In der App hinzugefügte Dokumente liegen in einem Ordner auf Ihrem Computer, den Sie wählen können. Was Ihr Tresor verschlüsselt, bleibt auch dort verschlüsselt."
+                    },
+                    "google": {
+                        "title": "Google, in Ihrem Browser",
+                        "text": "Wenn Sie sich mit Google anmelden, erteilen Sie die Freigabe in Ihrem üblichen Browser und kehren dann in die App zurück."
+                    }
+                }
+            },
+            "updates": {
+                "kicker": "Updates",
+                "title": "Eine neue Version installieren Sie selbst.",
+                "lead": "Die App aktualisiert sich nicht von selbst und meldet keine neue Version. Im Browser verwenden Sie immer die neuste Version.",
+                "items": {
+                    "download": {
+                        "title": "Auf diese Seite zurückkommen",
+                        "text": "Die Installationsdatei auf dieser Seite ist die letzte, die wir veröffentlicht haben."
+                    },
+                    "replace": {
+                        "title": "Darüber installieren",
+                        "text": "Die neue Version ersetzt die alte: Sie müssen diese nicht vorher deinstallieren."
+                    },
+                    "data": {
+                        "title": "Ihre Daten wiederfinden",
+                        "text": "Konten, Transaktionen und Budgets sind in Ihrem Online-Bereich gespeichert, nicht im Programm."
+                    }
+                }
+            }
+        },
+        "final": {
+            "title": "Mac, Linux oder Smartphone?",
+            "titleAccent": "Öffnen Sie Ihren Browser.",
+            "text": "Die Desktop-App gibt es nur für Windows. Auf anderen Geräten verwenden Sie Spend.Up in Chrome, Edge, Firefox oder Safari, ohne etwas zu installieren.",
+            "logIn": "Anmelden"
+        }
     }
 }

@@ -1,7 +1,8 @@
 /**
- * Textes du site public (accueil, fonctionnalités, tarifs, à propos, contact, en-tête et pied de page), sous la clé
- * `landing.*`. Ils vivent à part des traductions de l'application : le français arrive avec les pages publiques,
- * les trois autres langues seulement quand un visiteur les choisit. Les pages légales restent en français.
+ * Textes du site public (accueil, fonctionnalités, tarifs, à propos, contact, téléchargements, en-tête et pied de
+ * page), sous la clé `landing.*`. Ils vivent à part des traductions de l'application : le français arrive avec les
+ * pages publiques, les trois autres langues seulement quand un visiteur les choisit. Les pages légales restent en
+ * français.
  *
  * Langue d'un visiteur : son choix dans le pied de page (gardé dans le navigateur, une préférence d'affichage), sinon
  * la langue du navigateur, sinon le français. Une personne connectée garde la langue de ses réglages.

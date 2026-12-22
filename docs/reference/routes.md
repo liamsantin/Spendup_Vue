@@ -11,6 +11,8 @@
 | `/`                          | `PublicHomePage`                           |
 | `/fonctionnalites`           | `FeaturesPage`                             |
 | `/a-propos`                  | `AboutPage`                                |
+| `/telechargements`           | `DownloadPage` (application Windows)       |
+| `/download`                  | redirection vers `/telechargements`        |
 | `/tarifs`                    | `PricingPage` (si `VITE_PRICING_PAGE`)     |
 | `/conditions-utilisation`    | `TermsOfUsePage`                           |
 | `/protection-des-donnees`    | `DataProtectionPage`                       |

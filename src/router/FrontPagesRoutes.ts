@@ -52,6 +52,11 @@ const FrontPagesRoutes = {
             path: 'contact',
             component: () => import('@/views/front-pages/ContactPage.vue')
         },
+        {
+            name: 'Download',
+            path: 'telechargements',
+            component: () => import('@/views/front-pages/DownloadPage.vue')
+        },
         ...(isPricingPageEnabled() ? [pricingRoute] : []),
         ...(isDevAppEnv() ? [componentsShowcaseRoute] : []),
         {
@@ -66,7 +71,9 @@ const FrontPagesRoutes = {
         },
         ...(isLegalNoticePageEnabled() ? [legalNoticeRoute] : []),
         // Ancienne adresse, gardée pour les liens déjà diffusés
-        { path: 'politique-confidentialite', redirect: '/protection-des-donnees' }
+        { path: 'politique-confidentialite', redirect: '/protection-des-donnees' },
+        // Adresse en anglais de la page Téléchargements ; l'installeur, lui, est un fichier de `/downloads/`
+        { path: 'download', redirect: '/telechargements' }
     ]
 };
 

@@ -878,5 +878,116 @@
             "messageTooLong": "{max} characters at most.",
             "consentRequired": "Your consent is needed so that we can reply to you."
         }
+    },
+    "download": {
+        "hero": {
+            "title": "Downloads",
+            "lead": "Spend.Up is also available as a desktop app for Windows. You will find your space there, with the same account as in the browser.",
+            "button": "Download for Windows",
+            "otherDevices": "Mac, Linux or phone?",
+            "requirementsLabel": "What you need",
+            "requirements": {
+                "system": "Windows 10 or 11, 64-bit",
+                "file": ".msi installer, about {size} MB",
+                "rights": "Administrator approval for the installation",
+                "internet": "An Internet connection"
+            }
+        },
+        "sections": {
+            "install": {
+                "kicker": "Installation",
+                "title": "Install Spend.Up in four steps.",
+                "lead": "Download the file, open it and follow the wizard. Spend.Up then opens like your other apps.",
+                "items": {
+                    "download": {
+                        "title": "Download the file",
+                        "text": "The button on this page saves the installer to your PC, usually in the Downloads folder."
+                    },
+                    "open": {
+                        "title": "Open it",
+                        "text": "Double-click the file. Windows may show a warning, then ask for administrator approval."
+                    },
+                    "wizard": {
+                        "title": "Follow the wizard",
+                        "text": "Keep the suggested installation folder or choose another one, then start the installation."
+                    },
+                    "signIn": {
+                        "title": "Log in",
+                        "text": "Open Spend.Up from the desktop or the Start menu, with the account you use in the browser."
+                    }
+                }
+            },
+            "notes": {
+                "kicker": "Good to know",
+                "title": "Before you open the file.",
+                "lead": "Four things to know, so that nothing surprises you during the installation.",
+                "items": {
+                    "warning": {
+                        "title": "A warning from Windows",
+                        "text": "Our installer is not digitally signed, so Windows may say that the publisher is unknown. Continue only if the file comes from this page. If in doubt, close the window and use Spend.Up in the browser. You do not need to turn off any protection."
+                    },
+                    "admin": {
+                        "title": "Administrator approval",
+                        "text": "The app is installed for every account on the PC. On a work computer, ask the person who manages it."
+                    },
+                    "english": {
+                        "title": "A wizard in English",
+                        "text": "The installer screens are in English only: “Next” to continue, “Install” to install, “Finish” to end."
+                    },
+                    "webview": {
+                        "title": "A Microsoft component",
+                        "text": "The app relies on Microsoft Edge WebView2. If it is missing from your PC, the installer downloads it from Microsoft."
+                    }
+                }
+            },
+            "app": {
+                "kicker": "The app",
+                "title": "What it adds to the browser.",
+                "lead": "Your space stays the same. The app adds what a program installed on your PC makes possible.",
+                "items": {
+                    "window": {
+                        "title": "Its own window",
+                        "text": "Spend.Up opens from the desktop or the Start menu, with no tab to hunt for."
+                    },
+                    "notifications": {
+                        "title": "Windows notifications",
+                        "text": "While the app is open, your alerts appear in Windows, according to your notification settings."
+                    },
+                    "documents": {
+                        "title": "Your documents on your PC",
+                        "text": "Documents added from the app are kept in a folder on your computer, which you can choose. Those encrypted by your Vault stay encrypted there."
+                    },
+                    "google": {
+                        "title": "Google, in your browser",
+                        "text": "If you log in with Google, you give your approval in your usual browser, then return to the app."
+                    }
+                }
+            },
+            "updates": {
+                "kicker": "Updates",
+                "title": "You install each new version yourself.",
+                "lead": "The app does not update itself and does not notify you. In the browser, you always use the latest version.",
+                "items": {
+                    "download": {
+                        "title": "Come back to this page",
+                        "text": "The installer offered here is the latest one we have published."
+                    },
+                    "replace": {
+                        "title": "Install it over the old one",
+                        "text": "The new version replaces the previous one: there is no need to uninstall it first."
+                    },
+                    "data": {
+                        "title": "Find your data again",
+                        "text": "Accounts, transactions and budgets are stored in your online space, not in the program."
+                    }
+                }
+            }
+        },
+        "final": {
+            "title": "Mac, Linux or phone?",
+            "titleAccent": "Open your browser.",
+            "text": "The desktop app exists only for Windows. Elsewhere, use Spend.Up in Chrome, Edge, Firefox or Safari, with nothing to install.",
+            "logIn": "Log in"
+        }
     }
 }

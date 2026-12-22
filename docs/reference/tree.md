@@ -29,13 +29,13 @@ src/
 │   └── user-settings/   # composables account/security
 ├── views/
 │   ├── app/             # dashboard, finances/…, gestion/…, planning/budgets, planning/objectifs, planning/dossier-proches, notifications, friends, parametres/…
-│   ├── front-pages/
+│   ├── front-pages/     # site public : accueil, fonctionnalités, tarifs, à propos, contact, téléchargements, pages légales
 │   ├── authentication/
 │   └── dev/             # showcase /components (dev only)
 ├── components/
 │   ├── shared/          # alert/, modal/, tabs/, color-picker/, chip/, switch/, radio/, …
 │   ├── auth/
-│   └── frontpages/
+│   └── frontpages/      # contenu du site public par page (home/, features/, download/, …), textes dans i18n/
 ├── layouts/blank/ · full/
 ├── router/ · plugins/ · scss/ · theme/ · test/ · types/ · utils/ · data/ · assets/
 └── security/            # CSP front

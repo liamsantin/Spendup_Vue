@@ -16,12 +16,13 @@ import FeaturesPage from '@/views/front-pages/FeaturesPage.vue';
 import PricingPage from '@/views/front-pages/PricingPage.vue';
 import AboutPage from '@/views/front-pages/AboutPage.vue';
 import ContactPage from '@/views/front-pages/ContactPage.vue';
+import DownloadPage from '@/views/front-pages/DownloadPage.vue';
 
 const vuetify = createVuetify({ components });
-const pages = { PublicHomePage, FeaturesPage, PricingPage, AboutPage, ContactPage };
+const pages = { PublicHomePage, FeaturesPage, PricingPage, AboutPage, ContactPage, DownloadPage };
 
 /** Une phrase française propre à chaque page, qui ne doit plus apparaître dans une autre langue. */
-const frenchMarkers = ['Commencer gratuitement', 'Toute votre vie financière'];
+const frenchMarkers = ['Commencer gratuitement', 'Toute votre vie financière', 'Télécharger pour Windows'];
 
 async function render(page: object) {
     setActivePinia(createPinia());
@@ -64,6 +65,6 @@ describe.each(['fr', 'en', 'de-CH', 'it-CH'] as AppLocale[])('pages publiques en
         expect(text.length).toBeGreaterThan(200);
         if (locale !== 'fr') for (const marker of frenchMarkers) expect(text).not.toContain(marker);
         // en anglais, aucun mot français courant ne doit rester
-        if (locale === 'en') expect(text.match(/[^.]{0,30}(vos|votre|les|des|pour|avec|sans|une)[^.]{0,30}/gi)).toBeNull();
+        if (locale === 'en') expect(text.match(/[^.]{0,30}\b(vos|votre|les|des|pour|avec|sans|une)\b[^.]{0,30}/gi)).toBeNull();
     });
 });

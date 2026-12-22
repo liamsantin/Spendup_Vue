@@ -33,6 +33,8 @@ En résumé : **desktop d’abord (publish-msi) → commit du MSI → déploieme
 
 Ne pas faire `npm run build` / déployer le site **avant** `tauri:publish-msi` si tu changes l’app bureau : le bouton landing pointerait encore sur l’ancienne version.
 
+La page `/telechargements` décrit le MSI publié : après `tauri:publish-msi`, mettre à jour `WINDOWS_INSTALLER_SIZE_MB` (`src/utils/helpers/windows-installer-helpers.ts`, vérifié par `download-page.test.ts`) si le poids arrondi change, et relire les textes `landing.download` si l’installeur est signé, traduit ou se met à jour seul.
+
 Si le MSI est déjà à jour et que tu ne changes que le front web :
 
 ```bash

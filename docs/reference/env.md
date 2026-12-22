@@ -14,6 +14,7 @@
 | `VITE_AUTH_SAME_SITE_API`       | Prod : `true` atteste que l'API est sous le domaine du site ; requis pour le cookie-mode (figé dans `.env.app`) |
 | `VITE_PRICING_PAGE`             | `true`/`1` → page Tarifs                                                                                        |
 | `VITE_LEGAL_NOTICE_PAGE`        | `true`/`1` → page Mentions légales (masquée par défaut, lien du pied de page et renvois compris)                |
+| `VITE_WINDOWS_APP_DOWNLOAD_URL` | Adresse de l’installeur Windows ; absent → `/downloads/SpendUp-Setup-x64.msi`                                   |
 | `VITE_APP_ENV`                  | `development` → routes `devOnly`                                                                                |
 | `VITE_SUBSCRIPTION_MOCK`        | `false` → API réelle `/api/subscription`. Sinon (ou absent) → mock mémoire (backend à venir)                    |
 

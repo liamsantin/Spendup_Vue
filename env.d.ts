@@ -20,6 +20,8 @@ interface ImportMetaEnv {
     readonly VITE_CONTACT_EMAIL?: string;
     /** URL publique du site (sans slash final) : liens légaux ouverts depuis l'application Windows. */
     readonly VITE_PUBLIC_SITE_URL?: string;
+    /** Adresse de l'installeur Windows ; absent = le fichier de `public/downloads/`. */
+    readonly VITE_WINDOWS_APP_DOWNLOAD_URL?: string;
     /** `landing` | `demo` | `app` : cible du build web. Absent = toutes les routes (dev, Tauri). */
     readonly VITE_TARGET?: string;
     /** URLs publiques des cibles (sans slash final), pour les liens inter-domaines. */
