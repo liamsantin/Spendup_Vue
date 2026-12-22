@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VMessages/VMessages.css';
+import '@/scss/components/messages.css';
 import { computed, defineComponent, h, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { SlideYTransition } from '@/components/shared/kit/cssTransition';
@@ -7,7 +7,7 @@ import { componentProps, useTextColor } from '@/components/shared/kit/styling';
 import { MaybeTransition, transitionProps, type TransitionValue } from '@/components/shared/kit/transition';
 
 /**
- * Messages d'un champ (`v-messages`), pièce interne maison (sortie de Vuetify, phase 4) : reprise de `VMessages` de
+ * Messages d'un champ (`v-messages`), pièce interne maison : reprise de `VMessages` de
  * Vuetify 3.12.8 (licence MIT).
  */
 export default defineComponent({

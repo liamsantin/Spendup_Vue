@@ -1,8 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
-import { createVuetify } from 'vuetify';
-import * as components from 'vuetify/components';
 import { createTestPinia } from '@/test/pinia';
 import { USER_SETTINGS_DEFAULTS } from '@/features/user-settings/types';
 import { taxApi } from '@/features/tax/api';
@@ -22,8 +20,6 @@ vi.mock('@/features/user-settings/mappers', async (importOriginal) => ({
 
 const { default: TaxInstallmentsSection } = await import('@/features/tax/components/TaxInstallmentsSection.vue');
 const { useUserSettingsStore } = await import('@/features/user-settings/stores/user-settings-store');
-
-const vuetify = createVuetify({ components });
 
 function installment(overrides: Partial<TaxInstallment> = {}): TaxInstallment {
     return {
@@ -46,7 +42,7 @@ function list(items: TaxInstallment[]): TaxInstallments {
 }
 
 async function mountSection() {
-    const wrapper = mount(TaxInstallmentsSection, { props: { publicId: 'T1' }, global: { plugins: [vuetify] } });
+    const wrapper = mount(TaxInstallmentsSection, { props: { publicId: 'T1' } });
     await flushPromises();
     return wrapper;
 }

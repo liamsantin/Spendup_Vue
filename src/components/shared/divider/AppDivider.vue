@@ -1,9 +1,9 @@
 <script lang="ts">
 /**
- * Séparateur (`v-divider`), maison (sortie de Vuetify, phase 3) : reprise de `VDivider` de Vuetify 3.12.8
- * (licence MIT), même `<hr>`, mêmes classes, styles et attributs ARIA. Usages : docs/components/vuetify-wrappers.md.
+ * Séparateur (`v-divider`), maison : reprise de `VDivider` de Vuetify 3.12.8
+ * (licence MIT), même `<hr>`, mêmes classes, styles et attributs ARIA. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VDivider/VDivider.css';
+import '@/scss/components/divider.css';
 import { computed, defineComponent, h, toRef, type CSSProperties, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps, convertToUnit, useTextColor } from '@/components/shared/kit/styling';

@@ -1,31 +1,22 @@
-import { computed, inject, toRef, type Ref } from 'vue';
+import { computed, toRef } from 'vue';
+import { BREAKPOINT_THRESHOLDS, useBreakpoints, type BreakpointName } from '@/app/composables/useBreakpoints';
 
 /**
- * Écran étroit ou large, pour les composants maison (sortie de Vuetify, phase 6) : reprise de `makeDisplayProps` et
- * `useDisplay` de Vuetify 3.12.8 (licence MIT), sur la même clé d'injection. Les pages utilisent `useBreakpoints`.
+ * Écran étroit ou large, pour les composants maison : reprise de `makeDisplayProps` et `useDisplay`
+ * de Vuetify 3.12.8 (licence MIT), sur l'état commun de `useBreakpoints`, que les pages utilisent directement.
  */
-export const DISPLAY_KEY = Symbol.for('vuetify:display');
-
 export const displayProps = {
     mobile: { type: Boolean, default: null },
     mobileBreakpoint: [Number, String]
 };
 
-interface DisplayInstance {
-    width: Ref<number>;
-    height: Ref<number>;
-    mobile: Ref<boolean>;
-    thresholds: Ref<Record<string, number>>;
-}
-
 export function useDisplay(props: { mobile?: boolean | null; mobileBreakpoint?: number | string }, name: string) {
-    const display = inject<DisplayInstance | null>(DISPLAY_KEY, null);
-    if (!display) throw new Error('[App] Dimensions de l’écran introuvables (Vuetify non installé)');
+    const screen = useBreakpoints();
     const mobile = computed(() => {
         if (props.mobile) return true;
-        if (typeof props.mobileBreakpoint === 'number') return display.width.value < props.mobileBreakpoint;
-        if (props.mobileBreakpoint) return display.width.value < display.thresholds.value[props.mobileBreakpoint]!;
-        return props.mobile === null ? display.mobile.value : false;
+        if (typeof props.mobileBreakpoint === 'number') return screen.width.value < props.mobileBreakpoint;
+        if (props.mobileBreakpoint) return screen.width.value < BREAKPOINT_THRESHOLDS[props.mobileBreakpoint as BreakpointName];
+        return props.mobile === null ? screen.mobile.value : false;
     });
     const displayClasses = toRef(() => ({ [`${name}--mobile`]: mobile.value }));
     return { mobile, displayClasses };

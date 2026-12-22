@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Carte (`v-card`), maison (sortie de Vuetify, phase 3) : reprise de `VCard` de Vuetify 3.12.8 (licence MIT), mêmes
- * classes, image, chargement, en-tête, texte, actions, voiles et onde. Usages : docs/components/vuetify-wrappers.md.
+ * Carte (`v-card`), maison : reprise de `VCard` de Vuetify 3.12.8 (licence MIT), mêmes
+ * classes, image, chargement, en-tête, texte, actions, voiles et onde. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VCard/VCard.css';
-// Ordre des styles de Vuetify : carte, avatar, icône, image, progression, onde.
+import '@/scss/components/card.css';
+// Ordre des styles : carte, avatar, icône, image, progression, onde.
 import { KitCardActions, KitCardItem, KitCardText } from './cardParts';
 import { defineComponent, h, mergeProps, shallowRef, watch, withDirectives, type PropType } from 'vue';
 import { IconValueProp } from '@/components/shared/icon/iconComponents';

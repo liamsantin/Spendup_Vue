@@ -1,10 +1,10 @@
-import { computed, inject, nextTick, onScopeDispose, ref, shallowRef, watch, watchEffect, type Ref } from 'vue';
-import { DISPLAY_KEY } from '@/components/shared/kit/display';
+import { computed, nextTick, onScopeDispose, ref, shallowRef, watch, watchEffect, type Ref } from 'vue';
+import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import { getPropertyFromItem, itemProperty, type ItemProperty } from '@/components/shared/kit/itemProperty';
 import { clamp, useResizeObserver } from '@/components/shared/kit/observers';
 
 /**
- * Calcul des éléments visibles d'une longue liste (sortie de Vuetify, phase 4, pour la liste de choix et
+ * Calcul des éléments visibles d'une longue liste (liste virtualisée, liste de choix et
  * l'autocomplétion) : reprise de `useVirtual` de Vuetify 3.12.8 (licence MIT). Les hauteurs sont mesurées au fil du
  * défilement.
  */
@@ -46,15 +46,14 @@ export function useVirtual(
     props: { itemHeight?: number | string | null; itemKey?: ItemProperty; height?: number | string },
     items: Readonly<Ref<readonly unknown[]>>
 ) {
-    const display = inject<{ height: Ref<number> } | null>(DISPLAY_KEY, null);
-    if (!display) throw new Error('[App] Dimensions de l’écran introuvables (Vuetify non installé)');
+    const screen = useBreakpoints();
     const itemHeight = shallowRef(0);
     watchEffect(() => {
         itemHeight.value = parseFloat(String(props.itemHeight || 0));
     });
     const first = shallowRef(0);
     // Avant la première mesure : des éléments de 16 px qui remplissent l'écran, pour ne pas laisser de vide en bas.
-    const last = shallowRef(Math.ceil((parseInt(String(props.height)) || display.height.value) / (itemHeight.value || 16)) || 1);
+    const last = shallowRef(Math.ceil((parseInt(String(props.height)) || screen.height.value) / (itemHeight.value || 16)) || 1);
     const paddingTop = shallowRef(0);
     const paddingBottom = shallowRef(0);
     /** Élément qui défile. */
@@ -68,7 +67,7 @@ export function useVirtual(
     });
     const viewportHeight = computed(() =>
         containerRef.value === document.documentElement
-            ? display.height.value
+            ? screen.height.value
             : contentRect.value?.height || parseInt(String(props.height)) || 0
     );
     const hasInitialRender = computed(() => !!(containerRef.value && markerRef.value && viewportHeight.value && itemHeight.value));

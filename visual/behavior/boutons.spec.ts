@@ -253,7 +253,7 @@ test.describe('v-btn', () => {
         await page.keyboard.press('Enter');
         expect(await count()).toBe(1);
 
-        // Espace : clic émis mais aucune onde (Vuetify compare `event.key` à « Space », alors que la touche vaut « »).
+        // Espace : clic émis mais aucune onde (le composant compare `event.key` à « Space », alors que la touche vaut « »).
         count = await watchRipples(button);
         await page.keyboard.press(' ');
         expect(await count()).toBe(0);

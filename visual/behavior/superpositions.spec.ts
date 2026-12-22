@@ -113,7 +113,7 @@ async function placement(trigger: Locator, content: Locator): Promise<Placement>
 }
 
 /**
- * Compare les mesures attendues à ±0,5 px : Vuetify arrondit la position du menu au pixel, l'activateur peut être
+ * Compare les mesures attendues à ±0,5 px : le menu est placé au pixel près, l'activateur peut être
  * placé au demi-pixel (texte centré, bouton à largeur de contenu).
  */
 function expectPlacement(actual: Placement, expected: Partial<Placement>, label: string): void {
@@ -142,7 +142,7 @@ const BENCH_URL = /\/banc-visuel\/SuperpositionsBench\?theme=BLUE_THEME&lang=fr#
 
 /**
  * Prépare un retour arrière : deux entrées poussées par le routeur (`#etape`, puis `#retour`). Le retour arrière
- * ramène sur `#etape`, une entrée ordinaire. (Vers l'entrée initiale du banc, posée par `router.replace`, Vuetify
+ * ramène sur `#etape`, une entrée ordinaire. (Vers l'entrée initiale du banc, posée par `router.replace`, la surcouche
  * ne réagit pas : voir le dernier test.)
  */
 async function pushBackEntry(page: Page): Promise<void> {
@@ -1272,7 +1272,7 @@ test.describe('retour arrière (téléphone)', () => {
     test('retour vers l’entrée initiale (posée par router.replace) : le menu reste ouvert, la navigation a lieu @mobile', async ({
         page
     }) => {
-        // Vuetify ignore un retour arrière vers une entrée « replaced » (l'entrée de chargement de l'application).
+        // Une surcouche ignore un retour arrière vers une entrée « replaced » (l'entrée de chargement de l'application).
         await routerPush(page, `${BENCH_PATH}#retour`);
         const id = 'menu--actions-ligne';
         const content = await openMenu(menuTrigger(page, id));

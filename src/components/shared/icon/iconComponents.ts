@@ -2,10 +2,10 @@ import { computed, defineComponent, Fragment, h, toValue, type Component, type M
 import { MDI_ALIASES } from '@/theme/icons';
 
 /**
- * Rendu des icônes des composants maison (sortie de Vuetify, phase 3) : reprise de `useIcon`, `VSvgIcon`,
+ * Rendu des icônes des composants maison : reprise de `useIcon`, `VSvgIcon`,
  * `VClassIcon` et `VComponentIcon` de Vuetify 3.12.8 (licence MIT). Les alias (`$close`…) sont ceux de
- * `theme/icons` (`MDI_ALIASES`, déjà fournis à Vuetify) ; jeux : `svg:` (tracé), `class:` (classe), `mdi` (par
- * défaut, tracé SVG), comme la configuration de `plugins/vuetify.ts`.
+ * `theme/icons` (`MDI_ALIASES`) ; jeux : `svg:` (tracé), `class:` (classe), `mdi` (par
+ * défaut, tracé SVG).
  */
 
 export type IconValue = string | (string | [path: string, opacity: number])[] | Component;

@@ -20,12 +20,12 @@ import { findChildrenWithProvide } from '@/components/shared/kit/findChildren';
 import { useResizeObserver } from '@/components/shared/kit/observers';
 
 /**
- * Mise en page de la coquille (sortie de Vuetify, phase 6) : reprise de `composables/layout` de Vuetify 3.12.8 (licence
+ * Mise en page de la coquille : reprise de `composables/layout` de Vuetify 3.12.8 (licence
  * MIT). `AppRoot` et `AppLayout` placent la barre du haut et le tiroir : bords, empilement, animation d'ouverture.
  * Non repris, faute d'usage : `overlaps` et les variables `--v-layout-*` de `v-main`.
  */
-const LAYOUT_KEY = Symbol.for('vuetify:layout');
-const LAYOUT_ITEM_KEY = Symbol.for('vuetify:layout-item');
+const LAYOUT_KEY = Symbol.for('app:layout');
+const LAYOUT_ITEM_KEY = Symbol.for('app:layout-item');
 const ROOT_ZINDEX = 1000;
 
 type Side = 'top' | 'left' | 'right' | 'bottom';

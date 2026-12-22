@@ -16,11 +16,11 @@ import {
 import { useToggleScope } from '@/components/shared/kit/observers';
 
 /**
- * Pile des surcouches ouvertes (sortie de Vuetify, phase 5) : reprise de `composables/stack` de Vuetify 3.12.8 (licence
+ * Pile des surcouches ouvertes : reprise de `composables/stack` de Vuetify 3.12.8 (licence
  * MIT). Chaque surcouche passe 10 au-dessus de la dernière ouverte ; seule celle du haut répond à Échap et au retour
  * arrière.
  */
-const STACK_KEY = Symbol.for('vuetify:stack');
+const STACK_KEY = Symbol.for('app:stack');
 
 interface StackProvide {
     activeChildren: Set<number>;

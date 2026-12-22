@@ -4,7 +4,7 @@ import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps } from '@/components/shared/kit/styling';
 
 /**
- * Libellé d'un champ (`v-field-label`, flottant ou non), pièce interne maison (sortie de Vuetify, phase 4) : reprise de
+ * Libellé d'un champ (`v-field-label`, flottant ou non), pièce interne maison : reprise de
  * `VFieldLabel` de Vuetify 3.12.8 (licence MIT).
  */
 export default defineComponent({

@@ -50,7 +50,7 @@ async function revealField(trigger: Locator): Promise<number> {
 }
 
 /**
- * Vuetify replace un menu après le chargement de ses options, parfois jamais : un événement resize lui fait
+ * Un menu est replacé après le chargement de ses options, parfois jamais : un événement resize lui fait
  * recalculer sa place, puis on attend que sa boîte reste immobile pendant dix images.
  */
 async function overlayAtRest(list: Locator): Promise<void> {

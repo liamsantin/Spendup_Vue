@@ -5,7 +5,7 @@
  *
  * Mêmes props que dans l'application (relevées dans `src`), dans leurs contextes réels, reproduits par une enveloppe
  * de classes globales (les règles qui retouchent ces composants en dépendent) :
- * - aucun contexte : rendu Vuetify seul et styles des enveloppes App* ;
+ * - aucun contexte : rendu du composant seul et styles des enveloppes App* ;
  * - `.app-modal-base.su-modal` : modales (libellés 13 px, radio coché en bleu, champ compact du sélecteur de date) ;
  * - `.su-page` + `.su-switch-row` : lignes d'interrupteur des pages de réglages (libellé `for=`, explication) ;
  * - `.front-wraper.auth-shell` : authentification (case des conditions, `auth-terms`) ; `.front-wraper` : formulaire
@@ -28,7 +28,7 @@ defineOptions({ name: 'ChoixDatesBench' });
 
 import { computed, reactive } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useVuetifyText } from '@/components/shared/locale-provider/useVuetifyText';
+import { useUiText } from '@/components/shared/locale-provider/useUiText';
 import AuthLegalLink from '@/components/auth/AuthLegalLink.vue';
 import AppCheckbox from '@/components/shared/checkbox/AppCheckbox.vue';
 import AppColorPicker from '@/components/shared/color-picker/AppColorPicker.vue';
@@ -153,10 +153,10 @@ const depart = journal<string | null>('2027-01-01');
 const acquisitionModale = journal<string | null>('2025-09-01');
 
 // ── v-date-picker à plat (calendrier d'AppDatePicker) ───────────────────────
-/** Libellés du calendrier, dans la langue de Vuetify (comme AppDatePicker). */
-const vuetifyT = useVuetifyText();
+/** Libellés du calendrier, dans la langue fournie à la page (comme AppDatePicker). */
+const uiText = useUiText();
 function controlLabel(key: 'selectMonth' | 'selectYear', visibleText: string): string {
-    return `${vuetifyT(`$vuetify.datePicker.ariaLabel.${key}`)}, ${visibleText}`;
+    return `${uiText(`$ui.datePicker.ariaLabel.${key}`)}, ${visibleText}`;
 }
 /** Jour calendaire `YYYY-MM-DD` → date locale, comme AppDatePicker. */
 function jour(valeur: string): Date {
@@ -165,7 +165,7 @@ function jour(valeur: string): Date {
 }
 /**
  * Cas à plat : vues et bornes réellement utilisées (max = aujourd'hui, min = date de début, premier jour des réglages).
- * Vues des années en tête de section : Vuetify centre l'année courante quand la liste entre à l'écran
+ * Vues des années en tête de section : le calendrier centre l'année courante quand la liste entre à l'écran
  * (IntersectionObserver) ; dans le premier écran, elles le sont dès l'ouverture, pour chaque capture de la section.
  */
 const CALENDRIERS: Array<{ id: string; props: Record<string, unknown> }> = [
@@ -237,7 +237,7 @@ function majCategorie(valeur: string | null): void {
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-month')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousMonth')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.previousMonth')"
                             @click="prevMonth"
                         />
                         <AppButton
@@ -253,7 +253,7 @@ function majCategorie(valeur: string | null): void {
                         <AppButton
                             icon="$next"
                             :disabled="off.includes('next-month')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextMonth')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.nextMonth')"
                             @click="nextMonth"
                         />
                     </div>
@@ -262,7 +262,7 @@ function majCategorie(valeur: string | null): void {
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-year')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousYear')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.previousYear')"
                             @click="prevYear"
                         />
                         <AppButton
@@ -278,7 +278,7 @@ function majCategorie(valeur: string | null): void {
                         <AppButton
                             icon="$next"
                             :disabled="off.includes('next-year')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextYear')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.nextYear')"
                             @click="nextYear"
                         />
                     </div>
@@ -304,7 +304,7 @@ function majCategorie(valeur: string | null): void {
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-month')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousMonth')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.previousMonth')"
                             @click="prevMonth"
                         />
                         <AppButton
@@ -320,7 +320,7 @@ function majCategorie(valeur: string | null): void {
                         <AppButton
                             icon="$next"
                             :disabled="off.includes('next-month')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextMonth')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.nextMonth')"
                             @click="nextMonth"
                         />
                     </div>
@@ -329,7 +329,7 @@ function majCategorie(valeur: string | null): void {
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-year')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousYear')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.previousYear')"
                             @click="prevYear"
                         />
                         <AppButton
@@ -345,7 +345,7 @@ function majCategorie(valeur: string | null): void {
                         <AppButton
                             icon="$next"
                             :disabled="off.includes('next-year')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextYear')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.nextYear')"
                             @click="nextYear"
                         />
                     </div>
@@ -354,7 +354,7 @@ function majCategorie(valeur: string | null): void {
         </div>
     </BenchCase>
 
-    <!-- ── v-checkbox (Vuetify seul : échanges, récurrences, tiers) ───────────────── -->
+    <!-- ── v-checkbox (composant seul : échanges, récurrences, tiers) ───────────────── -->
     <BenchCase id="checkbox--compact" :value="noteTiers">
         <AppCheckboxField
             :model-value="noteTiers.modele"

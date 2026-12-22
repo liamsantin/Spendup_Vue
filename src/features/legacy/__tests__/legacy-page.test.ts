@@ -1,7 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
-import { createVuetify } from 'vuetify';
 import { createTestPinia } from '@/test/pinia';
 import { clearDemoSession, markDemoSession } from '@/features/demo/session';
 import { seedDemoLegacyDossier } from '@/features/demo/legacy-seed';
@@ -36,7 +35,6 @@ vi.mock('@/features/vault/stores/vault-store', () => ({ useVaultStore: () => vau
 const { default: AppLegacyPage } = await import('@/views/app/planning/dossier-proches/AppLegacyPage.vue');
 const { default: LegacyItemEditorModal } = await import('@/features/legacy/components/modals/LegacyItemEditorModal.vue');
 
-const vuetify = createVuetify();
 const stubs = {
     AppPageShell: { template: '<div class="shell"><slot /></div>' },
     AppModalBase: { template: '<div class="modal"><slot /><slot name="footer" :close="() => {}" /></div>' },
@@ -47,7 +45,7 @@ const stubs = {
     RouterLink: { template: '<a><slot /></a>' }
 };
 
-// jsdom n'a pas de ResizeObserver, dont le v-textarea de Vuetify a besoin
+// jsdom n'a pas de ResizeObserver, dont le champ de texte long a besoin
 beforeEach(() => {
     vi.stubGlobal(
         'ResizeObserver',
@@ -62,7 +60,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 function mountPage() {
-    return mount(AppLegacyPage, { global: { plugins: [vuetify], stubs } });
+    return mount(AppLegacyPage, { global: { stubs } });
 }
 
 describe('page du dossier', () => {
@@ -128,7 +126,7 @@ describe('éditeur d’élément', () => {
     it('affiche l’avertissement quand un champ ressemble à un secret, et le retire ensuite', async () => {
         const wrapper = mount(LegacyItemEditorModal, {
             props: { modelValue: true, section: 'digital' },
-            global: { plugins: [vuetify], stubs }
+            global: { stubs }
         });
         await flushPromises();
         expect(wrapper.find('[data-test="legacy-secret-warning"]').exists()).toBe(false);
@@ -145,7 +143,7 @@ describe('éditeur d’élément', () => {
         api.createItem.mockReset();
         const wrapper = mount(LegacyItemEditorModal, {
             props: { modelValue: true, section: 'essentials' },
-            global: { plugins: [vuetify], stubs }
+            global: { stubs }
         });
         await flushPromises();
         await wrapper.find('[data-test="legacy-editor-save"]').trigger('click');

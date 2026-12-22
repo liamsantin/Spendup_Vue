@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Case à cocher (`v-checkbox`), maison (sortie de Vuetify, phase 4) : reprise de `VCheckbox` de Vuetify 3.12.8 (licence
+ * Case à cocher (`v-checkbox`), maison : reprise de `VCheckbox` de Vuetify 3.12.8 (licence
  * MIT), mêmes classes, état mixte, libellé, messages et validation. `AppCheckbox` lui donne l'apparence de Spend.Up.
- * Usages : docs/components/vuetify-wrappers.md.
+ * Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VCheckbox/VCheckbox.css';
+import '@/scss/components/checkbox.css';
 import KitCheckboxBtn, { checkboxBtnProps, KIT_CHECKBOX_BTN_KEYS } from './KitCheckboxBtn';
 import KitInput, { KIT_INPUT_KEYS, kitInputProps } from '@/components/shared/input/KitInput';
 import { defineComponent, h, mergeProps, ref, useId, type Ref } from 'vue';

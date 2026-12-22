@@ -4,7 +4,7 @@ import { getPropertyFromItem } from '@/components/shared/kit/itemProperty';
 import type { ListItem } from './listItems';
 
 /**
- * Filtre d'une liste de choix ou d'une autocomplétion (sortie de Vuetify, phase 4) : reprise de `filter` de Vuetify
+ * Filtre d'une liste de choix ou d'une autocomplétion : reprise de `filter` de Vuetify
  * 3.12.8 (licence MIT) — recherche sans tenir compte des majuscules, passages trouvés mis en évidence, séparateurs et
  * sous-titres gardés seulement s'il reste un élément après eux.
  */

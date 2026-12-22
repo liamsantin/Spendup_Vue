@@ -1,9 +1,9 @@
 <script lang="ts">
 /**
- * Espaceur (`v-spacer`), maison (sortie de Vuetify, phase 3) : reprise de `VSpacer` de Vuetify 3.12.8 (licence MIT),
- * même balise et même classe. Usages : docs/components/vuetify-wrappers.md.
+ * Espaceur (`v-spacer`), maison : reprise de `VSpacer` de Vuetify 3.12.8 (licence MIT),
+ * même balise et même classe. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VGrid/VSpacer.css';
+import '@/scss/components/spacer.css';
 import { defineComponent, h, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps } from '@/components/shared/kit/styling';

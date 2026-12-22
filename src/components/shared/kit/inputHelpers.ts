@@ -1,7 +1,7 @@
 import type { PropType, Ref } from 'vue';
 
 /**
- * Petits outils des champs de saisie maison (sortie de Vuetify, phase 4) : reprise de `util/helpers`,
+ * Petits outils des champs de saisie maison : reprise de `util/helpers`,
  * `util/defineComponent` (`filterProps`) et `composables/forwardRefs` de Vuetify 3.12.8 (licence MIT).
  */
 

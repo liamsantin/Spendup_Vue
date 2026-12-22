@@ -1,5 +1,5 @@
-import 'vuetify/lib/components/VAlert/VAlert.css';
-// Styles chargés par `VAlert` dans Vuetify, dans le même ordre : bouton de fermeture (et ses dépendances).
+import '@/scss/components/alert.css';
+// Bouton de fermeture : ses styles passent après ceux de l’alerte.
 import AppButton from '@/components/shared/button/AppButton.vue';
 import { defineComponent, h, mergeProps, toRef, type PropType } from 'vue';
 import AppIcon from '@/components/shared/icon/AppIcon.vue';
@@ -31,7 +31,7 @@ import {
 import { provideTheme, themeProps, useLocale } from '@/components/shared/kit/theme';
 
 /**
- * Alerte maison (sortie de Vuetify, phase 3) : reprise de `VAlert` et `VAlertTitle` de Vuetify 3.12.8 (licence MIT),
+ * Alerte maison : reprise de `VAlert` et `VAlertTitle` de Vuetify 3.12.8 (licence MIT),
  * mêmes classes, bordure, icône du type, titre, texte et bouton de fermeture. Rendue par `AppAlert`.
  */
 
@@ -49,7 +49,7 @@ export default defineComponent({
         borderColor: String,
         closable: Boolean,
         closeIcon: { type: IconValueProp, default: '$close' },
-        closeLabel: { type: String, default: '$vuetify.close' },
+        closeLabel: { type: String, default: '$ui.close' },
         icon: { type: [Boolean, String, Function, Object, Array] as PropType<false | IconValue | null>, default: null },
         modelValue: { type: Boolean, default: true },
         prominent: Boolean,
@@ -91,7 +91,7 @@ export default defineComponent({
             if (!props.type) return props.icon;
             return props.icon ?? `$${props.type}`;
         });
-        // `useIconSizes` de Vuetify.
+        // Tailles d’icône par densité.
         const iconSize = toRef(() => {
             const iconSizeMap = new Map(props.iconSizes);
             const size = props.iconSize ?? (props.prominent ? 44 : undefined) ?? 'default';

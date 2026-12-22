@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Pastille (`v-badge`), maison (sortie de Vuetify, phase 3) : reprise de `VBadge` de Vuetify 3.12.8 (licence MIT),
+ * Pastille (`v-badge`), maison : reprise de `VBadge` de Vuetify 3.12.8 (licence MIT),
  * même enveloppe, même pastille (`role="status"`, libellé traduit) et même transition. Usages :
- * docs/components/vuetify-wrappers.md.
+ * docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VBadge/VBadge.css';
+import '@/scss/components/badge.css';
 import { defineComponent, h, mergeProps, vShow, withDirectives, type PropType } from 'vue';
 import AppIcon from '@/components/shared/icon/AppIcon.vue';
 import { IconValueProp } from '@/components/shared/icon/iconComponents';
@@ -36,7 +36,7 @@ export default defineComponent({
         floating: Boolean,
         icon: IconValueProp,
         inline: Boolean,
-        label: { type: String, default: '$vuetify.badge' },
+        label: { type: String, default: '$ui.badge' },
         max: [Number, String],
         modelValue: { type: Boolean, default: true },
         offsetX: [Number, String],

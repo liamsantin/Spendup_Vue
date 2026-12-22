@@ -1,7 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
-import { createVuetify } from 'vuetify';
 import { createTestPinia } from '@/test/pinia';
 import type { Family, FamilyMember } from '@/features/family/types';
 
@@ -65,7 +64,6 @@ describe('FamilyOverview — échanges', () => {
     it('affiche la pastille d’un membre et ouvre son fil', async () => {
         const wrapper = mount(FamilyOverview, {
             global: {
-                plugins: [createVuetify()],
                 stubs: {
                     FamilySharedResources: true,
                     FamilyInvitePanel: true,

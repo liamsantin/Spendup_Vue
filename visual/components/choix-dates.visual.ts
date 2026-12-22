@@ -18,9 +18,9 @@ import {
  * AppColorPicker (section `src/views/dev/visual-bench/sections/ChoixDatesBench.vue`).
  *
  * - Survol des cases, interrupteurs et boutons radio : forcé (protocole de Chromium) sur `.v-selection-control__input`,
- *   cible de la règle `:hover::before` de Vuetify. Champs date et couleur : vrai survol de la souris (l'icône « Vider »
- *   d'un champ apparaît sur un état posé par Vuetify en JavaScript, pas sur `:hover`).
- * - Focus clavier : Vuetify pose `v-selection-control--focus-visible` (et `v-field--focused`) en JavaScript à
+ *   cible de la règle `:hover::before` du composant. Champs date et couleur : vrai survol de la souris (l'icône « Vider »
+ *   d'un champ apparaît sur un état posé par le composant en JavaScript, pas sur `:hover`).
+ * - Focus clavier : le composant pose `v-selection-control--focus-visible` (et `v-field--focused`) en JavaScript à
  *   l'événement `focus` ; le focus est donc réellement amené au clavier (Maj+Tab puis Tab), forcer `:focus` ne suffit pas.
  * - États ouverts (calendrier, panneau de couleur) : contenu téléporté dans `body`, capture de la page. La section
  *   défile dans `<main>` comme les pages de l'application (voir `scrollLikeApp`), et le cas est amené en haut de
@@ -30,12 +30,12 @@ import {
 
 const SECTION = 'ChoixDatesBench';
 
-/** Cercle (ou piste) d'un contrôle de sélection : cible du survol Vuetify. */
+/** Cercle (ou piste) d'un contrôle de sélection : cible du survol. */
 function controlInput(page: Page, id: string, index = 0): Locator {
     return benchStage(page, id).locator('.v-selection-control__input').nth(index);
 }
 
-/** Surcouche ouverte (menu de Vuetify). */
+/** Surcouche ouverte (menu). */
 function openOverlay(page: Page): Locator {
     return page.locator('.v-overlay--active .v-overlay__content');
 }
@@ -57,7 +57,7 @@ async function rippleDone(page: Page): Promise<void> {
     await expect(page.locator('.v-ripple__animation')).toHaveCount(0);
 }
 
-/** Focus amené au clavier (Maj+Tab puis Tab) : `:focus-visible` et les classes de focus de Vuetify. */
+/** Focus amené au clavier (Maj+Tab puis Tab) : `:focus-visible` et les classes de focus du composant. */
 async function keyboardFocus(page: Page, target: Locator): Promise<void> {
     await target.focus();
     await page.keyboard.press('Shift+Tab');

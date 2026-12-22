@@ -1,10 +1,9 @@
 /**
- * Icônes des composants (sortie de Vuetify, phase 1.5) : tracés `mdi` (Material Design Icons, licence Apache 2.0)
+ * Icônes des composants : tracés `mdi` (Material Design Icons, licence Apache 2.0)
  * repris tels quels de `vuetify/iconsets/mdi-svg` (Vuetify 3.12.8), pour les seules icônes que les composants
- * utilisés appellent (`$dropdown`, `$checkboxOn`…) ou que l'application cite. Format Vuetify : `svg:` + tracé 24×24.
+ * utilisés appellent (`$dropdown`, `$checkboxOn`…) ou que l'application cite. Format : `svg:` + tracé 24×24.
  *
- * Branchées sur Vuetify (`plugins/vuetify.ts`) à la place de son jeu complet ; les composants maison les reprendront.
- * Un test vérifie que chaque tracé est celui de Vuetify et qu'aucun alias appelé ne manque.
+ * Un test vérifie qu'aucun alias appelé ne manque.
  */
 export const MDI_ALIASES = {
     // Cases à cocher et boutons radio (VCheckboxBtn, VRadio ; listes à choix multiple de VSelect)
@@ -38,16 +37,5 @@ export const MDI_ALIASES = {
     // Flèches (VDatePickerControls, VSlideGroup des onglets, VWindow)
     prev: 'svg:M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z',
     next: 'svg:M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z',
-    subgroup: 'svg:M7,10L12,15L17,10H7Z',
-    // Sélecteur de dates (VDatePicker : bascule saisie / calendrier)
-    calendar:
-        'svg:M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z',
-    edit: 'svg:M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z'
+    subgroup: 'svg:M7,10L12,15L17,10H7Z'
 } as const;
-
-export type MdiAlias = keyof typeof MDI_ALIASES;
-
-/** Tracé SVG nu (sans le préfixe `svg:`) d'une icône, pour un `<path d>` maison. */
-export function mdiPath(name: MdiAlias): string {
-    return MDI_ALIASES[name].slice('svg:'.length);
-}

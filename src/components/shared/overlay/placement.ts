@@ -7,7 +7,7 @@ import { convertToUnit, parseAnchor } from '@/components/shared/kit/styling';
 import type { OverlayTarget } from './activator';
 
 /**
- * Placement des surcouches (sortie de Vuetify, phase 5) : reprise de `locationStrategies`, `util/anchor` et `util/point`
+ * Placement des surcouches : reprise de `locationStrategies`, `util/anchor` et `util/point`
  * de Vuetify 3.12.8 (licence MIT), même algorithme pour se poser au même pixel.
  * - `static` (dialogues) : placé par le CSS.
  * - `connected` (menus, infobulles) : contre l'élément qui ouvre (`location`, `origin`, `offset`), retourné puis décalé

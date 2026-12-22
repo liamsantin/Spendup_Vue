@@ -1,7 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
-import { createVuetify } from 'vuetify';
 import { createTestPinia } from '@/test/pinia';
 import { demoDb, resetDemoDb } from '@/features/demo/db';
 import { clearDemoSession, markDemoSession } from '@/features/demo/session';
@@ -19,7 +18,6 @@ vi.mock('vue-i18n', async (importOriginal) => ({
 const { default: AppLegacyPage } = await import('@/views/app/planning/dossier-proches/AppLegacyPage.vue');
 const { default: LegacyItemEditorModal } = await import('@/features/legacy/components/modals/LegacyItemEditorModal.vue');
 
-const vuetify = createVuetify();
 const stubs = {
     AppPageShell: { template: '<div class="shell"><slot /></div>' },
     AppModalBase: { template: '<div class="modal"><slot /><slot name="footer" :close="() => {}" /></div>' },
@@ -32,7 +30,7 @@ const stubs = {
 
 /** Page montée, dossier chargé et entités du compte lues (le moteur de la démo se charge à la demande). */
 async function mountPage() {
-    const wrapper = mount(AppLegacyPage, { global: { plugins: [vuetify], stubs } });
+    const wrapper = mount(AppLegacyPage, { global: { stubs } });
     await vi.waitFor(
         () => {
             const store = useLegacyStore();
@@ -175,7 +173,7 @@ describe('éditeur d’élément, lien', () => {
 
         const wrapper = mount(LegacyItemEditorModal, {
             props: { modelValue: true, section: item.section, item },
-            global: { plugins: [vuetify], stubs }
+            global: { stubs }
         });
         await flushPromises();
         expect(wrapper.text()).toContain('legacyPage.link.linkedTo');

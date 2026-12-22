@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Liste virtualisée (`v-virtual-scroll`), maison (sortie de Vuetify, faite en phase 4 car la liste de choix et
+ * Liste virtualisée (`v-virtual-scroll`), maison (aussi employée par la liste de choix et
  * l'autocomplétion l'emploient) : reprise de `VVirtualScroll` de Vuetify 3.12.8 (licence MIT). Seuls les éléments
- * visibles sont rendus. Usages : docs/components/vuetify-wrappers.md.
+ * visibles sont rendus. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VVirtualScroll/VVirtualScroll.css';
+import '@/scss/components/virtual-scroll.css';
 import { defineComponent, Fragment, getCurrentInstance, h, mergeProps, onMounted, onScopeDispose, toRef, watch, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { useResizeObserver, useToggleScope } from '@/components/shared/kit/observers';

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * Banc visuel (build de test `--mode visual`, jamais déployé) : galerie des composants pour la sortie
- * de Vuetify. Une section par famille (`./sections/<Famille>Bench.vue`), ouverte par `/banc-visuel/<Famille>Bench`.
+ * Banc visuel (build de test `--mode visual`, jamais déployé) : galerie des composants partagés, dans tous leurs états.
+ * Une section par famille (`./sections/<Famille>Bench.vue`), ouverte par `/banc-visuel/<Famille>Bench`.
  * Paramètres : `?theme=DARK_BLUE_THEME` (12 thèmes, défaut BLUE_THEME), `?lang=de-CH` (défaut fr).
  * Voir docs/runbooks/visual-bench.md.
  */

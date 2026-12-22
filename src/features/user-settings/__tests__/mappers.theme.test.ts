@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAppSettingsStore } from '@/app/stores/app-settings-store';
-import { applyUserSettingsToRuntime, resolveDarkMode, resolveVuetifyTheme } from '@/features/user-settings/mappers';
+import { applyUserSettingsToRuntime, resolveDarkMode, resolveThemeName } from '@/features/user-settings/mappers';
 import { USER_SETTINGS_DEFAULTS } from '@/features/user-settings/types';
 import { createTestPinia } from '@/test/pinia';
 
@@ -24,14 +24,14 @@ describe('themeActive', () => {
         expect(resolveDarkMode('system', false)).toBe(false);
     });
 
-    it('resolveVuetifyTheme : couleur du catalogue, sinon famille courante dans la bonne variante', () => {
+    it('resolveThemeName : couleur du catalogue, sinon famille courante dans la bonne variante', () => {
         const s = { ...USER_SETTINGS_DEFAULTS, themeColor: '#763ebd', themeDarkColor: '#0074BA' };
-        expect(resolveVuetifyTheme(s, false, 'BLUE_THEME')).toBe('PURPLE_THEME');
-        expect(resolveVuetifyTheme(s, true, 'BLUE_THEME')).toBe('DARK_AQUA_THEME');
+        expect(resolveThemeName(s, false, 'BLUE_THEME')).toBe('PURPLE_THEME');
+        expect(resolveThemeName(s, true, 'BLUE_THEME')).toBe('DARK_AQUA_THEME');
 
         const unknown = { ...USER_SETTINGS_DEFAULTS, themeColor: '#123456', themeDarkColor: '#123456' };
-        expect(resolveVuetifyTheme(unknown, true, 'GREEN_THEME')).toBe('DARK_GREEN_THEME');
-        expect(resolveVuetifyTheme(unknown, false, 'DARK_GREEN_THEME')).toBe('GREEN_THEME');
+        expect(resolveThemeName(unknown, true, 'GREEN_THEME')).toBe('DARK_GREEN_THEME');
+        expect(resolveThemeName(unknown, false, 'DARK_GREEN_THEME')).toBe('GREEN_THEME');
     });
 
     it('applyUserSettingsToRuntime passe en sombre selon le réglage', () => {

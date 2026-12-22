@@ -2,7 +2,7 @@ import { defineComponent, toRefs, type PropType } from 'vue';
 import { provideDefaults, type DefaultsOptions } from './defaults';
 
 /**
- * Fournisseur de défauts interne aux composants maison (sortie de Vuetify, phase 3) : reprise de `VDefaultsProvider`
+ * Fournisseur de défauts interne aux composants maison : reprise de `VDefaultsProvider`
  * de Vuetify 3.12.8 (licence MIT), sans élément rendu. Sert aux composants qui l'emploient dans leur rendu (avatar,
  * bouton, carte…).
  */

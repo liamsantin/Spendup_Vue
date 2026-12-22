@@ -1,7 +1,7 @@
 import type { DirectiveBinding, ObjectDirective } from 'vue';
 
 /**
- * Directive « clic à côté » (sortie de Vuetify, phase 5) : reprise de `v-click-outside` de Vuetify 3.12.8 (licence MIT),
+ * Directive « clic à côté » : reprise de `v-click-outside` de Vuetify 3.12.8 (licence MIT),
  * sans la prise en charge du Shadow DOM (inutilisé ici). L'appui et le relâchement doivent tous deux être dehors.
  */
 export interface ClickOutsideValue {

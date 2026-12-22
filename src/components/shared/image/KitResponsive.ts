@@ -3,7 +3,7 @@ import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps, dimensionProps, useDimension } from '@/components/shared/kit/styling';
 
 /**
- * Boîte à proportions interne de l'image maison (sortie de Vuetify, phase 3) : reprise de `VResponsive` de Vuetify
+ * Boîte à proportions interne de l'image maison : reprise de `VResponsive` de Vuetify
  * 3.12.8 (licence MIT). Styles : `VResponsive.css`, chargé par `AppImage`.
  */
 

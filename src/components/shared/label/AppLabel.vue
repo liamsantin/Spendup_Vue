@@ -1,9 +1,9 @@
 <script lang="ts">
 /**
- * Libellé (`v-label`), maison (sortie de Vuetify, phase 3) : reprise de `VLabel` de Vuetify 3.12.8 (licence MIT),
- * même balise `<label>` et mêmes classes. Usages : docs/components/vuetify-wrappers.md.
+ * Libellé (`v-label`), maison : reprise de `VLabel` de Vuetify 3.12.8 (licence MIT),
+ * même balise `<label>` et mêmes classes. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VLabel/VLabel.css';
+import '@/scss/components/label.css';
 import { defineComponent, h, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps } from '@/components/shared/kit/styling';

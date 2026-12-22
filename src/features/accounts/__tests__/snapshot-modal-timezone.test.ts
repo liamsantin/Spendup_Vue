@@ -1,7 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
-import { createVuetify } from 'vuetify';
 import { createTestPinia } from '@/test/pinia';
 import { USER_SETTINGS_DEFAULTS } from '@/features/user-settings/types';
 import type { AccountBalanceSnapshot } from '@/features/accounts/types';
@@ -18,8 +17,6 @@ vi.mock('@/features/user-settings/mappers', async (importOriginal) => ({
 const { default: AccountSnapshotAddModal } = await import('@/features/accounts/components/modals/AccountSnapshotAddModal.vue');
 const { useAccountsStore } = await import('@/features/accounts/stores/accounts-store');
 const { useUserSettingsStore } = await import('@/features/user-settings/stores/user-settings-store');
-
-const vuetify = createVuetify();
 
 const FormStub = { name: 'AccountSnapshotForm', props: ['form', 'balanceError'], template: '<div />' };
 const stubs = {
@@ -49,7 +46,7 @@ function snapshot(snapshotAt: string): AccountBalanceSnapshot {
 async function openModal(existing: AccountBalanceSnapshot | null = null) {
     const wrapper = mount(AccountSnapshotAddModal, {
         props: { modelValue: false, accountPublicId: 'A1', snapshot: existing },
-        global: { plugins: [vuetify], stubs }
+        global: { stubs }
     });
     await wrapper.setProps({ modelValue: true });
     await flushPromises();

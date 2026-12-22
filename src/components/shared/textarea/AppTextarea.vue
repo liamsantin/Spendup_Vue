@@ -1,11 +1,11 @@
 <script lang="ts">
 /**
- * Zone de texte (`v-textarea`), maison (sortie de Vuetify, phase 4) : reprise de `VTextarea` de Vuetify 3.12.8 (licence
+ * Zone de texte (`v-textarea`), maison : reprise de `VTextarea` de Vuetify 3.12.8 (licence
  * MIT), mêmes classes, hauteur automatique, compteur, messages et validation. Usages :
- * docs/components/vuetify-wrappers.md.
+ * docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VTextarea/VTextarea.css';
-import 'vuetify/lib/components/VTextField/VTextField.css';
+import '@/scss/components/textarea.css';
+import '@/scss/components/text-field.css';
 import KitCounter from '@/components/shared/input/KitCounter';
 import KitField, { KIT_FIELD_KEYS, kitFieldProps } from '@/components/shared/input/KitField';
 import KitInput, { KIT_INPUT_KEYS, kitInputProps } from '@/components/shared/input/KitInput';

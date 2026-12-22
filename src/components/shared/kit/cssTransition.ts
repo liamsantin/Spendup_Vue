@@ -1,7 +1,7 @@
 import { defineComponent, h, Transition, TransitionGroup } from 'vue';
 
 /**
- * Transitions CSS des composants maison (sortie de Vuetify, phase 4) : reprise de `createCssTransition` de Vuetify 3.12.8
+ * Transitions CSS des composants maison : reprise de `createCssTransition` de Vuetify 3.12.8
  * (licence MIT). Le nom donne les classes (`slide-y-transition-*`…), chargées avec les styles de base.
  */
 

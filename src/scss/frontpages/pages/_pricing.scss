@@ -127,7 +127,7 @@ $red: #d0021b;
         font-size: 14px;
     }
 
-    // `block` de Vuetify impose flex: 1 0 auto : le bouton s’étirait dans la colonne
+    // `block` impose flex: 1 0 auto : le bouton s’étirait dans la colonne
     &__cta {
         flex: 0 0 auto !important;
     }

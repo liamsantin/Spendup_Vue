@@ -3,7 +3,7 @@ import { clamp, useToggleScope } from '@/components/shared/kit/observers';
 import { useVelocity, type TouchDirection } from '@/components/shared/kit/touch';
 
 /**
- * Tiroir de navigation tiré au doigt depuis le bord de l'écran (sortie de Vuetify, phase 6) : reprise de `useTouch` de
+ * Tiroir de navigation tiré au doigt depuis le bord de l'écran : reprise de `useTouch` de
  * `VNavigationDrawer` (Vuetify 3.12.8, licence MIT).
  */
 type Side = 'left' | 'right' | 'top' | 'bottom';

@@ -1,12 +1,12 @@
-import { inject, shallowRef, watch, type Ref } from 'vue';
-import { LOCALE_KEY } from '@/components/shared/kit/theme';
+import { computed, type Ref } from 'vue';
+import { useLocale } from '@/components/shared/kit/theme';
+import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 /**
- * Dates du calendrier (sortie de Vuetify, phase 6) : reprise de l'adaptateur de dates de Vuetify 3.12.8 (licence MIT),
+ * Dates du calendrier : reprise de l'adaptateur de dates de Vuetify 3.12.8 (licence MIT),
  * réduit à ce que le calendrier appelle. Jours calendaires à l'heure locale. Les textes viennent de
- * `utils/helpers/calendar-formats`, dans la locale de format des réglages (`applyVuetifyDateLocale`).
+ * `utils/helpers/calendar-formats`.
  */
-const DATE_OPTIONS_KEY = Symbol.for('vuetify:date-options');
 const ISO_DAY = /^([12]\d{3}-([1-9]|0[1-9]|1[0-2])-([1-9]|0[1-9]|[12]\d|3[01]))$/;
 
 /** Jour (`AAAA-MM-JJ`, lu à l'heure locale), date, ou aujourd'hui sans valeur ; `null` si la valeur est illisible. */
@@ -49,15 +49,8 @@ export function monthDays(month: Date, firstDayOfWeek: number): Date[] {
     return Array.from({ length: 6 * 7 }, (_, index) => addDays(start, index));
 }
 
-/** Locale de format du calendrier : celle associée à la langue courante, sinon la langue elle-même. */
+/** Locale de format du calendrier : région des réglages (`fr-CH`, `en-GB`…), dans la langue du plus proche `AppLocaleProvider`. */
 export function useCalendarLocale(): Readonly<Ref<string>> {
-    const options = inject<{ locale: Record<string, string | undefined> } | null>(DATE_OPTIONS_KEY, null);
-    const language = inject<{ current: Ref<string> } | null>(LOCALE_KEY, null);
-    if (!options || !language) throw new Error('[App] Réglages de dates introuvables (Vuetify non installé)');
-    const localeOf = (current: string): string => options.locale[current] ?? current;
-    const locale = shallowRef(localeOf(language.current.value));
-    watch(language.current, (current) => {
-        locale.value = localeOf(current);
-    });
-    return locale;
+    const { current } = useLocale();
+    return computed(() => resolveFormatLocale(current.value));
 }

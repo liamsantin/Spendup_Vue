@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Surface (`v-sheet`), maison (sortie de Vuetify, phase 3) : reprise de `VSheet` de Vuetify 3.12.8 (licence MIT),
+ * Surface (`v-sheet`), maison : reprise de `VSheet` de Vuetify 3.12.8 (licence MIT),
  * mêmes classes (thème, couleur, bordure, élévation, position, arrondi) et styles. Usages :
- * docs/components/vuetify-wrappers.md.
+ * docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VSheet/VSheet.css';
+import '@/scss/components/sheet.css';
 import { defineComponent, h, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import {

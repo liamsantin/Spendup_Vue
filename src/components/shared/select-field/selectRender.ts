@@ -17,7 +17,7 @@ import type { ListItem } from './listItems';
 import type { ListRef, VirtualScrollRef } from './selectBehavior';
 
 /**
- * Rendus communs de la liste de choix et de l'autocomplétion (sortie de Vuetify, phase 4) : contenu du menu, valeurs
+ * Rendus communs de la liste de choix et de l'autocomplétion : contenu du menu, valeurs
  * choisies (texte ou puces) et flèche du champ. Reprise de `VSelect` et `VAutocomplete` de Vuetify 3.12.8 (licence MIT),
  * dont le rendu ne diffère que par le nom des classes (`name`).
  */

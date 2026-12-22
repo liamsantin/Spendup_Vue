@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Colonne de grille (`v-col`), maison (sortie de Vuetify, phase 3) : reprise de `VCol` de Vuetify 3.12.8
+ * Colonne de grille (`v-col`), maison : reprise de `VCol` de Vuetify 3.12.8
  * (licence MIT), mêmes classes (`v-col-*`, `offset-*`, `order-*` par point de rupture). Usages :
- * docs/components/vuetify-wrappers.md.
+ * docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VGrid/VGrid.css';
+import '@/scss/components/grid.css';
 import { computed, defineComponent, h, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps } from '@/components/shared/kit/styling';

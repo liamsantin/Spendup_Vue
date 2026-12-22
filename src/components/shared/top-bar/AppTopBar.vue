@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Barre du haut (`v-app-bar`), maison (sortie de Vuetify, phase 6) : reprise de `VAppBar` de Vuetify 3.12.8 (licence
+ * Barre du haut (`v-app-bar`), maison : reprise de `VAppBar` de Vuetify 3.12.8 (licence
  * MIT), une `AppToolbar` placée par la mise en page. Non repris, faute d'usage : `scroll-behavior` (se cacher ou changer
- * au défilement ; l'en-tête du site gère le sien). Usages : docs/components/vuetify-wrappers.md.
+ * au défilement ; l'en-tête du site gère le sien). Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VAppBar/VAppBar.css';
+import '@/scss/components/top-bar.css';
 import { computed, defineComponent, h, mergeProps, ref, shallowRef, toRef, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { filterProps, forwardedKeys, omit } from '@/components/shared/kit/inputHelpers';

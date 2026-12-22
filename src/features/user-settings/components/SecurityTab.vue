@@ -140,7 +140,7 @@ defineExpose({
     overflow-x: hidden;
 }
 
-/* Les sections s’enchaînent sur leurs filets 2 px ; pas de grille Vuetify. */
+/* Les sections s’enchaînent sur leurs filets 2 px ; pas de grille. */
 .security-tab__sections {
     display: flex;
     flex-direction: column;

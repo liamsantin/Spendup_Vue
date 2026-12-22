@@ -17,7 +17,7 @@ const PNG = Buffer.from(
     'base64'
 );
 
-/** Racine Vuetify du champ (porte le gestionnaire d'ouverture du calendrier). */
+/** Racine du champ (porte le gestionnaire d'ouverture du calendrier). */
 const FIELD_ROOT = 'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-input ")][1]';
 
 async function closeDialog(dialog: Locator, button = 'Annuler'): Promise<void> {

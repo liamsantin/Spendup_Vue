@@ -168,7 +168,7 @@ test.describe('Banc — listes', () => {
             await releaseInput();
         }
 
-        // v-select / v-autocomplete : survol (CSS) du champ ; le focus Vuetify est une classe posée par JS (test suivant).
+        // v-select / v-autocomplete : survol (CSS) du champ ; le focus est une classe posée par JS (test suivant).
         for (const id of [
             'v-select--puces-vide',
             'v-select--puces-une',
@@ -227,7 +227,7 @@ test.describe('Banc — listes', () => {
         ]);
     });
 
-    test('focus réel : champs Vuetify (classe de focus posée par JS), AppSelect refermé par Échap', async ({ page }) => {
+    test('focus réel : champs (classe de focus posée par JS), AppSelect refermé par Échap', async ({ page }) => {
         await openBench(page, SECTION);
         for (const id of [
             'v-select--puces-vide',

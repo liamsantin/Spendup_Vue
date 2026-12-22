@@ -1,0 +1,12 @@
+/* Repris de `VVirtualScroll.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
+
+.v-virtual-scroll {
+    display: block;
+    flex: 1 1 auto;
+    max-width: 100%;
+    overflow: auto;
+    position: relative;
+}
+.v-virtual-scroll__container {
+    display: block;
+}

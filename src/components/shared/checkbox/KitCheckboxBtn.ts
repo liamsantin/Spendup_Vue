@@ -9,7 +9,7 @@ import { filterProps, forwardedKeys, omit } from '@/components/shared/kit/inputH
 import { useProxiedModel } from '@/components/shared/kit/observers';
 
 /**
- * Case à cocher sans cadre de champ (`v-checkbox-btn`), pièce interne maison (sortie de Vuetify, phase 4) : reprise de
+ * Case à cocher sans cadre de champ (`v-checkbox-btn`), pièce interne maison : reprise de
  * `VCheckboxBtn` de Vuetify 3.12.8 (licence MIT), état mixte compris.
  */
 export const checkboxBtnProps = {

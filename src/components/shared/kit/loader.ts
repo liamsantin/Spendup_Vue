@@ -2,7 +2,7 @@ import { h, toRef, type FunctionalComponent } from 'vue';
 import AppProgressLinear from '@/components/shared/progress/AppProgressLinear.vue';
 
 /**
- * Chargement des composants maison (sortie de Vuetify, phase 3) : reprise de `makeLoaderProps`, `useLoader` et
+ * Chargement des composants maison : reprise de `makeLoaderProps`, `useLoader` et
  * `LoaderSlot` de Vuetify 3.12.8 (licence MIT). La barre est la barre de progression maison (même rendu).
  */
 

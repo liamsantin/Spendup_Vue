@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VSelectionControl/VSelectionControl.css';
+import '@/scss/components/selection-control.css';
 import AppIcon from '@/components/shared/icon/AppIcon.vue';
 import AppLabel from '@/components/shared/label/AppLabel.vue';
 import { SELECTION_CONTROL_GROUP_KEY, selectionControlGroupProps, type SelectionControlGroupProvide } from './KitSelectionControlGroup';
@@ -11,7 +11,7 @@ import { useProxiedModel } from '@/components/shared/kit/observers';
 import { componentProps, useBackgroundColor, useDensity, useTextColor } from '@/components/shared/kit/styling';
 
 /**
- * Case, bouton radio ou interrupteur seul (`v-selection-control`), pièce interne maison (sortie de Vuetify, phase 4) :
+ * Case, bouton radio ou interrupteur seul (`v-selection-control`), pièce interne maison :
  * reprise de `VSelectionControl` de Vuetify 3.12.8 (licence MIT) — valeurs vraie et fausse, sélection multiple, icône,
  * onde, libellé, élément `<input>` natif.
  */

@@ -1,15 +1,9 @@
 import type { Directive, DirectiveBinding } from 'vue';
-// Feuille de l'onde de Vuetify, chargée comme le faisait sa directive (même place dans la cascade) ; une copie maison
-// la remplacera au retrait de Vuetify (phase 7).
-import 'vuetify/lib/directives/ripple/VRipple.css';
+import '@/scss/components/ripple.css';
 
 /**
- * Onde au clic (sortie de Vuetify, phase 3) : reprise de la directive `v-ripple` de Vuetify 3.12.8 (licence MIT),
+ * Onde au clic : reprise de la directive `v-ripple` de Vuetify 3.12.8 (licence MIT),
  * mêmes éléments (`.v-ripple__container`, `.v-ripple__animation`), mêmes calculs et mêmes délais.
- *
- * Écart connu pendant la cohabitation : Vuetify marque l'événement d'un symbole privé pour qu'une seule onde parte
- * quand deux éléments à onde sont imbriqués ; un composant maison dans un composant de Vuetify (ou l'inverse) fait
- * donc partir les deux ondes. Aucun cas de ce genre dans l'application (relevé de la phase 3).
  */
 
 interface RippleState {

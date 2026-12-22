@@ -2,7 +2,7 @@ import { computed, getCurrentInstance, reactive, resolveDynamicComponent, toRef,
 import type { RouteLocationRaw, RouterLink } from 'vue-router';
 
 /**
- * Liens des composants maison (sortie de Vuetify, phase 3) : reprise de `useLink` et des props `href`, `to`, `replace`,
+ * Liens des composants maison : reprise de `useLink` et des props `href`, `to`, `replace`,
  * `exact` de Vuetify 3.12.8 (licence MIT). Même rendu : `<a href>` pour `href` et `to`, `aria-current="page"` sur le
  * lien actif, navigation du routeur au clic.
  */

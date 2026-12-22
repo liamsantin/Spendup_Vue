@@ -1,12 +1,11 @@
 import { inject, provide, shallowRef, useId, type Ref } from 'vue';
 
 /**
- * Contexte de liste des composants maison (sortie de Vuetify, phase 3) : reprise de `createList` / `useList` de
- * Vuetify 3.12.8 (licence MIT), même clé d'injection (`Symbol.for('vuetify:list')`), donc partagé avec les listes de
- * Vuetify.
+ * Contexte de liste des composants maison : reprise de `createList` / `useList` de
+ * Vuetify 3.12.8 (licence MIT).
  */
 
-export const LIST_KEY = Symbol.for('vuetify:list');
+export const LIST_KEY = Symbol.for('app:list');
 
 export interface ListContext {
     filterable: boolean;
@@ -54,7 +53,7 @@ export function useList(): ListContext | null {
     return inject<ListContext | null>(LIST_KEY, null);
 }
 
-// --- Focus (utilitaires de Vuetify) -----------------------------------------------------------------------------------
+// --- Focus --------------------------------------------------------------------------------------------------------
 
 export function focusableChildren(el: Element, filterByTabIndex = true): HTMLElement[] {
     const targets = [

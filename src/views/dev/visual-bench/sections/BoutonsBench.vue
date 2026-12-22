@@ -5,7 +5,7 @@
  *
  * Mêmes props et classes que dans l'application (relevées dans `src`), dans leurs contextes réels, reproduits par une
  * enveloppe de classes globales (les règles qui retouchent ces composants en dépendent) :
- * - aucun contexte : rendu Vuetify seul + SCSS globaux (`_VButtons.scss` : majuscule initiale, arrondi 7 px ;
+ * - aucun contexte : rendu du composant seul + SCSS globaux (`_VButtons.scss` : majuscule initiale, arrondi 7 px ;
  *   `_a11y.scss` : `.v-btn.bg-primary` sur `--blue-btn`) — pages d'erreur, de maintenance, connexion ;
  * - `.front-wraper` : site public (`_swiss.scss` : boutons rectangulaires, puces en étiquette à carré rouge) ;
  *   `.front-wraper.auth-shell` : authentification. Pages toujours en BLUE_THEME (BlankLayout) : leurs captures sombres
@@ -22,7 +22,7 @@ defineOptions({ name: 'BoutonsBench' });
 import { reactive } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ArrowRightIcon, BellRingingIcon, Menu2Icon, XIcon } from 'vue-tabler-icons';
-import { useVuetifyText } from '@/components/shared/locale-provider/useVuetifyText';
+import { useUiText } from '@/components/shared/locale-provider/useUiText';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppBreadcrumb from '@/components/shared/breadcrumb/AppBreadcrumb.vue';
 import AppChip from '@/components/shared/chip/AppChip.vue';
@@ -41,7 +41,7 @@ import AppProgressLinear from '@/components/shared/progress/AppProgressLinear.vu
 import AppSpacer from '@/components/shared/spacer/AppSpacer.vue';
 
 const { t } = useI18n();
-const vuetifyT = useVuetifyText();
+const uiText = useUiText();
 
 /* ── journaux : événements émis par chaque cas interactif, dans l'ordre ── */
 
@@ -146,7 +146,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
         </div>
     </BenchCase>
 
-    <!-- ── v-btn, rendu Vuetify seul (pages d'erreur et de maintenance, connexion, cartes de forfaits) ── -->
+    <!-- ── v-btn, rendu du composant seul (pages d'erreur et de maintenance, connexion, cartes de forfaits) ── -->
     <BenchCase id="btn--primaire" :value="{ evenements: journal['btn--primaire'] }">
         <AppButton color="primary" @click="noter('btn--primaire', 'click')">Enregistrer</AppButton>
     </BenchCase>
@@ -331,7 +331,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
                 <div class="d-flex align-center">
                     <AppButton
                         icon="$prev"
-                        :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousMonth')"
+                        :aria-label="uiText('$ui.datePicker.ariaLabel.previousMonth')"
                         @click="noter('btn--date-controles', 'mois-precedent')"
                     />
                     <AppButton
@@ -339,12 +339,12 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
                         rounded
                         append-icon="$subgroup"
                         text="déc."
-                        :aria-label="`${vuetifyT('$vuetify.datePicker.ariaLabel.selectMonth')}, déc.`"
+                        :aria-label="`${uiText('$ui.datePicker.ariaLabel.selectMonth')}, déc.`"
                         @click="noter('btn--date-controles', 'mois')"
                     />
                     <AppButton
                         icon="$next"
-                        :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextMonth')"
+                        :aria-label="uiText('$ui.datePicker.ariaLabel.nextMonth')"
                         @click="noter('btn--date-controles', 'mois-suivant')"
                     />
                 </div>
@@ -352,7 +352,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
                 <div class="d-flex align-center">
                     <AppButton
                         icon="$prev"
-                        :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousYear')"
+                        :aria-label="uiText('$ui.datePicker.ariaLabel.previousYear')"
                         @click="noter('btn--date-controles', 'annee-precedente')"
                     />
                     <AppButton
@@ -360,13 +360,13 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
                         rounded
                         append-icon="$subgroup"
                         text="2026"
-                        :aria-label="`${vuetifyT('$vuetify.datePicker.ariaLabel.selectYear')}, 2026`"
+                        :aria-label="`${uiText('$ui.datePicker.ariaLabel.selectYear')}, 2026`"
                         @click="noter('btn--date-controles', 'annee')"
                     />
                     <AppButton
                         icon="$next"
                         disabled
-                        :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextYear')"
+                        :aria-label="uiText('$ui.datePicker.ariaLabel.nextYear')"
                         @click="noter('btn--date-controles', 'annee-suivante')"
                     />
                 </div>

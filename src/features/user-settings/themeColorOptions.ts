@@ -1,4 +1,4 @@
-/** Couleurs prédéfinies alignées sur les thèmes Vuetify Spend.Up. */
+/** Couleurs prédéfinies alignées sur les thèmes Spend.Up. */
 export type ThemeColorOption = {
     id: string;
     hex: string;
@@ -23,7 +23,7 @@ export const NIGHT_THEME_COLORS: ThemeColorOption[] = [
     { id: 'dark-orange', hex: '#FA896B', bg: 'themeDarkOrange' }
 ];
 
-/** Map hex → thème Vuetify pour sync runtime (optionnel). */
+/** Map hex → thème pour sync runtime (optionnel). */
 export const HEX_TO_LIGHT_THEME: Record<string, string> = {
     '#5D87FF': 'BLUE_THEME',
     '#0074BA': 'AQUA_THEME',

@@ -4,7 +4,7 @@ import { convertToUnit } from '@/components/shared/kit/styling';
 import type { OverlayTarget } from './activator';
 
 /**
- * Défilement de la page sous une surcouche ouverte (sortie de Vuetify, phase 5) : reprise de `scrollStrategies` et
+ * Défilement de la page sous une surcouche ouverte : reprise de `scrollStrategies` et
  * `requestNewFrame` de Vuetify 3.12.8 (licence MIT).
  * - `block` (dialogues) : la page ne défile plus ; sa position est gardée puis rendue.
  * - `reposition` (menus, infobulles) : la surcouche suit l'élément qui l'ouvre.

@@ -1,7 +1,7 @@
 import { clamp, PREFERS_REDUCED_MOTION } from './observers';
 
 /**
- * Défilement animé d'un conteneur (sortie de Vuetify, phase 6) : reprise de `composables/goto` de Vuetify 3.12.8
+ * Défilement animé d'un conteneur : reprise de `composables/goto` de Vuetify 3.12.8
  * (licence MIT), réduite à la barre d'onglets : 200 ms, courbe `easeOutQuart`, saut direct si l'appareil demande moins
  * d'animations.
  */

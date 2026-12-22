@@ -5,15 +5,15 @@ import { benchOutput, benchStage, expect, openBench, test } from '../support/ben
  * Caractérisation des champs texte (v-text-field, v-textarea, v-form, v-label, AppAmountRangeFields,
  * AuthPasswordField, OtpDigitsInput) sur la section `ChampsTexteBench` du banc.
  *
- * Ces tests décrivent ce que fait l'application AUJOURD'HUI (Vuetify), même quand c'est discutable : la version
- * maison doit les faire passer tels quels. Les écarts constatés sont marqués « Constat » et signalés, pas corrigés.
+ * Ces tests décrivent ce que fait l'application, même quand c'est discutable. Les écarts constatés sont marqués
+ * « Constat » : signalés, pas corrigés.
  * Pas de surcouche dans cette famille : ni Échap qui ferme, ni piège ni retour du focus à vérifier.
  */
 
 const SECTION = 'ChampsTexteBench';
 
 /**
- * Classes Vuetify lues par quelques tests (le reste passe par les rôles et noms accessibles).
+ * Classes des composants lues par quelques tests (le reste passe par les rôles et noms accessibles).
  * Elles seront renommées en phase 8 : un seul endroit à mettre à jour.
  */
 const CSS = {
@@ -103,7 +103,7 @@ test.describe('Champs texte — saisie, v-model et événements', () => {
     });
 
     test('focus dans une page, l’authentification ou le site public : contour en couleur primaire', async ({ page }) => {
-        // Constat : Vuetify pose `text-primary` (!important) sur `.v-field__outline` du champ focalisé ; les règles
+        // Constat : le champ pose `text-primary` (!important) sur `.v-field__outline` du champ focalisé ; les règles
         // « focus noir » (`.su-page .v-field--focused .v-field__outline`) et « focus rouge » (`.front-wraper …`) ne
         // s'appliquent jamais.
         const primary = await page
@@ -251,7 +251,7 @@ test.describe('Champs texte — saisie, v-model et événements', () => {
         const id = 'text-field--autofocus';
         const stage = benchStage(page, id);
         await expect(stage.getByRole('textbox')).toHaveCount(0);
-        // L'autofocus de Vuetify attend que le champ soit à l'écran (IntersectionObserver) : la scène est centrée.
+        // L'autofocus attend que le champ soit à l'écran (IntersectionObserver) : la scène est centrée.
         await stage.evaluate((el) => el.scrollIntoView({ block: 'center' }));
         await stage.getByRole('button', { name: 'Afficher le champ' }).click();
         const input = stage.getByRole('textbox', { name: 'Nom du modèle' });
@@ -307,7 +307,7 @@ test.describe('Champs texte — messages, indices et annonces', () => {
         await expect(zone).toHaveAttribute('aria-live', 'polite');
         await expect(zone).toHaveText('Le nom est obligatoire.');
         await expect(input).toHaveAttribute('required', '');
-        // Constat : Vuetify ne pose pas aria-invalid sur un champ en erreur.
+        // Constat : un champ en erreur ne porte pas aria-invalid.
         await expect(input).not.toHaveAttribute('aria-invalid');
     });
 

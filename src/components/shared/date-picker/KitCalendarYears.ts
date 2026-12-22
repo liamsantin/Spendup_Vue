@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VDatePicker/VDatePickerYears.css';
+import '@/scss/components/calendar-years.css';
 import { computed, defineComponent, h, shallowRef, withDirectives, type PropType, type VNodeRef } from 'vue';
 import AppButton from '@/components/shared/button/AppButton.vue';
 import { vIntersect } from '@/components/shared/kit/observers';
@@ -8,7 +8,7 @@ import { formatCalendarDate } from '@/utils/helpers/calendar-formats';
 import { useCalendarLocale } from './dateAdapter';
 
 /**
- * Choix de l'année dans le calendrier (`v-date-picker-years`), maison (sortie de Vuetify, phase 6) : reprise de
+ * Choix de l'année dans le calendrier (`v-date-picker-years`), maison : reprise de
  * `VDatePickerYears` de Vuetify 3.12.8 (licence MIT) : de 100 ans avant à 52 ans après, ou entre les bornes, l'année
  * affichée au centre.
  */

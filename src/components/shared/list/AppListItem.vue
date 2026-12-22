@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Élément de liste (`v-list-item`), maison (sortie de Vuetify, phase 3) : reprise de `VListItem` et
+ * Élément de liste (`v-list-item`), maison : reprise de `VListItem` et
  * `VListItemSubtitle` de Vuetify 3.12.8 (licence MIT), mêmes classes, rôle, sélection / activation dans la liste,
- * lien, média, voiles et onde. Usages : docs/components/vuetify-wrappers.md.
+ * lien, média, voiles et onde. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VList/VListItem.css';
+import '@/scss/components/list-item.css';
 import AppAvatar from '@/components/shared/avatar/AppAvatar.vue';
 import { vRipple } from '@/components/shared/kit/ripple';
 import {
@@ -161,7 +161,7 @@ export default defineComponent({
             variant: props.variant as Variant
         }));
 
-        // Comme Vuetify : l'inscription dans la liste se fait avant le montage, d'où un observateur non immédiat.
+        // L'inscription dans la liste se fait avant le montage, d'où un observateur non immédiat.
         watch(
             () => link.isActive?.value,
             (val) => {
@@ -238,7 +238,7 @@ export default defineComponent({
             list?.updateHasPrepend(hasPrepend);
             if (props.activeColor && !warnedActiveColor && import.meta.env.DEV) {
                 warnedActiveColor = true;
-                console.warn('[App] active-color est obsolète (Vuetify) : utiliser color ou base-color');
+                console.warn('[App] active-color est obsolète : utiliser color ou base-color');
             }
             return withDirectives(
                 h(

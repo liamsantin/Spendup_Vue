@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VDatePicker/VDatePickerMonth.css';
+import '@/scss/components/calendar-days.css';
 import { computed, defineComponent, h, shallowRef, watch, type PropType } from 'vue';
 import AppButton from '@/components/shared/button/AppButton.vue';
 import { useLocale } from '@/components/shared/kit/theme';
@@ -7,7 +7,7 @@ import { formatCalendarDate, weekdayNames } from '@/utils/helpers/calendar-forma
 import { endOfDay, isSameDay, isSameMonth, monthDays, toIsoDay, useCalendarLocale } from './dateAdapter';
 
 /**
- * Jours d'un mois du calendrier (`v-date-picker-month`), maison (sortie de Vuetify, phase 6) : reprise de
+ * Jours d'un mois du calendrier (`v-date-picker-month`), maison : reprise de
  * `VDatePickerMonth` et `useCalendar` de Vuetify 3.12.8 (licence MIT) : 6 semaines, jour choisi, aujourd'hui, bornes,
  * glissement d'un mois à l'autre. Non repris, faute d'usage : choix multiple ou d'une période, numéros de semaine,
  * événements, jours autorisés au cas par cas.
@@ -97,7 +97,7 @@ export default defineComponent({
                                                         ripple: false,
                                                         variant: day.isSelected ? 'flat' : day.isToday ? 'outlined' : 'text',
                                                         'aria-label': t(
-                                                            `$vuetify.datePicker.ariaLabel.${day.isToday ? 'currentDate' : 'selectDate'}`,
+                                                            `$ui.datePicker.ariaLabel.${day.isToday ? 'currentDate' : 'selectDate'}`,
                                                             formatCalendarDate(day.date, 'fullDateWithWeekday', locale.value)
                                                         ),
                                                         'aria-current': day.isToday ? 'date' : undefined,

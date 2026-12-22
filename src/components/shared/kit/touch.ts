@@ -1,7 +1,7 @@
 import type { ObjectDirective } from 'vue';
 
 /**
- * Gestes tactiles (sortie de Vuetify, phase 6) : reprise de la directive `v-touch` et de `useVelocity` de Vuetify 3.12.8
+ * Gestes tactiles : reprise de la directive `v-touch` et de `useVelocity` de Vuetify 3.12.8
  * (licence MIT) — glisser d'un panneau à l'autre, tirer le tiroir de navigation.
  */
 export interface TouchHandlers {
@@ -51,7 +51,7 @@ function createListeners(handlers: TouchHandlers): Listeners {
     };
 }
 
-/** Écouteurs posés au montage, comme Vuetify : `false` ou une valeur absente ne réagit à aucun geste. */
+/** Écouteurs posés au montage : `false` ou une valeur absente ne réagit à aucun geste. */
 export const vTouch: ObjectDirective<HTMLElement, TouchHandlers | false | undefined> = {
     mounted(el, { value }) {
         const listeners = createListeners(value || {});

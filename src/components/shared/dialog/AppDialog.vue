@@ -1,11 +1,11 @@
 <script lang="ts">
 /**
- * Dialogue (`v-dialog`), maison (sortie de Vuetify, phase 5) : reprise de `VDialog` de Vuetify 3.12.8 (licence MIT),
+ * Dialogue (`v-dialog`), maison : reprise de `VDialog` de Vuetify 3.12.8 (licence MIT),
  * focus gardé à l'intérieur puis rendu à l'élément qui l'a ouvert, sur la surcouche maison (`AppOverlay`). Base des
  * modales de l'application (`AppModalBase`, `AppConfirmationModal`), à employer de préférence.
- * Usages : docs/components/vuetify-wrappers.md.
+ * Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VDialog/VDialog.css';
+import '@/scss/components/dialog.css';
 import { defineComponent, h, mergeProps, nextTick, ref, watch } from 'vue';
 import AppOverlay from '@/components/shared/overlay/AppOverlay.vue';
 import { OVERLAY_KEYS } from '@/components/shared/overlay/overlayProps';

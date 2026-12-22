@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Liste de choix (`v-select`), maison (sortie de Vuetify, phase 4) : reprise de `VSelect` de Vuetify 3.12.8 (licence MIT),
+ * Liste de choix (`v-select`), maison : reprise de `VSelect` de Vuetify 3.12.8 (licence MIT),
  * mêmes classes, choix simple ou multiple, puces, recherche par les premières lettres, clavier et validation. Le menu
- * reste `AppMenu` (phase 5). Usages : docs/components/vuetify-wrappers.md.
+ * reste `AppMenu` (phase 5). Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VSelect/VSelect.css';
+import '@/scss/components/select-field.css';
 import {
     camelize,
     computed,

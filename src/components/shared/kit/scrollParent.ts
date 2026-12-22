@@ -1,5 +1,5 @@
 /**
- * Parents qui défilent (sortie de Vuetify, phase 5) : reprise de `util/getScrollParent` de Vuetify 3.12.8 (licence MIT).
+ * Parents qui défilent : reprise de `util/getScrollParent` de Vuetify 3.12.8 (licence MIT).
  * Sert aux surcouches (placement, blocage du défilement) et à la liste virtualisée.
  */
 const isElement = (el: Node | null | undefined): el is HTMLElement => !!el && el.nodeType === Node.ELEMENT_NODE;

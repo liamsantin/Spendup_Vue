@@ -85,7 +85,7 @@ function toggled(id: string, value: boolean): void {
     note(id, `update:modelValue:${value}`);
 }
 
-/** Bouton du banc qui ouvre une surcouche pilotée par `v-model` (sans activateur Vuetify, comme dans l'application). */
+/** Bouton du banc qui ouvre une surcouche pilotée par `v-model` (sans activateur, comme dans l'application). */
 function show(id: string): void {
     note(id, 'declencheur');
     opened[id] = true;

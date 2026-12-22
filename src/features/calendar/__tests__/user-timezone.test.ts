@@ -1,8 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
-import { createVuetify } from 'vuetify';
-import * as components from 'vuetify/components';
 import { createTestPinia } from '@/test/pinia';
 import { USER_SETTINGS_DEFAULTS } from '@/features/user-settings/types';
 
@@ -22,8 +20,6 @@ vi.mock('@/features/calendar/api', () => ({ calendarApi: api }));
 const { useUserSettingsStore } = await import('@/features/user-settings/stores/user-settings-store');
 const { default: DashboardCalendarCard } = await import('@/features/calendar/components/DashboardCalendarCard.vue');
 const { default: AccountSnapshotForm } = await import('@/features/accounts/components/forms/AccountSnapshotForm.vue');
-
-const vuetify = createVuetify({ components });
 
 beforeEach(() => {
     createTestPinia();
@@ -50,7 +46,7 @@ describe('« aujourd’hui » dans le fuseau des réglages, pas celui du navigat
         const form = { balance: 0, snapshotAt: '', note: '' };
         const wrapper = mount(AccountSnapshotForm, {
             props: { form },
-            global: { plugins: [vuetify], stubs: { AppDatePicker: { name: 'AppDatePicker', props: ['max'], template: '<div />' } } }
+            global: { stubs: { AppDatePicker: { name: 'AppDatePicker', props: ['max'], template: '<div />' } } }
         });
         expect(wrapper.findComponent({ name: 'AppDatePicker' }).props('max')).toBe('2026-04-01');
     });

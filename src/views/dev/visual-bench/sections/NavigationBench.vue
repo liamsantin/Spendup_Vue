@@ -4,7 +4,7 @@
  * AppPageBodyScroll, v-app-bar + v-toolbar (en-tête du site public), v-navigation-drawer (temporary, left, 300).
  *
  * - v-tabs / v-tab ne sont utilisés que par AppBaseTabs (mode « pilled » par défaut : indicateur glissant, flèches
- *   maison quand les onglets débordent, density comfortable, sans onde ; sinon presets Vuetify : basic, stacked,
+ *   maison quand les onglets débordent, density comfortable, sans onde ; sinon presets simples : basic, stacked,
  *   center-active, custom-icons, align-center, align-end, icon, disabled, colors). AppBaseTabs n'a aucun usage dans
  *   les pages aujourd'hui (seuls ses types sont repris par AppModalTabs) : chaque preset est montré tel que le code
  *   le rend.
@@ -202,7 +202,7 @@ const liensPublics = ['Fonctionnalités', 'Tarifs', 'À propos', 'Contact'];
         />
     </BenchCase>
 
-    <!-- ══ AppBaseTabs, presets Vuetify (pilled = false) ═══════════════════════════ -->
+    <!-- ══ AppBaseTabs, presets simples (pilled = false) ═══════════════════════════ -->
 
     <BenchCase id="app-base-tabs--basic" :width="480" :value="etat('app-base-tabs--basic')">
         <AppBaseTabs
@@ -231,7 +231,7 @@ const liensPublics = ['Fonctionnalités', 'Tarifs', 'À propos', 'Contact'];
         />
     </BenchCase>
 
-    <!-- custom-icons : flèches Vuetify (show-arrows) quand les onglets débordent, sans panneaux -->
+    <!-- custom-icons : flèches intégrées (show-arrows) quand les onglets débordent, sans panneaux -->
     <BenchCase id="app-base-tabs--custom-icons" :width="320" :value="etat('app-base-tabs--custom-icons')">
         <AppBaseTabs
             :model-value="valeurs['app-base-tabs--custom-icons']"

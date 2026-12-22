@@ -23,10 +23,9 @@ import { eventProp, wrapInArray } from './inputHelpers';
 import { useProxiedModel, useToggleScope } from './observers';
 
 /**
- * Focus, formulaire et validation des champs maison (sortie de Vuetify, phase 4) : reprise des composables `focus`,
- * `form` et `validation` de Vuetify 3.12.8 (licence MIT), sur la même clé d'injection (`Symbol.for('vuetify:form')`) :
- * un champ maison s'inscrit dans un `v-form`, et inversement. Les règles par nom (`labs/rules`) ne sont pas reprises :
- * l'application ne les installe pas.
+ * Focus, formulaire et validation des champs maison : reprise des composables `focus`,
+ * `form` et `validation` de Vuetify 3.12.8 (licence MIT). Les règles par nom (`labs/rules`) ne sont pas reprises,
+ * faute d'usage.
  */
 
 // --- Focus ------------------------------------------------------------------------------------------------------------
@@ -49,7 +48,7 @@ export function useFocus(props: Record<string, unknown>, name: string) {
 
 // --- Formulaire ---------------------------------------------------------------------------------------------------------
 
-export const FORM_KEY = Symbol.for('vuetify:form');
+export const FORM_KEY = Symbol.for('app:form');
 
 export type ValidationResult = string | boolean;
 export type ValidationRule =

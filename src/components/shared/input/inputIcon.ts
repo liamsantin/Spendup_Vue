@@ -27,7 +27,7 @@ export function useInputIcon(props: Record<string, unknown>) {
             e.stopPropagation();
             callEvent(listener, new PointerEvent('click', e as unknown as PointerEventInit));
         }
-        const label = listener ? t(`$vuetify.input.${LOCALE_KEYS[name]}`, props.label ?? '') : undefined;
+        const label = listener ? t(`$ui.input.${LOCALE_KEYS[name]}`, props.label ?? '') : undefined;
         return h(
             AppIcon,
             mergeProps(

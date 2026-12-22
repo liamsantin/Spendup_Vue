@@ -1,4 +1,4 @@
-/* Surcouches Swiss (fenêtres modales, menus, champs Vuetify) — hors .su-page, téléport body. */
+/* Surcouches Swiss (fenêtres modales, menus, champs) — hors .su-page, téléport body. */
 
 .v-overlay:has(.su-modal) .v-overlay__scrim,
 .v-overlay:has(.su-menu) .v-overlay__scrim,
@@ -438,7 +438,7 @@
     color: var(--ink);
 }
 
-/* ── champs Vuetify : carrés, 42 px, bordure fine, focus noir sans halo ── */
+/* ── champs : carrés, 42 px, bordure fine, focus noir sans halo ── */
 .app-modal-base .v-field,
 .su-modal .v-field,
 .su-page .v-field,
@@ -579,7 +579,7 @@
     border-color: var(--ink) !important;
 }
 
-/* ── neutralise les teintes Vuetify dans le chrome ───── */
+/* ── neutralise les teintes des composants dans le chrome ───── */
 .su-page .bg-lightprimary,
 .su-modal .bg-lightprimary,
 .su-menu .bg-lightprimary,

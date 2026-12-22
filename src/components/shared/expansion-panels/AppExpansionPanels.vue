@@ -1,9 +1,9 @@
 <script lang="ts">
 /**
- * Groupe de panneaux dépliants (`v-expansion-panels`), maison (sortie de Vuetify, phase 6) : reprise de
+ * Groupe de panneaux dépliants (`v-expansion-panels`), maison : reprise de
  * `VExpansionPanels` de Vuetify 3.12.8 (licence MIT) ; ses réglages d'apparence servent de défauts à ses panneaux.
  */
-import 'vuetify/lib/components/VExpansionPanel/VExpansionPanel.css';
+import '@/scss/components/expansion-panels.css';
 import { defineComponent, h, toRef, type PropType } from 'vue';
 import { IconValueProp } from '@/components/shared/icon/iconComponents';
 import { asProp, provideDefaults, useComponentDefaults } from '@/components/shared/kit/defaults';

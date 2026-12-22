@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Infobulle (`v-tooltip`), maison (sortie de Vuetify, phase 5) : reprise de `VTooltip` de Vuetify 3.12.8 (licence MIT),
+ * Infobulle (`v-tooltip`), maison : reprise de `VTooltip` de Vuetify 3.12.8 (licence MIT),
  * ouverte au survol et au focus clavier, sur la surcouche maison (`AppOverlay`). Usages :
- * docs/components/vuetify-wrappers.md.
+ * docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VTooltip/VTooltip.css';
+import '@/scss/components/tooltip.css';
 import { computed, defineComponent, h, mergeProps, ref, toRef, useId } from 'vue';
 import AppOverlay from '@/components/shared/overlay/AppOverlay.vue';
 import { OVERLAY_KEYS, overlayProps, withDefaults } from '@/components/shared/overlay/overlayProps';

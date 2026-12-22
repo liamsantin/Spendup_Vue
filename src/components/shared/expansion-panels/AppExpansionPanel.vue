@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Panneau dépliant (`v-expansion-panel`), maison (sortie de Vuetify, phase 6) : reprise de `VExpansionPanel` de Vuetify
+ * Panneau dépliant (`v-expansion-panel`), maison : reprise de `VExpansionPanel` de Vuetify
  * 3.12.8 (licence MIT), mêmes classes (ouvert, avant et après un panneau ouvert, désactivé), ombre et fond.
  */
 import { computed, defineComponent, h, provide, toRef } from 'vue';

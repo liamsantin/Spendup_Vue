@@ -60,7 +60,7 @@ const { avatarSrc } = useFriendAvatarUrl(
             <slot name="actions" />
         </div>
     </div>
-    <!-- `link` active le hover Vuetify (comme les items notifications cliquables). -->
+    <!-- `link` active le survol (comme les items notifications cliquables). -->
     <AppListItem
         v-else
         link

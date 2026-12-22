@@ -205,7 +205,7 @@ const dueDateModel = computed({
     min-width: 0;
 }
 
-/* champ texte Vuetify : 42 px, carré (bordure et focus gérés par le kit) */
+/* champ texte : 42 px, carré (bordure et focus gérés par le kit) */
 .shared-debt-form__field :deep(.v-field) {
     --v-input-control-height: 42px;
 }

@@ -284,7 +284,7 @@ test.describe('Accueil — réseau', () => {
         }
 
         // Banque du compte commun (BankPicker : bouton + menu avec recherche, pays et liste). Le menu s'ouvre avec la seule
-        // option « aucune » puis grandit quand la recherche répond : selon que Vuetify place le menu avant ou après cette
+        // option « aucune » puis grandit quand la recherche répond : selon que le menu est placé avant ou après cette
         // arrivée, il se retrouve au-dessus ou en dessous du bouton (mesuré le 2026-12-16 au second rejeu, 5 workers).
         // Premier passage pour charger la liste, puis réouverture : le menu s'ouvre d'emblée à sa taille finale.
         const bank = main.getByRole('button', { name: 'Banque', exact: true });

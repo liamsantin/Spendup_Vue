@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Formulaire (`v-form`), maison (sortie de Vuetify, phase 4) : reprise de `VForm` de Vuetify 3.12.8 (licence MIT) —
- * validation des champs inscrits, à la soumission et à la demande. Usages : docs/components/vuetify-wrappers.md.
+ * Formulaire (`v-form`), maison : reprise de `VForm` de Vuetify 3.12.8 (licence MIT) —
+ * validation des champs inscrits, à la soumission et à la demande. Usages : docs/components/composants-maison.md.
  */
 import { defineComponent, h, ref } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
@@ -25,7 +25,7 @@ export default defineComponent({
             form.reset();
         }
         function onSubmit(event: Event) {
-            // L'événement transmis est aussi une promesse du résultat (`await event`), comme dans Vuetify.
+            // L'événement transmis est aussi une promesse du résultat (`await event`).
             const e = event as SubmitEventPromise;
             const ready = form.validate();
             e.then = ready.then.bind(ready);

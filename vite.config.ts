@@ -3,7 +3,6 @@ import { fileURLToPath, URL } from 'node:url';
 
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import vuetify from 'vite-plugin-vuetify';
 import vueDevTools from 'vite-plugin-vue-devtools';
 import { buildCspProdEnforce, CSP_DEV_REPORT_ONLY, SECURITY_HEADERS_BASE } from './src/security/csp';
 import {
@@ -46,7 +45,6 @@ export default defineConfig(({ command, mode }) => {
             // (ni banc visuel : son bouton flottant entrerait dans les captures)
             ...(command === 'serve' && !process.env.VITEST && mode !== 'visual' ? [vueDevTools()] : []),
             vueTablerIconsTreeshake(),
-            vuetify({ autoImport: true }),
             htmlCspMetaPlugin(cspProd),
             netlifyHeadersCsp(cspProd, outDir),
             apacheHeadersCsp(cspProd, outDir),
@@ -92,12 +90,7 @@ export default defineConfig(({ command, mode }) => {
             include: ['src/**/*.{test,spec}.ts'],
             clearMocks: true,
             restoreMocks: true,
-            css: true,
-            server: {
-                deps: {
-                    inline: ['vuetify']
-                }
-            }
+            css: true
         }
     };
 });

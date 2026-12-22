@@ -1,8 +1,8 @@
-# Banc visuel (sortie de Vuetify)
+# Banc visuel
 
-Filet de sécurité du chantier « sortie de Vuetify » (roadmap : `Spendup_Api/Conception/Interface/roadmap-sortie-vuetify.md`).
-Exigence : l'application reste **identique au pixel près**. Le banc compare chaque écran et chaque composant à une référence prise
-avec Vuetify, avec une tolérance de zéro pixel.
+Compare chaque écran et chaque composant à une référence, avec une tolérance de zéro pixel : un changement de style ou de
+composant ne doit modifier que ce qui est voulu. Références prises avec Vuetify 3.12.8, avant son remplacement par les
+composants maison (roadmap : `Spendup_Api/Conception/Interface/roadmap-sortie-vuetify.md`).
 
 ## Ce qui est comparé
 
@@ -14,8 +14,8 @@ avec Vuetify, avec une tolérance de zéro pixel.
 
 Références : `visual/__reference__/<plateforme>/<projet>/<fichier>/` (images, styles, axe) et `visual/__reference__/aria/` (ARIA).
 Dans git (décidé le 2026-12-18) : les instantanés texte (ARIA, styles, axe), comparables d'une machine à l'autre. Les images restent hors
-de git (`.gitignore`) : elles dépendent de la machine (polices, rendu). Sur un autre PC, les générer depuis le dernier commit qui utilise
-encore Vuetify avant de comparer quoi que ce soit.
+de git (`.gitignore`) : elles dépendent de la machine (polices, rendu). Sur un autre PC, les générer depuis le commit de
+départ de la comparaison avant de comparer quoi que ce soit.
 
 ## Le build de test
 
@@ -52,7 +52,7 @@ npm run test:visual
 - `pages-w1280-light|dark`, `pages-w768-light`, `pages-w320-dark` : toutes les pages. 4 combinaisons (décision du 2026-12-15) :
   chaque largeur est couverte, le sombre en grand et en petit écran ; 768 sombre et 320 clair ne sont pas photographiés.
 - `pages-bp599`, `bp600`, `bp767`, `bp959`, `bp960`, `bp1279`, `bp1920` : tests marqués `@breakpoints` (points de rupture de
-  la grille et des classes Vuetify 600 / 960 / 1280 / 1920, `smAndDown`, `mdAndDown`, media queries de l'application 767 / 768).
+  la grille et des classes utilitaires 600 / 960 / 1280 / 1920, `smAndDown`, `mdAndDown`, media queries de l'application 767 / 768).
 - `components` (1280) et `components-w320` (tests marqués `@mobile`) ; `behavior-w1280` et `behavior-w320` (`@mobile`).
 
 ## Conditions figées (`visual/support/bench.ts`)
@@ -118,6 +118,11 @@ npm run test:visual
 - Clic juste après la fermeture d'une modale : rien à ajouter, le socle attend la fin du voile (`addLocatorHandler` dans
   `visual/support/bench.ts`). Sans cela, Playwright fait défiler la page pour atteindre le bouton (décalage de 16 px à
   768 px, un passage sur trois).
+- Menu dont le contenu se charge après l'ouverture (notifications, listes à options chargées) : un ou deux événements
+  `resize` avant la capture (`menuAtRest`, `overlayAtRest` dans les fichiers de pages). L'horloge simulée de Playwright
+  remplace aussi `requestAnimationFrame` : le menu peut manquer son dernier replacement et rester décalé (notifications à
+  320 px, 44 px, un passage sur une centaine, 2026-12-22 ; même blocage avec le menu de Vuetify, jamais avec l'horloge
+  réelle).
 - Après une liste refermée (Échap), attendre la fin de son effacement (`settle`) avant de cliquer ailleurs. Au banc
   complet du 2026-12-21, à 320 px, la liste en cours d'effacement recouvrait le bouton « Débit / crédit » des imports au
   point du clic, et le clic est resté sans effet (cause exacte non établie) ; `snapComboboxes` finit désormais par

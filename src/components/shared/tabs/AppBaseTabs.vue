@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Onglets partagés Spend.Up — presets Vuetify + mode pilled (indicateur, overflow, flèches custom).
+ * Onglets partagés Spend.Up — presets simples + mode pilled (indicateur, overflow, flèches custom).
  */
 defineOptions({ name: 'AppBaseTabs' });
 
@@ -54,8 +54,8 @@ const props = withDefaults(
         contentClass?: string;
         showDivider?: boolean;
         /**
-         * Vuetify: `false` does NOT disable arrows (falls back to desktop overflow).
-         * Use `'never'` to disable. In pilled mode Vuetify arrows are always off;
+         * `false` does NOT disable arrows (falls back to desktop overflow).
+         * Use `'never'` to disable. In pilled mode built-in arrows are always off;
          * custom scroll arrows are used instead when tabs overflow.
          */
         showArrows?: boolean | 'always' | 'desktop' | 'mobile' | 'never';
@@ -154,7 +154,7 @@ const resolvedShowDivider = computed(() => {
     return layoutPreset.value === 'basic' || layoutPreset.value === 'icon' || layoutPreset.value === 'disabled';
 });
 
-/** Never use Vuetify affix arrows in pilled mode (they crush tab labels). */
+/** Never use built-in affix arrows in pilled mode (they crush tab labels). */
 const resolvedShowArrows = computed(() => {
     if (isPilled.value || props.grow) return 'never';
     if (props.showArrows === false) return 'never';

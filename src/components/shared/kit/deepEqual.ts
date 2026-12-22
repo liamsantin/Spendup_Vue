@@ -1,5 +1,5 @@
 /**
- * Comparaison profonde de deux valeurs (sortie de Vuetify, phase 4) : reprise de `util/deepEqual` de Vuetify 3.12.8
+ * Comparaison profonde de deux valeurs : reprise de `util/deepEqual` de Vuetify 3.12.8
  * (licence MIT). Comparaison par défaut des cases, boutons radio et listes de choix.
  */
 

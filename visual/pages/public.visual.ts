@@ -77,7 +77,7 @@ async function snapRegion(page: Page, target: Locator, name: string): Promise<vo
  * peint selon deux rendus qui alternent d'un passage à l'autre (mesuré le 2026-12-16 : 2 à 4 échecs sur 5 avec
  * --repeat-each=5, toujours 91, 103, 208 ou 704 pixels sur une ligne de texte de la miniature) ; ni un défilement
  * préalable de toute la page, ni un décodage complet des images avant peinture ne stabilisent le rendu. Images
- * * statiques, sans lien avec Vuetify : leur emplacement et leur taille restent comparés.
+ * * statiques, sans lien avec les composants : leur emplacement et leur taille restent comparés.
  */
 function benefitShots(page: Page): Locator[] {
     return [page.locator('.benefits img')];
@@ -144,7 +144,7 @@ test.describe('Site public', () => {
         await openPublic(page, '/fonctionnalites', /^Tout ce qu’il faut pour piloter/);
         // Schéma SVG de l'en-tête (`FeaturesHeroVisual.vue`) masqué : à 960 px, le bord haut et le bord bas des
         // nœuds extrêmes alternent entre deux rendus (mesuré le 2026-12-16 : 2 échecs sur 5 avec --repeat-each=5,
-        // 105 ou 210 pixels). Illustration sans lien avec Vuetify ; son emplacement et sa taille restent comparés.
+        // 105 ou 210 pixels). Illustration sans lien avec les composants ; son emplacement et sa taille restent comparés.
         await snapScrolled(page, 'fonctionnalites', { mask: [page.locator('.features-hero-visual')] });
     });
 

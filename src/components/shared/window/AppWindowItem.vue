@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Panneau d'un `AppWindow` (`v-window-item`), maison (sortie de Vuetify, phase 6) : reprise de `VWindowItem` de Vuetify
+ * Panneau d'un `AppWindow` (`v-window-item`), maison : reprise de `VWindowItem` de Vuetify
  * 3.12.8 (licence MIT) : rendu à la première ouverture puis gardé, glissement et hauteur animée du conteneur.
  */
 import { computed, defineComponent, h, inject, nextTick, shallowRef, vShow, withDirectives } from 'vue';

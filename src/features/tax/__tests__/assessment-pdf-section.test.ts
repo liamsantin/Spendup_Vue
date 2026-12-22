@@ -1,7 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
-import { createVuetify } from 'vuetify';
 import { createTestPinia } from '@/test/pinia';
 import type { AssessmentRead } from '@/features/tax/reader/assessment';
 
@@ -30,8 +29,6 @@ vi.mock('@/features/tax/composables/useTaxMoney', () => ({ useTaxMoney: () => (v
 
 const { default: TaxAssessmentsSection } = await import('@/features/tax/components/TaxAssessmentsSection.vue');
 
-const vuetify = createVuetify();
-
 function read(overrides: Partial<AssessmentRead> = {}): AssessmentRead {
     return {
         competence: 'federal',
@@ -48,8 +45,7 @@ function read(overrides: Partial<AssessmentRead> = {}): AssessmentRead {
 
 async function mountSection() {
     const wrapper = mount(TaxAssessmentsSection, {
-        props: { publicId: 'R1', filed: true, year: 2025, lines: [] },
-        global: { plugins: [vuetify] }
+        props: { publicId: 'R1', filed: true, year: 2025, lines: [] }
     });
     await flushPromises();
     return wrapper;

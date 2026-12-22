@@ -10,7 +10,7 @@ import { expect, openDemo, settle, snap, snapScrolled, test } from '../support/b
 const LIST = '/gestion/contrats';
 const TITLE = 'Contrats';
 
-/** Racine Vuetify du champ (porte le gestionnaire d'ouverture du calendrier). */
+/** Racine du champ (porte le gestionnaire d'ouverture du calendrier). */
 const FIELD_ROOT = 'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-input ")][1]';
 
 function modalBody(dialog: Locator): Locator {
@@ -50,7 +50,7 @@ async function revealField(trigger: Locator): Promise<number> {
 }
 
 /**
- * Vuetify replace un menu après le chargement de ses options, parfois jamais : un événement resize lui fait
+ * Un menu est replacé après le chargement de ses options, parfois jamais : un événement resize lui fait
  * recalculer sa place, puis on attend que sa boîte reste immobile pendant dix images.
  */
 async function overlayAtRest(list: Locator): Promise<void> {
@@ -216,14 +216,14 @@ test.describe('Gestion — contrats', () => {
         await start.focus();
         await start.locator(FIELD_ROOT).dispatchEvent('click');
         await expect(start).toHaveAttribute('aria-expanded', 'true');
-        // le champ n’a pas de libellé Vuetify : le calendrier porte le texte indicatif
+        // le champ n’a pas de libellé : le calendrier porte le texte indicatif
         const calendar = page.getByRole('dialog', { name: 'Sélectionner une date' });
         await expect(calendar.getByRole('button', { name: /^Sélectionner un mois, / })).toBeVisible();
         await snap(page, 'contrats--modale-creation--calendrier');
         await page.keyboard.press('Escape');
         await expect(calendar).toBeHidden();
 
-        // sélection multiple Vuetify : ouverte au clavier (même liste qu’au clic)
+        // sélection multiple : ouverte au clavier (même liste qu’au clic)
         const expenses = dialog.getByRole('combobox', { name: 'Charges liées', exact: true });
         await expenses.scrollIntoViewIfNeeded();
         await expenses.focus();

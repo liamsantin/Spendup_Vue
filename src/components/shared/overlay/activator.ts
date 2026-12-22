@@ -19,11 +19,11 @@ import {
 import { matchesSelector } from '@/components/shared/kit/inputHelpers';
 
 /**
- * Élément qui ouvre une surcouche (sortie de Vuetify, phase 5) : reprise de `useActivator`, `useDelay`, `bindProps` et
+ * Élément qui ouvre une surcouche : reprise de `useActivator`, `useDelay`, `bindProps` et
  * `templateRef` de Vuetify 3.12.8 (licence MIT). L'élément vient du slot `activator` (`v-bind="props"`), de la prop
  * `activator` (`parent`, sélecteur, élément, composant) ou, pour le placement seul, de la prop `target`.
  */
-export const MENU_KEY = Symbol.for('vuetify:v-menu');
+export const MENU_KEY = Symbol.for('app:v-menu');
 
 export interface MenuProvide {
     register: () => void;

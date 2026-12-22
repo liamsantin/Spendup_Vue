@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VSelectionControlGroup/VSelectionControlGroup.css';
+import '@/scss/components/selection-control-group.css';
 import { defineComponent, h, onScopeDispose, provide, toRef, useId, type PropType, type Ref } from 'vue';
 import { IconValueProp, type IconValue } from '@/components/shared/icon/iconComponents';
 import { deepEqual } from '@/components/shared/kit/deepEqual';
@@ -8,11 +8,11 @@ import { componentProps, densityProps } from '@/components/shared/kit/styling';
 import { themeProps } from '@/components/shared/kit/theme';
 
 /**
- * Groupe de cases ou de boutons radio (`v-selection-control-group`), pièce interne maison (sortie de Vuetify, phase 4) :
+ * Groupe de cases ou de boutons radio (`v-selection-control-group`), pièce interne maison :
  * reprise de `VSelectionControlGroup` de Vuetify 3.12.8 (licence MIT), même clé d'injection. Le groupe donne sa valeur et
  * ses réglages (couleur, densité, icônes…) à ses éléments par les défauts de composants.
  */
-export const SELECTION_CONTROL_GROUP_KEY = Symbol.for('vuetify:selection-control-group');
+export const SELECTION_CONTROL_GROUP_KEY = Symbol.for('app:selection-control-group');
 
 export interface SelectionControlGroupProvide {
     modelValue: Ref<unknown>;

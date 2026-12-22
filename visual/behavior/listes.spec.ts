@@ -28,7 +28,7 @@ async function clickAside(page: Page): Promise<void> {
 }
 
 /**
- * Clic de souris au centre d'un élément, sans les attentes d'action de Playwright : un champ Vuetify désactivé
+ * Clic de souris au centre d'un élément, sans les attentes d'action de Playwright : un champ désactivé
  * (`.v-field--disabled`) ignore la souris (`pointer-events: none`), le clic tombe sur ce qu'il recouvre.
  */
 async function clickCenter(page: Page, target: Locator): Promise<void> {
@@ -50,7 +50,7 @@ async function activeOption(input: Locator): Promise<string> {
 }
 
 /**
- * Champ d'un v-select / v-autocomplete, par son nom accessible : Vuetify pose aussi le rôle combobox (sans nom) sur le
+ * Champ d'un v-select / v-autocomplete, par son nom accessible : le rôle combobox est aussi posé (sans nom) sur le
  * cadre `.v-field`, `getByRole('combobox')` seul en trouve deux.
  */
 function vField(page: Page, id: string, name: string): Locator {
@@ -333,7 +333,7 @@ test.describe('v-autocomplete (pays)', () => {
         await expect(input).toHaveValue('');
         await expect(benchStage(page, 'v-autocomplete--valeur').locator('.v-autocomplete__selection')).toHaveText('Suisse');
         await expect(input).toHaveAttribute('aria-expanded', 'false');
-        // aria-labelledby vise le libellé interne de Vuetify, absent sans prop `label` : le nom vient du <label for>.
+        // aria-labelledby vise le libellé interne du champ, absent sans prop `label` : le nom vient du <label for>.
         await expect(input).toHaveAttribute('aria-labelledby', 'listes-country-valeur-label');
         await expect(page.locator('[id="listes-country-valeur-label"]')).toHaveCount(0);
         const controls = await input.getAttribute('aria-controls');
@@ -1345,9 +1345,9 @@ async function openFromIndex(page: Page): Promise<void> {
 }
 
 /**
- * Retour arrière : la page précédente s'affiche, la surcouche disparaît avec la section. Vuetify ferme normalement une
- * surcouche au retour arrière (closeOnBack) en annulant la navigation, mais la garde asynchrone de l'application
- * (auth-guard) passe après la fenêtre où Vuetify reconnaît le retour : la navigation a lieu.
+ * Retour arrière : la page précédente s'affiche, la surcouche disparaît avec la section. Le retour arrière ferme normalement
+ * une surcouche (closeOnBack) et annule la navigation, mais la garde asynchrone de l'application
+ * (auth-guard) passe après la fenêtre où la surcouche reconnaît le retour : la navigation a lieu.
  */
 async function expectBackLeavesPage(page: Page, overlay: Locator): Promise<void> {
     await expect(overlay).toBeVisible();

@@ -4,19 +4,18 @@ import { buildThemeStylesheet, resolveThemes, themeClassName } from '@/theme/eng
 import { APP_THEMES, DEFAULT_THEME } from '@/theme/themes';
 
 /**
- * Moteur de thèmes maison (sortie de Vuetify, phase 1.2).
+ * Thèmes de l'application.
  *
- * - La feuille des 12 thèmes est injectée par `appThemePlugin`, juste après celle de Vuetify (installé juste avant) :
- *   même texte, même place dans la cascade. Les deux cohabitent jusqu'au retrait des styles de Vuetify (phase 7).
- * - Le thème courant vient de `useAppSettingsStore` (`actTheme`, choisi par `features/user-settings/mappers.ts`).
- *   Sa classe est posée par `<AppRoot :theme>` (coquille et banc) et reprise par les surcouches.
+ * - `appThemePlugin` pose en fin de `<head>` la feuille des 12 thèmes, produite par `theme/engine`.
+ * - Le thème courant vient de `useAppSettingsStore` (`actTheme`, choisi par `features/user-settings/mappers.ts`) ;
+ *   `<AppRoot :theme>` pose sa classe, que les surcouches reprennent.
  */
 
 export const THEME_STYLESHEET_ID = 'app-theme-stylesheet';
 
 const RESOLVED_THEMES = resolveThemes(APP_THEMES);
 
-/** Texte de la feuille des thèmes, identique à celle de Vuetify. */
+/** Texte de la feuille des thèmes. */
 export function appThemeStylesheet(): string {
     return buildThemeStylesheet(APP_THEMES, DEFAULT_THEME);
 }
@@ -34,7 +33,6 @@ export function installThemeStylesheet(doc: Document = document): HTMLStyleEleme
     return style;
 }
 
-/** À installer juste après Vuetify (`app.use(vuetify).use(appThemePlugin)`). */
 export const appThemePlugin: Plugin = {
     install() {
         if (typeof document !== 'undefined') installThemeStylesheet();

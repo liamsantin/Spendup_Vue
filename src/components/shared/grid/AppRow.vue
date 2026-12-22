@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Ligne de grille (`v-row`), maison (sortie de Vuetify, phase 3) : reprise de `VRow` de Vuetify 3.12.8 (licence MIT),
+ * Ligne de grille (`v-row`), maison : reprise de `VRow` de Vuetify 3.12.8 (licence MIT),
  * mêmes classes (`align-*`, `justify-*`, `align-content-*` par point de rupture). Usages :
- * docs/components/vuetify-wrappers.md.
+ * docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VGrid/VGrid.css';
+import '@/scss/components/grid.css';
 import { computed, defineComponent, h, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps } from '@/components/shared/kit/styling';

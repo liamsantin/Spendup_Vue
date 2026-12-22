@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
 /**
- * Outils communs du banc visuel (sortie de Vuetify). Voir docs/runbooks/visual-bench.md.
+ * Outils communs du banc visuel (rendu et comportement de l'application). Voir docs/runbooks/visual-bench.md.
  *
  * Conditions figées pour que deux passages donnent les mêmes pixels :
  * - horloge fixe (`BENCH_NOW`) : dates de la démo, « aujourd'hui », salutation selon l'heure ;
@@ -42,7 +42,7 @@ export const DARK_THEMES = [
     'DARK_ORANGE_THEME'
 ] as const;
 export const ALL_THEMES = [...LIGHT_THEMES, ...DARK_THEMES] as const;
-export type BenchVuetifyTheme = (typeof ALL_THEMES)[number];
+export type BenchThemeName = (typeof ALL_THEMES)[number];
 
 const STORAGE_KEY = 'spendup-visual-bench';
 const RANDOM_SEED = 20261215;
@@ -181,7 +181,7 @@ const SETTLE_TIMEOUT_MS = 20_000;
  *   recherche ; `networkidle` n'est atteint qu'une fois), polices prêtes ;
  * - repos : positions de défilement inchangées sur deux images (défilements animés en JavaScript), rail de
  *   perfect-scrollbar rangé (`.ps--scrolling-x|y`, environ 1 s après un défilement, sur une minuterie), effet d'onde
- *   de Vuetify fini (`.v-ripple__animation`, après un clic) ;
+ *   fini (`.v-ripple__animation`, après un clic) ;
  * - animations et transitions finies, puis deux images rendues.
  */
 export async function settle(page: Page): Promise<void> {
@@ -446,7 +446,7 @@ export async function openDemo(page: Page, path: string, ready?: string | RegExp
 export async function openBench(
     page: Page,
     section: string,
-    options: { theme?: BenchVuetifyTheme; lang?: 'fr' | 'en' | 'de-CH' | 'it-CH' } = {}
+    options: { theme?: BenchThemeName; lang?: 'fr' | 'en' | 'de-CH' | 'it-CH' } = {}
 ): Promise<void> {
     const theme = options.theme ?? 'BLUE_THEME';
     const lang = options.lang ?? 'fr';

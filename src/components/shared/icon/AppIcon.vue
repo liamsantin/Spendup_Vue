@@ -1,9 +1,9 @@
 <script lang="ts">
 /**
- * Icône (`v-icon`), maison (sortie de Vuetify, phase 3) : reprise de `VIcon` de Vuetify 3.12.8 (licence MIT), même
- * balise `<i>`, mêmes classes et même SVG. Usages : docs/components/vuetify-wrappers.md.
+ * Icône (`v-icon`), maison : reprise de `VIcon` de Vuetify 3.12.8 (licence MIT), même
+ * balise `<i>`, mêmes classes et même SVG. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VIcon/VIcon.css';
+import '@/scss/components/icon.css';
 import { defineComponent, h, shallowRef, Text, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps, convertToUnit, sizeProps, useSize, useTextColor } from '@/components/shared/kit/styling';

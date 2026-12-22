@@ -6,15 +6,15 @@ import { benchOutput, benchStage, expect, openBench, scrollLikeApp, test } from 
  * AppDatePicker, v-date-picker, AppColorPicker) sur la section `ChoixDatesBench` du banc : clavier, souris, focus,
  * ARIA, valeurs et événements émis.
  *
- * Ces tests décrivent ce que fait l'application AUJOURD'HUI (Vuetify), même quand c'est discutable : la version maison
- * doit les faire passer tels quels. Les écarts constatés sont marqués « Constat » et signalés, pas corrigés.
+ * Ces tests décrivent ce que fait l'application, même quand c'est discutable. Les écarts constatés sont marqués
+ * « Constat » : signalés, pas corrigés.
  * Horloge du banc figée au 15.12.2026 10:00 (Zurich).
  */
 
 const SECTION = 'ChoixDatesBench';
 
 /**
- * Classes Vuetify lues par quelques tests (le reste passe par les rôles et noms accessibles).
+ * Classes des composants lues par quelques tests (le reste passe par les rôles et noms accessibles).
  * Elles seront renommées en phase 8 : un seul endroit à mettre à jour.
  */
 const CSS = {
@@ -69,7 +69,7 @@ async function clickAside(page: Page): Promise<void> {
     await page.mouse.click(5, 5);
 }
 
-/** Surcouche ouverte (menu de Vuetify) et nombre de surcouches ouvertes. */
+/** Surcouche ouverte (menu) et nombre de surcouches ouvertes. */
 const openOverlay = (page: Page) => page.locator('.v-overlay--active .v-overlay__content');
 const activeOverlays = (page: Page) => page.locator('.v-overlay--active');
 
@@ -138,7 +138,7 @@ test.describe('Cases à cocher (v-checkbox, AppCheckbox)', () => {
         }
     });
 
-    test('focus visible : anneau au clavier (classe posée par Vuetify), aucun après un clic de souris', async ({ page }) => {
+    test('focus visible : anneau au clavier (classe posée par le composant), aucun après un clic de souris', async ({ page }) => {
         const stage = benchStage(page, 'app-checkbox--coche');
         const box = stage.getByRole('checkbox', { name: 'Règle active' });
         await box.click();
@@ -170,7 +170,7 @@ test.describe('Cases à cocher (v-checkbox, AppCheckbox)', () => {
         const id = 'app-checkbox--indetermine';
         const stage = benchStage(page, id);
         const all = stage.getByRole('checkbox', { name: 'Tout cocher' });
-        // Constat : l'état mixte passe par aria-checked (la propriété DOM `indeterminate` reste fausse) ; Vuetify
+        // Constat : l'état mixte passe par aria-checked (la propriété DOM `indeterminate` reste fausse) ; le champ
         // recopie alors le libellé dans aria-label.
         await expect(all).toHaveAttribute('aria-checked', 'mixed');
         await expect(all).toHaveAttribute('aria-label', 'Tout cocher');
@@ -896,8 +896,8 @@ const BENCH_URL = new RegExp(`/banc-visuel/${SECTION}\\?theme=BLUE_THEME&lang=fr
 
 /**
  * Prépare un retour arrière : deux entrées poussées par le routeur (`#etape`, puis `#retour`). Le retour arrière
- * vise `#etape`, une entrée ordinaire (vers l'entrée initiale du banc, posée par `router.replace`, Vuetify ne réagit
- * pas : voir superpositions.spec.ts).
+ * vise `#etape`, une entrée ordinaire (vers l'entrée initiale du banc, posée par `router.replace`, rien ne
+ * réagit : voir superpositions.spec.ts).
  */
 async function pushBackEntry(page: Page): Promise<void> {
     await routerPush(page, `${BENCH_PATH}#etape`);

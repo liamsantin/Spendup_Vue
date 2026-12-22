@@ -32,7 +32,7 @@ const { useUserSettingsStore } = await import('@/features/user-settings/stores/u
 const { formatAccountBalance } = await import('@/features/accounts/format');
 const { normalizeOverview } = await import('@/features/net-worth/format');
 const {
-    isoToVuetifyFirstDayOfWeek,
+    isoToWeekdayIndex,
     resolveFormatLocale,
     setDisplayPreferences,
     userBudgetAlertThreshold,
@@ -65,7 +65,7 @@ describe('mode démo : réglages régionaux et masquage appliqués à l’affich
         // une réponse sans devise retombe sur celle de l'utilisateur, plus sur CHF
         expect(normalizeOverview({}).currency).toBe('EUR');
         expect(resolveFormatLocale('de-CH')).toBe('de-CH');
-        expect(isoToVuetifyFirstDayOfWeek(userFirstDayOfWeek())).toBe(0);
+        expect(isoToWeekdayIndex(userFirstDayOfWeek())).toBe(0);
         expect(formatAccountBalance(1200, 'EUR')).toBe('••••');
     });
 

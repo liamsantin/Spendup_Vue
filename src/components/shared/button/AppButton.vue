@@ -1,13 +1,10 @@
 <script lang="ts">
 /**
- * Bouton (`v-btn`), maison (sortie de Vuetify, phase 3) : reprise de `VBtn` de Vuetify 3.12.8 (licence MIT), mêmes
+ * Bouton (`v-btn`), maison : reprise de `VBtn` de Vuetify 3.12.8 (licence MIT), mêmes
  * classes, lien, icônes, chargement, voiles, onde et inscription dans un groupe (`v-btn-toggle`). Usages :
- * docs/components/vuetify-wrappers.md.
+ * docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VBtn/VBtn.css';
-// Styles chargés par `VBtn` dans Vuetify (groupe de boutons, importé pour sa clé de groupe), dans le même ordre.
-import 'vuetify/lib/components/VBtnToggle/VBtnToggle.css';
-import 'vuetify/lib/components/VBtnGroup/VBtnGroup.css';
+import '@/scss/components/button.css';
 import AppIcon from '@/components/shared/icon/AppIcon.vue';
 import AppProgressCircular from '@/components/shared/progress/AppProgressCircular.vue';
 import { loaderProps, useLoader } from '@/components/shared/kit/loader';
@@ -124,7 +121,7 @@ export default defineComponent({
             if (link.isRouterLink.value) {
                 link.navigate.value?.(e);
             } else {
-                // Comme Vuetify : l'état actif des liens d'un groupe passe par `useSelectLink`.
+                // L'état actif des liens d'un groupe passe par `useSelectLink`.
                 group?.toggle();
             }
         }

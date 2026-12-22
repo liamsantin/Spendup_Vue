@@ -9,7 +9,7 @@ import { locationStrategyProps } from './placement';
 import { scrollStrategyProps } from './scrollStrategy';
 
 /**
- * Props communes aux surcouches (sortie de Vuetify, phase 5) : reprise de `makeVOverlayProps` de Vuetify 3.12.8 (licence
+ * Props communes aux surcouches : reprise de `makeVOverlayProps` de Vuetify 3.12.8 (licence
  * MIT). Menu, infobulle, dialogue et panneau du bas changent quelques valeurs par défaut (`withDefaults`).
  */
 export const overlayProps = {
@@ -40,7 +40,7 @@ export const overlayProps = {
 /** Noms transmis par `VOverlay.filterProps`. */
 export const OVERLAY_KEYS = forwardedKeys(overlayProps);
 
-/** Mêmes props, autres valeurs par défaut (deuxième paramètre des fabriques de props de Vuetify). */
+/** Mêmes props, autres valeurs par défaut. */
 export function withDefaults<T extends object>(props: T, defaults: { [K in keyof T]?: unknown }): T {
     const out = { ...props } as Record<string, unknown>;
     for (const [key, value] of Object.entries(defaults)) {

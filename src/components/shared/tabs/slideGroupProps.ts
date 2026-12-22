@@ -5,7 +5,7 @@ import { groupProps } from '@/components/shared/kit/groupRoot';
 import { forwardedKeys } from '@/components/shared/kit/inputHelpers';
 import { componentProps, tagProps } from '@/components/shared/kit/styling';
 
-const SLIDE_GROUP_KEY = Symbol.for('vuetify:v-slide-group');
+const SLIDE_GROUP_KEY = Symbol.for('app:v-slide-group');
 
 export const slideGroupProps = {
     centerActive: Boolean,

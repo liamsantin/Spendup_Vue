@@ -15,7 +15,5 @@ src/features/ocr/__tests__/corpus
 # Tests de bout en bout (Playwright)
 test-results
 playwright-report
-# Généré par scripts/build-vuetify-base-css.mjs (copie de vuetify/styles, au caractère près)
-src/scss/vuetify-base.css
 # Banc visuel : instantanés écrits par Playwright, comparés au caractère près
 visual/__reference__

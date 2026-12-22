@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VInput/VInput.css';
+import '@/scss/components/input.css';
 import { computed, defineComponent, h, toRef, useId, type PropType } from 'vue';
 import { IconValueProp } from '@/components/shared/icon/iconComponents';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
@@ -10,7 +10,7 @@ import { useInputIcon } from './inputIcon';
 import KitMessages from './KitMessages';
 
 /**
- * Cadre commun des champs (`v-input`), pièce interne maison (sortie de Vuetify, phase 4) : reprise de `VInput` de Vuetify
+ * Cadre commun des champs (`v-input`), pièce interne maison : reprise de `VInput` de Vuetify
  * 3.12.8 (licence MIT) — icônes avant et après, zone du contrôle, messages, validation.
  */
 export const kitInputProps = {

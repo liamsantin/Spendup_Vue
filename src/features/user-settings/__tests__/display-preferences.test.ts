@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createTestPinia } from '@/test/pinia';
 import {
     currencyOrDefault,
-    isoToVuetifyFirstDayOfWeek,
+    isoToWeekdayIndex,
     MASKED_AMOUNT,
     resolveDefaultCurrency,
     resolveFormatLocale,
@@ -63,12 +63,12 @@ describe('locale de format', () => {
 });
 
 describe('premier jour de semaine', () => {
-    it('convertit le codage ISO (1 = lundi … 7 = dimanche) en codage Vuetify (0 = dimanche)', () => {
-        expect(isoToVuetifyFirstDayOfWeek(1)).toBe(1);
-        expect(isoToVuetifyFirstDayOfWeek(6)).toBe(6);
-        expect(isoToVuetifyFirstDayOfWeek(7)).toBe(0);
-        expect(isoToVuetifyFirstDayOfWeek(0)).toBe(1);
-        expect(isoToVuetifyFirstDayOfWeek(null)).toBe(1);
+    it('convertit le codage ISO (1 = lundi … 7 = dimanche) en codage de `Date.getDay()` (0 = dimanche)', () => {
+        expect(isoToWeekdayIndex(1)).toBe(1);
+        expect(isoToWeekdayIndex(6)).toBe(6);
+        expect(isoToWeekdayIndex(7)).toBe(0);
+        expect(isoToWeekdayIndex(0)).toBe(1);
+        expect(isoToWeekdayIndex(null)).toBe(1);
     });
 
     it('rejette une valeur hors ISO', () => {

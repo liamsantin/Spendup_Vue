@@ -1,0 +1,8 @@
+/* Repris de `VCheckbox.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
+
+.v-checkbox.v-input {
+    flex: 0 1 auto;
+}
+.v-checkbox .v-selection-control {
+    min-height: var(--v-input-control-height);
+}

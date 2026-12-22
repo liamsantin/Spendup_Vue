@@ -70,7 +70,7 @@ const CIBLES: Cible[] = [
     { id: 'app-alert--page-fermable', nom: 'reessayer', cible: bouton(/Réessayer/) }
 ];
 
-/** Sous-ensemble repris en sombre : une cible par variante Vuetify (élevé, plat, texte, contour, icône, puce, alerte). */
+/** Sous-ensemble repris en sombre : une cible par variante (élevé, plat, texte, contour, icône, puce, alerte). */
 const CIBLES_SOMBRES = new Set([
     'btn--primaire',
     'btn--plat',
@@ -144,7 +144,7 @@ test.describe('Banc — boutons et petits éléments', () => {
 
     // Trois groupes (tests parallélisables) : environ 150 captures en tout.
     const GROUPES: Array<[string, (cible: Cible) => boolean]> = [
-        ['boutons, rendu Vuetify seul', (c) => c.id.startsWith('btn--') && !/^btn--(public|auth)-/.test(c.id)],
+        ['boutons, rendu du composant seul', (c) => c.id.startsWith('btn--') && !/^btn--(public|auth)-/.test(c.id)],
         ['boutons du site public et de l’authentification', (c) => /^btn--(public|auth)-/.test(c.id)],
         ['puces, cloche, alertes', (c) => !c.id.startsWith('btn--')]
     ];

@@ -1,7 +1,5 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createVuetify } from 'vuetify';
-import * as components from 'vuetify/components';
 
 vi.mock('vue-i18n', async (importOriginal) => ({
     ...(await importOriginal<typeof import('vue-i18n')>()),
@@ -13,8 +11,6 @@ vi.mock('@/utils/helpers/platform-helpers', async (importOriginal) => ({
 }));
 
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton.vue';
-
-const vuetify = createVuetify({ components });
 
 /** Roadmap Conformité, P5 : aucun appel à accounts.google.com avant le clic du visiteur. */
 describe('GoogleSignInButton (web)', () => {
@@ -29,14 +25,14 @@ describe('GoogleSignInButton (web)', () => {
     });
 
     it('ne charge pas le script Google au montage', () => {
-        const wrapper = mount(GoogleSignInButton, { global: { plugins: [vuetify] } });
+        const wrapper = mount(GoogleSignInButton);
         expect(document.getElementById('google-gis')).toBeNull();
         expect(wrapper.find('button.auth-submit').text()).toContain('auth.google.signIn');
         wrapper.unmount();
     });
 
     it('charge le script Google au clic seulement', async () => {
-        const wrapper = mount(GoogleSignInButton, { global: { plugins: [vuetify] } });
+        const wrapper = mount(GoogleSignInButton);
         await wrapper.find('button.auth-submit').trigger('click');
         await flushPromises();
         const script = document.getElementById('google-gis') as HTMLScriptElement | null;

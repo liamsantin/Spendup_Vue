@@ -1,18 +1,18 @@
 <script lang="ts">
 /**
- * Calendrier (`v-date-picker`), maison (sortie de Vuetify, phase 6) : reprise de `VDatePicker` et `VPicker` de Vuetify
+ * Calendrier (`v-date-picker`), maison : reprise de `VDatePicker` et `VPicker` de Vuetify
  * 3.12.8 (licence MIT) pour le choix d'un jour : titre et date choisie, mois et année (slot `controls`), jours, choix du
- * mois et de l'année, bornes `min` et `max`. Usages : docs/components/vuetify-wrappers.md.
+ * mois et de l'année, bornes `min` et `max`. Usages : docs/components/composants-maison.md.
  *
  * `modelValue` : `Date`, jour `AAAA-MM-JJ` ou `null` ; `update:modelValue` rend une `Date` (minuit, heure locale).
  */
-import 'vuetify/lib/components/VDatePicker/VDatePicker.css';
+import '@/scss/components/calendar.css';
 import KitCalendarControls, { type CalendarControl, type CalendarView } from './KitCalendarControls';
-import 'vuetify/lib/components/VDatePicker/VDatePickerHeader.css';
+import '@/scss/components/calendar-header.css';
 import KitCalendarDays from './KitCalendarDays';
 import KitCalendarMonths from './KitCalendarMonths';
 import KitCalendarYears from './KitCalendarYears';
-import 'vuetify/lib/labs/VPicker/VPicker.css';
+import '@/scss/components/picker.css';
 import { computed, defineComponent, Fragment, h, mergeProps, shallowRef, toRef, watch, type PropType } from 'vue';
 import { FadeTransition } from '@/components/shared/kit/cssTransition';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
@@ -40,8 +40,8 @@ export default defineComponent({
     name: 'AppCalendar',
     props: {
         modelValue: null,
-        title: { type: String, default: '$vuetify.datePicker.title' },
-        header: { type: String, default: '$vuetify.datePicker.header' },
+        title: { type: String, default: '$ui.datePicker.title' },
+        header: { type: String, default: '$ui.datePicker.header' },
         color: String,
         headerColor: String,
         bgColor: String,

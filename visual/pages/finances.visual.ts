@@ -21,7 +21,7 @@ function viewportWidth(page: Page): number {
     return page.viewportSize()?.width ?? 1280;
 }
 
-/** `smAndDown` de Vuetify (< 960 px) : menus « … », modales plein écran ou en panneau bas, défilement natif. */
+/** `smAndDown` (< 960 px) : menus « … », modales plein écran ou en panneau bas, défilement natif. */
 function isCompact(page: Page): boolean {
     return viewportWidth(page) < 960;
 }
@@ -256,7 +256,7 @@ async function snapTierPicker(page: Page, scope: Locator, label: string, name: s
 
 /**
  * Ouvre une liste à recherche (tiers, banque) et vérifie son placement. Cause de la course (voir rapport) : les lignes
- * sont cherchées à chaque ouverture (`runSearch`, asynchrone) et Vuetify place le menu à l'ouverture d'après sa
+ * sont cherchées à chaque ouverture (`runSearch`, asynchrone) et le menu est placé à l'ouverture d'après sa
  * hauteur du moment. À la première ouverture la liste est encore vide (une ligne) : selon que les lignes arrivent
  * avant ou après ce calcul, elle se place au-dessus du champ, ou dessous, coupée par le bas de l'écran, sans rail
  * perfect-scrollbar. Aux ouvertures suivantes les lignes de la recherche précédente sont déjà là : le placement est

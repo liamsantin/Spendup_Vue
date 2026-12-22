@@ -35,9 +35,9 @@ Nav sidebar **Confidentialité** → `SETTINGS_PATHS.privacy` (`/app/parametres/
 - Échec `ensureLoaded` dans le guard : non bloquant ; hydrate draft depuis defaults si besoin.
 - Réglages d'affichage (`display-preferences.ts`) : le store recopie `locale`, `defaultCurrency`, `hideSensitiveAmounts`, `firstDayOfWeek` (watch synchrone) dans un état réactif lisible hors composant. À utiliser au lieu de valeurs en dur :
     - devise : `userCurrency()` / `currencyOrDefault(c)` (seul repli : `USER_SETTINGS_DEFAULTS.defaultCurrency`) ; les CHF fiscaux (impôts, LaMal) restent en dur ;
-    - locale `Intl` : `resolveFormatLocale(locale)` → locale complète des réglages (`fr-CH`, pas `fr` / `fr-FR`) ; Vuetify suit via `applyVuetifyDateLocale` (`main.ts`). Les montants gardent le format unique de la D.A. (`formatSwissNumber`) ;
+    - locale `Intl` : `resolveFormatLocale(locale)` → locale complète des réglages (`fr-CH`, pas `fr` / `fr-FR`) ; le calendrier la lit aussi. Les montants gardent le format unique de la D.A. (`formatSwissNumber`) ;
     - masquage : `formatAccountBalance` / `formatAmountNumber` / `splitAmountParts` rendent `••••` (`reveal` pour forcer l'affichage), `withAmountSign` n'ajoute pas de signe à un montant masqué ;
-    - premier jour de semaine : ISO 1–7 ; `isoToVuetifyFirstDayOfWeek` pour Vuetify (7 → 0), transmis à `AppDatePicker` ;
+    - premier jour de semaine : ISO 1–7 ; `isoToWeekdayIndex` pour le calendrier (7 → 0), transmis à `AppDatePicker` ;
     - fuseau : `useTodayYmd(() => settings.current.timezone)` / `todayInTimeZone` (`utils/helpers/today.ts`).
 - Composable `useUserPreferences()` : mêmes valeurs en `computed` pour les composants.
 

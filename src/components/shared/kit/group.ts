@@ -15,13 +15,12 @@ import {
 import type { LinkState } from './link';
 
 /**
- * Éléments de groupe des composants maison (sortie de Vuetify, phase 3) : reprise de `makeGroupItemProps`,
- * `useGroupItem` et `useSelectLink` de Vuetify 3.12.8 (licence MIT). Le groupe parent est celui de Vuetify (même clé
- * d'injection, p. ex. `Symbol.for('vuetify:v-btn-toggle')`) : un bouton maison s'inscrit dans un `v-btn-toggle`.
- * Comme Vuetify, chaque élément prend un identifiant `useId()` même sans groupe (suite des identifiants inchangée).
+ * Éléments de groupe des composants maison : reprise de `makeGroupItemProps`,
+ * `useGroupItem` et `useSelectLink` de Vuetify 3.12.8 (licence MIT). Chaque élément
+ * prend un identifiant `useId()`, même sans groupe.
  */
 
-export const BTN_TOGGLE_SYMBOL = Symbol.for('vuetify:v-btn-toggle');
+export const BTN_TOGGLE_SYMBOL = Symbol.for('app:v-btn-toggle');
 
 export const groupItemProps = {
     value: null,

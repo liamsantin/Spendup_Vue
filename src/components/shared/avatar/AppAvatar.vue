@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Avatar (`v-avatar`), maison (sortie de Vuetify, phase 3) : reprise de `VAvatar` de Vuetify 3.12.8 (licence MIT),
+ * Avatar (`v-avatar`), maison : reprise de `VAvatar` de Vuetify 3.12.8 (licence MIT),
  * mêmes classes, image ou icône de remplacement, défauts `VImg` / `VIcon` fournis au contenu. Usages :
- * docs/components/vuetify-wrappers.md.
+ * docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VAvatar/VAvatar.css';
+import '@/scss/components/avatar.css';
 import { defineComponent, h, type PropType } from 'vue';
 import AppIcon from '@/components/shared/icon/AppIcon.vue';
 import { IconValueProp } from '@/components/shared/icon/iconComponents';

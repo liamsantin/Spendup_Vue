@@ -1,5 +1,5 @@
 // Couleurs Modernize (`_template/modernize/scss/components/_VSwitch.scss`).
-// `!important` + `opacity: 1` sont nécessaires avec Vuetify 3.12 : la piste est
+// `!important` + `opacity: 1` sont nécessaires : la piste est
 // rendue à `opacity: .6` et reçoit la classe utilitaire `.bg-<color>`, générée
 // avec `!important`, qui écraserait les teintes ci-dessous.
 .v-selection-control.v-selection-control--density-default {

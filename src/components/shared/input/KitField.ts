@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VField/VField.css';
+import '@/scss/components/field.css';
 import {
     computed,
     defineComponent,
@@ -72,7 +72,7 @@ const ownProps = { id: String, details: Boolean, labelId: String, ...focusProps,
 export const KIT_FIELD_KEYS = forwardedKeys(ownProps);
 
 /**
- * Habillage d'un champ (`v-field`), pièce interne maison (sortie de Vuetify, phase 4) : reprise de `VField` de Vuetify
+ * Habillage d'un champ (`v-field`), pièce interne maison : reprise de `VField` de Vuetify
  * 3.12.8 (licence MIT) — fond, contour et encoche, libellé flottant animé, icônes intérieures, bouton d'effacement.
  */
 export default defineComponent({

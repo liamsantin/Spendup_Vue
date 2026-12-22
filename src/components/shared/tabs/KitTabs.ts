@@ -1,5 +1,5 @@
-import 'vuetify/lib/components/VTabs/VTabs.css';
-import 'vuetify/lib/components/VTabs/VTab.css';
+import '@/scss/components/tabs.css';
+import '@/scss/components/tab.css';
 import { defineComponent, Fragment, h, mergeProps, toRef, type PropType } from 'vue';
 import { asProp, provideDefaults, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { groupProps } from '@/components/shared/kit/groupRoot';
@@ -12,7 +12,7 @@ import { TABS_KEY } from './KitTab';
 import { SLIDE_GROUP_KEYS, slideGroupProps } from './slideGroupProps';
 
 /**
- * Barre d'onglets (`v-tabs`), maison (sortie de Vuetify, phase 6) : reprise de `VTabs` de Vuetify 3.12.8 (licence MIT).
+ * Barre d'onglets (`v-tabs`), maison : reprise de `VTabs` de Vuetify 3.12.8 (licence MIT).
  * Non repris, faute d'usage : `items` et le slot `window` (les panneaux sont des `AppWindow` à part), `inset`.
  */
 export default defineComponent({

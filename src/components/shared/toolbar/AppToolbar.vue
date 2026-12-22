@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Barre d'outils (`v-toolbar`), maison (sortie de Vuetify, phase 3) : reprise de `VToolbar` et `VToolbarTitle` de
+ * Barre d'outils (`v-toolbar`), maison : reprise de `VToolbar` et `VToolbarTitle` de
  * Vuetify 3.12.8 (licence MIT), mêmes classes, hauteur selon la densité, titre, extension, et défaut `VBtn`
- * (variante `text`) fourni au contenu. Usages : docs/components/vuetify-wrappers.md.
+ * (variante `text`) fourni au contenu. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VToolbar/VToolbar.css';
+import '@/scss/components/toolbar.css';
 import AppImage from '@/components/shared/image/AppImage.vue';
 import { computed, defineComponent, h, shallowRef } from 'vue';
 import { asProp, provideDefaults, useComponentDefaults } from '@/components/shared/kit/defaults';

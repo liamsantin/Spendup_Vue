@@ -1,15 +1,12 @@
 import { getForeground, getLuma, parseColor } from './colors';
 
 /**
- * Feuille de style des thèmes, produite à l'identique de Vuetify 3.12 (`vuetify/lib/composables/theme.js`, options
- * de l'application : pas de variations, utilitaires actifs, `!important`, sans portée ni couches) ; sortie de Vuetify,
- * phase 1.2. Un test compare le texte produit à celui de Vuetify pour les 12 thèmes.
- *
- * Les noms restent ceux de Vuetify (`--v-theme-*`, `.v-theme--<NOM>`, `.bg-*`, `.text-*`, `.border-*`) jusqu'au
- * renommage de la phase 8.
+ * Feuille de style des thèmes : variables `--v-theme-*`, une classe `.v-theme--<NOM>` par thème, puis les classes
+ * `.bg-*`, `.text-*` et `.border-*` de chaque couleur. Reprise de `composables/theme.js` de Vuetify 3.12.8 (licence MIT),
+ * avec les options de l'application.
  */
 
-/** Préfixe des variables et classes, celui de Vuetify jusqu'à la phase 8. */
+/** Préfixe des variables et classes de thème. */
 export const THEME_PREFIX = 'v-';
 
 type ThemeValue = string | number;
@@ -23,7 +20,7 @@ export interface ThemeInput {
 }
 
 /**
- * Thème complété : couleurs et variables de base de Vuetify, puis couleurs de texte `on-*` calculées. Type et non
+ * Thème complété : couleurs et variables de base, puis couleurs de texte `on-*` calculées. Type et non
  * interface : il doit rester assignable à `ThemeInput` (les thèmes de base passent par la même résolution).
  */
 export type ResolvedTheme = {
@@ -32,7 +29,7 @@ export type ResolvedTheme = {
     variables: Record<string, ThemeValue>;
 };
 
-/** Thèmes de base de Vuetify (`genDefaults`), complétés par chaque thème de l'application. */
+/** Thèmes de base, complétés par chaque thème de l'application. */
 const BASE_THEMES: Record<'light' | 'dark', ResolvedTheme> = {
     light: {
         dark: false,
@@ -110,7 +107,7 @@ const BASE_THEMES: Record<'light' | 'dark', ResolvedTheme> = {
     }
 };
 
-/** Fusion des valeurs définies : la base d'abord (même ordre des clés que Vuetify), puis le thème. */
+/** Fusion des valeurs définies : la base d'abord, puis le thème. */
 function merge<T extends ThemeValue>(base: Record<string, T>, own: object | undefined): Record<string, T> {
     const out: Record<string, T> = { ...base };
     for (const [key, value] of Object.entries(own ?? {})) {
@@ -135,11 +132,11 @@ function resolve(name: string, theme: ThemeInput): ResolvedTheme {
 }
 
 /**
- * Thèmes complétés, dans l'ordre de Vuetify : ses thèmes de base `light` et `dark` (toujours présents dans sa feuille),
+ * Thèmes complétés : les thèmes de base `light` et `dark` (toujours présents dans la feuille),
  * puis ceux de l'application.
  */
 export function resolveThemes(themes: Record<string, ThemeInput>): Record<string, ResolvedTheme> {
-    // Un thème de l'application nommé `light` ou `dark` remplace celui de base, à sa place (comme chez Vuetify).
+    // Un thème de l'application nommé `light` ou `dark` remplace celui de base, à sa place.
     const all: Record<string, ThemeInput> = { light: BASE_THEMES.light, dark: BASE_THEMES.dark, ...themes };
     return Object.fromEntries(Object.entries(all).map(([name, theme]) => [name, resolve(name, theme)]));
 }
@@ -168,8 +165,8 @@ function cssClass(lines: string[], selector: string, content: string[]): void {
 
 /**
  * Texte de la feuille : variables du thème global sur `:root`, une classe `.v-theme--<NOM>` par thème, puis les
- * classes utilitaires de couleur. `globalTheme` est le thème global de Vuetify (`defaultTheme`), qui ne change pas
- * dans l'application (la bascule passe par la classe du thème sur `v-app`).
+ * classes utilitaires de couleur. `globalTheme` ne change pas dans l'application : la bascule
+ * passe par la classe du thème, posée par `AppRoot`.
  */
 export function buildThemeStylesheet(themes: Record<string, ThemeInput>, globalTheme: string): string {
     const resolved = resolveThemes(themes);
@@ -202,7 +199,7 @@ export function buildThemeStylesheet(themes: Record<string, ThemeInput>, globalT
     return lines.map((line, i) => (i === 0 ? line : `    ${line}`)).join('');
 }
 
-/** Classe d'un thème (`v-theme--BLUE_THEME`), celle que Vuetify pose sur `v-app` et les surcouches. */
+/** Classe d'un thème (`v-theme--BLUE_THEME`), posée par `AppRoot` et par les surcouches. */
 export function themeClassName(name: string): string {
     return `${THEME_PREFIX}theme--${name}`;
 }

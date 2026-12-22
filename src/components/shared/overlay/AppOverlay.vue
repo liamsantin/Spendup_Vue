@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Surcouche (`v-overlay`), maison (sortie de Vuetify, phase 5) : reprise de `VOverlay` de Vuetify 3.12.8 (licence MIT),
+ * Surcouche (`v-overlay`), maison : reprise de `VOverlay` de Vuetify 3.12.8 (licence MIT),
  * mêmes classes, voile, pile, placement, blocage du défilement, focus, Échap, clic à côté et retour arrière. Base des
- * menus, infobulles, dialogues et panneaux du bas. Usages : docs/components/vuetify-wrappers.md.
+ * menus, infobulles, dialogues et panneaux du bas. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VOverlay/VOverlay.css';
+import '@/scss/components/overlay.css';
 import {
     computed,
     defineComponent,

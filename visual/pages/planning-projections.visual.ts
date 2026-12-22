@@ -56,7 +56,7 @@ async function closeSelect(page: Page, combo: Locator): Promise<void> {
     await expect(page.getByRole('listbox')).toBeHidden();
 }
 
-/** Choisit une entrée d'un menu Vuetify et attend sa fermeture : le clic referme le menu, comme dans l'application. */
+/** Choisit une entrée d'un menu et attend sa fermeture : le clic referme le menu, comme dans l'application. */
 async function chooseInMenu(item: Locator): Promise<void> {
     const content = item.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-overlay__content ")][1]');
     await item.click();

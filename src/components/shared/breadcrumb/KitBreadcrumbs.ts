@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VBreadcrumbs/VBreadcrumbs.css';
+import '@/scss/components/breadcrumbs.css';
 import AppIcon from '@/components/shared/icon/AppIcon.vue';
 import { computed, defineComponent, Fragment, h, mergeProps, toRef, type PropType } from 'vue';
 import { IconValueProp } from '@/components/shared/icon/iconComponents';
@@ -17,7 +17,7 @@ import {
 } from '@/components/shared/kit/styling';
 
 /**
- * Fil d'Ariane maison (sortie de Vuetify, phase 3) : reprise de `VBreadcrumbs`, `VBreadcrumbsItem` et
+ * Fil d'Ariane maison : reprise de `VBreadcrumbs`, `VBreadcrumbsItem` et
  * `VBreadcrumbsDivider` de Vuetify 3.12.8 (licence MIT), mêmes éléments `ul` / `li`, liens et séparateurs. Rendu par
  * `AppBreadcrumb`.
  */
@@ -57,7 +57,7 @@ export const KitBreadcrumbsItem = defineComponent({
         const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VBreadcrumbsItem');
         const link = useLink(props, attrs);
         const isActive = computed(() => props.active || link.isActive?.value);
-        // `useDimension` de Vuetify, limité à `width` / `maxWidth` comme `VBreadcrumbsItem`.
+        // Largeurs seulement (`width`, `maxWidth`).
         const dimensionStyles = computed(() => {
             const styles: Record<string, string | undefined> = {};
             const maxWidth = convertToUnit(props.maxWidth);

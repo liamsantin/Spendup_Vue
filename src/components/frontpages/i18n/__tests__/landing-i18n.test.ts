@@ -1,7 +1,5 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createVuetify } from 'vuetify';
-import * as components from 'vuetify/components';
 import { i18n } from '@/plugins/i18n';
 import Footer from '@/components/frontpages/layout/Footer.vue';
 import LegalLanguageNotice from '@/components/frontpages/legal/LegalLanguageNotice.vue';
@@ -18,11 +16,10 @@ import en from '@/components/frontpages/i18n/en.json';
 import de from '@/components/frontpages/i18n/de.json';
 import itMessages from '@/components/frontpages/i18n/it.json';
 
-const vuetify = createVuetify({ components });
 const RouterLink = { props: ['to'], template: '<a :href="to"><slot /></a>' };
 
 function mountWith(component: object) {
-    return mount(component, { global: { plugins: [i18n, vuetify], stubs: { RouterLink } } });
+    return mount(component, { global: { plugins: [i18n], stubs: { RouterLink } } });
 }
 
 /** Toutes les clés feuilles d'un fichier de textes, avec les paramètres `{x}` de chacune. */

@@ -16,7 +16,7 @@ import ProjectionDetailView from '@/features/projections/components/ProjectionDe
 import { computeProjection } from '@/features/projections/engine';
 import type { ProjectionDetail, ProjectionLine, ProjectionSummary } from '@/features/projections/types';
 
-/** `AppSwitch` remplacé par une case native (Vuetify n'est pas monté ici). */
+/** `AppSwitch` remplacé par une case native. */
 const switchStub = {
     props: ['modelValue'],
     emits: ['update:modelValue'],

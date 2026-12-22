@@ -11,7 +11,7 @@ import { computed, isRef, ref, type ComponentPublicInstance } from 'vue';
 import { CalendarIcon } from 'vue-tabler-icons';
 import { useLocale } from '@/components/shared/kit/theme';
 import { i18n } from '@/plugins/i18n';
-import { isoToVuetifyFirstDayOfWeek, resolveFormatLocale, userFirstDayOfWeek } from '@/features/user-settings/display-preferences';
+import { isoToWeekdayIndex, resolveFormatLocale, userFirstDayOfWeek } from '@/features/user-settings/display-preferences';
 import AppButton from '@/components/shared/button/AppButton.vue';
 import AppSpacer from '@/components/shared/spacer/AppSpacer.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
@@ -57,22 +57,22 @@ const emit = defineEmits<{
 
 const menuOpen = ref(false);
 
-/** Libellés du calendrier, dans la langue de Vuetify. */
-const { t: vuetifyT } = useLocale();
+/** Libellés du calendrier, dans la langue fournie à la page. */
+const { t: uiText } = useLocale();
 
 /**
- * Nom des boutons mois et année : le libellé de Vuetify suivi du texte affiché (« déc. », « 2026 »),
+ * Nom des boutons mois et année : le libellé du calendrier suivi du texte affiché (« déc. », « 2026 »),
  * pour qu'on puisse les désigner par ce qu'on voit (WCAG 2.5.3, « Étiquette dans le nom »).
  */
 function controlLabel(key: 'selectMonth' | 'selectYear', visibleText: string): string {
-    return `${vuetifyT(`$vuetify.datePicker.ariaLabel.${key}`)}, ${visibleText}`;
+    return `${uiText(`$ui.datePicker.ariaLabel.${key}`)}, ${visibleText}`;
 }
 
 /** Locale de format des réglages (`fr-CH`…), alignée sur la langue affichée. */
 const displayFormatter = computed(() => new Intl.DateTimeFormat(resolveFormatLocale(i18n.global.locale.value), { dateStyle: 'medium' }));
 
-/** Premier jour de semaine des réglages (ISO 1–7), converti pour Vuetify (0 = dimanche). */
-const firstDayOfWeek = computed(() => isoToVuetifyFirstDayOfWeek(userFirstDayOfWeek()));
+/** Premier jour de semaine des réglages (ISO 1–7), converti pour le calendrier (0 = dimanche). */
+const firstDayOfWeek = computed(() => isoToWeekdayIndex(userFirstDayOfWeek()));
 
 function parseYmd(value: string | null | undefined): Date | null {
     if (!value) return null;
@@ -117,8 +117,8 @@ function onPick(value: unknown) {
 }
 
 /**
- * Rôle combobox posé sur l'input seul : la prop `role` de Vuetify le recopierait aussi sur le conteneur
- * du champ, qui n'a ni `aria-expanded` ni `aria-controls`. Vuetify ne repose pas l'attribut ensuite.
+ * Rôle combobox posé sur l'input seul : la prop `role` du champ le recopierait aussi sur le conteneur
+ * du champ, qui n'a ni `aria-expanded` ni `aria-controls`. Le champ ne repose pas l'attribut ensuite.
  */
 function applyComboboxRole(field: unknown): void {
     const root = (field as ComponentPublicInstance | null)?.$el as HTMLElement | undefined;
@@ -126,17 +126,17 @@ function applyComboboxRole(field: unknown): void {
 }
 
 /**
- * Ref de l'activateur : celle de Vuetify (positionnement du menu) est conservée, et le champ reçoit son
+ * Ref de l'activateur : celle du menu (positionnement) est conservée, et le champ reçoit son
  * rôle dès qu'il existe. Mémorisée pour que Vue ne la rappelle pas à chaque rendu.
  */
 let forwardedRef: unknown;
 let composedRef: ((field: unknown) => void) | undefined;
-function activatorFieldRef(vuetifyRef: unknown): (field: unknown) => void {
-    if (!composedRef || forwardedRef !== vuetifyRef) {
-        forwardedRef = vuetifyRef;
+function activatorFieldRef(menuRef: unknown): (field: unknown) => void {
+    if (!composedRef || forwardedRef !== menuRef) {
+        forwardedRef = menuRef;
         composedRef = (field: unknown) => {
-            if (isRef(vuetifyRef)) vuetifyRef.value = field;
-            else if (typeof vuetifyRef === 'function') vuetifyRef(field);
+            if (isRef(menuRef)) menuRef.value = field;
+            else if (typeof menuRef === 'function') menuRef(field);
             applyComboboxRole(field);
         };
     }
@@ -194,7 +194,7 @@ function clear() {
                 :first-day-of-week="firstDayOfWeek"
                 @update:model-value="onPick"
             >
-                <!-- contrôles de Vuetify (variante « docked ») repris pour nommer les boutons mois et année -->
+                <!-- contrôles du calendrier repris pour nommer les boutons mois et année -->
                 <template
                     #controls="{ disabled: off, monthText, yearText, prevMonth, nextMonth, prevYear, nextYear, openMonths, openYears }"
                 >
@@ -202,7 +202,7 @@ function clear() {
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-month')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousMonth')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.previousMonth')"
                             @click="prevMonth"
                         />
                         <AppButton
@@ -218,7 +218,7 @@ function clear() {
                         <AppButton
                             icon="$next"
                             :disabled="off.includes('next-month')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextMonth')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.nextMonth')"
                             @click="nextMonth"
                         />
                     </div>
@@ -227,7 +227,7 @@ function clear() {
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-year')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.previousYear')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.previousYear')"
                             @click="prevYear"
                         />
                         <AppButton
@@ -243,7 +243,7 @@ function clear() {
                         <AppButton
                             icon="$next"
                             :disabled="off.includes('next-year')"
-                            :aria-label="vuetifyT('$vuetify.datePicker.ariaLabel.nextYear')"
+                            :aria-label="uiText('$ui.datePicker.ariaLabel.nextYear')"
                             @click="nextYear"
                         />
                     </div>

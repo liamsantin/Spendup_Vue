@@ -7,7 +7,7 @@ import KitDefaultsProvider from '@/components/shared/kit/DefaultsProvider';
 import { componentProps, densityProps } from '@/components/shared/kit/styling';
 
 /**
- * Parties de la carte maison (sortie de Vuetify, phase 3) : reprise de `VCardItem`, `VCardTitle`, `VCardSubtitle`,
+ * Parties de la carte maison : reprise de `VCardItem`, `VCardTitle`, `VCardSubtitle`,
  * `VCardText` et `VCardActions` de Vuetify 3.12.8 (licence MIT). Styles : `VCard.css`, chargé par `AppCard`.
  */
 

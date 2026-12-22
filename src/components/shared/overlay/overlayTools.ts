@@ -2,7 +2,7 @@ import { computed, getCurrentInstance, nextTick, onScopeDispose, shallowRef, toR
 import type { Router } from 'vue-router';
 
 /**
- * Petits outils des surcouches (sortie de Vuetify, phase 5) : reprise de `teleport`, `lazy`, `scopeId` et
+ * Petits outils des surcouches : reprise de `teleport`, `lazy`, `scopeId` et
  * `useBackButton` (`router`) de Vuetify 3.12.8 (licence MIT).
  */
 

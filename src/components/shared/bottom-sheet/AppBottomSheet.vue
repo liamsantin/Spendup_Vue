@@ -1,9 +1,9 @@
 <script lang="ts">
 /**
- * Panneau du bas (`v-bottom-sheet`), maison (sortie de Vuetify, phase 5) : reprise de `VBottomSheet` de Vuetify 3.12.8
- * (licence MIT), un dialogue collé au bas de l'écran. Usages : docs/components/vuetify-wrappers.md.
+ * Panneau du bas (`v-bottom-sheet`), maison : reprise de `VBottomSheet` de Vuetify 3.12.8
+ * (licence MIT), un dialogue collé au bas de l'écran. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VBottomSheet/VBottomSheet.css';
+import '@/scss/components/bottom-sheet.css';
 import { defineComponent, h, mergeProps } from 'vue';
 import AppDialog from '@/components/shared/dialog/AppDialog.vue';
 import { DIALOG_KEYS, dialogProps } from '@/components/shared/dialog/dialogProps';

@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Panneaux affichés un à la fois (`v-window`), maison (sortie de Vuetify, phase 6) : reprise de `VWindow` de Vuetify
+ * Panneaux affichés un à la fois (`v-window`), maison : reprise de `VWindow` de Vuetify
  * 3.12.8 (licence MIT), mêmes classes, glissement, hauteur animée, balayage au doigt et position de défilement gardée.
- * Non repris, faute d'usage : les flèches (`show-arrows`). Usages : docs/components/vuetify-wrappers.md.
+ * Non repris, faute d'usage : les flèches (`show-arrows`). Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VWindow/VWindow.css';
+import '@/scss/components/window.css';
 import { computed, defineComponent, h, nextTick, provide, ref, shallowRef, toRef, watch, withDirectives, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { groupProps, useGroup } from '@/components/shared/kit/groupRoot';

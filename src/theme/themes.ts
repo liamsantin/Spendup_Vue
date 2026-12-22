@@ -10,8 +10,8 @@ import {
 import type { ThemeTypes } from '@/types/themeTypes/ThemeType';
 
 /**
- * Les 12 thèmes de l'application, dans l'ordre de la feuille de style (celui de la configuration de Vuetify).
- * Source unique pour Vuetify (`plugins/vuetify.ts`) et pour le moteur maison (`theme/engine`), tant que les deux cohabitent.
+ * Les 12 thèmes de l'application, dans l'ordre de la feuille de style .
+ * Source unique, lue par le moteur de thèmes (`theme/engine`).
  */
 export const APP_THEMES: Record<string, ThemeTypes> = {
     BLUE_THEME,
@@ -29,5 +29,5 @@ export const APP_THEMES: Record<string, ThemeTypes> = {
     DARK_CYAN_THEME
 };
 
-/** Thème global (`defaultTheme` de Vuetify) : variables posées sur `:root`. */
+/** Thème global : variables posées sur `:root`. */
 export const DEFAULT_THEME = 'BLUE_THEME';

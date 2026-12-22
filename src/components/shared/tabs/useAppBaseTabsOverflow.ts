@@ -4,7 +4,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, toValue, watch, type MaybeRe
 const ARROW_RESERVE_PX = 64;
 
 /**
- * Extrait un `HTMLElement` depuis une ref Vue / Vuetify (`$el` ou nœud commentaire).
+ * Extrait un `HTMLElement` depuis une ref de composant (`$el` ou nœud commentaire).
  * @param value Valeur de ref inconnue.
  */
 function asElement(value: unknown): HTMLElement | null {
@@ -13,7 +13,7 @@ function asElement(value: unknown): HTMLElement | null {
     const maybe = value as { $el?: unknown };
     const el = maybe.$el;
     if (el instanceof HTMLElement) return el;
-    // Vue / Vuetify : `$el` peut être un nœud commentaire avant la vraie racine.
+    // `$el` peut être un nœud commentaire avant la vraie racine.
     if (el && typeof el === 'object' && 'nextElementSibling' in el) {
         const next = (el as { nextElementSibling: Element | null }).nextElementSibling;
         if (next instanceof HTMLElement) return next;

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Puce (`v-chip`) : enveloppe de la puce maison `KitChip` (sortie de Vuetify, phase 3).
+ * Puce (`v-chip`) : enveloppe de la puce maison `KitChip`.
  * Props Spend.Up : `closable` + `visible` (présence du chip, distinct de la sélection).
  * Autres props / attrs / slots de `v-chip` passent telles quelles.
  */
@@ -15,7 +15,7 @@ const props = withDefaults(
         closable?: boolean;
         /**
          * Présence du chip (optionnel).
-         * Distinct de `modelValue` / sélection Vuetify — utiliser `v-model:visible`.
+         * Distinct de `modelValue` (sélection) — utiliser `v-model:visible`.
          */
         visible?: boolean;
     }>(),

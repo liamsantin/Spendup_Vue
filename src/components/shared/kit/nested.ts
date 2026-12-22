@@ -19,10 +19,9 @@ import {
 import { useProxiedModel } from './observers';
 
 /**
- * Arborescence d'une liste (ouverture, sélection, activation) pour les composants maison (sortie de Vuetify, phase 3) :
+ * Arborescence d'une liste (ouverture, sélection, activation) pour les composants maison :
  * reprise de `composables/nested` de Vuetify 3.12.8 (licence MIT) — `useNested`, `useNestedItem`, stratégies
- * d'ouverture, de sélection et d'activation. Même clé d'injection que Vuetify (`Symbol.for('vuetify:nested')`) : un
- * élément maison s'inscrit dans une liste de Vuetify, et inversement.
+ * d'ouverture, de sélection et d'activation.
  */
 
 type Id = unknown;
@@ -349,7 +348,7 @@ const listOpenStrategy: OpenStrategy = {
 
 // --- useNested --------------------------------------------------------------------------------------------------------
 
-export const NESTED_KEY = Symbol.for('vuetify:nested');
+export const NESTED_KEY = Symbol.for('app:nested');
 
 export interface NestedRoot {
     itemsRegistration: Readonly<Ref<string>>;

@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Barre de progression (`v-progress-linear`), maison (sortie de Vuetify, phase 3) : reprise de `VProgressLinear` de
+ * Barre de progression (`v-progress-linear`), maison : reprise de `VProgressLinear` de
  * Vuetify 3.12.8 (licence MIT), mêmes couches (fond, tampon, barre ou barres indéterminées), même ARIA. Usages :
- * docs/components/vuetify-wrappers.md.
+ * docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VProgressLinear/VProgressLinear.css';
+import '@/scss/components/progress-linear.css';
 import { computed, defineComponent, h, ref, shallowRef, Transition, watchEffect, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { clamp, useIntersectionObserver, useProxiedModel, useResizeObserver, useToggleScope } from '@/components/shared/kit/observers';

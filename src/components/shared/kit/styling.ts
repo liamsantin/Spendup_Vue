@@ -15,7 +15,7 @@ import { getForeground, parseColor } from '@/theme/engine/colors';
 import { useRtl } from './theme';
 
 /**
- * Props et classes de style communes aux composants maison (sortie de Vuetify, phase 3) : reprise des composables
+ * Props et classes de style communes aux composants maison : reprise des composables
  * de Vuetify 3.12.8 (licence MIT) `component`, `color`, `variant`, `density`, `size`, `rounded`, `elevation`, `border`,
  * `dimensions`, `position`, `location` et `tag`, même calcul des classes `v-*` et des styles. Le préfixe des classes
  * (`v-btn`, `v-sheet`…) est donné par chaque composant.

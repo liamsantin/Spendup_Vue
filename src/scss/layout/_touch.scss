@@ -1,5 +1,5 @@
 // Évite le zoom iOS/Android au focus : Safari zoome si le champ a une police < 16px.
-// Les overrides Vuetify / glass (0.875rem, 14px) passent après : il faut gagner en spécificité.
+// Les retouches des composants / glass (0.875rem, 14px) passent après : il faut gagner en spécificité.
 html,
 body,
 #app {

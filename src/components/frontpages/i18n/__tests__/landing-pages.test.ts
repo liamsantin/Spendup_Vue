@@ -6,8 +6,6 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryHistory, createRouter } from 'vue-router';
-import { createVuetify } from 'vuetify';
-import * as components from 'vuetify/components';
 import { i18n, type AppLocale } from '@/plugins/i18n';
 import { crossHref } from '@/utils/helpers/app-target';
 import { setPublicLocale, resetLandingI18nForTests } from '@/components/frontpages/i18n/landing-i18n';
@@ -18,7 +16,6 @@ import AboutPage from '@/views/front-pages/AboutPage.vue';
 import ContactPage from '@/views/front-pages/ContactPage.vue';
 import DownloadPage from '@/views/front-pages/DownloadPage.vue';
 
-const vuetify = createVuetify({ components });
 const pages = { PublicHomePage, FeaturesPage, PricingPage, AboutPage, ContactPage, DownloadPage };
 
 /** Une phrase française propre à chaque page, qui ne doit plus apparaître dans une autre langue. */
@@ -30,7 +27,7 @@ async function render(page: object) {
     await router.push('/');
     const wrapper = mount(page, {
         global: {
-            plugins: [i18n, vuetify, router],
+            plugins: [i18n, router],
             directives: { reveal: {} },
             mocks: { $crossHref: crossHref },
             stubs: { HomeIntro: true, Teleport: true, AppTopBar: { template: '<div><slot /></div>' } }
@@ -40,7 +37,7 @@ async function render(page: object) {
     return wrapper;
 }
 
-// jsdom n'a pas de ResizeObserver, dont le champ de message Vuetify a besoin
+// jsdom n'a pas de ResizeObserver, dont le champ de message a besoin
 beforeEach(() => {
     vi.stubGlobal(
         'ResizeObserver',

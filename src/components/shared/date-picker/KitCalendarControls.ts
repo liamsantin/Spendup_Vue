@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VDatePicker/VDatePickerControls.css';
+import '@/scss/components/calendar-controls.css';
 import { defineComponent, Fragment, h, type PropType } from 'vue';
 import AppButton from '@/components/shared/button/AppButton.vue';
 import KitDefaultsProvider from '@/components/shared/kit/DefaultsProvider';
@@ -6,7 +6,7 @@ import { useLocale } from '@/components/shared/kit/theme';
 import AppSpacer from '@/components/shared/spacer/AppSpacer.vue';
 
 /**
- * Mois et année du calendrier (`v-date-picker-controls`), maison (sortie de Vuetify, phase 6) : reprise de
+ * Mois et année du calendrier (`v-date-picker-controls`), maison : reprise de
  * `VDatePickerControls` de Vuetify 3.12.8 (licence MIT), variante « docked », la seule utilisée.
  */
 export type CalendarView = 'month' | 'months' | 'year';
@@ -25,7 +25,7 @@ export default defineComponent({
     emits: ['click:year', 'click:month', 'click:prev', 'click:next', 'click:prev-year', 'click:next-year'],
     setup(props, { emit, slots }) {
         const { t } = useLocale();
-        const label = (key: string): string => t(`$vuetify.datePicker.ariaLabel.${key}`);
+        const label = (key: string): string => t(`$ui.datePicker.ariaLabel.${key}`);
         const isDisabled = (control: CalendarControl): boolean =>
             Array.isArray(props.disabled) ? props.disabled.includes(control) : !!props.disabled;
         const openMonths = (): void => emit('click:month');

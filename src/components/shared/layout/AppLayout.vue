@@ -1,9 +1,9 @@
 <script lang="ts">
 /**
- * Mise en page imbriquée (`v-layout`), maison (sortie de Vuetify, phase 6) : reprise de `VLayout` de Vuetify 3.12.8
+ * Mise en page imbriquée (`v-layout`), maison : reprise de `VLayout` de Vuetify 3.12.8
  * (licence MIT). Place les `AppTopBar` et `AppNavigationDrawer` qu'elle contient.
  */
-import 'vuetify/lib/components/VLayout/VLayout.css';
+import '@/scss/components/layout.css';
 import { defineComponent, h } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps, dimensionProps, useDimension } from '@/components/shared/kit/styling';

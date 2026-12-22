@@ -1,8 +1,8 @@
 <script lang="ts">
 /**
- * Texte de carte (`v-card-text`), maison (sortie de Vuetify, phase 3) : reprise de `VCardText` de Vuetify 3.12.8
+ * Texte de carte (`v-card-text`), maison : reprise de `VCardText` de Vuetify 3.12.8
  * (licence MIT). Pas de styles propres : ceux de la carte (`VCard.css`, chargé par `AppCard`), comme Vuetify.
- * Usages : docs/components/vuetify-wrappers.md.
+ * Usages : docs/components/composants-maison.md.
  */
 import { defineCardText } from './cardParts';
 

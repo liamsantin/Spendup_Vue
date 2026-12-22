@@ -1,8 +1,8 @@
 # Spend.Up — Starterkit
 
-Application **Vue 3 + TypeScript + Vuetify 3** (base Modernize v6.2), structurée pour Spend.Up.
+Application **Vue 3 + TypeScript** (base Modernize v6.2), structurée pour Spend.Up.
 
-Stack : Vue 3 · Vite 8 · Pinia · Vue Router · vue-i18n · Vuetify 3
+Stack : Vue 3 · Vite 8 · Pinia · Vue Router · vue-i18n · composants maison (`docs/components/catalog.md`)
 
 Documentation développeur : [`docs/INDEX.md`](docs/INDEX.md)
 
@@ -29,7 +29,6 @@ Variables d’environnement (voir `.env.example`) :
 | Package                  | Version | Rôle                                |
 | ------------------------ | ------- | ----------------------------------- |
 | `vue`                    | 3.5.38  | Framework UI                        |
-| `vuetify`                | 3.12.8  | Composants Material Design          |
 | `vue-router`             | 4.6.4   | Routage                             |
 | `pinia`                  | 3.0.4   | État global (stores)                |
 | `vue-i18n`               | 9.14.5  | Internationalisation                |
@@ -46,7 +45,6 @@ Variables d’environnement (voir `.env.example`) :
 | `typescript`                    | 5.9.3    | Typage                              |
 | `vue-tsc`                       | 2.2.12   | Typecheck des composants Vue        |
 | `sass`                          | 1.85.1   | Styles SCSS                         |
-| `@mdi/font`                     | 7.4.47   | Icônes Material Design (Vuetify)    |
 | `eslint`                        | 10.5.0   | Lint                                |
 | `eslint-plugin-vue`             | 10.9.2   | Règles ESLint Vue                   |
 | `vue-eslint-parser`             | 10.4.1   | Parseur ESLint pour Vue             |

@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VCounter/VCounter.css';
+import '@/scss/components/counter.css';
 import { defineComponent, h, toRef, vShow, withDirectives } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { SlideYTransition } from '@/components/shared/kit/cssTransition';
@@ -6,7 +6,7 @@ import { componentProps } from '@/components/shared/kit/styling';
 import { MaybeTransition, transitionProps, type TransitionValue } from '@/components/shared/kit/transition';
 
 /**
- * Compteur de caractères d'un champ (`v-counter`), pièce interne maison (sortie de Vuetify, phase 4) : reprise de
+ * Compteur de caractères d'un champ (`v-counter`), pièce interne maison : reprise de
  * `VCounter` de Vuetify 3.12.8 (licence MIT).
  */
 export default defineComponent({

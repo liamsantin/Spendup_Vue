@@ -2,7 +2,7 @@ import { defineConfig, devices, type Project } from '@playwright/test';
 import type { BenchOptions } from './visual/support/bench';
 
 /**
- * Banc visuel de la sortie de Vuetify : l'application doit rester identique au pixel près.
+ * Banc visuel : chaque écran et chaque composant, comparé au pixel près à sa référence.
  * Lancement : `npm run test:visual`. Voir docs/runbooks/visual-bench.md.
  *
  * - Chaque passage construit le build de test `--mode visual` (jamais déployé) et le sert par `vite preview`.
@@ -35,7 +35,7 @@ const PAGE_PROJECTS = [
 
 /**
  * Tests marqués `@breakpoints` : de part et d'autre des points de rupture utilisés
- * (grille et classes Vuetify 600 / 960 / 1280 / 1920, `smAndDown` < 960, `mdAndDown` < 1280,
+ * (grille et classes utilitaires 600 / 960 / 1280 / 1920, `smAndDown` < 960, `mdAndDown` < 1280,
  * media queries de l'application à 767 / 768). 768 et 1280 sont déjà couverts ci-dessus.
  */
 const BREAKPOINT_WIDTHS = [599, 600, 767, 959, 960, 1279, 1920] as const;

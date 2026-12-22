@@ -53,10 +53,10 @@ export function resolveDarkMode(themeActive: ThemeActive, prefersDark: boolean):
 }
 
 /**
- * Thème Vuetify à appliquer : la couleur choisie (jour ou nuit) donne la famille ;
+ * Thème à appliquer : la couleur choisie (jour ou nuit) donne la famille ;
  * une couleur hors catalogue garde la famille courante, dans la bonne variante claire ou sombre.
  */
-export function resolveVuetifyTheme(settings: UserSettings, dark: boolean, currentTheme: string): string {
+export function resolveThemeName(settings: UserSettings, dark: boolean, currentTheme: string): string {
     const hex = normalizeHex(dark ? settings.themeDarkColor : settings.themeColor);
     const mapped = dark ? HEX_TO_DARK_THEME[hex] : HEX_TO_LIGHT_THEME[hex];
     if (mapped) return mapped;
@@ -70,7 +70,7 @@ let systemListenerBound = false;
 function applyTheme(settings: UserSettings) {
     const app = useAppSettingsStore();
     const dark = resolveDarkMode(settings.themeActive, systemPrefersDark());
-    app.SET_THEME(resolveVuetifyTheme(settings, dark, app.actTheme));
+    app.SET_THEME(resolveThemeName(settings, dark, app.actTheme));
 }
 
 /** Suit les changements du système tant que le réglage vaut `system`. */
@@ -84,7 +84,7 @@ function bindSystemThemeListener() {
     systemListenerBound = true;
 }
 
-/** Applique les settings API au runtime (i18n + thème Vuetify clair / sombre / système). */
+/** Applique les settings API au runtime (i18n + thème clair / sombre / système). */
 export function applyUserSettingsToRuntime(settings: UserSettings) {
     const app = useAppSettingsStore();
     app.SET_LOCALE(localeToAppLocale(settings.locale));

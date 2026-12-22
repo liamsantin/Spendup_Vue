@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Menu (`v-menu`), maison (sortie de Vuetify, phase 5) : reprise de `VMenu` de Vuetify 3.12.8 (licence MIT), mêmes
+ * Menu (`v-menu`), maison : reprise de `VMenu` de Vuetify 3.12.8 (licence MIT), mêmes
  * attributs ARIA, clavier, sous-menus et fermeture en chaîne, sur la surcouche maison (`AppOverlay`).
- * Usages : docs/components/vuetify-wrappers.md.
+ * Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VMenu/VMenu.css';
+import '@/scss/components/menu.css';
 import {
     computed,
     defineComponent,

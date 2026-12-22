@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VSwitch/VSwitch.css';
+import '@/scss/components/switch.css';
 import AppIcon from '@/components/shared/icon/AppIcon.vue';
 import KitInput, { KIT_INPUT_KEYS, kitInputProps } from '@/components/shared/input/KitInput';
 import AppProgressCircular from '@/components/shared/progress/AppProgressCircular.vue';
@@ -17,7 +17,7 @@ import { useProxiedModel } from '@/components/shared/kit/observers';
 import { useFocus } from '@/components/shared/kit/validation';
 
 /**
- * Interrupteur (`v-switch`), pièce interne maison (sortie de Vuetify, phase 4) : reprise de `VSwitch` de Vuetify 3.12.8
+ * Interrupteur (`v-switch`), pièce interne maison : reprise de `VSwitch` de Vuetify 3.12.8
  * (licence MIT). Dans les pages : `AppSwitch`, qui lui donne l'apparence de Spend.Up.
  */
 export default defineComponent({

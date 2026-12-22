@@ -1,7 +1,6 @@
 /**
- * Caractérisation du comportement ACTUEL de la famille navigation (Vuetify 3.12) : v-tabs / v-tab dans AppBaseTabs,
+ * Caractérisation du comportement de la famille navigation : v-tabs / v-tab dans AppBaseTabs,
  * v-window, AppTabsShell, v-navigation-drawer. Section : src/views/dev/visual-bench/sections/NavigationBench.vue.
- * Ces tests doivent passer tels quels sur la version maison (App<Nom>).
  */
 import type { Locator, Page } from '@playwright/test';
 import { benchOutput, benchStage, expect, openBench, test } from '../support/bench';
@@ -171,7 +170,7 @@ test.describe('Comportement — navigation', () => {
         await expect(stage.getByRole('button', { name: 'Next tabs' })).toBeEnabled();
     });
 
-    test('flèches Vuetify (custom-icons, show-arrows) : défilement des onglets sans sélection', async ({ page }) => {
+    test('flèches intégrées (custom-icons, show-arrows) : défilement des onglets sans sélection', async ({ page }) => {
         const id = 'app-base-tabs--custom-icons';
         const stage = benchStage(page, id);
         const conteneur = stage.locator('.v-slide-group__container');

@@ -1,31 +1,15 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { createApp } from 'vue';
 import { createPinia, setActivePinia } from 'pinia';
-import { createTheme } from 'vuetify/lib/composables/theme.js';
-import vuetify from '@/plugins/vuetify';
 import { useAppSettingsStore } from '@/app/stores/app-settings-store';
 import { appThemePlugin, appThemeStylesheet, installThemeStylesheet, THEME_STYLESHEET_ID, useAppTheme } from '@/theme/appTheme';
 import { apcaContrast, getForeground, getLuma, parseColor } from '@/theme/engine/colors';
 import { buildThemeStylesheet, resolveThemes, themeClassName } from '@/theme/engine/stylesheet';
 import { APP_THEMES, DEFAULT_THEME } from '@/theme/themes';
 
-/**
- * Moteur de thèmes maison (sortie de Vuetify, phase 1.2) : la feuille produite doit être celle de Vuetify, au caractère près.
- */
-
-describe('moteur de thèmes : même feuille que Vuetify', () => {
-    it('les 12 thèmes de l’application, avec la configuration de l’application', () => {
-        expect(appThemeStylesheet()).toBe(vuetify.theme.styles.value);
-    });
-
-    it('chaque thème comme thème global (variables de :root, color-scheme sombre)', () => {
-        for (const name of Object.keys(APP_THEMES)) {
-            const reference = createTheme({ defaultTheme: name, themes: APP_THEMES });
-            expect(buildThemeStylesheet(APP_THEMES, name), name).toBe(reference.styles.value);
-        }
-    });
-
-    it('couleurs abrégées, variables couleur et thème sans `dark`', () => {
+describe('moteur de thèmes : feuille de style', () => {
+    it('variables du thème global, une classe par thème, puis classes de couleur', () => {
+        // Couleurs abrégées, variable couleur, thème sans `dark`.
         const themes = {
             A: {
                 colors: { primary: '#abc', secondary: '#AABBCCDD', textPrimary: '#000' },
@@ -33,7 +17,20 @@ describe('moteur de thèmes : même feuille que Vuetify', () => {
             },
             B: { dark: true, colors: { primary: '#fafafa', 'on-primary': '#111111' } }
         };
-        expect(buildThemeStylesheet(themes, 'B')).toBe(createTheme({ defaultTheme: 'B', themes }).styles.value);
+        expect(buildThemeStylesheet(themes, 'B')).toMatchSnapshot();
+    });
+
+    it('les 12 thèmes de l’application, le bleu clair au départ', () => {
+        const sheet = appThemeStylesheet();
+        expect(Object.keys(APP_THEMES)).toHaveLength(12);
+        for (const name of Object.keys(APP_THEMES)) expect(sheet).toContain(`.${themeClassName(name)} {`);
+        const root = sheet.slice(0, sheet.indexOf('}'));
+        expect(root).toMatch(/^:root \{\n/);
+        expect(root).toContain('theme-primary: 93,135,255;');
+    });
+
+    it('refuse un thème global inconnu', () => {
+        expect(() => buildThemeStylesheet({}, 'ABSENT')).toThrow('ABSENT');
     });
 });
 
@@ -59,7 +56,7 @@ describe('moteur de thèmes : calculs de couleur', () => {
         expect(getForeground(parseColor('#F4F5F8'))).toBe('#000');
     });
 
-    it('thèmes complétés : thèmes de base de Vuetify en tête, couleurs `on-*` calculées', () => {
+    it('thèmes complétés : thèmes de base en tête, couleurs `on-*` calculées', () => {
         const resolved = resolveThemes(APP_THEMES);
         expect(Object.keys(resolved)).toEqual(['light', 'dark', ...Object.keys(APP_THEMES)]);
         expect(resolved.BLUE_THEME.colors['on-primary']).toBe('#fff');
@@ -71,15 +68,11 @@ describe('moteur de thèmes : calculs de couleur', () => {
 describe('moteur de thèmes : feuille injectée et thème courant', () => {
     afterEach(() => document.getElementById(THEME_STYLESHEET_ID)?.remove());
 
-    it('pose la feuille une seule fois, en fin de <head>, après celle de Vuetify', () => {
-        const app = createApp({ render: () => null });
-        app.use(vuetify).use(appThemePlugin);
-        const styles = [...document.head.querySelectorAll('style')];
+    it('pose la feuille une seule fois, en fin de <head>', () => {
+        createApp({ render: () => null }).use(appThemePlugin);
         const ours = document.getElementById(THEME_STYLESHEET_ID);
-        expect(ours?.textContent).toBe(vuetify.theme.styles.value);
-        expect(styles.indexOf(ours as HTMLStyleElement)).toBe(
-            styles.indexOf(document.getElementById('vuetify-theme-stylesheet') as HTMLStyleElement) + 1
-        );
+        expect(ours?.textContent).toBe(appThemeStylesheet());
+        expect(document.head.lastElementChild).toBe(ours);
         expect(installThemeStylesheet()).toBe(ours);
         expect(document.querySelectorAll(`#${THEME_STYLESHEET_ID}`)).toHaveLength(1);
     });

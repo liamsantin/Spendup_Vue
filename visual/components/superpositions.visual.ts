@@ -12,7 +12,7 @@ import {
     snapScrolled,
     sweepSection,
     test,
-    type BenchVuetifyTheme,
+    type BenchThemeName,
     type ForcedState
 } from '../support/bench';
 
@@ -29,7 +29,7 @@ function isPhone(page: Page): boolean {
     return (page.viewportSize()?.width ?? 1280) < 768;
 }
 
-async function openForOverlays(page: Page, theme?: BenchVuetifyTheme): Promise<void> {
+async function openForOverlays(page: Page, theme?: BenchThemeName): Promise<void> {
     await openBench(page, SECTION, theme ? { theme } : {});
     await scrollLikeApp(page);
 }

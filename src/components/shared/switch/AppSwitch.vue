@@ -12,11 +12,11 @@ withDefaults(
     defineProps<{
         /** Piste arrondie enveloppant le curseur. */
         inset?: boolean;
-        /** Couleur Vuetify appliquée à l’état actif. */
+        /** Couleur du thème appliquée à l’état actif. */
         color?: string;
         /** Visibilité de la zone de détails / validation. */
         hideDetails?: boolean | 'auto';
-        /** Densité Vuetify — `default` requis pour le style du thème. */
+        /** Densité — `default` requis pour le style du thème. */
         density?: 'default' | 'comfortable' | 'compact';
     }>(),
     {
@@ -54,7 +54,7 @@ const model = defineModel<boolean>({ default: false });
 .app-switch :deep(.v-selection-control) {
     min-height: 32px;
     align-items: center;
-    /* Laisse peindre le state-layer / ripple Vuetify hors de la piste. */
+    /* Laisse peindre le voile et l’onde hors de la piste. */
     overflow: visible;
 }
 

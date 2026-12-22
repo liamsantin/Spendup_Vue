@@ -7,7 +7,6 @@ import { resolve } from 'node:path';
 import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryHistory, createRouter } from 'vue-router';
-import { createVuetify } from 'vuetify';
 import { i18n } from '@/plugins/i18n';
 import SpendupDownloadContent from '@/components/frontpages/download/SpendupDownloadContent.vue';
 import FrontPagesRoutes from '@/router/FrontPagesRoutes';
@@ -16,7 +15,7 @@ import { getWindowsDownloadUrl, WINDOWS_INSTALLER_PATH, WINDOWS_INSTALLER_SIZE_M
 
 function render() {
     return mount(SpendupDownloadContent, {
-        global: { plugins: [i18n, createVuetify()], directives: { reveal: {} }, mocks: { $crossHref: crossHref } }
+        global: { plugins: [i18n], directives: { reveal: {} }, mocks: { $crossHref: crossHref } }
     });
 }
 

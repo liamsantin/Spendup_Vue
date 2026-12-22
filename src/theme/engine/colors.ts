@@ -1,6 +1,6 @@
 /**
- * Calculs de couleur du moteur de thèmes, repris à l'identique de Vuetify 3.12 (`vuetify/lib/util/colorUtils.js`,
- * `color/transformSRGB.js`, `color/APCA.js`) pour produire les mêmes variables (sortie de Vuetify, phase 1.2).
+ * Calculs de couleur du moteur de thèmes, repris de Vuetify 3.12.8, licence MIT (`vuetify/lib/util/colorUtils.js`,
+ * `color/transformSRGB.js`, `color/APCA.js`) pour produire les mêmes variables.
  * Seules les formes utilisées par nos thèmes sont prises en charge : `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa` et entier.
  */
 
@@ -10,7 +10,7 @@ export interface RGB {
     b: number;
 }
 
-/** Couleur hexadécimale ou entière en composantes 0 à 255 (comme `parseColor` de Vuetify). */
+/** Couleur hexadécimale ou entière en composantes 0 à 255 . */
 export function parseColor(color: string | number): RGB {
     if (typeof color === 'number') {
         return { r: (color & 0xff0000) >> 16, g: (color & 0xff00) >> 8, b: color & 0xff };
@@ -38,7 +38,7 @@ function srgbReverseTransform(c: number): number {
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 }
 
-/** Luminance relative (composante Y de XYZ), comme `getLuma` de Vuetify. */
+/** Luminance relative (composante Y de XYZ). */
 export function getLuma(color: string | number): number {
     const { r, g, b } = parseColor(color);
     const lr = srgbReverseTransform(r / 255);
@@ -48,7 +48,7 @@ export function getLuma(color: string | number): number {
     return row[0] * lr + row[1] * lg + row[2] * lb;
 }
 
-/* APCA (WCAG 3), constantes et formule de Vuetify. */
+/* APCA (WCAG 3). */
 const MAIN_TRC = 2.4;
 const R_CO = 0.2126729;
 const G_CO = 0.7151522;
@@ -71,7 +71,7 @@ function apcaLuminance({ r, g, b }: RGB): number {
     return (r / 255) ** MAIN_TRC * R_CO + (g / 255) ** MAIN_TRC * G_CO + (b / 255) ** MAIN_TRC * B_CO;
 }
 
-/** Contraste APCA d'un texte sur un fond (−108 à 106), comme `APCAcontrast` de Vuetify. */
+/** Contraste APCA d'un texte sur un fond (−108 à 106). */
 export function apcaContrast(text: RGB, background: RGB): number {
     let yTxt = apcaLuminance(text);
     let yBg = apcaLuminance(background);
@@ -89,7 +89,7 @@ export function apcaContrast(text: RGB, background: RGB): number {
     return output * 100;
 }
 
-/** Texte lisible sur une couleur : blanc s'il est assez contrasté, sinon noir (`getForeground` de Vuetify). */
+/** Texte lisible sur une couleur : blanc s'il est assez contrasté, sinon noir. */
 export function getForeground(color: RGB): '#fff' | '#000' {
     const blackContrast = Math.abs(apcaContrast(parseColor(0), color));
     const whiteContrast = Math.abs(apcaContrast(parseColor(0xffffff), color));

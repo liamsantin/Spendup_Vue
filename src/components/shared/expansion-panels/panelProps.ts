@@ -3,7 +3,7 @@ import { IconValueProp } from '@/components/shared/icon/iconComponents';
 import { forwardedKeys } from '@/components/shared/kit/inputHelpers';
 import { componentProps, dimensionProps } from '@/components/shared/kit/styling';
 
-/** Réglages du titre et du contenu, acceptés aussi par le panneau qui les leur transmet (comme Vuetify). */
+/** Réglages du titre et du contenu, acceptés aussi par le panneau qui les leur transmet. */
 export const panelTitleProps = {
     color: String,
     expandIcon: { type: IconValueProp, default: '$expand' },

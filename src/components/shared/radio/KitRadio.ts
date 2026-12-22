@@ -7,7 +7,7 @@ import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { filterProps } from '@/components/shared/kit/inputHelpers';
 
 /**
- * Bouton radio (`v-radio`), pièce interne maison (sortie de Vuetify, phase 4) : reprise de `VRadio` de Vuetify 3.12.8
+ * Bouton radio (`v-radio`), pièce interne maison : reprise de `VRadio` de Vuetify 3.12.8
  * (licence MIT). Dans les pages : `AppRadioButton`.
  */
 export default defineComponent({

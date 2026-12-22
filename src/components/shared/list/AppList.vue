@@ -1,15 +1,15 @@
 <script lang="ts">
 /**
- * Liste (`v-list`), maison (sortie de Vuetify, phase 3) : reprise de `VList` de Vuetify 3.12.8 (licence MIT), mêmes
+ * Liste (`v-list`), maison : reprise de `VList` de Vuetify 3.12.8 (licence MIT), mêmes
  * classes, rôle, navigation au clavier, sélection / ouverture / activation (`kit/nested`) et défauts fournis aux
  * éléments. Écart : la liste par données (`items`) n'est pas reprise (aucun usage, contenu par slots) ; un
- * avertissement le signale en développement. Usages : docs/components/vuetify-wrappers.md.
+ * avertissement le signale en développement. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VList/VList.css';
-// Ordre des styles de Vuetify : ceux de l'élément de liste suivent ceux de la liste.
+import '@/scss/components/list.css';
+// Les styles de l'élément de liste suivent ceux de la liste.
 import './AppListItem.vue';
-// Styles chargés par `VList` dans Vuetify après ceux de l'élément de liste (séparateur des listes par données).
-import 'vuetify/lib/components/VDivider/VDivider.css';
+// Séparateur : ses styles passent après ceux de l'élément de liste.
+import '@/scss/components/divider.css';
 import { defineComponent, h, ref, shallowRef, toRef, useId, watch, type PropType } from 'vue';
 import { IconValueProp } from '@/components/shared/icon/iconComponents';
 import { asProp, provideDefaults, useComponentDefaults } from '@/components/shared/kit/defaults';
@@ -190,7 +190,7 @@ export default defineComponent({
                     return null;
             }
         }
-        // Liste par données non reprise : sans entrée, pas d'index suivant (comme Vuetify avec une liste vide).
+        // Liste par données non reprise : sans entrée, pas d'index suivant.
         function getNextIndex(): number {
             return -1;
         }

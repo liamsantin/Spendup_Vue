@@ -81,11 +81,11 @@ async function revealField(trigger: Locator): Promise<number> {
 }
 
 /**
- * Vuetify replace un menu après le chargement de ses options, parfois jamais : un événement resize lui fait
+ * Un menu est replacé après le chargement de ses options, parfois jamais : un événement resize lui fait
  * recalculer sa place, puis on attend que sa boîte reste immobile pendant dix images.
  */
 async function overlayAtRest(list: Locator): Promise<void> {
-    // Pendant la transition d’ouverture (échelle), Vuetify retire la transformation par calcul (`nullifyTransforms`) :
+    // Pendant la transition d’ouverture (échelle), la surcouche retire la transformation par calcul (`nullifyTransforms`) :
     // un activateur à x,5 px (filtre des baux à 1280 px, 819,5) donne alors 819 ou 820 selon l’instant (mesuré : 2
     // passages sur 5 à 819). On attend la fin de la transition pour que le nouveau calcul parte d’une boîte exacte.
     await list.evaluate((el) =>

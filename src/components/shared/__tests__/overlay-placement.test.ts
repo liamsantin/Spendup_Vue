@@ -1,23 +1,22 @@
 /**
- * Placement des surcouches maison (sortie de Vuetify, phase 5) comparé au calcul de Vuetify sur plus d'un millier de cas :
- * côtés, alignements, décalages, bords de l'écran, contenus trop grands, sens d'écriture. jsdom ne met rien en page :
- * les boîtes sont fictives (`data-boite`), dans un écran de 1024 × 768. Disparaît avec Vuetify (phase 7).
+ * Placement des surcouches : côtés, alignements, décalages, bords de l'écran, contenus trop grands, sens d'écriture.
+ * jsdom ne met rien en page : les boîtes sont fictives (`data-boite`), dans un écran de 1024 × 768.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { effectScope, nextTick, ref, shallowRef } from 'vue';
-import { useLocationStrategies as useVuetifyStrategies } from 'vuetify/lib/components/VOverlay/locationStrategies.js';
 import { useLocationStrategies } from '@/components/shared/overlay/placement';
 
-type Strategies = typeof useLocationStrategies;
 type Rect = readonly [x: number, y: number, width: number, height: number];
+type Size = readonly [width: number, height: number];
 
 interface PlacementCase {
     target: HTMLElement | [number, number];
-    size: readonly [number, number];
+    size: Size;
     rtl?: boolean;
     [prop: string]: unknown;
 }
 
+/** Cibles dans chaque coin, au milieu, et à demi sortie de l'écran. */
 const POSITIONS: Rect[] = [
     [10, 8, 120, 40],
     [880, 8, 120, 40],
@@ -26,12 +25,8 @@ const POSITIONS: Rect[] = [
     [900, 720, 100, 40],
     [-40, 300, 60, 20]
 ];
-const SIZES = [
-    [180, 90],
-    [520, 300],
-    [1400, 900]
-] as const;
-const ORIGINS = ['auto', 'overlap', 'top start', 'bottom end', 'center center'];
+const SMALL: Size = [180, 90];
+const SIZES: Size[] = [SMALL, [520, 300], [1400, 900]];
 const LOCATIONS = [
     ...['top', 'bottom', 'start', 'end', 'center', 'top start', 'top end', 'bottom start', 'bottom end', 'bottom center'],
     ...['start top', 'end bottom', 'left', 'right center']
@@ -76,8 +71,8 @@ afterEach(() => {
     document.body.innerHTML = '';
 });
 
-/** Styles calculés pour chaque cas, puis recalculés une fois le contenu posé (nouvelle taille de fenêtre). */
-async function place(use: Strategies, cases: PlacementCase[]): Promise<string[]> {
+/** Une ligne par cas : cible, contenu, puis styles posés, et leur recalcul au redimensionnement de la fenêtre s'il change. */
+async function expectPlacement(cases: PlacementCase[]): Promise<void> {
     const scope = effectScope();
     const placed = cases.map(({ target, size, rtl = false, ...props }) => {
         const contentEl = box([0, 0, ...size]);
@@ -89,56 +84,52 @@ async function place(use: Strategies, cases: PlacementCase[]): Promise<string[]>
             viewportMargin: 12
         };
         const data = { isRtl: ref(rtl), contentEl: shallowRef(contentEl), target: shallowRef(target), isActive: ref(true) };
-        return { contentEl, styles: scope.run(() => use({ ...defaults, ...props }, data))!.contentStyles };
+        const { contentStyles } = scope.run(() => useLocationStrategies({ ...defaults, ...props }, data))!;
+        return { name: `${target instanceof HTMLElement ? target.dataset.boite : target} ← ${size.join('×')}`, contentEl, contentStyles };
     });
-    const read = () => placed.map(({ styles }) => JSON.stringify(styles.value));
+    const read = () =>
+        placed.map(({ contentStyles }) =>
+            Object.entries(contentStyles.value)
+                .filter(([, value]) => value !== undefined && value !== '')
+                .map(([name, value]) => `${name.replace('--v-overlay-anchor-origin', 'ancre')}: ${value}`)
+                .join('; ')
+        );
     await nextTick();
     // Contenu trop haut : deux autres calculs, sur les images suivantes.
     for (let i = 0; i < 3; i++) await new Promise((resolve) => requestAnimationFrame(resolve));
     const first = read();
-    placed.forEach(({ contentEl, styles }) => Object.assign(contentEl.style, styles.value));
+    placed.forEach(({ contentEl, contentStyles }) => Object.assign(contentEl.style, contentStyles.value));
     window.dispatchEvent(new Event('resize'));
     const second = read();
     scope.stop();
-    placed.forEach(({ contentEl }) => contentEl.remove());
-    return [...first, ...second];
+    const rows = placed.map(({ name }, i) => `${name} | ${first[i]}${second[i] === first[i] ? '' : ` | ${second[i]}`}`);
+    expect(rows.join('\n')).toMatchSnapshot();
 }
 
-async function expectSamePlacement(cases: PlacementCase[], distinct: number): Promise<void> {
-    const raw = await place(useVuetifyStrategies as unknown as Strategies, cases);
-    // Les cas donnent bien des positions différentes, sinon l'égalité ne prouverait rien.
-    expect(new Set(raw).size).toBeGreaterThan(distinct);
-    expect(await place(useLocationStrategies, cases)).toEqual(raw);
-}
+/** Un cas par position de cible, pour chaque taille de contenu. */
+const everywhere = (props: Record<string, unknown>, sizes: Size[] = [SMALL]): PlacementCase[] =>
+    POSITIONS.map(box).flatMap((target) => sizes.map((size) => ({ target, size, ...props })));
 
-/** Un cas par position de cible et par taille de contenu. */
-const everywhere = (props: Record<string, unknown>): PlacementCase[] =>
-    POSITIONS.map(box).flatMap((target) => SIZES.map((size) => ({ target, size, ...props })));
+describe('placement des surcouches', () => {
+    it.each(LOCATIONS)('location="%s"', async (location) => {
+        await expectPlacement(everywhere({ location, offset: '6 3' }));
+    });
 
-describe('placement des surcouches : même résultat que Vuetify', () => {
-    it.each(LOCATIONS)(
-        'location="%s"',
-        async (location) => {
-            await expectSamePlacement(
-                ORIGINS.flatMap((origin) => everywhere({ location, origin, offset: '6 3' })),
-                30
-            );
-        },
-        30_000
-    );
+    it.each(['overlap', 'top start', 'bottom end', 'center center'])('origin="%s"', async (origin) => {
+        await expectPlacement(everywhere({ location: 'bottom', origin, offset: '6 3' }));
+    });
 
     it.each<[string, Record<string, unknown>]>([
+        ['grands contenus', { location: 'bottom start' }],
         ['de droite à gauche', { location: 'start top', offset: [4, 2], rtl: true }],
-        ['de droite à gauche, sous la cible', { location: 'bottom end', offset: 8, rtl: true }],
         [
             'marge et tailles imposées',
             { location: 'bottom end', viewportMargin: 40, minWidth: 300, maxWidth: '400', minHeight: 60, maxHeight: 200 }
         ],
         ['largeur minimale plus grande que la cible', { location: 'bottom', minWidth: '260', offset: '4' }],
-        ['collé à sa cible', { location: 'end', stickToTarget: true, offset: 10 }],
-        ['sans décalage', { location: 'top end' }]
+        ['collé à sa cible', { location: 'end', stickToTarget: true, offset: 10 }]
     ])('%s', async (_name, props) => {
-        await expectSamePlacement(everywhere(props), 8);
+        await expectPlacement(everywhere(props, SIZES));
     });
 
     it('autour d’un point de l’écran', async () => {
@@ -147,17 +138,14 @@ describe('placement des surcouches : même résultat que Vuetify', () => {
             [1000, 700],
             [500, 300]
         ];
-        await expectSamePlacement(
-            points.flatMap((target) => SIZES.map((size) => ({ target, size, location: 'bottom start' }))),
-            5
-        );
+        await expectPlacement(points.flatMap((target) => SIZES.map((size) => ({ target, size, location: 'bottom start' }))));
     });
 
     it('après défilement de la page bloquée', async () => {
         document.documentElement.style.setProperty('--v-body-scroll-x', '-20px');
         document.documentElement.style.setProperty('--v-body-scroll-y', '-300px');
         try {
-            await expectSamePlacement(everywhere({ location: 'bottom end', offset: 4 }), 8);
+            await expectPlacement(everywhere({ location: 'bottom end', offset: 4 }));
         } finally {
             document.documentElement.removeAttribute('style');
         }

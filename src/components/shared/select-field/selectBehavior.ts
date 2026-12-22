@@ -4,7 +4,7 @@ import { focusableChildren } from '@/components/shared/list/listContext';
 import { listItemsProps, type ListItem } from './listItems';
 
 /**
- * Comportements communs de la liste de choix et de l'autocomplétion (sortie de Vuetify, phase 4) : reprise de
+ * Comportements communs de la liste de choix et de l'autocomplétion : reprise de
  * `makeSelectProps`, `useScrolling`, `useFocusRepair`, `useFocusGroups` et `useMenuActivator` de Vuetify 3.12.8
  * (licence MIT).
  */
@@ -19,12 +19,12 @@ export const selectProps = {
     menuIcon: { type: IconValueProp, default: '$dropdown' as IconValue },
     menuProps: Object as PropType<Record<string, unknown> & { activatorProps?: Record<string, unknown>; contentClass?: unknown }>,
     multiple: Boolean,
-    noDataText: { type: String, default: '$vuetify.noDataText' },
+    noDataText: { type: String, default: '$ui.noDataText' },
     openOnClear: Boolean,
     itemColor: String,
     noAutoScroll: Boolean,
-    closeText: { type: String, default: '$vuetify.close' },
-    openText: { type: String, default: '$vuetify.open' },
+    closeText: { type: String, default: '$ui.close' },
+    openText: { type: String, default: '$ui.open' },
     ...listItemsProps
 };
 

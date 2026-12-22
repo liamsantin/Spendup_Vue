@@ -13,18 +13,30 @@ import {
 } from 'vue';
 
 /**
- * Valeurs par défaut des composants (sortie de Vuetify, phase 3) : reprise de `composables/defaults.js` et de la
- * fabrique `defineComponent` de Vuetify 3.12.8 (licence MIT), même algorithme et même clé d'injection
- * (`Symbol.for('vuetify:defaults')`). Tant que Vuetify cohabite, ses défauts globaux (`plugins/vuetify.ts`) et ceux que
- * posent ses composants (barre d'outils, liste…) s'appliquent donc aux composants maison, et inversement.
+ * Valeurs par défaut des composants maison : reprise de `composables/defaults.js` et de la fabrique `defineComponent` de
+ * Vuetify 3.12.8 (licence MIT). Un composant peut en poser pour ceux qu'il contient (barre d'outils, liste…) ; à la
+ * racine, les réglages de l'application (`APP_DEFAULTS`).
  *
- * Les défauts sont rangés sous le nom du composant de Vuetify (`VBtn`, `VCard`…), que chaque composant maison donne.
+ * Les défauts sont rangés sous le nom du composant d'origine (`VBtn`, `VCard`…), que chaque composant maison donne.
  */
 
-export const DEFAULTS_KEY = Symbol.for('vuetify:defaults');
+const DEFAULTS_KEY = Symbol.for('app:defaults');
 
-export type DefaultsInstance = Record<string, Record<string, unknown> | undefined> | undefined;
-export type DefaultsOptions = Partial<Record<string, Record<string, unknown> | undefined>>;
+export type DefaultsInstance = Record<string, Record<string, unknown> | undefined>;
+export type DefaultsOptions = Partial<DefaultsInstance>;
+
+const FIELD_DEFAULTS = { variant: 'outlined', density: 'comfortable', color: 'primary' };
+
+/** Réglages de l'application, pour tous les composants. */
+const APP_DEFAULTS: DefaultsInstance = {
+    VCard: { rounded: 'md' },
+    VTextField: FIELD_DEFAULTS,
+    VTextarea: FIELD_DEFAULTS,
+    VSelect: FIELD_DEFAULTS,
+    VListItem: { minHeight: '45px' },
+    VTooltip: { location: 'top' }
+};
+const ROOT_DEFAULTS: Ref<DefaultsInstance> = shallowRef(APP_DEFAULTS);
 
 export function isPlainObject(value: unknown): value is Record<string, unknown> {
     let proto;
@@ -69,10 +81,8 @@ export function toKebabCase(str = ''): string {
     return kebab;
 }
 
-export function injectDefaults(): Ref<DefaultsInstance> {
-    const defaults = inject<Ref<DefaultsInstance>>(DEFAULTS_KEY);
-    if (!defaults) throw new Error('[App] Valeurs par défaut des composants introuvables (Vuetify non installé)');
-    return defaults;
+function injectDefaults(): Ref<DefaultsInstance> {
+    return inject(DEFAULTS_KEY, ROOT_DEFAULTS);
 }
 
 /** `provideDefaults` de Vuetify (options `disabled`, `scoped`, `reset`, `root`). */
@@ -120,11 +130,9 @@ function propIsDefined(vnodeProps: Record<string, unknown> | null, prop: string)
 }
 
 /**
- * Ce que fait la fabrique de Vuetify au début de chaque `setup` : les props lues passent par les défauts du composant
+ * À appeler au début de chaque `setup` : les props lues passent par les défauts du composant
  * (`defaults[name]`), puis les défauts globaux (`defaults.global`), quand la page ne les a pas donnés. `class` et
  * `style` cumulent défaut et valeur. `provideSubDefaults` est à appeler à la fin du `setup` (sous-composants).
- *
- * Sans défauts fournis, les props sont rendues telles quelles (comme Vuetify).
  */
 export function useComponentDefaults<P extends Record<string, unknown>>(
     props: P,
@@ -133,9 +141,8 @@ export function useComponentDefaults<P extends Record<string, unknown>>(
     const vm = getCurrentInstance();
     if (!vm) throw new Error('[App] useComponentDefaults hors d’un setup');
     const defaults = injectDefaults();
-    if (!defaults.value) return { props, provideSubDefaults: () => {} };
 
-    const componentDefaults = computed(() => defaults.value?.[(props._as as string | undefined) ?? name]);
+    const componentDefaults = computed(() => defaults.value[(props._as as string | undefined) ?? name]);
     const proxied = new Proxy(props, {
         get(target, prop) {
             const propValue = Reflect.get(target, prop);
@@ -146,7 +153,7 @@ export function useComponentDefaults<P extends Record<string, unknown>>(
             if (propIsDefined(vm.vnode.props, prop)) return propValue;
             const componentDefault = componentDefaults.value?.[prop];
             if (componentDefault !== undefined) return componentDefault;
-            const globalDefault = defaults.value?.global?.[prop];
+            const globalDefault = defaults.value.global?.[prop];
             if (globalDefault !== undefined) return globalDefault;
             return propValue;
         }
@@ -163,18 +170,15 @@ export function useComponentDefaults<P extends Record<string, unknown>>(
     });
 
     function provideSubDefaults(): void {
-        // `injectSelf` de Vuetify : ce que ce composant a fourni, sinon l'héritage de ses parents.
+        // Ce que ce composant a fourni lui-même, sinon l'héritage de ses parents.
         const provides = (vm as unknown as { provides?: Record<symbol, Ref<DefaultsInstance>> }).provides;
-        const injected = provides && DEFAULTS_KEY in provides ? provides[DEFAULTS_KEY] : undefined;
+        const injected = provides && DEFAULTS_KEY in provides ? provides[DEFAULTS_KEY]! : ROOT_DEFAULTS;
         provide(
             DEFAULTS_KEY,
             computed(() =>
                 subcomponentDefaults.value
-                    ? (mergeDeep(
-                          (injected?.value ?? {}) as Record<string, unknown>,
-                          subcomponentDefaults.value as Record<string, unknown>
-                      ) as DefaultsInstance)
-                    : injected?.value
+                    ? (mergeDeep(injected.value, subcomponentDefaults.value as Record<string, unknown>) as DefaultsInstance)
+                    : injected.value
             )
         );
     }
@@ -182,5 +186,5 @@ export function useComponentDefaults<P extends Record<string, unknown>>(
     return { props: proxied, provideSubDefaults };
 }
 
-/** Prop `_as` de la fabrique de Vuetify : nom sous lequel lire les défauts. */
+/** Prop `_as` : nom sous lequel lire les défauts. */
 export const asProp = { _as: String };

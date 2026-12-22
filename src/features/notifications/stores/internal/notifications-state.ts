@@ -68,7 +68,7 @@ export function createNotificationsState() {
     const liveFriendChips = ref<LiveFriendChip[]>([]);
 
     const hasUnread = computed(() => unreadCount.value > 0);
-    /** Contenu badge Vuetify (`undefined` si aucun non lu). */
+    /** Contenu du badge (`undefined` si aucun non lu). */
     const badgeContent = computed(() => (unreadCount.value > 0 ? unreadCount.value : undefined));
     const hasMore = computed(() => items.value.length < totalCount.value);
     const hasItems = computed(() => items.value.length > 0 || totalCount.value > 0 || unreadCount.value > 0);

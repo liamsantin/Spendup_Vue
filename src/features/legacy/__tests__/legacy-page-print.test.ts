@@ -1,7 +1,6 @@
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
-import { createVuetify } from 'vuetify';
 import { createTestPinia } from '@/test/pinia';
 import { resetDemoDb } from '@/features/demo/db';
 import { clearDemoSession, markDemoSession } from '@/features/demo/session';
@@ -18,7 +17,6 @@ vi.mock('vue-i18n', async (importOriginal) => ({
 
 const { default: AppLegacyPage } = await import('@/views/app/planning/dossier-proches/AppLegacyPage.vue');
 
-const vuetify = createVuetify();
 const stubs = {
     AppPageShell: { template: '<div class="shell"><slot /></div>' },
     AppModalBase: true,
@@ -32,7 +30,7 @@ const stubs = {
 let wrapper: VueWrapper | null = null;
 
 async function mountPage() {
-    wrapper = mount(AppLegacyPage, { global: { plugins: [vuetify], stubs }, attachTo: document.body });
+    wrapper = mount(AppLegacyPage, { global: { stubs }, attachTo: document.body });
     await vi.waitFor(
         () => {
             const store = useLegacyStore();

@@ -1,8 +1,7 @@
-import 'vuetify/lib/components/VChip/VChip.css';
-// Styles chargés par `VChip` dans Vuetify, dans le même ordre : avatar (icône, image), groupes de puces (clés de groupe).
+import '@/scss/components/chip.css';
+// Styles des éléments contenus : avatar (icône, image).
 import AppAvatar from '@/components/shared/avatar/AppAvatar.vue';
-import 'vuetify/lib/components/VChipGroup/VChipGroup.css';
-import 'vuetify/lib/components/VSlideGroup/VSlideGroup.css';
+import '@/scss/components/slide-group.css';
 import { vRipple } from '@/components/shared/kit/ripple';
 import {
     computed,
@@ -46,12 +45,12 @@ import {
 import { provideTheme, themeProps, useLocale } from '@/components/shared/kit/theme';
 
 /**
- * Puce maison (sortie de Vuetify, phase 3) : reprise de `VChip` de Vuetify 3.12.8 (licence MIT), mêmes classes,
+ * Puce maison : reprise de `VChip` de Vuetify 3.12.8 (licence MIT), mêmes classes,
  * filtre (groupe de puces), média avant / après, bouton de fermeture et onde. Rendue par `AppChip` et les onglets.
  */
 
-const CHIP_GROUP_SYMBOL = Symbol.for('vuetify:v-chip-group');
-const SLIDE_GROUP_SYMBOL = Symbol.for('vuetify:v-slide-group');
+const CHIP_GROUP_SYMBOL = Symbol.for('app:v-chip-group');
+const SLIDE_GROUP_SYMBOL = Symbol.for('app:v-slide-group');
 
 type EventHandler = ((e: MouseEvent | KeyboardEvent) => void) | ((e: MouseEvent | KeyboardEvent) => void)[];
 
@@ -62,7 +61,7 @@ export const kitChipProps = {
     baseColor: String,
     closable: Boolean,
     closeIcon: { type: IconValueProp, default: '$delete' },
-    closeLabel: { type: String, default: '$vuetify.close' },
+    closeLabel: { type: String, default: '$ui.close' },
     draggable: Boolean,
     filter: Boolean,
     filterIcon: { type: IconValueProp, default: '$complete' },

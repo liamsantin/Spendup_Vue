@@ -3,7 +3,7 @@ import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps, useTextColor } from '@/components/shared/kit/styling';
 
 /**
- * Sous-titre de liste (`v-list-subheader`), pièce interne maison (sortie de Vuetify, phase 4) : reprise de
+ * Sous-titre de liste (`v-list-subheader`), pièce interne maison : reprise de
  * `VListSubheader` de Vuetify 3.12.8 (licence MIT). Comme lui, seule une couleur du thème est appliquée (par classe).
  * Ses styles sont dans ceux de la liste.
  */

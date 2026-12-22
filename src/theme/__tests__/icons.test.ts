@@ -1,39 +1,23 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { aliases as vuetifyAliases } from 'vuetify/iconsets/mdi-svg';
-import { appSourceFiles, usedVuetifyFiles } from '@/test/vuetify-usage';
-import { MDI_ALIASES, mdiPath, type MdiAlias } from '../icons';
+import { appSourceFiles } from '@/test/app-source';
+import { MDI_ALIASES } from '../icons';
 
-/**
- * Icônes maison (sortie de Vuetify, phase 1.5) : mêmes tracés que Vuetify, et aucun alias appelé qui manque
- * (un alias absent retomberait sur la police `mdi`, non chargée : icône vide).
- */
+/** `$nom` entre guillemets qui n'est pas une icône : propriétés d'instance de Vue et des modèles. */
+const NOT_ICONS = new Set(['attrs', 'el', 'values']);
 
-const ALIAS_NAMES = new Set(Object.keys(vuetifyAliases));
-
-function citedAliases(text: string): string[] {
-    return [...text.matchAll(/["'`]\$([a-zA-Z]+)["'`]/g)].map((match) => match[1]).filter((name) => ALIAS_NAMES.has(name));
-}
-
-describe('icônes maison (tracés mdi de Vuetify)', () => {
-    it('reprend chaque tracé de vuetify/iconsets/mdi-svg tel quel', () => {
-        for (const [name, value] of Object.entries(MDI_ALIASES)) {
-            expect(value, name).toBe(vuetifyAliases[name]);
+describe('icônes des composants', () => {
+    it('le jeu contient les icônes citées dans le code, et elles seules (une icône absente resterait vide)', () => {
+        const cited = new Set<string>();
+        for (const file of appSourceFiles().filter((name) => !name.endsWith('icons.ts'))) {
+            for (const [, name] of fs.readFileSync(file, 'utf8').matchAll(/["'`]\$([a-zA-Z]+)["'`]/g)) {
+                if (!NOT_ICONS.has(name)) cited.add(name);
+            }
         }
+        expect([...cited].sort()).toEqual(Object.keys(MDI_ALIASES).sort());
     });
 
-    it("n'utilise plus aucun composant de Vuetify (phase 6) : les composants maison citent leurs alias eux-mêmes", () => {
-        expect(usedVuetifyFiles()).toEqual([]);
-    });
-
-    it("couvre les alias cités par l'application", () => {
-        const cited = new Set(appSourceFiles().flatMap((file) => citedAliases(fs.readFileSync(file, 'utf8'))));
-        expect(cited.size).toBeGreaterThan(10);
-        expect([...cited].filter((name) => !(name in MDI_ALIASES))).toEqual([]);
-    });
-
-    it('donne le tracé nu pour un <path d> maison', () => {
-        const name: MdiAlias = 'dropdown';
-        expect(mdiPath(name)).toBe('M7,10L12,15L17,10H7Z');
+    it('chaque icône est un tracé SVG', () => {
+        for (const [name, path] of Object.entries(MDI_ALIASES)) expect(path, name).toMatch(/^svg:M[\d.,A-Za-z -]+Z?$/);
     });
 });

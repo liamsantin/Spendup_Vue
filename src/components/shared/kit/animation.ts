@@ -1,5 +1,5 @@
 /**
- * Mesures et animations (sortie de Vuetify, phases 4 et 5) : reprise de `util/box`, `nullifyTransforms`, `animate` et
+ * Mesures et animations : reprise de `util/box`, `nullifyTransforms`, `animate` et
  * `standardEasing` de Vuetify 3.12.8 (licence MIT). Sert au libellé flottant et aux surcouches.
  */
 

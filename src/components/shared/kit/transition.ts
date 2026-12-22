@@ -1,9 +1,9 @@
 import { h, mergeProps, Transition, TransitionGroup, type FunctionalComponent, type PropType } from 'vue';
 
 /**
- * Transitions des composants maison (sortie de Vuetify, phase 3) : reprise de `MaybeTransition` et de la prop
+ * Transitions des composants maison : reprise de `MaybeTransition` et de la prop
  * `transition` de Vuetify 3.12.8 (licence MIT). Un nom (`fade-transition`…) donne une `<Transition>` de Vue de ce
- * nom (classes de Vuetify, chargées avec ses styles) ; un objet passe ses props telles quelles.
+ * nom (classes de `scss/_base.scss`) ; un objet passe ses props telles quelles.
  */
 
 export type TransitionValue = string | boolean | null | ({ component?: unknown } & Record<string, unknown>);

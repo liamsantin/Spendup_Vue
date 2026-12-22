@@ -3,8 +3,8 @@ import { asProp, useComponentDefaults } from './defaults';
 import { componentProps } from './styling';
 
 /**
- * `createSimpleFunctional` de Vuetify 3.12.8 (licence MIT) pour les composants maison (sortie de Vuetify, phase 3) :
- * un élément `tag` de classe `klass`, défauts lus sous `defaultsName` (nom du composant Vuetify, p. ex. `VAlertTitle`).
+ * `createSimpleFunctional` de Vuetify 3.12.8 (licence MIT) pour les composants maison :
+ * un élément `tag` de classe `klass`, défauts lus sous `defaultsName` (nom du composant d'origine, p. ex. `VAlertTitle`).
  */
 export function createSimpleFunctional(klass: string, tag: string, defaultsName: string, name: string) {
     return defineComponent({

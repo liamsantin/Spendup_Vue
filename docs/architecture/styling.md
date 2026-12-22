@@ -14,9 +14,10 @@
 ```
 scss/
 ├── style.scss
+├── _base.scss       # remise à zéro, typographie, animations, classes utilitaires
 ├── _variables.scss · _override.scss
 ├── layout/          # shell admin
-├── components/      # overrides Vuetify
+├── components/      # <nom>.css : feuille d’un composant maison · _V*.scss : retouches
 ├── pages/           # ex. _authentication.scss
 ├── theme/
 └── frontpages/      # miroir components/frontpages
@@ -27,12 +28,12 @@ assets/glass/
 ├── controls.css     # search, orb, btn, chip, empty
 ├── content.css      # person, panel, card, grid
 ├── motion.css       # keyframes, reduced-motion
-└── overlays.css     # modales, menus, overrides Vuetify
+└── overlays.css     # modales, menus, champs
 ```
 
 ## Typographie & thème
 
 - Police : **Helvetica Neue / Helvetica**, repli **Inter Tight** (Google Fonts dans `index.html`) puis Arial ; deux graisses seulement (400 / 700), chiffres tabulaires.
 - Couleurs de marque : bleu `--blue` / `--blue-ink` / `--blue-btn` (donnée clé, action, positif) et violet `--violet` (épargne, dépassement) ; le reste noir / gris / blanc. Sombre = anthracite `#1d1f25`.
-- Tokens Vuetify : `color="primary"`, `rgb(var(--v-theme-primary))`, classes `.text-16`, `.su-*`, etc.
+- Couleurs du thème : `color="primary"`, `rgb(var(--v-theme-primary))`, classes `.text-16`, `.su-*`, etc.
 - Thèmes : `theme/LightTheme.ts`, `DarkTheme.ts` ; runtime via `useAppSettingsStore`.

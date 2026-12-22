@@ -5,7 +5,7 @@
  *
  * Mêmes props que dans l'application (relevées dans `src`), dans leurs contextes réels, reproduits par une enveloppe
  * de classes globales (les règles qui retouchent `.v-field` en dépendent) :
- * - aucun contexte : rendu Vuetify seul (défauts `outlined` / `comfortable` / `primary` et SCSS globaux) ;
+ * - aucun contexte : rendu du composant seul (défauts `outlined` / `comfortable` / `primary` et SCSS globaux) ;
  * - `.su-page` : pages de l'application (règles identiques à celles des modales `.app-modal-base.su-modal`) ;
  * - `.app-modal-base.su-modal` : modales (v-label au-dessus du champ des réglages, champ compact) ;
  * - `.tax-form__field` : formulaires du module Impôts (champ de 42 px, `_tax.scss`) ;
@@ -113,7 +113,7 @@ function envoyer(): void {
 </script>
 
 <template>
-    <!-- ── v-text-field, rendu Vuetify seul ─────────────────────────────────────── -->
+    <!-- ── v-text-field, rendu du composant seul ─────────────────────────────────────── -->
     <BenchCase id="text-field--vide" :width="320" :value="saisie">
         <AppTextField
             v-model="saisie.modele"

@@ -2,7 +2,7 @@ import { onScopeDispose, toRef, watch, type Ref } from 'vue';
 import { focusableChildren } from '@/components/shared/list/listContext';
 
 /**
- * Focus des surcouches (sortie de Vuetify, phase 5) : reprise de `composables/focusTrap` de Vuetify 3.12.8 (licence MIT).
+ * Focus des surcouches : reprise de `composables/focusTrap` de Vuetify 3.12.8 (licence MIT).
  * - `retainFocus` (dialogues) : Tab tourne dans la surcouche.
  * - `captureFocus` (menus, dialogues) : le premier focus qui sort de la surcouche y revient.
  */

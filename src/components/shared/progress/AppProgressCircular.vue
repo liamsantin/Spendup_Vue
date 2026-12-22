@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Indicateur circulaire (`v-progress-circular`), maison (sortie de Vuetify, phase 3) : reprise de `VProgressCircular`
+ * Indicateur circulaire (`v-progress-circular`), maison : reprise de `VProgressCircular`
  * de Vuetify 3.12.8 (licence MIT), même SVG (cercle de fond et de progression), mêmes classes et ARIA. Usages :
- * docs/components/vuetify-wrappers.md.
+ * docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VProgressCircular/VProgressCircular.css';
+import '@/scss/components/progress-circular.css';
 import { computed, defineComponent, h, onMounted, ref, shallowRef, toRef, watchEffect, type PropType } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { clamp, PREFERS_REDUCED_MOTION, useIntersectionObserver, useResizeObserver } from '@/components/shared/kit/observers';

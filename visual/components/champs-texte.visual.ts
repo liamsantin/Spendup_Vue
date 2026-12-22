@@ -19,7 +19,7 @@ import {
  *
  * - Survol : forcé (protocole de Chromium) sur l'enveloppe `.v-field` (cible des règles `.v-field:hover …`) et sur
  *   le contrôle lui-même (flèches d'un champ nombre, icône d'un champ date).
- * - Focus : Vuetify pose `v-field--focused` en JavaScript à l'événement `focus` ; on focalise donc réellement le champ
+ * - Focus : le champ pose `v-field--focused` en JavaScript à l'événement `focus` ; on focalise donc réellement le champ
  *   (`locator.focus()`), forcer `:focus` ne suffirait pas.
  * - État ouvert : le filtre « Montant » (AppDropdownFilter + AppAmountRangeFields), contenu téléporté dans `body`
  *   (capture de la page). Les sélecteurs à surcouche (AppDatePicker, AppColorPicker) sont dans leurs familles.
@@ -32,7 +32,7 @@ function control(page: Page, id: string): Locator {
     return benchStage(page, id).locator('input, textarea').first();
 }
 
-/** Enveloppe Vuetify du premier champ du cas. */
+/** Racine du premier champ du cas. */
 function fieldBox(page: Page, id: string): Locator {
     return benchStage(page, id).locator('.v-field').first();
 }
@@ -176,7 +176,7 @@ test.describe('Banc — champs texte', () => {
         }
     });
 
-    test('focus réel (classe posée par Vuetify)', async ({ page }) => {
+    test('focus réel (classe posée par le composant)', async ({ page }) => {
         await openBench(page, SECTION);
         for (const id of FOCUS) await snapFocused(page, id);
     });
@@ -230,7 +230,7 @@ test.describe('Banc — champs texte', () => {
 
         // Champ affiché à la demande avec autofocus : il reçoit le focus.
         const auto = benchStage(page, 'text-field--autofocus');
-        // L'autofocus de Vuetify attend que le champ soit à l'écran (IntersectionObserver) : la scène est centrée.
+        // L'autofocus attend que le champ soit à l'écran (IntersectionObserver) : la scène est centrée.
         await auto.evaluate((el) => el.scrollIntoView({ block: 'center' }));
         await auto.getByRole('button', { name: 'Afficher le champ' }).click();
         await expect(auto.getByRole('textbox', { name: 'Nom du modèle' })).toBeFocused();

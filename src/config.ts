@@ -1,5 +1,5 @@
 export type ConfigProps = {
-    /** Thème Vuetify de départ, remplacé dès le chargement des réglages serveur. */
+    /** Thème de départ, remplacé dès le chargement des réglages serveur. */
     actTheme: string;
 };
 

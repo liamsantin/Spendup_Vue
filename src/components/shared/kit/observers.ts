@@ -19,7 +19,7 @@ import {
 import { toKebabCase } from './defaults';
 
 /**
- * Utilitaires de comportement des composants maison (sortie de Vuetify, phase 3) : reprise de Vuetify 3.12.8
+ * Utilitaires de comportement des composants maison : reprise de Vuetify 3.12.8
  * (licence MIT) — `useIntersectionObserver`, `useResizeObserver`, `useToggleScope`, `useProxiedModel`, la directive
  * `v-intersect`, `clamp` et `PREFERS_REDUCED_MOTION`.
  */

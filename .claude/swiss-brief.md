@@ -1,6 +1,6 @@
 # Brief — nouvelle D.A. « Minimal × Swiss Helvetica » pour les pages /app de Spend.Up
 
-Projet : `T:\Spend.Up\Spendup_Vue` (Vue 3 + TypeScript + Vuetify 3 + Pinia + vue-i18n, Vite). Dev server déjà lancé par la session principale sur http://localhost:5173 (ne pas en lancer un autre, ne pas utiliser les outils navigateur : le panneau navigateur est utilisé par la session principale).
+Projet : `T:\Spend.Up\Spendup_Vue` (Vue 3 + TypeScript + composants maison + Pinia + vue-i18n, Vite). Dev server déjà lancé par la session principale sur http://localhost:5173 (ne pas en lancer un autre, ne pas utiliser les outils navigateur : le panneau navigateur est utilisé par la session principale).
 
 ## À lire avant de coder
 

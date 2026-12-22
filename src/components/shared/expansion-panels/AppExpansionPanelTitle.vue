@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Titre cliquable d'un panneau dépliant (`v-expansion-panel-title`), maison (sortie de Vuetify, phase 6) : reprise de
+ * Titre cliquable d'un panneau dépliant (`v-expansion-panel-title`), maison : reprise de
  * `VExpansionPanelTitle` de Vuetify 3.12.8 (licence MIT) : bouton, voile, icône ouverte ou fermée, `aria-expanded`.
  */
 import { computed, defineComponent, h, inject, withDirectives } from 'vue';

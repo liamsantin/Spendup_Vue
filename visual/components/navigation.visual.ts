@@ -116,9 +116,9 @@ test.describe('Banc — navigation', () => {
         await expect(debord.getByRole('tab', { name: 'Fichiers' })).toHaveAttribute('aria-selected', 'true');
         await snapElement(debord, 'app-base-tabs--pilled-debordement--dernier-actif');
 
-        const vuetify = benchStage(page, 'app-base-tabs--custom-icons');
-        await clicPose(page, vuetify.locator('.v-slide-group__next'));
-        await snapElement(vuetify, 'app-base-tabs--custom-icons--defile');
+        const tabs = benchStage(page, 'app-base-tabs--custom-icons');
+        await clicPose(page, tabs.locator('.v-slide-group__next'));
+        await snapElement(tabs, 'app-base-tabs--custom-icons--defile');
 
         const fenetre = benchStage(page, 'v-window--ami-qr');
         await clicPose(page, fenetre.getByRole('button', { name: 'Ajouter' }));

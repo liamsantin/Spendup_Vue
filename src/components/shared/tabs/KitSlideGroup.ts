@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VSlideGroup/VSlideGroup.css';
+import '@/scss/components/slide-group.css';
 import { computed, defineComponent, h, shallowRef, watch, type Ref } from 'vue';
 import AppIcon from '@/components/shared/icon/AppIcon.vue';
 import { FadeTransition } from '@/components/shared/kit/cssTransition';
@@ -12,7 +12,7 @@ import { focusableChildren } from '@/components/shared/list/listContext';
 import { slideGroupProps } from './slideGroupProps';
 
 /**
- * Rangée défilante (`v-slide-group`) des onglets, maison (sortie de Vuetify, phase 6) : reprise de `VSlideGroup` de
+ * Rangée défilante (`v-slide-group`) des onglets, maison : reprise de `VSlideGroup` de
  * Vuetify 3.12.8 (licence MIT) : flèches quand la rangée déborde, élément choisi amené à l'écran, parcours aux flèches
  * du clavier (Début et Fin compris).
  */

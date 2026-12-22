@@ -16,7 +16,7 @@ import { wrapInArray } from './inputHelpers';
 import { useProxiedModel } from './observers';
 
 /**
- * Groupe d'éléments à choisir (onglets, fenêtres, panneaux dépliants), maison (sortie de Vuetify, phase 6) : reprise de
+ * Groupe d'éléments à choisir (onglets, fenêtres, panneaux dépliants), maison : reprise de
  * `makeGroupProps` et `useGroup` de Vuetify 3.12.8 (licence MIT). Ses éléments s'inscrivent avec `useGroupItem`.
  */
 export const groupProps = (defaults: { selectedClass?: string; mandatory?: boolean | 'force' } = {}) => ({

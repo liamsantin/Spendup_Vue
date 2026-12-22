@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { VuetifyDateAdapter } from 'vuetify/lib/composables/date/adapters/vuetify.js';
 import { formatCalendarDate, weekdayNames, type CalendarFormat } from '../calendar-formats';
 
-/** Formats du calendrier par `Intl` (sortie de Vuetify, phase 1.6) : même texte que l'adaptateur de Vuetify. */
-
-const LOCALES = ['fr-CH', 'en-US', 'de-CH', 'it-CH', 'fr-FR', 'en-GB'];
 const FORMATS: CalendarFormat[] = [
     'fullDateWithWeekday',
     'normalDateWithWeekday',
@@ -12,39 +8,22 @@ const FORMATS: CalendarFormat[] = [
     'month',
     'monthShort',
     'year',
-    'dayOfMonth',
-    'keyboardDate'
-];
-
-/** Un jour par mois sur une année, plus les bords (1er janvier, 29 février, 31 décembre). */
-const DATES = [
-    ...Array.from({ length: 12 }, (_, month) => new Date(2026, month, 1 + ((month * 3) % 28))),
-    new Date(2024, 1, 29),
-    new Date(2026, 0, 1),
-    new Date(2026, 11, 31)
+    'dayOfMonth'
 ];
 
 describe('formats du calendrier (Intl)', () => {
-    it.each(LOCALES)('donne le texte de Vuetify en %s', (locale) => {
-        const adapter = new VuetifyDateAdapter({ locale });
-        for (const format of FORMATS) {
-            for (const date of DATES) {
-                expect(formatCalendarDate(date, format, locale), `${format} ${date.toDateString()}`).toBe(adapter.format(date, format));
-            }
-        }
+    it.each([
+        ['fr-CH', ['mardi, 15 décembre 2026', 'mar. 15 déc.', 'décembre 2026', 'décembre', 'déc.', '2026', '15']],
+        ['en-US', ['Tuesday, December 15, 2026', 'Tue, Dec 15', 'December 2026', 'December', 'Dec', '2026', '15']],
+        ['de-CH', ['Dienstag, 15. Dezember 2026', 'Di., 15. Dez.', 'Dezember 2026', 'Dezember', 'Dez', '2026', '15']],
+        ['it-CH', ['martedì, 15 dicembre 2026', 'mar 15 dic', 'dicembre 2026', 'dicembre', 'dic', '2026', '15']]
+    ])('%s', (locale, expected) => {
+        expect(FORMATS.map((format) => formatCalendarDate(new Date(2026, 11, 15), format, locale))).toEqual(expected);
     });
 
-    it.each(LOCALES)('donne les jours de la semaine de Vuetify en %s', (locale) => {
-        const adapter = new VuetifyDateAdapter({ locale });
-        for (const firstDayOfWeek of [0, 1, 6]) {
-            for (const format of ['narrow', 'short', 'long'] as const) {
-                expect(weekdayNames(locale, firstDayOfWeek, format)).toEqual(adapter.getWeekdays(firstDayOfWeek, format));
-            }
-            expect(weekdayNames(locale, firstDayOfWeek)).toEqual(adapter.getWeekdays(firstDayOfWeek));
-        }
-    });
-
-    it('commence la semaine au lundi en français', () => {
-        expect(weekdayNames('fr-CH', 1, 'short')[0]).toBe('lun.');
+    it('jours de la semaine à partir du premier jour choisi', () => {
+        expect(weekdayNames('fr-CH', 1)).toEqual(['L', 'M', 'M', 'J', 'V', 'S', 'D']);
+        expect(weekdayNames('fr-CH', 6)).toEqual(['S', 'D', 'L', 'M', 'M', 'J', 'V']);
+        expect(weekdayNames('en-US', 0)).toEqual(['S', 'M', 'T', 'W', 'T', 'F', 'S']);
     });
 });

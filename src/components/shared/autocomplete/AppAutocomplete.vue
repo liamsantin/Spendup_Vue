@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Autocomplétion (`v-autocomplete`), maison (sortie de Vuetify, phase 4) : reprise de `VAutocomplete` de Vuetify 3.12.8
+ * Autocomplétion (`v-autocomplete`), maison : reprise de `VAutocomplete` de Vuetify 3.12.8
  * (licence MIT), mêmes classes, filtre avec passages mis en évidence, choix simple ou multiple, puces et clavier. Le menu
- * reste `AppMenu` (phase 5). Usages : docs/components/vuetify-wrappers.md.
+ * reste `AppMenu` (phase 5). Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VAutocomplete/VAutocomplete.css';
+import '@/scss/components/autocomplete.css';
 import { computed, defineComponent, Fragment, h, mergeProps, nextTick, ref, shallowRef, toRef, watch, type PropType, type Ref } from 'vue';
 import { useInputIcon } from '@/components/shared/input/inputIcon';
 import { TEXT_FIELD_KEYS, textFieldProps } from '@/components/shared/input/textFieldProps';

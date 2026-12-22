@@ -1,10 +1,10 @@
 <script lang="ts">
 /**
- * Champ texte (`v-text-field`), maison (sortie de Vuetify, phase 4) : reprise de `VTextField` de Vuetify 3.12.8 (licence
+ * Champ texte (`v-text-field`), maison : reprise de `VTextField` de Vuetify 3.12.8 (licence
  * MIT), mêmes classes, libellé flottant, préfixe et suffixe, effacement, compteur, messages et validation. Usages :
- * docs/components/vuetify-wrappers.md.
+ * docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VTextField/VTextField.css';
+import '@/scss/components/text-field.css';
 import KitCounter from '@/components/shared/input/KitCounter';
 import KitField, { KIT_FIELD_KEYS } from '@/components/shared/input/KitField';
 import KitInput, { KIT_INPUT_KEYS } from '@/components/shared/input/KitInput';

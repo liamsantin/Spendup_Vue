@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Contenu d'un panneau dépliant (`v-expansion-panel-text`), maison (sortie de Vuetify, phase 6) : reprise de
+ * Contenu d'un panneau dépliant (`v-expansion-panel-text`), maison : reprise de
  * `VExpansionPanelText` de Vuetify 3.12.8 (licence MIT) : hauteur animée, contenu rendu seulement quand il est ouvert.
  */
 import { defineComponent, h, inject, vShow, withDirectives } from 'vue';

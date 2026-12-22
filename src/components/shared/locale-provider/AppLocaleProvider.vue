@@ -1,9 +1,10 @@
 <script lang="ts">
 /**
- * Langue des composants d'une partie de la page (`v-locale-provider`), maison (sortie de Vuetify, phase 6) : reprise de
- * `VLocaleProvider` de Vuetify 3.12.8 (licence MIT) : textes, formats de date et sens d'écriture.
+ * Langue des composants d'une partie de la page, maison : reprise de `VLocaleProvider` de Vuetify
+ * 3.12.8 (licence MIT) : textes, formats de date et sens d'écriture. Non repris, faute d'usage : textes et langue de
+ * repli propres à cette partie de la page.
  */
-import 'vuetify/lib/components/VLocaleProvider/VLocaleProvider.css';
+import '@/scss/components/locale-provider.css';
 import { defineComponent, h } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps } from '@/components/shared/kit/styling';
@@ -13,8 +14,6 @@ export default defineComponent({
     name: 'AppLocaleProvider',
     props: {
         locale: String,
-        fallbackLocale: String,
-        messages: Object,
         rtl: { type: Boolean, default: undefined },
         ...componentProps,
         ...asProp

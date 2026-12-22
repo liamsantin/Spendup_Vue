@@ -1,11 +1,11 @@
 <script lang="ts">
 /**
- * Tiroir de navigation (`v-navigation-drawer`), maison (sortie de Vuetify, phase 6) : reprise de `VNavigationDrawer` de
+ * Tiroir de navigation (`v-navigation-drawer`), maison : reprise de `VNavigationDrawer` de
  * Vuetify 3.12.8 (licence MIT) : tiroir fixe ou temporaire avec voile, tiré au doigt, fermé au changement de page.
  * Non repris, faute d'usage : `rail`, `expand-on-hover`, `sticky` et `image`.
- * Usages : docs/components/vuetify-wrappers.md.
+ * Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VNavigationDrawer/VNavigationDrawer.css';
+import '@/scss/components/navigation-drawer.css';
 import {
     computed,
     defineComponent,

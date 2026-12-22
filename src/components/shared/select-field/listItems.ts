@@ -5,7 +5,7 @@ import { omit } from '@/components/shared/kit/inputHelpers';
 import { getPropertyFromItem, itemProperty, type ItemProperty } from '@/components/shared/kit/itemProperty';
 
 /**
- * Éléments d'une liste de choix ou d'une autocomplétion (sortie de Vuetify, phase 4) : reprise de `list-items` de
+ * Éléments d'une liste de choix ou d'une autocomplétion : reprise de `list-items` de
  * Vuetify 3.12.8 (licence MIT) — titre, valeur et props lus dans les données, séparateurs et sous-titres, valeur du
  * champ retrouvée parmi les éléments. Les éléments imbriqués (`item-children`) n'ont pas de rendu dans ces deux champs.
  */

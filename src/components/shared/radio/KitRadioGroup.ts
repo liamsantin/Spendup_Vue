@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VRadioGroup/VRadioGroup.css';
+import '@/scss/components/radio-group.css';
 import KitInput, { KIT_INPUT_KEYS, kitInputProps } from '@/components/shared/input/KitInput';
 import AppLabel from '@/components/shared/label/AppLabel.vue';
 import { KIT_SELECTION_CONTROL_KEYS } from '@/components/shared/selection-control/KitSelectionControl';
@@ -10,7 +10,7 @@ import { filterInputAttrs, filterProps, forwardRefs, omit } from '@/components/s
 import { useProxiedModel } from '@/components/shared/kit/observers';
 
 /**
- * Groupe de boutons radio avec cadre de champ (`v-radio-group`), pièce interne maison (sortie de Vuetify, phase 4) :
+ * Groupe de boutons radio avec cadre de champ (`v-radio-group`), pièce interne maison :
  * reprise de `VRadioGroup` de Vuetify 3.12.8 (licence MIT). Dans les pages : `AppRadioButton`.
  */
 export default defineComponent({

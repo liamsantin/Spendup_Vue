@@ -1,16 +1,16 @@
 import { effectScope, reactive, shallowRef, toRefs, watchEffect, type ToRefs } from 'vue';
 
 /**
- * Points de rupture de l'application, à la place de `useDisplay` de Vuetify (sortie de Vuetify, phase 1.1).
+ * Points de rupture de l'application : largeur, hauteur et indicateurs (`smAndDown`, `mobile`…).
  *
- * Copie exacte du comportement de Vuetify 3.12 (`vuetify/lib/composables/display.js`, options par défaut) :
+ * Repris de `useDisplay` de Vuetify 3.12.8 (licence MIT) :
  * - mêmes seuils (600, 960, 1280, 1920, 2560) et même limite « mobile » (sous 1280 px) ;
  * - largeur et hauteur lues sur `window.innerWidth` / `innerHeight`, mises à jour à chaque `resize` (écouteur passif) ;
- * - un seul état pour toute l'application, recalculé dans un `watchEffect` : les indicateurs changent au même moment
- *   que ceux de Vuetify (avant le rendu, pas pendant l'événement `resize`).
+ * - un seul état pour toute l'application, recalculé dans un `watchEffect` : les indicateurs changent avant le
+ *   rendu suivant, pas pendant l'événement `resize`.
  */
 
-/** Seuils en pixels (bas de chaque palier), ceux de Vuetify par défaut. */
+/** Seuils en pixels (bas de chaque palier). */
 export const BREAKPOINT_THRESHOLDS = {
     xs: 0,
     sm: 600,
@@ -22,7 +22,7 @@ export const BREAKPOINT_THRESHOLDS = {
 
 export type BreakpointName = keyof typeof BREAKPOINT_THRESHOLDS;
 
-/** Sous ce seuil, l'affichage est « mobile » (`mobileBreakpoint: 'lg'` de Vuetify). */
+/** Sous ce seuil, l'affichage est « mobile ». */
 const MOBILE_BREAKPOINT: BreakpointName = 'lg';
 
 export interface BreakpointsState {
@@ -48,7 +48,7 @@ export interface BreakpointsState {
 
 export type Breakpoints = ToRefs<BreakpointsState>;
 
-/** Calcul pur des indicateurs pour une largeur (mêmes formules que Vuetify). */
+/** Calcul pur des indicateurs pour une largeur. */
 export function breakpointsFor(width: number, height: number): BreakpointsState {
     const t = BREAKPOINT_THRESHOLDS;
     const xs = width < t.sm;

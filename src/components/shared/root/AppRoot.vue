@@ -1,9 +1,9 @@
 <script lang="ts">
 /**
- * Racine de l'application (`v-app`), maison (sortie de Vuetify, phase 6) : reprise de `VApp` de Vuetify 3.12.8 (licence
- * MIT) : thème, sens d'écriture et mise en page de la coquille. Usages : docs/components/vuetify-wrappers.md.
+ * Racine de l'application (`v-app`), maison : reprise de `VApp` de Vuetify 3.12.8 (licence
+ * MIT) : thème, sens d'écriture et mise en page de la coquille. Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VApp/VApp.css';
+import '@/scss/components/root.css';
 import { defineComponent, h } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps } from '@/components/shared/kit/styling';

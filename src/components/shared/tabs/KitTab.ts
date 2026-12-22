@@ -1,4 +1,4 @@
-import 'vuetify/lib/components/VTabs/VTab.css';
+import '@/scss/components/tab.css';
 import { computed, defineComponent, Fragment, h, mergeProps, ref, type ComponentPublicInstance, type PropType } from 'vue';
 import AppButton from '@/components/shared/button/AppButton.vue';
 import { animate, standardEasing } from '@/components/shared/kit/animation';
@@ -8,11 +8,11 @@ import { filterProps, forwardedKeys, forwardRefs, omit } from '@/components/shar
 import { useTextColor } from '@/components/shared/kit/styling';
 
 /**
- * Onglet (`v-tab`), maison (sortie de Vuetify, phase 6) : reprise de `VTab` de Vuetify 3.12.8 (licence MIT) : un
+ * Onglet (`v-tab`), maison : reprise de `VTab` de Vuetify 3.12.8 (licence MIT) : un
  * `AppButton` `role="tab"`, avec le trait qui glisse de l'ancien onglet au nouveau. Non repris, faute d'usage : `inset` et
  * les autres animations du trait (`fade`, `grow`).
  */
-export const TABS_KEY = Symbol.for('vuetify:v-tabs');
+export const TABS_KEY = Symbol.for('app:v-tabs');
 
 const buttonProps = (AppButton as unknown as { props: Record<string, object> }).props;
 const BUTTON_KEYS = forwardedKeys(omit(buttonProps, ['_as']));

@@ -1,11 +1,11 @@
 <script lang="ts">
 /**
- * Image (`v-img`), maison (sortie de Vuetify, phase 3) : reprise de `VImg` de Vuetify 3.12.8 (licence MIT), même
+ * Image (`v-img`), maison : reprise de `VImg` de Vuetify 3.12.8 (licence MIT), même
  * boîte à proportions, chargement différé (`v-intersect`), fondu et états (`idle`, `loading`, `loaded`, `error`).
- * Usages : docs/components/vuetify-wrappers.md.
+ * Usages : docs/components/composants-maison.md.
  */
-import 'vuetify/lib/components/VImg/VImg.css';
-import 'vuetify/lib/components/VResponsive/VResponsive.css';
+import '@/scss/components/image.css';
+import '@/scss/components/responsive.css';
 import {
     computed,
     defineComponent,
@@ -257,7 +257,7 @@ export default defineComponent({
         {
             const stop = watch(aspectRatio, (val) => {
                 if (val) {
-                    // Comme Vuetify : deux images d'animation (nextTick ne suffit pas).
+                    // Deux images d'animation : nextTick ne suffit pas.
                     requestAnimationFrame(() => {
                         requestAnimationFrame(() => {
                             isBooted.value = true;

@@ -1,7 +1,7 @@
 import { nextTick, shallowRef, toRef, useId, type Ref } from 'vue';
 
 /**
- * Comportements communs du champ texte et de la zone de texte maison (sortie de Vuetify, phase 4) : reprise des
+ * Comportements communs du champ texte et de la zone de texte maison : reprise des
  * composables `autocomplete` et `autofocus`, et de la saisie de `VTextField` et `VTextarea` de Vuetify 3.12.8
  * (licence MIT).
  */

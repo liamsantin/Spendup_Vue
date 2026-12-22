@@ -2,7 +2,7 @@ import { defineComponent, h, Transition, TransitionGroup } from 'vue';
 import { PREFERS_REDUCED_MOTION } from './observers';
 
 /**
- * Transitions de dépliage des composants maison (sortie de Vuetify, phase 3) : reprise de
+ * Transitions de dépliage des composants maison : reprise de
  * `createJavascriptTransition` et de `ExpandTransitionGenerator` de Vuetify 3.12.8 (licence MIT) —
  * `expand-transition` (hauteur) et `expand-x-transition` (largeur), mêmes styles posés pendant l'animation.
  */
@@ -44,7 +44,7 @@ function expandTransitionGenerator(expandedParentClass = '', type: 'x' | 'y' | '
             const initialStyle = el._initialStyle;
             if (!initialStyle) return;
             el.style.setProperty('transition', 'none', 'important');
-            // Comme Vuetify : masquer le débord pour compter les marges fusionnées dans la hauteur.
+            // Masquer le débord pour compter les marges fusionnées dans la hauteur.
             el.style.overflow = 'hidden';
             const offsetWidth = `${el.offsetWidth}px`;
             const offsetHeight = `${el.offsetHeight}px`;

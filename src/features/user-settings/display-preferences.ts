@@ -146,8 +146,8 @@ function isIsoWeekday(value: unknown): value is number {
     return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 7;
 }
 
-/** Réglage ISO (1 = lundi … 7 = dimanche) → codage Vuetify (0 = dimanche … 6 = samedi). */
-export function isoToVuetifyFirstDayOfWeek(iso: number | null | undefined): number {
+/** Réglage ISO (1 = lundi … 7 = dimanche) → codage de `Date.getDay()` (0 = dimanche … 6 = samedi). */
+export function isoToWeekdayIndex(iso: number | null | undefined): number {
     return (isIsoWeekday(iso) ? iso : USER_SETTINGS_DEFAULTS.firstDayOfWeek) % 7;
 }
 

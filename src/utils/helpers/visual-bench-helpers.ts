@@ -1,7 +1,7 @@
 import type { UserSettings } from '@/features/user-settings/types';
 
 /**
- * Banc visuel de la sortie de Vuetify : build de test `--mode visual`, jamais déployé.
+ * Banc visuel : build de test `--mode visual`, jamais déployé.
  * Ouvre toutes les pages de la démo, répond aux appels que la démo verrouille et laisse le test
  * forcer les réglages d'affichage. Faux dans tous les autres builds : le code ci-dessous y est retiré.
  * Voir `docs/runbooks/visual-bench.md`.

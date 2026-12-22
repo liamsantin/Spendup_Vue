@@ -50,29 +50,16 @@ export default defineConfig(
             'vue/block-lang': ['error', { script: { lang: ['ts', 'js'], allowNoLang: true } }]
         }
     },
-    // Sortie de Vuetify (phase 2.3) : Vuetify ne s'utilise plus qu'à l'intérieur des enveloppes `App<Nom>`
-    // (`src/components/shared`) et de son plugin ; les tests qui le montent restent libres.
+    // Vuetify n'est plus installé : une balise `v-*` resterait un élément inconnu, sans erreur.
     {
-        name: 'app/vuetify-dans-les-enveloppes',
-        files: ['src/**/*.{ts,vue}'],
-        ignores: ['src/components/shared/**', 'src/plugins/vuetify.ts', '**/__tests__/**', '**/*.test.ts'],
+        name: 'app/composants-maison',
+        files: ['src/**/*.vue'],
         rules: {
             'vue/no-restricted-syntax': [
                 'error',
                 {
                     selector: 'VElement[rawName=/^(v-[a-z]|V[A-Z])/]',
-                    message: 'Composant Vuetify direct : passer par son enveloppe App<Nom> (src/components/shared).'
-                }
-            ],
-            'no-restricted-imports': [
-                'error',
-                {
-                    patterns: [
-                        {
-                            regex: '^vuetify(/|$)',
-                            message: "Vuetify ne s'importe que dans src/components/shared (enveloppes) et src/plugins/vuetify.ts."
-                        }
-                    ]
+                    message: 'Composant de Vuetify : prendre le composant App<Nom> (docs/components/catalog.md).'
                 }
             ]
         }

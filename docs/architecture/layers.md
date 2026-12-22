@@ -5,15 +5,15 @@
 
 ## Stack
 
-| Élément   | Détail                                              |
-| --------- | --------------------------------------------------- |
-| Framework | Vue 3 — Composition API, `<script setup lang="ts">` |
-| UI        | Vuetify 3                                           |
-| State     | Pinia — **Setup Store uniquement**                  |
-| Router    | Vue Router 4 — history mode                         |
-| Styles    | SCSS (`src/scss/`)                                  |
-| Tests     | Vitest + Vue Test Utils + jsdom                     |
-| Alias     | `@` → `src/`                                        |
+| Élément   | Détail                                                |
+| --------- | ----------------------------------------------------- |
+| Framework | Vue 3 — Composition API, `<script setup lang="ts">`   |
+| UI        | Composants maison (`components/composants-maison.md`) |
+| State     | Pinia — **Setup Store uniquement**                    |
+| Router    | Vue Router 4 — history mode                           |
+| Styles    | SCSS (`src/scss/`)                                    |
+| Tests     | Vitest + Vue Test Utils + jsdom                       |
+| Alias     | `@` → `src/`                                          |
 
 ## Couches
 
