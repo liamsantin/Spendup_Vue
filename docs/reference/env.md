@@ -20,5 +20,5 @@
 
 **CORS Tauri :** l’origine WebView (dev `http://localhost:5173`, prod selon bundle) doit figurer dans `Cors:AllowedOrigins` API.
 
-Toutes les `VITE_*` sont injectées dans le bundle (publiques).  
+Toutes les `VITE_*` sont injectées dans le bundle (publiques). Un secret ne porte jamais ce préfixe, et le code lit chaque variable par son nom (`import.meta.env.VITE_X`) : `import.meta.env` pris en entier copie tout le `.env` dans le bundle (test : `src/utils/helpers/__tests__/env-exposure.test.ts`).  
 `.env` local hors Git ; `.env.example` commité.

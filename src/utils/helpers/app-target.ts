@@ -18,8 +18,13 @@ function readTarget(): BuildTarget {
 export const APP_TARGET: BuildTarget = readTarget();
 
 function baseUrl(target: AppTarget): string {
-    const env = import.meta.env;
-    const raw = target === 'landing' ? env.VITE_LANDING_URL : target === 'demo' ? env.VITE_DEMO_URL : env.VITE_APP_URL;
+    // Variables lues par leur nom : `import.meta.env` pris en entier copie toutes les `VITE_*` du `.env` dans le bundle.
+    const raw =
+        target === 'landing'
+            ? import.meta.env.VITE_LANDING_URL
+            : target === 'demo'
+              ? import.meta.env.VITE_DEMO_URL
+              : import.meta.env.VITE_APP_URL;
     return String(raw ?? '')
         .trim()
         .replace(/\/$/, '');
