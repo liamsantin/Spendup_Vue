@@ -314,7 +314,7 @@ const AXE_PROJECTS = new Set(['pages-w1280-light', 'pages-w1280-dark', 'pages-w3
 
 /**
  * Violations axe (règle, gravité, nombre d'éléments) comparées à la référence : aucune nouvelle violation.
- * Les sélecteurs ne sont pas relevés (les classes seront renommées en phase 8).
+ * Les sélecteurs ne sont pas relevés (les classes peuvent être renommées).
  */
 export async function expectAxe(page: Page, name: string, include?: string): Promise<void> {
     checkName(name);
@@ -595,7 +595,7 @@ export const STYLE_PROPS = [
 
 /**
  * Styles calculés d'un élément et de ses descendants (et `::before` / `::after`), comparés à la référence JSON.
- * Les classes ne sont pas relevées (elles seront renommées en phase 8) ; la balise et la position, si.
+ * Les classes ne sont pas relevées (elles peuvent être renommées) ; la balise et la position, si.
  * Animations infinies suspendues pendant le relevé (valeurs de base, hors effet d'animation), puis rendues dans leur
  * état : `toHaveScreenshot` relance (`play()`) toutes les animations infinies, même celles que le CSS met en pause
  * (traits de la barre de chargement cachée de chaque `KitField`), et leur effet dépendrait de l'instant du relevé.

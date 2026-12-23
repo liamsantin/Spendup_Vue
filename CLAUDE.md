@@ -6,11 +6,6 @@
 - **Point d'entrée de la doc : `docs/INDEX.md`** (architecture, conventions obligatoires, contrat par domaine dans `docs/features/<domaine>/contract.md`, runbooks, ADR). Lire les conventions (`docs/conventions/before-implementing.md`) avant d'implémenter, et le runbook `docs/runbooks/add-app-feature.md` pour une nouvelle feature.
 - L'API est configurée par `VITE_API_BASE_URL` (voir `.env` / `.env.example`).
 
-## Chantier en cours : sortie de Vuetify
-
-- Depuis le 2026-12-15, sur la branche `feature/sans-vuetify` (dans les deux dépôts). Exigence : visuel identique au pixel près.
-- Roadmap : `../Spendup_Api/Conception/Interface/roadmap-sortie-vuetify.md`. État exact et suite (reprise sur un autre PC) : `../Spendup_Api/Conception/Interface/reprise-sortie-vuetify.md`.
-
 ## Lancement local
 
 - Front : `npm run dev` (port 5173 par défaut).

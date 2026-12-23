@@ -45,7 +45,8 @@ npm run test:visual
   garder pour `visual/behavior` : deux parcours comptent sur ce délai et échouent sans, avec ou sans Vuetify (palette de
   couleurs au clavier dans une modale, flèches des onglets).
 - Un fichier, un projet : `npx playwright test --config playwright.visual.config.ts visual/pages/finances.visual.ts --project=pages-w1280-light`.
-- Créer une référence manquante : `--update-snapshots=all`. Jamais pendant le chantier sans accord (roadmap, 5.5).
+- Créer une référence manquante : `--update-snapshots=missing`. Refaire une référence existante : seulement pour un changement
+  voulu et accepté, sur les écrans concernés (supprimer ses fichiers de référence, puis la même commande).
 
 ## Projets
 
@@ -123,6 +124,8 @@ npm run test:visual
   L'horloge simulée de Playwright remplace aussi `requestAnimationFrame` : le menu peut manquer son dernier replacement et
   rester décalé (notifications à 320 px, 44 px, un passage sur une centaine, 2026-12-22 ; même blocage avec le menu de
   Vuetify, jamais avec l'horloge réelle).
+- Sur le PC de 16 Go, `boutons.visual.ts:140` et `:152` échouent à chaque passage, sans régression : la pastille de la
+  cloche demande `Roboto, sans-serif`, et la police de repli diffère de celle du PC de 32 Go, où les images ont été prises.
 - Menu des banques du foyer (`foyer--creer-en-commun--banque`) à 1280 px : les images d'avant le 2026-12-23 le montrent
   avant son dernier replacement (777 px du bord au lieu de 750). Refaites ce jour-là sur le PC de 16 Go, avec `menuAtRest`.
   Sur un PC qui a encore les anciennes, le test échoue à chaque passage : supprimer ces deux images (projets

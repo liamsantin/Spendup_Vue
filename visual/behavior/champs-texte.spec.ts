@@ -14,7 +14,7 @@ const SECTION = 'ChampsTexteBench';
 
 /**
  * Classes des composants lues par quelques tests (le reste passe par les rôles et noms accessibles).
- * Elles seront renommées en phase 8 : un seul endroit à mettre à jour.
+ * Un seul endroit à mettre à jour si elles changent.
  */
 const CSS = {
     outline: '.kit-field__outline',
