@@ -137,29 +137,12 @@ const NO_VAULT = {
     dekWrappedRecovery: null
 };
 
-/**
- * Ouvre le formulaire de nouveau mot de passe (`ResetPasswordForm.vue`), paramètres du Coffre simulés.
- * Bug de l'application (rapport) : le formulaire efface le jeton de l'adresse et la page revient alors au
- * formulaire « mot de passe oublié ». Sans toucher l'application, le banc garde le jeton dans la barre d'adresse :
- * `history.replaceState` remet le fragment `#token=` quand il vise `/auth/reset-password` sans fragment. La page,
- * qui relit `window.location.hash`, garde le formulaire, comme le ferait l'application corrigée.
- */
+/** Ouvre le formulaire de nouveau mot de passe (`ResetPasswordForm.vue`) par un lien reçu, paramètres du Coffre simulés. */
 async function openResetForm(page: Page, vault: typeof NO_VAULT): Promise<Locator> {
     await mockApi(page, 'POST', '/api/auth/reset-password/vault', { result: vault });
-    await page.addInitScript((hash) => {
-        const replaceState = History.prototype.replaceState;
-        History.prototype.replaceState = function (data: unknown, unused: string, url?: string | URL | null) {
-            if (url != null) {
-                const target = new URL(String(url), window.location.href);
-                if (target.pathname === '/auth/reset-password' && !target.hash) {
-                    target.hash = hash;
-                    return replaceState.call(this, data, unused, target.href);
-                }
-            }
-            return replaceState.call(this, data, unused, url);
-        };
-    }, RESET_HASH);
-    await page.goto(`/auth/reset-password${RESET_HASH}`);
+    await page.goto('/auth/reset-password#token=jeton-reinitialisation-banc');
+    // Le jeton quitte l'adresse dès qu'il est lu ; le formulaire reste affiché.
+    await expect(page).toHaveURL(/\/auth\/reset-password$/);
     const panel = authPanel(page);
     await expect(panel.getByRole('heading', { name: 'Réinitialiser le mot de passe' })).toBeVisible();
     await expect(panel.getByRole('textbox', { name: 'Nouveau mot de passe' })).toBeVisible();
@@ -169,8 +152,6 @@ async function openResetForm(page: Page, vault: typeof NO_VAULT): Promise<Locato
     await settle(page);
     return panel;
 }
-
-const RESET_HASH = '#token=jeton-reinitialisation-banc';
 
 test.describe('Mot de passe oublié', () => {
     test('mot de passe oublié', async ({ page }) => {
@@ -217,25 +198,6 @@ test.describe('Mot de passe oublié', () => {
             panel.getByText('Si un compte avec e-mail vérifié existe, vous recevrez bientôt un lien de réinitialisation.')
         ).toBeVisible();
         await snapPanel(page, 'mot-de-passe-oublie--lien-envoye');
-    });
-
-    test('réinitialisation : lien avec jeton (formulaire « mot de passe oublié » affiché)', async ({ page }) => {
-        // Bug de l'application (rapport) : le formulaire de réinitialisation lit le jeton puis l'efface de l'adresse ;
-        // la page, qui choisit son formulaire d'après l'adresse, revient alors au formulaire « mot de passe oublié ».
-        await mockApi(page, 'POST', '/api/auth/reset-password/vault', {
-            result: { exists: false, hasRecovery: false }
-        });
-        await page.goto('/auth/reset-password#token=jeton-reinitialisation-banc');
-        await expect(page).toHaveURL(/\/auth\/reset-password$/);
-        const panel = authPanel(page);
-        await expect(panel.getByRole('heading', { name: FORGOT_TITLE })).toBeVisible();
-        await expect(panel.getByRole('textbox', { name: 'Nouveau mot de passe' })).toHaveCount(0);
-        await settle(page);
-        await snapPanel(page, 'reinitialisation--lien-avec-jeton');
-
-        // Lien sans jeton : même formulaire.
-        await page.goto('/auth/reset-password');
-        await expect(panel.getByRole('heading', { name: FORGOT_TITLE })).toBeVisible();
     });
 
     test('réinitialisation : nouveau mot de passe, vide, erreurs, envoi en cours, refus, mot de passe changé', async ({ page }) => {

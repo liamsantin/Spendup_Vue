@@ -1,0 +1,305 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu" [expanded]
+  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+      - button "Monter « Finances »" [disabled]
+      - button "Descendre « Finances »"
+    - listitem:
+      - button "Récurrences"
+      - button "Monter « Récurrences »"
+      - button "Descendre « Récurrences »"
+    - listitem:
+      - button "Planification"
+      - button "Monter « Planification »"
+      - button "Descendre « Planification »"
+    - listitem:
+      - button "Patrimoine"
+      - button "Monter « Patrimoine »"
+      - button "Descendre « Patrimoine »"
+    - listitem:
+      - button "Référentiels" [expanded]
+      - button "Monter « Référentiels »"
+      - button "Descendre « Référentiels »"
+      - list:
+        - listitem:
+          - link "Catégories":
+            - /url: /app/gestion/categories
+        - listitem:
+          - link "Tiers":
+            - /url: /app/gestion/tiers
+        - listitem:
+          - link "Tags":
+            - /url: /app/gestion/tags
+        - listitem:
+          - link "Règles":
+            - /url: /app/gestion/regles
+        - listitem:
+          - link "Fichiers":
+            - /url: /app/gestion/files
+        - listitem:
+          - link "Contrats":
+            - /url: /app/gestion/contrats
+    - listitem:
+      - button "Réseau"
+      - button "Monter « Réseau »"
+      - button "Descendre « Réseau »" [disabled]
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - searchbox "Rechercher une page…"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Tiers" [level=1]
+  - navigation "Type de tiers":
+    - button /Tous \d+/ [pressed]
+    - button "Personnes 2"
+    - button "Entreprises 7"
+    - button "Organisations 1"
+    - button "Administrations 1"
+    - button "Non précisés 0"
+  - button "Rechercher":
+    - img
+  - text: /\d+ tiers/
+  - button "Rôle · Tous"
+  - button "Exporter":
+    - img
+    - text: ""
+  - button "Ajouter":
+    - img
+    - text: ""
+    - img
+  - region "Tiers":
+    - table "Tiers":
+      - caption: Tiers
+      - rowgroup:
+        - row "Nom Nature Rôles E-mail Téléphone Site Actions":
+          - columnheader "Nom":
+            - button "Nom"
+          - columnheader "Nature":
+            - button "Nature"
+          - columnheader "Rôles":
+            - button "Rôles"
+          - columnheader "E-mail":
+            - button "E-mail"
+          - columnheader "Téléphone":
+            - button "Téléphone"
+          - columnheader "Site":
+            - button "Site"
+          - columnheader "Actions"
+      - rowgroup:
+        - row "Administration cantonale des impôts Administration Administration — — — Modifier Supprimer":
+          - cell "Administration cantonale des impôts"
+          - cell "Administration"
+          - cell "Administration"
+          - cell "—"
+          - cell "—"
+          - cell "—"
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row "Atelier Horizon Atelier Horizon SA Entreprise Employeur rh@atelier-horizon.ch — — Modifier Supprimer":
+          - cell "Atelier Horizon Atelier Horizon SA"
+          - cell "Entreprise"
+          - cell "Employeur"
+          - cell "rh@atelier-horizon.ch":
+            - link "rh@atelier-horizon.ch":
+              - /url: mailto:rh@atelier-horizon.ch
+          - cell "—"
+          - cell "—"
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row "CFF Chemins de fer fédéraux Entreprise Service — — cff.ch Modifier Supprimer":
+          - cell "CFF Chemins de fer fédéraux"
+          - cell "Entreprise"
+          - cell "Service"
+          - cell "—"
+          - cell "—"
+          - cell "cff.ch":
+            - link "cff.ch":
+              - /url: https://www.cff.ch
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row "Croix-Rouge vaudoise Croix-Rouge vaudoise · association Organisation Autre — — — Modifier Supprimer":
+          - cell "Croix-Rouge vaudoise Croix-Rouge vaudoise · association"
+          - cell "Organisation"
+          - cell "Autre"
+          - cell "—"
+          - cell "—"
+          - cell "—"
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row "CSS Assurance Entreprise Assurance — — css.ch Modifier Supprimer":
+          - cell "CSS Assurance"
+          - cell "Entreprise"
+          - cell "Assurance"
+          - cell "—"
+          - cell "—"
+          - cell "css.ch":
+            - link "css.ch":
+              - /url: https://www.css.ch
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row "Dr Alain Rochat Alain Rochat Personne Médecin — — — Modifier Supprimer":
+          - cell "Dr Alain Rochat Alain Rochat"
+          - cell "Personne"
+          - cell "Médecin"
+          - cell "—"
+          - cell "—"
+          - cell "—"
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row /Marie Dubois Personne Contact personnel marie\.dubois@example\.ch \+\d+ \d+ \d+ \d+ \d+ — Modifier Supprimer/:
+          - cell "Marie Dubois"
+          - cell "Personne"
+          - cell "Contact personnel"
+          - cell "marie.dubois@example.ch":
+            - link "marie.dubois@example.ch":
+              - /url: mailto:marie.dubois@example.ch
+          - cell /\+\d+ \d+ \d+ \d+ \d+/:
+            - link /\+\d+ \d+ \d+ \d+ \d+/:
+              - /url: tel:+41790000000
+          - cell "—"
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row "Migros Entreprise Fournisseur — — — Modifier Supprimer":
+          - cell "Migros"
+          - cell "Entreprise"
+          - cell "Fournisseur"
+          - cell "—"
+          - cell "—"
+          - cell "—"
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row "Netflix Netflix International Entreprise Fournisseur — — — Modifier Supprimer":
+          - cell "Netflix Netflix International"
+          - cell "Entreprise"
+          - cell "Fournisseur"
+          - cell "—"
+          - cell "—"
+          - cell "—"
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row "Régie du Lac Entreprise Bailleur — — — Modifier Supprimer":
+          - cell "Régie du Lac"
+          - cell "Entreprise"
+          - cell "Bailleur"
+          - cell "—"
+          - cell "—"
+          - cell "—"
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+        - row "Swisscom Swisscom SA Entreprise Service — — swisscom.ch Modifier Supprimer":
+          - cell "Swisscom Swisscom SA"
+          - cell "Entreprise"
+          - cell "Service"
+          - cell "—"
+          - cell "—"
+          - cell "swisscom.ch":
+            - link "swisscom.ch":
+              - /url: https://www.swisscom.ch
+          - cell "Modifier Supprimer":
+            - button "Modifier":
+              - img
+            - button "Supprimer":
+              - img
+- status
+- alert
+- dialog "Nouvelle organisation":
+  - heading "Nouvelle organisation" [level=2]
+  - text: Le type est déjà choisi. Vous pourrez ajouter des rôles ensuite, depuis la fiche.
+  - button "Fermer"
+  - separator
+  - navigation "Nouvelle organisation":
+    - button "Détails"
+    - button "Alias"
+  - heading "Identité" [level=2]
+  - text: Nom
+  - textbox "Nom":
+    - /placeholder: Ex. Croix-Rouge
+  - text: Nature Organisation
+  - button "Changer"
+  - heading "Détails de l’organisation" [level=2]
+  - text: Nom officiel
+  - textbox "Nom officiel"
+  - text: Type d’organisation
+  - textbox "Type d’organisation":
+    - /placeholder: Association, fondation, club…
+  - text: Dons
+  - checkbox "Cet organisme reçoit des dons déductibles"
+  - text: Cet organisme reçoit des dons déductibles
+  - paragraph: /Vos paiements à cet organisme sont proposés comme dons, et un reçu est attendu dès \d+ CHF par an\./
+  - heading "Contact" [level=2]
+  - text: E-mail
+  - textbox "E-mail":
+    - /placeholder: contact@exemple.ch
+  - text: Téléphone
+  - textbox "Téléphone":
+    - /placeholder: +41 58 570 00 00
+  - text: Site web
+  - textbox "Site web":
+    - /placeholder: exemple.ch
+  - text: IBAN
+  - textbox "IBAN":
+    - /placeholder: CH44 3199 9123 0008 8901 2
+  - text: Notes
+  - textbox "Notes":
+    - /placeholder: Informations utiles, horaires, référence client…
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

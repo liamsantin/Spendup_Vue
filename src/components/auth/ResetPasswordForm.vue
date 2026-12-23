@@ -5,12 +5,10 @@
  * ré-emballe avec le nouveau mot de passe (`vaultWrap`). Sans code, l’utilisateur confirme explicitement
  * que les champs du Coffre seront perdus avant l’envoi sans `vaultWrap`.
  */
-import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '@/features/auth';
 import { authApi } from '@/features/auth/api';
-import { clearPasswordResetTokenFromUrl, readPasswordResetToken } from '@/features/auth/password-reset-token';
 import { rewrapWithRecoveryCode, VaultCryptoError } from '@/features/vault/crypto';
 import { isValidRecoveryCode } from '@/features/vault/recovery-code';
 import type { VaultResetParams, VaultWrapRequest } from '@/features/vault/types';
@@ -19,20 +17,22 @@ import AppCheckbox from '@/components/shared/checkbox/AppCheckbox.vue';
 import AuthPasswordField from '@/components/auth/AuthPasswordField.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
+const props = defineProps<{
+    /** Jeton du lien reçu par e-mail. Absent : le jeton se colle à la main. */
+    linkToken?: string | null;
+}>();
+
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
 
-const route = useRoute();
-const router = useRouter();
 const auth = useAuthStore();
 const { t } = useI18n();
 
-const token = ref('');
+const token = ref(props.linkToken ?? '');
 const newPassword = ref('');
 const confirmPassword = ref('');
 const loading = ref(false);
 const error = ref<string | null>(null);
-const capturedFromUrl = ref(false);
 
 /** Paramètres du Coffre pour ce jeton ; `null` tant qu’ils ne sont pas connus (ou route indisponible). */
 const vaultParams = ref<VaultResetParams | null>(null);
@@ -40,7 +40,7 @@ const vaultParamsLoading = ref(false);
 const recoveryCode = ref('');
 const acceptLoss = ref(false);
 
-const showManualToken = computed(() => !capturedFromUrl.value && !token.value);
+const showManualToken = computed(() => !props.linkToken);
 const vaultExists = computed(() => vaultParams.value?.exists === true);
 const vaultHasRecovery = computed(() => vaultExists.value && vaultParams.value?.hasRecovery === true);
 const usingRecoveryCode = computed(() => vaultHasRecovery.value && recoveryCode.value.trim() !== '');
@@ -81,14 +81,6 @@ async function loadVaultParams(current: string) {
     }
 }
 
-onMounted(() => {
-    const fromUrl = readPasswordResetToken(route);
-    if (!fromUrl) return;
-    token.value = fromUrl;
-    capturedFromUrl.value = true;
-    clearPasswordResetTokenFromUrl(router, route);
-});
-
 /** Délai avant d'interroger l'API pendant la saisie manuelle du jeton : un appel par pause, pas par frappe. */
 const VAULT_PARAMS_DEBOUNCE_MS = 400;
 let vaultParamsTimer: ReturnType<typeof setTimeout> | null = null;
@@ -98,8 +90,8 @@ watch(
     (value) => {
         if (vaultParamsTimer) clearTimeout(vaultParamsTimer);
         vaultParamsTimer = null;
-        // jeton lu dans le lien : appel immédiat ; saisie à la main : on attend une pause
-        if (capturedFromUrl.value || !value.trim()) {
+        // jeton du lien : appel immédiat ; saisie à la main : on attend une pause
+        if (props.linkToken || !value.trim()) {
             void loadVaultParams(value);
             return;
         }

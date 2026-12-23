@@ -169,6 +169,36 @@
       - textbox "Description"
       - paragraph: Rappels
       - combobox "Ajouter un rappel"
+    - region "Invités":
+      - heading "Invités" [level=3]
+      - text: 2 oui · 1 peut-être · 1 en attente
+      - list:
+        - listitem:
+          - text: Marc Engel Accepté
+          - button "Retirer →"
+        - listitem:
+          - text: Chloé Nguyen Peut-être
+          - button "Retirer →"
+        - listitem:
+          - text: Adam Rossi Refusé
+          - button "Retirer →"
+        - listitem:
+          - text: lea.morel@exemple.ch par e-mail En attente
+          - button "Retirer →"
+      - button "Trouver un créneau commun avec les invités →"
+      - checkbox "Compter les journées entières comme occupées"
+      - text: Compter les journées entières comme occupées
+      - paragraph:
+        - text: Aucun ami disponible.
+        - link "Ajouter des amis":
+          - /url: /app/friends
+      - text: Message (facultatif)
+      - textbox "Message (facultatif)"
+      - text: Ou inviter par e-mail (sans compte Spendup)
+      - textbox "Ou inviter par e-mail (sans compte Spendup)":
+        - /placeholder: prenom@exemple.ch
+      - paragraph: La personne reçoit un e-mail avec le fichier de l’événement et un lien pour répondre. Son adresse ne sert qu’à cette invitation.
+      - button "Envoyer l’invitation" [disabled]
     - region "Sondage de dates":
       - heading "Sondage de dates" [level=3]
       - list:

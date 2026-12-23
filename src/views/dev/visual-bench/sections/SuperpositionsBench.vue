@@ -1104,7 +1104,8 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
             @after-leave="note('modale--onglets', 'after-leave')"
         >
             <template #panel-details>
-                <AppModalPanelScroll>
+                <!-- Que du texte : `tabindex` permet de le faire défiler au clavier. -->
+                <AppModalPanelScroll tabindex="0">
                     <div v-for="[label, value] in modalRows" :key="label" class="bench-line">
                         <span class="bench-line__label">{{ label }}</span>
                         <span class="bench-line__value">{{ value }}</span>

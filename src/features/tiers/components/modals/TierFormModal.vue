@@ -122,18 +122,9 @@ function applyPayloadErrors(code: TierPayloadErrorCode, field?: string) {
     localError.message = message;
 }
 
+/** Remplace tous les champs : l'enregistrement envoie l'état complet, un champ oublié ici serait effacé. */
 function assignForm(next: TierFormFields) {
-    form.name = next.name;
-    form.nature = next.nature;
-    form.email = next.email;
-    form.phone = next.phone;
-    form.website = next.website;
-    form.notes = next.notes;
-    form.roles = [...next.roles];
-    form.person = { ...next.person };
-    form.company = { ...next.company };
-    form.organization = { ...next.organization };
-    form.bank = { ...next.bank };
+    Object.assign(form, next);
 }
 
 function applyCreateDefaults(nature: TierNature, name: string) {

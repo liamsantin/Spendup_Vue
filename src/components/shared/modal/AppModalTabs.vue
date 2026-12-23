@@ -309,7 +309,11 @@ const currentTab = computed({
     flex: 1 1 0;
     min-height: 0;
     height: 100%;
-    /* visible : laisse le hover scale déborder vers le padding du parent ; le scroll reste sur AppModalPanelScroll. */
-    overflow: visible;
+}
+
+/* Défilement au doigt : la zone couvre aussi la marge interne de l’onglet, le contenu défile jusqu’à son bord. */
+.app-modal-tabs__item > :deep(.app-modal-panel-scroll--native) {
+    margin: -6px;
+    padding: 12px;
 }
 </style>

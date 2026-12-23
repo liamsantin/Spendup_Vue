@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { createI18n } from 'vue-i18n';
 import { localeToAppLocale } from '@/features/user-settings/mappers';
 import { isAppLocale } from '@/plugins/i18n';
 import de from '@/utils/locales/de.json';
@@ -34,6 +35,27 @@ describe('langues de l’interface', () => {
             expect(placeholders(target), key).toEqual(placeholders(source));
             expect(target.trim().length > 0 || source.trim().length === 0, key).toBe(true);
         }
+    });
+
+    it.each([
+        ['fr', fr],
+        ['en', en],
+        ['de-CH', de],
+        ['it-CH', itMessages]
+    ])("%s : vue-i18n sait lire chaque texte (« @ » s'écrit {'@'})", (locale, messages) => {
+        const texts = [...flatten(messages as Tree)];
+        // un texte illisible lève une erreur à l'affichage, et vide le composant qui le demande
+        const catalogue = Object.fromEntries(texts.map(([, text], index) => [`texte${index}`, text]));
+        const { t } = createI18n({ legacy: false, locale, messages: { [locale]: catalogue } }).global;
+        const unreadable = texts.filter((_, index) => {
+            try {
+                t(`texte${index}`);
+                return false;
+            } catch {
+                return true;
+            }
+        });
+        expect(unreadable.map(([key]) => key)).toEqual([]);
     });
 
     it('la langue des réglages choisit la locale de l’interface (allemand et italien suisses)', () => {

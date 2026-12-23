@@ -148,6 +148,18 @@
       - textbox "Description"
       - paragraph: Rappels
       - combobox "Ajouter un rappel"
+    - region "Invités":
+      - heading "Invités" [level=3]
+      - paragraph: Aucun invité.
+      - combobox "Inviter un ami ou un proche"
+      - text: Message (facultatif)
+      - textbox "Message (facultatif)"
+      - button "Inviter" [disabled]
+      - text: Ou inviter par e-mail (sans compte Spendup)
+      - textbox "Ou inviter par e-mail (sans compte Spendup)":
+        - /placeholder: prenom@exemple.ch
+      - paragraph: La personne reçoit un e-mail avec le fichier de l’événement et un lien pour répondre. Son adresse ne sert qu’à cette invitation.
+      - button "Envoyer l’invitation" [disabled]
     - region "Budget":
       - heading "Budget" [level=3]
       - button "Modifier →"

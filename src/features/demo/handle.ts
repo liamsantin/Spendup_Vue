@@ -1231,6 +1231,7 @@ function createTier(body: CreateTierPayload) {
         email: body.email,
         phone: body.phone,
         website: body.website,
+        iban: body.iban ?? null,
         notes: body.notes,
         roles: body.roles ?? [],
         person: body.person,
@@ -1253,6 +1254,7 @@ function updateTier(id: string, body: UpdateTierPayload) {
     item.email = body.email;
     item.phone = body.phone;
     item.website = body.website;
+    item.iban = body.iban ?? null;
     item.notes = body.notes;
     item.roles = body.roles ?? [];
     item.person = body.person;

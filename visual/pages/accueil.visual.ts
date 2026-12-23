@@ -68,8 +68,9 @@ async function openTrip(page: Page): Promise<Locator> {
     const dialog = page.getByRole('dialog', { name: 'Modifier l’événement' });
     // Budget simulé par le banc (src/features/demo/visual-bench/routes/accueil-social.ts).
     await expect(dialog.getByText('Logement', { exact: true }).first()).toBeVisible();
-    // Sections chargées (partage, objectif) et ouverture animée finie avant toute action : un clic sur un élément qui
+    // Sections chargées (invités, partage, objectif) et ouverture animée finie avant toute action : un clic sur un élément qui
     // bouge encore est retenté par Playwright, et chaque essai fait défiler la modale autrement (fin, centre, début).
+    await expect(dialog.getByRole('region', { name: 'Invités' }).getByRole('button', { name: 'Envoyer l’invitation' })).toBeVisible();
     await expect(dialog.getByRole('combobox', { name: 'Rôle', exact: true }).first()).toBeVisible();
     await expect(dialog.getByRole('combobox', { name: 'Lier un objectif existant', exact: true }).first()).toBeVisible();
     await settle(page);
@@ -278,8 +279,7 @@ test.describe('Accueil', () => {
 /*
  * Invitations du calendrier : la démo n'a ni invitation reçue, ni invité, ni sondage de dates (listes vides).
  * Jeu de données du banc `accueil-calendrier-invitations` (src/features/demo/visual-bench/routes/accueil-social.ts) :
- * trois invitations reçues, les invités de l'anniversaire de Marc (chaque réponse), deux sondages. Les invités du voyage
- * sont servis aussi mais restent invisibles tant que la section Invités de l'organisateur échoue (bug du rapport).
+ * trois invitations reçues, les invités de l'anniversaire de Marc et du voyage (chaque réponse), deux sondages.
  */
 test.describe('Accueil — invitations du calendrier', () => {
     test.use({ benchData: ['accueil-calendrier-invitations'] });
@@ -333,13 +333,15 @@ test.describe('Accueil — invitations du calendrier', () => {
         await expect(dialog).toBeHidden();
     });
 
-    test('calendrier : sondage de dates d’un événement organisé', async ({ page }) => {
+    test('calendrier : invités et sondage de dates d’un événement organisé', async ({ page }) => {
         const dialog = await openTrip(page);
+        const guests = dialog.getByRole('region', { name: 'Invités' });
+        await expect(guests.getByText('lea.morel@exemple.ch')).toBeVisible();
+        await scrollToTop(page, guests);
+        await snap(page, 'calendrier--evenement--invites');
+
         const poll = dialog.getByRole('region', { name: 'Sondage de dates' });
         await expect(poll.getByText('2 oui · 1 peut-être · 0 non', { exact: true })).toBeVisible();
-        // Bug de l'application (voir le rapport) : l'exemple « prenom@exemple.ch » du formulaire d'invitation fait
-        // échouer le rendu de la section Invités de l'organisateur (vue-i18n « SyntaxError: 10 ») : photographiée sans.
-        await expect(dialog.getByRole('region', { name: 'Invités' })).toHaveCount(0);
         await scrollToTop(page, poll);
         await snap(page, 'calendrier--evenement--sondage');
 

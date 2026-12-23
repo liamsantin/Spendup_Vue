@@ -1275,10 +1275,11 @@ test.describe('Banques', () => {
         await page.getByRole('main').getByRole('button', { name: 'Ajouter une banque' }).click();
         const dialog = page.getByRole('dialog', { name: 'Nouvelle banque' });
         await expect(dialog).toBeVisible();
-        // La modale bascule sur l'onglet Détails, vide pour une banque : capturé tel quel (voir rapport).
+        // La modale bascule sur l'onglet Détails, où se trouve l'erreur.
         await dialog.getByRole('button', { name: 'Enregistrer' }).click();
         const details = dialog.getByRole('navigation', { name: 'Nouvelle banque' }).getByRole('button', { name: 'Détails', exact: true });
         await expect(details).toHaveAttribute('aria-current', 'page');
+        await expect(dialog.getByText('Le nom du tiers est obligatoire.')).toBeVisible();
         await snapDialog(page, dialog, 'banques--creation--erreurs');
         await dialogTab(dialog, 'Nouvelle banque', 'Banque');
         await snapDialog(page, dialog, 'banques--creation--erreurs-banque');

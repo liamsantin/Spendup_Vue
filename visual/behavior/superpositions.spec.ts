@@ -833,6 +833,15 @@ test.describe('modales (AppModalBase)', () => {
         expect(state.evenements).toEqual(['declencheur', 'update:tab:valuations']);
     });
 
+    test('modale à onglets : l’onglet défile jusqu’à sa dernière ligne @mobile', async ({ page }) => {
+        const dialog = await openDialog(page, 'modale--onglets');
+        const last = dialog.getByText('BUD-2027-001');
+        await expect(last).not.toBeInViewport();
+        await dialog.getByText('Catégorie').hover();
+        await page.mouse.wheel(0, 2000);
+        await expect(last).toBeInViewport();
+    });
+
     test('téléphone : plein écran, panneau du bas, dialogue compact ; Échap rebondit @mobile', async ({ page }) => {
         const viewport = page.viewportSize() ?? { width: 1280, height: 800 };
         for (const [id, layout] of [

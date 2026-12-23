@@ -2809,7 +2809,7 @@
                     "administration": "Z. B. ESTV",
                     "unknown": "Z. B. Migros"
                 },
-                "email": "kontakt@beispiel.ch",
+                "email": "kontakt{'@'}beispiel.ch",
                 "phone": "+41 58 570 00 00",
                 "website": "beispiel.ch",
                 "iban": "CH44 3199 9123 0008 8901 2",
@@ -2826,7 +2826,7 @@
                 "nameTooLong": "Der Name des Kontakts ist länger als 200 Zeichen.",
                 "nameDuplicate": "Ein Kontakt mit diesem Namen existiert bereits.",
                 "natureInvalid": "Ungültige Art des Kontakts.",
-                "emailInvalid": "Die E-Mail-Adresse ist ungültig (erwartetes Format: lokal@domain.tld).",
+                "emailInvalid": "Die E-Mail-Adresse ist ungültig (erwartetes Format: lokal{'@'}domain.tld).",
                 "emailTooLong": "Die E-Mail-Adresse ist länger als 180 Zeichen.",
                 "phoneInvalid": "Die Telefonnummer akzeptiert Ziffern, Leerzeichen, + - . ( ) und mindestens 3 Ziffern.",
                 "phoneTooLong": "Die Telefonnummer ist länger als 50 Zeichen.",
@@ -5521,7 +5521,7 @@
         "guests": {
             "byEmail": "per E-Mail",
             "email": "Oder per E-Mail einladen (ohne Spendup-Konto)",
-            "emailPlaceholder": "name@beispiel.ch",
+            "emailPlaceholder": "name{'@'}beispiel.ch",
             "emailHint": "Die Person erhält eine E-Mail mit der Termindatei und einem Link zum Antworten. Ihre Adresse dient nur dieser Einladung.",
             "inviteEmail": "Einladung senden",
             "title": "Gäste",

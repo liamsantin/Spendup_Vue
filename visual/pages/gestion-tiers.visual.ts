@@ -3,9 +3,8 @@ import { expect, openDemo, snap, snapScrolled, test, untilStill } from '../suppo
 
 /**
  * Gestion › Tiers (`/demo/gestion/tiers/:publicId?`) : annuaire (tableau dès 768 px, liste en dessous), filtres,
- * menu de création, modales (Swisscom), fiches (banque UBS, commerçant Migros, personne Marie Dubois) et fiche introuvable.
- *
- * Le formulaire d’un tiers s’affiche vide (erreur vue-i18n au rendu) : photographié tel quel, voir le rapport.
+ * menu de création, modales (une par nature, Swisscom), fiches (banque UBS, commerçant Migros, personne Marie Dubois) et
+ * fiche introuvable.
  */
 
 const LIST = '/gestion/tiers';
@@ -14,6 +13,23 @@ const TITLE = 'Tiers';
 async function closeDialog(dialog: Locator, button = 'Annuler'): Promise<void> {
     await dialog.getByRole('button', { name: button, exact: true }).click();
     await expect(dialog).toBeHidden();
+}
+
+/** Volet « Détails » de la modale, photographié écran par écran. */
+async function snapDetails(page: Page, dialog: Locator, name: string): Promise<void> {
+    await expect(dialog.getByRole('textbox', { name: 'Notes' })).toBeVisible();
+    await snapScrolled(page, name, { container: dialog.locator('.app-modal-panel-scroll:visible') });
+}
+
+/** Ouvre la modale de création par le menu « Ajouter ». */
+async function openCreate(page: Page, nature: string, title: string, menuSnap?: string): Promise<Locator> {
+    await page.getByRole('main').getByRole('button', { name: 'Ajouter', exact: true }).click();
+    const option = page.locator('.tier-create-menu .tier-nature-option').filter({ hasText: nature });
+    await expect(option).toBeVisible();
+    if (menuSnap) await snap(page, menuSnap);
+    await option.click();
+    await expect(option).toBeHidden();
+    return page.getByRole('dialog', { name: title });
 }
 
 async function openList(page: Page, query = ''): Promise<void> {
@@ -72,26 +88,34 @@ test.describe('Gestion — tiers', () => {
         await snap(page, 'tiers--recherche-vide');
     });
 
-    test('menu et modale de création', async ({ page }) => {
+    test('menu et modale de création, erreurs', async ({ page }) => {
         await openList(page);
-        await page.getByRole('main').getByRole('button', { name: 'Ajouter', exact: true }).click();
-        const company = page.locator('.tier-create-menu .tier-nature-option').filter({ hasText: 'Une entreprise' });
-        await expect(company).toBeVisible();
-        await snap(page, 'tiers--menu-creation');
-        await company.click();
-        await expect(company).toBeHidden();
-        const dialog = page.getByRole('dialog', { name: 'Nouvelle entreprise' });
-        await expect(dialog.getByRole('button', { name: 'Détails' })).toBeVisible();
-        await snap(page, 'tiers--modale-creation');
+        const dialog = await openCreate(page, 'Une entreprise', 'Nouvelle entreprise', 'tiers--menu-creation');
+        await snapDetails(page, dialog, 'tiers--modale-creation');
+
+        await dialog.getByRole('textbox', { name: 'E-mail' }).fill('contact');
+        await dialog.getByRole('button', { name: 'Enregistrer' }).click();
+        await expect(dialog.getByText('Le nom du tiers est obligatoire.')).toBeVisible();
+        await snapDetails(page, dialog, 'tiers--modale-creation--erreurs');
         await closeDialog(dialog);
+    });
+
+    test('création d’une personne et d’une organisation', async ({ page }) => {
+        await openList(page);
+        const person = await openCreate(page, 'Une personne', 'Nouvelle personne');
+        await snapDetails(page, person, 'tiers--modale-creation--personne');
+        await closeDialog(person);
+
+        const organization = await openCreate(page, 'Une organisation', 'Nouvelle organisation');
+        await snapDetails(page, organization, 'tiers--modale-creation--organisation');
+        await closeDialog(organization);
     });
 
     test('modification et suppression', async ({ page }) => {
         await openList(page);
         await rowAction(page, /^Swisscom /, 'Swisscom', 'Modifier', 'tiers--menu-ligne');
         const edit = page.getByRole('dialog', { name: 'Modifier le tiers' });
-        await expect(edit.getByRole('button', { name: 'Détails' })).toBeVisible();
-        await snap(page, 'tiers--modale-modification');
+        await snapDetails(page, edit, 'tiers--modale-modification');
         const tabs = edit.getByRole('navigation', { name: 'Modifier le tiers' });
         await tabs.getByRole('button', { name: 'Banque', exact: true }).click();
         await expect(edit.getByText('Ce tiers est une banque')).toBeVisible();

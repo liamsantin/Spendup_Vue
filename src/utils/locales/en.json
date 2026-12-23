@@ -2800,7 +2800,7 @@
                     "administration": "E.g. FTA",
                     "unknown": "E.g. Migros"
                 },
-                "email": "contact@example.ch",
+                "email": "contact{'@'}example.ch",
                 "phone": "+41 58 570 00 00",
                 "website": "example.ch",
                 "iban": "CH44 3199 9123 0008 8901 2",
@@ -2817,7 +2817,7 @@
                 "nameTooLong": "The counterparty name exceeds 200 characters.",
                 "nameDuplicate": "A counterparty already has this name.",
                 "natureInvalid": "Invalid counterparty nature.",
-                "emailInvalid": "The email address is invalid (expected format: local@domain.tld).",
+                "emailInvalid": "The email address is invalid (expected format: local{'@'}domain.tld).",
                 "emailTooLong": "The email address exceeds 180 characters.",
                 "phoneInvalid": "Phone accepts digits, spaces, + - . ( ) and at least 3 digits.",
                 "phoneTooLong": "The phone number exceeds 50 characters.",
@@ -5512,7 +5512,7 @@
         "guests": {
             "byEmail": "by email",
             "email": "Or invite by email (no Spendup account)",
-            "emailPlaceholder": "name@example.com",
+            "emailPlaceholder": "name{'@'}example.com",
             "emailHint": "The person receives an email with the event file and a link to reply. Their address is used only for this invitation.",
             "inviteEmail": "Send the invitation",
             "title": "Guests",

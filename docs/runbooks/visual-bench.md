@@ -130,6 +130,19 @@ npm run test:visual
   avant son dernier replacement (777 px du bord au lieu de 750). Refaites ce jour-là sur le PC de 16 Go, avec `menuAtRest`.
   Sur un PC qui a encore les anciennes, le test échoue à chaque passage : supprimer ces deux images (projets
   `pages-w1280-light` et `pages-w1280-dark`), puis lancer « foyer : listes de la page » avec `--update-snapshots=missing`.
+- Bugs corrigés le 2026-12-23 (tiers, banques, événement du calendrier, lien de réinitialisation) : images refaites ce
+  jour-là sur le PC de 16 Go. Sur un PC qui a encore les anciennes, supprimer dans tous les projets
+  `tiers--modale-creation`, `tiers--modale-modification`, `banques--creation--erreurs`, `banques--modification`,
+  `calendrier--evenement` (avec `--defile-*`, `--confirmation-suppression`, `--objectif`, `--role`, `--sondage`,
+  `--sondage--modification`) et `reinitialisation--lien-avec-jeton`, puis relancer `gestion-tiers`, `finances` et
+  `accueil` avec `--update-snapshots=missing`.
+- Modales à onglets sous 960 px : l'onglet défile depuis le 2026-12-23. La suite de chaque onglet est une image de plus
+  (`--defile-1`…), à créer avec la même option. Dix images déjà là ont changé de position ou de lissage, à supprimer
+  avant : à 320 px `moyens-de-paiement--creation--calendrier`, `recurrences--creation--facture-unique`,
+  `recurrences--creation--pause-et-tarif`, `transactions--creation--actif`, `transactions--creation--date-de-valeur`,
+  `transactions--modification--nature-fiscale`, `transactions--modification--ventilation` et
+  `transactions--modification--ventilation--erreur` ; à 320 et 768 px `immobilier--modale-modification`
+  (`patrimoine-immobilier`).
 - Après une liste refermée (Échap), attendre la fin de son effacement (`settle`) avant de cliquer ailleurs. Au banc
   complet du 2026-12-21, à 320 px, la liste en cours d'effacement recouvrait le bouton « Débit / crédit » des imports au
   point du clic, et le clic est resté sans effet (cause exacte non établie) ; `snapComboboxes` finit désormais par

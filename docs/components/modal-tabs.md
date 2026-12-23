@@ -53,12 +53,14 @@ Défauts modal : `maxWidth=640`, `height=720`.
 
 ## Slots
 
-| Slot            | Props slot           | Usage                                      |
-| --------------- | -------------------- | ------------------------------------------ |
-| défaut          | `{ activeTab }`      | Contenu au-dessus des panels (alert, load) |
-| `panel-<value>` | `{ tab, activeTab }` | Corps de l’onglet `value`                  |
-| `footer`        | `{ close }`          | Actions bas                                |
-| `header-extra`  | —                    | Sous le sous-titre                         |
+| Slot            | Props slot           | Usage                                                                                 |
+| --------------- | -------------------- | ------------------------------------------------------------------------------------- |
+| défaut          | `{ activeTab }`      | Contenu au-dessus des panels (alert, load)                                            |
+| `panel-<value>` | `{ tab, activeTab }` | Corps de l’onglet `value`, dans un `AppModalPanelScroll` (sans lui, il ne défile pas) |
+| `footer`        | `{ close }`          | Actions bas                                                                           |
+| `header-extra`  | —                    | Sous le sous-titre                                                                    |
+
+Onglet sans champ ni bouton (texte seul) : `<AppModalPanelScroll tabindex="0">`, pour le faire défiler au clavier.
 
 ---
 
@@ -66,8 +68,12 @@ Défauts modal : `maxWidth=640`, `height=720`.
 
 ```vue
 <AppModalTabs v-model="open" v-model:tab="activeTab" title="Compte" :tabs="tabs">
-    <template #panel-details>…</template>
-    <template #panel-shares>…</template>
+    <template #panel-details>
+        <AppModalPanelScroll>…</AppModalPanelScroll>
+    </template>
+    <template #panel-shares>
+        <AppModalPanelScroll>…</AppModalPanelScroll>
+    </template>
     <template #footer="{ close }">
         <AppSpacer />
         <AppButton color="primary" flat @click="close">Fermer</AppButton>

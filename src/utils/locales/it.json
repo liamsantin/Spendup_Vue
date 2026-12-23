@@ -2809,7 +2809,7 @@
                     "administration": "Es. AFC",
                     "unknown": "Es. Migros"
                 },
-                "email": "contatto@esempio.ch",
+                "email": "contatto{'@'}esempio.ch",
                 "phone": "+41 58 570 00 00",
                 "website": "esempio.ch",
                 "iban": "CH44 3199 9123 0008 8901 2",
@@ -2826,7 +2826,7 @@
                 "nameTooLong": "Il nome della controparte supera 200 caratteri.",
                 "nameDuplicate": "Esiste già una controparte con questo nome.",
                 "natureInvalid": "Natura della controparte non valida.",
-                "emailInvalid": "L'indirizzo e-mail non è valido (formato atteso: locale@dominio.tld).",
+                "emailInvalid": "L'indirizzo e-mail non è valido (formato atteso: locale{'@'}dominio.tld).",
                 "emailTooLong": "L'indirizzo e-mail supera 180 caratteri.",
                 "phoneInvalid": "Il telefono accetta cifre, spazi, + - . ( ) e almeno 3 cifre.",
                 "phoneTooLong": "Il numero di telefono supera 50 caratteri.",
@@ -5521,7 +5521,7 @@
         "guests": {
             "byEmail": "via e-mail",
             "email": "Oppure invita via e-mail (senza account Spendup)",
-            "emailPlaceholder": "nome@esempio.ch",
+            "emailPlaceholder": "nome{'@'}esempio.ch",
             "emailHint": "La persona riceve un’e-mail con il file dell’evento e un link per rispondere. Il suo indirizzo serve solo per questo invito.",
             "inviteEmail": "Invia l’invito",
             "title": "Invitati",

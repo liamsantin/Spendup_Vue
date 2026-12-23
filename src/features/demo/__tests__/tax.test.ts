@@ -293,7 +293,7 @@ describe('démo : thèmes (garde par enfant, reçu des dons)', () => {
         expect(give('TXN0011', { taxNature: 'medicalExpense', beneficiary: 'Léa' }).beneficiary).toBeNull();
     });
 
-    it('garde l’éligibilité aux dons d’un tiers à la création et à la modification', () => {
+    it('garde l’IBAN et l’éligibilité aux dons d’un tiers à la création et à la modification', () => {
         const body = {
             name: 'WWF',
             nature: 'organization',
@@ -307,13 +307,14 @@ describe('démo : thèmes (garde par enfant, reçu des dons)', () => {
             organization: null,
             bank: null
         };
-        const created = handleDemoRequest('POST', '/api/tiers', { ...body, donationEligible: true }) as {
+        const created = handleDemoRequest('POST', '/api/tiers', { ...body, iban: 'CH9300762011623852957', donationEligible: true }) as {
             publicId: string;
+            iban: string | null;
             donationEligible: boolean;
         };
-        expect(created.donationEligible).toBe(true);
-        const kept = handleDemoRequest('PUT', `/api/tiers/${created.publicId}`, body) as { donationEligible: boolean };
-        expect(kept.donationEligible).toBe(true);
+        expect(created).toMatchObject({ iban: 'CH9300762011623852957', donationEligible: true });
+        const kept = handleDemoRequest('PUT', `/api/tiers/${created.publicId}`, { ...body, iban: 'CH4431999123000889012' });
+        expect(kept).toMatchObject({ iban: 'CH4431999123000889012', donationEligible: true });
         const off = handleDemoRequest('PUT', `/api/tiers/${created.publicId}`, { ...body, donationEligible: false }) as {
             donationEligible: boolean;
         };
