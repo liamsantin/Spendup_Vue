@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, forceState, openDemo, settle, snap, snapElement, snapScrolled, test } from '../support/bench';
+import { expect, forceState, menuAtRest, openDemo, settle, snap, snapElement, snapScrolled, test } from '../support/bench';
 
 /**
  * Coquille de l'application (src/layouts/shell, src/layouts/full) : barre latérale, en-tête, recherche,
@@ -23,18 +23,6 @@ const GROUPS = {
 } as const;
 
 type GroupSlug = keyof typeof GROUPS;
-
-/**
- * Un menu est replacé après le chargement de son contenu, parfois jamais : au banc, `requestAnimationFrame` suit
- * l'horloge simulée de Playwright et non les images réelles (même blocage avec le menu de Vuetify, 2026-12-22). Deux
- * événements resize lui font recalculer sa largeur, puis sa place.
- */
-async function menuAtRest(page: Page): Promise<void> {
-    for (let i = 0; i < 2; i += 1) {
-        await page.evaluate(() => window.dispatchEvent(new Event('resize')));
-        await settle(page);
-    }
-}
 
 /** Colonne de navigation (barre latérale sur desktop, contenu du tiroir sur mobile). */
 function navRail(page: Page): Locator {

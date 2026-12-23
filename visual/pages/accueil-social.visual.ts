@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, settle, snap, snapElement, snapScrolled, test } from '../support/bench';
+import { expect, menuAtRest, openDemo, settle, snap, snapElement, snapScrolled, test } from '../support/bench';
 
 /** Amis, échanges, partages et foyer (zone « accueil », pages du réseau). */
 
@@ -296,6 +296,7 @@ test.describe('Accueil — réseau', () => {
         await settle(page);
         await bank.click();
         await expect(banks.getByRole('option').nth(1)).toBeVisible();
+        await menuAtRest(page);
         await snap(page, 'foyer--creer-en-commun--banque');
         await closeSelect(page, banks);
     });

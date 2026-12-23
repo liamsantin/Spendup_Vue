@@ -244,6 +244,18 @@ export async function settle(page: Page): Promise<void> {
 }
 
 /**
+ * Un menu est replacé après le chargement de son contenu, parfois jamais : au banc, `requestAnimationFrame` suit
+ * l'horloge simulée de Playwright et non les images réelles (même blocage avec le menu de Vuetify, 2026-12-22). Deux
+ * événements resize lui font recalculer sa largeur, puis sa place.
+ */
+export async function menuAtRest(page: Page): Promise<void> {
+    for (let i = 0; i < 2; i += 1) {
+        await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+        await settle(page);
+    }
+}
+
+/**
  * Amène un élément en haut à gauche de la zone qui défile. Pour les références prises juste après la fermeture d'une modale :
  * Playwright, gêné par le voile encore visible, y avait fait défiler la page avant de cliquer (voir `page` plus haut).
  */

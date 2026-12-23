@@ -119,14 +119,14 @@ npm run test:visual
   `visual/support/bench.ts`). Sans cela, Playwright fait défiler la page pour atteindre le bouton (décalage de 16 px à
   768 px, un passage sur trois).
 - Menu dont le contenu se charge après l'ouverture (notifications, listes à options chargées) : un ou deux événements
-  `resize` avant la capture (`menuAtRest`, `overlayAtRest` dans les fichiers de pages). L'horloge simulée de Playwright
-  remplace aussi `requestAnimationFrame` : le menu peut manquer son dernier replacement et rester décalé (notifications à
-  320 px, 44 px, un passage sur une centaine, 2026-12-22 ; même blocage avec le menu de Vuetify, jamais avec l'horloge
-  réelle).
-- Menu des banques du foyer (`foyer--creer-en-commun--banque`) à 1280 px : échec connu, à relancer. Les deux références
-  (clair et sombre) datent d'avant le dernier replacement : menu à 777 px du bord, au lieu de 750. Selon la charge, jusqu'à
-  un passage sur trois montre la bonne place et échoue (2026-12-23 ; même fréquence avec le menu de Vuetify). Reste à
-  faire : deux `resize` avant la capture, et ces deux références à reprendre.
+  `resize` avant la capture (`menuAtRest` dans `visual/support/bench.ts`, `overlayAtRest` dans les fichiers de pages).
+  L'horloge simulée de Playwright remplace aussi `requestAnimationFrame` : le menu peut manquer son dernier replacement et
+  rester décalé (notifications à 320 px, 44 px, un passage sur une centaine, 2026-12-22 ; même blocage avec le menu de
+  Vuetify, jamais avec l'horloge réelle).
+- Menu des banques du foyer (`foyer--creer-en-commun--banque`) à 1280 px : les images d'avant le 2026-12-23 le montrent
+  avant son dernier replacement (777 px du bord au lieu de 750). Refaites ce jour-là sur le PC de 16 Go, avec `menuAtRest`.
+  Sur un PC qui a encore les anciennes, le test échoue à chaque passage : supprimer ces deux images (projets
+  `pages-w1280-light` et `pages-w1280-dark`), puis lancer « foyer : listes de la page » avec `--update-snapshots=missing`.
 - Après une liste refermée (Échap), attendre la fin de son effacement (`settle`) avant de cliquer ailleurs. Au banc
   complet du 2026-12-21, à 320 px, la liste en cours d'effacement recouvrait le bouton « Débit / crédit » des imports au
   point du clic, et le clic est resté sans effet (cause exacte non établie) ; `snapComboboxes` finit désormais par

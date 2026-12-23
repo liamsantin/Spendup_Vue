@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetDemoDb } from '@/features/demo/db';
 import { handleDemoRequest } from '@/features/demo/handle';
 import {
@@ -57,7 +57,15 @@ function input(partial: Partial<RetirementInput> = {}): RetirementInput {
 const run = (partial: Partial<RetirementInput>, average: { amount: number; monthsUsed: number } | null = null): RetirementResult =>
     computeRetirement(input(partial), LEGAL, 'CHF', average, TODAY);
 
-beforeEach(() => resetDemoDb());
+beforeEach(() => {
+    // La démo prend les paramètres légaux de l'année en cours.
+    vi.useFakeTimers({ toFake: ['Date'], now: TODAY });
+    resetDemoDb();
+});
+
+afterEach(() => {
+    vi.useRealTimers();
+});
 
 describe('âge de référence', () => {
     it.each([
