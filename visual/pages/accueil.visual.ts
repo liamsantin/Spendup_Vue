@@ -53,7 +53,7 @@ async function selectDay(page: Page, cell: RegExp, title: string): Promise<Locat
  */
 async function bellWithoutBadge(page: Page): Promise<Locator> {
     const bell = page.getByRole('banner').getByRole('button', { name: /^Notifications/ });
-    await expect(bell.locator('.v-badge__badge')).toBeHidden();
+    await expect(bell.locator('.app-badge__badge')).toBeHidden();
     return bell;
 }
 

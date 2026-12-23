@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Liste (`v-list`), maison : reprise de `VList` de Vuetify 3.12.8 (licence MIT), mêmes
- * classes, rôle, navigation au clavier, sélection / ouverture / activation (`kit/nested`) et défauts fournis aux
+ * Liste (`app-list`), maison : reprise de `VList` de Vuetify 3.12.8 (licence MIT), même DOM,
+ * rôle, navigation au clavier, sélection / ouverture / activation (`kit/nested`) et défauts fournis aux
  * éléments. Écart : la liste par données (`items`) n'est pas reprise (aucun usage, contenu par slots) ; un
  * avertissement le signale en développement. Usages : docs/components/composants-maison.md.
  */
@@ -97,7 +97,7 @@ export default defineComponent({
         'click:select'
     ],
     setup(rawProps, { attrs, slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VList');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitListChildren');
         // Liste par données non reprise : aucune entrée (voir l'écart en tête de fichier).
         const items = shallowRef([]);
         if (import.meta.env.DEV) {
@@ -111,17 +111,17 @@ export default defineComponent({
         }
         const { themeClasses } = provideTheme(props);
         const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.bgColor);
-        const { borderClasses } = useBorder(props, 'v-list');
-        const { densityClasses } = useDensity(props, 'v-list');
+        const { borderClasses } = useBorder(props, 'app-list');
+        const { densityClasses } = useDensity(props, 'app-list');
         const { dimensionStyles } = useDimension(props);
         const { elevationClasses } = useElevation(props);
-        const { roundedClasses } = useRounded(props, 'v-list');
+        const { roundedClasses } = useRounded(props, 'app-list');
         useNested(props, {
             items,
             returnObject: toRef(() => props.returnObject),
             scrollToActive: toRef(() => props.navigationStrategy === 'track')
         });
-        const lineClasses = toRef(() => (props.lines ? `v-list--${props.lines}-line` : undefined));
+        const lineClasses = toRef(() => (props.lines ? `app-list--${props.lines}-line` : undefined));
         const activeColor = toRef(() => props.activeColor);
         const baseColor = toRef(() => props.baseColor);
         const color = toRef(() => props.color);
@@ -138,14 +138,7 @@ export default defineComponent({
             if (props.navigationStrategy === 'track') navigationIndex.value = -1;
         });
         provideDefaults({
-            VListGroup: {
-                activeColor,
-                baseColor,
-                color,
-                expandIcon: toRef(() => props.expandIcon),
-                collapseIcon: toRef(() => props.collapseIcon)
-            },
-            VListItem: {
+            AppListItem: {
                 activeClass: toRef(() => props.activeClass),
                 activeColor,
                 baseColor,
@@ -229,8 +222,8 @@ export default defineComponent({
                 {
                     ref: contentRef,
                     class: [
-                        'v-list',
-                        { 'v-list--disabled': props.disabled, 'v-list--nav': props.nav, 'v-list--slim': props.slim },
+                        'app-list',
+                        { 'app-list--disabled': props.disabled, 'app-list--nav': props.nav, 'app-list--slim': props.slim },
                         themeClasses.value,
                         backgroundColorClasses.value,
                         borderClasses.value,
@@ -242,9 +235,9 @@ export default defineComponent({
                     ],
                     style: [
                         {
-                            '--v-list-indent': convertToUnit(indent),
-                            '--v-list-group-prepend': indent ? '0px' : undefined,
-                            '--v-list-prepend-gap': convertToUnit(props.prependGap)
+                            '--app-list-indent': convertToUnit(indent),
+                            '--app-list-group-prepend': indent ? '0px' : undefined,
+                            '--app-list-prepend-gap': convertToUnit(props.prependGap)
                         },
                         backgroundColorStyles.value,
                         dimensionStyles.value,
@@ -254,7 +247,7 @@ export default defineComponent({
                     role: isSelectable.value ? 'listbox' : 'list',
                     'aria-activedescendant':
                         props.navigationStrategy === 'track' && navigationIndex.value >= 0
-                            ? `v-list-item-${uid}-${navigationIndex.value}`
+                            ? `app-list-item-${uid}-${navigationIndex.value}`
                             : undefined,
                     'aria-multiselectable': ariaMultiselectable,
                     onFocusin,

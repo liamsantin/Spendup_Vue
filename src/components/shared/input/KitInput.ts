@@ -10,7 +10,7 @@ import { useInputIcon } from './inputIcon';
 import KitMessages from './KitMessages';
 
 /**
- * Cadre commun des champs (`v-input`), pièce interne maison : reprise de `VInput` de Vuetify
+ * Cadre commun des champs (`kit-input`), pièce interne maison : reprise de `VInput` de Vuetify
  * 3.12.8 (licence MIT) — icônes avant et après, zone du contrôle, messages, validation.
  */
 export const kitInputProps = {
@@ -43,7 +43,7 @@ export const kitInputProps = {
     ...validationProps
 };
 
-/** Props que les champs passent à leur cadre (`VInput.filterProps`). */
+/** Props que les champs passent à leur cadre. */
 export const KIT_INPUT_KEYS = forwardedKeys(kitInputProps);
 
 export default defineComponent({
@@ -51,8 +51,8 @@ export default defineComponent({
     props: { ...kitInputProps, ...asProp },
     emits: ['update:modelValue'],
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VInput');
-        const { densityClasses } = useDensity(props, 'v-input');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitInput');
+        const { densityClasses } = useDensity(props, 'kit-input');
         const { dimensionStyles } = useDimension(props);
         const { themeClasses } = provideTheme(props);
         const { rtlClasses } = useRtl();
@@ -71,7 +71,7 @@ export default defineComponent({
             resetValidation,
             validate,
             validationClasses
-        } = useValidation(props, 'v-input', id);
+        } = useValidation(props, 'kit-input', id);
 
         const messages = computed(() => {
             if (props.errorMessages?.length || (!isPristine.value && errorMessages.value.length)) return errorMessages.value;
@@ -111,13 +111,13 @@ export default defineComponent({
                 'div',
                 {
                     class: [
-                        'v-input',
-                        `v-input--${props.direction}`,
+                        'kit-input',
+                        `kit-input--${props.direction}`,
                         {
-                            'v-input--center-affix': props.centerAffix,
-                            'v-input--focused': props.focused,
-                            'v-input--glow': props.glow,
-                            'v-input--hide-spin-buttons': props.hideSpinButtons
+                            'kit-input--center-affix': props.centerAffix,
+                            'kit-input--focused': props.focused,
+                            'kit-input--glow': props.glow,
+                            'kit-input--hide-spin-buttons': props.hideSpinButtons
                         },
                         densityClasses.value,
                         themeClasses.value,
@@ -129,20 +129,20 @@ export default defineComponent({
                 },
                 [
                     hasPrepend &&
-                        h('div', { key: 'prepend', class: 'v-input__prepend' }, [
+                        h('div', { key: 'prepend', class: 'kit-input__prepend' }, [
                             slots.prepend
                                 ? slots.prepend(slotProps.value)
                                 : props.prependIcon && h(InputIcon, { key: 'prepend-icon', name: 'prepend', color: iconColor.value })
                         ]),
-                    slots.default && h('div', { class: 'v-input__control' }, [slots.default(slotProps.value)]),
+                    slots.default && h('div', { class: 'kit-input__control' }, [slots.default(slotProps.value)]),
                     hasAppend &&
-                        h('div', { key: 'append', class: 'v-input__append' }, [
+                        h('div', { key: 'append', class: 'kit-input__append' }, [
                             slots.append
                                 ? slots.append(slotProps.value)
                                 : props.appendIcon && h(InputIcon, { key: 'append-icon', name: 'append', color: iconColor.value })
                         ]),
                     hasDetails.value &&
-                        h('div', { id: messagesId.value, class: 'v-input__details', role: 'alert', 'aria-live': 'polite' }, [
+                        h('div', { id: messagesId.value, class: 'kit-input__details', role: 'alert', 'aria-live': 'polite' }, [
                             h(KitMessages, { active: hasMessages.value, messages: messages.value }, { message: slots.message }),
                             slots.details?.(slotProps.value)
                         ])

@@ -1,13 +1,13 @@
 import { getForeground, getLuma, parseColor } from './colors';
 
 /**
- * Feuille de style des thèmes : variables `--v-theme-*`, une classe `.v-theme--<NOM>` par thème, puis les classes
+ * Feuille de style des thèmes : variables `--app-theme-*`, une classe `.app-theme--<NOM>` par thème, puis les classes
  * `.bg-*`, `.text-*` et `.border-*` de chaque couleur. Reprise de `composables/theme.js` de Vuetify 3.12.8 (licence MIT),
  * avec les options de l'application.
  */
 
 /** Préfixe des variables et classes de thème. */
-export const THEME_PREFIX = 'v-';
+export const THEME_PREFIX = 'app-';
 
 type ThemeValue = string | number;
 
@@ -164,7 +164,7 @@ function cssClass(lines: string[], selector: string, content: string[]): void {
 }
 
 /**
- * Texte de la feuille : variables du thème global sur `:root`, une classe `.v-theme--<NOM>` par thème, puis les
+ * Texte de la feuille : variables du thème global sur `:root`, une classe `.app-theme--<NOM>` par thème, puis les
  * classes utilitaires de couleur. `globalTheme` ne change pas dans l'application : la bascule
  * passe par la classe du thème, posée par `AppRoot`.
  */
@@ -199,7 +199,7 @@ export function buildThemeStylesheet(themes: Record<string, ThemeInput>, globalT
     return lines.map((line, i) => (i === 0 ? line : `    ${line}`)).join('');
 }
 
-/** Classe d'un thème (`v-theme--BLUE_THEME`), posée par `AppRoot` et par les surcouches. */
+/** Classe d'un thème (`app-theme--BLUE_THEME`), posée par `AppRoot` et par les surcouches. */
 export function themeClassName(name: string): string {
     return `${THEME_PREFIX}theme--${name}`;
 }

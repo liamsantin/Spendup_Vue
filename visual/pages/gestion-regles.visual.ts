@@ -67,7 +67,7 @@ async function overlayAtRest(list: Locator): Promise<void> {
         list.evaluate(
             (el) =>
                 new Promise<boolean>((resolve) => {
-                    const box = el.closest('.v-overlay__content') ?? el;
+                    const box = el.closest('.app-overlay__content') ?? el;
                     const first = JSON.stringify(box.getBoundingClientRect());
                     let frames = 0;
                     const tick = () => {

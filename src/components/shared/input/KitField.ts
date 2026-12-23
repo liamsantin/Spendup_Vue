@@ -68,11 +68,11 @@ export const kitFieldProps = {
 
 const ownProps = { id: String, details: Boolean, labelId: String, ...focusProps, ...kitFieldProps };
 
-/** Props que les champs passent à leur pièce `KitField` (`VField.filterProps`). */
+/** Props que les champs passent à leur pièce `KitField`. */
 export const KIT_FIELD_KEYS = forwardedKeys(ownProps);
 
 /**
- * Habillage d'un champ (`v-field`), pièce interne maison : reprise de `VField` de Vuetify
+ * Habillage d'un champ (`kit-field`), pièce interne maison : reprise de `VField` de Vuetify
  * 3.12.8 (licence MIT) — fond, contour et encoche, libellé flottant animé, icônes intérieures, bouton d'effacement.
  */
 export default defineComponent({
@@ -81,12 +81,12 @@ export default defineComponent({
     props: { ...ownProps, ...asProp },
     emits: ['update:focused', 'update:modelValue'],
     setup(rawProps, { attrs, slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VField');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitField');
         const { themeClasses } = provideTheme(props);
-        const { loaderClasses } = useLoader(props, 'v-field');
-        const { focusClasses, isFocused, focus, blur } = useFocus(props, 'v-field');
+        const { loaderClasses } = useLoader(props, 'kit-field');
+        const { focusClasses, isFocused, focus, blur } = useFocus(props, 'kit-field');
         const { InputIcon } = useInputIcon(props);
-        const { roundedClasses } = useRounded(props, 'v-field');
+        const { roundedClasses } = useRounded(props, 'kit-field');
         const { rtlClasses } = useRtl();
 
         const isActive = toRef(() => props.dirty || props.active);
@@ -126,7 +126,7 @@ export default defineComponent({
                     const style = getComputedStyle(el);
                     const targetStyle = getComputedStyle(targetEl);
                     const duration = parseFloat(style.transitionDuration) * 1000 || 150;
-                    const scale = parseFloat(targetStyle.getPropertyValue('--v-field-label-scale'));
+                    const scale = parseFloat(targetStyle.getPropertyValue('--kit-field-label-scale'));
                     const labelColor = targetStyle.getPropertyValue('color');
                     el.style.visibility = 'visible';
                     targetEl.style.visibility = 'hidden';
@@ -175,23 +175,23 @@ export default defineComponent({
                 mergeProps(
                     {
                         class: [
-                            'v-field',
+                            'kit-field',
                             {
-                                'v-field--active': isActive.value,
-                                'v-field--appended': hasAppend,
-                                'v-field--center-affix': props.centerAffix ?? !isPlainOrUnderlined.value,
-                                'v-field--disabled': props.disabled,
-                                'v-field--dirty': props.dirty,
-                                'v-field--error': props.error,
-                                'v-field--glow': props.glow,
-                                'v-field--flat': props.flat,
-                                'v-field--has-background': !!props.bgColor,
-                                'v-field--persistent-clear': props.persistentClear,
-                                'v-field--prepended': hasPrepend,
-                                'v-field--reverse': props.reverse,
-                                'v-field--single-line': props.singleLine,
-                                'v-field--no-label': !label(),
-                                [`v-field--variant-${props.variant}`]: true
+                                'kit-field--active': isActive.value,
+                                'kit-field--appended': hasAppend,
+                                'kit-field--center-affix': props.centerAffix ?? !isPlainOrUnderlined.value,
+                                'kit-field--disabled': props.disabled,
+                                'kit-field--dirty': props.dirty,
+                                'kit-field--error': props.error,
+                                'kit-field--glow': props.glow,
+                                'kit-field--flat': props.flat,
+                                'kit-field--has-background': !!props.bgColor,
+                                'kit-field--persistent-clear': props.persistentClear,
+                                'kit-field--prepended': hasPrepend,
+                                'kit-field--reverse': props.reverse,
+                                'kit-field--single-line': props.singleLine,
+                                'kit-field--no-label': !label(),
+                                [`kit-field--variant-${props.variant}`]: true
                             },
                             themeClasses.value,
                             backgroundColorClasses.value,
@@ -207,24 +207,24 @@ export default defineComponent({
                     attrs
                 ),
                 [
-                    h('div', { class: 'v-field__overlay' }),
+                    h('div', { class: 'kit-field__overlay' }),
                     h(
                         LoaderSlot,
                         {
-                            name: 'v-field',
+                            name: 'kit-field',
                             active: !!props.loading,
                             color: props.error ? 'error' : typeof props.loading === 'string' ? props.loading : props.color
                         },
                         { default: slots.loader }
                     ),
                     hasPrepend &&
-                        h('div', { key: 'prepend', class: 'v-field__prepend-inner' }, [
+                        h('div', { key: 'prepend', class: 'kit-field__prepend-inner' }, [
                             slots['prepend-inner']
                                 ? slots['prepend-inner'](slotProps.value)
                                 : props.prependInnerIcon &&
                                   h(InputIcon, { key: 'prepend-icon', name: 'prependInner', color: iconColor.value })
                         ]),
-                    h('div', { class: 'v-field__field', 'data-no-activator': '' }, [
+                    h('div', { class: 'kit-field__field', 'data-no-activator': '' }, [
                         ['filled', 'solo', 'solo-inverted', 'solo-filled'].includes(props.variant) &&
                             hasFloatingLabel.value &&
                             h(
@@ -242,10 +242,10 @@ export default defineComponent({
                             }),
                         slots.default?.({
                             ...slotProps.value,
-                            props: { id: id.value, class: 'v-field__input', 'aria-describedby': messagesId.value },
+                            props: { id: id.value, class: 'kit-field__input', 'aria-describedby': messagesId.value },
                             focus,
                             blur
-                        }) ?? h('div', { id: id.value, class: 'v-field__input', 'aria-describedby': messagesId.value })
+                        }) ?? h('div', { id: id.value, class: 'kit-field__input', 'aria-describedby': messagesId.value })
                     ]),
                     hasClear &&
                         h(
@@ -257,7 +257,7 @@ export default defineComponent({
                                         h(
                                             'div',
                                             {
-                                                class: 'v-field__clearable',
+                                                class: 'kit-field__clearable',
                                                 onMousedown: (e: MouseEvent) => {
                                                     e.preventDefault();
                                                     e.stopPropagation();
@@ -266,7 +266,7 @@ export default defineComponent({
                                             [
                                                 h(
                                                     KitDefaultsProvider,
-                                                    { defaults: { VIcon: { icon: props.clearIcon } } },
+                                                    { defaults: { AppIcon: { icon: props.clearIcon } } },
                                                     {
                                                         default: () => [
                                                             slots.clear
@@ -296,22 +296,22 @@ export default defineComponent({
                             }
                         ),
                     hasAppend &&
-                        h('div', { key: 'append', class: 'v-field__append-inner' }, [
+                        h('div', { key: 'append', class: 'kit-field__append-inner' }, [
                             slots['append-inner']
                                 ? slots['append-inner'](slotProps.value)
                                 : props.appendInnerIcon && h(InputIcon, { key: 'append-icon', name: 'appendInner', color: iconColor.value })
                         ]),
-                    h('div', { class: ['v-field__outline', textColorClasses.value], style: textColorStyles.value }, [
+                    h('div', { class: ['kit-field__outline', textColorClasses.value], style: textColorStyles.value }, [
                         isOutlined &&
                             h(Fragment, null, [
-                                h('div', { class: 'v-field__outline__start' }),
+                                h('div', { class: 'kit-field__outline__start' }),
                                 hasFloatingLabel.value &&
-                                    h('div', { class: 'v-field__outline__notch' }, [
+                                    h('div', { class: 'kit-field__outline__notch' }, [
                                         h(KitFieldLabel, mergeProps({ ref: floatingLabelRef, floating: true }, floatingLabelProps.value), {
                                             default: () => [label()]
                                         })
                                     ]),
-                                h('div', { class: 'v-field__outline__end' })
+                                h('div', { class: 'kit-field__outline__end' })
                             ]),
                         isPlainOrUnderlined.value &&
                             hasFloatingLabel.value &&

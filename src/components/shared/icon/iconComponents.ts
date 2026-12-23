@@ -18,7 +18,7 @@ const iconProps = {
 };
 
 export const SvgIcon = defineComponent({
-    name: 'VSvgIcon',
+    name: 'KitSvgIcon',
     inheritAttrs: false,
     props: iconProps,
     setup(props, { attrs }) {
@@ -27,7 +27,7 @@ export const SvgIcon = defineComponent({
                 h(
                     'svg',
                     {
-                        class: 'v-icon__svg',
+                        class: 'app-icon__svg',
                         xmlns: 'http://www.w3.org/2000/svg',
                         viewBox: '0 0 24 24',
                         role: 'img',
@@ -46,7 +46,7 @@ export const SvgIcon = defineComponent({
 });
 
 export const ClassIcon = defineComponent({
-    name: 'VClassIcon',
+    name: 'KitClassIcon',
     props: iconProps,
     setup(props) {
         return () => h(props.tag as string, { class: props.icon as string });
@@ -54,7 +54,7 @@ export const ClassIcon = defineComponent({
 });
 
 export const ComponentIcon = defineComponent({
-    name: 'VComponentIcon',
+    name: 'KitComponentIcon',
     props: iconProps,
     setup(props, { slots }) {
         return () => {

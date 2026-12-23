@@ -48,22 +48,22 @@ const model = defineModel<boolean>({ default: false });
 
 <style scoped>
 .app-switch {
-    --v-input-control-height: 32px;
+    --kit-input-control-height: 32px;
 }
 
-.app-switch :deep(.v-selection-control) {
+.app-switch :deep(.kit-selection-control) {
     min-height: 32px;
     align-items: center;
     /* Laisse peindre le voile et l’onde hors de la piste. */
     overflow: visible;
 }
 
-.app-switch :deep(.v-selection-control__wrapper),
-.app-switch :deep(.v-selection-control__input) {
+.app-switch :deep(.kit-selection-control__wrapper),
+.app-switch :deep(.kit-selection-control__input) {
     overflow: visible;
 }
 
-.app-switch :deep(.v-selection-control .v-label) {
+.app-switch :deep(.kit-selection-control .app-label) {
     height: auto;
     margin: 0 !important;
     align-self: center;
@@ -71,25 +71,25 @@ const model = defineModel<boolean>({ default: false });
     padding-inline-start: 14px;
 }
 
-.app-switch.v-switch--inset :deep(.v-switch__track) {
+.app-switch.kit-switch--inset :deep(.kit-switch__track) {
     height: 26px;
     min-width: 44px;
     opacity: 1;
     background: var(--line) !important;
 }
 
-.app-switch.v-switch--inset :deep(.v-selection-control--dirty .v-switch__track) {
+.app-switch.kit-switch--inset :deep(.kit-selection-control--dirty .kit-switch__track) {
     background: var(--blue) !important;
 }
 
-.app-switch.v-switch--inset :deep(.v-switch__thumb) {
+.app-switch.kit-switch--inset :deep(.kit-switch__thumb) {
     height: 20px;
     width: 20px;
     background: #fff !important;
     box-shadow: 0 1px 2px rgba(11, 12, 16, 0.25);
 }
 
-.app-switch.v-switch--inset :deep(.v-selection-control--dirty .v-switch__thumb) {
+.app-switch.kit-switch--inset :deep(.kit-selection-control--dirty .kit-switch__thumb) {
     transform: scale(0.9);
 }
 </style>

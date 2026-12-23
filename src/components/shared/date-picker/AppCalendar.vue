@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Calendrier (`v-date-picker`), maison : reprise de `VDatePicker` et `VPicker` de Vuetify
+ * Calendrier (`app-calendar`), maison : reprise de `VDatePicker` et `VPicker` de Vuetify
  * 3.12.8 (licence MIT) pour le choix d'un jour : titre et date choisie, mois et année (slot `controls`), jours, choix du
  * mois et de l'année, bornes `min` et `max`. Usages : docs/components/composants-maison.md.
  *
@@ -67,7 +67,7 @@ export default defineComponent({
         'update:viewMode': (view: CalendarView) => typeof view === 'string'
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VDatePicker');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppCalendar');
         const calendarLocale = useCalendarLocale();
         const { t } = useLocale();
         const { rtlClasses } = useRtl();
@@ -180,19 +180,23 @@ export default defineComponent({
         const renderHeader = () =>
             h(
                 'div',
-                { key: 'header', class: ['v-picker__header-wrapper', backgroundColorClasses.value], style: [backgroundColorStyles.value] },
+                {
+                    key: 'header',
+                    class: ['app-picker__header-wrapper', backgroundColorClasses.value],
+                    style: [backgroundColorStyles.value]
+                },
                 [
-                    h('div', { key: 'picker-title', class: 'v-picker-title' }, [
-                        slots.title?.() ?? h('div', { class: 'v-date-picker__title' }, [t(props.title)])
+                    h('div', { key: 'picker-title', class: 'app-picker-title' }, [
+                        slots.title?.() ?? h('div', { class: 'app-calendar__title' }, [t(props.title)])
                     ]),
-                    h('div', { class: 'v-picker__header' }, [
+                    h('div', { class: 'app-picker__header' }, [
                         h(
                             'div',
                             {
                                 key: 'header',
                                 class: [
-                                    'v-date-picker-header',
-                                    { 'v-date-picker-header--clickable': viewMode.value !== 'month' },
+                                    'app-calendar-header',
+                                    { 'app-calendar-header--clickable': viewMode.value !== 'month' },
                                     backgroundColorClasses.value
                                 ],
                                 style: backgroundColorStyles.value,
@@ -207,7 +211,7 @@ export default defineComponent({
                                     { key: 'content', name: `date-picker-header${isReversing.value ? '-reverse' : ''}-transition` },
                                     {
                                         default: () => [
-                                            h('div', { key: header.value, class: 'v-date-picker-header__content' }, [header.value])
+                                            h('div', { key: header.value, class: 'app-calendar-header__content' }, [header.value])
                                         ]
                                     }
                                 ),
@@ -263,13 +267,13 @@ export default defineComponent({
                 AppSheet,
                 mergeProps(filterProps(props, SHEET_KEYS), {
                     color: props.bgColor,
-                    class: ['v-picker', 'v-date-picker', `v-date-picker--${viewMode.value}`, rtlClasses.value, props.class],
+                    class: ['app-picker', 'app-calendar', `app-calendar--${viewMode.value}`, rtlClasses.value, props.class],
                     style: [props.style]
                 } as Record<string, unknown>),
                 {
                     default: () => [
                         !props.hideHeader && renderHeader(),
-                        h('div', { class: 'v-picker__body' }, [
+                        h('div', { class: 'app-picker__body' }, [
                             h(Fragment, null, [
                                 h(
                                     KitCalendarControls,

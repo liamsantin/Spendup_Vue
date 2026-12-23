@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Colonne de grille (`v-col`), maison : reprise de `VCol` de Vuetify 3.12.8
- * (licence MIT), mêmes classes (`v-col-*`, `offset-*`, `order-*` par point de rupture). Usages :
+ * Colonne de grille (`app-col`), maison : reprise de `VCol` de Vuetify 3.12.8
+ * (licence MIT), classes (`app-col-*`, `offset-*`, `order-*` par point de rupture). Usages :
  * docs/components/composants-maison.md.
  */
 import '@/scss/components/grid.css';
@@ -30,7 +30,7 @@ function breakpointClass(type: keyof typeof propMap, prop: string, val: unknown)
     let className: string = type;
     if (val == null || val === false) return undefined;
     if (prop) className += `-${prop.replace(type, '')}`;
-    if (type === 'col') className = 'v-' + className;
+    if (type === 'col') className = 'app-' + className;
     if (type === 'col' && (val === '' || val === true)) return className.toLowerCase();
     className += `-${val}`;
     return className.toLowerCase();
@@ -53,7 +53,7 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VCol');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppCol');
         const values = props as unknown as Record<string, unknown>;
         const classes = computed(() => {
             const classList: unknown[] = [];
@@ -63,10 +63,10 @@ export default defineComponent({
                     if (className) classList.push(className);
                 }
             }
-            const hasColClasses = classList.some((className) => (className as string).startsWith('v-col-'));
+            const hasColClasses = classList.some((className) => (className as string).startsWith('app-col-'));
             classList.push({
-                'v-col': !hasColClasses || !props.cols,
-                [`v-col-${props.cols}`]: props.cols,
+                'app-col': !hasColClasses || !props.cols,
+                [`app-col-${props.cols}`]: props.cols,
                 [`offset-${props.offset}`]: props.offset,
                 [`order-${props.order}`]: props.order,
                 [`align-self-${props.alignSelf}`]: props.alignSelf

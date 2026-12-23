@@ -47,7 +47,7 @@ $red: #d0021b;
     }
 
     &__accent {
-        color: rgb(var(--v-theme-primary));
+        color: rgb(var(--app-theme-primary));
     }
 
     &__reach {
@@ -245,7 +245,7 @@ $red: #d0021b;
     transform: translateY(12%);
 
     &__dot {
-        color: rgb(var(--v-theme-primary));
+        color: rgb(var(--app-theme-primary));
     }
 }
 

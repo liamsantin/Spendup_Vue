@@ -324,7 +324,7 @@ async function confirmRevoke() {
 }
 
 .legacy-contacts__status--accepted {
-    color: rgb(var(--v-theme-success));
+    color: rgb(var(--app-theme-success));
 }
 
 .legacy-contacts__fingerprint {

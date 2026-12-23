@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * Puce (`v-chip`) : enveloppe de la puce maison `KitChip`.
+ * Puce (`kit-chip`) : enveloppe de la puce maison `KitChip`.
  * Props Spend.Up : `closable` + `visible` (présence du chip, distinct de la sélection).
- * Autres props / attrs / slots de `v-chip` passent telles quelles.
+ * Autres props / attrs / slots de `kit-chip` passent telles quelles.
  */
 defineOptions({ name: 'AppChip', inheritAttrs: false });
 

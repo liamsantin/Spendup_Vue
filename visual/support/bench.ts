@@ -138,9 +138,9 @@ export const test = base.extend<BenchOptions & { pageErrors: string[] }>({
             }
         );
         // Voile d'une modale qui se ferme : pendant son fondu, il intercepte encore le clic suivant. Playwright recommence
-        // alors en faisant défiler la page, un nombre de fois variable (captures décalées, 2026-12-22, avec ou sans Vuetify).
+        // alors en faisant défiler la page, un nombre de fois variable (captures décalées, 2026-12-22).
         // Chaque action attend donc la fin du fondu.
-        await page.addLocatorHandler(page.locator('.v-overlay__scrim.fade-transition-leave-active').first(), async () => {});
+        await page.addLocatorHandler(page.locator('.app-overlay__scrim.fade-transition-leave-active').first(), async () => {});
         await use(page);
     },
 
@@ -181,7 +181,7 @@ const SETTLE_TIMEOUT_MS = 20_000;
  *   recherche ; `networkidle` n'est atteint qu'une fois), polices prêtes ;
  * - repos : positions de défilement inchangées sur deux images (défilements animés en JavaScript), rail de
  *   perfect-scrollbar rangé (`.ps--scrolling-x|y`, environ 1 s après un défilement, sur une minuterie), effet d'onde
- *   fini (`.v-ripple__animation`, après un clic) ;
+ *   fini (`.kit-ripple__animation`, après un clic) ;
  * - animations et transitions finies, puis deux images rendues.
  */
 export async function settle(page: Page): Promise<void> {
@@ -224,7 +224,7 @@ export async function settle(page: Page): Promise<void> {
         for (;;) {
             const busy = [
                 document.querySelector('.ps--scrolling-x, .ps--scrolling-y') ? 'rail perfect-scrollbar visible' : '',
-                document.querySelector('.v-ripple__animation') ? "effet d'onde en cours" : ''
+                document.querySelector('.kit-ripple__animation') ? "effet d'onde en cours" : ''
             ].filter(Boolean);
             const current = scrollSignature();
             if (!busy.length && current === previous) break;
@@ -457,7 +457,7 @@ export async function openBench(
 
 /**
  * Défilement comme dans l'application : la section du banc défile dans `<main>`, jamais le document (AppShell : 100dvh,
- * overflow hidden). VMenu place ses surcouches par rapport au document : sur un document défilé (le banc), un menu ouvert
+ * overflow hidden). AppMenu place ses surcouches par rapport au document : sur un document défilé (le banc), un menu ouvert
  * plus bas que le premier écran serait placé hors de vue, AppSelect (≥ 960 px) ramènerait la page en haut avant de placer
  * sa liste, et le panneau du bas d'AppDropdownFilter resterait en bas du premier écran du document.
  * - `space: 'after'` : un écran vide après la section (les derniers cas peuvent venir en haut de l'écran) ;
@@ -586,7 +586,7 @@ export const STYLE_PROPS = [
  * Les classes ne sont pas relevées (elles seront renommées en phase 8) ; la balise et la position, si.
  * Animations infinies suspendues pendant le relevé (valeurs de base, hors effet d'animation), puis rendues dans leur
  * état : `toHaveScreenshot` relance (`play()`) toutes les animations infinies, même celles que le CSS met en pause
- * (traits de la barre de chargement cachée de chaque `v-field`), et leur effet dépendrait de l'instant du relevé.
+ * (traits de la barre de chargement cachée de chaque `KitField`), et leur effet dépendrait de l'instant du relevé.
  */
 export async function expectStyles(locator: Locator, name: string): Promise<void> {
     checkName(name);

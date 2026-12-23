@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Barre d'outils (`v-toolbar`), maison : reprise de `VToolbar` et `VToolbarTitle` de
- * Vuetify 3.12.8 (licence MIT), mêmes classes, hauteur selon la densité, titre, extension, et défaut `VBtn`
+ * Barre d'outils (`app-toolbar`), maison : reprise de `VToolbar` et `VToolbarTitle` de
+ * Vuetify 3.12.8 (licence MIT), même DOM, hauteur selon la densité, titre, extension, et défaut `AppButton`
  * (variante `text`) fourni au contenu. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/toolbar.css';
@@ -27,17 +27,20 @@ const KitToolbarTitle = defineComponent({
     name: 'KitToolbarTitle',
     props: { text: String, ...componentProps, ...tagProps(), ...asProp },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VToolbarTitle');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitToolbarTitle');
         provideSubDefaults();
         return () => {
             const hasText = !!(slots.default || slots.text || props.text);
             return h(
                 props.tag as string,
-                { class: ['v-toolbar-title', props.class], style: props.style },
+                { class: ['app-toolbar-title', props.class], style: props.style },
                 {
                     default: () => [
                         hasText &&
-                            h('div', { class: 'v-toolbar-title__placeholder' }, [slots.text ? slots.text() : props.text, slots.default?.()])
+                            h('div', { class: 'app-toolbar-title__placeholder' }, [
+                                slots.text ? slots.text() : props.text,
+                                slots.default?.()
+                            ])
                     ]
                 }
             );
@@ -52,12 +55,12 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VToolbar');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppToolbar');
         const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.color);
-        const { borderClasses } = useBorder(props, 'v-toolbar');
+        const { borderClasses } = useBorder(props, 'app-toolbar');
         const { elevationClasses } = useElevation(props);
         const { locationStyles } = useLocation(props);
-        const { roundedClasses } = useRounded(props, 'v-toolbar');
+        const { roundedClasses } = useRounded(props, 'app-toolbar');
         const { themeClasses } = provideTheme(props);
         const { rtlClasses } = useRtl();
         const isExtended = shallowRef(props.extended === null ? !!slots.extension?.() : props.extended);
@@ -85,7 +88,7 @@ export default defineComponent({
                   )
                 : 0
         );
-        provideDefaults({ VBtn: { variant: 'text' } });
+        provideDefaults({ AppButton: { variant: 'text' } });
         expose({ contentHeight, extensionHeight });
         provideSubDefaults();
 
@@ -98,14 +101,14 @@ export default defineComponent({
                 props.tag as string,
                 {
                     class: [
-                        'v-toolbar',
-                        `v-toolbar--collapse-${props.collapsePosition}`,
+                        'app-toolbar',
+                        `app-toolbar--collapse-${props.collapsePosition}`,
                         {
-                            'v-toolbar--absolute': props.absolute,
-                            'v-toolbar--collapse': props.collapse,
-                            'v-toolbar--flat': props.flat,
-                            'v-toolbar--floating': props.floating,
-                            [`v-toolbar--density-${props.density}`]: true
+                            'app-toolbar--absolute': props.absolute,
+                            'app-toolbar--collapse': props.collapse,
+                            'app-toolbar--flat': props.flat,
+                            'app-toolbar--floating': props.floating,
+                            [`app-toolbar--density-${props.density}`]: true
                         },
                         backgroundColorClasses.value,
                         borderClasses.value,
@@ -120,7 +123,7 @@ export default defineComponent({
                 {
                     default: () => [
                         hasImage &&
-                            h('div', { key: 'image', class: 'v-toolbar__image' }, [
+                            h('div', { key: 'image', class: 'app-toolbar__image' }, [
                                 !slots.image
                                     ? h(AppImage, { key: 'image-img', cover: true, src: props.image })
                                     : h(
@@ -128,28 +131,28 @@ export default defineComponent({
                                           {
                                               key: 'image-defaults',
                                               disabled: !props.image,
-                                              defaults: { VImg: { cover: true, src: props.image } }
+                                              defaults: { AppImage: { cover: true, src: props.image } }
                                           },
                                           slots.image
                                       )
                             ]),
                         h(
                             KitDefaultsProvider,
-                            { defaults: { VTabs: { height: convertToUnit(contentHeight.value) } } },
+                            { defaults: { KitTabs: { height: convertToUnit(contentHeight.value) } } },
                             {
                                 default: () => [
-                                    h('div', { class: 'v-toolbar__content', style: { height: convertToUnit(contentHeight.value) } }, [
-                                        slots.prepend && h('div', { class: 'v-toolbar__prepend' }, [slots.prepend?.()]),
+                                    h('div', { class: 'app-toolbar__content', style: { height: convertToUnit(contentHeight.value) } }, [
+                                        slots.prepend && h('div', { class: 'app-toolbar__prepend' }, [slots.prepend?.()]),
                                         hasTitle && h(KitToolbarTitle, { key: 'title', text: props.title }, { text: slots.title }),
                                         slots.default?.(),
-                                        slots.append && h('div', { class: 'v-toolbar__append' }, [slots.append?.()])
+                                        slots.append && h('div', { class: 'app-toolbar__append' }, [slots.append?.()])
                                     ])
                                 ]
                             }
                         ),
                         h(
                             KitDefaultsProvider,
-                            { defaults: { VTabs: { height: convertToUnit(extensionHeight.value) } } },
+                            { defaults: { KitTabs: { height: convertToUnit(extensionHeight.value) } } },
                             {
                                 default: () => [
                                     h(ExpandTransition, null, {
@@ -158,7 +161,7 @@ export default defineComponent({
                                                 h(
                                                     'div',
                                                     {
-                                                        class: 'v-toolbar__extension',
+                                                        class: 'app-toolbar__extension',
                                                         style: { height: convertToUnit(extensionHeight.value) }
                                                     },
                                                     [extension]

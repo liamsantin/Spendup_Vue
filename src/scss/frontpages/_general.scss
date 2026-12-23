@@ -30,7 +30,7 @@
     z-index: 999;
 
     .white-btn {
-        background-color: rgba(var(--v-theme-surface), 0.3);
+        background-color: rgba(var(--app-theme-surface), 0.3);
         font-weight: 700;
         border-radius: 10px;
         height: 25px;
@@ -114,7 +114,7 @@
     overflow: hidden;
     overflow: clip;
 
-    .v-btn:not(.v-btn--icon) {
+    .app-button:not(.app-button--icon) {
         border-radius: 12px;
     }
 
@@ -122,55 +122,55 @@
         position: fixed !important;
         top: 0 !important;
         transition: 0.5s;
-        background-color: rgba(var(--v-theme-surface)) !important;
+        background-color: rgba(var(--app-theme-surface)) !important;
     }
 
-    .v-container {
+    .app-container {
         &.max-content {
             max-width: 1410px !important;
         }
     }
 
-    .v-container {
+    .app-container {
         &.max-width-1426 {
             max-width: 1426px !important;
         }
     }
 
-    .v-container {
+    .app-container {
         &.max-width-1218 {
             max-width: 1218px !important;
         }
     }
 
-    .v-container {
+    .app-container {
         &.max-width-800 {
             max-width: 800px !important;
         }
     }
 
     .feature-tabs {
-        .v-tab__slider {
+        .kit-tab__slider {
             top: 0;
             bottom: unset;
         }
 
-        &.v-tabs--density-default {
-            --v-tabs-height: auto;
+        &.kit-tabs--density-default {
+            --kit-tabs-height: auto;
         }
     }
 
     .feature-tabs-expansion {
-        .v-expansion-panel-text__wrapper {
+        .app-expansion-panel-text__wrapper {
             padding: 0px 0px 16px;
         }
 
-        .v-expansion-panel-title {
+        .app-expansion-panel-title {
             padding: 16px 0px;
         }
 
-        .v-expansion-panel--active:not(:first-child),
-        .v-expansion-panel--active + .v-expansion-panel {
+        .app-expansion-panel--active:not(:first-child),
+        .app-expansion-panel--active + .app-expansion-panel {
             margin-top: 0;
         }
     }
@@ -200,14 +200,14 @@
             height: 48px;
             width: 48px;
             border-radius: 50%;
-            background: rgb(var(--v-theme-lightprimary));
+            background: rgb(var(--app-theme-lightprimary));
         }
 
         .carousel__prev {
             height: 48px;
             width: 48px;
             border-radius: 50%;
-            background: rgb(var(--v-theme-lightprimary));
+            background: rgb(var(--app-theme-lightprimary));
             right: 65px;
             left: unset;
         }
@@ -239,7 +239,7 @@
             height: 32px;
             width: 32px;
             border-radius: 50%;
-            background: rgb(var(--v-theme-lightprimary));
+            background: rgb(var(--app-theme-lightprimary));
             left: 80px;
         }
 
@@ -247,7 +247,7 @@
             height: 32px;
             width: 32px;
             border-radius: 50%;
-            background: rgb(var(--v-theme-lightprimary));
+            background: rgb(var(--app-theme-lightprimary));
             right: 65px;
             left: 0;
         }
@@ -268,31 +268,31 @@
     .social-icon {
         svg {
             path {
-                fill: rgb(var(--v-theme-textPrimary));
+                fill: rgb(var(--app-theme-textPrimary));
 
                 &:hover {
-                    fill: rgb(var(--v-theme-primary));
+                    fill: rgb(var(--app-theme-primary));
                 }
             }
         }
     }
 
     .package {
-        .v-list-item {
+        .app-list-item {
             min-height: 35px !important;
         }
     }
 
     .lp-faq {
-        .v-expansion-panel-title__icon {
-            .v-icon {
+        .app-expansion-panel-title__icon {
+            .app-icon {
                 font-size: 20px;
                 opacity: 0.5;
             }
         }
 
-        .v-expansion-panels:not(.v-expansion-panels--variant-accordion)
-            > :first-child:not(:last-child):not(.v-expansion-panel--active):not(.v-expansion-panel--before-active) {
+        .app-expansion-panels:not(.app-expansion-panels--variant-accordion)
+            > :first-child:not(:last-child):not(.app-expansion-panel--active):not(.app-expansion-panel--before-active) {
             border-bottom-left-radius: 8px !important;
             border-bottom-right-radius: 8px !important;
         }
@@ -332,7 +332,7 @@
                 width: 8px;
                 border-radius: 50%;
                 background-color: transparent;
-                background-color: rgb(var(--v-theme-textPrimary));
+                background-color: rgb(var(--app-theme-textPrimary));
                 opacity: 0.25;
             }
 
@@ -357,16 +357,16 @@
     }
 }
 
-.v-btn--size-default {
+.app-button--size-default {
     &.nav-links {
         font-size: 1rem !important;
 
-        .v-btn__overlay {
+        .app-button__overlay {
             display: none;
         }
 
         &:hover {
-            color: rgb(var(--v-theme-primary)) !important;
+            color: rgb(var(--app-theme-primary)) !important;
         }
     }
 }
@@ -378,7 +378,7 @@
     margin-top: -190px;
 }
 .light-primary {
-    background-color: rgb(var(--v-theme-primary), 0.1);
+    background-color: rgb(var(--app-theme-primary), 0.1);
 }
 
 @media screen and (max-width: 1199px) {

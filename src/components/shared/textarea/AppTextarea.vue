@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Zone de texte (`v-textarea`), maison : reprise de `VTextarea` de Vuetify 3.12.8 (licence
- * MIT), mêmes classes, hauteur automatique, compteur, messages et validation. Usages :
+ * Zone de texte (`app-textarea`), maison : reprise de `VTextarea` de Vuetify 3.12.8 (licence
+ * MIT), même DOM, hauteur automatique, compteur, messages et validation. Usages :
  * docs/components/composants-maison.md.
  */
 import '@/scss/components/textarea.css';
@@ -61,9 +61,9 @@ export default defineComponent({
     },
     emits: ['click:control', 'mousedown:control', 'update:focused', 'update:modelValue', 'update:rows'],
     setup(rawProps, { attrs, emit, slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VTextarea');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppTextarea');
         const model = useProxiedModel<unknown>(props, 'modelValue');
-        const { isFocused, focus, blur } = useFocus(props, 'v-textarea');
+        const { isFocused, focus, blur } = useFocus(props, 'app-textarea');
         const { onIntersect } = useAutofocus(props);
         const counterValue = computed(() =>
             typeof props.counterValue === 'function' ? props.counterValue(model.value as never) : String(model.value || '').length
@@ -109,7 +109,7 @@ export default defineComponent({
             if (!props.autoGrow) rows.value = Number(props.rows);
         });
 
-        // Hauteur automatique : mesurée sur une copie cachée du texte (`v-textarea__sizer`).
+        // Hauteur automatique : mesurée sur une copie cachée du texte (`app-textarea__sizer`).
         function calculateInputHeight() {
             nextTick(() => {
                 if (!textareaRef.value) return;
@@ -126,14 +126,14 @@ export default defineComponent({
                 const style = getComputedStyle(sizerRef.value);
                 const fieldStyle = getComputedStyle(vFieldRef.value.$el);
                 const padding =
-                    parseFloat(style.getPropertyValue('--v-field-padding-top')) +
-                    parseFloat(style.getPropertyValue('--v-input-padding-top')) +
-                    parseFloat(style.getPropertyValue('--v-field-padding-bottom'));
+                    parseFloat(style.getPropertyValue('--kit-field-padding-top')) +
+                    parseFloat(style.getPropertyValue('--kit-input-padding-top')) +
+                    parseFloat(style.getPropertyValue('--kit-field-padding-bottom'));
                 const height = sizerRef.value.scrollHeight;
                 const lineHeight = parseFloat(style.lineHeight);
                 const minHeight = Math.max(
                     parseFloat(props.rows as string) * lineHeight + padding,
-                    parseFloat(fieldStyle.getPropertyValue('--v-input-control-height'))
+                    parseFloat(fieldStyle.getPropertyValue('--kit-input-control-height'))
                 );
                 const maxHeight = props.maxHeight
                     ? parseFloat(props.maxHeight as string)
@@ -185,22 +185,22 @@ export default defineComponent({
                             model.value = value;
                         },
                         class: [
-                            'v-textarea v-text-field',
+                            'app-textarea app-text-field',
                             {
-                                'v-textarea--prefixed': props.prefix,
-                                'v-textarea--suffixed': props.suffix,
-                                'v-text-field--prefixed': props.prefix,
-                                'v-text-field--suffixed': props.suffix,
-                                'v-textarea--auto-grow': props.autoGrow,
-                                'v-textarea--no-resize': props.noResize || props.autoGrow,
-                                'v-input--plain-underlined': isPlainOrUnderlined.value
+                                'app-textarea--prefixed': props.prefix,
+                                'app-textarea--suffixed': props.suffix,
+                                'app-text-field--prefixed': props.prefix,
+                                'app-text-field--suffixed': props.suffix,
+                                'app-textarea--auto-grow': props.autoGrow,
+                                'app-textarea--no-resize': props.noResize || props.autoGrow,
+                                'kit-input--plain-underlined': isPlainOrUnderlined.value
                             },
                             props.class
                         ],
                         style: [
                             {
-                                '--v-textarea-max-height': props.maxHeight ? convertToUnit(props.maxHeight) : undefined,
-                                '--v-textarea-scroll-bar-width': convertToUnit(scrollbarWidth.value)
+                                '--app-textarea-max-height': props.maxHeight ? convertToUnit(props.maxHeight) : undefined,
+                                '--app-textarea-scroll-bar-width': convertToUnit(scrollbarWidth.value)
                             },
                             props.style
                         ]
@@ -217,7 +217,7 @@ export default defineComponent({
                             mergeProps(
                                 {
                                     ref: vFieldRef,
-                                    style: { '--v-textarea-control-height': controlHeight.value },
+                                    style: { '--app-textarea-control-height': controlHeight.value },
                                     onClick: onControlClick,
                                     onMousedown: onControlMousedown,
                                     'onClick:prependInner': props['onClick:prependInner'],
@@ -241,7 +241,7 @@ export default defineComponent({
                                 default: ({ props: fieldSlotProps, controlRef }: { props: Record<string, unknown>; controlRef: Ref }) => {
                                     const { class: fieldClass, ...slotProps } = fieldSlotProps;
                                     return h(Fragment, null, [
-                                        props.prefix && h('span', { class: 'v-text-field__prefix' }, [props.prefix]),
+                                        props.prefix && h('span', { class: 'app-text-field__prefix' }, [props.prefix]),
                                         withDirectives(
                                             h(
                                                 'textarea',
@@ -273,7 +273,7 @@ export default defineComponent({
                                         props.autoGrow &&
                                             withDirectives(
                                                 h('textarea', {
-                                                    class: [fieldClass, 'v-textarea__sizer'],
+                                                    class: [fieldClass, 'app-textarea__sizer'],
                                                     id: `${slotProps.id}-sizer`,
                                                     'onUpdate:modelValue': (value: unknown) => {
                                                         model.value = value;
@@ -284,7 +284,7 @@ export default defineComponent({
                                                 }),
                                                 [[vModelText, model.value]]
                                             ),
-                                        props.suffix && h('span', { class: 'v-text-field__suffix' }, [props.suffix])
+                                        props.suffix && h('span', { class: 'app-text-field__suffix' }, [props.suffix])
                                     ]);
                                 }
                             }

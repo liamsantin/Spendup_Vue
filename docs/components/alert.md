@@ -21,7 +21,7 @@ Un seul rendu : tonal, densité default, icône selon `type`. Ne pas passer `var
 <AppAlert type="error" closable>Une erreur s’est produite.</AppAlert>
 ```
 
-Ne pas utiliser `v-alert` brut : toujours `AppAlert`.
+Toujours `AppAlert` : pas d’alerte écrite à la main dans une page.
 
 ## Props
 

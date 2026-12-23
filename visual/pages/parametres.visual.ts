@@ -67,11 +67,11 @@ async function choose(page: Page, combobox: Locator, option: string | number): P
 }
 
 /**
- * Liste à choix multiple (v-select) : ouverte au clic, capturée, refermée (Échap). Le champ combobox est recouvert
- * par la zone de saisie de v-select (`.v-field__input`) : le clic vise le cadre du champ, comme un utilisateur.
+ * Liste à choix multiple (AppSelectField) : ouverte au clic, capturée, refermée (Échap). Le champ combobox est recouvert
+ * par la zone de saisie de AppSelectField (`.kit-field__input`) : le clic vise le cadre du champ, comme un utilisateur.
  */
 async function snapMultiSelect(page: Page, field: Locator, name: string): Promise<void> {
-    await field.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-field ")][1]').click();
+    await field.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " kit-field ")][1]').click();
     await expect(page.getByRole('option').first()).toBeVisible();
     await snap(page, name);
     await page.keyboard.press('Escape');
@@ -91,7 +91,7 @@ async function snapDatePicker(page: Page, field: Locator, name: string): Promise
     await expect(picker).toBeHidden();
 }
 
-/** Attend le chargement et l'affichage des images (v-img) d'un bloc. */
+/** Attend le chargement et l'affichage des images (AppImage) d'un bloc. */
 async function imagesShown(scope: Locator, count: number): Promise<void> {
     const images = scope.locator('img');
     await expect(images).toHaveCount(count);
@@ -436,7 +436,7 @@ test.describe('Paramètres — calendrier', () => {
         await expect
             .poll(() =>
                 projected.evaluate((input) => {
-                    const thumb = input.closest('.v-switch')?.querySelector('.v-switch__thumb');
+                    const thumb = input.closest('.kit-switch')?.querySelector('.kit-switch__thumb');
                     return thumb ? thumb.getAnimations({ subtree: true }).length : 0;
                 })
             )

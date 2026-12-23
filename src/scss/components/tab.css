@@ -1,18 +1,18 @@
 /* Repris de `VTab.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-tab.v-tab.v-btn {
-    height: var(--v-tabs-height);
+.kit-tab.kit-tab.app-button {
+    height: var(--kit-tabs-height);
     border-radius: 0;
     min-width: 90px;
 }
-.v-slide-group--horizontal .v-tab {
+.kit-slide-group--horizontal .kit-tab {
     max-width: 360px;
 }
-.v-slide-group--vertical .v-tab {
+.kit-slide-group--vertical .kit-tab {
     justify-content: start;
 }
 
-.v-tab__slider {
+.kit-tab__slider {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -22,20 +22,20 @@
     pointer-events: none;
     opacity: 0;
 }
-.v-tab--selected .v-tab__slider {
+.kit-tab--selected .kit-tab__slider {
     opacity: 1;
 }
-.v-slide-group--vertical .v-tab__slider {
+.kit-slide-group--vertical .kit-tab__slider {
     top: 0;
     height: 100%;
     width: 2px;
 }
 
 @media (forced-colors: active) {
-    .v-tab--selected.v-btn {
+    .kit-tab--selected.app-button {
         color: highlight !important;
     }
-    .v-tab__slider {
+    .kit-tab__slider {
         background: highlight !important;
     }
 }

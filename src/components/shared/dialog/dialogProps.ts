@@ -16,5 +16,5 @@ export const dialogProps = {
     })
 };
 
-/** Noms transmis par `VDialog.filterProps`. */
+/** Noms des props que le panneau du bas passe à son dialogue. */
 export const DIALOG_KEYS = forwardedKeys(dialogProps);

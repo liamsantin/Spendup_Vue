@@ -22,7 +22,7 @@ const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve))
 
 /** Contenu animé en fondu (carte, feuille, liste). */
 function getChildren(el: Element): Element[] | undefined {
-    const els = el.querySelector(':scope > .v-card, :scope > .v-sheet, :scope > .v-list')?.children;
+    const els = el.querySelector(':scope > .app-card, :scope > .app-sheet, :scope > .app-list')?.children;
     return els && [...els];
 }
 
@@ -31,7 +31,7 @@ function getDimensions(target: Target, el: HTMLElement): Dimensions {
     const elBox = nullifyTransforms(el);
     const style = getComputedStyle(el);
     const [originX = 0, originY = 0] = style.transformOrigin.split(' ').map((v) => parseFloat(v));
-    const [anchorSide, anchorOffset] = style.getPropertyValue('--v-overlay-anchor-origin').split(' ');
+    const [anchorSide, anchorOffset] = style.getPropertyValue('--app-overlay-anchor-origin').split(' ');
     let offsetX = targetBox.x + targetBox.width / 2;
     if (anchorSide === 'left' || anchorOffset === 'left') offsetX -= targetBox.width / 2;
     else if (anchorSide === 'right' || anchorOffset === 'right') offsetX += targetBox.width / 2;

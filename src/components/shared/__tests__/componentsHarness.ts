@@ -129,7 +129,7 @@ const ICON_NAMES = new Map(
 );
 
 /**
- * Page en arbre lisible, une ligne par élément : `button.v-btn.extra[type="button"] Texte`. Omis : commentaires de Vue,
+ * Page en arbre lisible, une ligne par élément : `button.app-button.extra[type="button"] Texte`. Omis : commentaires de Vue,
  * contenu des barres de chargement au repos (chaque champ en a une).
  */
 export function outline(root: Element = document.body, depth = 0): string {
@@ -147,7 +147,7 @@ export function outline(root: Element = document.body, depth = 0): string {
                 .filter(({ name }) => name !== 'class')
                 .map(({ name, value }) => `[${name}${value && `="${value}"`}]`);
             rows.push(`${indent}${node.localName}${classes}${attributes.join('')}`);
-            const children = node.matches('.v-progress-linear[aria-hidden="true"]') ? '' : outline(node, depth + 1);
+            const children = node.matches('.app-progress-linear[aria-hidden="true"]') ? '' : outline(node, depth + 1);
             // Un texte seul reste sur la ligne de son élément.
             if (children && !node.firstElementChild) rows.push(`${rows.pop()} ${children.trim()}`);
             else if (children) rows.push(children);

@@ -14,13 +14,13 @@ import {
 } from '../support/bench';
 
 /**
- * Banc — choix et dates : v-checkbox, AppCheckbox, AppSwitch, AppRadioButton, AppDatePicker, v-date-picker à plat,
+ * Banc — choix et dates : AppCheckboxField, AppCheckbox, AppSwitch, AppRadioButton, AppDatePicker, AppCalendar à plat,
  * AppColorPicker (section `src/views/dev/visual-bench/sections/ChoixDatesBench.vue`).
  *
- * - Survol des cases, interrupteurs et boutons radio : forcé (protocole de Chromium) sur `.v-selection-control__input`,
+ * - Survol des cases, interrupteurs et boutons radio : forcé (protocole de Chromium) sur `.kit-selection-control__input`,
  *   cible de la règle `:hover::before` du composant. Champs date et couleur : vrai survol de la souris (l'icône « Vider »
  *   d'un champ apparaît sur un état posé par le composant en JavaScript, pas sur `:hover`).
- * - Focus clavier : le composant pose `v-selection-control--focus-visible` (et `v-field--focused`) en JavaScript à
+ * - Focus clavier : le composant pose `kit-selection-control--focus-visible` (et `kit-field--focused`) en JavaScript à
  *   l'événement `focus` ; le focus est donc réellement amené au clavier (Maj+Tab puis Tab), forcer `:focus` ne suffit pas.
  * - États ouverts (calendrier, panneau de couleur) : contenu téléporté dans `body`, capture de la page. La section
  *   défile dans `<main>` comme les pages de l'application (voir `scrollLikeApp`), et le cas est amené en haut de
@@ -32,12 +32,12 @@ const SECTION = 'ChoixDatesBench';
 
 /** Cercle (ou piste) d'un contrôle de sélection : cible du survol. */
 function controlInput(page: Page, id: string, index = 0): Locator {
-    return benchStage(page, id).locator('.v-selection-control__input').nth(index);
+    return benchStage(page, id).locator('.kit-selection-control__input').nth(index);
 }
 
 /** Surcouche ouverte (menu). */
 function openOverlay(page: Page): Locator {
-    return page.locator('.v-overlay--active .v-overlay__content');
+    return page.locator('.app-overlay--active .app-overlay__content');
 }
 
 /** Banc ouvert pour les états ouverts (voir `scrollLikeApp`). */
@@ -54,7 +54,7 @@ async function showCase(page: Page, id: string, block: 'start' | 'center' = 'sta
 
 /** Onde de clic (v-ripple) terminée : l'élément est retiré à la fin de l'animation. */
 async function rippleDone(page: Page): Promise<void> {
-    await expect(page.locator('.v-ripple__animation')).toHaveCount(0);
+    await expect(page.locator('.kit-ripple__animation')).toHaveCount(0);
 }
 
 /** Focus amené au clavier (Maj+Tab puis Tab) : `:focus-visible` et les classes de focus du composant. */
@@ -80,12 +80,12 @@ async function openDatePicker(page: Page, stage: Locator): Promise<Locator> {
     await field.click();
     await expect(field).toHaveAttribute('aria-expanded', 'true');
     const overlay = openOverlay(page);
-    await expect(overlay.locator('.v-date-picker')).toBeVisible();
+    await expect(overlay.locator('.app-calendar')).toBeVisible();
     // Flèches du calendrier : un bouton qui devient désactivé (borne atteinte, vue des années) passe son opacité
     // par une transition de 0,28 s ; Chromium la compose à part, et l'icône finale variait d'un niveau de gris
     // d'un passage à l'autre (mesuré, --repeat-each=2). Sans transition, l'état final est le même, rendu à plat.
     await page.addStyleTag({
-        content: '.v-date-picker-controls .v-btn, .v-date-picker-controls .v-btn * { transition: none !important; }'
+        content: '.kit-calendar-controls .app-button, .kit-calendar-controls .app-button * { transition: none !important; }'
     });
     await page.mouse.move(0, 0);
     await rippleDone(page);
@@ -110,7 +110,7 @@ async function repaintPresets(panel: Locator): Promise<void> {
 }
 
 /**
- * Vue des années posée : VDatePickerYears centre l'année choisie par un défilement unique, lancé par un
+ * Vue des années posée : KitCalendarYears centre l'année choisie par un défilement unique, lancé par un
  * IntersectionObserver quand la liste entre à l'écran. Ce rappel arrive dans une tâche à part, de quelques
  * dizaines de millisecondes à près d'une demi-seconde après l'insertion de la vue (mesuré sous ralentissement du
  * processeur ×6) : sur une machine chargée, il pouvait tomber après que `settle` eut constaté le repos (deux images
@@ -118,12 +118,12 @@ async function repaintPresets(panel: Locator): Promise<void> {
  * l'état final lui-même : liste défilée, année choisie centrée (ou liste en butée, année en bout de liste).
  */
 async function yearsSettled(overlay: Locator): Promise<void> {
-    const years = overlay.locator('.v-date-picker-years');
+    const years = overlay.locator('.kit-calendar-years');
     await expect
         .poll(
             () =>
                 years.evaluate((el) => {
-                    const active = el.querySelector('.v-btn--active');
+                    const active = el.querySelector('.app-button--active');
                     if (!active || el.scrollTop === 0) return false;
                     if (el.scrollTop + el.clientHeight >= el.scrollHeight - 1) return true;
                     const box = el.getBoundingClientRect();
@@ -139,10 +139,10 @@ async function yearsSettled(overlay: Locator): Promise<void> {
 async function openModalCalendar(page: Page, field: Locator): Promise<Locator> {
     await field.click();
     await expect(field).toHaveAttribute('aria-expanded', 'true');
-    const calendar = page.locator('.v-menu.v-overlay--active .v-overlay__content');
-    await expect(calendar.locator('.v-date-picker')).toBeVisible();
+    const calendar = page.locator('.app-menu.app-overlay--active .app-overlay__content');
+    await expect(calendar.locator('.app-calendar')).toBeVisible();
     await page.addStyleTag({
-        content: '.v-date-picker-controls .v-btn, .v-date-picker-controls .v-btn * { transition: none !important; }'
+        content: '.kit-calendar-controls .app-button, .kit-calendar-controls .app-button * { transition: none !important; }'
     });
     await page.mouse.move(0, 0);
     await rippleDone(page);
@@ -151,13 +151,15 @@ async function openModalCalendar(page: Page, field: Locator): Promise<Locator> {
 
 /** Retour à la seule modale : menu refermé, sa sortie finie. */
 async function onlyModalLeft(page: Page): Promise<void> {
-    await expect(page.locator('.v-overlay--active')).toHaveCount(1);
-    await expect(page.locator('.v-menu .v-overlay__content:visible')).toHaveCount(0);
+    await expect(page.locator('.app-overlay--active')).toHaveCount(1);
+    await expect(page.locator('.app-menu .app-overlay__content:visible')).toHaveCount(0);
 }
 
 async function closeWithEscape(page: Page): Promise<void> {
     await page.keyboard.press('Escape');
-    await expect(page.locator('.v-overlay--active')).toHaveCount(0);
+    await expect(page.locator('.app-overlay--active')).toHaveCount(0);
+    // Panneau effacé : encore à l'écran, il ferait un second dialogue du même nom au cas suivant.
+    await expect(page.locator('.app-overlay__content:visible')).toHaveCount(0);
 }
 
 /** Cases, interrupteurs et radios survolés (les désactivés ont `pointer-events: none`). */
@@ -321,14 +323,14 @@ test.describe('Banc — choix et dates', () => {
         for (const id of FOCUS_SELECTION) {
             const control = firstControl(page, id);
             await keyboardFocus(page, control);
-            await expect(benchStage(page, id).locator('.v-selection-control--focus-visible')).toHaveCount(1);
+            await expect(benchStage(page, id).locator('.kit-selection-control--focus-visible')).toHaveCount(1);
             await snapElement(benchStage(page, id), `${id}--focus-visible`, { aria: false });
             await control.blur();
         }
         for (const id of FIELDS) {
             const input = benchStage(page, id).locator('input').first();
             await keyboardFocus(page, input);
-            await expect(benchStage(page, id).locator('.v-field--focused')).toHaveCount(1);
+            await expect(benchStage(page, id).locator('.kit-field--focused')).toHaveCount(1);
             await snapElement(benchStage(page, id), `${id}--focus-visible`, { aria: false });
             await input.blur();
         }
@@ -352,7 +354,7 @@ test.describe('Banc — choix et dates', () => {
     test('survol réel des champs date et couleur (icône Vider)', async ({ page }) => {
         await openBench(page, SECTION);
         for (const id of FIELDS) {
-            const field = benchStage(page, id).locator('.v-field').first();
+            const field = benchStage(page, id).locator('.kit-field').first();
             await field.scrollIntoViewIfNeeded();
             await field.hover();
             await snapElement(benchStage(page, id), `${id}--hover`, { aria: false });
@@ -435,14 +437,14 @@ test.describe('Banc — choix et dates', () => {
 
         // Vue des mois, puis des années ; un choix ramène à la vue des jours.
         await overlay.getByRole('button', { name: /^Sélectionner un mois/ }).click();
-        await expect(overlay.locator('.v-date-picker--months')).toBeVisible();
+        await expect(overlay.locator('.app-calendar--months')).toBeVisible();
         await page.mouse.move(0, 0);
         await rippleDone(page);
         await snap(page, 'app-date-picker--libelle--ouvert--mois');
         await overlay.getByRole('button', { name: 'mars' }).click();
-        await expect(overlay.locator('.v-date-picker--month')).toBeVisible();
+        await expect(overlay.locator('.app-calendar--month')).toBeVisible();
         await overlay.getByRole('button', { name: /^Sélectionner une année/ }).click();
-        await expect(overlay.locator('.v-date-picker--year')).toBeVisible();
+        await expect(overlay.locator('.app-calendar--year')).toBeVisible();
         await yearsSettled(overlay);
         await page.mouse.move(0, 0);
         await rippleDone(page);
@@ -455,7 +457,7 @@ test.describe('Banc — choix et dates', () => {
 
         // Un jour choisi : menu fermé, date affichée dans le champ.
         await overlay.getByRole('button', { name: 'vendredi, 14 mars 2025' }).click();
-        await expect(page.locator('.v-overlay--active')).toHaveCount(0);
+        await expect(page.locator('.app-overlay--active')).toHaveCount(0);
         await expect(stage.getByRole('combobox')).toHaveValue('14 mars 2025');
         await page.mouse.move(0, 0);
         await snap(page, 'app-date-picker--libelle--choisi', { aria: false });
@@ -470,7 +472,7 @@ test.describe('Banc — choix et dates', () => {
         overlay = await openDatePicker(page, stage);
         await snap(page, 'app-date-picker--rempli--ouvert');
         await overlay.getByRole('button', { name: /^Sélectionner une année/ }).click();
-        await expect(overlay.locator('.v-date-picker--year')).toBeVisible();
+        await expect(overlay.locator('.app-calendar--year')).toBeVisible();
         await yearsSettled(overlay);
         await page.mouse.move(0, 0);
         await rippleDone(page);
@@ -489,7 +491,7 @@ test.describe('Banc — choix et dates', () => {
         await rippleDone(page);
         await snap(page, 'app-date-picker--rempli-effacable--ouvert--decembre', { aria: false });
         await overlay.getByRole('button', { name: /^Sélectionner un mois/ }).click();
-        await expect(overlay.locator('.v-date-picker--months')).toBeVisible();
+        await expect(overlay.locator('.app-calendar--months')).toBeVisible();
         await page.mouse.move(0, 0);
         await rippleDone(page);
         await snap(page, 'app-date-picker--rempli-effacable--ouvert--mois', { aria: false });
@@ -512,7 +514,7 @@ test.describe('Banc — choix et dates', () => {
         const overlay = await openDatePicker(page, stage);
         await snap(page, 'app-date-picker--libelle--ouvert-centre', { aria: false });
         await overlay.getByRole('button', { name: /^Sélectionner une année/ }).click();
-        await expect(overlay.locator('.v-date-picker--year')).toBeVisible();
+        await expect(overlay.locator('.app-calendar--year')).toBeVisible();
         await yearsSettled(overlay);
         await page.mouse.move(0, 0);
         await rippleDone(page);
@@ -597,7 +599,7 @@ test.describe('Banc — choix et dates', () => {
         await page.keyboard.press('Escape');
         await onlyModalLeft(page);
         await dialog.getByRole('button', { name: 'Annuler' }).click();
-        await expect(page.locator('.v-overlay--active')).toHaveCount(0);
+        await expect(page.locator('.app-overlay--active')).toHaveCount(0);
         await expect(dialog).toBeHidden();
 
         // Catégorie (CategoryFormModal) : palette par-dessus la modale, puis Échap.
@@ -620,7 +622,7 @@ test.describe('Banc — choix et dates', () => {
         const overlay = await openDatePicker(page, stage);
         await snap(page, 'app-date-picker--rempli--ouvert--sombre', { aria: false });
         await overlay.getByRole('button', { name: /^Sélectionner un mois/ }).click();
-        await expect(overlay.locator('.v-date-picker--months')).toBeVisible();
+        await expect(overlay.locator('.app-calendar--months')).toBeVisible();
         await page.mouse.move(0, 0);
         await rippleDone(page);
         await snap(page, 'app-date-picker--rempli--ouvert--mois--sombre', { aria: false });

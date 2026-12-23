@@ -4,7 +4,7 @@
  * dont ces composants sont repris : un écart est un changement voulu, ou une régression.
  */
 import { mount } from '@vue/test-utils';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { defineComponent } from 'vue';
 import AppForm from '@/components/shared/form/AppForm.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
@@ -23,6 +23,7 @@ import {
 } from './componentsHarness';
 
 afterEach(() => {
+    vi.useRealTimers();
     document.body.innerHTML = '';
 });
 
@@ -114,8 +115,8 @@ const CASES: Case[] = [
             </AppMenu>
          </AppCard>`
     ],
-    ['v-dialog', `<AppDialog :model-value="true" max-width="400" aria-label="Fenêtre"><div>Fenêtre</div></AppDialog>`],
-    ['v-bottom-sheet', `<AppBottomSheet :model-value="true" aria-label="Actions"><div>Feuille</div></AppBottomSheet>`],
+    ['app-dialog', `<AppDialog :model-value="true" max-width="400" aria-label="Fenêtre"><div>Fenêtre</div></AppDialog>`],
+    ['app-bottom-sheet', `<AppBottomSheet :model-value="true" aria-label="Actions"><div>Feuille</div></AppBottomSheet>`],
     [
         'AppOverlay',
         `<div style="position: relative">
@@ -210,7 +211,7 @@ const CASES: Case[] = [
     [
         'fournisseurs',
         `<AppLocaleProvider locale="de-CH">
-            <AppDefaultsProvider :defaults="{ VBtn: { density: 'comfortable', variant: 'text' } }">
+            <AppDefaultsProvider :defaults="{ AppButton: { density: 'comfortable', variant: 'text' } }">
                 <AppButton icon="$prev" aria-label="Zurück" />
             </AppDefaultsProvider>
          </AppLocaleProvider>`
@@ -222,7 +223,7 @@ const CASES: Case[] = [
          </AppCalendar>`,
         { jour: new Date(2026, 11, 21) }
     ],
-    // --- Phase 3 : composants simples maison (variantes relevées à l'inventaire) ---
+    // --- Composants simples (variantes relevées à l'inventaire) ---
     [
         'boutons (variantes)',
         `<div>
@@ -364,7 +365,7 @@ const CASES: Case[] = [
             <AppToolbar height="80" absolute image="/fond.png">Image</AppToolbar>
          </div>`
     ],
-    // --- Phase 4 : champs de saisie maison ---
+    // --- Champs de saisie ---
     [
         'champs texte (variantes)',
         `<div>
@@ -521,15 +522,15 @@ const JOURNEYS: Journey[] = [
          </div>`,
         { texte: '', journal: [] },
         [
-            (find) => mousedown(find('.v-field')),
-            (find) => find('.v-field').click(),
+            (find) => mousedown(find('.kit-field')),
+            (find) => find('.kit-field').click(),
             (find) => type(find('#a'), 'Bonjour'),
             (find) => press(find('#a'), 'Enter'),
-            (find) => find<HTMLElement>('.v-field__clearable .v-icon').click(),
+            (find) => find<HTMLElement>('.kit-field__clearable .app-icon').click(),
             (find) => type(find('#a'), 'x'),
             (find) => type(find('#a'), ''),
             (find) => find<HTMLButtonElement>('#ailleurs').focus(),
-            (find) => press(find('.v-field__clearable .v-icon'), 'Enter')
+            (find) => press(find('.kit-field__clearable .app-icon'), 'Enter')
         ]
     ],
     [
@@ -551,9 +552,9 @@ const JOURNEYS: Journey[] = [
         `<div><AppTextarea id="a" v-model="texte" auto-grow clearable counter label="Note" @click:clear="noter('effacé')" /></div>`,
         { texte: 'Une\nnote', journal: [] },
         [
-            (find) => find('.v-field').click(),
+            (find) => find('.kit-field').click(),
             (find) => type(find('#a'), 'Une note plus longue'),
-            (find) => find<HTMLElement>('.v-field__clearable .v-icon').click(),
+            (find) => find<HTMLElement>('.kit-field__clearable .app-icon').click(),
             (find) => find('#a').blur()
         ]
     ],
@@ -590,7 +591,7 @@ const JOURNEYS: Journey[] = [
             (find) => find('#deux').click(),
             (find) => find('#un').click(),
             (find) => find('#s').click(),
-            (find) => find<HTMLElement>('.v-switch__track').click(),
+            (find) => find<HTMLElement>('.kit-switch__track').click(),
             (find) => find('#s').focus()
         ]
     ],
@@ -604,12 +605,12 @@ const JOURNEYS: Journey[] = [
          </div>`,
         { choix: null, villes: VILLES, journal: [] },
         [
-            (find) => mousedown(find('.v-field')),
-            (find) => find<HTMLElement>('.v-overlay .v-list-item:nth-of-type(3)').click(),
+            (find) => mousedown(find('.kit-field')),
+            (find) => find<HTMLElement>('.app-overlay .app-list-item:nth-of-type(3)').click(),
             (find) => press(find('#a'), 'ArrowDown'),
             (find) => press(find('#a'), 'c'),
-            (find) => press(find('.v-overlay .v-list-item'), 'b'),
-            (find) => press(find('.v-overlay .v-list'), 'Tab'),
+            (find) => press(find('.app-overlay .app-list-item'), 'b'),
+            (find) => press(find('.app-overlay .app-list'), 'Tab'),
             (find) => press(find('#a'), 'Escape'),
             (find) => press(find('#a'), 'Backspace')
         ],
@@ -627,15 +628,15 @@ const JOURNEYS: Journey[] = [
          </div>`,
         { choix: ['a'], recherche: '', villes: VILLES, journal: [] },
         [
-            (find) => mousedown(find('.v-field')),
-            (find) => find<HTMLElement>('.v-overlay .v-list-item[aria-posinset="2"]').click(),
-            (find) => find<HTMLElement>('.v-overlay .v-list-item[aria-posinset="1"]').click(),
+            (find) => mousedown(find('.kit-field')),
+            (find) => find<HTMLElement>('.app-overlay .app-list-item[aria-posinset="2"]').click(),
+            (find) => find<HTMLElement>('.app-overlay .app-list-item[aria-posinset="1"]').click(),
             (find) => type(find('#chercher'), 'pe'),
             (find) => press(find('#chercher'), 'Tab'),
             (find) => type(find('#chercher'), 'zzz'),
-            (find) => find<HTMLElement>('.v-chip__close').click(),
+            (find) => find<HTMLElement>('.kit-chip__close').click(),
             (find) => press(find('#a'), 'Escape'),
-            (find) => mousedown(find('.v-select:nth-of-type(2) .v-field'))
+            (find) => mousedown(find('.app-select-field:nth-of-type(2) .kit-field'))
         ],
         MENU_DELAY
     ],
@@ -648,14 +649,14 @@ const JOURNEYS: Journey[] = [
          </div>`,
         { choix: 'b', villes: VILLES, journal: [] },
         [
-            (find) => mousedown(find('.v-field')),
+            (find) => mousedown(find('.kit-field')),
             (find) => type(find('#a'), 'le'),
             (find) => press(find('#a'), 'Enter'),
             (find) => type(find('#a'), 'introuvable'),
             (find) => type(find('#a'), 'c'),
-            (find) => find<HTMLElement>('.v-overlay .v-list-item').click(),
-            (find) => mousedown(find('.v-autocomplete__menu-icon')),
-            (find) => find<HTMLElement>('.v-field__clearable .v-icon').click(),
+            (find) => find<HTMLElement>('.app-overlay .app-list-item').click(),
+            (find) => mousedown(find('.app-autocomplete__menu-icon')),
+            (find) => find<HTMLElement>('.kit-field__clearable .app-icon').click(),
             (find) => find<HTMLButtonElement>('#ailleurs').focus()
         ],
         MENU_DELAY
@@ -681,15 +682,15 @@ const JOURNEYS: Journey[] = [
             journal: []
         },
         [
-            (find) => mousedown(find('.v-field')),
+            (find) => mousedown(find('.kit-field')),
             (find) => type(find('#a'), 'sio'),
-            (find) => find<HTMLElement>('.v-overlay .v-list-item').click(),
+            (find) => find<HTMLElement>('.app-overlay .app-list-item').click(),
             (find) => press(find('#a'), 'ArrowLeft'),
             (find) => press(find('#a'), 'ArrowLeft'),
             (find) => press(find('#a'), 'Backspace'),
             (find) => press(find('#a'), 'ArrowRight'),
             (find) => press(find('#a'), 'Escape'),
-            (find) => mousedown(find('.v-autocomplete:nth-of-type(2) .v-field'))
+            (find) => mousedown(find('.app-autocomplete:nth-of-type(2) .kit-field'))
         ],
         MENU_DELAY
     ],
@@ -730,7 +731,7 @@ describe('composants maison', () => {
         });
         const wrapper = mount(Parent, { attachTo: document.body });
         const refs = wrapper.vm.$refs as Record<string, { $el: Element; focus: () => void; validate: () => Promise<{ valid: boolean }> }>;
-        expect(refs.champ.$el.classList.contains('v-text-field')).toBe(true);
+        expect(refs.champ.$el.classList.contains('app-text-field')).toBe(true);
         expect('focus' in refs.champ).toBe(true);
         refs.champ.focus();
         expect(document.activeElement).toBe(refs.champ.$el.querySelector('input'));
@@ -739,6 +740,9 @@ describe('composants maison', () => {
     });
 
     it.each(CASES)('%s', async (_name, template, data = {}) => {
+        // Le calendrier marque le jour même : figé au mardi 22 décembre 2026. Rendus fixes seulement : dans les parcours,
+        // les listes espacent leurs mises à jour selon l'heure, et une date immobile les bloquerait.
+        vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 22, 15, 30) });
         await expectHtml(template, data);
     });
 

@@ -107,14 +107,14 @@
     margin-bottom: 16px;
 }
 
-.auth-shell .v-field__input {
+.auth-shell .kit-field__input {
     min-height: 44px;
     padding-top: 8px;
     padding-bottom: 8px;
 }
 
 .auth-field__label,
-.auth-shell .v-label {
+.auth-shell .app-label {
     display: block;
     margin-bottom: 8px;
     padding: 0;
@@ -181,11 +181,11 @@
     margin-top: 6px;
 }
 
-.auth-terms .v-selection-control {
+.auth-terms .kit-selection-control {
     align-items: flex-start;
 }
 
-.auth-terms .v-selection-control__wrapper {
+.auth-terms .kit-selection-control__wrapper {
     margin-top: -6px;
 }
 
@@ -295,13 +295,13 @@
 }
 
 .google-signin__desktop-status {
-    background: rgba(var(--v-theme-primary), 0.08);
-    border: 1px solid rgba(var(--v-theme-primary), 0.2);
+    background: rgba(var(--app-theme-primary), 0.08);
+    border: 1px solid rgba(var(--app-theme-primary), 0.2);
     border-radius: var(--radius-leaf);
 }
 
 .verification {
-    .v-field__input {
+    .kit-field__input {
         text-align: center;
     }
 }

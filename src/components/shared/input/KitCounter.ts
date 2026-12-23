@@ -6,7 +6,7 @@ import { componentProps } from '@/components/shared/kit/styling';
 import { MaybeTransition, transitionProps, type TransitionValue } from '@/components/shared/kit/transition';
 
 /**
- * Compteur de caractères d'un champ (`v-counter`), pièce interne maison : reprise de
+ * Compteur de caractères d'un champ (`kit-counter`), pièce interne maison : reprise de
  * `VCounter` de Vuetify 3.12.8 (licence MIT).
  */
 export default defineComponent({
@@ -21,7 +21,7 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VCounter');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitCounter');
         const counter = toRef(() => (props.max ? `${props.value} / ${props.max}` : String(props.value)));
         provideSubDefaults();
         return () =>
@@ -35,7 +35,7 @@ export default defineComponent({
                                 'div',
                                 {
                                     class: [
-                                        'v-counter',
+                                        'kit-counter',
                                         {
                                             'text-error':
                                                 props.max &&

@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Liste virtualisée (`v-virtual-scroll`), maison (aussi employée par la liste de choix et
- * l'autocomplétion l'emploient) : reprise de `VVirtualScroll` de Vuetify 3.12.8 (licence MIT). Seuls les éléments
+ * Liste virtualisée (`app-virtual-scroll`), maison (aussi employée par la liste de choix et
+ * l'autocomplétion) : reprise de `VVirtualScroll` de Vuetify 3.12.8 (licence MIT). Seuls les éléments
  * visibles sont rendus. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/virtual-scroll.css';
@@ -31,7 +31,10 @@ const KitVirtualScrollItem = defineComponent({
                 : h(
                       'div',
                       mergeProps(
-                          { ref: resizeRef, class: ['v-virtual-scroll__item', props.class], style: props.style } as Record<string, unknown>,
+                          { ref: resizeRef, class: ['app-virtual-scroll__item', props.class], style: props.style } as Record<
+                              string,
+                              unknown
+                          >,
                           attrs
                       ),
                       [slots.default?.()]
@@ -50,7 +53,7 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VVirtualScroll');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitVirtualScrollItem');
         const vm = getCurrentInstance();
         const { dimensionStyles } = useDimension(props);
         const {
@@ -104,17 +107,17 @@ export default defineComponent({
                 ? h(Fragment, null, [
                       h('div', {
                           ref: markerRef,
-                          class: 'v-virtual-scroll__spacer',
+                          class: 'app-virtual-scroll__spacer',
                           style: { paddingTop: convertToUnit(paddingTop.value) }
                       }),
                       children,
-                      h('div', { class: 'v-virtual-scroll__spacer', style: { paddingBottom: convertToUnit(paddingBottom.value) } })
+                      h('div', { class: 'app-virtual-scroll__spacer', style: { paddingBottom: convertToUnit(paddingBottom.value) } })
                   ])
                 : h(
                       'div',
                       {
                           ref: containerRef,
-                          class: ['v-virtual-scroll', props.class],
+                          class: ['app-virtual-scroll', props.class],
                           onScrollPassive: handleScroll,
                           onScrollend: handleScrollend,
                           style: [dimensionStyles.value, props.style]
@@ -124,7 +127,7 @@ export default defineComponent({
                               'div',
                               {
                                   ref: markerRef,
-                                  class: 'v-virtual-scroll__container',
+                                  class: 'app-virtual-scroll__container',
                                   style: { paddingTop: convertToUnit(paddingTop.value), paddingBottom: convertToUnit(paddingBottom.value) }
                               },
                               [children]

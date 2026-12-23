@@ -54,7 +54,7 @@ $gap: clamp(16px, 2vw, 32px);
 
 // Formulaire + canaux --------------------------------------------------------------------
 .contact-main {
-    padding: calc(var(--s-hero-pad-top) - 16px) 0 var(--s-section-y); // - padding du v-container
+    padding: calc(var(--s-hero-pad-top) - 16px) 0 var(--s-section-y); // - padding du app-container
 }
 
 .contact-layout {

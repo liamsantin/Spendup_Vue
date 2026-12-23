@@ -1,6 +1,6 @@
 /**
- * Banc visuel — navigation : v-tabs / v-tab (AppBaseTabs), v-window, AppTabsShell, AppPageBodyScroll, v-app-bar +
- * v-toolbar, v-navigation-drawer. Section : src/views/dev/visual-bench/sections/NavigationBench.vue.
+ * Banc visuel — navigation : AppBaseTabs / KitTab (AppBaseTabs), AppWindow, AppTabsShell, AppPageBodyScroll, AppTopBar +
+ * AppToolbar, AppNavigationDrawer. Section : src/views/dev/visual-bench/sections/NavigationBench.vue.
  * Comportement (clavier, ARIA, valeurs émises) : visual/behavior/navigation.spec.ts.
  */
 import type { Locator, Page } from '@playwright/test';
@@ -31,7 +31,7 @@ const CIBLES: Cible[] = [
     { id: 'app-base-tabs--align-center', nom: 'inactif', cible: onglet(/Comptes/) },
     { id: 'app-base-tabs--icon', nom: 'inactif', cible: (stage) => stage.getByRole('tab').first() },
     { id: 'app-base-tabs--colors', nom: 'inactif', cible: onglet('Revenus') },
-    { id: 'app-base-tabs--custom-icons', nom: 'fleche-suivante', cible: (stage) => stage.locator('.v-slide-group__next') },
+    { id: 'app-base-tabs--custom-icons', nom: 'fleche-suivante', cible: (stage) => stage.locator('.kit-slide-group__next') },
     { id: 'app-tabs-shell--comptes', nom: 'inactif', cible: bouton(/Invitations/) },
     { id: 'app-tabs-shell--comptes', nom: 'actif', cible: bouton(/^Comptes/) }
 ];
@@ -63,7 +63,7 @@ async function snapForced(page: Page, cible: Cible, suffix = ''): Promise<void> 
 
 async function clicPose(page: Page, target: Locator): Promise<void> {
     await target.click();
-    await expect(page.locator('.v-ripple__animation')).toHaveCount(0);
+    await expect(page.locator('.kit-ripple__animation')).toHaveCount(0);
     await page.mouse.move(0, 0);
 }
 
@@ -117,7 +117,7 @@ test.describe('Banc — navigation', () => {
         await snapElement(debord, 'app-base-tabs--pilled-debordement--dernier-actif');
 
         const tabs = benchStage(page, 'app-base-tabs--custom-icons');
-        await clicPose(page, tabs.locator('.v-slide-group__next'));
+        await clicPose(page, tabs.locator('.kit-slide-group__next'));
         await snapElement(tabs, 'app-base-tabs--custom-icons--defile');
 
         const fenetre = benchStage(page, 'v-window--ami-qr');

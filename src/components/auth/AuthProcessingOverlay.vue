@@ -27,7 +27,7 @@ defineProps<{
 </template>
 
 <style scoped lang="scss">
-.auth-processing-overlay :deep(.v-overlay__scrim) {
+.auth-processing-overlay :deep(.app-overlay__scrim) {
     backdrop-filter: blur(8px);
 }
 

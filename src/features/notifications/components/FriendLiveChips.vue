@@ -99,15 +99,15 @@ async function onChipClick(key: string, notificationId: number) {
     background: var(--soft) !important;
 }
 
-.friend-live-chips__chip :deep(.v-chip__underlay) {
+.friend-live-chips__chip :deep(.kit-chip__underlay) {
     opacity: 0 !important;
 }
 
-.friend-live-chips__chip :deep(.v-chip__content) {
+.friend-live-chips__chip :deep(.kit-chip__content) {
     gap: 10px;
 }
 
-.friend-live-chips__chip :deep(.v-chip__content::before) {
+.friend-live-chips__chip :deep(.kit-chip__content::before) {
     content: '';
     display: inline-block;
     flex: none;
@@ -116,13 +116,13 @@ async function onChipClick(key: string, notificationId: number) {
     background: var(--blue);
 }
 
-.friend-live-chips__chip :deep(.v-chip__close) {
+.friend-live-chips__chip :deep(.kit-chip__close) {
     margin-left: 4px;
     color: var(--gray);
     opacity: 1;
 }
 
-.friend-live-chips__chip :deep(.v-chip__close:hover) {
+.friend-live-chips__chip :deep(.kit-chip__close:hover) {
     color: var(--ink);
 }
 </style>

@@ -11,7 +11,7 @@ import { useProxiedModel } from '@/components/shared/kit/observers';
 import { componentProps, useBackgroundColor, useDensity, useTextColor } from '@/components/shared/kit/styling';
 
 /**
- * Case, bouton radio ou interrupteur seul (`v-selection-control`), pièce interne maison :
+ * Case, bouton radio ou interrupteur seul (`kit-selection-control`), pièce interne maison :
  * reprise de `VSelectionControl` de Vuetify 3.12.8 (licence MIT) — valeurs vraie et fausse, sélection multiple, icône,
  * onde, libellé, élément `<input>` natif.
  */
@@ -25,7 +25,7 @@ export const selectionControlProps = (defaults: { falseIcon?: IconValue; trueIco
     ...selectionControlGroupProps(defaults)
 });
 
-/** Props passées par les composants à leur `KitSelectionControl` (`VSelectionControl.filterProps`). */
+/** Props passées par les composants à leur `KitSelectionControl`. */
 export const KIT_SELECTION_CONTROL_KEYS = forwardedKeys(selectionControlProps());
 
 export default defineComponent({
@@ -34,9 +34,9 @@ export default defineComponent({
     props: { ...selectionControlProps(), ...asProp },
     emits: ['update:modelValue'],
     setup(rawProps, { attrs, slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VSelectionControl');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitSelectionControl');
         const group = inject<SelectionControlGroupProvide | undefined>(SELECTION_CONTROL_GROUP_KEY, undefined);
-        const { densityClasses } = useDensity(props, 'v-selection-control');
+        const { densityClasses } = useDensity(props, 'kit-selection-control');
         const modelValue = useProxiedModel<unknown>(props, 'modelValue');
         const trueValue = computed(() =>
             props.trueValue !== undefined ? props.trueValue : props.value !== undefined ? props.value : true
@@ -135,14 +135,14 @@ export default defineComponent({
                 mergeProps(
                     {
                         class: [
-                            'v-selection-control',
+                            'kit-selection-control',
                             {
-                                'v-selection-control--dirty': model.value,
-                                'v-selection-control--disabled': props.disabled,
-                                'v-selection-control--error': props.error,
-                                'v-selection-control--focused': isFocused.value,
-                                'v-selection-control--focus-visible': isFocusVisible.value,
-                                'v-selection-control--inline': props.inline
+                                'kit-selection-control--dirty': model.value,
+                                'kit-selection-control--disabled': props.disabled,
+                                'kit-selection-control--error': props.error,
+                                'kit-selection-control--focused': isFocused.value,
+                                'kit-selection-control--focus-visible': isFocusVisible.value,
+                                'kit-selection-control--inline': props.inline
                             },
                             densityClasses.value,
                             props.class
@@ -152,10 +152,10 @@ export default defineComponent({
                     { style: props.style } as Record<string, unknown>
                 ),
                 [
-                    h('div', { class: ['v-selection-control__wrapper', textColorClasses.value], style: textColorStyles.value }, [
+                    h('div', { class: ['kit-selection-control__wrapper', textColorClasses.value], style: textColorStyles.value }, [
                         slots.default?.({ backgroundColorClasses, backgroundColorStyles }),
                         withDirectives(
-                            h('div', { class: ['v-selection-control__input'] }, [
+                            h('div', { class: ['kit-selection-control__input'] }, [
                                 slots.input?.({
                                     model,
                                     textColorClasses,

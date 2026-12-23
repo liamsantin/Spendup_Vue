@@ -533,7 +533,7 @@ watch(open, (value) => {
 }
 
 .app-select--error .app-select__legend {
-    color: rgb(var(--v-theme-error));
+    color: rgb(var(--app-theme-error));
 }
 
 .app-select__control {
@@ -574,7 +574,7 @@ watch(open, (value) => {
 }
 
 .app-select--error .app-select__control {
-    border-color: rgb(var(--v-theme-error));
+    border-color: rgb(var(--app-theme-error));
 }
 
 .app-select--disabled .app-select__control {
@@ -672,7 +672,7 @@ watch(open, (value) => {
 }
 
 .app-select__details--error {
-    color: rgb(var(--v-theme-error));
+    color: rgb(var(--app-theme-error));
 }
 
 .app-select__create {

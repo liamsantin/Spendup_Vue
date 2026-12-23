@@ -28,10 +28,10 @@ export const KitBreadcrumbsDivider = defineComponent({
     name: 'KitBreadcrumbsDivider',
     props: { divider: [Number, String], ...componentProps, ...asProp },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VBreadcrumbsDivider');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitBreadcrumbsDivider');
         provideSubDefaults();
         return () =>
-            h('li', { 'aria-hidden': 'true', class: ['v-breadcrumbs-divider', props.class], style: props.style }, [
+            h('li', { 'aria-hidden': 'true', class: ['kit-breadcrumbs-divider', props.class], style: props.style }, [
                 slots?.default?.() ?? props.divider
             ]);
     }
@@ -54,7 +54,7 @@ export const KitBreadcrumbsItem = defineComponent({
         ...asProp
     },
     setup(rawProps, { slots, attrs }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VBreadcrumbsItem');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitBreadcrumbsItem');
         const link = useLink(props, attrs);
         const isActive = computed(() => props.active || link.isActive?.value);
         // Largeurs seulement (`width`, `maxWidth`).
@@ -73,10 +73,10 @@ export const KitBreadcrumbsItem = defineComponent({
                 props.tag as string,
                 {
                     class: [
-                        'v-breadcrumbs-item',
+                        'kit-breadcrumbs-item',
                         {
-                            'v-breadcrumbs-item--active': isActive.value,
-                            'v-breadcrumbs-item--disabled': props.disabled,
+                            'kit-breadcrumbs-item--active': isActive.value,
+                            'kit-breadcrumbs-item--disabled': props.disabled,
                             [`${props.activeClass}`]: isActive.value && props.activeClass
                         },
                         textColorClasses.value,
@@ -89,7 +89,7 @@ export const KitBreadcrumbsItem = defineComponent({
                     default: () => [
                         !link.isLink.value
                             ? (slots.default?.() ?? props.title)
-                            : h('a', mergeProps({ class: 'v-breadcrumbs-item--link', onClick: link.navigate.value }, link.linkProps), [
+                            : h('a', mergeProps({ class: 'kit-breadcrumbs-item--link', onClick: link.navigate.value }, link.linkProps), [
                                   slots.default?.() ?? props.title
                               ])
                     ]
@@ -116,13 +116,13 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VBreadcrumbs');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitBreadcrumbs');
         const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.bgColor);
-        const { densityClasses } = useDensity(props, 'v-breadcrumbs');
-        const { roundedClasses } = useRounded(props, 'v-breadcrumbs');
+        const { densityClasses } = useDensity(props, 'kit-breadcrumbs');
+        const { roundedClasses } = useRounded(props, 'kit-breadcrumbs');
         provideDefaults({
-            VBreadcrumbsDivider: { divider: toRef(() => props.divider) },
-            VBreadcrumbsItem: {
+            KitBreadcrumbsDivider: { divider: toRef(() => props.divider) },
+            KitBreadcrumbsItem: {
                 activeClass: toRef(() => props.activeClass),
                 activeColor: toRef(() => props.activeColor),
                 color: toRef(() => props.color),
@@ -138,13 +138,13 @@ export default defineComponent({
             return h(
                 props.tag as string,
                 {
-                    class: ['v-breadcrumbs', backgroundColorClasses.value, densityClasses.value, roundedClasses.value, props.class],
+                    class: ['kit-breadcrumbs', backgroundColorClasses.value, densityClasses.value, roundedClasses.value, props.class],
                     style: [backgroundColorStyles.value, props.style]
                 },
                 {
                     default: () => [
                         hasPrepend &&
-                            h('li', { key: 'prepend', class: 'v-breadcrumbs__prepend' }, [
+                            h('li', { key: 'prepend', class: 'kit-breadcrumbs__prepend' }, [
                                 !slots.prepend
                                     ? h(AppIcon, { key: 'prepend-icon', start: true, icon: props.icon })
                                     : h(
@@ -152,7 +152,7 @@ export default defineComponent({
                                           {
                                               key: 'prepend-defaults',
                                               disabled: !props.icon,
-                                              defaults: { VIcon: { icon: props.icon, start: true } }
+                                              defaults: { AppIcon: { icon: props.icon, start: true } }
                                           },
                                           slots.prepend
                                       )

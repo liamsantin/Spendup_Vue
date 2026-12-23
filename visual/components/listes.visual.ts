@@ -78,7 +78,7 @@ async function showCase(page: Page, id: string): Promise<Locator> {
 
 /** Onde de clic (v-ripple) terminée : l'élément est retiré à la fin de l'animation. */
 async function rippleDone(page: Page): Promise<void> {
-    await expect(page.locator('.v-ripple__animation')).toHaveCount(0);
+    await expect(page.locator('.kit-ripple__animation')).toHaveCount(0);
 }
 
 /** Survol, focus clavier, appui forcés sur `target`, capture de la scène du cas. */
@@ -112,17 +112,17 @@ async function snapListScrolled(page: Page, root: Locator, name: string): Promis
 }
 
 /**
- * Ouvre un v-select à puces par son chevron : un clic sur une puce ne l'ouvre pas (la puce arrête l'appui), et le
+ * Ouvre un AppSelectField à puces par son chevron : un clic sur une puce ne l'ouvre pas (la puce arrête l'appui), et le
  * centre du champ tombe sur une puce dès qu'il y en a une.
  */
 async function openByChevron(stage: Locator): Promise<void> {
-    await stage.locator('.v-select__menu-icon').click();
+    await stage.locator('.app-select-field__menu-icon').click();
 }
 
-const vSelectMenu = (page: Page) => page.locator('.v-select__content');
-const vAutocompleteMenu = (page: Page) => page.locator('.v-autocomplete__content');
+const vSelectMenu = (page: Page) => page.locator('.app-select-field__content');
+const vAutocompleteMenu = (page: Page) => page.locator('.app-autocomplete__content');
 const appSelectMenu = (page: Page) => page.locator('.app-select-menu');
-const dropdownMenu = (page: Page) => page.locator('.v-overlay__content:has(.app-dropdown-filter)');
+const dropdownMenu = (page: Page) => page.locator('.app-overlay__content:has(.app-dropdown-filter)');
 
 /**
  * Banc ouvert en démo (`sessionStorage` `spendup.demo`) : TierPicker, BankPicker et InstrumentPicker lisent la démo,
@@ -168,7 +168,7 @@ test.describe('Banc — listes', () => {
             await releaseInput();
         }
 
-        // v-select / v-autocomplete : survol (CSS) du champ ; le focus est une classe posée par JS (test suivant).
+        // AppSelectField / AppAutocomplete : survol (CSS) du champ ; le focus est une classe posée par JS (test suivant).
         for (const id of [
             'v-select--puces-vide',
             'v-select--puces-une',
@@ -179,11 +179,11 @@ test.describe('Banc — listes', () => {
             'v-autocomplete--vide',
             'v-autocomplete--valeur'
         ]) {
-            await snapForced(page, id, benchStage(page, id).locator('.v-field'), id, [['hover']]);
+            await snapForced(page, id, benchStage(page, id).locator('.kit-field'), id, [['hover']]);
         }
 
         // Croix d'une puce.
-        const chipClose = benchStage(page, 'v-select--puces-une').locator('.v-chip__close');
+        const chipClose = benchStage(page, 'v-select--puces-une').locator('.kit-chip__close');
         await snapForced(page, 'v-select--puces-une', chipClose, 'v-select--puces-une--croix', [
             ['hover'],
             ['focus', 'focus-visible'],
@@ -239,13 +239,13 @@ test.describe('Banc — listes', () => {
             'v-autocomplete--vide',
             'v-autocomplete--valeur'
         ]) {
-            // Le rôle combobox est aussi posé (sans nom) sur le cadre .v-field : le champ est l'input.
+            // Le rôle combobox est aussi posé (sans nom) sur le cadre .kit-field : le champ est l'input.
             const input = benchStage(page, id).locator('input[role="combobox"]');
             await input.focus();
-            await expect(benchStage(page, id).locator('.v-field--focused')).toHaveCount(1);
+            await expect(benchStage(page, id).locator('.kit-field--focused')).toHaveCount(1);
             await snapElement(benchStage(page, id), `${id}--focus`, { aria: false });
             await input.blur();
-            await expect(benchStage(page, id).locator('.v-field--focused')).toHaveCount(0);
+            await expect(benchStage(page, id).locator('.kit-field--focused')).toHaveCount(0);
         }
 
         // AppSelect : le focus ouvre la liste ; Échap la ferme et laisse le focus dans le champ.
@@ -260,13 +260,13 @@ test.describe('Banc — listes', () => {
         }
     });
 
-    test('v-select (impôts) : listes ouvertes, survol, choix, liste longue', async ({ page }) => {
+    test('AppSelectField (impôts) : listes ouvertes, survol, choix, liste longue', async ({ page }) => {
         await openForMenus(page);
         const menu = vSelectMenu(page);
 
         // Sans valeur : liste visible, puis un élément survolé.
         let stage = await showCase(page, 'v-select--libelle-vide');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(menu.getByRole('option')).toHaveCount(3);
         await snap(page, 'v-select--libelle-vide--ouvert');
         await menu.getByRole('option').nth(1).hover();
@@ -275,7 +275,7 @@ test.describe('Banc — listes', () => {
 
         // Avec valeur : élément choisi en surbrillance.
         stage = await showCase(page, 'v-select--libelle-valeur');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(menu.getByRole('option', { selected: true })).toBeVisible();
         await snap(page, 'v-select--libelle-valeur--ouvert');
         await closeWithEscape(page, menu);
@@ -283,7 +283,7 @@ test.describe('Banc — listes', () => {
         // Libellé externe, effaçable.
         for (const id of ['v-select--sans-libelle', 'v-select--effacable-vide', 'v-select--effacable-valeur']) {
             stage = await showCase(page, id);
-            await stage.locator('.v-field').click();
+            await stage.locator('.kit-field').click();
             await expect(menu).toBeVisible();
             await snap(page, `${id}--ouvert`);
             await closeWithEscape(page, menu);
@@ -291,7 +291,7 @@ test.describe('Banc — listes', () => {
 
         // Après un choix : la liste se ferme, la valeur s'affiche (scène seule).
         stage = await showCase(page, 'v-select--libelle-vide');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await menu.getByRole('option').nth(2).click();
         await expect(menu).toHaveCount(0);
         await rippleDone(page);
@@ -300,14 +300,14 @@ test.describe('Banc — listes', () => {
 
         // Liste longue : ouverte sur l'élément choisi, puis parcourue écran par écran.
         stage = await showCase(page, 'v-select--liste-longue');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(menu.getByRole('option', { selected: true })).toBeVisible();
         await snap(page, 'v-select--liste-longue--ouvert');
         await snapListScrolled(page, menu, 'v-select--liste-longue--parcours');
         await closeWithEscape(page, menu);
     });
 
-    test('v-select (puces) : listes ouvertes, cases cochées, choix multiple @mobile', async ({ page }) => {
+    test('AppSelectField (puces) : listes ouvertes, cases cochées, choix multiple @mobile', async ({ page }) => {
         await openForMenus(page);
         const menu = vSelectMenu(page);
 
@@ -327,13 +327,13 @@ test.describe('Banc — listes', () => {
         stage = await showCase(page, 'v-select--puces-une');
         await openByChevron(stage);
         await menu.getByRole('option', { name: 'Compte joint' }).click();
-        await expect(stage.locator('.v-chip')).toHaveCount(2);
+        await expect(stage.locator('.kit-chip')).toHaveCount(2);
         await rippleDone(page);
         await snap(page, 'v-select--puces-une--ouvert--choix');
         await closeWithEscape(page, menu);
     });
 
-    test('v-autocomplete : liste, filtre, aucun résultat, chargement @mobile', async ({ page }) => {
+    test('AppAutocomplete : liste, filtre, aucun résultat, chargement @mobile', async ({ page }) => {
         await openForMenus(page);
         const menu = vAutocompleteMenu(page);
         // Chevrons SVG des AppSelect voisins (hors sujet), posés à y fractionnaire (426,0625 px) : leur anticrénelage
@@ -341,7 +341,7 @@ test.describe('Banc — listes', () => {
         const mask = [page.locator('[data-bench^="app-select"] .app-select__chevron')];
 
         let stage = await showCase(page, 'v-autocomplete--vide');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(menu.getByRole('option').first()).toBeVisible();
         await snap(page, 'v-autocomplete--vide--ouvert', { mask });
 
@@ -356,19 +356,19 @@ test.describe('Banc — listes', () => {
         await closeWithEscape(page, menu);
 
         stage = await showCase(page, 'v-autocomplete--valeur');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(menu.getByRole('option', { selected: true })).toBeVisible();
         await snap(page, 'v-autocomplete--valeur--ouvert', { mask });
         await closeWithEscape(page, menu);
 
         stage = await showCase(page, 'v-autocomplete--chargement');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(menu.getByRole('option', { selected: true })).toBeVisible();
         await snap(page, 'v-autocomplete--chargement--ouvert', { mask });
         await closeWithEscape(page, menu);
 
         stage = await showCase(page, 'v-autocomplete--erreur-chargement');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(menu.getByText('Impossible de charger la liste des pays.')).toBeVisible();
         await snap(page, 'v-autocomplete--erreur-chargement--ouvert', { mask });
         await closeWithEscape(page, menu);
@@ -505,7 +505,7 @@ test.describe('Banc — listes', () => {
         await openForMenus(page, { theme: 'DARK_BLUE_THEME' });
 
         let stage = await showCase(page, 'v-select--libelle-valeur');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(vSelectMenu(page).getByRole('option', { selected: true })).toBeVisible();
         await snap(page, 'v-select--libelle-valeur--ouvert--sombre', { aria: false });
         await closeWithEscape(page, vSelectMenu(page));
@@ -517,7 +517,7 @@ test.describe('Banc — listes', () => {
         await closeWithEscape(page, vSelectMenu(page));
 
         stage = await showCase(page, 'v-autocomplete--valeur');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(vAutocompleteMenu(page).getByRole('option', { selected: true })).toBeVisible();
         await snap(page, 'v-autocomplete--valeur--ouvert--sombre', { aria: false });
         await closeWithEscape(page, vAutocompleteMenu(page));
@@ -627,7 +627,7 @@ test.describe('Banc — listes', () => {
         await closeWithEscape(page, menu);
     });
 
-    test('modale (AppModalBase) : listes ouvertes au-dessus de la v-dialog @mobile', async ({ page }) => {
+    test('modale (AppModalBase) : listes ouvertes au-dessus de la AppDialog @mobile', async ({ page }) => {
         await openForMenusInDemo(page);
         const stage = await showCase(page, 'modale--listes');
         await stage.getByRole('button').click();
@@ -635,7 +635,7 @@ test.describe('Banc — listes', () => {
         await expect(dialog).toBeVisible();
         await snap(page, 'modale--listes--ouverte');
 
-        await dialog.locator('.v-select__menu-icon').click();
+        await dialog.locator('.app-select-field__menu-icon').click();
         await expect(vSelectMenu(page).getByRole('option')).toHaveCount(5);
         await snap(page, 'modale--listes--v-select');
         await closeWithEscape(page, vSelectMenu(page));

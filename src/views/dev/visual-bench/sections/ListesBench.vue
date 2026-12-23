@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Banc visuel — listes : v-select, v-autocomplete, AppSelect, AppDropdownFilter, AppChoiceList, AppBoardSearch,
+ * Banc visuel — listes : AppSelectField, AppAutocomplete, AppSelect, AppDropdownFilter, AppChoiceList, AppBoardSearch,
  * sélecteurs à recherche serveur (TierPicker, BankPicker, InstrumentPicker) et listes dans une vraie modale (AppModalBase).
  * Mêmes props, classes et enveloppes que dans l'application (`.su-page`, `.su-field`, `.tax-form__*`, AppBoard…).
  * Chaque cas interactif affiche sa valeur et le journal des événements émis (`benchOutput` dans les tests).
@@ -371,7 +371,7 @@ function onSearchClear(id: BoardSearchId) {
     note(id, 'clear');
 }
 
-/* ── listes dans une vraie modale (ContractFormModal : AppModalBase, v-dialog persistante) ── */
+/* ── listes dans une vraie modale (ContractFormModal : AppModalBase, AppDialog persistante) ── */
 
 function setModalOpen(value: boolean) {
     m['modale--listes'].ouverte = value;
@@ -380,7 +380,7 @@ function setModalOpen(value: boolean) {
 </script>
 
 <template>
-    <!-- ── v-select : multiple + puces (CalendarSourcesSettings, ContractFormModal) ── -->
+    <!-- ── AppSelectField : multiple + puces (CalendarSourcesSettings, ContractFormModal) ── -->
     <BenchCase id="v-select--puces-vide" :width="272" :value="out('v-select--puces-vide')">
         <div class="su-page su-page--embedded">
             <div class="su-field">
@@ -482,7 +482,7 @@ function setModalOpen(value: boolean) {
         </div>
     </BenchCase>
 
-    <!-- ── v-select : simple (impôts) ── -->
+    <!-- ── AppSelectField : simple (impôts) ── -->
     <BenchCase id="v-select--libelle-vide" :width="400" :value="out('v-select--libelle-vide')">
         <div class="su-page su-page--embedded">
             <div class="tax-form__field">
@@ -590,7 +590,7 @@ function setModalOpen(value: boolean) {
         </div>
     </BenchCase>
 
-    <!-- ── v-autocomplete : pays (AccountPersonalCard) ── -->
+    <!-- ── AppAutocomplete : pays (AccountPersonalCard) ── -->
     <BenchCase id="v-autocomplete--vide" :width="272" :value="out('v-autocomplete--vide')">
         <div class="su-page su-page--embedded">
             <div class="su-field">
@@ -1361,7 +1361,7 @@ function setModalOpen(value: boolean) {
         </div>
     </BenchCase>
 
-    <!-- ── listes dans une vraie modale (AppModalBase → v-dialog persistante, plein écran sur téléphone) ── -->
+    <!-- ── listes dans une vraie modale (AppModalBase → AppDialog persistante, plein écran sur téléphone) ── -->
     <BenchCase id="modale--listes" :width="272" :value="out('modale--listes')">
         <button type="button" class="su-btn su-btn--ink" @click="setModalOpen(true)">{{ t('contractsPage.form.createTitle') }}</button>
         <AppModalBase

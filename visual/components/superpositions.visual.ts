@@ -17,9 +17,9 @@ import {
 } from '../support/bench';
 
 /**
- * Galerie des superpositions : v-menu (chaque couple position / décalage de l'application, voile, bords de l'écran,
- * placement après défilement), v-tooltip, AppModalBase / AppModalTabs / AppConfirmationModal (v-dialog), surcouches
- * empilées, v-bottom-sheet, v-overlay contenu. Les surcouches sont téléportées dans body : états ouverts capturés
+ * Galerie des superpositions : AppMenu (chaque couple position / décalage de l'application, voile, bords de l'écran,
+ * placement après défilement), AppTooltip, AppModalBase / AppModalTabs / AppConfirmationModal (AppDialog), surcouches
+ * empilées, AppBottomSheet, AppOverlay contenu. Les surcouches sont téléportées dans body : états ouverts capturés
  * sur la page entière (`snap`). Tests `@mobile` : rendus aussi à 320 px (plein écran, panneau du bas, voile léger).
  */
 
@@ -53,14 +53,14 @@ const ALL_FORCED: ForcedState[][] = [['hover'], ['focus', 'focus-visible'], ['ac
 
 /** Activateur principal d'un cas de menu. */
 function menuTrigger(page: Page, id: string): Locator {
-    return benchStage(page, id).locator('[aria-controls^="v-menu-"]').first();
+    return benchStage(page, id).locator('[aria-controls^="app-menu-"]').first();
 }
 
-/** Contenu du menu commandé par `trigger` (aria-controls → racine `.v-overlay` téléportée). */
+/** Contenu du menu commandé par `trigger` (aria-controls → racine `.app-overlay` téléportée). */
 async function menuContent(trigger: Locator): Promise<Locator> {
     const controls = await trigger.getAttribute('aria-controls');
-    expect(controls, 'aria-controls').toMatch(/^v-menu-/);
-    return trigger.page().locator(`[id="${controls}"] > .v-overlay__content`);
+    expect(controls, 'aria-controls').toMatch(/^app-menu-/);
+    return trigger.page().locator(`[id="${controls}"] > .app-overlay__content`);
 }
 
 async function openMenu(trigger: Locator): Promise<Locator> {
@@ -81,13 +81,13 @@ async function closeWithEscape(page: Page, overlay: Locator): Promise<void> {
  * varier le fond de page capturé derrière le voile.
  */
 async function dialogsGone(page: Page): Promise<void> {
-    await expect(page.locator('.v-dialog')).toHaveCount(0);
+    await expect(page.locator('.app-dialog')).toHaveCount(0);
     await settle(page);
 }
 
 /** Boîte de dialogue active la plus haute (modale, confirmation, panneau du bas). */
 function topDialog(page: Page): Locator {
-    return page.locator('.v-dialog.v-overlay--active > .v-overlay__content').last();
+    return page.locator('.app-dialog.app-overlay--active > .app-overlay__content').last();
 }
 
 async function openDialog(page: Page, id: string, button?: string): Promise<Locator> {
@@ -113,7 +113,7 @@ function box(locator: Locator): Promise<{ top: number; right: number; bottom: nu
 const MENU_CASES: ReadonlyArray<{ id: string; hover?: string }> = [
     { id: 'menu--actions-ligne', hover: '.su-menu-item' },
     { id: 'menu--actions-decalage-8', hover: '.su-menu-item' },
-    { id: 'menu--liste-compacte', hover: '.v-list-item:not(.v-list-item--disabled)' },
+    { id: 'menu--liste-compacte', hover: '.app-list-item:not(.app-list-item--disabled)' },
     { id: 'menu--creation-voile' },
     { id: 'menu--creation-voile-compact' },
     { id: 'menu--recherche' },
@@ -263,7 +263,7 @@ test.describe('Banc — superpositions', () => {
         let stage = await showCase(page, 'infobulle--bouton-inactif');
         for (const [index, name] of ['archiver', 'supprimer'].entries()) {
             await stage.getByRole('button').nth(index).hover();
-            const tip = page.locator('.v-tooltip.v-overlay--active > .v-overlay__content');
+            const tip = page.locator('.app-tooltip.app-overlay--active > .app-overlay__content');
             await expect(tip).toBeVisible();
             await snap(page, `infobulle--bouton-inactif--${name}`);
             await page.mouse.move(0, 0);
@@ -272,7 +272,7 @@ test.describe('Banc — superpositions', () => {
 
         stage = await showCase(page, 'infobulle--aide');
         await stage.getByRole('button').hover();
-        const tip = page.locator('.v-tooltip.v-overlay--active > .v-overlay__content');
+        const tip = page.locator('.app-tooltip.app-overlay--active > .app-overlay__content');
         await expect(tip).toBeVisible();
         await snap(page, 'infobulle--aide--survol');
         // interactive : la souris passe sur l'infobulle sans la fermer.
@@ -333,7 +333,7 @@ test.describe('Banc — superpositions', () => {
     test('surcouches empilées : menu dans une modale, confirmation par-dessus @mobile', async ({ page }) => {
         await openForOverlays(page);
         const dialog = await openDialog(page, 'modale--empilees');
-        const menu = await openMenu(dialog.locator('[aria-controls^="v-menu-"]'));
+        const menu = await openMenu(dialog.locator('[aria-controls^="app-menu-"]'));
         await snap(page, 'modale--empilees--menu');
         await menu.getByRole('button', { name: 'Supprimer' }).click();
         await expect(menu).toBeHidden();
@@ -348,7 +348,7 @@ test.describe('Banc — superpositions', () => {
         await openForOverlays(page);
         const loose = await openDialog(page, 'modale--empilees-non-persistantes');
         await loose.locator('.tax-help__btn').hover();
-        const tip = page.locator('.v-tooltip.v-overlay--active > .v-overlay__content');
+        const tip = page.locator('.app-tooltip.app-overlay--active > .app-overlay__content');
         await expect(tip).toBeVisible();
         await snap(page, 'modale--empilees-non-persistantes--aide', { aria: false });
         await page.mouse.move(0, 0);
@@ -446,7 +446,7 @@ test.describe('Banc — superpositions', () => {
         await openForOverlays(page);
         const stage = await showCase(page, 'surcouche--connexion');
         await stage.getByRole('button', { name: 'Simuler la connexion' }).click();
-        await expect(stage.locator('.v-overlay--active')).toBeVisible();
+        await expect(stage.locator('.app-overlay--active')).toBeVisible();
         await page.mouse.move(0, 0);
         await snapElement(stage, 'surcouche--connexion--active');
     });
@@ -461,7 +461,7 @@ test.describe('Banc — superpositions', () => {
         }
         let stage = await showCase(page, 'infobulle--aide');
         await stage.getByRole('button').hover();
-        await expect(page.locator('.v-tooltip.v-overlay--active > .v-overlay__content')).toBeVisible();
+        await expect(page.locator('.app-tooltip.app-overlay--active > .app-overlay__content')).toBeVisible();
         await snap(page, 'infobulle--aide--survol--sombre', { aria: false });
         await page.mouse.move(0, 0);
 
@@ -479,7 +479,7 @@ test.describe('Banc — superpositions', () => {
 
         stage = await showCase(page, 'surcouche--connexion');
         await stage.getByRole('button', { name: 'Simuler la connexion' }).click();
-        await expect(stage.locator('.v-overlay--active')).toBeVisible();
+        await expect(stage.locator('.app-overlay--active')).toBeVisible();
         await page.mouse.move(0, 0);
         await snapElement(stage, 'surcouche--connexion--active--sombre', { aria: false });
     });

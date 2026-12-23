@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Icône (`v-icon`), maison : reprise de `VIcon` de Vuetify 3.12.8 (licence MIT), même
- * balise `<i>`, mêmes classes et même SVG. Usages : docs/components/composants-maison.md.
+ * Icône (`app-icon`), maison : reprise de `VIcon` de Vuetify 3.12.8 (licence MIT), même
+ * balise `<i>`, même SVG. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/icon.css';
 import { defineComponent, h, shallowRef, Text, type PropType } from 'vue';
@@ -26,11 +26,11 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { attrs, slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VIcon');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppIcon');
         const slotIcon = shallowRef<string>();
         const { themeClasses } = useTheme();
         const { iconData } = useIcon(() => (slotIcon.value || props.icon) as IconValue | undefined);
-        const { sizeClasses } = useSize(props, 'v-icon');
+        const { sizeClasses } = useSize(props, 'app-icon');
         const { textColorClasses, textColorStyles } = useTextColor(() => props.color);
         provideSubDefaults();
         return () => {
@@ -47,21 +47,21 @@ export default defineComponent({
                     tag: props.tag,
                     icon: iconData.value.icon,
                     class: [
-                        'v-icon',
+                        'app-icon',
                         'notranslate',
                         themeClasses.value,
                         sizeClasses.value,
                         textColorClasses.value,
                         {
-                            'v-icon--clickable': hasClick,
-                            'v-icon--disabled': props.disabled,
-                            'v-icon--start': props.start,
-                            'v-icon--end': props.end
+                            'app-icon--clickable': hasClick,
+                            'app-icon--disabled': props.disabled,
+                            'app-icon--start': props.start,
+                            'app-icon--end': props.end
                         },
                         props.class
                     ],
                     style: [
-                        { '--v-icon-opacity': props.opacity },
+                        { '--app-icon-opacity': props.opacity },
                         !sizeClasses.value
                             ? { fontSize: convertToUnit(props.size), height: convertToUnit(props.size), width: convertToUnit(props.size) }
                             : undefined,

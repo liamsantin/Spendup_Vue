@@ -66,32 +66,32 @@ function blockScroll({ root, target, contentEl }: ScrollData, contained: boolean
     const stopAt = contained ? offsetParent : undefined;
     const targetEl = getTargetEl(target.value, contentEl.value);
     const scrollElements = [...new Set([...getScrollParents(targetEl, stopAt), ...getScrollParents(contentEl.value, stopAt)])].filter(
-        (el) => !el.classList.contains('v-overlay-scroll-blocked')
+        (el) => !el.classList.contains('app-overlay-scroll-blocked')
     );
     const scrollbarWidth = window.innerWidth - document.documentElement.offsetWidth;
     const isPageScrollable = hasScrollbar(offsetParent || document.documentElement);
-    if (isPageScrollable) root.value?.classList.add('v-overlay--scroll-blocked');
+    if (isPageScrollable) root.value?.classList.add('app-overlay--scroll-blocked');
     scrollElements.forEach((el) => {
-        el.style.setProperty('--v-body-scroll-x', convertToUnit(-el.scrollLeft)!);
-        el.style.setProperty('--v-body-scroll-y', convertToUnit(-el.scrollTop)!);
-        if (el !== document.documentElement) el.style.setProperty('--v-scrollbar-offset', convertToUnit(scrollbarWidth)!);
-        el.classList.add('v-overlay-scroll-blocked');
+        el.style.setProperty('--app-body-scroll-x', convertToUnit(-el.scrollLeft)!);
+        el.style.setProperty('--app-body-scroll-y', convertToUnit(-el.scrollTop)!);
+        if (el !== document.documentElement) el.style.setProperty('--app-scrollbar-offset', convertToUnit(scrollbarWidth)!);
+        el.classList.add('app-overlay-scroll-blocked');
     });
     onScopeDispose(() => {
         scrollElements.forEach((el) => {
-            const x = parseFloat(el.style.getPropertyValue('--v-body-scroll-x'));
-            const y = parseFloat(el.style.getPropertyValue('--v-body-scroll-y'));
+            const x = parseFloat(el.style.getPropertyValue('--app-body-scroll-x'));
+            const y = parseFloat(el.style.getPropertyValue('--app-body-scroll-y'));
             const scrollBehavior = el.style.scrollBehavior;
             el.style.scrollBehavior = 'auto';
-            el.style.removeProperty('--v-body-scroll-x');
-            el.style.removeProperty('--v-body-scroll-y');
-            el.style.removeProperty('--v-scrollbar-offset');
-            el.classList.remove('v-overlay-scroll-blocked');
+            el.style.removeProperty('--app-body-scroll-x');
+            el.style.removeProperty('--app-body-scroll-y');
+            el.style.removeProperty('--app-scrollbar-offset');
+            el.classList.remove('app-overlay-scroll-blocked');
             el.scrollLeft = -x;
             el.scrollTop = -y;
             el.style.scrollBehavior = scrollBehavior;
         });
-        if (isPageScrollable) root.value?.classList.remove('v-overlay--scroll-blocked');
+        if (isPageScrollable) root.value?.classList.remove('app-overlay--scroll-blocked');
     });
 }
 

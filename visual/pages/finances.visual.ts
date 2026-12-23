@@ -341,7 +341,7 @@ async function closeFilter(page: Page): Promise<void> {
     await expect(page.getByRole('button', { name: 'Réinitialiser', exact: true })).toBeHidden();
 }
 
-/** Ouvre un menu (v-menu), attend que son déclencheur l'annonce ouvert et renvoie le menu (`aria-owns`). */
+/** Ouvre un menu (AppMenu), attend que son déclencheur l'annonce ouvert et renvoie le menu (`aria-owns`). */
 async function openMenu(trigger: Locator): Promise<Locator> {
     await trigger.click();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
@@ -357,7 +357,7 @@ async function closeMenu(page: Page, trigger: Locator): Promise<void> {
 }
 
 /**
- * Choisit une entrée de menu (v-menu refermé au clic sur son contenu). Écrit quand l'horloge du banc figeait
+ * Choisit une entrée de menu (AppMenu refermé au clic sur son contenu). Écrit quand l'horloge du banc figeait
  * Date.now() : Vue n'exécutait que le premier gestionnaire d'un événement, un vrai clic déclenchait l'entrée
  * mais pas la fermeture du menu, resté ouvert derrière la modale qu'elle ouvre. Le clic est émis avec un
  * horodatage Vue (`_vts`) postérieur à tous les gestionnaires attachés : l'entrée et le menu réagissent comme
@@ -458,7 +458,7 @@ test.describe('Comptes', () => {
         const banks = page.getByRole('listbox', { name: 'Banque' });
         await openListWellPlaced(page, dialog, bank, async () => {
             await bank.click();
-            return { menu: page.locator('.v-overlay__content').filter({ has: banks }), list: banks };
+            return { menu: page.locator('.app-overlay__content').filter({ has: banks }), list: banks };
         });
         await shot(page, 'comptes--creation--banque');
         await page.keyboard.press('Escape');

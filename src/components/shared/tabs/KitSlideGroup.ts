@@ -12,7 +12,7 @@ import { focusableChildren } from '@/components/shared/list/listContext';
 import { slideGroupProps } from './slideGroupProps';
 
 /**
- * Rangée défilante (`v-slide-group`) des onglets, maison : reprise de `VSlideGroup` de
+ * Rangée défilante (`kit-slide-group`) des onglets, maison : reprise de `VSlideGroup` de
  * Vuetify 3.12.8 (licence MIT) : flèches quand la rangée déborde, élément choisi amené à l'écran, parcours aux flèches
  * du clavier (Début et Fin compris).
  */
@@ -23,9 +23,9 @@ export default defineComponent({
     props: { ...slideGroupProps, ...asProp },
     emits: ['update:modelValue'],
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VSlideGroup');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitSlideGroup');
         const { isRtl } = useRtl();
-        const { displayClasses, mobile } = useDisplay(props, 'v-slide-group');
+        const { displayClasses, mobile } = useDisplay(props, 'kit-slide-group');
         const group = useGroup(props, props.symbol);
         const isOverflowing = shallowRef(false);
         const scrollOffset = shallowRef(0);
@@ -198,7 +198,7 @@ export default defineComponent({
                 'div',
                 {
                     key: location,
-                    class: [`v-slide-group__${location}`, { [`v-slide-group__${location}--disabled`]: !isEnabled }],
+                    class: [`kit-slide-group__${location}`, { [`kit-slide-group__${location}--disabled`]: !isEnabled }],
                     onMousedown: onFocusAffixes,
                     onClick: () => isEnabled && scrollTo(location)
                 },
@@ -215,11 +215,11 @@ export default defineComponent({
                 props.tag as string,
                 {
                     class: [
-                        'v-slide-group',
+                        'kit-slide-group',
                         {
-                            'v-slide-group--vertical': !isHorizontal.value,
-                            'v-slide-group--has-affixes': hasAffixes.value,
-                            'v-slide-group--is-overflowing': isOverflowing.value
+                            'kit-slide-group--vertical': !isHorizontal.value,
+                            'kit-slide-group--has-affixes': hasAffixes.value,
+                            'kit-slide-group--is-overflowing': isOverflowing.value
                         },
                         displayClasses.value,
                         props.class
@@ -233,13 +233,13 @@ export default defineComponent({
                         hasAffixes.value && arrow('prev', hasPrev.value),
                         h(
                             'div',
-                            { key: 'container', ref: containerRef, class: ['v-slide-group__container', props.contentClass], onScroll },
+                            { key: 'container', ref: containerRef, class: ['kit-slide-group__container', props.contentClass], onScroll },
                             [
                                 h(
                                     'div',
                                     {
                                         ref: contentRef,
-                                        class: 'v-slide-group__content',
+                                        class: 'kit-slide-group__content',
                                         onFocusin,
                                         onFocusout: () => (isFocused.value = false),
                                         onKeydown

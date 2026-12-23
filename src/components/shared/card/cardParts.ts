@@ -8,7 +8,7 @@ import { componentProps, densityProps } from '@/components/shared/kit/styling';
 
 /**
  * Parties de la carte maison : reprise de `VCardItem`, `VCardTitle`, `VCardSubtitle`,
- * `VCardText` et `VCardActions` de Vuetify 3.12.8 (licence MIT). Styles : `VCard.css`, chargé par `AppCard`.
+ * `VCardText` et `VCardActions` de Vuetify 3.12.8 (licence MIT). Styles : `card.css`, chargé par `AppCard`.
  */
 
 const tagProp = (tag = 'div') => ({ tag: { type: [String, Object, Function] as PropType<string | object>, default: tag } });
@@ -17,9 +17,9 @@ export const KitCardTitle = defineComponent({
     name: 'KitCardTitle',
     props: { ...tagProp(), ...componentProps, ...asProp },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VCardTitle');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitCardTitle');
         provideSubDefaults();
-        return () => h(props.tag as string, { class: ['v-card-title', props.class], style: props.style }, slots.default?.());
+        return () => h(props.tag as string, { class: ['app-card-title', props.class], style: props.style }, slots.default?.());
     }
 });
 
@@ -27,12 +27,12 @@ export const KitCardSubtitle = defineComponent({
     name: 'KitCardSubtitle',
     props: { opacity: [Number, String], ...componentProps, ...tagProp(), ...asProp },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VCardSubtitle');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitCardSubtitle');
         provideSubDefaults();
         return () =>
             h(
                 props.tag as string,
-                { class: ['v-card-subtitle', props.class], style: [{ '--v-card-subtitle-opacity': props.opacity }, props.style] },
+                { class: ['app-card-subtitle', props.class], style: [{ '--app-card-subtitle-opacity': props.opacity }, props.style] },
                 slots
             );
     }
@@ -44,12 +44,12 @@ export const defineCardText = (name: string) =>
         name,
         props: { opacity: [Number, String], ...componentProps, ...tagProp(), ...asProp },
         setup(rawProps, { slots }) {
-            const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VCardText');
+            const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppCardText');
             provideSubDefaults();
             return () =>
                 h(
                     props.tag as string,
-                    { class: ['v-card-text', props.class], style: [{ '--v-card-text-opacity': props.opacity }, props.style] },
+                    { class: ['app-card-text', props.class], style: [{ '--app-card-text-opacity': props.opacity }, props.style] },
                     slots
                 );
         }
@@ -61,10 +61,10 @@ export const KitCardActions = defineComponent({
     name: 'KitCardActions',
     props: { ...componentProps, ...tagProp(), ...asProp },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VCardActions');
-        provideDefaults({ VBtn: { slim: true, variant: 'text' } });
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitCardActions');
+        provideDefaults({ AppButton: { slim: true, variant: 'text' } });
         provideSubDefaults();
-        return () => h(props.tag as string, { class: ['v-card-actions', props.class], style: props.style }, slots);
+        return () => h(props.tag as string, { class: ['app-card-actions', props.class], style: props.style }, slots);
     }
 });
 
@@ -83,7 +83,7 @@ export const KitCardItem = defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VCardItem');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitCardItem');
         provideSubDefaults();
         return () => {
             const hasPrependMedia = !!(props.prependAvatar || props.prependIcon);
@@ -94,11 +94,11 @@ export const KitCardItem = defineComponent({
             const hasSubtitle = !!(props.subtitle != null || slots.subtitle);
             return h(
                 props.tag as string,
-                { class: ['v-card-item', props.class], style: props.style },
+                { class: ['app-card-item', props.class], style: props.style },
                 {
                     default: () => [
                         hasPrepend &&
-                            h('div', { key: 'prepend', class: 'v-card-item__prepend' }, [
+                            h('div', { key: 'prepend', class: 'app-card-item__prepend' }, [
                                 !slots.prepend
                                     ? h(Fragment, null, [
                                           props.prependAvatar &&
@@ -112,14 +112,14 @@ export const KitCardItem = defineComponent({
                                               key: 'prepend-defaults',
                                               disabled: !hasPrependMedia,
                                               defaults: {
-                                                  VAvatar: { density: props.density, image: props.prependAvatar },
-                                                  VIcon: { density: props.density, icon: props.prependIcon }
+                                                  AppAvatar: { density: props.density, image: props.prependAvatar },
+                                                  AppIcon: { density: props.density, icon: props.prependIcon }
                                               }
                                           },
                                           slots.prepend
                                       )
                             ]),
-                        h('div', { class: 'v-card-item__content' }, [
+                        h('div', { class: 'app-card-item__content' }, [
                             hasTitle &&
                                 h(KitCardTitle, { key: 'title' }, { default: () => [slots.title?.() ?? toDisplayString(props.title)] }),
                             hasSubtitle &&
@@ -131,7 +131,7 @@ export const KitCardItem = defineComponent({
                             slots.default?.()
                         ]),
                         hasAppend &&
-                            h('div', { key: 'append', class: 'v-card-item__append' }, [
+                            h('div', { key: 'append', class: 'app-card-item__append' }, [
                                 !slots.append
                                     ? h(Fragment, null, [
                                           props.appendIcon &&
@@ -145,8 +145,8 @@ export const KitCardItem = defineComponent({
                                               key: 'append-defaults',
                                               disabled: !hasAppendMedia,
                                               defaults: {
-                                                  VAvatar: { density: props.density, image: props.appendAvatar },
-                                                  VIcon: { density: props.density, icon: props.appendIcon }
+                                                  AppAvatar: { density: props.density, image: props.appendAvatar },
+                                                  AppIcon: { density: props.density, icon: props.appendIcon }
                                               }
                                           },
                                           slots.append

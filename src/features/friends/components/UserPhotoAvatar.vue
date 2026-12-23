@@ -10,7 +10,7 @@ const props = defineProps<{
     userPublicId?: string | null;
     fallbackLabel?: string;
     size?: number | string;
-    /** Passe `start` au `v-avatar` (ex. dans un AppChip). */
+    /** Passe `start` au `app-avatar` (ex. dans un AppChip). */
     start?: boolean;
 }>();
 

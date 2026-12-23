@@ -84,7 +84,7 @@ const { t } = useI18n();
 }
 
 /* en sombre l'ombre se voit à peine : un filet fin délimite la carte */
-[class*='v-theme--DARK_'] .bar {
+[class*='app-theme--DARK_'] .bar {
     border: 1px solid var(--line);
 }
 

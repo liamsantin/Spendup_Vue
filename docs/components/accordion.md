@@ -11,7 +11,7 @@ import AppAccordion from '@/components/shared/accordion/AppAccordion.vue';
 
 ## Style Spend.Up
 
-Rangée sur filets 1 px (sans fond ni bordure colorée), titre 700, chevron trait animé, ouverture en `grid-template-rows` (pas de `v-expansion-panels`).
+Rangée sur filets 1 px (sans fond ni bordure colorée), titre 700, chevron trait animé, ouverture en `grid-template-rows`.
 
 ```vue
 <AppAccordion v-model="open" title="Synthèse" subtitle="Détails optionnels">

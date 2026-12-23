@@ -358,7 +358,7 @@
 }
 
 /* Composants partagés dans une page : cartes à plat, listes nues */
-.su-page .v-card {
+.su-page .app-card {
     background: transparent !important;
     border: 0 !important;
     border-top: 1px solid var(--line) !important;
@@ -367,29 +367,29 @@
     border-radius: 0 !important;
 }
 
-.su-page .v-card-item .text-h4,
-.su-page .v-card-item .text-h5,
-.su-page .v-card-item .text-h6 {
+.su-page .app-card-item .text-h4,
+.su-page .app-card-item .text-h5,
+.su-page .app-card-item .text-h6 {
     font-family: var(--font-heading);
     letter-spacing: -0.025em;
     color: var(--ink);
 }
 
-.su-page .v-list {
+.su-page .app-list {
     background: transparent !important;
 }
 
-.su-page .v-list-item {
+.su-page .app-list-item {
     border-radius: 0 !important;
     margin: 0;
     border-top: 1px solid var(--line);
 }
 
-.su-page .v-list-item:hover {
+.su-page .app-list-item:hover {
     background: var(--soft) !important;
 }
 
-.su-hero__actions .v-btn {
+.su-hero__actions .app-button {
     text-transform: none !important;
     letter-spacing: 0;
     font-weight: 700;

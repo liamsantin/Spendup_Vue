@@ -4,7 +4,7 @@ import { componentProps, dimensionProps, useDimension } from '@/components/share
 
 /**
  * Boîte à proportions interne de l'image maison : reprise de `VResponsive` de Vuetify
- * 3.12.8 (licence MIT). Styles : `VResponsive.css`, chargé par `AppImage`.
+ * 3.12.8 (licence MIT). Styles : `responsive.css`, chargé par `AppImage`.
  */
 
 export const responsiveProps = {
@@ -15,14 +15,14 @@ export const responsiveProps = {
     ...dimensionProps
 };
 
-/** Props propres à la boîte (sans `class` ni `style`), comme `VResponsive.filterProps`. */
+/** Props propres à la boîte (sans `class` ni `style`). */
 export const RESPONSIVE_PROP_KEYS = Object.keys(responsiveProps).filter((key) => key !== 'class' && key !== 'style');
 
 export default defineComponent({
     name: 'KitResponsive',
     props: { ...responsiveProps, ...asProp },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VResponsive');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitResponsive');
         const aspectStyles = computed(() => {
             const ratio = Number(props.aspectRatio);
             return ratio ? { paddingBottom: String((1 / ratio) * 100) + '%' } : undefined;
@@ -33,13 +33,13 @@ export default defineComponent({
             h(
                 'div',
                 {
-                    class: ['v-responsive', { 'v-responsive--inline': props.inline }, props.class],
+                    class: ['kit-responsive', { 'kit-responsive--inline': props.inline }, props.class],
                     style: [dimensionStyles.value, props.style]
                 },
                 [
-                    h('div', { class: 'v-responsive__sizer', style: aspectStyles.value }),
+                    h('div', { class: 'kit-responsive__sizer', style: aspectStyles.value }),
                     slots.additional?.(),
-                    slots.default && h('div', { class: ['v-responsive__content', props.contentClass] }, [slots.default()])
+                    slots.default && h('div', { class: ['kit-responsive__content', props.contentClass] }, [slots.default()])
                 ]
             );
     }

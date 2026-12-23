@@ -61,7 +61,7 @@ describe('moteur de thèmes : calculs de couleur', () => {
         expect(Object.keys(resolved)).toEqual(['light', 'dark', ...Object.keys(APP_THEMES)]);
         expect(resolved.BLUE_THEME.colors['on-primary']).toBe('#fff');
         expect(resolved.DARK_BLUE_THEME.dark).toBe(true);
-        expect(themeClassName('DARK_AQUA_THEME')).toBe('v-theme--DARK_AQUA_THEME');
+        expect(themeClassName('DARK_AQUA_THEME')).toBe('app-theme--DARK_AQUA_THEME');
     });
 });
 
@@ -82,11 +82,11 @@ describe('moteur de thèmes : feuille injectée et thème courant', () => {
         const settings = useAppSettingsStore();
         settings.SET_THEME(DEFAULT_THEME);
         const theme = useAppTheme();
-        expect(theme.themeClass.value).toBe('v-theme--BLUE_THEME');
+        expect(theme.themeClass.value).toBe('app-theme--BLUE_THEME');
         expect(theme.isDark.value).toBe(false);
         settings.SET_THEME('DARK_GREEN_THEME');
         expect(theme.name.value).toBe('DARK_GREEN_THEME');
-        expect(theme.themeClass.value).toBe('v-theme--DARK_GREEN_THEME');
+        expect(theme.themeClass.value).toBe('app-theme--DARK_GREEN_THEME');
         expect(theme.isDark.value).toBe(true);
     });
 });

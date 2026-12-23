@@ -1,18 +1,18 @@
 /* Repris de `VSelect.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-select--chips.v-input--density-compact .v-field--variant-solo .v-label.v-field-label--floating,
-.v-select--chips.v-input--density-compact .v-field--variant-solo-inverted .v-label.v-field-label--floating,
-.v-select--chips.v-input--density-compact .v-field--variant-filled .v-label.v-field-label--floating,
-.v-select--chips.v-input--density-compact .v-field--variant-solo-filled .v-label.v-field-label--floating {
+.app-select-field--chips.kit-input--density-compact .kit-field--variant-solo .app-label.kit-field-label--floating,
+.app-select-field--chips.kit-input--density-compact .kit-field--variant-solo-inverted .app-label.kit-field-label--floating,
+.app-select-field--chips.kit-input--density-compact .kit-field--variant-filled .app-label.kit-field-label--floating,
+.app-select-field--chips.kit-input--density-compact .kit-field--variant-solo-filled .app-label.kit-field-label--floating {
     top: 0px;
 }
-.v-select .v-field .v-text-field__prefix,
-.v-select .v-field .v-text-field__suffix,
-.v-select .v-field .v-field__input,
-.v-select .v-field.v-field {
+.app-select-field .kit-field .app-text-field__prefix,
+.app-select-field .kit-field .app-text-field__suffix,
+.app-select-field .kit-field .kit-field__input,
+.app-select-field .kit-field.kit-field {
     cursor: pointer;
 }
-.v-select .v-field .v-field__input > input {
+.app-select-field .kit-field .kit-field__input > input {
     align-self: flex-start;
     opacity: 1;
     flex: 0 0;
@@ -25,51 +25,51 @@
     caret-color: transparent;
     padding-inline: inherit;
 }
-.v-select .v-field--dirty .v-select__selection {
+.app-select-field .kit-field--dirty .app-select-field__selection {
     margin-inline-end: 2px;
 }
-.v-select .v-select__selection-text {
+.app-select-field .app-select-field__selection-text {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-.v-select__content {
+.app-select-field__content {
     overflow: hidden;
 }
-.v-select__content {
+.app-select-field__content {
     box-shadow:
-        0px 2px 4px -1px var(--v-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
-        0px 4px 5px 0px var(--v-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
-        0px 1px 10px 0px var(--v-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
+        0px 2px 4px -1px var(--app-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
+        0px 4px 5px 0px var(--app-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
+        0px 1px 10px 0px var(--app-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
 }
-.v-menu > .v-overlay__content.v-select__content {
+.app-menu > .app-overlay__content.app-select-field__content {
     border-radius: 4px;
 }
 
-.v-select__content > .v-sheet {
+.app-select-field__content > .app-sheet {
     display: flex;
     flex-direction: column;
 }
-.v-select__mask {
-    background: rgb(var(--v-theme-surface-light));
+.app-select-field__mask {
+    background: rgb(var(--app-theme-surface-light));
 }
-.v-select__selection {
+.app-select-field__selection {
     display: inline-flex;
     align-items: center;
     letter-spacing: inherit;
     line-height: inherit;
     max-width: 100%;
 }
-.v-select .v-select__selection:first-child {
+.app-select-field .app-select-field__selection:first-child {
     margin-inline-start: 0;
 }
-.v-select--selected .v-field .v-field__input > input {
+.app-select-field--selected .kit-field .kit-field__input > input {
     opacity: 0;
 }
-.v-select__menu-icon {
+.app-select-field__menu-icon {
     margin-inline-start: 4px;
     transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.v-select--active-menu .v-select__menu-icon {
+.app-select-field--active-menu .app-select-field__menu-icon {
     transform: rotate(180deg);
 }

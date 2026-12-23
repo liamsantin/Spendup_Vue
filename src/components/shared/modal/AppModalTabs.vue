@@ -287,7 +287,7 @@ const currentTab = computed({
     overflow: hidden;
 }
 
-.app-modal-tabs__window :deep(.v-window__container) {
+.app-modal-tabs__window :deep(.app-window__container) {
     flex: 1 1 0;
     height: 100% !important;
     max-height: 100%;

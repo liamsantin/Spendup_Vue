@@ -4,8 +4,8 @@ import { getPropertyFromItem, itemProperty, type ItemProperty } from '@/componen
 import { clamp, useResizeObserver } from '@/components/shared/kit/observers';
 
 /**
- * Calcul des éléments visibles d'une longue liste (liste virtualisée, liste de choix et
- * l'autocomplétion) : reprise de `useVirtual` de Vuetify 3.12.8 (licence MIT). Les hauteurs sont mesurées au fil du
+ * Calcul des éléments visibles d'une longue liste (liste virtualisée, liste de choix,
+ * autocomplétion) : reprise de `useVirtual` de Vuetify 3.12.8 (licence MIT). Les hauteurs sont mesurées au fil du
  * défilement.
  */
 const UP = -1;

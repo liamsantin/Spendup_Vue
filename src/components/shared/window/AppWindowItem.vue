@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Panneau d'un `AppWindow` (`v-window-item`), maison : reprise de `VWindowItem` de Vuetify
+ * Panneau d'un `AppWindow` (`app-window-item`), maison : reprise de `VWindowItem` de Vuetify
  * 3.12.8 (licence MIT) : rendu à la première ouverture puis gardé, glissement et hauteur animée du conteneur.
  */
 import { computed, defineComponent, h, inject, nextTick, shallowRef, vShow, withDirectives } from 'vue';
@@ -24,7 +24,7 @@ export default defineComponent({
     },
     emits: ['group:selected'],
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VWindowItem');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppWindowItem');
         const parent = inject<WindowProvide | null>(WINDOW_KEY, null);
         const groupItem = useGroupItem(props, WINDOW_GROUP_KEY);
         const { isBooted } = useSsrBoot();
@@ -81,7 +81,7 @@ export default defineComponent({
                 {
                     default: () => [
                         withDirectives(
-                            h('div', { class: ['v-window-item', groupItem.selectedClass.value, props.class], style: props.style }, [
+                            h('div', { class: ['app-window-item', groupItem.selectedClass.value, props.class], style: props.style }, [
                                 hasContent.value && slots.default?.()
                             ]),
                             [[vShow, groupItem.isSelected.value]]

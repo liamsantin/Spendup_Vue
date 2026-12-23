@@ -1,18 +1,18 @@
 /* Repris de `VLabel.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-label {
+.app-label {
     align-items: center;
     color: inherit;
     display: inline-flex;
-    font-size: 1rem;
+    font-size: 0.875rem;
     letter-spacing: 0.009375em;
     min-width: 0;
-    opacity: var(--v-medium-emphasis-opacity);
+    opacity: 1;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.v-label--clickable {
+.app-label--clickable {
     cursor: pointer;
 }

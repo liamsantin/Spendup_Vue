@@ -206,7 +206,7 @@ test.describe('Planning — dossier pour mes proches', () => {
         const dialog = await openNewItem(page);
         await snapModal(page, dialog, 'dossier--element');
         await dialog.getByRole('button', { name: 'Enregistrer' }).click();
-        await expect(dialog.locator('.v-messages__message, [role="alert"]').first()).toBeVisible();
+        await expect(dialog.locator('.kit-messages__message, [role="alert"]').first()).toBeVisible();
         await snapModal(page, dialog, 'dossier--element--erreurs');
     });
 

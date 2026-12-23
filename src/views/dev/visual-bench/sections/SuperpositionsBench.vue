@@ -1,10 +1,10 @@
 <script setup lang="ts">
 /**
- * Banc visuel — superpositions : `v-menu` (chaque couple position / décalage de l'application, voile, contenu
- * cliquable ou non, désactivé, bords de l'écran, liste trop longue), `v-tooltip` (bouton inactif, aide « parent »),
- * `v-dialog` par `AppModalBase` (dialogue, plein écran, panneau du bas, hauteur fixe, sans pied, non persistante),
+ * Banc visuel — superpositions : `AppMenu` (chaque couple position / décalage de l'application, voile, contenu
+ * cliquable ou non, désactivé, bords de l'écran, liste trop longue), `AppTooltip` (bouton inactif, aide « parent »),
+ * `AppDialog` par `AppModalBase` (dialogue, plein écran, panneau du bas, hauteur fixe, sans pied, non persistante),
  * `AppModalTabs` (onglets dans la barre d'outils) + `AppModalPanelScroll`, `AppConfirmationModal`, surcouches empilées,
- * `v-bottom-sheet` (dont la vraie barre d'onglets mobile, `MobileTabBar`), `v-overlay` contenu.
+ * `AppBottomSheet` (dont la vraie barre d'onglets mobile, `MobileTabBar`), `AppOverlay` contenu.
  *
  * Au repos, tout est fermé (les surcouches sont téléportées dans body) : les tests les ouvrent et capturent la page.
  * `value` d'un cas : état ouvert et journal des événements émis, lus par `visual/behavior/superpositions.spec.ts`.
@@ -260,7 +260,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
 </script>
 
 <template>
-    <!-- ══ v-menu ═══════════════════════════════════════════════════════════════ -->
+    <!-- ══ AppMenu ═══════════════════════════════════════════════════════════════ -->
 
     <!-- actions d'une ligne (AssetListItem, BudgetListItem…) : bottom end, décalage 4 -->
     <BenchCase id="menu--actions-ligne" :width="260" :value="shown(state('menu--actions-ligne'))">
@@ -320,7 +320,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
         </div>
     </BenchCase>
 
-    <!-- menu d'un compte (AccountDetail, SecurityDevicesCard) : bottom end sans décalage, v-list compacte -->
+    <!-- menu d'un compte (AccountDetail, SecurityDevicesCard) : bottom end sans décalage, AppList compacte -->
     <BenchCase id="menu--liste-compacte" :width="260" :value="shown(state('menu--liste-compacte'))">
         <div class="bench-end">
             <AppMenu location="bottom end" @update:model-value="toggled('menu--liste-compacte', $event)">
@@ -884,7 +884,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
         </div>
     </BenchCase>
 
-    <!-- ══ v-tooltip ════════════════════════════════════════════════════════════ -->
+    <!-- ══ AppTooltip ════════════════════════════════════════════════════════════ -->
 
     <!-- bouton inactif mais focalisable (AccountDetail) : top, interactive, activateur en slot -->
     <BenchCase id="infobulle--bouton-inactif" :width="272">
@@ -916,7 +916,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
         </p>
     </BenchCase>
 
-    <!-- ══ AppModalBase (v-dialog) ═══════════════════════════════════════════════ -->
+    <!-- ══ AppModalBase (AppDialog) ═══════════════════════════════════════════════ -->
 
     <!-- formulaire long (BudgetFormModal…) : défilant, plein écran sur téléphone -->
     <BenchCase id="modale--formulaire" :width="260" :value="shown(state('modale--formulaire'))">
@@ -1236,7 +1236,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
         </AppModalBase>
     </BenchCase>
 
-    <!-- ══ AppConfirmationModal (v-dialog) ════════════════════════════════════════ -->
+    <!-- ══ AppConfirmationModal (AppDialog) ════════════════════════════════════════ -->
 
     <!-- couleur par défaut (primary → bouton encre) -->
     <BenchCase id="confirmation--defaut" :width="260" :value="shown(state('confirmation--defaut'))">
@@ -1355,7 +1355,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
         />
     </BenchCase>
 
-    <!-- ══ v-bottom-sheet ═════════════════════════════════════════════════════════ -->
+    <!-- ══ AppBottomSheet ═════════════════════════════════════════════════════════ -->
 
     <!-- filtres repliés d'un plateau (AppBoard mobile-filters="sheet") -->
     <BenchCase id="panneau-bas--filtres" :width="260" :value="shown(state('panneau-bas--filtres'))">
@@ -1438,7 +1438,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
         </AppBottomSheet>
     </BenchCase>
 
-    <!-- ══ v-overlay ══════════════════════════════════════════════════════════════ -->
+    <!-- ══ AppOverlay ══════════════════════════════════════════════════════════════ -->
 
     <!-- connexion externe en cours (AuthProcessingOverlay) : contenu dans son panneau, persistant, sans retour arrière -->
     <BenchCase

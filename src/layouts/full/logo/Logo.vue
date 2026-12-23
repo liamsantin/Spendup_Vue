@@ -98,15 +98,15 @@ const linkAttrs = computed(() => (props.plain ? {} : landingHref.value ? { href:
     fill: #ffffff;
 }
 
-[class*='v-theme--DARK_'] .spendup-logo__card-back {
+[class*='app-theme--DARK_'] .spendup-logo__card-back {
     fill: #3a3d47;
 }
 
-[class*='v-theme--DARK_'] .spendup-logo__card-mid {
+[class*='app-theme--DARK_'] .spendup-logo__card-mid {
     fill: #ffffff;
 }
 
-[class*='v-theme--DARK_'] .spendup-logo__card-detail {
+[class*='app-theme--DARK_'] .spendup-logo__card-detail {
     fill: #0b0c10;
 }
 

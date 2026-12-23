@@ -43,7 +43,7 @@ async function closeSelect(page: Page, combo: Locator): Promise<void> {
 
 /** Choisit une entrée d'un menu et attend sa fermeture : le clic referme le menu, comme dans l'application. */
 async function chooseInMenu(item: Locator): Promise<void> {
-    const content = item.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-overlay__content ")][1]');
+    const content = item.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " app-overlay__content ")][1]');
     await item.click();
     await expect(content).toBeHidden();
 }
@@ -226,13 +226,13 @@ test.describe('Planning — impôts, fiche', () => {
     test('paiements', async ({ page }) => {
         await openPage(page, DETAIL, TITLE);
         await snapStep(page, 10, 'paiements');
-        const competence = page.getByRole('main').locator('[data-test="tax-installments"] .v-select').first();
+        const competence = page.getByRole('main').locator('[data-test="tax-installments"] .app-select-field').first();
         await center(competence);
         await competence.click();
-        await expect(page.locator('.v-select__content, .v-menu .v-list').first()).toBeVisible();
+        await expect(page.locator('.app-select-field__content, .app-menu .app-list').first()).toBeVisible();
         await snap(page, 'impot-fiche--paiements--ressort');
         await page.keyboard.press('Escape');
-        await expect(page.locator('.v-select__content, .v-menu .v-list')).toHaveCount(0);
+        await expect(page.locator('.app-select-field__content, .app-menu .app-list')).toHaveCount(0);
     });
 
     test('menu, suppression et export', async ({ page }) => {
@@ -294,15 +294,15 @@ test.describe('Planning — impôts, fiche', () => {
     });
 });
 
-/** Liste (`v-select`) repérée par la fin de l'id de son champ : ouverte, capturée, refermée par Échap. */
+/** Liste (`AppSelectField`) repérée par la fin de l'id de son champ : ouverte, capturée, refermée par Échap. */
 async function snapVSelect(page: Page, scope: Locator, idSuffix: string, name: string): Promise<void> {
-    const field = scope.locator('.v-select').filter({ has: page.locator(`[id$="${idSuffix}"]`) });
+    const field = scope.locator('.app-select-field').filter({ has: page.locator(`[id$="${idSuffix}"]`) });
     await center(field);
     await field.click();
-    await expect(page.locator('.v-select__content').first()).toBeVisible();
+    await expect(page.locator('.app-select-field__content').first()).toBeVisible();
     await snap(page, name);
     await page.keyboard.press('Escape');
-    await expect(page.locator('.v-select__content')).toHaveCount(0);
+    await expect(page.locator('.app-select-field__content')).toHaveCount(0);
 }
 
 /** Marque la déclaration comme déposée (verrouillée) : la décision de taxation devient saisissable. */

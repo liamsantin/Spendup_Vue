@@ -69,7 +69,7 @@ $red: #d0021b;
     background: $white;
 
     &--popular {
-        border-top: 3px solid rgb(var(--v-theme-primary));
+        border-top: 3px solid rgb(var(--app-theme-primary));
     }
 
     &__header {
@@ -85,7 +85,7 @@ $red: #d0021b;
     }
 
     &__badge {
-        color: rgb(var(--v-theme-primary));
+        color: rgb(var(--app-theme-primary));
         font-size: 13px;
         font-weight: 500;
     }
@@ -206,7 +206,7 @@ $red: #d0021b;
     }
 
     &__plan--popular {
-        background: rgba(var(--v-theme-primary), 0.06);
+        background: rgba(var(--app-theme-primary), 0.06);
     }
 
     &__limited {

@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { benchOutput, benchStage, expect, openBench, test } from '../support/bench';
 
 /**
- * Caractérisation des champs texte (v-text-field, v-textarea, v-form, v-label, AppAmountRangeFields,
+ * Caractérisation des champs texte (AppTextField, AppTextarea, AppForm, AppLabel, AppAmountRangeFields,
  * AuthPasswordField, OtpDigitsInput) sur la section `ChampsTexteBench` du banc.
  *
  * Ces tests décrivent ce que fait l'application, même quand c'est discutable. Les écarts constatés sont marqués
@@ -17,9 +17,9 @@ const SECTION = 'ChampsTexteBench';
  * Elles seront renommées en phase 8 : un seul endroit à mettre à jour.
  */
 const CSS = {
-    outline: '.v-field__outline',
-    outlineStart: '.v-field__outline__start',
-    clearable: '.v-field__clearable'
+    outline: '.kit-field__outline',
+    outlineStart: '.kit-field__outline__start',
+    clearable: '.kit-field__clearable'
 } as const;
 
 type Emis = [string] | [string, unknown];
@@ -103,13 +103,13 @@ test.describe('Champs texte — saisie, v-model et événements', () => {
     });
 
     test('focus dans une page, l’authentification ou le site public : contour en couleur primaire', async ({ page }) => {
-        // Constat : le champ pose `text-primary` (!important) sur `.v-field__outline` du champ focalisé ; les règles
-        // « focus noir » (`.su-page .v-field--focused .v-field__outline`) et « focus rouge » (`.front-wraper …`) ne
+        // Constat : le champ pose `text-primary` (!important) sur `.kit-field__outline` du champ focalisé ; les règles
+        // « focus noir » (`.su-page .kit-field--focused .kit-field__outline`) et « focus rouge » (`.front-wraper …`) ne
         // s'appliquent jamais.
         const primary = await page
-            .locator('.v-application')
+            .locator('.app-root')
             .first()
-            .evaluate((el) => `rgb(${getComputedStyle(el).getPropertyValue('--v-theme-primary').trim().split(',').join(', ')})`);
+            .evaluate((el) => `rgb(${getComputedStyle(el).getPropertyValue('--app-theme-primary').trim().split(',').join(', ')})`);
         for (const [id, name] of [
             ['text-field--page-vide', 'Nom du compte'],
             ['text-field--auth-identifiant', 'Nom d’utilisateur / Email'],
@@ -361,10 +361,10 @@ test.describe('Champs texte — messages, indices et annonces', () => {
         await expect(input).toHaveAccessibleDescription('4 / 40');
     });
 
-    test('libellé flottant : il nomme le champ ; un libellé v-label sans for ne nomme rien', async ({ page }) => {
+    test('libellé flottant : il nomme le champ ; un libellé AppLabel sans for ne nomme rien', async ({ page }) => {
         await expect(benchStage(page, 'text-field--libelle-rempli').getByRole('textbox')).toHaveAccessibleName('Nom de la règle');
 
-        // Constat (modales des réglages) : <v-label> n'a pas de for, le champ de mot de passe n'a pas de nom accessible.
+        // Constat (modales des réglages) : <AppLabel> n'a pas de for, le champ de mot de passe n'a pas de nom accessible.
         const stage = benchStage(page, 'label--champ-mot-de-passe');
         const label = stage.getByText('Nouveau mot de passe');
         await expect(label).not.toHaveAttribute('for');
@@ -376,7 +376,7 @@ test.describe('Champs texte — messages, indices et annonces', () => {
     });
 });
 
-test.describe('Zone de texte (v-textarea)', () => {
+test.describe('Zone de texte (AppTextarea)', () => {
     test('auto-grow : la hauteur suit les lignes saisies et update:rows est émis', async ({ page }) => {
         const id = 'textarea--vide';
         const area = benchStage(page, id).getByRole('textbox', { name: 'Notes' });
@@ -550,7 +550,7 @@ test.describe('AppAmountRangeFields', () => {
         const id = 'amount-range-fields--menu';
         const trigger = benchStage(page, id).getByRole('button', { name: /Montant/ });
         await trigger.click();
-        const menu = page.locator('.v-overlay__content:has(.app-dropdown-filter)');
+        const menu = page.locator('.app-overlay__content:has(.app-dropdown-filter)');
         const min = menu.getByRole('textbox', { name: 'Montant min.' });
         const max = menu.getByRole('textbox', { name: 'Montant max.' });
         await expect(min).toHaveValue('50');
@@ -581,7 +581,7 @@ test.describe('AppAmountRangeFields', () => {
     });
 });
 
-test.describe('Formulaire (v-form)', () => {
+test.describe('Formulaire (AppForm)', () => {
     test('envoi : toutes les règles sont vérifiées et submit est émis même invalide ; modèle null → false → true', async ({ page }) => {
         const id = 'form--validation';
         const stage = benchStage(page, id);

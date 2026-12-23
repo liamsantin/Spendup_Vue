@@ -1,18 +1,18 @@
 <script setup lang="ts">
 /**
- * Banc visuel — boutons et petits éléments : v-btn, v-chip et AppChip, v-badge, v-avatar, v-img, v-icon, v-divider,
- * v-spacer, v-progress-linear, v-progress-circular, v-alert et AppAlert, v-breadcrumbs et AppBreadcrumb.
+ * Banc visuel — boutons et petits éléments : AppButton, AppChip, AppBadge, AppAvatar, AppImage, AppIcon, AppDivider,
+ * AppSpacer, AppProgressLinear, AppProgressCircular, AppAlert, AppBreadcrumb.
  *
  * Mêmes props et classes que dans l'application (relevées dans `src`), dans leurs contextes réels, reproduits par une
  * enveloppe de classes globales (les règles qui retouchent ces composants en dépendent) :
- * - aucun contexte : rendu du composant seul + SCSS globaux (`_VButtons.scss` : majuscule initiale, arrondi 7 px ;
- *   `_a11y.scss` : `.v-btn.bg-primary` sur `--blue-btn`) — pages d'erreur, de maintenance, connexion ;
+ * - aucun contexte : rendu du composant seul + styles globaux (`button.css` : majuscule initiale, arrondi 7 px ;
+ *   `_a11y.scss` : `.app-button.bg-primary` sur `--blue-btn`) — pages d'erreur, de maintenance, connexion ;
  * - `.front-wraper` : site public (`_swiss.scss` : boutons rectangulaires, puces en étiquette à carré rouge) ;
  *   `.front-wraper.auth-shell` : authentification. Pages toujours en BLUE_THEME (BlankLayout) : leurs captures sombres
  *   ne sont pas des états réels. `min-height: 0` neutralise la hauteur d'écran de `.front-wraper` ; une marge
  *   intérieure garde le contour de focus (décalé de 3 px) dans la capture (`overflow: clip` le couperait) ;
  * - `.su-page` : pages de l'application (puces et alertes à angles droits, `.su-alert`) ;
- * - `v-defaults-provider` : contrôles du sélecteur de dates (AppDatePicker : boutons `text`, densité `comfortable`).
+ * - `AppDefaultsProvider` : contrôles du sélecteur de dates (AppDatePicker : boutons `text`, densité `comfortable`).
  *
  * Les cas interactifs affichent leur journal sous la scène (`value`) : état et événements émis, lus par
  * `visual/behavior/boutons.spec.ts`. Voir docs/runbooks/visual-bench.md.
@@ -99,7 +99,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
 
 <template>
     <!--
-        ── v-avatar et v-img ── en tête de section : une v-img sans `eager` ne charge son image qu'une fois à l'écran
+        ── AppAvatar et AppImage ── en tête de section : une AppImage sans `eager` ne charge son image qu'une fois à l'écran
         (IntersectionObserver) ; dans le premier écran, elle est chargée avant toute capture (settle attend les images).
     -->
     <!-- FriendListItem : avatar 46 px, image couvrante -->
@@ -146,7 +146,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
         </div>
     </BenchCase>
 
-    <!-- ── v-btn, rendu du composant seul (pages d'erreur et de maintenance, connexion, cartes de forfaits) ── -->
+    <!-- ── AppButton, rendu du composant seul (pages d'erreur et de maintenance, connexion, cartes de forfaits) ── -->
     <BenchCase id="btn--primaire" :value="{ evenements: journal['btn--primaire'] }">
         <AppButton color="primary" @click="noter('btn--primaire', 'click')">Enregistrer</AppButton>
     </BenchCase>
@@ -324,9 +324,9 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
             <AppButton variant="outlined" color="primary" class="text-none" to="/">Retour au site</AppButton>
         </div>
     </BenchCase>
-    <!-- AppDatePicker : contrôles mois et année (boutons texte, icônes seules, mois et année en texte + icône) ; v-spacer -->
+    <!-- AppDatePicker : contrôles mois et année (boutons texte, icônes seules, mois et année en texte + icône) ; AppSpacer -->
     <BenchCase id="btn--date-controles" :value="{ evenements: journal['btn--date-controles'] }">
-        <AppDefaultsProvider :defaults="{ VBtn: { density: 'comfortable', variant: 'text' } }">
+        <AppDefaultsProvider :defaults="{ AppButton: { density: 'comfortable', variant: 'text' } }">
             <div class="d-flex align-center">
                 <div class="d-flex align-center">
                     <AppButton
@@ -374,7 +374,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
         </AppDefaultsProvider>
     </BenchCase>
 
-    <!-- ── v-btn sur le site public (.front-wraper, règles « Swiss ») ── -->
+    <!-- ── AppButton sur le site public (.front-wraper, règles « Swiss ») ── -->
     <BenchCase id="btn--public-entete" :width="520">
         <div class="front-wraper" style="min-height: 0; padding: 6px">
             <div class="front-lp-header">
@@ -515,7 +515,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
         </div>
     </BenchCase>
 
-    <!-- ── v-chip ── -->
+    <!-- ── AppChip ── -->
     <!-- page À propos / fonctionnalités : étiquette de section -->
     <BenchCase id="chip--tonal-arrondi">
         <AppChip color="primary" variant="tonal" rounded="md" class="mb-4 font-weight-semibold text-14">Nature du projet</AppChip>
@@ -606,7 +606,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
         </div>
     </BenchCase>
 
-    <!-- ── v-badge : cloche des notifications (NotificationDD) ── -->
+    <!-- ── AppBadge : cloche des notifications (NotificationDD) ── -->
     <BenchCase id="badge--notifications" :width="120">
         <button type="button" class="su-orb" :aria-label="`${t('header.notifications.title')}, 3 non lues`">
             <AppBadge class="header-notif-badge" :content="3" :model-value="true">
@@ -629,7 +629,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
         </button>
     </BenchCase>
 
-    <!-- ── v-icon : icônes des alertes (AppAlert, classe text-24) ── -->
+    <!-- ── AppIcon : icônes des alertes (AppAlert, classe text-24) ── -->
     <BenchCase id="icon--alertes" :width="200">
         <!-- Icônes masquées (aria-hidden) : chacune suivie de son libellé, l'arbre ARIA de la scène n'est pas vide. -->
         <div class="d-flex flex-column ga-2">
@@ -640,7 +640,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
         </div>
     </BenchCase>
 
-    <!-- ── v-divider et v-spacer ── -->
+    <!-- ── AppDivider et AppSpacer ── -->
     <!-- pages juridiques, cartes de forfaits : séparateur entre deux blocs -->
     <BenchCase id="divider--sections">
         <p class="mb-0">Article 4 — Données conservées</p>
@@ -671,7 +671,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
         </div>
     </BenchCase>
 
-    <!-- ── v-progress-linear et v-progress-circular ── -->
+    <!-- ── AppProgressLinear et AppProgressCircular ── -->
     <!-- AccountDetail : rechargement du détail (barre fine indéterminée) -->
     <BenchCase id="progress-linear--indeterminee">
         <AppProgressLinear indeterminate color="primary" class="mb-3 flex-shrink-0" height="2" />
@@ -709,7 +709,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
         <AppProgressCircular indeterminate size="22" width="2" color="primary" />
     </BenchCase>
 
-    <!-- ── AppAlert (v-alert tonal) ── -->
+    <!-- ── AppAlert (AppAlert tonal) ── -->
     <BenchCase id="app-alert--erreur">
         <AppAlert type="error" class="mt-3">Identifiants incorrects. Vérifiez votre adresse e-mail et votre mot de passe.</AppAlert>
     </BenchCase>
@@ -796,7 +796,7 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
         </AppAlert>
     </BenchCase>
 
-    <!-- ── v-breadcrumbs (AppBreadcrumb, gabarit d'origine : aucun usage dans l'application aujourd'hui) ── -->
+    <!-- ── AppBreadcrumb (AppBreadcrumb, gabarit d'origine : aucun usage dans l'application aujourd'hui) ── -->
     <BenchCase id="base-breadcrumb--page" :width="960">
         <AppBreadcrumb title="Comptes" :breadcrumbs="BREADCRUMBS" />
     </BenchCase>

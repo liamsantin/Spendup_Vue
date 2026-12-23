@@ -104,7 +104,7 @@ async function save() {
 
 .family-edit__error {
     margin: 0;
-    color: rgb(var(--v-theme-error));
+    color: rgb(var(--app-theme-error));
     font-size: 13px;
 }
 </style>

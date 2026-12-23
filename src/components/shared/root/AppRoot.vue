@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Racine de l'application (`v-app`), maison : reprise de `VApp` de Vuetify 3.12.8 (licence
+ * Racine de l'application (`app-root`), maison : reprise de `VApp` de Vuetify 3.12.8 (licence
  * MIT) : thème, sens d'écriture et mise en page de la coquille. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/root.css';
@@ -14,7 +14,7 @@ export default defineComponent({
     name: 'AppRoot',
     props: { ...componentProps, ...themeProps, ...asProp },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VApp');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppRoot');
         const { themeClasses } = provideTheme(props);
         const { layoutClasses, layoutRef } = createLayout({ fullHeight: true });
         const { rtlClasses } = useRtl();
@@ -24,10 +24,10 @@ export default defineComponent({
                 'div',
                 {
                     ref: layoutRef,
-                    class: ['v-application', themeClasses.value, layoutClasses.value, rtlClasses.value, props.class],
+                    class: ['app-root', themeClasses.value, layoutClasses.value, rtlClasses.value, props.class],
                     style: [props.style]
                 },
-                [h('div', { class: 'v-application__wrap' }, [slots.default?.()])]
+                [h('div', { class: 'app-root__wrap' }, [slots.default?.()])]
             );
     }
 });

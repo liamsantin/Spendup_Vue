@@ -180,7 +180,7 @@ watch(isMobile, (mobile) => {
 }
 
 /* en sombre l'ombre se voit à peine : un filet fin délimite la carte */
-[class*='v-theme--DARK_'] .shell__aside {
+[class*='app-theme--DARK_'] .shell__aside {
     border: 1px solid var(--line);
 }
 

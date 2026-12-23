@@ -18,7 +18,7 @@ const PNG = Buffer.from(
 );
 
 /** Racine du champ (porte le gestionnaire d'ouverture du calendrier). */
-const FIELD_ROOT = 'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-input ")][1]';
+const FIELD_ROOT = 'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " kit-input ")][1]';
 
 async function closeDialog(dialog: Locator, button = 'Annuler'): Promise<void> {
     await dialog.getByRole('button', { name: button, exact: true }).click();

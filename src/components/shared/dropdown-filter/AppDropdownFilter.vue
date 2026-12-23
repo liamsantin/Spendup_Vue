@@ -123,26 +123,26 @@ function onReset() {
 .app-dropdown-filter :deep(.app-select--active:not(.app-select--error) .app-select__control:hover:not(:has(.app-select__input:disabled))),
 .app-dropdown-filter :deep(.app-select--active:not(.app-select--error) .app-select__control:focus-within),
 .app-dropdown-filter :deep(.app-select--active:not(.app-select--error) .app-select__control--open) {
-    border-color: rgb(var(--v-theme-primary));
-    box-shadow: 0 0 0 3px rgba(var(--v-theme-primary), 0.18);
+    border-color: rgb(var(--app-theme-primary));
+    box-shadow: 0 0 0 3px rgba(var(--app-theme-primary), 0.18);
 }
 
 .app-dropdown-filter :deep(.app-select--active:not(.app-select--error) .app-select__legend) {
-    color: rgb(var(--v-theme-primary));
+    color: rgb(var(--app-theme-primary));
 }
 
-.app-dropdown-filter :deep(.v-field--dirty .v-field__outline) {
-    color: rgb(var(--v-theme-primary));
+.app-dropdown-filter :deep(.kit-field--dirty .kit-field__outline) {
+    color: rgb(var(--app-theme-primary));
 }
 
-.app-dropdown-filter :deep(.v-field--dirty.v-field--focused .v-field__outline) {
-    color: rgb(var(--v-theme-primary));
+.app-dropdown-filter :deep(.kit-field--dirty.kit-field--focused .kit-field__outline) {
+    color: rgb(var(--app-theme-primary));
 }
 </style>
 
 <style>
 @media (max-width: 767px) {
-    .v-overlay:has(.app-dropdown-filter--sheet) .v-overlay__content {
+    .app-overlay:has(.app-dropdown-filter--sheet) .app-overlay__content {
         width: 100% !important;
         max-width: 100vw !important;
         left: 0 !important;

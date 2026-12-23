@@ -6,7 +6,7 @@ import { formatCalendarDate } from '@/utils/helpers/calendar-formats';
 import { startOfMonth, useCalendarLocale } from './dateAdapter';
 
 /**
- * Choix du mois dans le calendrier (`v-date-picker-months`), maison : reprise de
+ * Choix du mois dans le calendrier (`kit-calendar-months`), maison : reprise de
  * `VDatePickerMonths` de Vuetify 3.12.8 (licence MIT).
  */
 export default defineComponent({
@@ -35,8 +35,8 @@ export default defineComponent({
             })
         );
         return () =>
-            h('div', { class: 'v-date-picker-months', style: { height: convertToUnit(props.height) } }, [
-                h('div', { class: 'v-date-picker-months__content' }, [
+            h('div', { class: 'kit-calendar-months', style: { height: convertToUnit(props.height) } }, [
+                h('div', { class: 'kit-calendar-months__content' }, [
                     months.value.map(({ value, text, label, isDisabled }) => {
                         const isActive = props.month === value;
                         return h(AppButton, {

@@ -1,69 +1,69 @@
 /* Repris de `VDialog.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-dialog {
+.app-dialog {
     align-items: center;
     justify-content: center;
     margin: auto;
 }
-.v-dialog > .v-overlay__content {
+.app-dialog > .app-overlay__content {
     max-height: calc(100% - 48px);
     width: calc(100% - 48px);
     max-width: calc(100% - 48px);
     margin: 24px;
 }
-.v-dialog > .v-overlay__content,
-.v-dialog > .v-overlay__content > form {
+.app-dialog > .app-overlay__content,
+.app-dialog > .app-overlay__content > form {
     display: flex;
     flex-direction: column;
     min-height: 0;
 }
-.v-dialog > .v-overlay__content > .v-card,
-.v-dialog > .v-overlay__content > .v-sheet,
-.v-dialog > .v-overlay__content > form > .v-card,
-.v-dialog > .v-overlay__content > form > .v-sheet {
-    --v-scrollbar-offset: 0px;
+.app-dialog > .app-overlay__content > .app-card,
+.app-dialog > .app-overlay__content > .app-sheet,
+.app-dialog > .app-overlay__content > form > .app-card,
+.app-dialog > .app-overlay__content > form > .app-sheet {
+    --app-scrollbar-offset: 0px;
     border-radius: 4px;
     overflow-y: auto;
-    flex: 1 1 var(--v-card-height, 100%);
+    flex: 1 1 var(--app-card-height, 100%);
 }
-.v-dialog > .v-overlay__content > .v-card,
-.v-dialog > .v-overlay__content > .v-sheet,
-.v-dialog > .v-overlay__content > form > .v-card,
-.v-dialog > .v-overlay__content > form > .v-sheet {
+.app-dialog > .app-overlay__content > .app-card,
+.app-dialog > .app-overlay__content > .app-sheet,
+.app-dialog > .app-overlay__content > form > .app-card,
+.app-dialog > .app-overlay__content > form > .app-sheet {
     box-shadow:
-        0px 11px 15px -7px var(--v-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
-        0px 24px 38px 3px var(--v-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
-        0px 9px 46px 8px var(--v-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
+        0px 11px 15px -7px var(--app-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
+        0px 24px 38px 3px var(--app-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
+        0px 9px 46px 8px var(--app-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
 }
-.v-dialog > .v-overlay__content > .v-card,
-.v-dialog > .v-overlay__content > form > .v-card {
+.app-dialog > .app-overlay__content > .app-card,
+.app-dialog > .app-overlay__content > form > .app-card {
     display: flex;
     flex-direction: column;
 }
-.v-dialog > .v-overlay__content > .v-card > .v-card-item,
-.v-dialog > .v-overlay__content > form > .v-card > .v-card-item {
+.app-dialog > .app-overlay__content > .app-card > .app-card-item,
+.app-dialog > .app-overlay__content > form > .app-card > .app-card-item {
     padding: 16px 24px;
 }
-.v-dialog > .v-overlay__content > .v-card > .v-card-item + .v-card-text,
-.v-dialog > .v-overlay__content > form > .v-card > .v-card-item + .v-card-text {
+.app-dialog > .app-overlay__content > .app-card > .app-card-item + .app-card-text,
+.app-dialog > .app-overlay__content > form > .app-card > .app-card-item + .app-card-text {
     padding-top: 0;
 }
-.v-dialog > .v-overlay__content > .v-card > .v-card-text,
-.v-dialog > .v-overlay__content > form > .v-card > .v-card-text {
+.app-dialog > .app-overlay__content > .app-card > .app-card-text,
+.app-dialog > .app-overlay__content > form > .app-card > .app-card-text {
     font-size: inherit;
     letter-spacing: 0.03125em;
     line-height: inherit;
     padding: 16px 24px 24px;
 }
-.v-dialog > .v-overlay__content > .v-card > .v-card-actions,
-.v-dialog > .v-overlay__content > form > .v-card > .v-card-actions {
+.app-dialog > .app-overlay__content > .app-card > .app-card-actions,
+.app-dialog > .app-overlay__content > form > .app-card > .app-card-actions {
     justify-content: flex-end;
 }
 
-.v-dialog--fullscreen {
-    --v-scrollbar-offset: 0px;
+.app-dialog--fullscreen {
+    --app-scrollbar-offset: 0px;
 }
-.v-dialog--fullscreen > .v-overlay__content {
+.app-dialog--fullscreen > .app-overlay__content {
     border-radius: 0;
     margin: 0;
     padding: 0;
@@ -75,30 +75,30 @@
     top: 0;
     left: 0;
 }
-.v-dialog--fullscreen > .v-overlay__content > .v-card,
-.v-dialog--fullscreen > .v-overlay__content > .v-sheet,
-.v-dialog--fullscreen > .v-overlay__content > form > .v-card,
-.v-dialog--fullscreen > .v-overlay__content > form > .v-sheet {
+.app-dialog--fullscreen > .app-overlay__content > .app-card,
+.app-dialog--fullscreen > .app-overlay__content > .app-sheet,
+.app-dialog--fullscreen > .app-overlay__content > form > .app-card,
+.app-dialog--fullscreen > .app-overlay__content > form > .app-sheet {
     min-height: 100%;
     min-width: 100%;
     border-radius: 0;
 }
 
-.v-dialog--scrollable > .v-overlay__content > form,
-.v-dialog--scrollable > .v-overlay__content > form > .v-card {
+.app-dialog--scrollable > .app-overlay__content > form,
+.app-dialog--scrollable > .app-overlay__content > form > .app-card {
     max-height: 100%;
     max-width: 100%;
 }
-.v-dialog--scrollable > .v-overlay__content,
-.v-dialog--scrollable > .v-overlay__content > .v-card,
-.v-dialog--scrollable > .v-overlay__content > form,
-.v-dialog--scrollable > .v-overlay__content > form > .v-card {
+.app-dialog--scrollable > .app-overlay__content,
+.app-dialog--scrollable > .app-overlay__content > .app-card,
+.app-dialog--scrollable > .app-overlay__content > form,
+.app-dialog--scrollable > .app-overlay__content > form > .app-card {
     display: flex;
-    flex: 1 1 var(--v-card-height, 100%);
+    flex: 1 1 var(--app-card-height, 100%);
     flex-direction: column;
 }
-.v-dialog--scrollable > .v-overlay__content > .v-card > .v-card-text,
-.v-dialog--scrollable > .v-overlay__content > form > .v-card > .v-card-text {
+.app-dialog--scrollable > .app-overlay__content > .app-card > .app-card-text,
+.app-dialog--scrollable > .app-overlay__content > form > .app-card > .app-card-text {
     backface-visibility: hidden;
     overflow-y: auto;
 }

@@ -7,7 +7,7 @@ import type { Router } from 'vue-router';
  */
 
 /**
- * Conteneur `.v-overlay-container` où sont rendues les surcouches : fin de `<body>`, ou fin de l'élément donné.
+ * Conteneur `.app-overlay-container` où sont rendues les surcouches : fin de `<body>`, ou fin de l'élément donné.
  * `true` : rendu sur place.
  */
 export function useTeleport(target: () => boolean | string | Element) {
@@ -19,10 +19,10 @@ export function useTeleport(target: () => boolean | string | Element) {
             warn(`Surcouche : élément introuvable (${String(wanted)})`);
             return undefined;
         }
-        let container = [...targetElement.children].find((el) => el.matches('.v-overlay-container')) as HTMLElement | undefined;
+        let container = [...targetElement.children].find((el) => el.matches('.app-overlay-container')) as HTMLElement | undefined;
         if (!container) {
             container = document.createElement('div');
-            container.className = 'v-overlay-container';
+            container.className = 'app-overlay-container';
             targetElement.appendChild(container);
         }
         return container;

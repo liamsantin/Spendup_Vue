@@ -1,21 +1,21 @@
 <script setup lang="ts">
 /**
- * Banc visuel — navigation : v-tabs, v-tab, v-window, v-window-item (via AppBaseTabs et seuls), AppTabsShell,
- * AppPageBodyScroll, v-app-bar + v-toolbar (en-tête du site public), v-navigation-drawer (temporary, left, 300).
+ * Banc visuel — navigation : AppBaseTabs, KitTab, AppWindow, AppWindowItem (via AppBaseTabs et seuls), AppTabsShell,
+ * AppPageBodyScroll, AppTopBar + AppToolbar (en-tête du site public), AppNavigationDrawer (temporary, left, 300).
  *
- * - v-tabs / v-tab ne sont utilisés que par AppBaseTabs (mode « pilled » par défaut : indicateur glissant, flèches
+ * - AppBaseTabs / KitTab ne sont utilisés que par AppBaseTabs (mode « pilled » par défaut : indicateur glissant, flèches
  *   maison quand les onglets débordent, density comfortable, sans onde ; sinon presets simples : basic, stacked,
  *   center-active, custom-icons, align-center, align-end, icon, disabled, colors). AppBaseTabs n'a aucun usage dans
  *   les pages aujourd'hui (seuls ses types sont repris par AppModalTabs) : chaque preset est montré tel que le code
  *   le rend.
- * - v-window seul : FriendQrModal (deux panneaux « QR » / « Ajouter » pilotés par une barre de boutons).
+ * - AppWindow seul : FriendQrModal (deux panneaux « QR » / « Ajouter » pilotés par une barre de boutons).
  * - AppTabsShell (pages Comptes et Amis : hide-actions, onglets texte, compteur, barre d'outils) dans un cadre de hauteur
  *   fixe ; son corps est un AppPageBodyScroll (perfect-scrollbar dès md, défilement natif en dessous).
- * - v-app-bar + v-toolbar : Header.vue du site public, recopié (le vrai composant applique la langue du visiteur au
- *   montage et écoute le défilement de la fenêtre) ; v-navigation-drawer : tiroir de Header.vue (désactivé dans
- *   l'application, `useDrawerNav = false`). Les deux sont dans un `v-layout` imbriqué : leurs positions deviennent
- *   absolues et restent dans la scène au lieu de s'inscrire dans le v-app du banc.
- * - v-app et v-locale-provider enveloppent déjà toute page du banc (VisualBenchPage) : pas de cas dédié.
+ * - AppTopBar + AppToolbar : Header.vue du site public, recopié (le vrai composant applique la langue du visiteur au
+ *   montage et écoute le défilement de la fenêtre) ; AppNavigationDrawer : tiroir de Header.vue (désactivé dans
+ *   l'application, `useDrawerNav = false`). Les deux sont dans un `AppLayout` imbriqué : leurs positions deviennent
+ *   absolues et restent dans la scène au lieu de s'inscrire dans le AppRoot du banc.
+ * - AppRoot et AppLocaleProvider enveloppent déjà toute page du banc (VisualBenchPage) : pas de cas dédié.
  * - AppModalTabs : couvert par SuperpositionsBench (`modale--onglets`).
  *
  * Les cas interactifs affichent leur valeur et leur journal sous la scène (`value`), lus par
@@ -154,7 +154,7 @@ const liensPublics = ['Fonctionnalités', 'Tarifs', 'À propos', 'Contact'];
 <template>
     <!-- ══ AppBaseTabs, mode « pilled » (défaut) ═══════════════════════════════════ -->
 
-    <!-- icônes, compteur, onglet désactivé (title), panneaux v-window -->
+    <!-- icônes, compteur, onglet désactivé (title), panneaux AppWindow -->
     <BenchCase id="app-base-tabs--pilled" :width="480" :value="etat('app-base-tabs--pilled')">
         <AppBaseTabs
             :model-value="valeurs['app-base-tabs--pilled']"
@@ -266,7 +266,7 @@ const liensPublics = ['Fonctionnalités', 'Tarifs', 'À propos', 'Contact'];
         <AppBaseTabs model-value="invitations" :tabs="ongletsComptes" :pilled="false" grow :show-panels="false" />
     </BenchCase>
 
-    <!-- ══ v-window seul (FriendQrModal : « QR » / « Ajouter ») ════════════════════ -->
+    <!-- ══ AppWindow seul (FriendQrModal : « QR » / « Ajouter ») ════════════════════ -->
 
     <BenchCase id="v-window--ami-qr" :width="360" :value="etat('v-window--ami-qr')">
         <div class="d-flex ga-2 mb-3">
@@ -362,7 +362,7 @@ const liensPublics = ['Fonctionnalités', 'Tarifs', 'À propos', 'Contact'];
         </div>
     </BenchCase>
 
-    <!-- ══ v-app-bar + v-toolbar (Header.vue du site public) ═════════════════════ -->
+    <!-- ══ AppTopBar + AppToolbar (Header.vue du site public) ═════════════════════ -->
 
     <BenchCase id="v-app-bar--entete-public" :width="1180">
         <div class="front-wraper bench-layout bench-layout--entete" style="min-height: 0">
@@ -443,7 +443,7 @@ const liensPublics = ['Fonctionnalités', 'Tarifs', 'À propos', 'Contact'];
         </div>
     </BenchCase>
 
-    <!-- ══ v-navigation-drawer (tiroir de Header.vue : temporary, location left, width 300) ═══ -->
+    <!-- ══ AppNavigationDrawer (tiroir de Header.vue : temporary, location left, width 300) ═══ -->
 
     <BenchCase id="v-navigation-drawer--temporaire" :width="520" :value="tiroir">
         <div class="bench-layout bench-layout--tiroir">
@@ -503,7 +503,7 @@ const liensPublics = ['Fonctionnalités', 'Tarifs', 'À propos', 'Contact'];
     overflow: hidden;
 }
 
-.bench-layout > .v-layout {
+.bench-layout > .app-layout {
     height: 100%;
 }
 

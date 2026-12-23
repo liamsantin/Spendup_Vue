@@ -1,89 +1,96 @@
 /* Repris de `VTextField.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
 /* region BLOCK */
-.v-text-field input {
+.app-text-field input {
     color: inherit;
     flex: 1;
+    font-size: 0.875rem;
     transition: 0.15s opacity cubic-bezier(0.4, 0, 0.2, 1);
     min-width: 0;
 }
-.v-text-field input:focus,
-.v-text-field input:active {
+.app-text-field input:focus,
+.app-text-field input:active {
     outline: none;
 }
-.v-text-field input:invalid {
+.app-text-field input:invalid {
     box-shadow: none;
 }
-.v-text-field .v-field {
+.app-text-field .kit-field {
     cursor: text;
 }
-.v-text-field--prefixed.v-text-field .v-field:not(.v-field--reverse) .v-field__input {
-    --v-field-padding-start: 6px;
+.app-text-field--prefixed.app-text-field .kit-field:not(.kit-field--reverse) .kit-field__input {
+    --kit-field-padding-start: 6px;
 }
 
-.v-text-field--suffixed.v-text-field .v-field:not(.v-field--reverse) .v-field__input {
-    --v-field-padding-end: 0;
+.app-text-field--suffixed.app-text-field .kit-field:not(.kit-field--reverse) .kit-field__input {
+    --kit-field-padding-end: 0;
 }
 
-.v-text-field--prefixed.v-text-field .v-field.v-field--reverse .v-field__input {
-    --v-field-padding-end: 6px;
+.app-text-field--prefixed.app-text-field .kit-field.kit-field--reverse .kit-field__input {
+    --kit-field-padding-end: 6px;
 }
 
-.v-text-field--suffixed.v-text-field .v-field.v-field--reverse .v-field__input {
-    --v-field-padding-start: 0;
+.app-text-field--suffixed.app-text-field .kit-field.kit-field--reverse .kit-field__input {
+    --kit-field-padding-start: 0;
 }
 
-.v-text-field .v-field:not(.v-field--no-label, .v-field--active) input::placeholder {
+.app-text-field .kit-field:not(.kit-field--no-label, .kit-field--active) input::placeholder {
     opacity: 0;
 }
-.v-text-field .v-input__details {
+.app-text-field .kit-input__details {
     padding-inline: 16px;
 }
-.v-input--plain-underlined.v-text-field .v-input__details {
+.kit-input--plain-underlined.app-text-field .kit-input__details {
     padding-inline: 0;
 }
 
-.v-text-field .v-field--single-line input {
+.app-text-field .kit-field--single-line input {
     transition: none;
 }
 
 /* endregion */
 /* region ELEMENTS */
-.v-text-field__prefix,
-.v-text-field__suffix {
+.app-text-field__prefix,
+.app-text-field__suffix {
     align-items: center;
-    color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+    color: rgba(var(--app-theme-on-surface), var(--app-medium-emphasis-opacity));
     cursor: default;
     display: flex;
     opacity: 0;
     transition: inherit;
     white-space: nowrap;
-    min-height: max(var(--v-input-control-height, 56px), 1.5rem + var(--v-field-input-padding-top) + var(--v-field-input-padding-bottom));
-    padding-top: calc(var(--v-field-padding-top, 4px) + var(--v-input-padding-top, 0));
-    padding-bottom: var(--v-field-padding-bottom, 6px);
+    min-height: max(
+        var(--kit-input-control-height, 56px),
+        1.5rem + var(--kit-field-input-padding-top) + var(--kit-field-input-padding-bottom)
+    );
+    padding-top: calc(var(--kit-field-padding-top, 4px) + var(--kit-input-padding-top, 0));
+    padding-bottom: var(--kit-field-padding-bottom, 6px);
 }
-.v-field--active .v-text-field__prefix,
-.v-field--active .v-text-field__suffix {
+.app-text-field__suffix {
+    opacity: 1;
+    padding-left: 20px;
+}
+.kit-field--active .app-text-field__prefix {
     opacity: 1;
 }
-.v-field--disabled .v-text-field__prefix,
-.v-field--disabled .v-text-field__suffix {
-    color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
+.kit-field--disabled .app-text-field__prefix,
+.kit-field--disabled .app-text-field__suffix {
+    color: rgba(var(--app-theme-on-surface), var(--app-disabled-opacity));
 }
-.v-field:not(.v-field--reverse) .v-text-field__prefix {
-    padding-inline-start: var(--v-field-padding-start);
-}
-
-.v-field.v-field--reverse .v-text-field__prefix {
-    padding-inline-end: var(--v-field-padding-end);
+.kit-field:not(.kit-field--reverse) .app-text-field__prefix {
+    padding-inline-start: var(--kit-field-padding-start);
 }
 
-.v-field:not(.v-field--reverse) .v-text-field__suffix {
-    padding-inline-end: var(--v-field-padding-end);
+.kit-field.kit-field--reverse .app-text-field__prefix {
+    padding-inline-end: var(--kit-field-padding-end);
 }
 
-.v-field.v-field--reverse .v-text-field__suffix {
-    padding-inline-start: var(--v-field-padding-start);
+.kit-field:not(.kit-field--reverse) .app-text-field__suffix {
+    padding-inline-end: var(--kit-field-padding-end);
+}
+
+.kit-field.kit-field--reverse .app-text-field__suffix {
+    padding-inline-start: var(--kit-field-padding-start);
 }
 
 /* endregion */

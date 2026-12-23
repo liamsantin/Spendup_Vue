@@ -206,15 +206,15 @@ const dueDateModel = computed({
 }
 
 /* champ texte : 42 px, carré (bordure et focus gérés par le kit) */
-.shared-debt-form__field :deep(.v-field) {
-    --v-input-control-height: 42px;
+.shared-debt-form__field :deep(.kit-field) {
+    --kit-input-control-height: 42px;
 }
 
-.shared-debt-form__field :deep(.v-input--density-default .v-field--variant-outlined) {
-    --v-input-control-height: 42px;
+.shared-debt-form__field :deep(.kit-input--density-default .kit-field--variant-outlined) {
+    --kit-input-control-height: 42px;
 }
 
-.shared-debt-form__field :deep(.v-text-field input) {
+.shared-debt-form__field :deep(.app-text-field input) {
     min-height: 42px;
     padding-top: 0;
     padding-bottom: 0;

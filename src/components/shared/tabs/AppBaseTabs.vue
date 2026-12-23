@@ -191,7 +191,7 @@ function iconClass(item: AppBaseTabsItem) {
     if (!item.label) return undefined;
     if (resolvedStacked.value) return 'mb-1';
     if (isPilled.value) return undefined;
-    return 'v-icon--start';
+    return 'app-icon--start';
 }
 
 function hasChip(item: AppBaseTabsItem) {

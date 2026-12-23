@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Ligne de grille (`v-row`), maison : reprise de `VRow` de Vuetify 3.12.8 (licence MIT),
- * mêmes classes (`align-*`, `justify-*`, `align-content-*` par point de rupture). Usages :
+ * Ligne de grille (`app-row`), maison : reprise de `VRow` de Vuetify 3.12.8 (licence MIT),
+ * classes (`align-*`, `justify-*`, `align-content-*` par point de rupture). Usages :
  * docs/components/composants-maison.md.
  */
 import '@/scss/components/grid.css';
@@ -60,7 +60,7 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VRow');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppRow');
         const values = props as unknown as Record<string, unknown>;
         const classes = computed(() => {
             const classList: unknown[] = [];
@@ -71,8 +71,8 @@ export default defineComponent({
                 }
             }
             classList.push({
-                'v-row--no-gutters': props.noGutters,
-                'v-row--dense': props.dense,
+                'app-row--no-gutters': props.noGutters,
+                'app-row--dense': props.dense,
                 [`align-${props.align}`]: props.align,
                 [`justify-${props.justify}`]: props.justify,
                 [`align-content-${props.alignContent}`]: props.alignContent
@@ -80,7 +80,7 @@ export default defineComponent({
             return classList;
         });
         provideSubDefaults();
-        return () => h(props.tag as string, { class: ['v-row', classes.value, props.class], style: props.style }, slots.default?.());
+        return () => h(props.tag as string, { class: ['app-row', classes.value, props.class], style: props.style }, slots.default?.());
     }
 });
 </script>

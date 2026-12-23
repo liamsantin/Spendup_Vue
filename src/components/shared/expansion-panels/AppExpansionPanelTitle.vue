@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Titre cliquable d'un panneau dépliant (`v-expansion-panel-title`), maison : reprise de
+ * Titre cliquable d'un panneau dépliant (`app-expansion-panel-title`), maison : reprise de
  * `VExpansionPanelTitle` de Vuetify 3.12.8 (licence MIT) : bouton, voile, icône ouverte ou fermée, `aria-expanded`.
  */
 import { computed, defineComponent, h, inject, withDirectives } from 'vue';
@@ -17,7 +17,7 @@ export default defineComponent({
     name: 'AppExpansionPanelTitle',
     props: { ...panelTitleProps, ...asProp },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VExpansionPanelTitle');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppExpansionPanelTitle');
         const panel = inject<GroupItemProvide | null>(EXPANSION_PANEL_KEY, null);
         if (!panel) throw new Error('[App] AppExpansionPanelTitle s’utilise dans un AppExpansionPanel');
         const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.color);
@@ -37,11 +37,11 @@ export default defineComponent({
                     'button',
                     {
                         class: [
-                            'v-expansion-panel-title',
+                            'app-expansion-panel-title',
                             {
-                                'v-expansion-panel-title--active': panel.isSelected.value,
-                                'v-expansion-panel-title--focusable': props.focusable,
-                                'v-expansion-panel-title--static': props.static
+                                'app-expansion-panel-title--active': panel.isSelected.value,
+                                'app-expansion-panel-title--focusable': props.focusable,
+                                'app-expansion-panel-title--static': props.static
                             },
                             backgroundColorClasses.value,
                             props.class
@@ -54,15 +54,15 @@ export default defineComponent({
                         onClick: !props.readonly ? panel.toggle : undefined
                     },
                     [
-                        h('span', { class: 'v-expansion-panel-title__overlay' }),
+                        h('span', { class: 'app-expansion-panel-title__overlay' }),
                         slots.default?.(slotProps.value),
                         !props.hideActions &&
                             h(
                                 KitDefaultsProvider,
-                                { defaults: { VIcon: { icon: panel.isSelected.value ? props.collapseIcon : props.expandIcon } } },
+                                { defaults: { AppIcon: { icon: panel.isSelected.value ? props.collapseIcon : props.expandIcon } } },
                                 {
                                     default: () => [
-                                        h('span', { class: 'v-expansion-panel-title__icon' }, [
+                                        h('span', { class: 'app-expansion-panel-title__icon' }, [
                                             slots.actions?.(slotProps.value) ?? h(AppIcon)
                                         ])
                                     ]

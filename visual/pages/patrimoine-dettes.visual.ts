@@ -59,7 +59,7 @@ async function overlayAtRest(list: Locator): Promise<void> {
         list.evaluate(
             (el) =>
                 new Promise<boolean>((resolve) => {
-                    const box = el.closest('.v-overlay__content') ?? el;
+                    const box = el.closest('.app-overlay__content') ?? el;
                     const first = JSON.stringify(box.getBoundingClientRect());
                     let frames = 0;
                     const tick = () => {
@@ -136,7 +136,7 @@ test.describe('Patrimoine — dettes', () => {
 
         const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Hypothèque Lausanne' }) });
         await card.getByRole('button', { name: 'Plus d’actions' }).click();
-        const update = page.locator('.v-overlay--active').getByRole('button', { name: 'Mettre à jour le restant' });
+        const update = page.locator('.app-overlay--active').getByRole('button', { name: 'Mettre à jour le restant' });
         await expect(update).toBeVisible();
         await snap(page, 'dettes--carte-menu');
         await page.keyboard.press('Escape');

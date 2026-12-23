@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Sélecteur de date Spend.Up — champ + `v-date-picker` (réf. Modernize Calendar).
+ * Sélecteur de date Spend.Up — champ + `app-calendar` (réf. Modernize Calendar).
  * `modelValue` : jour calendaire `YYYY-MM-DD` ou `null`.
  */
 defineOptions({ name: 'AppDatePicker' });
@@ -198,7 +198,7 @@ function clear() {
                 <template
                     #controls="{ disabled: off, monthText, yearText, prevMonth, nextMonth, prevYear, nextYear, openMonths, openYears }"
                 >
-                    <div class="v-date-picker-controls__month">
+                    <div class="kit-calendar-controls__month">
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-month')"
@@ -206,7 +206,7 @@ function clear() {
                             @click="prevMonth"
                         />
                         <AppButton
-                            class="v-date-picker-controls__only-month-btn"
+                            class="kit-calendar-controls__only-month-btn"
                             density="default"
                             rounded
                             append-icon="$subgroup"
@@ -223,7 +223,7 @@ function clear() {
                         />
                     </div>
                     <AppSpacer />
-                    <div class="v-date-picker-controls__year">
+                    <div class="kit-calendar-controls__year">
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-year')"
@@ -231,7 +231,7 @@ function clear() {
                             @click="prevYear"
                         />
                         <AppButton
-                            class="v-date-picker-controls__only-year-btn"
+                            class="kit-calendar-controls__only-year-btn"
                             density="default"
                             rounded
                             append-icon="$subgroup"

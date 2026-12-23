@@ -21,5 +21,5 @@ export const textFieldProps = {
     ...kitFieldProps
 };
 
-/** Props passées par les composants à leur `AppTextField` (`VTextField.filterProps`). */
+/** Props passées par les composants à leur `AppTextField`. */
 export const TEXT_FIELD_KEYS = forwardedKeys(textFieldProps);

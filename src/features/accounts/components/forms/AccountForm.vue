@@ -338,7 +338,7 @@ function selectSwatch(value: string) {
     min-width: 0;
 }
 
-.account-form__amount :deep(.v-text-field__suffix) {
+.account-form__amount :deep(.app-text-field__suffix) {
     color: var(--gray);
     font-size: 14px;
     padding-right: 12px;

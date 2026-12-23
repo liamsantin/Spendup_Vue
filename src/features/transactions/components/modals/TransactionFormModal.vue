@@ -133,7 +133,7 @@ const unsubscribeTierDeleted = tiersStore.subscribeToDeleted((publicId) => {
     tierDeletedHint.value = true;
 });
 
-/** Même hors onglet Classification : `v-window` ne monte pas le TagPicker tant qu’il est inactif. */
+/** Même hors onglet Classification : `app-window` ne monte pas le TagPicker tant qu’il est inactif. */
 const unsubscribeTagDeleted = tagsStore.subscribeToDeleted((publicId) => {
     if (!form.tagPublicIds.includes(publicId)) return;
     form.tagPublicIds = form.tagPublicIds.filter((id) => id !== publicId);
@@ -1190,7 +1190,7 @@ function onOpenAttachment(file: TransactionFile) {
 }
 
 /* la toolbar porte déjà le filet 2 px : pas de second filet sous l'en-tête */
-.tx-form-modal .app-modal-base__header + .v-divider {
+.tx-form-modal .app-modal-base__header + .app-divider {
     display: none;
 }
 </style>

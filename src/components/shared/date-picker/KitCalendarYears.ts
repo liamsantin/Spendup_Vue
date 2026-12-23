@@ -8,7 +8,7 @@ import { formatCalendarDate } from '@/utils/helpers/calendar-formats';
 import { useCalendarLocale } from './dateAdapter';
 
 /**
- * Choix de l'année dans le calendrier (`v-date-picker-years`), maison : reprise de
+ * Choix de l'année dans le calendrier (`kit-calendar-years`), maison : reprise de
  * `VDatePickerYears` de Vuetify 3.12.8 (licence MIT) : de 100 ans avant à 52 ans après, ou entre les bornes, l'année
  * affichée au centre.
  */
@@ -46,11 +46,11 @@ export default defineComponent({
         }
         return () =>
             withDirectives(
-                h('div', { class: 'v-date-picker-years', ref: containerRef, style: { height: convertToUnit(props.height) } }, [
+                h('div', { class: 'kit-calendar-years', ref: containerRef, style: { height: convertToUnit(props.height) } }, [
                     h(
                         'div',
                         {
-                            class: 'v-date-picker-years__content',
+                            class: 'kit-calendar-years__content',
                             onFocus: () => yearRef.el?.focus(),
                             onFocusin: () => (hasFocusedItem.value = true),
                             onFocusout: () => (hasFocusedItem.value = false),

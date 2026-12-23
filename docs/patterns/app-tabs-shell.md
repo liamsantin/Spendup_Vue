@@ -10,11 +10,11 @@ Page authentifiée pleine hauteur (`page-wrapper`) : **une card** à trois zones
 
 | Zone   | Rôle                  | Comportement                      |
 | ------ | --------------------- | --------------------------------- |
-| Header | `v-tabs`              | Fixe                              |
+| Header | `AppBaseTabs`         | Fixe                              |
 | Body   | Onglet actif          | Seul scroll (`perfect-scrollbar`) |
 | Footer | Enregistrer / Annuler | Fixe dans la card                 |
 
-Même avec un seul onglet (paramètres) : conserver `v-tabs` + ce shell.
+Même avec un seul onglet (paramètres) : conserver `AppBaseTabs` + ce shell.
 
 ## Emplacement
 
@@ -43,13 +43,13 @@ Ne pas recalculer en `100vh` — s’appuyer sur `page-wrapper` / `page-content`
 
 ## Contrats UI tabs
 
-| Élément        | Convention                                                        |
-| -------------- | ----------------------------------------------------------------- |
-| Fond           | `bg-color="grey100"`                                              |
-| Hauteur        | `52px`, icônes `18px`, `density="comfortable"`                    |
-| Contenu        | Composants feature uniquement                                     |
-| Layout interne | `v-row justify-center` + `v-col md="9"` + cartes `elevation="10"` |
-| Dirty          | Tab émet `@dirty` ; expose `save*` / `reset*` + `loading`         |
+| Élément        | Convention                                                            |
+| -------------- | --------------------------------------------------------------------- |
+| Fond           | `bg-color="grey100"`                                                  |
+| Hauteur        | `52px`, icônes `18px`, `density="comfortable"`                        |
+| Contenu        | Composants feature uniquement                                         |
+| Layout interne | `AppRow justify="center"` + `AppCol md="9"` + cartes `elevation="10"` |
+| Dirty          | Tab émet `@dirty` ; expose `save*` / `reset*` + `loading`             |
 
 ## Checklist
 

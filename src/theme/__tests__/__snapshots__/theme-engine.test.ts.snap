@@ -5,493 +5,493 @@ exports[`moteur de thèmes : feuille de style > variables du thème global, une 
       color-scheme: dark;
     }
     :root {
-      --v-theme-background: 18,18,18;
-      --v-theme-background-overlay-multiplier: 1;
-      --v-theme-surface: 33,33,33;
-      --v-theme-surface-overlay-multiplier: 1;
-      --v-theme-surface-bright: 204,191,214;
-      --v-theme-surface-bright-overlay-multiplier: 2;
-      --v-theme-surface-light: 66,66,66;
-      --v-theme-surface-light-overlay-multiplier: 1;
-      --v-theme-surface-variant: 200,200,200;
-      --v-theme-surface-variant-overlay-multiplier: 2;
-      --v-theme-on-surface-variant: 0,0,0;
-      --v-theme-primary: 250,250,250;
-      --v-theme-primary-overlay-multiplier: 2;
-      --v-theme-primary-darken-1: 39,124,193;
-      --v-theme-primary-darken-1-overlay-multiplier: 2;
-      --v-theme-secondary: 84,182,178;
-      --v-theme-secondary-overlay-multiplier: 2;
-      --v-theme-secondary-darken-1: 72,169,166;
-      --v-theme-secondary-darken-1-overlay-multiplier: 2;
-      --v-theme-error: 207,102,121;
-      --v-theme-error-overlay-multiplier: 2;
-      --v-theme-info: 33,150,243;
-      --v-theme-info-overlay-multiplier: 2;
-      --v-theme-success: 76,175,80;
-      --v-theme-success-overlay-multiplier: 2;
-      --v-theme-warning: 251,140,0;
-      --v-theme-warning-overlay-multiplier: 2;
-      --v-theme-on-primary: 17,17,17;
-      --v-theme-on-background: 255,255,255;
-      --v-theme-on-surface: 255,255,255;
-      --v-theme-on-surface-bright: 0,0,0;
-      --v-theme-on-surface-light: 255,255,255;
-      --v-theme-on-primary-darken-1: 255,255,255;
-      --v-theme-on-secondary: 255,255,255;
-      --v-theme-on-secondary-darken-1: 255,255,255;
-      --v-theme-on-error: 255,255,255;
-      --v-theme-on-info: 255,255,255;
-      --v-theme-on-success: 255,255,255;
-      --v-theme-on-warning: 255,255,255;
-      --v-border-color: 255, 255, 255;
-      --v-border-opacity: 0.12;
-      --v-high-emphasis-opacity: 1;
-      --v-medium-emphasis-opacity: 0.7;
-      --v-disabled-opacity: 0.5;
-      --v-idle-opacity: 0.1;
-      --v-hover-opacity: 0.04;
-      --v-focus-opacity: 0.12;
-      --v-selected-opacity: 0.08;
-      --v-activated-opacity: 0.12;
-      --v-pressed-opacity: 0.16;
-      --v-dragged-opacity: 0.08;
-      --v-theme-kbd: 66, 66, 66;
-      --v-theme-on-kbd: 255, 255, 255;
-      --v-theme-code: 52, 52, 52;
-      --v-theme-on-code: 204, 204, 204;
+      --app-theme-background: 18,18,18;
+      --app-theme-background-overlay-multiplier: 1;
+      --app-theme-surface: 33,33,33;
+      --app-theme-surface-overlay-multiplier: 1;
+      --app-theme-surface-bright: 204,191,214;
+      --app-theme-surface-bright-overlay-multiplier: 2;
+      --app-theme-surface-light: 66,66,66;
+      --app-theme-surface-light-overlay-multiplier: 1;
+      --app-theme-surface-variant: 200,200,200;
+      --app-theme-surface-variant-overlay-multiplier: 2;
+      --app-theme-on-surface-variant: 0,0,0;
+      --app-theme-primary: 250,250,250;
+      --app-theme-primary-overlay-multiplier: 2;
+      --app-theme-primary-darken-1: 39,124,193;
+      --app-theme-primary-darken-1-overlay-multiplier: 2;
+      --app-theme-secondary: 84,182,178;
+      --app-theme-secondary-overlay-multiplier: 2;
+      --app-theme-secondary-darken-1: 72,169,166;
+      --app-theme-secondary-darken-1-overlay-multiplier: 2;
+      --app-theme-error: 207,102,121;
+      --app-theme-error-overlay-multiplier: 2;
+      --app-theme-info: 33,150,243;
+      --app-theme-info-overlay-multiplier: 2;
+      --app-theme-success: 76,175,80;
+      --app-theme-success-overlay-multiplier: 2;
+      --app-theme-warning: 251,140,0;
+      --app-theme-warning-overlay-multiplier: 2;
+      --app-theme-on-primary: 17,17,17;
+      --app-theme-on-background: 255,255,255;
+      --app-theme-on-surface: 255,255,255;
+      --app-theme-on-surface-bright: 0,0,0;
+      --app-theme-on-surface-light: 255,255,255;
+      --app-theme-on-primary-darken-1: 255,255,255;
+      --app-theme-on-secondary: 255,255,255;
+      --app-theme-on-secondary-darken-1: 255,255,255;
+      --app-theme-on-error: 255,255,255;
+      --app-theme-on-info: 255,255,255;
+      --app-theme-on-success: 255,255,255;
+      --app-theme-on-warning: 255,255,255;
+      --app-border-color: 255, 255, 255;
+      --app-border-opacity: 0.12;
+      --app-high-emphasis-opacity: 1;
+      --app-medium-emphasis-opacity: 0.7;
+      --app-disabled-opacity: 0.5;
+      --app-idle-opacity: 0.1;
+      --app-hover-opacity: 0.04;
+      --app-focus-opacity: 0.12;
+      --app-selected-opacity: 0.08;
+      --app-activated-opacity: 0.12;
+      --app-pressed-opacity: 0.16;
+      --app-dragged-opacity: 0.08;
+      --app-theme-kbd: 66, 66, 66;
+      --app-theme-on-kbd: 255, 255, 255;
+      --app-theme-code: 52, 52, 52;
+      --app-theme-on-code: 204, 204, 204;
     }
-    .v-theme--light {
+    .app-theme--light {
       color-scheme: normal;
-      --v-theme-background: 255,255,255;
-      --v-theme-background-overlay-multiplier: 1;
-      --v-theme-surface: 255,255,255;
-      --v-theme-surface-overlay-multiplier: 1;
-      --v-theme-surface-bright: 255,255,255;
-      --v-theme-surface-bright-overlay-multiplier: 1;
-      --v-theme-surface-light: 238,238,238;
-      --v-theme-surface-light-overlay-multiplier: 1;
-      --v-theme-surface-variant: 66,66,66;
-      --v-theme-surface-variant-overlay-multiplier: 2;
-      --v-theme-on-surface-variant: 238,238,238;
-      --v-theme-primary: 24,103,192;
-      --v-theme-primary-overlay-multiplier: 2;
-      --v-theme-primary-darken-1: 31,85,146;
-      --v-theme-primary-darken-1-overlay-multiplier: 2;
-      --v-theme-secondary: 72,169,166;
-      --v-theme-secondary-overlay-multiplier: 1;
-      --v-theme-secondary-darken-1: 1,135,134;
-      --v-theme-secondary-darken-1-overlay-multiplier: 1;
-      --v-theme-error: 176,0,32;
-      --v-theme-error-overlay-multiplier: 2;
-      --v-theme-info: 33,150,243;
-      --v-theme-info-overlay-multiplier: 1;
-      --v-theme-success: 76,175,80;
-      --v-theme-success-overlay-multiplier: 1;
-      --v-theme-warning: 251,140,0;
-      --v-theme-warning-overlay-multiplier: 1;
-      --v-theme-on-background: 0,0,0;
-      --v-theme-on-surface: 0,0,0;
-      --v-theme-on-surface-bright: 0,0,0;
-      --v-theme-on-surface-light: 0,0,0;
-      --v-theme-on-primary: 255,255,255;
-      --v-theme-on-primary-darken-1: 255,255,255;
-      --v-theme-on-secondary: 255,255,255;
-      --v-theme-on-secondary-darken-1: 255,255,255;
-      --v-theme-on-error: 255,255,255;
-      --v-theme-on-info: 255,255,255;
-      --v-theme-on-success: 255,255,255;
-      --v-theme-on-warning: 255,255,255;
-      --v-border-color: 0, 0, 0;
-      --v-border-opacity: 0.12;
-      --v-high-emphasis-opacity: 0.87;
-      --v-medium-emphasis-opacity: 0.6;
-      --v-disabled-opacity: 0.38;
-      --v-idle-opacity: 0.04;
-      --v-hover-opacity: 0.04;
-      --v-focus-opacity: 0.12;
-      --v-selected-opacity: 0.08;
-      --v-activated-opacity: 0.12;
-      --v-pressed-opacity: 0.12;
-      --v-dragged-opacity: 0.08;
-      --v-theme-kbd: 238, 238, 238;
-      --v-theme-on-kbd: 0, 0, 0;
-      --v-theme-code: 245, 245, 245;
-      --v-theme-on-code: 0, 0, 0;
+      --app-theme-background: 255,255,255;
+      --app-theme-background-overlay-multiplier: 1;
+      --app-theme-surface: 255,255,255;
+      --app-theme-surface-overlay-multiplier: 1;
+      --app-theme-surface-bright: 255,255,255;
+      --app-theme-surface-bright-overlay-multiplier: 1;
+      --app-theme-surface-light: 238,238,238;
+      --app-theme-surface-light-overlay-multiplier: 1;
+      --app-theme-surface-variant: 66,66,66;
+      --app-theme-surface-variant-overlay-multiplier: 2;
+      --app-theme-on-surface-variant: 238,238,238;
+      --app-theme-primary: 24,103,192;
+      --app-theme-primary-overlay-multiplier: 2;
+      --app-theme-primary-darken-1: 31,85,146;
+      --app-theme-primary-darken-1-overlay-multiplier: 2;
+      --app-theme-secondary: 72,169,166;
+      --app-theme-secondary-overlay-multiplier: 1;
+      --app-theme-secondary-darken-1: 1,135,134;
+      --app-theme-secondary-darken-1-overlay-multiplier: 1;
+      --app-theme-error: 176,0,32;
+      --app-theme-error-overlay-multiplier: 2;
+      --app-theme-info: 33,150,243;
+      --app-theme-info-overlay-multiplier: 1;
+      --app-theme-success: 76,175,80;
+      --app-theme-success-overlay-multiplier: 1;
+      --app-theme-warning: 251,140,0;
+      --app-theme-warning-overlay-multiplier: 1;
+      --app-theme-on-background: 0,0,0;
+      --app-theme-on-surface: 0,0,0;
+      --app-theme-on-surface-bright: 0,0,0;
+      --app-theme-on-surface-light: 0,0,0;
+      --app-theme-on-primary: 255,255,255;
+      --app-theme-on-primary-darken-1: 255,255,255;
+      --app-theme-on-secondary: 255,255,255;
+      --app-theme-on-secondary-darken-1: 255,255,255;
+      --app-theme-on-error: 255,255,255;
+      --app-theme-on-info: 255,255,255;
+      --app-theme-on-success: 255,255,255;
+      --app-theme-on-warning: 255,255,255;
+      --app-border-color: 0, 0, 0;
+      --app-border-opacity: 0.12;
+      --app-high-emphasis-opacity: 0.87;
+      --app-medium-emphasis-opacity: 0.6;
+      --app-disabled-opacity: 0.38;
+      --app-idle-opacity: 0.04;
+      --app-hover-opacity: 0.04;
+      --app-focus-opacity: 0.12;
+      --app-selected-opacity: 0.08;
+      --app-activated-opacity: 0.12;
+      --app-pressed-opacity: 0.12;
+      --app-dragged-opacity: 0.08;
+      --app-theme-kbd: 238, 238, 238;
+      --app-theme-on-kbd: 0, 0, 0;
+      --app-theme-code: 245, 245, 245;
+      --app-theme-on-code: 0, 0, 0;
     }
-    .v-theme--dark {
+    .app-theme--dark {
       color-scheme: dark;
-      --v-theme-background: 18,18,18;
-      --v-theme-background-overlay-multiplier: 1;
-      --v-theme-surface: 33,33,33;
-      --v-theme-surface-overlay-multiplier: 1;
-      --v-theme-surface-bright: 204,191,214;
-      --v-theme-surface-bright-overlay-multiplier: 2;
-      --v-theme-surface-light: 66,66,66;
-      --v-theme-surface-light-overlay-multiplier: 1;
-      --v-theme-surface-variant: 200,200,200;
-      --v-theme-surface-variant-overlay-multiplier: 2;
-      --v-theme-on-surface-variant: 0,0,0;
-      --v-theme-primary: 33,150,243;
-      --v-theme-primary-overlay-multiplier: 2;
-      --v-theme-primary-darken-1: 39,124,193;
-      --v-theme-primary-darken-1-overlay-multiplier: 2;
-      --v-theme-secondary: 84,182,178;
-      --v-theme-secondary-overlay-multiplier: 2;
-      --v-theme-secondary-darken-1: 72,169,166;
-      --v-theme-secondary-darken-1-overlay-multiplier: 2;
-      --v-theme-error: 207,102,121;
-      --v-theme-error-overlay-multiplier: 2;
-      --v-theme-info: 33,150,243;
-      --v-theme-info-overlay-multiplier: 2;
-      --v-theme-success: 76,175,80;
-      --v-theme-success-overlay-multiplier: 2;
-      --v-theme-warning: 251,140,0;
-      --v-theme-warning-overlay-multiplier: 2;
-      --v-theme-on-background: 255,255,255;
-      --v-theme-on-surface: 255,255,255;
-      --v-theme-on-surface-bright: 0,0,0;
-      --v-theme-on-surface-light: 255,255,255;
-      --v-theme-on-primary: 255,255,255;
-      --v-theme-on-primary-darken-1: 255,255,255;
-      --v-theme-on-secondary: 255,255,255;
-      --v-theme-on-secondary-darken-1: 255,255,255;
-      --v-theme-on-error: 255,255,255;
-      --v-theme-on-info: 255,255,255;
-      --v-theme-on-success: 255,255,255;
-      --v-theme-on-warning: 255,255,255;
-      --v-border-color: 255, 255, 255;
-      --v-border-opacity: 0.12;
-      --v-high-emphasis-opacity: 1;
-      --v-medium-emphasis-opacity: 0.7;
-      --v-disabled-opacity: 0.5;
-      --v-idle-opacity: 0.1;
-      --v-hover-opacity: 0.04;
-      --v-focus-opacity: 0.12;
-      --v-selected-opacity: 0.08;
-      --v-activated-opacity: 0.12;
-      --v-pressed-opacity: 0.16;
-      --v-dragged-opacity: 0.08;
-      --v-theme-kbd: 66, 66, 66;
-      --v-theme-on-kbd: 255, 255, 255;
-      --v-theme-code: 52, 52, 52;
-      --v-theme-on-code: 204, 204, 204;
+      --app-theme-background: 18,18,18;
+      --app-theme-background-overlay-multiplier: 1;
+      --app-theme-surface: 33,33,33;
+      --app-theme-surface-overlay-multiplier: 1;
+      --app-theme-surface-bright: 204,191,214;
+      --app-theme-surface-bright-overlay-multiplier: 2;
+      --app-theme-surface-light: 66,66,66;
+      --app-theme-surface-light-overlay-multiplier: 1;
+      --app-theme-surface-variant: 200,200,200;
+      --app-theme-surface-variant-overlay-multiplier: 2;
+      --app-theme-on-surface-variant: 0,0,0;
+      --app-theme-primary: 33,150,243;
+      --app-theme-primary-overlay-multiplier: 2;
+      --app-theme-primary-darken-1: 39,124,193;
+      --app-theme-primary-darken-1-overlay-multiplier: 2;
+      --app-theme-secondary: 84,182,178;
+      --app-theme-secondary-overlay-multiplier: 2;
+      --app-theme-secondary-darken-1: 72,169,166;
+      --app-theme-secondary-darken-1-overlay-multiplier: 2;
+      --app-theme-error: 207,102,121;
+      --app-theme-error-overlay-multiplier: 2;
+      --app-theme-info: 33,150,243;
+      --app-theme-info-overlay-multiplier: 2;
+      --app-theme-success: 76,175,80;
+      --app-theme-success-overlay-multiplier: 2;
+      --app-theme-warning: 251,140,0;
+      --app-theme-warning-overlay-multiplier: 2;
+      --app-theme-on-background: 255,255,255;
+      --app-theme-on-surface: 255,255,255;
+      --app-theme-on-surface-bright: 0,0,0;
+      --app-theme-on-surface-light: 255,255,255;
+      --app-theme-on-primary: 255,255,255;
+      --app-theme-on-primary-darken-1: 255,255,255;
+      --app-theme-on-secondary: 255,255,255;
+      --app-theme-on-secondary-darken-1: 255,255,255;
+      --app-theme-on-error: 255,255,255;
+      --app-theme-on-info: 255,255,255;
+      --app-theme-on-success: 255,255,255;
+      --app-theme-on-warning: 255,255,255;
+      --app-border-color: 255, 255, 255;
+      --app-border-opacity: 0.12;
+      --app-high-emphasis-opacity: 1;
+      --app-medium-emphasis-opacity: 0.7;
+      --app-disabled-opacity: 0.5;
+      --app-idle-opacity: 0.1;
+      --app-hover-opacity: 0.04;
+      --app-focus-opacity: 0.12;
+      --app-selected-opacity: 0.08;
+      --app-activated-opacity: 0.12;
+      --app-pressed-opacity: 0.16;
+      --app-dragged-opacity: 0.08;
+      --app-theme-kbd: 66, 66, 66;
+      --app-theme-on-kbd: 255, 255, 255;
+      --app-theme-code: 52, 52, 52;
+      --app-theme-on-code: 204, 204, 204;
     }
-    .v-theme--A {
+    .app-theme--A {
       color-scheme: normal;
-      --v-theme-background: 255,255,255;
-      --v-theme-background-overlay-multiplier: 1;
-      --v-theme-surface: 255,255,255;
-      --v-theme-surface-overlay-multiplier: 1;
-      --v-theme-surface-bright: 255,255,255;
-      --v-theme-surface-bright-overlay-multiplier: 1;
-      --v-theme-surface-light: 238,238,238;
-      --v-theme-surface-light-overlay-multiplier: 1;
-      --v-theme-surface-variant: 66,66,66;
-      --v-theme-surface-variant-overlay-multiplier: 2;
-      --v-theme-on-surface-variant: 238,238,238;
-      --v-theme-primary: 170,187,204;
-      --v-theme-primary-overlay-multiplier: 1;
-      --v-theme-primary-darken-1: 31,85,146;
-      --v-theme-primary-darken-1-overlay-multiplier: 2;
-      --v-theme-secondary: 170,187,204;
-      --v-theme-secondary-overlay-multiplier: 1;
-      --v-theme-secondary-darken-1: 1,135,134;
-      --v-theme-secondary-darken-1-overlay-multiplier: 1;
-      --v-theme-error: 176,0,32;
-      --v-theme-error-overlay-multiplier: 2;
-      --v-theme-info: 33,150,243;
-      --v-theme-info-overlay-multiplier: 1;
-      --v-theme-success: 76,175,80;
-      --v-theme-success-overlay-multiplier: 1;
-      --v-theme-warning: 251,140,0;
-      --v-theme-warning-overlay-multiplier: 1;
-      --v-theme-textPrimary: 0,0,0;
-      --v-theme-textPrimary-overlay-multiplier: 2;
-      --v-theme-on-background: 0,0,0;
-      --v-theme-on-surface: 0,0,0;
-      --v-theme-on-surface-bright: 0,0,0;
-      --v-theme-on-surface-light: 0,0,0;
-      --v-theme-on-primary: 0,0,0;
-      --v-theme-on-primary-darken-1: 255,255,255;
-      --v-theme-on-secondary: 0,0,0;
-      --v-theme-on-secondary-darken-1: 255,255,255;
-      --v-theme-on-error: 255,255,255;
-      --v-theme-on-info: 255,255,255;
-      --v-theme-on-success: 255,255,255;
-      --v-theme-on-warning: 255,255,255;
-      --v-theme-on-textPrimary: 255,255,255;
-      --v-border-color: 18, 52, 86;
-      --v-border-opacity: 0.12;
-      --v-high-emphasis-opacity: 0.87;
-      --v-medium-emphasis-opacity: 0.6;
-      --v-disabled-opacity: 0.38;
-      --v-idle-opacity: 0.04;
-      --v-hover-opacity: 0.04;
-      --v-focus-opacity: 0.12;
-      --v-selected-opacity: 0.08;
-      --v-activated-opacity: 0.12;
-      --v-pressed-opacity: 0.12;
-      --v-dragged-opacity: 0.08;
-      --v-theme-kbd: 238, 238, 238;
-      --v-theme-on-kbd: 0, 0, 0;
-      --v-theme-code: 245, 245, 245;
-      --v-theme-on-code: 0, 0, 0;
-      --v-x-ratio: 0.5;
+      --app-theme-background: 255,255,255;
+      --app-theme-background-overlay-multiplier: 1;
+      --app-theme-surface: 255,255,255;
+      --app-theme-surface-overlay-multiplier: 1;
+      --app-theme-surface-bright: 255,255,255;
+      --app-theme-surface-bright-overlay-multiplier: 1;
+      --app-theme-surface-light: 238,238,238;
+      --app-theme-surface-light-overlay-multiplier: 1;
+      --app-theme-surface-variant: 66,66,66;
+      --app-theme-surface-variant-overlay-multiplier: 2;
+      --app-theme-on-surface-variant: 238,238,238;
+      --app-theme-primary: 170,187,204;
+      --app-theme-primary-overlay-multiplier: 1;
+      --app-theme-primary-darken-1: 31,85,146;
+      --app-theme-primary-darken-1-overlay-multiplier: 2;
+      --app-theme-secondary: 170,187,204;
+      --app-theme-secondary-overlay-multiplier: 1;
+      --app-theme-secondary-darken-1: 1,135,134;
+      --app-theme-secondary-darken-1-overlay-multiplier: 1;
+      --app-theme-error: 176,0,32;
+      --app-theme-error-overlay-multiplier: 2;
+      --app-theme-info: 33,150,243;
+      --app-theme-info-overlay-multiplier: 1;
+      --app-theme-success: 76,175,80;
+      --app-theme-success-overlay-multiplier: 1;
+      --app-theme-warning: 251,140,0;
+      --app-theme-warning-overlay-multiplier: 1;
+      --app-theme-textPrimary: 0,0,0;
+      --app-theme-textPrimary-overlay-multiplier: 2;
+      --app-theme-on-background: 0,0,0;
+      --app-theme-on-surface: 0,0,0;
+      --app-theme-on-surface-bright: 0,0,0;
+      --app-theme-on-surface-light: 0,0,0;
+      --app-theme-on-primary: 0,0,0;
+      --app-theme-on-primary-darken-1: 255,255,255;
+      --app-theme-on-secondary: 0,0,0;
+      --app-theme-on-secondary-darken-1: 255,255,255;
+      --app-theme-on-error: 255,255,255;
+      --app-theme-on-info: 255,255,255;
+      --app-theme-on-success: 255,255,255;
+      --app-theme-on-warning: 255,255,255;
+      --app-theme-on-textPrimary: 255,255,255;
+      --app-border-color: 18, 52, 86;
+      --app-border-opacity: 0.12;
+      --app-high-emphasis-opacity: 0.87;
+      --app-medium-emphasis-opacity: 0.6;
+      --app-disabled-opacity: 0.38;
+      --app-idle-opacity: 0.04;
+      --app-hover-opacity: 0.04;
+      --app-focus-opacity: 0.12;
+      --app-selected-opacity: 0.08;
+      --app-activated-opacity: 0.12;
+      --app-pressed-opacity: 0.12;
+      --app-dragged-opacity: 0.08;
+      --app-theme-kbd: 238, 238, 238;
+      --app-theme-on-kbd: 0, 0, 0;
+      --app-theme-code: 245, 245, 245;
+      --app-theme-on-code: 0, 0, 0;
+      --app-x-ratio: 0.5;
     }
-    .v-theme--B {
+    .app-theme--B {
       color-scheme: dark;
-      --v-theme-background: 18,18,18;
-      --v-theme-background-overlay-multiplier: 1;
-      --v-theme-surface: 33,33,33;
-      --v-theme-surface-overlay-multiplier: 1;
-      --v-theme-surface-bright: 204,191,214;
-      --v-theme-surface-bright-overlay-multiplier: 2;
-      --v-theme-surface-light: 66,66,66;
-      --v-theme-surface-light-overlay-multiplier: 1;
-      --v-theme-surface-variant: 200,200,200;
-      --v-theme-surface-variant-overlay-multiplier: 2;
-      --v-theme-on-surface-variant: 0,0,0;
-      --v-theme-primary: 250,250,250;
-      --v-theme-primary-overlay-multiplier: 2;
-      --v-theme-primary-darken-1: 39,124,193;
-      --v-theme-primary-darken-1-overlay-multiplier: 2;
-      --v-theme-secondary: 84,182,178;
-      --v-theme-secondary-overlay-multiplier: 2;
-      --v-theme-secondary-darken-1: 72,169,166;
-      --v-theme-secondary-darken-1-overlay-multiplier: 2;
-      --v-theme-error: 207,102,121;
-      --v-theme-error-overlay-multiplier: 2;
-      --v-theme-info: 33,150,243;
-      --v-theme-info-overlay-multiplier: 2;
-      --v-theme-success: 76,175,80;
-      --v-theme-success-overlay-multiplier: 2;
-      --v-theme-warning: 251,140,0;
-      --v-theme-warning-overlay-multiplier: 2;
-      --v-theme-on-primary: 17,17,17;
-      --v-theme-on-background: 255,255,255;
-      --v-theme-on-surface: 255,255,255;
-      --v-theme-on-surface-bright: 0,0,0;
-      --v-theme-on-surface-light: 255,255,255;
-      --v-theme-on-primary-darken-1: 255,255,255;
-      --v-theme-on-secondary: 255,255,255;
-      --v-theme-on-secondary-darken-1: 255,255,255;
-      --v-theme-on-error: 255,255,255;
-      --v-theme-on-info: 255,255,255;
-      --v-theme-on-success: 255,255,255;
-      --v-theme-on-warning: 255,255,255;
-      --v-border-color: 255, 255, 255;
-      --v-border-opacity: 0.12;
-      --v-high-emphasis-opacity: 1;
-      --v-medium-emphasis-opacity: 0.7;
-      --v-disabled-opacity: 0.5;
-      --v-idle-opacity: 0.1;
-      --v-hover-opacity: 0.04;
-      --v-focus-opacity: 0.12;
-      --v-selected-opacity: 0.08;
-      --v-activated-opacity: 0.12;
-      --v-pressed-opacity: 0.16;
-      --v-dragged-opacity: 0.08;
-      --v-theme-kbd: 66, 66, 66;
-      --v-theme-on-kbd: 255, 255, 255;
-      --v-theme-code: 52, 52, 52;
-      --v-theme-on-code: 204, 204, 204;
+      --app-theme-background: 18,18,18;
+      --app-theme-background-overlay-multiplier: 1;
+      --app-theme-surface: 33,33,33;
+      --app-theme-surface-overlay-multiplier: 1;
+      --app-theme-surface-bright: 204,191,214;
+      --app-theme-surface-bright-overlay-multiplier: 2;
+      --app-theme-surface-light: 66,66,66;
+      --app-theme-surface-light-overlay-multiplier: 1;
+      --app-theme-surface-variant: 200,200,200;
+      --app-theme-surface-variant-overlay-multiplier: 2;
+      --app-theme-on-surface-variant: 0,0,0;
+      --app-theme-primary: 250,250,250;
+      --app-theme-primary-overlay-multiplier: 2;
+      --app-theme-primary-darken-1: 39,124,193;
+      --app-theme-primary-darken-1-overlay-multiplier: 2;
+      --app-theme-secondary: 84,182,178;
+      --app-theme-secondary-overlay-multiplier: 2;
+      --app-theme-secondary-darken-1: 72,169,166;
+      --app-theme-secondary-darken-1-overlay-multiplier: 2;
+      --app-theme-error: 207,102,121;
+      --app-theme-error-overlay-multiplier: 2;
+      --app-theme-info: 33,150,243;
+      --app-theme-info-overlay-multiplier: 2;
+      --app-theme-success: 76,175,80;
+      --app-theme-success-overlay-multiplier: 2;
+      --app-theme-warning: 251,140,0;
+      --app-theme-warning-overlay-multiplier: 2;
+      --app-theme-on-primary: 17,17,17;
+      --app-theme-on-background: 255,255,255;
+      --app-theme-on-surface: 255,255,255;
+      --app-theme-on-surface-bright: 0,0,0;
+      --app-theme-on-surface-light: 255,255,255;
+      --app-theme-on-primary-darken-1: 255,255,255;
+      --app-theme-on-secondary: 255,255,255;
+      --app-theme-on-secondary-darken-1: 255,255,255;
+      --app-theme-on-error: 255,255,255;
+      --app-theme-on-info: 255,255,255;
+      --app-theme-on-success: 255,255,255;
+      --app-theme-on-warning: 255,255,255;
+      --app-border-color: 255, 255, 255;
+      --app-border-opacity: 0.12;
+      --app-high-emphasis-opacity: 1;
+      --app-medium-emphasis-opacity: 0.7;
+      --app-disabled-opacity: 0.5;
+      --app-idle-opacity: 0.1;
+      --app-hover-opacity: 0.04;
+      --app-focus-opacity: 0.12;
+      --app-selected-opacity: 0.08;
+      --app-activated-opacity: 0.12;
+      --app-pressed-opacity: 0.16;
+      --app-dragged-opacity: 0.08;
+      --app-theme-kbd: 66, 66, 66;
+      --app-theme-on-kbd: 255, 255, 255;
+      --app-theme-code: 52, 52, 52;
+      --app-theme-on-code: 204, 204, 204;
     }
     .bg-background {
-      --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
-      background-color: rgb(var(--v-theme-background)) !important;
-      color: rgb(var(--v-theme-on-background)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-background-overlay-multiplier);
+      background-color: rgb(var(--app-theme-background)) !important;
+      color: rgb(var(--app-theme-on-background)) !important;
     }
     .bg-surface {
-      --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
-      background-color: rgb(var(--v-theme-surface)) !important;
-      color: rgb(var(--v-theme-on-surface)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-surface-overlay-multiplier);
+      background-color: rgb(var(--app-theme-surface)) !important;
+      color: rgb(var(--app-theme-on-surface)) !important;
     }
     .bg-surface-bright {
-      --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
-      background-color: rgb(var(--v-theme-surface-bright)) !important;
-      color: rgb(var(--v-theme-on-surface-bright)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-surface-bright-overlay-multiplier);
+      background-color: rgb(var(--app-theme-surface-bright)) !important;
+      color: rgb(var(--app-theme-on-surface-bright)) !important;
     }
     .bg-surface-light {
-      --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
-      background-color: rgb(var(--v-theme-surface-light)) !important;
-      color: rgb(var(--v-theme-on-surface-light)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-surface-light-overlay-multiplier);
+      background-color: rgb(var(--app-theme-surface-light)) !important;
+      color: rgb(var(--app-theme-on-surface-light)) !important;
     }
     .bg-surface-variant {
-      --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
-      background-color: rgb(var(--v-theme-surface-variant)) !important;
-      color: rgb(var(--v-theme-on-surface-variant)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-surface-variant-overlay-multiplier);
+      background-color: rgb(var(--app-theme-surface-variant)) !important;
+      color: rgb(var(--app-theme-on-surface-variant)) !important;
     }
     .bg-primary {
-      --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
-      background-color: rgb(var(--v-theme-primary)) !important;
-      color: rgb(var(--v-theme-on-primary)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-primary-overlay-multiplier);
+      background-color: rgb(var(--app-theme-primary)) !important;
+      color: rgb(var(--app-theme-on-primary)) !important;
     }
     .bg-primary-darken-1 {
-      --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
-      background-color: rgb(var(--v-theme-primary-darken-1)) !important;
-      color: rgb(var(--v-theme-on-primary-darken-1)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-primary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--app-theme-primary-darken-1)) !important;
+      color: rgb(var(--app-theme-on-primary-darken-1)) !important;
     }
     .bg-secondary {
-      --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
-      background-color: rgb(var(--v-theme-secondary)) !important;
-      color: rgb(var(--v-theme-on-secondary)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-secondary-overlay-multiplier);
+      background-color: rgb(var(--app-theme-secondary)) !important;
+      color: rgb(var(--app-theme-on-secondary)) !important;
     }
     .bg-secondary-darken-1 {
-      --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
-      background-color: rgb(var(--v-theme-secondary-darken-1)) !important;
-      color: rgb(var(--v-theme-on-secondary-darken-1)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-secondary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--app-theme-secondary-darken-1)) !important;
+      color: rgb(var(--app-theme-on-secondary-darken-1)) !important;
     }
     .bg-error {
-      --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
-      background-color: rgb(var(--v-theme-error)) !important;
-      color: rgb(var(--v-theme-on-error)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-error-overlay-multiplier);
+      background-color: rgb(var(--app-theme-error)) !important;
+      color: rgb(var(--app-theme-on-error)) !important;
     }
     .bg-info {
-      --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
-      background-color: rgb(var(--v-theme-info)) !important;
-      color: rgb(var(--v-theme-on-info)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-info-overlay-multiplier);
+      background-color: rgb(var(--app-theme-info)) !important;
+      color: rgb(var(--app-theme-on-info)) !important;
     }
     .bg-success {
-      --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
-      background-color: rgb(var(--v-theme-success)) !important;
-      color: rgb(var(--v-theme-on-success)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-success-overlay-multiplier);
+      background-color: rgb(var(--app-theme-success)) !important;
+      color: rgb(var(--app-theme-on-success)) !important;
     }
     .bg-warning {
-      --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
-      background-color: rgb(var(--v-theme-warning)) !important;
-      color: rgb(var(--v-theme-on-warning)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-warning-overlay-multiplier);
+      background-color: rgb(var(--app-theme-warning)) !important;
+      color: rgb(var(--app-theme-on-warning)) !important;
     }
     .bg-textPrimary {
-      --v-theme-overlay-multiplier: var(--v-theme-textPrimary-overlay-multiplier);
-      background-color: rgb(var(--v-theme-textPrimary)) !important;
-      color: rgb(var(--v-theme-on-textPrimary)) !important;
+      --app-theme-overlay-multiplier: var(--app-theme-textPrimary-overlay-multiplier);
+      background-color: rgb(var(--app-theme-textPrimary)) !important;
+      color: rgb(var(--app-theme-on-textPrimary)) !important;
     }
     .text-background {
-      color: rgb(var(--v-theme-background)) !important;
+      color: rgb(var(--app-theme-background)) !important;
     }
     .border-background {
-      --v-border-color: var(--v-theme-background);
+      --app-border-color: var(--app-theme-background);
     }
     .text-surface {
-      color: rgb(var(--v-theme-surface)) !important;
+      color: rgb(var(--app-theme-surface)) !important;
     }
     .border-surface {
-      --v-border-color: var(--v-theme-surface);
+      --app-border-color: var(--app-theme-surface);
     }
     .text-surface-bright {
-      color: rgb(var(--v-theme-surface-bright)) !important;
+      color: rgb(var(--app-theme-surface-bright)) !important;
     }
     .border-surface-bright {
-      --v-border-color: var(--v-theme-surface-bright);
+      --app-border-color: var(--app-theme-surface-bright);
     }
     .text-surface-light {
-      color: rgb(var(--v-theme-surface-light)) !important;
+      color: rgb(var(--app-theme-surface-light)) !important;
     }
     .border-surface-light {
-      --v-border-color: var(--v-theme-surface-light);
+      --app-border-color: var(--app-theme-surface-light);
     }
     .text-surface-variant {
-      color: rgb(var(--v-theme-surface-variant)) !important;
+      color: rgb(var(--app-theme-surface-variant)) !important;
     }
     .border-surface-variant {
-      --v-border-color: var(--v-theme-surface-variant);
+      --app-border-color: var(--app-theme-surface-variant);
     }
     .on-surface-variant {
-      color: rgb(var(--v-theme-on-surface-variant)) !important;
+      color: rgb(var(--app-theme-on-surface-variant)) !important;
     }
     .text-primary {
-      color: rgb(var(--v-theme-primary)) !important;
+      color: rgb(var(--app-theme-primary)) !important;
     }
     .border-primary {
-      --v-border-color: var(--v-theme-primary);
+      --app-border-color: var(--app-theme-primary);
     }
     .text-primary-darken-1 {
-      color: rgb(var(--v-theme-primary-darken-1)) !important;
+      color: rgb(var(--app-theme-primary-darken-1)) !important;
     }
     .border-primary-darken-1 {
-      --v-border-color: var(--v-theme-primary-darken-1);
+      --app-border-color: var(--app-theme-primary-darken-1);
     }
     .text-secondary {
-      color: rgb(var(--v-theme-secondary)) !important;
+      color: rgb(var(--app-theme-secondary)) !important;
     }
     .border-secondary {
-      --v-border-color: var(--v-theme-secondary);
+      --app-border-color: var(--app-theme-secondary);
     }
     .text-secondary-darken-1 {
-      color: rgb(var(--v-theme-secondary-darken-1)) !important;
+      color: rgb(var(--app-theme-secondary-darken-1)) !important;
     }
     .border-secondary-darken-1 {
-      --v-border-color: var(--v-theme-secondary-darken-1);
+      --app-border-color: var(--app-theme-secondary-darken-1);
     }
     .text-error {
-      color: rgb(var(--v-theme-error)) !important;
+      color: rgb(var(--app-theme-error)) !important;
     }
     .border-error {
-      --v-border-color: var(--v-theme-error);
+      --app-border-color: var(--app-theme-error);
     }
     .text-info {
-      color: rgb(var(--v-theme-info)) !important;
+      color: rgb(var(--app-theme-info)) !important;
     }
     .border-info {
-      --v-border-color: var(--v-theme-info);
+      --app-border-color: var(--app-theme-info);
     }
     .text-success {
-      color: rgb(var(--v-theme-success)) !important;
+      color: rgb(var(--app-theme-success)) !important;
     }
     .border-success {
-      --v-border-color: var(--v-theme-success);
+      --app-border-color: var(--app-theme-success);
     }
     .text-warning {
-      color: rgb(var(--v-theme-warning)) !important;
+      color: rgb(var(--app-theme-warning)) !important;
     }
     .border-warning {
-      --v-border-color: var(--v-theme-warning);
+      --app-border-color: var(--app-theme-warning);
     }
     .on-background {
-      color: rgb(var(--v-theme-on-background)) !important;
+      color: rgb(var(--app-theme-on-background)) !important;
     }
     .on-surface {
-      color: rgb(var(--v-theme-on-surface)) !important;
+      color: rgb(var(--app-theme-on-surface)) !important;
     }
     .on-surface-bright {
-      color: rgb(var(--v-theme-on-surface-bright)) !important;
+      color: rgb(var(--app-theme-on-surface-bright)) !important;
     }
     .on-surface-light {
-      color: rgb(var(--v-theme-on-surface-light)) !important;
+      color: rgb(var(--app-theme-on-surface-light)) !important;
     }
     .on-primary {
-      color: rgb(var(--v-theme-on-primary)) !important;
+      color: rgb(var(--app-theme-on-primary)) !important;
     }
     .on-primary-darken-1 {
-      color: rgb(var(--v-theme-on-primary-darken-1)) !important;
+      color: rgb(var(--app-theme-on-primary-darken-1)) !important;
     }
     .on-secondary {
-      color: rgb(var(--v-theme-on-secondary)) !important;
+      color: rgb(var(--app-theme-on-secondary)) !important;
     }
     .on-secondary-darken-1 {
-      color: rgb(var(--v-theme-on-secondary-darken-1)) !important;
+      color: rgb(var(--app-theme-on-secondary-darken-1)) !important;
     }
     .on-error {
-      color: rgb(var(--v-theme-on-error)) !important;
+      color: rgb(var(--app-theme-on-error)) !important;
     }
     .on-info {
-      color: rgb(var(--v-theme-on-info)) !important;
+      color: rgb(var(--app-theme-on-info)) !important;
     }
     .on-success {
-      color: rgb(var(--v-theme-on-success)) !important;
+      color: rgb(var(--app-theme-on-success)) !important;
     }
     .on-warning {
-      color: rgb(var(--v-theme-on-warning)) !important;
+      color: rgb(var(--app-theme-on-warning)) !important;
     }
     .text-textPrimary {
-      color: rgb(var(--v-theme-textPrimary)) !important;
+      color: rgb(var(--app-theme-textPrimary)) !important;
     }
     .border-textPrimary {
-      --v-border-color: var(--v-theme-textPrimary);
+      --app-border-color: var(--app-theme-textPrimary);
     }
     .on-textPrimary {
-      color: rgb(var(--v-theme-on-textPrimary)) !important;
+      color: rgb(var(--app-theme-on-textPrimary)) !important;
     }
 "
 `;

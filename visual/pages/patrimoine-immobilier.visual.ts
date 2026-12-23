@@ -44,7 +44,7 @@ async function pageAtTop(page: Page): Promise<void> {
         page.evaluate(() => {
             let moved = 0;
             for (const el of [document.scrollingElement, ...Array.from(document.querySelectorAll('*'))]) {
-                if (!el || el.closest('.v-overlay')) continue;
+                if (!el || el.closest('.app-overlay')) continue;
                 if (el.scrollTop > 0 || el.scrollLeft > 0) {
                     moved += 1;
                     el.scrollTop = 0;
@@ -90,7 +90,7 @@ async function overlayAtRest(list: Locator): Promise<void> {
     // passages sur 5 à 819). On attend la fin de la transition pour que le nouveau calcul parte d’une boîte exacte.
     await list.evaluate((el) =>
         Promise.all(
-            (el.closest('.v-overlay__content') ?? el)
+            (el.closest('.app-overlay__content') ?? el)
                 .getAnimations({ subtree: true })
                 .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
                 .map((animation) => animation.finished.catch(() => undefined))
@@ -101,7 +101,7 @@ async function overlayAtRest(list: Locator): Promise<void> {
         list.evaluate(
             (el) =>
                 new Promise<boolean>((resolve) => {
-                    const box = el.closest('.v-overlay__content') ?? el;
+                    const box = el.closest('.app-overlay__content') ?? el;
                     const first = JSON.stringify(box.getBoundingClientRect());
                     let frames = 0;
                     const tick = () => {
@@ -270,7 +270,7 @@ test.describe('Patrimoine — immobilier', () => {
             .click();
         // menu de la ligne (celui qui propose « Modifier »), distinct de la confirmation ouverte par-dessus
         const menu = page
-            .locator('.v-overlay--active .v-overlay__content')
+            .locator('.app-overlay--active .app-overlay__content')
             .filter({ has: page.getByRole('button', { name: 'Modifier', exact: true }) });
         const remove = menu.getByRole('button', { name: 'Supprimer', exact: true });
         await expect(remove).toBeVisible();
@@ -351,7 +351,7 @@ test.describe('Patrimoine — immobilier : documents et baux remplis', () => {
     /** Menu d’une ligne (celui qui propose « Modifier »), distinct d’une modale ouverte par-dessus. */
     function rowMenu(page: Page): Locator {
         return page
-            .locator('.v-overlay--active .v-overlay__content')
+            .locator('.app-overlay--active .app-overlay__content')
             .filter({ has: page.getByRole('button', { name: 'Modifier', exact: true }) });
     }
 

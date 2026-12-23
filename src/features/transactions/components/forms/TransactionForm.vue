@@ -490,7 +490,7 @@ function openPaymentMethodCreate(name: string) {
 }
 
 /* suffixe d'unité (« CHF ») en gris dans le champ */
-.tx-form__field :deep(.v-text-field__suffix) {
+.tx-form__field :deep(.app-text-field__suffix) {
     color: var(--gray);
     font-size: 13px;
     opacity: 1;

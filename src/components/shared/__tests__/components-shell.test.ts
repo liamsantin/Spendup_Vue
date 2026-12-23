@@ -141,16 +141,16 @@ const JOURNEYS: Journey[] = [
         `<div>
             <KitTabs v-model="onglet" show-arrows><KitTab v-for="n in 6" :id="'t' + n" :key="n" :value="n">{{ n }}</KitTab></KitTabs>
             <KitTabs v-model="onglet" center-active show-arrows="always" class="centre"><KitTab v-for="n in 6" :key="n" :value="n">{{ n }}</KitTab></KitTabs>
-            <button id="noter" @click="noter([...$el.querySelectorAll('.v-slide-group__container')].map((el) => Math.round(el.scrollLeft)))">Noter</button>
+            <button id="noter" @click="noter([...$el.querySelectorAll('.kit-slide-group__container')].map((el) => Math.round(el.scrollLeft)))">Noter</button>
          </div>`,
         { onglet: 1, journal: [] },
         [
             (find) => find('#noter').click(),
-            (find) => find('.v-slide-group__next').click(),
+            (find) => find('.kit-slide-group__next').click(),
             (find) => find('#noter').click(),
             (find) => find('#t6').click(),
             (find) => find('#noter').click(),
-            (find) => find('.v-slide-group__prev').click(),
+            (find) => find('.kit-slide-group__prev').click(),
             (find) => find('#noter').click(),
             (find) => find('#t1').focus(),
             (find) => find('#noter').click(),
@@ -216,9 +216,9 @@ const JOURNEYS: Journey[] = [
             (find) => find('#t2').click(),
             (find) => find('#t2').click(),
             (find) => find('#t3').click(),
-            (find) => find('.p .v-expansion-panel-title').click(),
-            (find) => find('.p:nth-of-type(2) .v-expansion-panel-title').click(),
-            (find) => find('.p .v-expansion-panel-title').click()
+            (find) => find('.p .app-expansion-panel-title').click(),
+            (find) => find('.p:nth-of-type(2) .app-expansion-panel-title').click(),
+            (find) => find('.p .app-expansion-panel-title').click()
         ],
         MENU_DELAY
     ],
@@ -234,17 +234,17 @@ const JOURNEYS: Journey[] = [
         { tiroir: null, droite: false, barre: true, journal: [] },
         [
             (find) => find('#ouvrir').click(),
-            (find) => find('.v-navigation-drawer__scrim').click(),
+            (find) => find('.app-navigation-drawer__scrim').click(),
             (find) => find('#droite').click(),
-            (find) => find('.v-navigation-drawer__scrim').click(),
+            (find) => find('.app-navigation-drawer__scrim').click(),
             (find) => find('#barre').click(),
             () => resizeTo(1600),
             (find) => find('#ouvrir').click(),
             (find) => find('#ouvrir').click(),
             (find) => find('#barre').click(),
             () => resizeTo(900),
-            (find) => find('.v-navigation-drawer').dispatchEvent(new MouseEvent('mouseenter')),
-            (find) => find('.v-navigation-drawer').dispatchEvent(new MouseEvent('mouseleave'))
+            (find) => find('.app-navigation-drawer').dispatchEvent(new MouseEvent('mouseenter')),
+            (find) => find('.app-navigation-drawer').dispatchEvent(new MouseEvent('mouseleave'))
         ],
         MENU_DELAY
     ],
@@ -348,12 +348,12 @@ const JOURNEYS: Journey[] = [
 
 /** Mesures fictives (jsdom ne met rien en page) : onglets de 150 px dans une rangée visible de 320 px. */
 function mockSizes() {
-    const width = (el: Element) => (el.matches('.v-tab') ? 150 : el.matches('.v-slide-group__container') ? 320 : 900);
+    const width = (el: Element) => (el.matches('.kit-tab') ? 150 : el.matches('.kit-slide-group__container') ? 320 : 900);
     vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) {
         return width(this);
     });
     vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockImplementation(function (this: HTMLElement) {
-        return this.matches('.v-tab') ? [...this.parentElement!.children].indexOf(this) * 150 : 0;
+        return this.matches('.kit-tab') ? [...this.parentElement!.children].indexOf(this) * 150 : 0;
     });
     vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(900);
     vi.spyOn(Element.prototype, 'clientWidth', 'get').mockImplementation(function (this: Element) {

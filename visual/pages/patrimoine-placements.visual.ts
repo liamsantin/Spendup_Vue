@@ -27,7 +27,7 @@ async function pageAtTop(page: Page): Promise<void> {
         page.evaluate(() => {
             let moved = 0;
             for (const el of [document.scrollingElement, ...Array.from(document.querySelectorAll('*'))]) {
-                if (!el || el.closest('.v-overlay')) continue;
+                if (!el || el.closest('.app-overlay')) continue;
                 if (el.scrollTop > 0 || el.scrollLeft > 0) {
                     moved += 1;
                     el.scrollTop = 0;
@@ -78,7 +78,7 @@ async function overlayAtRest(list: Locator): Promise<void> {
         list.evaluate(
             (el) =>
                 new Promise<boolean>((resolve) => {
-                    const box = el.closest('.v-overlay__content') ?? el;
+                    const box = el.closest('.app-overlay__content') ?? el;
                     const first = JSON.stringify(box.getBoundingClientRect());
                     let frames = 0;
                     const tick = () => {

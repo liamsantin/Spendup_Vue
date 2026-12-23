@@ -1,10 +1,10 @@
 /* Repris de `VDatePickerMonths.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-date-picker-months {
+.kit-calendar-months {
     height: 288px;
 }
 
-.v-date-picker-months__content {
+.kit-calendar-months__content {
     align-items: center;
     display: grid;
     flex: 1 1;
@@ -15,7 +15,7 @@
     padding-inline-start: 36px;
     padding-inline-end: 36px;
 }
-.v-date-picker-months__content .v-btn {
+.kit-calendar-months__content .app-button {
     text-transform: none;
     padding-inline-start: 8px;
     padding-inline-end: 8px;

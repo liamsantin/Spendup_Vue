@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Bouton (`v-btn`), maison : reprise de `VBtn` de Vuetify 3.12.8 (licence MIT), mêmes
- * classes, lien, icônes, chargement, voiles, onde et inscription dans un groupe (`v-btn-toggle`). Usages :
+ * Bouton (`app-button`), maison : reprise de `VBtn` de Vuetify 3.12.8 (licence MIT), même DOM,
+ * lien, icônes, chargement, voiles, onde et inscription dans un groupe (`app-button-toggle`). Usages :
  * docs/components/composants-maison.md.
  */
 import '@/scss/components/button.css';
@@ -77,17 +77,17 @@ export default defineComponent({
     },
     emits: ['group:selected'],
     setup(rawProps, { attrs, slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VBtn');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppButton');
         const { themeClasses } = provideTheme(props);
-        const { borderClasses } = useBorder(props, 'v-btn');
-        const { densityClasses } = useDensity(props, 'v-btn');
+        const { borderClasses } = useBorder(props, 'app-button');
+        const { densityClasses } = useDensity(props, 'app-button');
         const { dimensionStyles } = useDimension(props);
         const { elevationClasses } = useElevation(props);
-        const { loaderClasses } = useLoader(props, 'v-btn');
+        const { loaderClasses } = useLoader(props, 'app-button');
         const { locationStyles } = useLocation(props);
-        const { positionClasses } = usePosition(props, 'v-btn');
-        const { roundedClasses } = useRounded(props, 'v-btn');
-        const { sizeClasses, sizeStyles } = useSize(props, 'v-btn');
+        const { positionClasses } = usePosition(props, 'app-button');
+        const { roundedClasses } = useRounded(props, 'app-button');
+        const { sizeClasses, sizeStyles } = useSize(props, 'app-button');
         const group = useGroupItem(props, props.symbol as symbol, false);
         const link = useLink(props, attrs);
 
@@ -104,7 +104,7 @@ export default defineComponent({
                 variant: props.variant as Variant
             };
         });
-        const { colorClasses, colorStyles, variantClasses } = useVariant(buttonVariant, 'v-btn');
+        const { colorClasses, colorStyles, variantClasses } = useVariant(buttonVariant, 'app-button');
         const isDisabled = computed(() => group?.disabled.value || props.disabled);
         const isElevated = toRef(() => props.variant === 'elevated' && !(props.disabled || props.flat || props.border));
         const valueAttr = computed(() => {
@@ -140,21 +140,21 @@ export default defineComponent({
                     mergeProps(link.linkProps, {
                         type: Tag === 'a' ? undefined : 'button',
                         class: [
-                            'v-btn',
+                            'app-button',
                             group?.selectedClass.value,
                             {
-                                'v-btn--active': isActive.value,
-                                'v-btn--block': props.block,
-                                'v-btn--disabled': isDisabled.value,
-                                'v-btn--elevated': isElevated.value,
-                                'v-btn--flat': props.flat,
-                                'v-btn--icon': !!props.icon,
-                                'v-btn--loading': props.loading,
-                                'v-btn--readonly': props.readonly,
-                                'v-btn--slim': props.slim,
-                                'v-btn--stacked': props.stacked
+                                'app-button--active': isActive.value,
+                                'app-button--block': props.block,
+                                'app-button--disabled': isDisabled.value,
+                                'app-button--elevated': isElevated.value,
+                                'app-button--flat': props.flat,
+                                'app-button--icon': !!props.icon,
+                                'app-button--loading': props.loading,
+                                'app-button--readonly': props.readonly,
+                                'app-button--slim': props.slim,
+                                'app-button--stacked': props.stacked
                             },
-                            props.spaced ? ['v-btn--spaced', `v-btn--spaced-${props.spaced}`] : [],
+                            props.spaced ? ['app-button--spaced', `app-button--spaced-${props.spaced}`] : [],
                             themeClasses.value,
                             borderClasses.value,
                             colorClasses.value,
@@ -176,10 +176,10 @@ export default defineComponent({
                     }),
                     {
                         default: () => [
-                            genOverlays(true, 'v-btn'),
+                            genOverlays(true, 'app-button'),
                             !props.icon &&
                                 hasPrepend &&
-                                h('span', { key: 'prepend', class: 'v-btn__prepend' }, [
+                                h('span', { key: 'prepend', class: 'app-button__prepend' }, [
                                     !slots.prepend
                                         ? h(AppIcon, { key: 'prepend-icon', icon: props.prependIcon })
                                         : h(
@@ -187,23 +187,23 @@ export default defineComponent({
                                               {
                                                   key: 'prepend-defaults',
                                                   disabled: !props.prependIcon,
-                                                  defaults: { VIcon: { icon: props.prependIcon } }
+                                                  defaults: { AppIcon: { icon: props.prependIcon } }
                                               },
                                               slots.prepend
                                           )
                                 ]),
-                            h('span', { class: 'v-btn__content', 'data-no-activator': '' }, [
+                            h('span', { class: 'app-button__content', 'data-no-activator': '' }, [
                                 !slots.default && hasIcon
                                     ? h(AppIcon, { key: 'content-icon', icon: props.icon as IconValue })
                                     : h(
                                           KitDefaultsProvider,
-                                          { key: 'content-defaults', disabled: !hasIcon, defaults: { VIcon: { icon: props.icon } } },
+                                          { key: 'content-defaults', disabled: !hasIcon, defaults: { AppIcon: { icon: props.icon } } },
                                           { default: () => [slots.default?.() ?? toDisplayString(props.text)] }
                                       )
                             ]),
                             !props.icon &&
                                 hasAppend &&
-                                h('span', { key: 'append', class: 'v-btn__append' }, [
+                                h('span', { key: 'append', class: 'app-button__append' }, [
                                     !slots.append
                                         ? h(AppIcon, { key: 'append-icon', icon: props.appendIcon })
                                         : h(
@@ -211,13 +211,13 @@ export default defineComponent({
                                               {
                                                   key: 'append-defaults',
                                                   disabled: !props.appendIcon,
-                                                  defaults: { VIcon: { icon: props.appendIcon } }
+                                                  defaults: { AppIcon: { icon: props.appendIcon } }
                                               },
                                               slots.append
                                           )
                                 ]),
                             !!props.loading &&
-                                h('span', { key: 'loader', class: 'v-btn__loader' }, [
+                                h('span', { key: 'loader', class: 'app-button__loader' }, [
                                     slots.loader?.() ??
                                         h(AppProgressCircular, {
                                             color: typeof props.loading === 'boolean' ? undefined : props.loading,

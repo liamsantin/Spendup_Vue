@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Panneau dépliant (`v-expansion-panel`), maison : reprise de `VExpansionPanel` de Vuetify
- * 3.12.8 (licence MIT), mêmes classes (ouvert, avant et après un panneau ouvert, désactivé), ombre et fond.
+ * Panneau dépliant (`app-expansion-panel`), maison : reprise de `VExpansionPanel` de Vuetify
+ * 3.12.8 (licence MIT), classes (ouvert, avant et après un panneau ouvert, désactivé), ombre et fond.
  */
 import { computed, defineComponent, h, provide, toRef } from 'vue';
 import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
@@ -30,11 +30,11 @@ export default defineComponent({
     },
     emits: ['group:selected'],
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VExpansionPanel');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppExpansionPanel');
         const groupItem = useGroupItem(props, EXPANSION_PANEL_KEY)!;
         const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.bgColor);
         const { elevationClasses } = useElevation(props);
-        const { roundedClasses } = useRounded(props, 'v-expansion-panel');
+        const { roundedClasses } = useRounded(props, 'app-expansion-panel');
         const isDisabled = toRef(() => groupItem.disabled.value || props.disabled);
         /** Écart entre ce panneau et un panneau ouvert : 1 juste avant, -1 juste après. */
         const isNextToSelected = (distance: number): boolean => {
@@ -55,12 +55,12 @@ export default defineComponent({
                 props.tag as string,
                 {
                     class: [
-                        'v-expansion-panel',
+                        'app-expansion-panel',
                         {
-                            'v-expansion-panel--active': groupItem.isSelected.value,
-                            'v-expansion-panel--before-active': isBeforeSelected.value,
-                            'v-expansion-panel--after-active': isAfterSelected.value,
-                            'v-expansion-panel--disabled': isDisabled.value
+                            'app-expansion-panel--active': groupItem.isSelected.value,
+                            'app-expansion-panel--before-active': isBeforeSelected.value,
+                            'app-expansion-panel--after-active': isAfterSelected.value,
+                            'app-expansion-panel--disabled': isDisabled.value
                         },
                         roundedClasses.value,
                         backgroundColorClasses.value,
@@ -70,13 +70,13 @@ export default defineComponent({
                 },
                 {
                     default: () => [
-                        h('div', { class: ['v-expansion-panel__shadow', ...elevationClasses.value] }),
+                        h('div', { class: ['app-expansion-panel__shadow', ...elevationClasses.value] }),
                         h(
                             KitDefaultsProvider,
                             {
                                 defaults: {
-                                    VExpansionPanelTitle: filterProps(props, PANEL_TITLE_KEYS),
-                                    VExpansionPanelText: filterProps(props, PANEL_TEXT_KEYS)
+                                    AppExpansionPanelTitle: filterProps(props, PANEL_TITLE_KEYS),
+                                    AppExpansionPanelText: filterProps(props, PANEL_TEXT_KEYS)
                                 }
                             },
                             {

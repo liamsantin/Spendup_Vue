@@ -19,10 +19,10 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VLocaleProvider');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppLocaleProvider');
         const { rtlClasses } = provideLocale(props);
         provideSubDefaults();
-        return () => h('div', { class: ['v-locale-provider', rtlClasses.value, props.class], style: props.style }, [slots.default?.()]);
+        return () => h('div', { class: ['app-locale-provider', rtlClasses.value, props.class], style: props.style }, [slots.default?.()]);
     }
 });
 </script>

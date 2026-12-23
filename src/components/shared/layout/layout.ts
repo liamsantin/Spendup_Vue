@@ -22,7 +22,7 @@ import { useResizeObserver } from '@/components/shared/kit/observers';
 /**
  * Mise en page de la coquille : reprise de `composables/layout` de Vuetify 3.12.8 (licence
  * MIT). `AppRoot` et `AppLayout` placent la barre du haut et le tiroir : bords, empilement, animation d'ouverture.
- * Non repris, faute d'usage : `overlaps` et les variables `--v-layout-*` de `v-main`.
+ * Non repris, faute d'usage : `overlaps` et les variables `--v-layout-*` de la zone principale.
  */
 const LAYOUT_KEY = Symbol.for('app:layout');
 const LAYOUT_ITEM_KEY = Symbol.for('app:layout-item');
@@ -150,7 +150,7 @@ export function createLayout(props: { fullHeight?: boolean }) {
         rootZIndex
     });
 
-    const layoutClasses = toRef(() => ['v-layout', { 'v-layout--full-height': props.fullHeight }]);
+    const layoutClasses = toRef(() => ['app-layout', { 'app-layout--full-height': props.fullHeight }]);
     const layoutStyles = toRef(
         (): CSSProperties => ({
             zIndex: parentLayout ? rootZIndex.value : undefined,

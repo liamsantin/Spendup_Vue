@@ -53,7 +53,7 @@ const { open, openId, activeId, primaryNav, secondaryNav, headerLinks, headerMen
     overflow: hidden;
 }
 
-.app-shell-host :deep(.v-application__wrap) {
+.app-shell-host :deep(.app-root__wrap) {
     min-height: 100vh;
     min-height: 100dvh;
     height: 100%;

@@ -49,28 +49,28 @@ const model = defineModel<boolean | null>({ default: false });
 
 <style scoped>
 .app-checkbox {
-    --v-input-control-height: 32px;
+    --kit-input-control-height: 32px;
     --app-checkbox-size: 18px;
     --app-checkbox-radius: 0;
 }
 
-.app-checkbox :deep(.v-selection-control) {
+.app-checkbox :deep(.kit-selection-control) {
     min-height: 32px;
     align-items: center;
     overflow: visible;
 }
 
-.app-checkbox :deep(.v-selection-control__wrapper) {
+.app-checkbox :deep(.kit-selection-control__wrapper) {
     overflow: visible;
 }
 
-.app-checkbox :deep(.v-selection-control--density-default),
-.app-checkbox :deep(.v-selection-control--density-comfortable),
-.app-checkbox :deep(.v-selection-control--density-compact) {
-    --v-selection-control-size: 22px;
+.app-checkbox :deep(.kit-selection-control--density-default),
+.app-checkbox :deep(.kit-selection-control--density-comfortable),
+.app-checkbox :deep(.kit-selection-control--density-compact) {
+    --kit-selection-control-size: 22px;
 }
 
-.app-checkbox :deep(.v-selection-control__input) {
+.app-checkbox :deep(.kit-selection-control__input) {
     width: var(--app-checkbox-size);
     height: var(--app-checkbox-size);
     border-radius: var(--app-checkbox-radius);
@@ -82,28 +82,27 @@ const model = defineModel<boolean | null>({ default: false });
         border-color 0.2s ease;
 }
 
-.app-checkbox :deep(.v-selection-control__input::before) {
+.app-checkbox :deep(.kit-selection-control__input::before) {
     border-radius: var(--app-checkbox-radius);
 }
 
-.app-checkbox :deep(.v-selection-control--dirty .v-selection-control__input),
-.app-checkbox :deep(.v-selection-control--indeterminate .v-selection-control__input) {
+.app-checkbox :deep(.kit-selection-control--dirty .kit-selection-control__input),
+.app-checkbox :deep(.kit-selection-control--indeterminate .kit-selection-control__input) {
     background: var(--blue-btn);
     border-color: var(--blue-btn);
 }
 
-.app-checkbox :deep(.v-selection-control__input .v-icon) {
+.app-checkbox :deep(.kit-selection-control__input .app-icon) {
     font-size: 14px;
-    opacity: 0;
     color: #fff !important;
 }
 
-.app-checkbox :deep(.v-selection-control--dirty .v-icon),
-.app-checkbox :deep(.v-selection-control--indeterminate .v-icon) {
+.app-checkbox :deep(.kit-selection-control--dirty .app-icon),
+.app-checkbox :deep(.kit-selection-control--indeterminate .app-icon) {
     opacity: 1;
 }
 
-.app-checkbox :deep(.v-selection-control .v-label) {
+.app-checkbox :deep(.kit-selection-control .app-label) {
     height: auto;
     margin: 0 !important;
     align-self: center;

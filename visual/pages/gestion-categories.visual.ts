@@ -43,7 +43,7 @@ async function closeDialog(dialog: Locator, button = 'Annuler'): Promise<void> {
     await expect(dialog).toBeHidden();
     // la couche de la modale (fondu, blocage du défilement) doit être partie : sinon le clic suivant est intercepté
     // et Playwright fait défiler la page pour atteindre sa cible
-    await expect(dialog.page().locator('.v-overlay--active')).toHaveCount(0);
+    await expect(dialog.page().locator('.app-overlay--active')).toHaveCount(0);
 }
 
 async function openCreate(page: Page): Promise<Locator> {
@@ -63,7 +63,7 @@ async function bodyAtTop(page: Page): Promise<void> {
         page.evaluate(() => {
             let moved = 0;
             for (const el of [document.scrollingElement, ...Array.from(document.querySelectorAll('*'))]) {
-                if (!el || el.closest('.v-overlay')) continue;
+                if (!el || el.closest('.app-overlay')) continue;
                 if (el.scrollTop > 0 || el.scrollLeft > 0) {
                     moved += 1;
                     el.scrollTop = 0;

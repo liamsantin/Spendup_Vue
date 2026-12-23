@@ -2,8 +2,8 @@ import type { Locator, Page } from '@playwright/test';
 import { benchOutput, benchStage, expect, openBench, openDemo, scrollLikeApp, settle, test } from '../support/bench';
 
 /**
- * Caractérisation du comportement ACTUEL des superpositions (v-menu, v-tooltip, v-dialog par AppModalBase /
- * AppModalTabs / AppConfirmationModal, v-bottom-sheet, v-overlay) : ouverture, ARIA, clavier, Échap, clic à côté,
+ * Caractérisation du comportement des superpositions (AppMenu, AppTooltip, AppDialog par AppModalBase /
+ * AppModalTabs / AppConfirmationModal, AppBottomSheet, AppOverlay) : ouverture, ARIA, clavier, Échap, clic à côté,
  * piège et retour du focus, verrouillage du défilement, surcouches empilées, retour arrière, placement des menus.
  * Ces tests décrivent ce qui se passe aujourd'hui, même quand c'est étrange ; la version maison devra les passer tels quels.
  */
@@ -32,14 +32,14 @@ async function showCase(page: Page, id: string, block: 'start' | 'center' | 'end
 
 /** Activateur principal d'un cas de menu. */
 function menuTrigger(page: Page, id: string): Locator {
-    return benchStage(page, id).locator('[aria-controls^="v-menu-"]').first();
+    return benchStage(page, id).locator('[aria-controls^="app-menu-"]').first();
 }
 
-/** Contenu du menu commandé par `trigger` (aria-controls → racine `.v-overlay` téléportée). */
+/** Contenu du menu commandé par `trigger` (aria-controls → racine `.app-overlay` téléportée). */
 async function menuContent(trigger: Locator): Promise<Locator> {
     const controls = await trigger.getAttribute('aria-controls');
-    expect(controls, 'aria-controls').toMatch(/^v-menu-/);
-    return trigger.page().locator(`[id="${controls}"] > .v-overlay__content`);
+    expect(controls, 'aria-controls').toMatch(/^app-menu-/);
+    return trigger.page().locator(`[id="${controls}"] > .app-overlay__content`);
 }
 
 /** Ouvre un menu au clic et attend la fin de sa transition (pile des surcouches à jour). */
@@ -53,10 +53,10 @@ async function openMenu(trigger: Locator): Promise<Locator> {
 
 /** Boîte de dialogue active la plus haute (modale, confirmation, panneau du bas) : son contenu. */
 function topDialog(page: Page): Locator {
-    return page.locator('.v-dialog.v-overlay--active > .v-overlay__content').last();
+    return page.locator('.app-dialog.app-overlay--active > .app-overlay__content').last();
 }
 
-const activeDialogs = (page: Page) => page.locator('.v-dialog.v-overlay--active');
+const activeDialogs = (page: Page) => page.locator('.app-dialog.app-overlay--active');
 
 async function openDialog(page: Page, id: string, button?: string): Promise<Locator> {
     const stage = await showCase(page, id);
@@ -68,7 +68,7 @@ async function openDialog(page: Page, id: string, button?: string): Promise<Loca
     return dialog;
 }
 
-const activeTooltip = (page: Page) => page.locator('.v-tooltip.v-overlay--active > .v-overlay__content');
+const activeTooltip = (page: Page) => page.locator('.app-tooltip.app-overlay--active > .app-overlay__content');
 
 /** Élément qui a le focus : « balise « nom » (cas) », pour un message d'échec lisible. */
 async function focusedElement(page: Page): Promise<string> {
@@ -78,7 +78,7 @@ async function focusedElement(page: Page): Promise<string> {
         const label = el.getAttribute('aria-label') || el.textContent || '';
         const where =
             el.closest('[data-bench]')?.getAttribute('data-bench') ??
-            (el.closest('.v-dialog') ? 'modale' : el.closest('.v-menu') ? 'menu' : el.closest('.v-overlay') ? 'surcouche' : 'page');
+            (el.closest('.app-dialog') ? 'modale' : el.closest('.app-menu') ? 'menu' : el.closest('.app-overlay') ? 'surcouche' : 'page');
         return `${el.tagName.toLowerCase()} « ${label.replace(/\s+/g, ' ').trim().slice(0, 40)} » (${where})`;
     });
 }
@@ -160,13 +160,13 @@ test.beforeEach(async ({ page }, testInfo) => {
     await scrollLikeApp(page);
 });
 
-test.describe('v-menu : activateur, ARIA, souris', () => {
+test.describe('AppMenu : activateur, ARIA, souris', () => {
     test('au repos : aria-haspopup menu, aria-expanded false, aria-controls vers une surcouche pas encore rendue', async ({ page }) => {
         const trigger = menuTrigger(page, 'menu--actions-ligne');
         await expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
         await expect(trigger).toHaveAttribute('aria-expanded', 'false');
         const controls = await trigger.getAttribute('aria-controls');
-        expect(controls).toMatch(/^v-menu-/);
+        expect(controls).toMatch(/^app-menu-/);
         await expect(trigger).toHaveAttribute('aria-owns', controls ?? '');
         await expect(page.locator(`[id="${controls}"]`)).toHaveCount(0);
 
@@ -174,8 +174,8 @@ test.describe('v-menu : activateur, ARIA, souris', () => {
         const content = await openMenu(trigger);
         await expect(trigger).toHaveAttribute('aria-expanded', 'true');
         const root = page.locator(`[id="${controls}"]`);
-        await expect(root).toHaveClass(/v-menu/);
-        await expect(root).toHaveClass(/v-overlay--active/);
+        await expect(root).toHaveClass(/app-menu/);
+        await expect(root).toHaveClass(/app-overlay--active/);
         await expect(root).not.toHaveAttribute('role', /.*/);
         await page.keyboard.press('Escape');
         await expect(content).toBeHidden();
@@ -275,7 +275,7 @@ test.describe('v-menu : activateur, ARIA, souris', () => {
         const behind = menuTrigger(page, 'menu--recherche');
         const target = await box(behind);
         const content = await openMenu(menuTrigger(page, id));
-        await expect(page.locator('.v-overlay--active .v-overlay__scrim')).toBeVisible();
+        await expect(page.locator('.app-overlay--active .app-overlay__scrim')).toBeVisible();
         await page.mouse.click(target.left + target.width / 2, target.top + target.height / 2);
         await expect(content).toBeHidden();
         expect(await output(page, id)).toMatchObject({ ouvert: false, evenements: ['update:modelValue:true', 'update:modelValue:false'] });
@@ -293,7 +293,7 @@ test.describe('v-menu : activateur, ARIA, souris', () => {
     });
 });
 
-test.describe('v-menu : clavier et focus', () => {
+test.describe('AppMenu : clavier et focus', () => {
     test('Entrée sur l’activateur : ouvre, le focus reste sur l’activateur ; Échap ferme', async ({ page }) => {
         const id = 'menu--actions-ligne';
         const trigger = menuTrigger(page, id);
@@ -328,7 +328,7 @@ test.describe('v-menu : clavier et focus', () => {
         // Une seconde flèche, menu ouvert, entre dans le menu (dernière entrée pour flèche haut).
         await page.keyboard.press('ArrowUp');
         await expect(content.getByRole('button', { name: 'Supprimer' })).toBeFocused();
-        // Les flèches dans le menu ne parcourent pas les entrées (boutons simples, sans v-list).
+        // Les flèches dans le menu ne parcourent pas les entrées (boutons simples, sans AppList).
         await page.keyboard.press('ArrowUp');
         await expect(content.getByRole('button', { name: 'Supprimer' })).toBeFocused();
         await page.keyboard.press('Escape');
@@ -352,7 +352,7 @@ test.describe('v-menu : clavier et focus', () => {
         await expect(content.getByRole('button', { name: 'Supprimer' })).toBeFocused();
     });
 
-    test('liste v-list (compacte) : flèches entre les entrées actives, Entrée choisit et referme', async ({ page }) => {
+    test('liste AppList (compacte) : flèches entre les entrées actives, Entrée choisit et referme', async ({ page }) => {
         const id = 'menu--liste-compacte';
         const trigger = menuTrigger(page, id);
         const content = await openMenu(trigger);
@@ -443,7 +443,7 @@ test.describe('v-menu : clavier et focus', () => {
     });
 });
 
-test.describe('v-menu : choix et événements', () => {
+test.describe('AppMenu : choix et événements', () => {
     test('liste de choix (v-model) : option choisie (aria-selected), clic sur une autre : émet et referme', async ({ page }) => {
         const id = 'menu--liste-choix';
         const trigger = menuTrigger(page, id);
@@ -465,7 +465,7 @@ test.describe('v-menu : choix et événements', () => {
         const id = 'menu--filtre';
         const trigger = benchStage(page, id).getByRole('button');
         const content = await openMenu(trigger);
-        await expect(page.locator('.v-overlay--active .v-overlay__scrim')).toBeVisible();
+        await expect(page.locator('.app-overlay--active .app-overlay__scrim')).toBeVisible();
         await expect(content.getByRole('button', { name: 'Réinitialiser' })).toBeDisabled();
         await content.getByRole('option', { name: 'Validé' }).click();
         await expect(content).toBeHidden();
@@ -484,7 +484,7 @@ test.describe('v-menu : choix et événements', () => {
         const id = 'menu--creation-voile';
         const trigger = benchStage(page, id).getByRole('button', { name: 'Ajouter' });
         const content = await openMenu(trigger);
-        await expect(page.locator('.v-overlay--active .v-overlay__scrim')).toBeVisible();
+        await expect(page.locator('.app-overlay--active .app-overlay__scrim')).toBeVisible();
         const options = content.getByRole('listitem');
         await expect(options).toHaveCount(5);
         await options.first().click();
@@ -495,7 +495,7 @@ test.describe('v-menu : choix et événements', () => {
     });
 });
 
-test.describe('v-menu : placement (algorithme « connected »)', () => {
+test.describe('AppMenu : placement (algorithme « connected »)', () => {
     /**
      * Couples position / décalage de l'application, cas en haut de l'écran, page neuve pour chaque cas (le journal
      * d'un cas élargit sa case : la mise en page dépend de ce qui a été ouvert avant). Mesures relevées le 2026-12-16.
@@ -653,24 +653,24 @@ test.describe('v-menu : placement (algorithme « connected »)', () => {
     });
 });
 
-test.describe('v-tooltip', () => {
+test.describe('AppTooltip', () => {
     test('survol : rôle tooltip, aria-describedby de l’activateur ; la souris partie, l’infobulle disparaît', async ({ page }) => {
         const stage = benchStage(page, 'infobulle--bouton-inactif');
         const archive = stage.getByRole('button', { name: 'Archiver' });
         const described = await archive.getAttribute('aria-describedby');
-        expect(described).toMatch(/^v-tooltip-/);
+        expect(described).toMatch(/^app-tooltip-/);
         // Infobulle « eager » : présente dès le départ, inactive.
         const root = page.locator(`[id="${described}"]`);
         await expect(root).toHaveCount(1);
         await expect(root).toHaveAttribute('role', 'tooltip');
-        await expect(root).not.toHaveClass(/v-overlay--active/);
+        await expect(root).not.toHaveClass(/app-overlay--active/);
         await expect(archive).toHaveAttribute('aria-disabled', 'true');
         // Infobulle cachée : la description est vide tant qu'elle n'est pas affichée.
         await expect(archive).toHaveAccessibleDescription('');
 
         await archive.hover();
         await expect(activeTooltip(page)).toHaveText('Le compte principal ne peut pas être archivé.');
-        await expect(root).toHaveClass(/v-overlay--active/);
+        await expect(root).toHaveClass(/app-overlay--active/);
         await expect(archive).toHaveAccessibleDescription('Le compte principal ne peut pas être archivé.');
         await page.mouse.move(0, 0);
         await expect(activeTooltip(page)).toHaveCount(0);
@@ -801,10 +801,10 @@ test.describe('modales (AppModalBase)', () => {
         const dialog = topDialog(page);
         await expect(dialog).toBeVisible();
         await settle(page);
-        // La stratégie « block » de v-dialog verrouille les parents défilants de l'activateur et du contenu : sans
+        // La stratégie « block » de AppDialog verrouille les parents défilants de l'activateur et du contenu : sans
         // activateur (v-model) et avec un contenu téléporté dans body, il n'y en a aucun. <main> n'est pas verrouillé.
-        expect(await page.evaluate(() => document.querySelectorAll('.v-overlay-scroll-blocked').length)).toBe(0);
-        await expect(main).not.toHaveClass(/v-overlay-scroll-blocked/);
+        expect(await page.evaluate(() => document.querySelectorAll('.app-overlay-scroll-blocked').length)).toBe(0);
+        await expect(main).not.toHaveClass(/app-overlay-scroll-blocked/);
         // La molette sur le voile et Page suivante dans la modale ne touchent pas <main> (hors de leur chaîne de défilement).
         await page.mouse.move(5, 400);
         await page.mouse.wheel(0, 300);
@@ -868,7 +868,7 @@ test.describe('surcouches empilées', () => {
     test('menu dans une modale : Échap ferme seulement le menu, la modale (persistante) reste', async ({ page }) => {
         const id = 'modale--empilees';
         const dialog = await openDialog(page, id);
-        const trigger = dialog.locator('[aria-controls^="v-menu-"]');
+        const trigger = dialog.locator('[aria-controls^="app-menu-"]');
         const menu = await openMenu(trigger);
         await page.keyboard.press('Escape');
         await expect(menu).toBeHidden();
@@ -888,7 +888,7 @@ test.describe('surcouches empilées', () => {
 
     test('clic dans la modale hors du menu : ferme le menu seulement', async ({ page }) => {
         const dialog = await openDialog(page, 'modale--empilees');
-        const menu = await openMenu(dialog.locator('[aria-controls^="v-menu-"]'));
+        const menu = await openMenu(dialog.locator('[aria-controls^="app-menu-"]'));
         await dialog.locator('.app-modal-base__header h2').click();
         await expect(menu).toBeHidden();
         await expect(dialog).toBeVisible();
@@ -899,7 +899,7 @@ test.describe('surcouches empilées', () => {
     }) => {
         const id = 'modale--empilees';
         const dialog = await openDialog(page, id);
-        const menu = await openMenu(dialog.locator('[aria-controls^="v-menu-"]'));
+        const menu = await openMenu(dialog.locator('[aria-controls^="app-menu-"]'));
         await menu.getByRole('button', { name: 'Supprimer' }).click();
         await expect(menu).toBeHidden();
         const confirmation = page.getByRole('dialog', { name: 'Supprimer la valorisation ?' });
@@ -1062,7 +1062,7 @@ test.describe('AppConfirmationModal', () => {
     });
 });
 
-test.describe('v-bottom-sheet', () => {
+test.describe('AppBottomSheet', () => {
     test('panneau du bas : rôle dialog nommé ; Échap ferme ; clic sur le voile ferme ; Terminé ferme @mobile', async ({ page }) => {
         const id = 'panneau-bas--filtres';
         let sheet = await openDialog(page, id);
@@ -1159,13 +1159,13 @@ test.describe('v-bottom-sheet', () => {
     });
 });
 
-test.describe('v-overlay contenu (connexion en cours)', () => {
+test.describe('AppOverlay contenu (connexion en cours)', () => {
     test('couvre son panneau seulement, bloque ses clics, ne se ferme ni par Échap ni par clic ; statut annoncé', async ({ page }) => {
         const id = 'surcouche--connexion';
         const stage = await showCase(page, id);
         const toggle = stage.getByRole('button', { name: 'Simuler la connexion' });
         await toggle.click();
-        const overlay = stage.locator('.v-overlay--active');
+        const overlay = stage.locator('.app-overlay--active');
         await expect(overlay).toBeVisible();
         await expect(stage.getByRole('status')).toHaveText(/Connexion en cours…/);
         const [panel, cover] = await Promise.all([box(stage.locator('.bench-auth')), box(overlay)]);
@@ -1262,7 +1262,7 @@ test.describe('retour arrière (téléphone)', () => {
         await pushBackEntry(page);
         const stage = await showCase(page, 'surcouche--connexion');
         await stage.getByRole('button', { name: 'Simuler la connexion' }).click();
-        const overlay = stage.locator('.v-overlay--active');
+        const overlay = stage.locator('.app-overlay--active');
         await expect(overlay).toBeVisible();
         await page.goBack();
         await expect(page).toHaveURL(/\/banc-visuel\/SuperpositionsBench\?theme=BLUE_THEME&lang=fr#etape$/);
@@ -1284,7 +1284,7 @@ test.describe('retour arrière (téléphone)', () => {
     });
 });
 
-/* ══ barre d'onglets mobile (MobileTabBar : deux v-bottom-sheet, puis la modale QR) ══════════════════════════ */
+/* ══ barre d'onglets mobile (MobileTabBar : deux AppBottomSheet, puis la modale QR) ══════════════════════════ */
 
 const TAB_BAR = 'barre-onglets--mobile';
 const TAB_BAR_ONLY_PHONE = 'barre d’onglets : affichée sous 768 px seulement (media query du composant)';
@@ -1350,7 +1350,7 @@ test.describe('barre d’onglets mobile (MobileTabBar, banc)', () => {
         const named = page.getByRole('dialog', { name: 'Ajouter' });
         await expect(named).toBeVisible();
         await expect(named).toHaveAttribute('aria-modal', 'true');
-        await expect(named).toHaveClass(/v-bottom-sheet/);
+        await expect(named).toHaveClass(/app-bottom-sheet/);
         await expect(add).toHaveAttribute('aria-expanded', 'true');
         await expect(sheet.getByRole('heading', { level: 2, name: 'Ajouter' })).toBeVisible();
         await expect(sheet).toBeFocused();

@@ -2,117 +2,117 @@
 
 exports[`navigation et coquille maison > coquille (variantes) 1`] = `
 "div[data-v-app]
-  div.v-application.v-theme--dark.v-layout.v-layout--full-height.v-locale--is-ltr.racine[data-v-parent]
-    div.v-application__wrap
-      header.v-toolbar.v-toolbar--collapse-start.v-toolbar--density-compact.bg-primary.v-theme--dark.v-locale--is-ltr.v-app-bar.v-app-bar--bottom[data-v-parent][style="bottom: 0px; z-index: 1004; transform: translateY(0px); position: fixed; transition: none !important; left: 200px; width: calc(100% - 200px);"]
-        div.v-toolbar__content[style="height: 48px;"]
-          div.v-toolbar-title
-            div.v-toolbar-title__placeholder Bas
-          div.v-toolbar__append Fin
+  div.app-root.app-theme--dark.app-layout.app-layout--full-height.app-locale--is-ltr.racine[data-v-parent]
+    div.app-root__wrap
+      header.app-toolbar.app-toolbar--collapse-start.app-toolbar--density-compact.bg-primary.app-theme--dark.app-locale--is-ltr.app-top-bar.app-top-bar--bottom[data-v-parent][style="bottom: 0px; z-index: 1004; transform: translateY(0px); position: fixed; transition: none !important; left: 200px; width: calc(100% - 200px);"]
+        div.app-toolbar__content[style="height: 48px;"]
+          div.app-toolbar-title
+            div.app-toolbar-title__placeholder Bas
+          div.app-toolbar__append Fin
         transition-stub[name="expand-transition"][appear="false"][persisted="false"][css="true"]
-      header.v-toolbar.v-toolbar--collapse-start.v-toolbar--flat.v-toolbar--density-default.elevation-0.v-theme--dark.v-locale--is-ltr.v-app-bar.front-lp-header[data-v-parent][style="top: 0px; z-index: 1012; transform: translateY(0px); position: fixed; transition: none !important; left: 200px; width: calc(100% - 200px);"][fixed]
-        div.v-toolbar__content[style="height: 70px;"]
+      header.app-toolbar.app-toolbar--collapse-start.app-toolbar--flat.app-toolbar--density-default.elevation-0.app-theme--dark.app-locale--is-ltr.app-top-bar.front-lp-header[data-v-parent][style="top: 0px; z-index: 1012; transform: translateY(0px); position: fixed; transition: none !important; left: 200px; width: calc(100% - 200px);"][fixed]
+        div.app-toolbar__content[style="height: 70px;"]
           b[data-v-parent] Haut
         transition-stub[name="expand-transition"][appear="false"][persisted="false"][css="true"]
-          div.v-toolbar__extension[style="height: 48px;"] Suite
-      header.v-toolbar.v-toolbar--collapse-start.v-toolbar--density-default.v-theme--dark.v-locale--is-ltr.v-app-bar[data-v-parent][style="top: 118px; z-index: 1010; transform: translateY(-64px); position: fixed; transition: none !important; left: 200px; width: calc(100% - 200px);"]
-        div.v-toolbar__content[style="height: 64px;"] Cachée
+          div.app-toolbar__extension[style="height: 48px;"] Suite
+      header.app-toolbar.app-toolbar--collapse-start.app-toolbar--density-default.app-theme--dark.app-locale--is-ltr.app-top-bar[data-v-parent][style="top: 118px; z-index: 1010; transform: translateY(-64px); position: fixed; transition: none !important; left: 200px; width: calc(100% - 200px);"]
+        div.app-toolbar__content[style="height: 64px;"] Cachée
         transition-stub[name="expand-transition"][appear="false"][persisted="false"][css="true"]
-      nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--active.v-theme--dark.bg-surface.border-end.v-navigation-drawer--mobile[style="left: 0px; z-index: 1014; transform: translateX(0px); position: fixed; transition: none !important; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="false"][data-v-parent]
-        div.v-navigation-drawer__prepend Avant
-        div.v-navigation-drawer__content Fixe
-        div.v-navigation-drawer__append Après
+      nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--active.app-theme--dark.bg-surface.border-end.app-navigation-drawer--mobile[style="left: 0px; z-index: 1014; transform: translateX(0px); position: fixed; transition: none !important; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="false"][data-v-parent]
+        div.app-navigation-drawer__prepend Avant
+        div.app-navigation-drawer__content Fixe
+        div.app-navigation-drawer__append Après
       transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-      nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--floating.v-navigation-drawer--temporary.v-navigation-drawer--persistent.v-navigation-drawer--active.v-theme--light.v-navigation-drawer--mobile.elevation-3.rounded-lg.t[style="right: 0px; z-index: 1008; transform: translateX(0px); position: fixed; transition: none !important; height: calc(100% - 118px); top: 118px; bottom: 0px; width: 300px;"][inert="false"][data-v-parent]
-        div.v-navigation-drawer__content
-          div.v-list.v-theme--light.bg-transparent.v-list--density-default.v-list--one-line[data-v-parent][tabindex="0"][role="list"]
-            div.v-list-item.v-theme--light.v-list-item--density-default.v-list-item--one-line.rounded-0.v-list-item--variant-text[data-v-parent][style="min-height: 45px;"][role="listitem"]
-              span.v-list-item__underlay
-              div.v-list-item__content[data-no-activator]
-                div.v-list-item-title A
+      nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--floating.app-navigation-drawer--temporary.app-navigation-drawer--persistent.app-navigation-drawer--active.app-theme--light.app-navigation-drawer--mobile.elevation-3.rounded-lg.t[style="right: 0px; z-index: 1008; transform: translateX(0px); position: fixed; transition: none !important; height: calc(100% - 118px); top: 118px; bottom: 0px; width: 300px;"][inert="false"][data-v-parent]
+        div.app-navigation-drawer__content
+          div.app-list.app-theme--light.bg-transparent.app-list--density-default.app-list--one-line[data-v-parent][tabindex="0"][role="list"]
+            div.app-list-item.app-theme--light.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[data-v-parent][style="min-height: 45px;"][role="listitem"]
+              span.app-list-item__underlay
+              div.app-list-item__content[data-no-activator]
+                div.app-list-item-title A
       transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-        div.v-navigation-drawer__scrim.bg-primary[style="z-index: 1007;"][data-v-parent]
-      aside.v-navigation-drawer.v-navigation-drawer--bottom.v-navigation-drawer--temporary.v-theme--dark.v-navigation-drawer--mobile[style="bottom: 0px; z-index: 1006; transform: translateY(256px); position: fixed; transition: none !important; height: 256px; left: 200px; width: calc(100% - 200px);"][inert="true"][data-v-parent]
-        div.v-navigation-drawer__content Bas
+        div.app-navigation-drawer__scrim.bg-primary[style="z-index: 1007;"][data-v-parent]
+      aside.app-navigation-drawer.app-navigation-drawer--bottom.app-navigation-drawer--temporary.app-theme--dark.app-navigation-drawer--mobile[style="bottom: 0px; z-index: 1006; transform: translateY(256px); position: fixed; transition: none !important; height: 256px; left: 200px; width: calc(100% - 200px);"][inert="true"][data-v-parent]
+        div.app-navigation-drawer__content Bas
       transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-      div.v-layout.v-layout--full-height.dedans[data-v-parent][style="width: 300px; z-index: 900; position: relative; overflow: hidden;"]
-        header.v-toolbar.v-toolbar--collapse-start.v-toolbar--absolute.v-toolbar--density-default.v-theme--dark.v-locale--is-ltr.v-app-bar[data-v-parent][style="top: 0px; z-index: 906; transform: translateY(0px); position: absolute; transition: none !important; left: 0px; width: calc(100% - 0px);"]
-          div.v-toolbar__content[style="height: 64px;"] Dedans
+      div.app-layout.app-layout--full-height.dedans[data-v-parent][style="width: 300px; z-index: 900; position: relative; overflow: hidden;"]
+        header.app-toolbar.app-toolbar--collapse-start.app-toolbar--absolute.app-toolbar--density-default.app-theme--dark.app-locale--is-ltr.app-top-bar[data-v-parent][style="top: 0px; z-index: 906; transform: translateY(0px); position: absolute; transition: none !important; left: 0px; width: calc(100% - 0px);"]
+          div.app-toolbar__content[style="height: 64px;"] Dedans
           transition-stub[name="expand-transition"][appear="false"][persisted="false"][css="true"]
-        nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--active.v-theme--dark.v-navigation-drawer--mobile[style="left: 0px; z-index: 904; transform: translateX(0px); position: absolute; transition: none !important; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="false"][data-v-parent]
-          div.v-navigation-drawer__content Dedans
+        nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--active.app-theme--dark.app-navigation-drawer--mobile[style="left: 0px; z-index: 904; transform: translateX(0px); position: absolute; transition: none !important; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="false"][data-v-parent]
+          div.app-navigation-drawer__content Dedans
         transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]"
 `;
 
 exports[`navigation et coquille maison > de droite à gauche 1`] = `
 "div[data-v-app]
-  div.v-locale-provider.v-locale--is-rtl.l[data-v-parent]
-    div.v-layout[data-v-parent]
-      nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="right: 0px; z-index: 1006; transform: translateX(0px); position: fixed; transition: none !important; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="false"][data-v-parent]
-        div.v-navigation-drawer__content Début
+  div.app-locale-provider.app-locale--is-rtl.l[data-v-parent]
+    div.app-layout[data-v-parent]
+      nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="right: 0px; z-index: 1006; transform: translateX(0px); position: fixed; transition: none !important; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="false"][data-v-parent]
+        div.app-navigation-drawer__content Début
       transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-      nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(0px); position: fixed; transition: none !important; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="false"][data-v-parent]
-        div.v-navigation-drawer__content Fin
+      nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(0px); position: fixed; transition: none !important; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="false"][data-v-parent]
+        div.app-navigation-drawer__content Fin
       transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-    div.v-slide-group.v-slide-group--has-affixes.v-slide-group--mobile.v-tabs.v-tabs--horizontal.v-tabs--align-tabs-start.v-tabs--density-default[tabindex="-1"][role="tablist"][data-v-parent]
-      div.v-slide-group__prev.v-slide-group__prev--disabled
+    div.kit-slide-group.kit-slide-group--has-affixes.kit-slide-group--mobile.kit-tabs.kit-tabs--horizontal.kit-tabs--align-tabs-start.kit-tabs--density-default[tabindex="-1"][role="tablist"][data-v-parent]
+      div.kit-slide-group__prev.kit-slide-group__prev--disabled
         transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-          i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-            svg.v-icon__svg $next
-      div.v-slide-group__container
-        div.v-slide-group__content
-          button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[data-v-parent][type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="1"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+          i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+            svg.app-icon__svg $next
+      div.kit-slide-group__container
+        div.kit-slide-group__content
+          button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[data-v-parent][type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="1"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               Un
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[data-v-parent][type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="2"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[data-v-parent][type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="2"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               Deux
-              div.v-tab__slider
-      div.v-slide-group__next.v-slide-group__next--disabled
+              div.kit-tab__slider
+      div.kit-slide-group__next.kit-slide-group__next--disabled
         transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-          i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-            svg.v-icon__svg $prev
-    div.v-window.v-theme--BLUE_THEME[data-v-parent]
-      div.v-window__container
+          i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+            svg.app-icon__svg $prev
+    div.app-window.app-theme--BLUE_THEME[data-v-parent]
+      div.app-window__container
         transition-stub[data-v-parent][name][appear="false"][persisted="false"][css="true"]
-          div.v-window-item.v-window-item--active Un"
+          div.app-window-item.app-window-item--active Un"
 `;
 
 exports[`navigation et coquille maison > fenêtres (variantes) 1`] = `
 "div[data-v-app]
   div[data-v-parent]
-    section.v-window.v-theme--dark.f[data-v-parent]
-      div.v-window__container
+    section.app-window.app-theme--dark.f[data-v-parent]
+      div.app-window__container
         transition-stub[data-v-parent][name][appear="false"][persisted="false"][css="true"]
-          div.v-window-item[style="display: none;"] A
+          div.app-window-item[style="display: none;"] A
         transition-stub[data-v-parent][name][appear="false"][persisted="false"][css="true"]
-          div.v-window-item.v-window-item--active.g B
-    div.v-window.v-window--crossfade.v-theme--BLUE_THEME[data-v-parent][style="--v-window-transition-duration: 200ms;"]
-      div.v-window__container
+          div.app-window-item.app-window-item--active.g B
+    div.app-window.app-window--crossfade.app-theme--BLUE_THEME[data-v-parent][style="--app-window-transition-duration: 200ms;"]
+      div.app-window__container
         transition-stub[data-v-parent][name][appear="false"][persisted="false"][css="true"]
-          div.v-window-item.v-window-item--active[style] Un
+          div.app-window-item.app-window-item--active[style] Un
         transition-stub[data-v-parent][name][appear="false"][persisted="false"][css="true"]
-          div.v-window-item[style="display: none;"]
-    div.v-window.v-theme--BLUE_THEME[data-v-parent]
-      div.v-window__container
+          div.app-window-item[style="display: none;"]
+    div.app-window.app-theme--BLUE_THEME[data-v-parent]
+      div.app-window__container
         i[data-v-parent] 0"
 `;
 
 exports[`navigation et coquille maison > le tiroir se ferme au changement de page > départ 1`] = `
 "{"données":{"un":false,"deux":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
 div[data-v-app]
-  div.v-application.v-theme--BLUE_THEME.v-layout.v-layout--full-height.v-locale--is-ltr
-    div.v-application__wrap
+  div.app-root.app-theme--BLUE_THEME.app-layout.app-layout--full-height.app-locale--is-ltr
+    div.app-root__wrap
       p /
-      nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
-        div.v-navigation-drawer__content Un
-      nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
-        div.v-navigation-drawer__content Deux
+      nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
+        div.app-navigation-drawer__content Un
+      nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
+        div.app-navigation-drawer__content Deux
       button[id="ouvrir"] Ouvrir"
 `;
 
@@ -124,165 +124,165 @@ exports[`navigation et coquille maison > le tiroir se ferme au changement de pag
 
 exports[`navigation et coquille maison > le tiroir se ferme au changement de page > étape 2 1`] = `
 "{"données":{"un":true,"deux":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
--       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="false"]
-+       div.v-navigation-drawer__scrim[style="z-index: 1005;"]
-+       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="right: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="false"]
-+       div.v-navigation-drawer__scrim[style="z-index: 1003;"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
+-       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="false"]
++       div.app-navigation-drawer__scrim[style="z-index: 1005;"]
++       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="right: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="false"]
++       div.app-navigation-drawer__scrim[style="z-index: 1003;"]"
 `;
 
 exports[`navigation et coquille maison > le tiroir se ferme au changement de page > étape 3 1`] = `
 "{"données":{"un":false,"deux":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
 -       p /a
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="false"]
--       div.v-navigation-drawer__scrim[style="z-index: 1005;"]
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="false"]
+-       div.app-navigation-drawer__scrim[style="z-index: 1005;"]
 +       p /b
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]"
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > onglets (variantes) 1`] = `
 "div[data-v-app]
   div[data-v-parent]
-    div.v-slide-group.v-slide-group--mobile.v-tabs.v-tabs--horizontal.v-tabs--align-tabs-center.v-tabs--grow.v-tabs--density-comfortable.bg-surface.liste[tabindex="-1"][role="tablist"][data-v-parent][centered="false"][id="barre"]
-      div.v-slide-group__container
-        div.v-slide-group__content
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab.onglet[data-v-parent][type="button"][tabindex="-1"][role="tab"][aria-selected="false"][title="Titre"][value="a"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+    div.kit-slide-group.kit-slide-group--mobile.kit-tabs.kit-tabs--horizontal.kit-tabs--align-tabs-center.kit-tabs--grow.kit-tabs--density-comfortable.bg-surface.liste[tabindex="-1"][role="tablist"][data-v-parent][centered="false"][id="barre"]
+      div.kit-slide-group__container
+        div.kit-slide-group__content
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab.onglet[data-v-parent][type="button"][tabindex="-1"][role="tab"][aria-selected="false"][title="Titre"][value="a"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               A
-              div.v-tab__slider
-          button.v-btn.v-btn--disabled.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[data-v-parent][type="button"][disabled][tabindex="-1"][role="tab"][aria-selected="false"][value="b"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-button--disabled.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[data-v-parent][type="button"][disabled][tabindex="-1"][role="tab"][aria-selected="false"][value="b"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               B
-              div.v-tab__slider
-          button.v-btn.choisi.v-tab--selected.v-theme--BLUE_THEME.text-primary.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[data-v-parent][type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="c"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__prepend
-              i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                svg.v-icon__svg $next
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.choisi.kit-tab--selected.app-theme--BLUE_THEME.text-primary.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[data-v-parent][type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="c"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__prepend
+              i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                svg.app-icon__svg $next
+            span.app-button__content[data-no-activator]
               C
-              div.v-tab__slider
-            span.v-btn__append
-              i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                svg.v-icon__svg $prev
-    div.v-slide-group.v-slide-group--vertical.v-slide-group--mobile.v-tabs.v-tabs--vertical.v-tabs--align-tabs-start.v-tabs--stacked.v-tabs--density-default[style="--v-tabs-height: 60px;"][tabindex="-1"][role="tablist"][data-v-parent]
-      div.v-slide-group__container
-        div.v-slide-group__content
-          button.v-btn.v-tab-item--selected.v-tab--selected.v-btn--stacked.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[data-v-parent][type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="1"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+            span.app-button__append
+              i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                svg.app-icon__svg $prev
+    div.kit-slide-group.kit-slide-group--vertical.kit-slide-group--mobile.kit-tabs.kit-tabs--vertical.kit-tabs--align-tabs-start.kit-tabs--stacked.kit-tabs--density-default[style="--kit-tabs-height: 60px;"][tabindex="-1"][role="tablist"][data-v-parent]
+      div.kit-slide-group__container
+        div.kit-slide-group__content
+          button.app-button.kit-tab-item--selected.kit-tab--selected.app-button--stacked.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[data-v-parent][type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="1"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               Un
-              div.v-tab__slider.text-secondary
-          button.v-btn.v-btn--stacked.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[data-v-parent][type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="2"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider.text-secondary
+          button.app-button.app-button--stacked.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[data-v-parent][type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="2"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               Deux
-              div.v-tab__slider.text-secondary
-    div.v-slide-group.v-slide-group--has-affixes.v-slide-group--mobile.v-tabs.v-tabs--horizontal.v-tabs--align-tabs-title.v-tabs--fixed-tabs.v-tabs--density-default[tabindex="-1"][role="tablist"][data-v-parent]
-      div.v-slide-group__prev.v-slide-group__prev--disabled
+              div.kit-tab__slider.text-secondary
+    div.kit-slide-group.kit-slide-group--has-affixes.kit-slide-group--mobile.kit-tabs.kit-tabs--horizontal.kit-tabs--align-tabs-title.kit-tabs--fixed-tabs.kit-tabs--density-default[tabindex="-1"][role="tablist"][data-v-parent]
+      div.kit-slide-group__prev.kit-slide-group__prev--disabled
         transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-          i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-            svg.v-icon__svg $prev
-      div.v-slide-group__container
-        div.v-slide-group__content
-          button.v-btn.v-tab-item--selected.v-tab--selected.v-btn--block.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[data-v-parent][type="button"][style="max-width: 300px;"][tabindex="0"][role="tab"][aria-selected="true"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator] Un
-          button.v-btn.v-btn--block.v-btn--slim.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-small.v-btn--variant-tonal.v-tab[data-v-parent][type="button"][style="max-width: 300px;"][tabindex="-1"][role="tab"][aria-selected="false"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator] Deux
-      div.v-slide-group__next.v-slide-group__next--disabled
+          i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+            svg.app-icon__svg $prev
+      div.kit-slide-group__container
+        div.kit-slide-group__content
+          button.app-button.kit-tab-item--selected.kit-tab--selected.app-button--block.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[data-v-parent][type="button"][style="max-width: 300px;"][tabindex="0"][role="tab"][aria-selected="true"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator] Un
+          button.app-button.app-button--block.app-button--slim.app-theme--BLUE_THEME.app-button--density-default.app-button--size-small.app-button--variant-tonal.kit-tab[data-v-parent][type="button"][style="max-width: 300px;"][tabindex="-1"][role="tab"][aria-selected="false"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator] Deux
+      div.kit-slide-group__next.kit-slide-group__next--disabled
         transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-          i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-            svg.v-icon__svg $next
-    nav.v-slide-group.v-slide-group--has-affixes.v-slide-group--mobile.v-tabs.v-tabs--horizontal.v-tabs--align-tabs-end.v-tabs--density-compact[tabindex="0"][role="tablist"][data-v-parent]
-      div.v-slide-group__prev.v-slide-group__prev--disabled
+          i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+            svg.app-icon__svg $next
+    nav.kit-slide-group.kit-slide-group--has-affixes.kit-slide-group--mobile.kit-tabs.kit-tabs--horizontal.kit-tabs--align-tabs-end.kit-tabs--density-compact[tabindex="0"][role="tablist"][data-v-parent]
+      div.kit-slide-group__prev.kit-slide-group__prev--disabled
         i[data-v-parent] function
-      div.v-slide-group__container
-        div.v-slide-group__content
-          a.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[data-v-parent][href="#x"][tabindex="-1"][role="tab"][aria-selected="false"][value="x"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+      div.kit-slide-group__container
+        div.kit-slide-group__content
+          a.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[data-v-parent][href="#x"][tabindex="-1"][role="tab"][aria-selected="false"][value="x"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               X
-              div.v-tab__slider
-      div.v-slide-group__next.v-slide-group__next--disabled
+              div.kit-tab__slider
+      div.kit-slide-group__next.kit-slide-group__next--disabled
         i[data-v-parent] ›"
 `;
 
 exports[`navigation et coquille maison > panneaux dépliants (variantes) 1`] = `
 "div[data-v-app]
   div[data-v-parent]
-    div.v-expansion-panels.v-theme--BLUE_THEME.v-expansion-panels--variant-accordion[data-v-parent]
-      div.v-expansion-panel.v-expansion-panel--before-active[data-v-parent]
-        div.v-expansion-panel__shadow.elevation-0
-        button.v-expansion-panel-title.bg-primary[type="button"][aria-expanded="false"]
-          span.v-expansion-panel-title__overlay
+    div.app-expansion-panels.app-theme--BLUE_THEME.app-expansion-panels--variant-accordion[data-v-parent]
+      div.app-expansion-panel.app-expansion-panel--before-active[data-v-parent]
+        div.app-expansion-panel__shadow.elevation-0
+        button.app-expansion-panel-title.bg-primary[type="button"][aria-expanded="false"]
+          span.app-expansion-panel-title__overlay
           Un
-          span.v-expansion-panel-title__icon
-            i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-              svg.v-icon__svg $expand
+          span.app-expansion-panel-title__icon
+            i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+              svg.app-icon__svg $expand
         transition-stub[name="expand-transition"][appear="false"][persisted="false"][css="true"]
-          div.v-expansion-panel-text[style="display: none;"]
-      div.v-expansion-panel.v-expansion-panel--active.rounded-lg.bg-surface[data-v-parent]
-        div.v-expansion-panel__shadow.elevation-0
-        button.v-expansion-panel-title.v-expansion-panel-title--active.bg-primary[type="button"][aria-expanded="true"]
-          span.v-expansion-panel-title__overlay
+          div.app-expansion-panel-text[style="display: none;"]
+      div.app-expansion-panel.app-expansion-panel--active.rounded-lg.bg-surface[data-v-parent]
+        div.app-expansion-panel__shadow.elevation-0
+        button.app-expansion-panel-title.app-expansion-panel-title--active.bg-primary[type="button"][aria-expanded="true"]
+          span.app-expansion-panel-title__overlay
           Deux
-          span.v-expansion-panel-title__icon
-            i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-              svg.v-icon__svg $collapse
+          span.app-expansion-panel-title__icon
+            i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+              svg.app-icon__svg $collapse
         transition-stub[name="expand-transition"][appear="false"][persisted="false"][css="true"]
-          div.v-expansion-panel-text
-            div.v-expansion-panel-text__wrapper Texte deux
-    div.v-expansion-panels.v-theme--dark.v-expansion-panels--variant-default.p[data-v-parent]
-      div.v-expansion-panel.v-expansion-panel--active.mb-4[data-v-parent]
-        div.v-expansion-panel__shadow
-        button.v-expansion-panel-title.v-expansion-panel-title--active.t[data-v-parent][type="button"][aria-expanded="true"]
-          span.v-expansion-panel-title__overlay
+          div.app-expansion-panel-text
+            div.app-expansion-panel-text__wrapper Texte deux
+    div.app-expansion-panels.app-theme--dark.app-expansion-panels--variant-default.p[data-v-parent]
+      div.app-expansion-panel.app-expansion-panel--active.mb-4[data-v-parent]
+        div.app-expansion-panel__shadow
+        button.app-expansion-panel-title.app-expansion-panel-title--active.t[data-v-parent][type="button"][aria-expanded="true"]
+          span.app-expansion-panel-title__overlay
           x
         transition-stub[data-v-parent][name="expand-transition"][appear="false"][persisted="false"][css="true"]
-          div.v-expansion-panel-text.u
-            div.v-expansion-panel-text__wrapper x
-      div.v-expansion-panel.v-expansion-panel--after-active.mb-4[data-v-parent]
-        div.v-expansion-panel__shadow
-        button.v-expansion-panel-title.t[data-v-parent][type="button"][aria-expanded="false"]
-          span.v-expansion-panel-title__overlay
+          div.app-expansion-panel-text.u
+            div.app-expansion-panel-text__wrapper x
+      div.app-expansion-panel.app-expansion-panel--after-active.mb-4[data-v-parent]
+        div.app-expansion-panel__shadow
+        button.app-expansion-panel-title.t[data-v-parent][type="button"][aria-expanded="false"]
+          span.app-expansion-panel-title__overlay
           y
         transition-stub[data-v-parent][name="expand-transition"][appear="false"][persisted="false"][css="true"]
-          div.v-expansion-panel-text.u[style="display: none;"]
-            div.v-expansion-panel-text__wrapper y
-    div.v-expansion-panels.v-expansion-panels--flat.v-expansion-panels--tile.v-theme--BLUE_THEME.v-expansion-panels--variant-default[data-v-parent]
-      div.v-expansion-panel[data-v-parent]
-        div.v-expansion-panel__shadow
-        button.v-expansion-panel-title[data-v-parent][type="button"][aria-expanded="false"]
-          span.v-expansion-panel-title__overlay
+          div.app-expansion-panel-text.u[style="display: none;"]
+            div.app-expansion-panel-text__wrapper y
+    div.app-expansion-panels.app-expansion-panels--flat.app-expansion-panels--tile.app-theme--BLUE_THEME.app-expansion-panels--variant-default[data-v-parent]
+      div.app-expansion-panel[data-v-parent]
+        div.app-expansion-panel__shadow
+        button.app-expansion-panel-title[data-v-parent][type="button"][aria-expanded="false"]
+          span.app-expansion-panel-title__overlay
           false
-          span.v-expansion-panel-title__icon false"
+          span.app-expansion-panel-title__icon false"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > départ 1`] = `
 "{"données":{"tiroir":null,"droite":false,"barre":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
 div[data-v-app]
-  div.v-application.v-theme--BLUE_THEME.v-layout.v-layout--full-height.v-locale--is-ltr
-    div.v-application__wrap
-      header.v-toolbar.v-toolbar--collapse-start.v-toolbar--density-default.v-theme--BLUE_THEME.v-locale--is-ltr.v-app-bar[style="top: 0px; z-index: 1008; transform: translateY(0px); position: fixed; left: 0px; width: calc(100% - 0px);"]
-        div.v-toolbar__content[style="height: 64px;"] Barre
-      nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
-        div.v-navigation-drawer__content
+  div.app-root.app-theme--BLUE_THEME.app-layout.app-layout--full-height.app-locale--is-ltr
+    div.app-root__wrap
+      header.app-toolbar.app-toolbar--collapse-start.app-toolbar--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.app-top-bar[style="top: 0px; z-index: 1008; transform: translateY(0px); position: fixed; left: 0px; width: calc(100% - 0px);"]
+        div.app-toolbar__content[style="height: 64px;"] Barre
+      nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
+        div.app-navigation-drawer__content
           a[id="lien"] Lien
-      nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]
-        div.v-navigation-drawer__content Droite
+      nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]
+        div.app-navigation-drawer__content Droite
       button[id="ouvrir"] Menu
       button[id="droite"] Droite
       button[id="barre"] Barre"
@@ -290,112 +290,112 @@ div[data-v-app]
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 1 1`] = `
 "{"données":{"tiroir":true,"droite":false,"barre":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="false"]
-+       div.v-navigation-drawer__scrim[style="z-index: 1005;"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="false"]
++       div.app-navigation-drawer__scrim[style="z-index: 1005;"]"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 2 1`] = `
 "{"données":{"tiroir":false,"droite":false,"barre":true,"journal":[false]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="false"]
--       div.v-navigation-drawer__scrim[style="z-index: 1005;"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="false"]
+-       div.app-navigation-drawer__scrim[style="z-index: 1005;"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 3 1`] = `
 "{"données":{"tiroir":false,"droite":true,"barre":true,"journal":[false]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="false"]
-+       div.v-navigation-drawer__scrim[style="z-index: 1003;"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="false"]
++       div.app-navigation-drawer__scrim[style="z-index: 1003;"]"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 4 1`] = `
 "{"données":{"tiroir":false,"droite":false,"barre":true,"journal":[false]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="false"]
--       div.v-navigation-drawer__scrim[style="z-index: 1003;"]
-+       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="false"]
+-       div.app-navigation-drawer__scrim[style="z-index: 1003;"]
++       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 5 1`] = `
 "{"données":{"tiroir":false,"droite":false,"barre":false,"journal":[false]},"focus":"","champs":[],"page":["",null]}
--       header.v-toolbar.v-toolbar--collapse-start.v-toolbar--density-default.v-theme--BLUE_THEME.v-locale--is-ltr.v-app-bar[style="top: 0px; z-index: 1008; transform: translateY(0px); position: fixed; left: 0px; width: calc(100% - 0px);"] (et 1 dessous)
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
--       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]"
+-       header.app-toolbar.app-toolbar--collapse-start.app-toolbar--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.app-top-bar[style="top: 0px; z-index: 1008; transform: translateY(0px); position: fixed; left: 0px; width: calc(100% - 0px);"] (et 1 dessous)
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
+-       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 6 1`] = `
 "{"données":{"tiroir":true,"droite":false,"barre":false,"journal":[false,true]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
--       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--active.v-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
-+       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
+-       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--active.app-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
++       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 7 1`] = `
 "{"données":{"tiroir":false,"droite":false,"barre":false,"journal":[false,true]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--active.v-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--active.app-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 8 1`] = `
 "{"données":{"tiroir":true,"droite":false,"barre":false,"journal":[false,true]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--active.v-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--active.app-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 9 1`] = `
 "{"données":{"tiroir":true,"droite":false,"barre":true,"journal":[false,true]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--active.v-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
--       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
-+       header.v-toolbar.v-toolbar--collapse-start.v-toolbar--density-default.v-theme--BLUE_THEME.v-locale--is-ltr.v-app-bar[style="top: 0px; z-index: 1008; transform: translateY(0px); position: fixed; left: 0px; width: calc(100% - 0px);"]
-+         div.v-toolbar__content[style="height: 64px;"] Barre
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--active.v-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="false"]
-+       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--active.app-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
+-       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
++       header.app-toolbar.app-toolbar--collapse-start.app-toolbar--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.app-top-bar[style="top: 0px; z-index: 1008; transform: translateY(0px); position: fixed; left: 0px; width: calc(100% - 0px);"]
++         div.app-toolbar__content[style="height: 64px;"] Barre
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--active.app-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="false"]
++       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 10 1`] = `
 "{"données":{"tiroir":false,"droite":false,"barre":true,"journal":[false,true,false]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--active.v-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="false"]
--       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--active.app-theme--BLUE_THEME[style="left: 0px; z-index: 1006; transform: translateX(0px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="false"]
+-       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile.droite[style="right: 0px; z-index: 1004; transform: translateX(256px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 256px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 11 1`] = `
 "{"données":{"tiroir":false,"droite":false,"barre":true,"journal":[false,true,false]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--is-hovering.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--is-hovering.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : coquille : tiroir ouvert, voile, largeur de l’écran, barre retirée > étape 12 1`] = `
 "{"données":{"tiroir":false,"droite":false,"barre":true,"journal":[false,true,false]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--is-hovering.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--is-hovering.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1006; transform: translateX(-300px); position: fixed; height: calc(100% - 64px); top: 64px; bottom: 0px; width: 300px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : fenêtre : balayage au doigt, panneau désactivé > départ 1`] = `
 "{"données":{"un":1,"deux":1,"journal":[]},"focus":"","champs":[],"page":["",null]}
 div[data-v-app]
   div
-    div.v-window.v-theme--BLUE_THEME[id="f"]
-      div.v-window__container
-        div.v-window-item.v-window-item--active 1
-        div.v-window-item[style="display: none;"]
-        div.v-window-item[style="display: none;"]
-    div.v-window.v-theme--BLUE_THEME[id="g"]
-      div.v-window__container
-        div.v-window-item.v-window-item--active 1
-        div.v-window-item[style="display: none;"]"
+    div.app-window.app-theme--BLUE_THEME[id="f"]
+      div.app-window__container
+        div.app-window-item.app-window-item--active 1
+        div.app-window-item[style="display: none;"]
+        div.app-window-item[style="display: none;"]
+    div.app-window.app-theme--BLUE_THEME[id="g"]
+      div.app-window__container
+        div.app-window-item.app-window-item--active 1
+        div.app-window-item[style="display: none;"]"
 `;
 
 exports[`navigation et coquille maison > parcours : fenêtre : balayage au doigt, panneau désactivé > étape 1 1`] = `
 "{"données":{"un":3,"deux":1,"journal":[3]},"focus":"","champs":[],"page":["",null]}
--       div.v-window__container (et 2 dessous)
-+       div.v-window__container[style]
-+         div.v-window-item[style="display: none;"] 1
-+         div.v-window-item.v-window-item--active[style] 3"
+-       div.app-window__container (et 2 dessous)
++       div.app-window__container[style]
++         div.app-window-item[style="display: none;"] 1
++         div.app-window-item.app-window-item--active[style] 3"
 `;
 
 exports[`navigation et coquille maison > parcours : fenêtre : balayage au doigt, panneau désactivé > étape 2 1`] = `
@@ -405,72 +405,72 @@ exports[`navigation et coquille maison > parcours : fenêtre : balayage au doigt
 
 exports[`navigation et coquille maison > parcours : fenêtre : balayage au doigt, panneau désactivé > étape 3 1`] = `
 "{"données":{"un":1,"deux":1,"journal":[3,1]},"focus":"","champs":[],"page":["",null]}
--         div.v-window-item[style="display: none;"] 1
--         div.v-window-item.v-window-item--active[style] 3
-+         div.v-window-item.v-window-item--active[style] 1
-+         div.v-window-item[style="display: none;"] 3"
+-         div.app-window-item[style="display: none;"] 1
+-         div.app-window-item.app-window-item--active[style] 3
++         div.app-window-item.app-window-item--active[style] 1
++         div.app-window-item[style="display: none;"] 3"
 `;
 
 exports[`navigation et coquille maison > parcours : fenêtre : balayage au doigt, panneau désactivé > étape 4 1`] = `
 "{"données":{"un":1,"deux":2,"journal":[3,1]},"focus":"","champs":[],"page":["",null]}
--       div.v-window__container (et 2 dessous)
-+       div.v-window__container[style]
-+         div.v-window-item[style="display: none;"] 1
-+         div.v-window-item.v-window-item--active[style] 2"
+-       div.app-window__container (et 2 dessous)
++       div.app-window__container[style]
++         div.app-window-item[style="display: none;"] 1
++         div.app-window-item.app-window-item--active[style] 2"
 `;
 
 exports[`navigation et coquille maison > parcours : fenêtre : balayage au doigt, panneau désactivé > étape 5 1`] = `
 "{"données":{"un":1,"deux":1,"journal":[3,1]},"focus":"","champs":[],"page":["",null]}
--         div.v-window-item[style="display: none;"] 1
--         div.v-window-item.v-window-item--active[style] 2
-+         div.v-window-item.v-window-item--active[style] 1
-+         div.v-window-item[style="display: none;"] 2"
+-         div.app-window-item[style="display: none;"] 1
+-         div.app-window-item.app-window-item--active[style] 2
++         div.app-window-item.app-window-item--active[style] 1
++         div.app-window-item[style="display: none;"] 2"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets et fenêtre : clic, clavier, onglet désactivé, valeur imposée > départ 1`] = `
 "{"données":{"onglet":"a","encore":false,"journal":["a"]},"focus":"","champs":[],"page":["",null]}
 div[data-v-app]
   div
-    div.v-slide-group.v-slide-group--is-overflowing.v-slide-group--mobile.v-tabs.v-tabs--horizontal.v-tabs--align-tabs-start.v-tabs--density-default[tabindex="-1"][role="tablist"]
-      div.v-slide-group__container
-        div.v-slide-group__content
-          button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.text-primary.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="a"][value="a"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+    div.kit-slide-group.kit-slide-group--is-overflowing.kit-slide-group--mobile.kit-tabs.kit-tabs--horizontal.kit-tabs--align-tabs-start.kit-tabs--density-default[tabindex="-1"][role="tablist"]
+      div.kit-slide-group__container
+        div.kit-slide-group__content
+          button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.text-primary.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="a"][value="a"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               A
-              div.v-tab__slider
-          button.v-btn.v-btn--disabled.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][disabled][tabindex="-1"][role="tab"][aria-selected="false"][id="b"][value="b"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-button--disabled.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][disabled][tabindex="-1"][role="tab"][aria-selected="false"][id="b"][value="b"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               B
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="c"][value="c"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="c"][value="c"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               C
-              div.v-tab__slider
-    div.v-window.v-theme--BLUE_THEME
-      div.v-window__container
-        div.v-window-item.v-window-item--active[style] A
-        div.v-window-item[style="display: none;"]
-        div.v-window-item[style="display: none;"]
+              div.kit-tab__slider
+    div.app-window.app-theme--BLUE_THEME
+      div.app-window__container
+        div.app-window-item.app-window-item--active[style] A
+        div.app-window-item[style="display: none;"]
+        div.app-window-item[style="display: none;"]
     button[id="ajouter"] +
     button[id="imposer"] A"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets et fenêtre : clic, clavier, onglet désactivé, valeur imposée > étape 1 1`] = `
 "{"données":{"onglet":"c","encore":false,"journal":["a","c"]},"focus":"","champs":[],"page":["",null]}
--           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.text-primary.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="a"][value="a"]
--           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="c"][value="c"]
--       div.v-window__container (et 2 dessous)
-+           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="a"][value="a"]
-+           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.text-primary.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="c"][value="c"]
-+       div.v-window__container[style]
-+         div.v-window-item[style="display: none;"] A
-+         div.v-window-item.v-window-item--active[style] C"
+-           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.text-primary.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="a"][value="a"]
+-           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="c"][value="c"]
+-       div.app-window__container (et 2 dessous)
++           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="a"][value="a"]
++           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.text-primary.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="c"][value="c"]
++       div.app-window__container[style]
++         div.app-window-item[style="display: none;"] A
++         div.app-window-item.app-window-item--active[style] C"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets et fenêtre : clic, clavier, onglet désactivé, valeur imposée > étape 2 1`] = `
@@ -510,149 +510,149 @@ exports[`navigation et coquille maison > parcours : onglets et fenêtre : clic, 
 
 exports[`navigation et coquille maison > parcours : onglets et fenêtre : clic, clavier, onglet désactivé, valeur imposée > étape 9 1`] = `
 "{"données":{"onglet":"c","encore":true,"journal":["a","c"]},"focus":"c","champs":[],"page":["",null]}
-+           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="d"][value="d"]
-+             span.v-btn__overlay
-+             span.v-btn__underlay
-+             span.v-btn__content[data-no-activator]
++           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="d"][value="d"]
++             span.app-button__overlay
++             span.app-button__underlay
++             span.app-button__content[data-no-activator]
 +               D
-+               div.v-tab__slider"
++               div.kit-tab__slider"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets et fenêtre : clic, clavier, onglet désactivé, valeur imposée > étape 10 1`] = `
 "{"données":{"onglet":"d","encore":true,"journal":["a","c","d"]},"focus":"c","champs":[],"page":["",null]}
--           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.text-primary.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="c"][value="c"]
--           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="d"][value="d"]
--         div.v-window-item.v-window-item--active[style] C
--         div.v-window-item[style="display: none;"]
-+           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="c"][value="c"]
-+           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.text-primary.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="d"][value="d"]
-+         div.v-window-item[style="display: none;"] C
-+         div.v-window-item.v-window-item--active[style] D"
+-           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.text-primary.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="c"][value="c"]
+-           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="d"][value="d"]
+-         div.app-window-item.app-window-item--active[style] C
+-         div.app-window-item[style="display: none;"]
++           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="c"][value="c"]
++           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.text-primary.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="d"][value="d"]
++         div.app-window-item[style="display: none;"] C
++         div.app-window-item.app-window-item--active[style] D"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets et fenêtre : clic, clavier, onglet désactivé, valeur imposée > étape 11 1`] = `
 "{"données":{"onglet":"a","encore":true,"journal":["a","c","d"]},"focus":"c","champs":[],"page":["",null]}
--           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="a"][value="a"]
--           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.text-primary.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="d"][value="d"]
--         div.v-window-item[style="display: none;"] A
--         div.v-window-item.v-window-item--active[style] D
-+           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.text-primary.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="a"][value="a"]
-+           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="d"][value="d"]
-+         div.v-window-item.v-window-item--active[style] A
-+         div.v-window-item[style="display: none;"] D"
+-           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="a"][value="a"]
+-           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.text-primary.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="d"][value="d"]
+-         div.app-window-item[style="display: none;"] A
+-         div.app-window-item.app-window-item--active[style] D
++           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.text-primary.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="a"][value="a"]
++           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="d"][value="d"]
++         div.app-window-item.app-window-item--active[style] A
++         div.app-window-item[style="display: none;"] D"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets et fenêtre : clic, clavier, onglet désactivé, valeur imposée > étape 12 1`] = `
 "{"données":{"onglet":"c","encore":true,"journal":["a","c","d","c"]},"focus":"c","champs":[],"page":["",null]}
--           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.text-primary.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="a"][value="a"]
--           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="c"][value="c"]
--         div.v-window-item.v-window-item--active[style] A
--         div.v-window-item[style="display: none;"] C
-+           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="a"][value="a"]
-+           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.text-primary.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="c"][value="c"]
-+         div.v-window-item[style="display: none;"] A
-+         div.v-window-item.v-window-item--active[style] C"
+-           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.text-primary.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="a"][value="a"]
+-           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="c"][value="c"]
+-         div.app-window-item.app-window-item--active[style] A
+-         div.app-window-item[style="display: none;"] C
++           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="a"][value="a"]
++           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.text-primary.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="c"][value="c"]
++         div.app-window-item[style="display: none;"] A
++         div.app-window-item.app-window-item--active[style] C"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets et fenêtre : clic, clavier, onglet désactivé, valeur imposée > étape 13 1`] = `
 "{"données":{"onglet":"c","encore":false,"journal":["a","c","d","c"]},"focus":"c","champs":[],"page":["",null]}
--           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="d"][value="d"] (et 5 dessous)"
+-           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="d"][value="d"] (et 5 dessous)"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets qui débordent : flèches, onglet amené à l’écran, focus > départ 1`] = `
 "{"données":{"onglet":1,"journal":[]},"focus":"","champs":[],"page":["",null]}
 div[data-v-app]
   div
-    div.v-slide-group.v-slide-group--has-affixes.v-slide-group--is-overflowing.v-slide-group--mobile.v-tabs.v-tabs--horizontal.v-tabs--align-tabs-start.v-tabs--density-default[tabindex="-1"][role="tablist"]
-      div.v-slide-group__prev.v-slide-group__prev--disabled
-        i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-          svg.v-icon__svg $prev
-      div.v-slide-group__container
-        div.v-slide-group__content
-          button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="t1"][value="1"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+    div.kit-slide-group.kit-slide-group--has-affixes.kit-slide-group--is-overflowing.kit-slide-group--mobile.kit-tabs.kit-tabs--horizontal.kit-tabs--align-tabs-start.kit-tabs--density-default[tabindex="-1"][role="tablist"]
+      div.kit-slide-group__prev.kit-slide-group__prev--disabled
+        i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+          svg.app-icon__svg $prev
+      div.kit-slide-group__container
+        div.kit-slide-group__content
+          button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="t1"][value="1"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               1
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t2"][value="2"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t2"][value="2"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               2
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t3"][value="3"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t3"][value="3"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               3
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t4"][value="4"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t4"][value="4"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               4
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t5"][value="5"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t5"][value="5"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               5
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t6"][value="6"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t6"][value="6"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               6
-              div.v-tab__slider
-      div.v-slide-group__next
-        i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-          svg.v-icon__svg $next
-    div.v-slide-group.v-slide-group--has-affixes.v-slide-group--is-overflowing.v-slide-group--mobile.v-tabs.v-tabs--horizontal.v-tabs--align-tabs-start.v-tabs--density-default.centre[tabindex="-1"][role="tablist"]
-      div.v-slide-group__prev.v-slide-group__prev--disabled
-        i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-          svg.v-icon__svg $prev
-      div.v-slide-group__container
-        div.v-slide-group__content
-          button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="1"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+      div.kit-slide-group__next
+        i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+          svg.app-icon__svg $next
+    div.kit-slide-group.kit-slide-group--has-affixes.kit-slide-group--is-overflowing.kit-slide-group--mobile.kit-tabs.kit-tabs--horizontal.kit-tabs--align-tabs-start.kit-tabs--density-default.centre[tabindex="-1"][role="tablist"]
+      div.kit-slide-group__prev.kit-slide-group__prev--disabled
+        i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+          svg.app-icon__svg $prev
+      div.kit-slide-group__container
+        div.kit-slide-group__content
+          button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="1"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               1
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="2"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="2"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               2
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="3"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="3"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               3
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="4"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="4"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               4
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="5"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="5"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               5
-              div.v-tab__slider
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="6"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
+              div.kit-tab__slider
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="6"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
               6
-              div.v-tab__slider
-      div.v-slide-group__next
-        i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-          svg.v-icon__svg $next
+              div.kit-tab__slider
+      div.kit-slide-group__next
+        i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+          svg.app-icon__svg $next
     button[id="noter"] Noter"
 `;
 
@@ -663,8 +663,8 @@ exports[`navigation et coquille maison > parcours : onglets qui débordent : fl�
 
 exports[`navigation et coquille maison > parcours : onglets qui débordent : flèches, onglet amené à l’écran, focus > étape 2 1`] = `
 "{"données":{"onglet":1,"journal":[[0,0]]},"focus":"","champs":[],"page":["",null]}
--       div.v-slide-group__prev.v-slide-group__prev--disabled
-+       div.v-slide-group__prev"
+-       div.kit-slide-group__prev.kit-slide-group__prev--disabled
++       div.kit-slide-group__prev"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets qui débordent : flèches, onglet amené à l’écran, focus > étape 3 1`] = `
@@ -674,20 +674,20 @@ exports[`navigation et coquille maison > parcours : onglets qui débordent : fl�
 
 exports[`navigation et coquille maison > parcours : onglets qui débordent : flèches, onglet amené à l’écran, focus > étape 4 1`] = `
 "{"données":{"onglet":6,"journal":[[0,0],[320,0]]},"focus":"","champs":[],"page":["",null]}
--           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="t1"][value="1"]
--           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t6"][value="6"]
--       div.v-slide-group__next
--       div.v-slide-group__prev.v-slide-group__prev--disabled
--           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="1"]
--           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="6"]
--       div.v-slide-group__next
-+           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t1"][value="1"]
-+           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="t6"][value="6"]
-+       div.v-slide-group__next.v-slide-group__next--disabled
-+       div.v-slide-group__prev
-+           button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="1"]
-+           button.v-btn.v-tab-item--selected.v-tab--selected.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="6"]
-+       div.v-slide-group__next.v-slide-group__next--disabled"
+-           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="t1"][value="1"]
+-           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t6"][value="6"]
+-       div.kit-slide-group__next
+-       div.kit-slide-group__prev.kit-slide-group__prev--disabled
+-           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="1"]
+-           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="6"]
+-       div.kit-slide-group__next
++           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][id="t1"][value="1"]
++           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][id="t6"][value="6"]
++       div.kit-slide-group__next.kit-slide-group__next--disabled
++       div.kit-slide-group__prev
++           button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="-1"][role="tab"][aria-selected="false"][value="1"]
++           button.app-button.kit-tab-item--selected.kit-tab--selected.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-tab[type="button"][tabindex="0"][role="tab"][aria-selected="true"][value="6"]
++       div.kit-slide-group__next.kit-slide-group__next--disabled"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets qui débordent : flèches, onglet amené à l’écran, focus > étape 5 1`] = `
@@ -697,8 +697,8 @@ exports[`navigation et coquille maison > parcours : onglets qui débordent : fl�
 
 exports[`navigation et coquille maison > parcours : onglets qui débordent : flèches, onglet amené à l’écran, focus > étape 6 1`] = `
 "{"données":{"onglet":6,"journal":[[0,0],[320,0],[580,580]]},"focus":"","champs":[],"page":["",null]}
--       div.v-slide-group__next.v-slide-group__next--disabled
-+       div.v-slide-group__next"
+-       div.kit-slide-group__next.kit-slide-group__next--disabled
++       div.kit-slide-group__next"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets qui débordent : flèches, onglet amené à l’écran, focus > étape 7 1`] = `
@@ -708,8 +708,8 @@ exports[`navigation et coquille maison > parcours : onglets qui débordent : fl�
 
 exports[`navigation et coquille maison > parcours : onglets qui débordent : flèches, onglet amené à l’écran, focus > étape 8 1`] = `
 "{"données":{"onglet":6,"journal":[[0,0],[320,0],[580,580],[260,580]]},"focus":"t1","champs":[],"page":["",null]}
--       div.v-slide-group__prev
-+       div.v-slide-group__prev.v-slide-group__prev--disabled"
+-       div.kit-slide-group__prev
++       div.kit-slide-group__prev.kit-slide-group__prev--disabled"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets qui débordent : flèches, onglet amené à l’écran, focus > étape 9 1`] = `
@@ -719,10 +719,10 @@ exports[`navigation et coquille maison > parcours : onglets qui débordent : fl�
 
 exports[`navigation et coquille maison > parcours : onglets qui débordent : flèches, onglet amené à l’écran, focus > étape 10 1`] = `
 "{"données":{"onglet":6,"journal":[[0,0],[320,0],[580,580],[260,580],[0,580]]},"focus":"t6","champs":[],"page":["",null]}
--       div.v-slide-group__prev.v-slide-group__prev--disabled
--       div.v-slide-group__next
-+       div.v-slide-group__prev
-+       div.v-slide-group__next.v-slide-group__next--disabled"
+-       div.kit-slide-group__prev.kit-slide-group__prev--disabled
+-       div.kit-slide-group__next
++       div.kit-slide-group__prev
++       div.kit-slide-group__next.kit-slide-group__next--disabled"
 `;
 
 exports[`navigation et coquille maison > parcours : onglets qui débordent : flèches, onglet amené à l’écran, focus > étape 11 1`] = `
@@ -734,93 +734,93 @@ exports[`navigation et coquille maison > parcours : panneaux dépliants : ouvert
 "{"données":{"un":null,"deux":[],"journal":[]},"focus":"","champs":[],"page":["",null]}
 div[data-v-app]
   div
-    div.v-expansion-panels.v-theme--BLUE_THEME.v-expansion-panels--variant-default
-      div.v-expansion-panel
-        div.v-expansion-panel__shadow.elevation-0
-        button.v-expansion-panel-title[type="button"][aria-expanded="false"][id="t1"]
-          span.v-expansion-panel-title__overlay
+    div.app-expansion-panels.app-theme--BLUE_THEME.app-expansion-panels--variant-default
+      div.app-expansion-panel
+        div.app-expansion-panel__shadow.elevation-0
+        button.app-expansion-panel-title[type="button"][aria-expanded="false"][id="t1"]
+          span.app-expansion-panel-title__overlay
           Titre 1
-          span.v-expansion-panel-title__icon
-            i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-              svg.v-icon__svg $plus
-        div.v-expansion-panel-text[style="display: none;"]
-      div.v-expansion-panel
-        div.v-expansion-panel__shadow.elevation-0
-        button.v-expansion-panel-title[type="button"][aria-expanded="false"][id="t2"]
-          span.v-expansion-panel-title__overlay
+          span.app-expansion-panel-title__icon
+            i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+              svg.app-icon__svg $plus
+        div.app-expansion-panel-text[style="display: none;"]
+      div.app-expansion-panel
+        div.app-expansion-panel__shadow.elevation-0
+        button.app-expansion-panel-title[type="button"][aria-expanded="false"][id="t2"]
+          span.app-expansion-panel-title__overlay
           Titre 2
-          span.v-expansion-panel-title__icon
-            i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-              svg.v-icon__svg $plus
-        div.v-expansion-panel-text[style="display: none;"]
-      div.v-expansion-panel.v-expansion-panel--disabled
-        div.v-expansion-panel__shadow.elevation-0
-        button.v-expansion-panel-title[type="button"][tabindex="-1"][disabled][aria-expanded="false"][id="t3"]
-          span.v-expansion-panel-title__overlay
+          span.app-expansion-panel-title__icon
+            i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+              svg.app-icon__svg $plus
+        div.app-expansion-panel-text[style="display: none;"]
+      div.app-expansion-panel.app-expansion-panel--disabled
+        div.app-expansion-panel__shadow.elevation-0
+        button.app-expansion-panel-title[type="button"][tabindex="-1"][disabled][aria-expanded="false"][id="t3"]
+          span.app-expansion-panel-title__overlay
           Titre 3
-          span.v-expansion-panel-title__icon
-            i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-              svg.v-icon__svg $plus
-        div.v-expansion-panel-text[style="display: none;"]
-    div.v-expansion-panels.v-theme--BLUE_THEME.v-expansion-panels--variant-default
-      div.v-expansion-panel.p
-        div.v-expansion-panel__shadow
-        button.v-expansion-panel-title[type="button"][aria-expanded="false"]
-          span.v-expansion-panel-title__overlay
+          span.app-expansion-panel-title__icon
+            i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+              svg.app-icon__svg $plus
+        div.app-expansion-panel-text[style="display: none;"]
+    div.app-expansion-panels.app-theme--BLUE_THEME.app-expansion-panels--variant-default
+      div.app-expansion-panel.p
+        div.app-expansion-panel__shadow
+        button.app-expansion-panel-title[type="button"][aria-expanded="false"]
+          span.app-expansion-panel-title__overlay
           P1
-          span.v-expansion-panel-title__icon
-            i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-              svg.v-icon__svg $expand
-        div.v-expansion-panel-text[style="display: none;"]
-      div.v-expansion-panel.p
-        div.v-expansion-panel__shadow
-        button.v-expansion-panel-title[type="button"][aria-expanded="false"]
-          span.v-expansion-panel-title__overlay
+          span.app-expansion-panel-title__icon
+            i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+              svg.app-icon__svg $expand
+        div.app-expansion-panel-text[style="display: none;"]
+      div.app-expansion-panel.p
+        div.app-expansion-panel__shadow
+        button.app-expansion-panel-title[type="button"][aria-expanded="false"]
+          span.app-expansion-panel-title__overlay
           P2
-          span.v-expansion-panel-title__icon
-            i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-              svg.v-icon__svg $expand
-        div.v-expansion-panel-text[style="display: none;"]"
+          span.app-expansion-panel-title__icon
+            i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+              svg.app-icon__svg $expand
+        div.app-expansion-panel-text[style="display: none;"]"
 `;
 
 exports[`navigation et coquille maison > parcours : panneaux dépliants : ouverture, plusieurs à la fois, clavier, désactivé > étape 1 1`] = `
 "{"données":{"un":1,"deux":[],"journal":[1]},"focus":"","champs":[],"page":["",null]}
--       div.v-expansion-panel (et 1 dessous)
--       div.v-expansion-panel
--               svg.v-icon__svg $plus
--         div.v-expansion-panel-text[style="display: none;"]
-+       div.v-expansion-panel.v-expansion-panel--active
-+         button.v-expansion-panel-title.v-expansion-panel-title--active[type="button"][aria-expanded="true"][id="t1"]
-+               svg.v-icon__svg $minus
-+         div.v-expansion-panel-text[style]
-+           div.v-expansion-panel-text__wrapper Texte 1
-+       div.v-expansion-panel.v-expansion-panel--after-active"
+-       div.app-expansion-panel (et 1 dessous)
+-       div.app-expansion-panel
+-               svg.app-icon__svg $plus
+-         div.app-expansion-panel-text[style="display: none;"]
++       div.app-expansion-panel.app-expansion-panel--active
++         button.app-expansion-panel-title.app-expansion-panel-title--active[type="button"][aria-expanded="true"][id="t1"]
++               svg.app-icon__svg $minus
++         div.app-expansion-panel-text[style]
++           div.app-expansion-panel-text__wrapper Texte 1
++       div.app-expansion-panel.app-expansion-panel--after-active"
 `;
 
 exports[`navigation et coquille maison > parcours : panneaux dépliants : ouverture, plusieurs à la fois, clavier, désactivé > étape 2 1`] = `
 "{"données":{"un":2,"deux":[],"journal":[1,2]},"focus":"","champs":[],"page":["",null]}
--         button.v-expansion-panel-title.v-expansion-panel-title--active[type="button"][aria-expanded="true"][id="t1"]
--           div.v-expansion-panel-text__wrapper Texte 1
--       div.v-expansion-panel.v-expansion-panel--after-active (et 1 dessous)
--       div.v-expansion-panel.v-expansion-panel--disabled
-+       div.v-expansion-panel.v-expansion-panel--before-active
-+         button.v-expansion-panel-title[type="button"][aria-expanded="false"][id="t1"]
-+         button.v-expansion-panel-title.v-expansion-panel-title--active[type="button"][aria-expanded="true"][id="t2"]
-+           div.v-expansion-panel-text__wrapper Texte 2
-+       div.v-expansion-panel.v-expansion-panel--after-active.v-expansion-panel--disabled"
+-         button.app-expansion-panel-title.app-expansion-panel-title--active[type="button"][aria-expanded="true"][id="t1"]
+-           div.app-expansion-panel-text__wrapper Texte 1
+-       div.app-expansion-panel.app-expansion-panel--after-active (et 1 dessous)
+-       div.app-expansion-panel.app-expansion-panel--disabled
++       div.app-expansion-panel.app-expansion-panel--before-active
++         button.app-expansion-panel-title[type="button"][aria-expanded="false"][id="t1"]
++         button.app-expansion-panel-title.app-expansion-panel-title--active[type="button"][aria-expanded="true"][id="t2"]
++           div.app-expansion-panel-text__wrapper Texte 2
++       div.app-expansion-panel.app-expansion-panel--after-active.app-expansion-panel--disabled"
 `;
 
 exports[`navigation et coquille maison > parcours : panneaux dépliants : ouverture, plusieurs à la fois, clavier, désactivé > étape 3 1`] = `
 "{"données":{"deux":[],"journal":[1,2,null]},"focus":"","champs":[],"page":["",null]}
--       div.v-expansion-panel.v-expansion-panel--before-active
--       div.v-expansion-panel.v-expansion-panel--active (et 4 dessous)
--       div.v-expansion-panel.v-expansion-panel--after-active.v-expansion-panel--disabled
-+       div.v-expansion-panel
-+       div.v-expansion-panel
-+         button.v-expansion-panel-title[type="button"][aria-expanded="false"][id="t2"]
-+       div.v-expansion-panel.v-expansion-panel--disabled
-+               svg.v-icon__svg $plus
-+         div.v-expansion-panel-text[style="display: none;"]"
+-       div.app-expansion-panel.app-expansion-panel--before-active
+-       div.app-expansion-panel.app-expansion-panel--active (et 4 dessous)
+-       div.app-expansion-panel.app-expansion-panel--after-active.app-expansion-panel--disabled
++       div.app-expansion-panel
++       div.app-expansion-panel
++         button.app-expansion-panel-title[type="button"][aria-expanded="false"][id="t2"]
++       div.app-expansion-panel.app-expansion-panel--disabled
++               svg.app-icon__svg $plus
++         div.app-expansion-panel-text[style="display: none;"]"
 `;
 
 exports[`navigation et coquille maison > parcours : panneaux dépliants : ouverture, plusieurs à la fois, clavier, désactivé > étape 4 1`] = `
@@ -830,65 +830,65 @@ exports[`navigation et coquille maison > parcours : panneaux dépliants : ouvert
 
 exports[`navigation et coquille maison > parcours : panneaux dépliants : ouverture, plusieurs à la fois, clavier, désactivé > étape 5 1`] = `
 "{"données":{"deux":[0],"journal":[1,2,null]},"focus":"","champs":[],"page":["",null]}
--       div.v-expansion-panel.p
--       div.v-expansion-panel.p (et 3 dessous)
-+       div.v-expansion-panel.v-expansion-panel--active.p
-+         button.v-expansion-panel-title.v-expansion-panel-title--active[type="button"][aria-expanded="true"]
-+               svg.v-icon__svg $collapse
-+         div.v-expansion-panel-text[style]
-+           div.v-expansion-panel-text__wrapper Q1
-+       div.v-expansion-panel.v-expansion-panel--after-active.p"
+-       div.app-expansion-panel.p
+-       div.app-expansion-panel.p (et 3 dessous)
++       div.app-expansion-panel.app-expansion-panel--active.p
++         button.app-expansion-panel-title.app-expansion-panel-title--active[type="button"][aria-expanded="true"]
++               svg.app-icon__svg $collapse
++         div.app-expansion-panel-text[style]
++           div.app-expansion-panel-text__wrapper Q1
++       div.app-expansion-panel.app-expansion-panel--after-active.p"
 `;
 
 exports[`navigation et coquille maison > parcours : panneaux dépliants : ouverture, plusieurs à la fois, clavier, désactivé > étape 6 1`] = `
 "{"données":{"deux":[0,1],"journal":[1,2,null]},"focus":"","champs":[],"page":["",null]}
--       div.v-expansion-panel.v-expansion-panel--after-active.p (et 3 dessous)
-+       div.v-expansion-panel.v-expansion-panel--active.p
-+         button.v-expansion-panel-title.v-expansion-panel-title--active[type="button"][aria-expanded="true"]
-+               svg.v-icon__svg $collapse
-+         div.v-expansion-panel-text[style]
-+           div.v-expansion-panel-text__wrapper Q2"
+-       div.app-expansion-panel.app-expansion-panel--after-active.p (et 3 dessous)
++       div.app-expansion-panel.app-expansion-panel--active.p
++         button.app-expansion-panel-title.app-expansion-panel-title--active[type="button"][aria-expanded="true"]
++               svg.app-icon__svg $collapse
++         div.app-expansion-panel-text[style]
++           div.app-expansion-panel-text__wrapper Q2"
 `;
 
 exports[`navigation et coquille maison > parcours : panneaux dépliants : ouverture, plusieurs à la fois, clavier, désactivé > étape 7 1`] = `
 "{"données":{"deux":[1],"journal":[1,2,null]},"focus":"","champs":[],"page":["",null]}
--           div.v-expansion-panel-text__wrapper Q1
--       div.v-expansion-panel.v-expansion-panel--active.p (et 3 dessous)
-+       div.v-expansion-panel.v-expansion-panel--before-active.p
-+         button.v-expansion-panel-title[type="button"][aria-expanded="false"]
-+               svg.v-icon__svg $expand
-+         div.v-expansion-panel-text[style="display: none;"]"
+-           div.app-expansion-panel-text__wrapper Q1
+-       div.app-expansion-panel.app-expansion-panel--active.p (et 3 dessous)
++       div.app-expansion-panel.app-expansion-panel--before-active.p
++         button.app-expansion-panel-title[type="button"][aria-expanded="false"]
++               svg.app-icon__svg $expand
++         div.app-expansion-panel-text[style="display: none;"]"
 `;
 
 exports[`navigation et coquille maison > parcours : tiroir tiré au doigt : ouvert, relâché à mi-course, refermé, coup sec > départ 1`] = `
 "{"données":{"ouvert":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
 div[data-v-app]
-  div.v-application.v-theme--BLUE_THEME.v-layout.v-layout--full-height.v-locale--is-ltr
-    div.v-application__wrap
-      nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
-        div.v-navigation-drawer__content Tiroir
+  div.app-root.app-theme--BLUE_THEME.app-layout.app-layout--full-height.app-locale--is-ltr
+    div.app-root__wrap
+      nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
+        div.app-navigation-drawer__content Tiroir
       Page"
 `;
 
 exports[`navigation et coquille maison > parcours : tiroir tiré au doigt : ouvert, relâché à mi-course, refermé, coup sec > étape 1 1`] = `
 "{"données":{"ouvert":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px; transition: none;"][inert="true"]
-+       div.v-navigation-drawer__scrim[style="opacity: 0.07666666666666667; transition: none; z-index: 1003;"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px; transition: none;"][inert="true"]
++       div.app-navigation-drawer__scrim[style="opacity: 0.07666666666666667; transition: none; z-index: 1003;"]"
 `;
 
 exports[`navigation et coquille maison > parcours : tiroir tiré au doigt : ouvert, relâché à mi-course, refermé, coup sec > étape 2 1`] = `
 "{"données":{"ouvert":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px; transition: none;"][inert="true"]
--       div.v-navigation-drawer__scrim[style="opacity: 0.07666666666666667; transition: none; z-index: 1003;"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px; transition: none;"][inert="true"]
+-       div.app-navigation-drawer__scrim[style="opacity: 0.07666666666666667; transition: none; z-index: 1003;"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : tiroir tiré au doigt : ouvert, relâché à mi-course, refermé, coup sec > étape 3 1`] = `
 "{"données":{"ouvert":true,"journal":[true]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
-+       div.v-navigation-drawer__scrim[style="z-index: 1003;"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
++       div.app-navigation-drawer__scrim[style="z-index: 1003;"]"
 `;
 
 exports[`navigation et coquille maison > parcours : tiroir tiré au doigt : ouvert, relâché à mi-course, refermé, coup sec > étape 4 1`] = `
@@ -898,16 +898,16 @@ exports[`navigation et coquille maison > parcours : tiroir tiré au doigt : ouve
 
 exports[`navigation et coquille maison > parcours : tiroir tiré au doigt : ouvert, relâché à mi-course, refermé, coup sec > étape 5 1`] = `
 "{"données":{"ouvert":false,"journal":[true,false]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
--       div.v-navigation-drawer__scrim[style="z-index: 1003;"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
+-       div.app-navigation-drawer__scrim[style="z-index: 1003;"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : tiroir tiré au doigt : ouvert, relâché à mi-course, refermé, coup sec > étape 6 1`] = `
 "{"données":{"ouvert":true,"journal":[true,false,true]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
-+       div.v-navigation-drawer__scrim[style="z-index: 1003;"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-300px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 300px;"][inert="false"]
++       div.app-navigation-drawer__scrim[style="z-index: 1003;"]"
 `;
 
 exports[`navigation et coquille maison > parcours : tiroir tiré au doigt : ouvert, relâché à mi-course, refermé, coup sec > étape 7 1`] = `
@@ -923,35 +923,35 @@ exports[`navigation et coquille maison > parcours : tiroir tiré au doigt : ouve
 exports[`navigation et coquille maison > parcours : tiroirs tirés depuis la droite et le bas, tiroir sans geste > départ 1`] = `
 "{"données":{"un":false,"deux":false,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
 div[data-v-app]
-  div.v-application.v-theme--BLUE_THEME.v-layout.v-layout--full-height.v-locale--is-ltr
-    div.v-application__wrap
-      nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="right: 0px; z-index: 1008; transform: translateX(200px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="true"]
-        div.v-navigation-drawer__content Droite
-      nav.v-navigation-drawer.v-navigation-drawer--bottom.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="bottom: 0px; z-index: 1006; transform: translateY(100px); position: fixed; height: 100px; left: 0px; width: calc(100% - 0px);"][inert="true"]
-        div.v-navigation-drawer__content Bas
-      nav.v-navigation-drawer.v-navigation-drawer--left.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
-        div.v-navigation-drawer__content Sans geste"
+  div.app-root.app-theme--BLUE_THEME.app-layout.app-layout--full-height.app-locale--is-ltr
+    div.app-root__wrap
+      nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="right: 0px; z-index: 1008; transform: translateX(200px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="true"]
+        div.app-navigation-drawer__content Droite
+      nav.app-navigation-drawer.app-navigation-drawer--bottom.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="bottom: 0px; z-index: 1006; transform: translateY(100px); position: fixed; height: 100px; left: 0px; width: calc(100% - 0px);"][inert="true"]
+        div.app-navigation-drawer__content Bas
+      nav.app-navigation-drawer.app-navigation-drawer--left.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="left: 0px; z-index: 1004; transform: translateX(-256px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 256px;"][inert="true"]
+        div.app-navigation-drawer__content Sans geste"
 `;
 
 exports[`navigation et coquille maison > parcours : tiroirs tirés depuis la droite et le bas, tiroir sans geste > étape 1 1`] = `
 "{"données":{"un":true,"deux":false,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="right: 0px; z-index: 1008; transform: translateX(200px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="right: 0px; z-index: 1008; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="false"]
-+       div.v-navigation-drawer__scrim[style="z-index: 1007;"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="right: 0px; z-index: 1008; transform: translateX(200px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="right: 0px; z-index: 1008; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="false"]
++       div.app-navigation-drawer__scrim[style="z-index: 1007;"]"
 `;
 
 exports[`navigation et coquille maison > parcours : tiroirs tirés depuis la droite et le bas, tiroir sans geste > étape 2 1`] = `
 "{"données":{"un":false,"deux":false,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="right: 0px; z-index: 1008; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="false"]
--       div.v-navigation-drawer__scrim[style="z-index: 1007;"]
-+       nav.v-navigation-drawer.v-navigation-drawer--right.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="right: 0px; z-index: 1008; transform: translateX(200px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="true"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="right: 0px; z-index: 1008; transform: translateX(0px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="false"]
+-       div.app-navigation-drawer__scrim[style="z-index: 1007;"]
++       nav.app-navigation-drawer.app-navigation-drawer--right.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="right: 0px; z-index: 1008; transform: translateX(200px); position: fixed; height: calc(100% - 0px); top: 0px; bottom: 0px; width: 200px;"][inert="true"]"
 `;
 
 exports[`navigation et coquille maison > parcours : tiroirs tirés depuis la droite et le bas, tiroir sans geste > étape 3 1`] = `
 "{"données":{"un":false,"deux":true,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
--       nav.v-navigation-drawer.v-navigation-drawer--bottom.v-navigation-drawer--temporary.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="bottom: 0px; z-index: 1006; transform: translateY(100px); position: fixed; height: 100px; left: 0px; width: calc(100% - 0px);"][inert="true"]
-+       nav.v-navigation-drawer.v-navigation-drawer--bottom.v-navigation-drawer--temporary.v-navigation-drawer--active.v-theme--BLUE_THEME.v-navigation-drawer--mobile[style="bottom: 0px; z-index: 1006; transform: translateY(0px); position: fixed; height: 100px; left: 0px; width: calc(100% - 0px);"][inert="false"]
-+       div.v-navigation-drawer__scrim[style="z-index: 1005;"]"
+-       nav.app-navigation-drawer.app-navigation-drawer--bottom.app-navigation-drawer--temporary.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="bottom: 0px; z-index: 1006; transform: translateY(100px); position: fixed; height: 100px; left: 0px; width: calc(100% - 0px);"][inert="true"]
++       nav.app-navigation-drawer.app-navigation-drawer--bottom.app-navigation-drawer--temporary.app-navigation-drawer--active.app-theme--BLUE_THEME.app-navigation-drawer--mobile[style="bottom: 0px; z-index: 1006; transform: translateY(0px); position: fixed; height: 100px; left: 0px; width: calc(100% - 0px);"][inert="false"]
++       div.app-navigation-drawer__scrim[style="z-index: 1005;"]"
 `;
 
 exports[`navigation et coquille maison > parcours : tiroirs tirés depuis la droite et le bas, tiroir sans geste > étape 4 1`] = `

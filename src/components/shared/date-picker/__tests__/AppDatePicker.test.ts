@@ -23,7 +23,7 @@ afterEach(() => {
 
 describe('AppDatePicker — accessibilité', () => {
     function mountWithActivator(open: boolean) {
-        const activator = `{ 'aria-expanded': '${open}', 'aria-haspopup': 'menu', 'aria-controls': 'v-menu-1', 'aria-owns': 'v-menu-1' }`;
+        const activator = `{ 'aria-expanded': '${open}', 'aria-haspopup': 'menu', 'aria-controls': 'app-menu-1', 'aria-owns': 'app-menu-1' }`;
         return mount(AppDatePicker, {
             props: { modelValue: '2026-01-05', label: 'Début' },
             global: {
@@ -50,7 +50,7 @@ describe('AppDatePicker — accessibilité', () => {
         expect(input.attributes('aria-expanded')).toBe('false');
         expect(input.attributes('aria-controls')).toBeUndefined();
         expect(input.attributes('aria-owns')).toBeUndefined();
-        expect(wrapper.find('.v-field').attributes('role')).toBeUndefined();
+        expect(wrapper.find('.kit-field').attributes('role')).toBeUndefined();
     });
 
     it('relie le champ au calendrier ouvert, présenté comme un dialogue nommé', async () => {
@@ -58,7 +58,7 @@ describe('AppDatePicker — accessibilité', () => {
         await nextTick();
         const input = wrapper.find('input');
         expect(input.attributes('aria-expanded')).toBe('true');
-        expect(input.attributes('aria-controls')).toBe('v-menu-1');
+        expect(input.attributes('aria-controls')).toBe('app-menu-1');
         expect(wrapper.find('[role="dialog"]').attributes('aria-label')).toBe('Début');
     });
 });
@@ -98,7 +98,7 @@ describe('AppDatePicker et réglages régionaux', () => {
             },
             { global: { stubs: { AppMenu: MenuOpen } } }
         );
-        const header = () => wrapper.get('.v-date-picker-header').text();
+        const header = () => wrapper.get('.app-calendar-header').text();
         expect(header()).toContain(jour('en-GB'));
         setDisplayPreferences({ locale: 'en-US' });
         await nextTick();

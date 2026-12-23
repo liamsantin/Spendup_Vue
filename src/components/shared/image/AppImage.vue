@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Image (`v-img`), maison : reprise de `VImg` de Vuetify 3.12.8 (licence MIT), même
+ * Image (`app-image`), maison : reprise de `VImg` de Vuetify 3.12.8 (licence MIT), même
  * boîte à proportions, chargement différé (`v-intersect`), fondu et états (`idle`, `loading`, `loaded`, `error`).
  * Usages : docs/components/composants-maison.md.
  */
@@ -69,9 +69,9 @@ export default defineComponent({
     },
     emits: ['loadstart', 'load', 'error'],
     setup(rawProps, { emit, slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VImg');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppImage');
         const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.color);
-        const { roundedClasses } = useRounded(props, 'v-img');
+        const { roundedClasses } = useRounded(props, 'app-image');
         const vm = getCurrentInstance()!;
         const currentSrc = shallowRef('');
         const image = ref<HTMLImageElement>();
@@ -172,12 +172,12 @@ export default defineComponent({
             poll();
         }
 
-        const containClasses = toRef(() => ({ 'v-img__img--cover': props.cover, 'v-img__img--contain': !props.cover }));
+        const containClasses = toRef(() => ({ 'app-image__img--cover': props.cover, 'app-image__img--contain': !props.cover }));
 
         const genImage = () => {
             if (!normalisedSrc.value.src || state.value === 'idle') return null;
             const img = h('img', {
-                class: ['v-img__img', containClasses.value, props.imageClass],
+                class: ['app-image__img', containClasses.value, props.imageClass],
                 style: { objectPosition: props.position },
                 crossorigin: props.crossorigin,
                 src: normalisedSrc.value.src,
@@ -196,7 +196,7 @@ export default defineComponent({
                 { transition: props.transition, appear: true },
                 {
                     default: () => [
-                        withDirectives(sources ? h('picture', { class: 'v-img__picture' }, [sources, img]) : img, [
+                        withDirectives(sources ? h('picture', { class: 'app-image__picture' }, [sources, img]) : img, [
                             [vShow, state.value === 'loaded']
                         ])
                     ]
@@ -213,7 +213,7 @@ export default defineComponent({
                         normalisedSrc.value.lazySrc &&
                             state.value !== 'loaded' &&
                             h('img', {
-                                class: ['v-img__img', 'v-img__img--preload', containClasses.value],
+                                class: ['app-image__img', 'app-image__img--preload', containClasses.value],
                                 style: { objectPosition: props.position },
                                 crossorigin: props.crossorigin,
                                 src: normalisedSrc.value.lazySrc,
@@ -233,7 +233,7 @@ export default defineComponent({
                 {
                     default: () => [
                         (state.value === 'loading' || (state.value === 'error' && !slots.error)) &&
-                            h('div', { class: 'v-img__placeholder' }, [slots.placeholder!()])
+                            h('div', { class: 'app-image__placeholder' }, [slots.placeholder!()])
                     ]
                 }
             );
@@ -244,13 +244,13 @@ export default defineComponent({
             return h(
                 MaybeTransition,
                 { transition: props.transition, appear: true },
-                { default: () => [state.value === 'error' && h('div', { class: 'v-img__error' }, [slots.error!()])] }
+                { default: () => [state.value === 'error' && h('div', { class: 'app-image__error' }, [slots.error!()])] }
             );
         };
 
         const genGradient = () => {
             if (!props.gradient) return null;
-            return h('div', { class: 'v-img__gradient', style: { backgroundImage: `linear-gradient(${props.gradient})` } });
+            return h('div', { class: 'app-image__gradient', style: { backgroundImage: `linear-gradient(${props.gradient})` } });
         };
 
         const isBooted = shallowRef(false);
@@ -281,11 +281,11 @@ export default defineComponent({
                     mergeProps(
                         {
                             class: [
-                                'v-img',
+                                'app-image',
                                 {
-                                    'v-img--absolute': props.absolute,
-                                    'v-img--booting': !isBooted.value,
-                                    'v-img--fit-content': props.width === 'fit-content'
+                                    'app-image--absolute': props.absolute,
+                                    'app-image--booting': !isBooted.value,
+                                    'app-image--fit-content': props.width === 'fit-content'
                                 },
                                 backgroundColorClasses.value,
                                 roundedClasses.value,

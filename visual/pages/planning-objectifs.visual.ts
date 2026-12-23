@@ -40,7 +40,7 @@ async function closeSelect(page: Page, combo: Locator): Promise<void> {
 
 /** Choisit une entrée d'un menu et attend sa fermeture : le clic referme le menu, comme dans l'application. */
 async function chooseInMenu(item: Locator): Promise<void> {
-    const content = item.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-overlay__content ")][1]');
+    const content = item.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " app-overlay__content ")][1]');
     await item.click();
     await expect(content).toBeHidden();
 }
@@ -64,14 +64,16 @@ async function snapCalendar(page: Page, field: Locator, name: string, years = fa
     // et échelle) ; un calendrier ouvert pendant l'animation garde la position qu'avait le champ à cet instant (2 à 3 px à 768 px).
     await settle(page);
     await field.focus();
-    await field.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-input ")][1]').dispatchEvent('click');
+    await field
+        .locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " kit-input ")][1]')
+        .dispatchEvent('click');
     await expect(field).toHaveAttribute('aria-expanded', 'true');
-    const calendar = page.getByRole('dialog').filter({ has: page.locator('.v-date-picker') });
+    const calendar = page.getByRole('dialog').filter({ has: page.locator('.app-calendar') });
     await expect(calendar.getByRole('button', { name: /^Sélectionner un mois, / })).toBeVisible();
     await snap(page, `${name}--calendrier`);
     if (years) {
         await calendar.getByRole('button', { name: /^Sélectionner une année, \d{4}$/ }).click();
-        await expect(calendar.locator('.v-date-picker-years')).toBeVisible();
+        await expect(calendar.locator('.kit-calendar-years')).toBeVisible();
         await snap(page, `${name}--calendrier-annees`);
     }
     await page.keyboard.press('Escape');
@@ -175,7 +177,7 @@ test.describe('Planning — objectifs', () => {
         const dialog = await openCreate(page);
         await snapModal(page, dialog, 'objectifs--creation');
         await dialog.getByRole('button', { name: 'Enregistrer' }).click();
-        await expect(dialog.locator('.v-messages__message, .text-error').first()).toBeVisible();
+        await expect(dialog.locator('.kit-messages__message, .text-error').first()).toBeVisible();
         await snapModal(page, dialog, 'objectifs--creation--erreurs');
     });
 

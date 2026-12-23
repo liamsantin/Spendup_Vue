@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Mise en page imbriquée (`v-layout`), maison : reprise de `VLayout` de Vuetify 3.12.8
+ * Mise en page imbriquée (`app-layout`), maison : reprise de `VLayout` de Vuetify 3.12.8
  * (licence MIT). Place les `AppTopBar` et `AppNavigationDrawer` qu'elle contient.
  */
 import '@/scss/components/layout.css';
@@ -13,7 +13,7 @@ export default defineComponent({
     name: 'AppLayout',
     props: { ...componentProps, ...dimensionProps, fullHeight: Boolean, ...asProp },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VLayout');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppLayout');
         const { layoutClasses, layoutStyles, layoutRef } = createLayout(props);
         const { dimensionStyles } = useDimension(props);
         provideSubDefaults();

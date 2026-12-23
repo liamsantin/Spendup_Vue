@@ -1,4 +1,4 @@
-.v-btn.customizer-btn {
+.app-button.customizer-btn {
     position: fixed;
     bottom: 30px;
     right: 30px;
@@ -10,32 +10,6 @@
     }
 }
 
-.btn-group-custom {
-    &.v-btn-group {
-        height: 66px !important;
-        overflow: unset !important;
-        .v-btn {
-            height: 66px !important;
-            padding: 0 20px;
-            border: 1px solid rgb(var(--v-theme-borderColor), 0.7) !important;
-            transition: all 0.1s ease-in 0s;
-            &:hover {
-                transform: scale(1.05);
-            }
-            &.text-primary {
-                .v-btn__overlay {
-                    background: transparent !important;
-                }
-                .icon {
-                    color: rgb(var(--v-theme-primary)) !important;
-                    fill: rgb(var(--v-theme-primary), 0.2);
-                }
-                color: rgb(var(--v-theme-textSecondary)) !important;
-            }
-        }
-    }
-}
-
 .hover-btns {
     transition: all 0.1s ease-in 0s;
     &:hover {
@@ -44,31 +18,31 @@
 }
 
 // all theme colors
-.v-avatar.themeBlue,
-.v-avatar.themeDarkBlue {
+.app-avatar.themeBlue,
+.app-avatar.themeDarkBlue {
     background: #5d87ff;
 }
-.v-avatar.themeAqua,
-.v-avatar.themeDarkAqua {
+.app-avatar.themeAqua,
+.app-avatar.themeDarkAqua {
     background: #0074ba;
 }
 
-.v-avatar.themePurple,
-.v-avatar.themeDarkPurple {
+.app-avatar.themePurple,
+.app-avatar.themeDarkPurple {
     background: #763ebd;
 }
-.v-avatar.themeGreen,
-.v-avatar.themeDarkGreen {
+.app-avatar.themeGreen,
+.app-avatar.themeDarkGreen {
     background: #0a7ea4;
 }
 
-.v-avatar.themeCyan,
-.v-avatar.themeDarkCyan {
+.app-avatar.themeCyan,
+.app-avatar.themeDarkCyan {
     background: #01c0c8;
 }
 
-.v-avatar.themeOrange,
-.v-avatar.themeDarkOrange {
+.app-avatar.themeOrange,
+.app-avatar.themeDarkOrange {
     background: #fa896b;
 }
 

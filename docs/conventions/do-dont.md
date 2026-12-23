@@ -23,4 +23,5 @@
 - Casser les routes FR existantes.
 - Grosses modifs structurelles sans confirmation.
 - Features / docs features vides sans code.
-- `v-alert` / `v-dialog` / `v-checkbox` bruts pour feedback / modales / cases à cocher.
+- Alerte, modale ou case à cocher écrites à la main : `AppAlert`, `AppModalBase`, `AppCheckbox`.
+- Nouvelle bibliothèque d’interface (ADR 0005).

@@ -1,5 +1,5 @@
 /* Repris de `VSpacer.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-spacer {
+.app-spacer {
     flex-grow: 1;
 }

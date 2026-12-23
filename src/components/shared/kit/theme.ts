@@ -47,7 +47,7 @@ function localeInstance(current: Readonly<Ref<string>>, isRtl: Readonly<Ref<bool
     return {
         current,
         isRtl,
-        rtlClasses: toRef(() => `v-locale--is-${isRtl.value ? 'rtl' : 'ltr'}`),
+        rtlClasses: toRef(() => `app-locale--is-${isRtl.value ? 'rtl' : 'ltr'}`),
         t: (key, ...params) => uiText(current.value, key, params)
     };
 }

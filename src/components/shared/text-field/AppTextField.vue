@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Champ texte (`v-text-field`), maison : reprise de `VTextField` de Vuetify 3.12.8 (licence
- * MIT), mêmes classes, libellé flottant, préfixe et suffixe, effacement, compteur, messages et validation. Usages :
+ * Champ texte (`app-text-field`), maison : reprise de `VTextField` de Vuetify 3.12.8 (licence
+ * MIT), même DOM, libellé flottant, préfixe et suffixe, effacement, compteur, messages et validation. Usages :
  * docs/components/composants-maison.md.
  */
 import '@/scss/components/text-field.css';
@@ -25,9 +25,9 @@ export default defineComponent({
     props: { ...textFieldProps, ...asProp },
     emits: ['click:control', 'mousedown:control', 'update:focused', 'update:modelValue'],
     setup(rawProps, { attrs, emit, slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VTextField');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppTextField');
         const model = useProxiedModel<unknown>(props, 'modelValue', undefined, (v) => (Object.is(v, -0) ? '-0' : v));
-        const { isFocused, focus, blur } = useFocus(props, 'v-text-field');
+        const { isFocused, focus, blur } = useFocus(props, 'app-text-field');
         const { onIntersect } = useAutofocus(props);
         const counterValue = computed(() =>
             typeof props.counterValue === 'function'
@@ -91,11 +91,11 @@ export default defineComponent({
                             model.value = value;
                         },
                         class: [
-                            'v-text-field',
+                            'app-text-field',
                             {
-                                'v-text-field--prefixed': props.prefix,
-                                'v-text-field--suffixed': props.suffix,
-                                'v-input--plain-underlined': isPlainOrUnderlined.value
+                                'app-text-field--prefixed': props.prefix,
+                                'app-text-field--suffixed': props.suffix,
+                                'kit-input--plain-underlined': isPlainOrUnderlined.value
                             },
                             props.class
                         ],
@@ -170,8 +170,8 @@ export default defineComponent({
                                     );
                                     return h(Fragment, null, [
                                         props.prefix &&
-                                            h('span', { class: 'v-text-field__prefix' }, [
-                                                h('span', { class: 'v-text-field__prefix__text' }, [props.prefix])
+                                            h('span', { class: 'app-text-field__prefix' }, [
+                                                h('span', { class: 'app-text-field__prefix__text' }, [props.prefix])
                                             ]),
                                         withDirectives(
                                             slots.default
@@ -183,8 +183,8 @@ export default defineComponent({
                                             [[vIntersect, onIntersect, undefined, { once: true }]]
                                         ),
                                         props.suffix &&
-                                            h('span', { class: 'v-text-field__suffix' }, [
-                                                h('span', { class: 'v-text-field__suffix__text' }, [props.suffix])
+                                            h('span', { class: 'app-text-field__suffix' }, [
+                                                h('span', { class: 'app-text-field__suffix__text' }, [props.suffix])
                                             ])
                                     ]);
                                 }

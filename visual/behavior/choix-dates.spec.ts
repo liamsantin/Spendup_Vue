@@ -2,8 +2,8 @@ import type { Locator, Page } from '@playwright/test';
 import { benchOutput, benchStage, expect, openBench, scrollLikeApp, test } from '../support/bench';
 
 /**
- * Caractérisation du comportement ACTUEL des choix et des dates (v-checkbox, AppCheckbox, AppSwitch, AppRadioButton,
- * AppDatePicker, v-date-picker, AppColorPicker) sur la section `ChoixDatesBench` du banc : clavier, souris, focus,
+ * Caractérisation du comportement des choix et des dates (AppCheckboxField, AppCheckbox, AppSwitch, AppRadioButton,
+ * AppDatePicker, AppCalendar, AppColorPicker) sur la section `ChoixDatesBench` du banc : clavier, souris, focus,
  * ARIA, valeurs et événements émis.
  *
  * Ces tests décrivent ce que fait l'application, même quand c'est discutable. Les écarts constatés sont marqués
@@ -18,12 +18,12 @@ const SECTION = 'ChoixDatesBench';
  * Elles seront renommées en phase 8 : un seul endroit à mettre à jour.
  */
 const CSS = {
-    focusVisible: '.v-selection-control--focus-visible',
-    inputError: '.v-input--error',
-    selectedDay: '.v-date-picker-month__day--selected',
-    monthsView: '.v-date-picker--months',
-    yearView: '.v-date-picker--year',
-    dayView: '.v-date-picker--month',
+    focusVisible: '.kit-selection-control--focus-visible',
+    inputError: '.kit-input--error',
+    selectedDay: '.kit-calendar-days__day--selected',
+    monthsView: '.app-calendar--months',
+    yearView: '.app-calendar--year',
+    dayView: '.app-calendar--month',
     selectedSwatch: '.app-color-picker__swatch--selected'
 } as const;
 
@@ -53,7 +53,7 @@ async function focusedElement(page: Page): Promise<string> {
         const el = document.activeElement as HTMLElement | null;
         if (!el || el === document.body) return 'body';
         const label = el.getAttribute('aria-label') || (el as HTMLInputElement).labels?.[0]?.textContent || el.textContent || '';
-        const where = el.closest('[data-bench]')?.getAttribute('data-bench') ?? (el.closest('.v-overlay') ? 'surcouche' : 'page');
+        const where = el.closest('[data-bench]')?.getAttribute('data-bench') ?? (el.closest('.app-overlay') ? 'surcouche' : 'page');
         return `${el.tagName.toLowerCase()} « ${label.replace(/\s+/g, ' ').trim().slice(0, 40)} » (${where})`;
     });
 }
@@ -70,8 +70,8 @@ async function clickAside(page: Page): Promise<void> {
 }
 
 /** Surcouche ouverte (menu) et nombre de surcouches ouvertes. */
-const openOverlay = (page: Page) => page.locator('.v-overlay--active .v-overlay__content');
-const activeOverlays = (page: Page) => page.locator('.v-overlay--active');
+const openOverlay = (page: Page) => page.locator('.app-overlay--active .app-overlay__content');
+const activeOverlays = (page: Page) => page.locator('.app-overlay--active');
 
 /**
  * Surcouches refermées : plus aucune active, et transition de sortie finie (contenu masqué). Le focus se lit après :
@@ -79,7 +79,7 @@ const activeOverlays = (page: Page) => page.locator('.v-overlay--active');
  */
 async function overlaysClosed(page: Page): Promise<void> {
     await expect(activeOverlays(page)).toHaveCount(0);
-    await expect(page.locator('.v-overlay__content:visible')).toHaveCount(0);
+    await expect(page.locator('.app-overlay__content:visible')).toHaveCount(0);
 }
 
 /** Champ d'un AppDatePicker (input en rôle combobox). */
@@ -92,7 +92,7 @@ async function openDatePicker(page: Page, id: string): Promise<Locator> {
     const field = stage.getByRole('combobox');
     await field.click();
     await expect(field).toHaveAttribute('aria-expanded', 'true');
-    await expect(openOverlay(page).locator('.v-date-picker')).toBeVisible();
+    await expect(openOverlay(page).locator('.app-calendar')).toBeVisible();
     return openOverlay(page);
 }
 
@@ -101,7 +101,7 @@ test.beforeEach(async ({ page }) => {
     await scrollLikeApp(page, { space: 'after' });
 });
 
-test.describe('Cases à cocher (v-checkbox, AppCheckbox)', () => {
+test.describe('Cases à cocher (AppCheckboxField, AppCheckbox)', () => {
     test('clic sur la case puis sur le libellé : bascule, émet update:modelValue (true puis false)', async ({ page }) => {
         for (const [id, label] of [
             ['checkbox--compact', 'Inclure la note du tiers'],
@@ -275,7 +275,7 @@ test.describe('Cases à cocher (v-checkbox, AppCheckbox)', () => {
 test.describe('Interrupteurs (AppSwitch)', () => {
     test('rôle et état : case à cocher native (pas de rôle switch), cochée si actif', async ({ page }) => {
         const sw = benchStage(page, 'app-switch--ligne-reglage').getByRole('checkbox', { name: 'Afficher les centimes' });
-        // Constat : v-switch expose une case à cocher ; aucun rôle « switch » pour les lecteurs d'écran.
+        // Constat : AppSwitch expose une case à cocher ; aucun rôle « switch » pour les lecteurs d'écran.
         await expect(benchStage(page, 'app-switch--ligne-reglage').getByRole('switch')).toHaveCount(0);
         await expect(sw).toHaveAttribute('type', 'checkbox');
         await expect(sw).toBeChecked();
@@ -467,7 +467,7 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         }
         await page.keyboard.press('ArrowDown');
         await expect(field).toHaveAttribute('aria-expanded', 'true');
-        await expect(openOverlay(page).locator('.v-date-picker')).toBeVisible();
+        await expect(openOverlay(page).locator('.app-calendar')).toBeVisible();
         await expect(field).toBeFocused();
         // Tab entre ensuite dans le calendrier.
         await page.keyboard.press('Tab');
@@ -488,7 +488,7 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         await expect(field).toHaveAttribute('aria-expanded', 'false');
         await expect(field).toBeFocused();
 
-        // Échap, focus dans le calendrier : constat, le focus part sur body (VMenu le rend à l'enveloppe du champ,
+        // Échap, focus dans le calendrier : constat, le focus part sur body (AppMenu le rend à l'enveloppe du champ,
         // qui n'est pas focalisable).
         const overlay = await openDatePicker(page, 'app-date-picker--libelle');
         await page.keyboard.press('Tab');
@@ -545,7 +545,7 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         await page.keyboard.press('ArrowRight');
         await page.keyboard.press('ArrowDown');
         await expect(overlay.getByRole('button', { name: 'mercredi, 2 décembre 2026' })).toBeFocused();
-        // Constat : Entrée sur un jour ne le choisit pas (VMenu, close-on-content-click désactivé, intercepte Entrée).
+        // Constat : Entrée sur un jour ne le choisit pas (AppMenu, close-on-content-click désactivé, intercepte Entrée).
         await page.keyboard.press('Enter');
         await expect(activeOverlays(page)).toHaveCount(1);
         expect(await emitted(page, id)).toEqual([]);
@@ -593,7 +593,7 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         await overlay.getByRole('button', { name: 'Sélectionner une année, 2026' }).click();
         await expect(overlay.locator(CSS.yearView)).toBeVisible();
         // L'année affichée est centrée dans la liste (défilement interne).
-        await expect.poll(() => overlay.locator('.v-date-picker-years').evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+        await expect.poll(() => overlay.locator('.kit-calendar-years').evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
         await overlay.getByRole('button', { name: '2025' }).click();
         await expect(overlay.locator(CSS.dayView)).toBeVisible();
         await expect(overlay.getByRole('button', { name: 'Sélectionner une année, 2025' })).toBeVisible();
@@ -612,7 +612,7 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         await expect(overlay.getByRole('button', { name: 'Année suivante' })).toBeDisabled();
         await expect(overlay.getByRole('button', { name: 'Mois précédent' })).toBeEnabled();
         await overlay.getByRole('button', { name: 'Sélectionner une année, 2026' }).click();
-        const years = await overlay.locator('.v-date-picker-years .v-btn').allTextContents();
+        const years = await overlay.locator('.kit-calendar-years .app-button').allTextContents();
         expect(years.at(-1)?.trim()).toBe('2026');
         expect(years[0]?.trim()).toBe('1926');
     });
@@ -654,7 +654,7 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
     });
 
     test('aria-label, error et error-messages passés à AppDatePicker : posés sur la surcouche, pas sur le champ', async ({ page }) => {
-        // Constat : AppDatePicker n'a pas `inheritAttrs: false` ; les attributs non déclarés vont au v-menu, puis à
+        // Constat : AppDatePicker n'a pas `inheritAttrs: false` ; les attributs non déclarés vont au AppMenu, puis à
         // la surcouche (créée à l'ouverture). Le champ garde le nom du placeholder et n'affiche aucune erreur.
         const named = dateField(page, 'app-date-picker--aria-label');
         await expect(named).toHaveAccessibleName('Sélectionner une date');
@@ -681,9 +681,9 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         const stage = await showCase(page, id, 'center');
         const field = stage.getByRole('combobox');
         await field.click();
-        const picker = openOverlay(page).locator('.v-date-picker');
+        const picker = openOverlay(page).locator('.app-calendar');
         await expect(picker).toBeVisible();
-        const fieldBox = await stage.locator('.v-field').boundingBox();
+        const fieldBox = await stage.locator('.kit-field').boundingBox();
         const pickerBox = await picker.boundingBox();
         expect(fieldBox && pickerBox).toBeTruthy();
         expect(pickerBox!.width).toBe(328);
@@ -697,7 +697,7 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
     });
 });
 
-test.describe('Calendrier à plat (v-date-picker)', () => {
+test.describe('Calendrier à plat (AppCalendar)', () => {
     test('Entrée et Espace choisissent un jour (hors menu) ; valeur émise en date locale', async ({ page }) => {
         const id = 'date-picker--interactif';
         const stage = await showCase(page, id);
@@ -738,7 +738,7 @@ test.describe('Calendrier à plat (v-date-picker)', () => {
     test('premier jour de la semaine : lundi par défaut, dimanche si demandé', async ({ page }) => {
         const weekdays = (id: string) =>
             benchStage(page, id)
-                .locator('.v-date-picker-month__weekday')
+                .locator('.kit-calendar-days__weekday')
                 .allTextContents()
                 .then((days) => days.map((d) => d.trim()).join(' '));
         expect(await weekdays('date-picker--jours')).toBe('L M M J V S D');
@@ -759,7 +759,7 @@ test.describe('Sélecteur de couleur (AppColorPicker)', () => {
         const panel = page.getByRole('dialog', { name: 'Couleur' });
         await expect(panel).toBeVisible();
         await expect(page.locator(`[id="${controls}"]`).getByRole('dialog', { name: 'Couleur' })).toBeVisible();
-        // Constat : après le clic sur l'icône, le focus est dans le champ hexadécimal (clic dans le v-field).
+        // Constat : après le clic sur l'icône, le focus est dans le champ hexadécimal (clic dans le KitField).
         await expect(stage.getByRole('textbox')).toBeFocused();
         // Tab entre dans le panneau (premier bouton : Fermer).
         await page.keyboard.press('Tab');
@@ -905,12 +905,12 @@ async function pushBackEntry(page: Page): Promise<void> {
     await expect(page).toHaveURL(BENCH_URL);
 }
 
-/** Surcouches actives, de bas en haut : `dialog` (v-dialog) ou `menu` (v-menu). */
+/** Surcouches actives, de bas en haut : `dialog` (AppDialog) ou `menu` (AppMenu). */
 async function overlayStack(page: Page): Promise<string[]> {
     return page
-        .locator('.v-overlay--active')
+        .locator('.app-overlay--active')
         .evaluateAll((els) =>
-            els.map((el) => (el.classList.contains('v-dialog') ? 'dialog' : el.classList.contains('v-menu') ? 'menu' : 'autre'))
+            els.map((el) => (el.classList.contains('app-dialog') ? 'dialog' : el.classList.contains('app-menu') ? 'menu' : 'autre'))
         );
 }
 
@@ -919,7 +919,7 @@ async function focusZone(page: Page): Promise<string> {
     return page.evaluate(() => {
         const el = document.activeElement;
         if (!el || el === document.body) return 'body';
-        return el.closest('.v-menu') ? 'menu' : el.closest('.v-dialog') ? 'dialog' : 'page';
+        return el.closest('.app-menu') ? 'menu' : el.closest('.app-dialog') ? 'dialog' : 'page';
     });
 }
 
@@ -942,8 +942,8 @@ async function openModalCalendar(page: Page, index = 0): Promise<{ dialog: Locat
     const field = dialog.getByRole('combobox').nth(index);
     await field.click();
     await expect(field).toHaveAttribute('aria-expanded', 'true');
-    const calendar = page.locator('.v-menu.v-overlay--active .v-overlay__content');
-    await expect(calendar.locator('.v-date-picker')).toBeVisible();
+    const calendar = page.locator('.app-menu.app-overlay--active .app-overlay__content');
+    await expect(calendar.locator('.app-calendar')).toBeVisible();
     return { dialog, field, calendar };
 }
 
@@ -960,7 +960,7 @@ async function openModalPalette(page: Page): Promise<{ dialog: Locator; button: 
 /** Une seule surcouche active (la modale), sortie du menu finie. */
 async function onlyModalLeft(page: Page): Promise<void> {
     await expect.poll(() => overlayStack(page)).toEqual(['dialog']);
-    await expect(page.locator('.v-menu .v-overlay__content:visible')).toHaveCount(0);
+    await expect(page.locator('.app-menu .app-overlay__content:visible')).toHaveCount(0);
 }
 
 test.describe('Retour arrière du téléphone (page.goBack)', () => {
@@ -1040,14 +1040,16 @@ test.describe('Retour arrière du téléphone (page.goBack)', () => {
     });
 });
 
-test.describe('AppDatePicker dans une vraie modale (AppModalBase, v-dialog)', () => {
+test.describe('AppDatePicker dans une vraie modale (AppModalBase, AppDialog)', () => {
     test('calendrier par-dessus la modale ; Échap ne ferme que lui (focus gardé par le champ) ; Échap encore : modale persistante @mobile', async ({
         page
     }) => {
         const { dialog, field, calendar } = await openModalCalendar(page);
         expect(await overlayStack(page)).toEqual(['dialog', 'menu']);
         // Le calendrier est au-dessus de la modale (z-index de la surcouche du menu supérieur).
-        const zIndex = await page.locator('.v-overlay--active').evaluateAll((els) => els.map((el) => Number(getComputedStyle(el).zIndex)));
+        const zIndex = await page
+            .locator('.app-overlay--active')
+            .evaluateAll((els) => els.map((el) => Number(getComputedStyle(el).zIndex)));
         expect(zIndex[1]).toBeGreaterThan(zIndex[0]);
         // Ouvert sur le mois de la date choisie (20 novembre 2026).
         await expect(calendar.getByRole('button', { name: 'vendredi, 20 novembre 2026' })).toBeVisible();
@@ -1137,7 +1139,7 @@ test.describe('AppDatePicker dans une vraie modale (AppModalBase, v-dialog)', ()
         });
         const next = dialog.getByRole('combobox').nth(1);
         await next.click();
-        const second = page.locator('.v-menu.v-overlay--active .v-overlay__content');
+        const second = page.locator('.app-menu.app-overlay--active .app-overlay__content');
         // Champ vide : ouvert sur le mois courant (décembre 2026) ; novembre au mois précédent.
         await expect(second.getByRole('button', { name: 'Sélectionner un mois, déc.' })).toBeVisible();
         await second.getByRole('button', { name: 'Mois précédent' }).click();
@@ -1146,7 +1148,7 @@ test.describe('AppDatePicker dans une vraie modale (AppModalBase, v-dialog)', ()
     });
 });
 
-test.describe('AppColorPicker dans une vraie modale (AppModalBase, v-dialog)', () => {
+test.describe('AppColorPicker dans une vraie modale (AppModalBase, AppDialog)', () => {
     test('palette par-dessus la modale ; Échap ne ferme qu’elle (focus gardé par le champ) ; clic dans la modale : palette seule fermée @mobile', async ({
         page
     }) => {

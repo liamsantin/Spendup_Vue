@@ -14,7 +14,7 @@ import AppDivider from '@/components/shared/divider/AppDivider.vue';
 
 const { t } = useI18n();
 
-// Nom et description de la boîte de dialogue (WCAG 4.1.2) : `role="dialog"` est posé par v-dialog.
+// Nom et description de la boîte de dialogue (WCAG 4.1.2) : `role="dialog"` est posé par app-dialog.
 const titleId = useId();
 const messageId = `${titleId}-message`;
 

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 /**
- * Banc visuel — champs texte : v-text-field (et `<VTextField>`), v-textarea, v-form, v-label et les enveloppes maison
+ * Banc visuel — champs texte : AppTextField (et `<AppTextField>`), AppTextarea, AppForm, AppLabel et les enveloppes maison
  * qui portent un champ texte (AppAmountRangeFields, AuthPasswordField, OtpDigitsInput).
  *
  * Mêmes props que dans l'application (relevées dans `src`), dans leurs contextes réels, reproduits par une enveloppe
- * de classes globales (les règles qui retouchent `.v-field` en dépendent) :
+ * de classes globales (les règles qui retouchent `.kit-field` en dépendent) :
  * - aucun contexte : rendu du composant seul (défauts `outlined` / `comfortable` / `primary` et SCSS globaux) ;
  * - `.su-page` : pages de l'application (règles identiques à celles des modales `.app-modal-base.su-modal`) ;
- * - `.app-modal-base.su-modal` : modales (v-label au-dessus du champ des réglages, champ compact) ;
+ * - `.app-modal-base.su-modal` : modales (AppLabel au-dessus du champ des réglages, champ compact) ;
  * - `.tax-form__field` : formulaires du module Impôts (champ de 42 px, `_tax.scss`) ;
  * - `.front-wraper.auth-shell` : pages d'authentification (AuthShell) ; `.front-wraper` : site public (formulaire
  *   de contact). Ces pages sont toujours en BLUE_THEME (BlankLayout) : leurs captures sombres ne sont pas des états
@@ -92,7 +92,7 @@ function majMotDePasse(valeur: string): void {
     noter(motDePasse, 'update:modelValue', valeur);
 }
 
-// Formulaire (v-form) : règles comme RegisterForm
+// Formulaire (AppForm) : règles comme RegisterForm
 const formulaire = reactive({
     valide: null as boolean | null,
     identifiant: '',
@@ -113,7 +113,7 @@ function envoyer(): void {
 </script>
 
 <template>
-    <!-- ── v-text-field, rendu du composant seul ─────────────────────────────────────── -->
+    <!-- ── AppTextField, rendu du composant seul ─────────────────────────────────────── -->
     <BenchCase id="text-field--vide" :width="320" :value="saisie">
         <AppTextField
             v-model="saisie.modele"
@@ -465,7 +465,7 @@ function envoyer(): void {
         />
     </BenchCase>
 
-    <!-- ── v-text-field dans une page de l'application (.su-page ; mêmes règles dans les modales) ── -->
+    <!-- ── AppTextField dans une page de l'application (.su-page ; mêmes règles dans les modales) ── -->
     <BenchCase id="text-field--page-vide" :width="320">
         <div class="su-page">
             <AppTextField model-value="" aria-label="Nom du compte" color="primary" variant="outlined" hide-details="auto" />
@@ -646,7 +646,7 @@ function envoyer(): void {
         </div>
     </BenchCase>
 
-    <!-- ── v-text-field dans une modale (.app-modal-base.su-modal) ───────────────── -->
+    <!-- ── AppTextField dans une modale (.app-modal-base.su-modal) ───────────────── -->
     <BenchCase id="text-field--modale-compact-desactive" :width="320">
         <div class="app-modal-base su-modal">
             <AppTextField
@@ -724,7 +724,7 @@ function envoyer(): void {
         </div>
     </BenchCase>
 
-    <!-- ── v-textarea ─────────────────────────────────────────────────────────── -->
+    <!-- ── AppTextarea ─────────────────────────────────────────────────────────── -->
     <BenchCase id="textarea--vide" :width="360" :value="notes">
         <AppTextarea
             v-model="notes.modele"
@@ -892,7 +892,7 @@ function envoyer(): void {
         </div>
     </BenchCase>
 
-    <!-- ── v-label au-dessus d'un champ (modales des réglages) ─────────────────────── -->
+    <!-- ── AppLabel au-dessus d'un champ (modales des réglages) ─────────────────────── -->
     <BenchCase id="label--champ-mot-de-passe" :width="360">
         <div class="app-modal-base su-modal">
             <AppLabel class="mb-1 font-weight-medium">Nouveau mot de passe</AppLabel>

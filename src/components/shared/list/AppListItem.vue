@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Élément de liste (`v-list-item`), maison : reprise de `VListItem` et
- * `VListItemSubtitle` de Vuetify 3.12.8 (licence MIT), mêmes classes, rôle, sélection / activation dans la liste,
+ * Élément de liste (`app-list-item`), maison : reprise de `VListItem` et
+ * `VListItemSubtitle` de Vuetify 3.12.8 (licence MIT), même DOM, rôle, sélection / activation dans la liste,
  * lien, média, voiles et onde. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/list-item.css';
@@ -52,7 +52,7 @@ import { useList } from './listContext';
 
 type EventHandler = ((e: MouseEvent) => void) | ((e: MouseEvent) => void)[];
 
-const KitListItemTitle = createSimpleFunctional('v-list-item-title', 'div', 'VListItemTitle', 'KitListItemTitle');
+const KitListItemTitle = createSimpleFunctional('app-list-item-title', 'div', 'AppListItemTitle', 'KitListItemTitle');
 
 const KitListItemSubtitle = defineComponent({
     name: 'KitListItemSubtitle',
@@ -63,14 +63,14 @@ const KitListItemSubtitle = defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VListItemSubtitle');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitListItemSubtitle');
         provideSubDefaults();
         return () =>
             h(
                 props.tag as string,
                 {
-                    class: ['v-list-item-subtitle', props.class],
-                    style: [{ '--v-list-item-subtitle-opacity': props.opacity }, props.style]
+                    class: ['app-list-item-subtitle', props.class],
+                    style: [{ '--app-list-item-subtitle-opacity': props.opacity }, props.style]
                 },
                 slots
             );
@@ -118,7 +118,7 @@ export default defineComponent({
     },
     emits: ['click'],
     setup(rawProps, { attrs, slots, emit }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VListItem');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppListItem');
         const link = useLink(props, attrs);
         const rootEl = ref<HTMLElement>();
         const id = computed(() => (props.value === undefined ? link.href.value : props.value));
@@ -186,13 +186,13 @@ export default defineComponent({
         }
 
         const { themeClasses } = provideTheme(props);
-        const { borderClasses } = useBorder(props, 'v-list-item');
-        const { colorClasses, colorStyles, variantClasses } = useVariant(itemVariant, 'v-list-item');
-        const { densityClasses } = useDensity(props, 'v-list-item');
+        const { borderClasses } = useBorder(props, 'app-list-item');
+        const { colorClasses, colorStyles, variantClasses } = useVariant(itemVariant, 'app-list-item');
+        const { densityClasses } = useDensity(props, 'app-list-item');
         const { dimensionStyles } = useDimension(props);
         const { elevationClasses } = useElevation(props);
-        const { roundedClasses } = useRounded(roundedValue, 'v-list-item');
-        const lineClasses = toRef(() => (props.lines ? `v-list-item--${props.lines}-line` : undefined));
+        const { roundedClasses } = useRounded(roundedValue, 'app-list-item');
+        const lineClasses = toRef(() => (props.lines ? `app-list-item--${props.lines}-line` : undefined));
         const rippleOptions = toRef(() =>
             props.ripple !== undefined && !!props.ripple && list?.filterable ? { keys: ['Enter'] } : props.ripple
         );
@@ -245,17 +245,17 @@ export default defineComponent({
                     Tag as string,
                     mergeProps(link.linkProps, {
                         ref: rootEl,
-                        id: props.index !== undefined && list ? `v-list-item-${list.uid}-${props.index}` : undefined,
+                        id: props.index !== undefined && list ? `app-list-item-${list.uid}-${props.index}` : undefined,
                         class: [
-                            'v-list-item',
+                            'app-list-item',
                             {
-                                'v-list-item--active': isActive.value,
-                                'v-list-item--disabled': props.disabled,
-                                'v-list-item--link': isClickable.value,
-                                'v-list-item--nav': props.nav,
-                                'v-list-item--prepend': !hasPrepend && list?.hasPrepend.value,
-                                'v-list-item--slim': props.slim,
-                                'v-list-item--focus-visible': isTracked.value,
+                                'app-list-item--active': isActive.value,
+                                'app-list-item--disabled': props.disabled,
+                                'app-list-item--link': isClickable.value,
+                                'app-list-item--nav': props.nav,
+                                'app-list-item--prepend': !hasPrepend && list?.hasPrepend.value,
+                                'app-list-item--slim': props.slim,
+                                'app-list-item--focus-visible': isTracked.value,
                                 [`${props.activeClass}`]: props.activeClass && isActive.value
                             },
                             themeClasses.value,
@@ -269,7 +269,7 @@ export default defineComponent({
                             props.class
                         ],
                         style: [
-                            { '--v-list-prepend-gap': convertToUnit(props.prependGap) },
+                            { '--app-list-prepend-gap': convertToUnit(props.prependGap) },
                             colorStyles.value,
                             dimensionStyles.value,
                             props.style
@@ -282,9 +282,9 @@ export default defineComponent({
                     }),
                     {
                         default: () => [
-                            genOverlays(!!(isClickable.value || isActive.value), 'v-list-item'),
+                            genOverlays(!!(isClickable.value || isActive.value), 'app-list-item'),
                             hasPrepend &&
-                                h('div', { key: 'prepend', class: 'v-list-item__prepend' }, [
+                                h('div', { key: 'prepend', class: 'app-list-item__prepend' }, [
                                     !slots.prepend
                                         ? h(Fragment, null, [
                                               props.prependAvatar &&
@@ -301,17 +301,16 @@ export default defineComponent({
                                               {
                                                   key: 'prepend-defaults',
                                                   defaults: {
-                                                      VAvatar: { density: props.density, image: props.prependAvatar },
-                                                      VIcon: { density: props.density, icon: props.prependIcon },
-                                                      VListItemAction: { start: true },
-                                                      VCheckboxBtn: { density: props.density }
+                                                      AppAvatar: { density: props.density, image: props.prependAvatar },
+                                                      AppIcon: { density: props.density, icon: props.prependIcon },
+                                                      KitCheckboxBtn: { density: props.density }
                                                   }
                                               },
                                               { default: () => [slots.prepend?.(slotProps.value)] }
                                           ),
-                                    h('div', { class: 'v-list-item__spacer' })
+                                    h('div', { class: 'app-list-item__spacer' })
                                 ]),
-                            h('div', { class: 'v-list-item__content', 'data-no-activator': '' }, [
+                            h('div', { class: 'app-list-item__content', 'data-no-activator': '' }, [
                                 hasTitle &&
                                     h(
                                         KitListItemTitle,
@@ -331,7 +330,7 @@ export default defineComponent({
                                 slots.default?.(slotProps.value)
                             ]),
                             hasAppend &&
-                                h('div', { key: 'append', class: 'v-list-item__append' }, [
+                                h('div', { key: 'append', class: 'app-list-item__append' }, [
                                     !slots.append
                                         ? h(Fragment, null, [
                                               props.appendIcon &&
@@ -344,15 +343,14 @@ export default defineComponent({
                                               {
                                                   key: 'append-defaults',
                                                   defaults: {
-                                                      VAvatar: { density: props.density, image: props.appendAvatar },
-                                                      VIcon: { density: props.density, icon: props.appendIcon },
-                                                      VListItemAction: { end: true },
-                                                      VCheckboxBtn: { density: props.density }
+                                                      AppAvatar: { density: props.density, image: props.appendAvatar },
+                                                      AppIcon: { density: props.density, icon: props.appendIcon },
+                                                      KitCheckboxBtn: { density: props.density }
                                                   }
                                               },
                                               { default: () => [slots.append?.(slotProps.value)] }
                                           ),
-                                    h('div', { class: 'v-list-item__spacer' })
+                                    h('div', { class: 'app-list-item__spacer' })
                                 ])
                         ]
                     }

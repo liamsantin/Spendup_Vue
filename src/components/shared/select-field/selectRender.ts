@@ -179,7 +179,7 @@ export function renderSelections(o: SelectionsOptions): VNodeArrayChildren {
                   )
                 : h(
                       KitDefaultsProvider,
-                      { key: 'chip-defaults', defaults: { VChip: { closable: o.closableChips, size: 'small', text: item.title } } },
+                      { key: 'chip-defaults', defaults: { KitChip: { closable: o.closableChips, size: 'small', text: item.title } } },
                       { default: () => [slotContent] }
                   )
             : (slotContent ??

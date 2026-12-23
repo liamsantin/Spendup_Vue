@@ -38,7 +38,7 @@ defineProps({
 
 <style lang="scss">
 .page-breadcrumb {
-    .v-toolbar {
+    .app-toolbar {
         background: transparent;
     }
 }

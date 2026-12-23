@@ -113,13 +113,13 @@
                 width: 100% !important;
                 flex: 1 1 auto !important;
 
-                .v-slide-group,
-                .v-slide-group__content {
+                .kit-slide-group,
+                .kit-slide-group__content {
                     width: 100% !important;
                     flex: 1 1 auto !important;
                 }
 
-                .v-tab {
+                .kit-tab {
                     flex: 1 1 0;
                     justify-content: center;
                 }
@@ -153,7 +153,7 @@
     }
 
     .app-base-tabs__list {
-        --v-tabs-height: auto;
+        --kit-tabs-height: auto;
         position: relative;
         z-index: 1;
         width: auto !important;
@@ -163,31 +163,31 @@
         background: transparent !important;
         overflow: visible;
 
-        .v-slide-group {
+        .kit-slide-group {
             flex: 0 0 auto !important;
             width: auto !important;
             height: auto !important;
             overflow: visible !important;
         }
 
-        .v-slide-group__container {
+        .kit-slide-group__container {
             height: auto !important;
             overflow: visible !important;
         }
 
-        .v-slide-group__content {
+        .kit-slide-group__content {
             gap: 22px;
             height: auto !important;
             align-items: center;
             flex: 0 0 auto !important;
         }
 
-        .v-slide-group__prev,
-        .v-slide-group__next {
+        .kit-slide-group__prev,
+        .kit-slide-group__next {
             display: none !important;
         }
 
-        .v-tab {
+        .kit-tab {
             flex: 0 0 auto;
             min-width: auto;
             height: auto;
@@ -205,7 +205,7 @@
             opacity: 1;
             transition: color 0.15s ease;
 
-            .v-btn__content {
+            .app-button__content {
                 flex: 0 0 auto;
                 align-items: center;
                 gap: 8px;
@@ -249,18 +249,18 @@
                 font-weight: 700;
             }
 
-            .v-btn__overlay,
-            .v-btn__underlay,
-            .v-ripple__container {
+            .app-button__overlay,
+            .app-button__underlay,
+            .kit-ripple__container {
                 display: none !important;
                 opacity: 0 !important;
             }
 
-            .v-tab__slider {
+            .kit-tab__slider {
                 display: none;
             }
 
-            &:hover:not(:active):not(.v-tab--selected):not(.v-tab--disabled) {
+            &:hover:not(:active):not(.kit-tab--selected):not(.kit-tab--disabled) {
                 color: var(--ink, #0b0c10);
             }
 
@@ -276,8 +276,8 @@
                 outline-offset: 2px;
             }
 
-            &.v-tab--disabled,
-            &.v-btn--disabled,
+            &.kit-tab--disabled,
+            &.app-button--disabled,
             &.app-base-tabs__tab--disabled {
                 opacity: 1 !important;
                 color: var(--line, #ebecef) !important;
@@ -293,7 +293,7 @@
         }
 
         .app-base-tabs__tab--active,
-        .v-tab--selected {
+        .kit-tab--selected {
             font-weight: 700;
             color: var(--ink, #0b0c10) !important;
             background-color: transparent !important;

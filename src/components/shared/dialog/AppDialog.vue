@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Dialogue (`v-dialog`), maison : reprise de `VDialog` de Vuetify 3.12.8 (licence MIT),
+ * Dialogue (`app-dialog`), maison : reprise de `VDialog` de Vuetify 3.12.8 (licence MIT),
  * focus gardé à l'intérieur puis rendu à l'élément qui l'a ouvert, sur la surcouche maison (`AppOverlay`). Base des
  * modales de l'application (`AppModalBase`, `AppConfirmationModal`), à employer de préférence.
  * Usages : docs/components/composants-maison.md.
@@ -21,7 +21,7 @@ export default defineComponent({
     props: { ...dialogProps, ...asProp },
     emits: ['update:modelValue', 'afterEnter', 'afterLeave'],
     setup(rawProps, { emit, slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VDialog');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppDialog');
         const isActive = useProxiedModel<boolean>(props, 'modelValue');
         const scopeId = useScopeId();
         const overlay = ref<InstanceType<typeof AppOverlay> & { contentEl?: HTMLElement; activatorEl?: HTMLElement }>();
@@ -53,8 +53,8 @@ export default defineComponent({
                     {
                         ref: overlay,
                         class: [
-                            'v-dialog',
-                            { 'v-dialog--fullscreen': props.fullscreen, 'v-dialog--scrollable': props.scrollable },
+                            'app-dialog',
+                            { 'app-dialog--fullscreen': props.fullscreen, 'app-dialog--scrollable': props.scrollable },
                             props.class
                         ],
                         style: props.style
@@ -78,7 +78,8 @@ export default defineComponent({
                 ),
                 {
                     activator: slots.activator,
-                    default: (...args: unknown[]) => h(DefaultsProvider, { root: 'VDialog' }, { default: () => [slots.default?.(...args)] })
+                    default: (...args: unknown[]) =>
+                        h(DefaultsProvider, { root: 'AppDialog' }, { default: () => [slots.default?.(...args)] })
                 }
             );
         };

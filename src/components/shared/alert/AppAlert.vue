@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Alerte Spend.Up : unique style `tonal` + densité `default`.
- * Props : `type`, `closable`, `dismissMs`. Autres attrs / slots de `v-alert` passent telles quelles
+ * Props : `type`, `closable`, `dismissMs`. Autres attrs / slots de `kit-alert` passent telles quelles
  * (sauf `variant`, `density` et `color`, figés / mappés vers `type`).
  */
 defineOptions({ name: 'AppAlert', inheritAttrs: false });
@@ -28,7 +28,7 @@ const props = withDefaults(
     defineProps<{
         /** Sémantique de l’alerte. */
         type?: AlertType;
-        /** Affiche la croix de fermeture (v-alert closable). */
+        /** Affiche la croix de fermeture (kit-alert closable). */
         closable?: boolean;
         /**
          * Délai en ms avant fermeture automatique.
@@ -91,7 +91,7 @@ const progressStyle = computed(() => {
     if (!props.dismissMs) return undefined;
     return {
         animationDuration: `${props.dismissMs}ms`,
-        backgroundColor: `rgb(var(--v-theme-${themeColorKey.value}))`
+        backgroundColor: `rgb(var(--app-theme-${themeColorKey.value}))`
     };
 });
 
@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
     display: grid;
 }
 
-.app-alert-wrap :deep(.v-alert) {
+.app-alert-wrap :deep(.kit-alert) {
     grid-area: 1 / 1;
     margin-bottom: 0 !important;
     width: 100%;

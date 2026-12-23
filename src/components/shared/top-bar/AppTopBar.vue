@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Barre du haut (`v-app-bar`), maison : reprise de `VAppBar` de Vuetify 3.12.8 (licence
+ * Barre du haut (`app-top-bar`), maison : reprise de `VAppBar` de Vuetify 3.12.8 (licence
  * MIT), une `AppToolbar` placée par la mise en page. Non repris, faute d'usage : `scroll-behavior` (se cacher ou changer
  * au défilement ; l'en-tête du site gère le sien). Usages : docs/components/composants-maison.md.
  */
@@ -27,7 +27,7 @@ export default defineComponent({
     },
     emits: ['update:modelValue'],
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VAppBar');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppTopBar');
         const toolbarRef = ref<{ contentHeight: number; extensionHeight: number } | null>(null);
         const isActive = useProxiedModel<boolean>(props, 'modelValue');
         const height = computed(() => (toolbarRef.value?.contentHeight ?? 0) + (toolbarRef.value?.extensionHeight ?? 0));
@@ -49,7 +49,7 @@ export default defineComponent({
                 mergeProps(
                     {
                         ref: toolbarRef,
-                        class: ['v-app-bar', { 'v-app-bar--bottom': props.location === 'bottom' }, props.class],
+                        class: ['app-top-bar', { 'app-top-bar--bottom': props.location === 'bottom' }, props.class],
                         style: [{ ...layoutItemStyles.value, height: undefined, ...ssrBootStyles.value }, props.style]
                     } as Record<string, unknown>,
                     filterProps(props, TOOLBAR_KEYS)

@@ -10,7 +10,7 @@ import { filterInputAttrs, filterProps, forwardRefs, omit } from '@/components/s
 import { useProxiedModel } from '@/components/shared/kit/observers';
 
 /**
- * Groupe de boutons radio avec cadre de champ (`v-radio-group`), pièce interne maison :
+ * Groupe de boutons radio avec cadre de champ (`kit-radio-group`), pièce interne maison :
  * reprise de `VRadioGroup` de Vuetify 3.12.8 (licence MIT). Dans les pages : `AppRadioButton`.
  */
 export default defineComponent({
@@ -27,7 +27,7 @@ export default defineComponent({
     },
     emits: ['update:modelValue'],
     setup(rawProps, { attrs, slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VRadioGroup');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitRadioGroup');
         const uid = useId();
         const groupId = computed(() => props.id || `radio-group-${uid}`);
         const model = useProxiedModel<unknown>(props, 'modelValue');
@@ -47,7 +47,7 @@ export default defineComponent({
             return h(
                 KitInput,
                 mergeProps(
-                    { ref: inputRef, class: ['v-radio-group', props.class], style: props.style } as Record<string, unknown>,
+                    { ref: inputRef, class: ['kit-radio-group', props.class], style: props.style } as Record<string, unknown>,
                     rootAttrs,
                     inputProps,
                     { modelValue: model.value, 'onUpdate:modelValue': onUpdate, id: groupId.value }
@@ -64,7 +64,7 @@ export default defineComponent({
                                     {
                                         id: id!.value,
                                         'aria-describedby': messagesId!.value,
-                                        defaultsTarget: 'VRadio',
+                                        defaultsTarget: 'KitRadio',
                                         trueIcon: props.trueIcon,
                                         falseIcon: props.falseIcon,
                                         type: props.type,

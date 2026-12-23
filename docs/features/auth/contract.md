@@ -163,7 +163,7 @@ Le front utilise `router.replace` vers `/auth/confirm-email` après un register 
 - Pas de champ e-mail éditable : l’adresse vient de `?email=` et/ou `auth.pendingEmail` (sessionStorage via `setPendingEmail`).
 - MDP post-register en **mémoire** uniquement : si l’utilisateur recharge avant confirm → message « connectez-vous » après confirm.
 - UI : code à 6 chiffres (`OtpDigitsInput`) + « Renvoyer le code » + « Confirmer ».
-- Feedback via `AppAlert` (pas `v-alert` brut).
+- Feedback via `AppAlert`.
 - Détails routing / logo : `architecture/routing.md` ; alertes : `components/alert.md`.
 
 Register accepte aussi un **username** (sans e-mail) → login immédiat sans étape confirm.

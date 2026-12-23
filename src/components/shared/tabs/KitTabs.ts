@@ -12,7 +12,7 @@ import { TABS_KEY } from './KitTab';
 import { SLIDE_GROUP_KEYS, slideGroupProps } from './slideGroupProps';
 
 /**
- * Barre d'onglets (`v-tabs`), maison : reprise de `VTabs` de Vuetify 3.12.8 (licence MIT).
+ * Barre d'onglets (`kit-tabs`), maison : reprise de `VTabs` de Vuetify 3.12.8 (licence MIT).
  * Non repris, faute d'usage : `items` et le slot `window` (les panneaux sont des `AppWindow` à part), `inset`.
  */
 export default defineComponent({
@@ -20,7 +20,7 @@ export default defineComponent({
     inheritAttrs: false,
     props: {
         ...slideGroupProps,
-        ...groupProps({ mandatory: 'force', selectedClass: 'v-tab-item--selected' }),
+        ...groupProps({ mandatory: 'force', selectedClass: 'kit-tab-item--selected' }),
         alignTabs: { type: String as PropType<'start' | 'title' | 'center' | 'end'>, default: 'start' },
         color: String,
         fixedTabs: Boolean,
@@ -36,13 +36,13 @@ export default defineComponent({
     },
     emits: ['update:modelValue'],
     setup(rawProps, { attrs, slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VTabs');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitTabs');
         const model = useProxiedModel(props, 'modelValue');
-        const { densityClasses } = useDensity(props, 'v-tabs');
+        const { densityClasses } = useDensity(props, 'kit-tabs');
         const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.bgColor);
         const scopeId = useScopeId();
         provideDefaults({
-            VTab: {
+            KitTab: {
                 color: toRef(() => props.color),
                 direction: toRef(() => props.direction),
                 stacked: toRef(() => props.stacked),
@@ -63,19 +63,19 @@ export default defineComponent({
                             modelValue: model.value,
                             'onUpdate:modelValue': (value: unknown) => (model.value = value),
                             class: [
-                                'v-tabs',
-                                `v-tabs--${props.direction}`,
-                                `v-tabs--align-tabs-${props.alignTabs}`,
+                                'kit-tabs',
+                                `kit-tabs--${props.direction}`,
+                                `kit-tabs--align-tabs-${props.alignTabs}`,
                                 {
-                                    'v-tabs--fixed-tabs': props.fixedTabs,
-                                    'v-tabs--grow': props.grow,
-                                    'v-tabs--stacked': props.stacked
+                                    'kit-tabs--fixed-tabs': props.fixedTabs,
+                                    'kit-tabs--grow': props.grow,
+                                    'kit-tabs--stacked': props.stacked
                                 },
                                 densityClasses.value,
                                 backgroundColorClasses.value,
                                 props.class
                             ],
-                            style: [{ '--v-tabs-height': convertToUnit(props.height) }, backgroundColorStyles.value, props.style],
+                            style: [{ '--kit-tabs-height': convertToUnit(props.height) }, backgroundColorStyles.value, props.style],
                             role: 'tablist',
                             symbol: TABS_KEY
                         } as Record<string, unknown>,

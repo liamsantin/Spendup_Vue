@@ -239,11 +239,11 @@
     min-width: 0;
     max-width: 380px;
 
-    .v-field {
-        --v-input-control-height: 42px;
+    .kit-field {
+        --kit-input-control-height: 42px;
     }
 
-    .v-text-field input {
+    .app-text-field input {
         min-height: 42px;
         padding-top: 0;
         padding-bottom: 0;

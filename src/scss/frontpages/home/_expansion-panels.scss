@@ -1,18 +1,18 @@
-/* Aligné sur FAQ.vue (.lp-faq) + _VExpansionpanel.scss du template */
+/* Aligné sur FAQ.vue (.lp-faq) + `components/expansion-panels.css` */
 .spendup-expansion-panels {
-    :deep(.v-expansion-panel-title__icon .v-icon) {
+    :deep(.app-expansion-panel-title__icon .app-icon) {
         font-size: 20px;
         opacity: 0.5;
     }
 
-    :deep(.v-expansion-panel--active:not(:first-child)),
-    :deep(.v-expansion-panel--active + .v-expansion-panel) {
+    :deep(.app-expansion-panel--active:not(:first-child)),
+    :deep(.app-expansion-panel--active + .app-expansion-panel) {
         margin-top: 0;
     }
 
     :deep(
-        .v-expansion-panels:not(.v-expansion-panels--variant-accordion)
-            > :first-child:not(:last-child):not(.v-expansion-panel--active):not(.v-expansion-panel--before-active)
+        .app-expansion-panels:not(.app-expansion-panels--variant-accordion)
+            > :first-child:not(:last-child):not(.app-expansion-panel--active):not(.app-expansion-panel--before-active)
     ) {
         border-bottom-left-radius: 8px !important;
         border-bottom-right-radius: 8px !important;

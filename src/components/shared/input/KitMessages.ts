@@ -7,7 +7,7 @@ import { componentProps, useTextColor } from '@/components/shared/kit/styling';
 import { MaybeTransition, transitionProps, type TransitionValue } from '@/components/shared/kit/transition';
 
 /**
- * Messages d'un champ (`v-messages`), pièce interne maison : reprise de `VMessages` de
+ * Messages d'un champ (`kit-messages`), pièce interne maison : reprise de `VMessages` de
  * Vuetify 3.12.8 (licence MIT).
  */
 export default defineComponent({
@@ -24,7 +24,7 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VMessages');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitMessages');
         const messages = computed(() => wrapInArray(props.messages as string | string[]));
         const { textColorClasses, textColorStyles } = useTextColor(() => props.color);
         provideSubDefaults();
@@ -34,14 +34,14 @@ export default defineComponent({
                 {
                     transition: props.transition,
                     tag: 'div',
-                    class: ['v-messages', textColorClasses.value, props.class],
+                    class: ['kit-messages', textColorClasses.value, props.class],
                     style: [textColorStyles.value, props.style]
                 },
                 {
                     default: () => [
                         props.active &&
                             messages.value.map((message, i) =>
-                                h('div', { class: 'v-messages__message', key: `${i}-${messages.value}` }, [
+                                h('div', { class: 'kit-messages__message', key: `${i}-${messages.value}` }, [
                                     slots.message ? slots.message({ message }) : message
                                 ])
                             )

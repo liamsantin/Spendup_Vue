@@ -1,6 +1,6 @@
 /* Repris de `VDatePickerHeader.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-date-picker-header {
+.app-calendar-header {
     align-items: flex-end;
     height: 70px;
     display: grid;
@@ -11,7 +11,7 @@
     padding-bottom: 12px;
 }
 
-.v-date-picker-header__content {
+.app-calendar-header__content {
     align-items: center;
     display: inline-flex;
     font-size: 32px;
@@ -20,10 +20,10 @@
     justify-content: space-between;
     white-space: pre-wrap;
 }
-.v-date-picker-header--clickable .v-date-picker-header__content {
+.app-calendar-header--clickable .app-calendar-header__content {
     cursor: pointer;
 }
-.v-date-picker-header--clickable .v-date-picker-header__content:not(:hover) {
+.app-calendar-header--clickable .app-calendar-header__content:not(:hover) {
     opacity: 0.7;
 }
 

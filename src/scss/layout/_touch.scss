@@ -14,9 +14,9 @@ body,
         ):not([type='submit']):not([type='reset']),
     textarea,
     select,
-    .v-field__input,
-    .v-text-field input,
-    .v-textarea textarea {
+    .kit-field__input,
+    .app-text-field input,
+    .app-textarea textarea {
         font-size: 16px !important;
     }
 }

@@ -35,7 +35,7 @@ Projet : `T:\Spend.Up\Spendup_Vue` (Vue 3 + TypeScript + composants maison + Pin
 - Tableaux : `su-table-wrap` > `su-table` (th 12.5 px gris sur filet 2 px, td 12 px de padding sur filet fin, `.is-num` à droite) ; ou `AppDataTable` (déjà Swiss, classes `app-data-table__row/__name/__avatar/__identity/__title/__muted/__strong/__num/__pill/__pill-label/__actions`, `--tint` pour la couleur).
 - Réglages : `su-settings` > `su-settings__lead` (h2 + p) + `su-settings__fields` (grille 2 colonnes, `.is-full` pour pleine largeur) ; `su-settings--danger` (titre rouge) ; `su-kv` / `su-kv--strong` (ligne libellé / valeur).
 - Jauges : `su-gauge` > `su-gauge__fill` (`--blue`, `--over` violet) ; pour une jauge segmentée (20 carrés), la composer en scoped.
-- Menus : `su-menu` (v-sheet) + `su-menu-item` / `su-menu-item__icon` / `su-menu-item__title` / `su-menu-item__desc` ; modales : `AppModalBase` (déjà Swiss).
+- Menus : `su-menu` (`AppSheet`) + `su-menu-item` / `su-menu-item__icon` / `su-menu-item__title` / `su-menu-item__desc` ; modales : `AppModalBase` (déjà Swiss).
 - États : `su-empty`, `su-loading`, `su-spin`, `su-more`.
 
 ## Règles de la D.A. (résumé, la spec fait foi)

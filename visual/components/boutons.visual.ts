@@ -15,7 +15,7 @@ interface Cible {
 
 const bouton = (name?: string | RegExp) => (stage: Locator) => stage.getByRole('button', name ? { name } : undefined);
 const lien = (name?: string | RegExp) => (stage: Locator) => stage.getByRole('link', name ? { name } : undefined);
-const fermer = (stage: Locator) => stage.locator('.v-chip__close, .v-alert__close .v-btn');
+const fermer = (stage: Locator) => stage.locator('.kit-chip__close, .kit-alert__close .app-button');
 
 /** Éléments interactifs de la section (boutons, liens-boutons, puces cliquables, croix de fermeture). */
 const CIBLES: Cible[] = [
@@ -61,7 +61,7 @@ const CIBLES: Cible[] = [
     { id: 'btn--public-legal', nom: 'contour', cible: lien(/Retour/) },
     { id: 'btn--public-bloc-menu', nom: 'demo', cible: lien('Démo') },
     { id: 'btn--auth-annuler', cible: bouton() },
-    { id: 'app-chip--ami', nom: 'puce', cible: (stage) => stage.locator('.v-chip') },
+    { id: 'app-chip--ami', nom: 'puce', cible: (stage) => stage.locator('.kit-chip') },
     { id: 'app-chip--ami', nom: 'fermer', cible: fermer },
     { id: 'app-chip--fermable', nom: 'fermer', cible: fermer },
     { id: 'badge--notifications', cible: bouton() },
@@ -111,7 +111,7 @@ async function snapForced(page: Page, cible: Cible, suffix = ''): Promise<void> 
 }
 
 /**
- * Transitions finies d'elles-mêmes (calque de survol `.v-btn__overlay`, 0,2 s) : sans cette attente, la capture les
+ * Transitions finies d'elles-mêmes (calque de survol `.app-button__overlay`, 0,2 s) : sans cette attente, la capture les
  * avance d'un coup à leur terme et le coin arrondi d'un bouton à contour variait d'un niveau d'un passage à l'autre.
  */
 async function transitionsDone(target: Locator): Promise<void> {
@@ -167,7 +167,7 @@ test.describe('Banc — boutons et petits éléments', () => {
         const cases: Array<[string, Locator]> = [
             ['btn--primaire', benchStage(page, 'btn--primaire').getByRole('button')],
             ['btn--texte-petit', benchStage(page, 'btn--texte-petit').getByRole('button')],
-            ['app-chip--ami', benchStage(page, 'app-chip--ami').locator('.v-chip')],
+            ['app-chip--ami', benchStage(page, 'app-chip--ami').locator('.kit-chip')],
             ['btn--public-envoi', benchStage(page, 'btn--public-envoi').getByRole('button')],
             ['btn--public-contour-to', benchStage(page, 'btn--public-contour-to').getByRole('link')]
         ];
@@ -188,28 +188,28 @@ test.describe('Banc — boutons et petits éléments', () => {
         const burger = benchStage(page, 'btn--burger').getByRole('button');
         await burger.click();
         await expect(burger).toHaveAttribute('aria-expanded', 'true');
-        await expect(page.locator('.v-ripple__animation')).toHaveCount(0);
+        await expect(page.locator('.kit-ripple__animation')).toHaveCount(0);
         await mouseAway(page);
         await snapElement(benchStage(page, 'btn--burger'), 'btn--burger--ouvert');
 
         const chip = benchStage(page, 'app-chip--fermable');
-        await chip.locator('.v-chip__close').click();
-        await expect(chip.locator('.v-chip')).toHaveCount(0);
+        await chip.locator('.kit-chip__close').click();
+        await expect(chip.locator('.kit-chip')).toHaveCount(0);
         await mouseAway(page);
         await snapElement(chip, 'app-chip--fermable--fermee', { aria: false });
 
         const controlled = benchStage(page, 'app-chip--fermable-controle');
-        await controlled.locator('.v-chip__close').click();
-        await expect(controlled.locator('.v-chip')).toHaveCount(0);
+        await controlled.locator('.kit-chip__close').click();
+        await expect(controlled.locator('.kit-chip')).toHaveCount(0);
         await mouseAway(page);
         await snapElement(controlled, 'app-chip--fermable-controle--fermee');
         await controlled.getByRole('button', { name: 'Réafficher le filtre' }).click();
-        await expect(controlled.locator('.v-chip')).toHaveCount(1);
+        await expect(controlled.locator('.kit-chip')).toHaveCount(1);
         await mouseAway(page);
         await snapElement(controlled, 'app-chip--fermable-controle--reaffichee');
 
         const alert = benchStage(page, 'app-alert--fermable');
-        await alert.locator('.v-alert__close .v-btn').click();
+        await alert.locator('.kit-alert__close .app-button').click();
         await expect(alert.getByRole('alert')).toHaveCount(0);
         await mouseAway(page);
         await snapElement(alert, 'app-alert--fermable--fermee', { aria: false });

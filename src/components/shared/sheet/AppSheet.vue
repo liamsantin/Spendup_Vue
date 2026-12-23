@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Surface (`v-sheet`), maison : reprise de `VSheet` de Vuetify 3.12.8 (licence MIT),
- * mêmes classes (thème, couleur, bordure, élévation, position, arrondi) et styles. Usages :
+ * Surface (`app-sheet`), maison : reprise de `VSheet` de Vuetify 3.12.8 (licence MIT),
+ * classes (thème, couleur, bordure, élévation, position, arrondi) et styles. Usages :
  * docs/components/composants-maison.md.
  */
 import '@/scss/components/sheet.css';
@@ -41,22 +41,22 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VSheet');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppSheet');
         const { themeClasses } = provideTheme(props);
         const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.color);
-        const { borderClasses } = useBorder(props, 'v-sheet');
+        const { borderClasses } = useBorder(props, 'app-sheet');
         const { dimensionStyles } = useDimension(props);
         const { elevationClasses } = useElevation(props);
         const { locationStyles } = useLocation(props);
-        const { positionClasses } = usePosition(props, 'v-sheet');
-        const { roundedClasses } = useRounded(props, 'v-sheet');
+        const { positionClasses } = usePosition(props, 'app-sheet');
+        const { roundedClasses } = useRounded(props, 'app-sheet');
         provideSubDefaults();
         return () =>
             h(
                 props.tag as string,
                 {
                     class: [
-                        'v-sheet',
+                        'app-sheet',
                         themeClasses.value,
                         backgroundColorClasses.value,
                         borderClasses.value,

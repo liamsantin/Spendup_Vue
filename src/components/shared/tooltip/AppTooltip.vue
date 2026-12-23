@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Infobulle (`v-tooltip`), maison : reprise de `VTooltip` de Vuetify 3.12.8 (licence MIT),
+ * Infobulle (`app-tooltip`), maison : reprise de `VTooltip` de Vuetify 3.12.8 (licence MIT),
  * ouverte au survol et au focus clavier, sur la surcouche maison (`AppOverlay`). Usages :
  * docs/components/composants-maison.md.
  */
@@ -42,11 +42,11 @@ export default defineComponent({
     },
     emits: ['update:modelValue'],
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VTooltip');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppTooltip');
         const isActive = useProxiedModel<boolean>(props, 'modelValue');
         const scopeId = useScopeId();
         const uid = useId();
-        const id = toRef(() => props.id || `v-tooltip-${uid}`);
+        const id = toRef(() => props.id || `app-tooltip-${uid}`);
         const overlay = ref();
         const location = computed(() => (isPrecise(props.location) ? props.location : `${props.location} center`));
         const origin = computed(() =>
@@ -66,7 +66,7 @@ export default defineComponent({
                 mergeProps(
                     {
                         ref: overlay,
-                        class: ['v-tooltip', { 'v-tooltip--interactive': props.interactive }, props.class],
+                        class: ['app-tooltip', { 'app-tooltip--interactive': props.interactive }, props.class],
                         style: props.style,
                         id: id.value
                     } as Record<string, unknown>,

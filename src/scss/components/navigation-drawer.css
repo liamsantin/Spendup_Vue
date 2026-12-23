@@ -1,8 +1,8 @@
 /* Repris de `VNavigationDrawer.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-navigation-drawer {
+.app-navigation-drawer {
     -webkit-overflow-scrolling: touch;
-    background: rgb(var(--v-theme-surface));
+    background: rgb(var(--app-theme-surface));
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -13,71 +13,71 @@
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     position: absolute;
 }
-.v-navigation-drawer {
-    border-color: rgba(var(--v-border-color), var(--v-border-opacity));
+.app-navigation-drawer {
+    border-color: rgba(var(--app-border-color), var(--app-border-opacity));
     border-style: solid;
     border-width: 0;
 }
-.v-navigation-drawer--border {
+.app-navigation-drawer--border {
     border-width: thin;
     box-shadow: none;
 }
-.v-navigation-drawer {
+.app-navigation-drawer {
     box-shadow:
-        0px 0px 0px 0px var(--v-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
-        0px 0px 0px 0px var(--v-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
-        0px 0px 0px 0px var(--v-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
+        0px 0px 0px 0px var(--app-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
+        0px 0px 0px 0px var(--app-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
+        0px 0px 0px 0px var(--app-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
 }
-.v-navigation-drawer {
-    background: rgb(var(--v-theme-surface));
-    color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+.app-navigation-drawer {
+    background: rgb(var(--app-theme-surface));
+    color: rgba(var(--app-theme-on-surface), var(--app-high-emphasis-opacity));
 }
 @media (prefers-reduced-motion: reduce) {
-    .v-navigation-drawer {
+    .app-navigation-drawer {
         transition: none;
     }
 }
-.v-navigation-drawer--rounded {
+.app-navigation-drawer--rounded {
     border-radius: 4px;
 }
-.v-navigation-drawer--top {
+.app-navigation-drawer--top {
     top: 0;
     border-bottom-width: thin;
 }
-.v-navigation-drawer--bottom {
+.app-navigation-drawer--bottom {
     left: 0;
     border-top-width: thin;
 }
-.v-navigation-drawer--left {
+.app-navigation-drawer--left {
     top: 0;
     left: 0;
     right: auto;
     border-right-width: thin;
 }
-.v-navigation-drawer--right {
+.app-navigation-drawer--right {
     top: 0;
     left: auto;
     right: 0;
     border-left-width: thin;
 }
-.v-navigation-drawer--floating {
+.app-navigation-drawer--floating {
     border: none;
 }
-.v-navigation-drawer--temporary.v-navigation-drawer--active {
+.app-navigation-drawer--temporary.app-navigation-drawer--active {
     box-shadow:
-        0px 8px 10px -5px var(--v-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
-        0px 16px 24px 2px var(--v-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
-        0px 6px 30px 5px var(--v-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
+        0px 8px 10px -5px var(--app-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
+        0px 16px 24px 2px var(--app-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
+        0px 6px 30px 5px var(--app-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
 }
-.v-navigation-drawer--sticky {
+.app-navigation-drawer--sticky {
     height: auto;
     transition: box-shadow, transform, visibility, width, height, left, right;
 }
-.v-navigation-drawer .v-list {
+.app-navigation-drawer .app-list {
     overflow: hidden;
 }
 
-.v-navigation-drawer__content {
+.app-navigation-drawer__content {
     flex: 0 1 auto;
     height: 100%;
     max-width: 100%;
@@ -85,7 +85,7 @@
     overflow-y: auto;
 }
 
-.v-navigation-drawer__scrim {
+.app-navigation-drawer__scrim {
     position: absolute;
     top: 0;
     left: 0;
@@ -97,8 +97,8 @@
     z-index: 1;
 }
 
-.v-navigation-drawer__prepend,
-.v-navigation-drawer__append {
+.app-navigation-drawer__prepend,
+.app-navigation-drawer__append {
     flex: none;
     overflow: hidden;
 }

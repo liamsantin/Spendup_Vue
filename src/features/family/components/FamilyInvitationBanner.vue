@@ -38,7 +38,7 @@ onMounted(() => {
     margin-bottom: 16px;
     padding: 12px 16px;
     border-radius: 12px;
-    background: rgba(var(--v-theme-primary), 0.08);
+    background: rgba(var(--app-theme-primary), 0.08);
 }
 
 .family-banner__text {

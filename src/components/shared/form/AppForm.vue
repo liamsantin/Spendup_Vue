@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Formulaire (`v-form`), maison : reprise de `VForm` de Vuetify 3.12.8 (licence MIT) —
+ * Formulaire (`app-form`), maison : reprise de `VForm` de Vuetify 3.12.8 (licence MIT) —
  * validation des champs inscrits, à la soumission et à la demande. Usages : docs/components/composants-maison.md.
  */
 import { defineComponent, h, ref } from 'vue';
@@ -16,7 +16,7 @@ export default defineComponent({
     props: { ...componentProps, ...formProps, ...asProp },
     emits: ['update:modelValue', 'submit'],
     setup(rawProps, { slots, emit, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VForm');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppForm');
         const form = createForm(props);
         const formRef = ref<HTMLFormElement>();
 
@@ -44,7 +44,7 @@ export default defineComponent({
         provideSubDefaults();
 
         return () =>
-            h('form', { ref: formRef, class: ['v-form', props.class], style: props.style, novalidate: true, onReset, onSubmit }, [
+            h('form', { ref: formRef, class: ['app-form', props.class], style: props.style, novalidate: true, onReset, onSubmit }, [
                 slots.default?.(form)
             ]);
     }

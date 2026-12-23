@@ -26,11 +26,11 @@ function asElement(value: unknown): HTMLElement | null {
  * @param track Élément piste (slide-group).
  */
 function measureTabsWidth(track: HTMLElement): number {
-    const content = track.querySelector<HTMLElement>('.v-slide-group__content');
+    const content = track.querySelector<HTMLElement>('.kit-slide-group__content');
     if (content && content.scrollWidth > 0) return content.scrollWidth;
 
     let width = 0;
-    track.querySelectorAll<HTMLElement>('.v-tab').forEach((tab) => {
+    track.querySelectorAll<HTMLElement>('.kit-tab').forEach((tab) => {
         width += tab.offsetWidth;
     });
     return width;
@@ -137,7 +137,7 @@ export function useAppBaseTabsOverflow(options: {
     /** Amène l’onglet actif dans la zone visible. */
     function scrollActiveIntoView() {
         if (!trackRef.value || !isOverflowing.value) return;
-        const active = trackRef.value.querySelector<HTMLElement>('.v-tab--selected');
+        const active = trackRef.value.querySelector<HTMLElement>('.kit-tab--selected');
         active?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
     }
 
@@ -148,7 +148,7 @@ export function useAppBaseTabsOverflow(options: {
     function updatePill(animate = false) {
         if (!toValue(options.isPilled) || !trackRef.value) return;
 
-        const active = trackRef.value.querySelector<HTMLElement>('.v-tab--selected');
+        const active = trackRef.value.querySelector<HTMLElement>('.kit-tab--selected');
         if (!active || active.offsetWidth <= 0 || active.offsetHeight <= 0) return;
 
         pillStyle.value = measureActiveTab(trackRef.value, active);
@@ -240,7 +240,7 @@ export function useAppBaseTabsOverflow(options: {
             observe(rootEl);
             if (rootEl?.parentElement) observe(rootEl.parentElement);
             observe(trackRef.value);
-            observe(trackRef.value?.querySelector('.v-slide-group__content'));
+            observe(trackRef.value?.querySelector('.kit-slide-group__content'));
         });
     });
 

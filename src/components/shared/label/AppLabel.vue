@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Libellé (`v-label`), maison : reprise de `VLabel` de Vuetify 3.12.8 (licence MIT),
- * même balise `<label>` et mêmes classes. Usages : docs/components/composants-maison.md.
+ * Libellé (`app-label`), maison : reprise de `VLabel` de Vuetify 3.12.8 (licence MIT),
+ * même balise `<label>`. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/label.css';
 import { defineComponent, h, type PropType } from 'vue';
@@ -19,13 +19,13 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VLabel');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppLabel');
         provideSubDefaults();
         return () =>
             h(
                 'label',
                 {
-                    class: ['v-label', { 'v-label--clickable': !!props.onClick }, props.class],
+                    class: ['app-label', { 'app-label--clickable': !!props.onClick }, props.class],
                     style: props.style,
                     onClick: props.onClick
                 },

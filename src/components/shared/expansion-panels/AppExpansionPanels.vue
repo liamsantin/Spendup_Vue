@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Groupe de panneaux dépliants (`v-expansion-panels`), maison : reprise de
+ * Groupe de panneaux dépliants (`app-expansion-panels`), maison : reprise de
  * `VExpansionPanels` de Vuetify 3.12.8 (licence MIT) ; ses réglages d'apparence servent de défauts à ses panneaux.
  */
 import '@/scss/components/expansion-panels.css';
@@ -39,11 +39,11 @@ export default defineComponent({
     },
     emits: ['update:modelValue'],
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VExpansionPanels');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppExpansionPanels');
         const { next, prev } = useGroup(props, EXPANSION_PANEL_KEY);
         const { themeClasses } = provideTheme(props);
         provideDefaults({
-            VExpansionPanel: {
+            AppExpansionPanel: {
                 bgColor: toRef(() => props.bgColor),
                 collapseIcon: toRef(() => props.collapseIcon),
                 color: toRef(() => props.color),
@@ -66,10 +66,10 @@ export default defineComponent({
                 props.tag as string,
                 {
                     class: [
-                        'v-expansion-panels',
-                        { 'v-expansion-panels--flat': props.flat, 'v-expansion-panels--tile': props.tile },
+                        'app-expansion-panels',
+                        { 'app-expansion-panels--flat': props.flat, 'app-expansion-panels--tile': props.tile },
                         themeClasses.value,
-                        props.variant && `v-expansion-panels--variant-${props.variant}`,
+                        props.variant && `app-expansion-panels--variant-${props.variant}`,
                         props.class
                     ],
                     style: props.style

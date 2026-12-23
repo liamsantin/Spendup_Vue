@@ -1,12 +1,12 @@
 /* Repris de `VApp.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-application {
+.app-root {
     display: flex;
-    background: rgb(var(--v-theme-background));
-    color: rgba(var(--v-theme-on-background), var(--v-high-emphasis-opacity));
+    background: rgb(var(--app-theme-background));
+    color: rgba(var(--app-theme-on-background), var(--app-high-emphasis-opacity));
 }
 
-.v-application__wrap {
+.app-root__wrap {
     backface-visibility: hidden;
     display: flex;
     flex-direction: column;

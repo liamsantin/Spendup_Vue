@@ -9,7 +9,7 @@ import { filterProps, forwardedKeys, omit } from '@/components/shared/kit/inputH
 import { useProxiedModel } from '@/components/shared/kit/observers';
 
 /**
- * Case à cocher sans cadre de champ (`v-checkbox-btn`), pièce interne maison : reprise de
+ * Case à cocher sans cadre de champ (`kit-checkbox-btn`), pièce interne maison : reprise de
  * `VCheckboxBtn` de Vuetify 3.12.8 (licence MIT), état mixte compris.
  */
 export const checkboxBtnProps = {
@@ -25,7 +25,7 @@ export default defineComponent({
     props: { ...checkboxBtnProps, ...asProp },
     emits: ['update:modelValue', 'update:indeterminate'],
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VCheckboxBtn');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitCheckboxBtn');
         const indeterminate = useProxiedModel<boolean>(props, 'indeterminate');
         const model = useProxiedModel<unknown>(props, 'modelValue');
         function onChange() {
@@ -45,7 +45,7 @@ export default defineComponent({
                         },
                         onChange
                     ],
-                    class: ['v-checkbox-btn', props.class],
+                    class: ['kit-checkbox-btn', props.class],
                     style: props.style,
                     type: 'checkbox',
                     falseIcon: falseIcon.value,

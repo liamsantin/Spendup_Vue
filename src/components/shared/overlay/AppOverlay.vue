@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Surcouche (`v-overlay`), maison : reprise de `VOverlay` de Vuetify 3.12.8 (licence MIT),
- * mêmes classes, voile, pile, placement, blocage du défilement, focus, Échap, clic à côté et retour arrière. Base des
+ * Surcouche (`app-overlay`), maison : reprise de `VOverlay` de Vuetify 3.12.8 (licence MIT),
+ * même DOM, voile, pile, placement, blocage du défilement, focus, Échap, clic à côté et retour arrière. Base des
  * menus, infobulles, dialogues et panneaux du bas. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/overlay.css';
@@ -51,7 +51,7 @@ const Scrim: FunctionalComponent<{ modelValue?: boolean; color: ScrimColor; [key
                         'div',
                         mergeProps(
                             {
-                                class: ['v-overlay__scrim', color.backgroundColorClasses.value],
+                                class: ['app-overlay__scrim', color.backgroundColorClasses.value],
                                 style: color.backgroundColorStyles.value
                             } as Record<string, unknown>,
                             rest
@@ -68,7 +68,7 @@ export default defineComponent({
     props: { _disableGlobalStack: Boolean, ...overlayProps, ...asProp },
     emits: ['click:outside', 'update:modelValue', 'keydown', 'afterEnter', 'afterLeave'],
     setup(rawProps, { slots, attrs, emit, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VOverlay');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppOverlay');
         const root = ref<HTMLElement>();
         const scrimEl = ref<HTMLElement>();
         const contentEl = ref<HTMLElement>();
@@ -193,7 +193,7 @@ export default defineComponent({
                     mergeProps(
                         {
                             ref: contentEl,
-                            class: ['v-overlay__content', props.contentClass],
+                            class: ['app-overlay__content', props.contentClass],
                             style: [dimensionStyles.value, contentStyles.value]
                         } as Record<string, unknown>,
                         contentEvents.value,
@@ -212,17 +212,17 @@ export default defineComponent({
                 mergeProps(
                     {
                         class: [
-                            'v-overlay',
+                            'app-overlay',
                             {
-                                'v-overlay--absolute': props.absolute || props.contained,
-                                'v-overlay--active': isActive.value,
-                                'v-overlay--contained': props.contained
+                                'app-overlay--absolute': props.absolute || props.contained,
+                                'app-overlay--active': isActive.value,
+                                'app-overlay--contained': props.contained
                             },
                             themeClasses.value,
                             rtlClasses.value,
                             props.class
                         ],
-                        style: [stackStyles.value, { '--v-overlay-opacity': props.opacity, top: convertToUnit(top.value) }, props.style],
+                        style: [stackStyles.value, { '--app-overlay-opacity': props.opacity, top: convertToUnit(top.value) }, props.style],
                         ref: root,
                         onKeydown: onKeydownSelf
                     } as Record<string, unknown>,

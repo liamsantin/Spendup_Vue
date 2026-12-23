@@ -2,8 +2,8 @@ import type { Locator, Page } from '@playwright/test';
 import { benchOutput, benchStage, expect, openBench, test } from '../support/bench';
 
 /**
- * Caractérisation du comportement ACTUEL des boutons et petits éléments (v-btn, v-chip / AppChip, AppAlert / v-alert,
- * v-badge, v-progress-*, v-divider, v-img / v-avatar, AppBreadcrumb / v-breadcrumbs) : clavier, souris, toucher,
+ * Caractérisation du comportement des boutons et petits éléments (AppButton, AppChip, AppAlert, AppBadge,
+ * AppProgress…, AppDivider, AppImage, AppAvatar, AppBreadcrumb) : clavier, souris, toucher,
  * focus, ARIA, événements émis. Ces tests décrivent ce qui se passe aujourd'hui, même quand c'est étrange ; la version
  * maison devra les passer tels quels.
  */
@@ -40,7 +40,7 @@ const matchesFocusVisible = (target: Locator) => target.evaluate((el) => el.matc
 
 /** Onde de clic (v-ripple) terminée : l'élément est retiré à la fin de l'animation. */
 async function rippleDone(page: Page): Promise<void> {
-    await expect(page.locator('.v-ripple__animation')).toHaveCount(0);
+    await expect(page.locator('.kit-ripple__animation')).toHaveCount(0);
 }
 
 /** Compte les ondes créées dans `root` (observateur posé avant l'action, lu après la fin de l'onde). */
@@ -51,9 +51,11 @@ async function watchRipples(root: Locator): Promise<() => Promise<number>> {
         holder.__observateur = new MutationObserver((records) => {
             for (const record of records) {
                 record.addedNodes.forEach((node) => {
-                    // L'onde est insérée dans son conteneur (.v-ripple__container), ajouté ensuite au bouton.
+                    // L'onde est insérée dans son conteneur (.kit-ripple__container), ajouté ensuite au bouton.
                     if (node instanceof HTMLElement)
-                        holder.__ondes! += node.matches('.v-ripple__animation') ? 1 : node.querySelectorAll('.v-ripple__animation').length;
+                        holder.__ondes! += node.matches('.kit-ripple__animation')
+                            ? 1
+                            : node.querySelectorAll('.kit-ripple__animation').length;
                 });
             }
         });
@@ -73,7 +75,7 @@ test.beforeEach(async ({ page }) => {
     await openBench(page, SECTION);
 });
 
-test.describe('v-btn', () => {
+test.describe('AppButton', () => {
     test('bouton : balise button type="button", nom = texte ; clic, Entrée et Espace émettent click', async ({ page }) => {
         const id = 'btn--texte-petit';
         const button = benchStage(page, id).getByRole('button', { name: 'Annuler', exact: true });
@@ -100,7 +102,7 @@ test.describe('v-btn', () => {
         const id = 'btn--texte-petit-desactive';
         const button = benchStage(page, id).getByRole('button', { name: 'Annuler' });
         await expect(button).toBeDisabled();
-        await expect(button).toHaveClass(/v-btn--disabled/);
+        await expect(button).toHaveClass(/app-button--disabled/);
         await button.click({ force: true });
         expect(await output(page, id)).toEqual({ evenements: [] });
         // Tab depuis le bouton précédent : le bouton désactivé est sauté.
@@ -116,8 +118,8 @@ test.describe('v-btn', () => {
         await expect(button).toBeDisabled();
         await expect(button).toHaveAttribute('aria-busy', 'true');
         await expect(button).toHaveAttribute('tabindex', '-1');
-        await expect(button).toHaveClass(/v-btn--loading/);
-        const spinner = button.locator('.v-btn__loader').getByRole('progressbar');
+        await expect(button).toHaveClass(/app-button--loading/);
+        const spinner = button.locator('.app-button__loader').getByRole('progressbar');
         await expect(spinner).toHaveCount(1);
         await expect(spinner).not.toHaveAttribute('aria-valuenow', /.*/);
         await expect(spinner).toHaveAttribute('aria-valuemin', '0');
@@ -167,8 +169,8 @@ test.describe('v-btn', () => {
         const buttons = stage.getByRole('button');
         await expect(buttons).toHaveCount(6);
         const previous = stage.getByRole('button', { name: 'Mois précédent' });
-        await expect(previous).toHaveClass(/v-btn--icon/);
-        await expect(previous.locator('.v-icon')).toHaveAttribute('aria-hidden', 'true');
+        await expect(previous).toHaveClass(/app-button--icon/);
+        await expect(previous.locator('.app-icon')).toHaveAttribute('aria-hidden', 'true');
         // Le nom vient d'aria-label, même quand le bouton affiche un texte (« déc. »).
         const month = stage.getByRole('button', { name: 'Sélectionner un mois, déc.' });
         await expect(month).toHaveText('déc.');
@@ -210,11 +212,11 @@ test.describe('v-btn', () => {
         expect(await output<{ ouvert: boolean }>(page, id)).toEqual({ ouvert: true });
     });
 
-    test('focus visible : au clavier, :focus-visible et calque .v-btn__overlay à 12 % ; au clic, focus sans :focus-visible', async ({
+    test('focus visible : au clavier, :focus-visible et calque .app-button__overlay à 12 % ; au clic, focus sans :focus-visible', async ({
         page
     }) => {
         const button = benchStage(page, 'btn--primaire').getByRole('button');
-        const overlay = button.locator('.v-btn__overlay');
+        const overlay = button.locator('.app-button__overlay');
         await expect(overlay).toHaveCSS('opacity', '0');
         await focusByKeyboard(page, button);
         expect(await matchesFocusVisible(button)).toBe(true);
@@ -230,16 +232,16 @@ test.describe('v-btn', () => {
         await expect(overlay).toHaveCSS('opacity', '0');
     });
 
-    test('survol : calque .v-btn__overlay à 4 % sous la souris', async ({ page }) => {
+    test('survol : calque .app-button__overlay à 4 % sous la souris', async ({ page }) => {
         const button = benchStage(page, 'btn--texte-petit').getByRole('button');
-        const overlay = button.locator('.v-btn__overlay');
+        const overlay = button.locator('.app-button__overlay');
         await button.hover();
         await expect(overlay).toHaveCSS('opacity', '0.04');
         await page.mouse.move(0, 0);
         await expect(overlay).toHaveCSS('opacity', '0');
     });
 
-    test('onde : un clic et Entrée créent une onde (.v-ripple__animation), retirée ensuite ; Espace et désactivé, aucune', async ({
+    test('onde : un clic et Entrée créent une onde (.kit-ripple__animation), retirée ensuite ; Espace et désactivé, aucune', async ({
         page
     }) => {
         const button = benchStage(page, 'btn--primaire').getByRole('button');
@@ -291,10 +293,10 @@ test.describe('v-btn', () => {
     });
 });
 
-test.describe('v-chip et AppChip', () => {
+test.describe('AppChip', () => {
     test('puce simple : ni focalisable, ni rôle, ni bouton', async ({ page }) => {
         for (const id of ['chip--tonal-arrondi', 'chip--petit-label', 'chip--aide-impots', 'app-chip--tonal-succes']) {
-            const chip = benchStage(page, id).locator('.v-chip');
+            const chip = benchStage(page, id).locator('.kit-chip');
             await expect(chip, id).not.toHaveAttribute('tabindex', /.*/);
             await expect(chip, id).not.toHaveAttribute('role', /.*/);
             await expect(chip, id).toHaveJSProperty('tagName', 'SPAN');
@@ -304,11 +306,11 @@ test.describe('v-chip et AppChip', () => {
 
     test('AppChip cliquable (notification d’ami) : tabindex 0 sans rôle ; clic, Entrée et Espace émettent click', async ({ page }) => {
         const id = 'app-chip--ami';
-        const chip = benchStage(page, id).locator('.v-chip');
+        const chip = benchStage(page, id).locator('.kit-chip');
         await expect(chip).toHaveAttribute('tabindex', '0');
         await expect(chip).not.toHaveAttribute('role', /.*/);
-        await expect(chip).toHaveClass(/v-chip--link/);
-        await chip.locator('.v-chip__content').click();
+        await expect(chip).toHaveClass(/kit-chip--link/);
+        await chip.locator('.kit-chip__content').click();
         await rippleDone(page);
         await focusByKeyboard(page, chip);
         expect(await matchesFocusVisible(chip)).toBe(true);
@@ -326,16 +328,16 @@ test.describe('v-chip et AppChip', () => {
         const stage = benchStage(page, id);
         const close = stage.getByRole('button', { name: 'Fermer' });
         await expect(close).toHaveAttribute('type', 'button');
-        await expect(close.locator('.v-icon')).toHaveAttribute('aria-hidden', 'true');
+        await expect(close.locator('.app-icon')).toHaveAttribute('aria-hidden', 'true');
         await close.click();
-        await expect(stage.locator('.v-chip')).toHaveCount(0);
+        await expect(stage.locator('.kit-chip')).toHaveCount(0);
         expect(await output(page, id)).toEqual({ evenements: ['click:close', 'update:visible false', 'dismiss'] });
     });
 
     test('AppChip cliquable : Entrée sur la croix émet click (la puce intercepte la touche) et ne ferme pas', async ({ page }) => {
         const id = 'app-chip--ami';
         const stage = benchStage(page, id);
-        const chip = stage.locator('.v-chip');
+        const chip = stage.locator('.kit-chip');
         const close = stage.getByRole('button', { name: 'Fermer' });
         await focusByKeyboard(page, chip);
         await page.keyboard.press('Tab');
@@ -355,7 +357,7 @@ test.describe('v-chip et AppChip', () => {
     }) => {
         const id = 'app-chip--fermable';
         const stage = benchStage(page, id);
-        const chip = stage.locator('.v-chip');
+        const chip = stage.locator('.kit-chip');
         await expect(chip).not.toHaveAttribute('tabindex', /.*/);
         const close = stage.getByRole('button', { name: 'Fermer' });
         await focusByKeyboard(page, close);
@@ -370,13 +372,13 @@ test.describe('v-chip et AppChip', () => {
         const id = 'app-chip--fermable-controle';
         const stage = benchStage(page, id);
         await stage.getByRole('button', { name: 'Fermer' }).click();
-        await expect(stage.locator('.v-chip')).toHaveCount(0);
+        await expect(stage.locator('.kit-chip')).toHaveCount(0);
         expect(await output<Journal & { visible: boolean }>(page, id)).toEqual({
             visible: false,
             evenements: ['click:close', 'update:visible false', 'dismiss']
         });
         await stage.getByRole('button', { name: 'Réafficher le filtre' }).click();
-        await expect(stage.locator('.v-chip')).toHaveCount(1);
+        await expect(stage.locator('.kit-chip')).toHaveCount(1);
         await expect(stage.getByRole('button', { name: 'Réafficher le filtre' })).toHaveCount(0);
         expect(await output<Journal & { visible: boolean }>(page, id)).toEqual({
             visible: true,
@@ -390,7 +392,7 @@ test.describe('v-chip et AppChip', () => {
         const close = stage.getByRole('button', { name: 'Fermer' });
         await close.scrollIntoViewIfNeeded();
         await press(page, close);
-        await expect(stage.locator('.v-chip')).toHaveCount(0);
+        await expect(stage.locator('.kit-chip')).toHaveCount(0);
         expect(await output(page, id)).toEqual({ evenements: ['click:close', 'update:visible false', 'dismiss'] });
     });
 });
@@ -407,8 +409,8 @@ test.describe('AppAlert', () => {
             const alert = benchStage(page, id).getByRole('alert');
             await expect(alert, id).toHaveCount(1);
             await expect(alert, id).toHaveClass(new RegExp(`\\b${color}\\b`));
-            await expect(alert, id).toHaveClass(/v-alert--variant-tonal/);
-            await expect(alert.locator('.v-alert__prepend .v-icon'), id).toHaveAttribute('aria-hidden', 'true');
+            await expect(alert, id).toHaveClass(/kit-alert--variant-tonal/);
+            await expect(alert.locator('.kit-alert__prepend .app-icon'), id).toHaveAttribute('aria-hidden', 'true');
             await expect(benchStage(page, id).getByRole('button'), id).toHaveCount(0);
         }
     });
@@ -422,15 +424,15 @@ test.describe('AppAlert', () => {
         await expect(note.locator('strong')).toHaveText('Ce dossier n’est pas un testament');
     });
 
-    test('fermable : croix « Fermer » (v-btn icône x-small) ; clic → update:modelValue false, dismiss ; alerte retirée', async ({
+    test('fermable : croix « Fermer » (AppButton icône x-small) ; clic → update:modelValue false, dismiss ; alerte retirée', async ({
         page
     }) => {
         const id = 'app-alert--fermable';
         const stage = benchStage(page, id);
         const close = stage.getByRole('button', { name: 'Fermer' });
-        await expect(close).toHaveClass(/v-btn--icon/);
-        await expect(close).toHaveClass(/v-btn--size-x-small/);
-        await expect(close).toHaveClass(/v-btn--variant-text/);
+        await expect(close).toHaveClass(/app-button--icon/);
+        await expect(close).toHaveClass(/app-button--size-x-small/);
+        await expect(close).toHaveClass(/app-button--variant-text/);
         await close.click();
         await expect(stage.getByRole('alert')).toHaveCount(0);
         await expect(stage.locator('.app-alert-wrap')).toHaveCount(0);
@@ -483,8 +485,8 @@ test.describe('AppAlert', () => {
     });
 });
 
-test.describe('v-badge, progressions, séparateurs', () => {
-    test('v-badge : pastille role status, aria-live polite, aria-atomic, aria-label « Badge » ; nom porté par le bouton', async ({
+test.describe('AppBadge, progressions, séparateurs', () => {
+    test('AppBadge : pastille role status, aria-live polite, aria-atomic, aria-label « Badge » ; nom porté par le bouton', async ({
         page
     }) => {
         const stage = benchStage(page, 'badge--notifications');
@@ -497,15 +499,15 @@ test.describe('v-badge, progressions, séparateurs', () => {
         await expect(benchStage(page, 'badge--notifications-nombreuses').getByRole('status')).toHaveText('128');
     });
 
-    test('v-badge model-value false : pastille présente mais masquée (display none), sans contenu', async ({ page }) => {
-        const badge = benchStage(page, 'badge--aucune').locator('.v-badge__badge');
+    test('AppBadge model-value false : pastille présente mais masquée (display none), sans contenu', async ({ page }) => {
+        const badge = benchStage(page, 'badge--aucune').locator('.app-badge__badge');
         await expect(badge).toHaveCount(1);
         await expect(badge).toBeHidden();
         await expect(badge).toHaveCSS('display', 'none');
         await expect(badge).toHaveText('');
     });
 
-    test('v-progress-linear : progressbar 0–100 avec valeur et nom ; indéterminée sans aria-valuenow', async ({ page }) => {
+    test('AppProgressLinear : progressbar 0–100 avec valeur et nom ; indéterminée sans aria-valuenow', async ({ page }) => {
         const values = [
             ['progress-linear--valeur', '45', '5 / 11 parties remplies'],
             ['progress-linear--vide', '0', '0 / 11 parties remplies'],
@@ -518,7 +520,7 @@ test.describe('v-badge, progressions, séparateurs', () => {
             await expect(bar, id).toHaveAttribute('aria-valuenow', now);
             await expect(bar, id).toHaveAttribute('aria-hidden', 'false');
             await expect(bar, id).toHaveAccessibleName(name);
-            await expect(bar.locator('.v-progress-linear__determinate'), id).toHaveAttribute('style', new RegExp(`width: ${now}%`));
+            await expect(bar.locator('.app-progress-linear__determinate'), id).toHaveAttribute('style', new RegExp(`width: ${now}%`));
         }
         const indeterminate = benchStage(page, 'progress-linear--indeterminee').getByRole('progressbar');
         await expect(indeterminate).not.toHaveAttribute('aria-valuenow', /.*/);
@@ -526,14 +528,14 @@ test.describe('v-badge, progressions, séparateurs', () => {
         await expect(indeterminate).toHaveAccessibleName('');
     });
 
-    test('v-progress-circular indéterminée : progressbar sans valeur ni nom', async ({ page }) => {
+    test('AppProgressCircular indéterminée : progressbar sans valeur ni nom', async ({ page }) => {
         const spinner = benchStage(page, 'progress-circular--indeterminee').getByRole('progressbar');
         await expect(spinner).not.toHaveAttribute('aria-valuenow', /.*/);
         await expect(spinner).toHaveAccessibleName('');
         await expect(spinner).toHaveCSS('width', '22px');
     });
 
-    test('v-divider : hr, rôle separator, aria-orientation horizontal', async ({ page }) => {
+    test('AppDivider : hr, rôle separator, aria-orientation horizontal', async ({ page }) => {
         const separators = benchStage(page, 'divider--colonne-flexible').getByRole('separator');
         await expect(separators).toHaveCount(2);
         for (const separator of await separators.all()) {
@@ -543,10 +545,10 @@ test.describe('v-badge, progressions, séparateurs', () => {
     });
 });
 
-test.describe('v-img, v-avatar, AppBreadcrumb', () => {
-    test('v-img : enveloppe role img nommée par alt, <img alt> chargée', async ({ page }) => {
+test.describe('AppImage, AppAvatar, AppBreadcrumb', () => {
+    test('AppImage : enveloppe role img nommée par alt, <img alt> chargée', async ({ page }) => {
         const image = benchStage(page, 'avatar--ami').getByRole('img', { name: 'Marc Dubois' }).first();
-        await expect(image).toHaveClass(/v-img/);
+        await expect(image).toHaveClass(/app-image/);
         const img = benchStage(page, 'avatar--ami').locator('img');
         await expect(img).toHaveAttribute('alt', 'Marc Dubois');
         expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
@@ -569,16 +571,16 @@ test.describe('v-img, v-avatar, AppBreadcrumb', () => {
         await expect(stage.getByRole('heading', { level: 3 })).toHaveText('Comptes');
         const items = stage.getByRole('listitem');
         await expect(items).toHaveCount(3);
-        await expect(stage.locator('.v-breadcrumbs-divider')).toHaveCount(2);
-        await expect(stage.locator('.v-breadcrumbs-divider').first()).toHaveAttribute('aria-hidden', 'true');
+        await expect(stage.locator('.kit-breadcrumbs-divider')).toHaveCount(2);
+        await expect(stage.locator('.kit-breadcrumbs-divider').first()).toHaveAttribute('aria-hidden', 'true');
         const links = stage.getByRole('link');
         await expect(links).toHaveCount(3);
         await expect(links).toHaveText(['Accueil', 'Finances', 'Comptes']);
         await expect(links.last()).toHaveAttribute('aria-disabled', 'true');
         await expect(links.last()).toHaveAttribute('tabindex', '-1');
         await expect(links.last()).not.toHaveAttribute('aria-current', /.*/);
-        // Champ `text` des éléments, inconnu de v-breadcrumbs : recopié tel quel en attribut des <li>.
-        await expect(stage.locator('.v-breadcrumbs-item').first()).toHaveAttribute('text', 'Accueil');
+        // Champ `text` des éléments, inconnu de AppBreadcrumb : recopié tel quel en attribut des <li>.
+        await expect(stage.locator('.kit-breadcrumbs-item').first()).toHaveAttribute('text', 'Accueil');
         await focusByKeyboard(page, links.first());
         await page.keyboard.press('Tab');
         await expect(links.nth(1)).toBeFocused();

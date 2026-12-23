@@ -462,8 +462,8 @@ async function onSave() {
     min-width: 0;
 }
 
-.contract-form__field :deep(.v-field) {
-    --v-input-control-height: 42px;
+.contract-form__field :deep(.kit-field) {
+    --kit-input-control-height: 42px;
 }
 
 .contract-form__field .text-caption {

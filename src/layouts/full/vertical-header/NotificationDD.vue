@@ -164,7 +164,7 @@ async function onItemClick(item: AppNotification) {
 </template>
 
 <style scoped>
-.header-notif-badge :deep(.v-badge__badge) {
+.header-notif-badge :deep(.app-badge__badge) {
     background: var(--blue-btn) !important;
     color: #fff !important;
     border: 0;

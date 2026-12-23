@@ -9,7 +9,7 @@ html {
     }
 
     &:has(.DARK_BLUE_THEME),
-    &:has(.v-theme--DARK_BLUE_THEME) {
+    &:has(.app-theme--DARK_BLUE_THEME) {
         background-color: #1d1f25;
     }
 
@@ -35,15 +35,15 @@ body {
 }
 
 .border,
-.v-divider {
-    border-color: rgba(var(--v-border-color), 1) !important;
+.app-divider {
+    border-color: rgba(var(--app-border-color), 1) !important;
 }
 
 .avtar-border {
-    border: 2px solid rgb(var(--v-theme-surface)) !important;
+    border: 2px solid rgb(var(--app-theme-surface)) !important;
 }
 
-.v-dialog {
+.app-dialog {
     &.dialog-mw {
         max-width: 800px;
     }

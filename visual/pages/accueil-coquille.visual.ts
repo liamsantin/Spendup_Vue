@@ -172,7 +172,7 @@ test.describe('Accueil — coquille', () => {
             // Pastille partie (fin de sa transition de sortie) : l'anti-crénelage de la cloche varie encore d'un
             // passage à l'autre sur ce PC (mesuré le 2026-12-16), d'où le masque ; son nom sans compteur reste dans
             // l'instantané ARIA.
-            await expect(bell.locator('.v-badge__badge')).toBeHidden();
+            await expect(bell.locator('.app-badge__badge')).toBeHidden();
             await snap(page, 'coquille--notifications--lues', { mask: [bell] });
         }
         await closeMenu(page, viewAll);

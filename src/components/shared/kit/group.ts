@@ -20,7 +20,7 @@ import type { LinkState } from './link';
  * prend un identifiant `useId()`, même sans groupe.
  */
 
-export const BTN_TOGGLE_SYMBOL = Symbol.for('app:v-btn-toggle');
+export const BTN_TOGGLE_SYMBOL = Symbol.for('app:app-button-toggle');
 
 export const groupItemProps = {
     value: null,

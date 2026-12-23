@@ -1,15 +1,15 @@
-.v-locale--is-rtl {
-    .v-btn.customizer-btn {
+.app-locale--is-rtl {
+    .app-button.customizer-btn {
         left: 30px;
         right: unset;
     }
 
-    .v-navigation-drawer__scrim {
+    .app-navigation-drawer__scrim {
         inset: unset !important;
     }
 
     .leftSidebar {
-        border-left: 1px solid rgb(var(--v-theme-borderColor));
+        border-left: 1px solid rgb(var(--app-theme-borderColor));
         border-right: unset;
     }
 
@@ -199,10 +199,10 @@
 
     @media screen and (max-width: 1279px) {
         .mini-sidebar {
-            .v-navigation-drawer.v-navigation-drawer--right {
+            .app-navigation-drawer.app-navigation-drawer--right {
                 width: 270px !important;
             }
-            .v-navigation-drawer.v-navigation-drawer--left {
+            .app-navigation-drawer.app-navigation-drawer--left {
                 width: 320px !important;
             }
         }

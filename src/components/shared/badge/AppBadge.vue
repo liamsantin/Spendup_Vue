@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Pastille (`v-badge`), maison : reprise de `VBadge` de Vuetify 3.12.8 (licence MIT),
+ * Pastille (`app-badge`), maison : reprise de `VBadge` de Vuetify 3.12.8 (licence MIT),
  * même enveloppe, même pastille (`role="status"`, libellé traduit) et même transition. Usages :
  * docs/components/composants-maison.md.
  */
@@ -52,9 +52,9 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, ctx) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VBadge');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppBadge');
         const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.color);
-        const { roundedClasses } = useRounded(props, 'v-badge');
+        const { roundedClasses } = useRounded(props, 'app-badge');
         const { t } = useLocale();
         const { textColorClasses, textColorStyles } = useTextColor(() => props.textColor);
         const { themeClasses } = useTheme();
@@ -85,12 +85,12 @@ export default defineComponent({
                 mergeProps(
                     {
                         class: [
-                            'v-badge',
+                            'app-badge',
                             {
-                                'v-badge--bordered': props.bordered,
-                                'v-badge--dot': props.dot,
-                                'v-badge--floating': props.floating,
-                                'v-badge--inline': props.inline
+                                'app-badge--bordered': props.bordered,
+                                'app-badge--dot': props.dot,
+                                'app-badge--floating': props.floating,
+                                'app-badge--inline': props.inline
                             },
                             props.class
                         ]
@@ -100,7 +100,7 @@ export default defineComponent({
                 ),
                 {
                     default: () => [
-                        h('div', { class: 'v-badge__wrapper' }, [
+                        h('div', { class: 'app-badge__wrapper' }, [
                             ctx.slots.default?.(),
                             h(
                                 MaybeTransition,
@@ -113,7 +113,7 @@ export default defineComponent({
                                                 mergeProps(
                                                     {
                                                         class: [
-                                                            'v-badge__badge',
+                                                            'app-badge__badge',
                                                             themeClasses.value,
                                                             backgroundColorClasses.value,
                                                             roundedClasses.value,

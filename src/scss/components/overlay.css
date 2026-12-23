@@ -1,6 +1,6 @@
 /* Repris de `VOverlay.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-overlay-container {
+.app-overlay-container {
     contain: layout;
     left: 0;
     pointer-events: none;
@@ -9,22 +9,22 @@
     display: contents;
 }
 
-.v-overlay-scroll-blocked {
-    padding-inline-end: var(--v-scrollbar-offset);
+.app-overlay-scroll-blocked {
+    padding-inline-end: var(--app-scrollbar-offset);
 }
-.v-overlay-scroll-blocked:not(html) {
+.app-overlay-scroll-blocked:not(html) {
     overflow-y: hidden !important;
 }
-html.v-overlay-scroll-blocked {
+html.app-overlay-scroll-blocked {
     position: fixed;
-    top: var(--v-body-scroll-y);
-    left: var(--v-body-scroll-x);
+    top: var(--app-body-scroll-y);
+    left: var(--app-body-scroll-x);
     width: 100%;
     height: 100%;
 }
 
-.v-overlay {
-    --v-overlay-opacity: 0.32;
+.app-overlay {
+    --app-overlay-opacity: 0.32;
     border-radius: inherit;
     display: flex;
     left: 0;
@@ -35,33 +35,33 @@ html.v-overlay-scroll-blocked {
     right: 0;
 }
 
-.v-overlay__content {
+.app-overlay__content {
     outline: none;
     position: absolute;
     pointer-events: auto;
     contain: layout;
 }
 
-.v-overlay__scrim {
+.app-overlay__scrim {
     pointer-events: auto;
     background: #000;
     border-radius: inherit;
     bottom: 0;
     left: 0;
-    opacity: var(--v-overlay-opacity);
+    opacity: var(--app-overlay-opacity);
     position: fixed;
     right: 0;
     top: 0;
 }
 
-.v-overlay--absolute {
+.app-overlay--absolute {
     position: absolute;
 }
 
-.v-overlay--contained .v-overlay__scrim {
+.app-overlay--contained .app-overlay__scrim {
     position: absolute;
 }
 
-.v-overlay--scroll-blocked {
-    padding-inline-end: var(--v-scrollbar-offset);
+.app-overlay--scroll-blocked {
+    padding-inline-end: var(--app-scrollbar-offset);
 }

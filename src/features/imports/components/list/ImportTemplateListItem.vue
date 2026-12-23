@@ -29,7 +29,7 @@ const subtitle = computed(() => {
 
 function onActivate(event: MouseEvent) {
     if (props.template.isSystem || props.acting) return;
-    if (event.target instanceof Element && event.target.closest('button, input, .v-switch')) return;
+    if (event.target instanceof Element && event.target.closest('button, input, .kit-switch')) return;
     emit('edit', props.template);
 }
 </script>

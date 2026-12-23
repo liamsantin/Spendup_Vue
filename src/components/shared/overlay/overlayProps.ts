@@ -37,7 +37,7 @@ export const overlayProps = {
     ...transitionProps()
 };
 
-/** Noms transmis par `VOverlay.filterProps`. */
+/** Noms des props que menus, infobulles et dialogues passent à leur surcouche. */
 export const OVERLAY_KEYS = forwardedKeys(overlayProps);
 
 /** Mêmes props, autres valeurs par défaut. */

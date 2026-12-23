@@ -1,15 +1,15 @@
 /* Repris de `VRadioGroup.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-radio-group > .v-input__control {
+.kit-radio-group > .kit-input__control {
     flex-direction: column;
 }
-.v-radio-group > .v-input__control > .v-label {
+.kit-radio-group > .kit-input__control > .app-label {
     margin-inline-start: 16px;
 }
-.v-radio-group > .v-input__control > .v-label + .v-selection-control-group {
+.kit-radio-group > .kit-input__control > .app-label + .kit-selection-control-group {
     padding-inline-start: 6px;
     margin-top: 8px;
 }
-.v-radio-group .v-input__details {
+.kit-radio-group .kit-input__details {
     padding-inline: 16px;
 }

@@ -23,7 +23,7 @@ import { matchesSelector } from '@/components/shared/kit/inputHelpers';
  * `templateRef` de Vuetify 3.12.8 (licence MIT). L'élément vient du slot `activator` (`v-bind="props"`), de la prop
  * `activator` (`parent`, sélecteur, élément, composant) ou, pour le placement seul, de la prop `target`.
  */
-export const MENU_KEY = Symbol.for('app:v-menu');
+export const MENU_KEY = Symbol.for('app:app-menu');
 
 export interface MenuProvide {
     register: () => void;

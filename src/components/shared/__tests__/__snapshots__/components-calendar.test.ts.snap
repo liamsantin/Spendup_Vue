@@ -59,229 +59,229 @@ L M M J V S D
 exports[`calendrier maison > habillage 1`] = `
 "div[data-v-app]
   div[data-v-parent]
-    div.v-sheet.v-theme--BLUE_THEME.bg-surface.elevation-3.rounded-lg.v-picker.v-date-picker.v-date-picker--month.v-locale--is-ltr.c[data-v-parent][style="width: 300px;"][id="cal"]
-      div.v-picker__header-wrapper.bg-primary
-        div.v-picker-title
-          div.v-date-picker__title Choisir
-        div.v-picker__header
-          div.v-date-picker-header.bg-primary
+    div.app-sheet.app-theme--BLUE_THEME.bg-surface.elevation-3.rounded-lg.app-picker.app-calendar.app-calendar--month.app-locale--is-ltr.c[data-v-parent][style="width: 300px;"][id="cal"]
+      div.app-picker__header-wrapper.bg-primary
+        div.app-picker-title
+          div.app-calendar__title Choisir
+        div.app-picker__header
+          div.app-calendar-header.bg-primary
             transition-stub[name="date-picker-header-transition"][appear="false"][persisted="false"][css="true"]
-              div.v-date-picker-header__content Quand ?
-      div.v-picker__body
-        div.v-date-picker-controls.v-date-picker-controls--variant-docked
-          div.v-date-picker-controls__month
-            button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="prev-month"][aria-label="Mois précédent"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $prev
-            button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-month-btn[type="button"][data-testid="month-btn"][aria-label="Sélectionner un mois"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator] déc.
-              span.v-btn__append
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $dropdown
-            button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="next-month"][aria-label="Mois suivant"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $next
-          div.v-spacer
-          div.v-date-picker-controls__year
-            button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="prev-year"][aria-label="Année précédente"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $prev
-            button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-year-btn[type="button"][data-testid="year-btn"][aria-label="Sélectionner une année"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator] 2026
-              span.v-btn__append
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $dropdown
-            button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="next-year"][aria-label="Année suivante"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $next
+              div.app-calendar-header__content Quand ?
+      div.app-picker__body
+        div.kit-calendar-controls.kit-calendar-controls--variant-docked
+          div.kit-calendar-controls__month
+            button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="prev-month"][aria-label="Mois précédent"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $prev
+            button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-month-btn[type="button"][data-testid="month-btn"][aria-label="Sélectionner un mois"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator] déc.
+              span.app-button__append
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $dropdown
+            button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="next-month"][aria-label="Mois suivant"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $next
+          div.app-spacer
+          div.kit-calendar-controls__year
+            button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="prev-year"][aria-label="Année précédente"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $prev
+            button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-year-btn[type="button"][data-testid="year-btn"][aria-label="Sélectionner une année"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator] 2026
+              span.app-button__append
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $dropdown
+            button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="next-year"][aria-label="Année suivante"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $next
         transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-          div.v-date-picker-month[style="--v-date-picker-days-in-week: 7;"]
+          div.kit-calendar-days[style="--app-calendar-days-in-week: 7;"]
             transition-stub[name="picker-transition"][appear="false"][persisted="false"][css="true"]
-              div.v-date-picker-month__days
-    div.v-sheet.v-theme--dark.v-sheet--border.v-picker.v-date-picker.v-date-picker--month.v-locale--is-ltr[data-v-parent][style="min-width: 200px; color: red;"][data-test="x"]
-      div.v-picker__body
-        div.v-date-picker-controls.v-date-picker-controls--variant-docked
-          div.v-date-picker-controls__month
-            button.v-btn.v-btn--icon.v-theme--dark.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="prev-month"][aria-label="Mois précédent"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--dark.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $prev
-            button.v-btn.v-theme--dark.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-month-btn[type="button"][data-testid="month-btn"][aria-label="Sélectionner un mois"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator] déc.
-              span.v-btn__append
-                i.v-icon.notranslate.v-theme--dark.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $dropdown
-            button.v-btn.v-btn--icon.v-theme--dark.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="next-month"][aria-label="Mois suivant"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--dark.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $next
-          div.v-spacer
-          div.v-date-picker-controls__year
-            button.v-btn.v-btn--icon.v-theme--dark.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="prev-year"][aria-label="Année précédente"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--dark.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $prev
-            button.v-btn.v-theme--dark.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-year-btn[type="button"][data-testid="year-btn"][aria-label="Sélectionner une année"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator] 2026
-              span.v-btn__append
-                i.v-icon.notranslate.v-theme--dark.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $dropdown
-            button.v-btn.v-btn--icon.v-theme--dark.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="next-year"][aria-label="Année suivante"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--dark.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $next
+              div.kit-calendar-days__days
+    div.app-sheet.app-theme--dark.app-sheet--border.app-picker.app-calendar.app-calendar--month.app-locale--is-ltr[data-v-parent][style="min-width: 200px; color: red;"][data-test="x"]
+      div.app-picker__body
+        div.kit-calendar-controls.kit-calendar-controls--variant-docked
+          div.kit-calendar-controls__month
+            button.app-button.app-button--icon.app-theme--dark.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="prev-month"][aria-label="Mois précédent"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--dark.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $prev
+            button.app-button.app-theme--dark.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-month-btn[type="button"][data-testid="month-btn"][aria-label="Sélectionner un mois"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator] déc.
+              span.app-button__append
+                i.app-icon.notranslate.app-theme--dark.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $dropdown
+            button.app-button.app-button--icon.app-theme--dark.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="next-month"][aria-label="Mois suivant"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--dark.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $next
+          div.app-spacer
+          div.kit-calendar-controls__year
+            button.app-button.app-button--icon.app-theme--dark.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="prev-year"][aria-label="Année précédente"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--dark.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $prev
+            button.app-button.app-theme--dark.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-year-btn[type="button"][data-testid="year-btn"][aria-label="Sélectionner une année"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator] 2026
+              span.app-button__append
+                i.app-icon.notranslate.app-theme--dark.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $dropdown
+            button.app-button.app-button--icon.app-theme--dark.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="next-year"][aria-label="Année suivante"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--dark.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $next
         transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-          div.v-date-picker-month[style="--v-date-picker-days-in-week: 7;"]
+          div.kit-calendar-days[style="--app-calendar-days-in-week: 7;"]
             transition-stub[name="picker-transition"][appear="false"][persisted="false"][css="true"]
-              div.v-date-picker-month__days
-    div.v-sheet.v-theme--BLUE_THEME.v-picker.v-date-picker.v-date-picker--month.v-locale--is-ltr[data-v-parent]
-      div.v-picker__header-wrapper
-        div.v-picker-title
-          div.v-date-picker__title Sélectionner une date
-        div.v-picker__header
-          div.v-date-picker-header
+              div.kit-calendar-days__days
+    div.app-sheet.app-theme--BLUE_THEME.app-picker.app-calendar.app-calendar--month.app-locale--is-ltr[data-v-parent]
+      div.app-picker__header-wrapper
+        div.app-picker-title
+          div.app-calendar__title Sélectionner une date
+        div.app-picker__header
+          div.app-calendar-header
             transition-stub[name="date-picker-header-transition"][appear="false"][persisted="false"][css="true"]
-              div.v-date-picker-header__content Entrer une date
-      div.v-picker__body
-        div.v-date-picker-controls.v-date-picker-controls--variant-docked
-          div.v-date-picker-controls__month
-            button.v-btn.v-btn--disabled.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][disabled][data-testid="prev-month"][aria-label="Mois précédent"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $prev
-            button.v-btn.v-btn--disabled.v-theme--BLUE_THEME.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-month-btn[type="button"][disabled][data-testid="month-btn"][aria-label="Sélectionner un mois"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator] déc.
-              span.v-btn__append
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $dropdown
-            button.v-btn.v-btn--disabled.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][disabled][data-testid="next-month"][aria-label="Mois suivant"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $next
-          div.v-spacer
-          div.v-date-picker-controls__year
-            button.v-btn.v-btn--disabled.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][disabled][data-testid="prev-year"][aria-label="Année précédente"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $prev
-            button.v-btn.v-btn--disabled.v-theme--BLUE_THEME.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-year-btn[type="button"][disabled][data-testid="year-btn"][aria-label="Sélectionner une année"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator] 2026
-              span.v-btn__append
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $dropdown
-            button.v-btn.v-btn--disabled.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][disabled][data-testid="next-year"][aria-label="Année suivante"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $next
+              div.app-calendar-header__content Entrer une date
+      div.app-picker__body
+        div.kit-calendar-controls.kit-calendar-controls--variant-docked
+          div.kit-calendar-controls__month
+            button.app-button.app-button--disabled.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][disabled][data-testid="prev-month"][aria-label="Mois précédent"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $prev
+            button.app-button.app-button--disabled.app-theme--BLUE_THEME.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-month-btn[type="button"][disabled][data-testid="month-btn"][aria-label="Sélectionner un mois"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator] déc.
+              span.app-button__append
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $dropdown
+            button.app-button.app-button--disabled.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][disabled][data-testid="next-month"][aria-label="Mois suivant"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $next
+          div.app-spacer
+          div.kit-calendar-controls__year
+            button.app-button.app-button--disabled.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][disabled][data-testid="prev-year"][aria-label="Année précédente"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $prev
+            button.app-button.app-button--disabled.app-theme--BLUE_THEME.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-year-btn[type="button"][disabled][data-testid="year-btn"][aria-label="Sélectionner une année"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator] 2026
+              span.app-button__append
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $dropdown
+            button.app-button.app-button--disabled.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][disabled][data-testid="next-year"][aria-label="Année suivante"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $next
         transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-          div.v-date-picker-month[style="--v-date-picker-days-in-week: 7;"]
+          div.kit-calendar-days[style="--app-calendar-days-in-week: 7;"]
             transition-stub[name="picker-transition"][appear="false"][persisted="false"][css="true"]
-              div.v-date-picker-month__days
-    div.v-sheet.v-theme--BLUE_THEME.v-picker.v-date-picker.v-date-picker--month.v-locale--is-ltr[data-v-parent]
-      div.v-picker__header-wrapper
-        div.v-picker-title
-          div.v-date-picker__title Sélectionner une date
-        div.v-picker__header
-          div.v-date-picker-header
+              div.kit-calendar-days__days
+    div.app-sheet.app-theme--BLUE_THEME.app-picker.app-calendar.app-calendar--month.app-locale--is-ltr[data-v-parent]
+      div.app-picker__header-wrapper
+        div.app-picker-title
+          div.app-calendar__title Sélectionner une date
+        div.app-picker__header
+          div.app-calendar-header
             transition-stub[name="date-picker-header-transition"][appear="false"][persisted="false"][css="true"]
-              div.v-date-picker-header__content mar. 1 déc.
-      div.v-picker__body
-        div.v-date-picker-controls.v-date-picker-controls--variant-docked
-          div.v-date-picker-controls__month
-            button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="prev-month"][aria-label="Mois précédent"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $prev
-            button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-month-btn[type="button"][data-testid="month-btn"][aria-label="Sélectionner un mois"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator] déc.
-              span.v-btn__append
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $dropdown
-            button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="next-month"][aria-label="Mois suivant"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $next
-          div.v-spacer
-          div.v-date-picker-controls__year
-            button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="prev-year"][aria-label="Année précédente"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $prev
-            button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-year-btn[type="button"][data-testid="year-btn"][aria-label="Sélectionner une année"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator] 2026
-              span.v-btn__append
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $dropdown
-            button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="next-year"][aria-label="Année suivante"]
-              span.v-btn__overlay
-              span.v-btn__underlay
-              span.v-btn__content[data-no-activator]
-                i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                  svg.v-icon__svg $next
+              div.app-calendar-header__content mar. 1 déc.
+      div.app-picker__body
+        div.kit-calendar-controls.kit-calendar-controls--variant-docked
+          div.kit-calendar-controls__month
+            button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="prev-month"][aria-label="Mois précédent"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $prev
+            button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-month-btn[type="button"][data-testid="month-btn"][aria-label="Sélectionner un mois"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator] déc.
+              span.app-button__append
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $dropdown
+            button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="next-month"][aria-label="Mois suivant"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $next
+          div.app-spacer
+          div.kit-calendar-controls__year
+            button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="prev-year"][aria-label="Année précédente"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $prev
+            button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-year-btn[type="button"][data-testid="year-btn"][aria-label="Sélectionner une année"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator] 2026
+              span.app-button__append
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $dropdown
+            button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="next-year"][aria-label="Année suivante"]
+              span.app-button__overlay
+              span.app-button__underlay
+              span.app-button__content[data-no-activator]
+                i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                  svg.app-icon__svg $next
         transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-          div.v-date-picker-month[style="--v-date-picker-days-in-week: 7;"]
+          div.kit-calendar-days[style="--app-calendar-days-in-week: 7;"]
             transition-stub[name="picker-transition"][appear="false"][persisted="false"][css="true"]
-              div.v-date-picker-month__days
-    div.v-sheet.v-theme--BLUE_THEME.v-picker.v-date-picker.v-date-picker--month.v-locale--is-ltr[data-v-parent]
-      div.v-picker__header-wrapper
-        div.v-picker-title
+              div.kit-calendar-days__days
+    div.app-sheet.app-theme--BLUE_THEME.app-picker.app-calendar.app-calendar--month.app-locale--is-ltr[data-v-parent]
+      div.app-picker__header-wrapper
+        div.app-picker-title
           b[data-v-parent] Titre
-        div.v-picker__header
-          div.v-date-picker-header
+        div.app-picker__header
+          div.app-calendar-header
             transition-stub[name="date-picker-header-transition"][appear="false"][persisted="false"][css="true"]
-              div.v-date-picker-header__content Entrer une date
-      div.v-picker__body
-        div.v-date-picker-controls.v-date-picker-controls--variant-docked [
+              div.app-calendar-header__content Entrer une date
+      div.app-picker__body
+        div.kit-calendar-controls.kit-calendar-controls--variant-docked [
   "month",
   [],
   "décembre 2026",
@@ -289,65 +289,65 @@ exports[`calendrier maison > habillage 1`] = `
   "2026"
 ]
         transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-          div.v-date-picker-month[style="--v-date-picker-days-in-week: 7;"]
+          div.kit-calendar-days[style="--app-calendar-days-in-week: 7;"]
             transition-stub[name="picker-transition"][appear="false"][persisted="false"][css="true"]
-              div.v-date-picker-month__days
-    div.v-locale-provider.v-locale--is-rtl[data-v-parent]
-      div.v-sheet.v-theme--BLUE_THEME.v-picker.v-date-picker.v-date-picker--month.v-locale--is-rtl[data-v-parent]
-        div.v-picker__header-wrapper
-          div.v-picker-title
-            div.v-date-picker__title Sélectionner une date
-          div.v-picker__header
-            div.v-date-picker-header
+              div.kit-calendar-days__days
+    div.app-locale-provider.app-locale--is-rtl[data-v-parent]
+      div.app-sheet.app-theme--BLUE_THEME.app-picker.app-calendar.app-calendar--month.app-locale--is-rtl[data-v-parent]
+        div.app-picker__header-wrapper
+          div.app-picker-title
+            div.app-calendar__title Sélectionner une date
+          div.app-picker__header
+            div.app-calendar-header
               transition-stub[name="date-picker-header-transition"][appear="false"][persisted="false"][css="true"]
-                div.v-date-picker-header__content mar. 1 déc.
-        div.v-picker__body
-          div.v-date-picker-controls.v-date-picker-controls--variant-docked
-            div.v-date-picker-controls__month
-              button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="prev-month"][aria-label="Mois précédent"]
-                span.v-btn__overlay
-                span.v-btn__underlay
-                span.v-btn__content[data-no-activator]
-                  i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                    svg.v-icon__svg $prev
-              button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-month-btn[type="button"][data-testid="month-btn"][aria-label="Sélectionner un mois"]
-                span.v-btn__overlay
-                span.v-btn__underlay
-                span.v-btn__content[data-no-activator] déc.
-                span.v-btn__append
-                  i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                    svg.v-icon__svg $dropdown
-              button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="next-month"][aria-label="Mois suivant"]
-                span.v-btn__overlay
-                span.v-btn__underlay
-                span.v-btn__content[data-no-activator]
-                  i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                    svg.v-icon__svg $next
-            div.v-spacer
-            div.v-date-picker-controls__year
-              button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="prev-year"][aria-label="Année précédente"]
-                span.v-btn__overlay
-                span.v-btn__underlay
-                span.v-btn__content[data-no-activator]
-                  i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                    svg.v-icon__svg $prev
-              button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-year-btn[type="button"][data-testid="year-btn"][aria-label="Sélectionner une année"]
-                span.v-btn__overlay
-                span.v-btn__underlay
-                span.v-btn__content[data-no-activator] 2026
-                span.v-btn__append
-                  i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                    svg.v-icon__svg $dropdown
-              button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="next-year"][aria-label="Année suivante"]
-                span.v-btn__overlay
-                span.v-btn__underlay
-                span.v-btn__content[data-no-activator]
-                  i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                    svg.v-icon__svg $next
+                div.app-calendar-header__content mar. 1 déc.
+        div.app-picker__body
+          div.kit-calendar-controls.kit-calendar-controls--variant-docked
+            div.kit-calendar-controls__month
+              button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="prev-month"][aria-label="Mois précédent"]
+                span.app-button__overlay
+                span.app-button__underlay
+                span.app-button__content[data-no-activator]
+                  i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                    svg.app-icon__svg $prev
+              button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-month-btn[type="button"][data-testid="month-btn"][aria-label="Sélectionner un mois"]
+                span.app-button__overlay
+                span.app-button__underlay
+                span.app-button__content[data-no-activator] déc.
+                span.app-button__append
+                  i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                    svg.app-icon__svg $dropdown
+              button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="next-month"][aria-label="Mois suivant"]
+                span.app-button__overlay
+                span.app-button__underlay
+                span.app-button__content[data-no-activator]
+                  i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                    svg.app-icon__svg $next
+            div.app-spacer
+            div.kit-calendar-controls__year
+              button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="prev-year"][aria-label="Année précédente"]
+                span.app-button__overlay
+                span.app-button__underlay
+                span.app-button__content[data-no-activator]
+                  i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                    svg.app-icon__svg $prev
+              button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-year-btn[type="button"][data-testid="year-btn"][aria-label="Sélectionner une année"]
+                span.app-button__overlay
+                span.app-button__underlay
+                span.app-button__content[data-no-activator] 2026
+                span.app-button__append
+                  i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                    svg.app-icon__svg $dropdown
+              button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="next-year"][aria-label="Année suivante"]
+                span.app-button__overlay
+                span.app-button__underlay
+                span.app-button__content[data-no-activator]
+                  i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                    svg.app-icon__svg $next
           transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-            div.v-date-picker-month[style="--v-date-picker-days-in-week: 7;"]
+            div.kit-calendar-days[style="--app-calendar-days-in-week: 7;"]
               transition-stub[name="picker-transition"][appear="false"][persisted="false"][css="true"]
-                div.v-date-picker-month__days"
+                div.kit-calendar-days__days"
 `;
 
 exports[`calendrier maison > jours des mois voisins 1`] = `
@@ -909,234 +909,234 @@ L M M J V S D
 
 exports[`calendrier maison > sans valeur 1`] = `
 "div[data-v-app]
-  div.v-sheet.v-theme--BLUE_THEME.v-picker.v-date-picker.v-date-picker--month.v-locale--is-ltr[data-v-parent]
-    div.v-picker__header-wrapper.bg-primary
-      div.v-picker-title
-        div.v-date-picker__title Sélectionner une date
-      div.v-picker__header
-        div.v-date-picker-header.bg-primary
+  div.app-sheet.app-theme--BLUE_THEME.app-picker.app-calendar.app-calendar--month.app-locale--is-ltr[data-v-parent]
+    div.app-picker__header-wrapper.bg-primary
+      div.app-picker-title
+        div.app-calendar__title Sélectionner une date
+      div.app-picker__header
+        div.app-calendar-header.bg-primary
           transition-stub[name="date-picker-header-transition"][appear="false"][persisted="false"][css="true"]
-            div.v-date-picker-header__content Entrer une date
-    div.v-picker__body
-      div.v-date-picker-controls.v-date-picker-controls--variant-docked
-        div.v-date-picker-controls__month
-          button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="prev-month"][aria-label="Mois précédent"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
-              i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                svg.v-icon__svg $prev
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-month-btn[type="button"][data-testid="month-btn"][aria-label="Sélectionner un mois"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator] déc.
-            span.v-btn__append
-              i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                svg.v-icon__svg $dropdown
-          button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="next-month"][aria-label="Mois suivant"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
-              i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                svg.v-icon__svg $next
-        div.v-spacer
-        div.v-date-picker-controls__year
-          button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="prev-year"][aria-label="Année précédente"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
-              i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                svg.v-icon__svg $prev
-          button.v-btn.v-theme--BLUE_THEME.v-btn--density-default.v-btn--rounded.v-btn--size-default.v-btn--variant-text.v-date-picker-controls__only-year-btn[type="button"][data-testid="year-btn"][aria-label="Sélectionner une année"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator] 2026
-            span.v-btn__append
-              i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                svg.v-icon__svg $dropdown
-          button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-comfortable.v-btn--size-default.v-btn--variant-text[type="button"][data-testid="next-year"][aria-label="Année suivante"]
-            span.v-btn__overlay
-            span.v-btn__underlay
-            span.v-btn__content[data-no-activator]
-              i.v-icon.notranslate.v-theme--BLUE_THEME.v-icon--size-default[aria-hidden="true"]
-                svg.v-icon__svg $next
+            div.app-calendar-header__content Entrer une date
+    div.app-picker__body
+      div.kit-calendar-controls.kit-calendar-controls--variant-docked
+        div.kit-calendar-controls__month
+          button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="prev-month"][aria-label="Mois précédent"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
+              i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                svg.app-icon__svg $prev
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-month-btn[type="button"][data-testid="month-btn"][aria-label="Sélectionner un mois"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator] déc.
+            span.app-button__append
+              i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                svg.app-icon__svg $dropdown
+          button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="next-month"][aria-label="Mois suivant"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
+              i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                svg.app-icon__svg $next
+        div.app-spacer
+        div.kit-calendar-controls__year
+          button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="prev-year"][aria-label="Année précédente"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
+              i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                svg.app-icon__svg $prev
+          button.app-button.app-theme--BLUE_THEME.app-button--density-default.app-button--rounded.app-button--size-default.app-button--variant-text.kit-calendar-controls__only-year-btn[type="button"][data-testid="year-btn"][aria-label="Sélectionner une année"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator] 2026
+            span.app-button__append
+              i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                svg.app-icon__svg $dropdown
+          button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-comfortable.app-button--size-default.app-button--variant-text[type="button"][data-testid="next-year"][aria-label="Année suivante"]
+            span.app-button__overlay
+            span.app-button__underlay
+            span.app-button__content[data-no-activator]
+              i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
+                svg.app-icon__svg $next
       transition-stub[name="fade-transition"][appear="false"][persisted="false"][css="true"]
-        div.v-date-picker-month[style="--v-date-picker-days-in-week: 7;"]
+        div.kit-calendar-days[style="--app-calendar-days-in-week: 7;"]
           transition-stub[name="picker-transition"][appear="false"][persisted="false"][css="true"]
-            div.v-date-picker-month__days
-              div.v-date-picker-month__day.v-date-picker-month__weekday L
-              div.v-date-picker-month__day.v-date-picker-month__weekday M
-              div.v-date-picker-month__day.v-date-picker-month__weekday M
-              div.v-date-picker-month__day.v-date-picker-month__weekday J
-              div.v-date-picker-month__day.v-date-picker-month__weekday V
-              div.v-date-picker-month__day.v-date-picker-month__weekday S
-              div.v-date-picker-month__day.v-date-picker-month__weekday D
-              div.v-date-picker-month__day.v-date-picker-month__day--adjacent.v-date-picker-month__day--hide-adjacent.v-date-picker-month__day--week-start[data-v-date="2026-11-30"]
-              div.v-date-picker-month__day[data-v-date="2026-12-01"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="mardi, 1 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 1
-              div.v-date-picker-month__day[data-v-date="2026-12-02"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="mercredi, 2 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 2
-              div.v-date-picker-month__day[data-v-date="2026-12-03"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="jeudi, 3 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 3
-              div.v-date-picker-month__day[data-v-date="2026-12-04"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="vendredi, 4 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 4
-              div.v-date-picker-month__day[data-v-date="2026-12-05"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="samedi, 5 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 5
-              div.v-date-picker-month__day.v-date-picker-month__day--week-end[data-v-date="2026-12-06"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="dimanche, 6 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 6
-              div.v-date-picker-month__day.v-date-picker-month__day--week-start[data-v-date="2026-12-07"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="lundi, 7 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 7
-              div.v-date-picker-month__day[data-v-date="2026-12-08"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="mardi, 8 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 8
-              div.v-date-picker-month__day[data-v-date="2026-12-09"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="mercredi, 9 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 9
-              div.v-date-picker-month__day[data-v-date="2026-12-10"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="jeudi, 10 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 10
-              div.v-date-picker-month__day[data-v-date="2026-12-11"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="vendredi, 11 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 11
-              div.v-date-picker-month__day[data-v-date="2026-12-12"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="samedi, 12 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 12
-              div.v-date-picker-month__day.v-date-picker-month__day--week-end[data-v-date="2026-12-13"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="dimanche, 13 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 13
-              div.v-date-picker-month__day.v-date-picker-month__day--week-start[data-v-date="2026-12-14"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="lundi, 14 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 14
-              div.v-date-picker-month__day[data-v-date="2026-12-15"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="mardi, 15 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 15
-              div.v-date-picker-month__day[data-v-date="2026-12-16"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="mercredi, 16 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 16
-              div.v-date-picker-month__day[data-v-date="2026-12-17"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="jeudi, 17 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 17
-              div.v-date-picker-month__day[data-v-date="2026-12-18"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="vendredi, 18 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 18
-              div.v-date-picker-month__day[data-v-date="2026-12-19"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="samedi, 19 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 19
-              div.v-date-picker-month__day.v-date-picker-month__day--week-end[data-v-date="2026-12-20"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="dimanche, 20 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 20
-              div.v-date-picker-month__day.v-date-picker-month__day--week-start[data-v-date="2026-12-21"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="lundi, 21 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 21
-              div.v-date-picker-month__day[data-v-date="2026-12-22"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.text-primary.v-btn--density-default.v-btn--size-default.v-btn--variant-outlined.v-date-picker-month__day-btn[type="button"][aria-label="Aujourd'hui, mardi, 22 décembre 2026"][aria-current="date"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 22
-              div.v-date-picker-month__day[data-v-date="2026-12-23"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="mercredi, 23 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 23
-              div.v-date-picker-month__day[data-v-date="2026-12-24"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="jeudi, 24 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 24
-              div.v-date-picker-month__day[data-v-date="2026-12-25"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="vendredi, 25 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 25
-              div.v-date-picker-month__day[data-v-date="2026-12-26"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="samedi, 26 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 26
-              div.v-date-picker-month__day.v-date-picker-month__day--week-end[data-v-date="2026-12-27"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="dimanche, 27 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 27
-              div.v-date-picker-month__day.v-date-picker-month__day--week-start[data-v-date="2026-12-28"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="lundi, 28 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 28
-              div.v-date-picker-month__day[data-v-date="2026-12-29"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="mardi, 29 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 29
-              div.v-date-picker-month__day[data-v-date="2026-12-30"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="mercredi, 30 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 30
-              div.v-date-picker-month__day[data-v-date="2026-12-31"]
-                button.v-btn.v-btn--icon.v-theme--BLUE_THEME.v-btn--density-default.v-btn--size-default.v-btn--variant-text.v-date-picker-month__day-btn[type="button"][aria-label="jeudi, 31 décembre 2026"]
-                  span.v-btn__overlay
-                  span.v-btn__underlay
-                  span.v-btn__content[data-no-activator] 31
-              div.v-date-picker-month__day.v-date-picker-month__day--adjacent.v-date-picker-month__day--hide-adjacent[data-v-date="2027-01-01"]
-              div.v-date-picker-month__day.v-date-picker-month__day--adjacent.v-date-picker-month__day--hide-adjacent[data-v-date="2027-01-02"]
-              div.v-date-picker-month__day.v-date-picker-month__day--adjacent.v-date-picker-month__day--hide-adjacent.v-date-picker-month__day--week-end[data-v-date="2027-01-03"]
-              div.v-date-picker-month__day.v-date-picker-month__day--adjacent.v-date-picker-month__day--hide-adjacent.v-date-picker-month__day--week-start[data-v-date="2027-01-04"]
-              div.v-date-picker-month__day.v-date-picker-month__day--adjacent.v-date-picker-month__day--hide-adjacent[data-v-date="2027-01-05"]
-              div.v-date-picker-month__day.v-date-picker-month__day--adjacent.v-date-picker-month__day--hide-adjacent[data-v-date="2027-01-06"]
-              div.v-date-picker-month__day.v-date-picker-month__day--adjacent.v-date-picker-month__day--hide-adjacent[data-v-date="2027-01-07"]
-              div.v-date-picker-month__day.v-date-picker-month__day--adjacent.v-date-picker-month__day--hide-adjacent[data-v-date="2027-01-08"]
-              div.v-date-picker-month__day.v-date-picker-month__day--adjacent.v-date-picker-month__day--hide-adjacent[data-v-date="2027-01-09"]
-              div.v-date-picker-month__day.v-date-picker-month__day--adjacent.v-date-picker-month__day--hide-adjacent.v-date-picker-month__day--week-end[data-v-date="2027-01-10"]"
+            div.kit-calendar-days__days
+              div.kit-calendar-days__day.kit-calendar-days__weekday L
+              div.kit-calendar-days__day.kit-calendar-days__weekday M
+              div.kit-calendar-days__day.kit-calendar-days__weekday M
+              div.kit-calendar-days__day.kit-calendar-days__weekday J
+              div.kit-calendar-days__day.kit-calendar-days__weekday V
+              div.kit-calendar-days__day.kit-calendar-days__weekday S
+              div.kit-calendar-days__day.kit-calendar-days__weekday D
+              div.kit-calendar-days__day.kit-calendar-days__day--adjacent.kit-calendar-days__day--hide-adjacent.kit-calendar-days__day--week-start[data-v-date="2026-11-30"]
+              div.kit-calendar-days__day[data-v-date="2026-12-01"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="mardi, 1 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 1
+              div.kit-calendar-days__day[data-v-date="2026-12-02"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="mercredi, 2 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 2
+              div.kit-calendar-days__day[data-v-date="2026-12-03"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="jeudi, 3 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 3
+              div.kit-calendar-days__day[data-v-date="2026-12-04"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="vendredi, 4 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 4
+              div.kit-calendar-days__day[data-v-date="2026-12-05"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="samedi, 5 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 5
+              div.kit-calendar-days__day.kit-calendar-days__day--week-end[data-v-date="2026-12-06"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="dimanche, 6 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 6
+              div.kit-calendar-days__day.kit-calendar-days__day--week-start[data-v-date="2026-12-07"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="lundi, 7 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 7
+              div.kit-calendar-days__day[data-v-date="2026-12-08"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="mardi, 8 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 8
+              div.kit-calendar-days__day[data-v-date="2026-12-09"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="mercredi, 9 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 9
+              div.kit-calendar-days__day[data-v-date="2026-12-10"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="jeudi, 10 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 10
+              div.kit-calendar-days__day[data-v-date="2026-12-11"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="vendredi, 11 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 11
+              div.kit-calendar-days__day[data-v-date="2026-12-12"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="samedi, 12 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 12
+              div.kit-calendar-days__day.kit-calendar-days__day--week-end[data-v-date="2026-12-13"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="dimanche, 13 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 13
+              div.kit-calendar-days__day.kit-calendar-days__day--week-start[data-v-date="2026-12-14"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="lundi, 14 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 14
+              div.kit-calendar-days__day[data-v-date="2026-12-15"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="mardi, 15 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 15
+              div.kit-calendar-days__day[data-v-date="2026-12-16"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="mercredi, 16 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 16
+              div.kit-calendar-days__day[data-v-date="2026-12-17"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="jeudi, 17 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 17
+              div.kit-calendar-days__day[data-v-date="2026-12-18"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="vendredi, 18 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 18
+              div.kit-calendar-days__day[data-v-date="2026-12-19"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="samedi, 19 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 19
+              div.kit-calendar-days__day.kit-calendar-days__day--week-end[data-v-date="2026-12-20"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="dimanche, 20 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 20
+              div.kit-calendar-days__day.kit-calendar-days__day--week-start[data-v-date="2026-12-21"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="lundi, 21 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 21
+              div.kit-calendar-days__day[data-v-date="2026-12-22"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.text-primary.app-button--density-default.app-button--size-default.app-button--variant-outlined.kit-calendar-days__day-btn[type="button"][aria-label="Aujourd'hui, mardi, 22 décembre 2026"][aria-current="date"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 22
+              div.kit-calendar-days__day[data-v-date="2026-12-23"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="mercredi, 23 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 23
+              div.kit-calendar-days__day[data-v-date="2026-12-24"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="jeudi, 24 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 24
+              div.kit-calendar-days__day[data-v-date="2026-12-25"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="vendredi, 25 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 25
+              div.kit-calendar-days__day[data-v-date="2026-12-26"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="samedi, 26 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 26
+              div.kit-calendar-days__day.kit-calendar-days__day--week-end[data-v-date="2026-12-27"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="dimanche, 27 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 27
+              div.kit-calendar-days__day.kit-calendar-days__day--week-start[data-v-date="2026-12-28"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="lundi, 28 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 28
+              div.kit-calendar-days__day[data-v-date="2026-12-29"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="mardi, 29 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 29
+              div.kit-calendar-days__day[data-v-date="2026-12-30"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="mercredi, 30 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 30
+              div.kit-calendar-days__day[data-v-date="2026-12-31"]
+                button.app-button.app-button--icon.app-theme--BLUE_THEME.app-button--density-default.app-button--size-default.app-button--variant-text.kit-calendar-days__day-btn[type="button"][aria-label="jeudi, 31 décembre 2026"]
+                  span.app-button__overlay
+                  span.app-button__underlay
+                  span.app-button__content[data-no-activator] 31
+              div.kit-calendar-days__day.kit-calendar-days__day--adjacent.kit-calendar-days__day--hide-adjacent[data-v-date="2027-01-01"]
+              div.kit-calendar-days__day.kit-calendar-days__day--adjacent.kit-calendar-days__day--hide-adjacent[data-v-date="2027-01-02"]
+              div.kit-calendar-days__day.kit-calendar-days__day--adjacent.kit-calendar-days__day--hide-adjacent.kit-calendar-days__day--week-end[data-v-date="2027-01-03"]
+              div.kit-calendar-days__day.kit-calendar-days__day--adjacent.kit-calendar-days__day--hide-adjacent.kit-calendar-days__day--week-start[data-v-date="2027-01-04"]
+              div.kit-calendar-days__day.kit-calendar-days__day--adjacent.kit-calendar-days__day--hide-adjacent[data-v-date="2027-01-05"]
+              div.kit-calendar-days__day.kit-calendar-days__day--adjacent.kit-calendar-days__day--hide-adjacent[data-v-date="2027-01-06"]
+              div.kit-calendar-days__day.kit-calendar-days__day--adjacent.kit-calendar-days__day--hide-adjacent[data-v-date="2027-01-07"]
+              div.kit-calendar-days__day.kit-calendar-days__day--adjacent.kit-calendar-days__day--hide-adjacent[data-v-date="2027-01-08"]
+              div.kit-calendar-days__day.kit-calendar-days__day--adjacent.kit-calendar-days__day--hide-adjacent[data-v-date="2027-01-09"]
+              div.kit-calendar-days__day.kit-calendar-days__day--adjacent.kit-calendar-days__day--hide-adjacent.kit-calendar-days__day--week-end[data-v-date="2027-01-10"]"
 `;
 
 exports[`calendrier maison > tous les mois de 2024 à 2027 1`] = `

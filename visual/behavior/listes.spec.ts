@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 import { benchOutput, benchStage, expect, openBench, scrollLikeApp, settle, test } from '../support/bench';
 
 /**
- * Caractérisation du comportement ACTUEL des listes (v-select, v-autocomplete, AppSelect, AppDropdownFilter,
+ * Caractérisation du comportement des listes (AppSelectField, AppAutocomplete, AppSelect, AppDropdownFilter,
  * AppChoiceList, AppBoardSearch) : clavier, souris, focus, ARIA, valeurs et événements émis.
  * Ces tests décrivent ce qui se passe aujourd'hui, même quand c'est étrange ; la version maison devra les passer tels quels.
  */
@@ -29,7 +29,7 @@ async function clickAside(page: Page): Promise<void> {
 
 /**
  * Clic de souris au centre d'un élément, sans les attentes d'action de Playwright : un champ désactivé
- * (`.v-field--disabled`) ignore la souris (`pointer-events: none`), le clic tombe sur ce qu'il recouvre.
+ * (`.kit-field--disabled`) ignore la souris (`pointer-events: none`), le clic tombe sur ce qu'il recouvre.
  */
 async function clickCenter(page: Page, target: Locator): Promise<void> {
     const box = await target.boundingBox();
@@ -38,10 +38,10 @@ async function clickCenter(page: Page, target: Locator): Promise<void> {
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 }
 
-const vSelectMenu = (page: Page) => page.locator('.v-select__content');
-const vAutocompleteMenu = (page: Page) => page.locator('.v-autocomplete__content');
+const vSelectMenu = (page: Page) => page.locator('.app-select-field__content');
+const vAutocompleteMenu = (page: Page) => page.locator('.app-autocomplete__content');
 const appSelectMenu = (page: Page) => page.locator('.app-select-menu');
-const dropdownMenu = (page: Page) => page.locator('.v-overlay__content:has(.app-dropdown-filter)');
+const dropdownMenu = (page: Page) => page.locator('.app-overlay__content:has(.app-dropdown-filter)');
 
 async function activeOption(input: Locator): Promise<string> {
     const id = await input.getAttribute('aria-activedescendant');
@@ -50,8 +50,8 @@ async function activeOption(input: Locator): Promise<string> {
 }
 
 /**
- * Champ d'un v-select / v-autocomplete, par son nom accessible : le rôle combobox est aussi posé (sans nom) sur le
- * cadre `.v-field`, `getByRole('combobox')` seul en trouve deux.
+ * Champ d'un AppSelectField / AppAutocomplete, par son nom accessible : le rôle combobox est aussi posé (sans nom) sur le
+ * cadre `.kit-field`, `getByRole('combobox')` seul en trouve deux.
  */
 function vField(page: Page, id: string, name: string): Locator {
     return benchStage(page, id).getByRole('combobox', { name, exact: true });
@@ -63,7 +63,7 @@ async function focusedElement(page: Page): Promise<string> {
         const el = document.activeElement as HTMLElement | null;
         if (!el || el === document.body) return 'body';
         const label = el.getAttribute('aria-label') || (el as HTMLInputElement).labels?.[0]?.textContent || el.textContent || '';
-        const where = el.closest('[data-bench]')?.getAttribute('data-bench') ?? (el.closest('.v-overlay') ? 'surcouche' : 'page');
+        const where = el.closest('[data-bench]')?.getAttribute('data-bench') ?? (el.closest('.app-overlay') ? 'surcouche' : 'page');
         return `${el.tagName.toLowerCase()} « ${label.replace(/\s+/g, ' ').trim().slice(0, 40)} » (${where})`;
     });
 }
@@ -73,7 +73,7 @@ test.beforeEach(async ({ page }) => {
     await scrollLikeApp(page);
 });
 
-test.describe('v-select simple (impôts)', () => {
+test.describe('AppSelectField simple (impôts)', () => {
     test('au repos : combobox nommée par son libellé, fermée, liste absente', async ({ page }) => {
         const input = vField(page, 'v-select--libelle-vide', 'Paiement à rapprocher');
         await expect(input).toHaveAttribute('aria-expanded', 'false');
@@ -83,11 +83,11 @@ test.describe('v-select simple (impôts)', () => {
         await expect(vSelectMenu(page)).toHaveCount(0);
     });
 
-    test('ARIA : rôle combobox en double, sur le cadre .v-field (sans nom) et sur le champ, mêmes aria-controls', async ({ page }) => {
+    test('ARIA : rôle combobox en double, sur le cadre .kit-field (sans nom) et sur le champ, mêmes aria-controls', async ({ page }) => {
         const stage = benchStage(page, 'v-select--libelle-vide');
         const comboboxes = stage.getByRole('combobox');
         await expect(comboboxes).toHaveCount(2);
-        const frame = stage.locator('.v-field[role="combobox"]');
+        const frame = stage.locator('.kit-field[role="combobox"]');
         const input = vField(page, 'v-select--libelle-vide', 'Paiement à rapprocher');
         await expect(frame).toHaveAttribute('aria-haspopup', 'listbox');
         await expect(frame).toHaveAttribute('aria-expanded', 'false');
@@ -95,7 +95,7 @@ test.describe('v-select simple (impôts)', () => {
         await expect(input).toHaveJSProperty('tagName', 'INPUT');
         await expect(input).toHaveAttribute('inputmode', 'none');
         expect(await frame.getAttribute('aria-controls')).toBe(await input.getAttribute('aria-controls'));
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(frame).toHaveAttribute('aria-expanded', 'true');
         await expect(input).toHaveAttribute('aria-expanded', 'true');
         await expect(input).not.toHaveAttribute('aria-activedescendant', /.*/);
@@ -105,7 +105,7 @@ test.describe('v-select simple (impôts)', () => {
         const id = 'v-select--libelle-vide';
         const stage = benchStage(page, id);
         const input = vField(page, id, 'Paiement à rapprocher');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(input).toHaveAttribute('aria-expanded', 'true');
         await expect(page.locator(`[id="${await input.getAttribute('aria-controls')}"]`)).toHaveCount(1);
         const options = vSelectMenu(page).getByRole('listbox').getByRole('option');
@@ -180,7 +180,7 @@ test.describe('v-select simple (impôts)', () => {
         const id = 'v-select--libelle-valeur';
         const stage = benchStage(page, id);
         const input = vField(page, id, 'Paiement à rapprocher');
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         const selected = vSelectMenu(page).getByRole('option', { selected: true });
         await expect(selected).toHaveText('Acompte ICC · 28.02.2026 · CHF 2’400.00');
         await expect(selected).toBeFocused();
@@ -207,7 +207,7 @@ test.describe('v-select simple (impôts)', () => {
     test('clic à côté : ferme sans choisir', async ({ page }) => {
         const id = 'v-select--libelle-valeur';
         const stage = benchStage(page, id);
-        await stage.locator('.v-field').click();
+        await stage.locator('.kit-field').click();
         await expect(vSelectMenu(page)).toBeVisible();
         await clickAside(page);
         await expect(vSelectMenu(page)).toHaveCount(0);
@@ -252,11 +252,11 @@ test.describe('v-select simple (impôts)', () => {
     });
 });
 
-test.describe('v-select multiple à puces', () => {
+test.describe('AppSelectField multiple à puces', () => {
     test('liste multiple : aria-multiselectable, cases, la liste reste ouverte, un second clic retire', async ({ page }) => {
         const id = 'v-select--puces-une';
         const stage = benchStage(page, id);
-        await stage.locator('.v-select__menu-icon').click();
+        await stage.locator('.app-select-field__menu-icon').click();
         const listbox = vSelectMenu(page).getByRole('listbox');
         await expect(listbox).toHaveAttribute('aria-multiselectable', 'true');
         const options = listbox.getByRole('option');
@@ -264,9 +264,9 @@ test.describe('v-select multiple à puces', () => {
         await expect(listbox.getByRole('option', { selected: true })).toHaveText(['Compte courant']);
         await options.nth(1).click();
         await expect(listbox).toBeVisible();
-        await expect(stage.locator('.v-chip')).toHaveText(['Compte courant', 'Compte épargne']);
+        await expect(stage.locator('.kit-chip')).toHaveText(['Compte courant', 'Compte épargne']);
         await options.nth(0).click();
-        await expect(stage.locator('.v-chip')).toHaveText(['Compte épargne']);
+        await expect(stage.locator('.kit-chip')).toHaveText(['Compte épargne']);
         expect(await output(page, id)).toEqual({
             valeur: ['cpt-epargne'],
             evenements: ['update:modelValue ["cpt-courant","cpt-epargne"]', 'update:modelValue ["cpt-epargne"]']
@@ -278,7 +278,7 @@ test.describe('v-select multiple à puces', () => {
     test('clic sur une puce : la liste ne s’ouvre pas (la puce arrête l’appui)', async ({ page }) => {
         const id = 'v-select--puces-une';
         const stage = benchStage(page, id);
-        await stage.locator('.v-chip__content').click();
+        await stage.locator('.kit-chip__content').click();
         await expect(vSelectMenu(page)).toHaveCount(0);
         await expect(vField(page, id, 'Comptes')).toHaveAttribute('aria-expanded', 'false');
         expect(await output(page, id)).toEqual({ valeur: ['cpt-courant'], evenements: [] });
@@ -290,7 +290,7 @@ test.describe('v-select multiple à puces', () => {
         const closes = stage.getByRole('button', { name: 'Fermer' });
         await expect(closes).toHaveCount(4);
         await closes.nth(2).click();
-        await expect(stage.locator('.v-chip')).toHaveText(['Compte courant', 'Compte épargne', 'Pilier 3a']);
+        await expect(stage.locator('.kit-chip')).toHaveText(['Compte courant', 'Compte épargne', 'Pilier 3a']);
         await expect(vField(page, id, 'Comptes')).toHaveAttribute('aria-expanded', 'false');
         expect(await output(page, id)).toEqual({
             valeur: ['cpt-courant', 'cpt-epargne', 'cpt-3a'],
@@ -303,7 +303,7 @@ test.describe('v-select multiple à puces', () => {
         const stage = benchStage(page, id);
         await stage.getByRole('button', { name: 'Fermer' }).first().focus();
         await page.keyboard.press('Enter');
-        await expect(stage.locator('.v-chip')).toHaveText(['Compte épargne', 'Compte joint', 'Pilier 3a']);
+        await expect(stage.locator('.kit-chip')).toHaveText(['Compte épargne', 'Compte joint', 'Pilier 3a']);
         expect((await output(page, id)).valeur).toEqual(['cpt-epargne', 'cpt-joint', 'cpt-3a']);
     });
 
@@ -312,7 +312,7 @@ test.describe('v-select multiple à puces', () => {
         const stage = benchStage(page, id);
         await expect(vField(page, id, 'Comptes')).toBeDisabled();
         await expect(stage.getByRole('button', { name: 'Fermer' })).toHaveCount(0);
-        const field = stage.locator('.v-field');
+        const field = stage.locator('.kit-field');
         await expect(field).toHaveCSS('pointer-events', 'none');
         await clickCenter(page, field);
         await expect(vSelectMenu(page)).toHaveCount(0);
@@ -326,12 +326,12 @@ test.describe('v-select multiple à puces', () => {
     });
 });
 
-test.describe('v-autocomplete (pays)', () => {
+test.describe('AppAutocomplete (pays)', () => {
     test('ARIA : combobox nommée par le <label for>, aria-expanded suit la liste, sans aria-activedescendant', async ({ page }) => {
         const input = vField(page, 'v-autocomplete--valeur', 'Pays');
         // Au repos, le pays choisi est un texte à côté d'un champ vide ; il passe dans le champ à l'ouverture.
         await expect(input).toHaveValue('');
-        await expect(benchStage(page, 'v-autocomplete--valeur').locator('.v-autocomplete__selection')).toHaveText('Suisse');
+        await expect(benchStage(page, 'v-autocomplete--valeur').locator('.app-autocomplete__selection')).toHaveText('Suisse');
         await expect(input).toHaveAttribute('aria-expanded', 'false');
         // aria-labelledby vise le libellé interne du champ, absent sans prop `label` : le nom vient du <label for>.
         await expect(input).toHaveAttribute('aria-labelledby', 'listes-country-valeur-label');
@@ -356,7 +356,7 @@ test.describe('v-autocomplete (pays)', () => {
         await expect(input).toHaveAttribute('aria-expanded', 'true');
         const options = vAutocompleteMenu(page).getByRole('option');
         await expect(options).toHaveText(['Suède', 'Suisse']);
-        await expect(options.first()).toHaveClass(/v-list-item--active/);
+        await expect(options.first()).toHaveClass(/app-list-item--active/);
         await page.keyboard.press('Enter');
         await expect(input).toHaveAttribute('aria-expanded', 'false');
         await expect(input).toHaveValue('Suède');
@@ -438,7 +438,7 @@ test.describe('v-autocomplete (pays)', () => {
         await expect(benchStage(page, 'v-autocomplete--chargement').getByRole('progressbar')).toHaveCount(1);
         const disabled = benchStage(page, 'v-autocomplete--desactive');
         await expect(vField(page, 'v-autocomplete--desactive', 'Pays')).toBeDisabled();
-        const field = disabled.locator('.v-field');
+        const field = disabled.locator('.kit-field');
         await expect(field).toHaveCSS('pointer-events', 'none');
         await clickCenter(page, field);
         await expect(vAutocompleteMenu(page)).toHaveCount(0);
@@ -769,7 +769,7 @@ test.describe('AppDropdownFilter', () => {
         await expect(trigger).toHaveAttribute('aria-expanded', 'true');
         const menu = dropdownMenu(page);
         await expect(menu).toBeVisible();
-        await expect(page.locator('.v-overlay__scrim')).toBeVisible();
+        await expect(page.locator('.app-overlay__scrim')).toBeVisible();
         await expect(menu.getByRole('combobox')).toHaveCount(2);
         await expect(menu.getByRole('button', { name: 'Réinitialiser' })).toBeDisabled();
         await expect(page.locator(`[id="${await trigger.getAttribute('aria-controls')}"]`)).toHaveCount(1);
@@ -783,7 +783,7 @@ test.describe('AppDropdownFilter', () => {
     test('menu ouvert : aria-owns rattache le menu au bouton, dont le nom accessible reprend alors tout le contenu', async ({ page }) => {
         const trigger = benchStage(page, 'app-dropdown-filter--compteur').getByRole('button');
         const menuId = await trigger.getAttribute('aria-controls');
-        expect(menuId).toMatch(/^v-menu-/);
+        expect(menuId).toMatch(/^app-menu-/);
         await expect(trigger).toHaveAttribute('aria-owns', menuId ?? '');
         await trigger.click();
         await expect(dropdownMenu(page)).toBeVisible();
@@ -855,7 +855,7 @@ test.describe('AppDropdownFilter', () => {
         const menu = dropdownMenu(page);
         await expect(menu).toBeVisible();
         await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-        // VMenu tente de donner le focus deux setTimeout plus tard, pendant que la transition d'ouverture masque encore
+        // AppMenu tente de donner le focus deux setTimeout plus tard, pendant que la transition d'ouverture masque encore
         // le contenu (visibility: hidden, deux images) : la tentative se perd en général, le focus reste sur le bouton.
         // Une seconde flèche, menu affiché, le donne au premier élément (sans effet si la première tentative a abouti).
         await page.keyboard.press('ArrowDown');
@@ -1355,7 +1355,7 @@ async function expectBackLeavesPage(page: Page, overlay: Locator): Promise<void>
     await expect(page.getByRole('heading', { level: 1, name: 'Banc visuel', exact: true })).toBeVisible();
     expect(new URL(page.url()).pathname).toBe('/banc-visuel');
     await expect(overlay).toHaveCount(0);
-    await expect(page.locator('.v-overlay--active')).toHaveCount(0);
+    await expect(page.locator('.app-overlay--active')).toHaveCount(0);
     await expect(page.locator('[data-bench]')).toHaveCount(0);
 }
 
@@ -1364,8 +1364,8 @@ test.describe('Retour arrière avec une liste ouverte', () => {
         await openFromIndex(page);
     });
 
-    test('v-select ouvert : le retour arrière quitte la page (la liste n’est pas seulement fermée) @mobile', async ({ page }) => {
-        await benchStage(page, 'v-select--puces-vide').locator('.v-select__menu-icon').click();
+    test('AppSelectField ouvert : le retour arrière quitte la page (la liste n’est pas seulement fermée) @mobile', async ({ page }) => {
+        await benchStage(page, 'v-select--puces-vide').locator('.app-select-field__menu-icon').click();
         await expectBackLeavesPage(page, vSelectMenu(page));
     });
 
@@ -1385,17 +1385,17 @@ test.describe('Retour arrière avec une liste ouverte', () => {
         await expectBackLeavesPage(page, page.locator('.su-search-pop'));
     });
 
-    test('v-select ouvert dans une modale : le retour arrière quitte la page, modale comprise @mobile', async ({ page }) => {
+    test('AppSelectField ouvert dans une modale : le retour arrière quitte la page, modale comprise @mobile', async ({ page }) => {
         await benchStage(page, 'modale--listes').getByRole('button').click();
         const dialog = page.getByRole('dialog', { name: 'Nouveau contrat' });
         await expect(dialog).toBeVisible();
-        await dialog.locator('.v-select__menu-icon').click();
+        await dialog.locator('.app-select-field__menu-icon').click();
         await expect(vSelectMenu(page)).toBeVisible();
         await expectBackLeavesPage(page, dialog);
     });
 });
 
-/* ── Listes dans une vraie modale (AppModalBase → v-dialog) ────────────────────────────────────────────────────── */
+/* ── Listes dans une vraie modale (AppModalBase → AppDialog) ────────────────────────────────────────────────────── */
 
 async function openListsModal(page: Page): Promise<Locator> {
     await benchStage(page, 'modale--listes').getByRole('button').click();
@@ -1406,15 +1406,15 @@ async function openListsModal(page: Page): Promise<Locator> {
 }
 
 async function zIndex(locator: Locator): Promise<number> {
-    return Number(await locator.evaluate((el) => getComputedStyle(el.closest('.v-overlay') ?? el).zIndex));
+    return Number(await locator.evaluate((el) => getComputedStyle(el.closest('.app-overlay') ?? el).zIndex));
 }
 
 test.describe('Listes dans une vraie modale (AppModalBase)', () => {
-    test('v-select multiple : liste au-dessus de la modale (z-index), focus sur l’option choisie, Échap ferme la liste seule @mobile', async ({
+    test('AppSelectField multiple : liste au-dessus de la modale (z-index), focus sur l’option choisie, Échap ferme la liste seule @mobile', async ({
         page
     }) => {
         const dialog = await openListsModal(page);
-        await dialog.locator('.v-select__menu-icon').click();
+        await dialog.locator('.app-select-field__menu-icon').click();
         const menu = vSelectMenu(page);
         await expect(menu.getByRole('option')).toHaveCount(5);
         expect(await zIndex(menu)).toBeGreaterThan(await zIndex(dialog));
@@ -1431,20 +1431,20 @@ test.describe('Listes dans une vraie modale (AppModalBase)', () => {
         });
     });
 
-    test('v-select : clic dans la modale hors de la liste ferme la liste seule, focus sur la modale @mobile', async ({ page }) => {
+    test('AppSelectField : clic dans la modale hors de la liste ferme la liste seule, focus sur la modale @mobile', async ({ page }) => {
         const dialog = await openListsModal(page);
-        await dialog.locator('.v-select__menu-icon').click();
+        await dialog.locator('.app-select-field__menu-icon').click();
         await expect(vSelectMenu(page).getByRole('option')).toHaveCount(5);
         await dialog.getByRole('heading', { name: 'Nouveau contrat' }).click();
         await expect(vSelectMenu(page)).toHaveCount(0);
         await expect(dialog).toBeVisible();
-        await expect(page.locator('.v-overlay--active')).toHaveCount(1);
+        await expect(page.locator('.app-overlay--active')).toHaveCount(1);
         expect(await focusedElement(page)).toMatch(/^div « Nouveau contrat/);
     });
 
-    test('v-select : Tab dans la liste ouverte passe au champ suivant de la modale, la liste reste ouverte', async ({ page }) => {
+    test('AppSelectField : Tab dans la liste ouverte passe au champ suivant de la modale, la liste reste ouverte', async ({ page }) => {
         const dialog = await openListsModal(page);
-        await dialog.locator('.v-select__menu-icon').click();
+        await dialog.locator('.app-select-field__menu-icon').click();
         const menu = vSelectMenu(page);
         await expect(menu.getByRole('option', { name: /^Loyer/ })).toBeFocused();
         await page.keyboard.press('Tab');
@@ -1487,7 +1487,7 @@ test.describe('Listes dans une vraie modale (AppModalBase)', () => {
         expect((await output(page, 'modale--listes')).evenements).toEqual(['modale:update:modelValue true']);
     });
 
-    test('v-autocomplete : liste au-dessus de la modale, Échap ferme la liste seule, focus gardé @mobile', async ({ page }) => {
+    test('AppAutocomplete : liste au-dessus de la modale, Échap ferme la liste seule, focus gardé @mobile', async ({ page }) => {
         const dialog = await openListsModal(page);
         const input = dialog.getByRole('combobox', { name: 'Pays', exact: true });
         await input.click();

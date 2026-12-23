@@ -91,7 +91,7 @@ async function expectPlacement(cases: PlacementCase[]): Promise<void> {
         placed.map(({ contentStyles }) =>
             Object.entries(contentStyles.value)
                 .filter(([, value]) => value !== undefined && value !== '')
-                .map(([name, value]) => `${name.replace('--v-overlay-anchor-origin', 'ancre')}: ${value}`)
+                .map(([name, value]) => `${name.replace('--app-overlay-anchor-origin', 'ancre')}: ${value}`)
                 .join('; ')
         );
     await nextTick();
@@ -142,8 +142,8 @@ describe('placement des surcouches', () => {
     });
 
     it('après défilement de la page bloquée', async () => {
-        document.documentElement.style.setProperty('--v-body-scroll-x', '-20px');
-        document.documentElement.style.setProperty('--v-body-scroll-y', '-300px');
+        document.documentElement.style.setProperty('--app-body-scroll-x', '-20px');
+        document.documentElement.style.setProperty('--app-body-scroll-y', '-300px');
         try {
             await expectPlacement(everywhere({ location: 'bottom end', offset: 4 }));
         } finally {

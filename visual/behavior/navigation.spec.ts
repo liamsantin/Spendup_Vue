@@ -1,6 +1,6 @@
 /**
- * Caractérisation du comportement de la famille navigation : v-tabs / v-tab dans AppBaseTabs,
- * v-window, AppTabsShell, v-navigation-drawer. Section : src/views/dev/visual-bench/sections/NavigationBench.vue.
+ * Caractérisation du comportement de la famille navigation : AppBaseTabs / KitTab dans AppBaseTabs,
+ * AppWindow, AppTabsShell, AppNavigationDrawer. Section : src/views/dev/visual-bench/sections/NavigationBench.vue.
  */
 import type { Locator, Page } from '@playwright/test';
 import { benchOutput, benchStage, expect, openBench, test } from '../support/bench';
@@ -29,7 +29,7 @@ test.describe('Comportement — navigation', () => {
         await openBench(page, SECTION);
     });
 
-    test('v-tabs : rôles tablist / tab, aria-selected, onglet désactivé, aucun tabpanel ni aria-controls', async ({ page }) => {
+    test('AppBaseTabs : rôles tablist / tab, aria-selected, onglet désactivé, aucun tabpanel ni aria-controls', async ({ page }) => {
         for (const id of ['app-base-tabs--pilled', 'app-base-tabs--basic']) {
             const stage = benchStage(page, id);
             await expect(stage.getByRole('tablist')).toHaveCount(1);
@@ -42,13 +42,15 @@ test.describe('Comportement — navigation', () => {
             await expect(tabs.nth(2)).toHaveAttribute('title', 'Bientôt disponible');
             await expect(tabs.nth(0)).not.toHaveAttribute('aria-controls', /.*/);
             await expect(stage.getByRole('tabpanel')).toHaveCount(0);
-            // Panneaux v-window : seul celui de l'onglet actif est affiché.
+            // Panneaux AppWindow : seul celui de l'onglet actif est affiché.
             await expect(stage.getByText('4 comptes actifs dans 2 banques.')).toBeVisible();
             await expect(stage.getByText('3 invitations en attente de réponse.')).toHaveCount(0);
         }
     });
 
-    test('v-tabs : flèches gauche / droite et Début / Fin déplacent le focus sans sélectionner, Entrée sélectionne', async ({ page }) => {
+    test('AppBaseTabs : flèches gauche / droite et Début / Fin déplacent le focus sans sélectionner, Entrée sélectionne', async ({
+        page
+    }) => {
         const id = 'app-base-tabs--pilled-debordement';
         const stage = benchStage(page, id);
         const tab = (name: string) => stage.getByRole('tab', { name });
@@ -83,7 +85,7 @@ test.describe('Comportement — navigation', () => {
         expect((await etat(page, id)).evenements).toEqual(['update:modelValue transactions', 'update:modelValue budgets']);
     });
 
-    test('v-tabs : les flèches du clavier sautent l’onglet désactivé', async ({ page }) => {
+    test('AppBaseTabs : les flèches du clavier sautent l’onglet désactivé', async ({ page }) => {
         const stage = benchStage(page, 'app-base-tabs--basic');
         await stage.getByRole('tab', { name: /Invitations/ }).focus();
         // Seul « Archives » (désactivé) suit « Invitations » : retour au premier onglet.
@@ -98,7 +100,7 @@ test.describe('Comportement — navigation', () => {
         await expect(stage.getByRole('tab', { name: /Invitations/ })).toBeFocused();
     });
 
-    test('v-tabs : Tab entre dans la liste sur l’onglet actif seulement (roving tabindex)', async ({ page }) => {
+    test('AppBaseTabs : Tab entre dans la liste sur l’onglet actif seulement (roving tabindex)', async ({ page }) => {
         const stage = benchStage(page, 'app-base-tabs--basic');
         const tabs = stage.getByRole('tab');
         await expect(tabs.nth(0)).toHaveAttribute('tabindex', '0');
@@ -111,7 +113,7 @@ test.describe('Comportement — navigation', () => {
         await stage.getByRole('tab', { name: /Invitations/ }).click();
         await expect(stage.getByRole('tab', { name: /Invitations/ })).toHaveAttribute('aria-selected', 'true');
         await expect(stage.getByText('3 invitations en attente de réponse.')).toBeVisible();
-        // Le panneau quitté reste dans le DOM, masqué (v-window-item paresseux puis v-show).
+        // Le panneau quitté reste dans le DOM, masqué (AppWindowItem paresseux puis v-show).
         await expect(stage.getByText('4 comptes actifs dans 2 banques.')).toBeHidden();
         await expect(stage.getByText('4 comptes actifs dans 2 banques.')).toHaveCount(1);
         expect(await etat(page, id)).toEqual({ valeur: 'invitations', evenements: ['update:modelValue invitations'] });
@@ -120,7 +122,7 @@ test.describe('Comportement — navigation', () => {
         await expect(stage.getByRole('tab', { name: /Invitations/ })).toHaveAttribute('aria-selected', 'true');
         expect((await etat(page, id)).evenements).toEqual(['update:modelValue invitations']);
 
-        // Re-cliquer l'onglet actif ne réémet rien (v-tabs est mandatory).
+        // Re-cliquer l'onglet actif ne réémet rien (AppBaseTabs est mandatory).
         await stage.getByRole('tab', { name: /Invitations/ }).click();
         expect((await etat(page, id)).evenements).toEqual(['update:modelValue invitations']);
     });
@@ -173,19 +175,19 @@ test.describe('Comportement — navigation', () => {
     test('flèches intégrées (custom-icons, show-arrows) : défilement des onglets sans sélection', async ({ page }) => {
         const id = 'app-base-tabs--custom-icons';
         const stage = benchStage(page, id);
-        const conteneur = stage.locator('.v-slide-group__container');
-        const next = stage.locator('.v-slide-group__next');
-        const prev = stage.locator('.v-slide-group__prev');
+        const conteneur = stage.locator('.kit-slide-group__container');
+        const next = stage.locator('.kit-slide-group__next');
+        const prev = stage.locator('.kit-slide-group__prev');
         await expect(next).toBeVisible();
-        await expect(prev).toHaveClass(/v-slide-group__prev--disabled/);
+        await expect(prev).toHaveClass(/kit-slide-group__prev--disabled/);
         expect(await conteneur.evaluate((el) => el.scrollLeft)).toBe(0);
         await next.click();
         await expect.poll(() => conteneur.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-        await expect(prev).not.toHaveClass(/v-slide-group__prev--disabled/);
+        await expect(prev).not.toHaveClass(/kit-slide-group__prev--disabled/);
         expect((await etat(page, id)).evenements).toEqual([]);
     });
 
-    test('v-window seul : le panneau suit la valeur, un seul panneau affiché', async ({ page }) => {
+    test('AppWindow seul : le panneau suit la valeur, un seul panneau affiché', async ({ page }) => {
         const id = 'v-window--ami-qr';
         const stage = benchStage(page, id);
         await expect(stage.getByText('Demandez à un ami de scanner ce code pour vous trouver.')).toBeVisible();
@@ -236,24 +238,24 @@ test.describe('Comportement — navigation', () => {
         await expect.poll(() => corps.evaluate((el) => el.scrollTop)).toBe(await corps.evaluate((el) => el.scrollHeight - el.clientHeight));
     });
 
-    test('v-navigation-drawer temporaire : ouverture, clic sur le voile ferme, Échap sans effet', async ({ page }) => {
+    test('AppNavigationDrawer temporaire : ouverture, clic sur le voile ferme, Échap sans effet', async ({ page }) => {
         const id = 'v-navigation-drawer--temporaire';
         const stage = benchStage(page, id);
-        const tiroir = stage.locator('.v-navigation-drawer');
-        await expect(tiroir).not.toHaveClass(/v-navigation-drawer--active/);
+        const tiroir = stage.locator('.app-navigation-drawer');
+        await expect(tiroir).not.toHaveClass(/app-navigation-drawer--active/);
         await stage.getByRole('button', { name: 'Ouvrir le menu latéral' }).click();
-        await expect(tiroir).toHaveClass(/v-navigation-drawer--active/);
-        await expect(stage.locator('.v-navigation-drawer__scrim')).toBeVisible();
+        await expect(tiroir).toHaveClass(/app-navigation-drawer--active/);
+        await expect(stage.locator('.app-navigation-drawer__scrim')).toBeVisible();
         // Le focus n'est ni déplacé dans le tiroir ni piégé.
         await expect(stage.getByRole('button', { name: 'Ouvrir le menu latéral' })).toBeFocused();
 
         await page.keyboard.press('Escape');
-        await expect(stage.locator('.v-navigation-drawer__scrim')).toBeVisible();
+        await expect(stage.locator('.app-navigation-drawer__scrim')).toBeVisible();
 
         // Clic sur le voile, à droite du tiroir (300 px).
-        await stage.locator('.v-navigation-drawer__scrim').click({ position: { x: 460, y: 160 } });
-        await expect(stage.locator('.v-navigation-drawer__scrim')).toHaveCount(0);
-        await expect(tiroir).not.toHaveClass(/v-navigation-drawer--active/);
+        await stage.locator('.app-navigation-drawer__scrim').click({ position: { x: 460, y: 160 } });
+        await expect(stage.locator('.app-navigation-drawer__scrim')).toHaveCount(0);
+        await expect(tiroir).not.toHaveClass(/app-navigation-drawer--active/);
         const valeur = JSON.parse((await benchOutput(page, id).textContent()) ?? '{}') as { ouvert: boolean; evenements: string[] };
         expect(valeur).toEqual({ ouvert: false, evenements: ['update:modelValue false'] });
     });

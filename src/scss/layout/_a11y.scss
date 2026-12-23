@@ -27,8 +27,8 @@ main[tabindex='-1']:focus {
     color: var(--violet-ink) !important;
 }
 
-.v-btn.bg-primary,
-.v-btn.bg-info {
+.app-button.bg-primary,
+.app-button.bg-info {
     background-color: var(--blue-btn) !important;
     color: #fff !important;
 }

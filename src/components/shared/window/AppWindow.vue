@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Panneaux affichés un à la fois (`v-window`), maison : reprise de `VWindow` de Vuetify
- * 3.12.8 (licence MIT), mêmes classes, glissement, hauteur animée, balayage au doigt et position de défilement gardée.
+ * Panneaux affichés un à la fois (`app-window`), maison : reprise de `VWindow` de Vuetify
+ * 3.12.8 (licence MIT), même DOM, glissement, hauteur animée, balayage au doigt et position de défilement gardée.
  * Non repris, faute d'usage : les flèches (`show-arrows`). Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/window.css';
@@ -18,7 +18,7 @@ import { WINDOW_GROUP_KEY, WINDOW_KEY, type WindowProvide } from './windowContex
 export default defineComponent({
     name: 'AppWindow',
     props: {
-        ...groupProps({ selectedClass: 'v-window-item--active', mandatory: 'force' }),
+        ...groupProps({ selectedClass: 'app-window-item--active', mandatory: 'force' }),
         continuous: Boolean,
         reverse: Boolean,
         touch: { type: [Object, Boolean] as PropType<TouchHandlers | boolean>, default: undefined },
@@ -32,7 +32,7 @@ export default defineComponent({
     },
     emits: ['update:modelValue'],
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VWindow');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppWindow');
         const { themeClasses } = provideTheme(props);
         const { isRtl } = useRtl();
         const group = useGroup(props, WINDOW_GROUP_KEY);
@@ -40,10 +40,10 @@ export default defineComponent({
         const isRtlReverse = computed(() => (isRtl.value ? !props.reverse : props.reverse));
         const isReversed = shallowRef(false);
         const transition = computed(() => {
-            if (props.crossfade) return 'v-window-crossfade-transition';
+            if (props.crossfade) return 'app-window-crossfade-transition';
             const axis = props.direction === 'vertical' ? 'y' : 'x';
             const reverse = isRtlReverse.value ? !isReversed.value : isReversed.value;
-            return `v-window-${axis}${reverse ? '-reverse' : ''}-transition`;
+            return `app-window-${axis}${reverse ? '-reverse' : ''}-transition`;
         });
         const transitionCount = shallowRef(0);
         const transitionHeight = ref<string>();
@@ -102,11 +102,11 @@ export default defineComponent({
                     props.tag as string,
                     {
                         ref: rootRef,
-                        class: ['v-window', { 'v-window--crossfade': !!props.crossfade }, themeClasses.value, props.class],
+                        class: ['app-window', { 'app-window--crossfade': !!props.crossfade }, themeClasses.value, props.class],
                         style: [
                             props.style,
                             {
-                                '--v-window-transition-duration': PREFERS_REDUCED_MOTION()
+                                '--app-window-transition-duration': PREFERS_REDUCED_MOTION()
                                     ? null
                                     : convertToUnit(props.transitionDuration, 'ms')
                             }
@@ -114,7 +114,7 @@ export default defineComponent({
                     },
                     {
                         default: () => [
-                            h('div', { class: 'v-window__container', style: { height: transitionHeight.value } }, [
+                            h('div', { class: 'app-window__container', style: { height: transitionHeight.value } }, [
                                 slots.default?.({ group }),
                                 false
                             ]),

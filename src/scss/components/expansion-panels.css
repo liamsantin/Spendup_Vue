@@ -1,20 +1,20 @@
 /* Repris de `VExpansionPanel.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-expansion-panel {
-    background-color: rgb(var(--v-theme-surface));
-    color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+.app-expansion-panel {
+    background-color: rgb(var(--app-theme-surface));
+    color: rgba(var(--app-theme-on-surface), var(--app-high-emphasis-opacity));
 }
-.v-expansion-panel:not(:first-child)::after {
-    border-color: rgba(var(--v-border-color), var(--v-border-opacity));
+.app-expansion-panel:not(:first-child)::after {
+    border-color: transparent !important;
 }
-.v-expansion-panel--disabled .v-expansion-panel-title {
-    color: rgba(var(--v-theme-on-surface), 0.26);
+.app-expansion-panel--disabled .app-expansion-panel-title {
+    color: rgba(var(--app-theme-on-surface), 0.26);
 }
-.v-expansion-panel--disabled .v-expansion-panel-title .v-expansion-panel-title__overlay {
+.app-expansion-panel--disabled .app-expansion-panel-title .app-expansion-panel-title__overlay {
     opacity: 0.4615384615;
 }
 
-.v-expansion-panels {
+.app-expansion-panels {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -24,46 +24,46 @@
     position: relative;
     z-index: 1;
 }
-.v-expansion-panels:not(.v-expansion-panels--variant-accordion)
-    > :not(:first-child):not(:last-child):not(.v-expansion-panel--active):not(.v-expansion-panel--before-active) {
+.app-expansion-panels:not(.app-expansion-panels--variant-accordion)
+    > :not(:first-child):not(:last-child):not(.app-expansion-panel--active):not(.app-expansion-panel--before-active) {
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
 }
-.v-expansion-panels:not(.v-expansion-panels--variant-accordion)
-    > :not(:first-child):not(:last-child):not(.v-expansion-panel--active):not(.v-expansion-panel--after-active) {
+.app-expansion-panels:not(.app-expansion-panels--variant-accordion)
+    > :not(:first-child):not(:last-child):not(.app-expansion-panel--active):not(.app-expansion-panel--after-active) {
     border-top-left-radius: 0 !important;
     border-top-right-radius: 0 !important;
 }
-.v-expansion-panels:not(.v-expansion-panels--variant-accordion)
-    > :first-child:not(:last-child):not(.v-expansion-panel--active):not(.v-expansion-panel--before-active) {
+.app-expansion-panels:not(.app-expansion-panels--variant-accordion)
+    > :first-child:not(:last-child):not(.app-expansion-panel--active):not(.app-expansion-panel--before-active) {
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
 }
-.v-expansion-panels:not(.v-expansion-panels--variant-accordion)
-    > :last-child:not(:first-child):not(.v-expansion-panel--active):not(.v-expansion-panel--after-active) {
+.app-expansion-panels:not(.app-expansion-panels--variant-accordion)
+    > :last-child:not(:first-child):not(.app-expansion-panel--active):not(.app-expansion-panel--after-active) {
     border-top-left-radius: 0 !important;
     border-top-right-radius: 0 !important;
 }
-.v-expansion-panels--variant-accordion > :first-child:not(:last-child) {
+.app-expansion-panels--variant-accordion > :first-child:not(:last-child) {
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
 }
-.v-expansion-panels--variant-accordion > :last-child:not(:first-child) {
+.app-expansion-panels--variant-accordion > :last-child:not(:first-child) {
     border-top-left-radius: 0 !important;
     border-top-right-radius: 0 !important;
 }
-.v-expansion-panels--variant-accordion > :last-child:not(:first-child) .v-expansion-panel-title--active {
+.app-expansion-panels--variant-accordion > :last-child:not(:first-child) .app-expansion-panel-title--active {
     border-bottom-left-radius: initial;
     border-bottom-right-radius: initial;
 }
-.v-expansion-panels--variant-accordion > :not(:first-child):not(:last-child) {
+.app-expansion-panels--variant-accordion > :not(:first-child):not(:last-child) {
     border-radius: 0 !important;
 }
-.v-expansion-panels--variant-accordion .v-expansion-panel-title__overlay {
+.app-expansion-panels--variant-accordion .app-expansion-panel-title__overlay {
     transition: 0.3s border-radius cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.v-expansion-panel {
+.app-expansion-panel {
     flex: 1 0 100%;
     max-width: 100%;
     position: relative;
@@ -72,11 +72,11 @@
     border-radius: 4px;
 }
 @media (prefers-reduced-motion: reduce) {
-    .v-expansion-panel {
+    .app-expansion-panel {
         transition-property: border-radius, border;
     }
 }
-.v-expansion-panel:not(:first-child)::after {
+.app-expansion-panel:not(:first-child)::after {
     border-top-style: solid;
     border-top-width: thin;
     content: '';
@@ -86,44 +86,44 @@
     top: 0;
     transition: 0.3s opacity cubic-bezier(0.4, 0, 0.2, 1);
 }
-.v-expansion-panel--disabled .v-expansion-panel-title {
+.app-expansion-panel--disabled .app-expansion-panel-title {
     pointer-events: none;
 }
-.v-expansion-panel--active:not(:first-child),
-.v-expansion-panel--active + .v-expansion-panel {
+.app-expansion-panel--active:not(:first-child),
+.app-expansion-panel--active + .app-expansion-panel {
     margin-top: 16px;
 }
-.v-expansion-panel--active:not(:first-child)::after,
-.v-expansion-panel--active + .v-expansion-panel::after {
+.app-expansion-panel--active:not(:first-child)::after,
+.app-expansion-panel--active + .app-expansion-panel::after {
     opacity: 0;
 }
-.v-expansion-panel--active > .v-expansion-panel-title {
+.app-expansion-panel--active > .app-expansion-panel-title {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
 }
-.v-expansion-panel--active > .v-expansion-panel-title:not(.v-expansion-panel-title--static) {
+.app-expansion-panel--active > .app-expansion-panel-title:not(.app-expansion-panel-title--static) {
     min-height: 64px;
 }
 
-.v-expansion-panel__shadow {
+.app-expansion-panel__shadow {
     border-radius: inherit;
     z-index: -1;
 }
-.v-expansion-panel__shadow {
+.app-expansion-panel__shadow {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
 }
-.v-expansion-panel__shadow {
+.app-expansion-panel__shadow {
     box-shadow:
-        0px 3px 1px -2px var(--v-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
-        0px 2px 2px 0px var(--v-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
-        0px 1px 5px 0px var(--v-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
+        0px 3px 1px -2px var(--app-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
+        0px 2px 2px 0px var(--app-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
+        0px 1px 5px 0px var(--app-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
 }
 
-.v-expansion-panel-title {
+.app-expansion-panel-title {
     align-items: center;
     text-align: start;
     border-radius: inherit;
@@ -138,42 +138,42 @@
     justify-content: space-between;
 }
 @media (prefers-reduced-motion: no-preference) {
-    .v-expansion-panel-title {
+    .app-expansion-panel-title {
         transition: 0.3s min-height cubic-bezier(0.4, 0, 0.2, 1);
     }
 }
-.v-expansion-panel-title:hover > .v-expansion-panel-title__overlay {
-    opacity: calc(var(--v-hover-opacity) * var(--v-theme-overlay-multiplier));
+.app-expansion-panel-title:hover > .app-expansion-panel-title__overlay {
+    opacity: calc(var(--app-hover-opacity) * var(--app-theme-overlay-multiplier));
 }
-.v-expansion-panel-title:focus-visible > .v-expansion-panel-title__overlay {
-    opacity: calc(var(--v-focus-opacity) * var(--v-theme-overlay-multiplier));
+.app-expansion-panel-title:focus-visible > .app-expansion-panel-title__overlay {
+    opacity: calc(var(--app-focus-opacity) * var(--app-theme-overlay-multiplier));
 }
 @supports not selector(:focus-visible) {
-    .v-expansion-panel-title:focus > .v-expansion-panel-title__overlay {
-        opacity: calc(var(--v-focus-opacity) * var(--v-theme-overlay-multiplier));
+    .app-expansion-panel-title:focus > .app-expansion-panel-title__overlay {
+        opacity: calc(var(--app-focus-opacity) * var(--app-theme-overlay-multiplier));
     }
 }
-.v-expansion-panel-title--focusable.v-expansion-panel-title--active .v-expansion-panel-title__overlay {
-    opacity: calc(var(--v-activated-opacity) * var(--v-theme-overlay-multiplier));
+.app-expansion-panel-title--focusable.app-expansion-panel-title--active .app-expansion-panel-title__overlay {
+    opacity: calc(var(--app-activated-opacity) * var(--app-theme-overlay-multiplier));
 }
-.v-expansion-panel-title--focusable.v-expansion-panel-title--active:hover .v-expansion-panel-title__overlay {
-    opacity: calc((var(--v-activated-opacity) + var(--v-hover-opacity)) * var(--v-theme-overlay-multiplier));
+.app-expansion-panel-title--focusable.app-expansion-panel-title--active:hover .app-expansion-panel-title__overlay {
+    opacity: calc((var(--app-activated-opacity) + var(--app-hover-opacity)) * var(--app-theme-overlay-multiplier));
 }
-.v-expansion-panel-title--focusable.v-expansion-panel-title--active:focus-visible .v-expansion-panel-title__overlay {
-    opacity: calc((var(--v-activated-opacity) + var(--v-focus-opacity)) * var(--v-theme-overlay-multiplier));
+.app-expansion-panel-title--focusable.app-expansion-panel-title--active:focus-visible .app-expansion-panel-title__overlay {
+    opacity: calc((var(--app-activated-opacity) + var(--app-focus-opacity)) * var(--app-theme-overlay-multiplier));
 }
 @supports not selector(:focus-visible) {
-    .v-expansion-panel-title--focusable.v-expansion-panel-title--active:focus .v-expansion-panel-title__overlay {
-        opacity: calc((var(--v-activated-opacity) + var(--v-focus-opacity)) * var(--v-theme-overlay-multiplier));
+    .app-expansion-panel-title--focusable.app-expansion-panel-title--active:focus .app-expansion-panel-title__overlay {
+        opacity: calc((var(--app-activated-opacity) + var(--app-focus-opacity)) * var(--app-theme-overlay-multiplier));
     }
 }
 
-.v-expansion-panel-title__overlay {
+.app-expansion-panel-title__overlay {
     background-color: currentColor;
     border-radius: inherit;
     opacity: 0;
 }
-.v-expansion-panel-title__overlay {
+.app-expansion-panel-title__overlay {
     position: absolute;
     top: 0;
     left: 0;
@@ -181,7 +181,7 @@
     height: 100%;
 }
 
-.v-expansion-panel-title__icon {
+.app-expansion-panel-title__icon {
     display: inline-flex;
     margin-bottom: -4px;
     margin-top: -4px;
@@ -189,46 +189,46 @@
     margin-inline-start: auto;
 }
 
-.v-expansion-panel-text {
+.app-expansion-panel-text {
     display: flex;
 }
-.v-expansion-panel-text__wrapper {
+.app-expansion-panel-text__wrapper {
     padding: 8px 24px 16px;
     flex: 1 1 auto;
     max-width: 100%;
 }
 
-.v-expansion-panels--variant-accordion > .v-expansion-panel {
+.app-expansion-panels--variant-accordion > .app-expansion-panel {
     margin-top: 0;
 }
-.v-expansion-panels--variant-accordion > .v-expansion-panel::after {
+.app-expansion-panels--variant-accordion > .app-expansion-panel::after {
     opacity: 1;
 }
 
-.v-expansion-panels--variant-popout > .v-expansion-panel {
+.app-expansion-panels--variant-popout > .app-expansion-panel {
     max-width: calc(100% - 32px);
 }
-.v-expansion-panels--variant-popout > .v-expansion-panel--active {
+.app-expansion-panels--variant-popout > .app-expansion-panel--active {
     max-width: calc(100% + 16px);
 }
 
-.v-expansion-panels--variant-inset > .v-expansion-panel {
+.app-expansion-panels--variant-inset > .app-expansion-panel {
     max-width: 100%;
 }
-.v-expansion-panels--variant-inset > .v-expansion-panel--active {
+.app-expansion-panels--variant-inset > .app-expansion-panel--active {
     max-width: calc(100% - 32px);
 }
 
-.v-expansion-panels--flat > .v-expansion-panel::after {
+.app-expansion-panels--flat > .app-expansion-panel::after {
     border-top: none;
 }
-.v-expansion-panels--flat > .v-expansion-panel .v-expansion-panel__shadow {
+.app-expansion-panels--flat > .app-expansion-panel .app-expansion-panel__shadow {
     display: none;
 }
 
-.v-expansion-panels--tile {
+.app-expansion-panels--tile {
     border-radius: 0;
 }
-.v-expansion-panels--tile > .v-expansion-panel {
+.app-expansion-panels--tile > .app-expansion-panel {
     border-radius: 0;
 }

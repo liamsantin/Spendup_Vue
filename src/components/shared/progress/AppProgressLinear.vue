@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Barre de progression (`v-progress-linear`), maison : reprise de `VProgressLinear` de
+ * Barre de progression (`app-progress-linear`), maison : reprise de `VProgressLinear` de
  * Vuetify 3.12.8 (licence MIT), mêmes couches (fond, tampon, barre ou barres indéterminées), même ARIA. Usages :
  * docs/components/composants-maison.md.
  */
@@ -53,7 +53,7 @@ export default defineComponent({
     },
     emits: ['update:modelValue'],
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VProgressLinear');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppProgressLinear');
         const root = ref<HTMLElement>();
         const progress = useProxiedModel<number | string>(props, 'modelValue');
         const { isRtl, rtlClasses } = useRtl();
@@ -65,7 +65,7 @@ export default defineComponent({
             () => props.bufferColor || props.bgColor || props.color
         );
         const { backgroundColorClasses: barColorClasses, backgroundColorStyles: barColorStyles } = useBackgroundColor(() => props.color);
-        const { roundedClasses } = useRounded(props, 'v-progress-linear');
+        const { roundedClasses } = useRounded(props, 'app-progress-linear');
         const { intersectionRef, isIntersecting } = useIntersectionObserver();
         const max = computed(() => parseFloat(props.max as string));
         const height = computed(() => parseFloat(props.height as string));
@@ -129,15 +129,15 @@ export default defineComponent({
                 {
                     ref: root,
                     class: [
-                        'v-progress-linear',
+                        'app-progress-linear',
                         {
-                            'v-progress-linear--absolute': props.absolute,
-                            'v-progress-linear--active': props.active && isIntersecting.value,
-                            'v-progress-linear--reverse': isReversed.value,
-                            'v-progress-linear--rounded': props.rounded,
-                            'v-progress-linear--rounded-bar': props.roundedBar,
-                            'v-progress-linear--striped': props.striped,
-                            'v-progress-linear--clickable': props.clickable
+                            'app-progress-linear--absolute': props.absolute,
+                            'app-progress-linear--active': props.active && isIntersecting.value,
+                            'app-progress-linear--reverse': isReversed.value,
+                            'app-progress-linear--rounded': props.rounded,
+                            'app-progress-linear--rounded-bar': props.roundedBar,
+                            'app-progress-linear--striped': props.striped,
+                            'app-progress-linear--clickable': props.clickable
                         },
                         roundedClasses.value,
                         themeClasses.value,
@@ -149,7 +149,7 @@ export default defineComponent({
                             bottom: props.location === 'bottom' ? 0 : undefined,
                             top: props.location === 'top' ? 0 : undefined,
                             height: props.active ? convertToUnit(height.value) : 0,
-                            '--v-progress-linear-height': convertToUnit(height.value),
+                            '--app-progress-linear-height': convertToUnit(height.value),
                             ...(props.absolute ? locationStyles.value : {})
                         },
                         chunksMaskStyles.value,
@@ -167,7 +167,7 @@ export default defineComponent({
                         props.stream &&
                             h('div', {
                                 key: 'stream',
-                                class: ['v-progress-linear__stream', textColorClasses.value],
+                                class: ['app-progress-linear__stream', textColorClasses.value],
                                 style: {
                                     ...textColorStyles.value,
                                     [isReversed.value ? 'left' : 'right']: convertToUnit(-height.value),
@@ -175,11 +175,11 @@ export default defineComponent({
                                     opacity: props.bufferOpacity != null ? parseFloat(props.bufferOpacity as string) : undefined,
                                     top: `calc(50% - ${convertToUnit(height.value / 4)})`,
                                     width: convertToUnit(100 - normalizedBuffer.value, '%'),
-                                    '--v-progress-linear-stream-to': convertToUnit(height.value * (isReversed.value ? 1 : -1))
+                                    '--app-progress-linear-stream-to': convertToUnit(height.value * (isReversed.value ? 1 : -1))
                                 }
                             }),
                         h('div', {
-                            class: ['v-progress-linear__background', backgroundColorClasses.value],
+                            class: ['app-progress-linear__background', backgroundColorClasses.value],
                             style: [
                                 backgroundColorStyles.value,
                                 {
@@ -189,7 +189,7 @@ export default defineComponent({
                             ]
                         }),
                         h('div', {
-                            class: ['v-progress-linear__buffer', bufferColorClasses.value],
+                            class: ['app-progress-linear__buffer', bufferColorClasses.value],
                             style: [
                                 bufferColorStyles.value,
                                 {
@@ -205,16 +205,16 @@ export default defineComponent({
                                 default: () => [
                                     !props.indeterminate
                                         ? h('div', {
-                                              class: ['v-progress-linear__determinate', barColorClasses.value],
+                                              class: ['app-progress-linear__determinate', barColorClasses.value],
                                               style: [barColorStyles.value, { width: convertToUnit(barWidth.value, '%') }]
                                           })
                                         : h(
                                               'div',
-                                              { class: 'v-progress-linear__indeterminate' },
+                                              { class: 'app-progress-linear__indeterminate' },
                                               ['long', 'short'].map((bar) =>
                                                   h('div', {
                                                       key: bar,
-                                                      class: ['v-progress-linear__indeterminate', bar, barColorClasses.value],
+                                                      class: ['app-progress-linear__indeterminate', bar, barColorClasses.value],
                                                       style: barColorStyles.value
                                                   })
                                               )
@@ -223,7 +223,7 @@ export default defineComponent({
                             }
                         ),
                         slots.default &&
-                            h('div', { class: 'v-progress-linear__content' }, [
+                            h('div', { class: 'app-progress-linear__content' }, [
                                 slots.default({ value: normalizedValue.value, buffer: normalizedBuffer.value })
                             ])
                     ]

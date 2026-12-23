@@ -24,11 +24,11 @@ $sizes: (
 }
 
 .textSecondary {
-    color: rgb(var(--v-theme-textSecondary)) !important;
+    color: rgb(var(--app-theme-textSecondary)) !important;
 }
 
 .textPrimary {
-    color: rgb(var(--v-theme-textPrimary)) !important;
+    color: rgb(var(--app-theme-textPrimary)) !important;
 }
 
 // line height
@@ -43,16 +43,16 @@ $sizes: (
 
 // hover text
 .text-hover-primary {
-    color: rgb(var(--v-theme-textPrimary));
+    color: rgb(var(--app-theme-textPrimary));
     &:hover {
-        color: rgb(var(--v-theme-primary));
+        color: rgb(var(--app-theme-primary));
     }
 }
 
 .link {
-    color: rgb(var(--v-theme-textSecondary));
+    color: rgb(var(--app-theme-textSecondary));
     text-decoration: none;
     &:hover {
-        color: rgb(var(--v-theme-primary));
+        color: rgb(var(--app-theme-primary));
     }
 }

@@ -1,19 +1,19 @@
 @use '../variables' as *;
 
 .horizontal-header {
-    &.v-app-bar .v-toolbar__content {
+    &.app-top-bar .app-toolbar__content {
         padding: 0;
     }
 }
 
 .horizontalMenu {
-    .v-toolbar__content {
+    .app-toolbar__content {
         max-width: 1270px;
         margin: 0 auto;
     }
 }
 .mobile-menu {
-    .v-navigation-drawer {
+    .app-navigation-drawer {
         margin-top: -70px !important;
         height: 100vh !important;
         z-index: 2000 !important;
@@ -60,11 +60,11 @@
                     margin-top: 2px;
                 }
                 &.router-link-exact-active {
-                    background-color: rgb(var(--v-theme-primary));
+                    background-color: rgb(var(--app-theme-primary));
                     color: white !important;
                 }
                 &:hover {
-                    color: rgb(var(--v-theme-primary));
+                    color: rgb(var(--app-theme-primary));
                 }
             }
         }
@@ -78,7 +78,7 @@
             top: 42px;
             padding: 10px;
             z-index: 1;
-            background-color: rgb(var(--v-theme-surface));
+            background-color: rgb(var(--app-theme-surface));
             box-shadow: $box-shadow;
             border-radius: $border-radius-root;
             li {
@@ -91,7 +91,7 @@
             left: 212px;
         }
         .navItem:hover {
-            background-color: rgb(var(--v-theme-lightprimary));
+            background-color: rgb(var(--app-theme-lightprimary));
             border-radius: $border-radius-root;
             // > a >
             // .ddIcon {
@@ -102,17 +102,17 @@
             }
         }
         > li:hover {
-            background-color: rgb(var(--v-theme-lightprimary));
+            background-color: rgb(var(--app-theme-lightprimary));
             border-radius: $border-radius-root;
             > .navItemLink {
-                color: rgb(var(--v-theme-primary));
+                color: rgb(var(--app-theme-primary));
                 opacity: 1;
             }
         }
         .router-link-exact-active {
-            color: rgb(var(--v-theme-primary));
+            color: rgb(var(--app-theme-primary));
             font-weight: 500;
-            background-color: rgb(var(--v-theme-lightprimary));
+            background-color: rgb(var(--app-theme-lightprimary));
             border-radius: $border-radius-root;
         }
     }

@@ -226,7 +226,7 @@ async function onSave() {
 
 .legacy-contact-editor__error {
     margin: 4px 0 0;
-    color: rgb(var(--v-theme-error));
+    color: rgb(var(--app-theme-error));
     font-size: 13px;
 }
 </style>

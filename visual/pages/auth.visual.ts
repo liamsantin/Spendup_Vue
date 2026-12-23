@@ -354,7 +354,7 @@ test.describe('Inscription', () => {
         const confirm = panel.getByRole('textbox', { name: 'Confirmation du mot de passe' });
 
         await submit.click();
-        await expect(panel.locator('.v-alert').filter({ hasText: 'Saisissez un nom d’utilisateur ou un e-mail.' })).toBeVisible();
+        await expect(panel.locator('.kit-alert').filter({ hasText: 'Saisissez un nom d’utilisateur ou un e-mail.' })).toBeVisible();
         await expect(panel.getByText('Vous devez accepter les conditions générales d’utilisation pour créer un compte.')).toBeVisible();
         await snapPanel(page, 'inscription--envoi-vide');
 
@@ -363,7 +363,7 @@ test.describe('Inscription', () => {
         await confirm.fill('autre');
         await blur(page);
         await submit.click();
-        await expect(panel.locator('.v-alert').filter({ hasText: 'Le nom d’utilisateur doit faire 3–30 caractères' })).toBeVisible();
+        await expect(panel.locator('.kit-alert').filter({ hasText: 'Le nom d’utilisateur doit faire 3–30 caractères' })).toBeVisible();
         await expect(panel.getByText('La confirmation ne correspond pas au mot de passe.')).toBeVisible();
         await snapPanel(page, 'inscription--formats-invalides');
 
@@ -376,7 +376,7 @@ test.describe('Inscription', () => {
         await submit.click();
         await expect(
             panel
-                .locator('.v-alert')
+                .locator('.kit-alert')
                 .filter({ hasText: 'Le mot de passe doit contenir au moins 8 caractères, une lettre, un chiffre et un caractère spécial.' })
         ).toBeVisible();
         await snapPanel(page, 'inscription--caractere-special-manquant');

@@ -1,26 +1,26 @@
 /* Repris de `VDatePicker.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-date-picker {
+.app-calendar {
     overflow: hidden;
     width: 328px;
-    --v-date-picker-landscape-header-width: 170px;
+    --app-calendar-landscape-header-width: 170px;
 }
-.v-date-picker--show-week {
+.app-calendar--show-week {
     width: 368px;
 }
-.v-date-picker.v-picker--landscape:has(.v-picker__header-wrapper) {
-    width: calc(328px + var(--v-date-picker-landscape-header-width));
+.app-calendar.app-picker--landscape:has(.app-picker__header-wrapper) {
+    width: calc(328px + var(--app-calendar-landscape-header-width));
 }
-.v-date-picker.v-picker--landscape:has(.v-picker__header-wrapper) .v-picker__header-wrapper {
-    width: var(--v-date-picker-landscape-header-width);
+.app-calendar.app-picker--landscape:has(.app-picker__header-wrapper) .app-picker__header-wrapper {
+    width: var(--app-calendar-landscape-header-width);
 }
-.v-date-picker.v-picker--landscape:has(.v-picker__header-wrapper) .v-picker__header-wrapper .v-date-picker-header {
+.app-calendar.app-picker--landscape:has(.app-picker__header-wrapper) .app-picker__header-wrapper .app-calendar-header {
     height: auto;
     padding-inline: 24px;
 }
-.v-date-picker.v-picker--landscape:has(.v-picker__header-wrapper).v-picker--show-week {
-    width: calc(368px + var(--v-date-picker-landscape-header-width));
+.app-calendar.app-picker--landscape:has(.app-picker__header-wrapper).app-picker--show-week {
+    width: calc(368px + var(--app-calendar-landscape-header-width));
 }
-.v-date-picker > .v-picker__body {
+.app-calendar > .app-picker__body {
     flex-direction: column;
 }

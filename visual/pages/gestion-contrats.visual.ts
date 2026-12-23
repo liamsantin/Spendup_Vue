@@ -11,7 +11,7 @@ const LIST = '/gestion/contrats';
 const TITLE = 'Contrats';
 
 /** Racine du champ (porte le gestionnaire d'ouverture du calendrier). */
-const FIELD_ROOT = 'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " v-input ")][1]';
+const FIELD_ROOT = 'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " kit-input ")][1]';
 
 function modalBody(dialog: Locator): Locator {
     return dialog.locator('.app-modal-base__body').first();
@@ -59,7 +59,7 @@ async function overlayAtRest(list: Locator): Promise<void> {
         list.evaluate(
             (el) =>
                 new Promise<boolean>((resolve) => {
-                    const box = el.closest('.v-overlay__content') ?? el;
+                    const box = el.closest('.app-overlay__content') ?? el;
                     const first = JSON.stringify(box.getBoundingClientRect());
                     let frames = 0;
                     const tick = () => {
@@ -228,7 +228,7 @@ test.describe('Gestion — contrats', () => {
         await expenses.scrollIntoViewIfNeeded();
         await expenses.focus();
         await page.keyboard.press('Enter');
-        const menu = page.locator('.v-select__content');
+        const menu = page.locator('.app-select-field__content');
         await expect(menu.getByRole('option').first()).toBeVisible();
         await snap(page, 'contrats--modale-creation--liste-charges');
         await page.keyboard.press('Escape');
@@ -239,7 +239,7 @@ test.describe('Gestion — contrats', () => {
         await incomes.scrollIntoViewIfNeeded();
         await incomes.focus();
         await page.keyboard.press('Enter');
-        const incomesMenu = page.locator('.v-select__content').filter({ visible: true });
+        const incomesMenu = page.locator('.app-select-field__content').filter({ visible: true });
         await expect(incomesMenu.getByRole('option').first()).toBeVisible();
         await snap(page, 'contrats--modale-creation--liste-revenus');
         await page.keyboard.press('Escape');

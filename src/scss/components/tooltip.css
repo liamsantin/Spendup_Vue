@@ -1,8 +1,8 @@
 /* Repris de `VTooltip.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-tooltip > .v-overlay__content {
-    background: rgb(var(--v-theme-surface-variant));
-    color: rgb(var(--v-theme-on-surface-variant));
+.app-tooltip > .app-overlay__content {
+    background: rgb(var(--app-theme-surface-variant));
+    color: rgb(var(--app-theme-on-surface-variant));
     border-radius: 4px;
     font-size: 0.875rem;
     line-height: 1.6;
@@ -14,14 +14,14 @@
     transition-property: opacity, transform;
     overflow-wrap: break-word;
 }
-.v-tooltip > .v-overlay__content[class*='enter-active'] {
+.app-tooltip > .app-overlay__content[class*='enter-active'] {
     transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
     transition-duration: 150ms;
 }
-.v-tooltip > .v-overlay__content[class*='leave-active'] {
+.app-tooltip > .app-overlay__content[class*='leave-active'] {
     transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
     transition-duration: 75ms;
 }
-.v-tooltip:not(.v-tooltip--interactive) > .v-overlay__content {
+.app-tooltip:not(.app-tooltip--interactive) > .app-overlay__content {
     pointer-events: none;
 }

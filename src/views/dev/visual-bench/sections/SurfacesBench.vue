@@ -1,17 +1,17 @@
 <script setup lang="ts">
 /**
- * Banc visuel — surfaces : v-container, v-row, v-col, v-card, v-card-text, v-sheet, v-list, v-list-item,
- * v-list-item-title, v-expansion-panels (panel, title, text), v-virtual-scroll, AppDataTable, AppBoard.
+ * Banc visuel — surfaces : AppContainer, AppRow, AppCol, AppCard, AppCardText, AppSheet, AppList, AppListItem,
+ * AppListItemTitle, AppExpansionPanels (panel, title, text), AppVirtualScroll, AppDataTable, AppBoard.
  *
  * Composants réels de l'application chaque fois que possible (mêmes props, mêmes classes) :
- * - grille : SpendupAboutProjectNotice (v-row justify, v-col cols 12 / md 8 / md 6, v-card elevation 2 rounded xl,
- *   v-list lines two, v-list-item-title text-wrap), Packages (v-col cols 12 / md 6 / lg 3, v-list bg-transparent,
- *   v-list-item-title opacity-50), SpendupWindowsDownloadSection (v-row align center, v-col md 8 / md 4),
- *   TextBannerCard (v-container). Ces sections publiques sont rendues dans `.front-wraper` (règles « Swiss ») ;
- *   `min-height: 0` neutralise la hauteur d'écran de `.front-wraper`. Les paliers md / lg de v-col dépendent de la
+ * - grille : SpendupAboutProjectNotice (AppRow justify, AppCol cols 12 / md 8 / md 6, AppCard elevation 2 rounded xl,
+ *   AppList lines two, AppListItemTitle text-wrap), Packages (AppCol cols 12 / md 6 / lg 3, AppList bg-transparent,
+ *   AppListItemTitle opacity-50), SpendupWindowsDownloadSection (AppRow align center, AppCol md 8 / md 4),
+ *   TextBannerCard (AppContainer). Ces sections publiques sont rendues dans `.front-wraper` (règles « Swiss ») ;
+ *   `min-height: 0` neutralise la hauteur d'écran de `.front-wraper`. Les paliers md / lg de AppCol dépendent de la
  *   largeur de la fenêtre (media queries) et non de la scène : à 1280 px, lg s'applique même dans une scène étroite.
  * - listes : menu d'actions d'un compte (AccountDetail : density compact, min-width 220, élément désactivé avec
- *   sous-titre, élément text-error), FriendListItem (v-list-item link, rounded md, bg-lightprimary si mis en avant).
+ *   sous-titre, élément text-error), FriendListItem (AppListItem link, rounded md, bg-lightprimary si mis en avant).
  * - panneaux dépliables : SpendupExpansionPanels (réel), et la même structure recopiée avec un v-model pour montrer
  *   les états ouverts sans interaction.
  * - défilement virtuel : AccountsTab (height 520, item-height 196, AccountListItem).
@@ -229,7 +229,7 @@ const sortie = (id: string, extra: Record<string, unknown> = {}) => ({ ...extra,
 </script>
 
 <template>
-    <!-- ── grille : v-container / v-row / v-col (sections du site public) ── -->
+    <!-- ── grille : AppContainer / AppRow / AppCol (sections du site public) ── -->
     <BenchCase id="grille--notice-projet" :width="1100">
         <div class="front-wraper bench-front">
             <SpendupAboutProjectNotice />
@@ -266,7 +266,7 @@ const sortie = (id: string, extra: Record<string, unknown> = {}) => ({ ...extra,
         </div>
     </BenchCase>
 
-    <!-- ── v-card / v-card-text, v-sheet ── -->
+    <!-- ── AppCard / AppCardText, AppSheet ── -->
     <BenchCase id="card--texte" :width="360">
         <AppCard elevation="0" rounded="md" class="border">
             <AppCardText>Votre budget « Alimentation » est utilisé à 82 % ce mois-ci.</AppCardText>
@@ -289,7 +289,7 @@ const sortie = (id: string, extra: Record<string, unknown> = {}) => ({ ...extra,
         <AppSheet rounded="xl" class="bg-lightprimary pa-6">Encadré arrondi xl (cartes de domaine du site public).</AppSheet>
     </BenchCase>
 
-    <!-- ── v-list / v-list-item ── -->
+    <!-- ── AppList / AppListItem ── -->
     <BenchCase id="list--menu-compte" :width="280" :value="sortie('list--menu-compte')">
         <AppList density="compact" min-width="220">
             <AppListItem disabled :title="t('comptesPage.actions.archive')" :subtitle="t('comptesPage.hints.primaryNoArchive')" />
@@ -308,7 +308,7 @@ const sortie = (id: string, extra: Record<string, unknown> = {}) => ({ ...extra,
         <FriendListItem :user="amiNomLong" variant="default" nickname="Marc-Antoine, collègue du bureau de Lausanne" />
     </BenchCase>
 
-    <!-- ── v-expansion-panels ── -->
+    <!-- ── AppExpansionPanels ── -->
     <BenchCase id="expansion--ferme" :width="640">
         <div class="front-wraper bench-front">
             <SpendupExpansionPanels :items="faq">
@@ -363,7 +363,7 @@ const sortie = (id: string, extra: Record<string, unknown> = {}) => ({ ...extra,
         </div>
     </BenchCase>
 
-    <!-- ── v-virtual-scroll (AccountsTab) ── -->
+    <!-- ── AppVirtualScroll (AccountsTab) ── -->
     <BenchCase id="virtual--comptes" :width="420" :value="sortie('virtual--comptes')">
         <div class="accounts-list">
             <AppVirtualScroll :items="comptes" height="520" :item-height="196" class="py-0">

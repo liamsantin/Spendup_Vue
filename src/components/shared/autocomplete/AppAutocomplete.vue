@@ -1,8 +1,8 @@
 <script lang="ts">
 /**
- * Autocomplétion (`v-autocomplete`), maison : reprise de `VAutocomplete` de Vuetify 3.12.8
- * (licence MIT), mêmes classes, filtre avec passages mis en évidence, choix simple ou multiple, puces et clavier. Le menu
- * reste `AppMenu` (phase 5). Usages : docs/components/composants-maison.md.
+ * Autocomplétion (`app-autocomplete`), maison : reprise de `VAutocomplete` de Vuetify 3.12.8
+ * (licence MIT), même DOM, filtre avec passages mis en évidence, choix simple ou multiple, puces et clavier. Le menu
+ * est `AppMenu`. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/autocomplete.css';
 import { computed, defineComponent, Fragment, h, mergeProps, nextTick, ref, shallowRef, toRef, watch, type PropType, type Ref } from 'vue';
@@ -48,7 +48,7 @@ export default defineComponent({
     },
     emits: ['update:focused', 'update:search', 'update:modelValue', 'update:menu'],
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VAutocomplete');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppAutocomplete');
         const { t } = useLocale();
         const textFieldRef = ref<TextFieldRef>();
         const isFocused = shallowRef(false);
@@ -333,13 +333,13 @@ export default defineComponent({
                     dirty: isDirty,
                     onChange,
                     class: [
-                        'v-autocomplete',
-                        `v-autocomplete--${props.multiple ? 'multiple' : 'single'}`,
+                        'app-autocomplete',
+                        `app-autocomplete--${props.multiple ? 'multiple' : 'single'}`,
                         {
-                            'v-autocomplete--active-menu': menu.value,
-                            'v-autocomplete--chips': !!props.chips,
-                            'v-autocomplete--selection-slot': !!hasSelectionSlot.value,
-                            'v-autocomplete--selecting-index': selectionIndex.value > -1
+                            'app-autocomplete--active-menu': menu.value,
+                            'app-autocomplete--chips': !!props.chips,
+                            'app-autocomplete--selection-slot': !!hasSelectionSlot.value,
+                            'app-autocomplete--selecting-index': selectionIndex.value > -1
                         },
                         props.class
                     ],
@@ -377,12 +377,15 @@ export default defineComponent({
                                         onAfterLeave
                                     } as Record<string, unknown>,
                                     props.menuProps ?? {},
-                                    { contentClass: ['v-autocomplete__content', props.menuProps?.contentClass] } as Record<string, unknown>
+                                    { contentClass: ['app-autocomplete__content', props.menuProps?.contentClass] } as Record<
+                                        string,
+                                        unknown
+                                    >
                                 ),
                                 {
                                     default: () => [
                                         renderMenuContent({
-                                            name: 'v-autocomplete',
+                                            name: 'app-autocomplete',
                                             slots,
                                             props,
                                             refs: {
@@ -416,14 +419,14 @@ export default defineComponent({
                                             itemTitle: (item) =>
                                                 isPristine.value
                                                     ? item.title
-                                                    : highlightResult('v-autocomplete', item.title, getMatches(item)?.title),
+                                                    : highlightResult('app-autocomplete', item.title, getMatches(item)?.title),
                                             onSelect: (item) => select(item, null)
                                         })
                                     ]
                                 }
                             ),
                             renderSelections({
-                                name: 'v-autocomplete',
+                                name: 'app-autocomplete',
                                 slots,
                                 items: model.value,
                                 multiple: props.multiple,
@@ -433,7 +436,7 @@ export default defineComponent({
                                 itemAttrs: (index) =>
                                     index === selectionIndex.value
                                         ? {
-                                              class: ['v-autocomplete__selection--selected', textColorClasses.value],
+                                              class: ['app-autocomplete__selection--selected', textColorClasses.value],
                                               style: textColorStyles.value
                                           }
                                         : {}
@@ -442,7 +445,7 @@ export default defineComponent({
                     'append-inner': (...args: [{ iconColor: Ref<string | undefined> }]) =>
                         renderMenuIcon(
                             {
-                                name: 'v-autocomplete',
+                                name: 'app-autocomplete',
                                 slots,
                                 props,
                                 color: textFieldRef.value?.fieldIconColor,

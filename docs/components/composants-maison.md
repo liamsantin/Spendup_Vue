@@ -39,19 +39,21 @@ internes, à ne pas utiliser dans les pages.
   pas repris (« Non repris, faute d'usage »). Une `ref` donne `focus()`, `select()`, `validate()`… sur un champ.
 - **Valeurs par défaut** (`kit/defaults.ts`) : celles de l'application (`APP_DEFAULTS` : champs `outlined`, `comfortable`,
   `primary`…), puis celles d'un composant ou d'un `AppDefaultsProvider` parent, puis la prop écrite dans la page. Rangées
-  sous le nom d'origine (`VBtn`, `VCard`…).
+  sous le nom du composant (`AppButton`, `AppCard`, `KitField`…).
 - **Thème et langue** (`kit/theme.ts`) : du plus proche `AppRoot`, prop `theme` ou `AppLocaleProvider`, sinon ceux de
   l'application. Textes des composants : `src/utils/locales/ui-messages.ts`, clés `$ui.…`, lus par `useUiText()` hors de
   `components/shared`. Dates : région des réglages de l'utilisateur.
 - **Écran** : `useBreakpoints()` (`src/app/composables/`), dans les pages comme dans les composants.
-- **Surcouches** (`overlay/`) : téléportées dans `.v-overlay-container`, empilées, fermées par Échap, clic à côté et retour
+- **Surcouches** (`overlay/`) : téléportées dans `.app-overlay-container`, empilées, fermées par Échap, clic à côté et retour
   arrière ; `placement.ts` calcule leur position.
 - **Animations** : classes de `src/scss/_base.scss` (`fade-transition`…) ou fonctions de `kit/` (dépliage, dialogue).
 
 ## Styles
 
 - Une feuille par composant dans `src/scss/components/`, importée par le composant : elle n'est chargée qu'avec lui.
-- Retouches de l'application dans `src/scss/components/_V*.scss` et `src/assets/glass/`, chargées par `style.scss`.
+- Classes : `app-<composant>` (`app-text-field`), éléments et variantes en BEM (`app-text-field__input`, `app-button--flat`) ;
+  `kit-<pièce>` pour une pièce interne (`kit-field`). Variables : `--app-theme-<couleur>` (thème), `--app-<composant>-…`.
+- Retouches propres à un écran ou au kit Swiss : `src/assets/glass/` et `src/scss/`, sur ces mêmes classes.
 - L'ordre des `import` de feuilles en tête d'un composant est l'ordre de la cascade : ne pas le trier.
 
 ## Ajouter ou modifier

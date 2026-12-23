@@ -1,8 +1,8 @@
 <script lang="ts">
 /**
- * Liste de choix (`v-select`), maison : reprise de `VSelect` de Vuetify 3.12.8 (licence MIT),
- * mêmes classes, choix simple ou multiple, puces, recherche par les premières lettres, clavier et validation. Le menu
- * reste `AppMenu` (phase 5). Usages : docs/components/composants-maison.md.
+ * Liste de choix (`app-select-field`), maison : reprise de `VSelect` de Vuetify 3.12.8 (licence MIT),
+ * même DOM, choix simple ou multiple, puces, recherche par les premières lettres, clavier et validation. Le menu
+ * est `AppMenu`. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/select-field.css';
 import {
@@ -49,7 +49,7 @@ import {
 } from './selectBehavior';
 import { renderMenuContent, renderMenuIcon, renderSelections } from './selectRender';
 
-/** Comme `VSelect`, accepte `prepend-icon` et `prepend-avatar` dans les props d'un élément. */
+/** Accepte `prepend-icon` et `prepend-avatar` dans les props d'un élément. */
 function camelizeProps(props: ListItem['props']): ListItem['props'] {
     return Object.fromEntries(Object.entries(props).map(([key, value]) => [camelize(key), value])) as ListItem['props'];
 }
@@ -75,7 +75,7 @@ export default defineComponent({
     },
     emits: ['update:focused', 'update:modelValue', 'update:menu', 'update:search'],
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VSelect');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppSelectField');
         const { t } = useLocale();
         const textFieldRef = ref<TextFieldRef>();
         const menuRef = ref<MenuRef>();
@@ -317,13 +317,13 @@ export default defineComponent({
                     counterValue: counterValue.value,
                     dirty: isDirty,
                     class: [
-                        'v-select',
+                        'app-select-field',
                         {
-                            'v-select--active-menu': menu.value,
-                            'v-select--chips': !!props.chips,
-                            [`v-select--${props.multiple ? 'multiple' : 'single'}`]: true,
-                            'v-select--selected': model.value.length,
-                            'v-select--selection-slot': !!slots.selection
+                            'app-select-field--active-menu': menu.value,
+                            'app-select-field--chips': !!props.chips,
+                            [`app-select-field--${props.multiple ? 'multiple' : 'single'}`]: true,
+                            'app-select-field--selected': model.value.length,
+                            'app-select-field--selection-slot': !!slots.selection
                         },
                         props.class
                     ],
@@ -371,12 +371,15 @@ export default defineComponent({
                                         onAfterLeave
                                     } as Record<string, unknown>,
                                     menuProps.value,
-                                    { contentClass: ['v-select__content', props.menuProps?.contentClass] } as Record<string, unknown>
+                                    { contentClass: ['app-select-field__content', props.menuProps?.contentClass] } as Record<
+                                        string,
+                                        unknown
+                                    >
                                 ),
                                 {
                                     default: () => [
                                         renderMenuContent({
-                                            name: 'v-select',
+                                            name: 'app-select-field',
                                             slots,
                                             props,
                                             refs: {
@@ -404,7 +407,7 @@ export default defineComponent({
                                             mediaProps: (item) => camelizeProps(item.props),
                                             itemTitle: (item) =>
                                                 search.value
-                                                    ? highlightResult('v-select', item.title, getMatches(item)?.title)
+                                                    ? highlightResult('app-select-field', item.title, getMatches(item)?.title)
                                                     : item.title,
                                             onSelect: (item) => select(item, null)
                                         })
@@ -412,7 +415,7 @@ export default defineComponent({
                                 }
                             ),
                             renderSelections({
-                                name: 'v-select',
+                                name: 'app-select-field',
                                 slots,
                                 items: model.value,
                                 multiple: props.multiple,
@@ -422,7 +425,10 @@ export default defineComponent({
                             })
                         ]),
                     'append-inner': (...args: [{ iconColor: Ref<string | undefined> }]) =>
-                        renderMenuIcon({ name: 'v-select', slots, props, color: textFieldRef.value?.fieldIconColor, InputIcon }, args)
+                        renderMenuIcon(
+                            { name: 'app-select-field', slots, props, color: textFieldRef.value?.fieldIconColor, InputIcon },
+                            args
+                        )
                 }
             );
         };

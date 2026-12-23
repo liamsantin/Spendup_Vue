@@ -1,36 +1,36 @@
-.v-app-bar {
-    .v-toolbar__content {
+.app-top-bar {
+    .app-toolbar__content {
         padding: 0 24px;
 
-        > .v-btn:first-child {
+        > .app-button:first-child {
             margin-inline-start: 0;
         }
 
-        .v-btn {
-            color: rgba(var(--v-theme-textSecondary), 0.8) !important;
+        .app-button {
+            color: rgba(var(--app-theme-textSecondary), 0.8) !important;
         }
     }
 }
 
 .custom-text-primary {
-    &.v-list-item:hover > .v-list-item__overlay {
+    &.app-list-item:hover > .app-list-item__overlay {
         display: none;
     }
 
     .custom-title {
-        color: rgb(var(--v-theme-textPrimary)) !important;
+        color: rgb(var(--app-theme-textPrimary)) !important;
     }
 
     &:hover {
         .custom-title {
-            color: rgb(var(--v-theme-primary)) !important;
+            color: rgb(var(--app-theme-primary)) !important;
         }
     }
 }
 
 @media screen and (max-width: 1279px) {
     .mini-sidebar {
-        .v-navigation-drawer.v-navigation-drawer--left {
+        .app-navigation-drawer.app-navigation-drawer--left {
             width: 270px !important;
         }
     }

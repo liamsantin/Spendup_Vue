@@ -7,7 +7,7 @@ import { formatCalendarDate, weekdayNames } from '@/utils/helpers/calendar-forma
 import { endOfDay, isSameDay, isSameMonth, monthDays, toIsoDay, useCalendarLocale } from './dateAdapter';
 
 /**
- * Jours d'un mois du calendrier (`v-date-picker-month`), maison : reprise de
+ * Jours d'un mois du calendrier (`kit-calendar-days`), maison : reprise de
  * `VDatePickerMonth` et `useCalendar` de Vuetify 3.12.8 (licence MIT) : 6 semaines, jour choisi, aujourd'hui, bornes,
  * glissement d'un mois à l'autre. Non repris, faute d'usage : choix multiple ou d'une période, numéros de semaine,
  * événements, jours autorisés au cas par cas.
@@ -57,29 +57,29 @@ export default defineComponent({
         });
 
         return () =>
-            h('div', { class: 'v-date-picker-month', style: { '--v-date-picker-days-in-week': 7 } }, [
+            h('div', { class: 'kit-calendar-days', style: { '--app-calendar-days-in-week': 7 } }, [
                 false,
                 h(
                     MaybeTransition,
                     { name: isReverse.value ? 'picker-reverse-transition' : 'picker-transition' },
                     {
                         default: () => [
-                            h('div', { key: days.value[0]!.date.toString(), class: 'v-date-picker-month__days' }, [
+                            h('div', { key: days.value[0]!.date.toString(), class: 'kit-calendar-days__days' }, [
                                 weekdayNames(locale.value, props.firstDayOfWeek).map((weekday) =>
-                                    h('div', { class: ['v-date-picker-month__day', 'v-date-picker-month__weekday'] }, [weekday])
+                                    h('div', { class: ['kit-calendar-days__day', 'kit-calendar-days__weekday'] }, [weekday])
                                 ),
                                 days.value.map((day) =>
                                     h(
                                         'div',
                                         {
                                             class: [
-                                                'v-date-picker-month__day',
+                                                'kit-calendar-days__day',
                                                 {
-                                                    'v-date-picker-month__day--adjacent': day.isAdjacent,
-                                                    'v-date-picker-month__day--hide-adjacent': day.isAdjacent && !props.showAdjacentMonths,
-                                                    'v-date-picker-month__day--selected': day.isSelected,
-                                                    'v-date-picker-month__day--week-end': day.isWeekEnd,
-                                                    'v-date-picker-month__day--week-start': day.isWeekStart
+                                                    'kit-calendar-days__day--adjacent': day.isAdjacent,
+                                                    'kit-calendar-days__day--hide-adjacent': day.isAdjacent && !props.showAdjacentMonths,
+                                                    'kit-calendar-days__day--selected': day.isSelected,
+                                                    'kit-calendar-days__day--week-end': day.isWeekEnd,
+                                                    'kit-calendar-days__day--week-start': day.isWeekStart
                                                 }
                                             ],
                                             'data-v-date': !day.isDisabled ? day.isoDate : undefined
@@ -89,7 +89,7 @@ export default defineComponent({
                                                 h(
                                                     AppButton,
                                                     {
-                                                        class: 'v-date-picker-month__day-btn',
+                                                        class: 'kit-calendar-days__day-btn',
                                                         color: day.isSelected || day.isToday ? props.color : undefined,
                                                         disabled: day.isDisabled,
                                                         readonly: props.readonly,

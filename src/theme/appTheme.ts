@@ -42,7 +42,7 @@ export const appThemePlugin: Plugin = {
 export interface AppTheme {
     /** Nom du thème courant (`BLUE_THEME`, `DARK_AQUA_THEME`…). */
     name: ComputedRef<string>;
-    /** Classe à poser sur la racine du thème (`v-theme--<NOM>`). */
+    /** Classe à poser sur la racine du thème (`app-theme--<NOM>`). */
     themeClass: ComputedRef<string>;
     /** Thème sombre. */
     isDark: ComputedRef<boolean>;

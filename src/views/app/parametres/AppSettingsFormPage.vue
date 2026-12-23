@@ -70,7 +70,7 @@ const cancelDisabled = computed(() => !!props.loading || !props.dirty);
 }
 
 /* Le champ garde sa hauteur quand la note voisine, plus longue, rend la ligne de la grille plus haute. */
-.settings-form-page :deep(.su-field > .v-input) {
+.settings-form-page :deep(.su-field > .kit-input) {
     flex: 0 0 auto;
 }
 
@@ -133,7 +133,7 @@ const cancelDisabled = computed(() => !!props.loading || !props.dirty);
     flex: none;
 }
 
-.settings-form-page :deep(.su-switch-row .app-switch .v-selection-control) {
+.settings-form-page :deep(.su-switch-row .app-switch .kit-selection-control) {
     min-height: 26px;
 }
 </style>

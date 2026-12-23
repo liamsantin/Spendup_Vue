@@ -289,7 +289,7 @@ onUnmounted(() => {
 
 <style scoped lang="scss">
 .google-signin__desktop-status {
-    background: rgba(var(--v-theme-primary), 0.08);
-    border: 1px solid rgba(var(--v-theme-primary), 0.2);
+    background: rgba(var(--app-theme-primary), 0.08);
+    border: 1px solid rgba(var(--app-theme-primary), 0.2);
 }
 </style>

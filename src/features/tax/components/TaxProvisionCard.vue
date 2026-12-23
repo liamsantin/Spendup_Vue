@@ -220,7 +220,7 @@ onMounted(() => void load());
     gap: 8px;
 }
 
-.provision__row :deep(.v-input) {
+.provision__row :deep(.kit-input) {
     flex: 1 1 10rem;
     max-width: 16rem;
 }

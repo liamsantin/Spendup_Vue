@@ -32,12 +32,12 @@ import { provideTheme, themeProps, useLocale } from '@/components/shared/kit/the
 
 /**
  * Alerte maison : reprise de `VAlert` et `VAlertTitle` de Vuetify 3.12.8 (licence MIT),
- * mêmes classes, bordure, icône du type, titre, texte et bouton de fermeture. Rendue par `AppAlert`.
+ * même DOM, bordure, icône du type, titre, texte et bouton de fermeture. Rendue par `AppAlert`.
  */
 
 const ALLOWED_TYPES = ['success', 'info', 'warning', 'error'];
 
-export const KitAlertTitle = createSimpleFunctional('v-alert-title', 'div', 'VAlertTitle', 'KitAlertTitle');
+export const KitAlertTitle = createSimpleFunctional('kit-alert-title', 'div', 'KitAlertTitle', 'KitAlertTitle');
 
 export default defineComponent({
     name: 'KitAlert',
@@ -84,7 +84,7 @@ export default defineComponent({
     },
     emits: ['click:close', 'update:modelValue'],
     setup(rawProps, { emit, slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VAlert');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitAlert');
         const isActive = useProxiedModel<boolean>(props, 'modelValue');
         const icon = toRef(() => {
             if (props.icon === false) return undefined;
@@ -100,14 +100,14 @@ export default defineComponent({
         const { themeClasses } = provideTheme(props);
         const { colorClasses, colorStyles, variantClasses } = useVariant(
             () => ({ color: props.color ?? props.type, variant: props.variant as Variant }),
-            'v-alert'
+            'kit-alert'
         );
-        const { densityClasses } = useDensity(props, 'v-alert');
+        const { densityClasses } = useDensity(props, 'kit-alert');
         const { dimensionStyles } = useDimension(props);
         const { elevationClasses } = useElevation(props);
         const { locationStyles } = useLocation(props);
-        const { positionClasses } = usePosition(props, 'v-alert');
-        const { roundedClasses } = useRounded(props, 'v-alert');
+        const { positionClasses } = usePosition(props, 'kit-alert');
+        const { roundedClasses } = useRounded(props, 'kit-alert');
         const { textColorClasses, textColorStyles } = useTextColor(() => props.borderColor);
         const { t } = useLocale();
         const closeProps = toRef(() => ({
@@ -134,12 +134,12 @@ export default defineComponent({
                     props.tag as string,
                     {
                         class: [
-                            'v-alert',
+                            'kit-alert',
                             props.border && {
-                                'v-alert--border': !!props.border,
-                                [`v-alert--border-${props.border === true ? 'start' : props.border}`]: true
+                                'kit-alert--border': !!props.border,
+                                [`kit-alert--border-${props.border === true ? 'start' : props.border}`]: true
                             },
-                            { 'v-alert--prominent': props.prominent },
+                            { 'kit-alert--prominent': props.prominent },
                             themeClasses.value,
                             colorClasses.value,
                             densityClasses.value,
@@ -154,31 +154,31 @@ export default defineComponent({
                     },
                     {
                         default: () => [
-                            genOverlays(false, 'v-alert'),
+                            genOverlays(false, 'kit-alert'),
                             props.border &&
                                 h('div', {
                                     key: 'border',
-                                    class: ['v-alert__border', textColorClasses.value],
+                                    class: ['kit-alert__border', textColorClasses.value],
                                     style: textColorStyles.value
                                 }),
                             hasPrepend &&
-                                h('div', { key: 'prepend', class: 'v-alert__prepend' }, [
+                                h('div', { key: 'prepend', class: 'kit-alert__prepend' }, [
                                     !slots.prepend
                                         ? h(AppIcon, mergeProps({ key: 'prepend-icon' }, iconProps))
                                         : h(
                                               KitDefaultsProvider,
-                                              { key: 'prepend-defaults', disabled: !icon.value, defaults: { VIcon: { ...iconProps } } },
+                                              { key: 'prepend-defaults', disabled: !icon.value, defaults: { AppIcon: { ...iconProps } } },
                                               slots.prepend
                                           )
                                 ]),
-                            h('div', { class: 'v-alert__content' }, [
+                            h('div', { class: 'kit-alert__content' }, [
                                 hasTitle && h(KitAlertTitle, { key: 'title' }, { default: () => [slots.title?.() ?? props.title] }),
                                 slots.text?.() ?? props.text,
                                 slots.default?.()
                             ]),
-                            slots.append && h('div', { key: 'append', class: 'v-alert__append' }, [slots.append()]),
+                            slots.append && h('div', { key: 'append', class: 'kit-alert__append' }, [slots.append()]),
                             hasClose &&
-                                h('div', { key: 'close', class: 'v-alert__close' }, [
+                                h('div', { key: 'close', class: 'kit-alert__close' }, [
                                     !slots.close
                                         ? h(
                                               AppButton,
@@ -191,7 +191,7 @@ export default defineComponent({
                                               KitDefaultsProvider,
                                               {
                                                   key: 'close-defaults',
-                                                  defaults: { VBtn: { icon: props.closeIcon, size: 'x-small', variant: 'text' } }
+                                                  defaults: { AppButton: { icon: props.closeIcon, size: 'x-small', variant: 'text' } }
                                               },
                                               { default: () => [slots.close?.({ props: closeProps.value })] }
                                           )

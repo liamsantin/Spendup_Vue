@@ -63,7 +63,7 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
     }
 
     // Boutons : rectangles pleins ou filetés, aucun arrondi, aucune ombre --------------
-    .v-btn:not(.v-btn--icon) {
+    .app-button:not(.app-button--icon) {
         height: 48px !important;
         padding: 0 24px !important;
         border-radius: 0 !important;
@@ -79,8 +79,8 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
             color 0.15s ease,
             border-color 0.15s ease !important;
 
-        .v-btn__overlay,
-        .v-btn__underlay {
+        .app-button__overlay,
+        .app-button__underlay {
             display: none;
         }
 
@@ -90,14 +90,14 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
         }
     }
 
-    .v-btn--size-large:not(.v-btn--icon) {
+    .app-button--size-large:not(.app-button--icon) {
         height: 44px !important;
     }
 
     // `flat` + couleur = bouton plein (le thème garde la variante « text »)
-    .v-btn--flat:not(.v-btn--icon):not(.v-btn--variant-outlined),
-    .v-btn--variant-flat:not(.v-btn--icon),
-    .v-btn--variant-elevated:not(.v-btn--icon) {
+    .app-button--flat:not(.app-button--icon):not(.app-button--variant-outlined),
+    .app-button--variant-flat:not(.app-button--icon),
+    .app-button--variant-elevated:not(.app-button--icon) {
         border: 1px solid $s-ink !important;
         background: $s-ink !important;
         color: $s-white !important;
@@ -108,8 +108,8 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
         }
     }
 
-    .v-btn--flat.text-white:not(.v-btn--icon),
-    .v-btn--flat.bg-white:not(.v-btn--icon) {
+    .app-button--flat.text-white:not(.app-button--icon),
+    .app-button--flat.bg-white:not(.app-button--icon) {
         border-color: $s-white !important;
         background: $s-white !important;
         color: $s-ink !important;
@@ -121,7 +121,7 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
         }
     }
 
-    .v-btn--variant-outlined:not(.v-btn--icon) {
+    .app-button--variant-outlined:not(.app-button--icon) {
         border: 1px solid $s-ink !important;
         background: transparent !important;
         color: $s-ink !important;
@@ -132,7 +132,7 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
         }
     }
 
-    .v-btn--variant-text:not(.v-btn--icon):not(.v-btn--flat) {
+    .app-button--variant-text:not(.app-button--icon):not(.app-button--flat) {
         height: auto !important;
         padding: 0 0 4px !important;
         border-bottom: 1px solid $s-ink !important;
@@ -146,7 +146,7 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
     }
 
     // Puces : simple étiquette précédée d’un carré rouge
-    .v-chip {
+    .kit-chip {
         height: auto !important;
         padding: 0 !important;
         border: 0;
@@ -169,30 +169,30 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
             display: none;
         }
 
-        .v-chip__underlay,
-        .v-chip__overlay {
+        .kit-chip__underlay,
+        .kit-chip__overlay {
             display: none;
         }
     }
 
     // Accordéons : une liste de filets
-    .v-expansion-panels {
+    .app-expansion-panels {
         border-top: 1px solid $s-ink;
     }
 
-    .v-expansion-panel {
+    .app-expansion-panel {
         border-radius: 0 !important;
         background: transparent !important;
         border-bottom: 1px solid $s-ink;
         margin: 0 !important;
 
         &::after,
-        .v-expansion-panel__shadow {
+        .app-expansion-panel__shadow {
             display: none;
         }
     }
 
-    .v-expansion-panel-title {
+    .app-expansion-panel-title {
         min-height: 68px !important;
         padding: 20px 0 !important;
         font-family: $s-font;
@@ -200,7 +200,7 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
         font-weight: 500;
         letter-spacing: -0.01em;
 
-        .v-expansion-panel-title__overlay {
+        .app-expansion-panel-title__overlay {
             display: none;
         }
 
@@ -209,7 +209,7 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
         }
     }
 
-    .v-expansion-panel-text__wrapper {
+    .app-expansion-panel-text__wrapper {
         max-width: 720px;
         padding: 0 0 28px !important;
         color: $s-grey;
@@ -218,24 +218,24 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
     }
 
     // Champs : filet unique, pas de boîte
-    .v-field {
+    .kit-field {
         border-radius: 0 !important;
         font-family: $s-font;
     }
 
-    .v-field--variant-outlined .v-field__outline {
-        --v-field-border-opacity: 1;
+    .kit-field--variant-outlined .kit-field__outline {
+        --kit-field-border-opacity: 1;
         color: $s-ink;
 
-        .v-field__outline__start,
-        .v-field__outline__end,
-        .v-field__outline__notch::before,
-        .v-field__outline__notch::after {
+        .kit-field__outline__start,
+        .kit-field__outline__end,
+        .kit-field__outline__notch::before,
+        .kit-field__outline__notch::after {
             border-radius: 0 !important;
         }
     }
 
-    .v-field--focused .v-field__outline {
+    .kit-field--focused .kit-field__outline {
         color: $s-red;
     }
 }
@@ -243,8 +243,8 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
 // Grille et utilitaires partagés -----------------------------------------------------
 .front-wraper {
     // Un seul gabarit de largeur pour l’en-tête, le contenu et le footer
-    .v-container.max-width-1218,
-    .v-container.max-content,
+    .app-container.max-width-1218,
+    .app-container.max-content,
     .s-container {
         width: 100%;
         max-width: 1320px !important;
@@ -359,7 +359,7 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
     // Mots mis en avant dans les gros titres : bleu de la marque (#5D87FF), contraste 3.3:1
     // sur blanc, suffisant pour du texte large en gras (WCAG AA, seuil 3:1)
     .s-primary {
-        color: rgb(var(--v-theme-primary)) !important;
+        color: rgb(var(--app-theme-primary)) !important;
     }
 
     // Liens en texte courant : bleu assombri, lisible à petite taille (≥ 4.5:1)
@@ -462,8 +462,8 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
 .front-wraper .front-lp-header {
     &,
     &.front-lp-header--scrolled,
-    .v-toolbar,
-    .v-toolbar__content {
+    .app-toolbar,
+    .app-toolbar__content {
         background: $s-white !important;
         background-color: $s-white !important;
     }
@@ -588,7 +588,7 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
         display: grid;
         gap: 12px;
 
-        .v-btn {
+        .app-button {
             border-radius: 0 !important;
             box-shadow: none !important;
             font-family: $s-font;
@@ -596,13 +596,13 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
             letter-spacing: 0;
         }
 
-        .v-btn--variant-flat {
+        .app-button--variant-flat {
             border: 1px solid $s-ink !important;
             background: $s-ink !important;
             color: $s-white !important;
         }
 
-        .v-btn--variant-outlined {
+        .app-button--variant-outlined {
             border: 1px solid $s-ink !important;
             color: $s-ink !important;
         }
@@ -668,8 +668,8 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
 .front-wraper {
     a:focus-visible,
     button:focus-visible,
-    .v-btn:focus-visible,
-    .v-expansion-panel-title:focus-visible {
+    .app-button:focus-visible,
+    .app-expansion-panel-title:focus-visible {
         outline: 2px solid $s-red !important;
         outline-offset: 3px;
     }
@@ -726,7 +726,7 @@ $s-font: 'Helvetica Neue', Helvetica, Arial, 'Nimbus Sans', sans-serif;
 .front-mobile-menu {
     a:focus-visible,
     button:focus-visible,
-    .v-btn:focus-visible,
+    .app-button:focus-visible,
     [tabindex]:focus-visible {
         outline: 2px solid $s-primary;
         outline-offset: 3px;

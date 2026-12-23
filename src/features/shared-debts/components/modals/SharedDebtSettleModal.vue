@@ -206,11 +206,11 @@ async function onSettle() {
     min-width: 0;
 }
 
-.shared-debt-settle__field :deep(.v-field) {
-    --v-input-control-height: 42px;
+.shared-debt-settle__field :deep(.kit-field) {
+    --kit-input-control-height: 42px;
 }
 
-.shared-debt-settle__field :deep(.v-text-field input) {
+.shared-debt-settle__field :deep(.app-text-field input) {
     min-height: 42px;
     padding-top: 0;
     padding-bottom: 0;

@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Conteneur de grille (`v-container`), maison : reprise de `VContainer` de Vuetify 3.12.8
- * (licence MIT), mêmes classes et styles. Usages : docs/components/composants-maison.md.
+ * Conteneur de grille (`app-container`), maison : reprise de `VContainer` de Vuetify 3.12.8
+ * (licence MIT), mêmes styles. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/container.css';
 import { defineComponent, h, type PropType } from 'vue';
@@ -19,7 +19,7 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VContainer');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppContainer');
         const { rtlClasses } = useRtl();
         const { dimensionStyles } = useDimension(props);
         provideSubDefaults();
@@ -27,7 +27,7 @@ export default defineComponent({
             h(
                 props.tag as string,
                 {
-                    class: ['v-container', { 'v-container--fluid': props.fluid }, rtlClasses.value, props.class],
+                    class: ['app-container', { 'app-container--fluid': props.fluid }, rtlClasses.value, props.class],
                     style: [dimensionStyles.value, props.style]
                 },
                 slots

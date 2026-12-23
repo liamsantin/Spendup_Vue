@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Tiroir de navigation (`v-navigation-drawer`), maison : reprise de `VNavigationDrawer` de
+ * Tiroir de navigation (`app-navigation-drawer`), maison : reprise de `VNavigationDrawer` de
  * Vuetify 3.12.8 (licence MIT) : tiroir fixe ou temporaire avec voile, tiré au doigt, fermé au changement de page.
  * Non repris, faute d'usage : `rail`, `expand-on-hover`, `sticky` et `image`.
  * Usages : docs/components/composants-maison.md.
@@ -73,14 +73,14 @@ export default defineComponent({
     },
     emits: ['update:modelValue'],
     setup(rawProps, { attrs, slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VNavigationDrawer');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppNavigationDrawer');
         const { isRtl } = useRtl();
         const { themeClasses } = provideTheme(props);
-        const { borderClasses } = useBorder(props, 'v-navigation-drawer');
+        const { borderClasses } = useBorder(props, 'app-navigation-drawer');
         const { backgroundColorClasses, backgroundColorStyles } = useBackgroundColor(() => props.color);
         const { elevationClasses } = useElevation(props);
-        const { displayClasses, mobile } = useDisplay(props, 'v-navigation-drawer');
-        const { roundedClasses } = useRounded(props, 'v-navigation-drawer');
+        const { displayClasses, mobile } = useDisplay(props, 'app-navigation-drawer');
+        const { roundedClasses } = useRounded(props, 'app-navigation-drawer');
         const router = useRouter();
         const isActive = useProxiedModel<boolean, boolean | null>(props, 'modelValue', null, (v) => !!v);
         const { ssrBootStyles } = useSsrBoot();
@@ -137,7 +137,7 @@ export default defineComponent({
             absolute: toRef(() => props.absolute)
         });
         const scrimColor = useBackgroundColor(() => (typeof props.scrim === 'string' ? props.scrim : null));
-        provideDefaults({ VList: { bgColor: 'transparent' } });
+        provideDefaults({ KitListChildren: { bgColor: 'transparent' } });
         provideSubDefaults();
 
         return () =>
@@ -150,14 +150,14 @@ export default defineComponent({
                             onMouseenter: () => (isHovering.value = true),
                             onMouseleave: () => (isHovering.value = false),
                             class: [
-                                'v-navigation-drawer',
-                                `v-navigation-drawer--${location.value}`,
+                                'app-navigation-drawer',
+                                `app-navigation-drawer--${location.value}`,
                                 {
-                                    'v-navigation-drawer--floating': props.floating,
-                                    'v-navigation-drawer--is-hovering': isHovering.value,
-                                    'v-navigation-drawer--temporary': isTemporary.value,
-                                    'v-navigation-drawer--persistent': props.persistent,
-                                    'v-navigation-drawer--active': isActive.value
+                                    'app-navigation-drawer--floating': props.floating,
+                                    'app-navigation-drawer--is-hovering': isHovering.value,
+                                    'app-navigation-drawer--temporary': isTemporary.value,
+                                    'app-navigation-drawer--persistent': props.persistent,
+                                    'app-navigation-drawer--active': isActive.value
                                 },
                                 themeClasses.value,
                                 backgroundColorClasses.value,
@@ -176,9 +176,9 @@ export default defineComponent({
                     {
                         default: () => [
                             false,
-                            slots.prepend && h('div', { class: 'v-navigation-drawer__prepend' }, [slots.prepend?.()]),
-                            h('div', { class: 'v-navigation-drawer__content' }, [slots.default?.()]),
-                            slots.append && h('div', { class: 'v-navigation-drawer__append' }, [slots.append?.()])
+                            slots.prepend && h('div', { class: 'app-navigation-drawer__prepend' }, [slots.prepend?.()]),
+                            h('div', { class: 'app-navigation-drawer__content' }, [slots.default?.()]),
+                            slots.append && h('div', { class: 'app-navigation-drawer__append' }, [slots.append?.()])
                         ]
                     }
                 ),
@@ -194,7 +194,7 @@ export default defineComponent({
                                     'div',
                                     mergeProps(
                                         {
-                                            class: ['v-navigation-drawer__scrim', scrimColor.backgroundColorClasses.value],
+                                            class: ['app-navigation-drawer__scrim', scrimColor.backgroundColorClasses.value],
                                             style: [
                                                 isDragging.value ? { opacity: dragProgress.value * 0.2, transition: 'none' } : undefined,
                                                 layoutItemScrimStyles.value,

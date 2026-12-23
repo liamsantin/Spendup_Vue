@@ -8,11 +8,11 @@ import { filterProps, forwardedKeys, forwardRefs, omit } from '@/components/shar
 import { useTextColor } from '@/components/shared/kit/styling';
 
 /**
- * Onglet (`v-tab`), maison : reprise de `VTab` de Vuetify 3.12.8 (licence MIT) : un
+ * Onglet (`kit-tab`), maison : reprise de `VTab` de Vuetify 3.12.8 (licence MIT) : un
  * `AppButton` `role="tab"`, avec le trait qui glisse de l'ancien onglet au nouveau. Non repris, faute d'usage : `inset` et
  * les autres animations du trait (`fade`, `grow`).
  */
-export const TABS_KEY = Symbol.for('app:v-tabs');
+export const TABS_KEY = Symbol.for('app:kit-tabs');
 
 const buttonProps = (AppButton as unknown as { props: Record<string, object> }).props;
 const BUTTON_KEYS = forwardedKeys(omit(buttonProps, ['_as']));
@@ -36,12 +36,12 @@ export default defineComponent({
         hideSlider: Boolean,
         direction: { type: String as PropType<'horizontal' | 'vertical'>, default: 'horizontal' },
         ...omit(buttonProps, ['active', 'block', 'flat', 'location', 'position', 'symbol']),
-        selectedClass: { type: String, default: 'v-tab--selected' },
+        selectedClass: { type: String, default: 'kit-tab--selected' },
         variant: { type: String, default: 'text' },
         ...asProp
     },
     setup(rawProps, { attrs, slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps as unknown as TabProps, 'VTab');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps as unknown as TabProps, 'KitTab');
         const { textColorClasses, textColorStyles } = useTextColor(() => props.sliderColor);
         const rootEl = ref<(ComponentPublicInstance & { group: GroupItemProvide | null }) | null>(null);
         const sliderEl = ref<HTMLElement>();
@@ -72,7 +72,9 @@ export default defineComponent({
         }
         function updateSlider({ value }: { value: boolean }): void {
             if (!value) return;
-            const prevEl = (rootEl.value?.$el as HTMLElement | undefined)?.parentElement?.querySelector('.v-tab--selected .v-tab__slider');
+            const prevEl = (rootEl.value?.$el as HTMLElement | undefined)?.parentElement?.querySelector(
+                '.kit-tab--selected .kit-tab__slider'
+            );
             const nextEl = sliderEl.value;
             if (!prevEl || !nextEl) return;
             const color = getComputedStyle(prevEl).backgroundColor;
@@ -88,7 +90,7 @@ export default defineComponent({
                     {
                         symbol: TABS_KEY,
                         ref: rootEl,
-                        class: ['v-tab', props.class],
+                        class: ['kit-tab', props.class],
                         style: props.style,
                         tabindex: isSelected.value ? 0 : -1,
                         role: 'tab',
@@ -107,7 +109,7 @@ export default defineComponent({
                             !props.hideSlider &&
                                 h('div', {
                                     ref: sliderEl,
-                                    class: ['v-tab__slider', textColorClasses.value],
+                                    class: ['kit-tab__slider', textColorClasses.value],
                                     style: [textColorStyles.value]
                                 })
                         ])

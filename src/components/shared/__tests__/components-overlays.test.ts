@@ -134,7 +134,7 @@ const JOURNEYS: Journey[] = [
             (find) => keydown(find('#champ'), 'Enter'),
             (find) => keydown(find('#zone'), 'Enter'),
             (find) => keydown(find('#libre'), 'Enter'),
-            (find) => click(find('.v-overlay__scrim')),
+            (find) => click(find('.app-overlay__scrim')),
             (find) => find('#b').click(),
             () => keydown(document.body, 'Escape'),
             (find) => click(find('#a')),
@@ -197,13 +197,13 @@ const JOURNEYS: Journey[] = [
             (find) => find('#dehors').focus(),
             (find) => find('#suite').click(),
             () => keydown(document.body, 'Escape'),
-            (find) => click(find('.second .v-overlay__scrim')),
+            (find) => click(find('.second .app-overlay__scrim')),
             (find) => find('#ok').focus(),
             () => keydown(focused(), 'Tab'),
             (find) => find('#ok').click(),
             () => keydown(document.body, 'Escape'),
             (find) => find('#ouvrir').click(),
-            (find) => click(find('.v-overlay__scrim')),
+            (find) => click(find('.app-overlay__scrim')),
             (find) => find('#ouvrir').click(),
             (find) => find('#fin').click()
         ],
@@ -245,7 +245,7 @@ const JOURNEYS: Journey[] = [
             (find) => pointer(find('#b'), 'mouseenter'),
             (find) => {
                 pointer(find('#b'), 'mouseleave');
-                pointer(find('#lien').closest<HTMLElement>('.v-overlay__content')!, 'mouseenter');
+                pointer(find('#lien').closest<HTMLElement>('.app-overlay__content')!, 'mouseenter');
             },
             () => keydown(document.body, 'Escape'),
             (find) => find('#c').focus(),
@@ -265,7 +265,7 @@ const JOURNEYS: Journey[] = [
             (find) => find('#action').click(),
             () => keydown(document.body, 'Escape'),
             (find) => find('#ouvrir').click(),
-            (find) => click(find('.v-overlay__scrim'))
+            (find) => click(find('.app-overlay__scrim'))
         ],
         MENU_DELAY + 40
     ],

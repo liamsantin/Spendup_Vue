@@ -1,14 +1,14 @@
 /* Surcouches Swiss (fenêtres modales, menus, champs) — hors .su-page, téléport body. */
 
-.v-overlay:has(.su-modal) .v-overlay__scrim,
-.v-overlay:has(.su-menu) .v-overlay__scrim,
-.v-overlay:has(.su-search-pop) .v-overlay__scrim {
+.app-overlay:has(.su-modal) .app-overlay__scrim,
+.app-overlay:has(.su-menu) .app-overlay__scrim,
+.app-overlay:has(.su-search-pop) .app-overlay__scrim {
     background: var(--scrim) !important;
     backdrop-filter: none;
 }
 
 /* ── fenêtre modale : carrée, bordure 1 px noire, ombre décalée nette ── */
-.su-modal.v-card {
+.su-modal.app-card {
     background: var(--raise) !important;
     border: 1px solid var(--ink) !important;
     box-shadow: none !important;
@@ -20,12 +20,12 @@
     overflow: hidden;
 }
 
-.app-modal-base--mobile.su-modal.v-card {
+.app-modal-base--mobile.su-modal.app-card {
     border: 0 !important;
     box-shadow: none !important;
 }
 
-.app-modal-base--sheet.su-modal.v-card {
+.app-modal-base--sheet.su-modal.app-card {
     border-radius: 0 !important;
     border-left: 0 !important;
     border-right: 0 !important;
@@ -51,15 +51,15 @@
 }
 
 /* filet 2 px noir sous l'en-tête, fin au-dessus du pied */
-.su-modal .v-divider {
+.su-modal .app-divider {
     display: block;
     border-color: var(--ink) !important;
     border-width: 2px 0 0 !important;
     opacity: 1;
 }
 
-.su-modal .v-divider:has(+ .app-modal-base__footer),
-.su-modal .v-divider:has(+ .app-confirmation-modal__footer) {
+.su-modal .app-divider:has(+ .app-modal-base__footer),
+.su-modal .app-divider:has(+ .app-confirmation-modal__footer) {
     border-width: 1px 0 0 !important;
     border-color: var(--line) !important;
 }
@@ -115,8 +115,8 @@
     font-weight: 700;
 }
 
-.app-modal-base .v-btn,
-.app-confirmation-modal .v-btn {
+.app-modal-base .app-button,
+.app-confirmation-modal .app-button {
     text-transform: none !important;
     letter-spacing: 0;
     font-weight: 700;
@@ -124,24 +124,24 @@
     box-shadow: none !important;
 }
 
-.app-modal-base .v-btn.bg-primary,
-.app-modal-base .v-btn--variant-flat.bg-primary,
-.app-confirmation-modal .v-btn.bg-primary,
-.app-confirmation-modal .v-btn--variant-flat.bg-primary {
+.app-modal-base .app-button.bg-primary,
+.app-modal-base .app-button--variant-flat.bg-primary,
+.app-confirmation-modal .app-button.bg-primary,
+.app-confirmation-modal .app-button--variant-flat.bg-primary {
     background: var(--blue-btn) !important;
     color: #fff !important;
     box-shadow: none !important;
 }
 
-.app-modal-base .v-btn.bg-error,
-.app-confirmation-modal .v-btn.bg-error,
-.app-modal-base .v-btn.text-error,
-.app-confirmation-modal .v-btn.text-error {
+.app-modal-base .app-button.bg-error,
+.app-confirmation-modal .app-button.bg-error,
+.app-modal-base .app-button.text-error,
+.app-confirmation-modal .app-button.text-error {
     color: var(--danger) !important;
 }
 
 /* ── sélecteur de date ───────────────────────────────── */
-.v-overlay__content > .v-date-picker {
+.app-overlay__content > .app-calendar {
     background: var(--raise) !important;
     border: 1px solid var(--ink);
     box-shadow: var(--shadow-offset);
@@ -151,19 +151,19 @@
     font-family: var(--font-ui);
 }
 
-.v-date-picker .v-btn {
+.app-calendar .app-button {
     border-radius: 0 !important;
 }
 
-.v-date-picker .v-date-picker-month__day--selected .v-btn,
-.v-date-picker .v-date-picker-month__day--week .v-btn.v-btn--active {
+.app-calendar .kit-calendar-days__day--selected .app-button,
+.app-calendar .kit-calendar-days__day--week .app-button.app-button--active {
     background: var(--blue-btn) !important;
     color: #fff !important;
 }
 
 /* ── menu déroulant : fond, bordure 1 px noire, ombre décalée, items 56 px ── */
-.su-menu.v-sheet,
-.v-overlay__content > .v-list {
+.su-menu.app-sheet,
+.app-overlay__content > .app-list {
     background: var(--raise) !important;
     border: 1px solid var(--ink);
     box-shadow: var(--shadow-offset);
@@ -175,21 +175,21 @@
     padding: 8px !important;
 }
 
-.su-menu .v-list {
+.su-menu .app-list {
     background: transparent !important;
 }
 
-.su-menu .v-list-item {
+.su-menu .app-list-item {
     overflow: visible;
     border-radius: 0 !important;
     min-height: 44px;
 }
 
-.su-menu .v-list-item:hover {
+.su-menu .app-list-item:hover {
     background: var(--soft);
 }
 
-.su-menu .v-list-item-title {
+.su-menu .app-list-item-title {
     font-weight: 700 !important;
 }
 
@@ -439,72 +439,72 @@
 }
 
 /* ── champs : carrés, 42 px, bordure fine, focus noir sans halo ── */
-.app-modal-base .v-field,
-.su-modal .v-field,
-.su-page .v-field,
-.su-panel .v-field,
-.su-menu .v-field {
-    --v-field-input-padding-top: 9px;
-    --v-field-input-padding-bottom: 9px;
+.app-modal-base .kit-field,
+.su-modal .kit-field,
+.su-page .kit-field,
+.su-panel .kit-field,
+.su-menu .kit-field {
+    --kit-field-input-padding-top: 9px;
+    --kit-field-input-padding-bottom: 9px;
     border-radius: 0 !important;
     background: var(--raise);
     font-size: 14px;
 }
 
-.v-field--variant-outlined .v-field__outline__start,
-.v-field--variant-outlined .v-field__outline__end {
+.kit-field--variant-outlined .kit-field__outline__start,
+.kit-field--variant-outlined .kit-field__outline__end {
     border-radius: 0 !important;
 }
 
-.app-modal-base .v-field__outline,
-.su-modal .v-field__outline,
-.su-page .v-field__outline,
-.su-panel .v-field__outline,
-.su-menu .v-field__outline {
-    --v-field-border-opacity: 1;
+.app-modal-base .kit-field__outline,
+.su-modal .kit-field__outline,
+.su-page .kit-field__outline,
+.su-panel .kit-field__outline,
+.su-menu .kit-field__outline {
+    --kit-field-border-opacity: 1;
     color: var(--line);
 }
 
-.su-panel .v-field:hover .v-field__outline,
-.app-modal-base .v-field:hover .v-field__outline,
-.su-modal .v-field:hover .v-field__outline,
-.su-page .v-field:hover .v-field__outline {
-    --v-field-border-opacity: 1;
+.su-panel .kit-field:hover .kit-field__outline,
+.app-modal-base .kit-field:hover .kit-field__outline,
+.su-modal .kit-field:hover .kit-field__outline,
+.su-page .kit-field:hover .kit-field__outline {
+    --kit-field-border-opacity: 1;
     color: var(--gray);
 }
 
-.su-panel .v-field--focused .v-field__outline,
-.app-modal-base .v-field--focused .v-field__outline,
-.su-modal .v-field--focused .v-field__outline,
-.su-page .v-field--focused .v-field__outline,
-.su-menu .v-field--focused .v-field__outline {
-    --v-field-border-opacity: 1;
+.su-panel .kit-field--focused .kit-field__outline,
+.app-modal-base .kit-field--focused .kit-field__outline,
+.su-modal .kit-field--focused .kit-field__outline,
+.su-page .kit-field--focused .kit-field__outline,
+.su-menu .kit-field--focused .kit-field__outline {
+    --kit-field-border-opacity: 1;
     color: var(--ink);
 }
 
-.su-page .v-field--error .v-field__outline,
-.su-modal .v-field--error .v-field__outline,
-.app-modal-base .v-field--error .v-field__outline {
+.su-page .kit-field--error .kit-field__outline,
+.su-modal .kit-field--error .kit-field__outline,
+.app-modal-base .kit-field--error .kit-field__outline {
     color: var(--danger);
 }
 
-.su-page .v-field--disabled,
-.su-modal .v-field--disabled {
+.su-page .kit-field--disabled,
+.su-modal .kit-field--disabled {
     background: var(--soft);
     opacity: 1;
 }
 
 /* ── interrupteur : rond, bleu actif ─────────────────── */
-.su-panel .v-switch .v-selection-control,
-.su-page .v-switch .v-selection-control,
-.su-modal .v-switch .v-selection-control,
-.su-showcase .v-switch .v-selection-control {
+.su-panel .kit-switch .kit-selection-control,
+.su-page .kit-switch .kit-selection-control,
+.su-modal .kit-switch .kit-selection-control,
+.su-showcase .kit-switch .kit-selection-control {
     min-height: 32px;
     align-items: center;
     overflow: visible;
 }
 
-.su-panel .v-switch .v-label {
+.su-panel .kit-switch .app-label {
     height: auto;
     margin: 0 !important;
     color: var(--ink);
@@ -512,47 +512,47 @@
     line-height: 1.25;
 }
 
-.su-panel .v-switch .v-switch__track,
-.su-modal .v-switch .v-switch__track,
-.su-page .v-switch .v-switch__track,
-.su-showcase .v-switch .v-switch__track {
+.su-panel .kit-switch .kit-switch__track,
+.su-modal .kit-switch .kit-switch__track,
+.su-page .kit-switch .kit-switch__track,
+.su-showcase .kit-switch .kit-switch__track {
     opacity: 1 !important;
     background: var(--line) !important;
 }
 
-.su-panel .v-switch .v-selection-control--dirty .v-switch__track,
-.su-modal .v-switch .v-selection-control--dirty .v-switch__track,
-.su-page .v-switch .v-selection-control--dirty .v-switch__track,
-.su-showcase .v-switch .v-selection-control--dirty .v-switch__track {
+.su-panel .kit-switch .kit-selection-control--dirty .kit-switch__track,
+.su-modal .kit-switch .kit-selection-control--dirty .kit-switch__track,
+.su-page .kit-switch .kit-selection-control--dirty .kit-switch__track,
+.su-showcase .kit-switch .kit-selection-control--dirty .kit-switch__track {
     background: var(--blue) !important;
 }
 
-.su-panel .v-switch .v-switch__thumb,
-.su-modal .v-switch .v-switch__thumb,
-.su-page .v-switch .v-switch__thumb,
-.su-showcase .v-switch .v-switch__thumb {
+.su-panel .kit-switch .kit-switch__thumb,
+.su-modal .kit-switch .kit-switch__thumb,
+.su-page .kit-switch .kit-switch__thumb,
+.su-showcase .kit-switch .kit-switch__thumb {
     background: #fff !important;
     box-shadow: 0 1px 2px rgba(11, 12, 16, 0.25);
 }
 
-.su-panel .v-switch .v-selection-control--dirty .v-switch__thumb,
-.su-modal .v-switch .v-selection-control--dirty .v-switch__thumb,
-.su-page .v-switch .v-selection-control--dirty .v-switch__thumb,
-.su-showcase .v-switch .v-selection-control--dirty .v-switch__thumb {
+.su-panel .kit-switch .kit-selection-control--dirty .kit-switch__thumb,
+.su-modal .kit-switch .kit-selection-control--dirty .kit-switch__thumb,
+.su-page .kit-switch .kit-selection-control--dirty .kit-switch__thumb,
+.su-showcase .kit-switch .kit-selection-control--dirty .kit-switch__thumb {
     background: #fff !important;
 }
 
-.su-page .v-radio.v-selection-control--dirty .v-icon,
-.su-modal .v-radio.v-selection-control--dirty .v-icon,
-.su-page .v-checkbox.v-selection-control--dirty .v-icon,
-.su-modal .v-checkbox.v-selection-control--dirty .v-icon,
-.su-showcase .v-radio.v-selection-control--dirty .v-icon {
+.su-page .kit-radio.kit-selection-control--dirty .app-icon,
+.su-modal .kit-radio.kit-selection-control--dirty .app-icon,
+.su-page .app-checkbox-field.kit-selection-control--dirty .app-icon,
+.su-modal .app-checkbox-field.kit-selection-control--dirty .app-icon,
+.su-showcase .kit-radio.kit-selection-control--dirty .app-icon {
     color: var(--blue-btn) !important;
 }
 
-.app-modal-base .v-label,
-.su-page .v-label,
-.su-panel .v-label,
+.app-modal-base .app-label,
+.su-page .app-label,
+.su-panel .app-label,
 .app-modal-base .app-select__legend {
     font-family: var(--font-ui);
     font-size: 13px;
@@ -561,21 +561,21 @@
     opacity: 1;
 }
 
-.app-modal-base .v-alert,
-.su-page .v-alert,
-.su-panel .v-alert {
+.app-modal-base .kit-alert,
+.su-page .kit-alert,
+.su-panel .kit-alert {
     border-radius: 0 !important;
     box-shadow: none !important;
 }
 
-.su-panel .v-sheet.hover-btns {
+.su-panel .app-sheet.hover-btns {
     background: transparent !important;
     box-shadow: none !important;
     border: 1px solid var(--line) !important;
     border-radius: 0 !important;
 }
 
-.su-panel .v-sheet.hover-btns:hover {
+.su-panel .app-sheet.hover-btns:hover {
     border-color: var(--ink) !important;
 }
 
@@ -583,65 +583,65 @@
 .su-page .bg-lightprimary,
 .su-modal .bg-lightprimary,
 .su-menu .bg-lightprimary,
-.su-page .v-list-item.bg-lightprimary,
-.su-modal .v-list-item.bg-lightprimary,
-.su-menu .v-list-item.bg-lightprimary {
+.su-page .app-list-item.bg-lightprimary,
+.su-modal .app-list-item.bg-lightprimary,
+.su-menu .app-list-item.bg-lightprimary {
     background: var(--blue-soft) !important;
     color: var(--ink) !important;
 }
 
-.su-page .v-avatar.bg-lightprimary,
-.su-modal .v-avatar.bg-lightprimary,
-.su-menu .v-avatar.bg-lightprimary {
+.su-page .app-avatar.bg-lightprimary,
+.su-modal .app-avatar.bg-lightprimary,
+.su-menu .app-avatar.bg-lightprimary {
     background: var(--t-blue-bg) !important;
     color: var(--t-blue-ink) !important;
 }
 
-.su-page .v-avatar.bg-primary,
-.su-modal .v-avatar.bg-primary {
+.su-page .app-avatar.bg-primary,
+.su-modal .app-avatar.bg-primary {
     background: var(--blue-btn) !important;
     color: #fff !important;
 }
 
-.su-page .v-chip,
-.su-modal .v-chip,
-.su-menu .v-chip {
+.su-page .kit-chip,
+.su-modal .kit-chip,
+.su-menu .kit-chip {
     border-radius: 0 !important;
 }
 
-.su-page .v-chip.bg-primary,
-.su-modal .v-chip.bg-primary,
-.su-menu .v-chip.bg-primary {
+.su-page .kit-chip.bg-primary,
+.su-modal .kit-chip.bg-primary,
+.su-menu .kit-chip.bg-primary {
     background: var(--blue-btn) !important;
     color: #fff !important;
 }
 
-.su-page .v-chip.text-primary,
-.su-modal .v-chip.text-primary {
+.su-page .kit-chip.text-primary,
+.su-modal .kit-chip.text-primary {
     color: var(--blue-ink) !important;
 }
 
-.su-page .v-list-item--active > .v-list-item__overlay,
-.su-modal .v-list-item--active > .v-list-item__overlay,
-.su-menu .v-list-item--active > .v-list-item__overlay {
+.su-page .app-list-item--active > .app-list-item__overlay,
+.su-modal .app-list-item--active > .app-list-item__overlay,
+.su-menu .app-list-item--active > .app-list-item__overlay {
     opacity: 0.06;
 }
 
-.su-page .v-progress-circular,
-.su-modal .v-progress-circular {
+.su-page .app-progress-circular,
+.su-modal .app-progress-circular {
     color: var(--blue) !important;
 }
 
-.su-page .v-btn,
-.su-modal .v-btn,
-.su-menu .v-btn {
+.su-page .app-button,
+.su-modal .app-button,
+.su-menu .app-button {
     border-radius: 0 !important;
     text-transform: none !important;
     letter-spacing: 0;
     font-weight: 700;
 }
 
-.v-bottom-sheet > .v-overlay__content {
+.app-bottom-sheet > .app-overlay__content {
     border-radius: 0 !important;
 }
 
@@ -692,8 +692,8 @@
 }
 
 /* fenêtres modales : aucune ombre, la bordure noire suffit */
-.v-overlay:has(.su-modal) .v-overlay__content,
-.v-dialog > .v-overlay__content,
-.v-dialog > .v-overlay__content > .v-card {
+.app-overlay:has(.su-modal) .app-overlay__content,
+.app-dialog > .app-overlay__content,
+.app-dialog > .app-overlay__content > .app-card {
     box-shadow: none !important;
 }

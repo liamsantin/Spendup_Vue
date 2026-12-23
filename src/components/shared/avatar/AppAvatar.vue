@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Avatar (`v-avatar`), maison : reprise de `VAvatar` de Vuetify 3.12.8 (licence MIT),
- * mêmes classes, image ou icône de remplacement, défauts `VImg` / `VIcon` fournis au contenu. Usages :
+ * Avatar (`app-avatar`), maison : reprise de `VAvatar` de Vuetify 3.12.8 (licence MIT),
+ * même DOM, image ou icône de remplacement, défauts `AppImage` / `AppIcon` fournis au contenu. Usages :
  * docs/components/composants-maison.md.
  */
 import '@/scss/components/avatar.css';
@@ -46,21 +46,21 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VAvatar');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppAvatar');
         const { themeClasses } = provideTheme(props);
-        const { borderClasses } = useBorder(props, 'v-avatar');
-        const { colorClasses, colorStyles, variantClasses } = useVariant(props, 'v-avatar');
-        const { densityClasses } = useDensity(props, 'v-avatar');
-        const { roundedClasses } = useRounded(props, 'v-avatar');
-        const { sizeClasses, sizeStyles } = useSize(props, 'v-avatar');
+        const { borderClasses } = useBorder(props, 'app-avatar');
+        const { colorClasses, colorStyles, variantClasses } = useVariant(props, 'app-avatar');
+        const { densityClasses } = useDensity(props, 'app-avatar');
+        const { roundedClasses } = useRounded(props, 'app-avatar');
+        const { sizeClasses, sizeStyles } = useSize(props, 'app-avatar');
         provideSubDefaults();
         return () =>
             h(
                 props.tag as string,
                 {
                     class: [
-                        'v-avatar',
-                        { 'v-avatar--start': props.start, 'v-avatar--end': props.end },
+                        'app-avatar',
+                        { 'app-avatar--start': props.start, 'app-avatar--end': props.end },
                         themeClasses.value,
                         borderClasses.value,
                         colorClasses.value,
@@ -84,11 +84,11 @@ export default defineComponent({
                                   KitDefaultsProvider,
                                   {
                                       key: 'content-defaults',
-                                      defaults: { VImg: { cover: true, src: props.image }, VIcon: { icon: props.icon } }
+                                      defaults: { AppImage: { cover: true, src: props.image }, AppIcon: { icon: props.icon } }
                                   },
                                   { default: () => [slots.default!()] }
                               ),
-                        genOverlays(false, 'v-avatar')
+                        genOverlays(false, 'app-avatar')
                     ]
                 }
             );

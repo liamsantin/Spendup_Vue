@@ -19,7 +19,7 @@ Carré arrondi (`6px`), bordure `--thread` à l’off, fond primaire + coche à 
 <AppCheckbox v-model="accepted" label="Désactivé" disabled />
 ```
 
-Ne pas utiliser `v-checkbox` brut : toujours `AppCheckbox`.
+Toujours `AppCheckbox` dans un nouvel écran ; `AppCheckboxField` sert aux écrans qui l’emploient déjà.
 
 ## Props
 

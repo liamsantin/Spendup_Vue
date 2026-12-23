@@ -606,7 +606,7 @@ function onKeydown(event: KeyboardEvent) {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
     const target = event.target as HTMLElement | null;
     if (target?.closest('input, textarea, select, [contenteditable="true"], [role="dialog"]')) return;
-    if (formOpen.value || dragScopeOpen.value || document.querySelector('.v-overlay--active')) return;
+    if (formOpen.value || dragScopeOpen.value || document.querySelector('.app-overlay--active')) return;
 
     if (event.key === 'Escape') {
         if (!dayOpen.value) return;

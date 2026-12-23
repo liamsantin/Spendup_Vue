@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Accordion Spend.Up — en-tête cliquable + panneau dépliable.
- * Style Swiss : filet 1 px au-dessus, titre 700, chevron trait, pas de v-expansion-panels.
+ * Style Swiss : filet 1 px au-dessus, titre 700, chevron trait, pas de app-expansion-panels.
  */
 defineOptions({ name: 'AppAccordion' });
 

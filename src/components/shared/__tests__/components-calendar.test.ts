@@ -31,28 +31,28 @@ function calendars(): string {
     const describeOne = (calendar: Element) => {
         const all = <E extends Element = Element>(selector: string) => [...calendar.querySelectorAll<E>(selector)];
         const texts = (selector: string) => all(selector).map((el) => el.textContent?.trim());
-        const days = all('.v-date-picker-month__day:not(.v-date-picker-month__weekday)').map((day) =>
+        const days = all('.kit-calendar-days__day:not(.kit-calendar-days__weekday)').map((day) =>
             label(day.querySelector('button'), day.matches('[class*="--selected"]'), day.matches('[class*="--adjacent"]'))
         );
         const weeks = Array.from({ length: days.length / 7 }, (_, week) => days.slice(week * 7, week * 7 + 7).join(' '));
-        const choices = all<HTMLButtonElement>('.v-date-picker-months button, .v-date-picker-years button').map((button) =>
-            label(button, button.matches('.v-btn--active, .v-btn--variant-flat'))
+        const choices = all<HTMLButtonElement>('.kit-calendar-months button, .kit-calendar-years button').map((button) =>
+            label(button, button.matches('.app-button--active, .app-button--variant-flat'))
         );
         return [
-            [...texts('.v-date-picker-header__content'), ...texts('.v-date-picker-controls button')].filter(Boolean).join(' | '),
-            texts('.v-date-picker-month__weekday').join(' '),
+            [...texts('.app-calendar-header__content'), ...texts('.kit-calendar-controls button')].filter(Boolean).join(' | '),
+            texts('.kit-calendar-days__weekday').join(' '),
             ...weeks,
             choices.join(' ')
         ]
             .filter(Boolean)
             .join('\n');
     };
-    return [...document.querySelectorAll('.v-date-picker')].map(describeOne).join('\n\n');
+    return [...document.querySelectorAll('.app-calendar')].map(describeOne).join('\n\n');
 }
 
 /** Toute la page, sans les cases des jours. */
 function withoutDays(): string {
-    document.querySelectorAll('.v-date-picker-month__days').forEach((days) => days.replaceChildren());
+    document.querySelectorAll('.kit-calendar-days__days').forEach((days) => days.replaceChildren());
     return outline();
 }
 
@@ -116,14 +116,14 @@ const JOURNEYS: Journey[] = [
             (find) => find(byTestId('prev-year')).click(),
             (find) => find(byTestId('next-year')).click(),
             (find) => find(byTestId('month-btn')).click(),
-            (find) => find('.v-date-picker-months button:nth-of-type(3)').click(),
+            (find) => find('.kit-calendar-months button:nth-of-type(3)').click(),
             (find) => find(byTestId('year-btn')).click(),
-            (find) => find('.v-date-picker-years button:nth-of-type(99)').click(),
+            (find) => find('.kit-calendar-years button:nth-of-type(99)').click(),
             (find) => find(byTestId('month-btn')).click(),
             (find) => find(byTestId('year-btn')).click(),
-            (find) => find('.v-date-picker-header').click(),
-            (find) => find('.v-date-picker-month__day--adjacent button').click(),
-            (find) => find('.v-date-picker-month__day--week-start:not(.v-date-picker-month__day--adjacent) button').click()
+            (find) => find('.app-calendar-header').click(),
+            (find) => find('.kit-calendar-days__day--adjacent button').click(),
+            (find) => find('.kit-calendar-days__day--week-start:not(.kit-calendar-days__day--adjacent) button').click()
         ],
         MENU_DELAY
     ],
@@ -139,8 +139,8 @@ const JOURNEYS: Journey[] = [
             (find) => find(byTestId('prev-month')).click(),
             (find) => find(dayButton('2026-02-10')).click(),
             (find) => find(byTestId('month-btn')).click(),
-            (find) => find('.v-date-picker-months button:nth-of-type(1)').click(),
-            (find) => find('.v-date-picker-months button:nth-of-type(12)').click()
+            (find) => find('.kit-calendar-months button:nth-of-type(1)').click(),
+            (find) => find('.kit-calendar-months button:nth-of-type(12)').click()
         ],
         MENU_DELAY
     ],

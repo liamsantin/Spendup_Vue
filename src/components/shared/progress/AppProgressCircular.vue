@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Indicateur circulaire (`v-progress-circular`), maison : reprise de `VProgressCircular`
- * de Vuetify 3.12.8 (licence MIT), même SVG (cercle de fond et de progression), mêmes classes et ARIA. Usages :
+ * Indicateur circulaire (`app-progress-circular`), maison : reprise de `VProgressCircular`
+ * de Vuetify 3.12.8 (licence MIT), même SVG (cercle de fond et de progression), mêmes attributs ARIA. Usages :
  * docs/components/composants-maison.md.
  */
 import '@/scss/components/progress-circular.css';
@@ -32,10 +32,10 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VProgressCircular');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppProgressCircular');
         const root = ref<HTMLElement>();
         const { themeClasses } = provideTheme(props);
-        const { sizeClasses, sizeStyles } = useSize(props, 'v-progress-circular');
+        const { sizeClasses, sizeStyles } = useSize(props, 'app-progress-circular');
         const { textColorClasses, textColorStyles } = useTextColor(() => props.color);
         const { textColorClasses: underlayColorClasses, textColorStyles: underlayColorStyles } = useTextColor(() => props.bgColor);
         const { intersectionRef, isIntersecting } = useIntersectionObserver();
@@ -84,13 +84,13 @@ export default defineComponent({
                 {
                     ref: root,
                     class: [
-                        'v-progress-circular',
+                        'app-progress-circular',
                         {
-                            'v-progress-circular--indeterminate': !!props.indeterminate,
-                            'v-progress-circular--visible': isIntersecting.value,
-                            'v-progress-circular--disable-shrink':
+                            'app-progress-circular--indeterminate': !!props.indeterminate,
+                            'app-progress-circular--visible': isIntersecting.value,
+                            'app-progress-circular--disable-shrink':
                                 props.indeterminate && (props.indeterminate === 'disable-shrink' || PREFERS_REDUCED_MOTION()),
-                            'v-progress-circular--revealing': ['initial', 'pending'].includes(revealState.value)
+                            'app-progress-circular--revealing': ['initial', 'pending'].includes(revealState.value)
                         },
                         themeClasses.value,
                         sizeClasses.value,
@@ -119,7 +119,7 @@ export default defineComponent({
                             },
                             [
                                 h('circle', {
-                                    class: ['v-progress-circular__underlay', underlayColorClasses.value],
+                                    class: ['app-progress-circular__underlay', underlayColorClasses.value],
                                     style: underlayColorStyles.value,
                                     fill: 'transparent',
                                     cx: '50%',
@@ -130,7 +130,7 @@ export default defineComponent({
                                     'stroke-dashoffset': 0
                                 }),
                                 h('circle', {
-                                    class: 'v-progress-circular__overlay',
+                                    class: 'app-progress-circular__overlay',
                                     fill: 'transparent',
                                     cx: '50%',
                                     cy: '50%',
@@ -143,7 +143,7 @@ export default defineComponent({
                             ]
                         ),
                         slots.default &&
-                            h('div', { class: 'v-progress-circular__content' }, [slots.default({ value: normalizedValue.value })])
+                            h('div', { class: 'app-progress-circular__content' }, [slots.default({ value: normalizedValue.value })])
                     ]
                 }
             );

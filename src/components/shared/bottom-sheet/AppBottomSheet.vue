@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Panneau du bas (`v-bottom-sheet`), maison : reprise de `VBottomSheet` de Vuetify 3.12.8
+ * Panneau du bas (`app-bottom-sheet`), maison : reprise de `VBottomSheet` de Vuetify 3.12.8
  * (licence MIT), un dialogue collé au bas de l'écran. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/bottom-sheet.css';
@@ -17,7 +17,7 @@ export default defineComponent({
     props: { inset: Boolean, ...withDefaults(dialogProps, { transition: 'bottom-sheet-transition' }), ...asProp },
     emits: ['update:modelValue'],
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VBottomSheet');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppBottomSheet');
         const isActive = useProxiedModel<boolean>(props, 'modelValue');
 
         provideSubDefaults();
@@ -26,10 +26,10 @@ export default defineComponent({
             h(
                 AppDialog,
                 mergeProps(filterProps(props, DIALOG_KEYS), {
-                    contentClass: ['v-bottom-sheet__content', props.contentClass],
+                    contentClass: ['app-bottom-sheet__content', props.contentClass],
                     modelValue: isActive.value,
                     'onUpdate:modelValue': (value: boolean) => (isActive.value = value),
-                    class: ['v-bottom-sheet', { 'v-bottom-sheet--inset': props.inset }, props.class],
+                    class: ['app-bottom-sheet', { 'app-bottom-sheet--inset': props.inset }, props.class],
                     style: props.style
                 } as Record<string, unknown>),
                 slots

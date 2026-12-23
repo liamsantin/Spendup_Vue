@@ -14,11 +14,11 @@ interface Cible {
 
 /** Éléments interactifs de la section. */
 const CIBLES: Cible[] = [
-    { id: 'list--menu-compte', nom: 'restaurer', cible: (s) => s.locator('.v-list-item').nth(1) },
-    { id: 'list--menu-compte', nom: 'supprimer', cible: (s) => s.locator('.v-list-item').nth(2) },
-    { id: 'list-item--ami', nom: 'element', cible: (s) => s.locator('.v-list-item') },
-    { id: 'expansion--ferme', nom: 'titre', cible: (s) => s.locator('.v-expansion-panel-title').first() },
-    { id: 'expansion--ouvert', nom: 'titre', cible: (s) => s.locator('.v-expansion-panel-title').first() },
+    { id: 'list--menu-compte', nom: 'restaurer', cible: (s) => s.locator('.app-list-item').nth(1) },
+    { id: 'list--menu-compte', nom: 'supprimer', cible: (s) => s.locator('.app-list-item').nth(2) },
+    { id: 'list-item--ami', nom: 'element', cible: (s) => s.locator('.app-list-item') },
+    { id: 'expansion--ferme', nom: 'titre', cible: (s) => s.locator('.app-expansion-panel-title').first() },
+    { id: 'expansion--ouvert', nom: 'titre', cible: (s) => s.locator('.app-expansion-panel-title').first() },
     { id: 'app-data-table--sans-tri', nom: 'libelle', cible: (s) => s.locator('button.app-data-table__label').first() },
     { id: 'app-data-table--sans-tri', nom: 'fleche', cible: (s) => s.locator('button.app-data-table__arrow').first() },
     { id: 'app-board--tableau', nom: 'ligne', cible: (s) => s.locator('tr.app-data-table__row').first() },
@@ -26,7 +26,7 @@ const CIBLES: Cible[] = [
     { id: 'virtual--comptes', nom: 'carte', cible: (s) => s.locator('.accounts-list__virtual-item').first() }
 ];
 
-/** Cas dont le rendu dépend de la largeur de la fenêtre (paliers de v-col, AppDataTable natif, libellés de l'encoche). */
+/** Cas dont le rendu dépend de la largeur de la fenêtre (paliers de AppCol, AppDataTable natif, libellés de l'encoche). */
 const PHONE_CASES = [
     'grille--notice-projet-etroite',
     'grille--tarifs-etroite',
@@ -37,7 +37,7 @@ const PHONE_CASES = [
     'app-board--vide'
 ] as const;
 
-/** Cas de grille repris aux paliers md (1024 px) et sm (600 px) : v-col md / lg suivent la fenêtre, pas la scène. */
+/** Cas de grille repris aux paliers md (1024 px) et sm (600 px) : AppCol md / lg suivent la fenêtre, pas la scène. */
 const GRID_CASES = ['grille--notice-projet', 'grille--tarifs', 'grille--telechargement'] as const;
 
 async function snapForced(page: Page, cible: Cible, suffix = ''): Promise<void> {
@@ -82,7 +82,7 @@ test.describe('Banc — surfaces', () => {
     test('panneaux dépliés au clic : un, puis plusieurs (multiple), puis replié', async ({ page }) => {
         await openBench(page, SECTION);
         const simple = benchStage(page, 'expansion--ferme');
-        const titres = simple.locator('.v-expansion-panel-title');
+        const titres = simple.locator('.app-expansion-panel-title');
         await titres.nth(0).click();
         await expect(titres.nth(0)).toHaveAttribute('aria-expanded', 'true');
         await titres.nth(1).click();
@@ -92,7 +92,7 @@ test.describe('Banc — surfaces', () => {
         await snapElement(simple, 'expansion--ferme--deuxieme-ouvert');
 
         const multiple = benchStage(page, 'expansion--multiple');
-        const titresMultiples = multiple.locator('.v-expansion-panel-title');
+        const titresMultiples = multiple.locator('.app-expansion-panel-title');
         await titresMultiples.nth(0).click();
         await titresMultiples.nth(2).click();
         await expect(titresMultiples.nth(0)).toHaveAttribute('aria-expanded', 'true');
@@ -101,8 +101,8 @@ test.describe('Banc — surfaces', () => {
         await snapElement(multiple, 'expansion--multiple--deux-ouverts');
 
         const ouvert = benchStage(page, 'expansion--ouvert');
-        await ouvert.locator('.v-expansion-panel-title').first().click();
-        await expect(ouvert.locator('.v-expansion-panel-title').first()).toHaveAttribute('aria-expanded', 'false');
+        await ouvert.locator('.app-expansion-panel-title').first().click();
+        await expect(ouvert.locator('.app-expansion-panel-title').first()).toHaveAttribute('aria-expanded', 'false');
         await mouseAway(page);
         await snapElement(ouvert, 'expansion--ouvert--replie');
     });
@@ -110,7 +110,7 @@ test.describe('Banc — surfaces', () => {
     test('défilement virtuel : début, milieu, fin', async ({ page }) => {
         await openBench(page, SECTION);
         const stage = benchStage(page, 'virtual--comptes');
-        const scroller = stage.locator('.v-virtual-scroll');
+        const scroller = stage.locator('.app-virtual-scroll');
         await scroller.evaluate((el) => el.scrollTo({ top: 14 * 196 }));
         await expect(stage.getByText('Compte n° 15', { exact: true })).toBeVisible();
         await snapElement(stage, 'virtual--comptes--milieu');

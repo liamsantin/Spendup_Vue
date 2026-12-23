@@ -16,8 +16,8 @@ interface Trap {
 const registry = new Map<symbol, Trap>();
 let subscribers = 0;
 
-/** Liste (`v-list`) : un seul arrêt de tabulation, ses éléments se parcourent aux flèches. */
-const isListAround = (el: HTMLElement, active: Element): boolean => el.classList.contains('v-list') && el.contains(active);
+/** Liste (`app-list`) : un seul arrêt de tabulation, ses éléments se parcourent aux flèches. */
+const isListAround = (el: HTMLElement, active: Element): boolean => el.classList.contains('app-list') && el.contains(active);
 
 function onKeydown(e: KeyboardEvent): void {
     const active = document.activeElement;

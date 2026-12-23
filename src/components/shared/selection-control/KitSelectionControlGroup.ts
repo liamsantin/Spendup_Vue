@@ -8,7 +8,7 @@ import { componentProps, densityProps } from '@/components/shared/kit/styling';
 import { themeProps } from '@/components/shared/kit/theme';
 
 /**
- * Groupe de cases ou de boutons radio (`v-selection-control-group`), pièce interne maison :
+ * Groupe de cases ou de boutons radio (`kit-selection-control-group`), pièce interne maison :
  * reprise de `VSelectionControlGroup` de Vuetify 3.12.8 (licence MIT), même clé d'injection. Le groupe donne sa valeur et
  * ses réglages (couleur, densité, icônes…) à ses éléments par les défauts de composants.
  */
@@ -45,15 +45,15 @@ export default defineComponent({
     name: 'KitSelectionControlGroup',
     props: {
         ...selectionControlGroupProps(),
-        defaultsTarget: { type: String, default: 'VSelectionControl' },
+        defaultsTarget: { type: String, default: 'KitSelectionControl' },
         ...asProp
     },
     emits: ['update:modelValue'],
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VSelectionControlGroup');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitSelectionControlGroup');
         const modelValue = useProxiedModel(props, 'modelValue');
         const uid = useId();
-        const id = toRef(() => props.id || `v-selection-control-group-${uid}`);
+        const id = toRef(() => props.id || `kit-selection-control-group-${uid}`);
         const name = toRef(() => props.name || id.value);
         const updateHandlers = new Set<() => void>();
         provide<SelectionControlGroupProvide>(SELECTION_CONTROL_GROUP_KEY, {
@@ -91,7 +91,7 @@ export default defineComponent({
             h(
                 'div',
                 {
-                    class: ['v-selection-control-group', { 'v-selection-control-group--inline': props.inline }, props.class],
+                    class: ['kit-selection-control-group', { 'kit-selection-control-group--inline': props.inline }, props.class],
                     style: props.style,
                     role: props.type === 'radio' ? 'radiogroup' : undefined
                 },

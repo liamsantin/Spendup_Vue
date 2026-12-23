@@ -1,35 +1,35 @@
 /* Repris de `VBreadcrumbs.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-breadcrumbs {
+.kit-breadcrumbs {
     display: flex;
     align-items: center;
     line-height: 1.6;
     padding: 16px 12px;
 }
-.v-breadcrumbs--rounded {
+.kit-breadcrumbs--rounded {
     border-radius: 4px;
 }
-.v-breadcrumbs--density-default {
+.kit-breadcrumbs--density-default {
     padding-top: 16px;
     padding-bottom: 16px;
 }
 
-.v-breadcrumbs--density-comfortable {
+.kit-breadcrumbs--density-comfortable {
     padding-top: 12px;
     padding-bottom: 12px;
 }
 
-.v-breadcrumbs--density-compact {
+.kit-breadcrumbs--density-compact {
     padding-top: 8px;
     padding-bottom: 8px;
 }
 
-.v-breadcrumbs__prepend {
+.kit-breadcrumbs__prepend {
     align-items: center;
     display: inline-flex;
 }
 
-.v-breadcrumbs-item {
+.kit-breadcrumbs-item {
     align-items: center;
     color: inherit;
     display: inline-flex;
@@ -37,23 +37,23 @@
     text-decoration: none;
     vertical-align: middle;
 }
-.v-breadcrumbs-item--disabled {
-    opacity: var(--v-disabled-opacity);
+.kit-breadcrumbs-item--disabled {
+    opacity: var(--app-disabled-opacity);
     pointer-events: none;
 }
-.v-breadcrumbs-item--link {
+.kit-breadcrumbs-item--link {
     color: inherit;
     text-decoration: none;
 }
-.v-breadcrumbs-item--link:hover {
+.kit-breadcrumbs-item--link:hover {
     text-decoration: underline;
 }
-.v-breadcrumbs-item .v-icon {
+.kit-breadcrumbs-item .app-icon {
     font-size: 1rem;
     margin-inline: -4px 2px;
 }
 
-.v-breadcrumbs-divider {
+.kit-breadcrumbs-divider {
     display: inline-block;
     padding: 0 8px;
     vertical-align: middle;

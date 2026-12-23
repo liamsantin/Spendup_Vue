@@ -1,8 +1,8 @@
 import type { Ref } from 'vue';
 
 /** Clés d'injection et état partagé entre `AppWindow` et ses panneaux. */
-export const WINDOW_KEY = Symbol.for('app:v-window');
-export const WINDOW_GROUP_KEY = Symbol.for('app:v-window-group');
+export const WINDOW_KEY = Symbol.for('app:app-window');
+export const WINDOW_GROUP_KEY = Symbol.for('app:app-window-group');
 
 export interface WindowProvide {
     transition: Readonly<Ref<string>>;

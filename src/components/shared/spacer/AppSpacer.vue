@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Espaceur (`v-spacer`), maison : reprise de `VSpacer` de Vuetify 3.12.8 (licence MIT),
- * même balise et même classe. Usages : docs/components/composants-maison.md.
+ * Espaceur (`app-spacer`), maison : reprise de `VSpacer` de Vuetify 3.12.8 (licence MIT),
+ * même balise. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/spacer.css';
 import { defineComponent, h, type PropType } from 'vue';
@@ -16,9 +16,9 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VSpacer');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppSpacer');
         provideSubDefaults();
-        return () => h(props.tag, { class: ['v-spacer', props.class], style: props.style }, slots.default?.());
+        return () => h(props.tag, { class: ['app-spacer', props.class], style: props.style }, slots.default?.());
     }
 });
 </script>

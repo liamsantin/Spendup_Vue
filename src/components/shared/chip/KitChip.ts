@@ -45,12 +45,12 @@ import {
 import { provideTheme, themeProps, useLocale } from '@/components/shared/kit/theme';
 
 /**
- * Puce maison : reprise de `VChip` de Vuetify 3.12.8 (licence MIT), mêmes classes,
+ * Puce maison : reprise de `VChip` de Vuetify 3.12.8 (licence MIT), même DOM,
  * filtre (groupe de puces), média avant / après, bouton de fermeture et onde. Rendue par `AppChip` et les onglets.
  */
 
-const CHIP_GROUP_SYMBOL = Symbol.for('app:v-chip-group');
-const SLIDE_GROUP_SYMBOL = Symbol.for('app:v-slide-group');
+const CHIP_GROUP_SYMBOL = Symbol.for('app:kit-chip-group');
+const SLIDE_GROUP_SYMBOL = Symbol.for('app:kit-slide-group');
 
 type EventHandler = ((e: MouseEvent | KeyboardEvent) => void) | ((e: MouseEvent | KeyboardEvent) => void)[];
 
@@ -88,7 +88,7 @@ export const kitChipProps = {
     ...variantProps('tonal')
 };
 
-/** Props qu'un élément de liste donne à sa puce (`VChip.filterProps`). */
+/** Props qu'un élément de liste donne à sa puce. */
 export const KIT_CHIP_KEYS = forwardedKeys(kitChipProps);
 
 export default defineComponent({
@@ -96,13 +96,13 @@ export default defineComponent({
     props: { ...kitChipProps, ...asProp },
     emits: ['click:close', 'update:modelValue', 'group:selected', 'click'],
     setup(rawProps, { attrs, emit, slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VChip');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitChip');
         const { t } = useLocale();
-        const { borderClasses } = useBorder(props, 'v-chip');
-        const { densityClasses } = useDensity(props, 'v-chip');
+        const { borderClasses } = useBorder(props, 'kit-chip');
+        const { densityClasses } = useDensity(props, 'kit-chip');
         const { elevationClasses } = useElevation(props);
-        const { roundedClasses } = useRounded(props, 'v-chip');
-        const { sizeClasses } = useSize(props, 'v-chip');
+        const { roundedClasses } = useRounded(props, 'kit-chip');
+        const { sizeClasses } = useSize(props, 'kit-chip');
         const { themeClasses } = provideTheme(props);
         const isActive = useProxiedModel<boolean>(props, 'modelValue');
         const group = useGroupItem(props, CHIP_GROUP_SYMBOL, false);
@@ -135,7 +135,7 @@ export default defineComponent({
                 color: showColor ? (props.color ?? props.baseColor) : props.baseColor,
                 variant: props.variant as Variant
             };
-        }, 'v-chip');
+        }, 'kit-chip');
 
         function onClick(e: MouseEvent | KeyboardEvent) {
             emit('click', e);
@@ -167,13 +167,13 @@ export default defineComponent({
                         Tag as string,
                         mergeProps(link.linkProps, {
                             class: [
-                                'v-chip',
+                                'kit-chip',
                                 {
-                                    'v-chip--disabled': props.disabled,
-                                    'v-chip--label': props.label,
-                                    'v-chip--link': isClickable.value,
-                                    'v-chip--filter': hasFilter,
-                                    'v-chip--pill': props.pill,
+                                    'kit-chip--disabled': props.disabled,
+                                    'kit-chip--label': props.label,
+                                    'kit-chip--link': isClickable.value,
+                                    'kit-chip--filter': hasFilter,
+                                    'kit-chip--pill': props.pill,
                                     [`${props.activeClass}`]: props.activeClass && link.isActive?.value
                                 },
                                 themeClasses.value,
@@ -196,7 +196,7 @@ export default defineComponent({
                         }),
                         {
                             default: () => [
-                                genOverlays(isClickable.value, 'v-chip'),
+                                genOverlays(isClickable.value, 'kit-chip'),
                                 hasFilter &&
                                     h(
                                         ExpandXTransition,
@@ -204,7 +204,7 @@ export default defineComponent({
                                         {
                                             default: () => [
                                                 withDirectives(
-                                                    h('div', { class: 'v-chip__filter' }, [
+                                                    h('div', { class: 'kit-chip__filter' }, [
                                                         !slots.filter
                                                             ? h(AppIcon, { key: 'filter-icon', icon: props.filterIcon })
                                                             : h(
@@ -212,7 +212,7 @@ export default defineComponent({
                                                                   {
                                                                       key: 'filter-defaults',
                                                                       disabled: !props.filterIcon,
-                                                                      defaults: { VIcon: { icon: props.filterIcon } }
+                                                                      defaults: { AppIcon: { icon: props.filterIcon } }
                                                                   },
                                                                   slots.filter
                                                               )
@@ -223,7 +223,7 @@ export default defineComponent({
                                         }
                                     ),
                                 hasPrepend &&
-                                    h('div', { key: 'prepend', class: 'v-chip__prepend' }, [
+                                    h('div', { key: 'prepend', class: 'kit-chip__prepend' }, [
                                         !slots.prepend
                                             ? h(Fragment, null, [
                                                   props.prependIcon &&
@@ -237,14 +237,14 @@ export default defineComponent({
                                                       key: 'prepend-defaults',
                                                       disabled: !hasPrependMedia,
                                                       defaults: {
-                                                          VAvatar: { image: props.prependAvatar, start: true },
-                                                          VIcon: { icon: props.prependIcon, start: true }
+                                                          AppAvatar: { image: props.prependAvatar, start: true },
+                                                          AppIcon: { icon: props.prependIcon, start: true }
                                                       }
                                                   },
                                                   slots.prepend
                                               )
                                     ]),
-                                h('div', { class: 'v-chip__content', 'data-no-activator': '' }, [
+                                h('div', { class: 'kit-chip__content', 'data-no-activator': '' }, [
                                     slots.default?.({
                                         isSelected: group?.isSelected.value,
                                         selectedClass: group?.selectedClass.value,
@@ -255,7 +255,7 @@ export default defineComponent({
                                     }) ?? toDisplayString(props.text)
                                 ]),
                                 hasAppend &&
-                                    h('div', { key: 'append', class: 'v-chip__append' }, [
+                                    h('div', { key: 'append', class: 'kit-chip__append' }, [
                                         !slots.append
                                             ? h(Fragment, null, [
                                                   props.appendIcon && h(AppIcon, { key: 'append-icon', end: true, icon: props.appendIcon }),
@@ -268,8 +268,8 @@ export default defineComponent({
                                                       key: 'append-defaults',
                                                       disabled: !hasAppendMedia,
                                                       defaults: {
-                                                          VAvatar: { end: true, image: props.appendAvatar },
-                                                          VIcon: { end: true, icon: props.appendIcon }
+                                                          AppAvatar: { end: true, image: props.appendAvatar },
+                                                          AppIcon: { end: true, icon: props.appendIcon }
                                                       }
                                                   },
                                                   slots.append
@@ -279,7 +279,7 @@ export default defineComponent({
                                     h(
                                         'button',
                                         mergeProps(
-                                            { key: 'close', class: 'v-chip__close', type: 'button', 'data-testid': 'close-chip' },
+                                            { key: 'close', class: 'kit-chip__close', type: 'button', 'data-testid': 'close-chip' },
                                             closeProps.value
                                         ),
                                         [
@@ -289,7 +289,7 @@ export default defineComponent({
                                                       KitDefaultsProvider,
                                                       {
                                                           key: 'close-defaults',
-                                                          defaults: { VIcon: { icon: props.closeIcon, size: 'x-small' } }
+                                                          defaults: { AppIcon: { icon: props.closeIcon, size: 'x-small' } }
                                                       },
                                                       slots.close
                                                   )

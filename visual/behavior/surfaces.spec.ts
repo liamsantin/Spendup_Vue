@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { benchOutput, benchStage, expect, openBench, test } from '../support/bench';
 
 /**
- * Caractérisation du comportement ACTUEL des surfaces (v-list / v-list-item, v-expansion-panels, v-virtual-scroll,
+ * Caractérisation du comportement des surfaces (AppList / AppListItem, AppExpansionPanels, AppVirtualScroll,
  * AppDataTable dans AppBoard) : clavier, focus, ARIA, événements émis. Ces tests décrivent ce qui se passe aujourd'hui,
  * même quand c'est étrange ; la version maison devra les passer tels quels.
  */
@@ -20,7 +20,7 @@ async function output(page: Page, id: string): Promise<Journal> {
 }
 
 async function rippleDone(page: Page): Promise<void> {
-    await expect(page.locator('.v-ripple__animation')).toHaveCount(0);
+    await expect(page.locator('.kit-ripple__animation')).toHaveCount(0);
 }
 
 test.describe('Comportement — surfaces', () => {
@@ -30,17 +30,17 @@ test.describe('Comportement — surfaces', () => {
 
     test('liste de menu : rôles et tabindex, clic, élément désactivé inerte', async ({ page }) => {
         const stage = benchStage(page, 'list--menu-compte');
-        const items = stage.locator('.v-list-item');
+        const items = stage.locator('.app-list-item');
         await expect(items).toHaveCount(4);
         const attributs = await stage
-            .locator('.v-list, .v-list-item')
+            .locator('.app-list, .app-list-item')
             .evaluateAll((els) =>
                 els.map((el) => [el.getAttribute('role'), el.getAttribute('tabindex'), el.getAttribute('aria-disabled')].join('|'))
             );
         // Liste focusable (0), éléments en tabindex -2 (focus par les flèches) ; l'élément désactivé n'a ni tabindex
-        // ni aria-disabled (seulement la classe v-list-item--disabled) : un lecteur d'écran ne le dit pas désactivé.
+        // ni aria-disabled (seulement la classe app-list-item--disabled) : un lecteur d'écran ne le dit pas désactivé.
         expect(attributs).toEqual(['list|0|', 'listitem||', 'listitem|-2|', 'listitem|-2|', 'listitem|-2|']);
-        await expect(items.nth(0)).toHaveClass(/v-list-item--disabled/);
+        await expect(items.nth(0)).toHaveClass(/app-list-item--disabled/);
 
         await items.nth(1).click();
         await rippleDone(page);
@@ -57,7 +57,7 @@ test.describe('Comportement — surfaces', () => {
                 return el ? `${el.className.split(' ')[0]}:${(el.textContent ?? '').trim().slice(0, 12)}` : '';
             });
         const trace: string[] = [];
-        await stage.locator('.v-list').focus();
+        await stage.locator('.app-list').focus();
         trace.push(await actif());
         for (const key of ['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'End', 'Home', 'Enter', ' ', 'Tab']) {
             await page.keyboard.press(key);
@@ -67,23 +67,23 @@ test.describe('Comportement — surfaces', () => {
         // Le focus reste sur la liste ; les flèches sautent l'élément désactivé, Début / Fin vont aux extrêmes actifs,
         // Entrée et Espace déclenchent le clic, Tab sort de la liste (élément focusable suivant de la page).
         expect(trace).toEqual([
-            'v-list:ArchiverLe c',
-            'ArrowDown=v-list-item:Restaurer',
-            'ArrowDown=v-list-item:Supprimer',
-            'ArrowDown=v-list-item:Quitter',
-            'ArrowUp=v-list-item:Supprimer',
-            'End=v-list-item:Quitter',
-            'Home=v-list-item:Restaurer',
-            'Enter=v-list-item:Restaurer',
-            ' =v-list-item:Restaurer',
-            'Tab=v-list-item:chloe.mAmie '
+            'app-list:ArchiverLe c',
+            'ArrowDown=app-list-item:Restaurer',
+            'ArrowDown=app-list-item:Supprimer',
+            'ArrowDown=app-list-item:Quitter',
+            'ArrowUp=app-list-item:Supprimer',
+            'End=app-list-item:Quitter',
+            'Home=app-list-item:Restaurer',
+            'Enter=app-list-item:Restaurer',
+            ' =app-list-item:Restaurer',
+            'Tab=app-list-item:chloe.mAmie '
         ]);
         expect((await output(page, 'list--menu-compte')).evenements).toEqual(['click:restore', 'click:restore']);
     });
 
-    test('élément d’ami (v-list-item link) : focusable, Entrée sans navigation', async ({ page }) => {
-        const item = benchStage(page, 'list-item--ami').locator('.v-list-item');
-        await expect(item).toHaveClass(/v-list-item--link/);
+    test('élément d’ami (AppListItem link) : focusable, Entrée sans navigation', async ({ page }) => {
+        const item = benchStage(page, 'list-item--ami').locator('.app-list-item');
+        await expect(item).toHaveClass(/app-list-item--link/);
         await expect(item).toHaveAttribute('tabindex', '0');
         await expect(item).toHaveAttribute('data-friendship-id', 'FSCHLOE');
         const url = page.url();
@@ -92,24 +92,24 @@ test.describe('Comportement — surfaces', () => {
         await item.click();
         await rippleDone(page);
         expect(page.url()).toBe(url);
-        await expect(benchStage(page, 'list-item--ami-mis-en-avant').locator('.v-list-item')).toHaveClass(/bg-lightprimary/);
+        await expect(benchStage(page, 'list-item--ami-mis-en-avant').locator('.app-list-item')).toHaveClass(/bg-lightprimary/);
     });
 
     test('panneaux : titre bouton avec aria-expanded, Entrée et Espace ouvrent et ferment, un seul ouvert', async ({ page }) => {
         const stage = benchStage(page, 'expansion--ferme');
-        const titres = stage.locator('.v-expansion-panel-title');
+        const titres = stage.locator('.app-expansion-panel-title');
         await expect(titres).toHaveCount(3);
         for (let index = 0; index < 3; index += 1) {
             await expect(titres.nth(index)).toHaveJSProperty('tagName', 'BUTTON');
             await expect(titres.nth(index)).toHaveAttribute('aria-expanded', 'false');
         }
         // Contenu non rendu tant que le panneau est fermé.
-        await expect(stage.locator('.v-expansion-panel-text__wrapper')).toHaveCount(0);
+        await expect(stage.locator('.app-expansion-panel-text__wrapper')).toHaveCount(0);
 
         await titres.nth(0).focus();
         await page.keyboard.press('Enter');
         await expect(titres.nth(0)).toHaveAttribute('aria-expanded', 'true');
-        await expect(stage.locator('.v-expansion-panel-text__wrapper')).toHaveCount(1);
+        await expect(stage.locator('.app-expansion-panel-text__wrapper')).toHaveCount(1);
         await expect(stage.getByText('sans publicité ni revente de données')).toBeVisible();
 
         await page.keyboard.press('Tab');
@@ -124,13 +124,13 @@ test.describe('Comportement — surfaces', () => {
     });
 
     test('panneaux multiple : plusieurs ouverts ; v-model lié', async ({ page }) => {
-        const titres = benchStage(page, 'expansion--multiple').locator('.v-expansion-panel-title');
+        const titres = benchStage(page, 'expansion--multiple').locator('.app-expansion-panel-title');
         await titres.nth(0).click();
         await titres.nth(1).click();
         await expect(titres.nth(0)).toHaveAttribute('aria-expanded', 'true');
         await expect(titres.nth(1)).toHaveAttribute('aria-expanded', 'true');
 
-        const lies = benchStage(page, 'expansion--ouvert').locator('.v-expansion-panel-title');
+        const lies = benchStage(page, 'expansion--ouvert').locator('.app-expansion-panel-title');
         expect((await output(page, 'expansion--ouvert')).ouverts).toEqual([0]);
         await lies.nth(2).click();
         await expect.poll(async () => (await output(page, 'expansion--ouvert')).ouverts).toEqual([0, 2]);
@@ -140,7 +140,7 @@ test.describe('Comportement — surfaces', () => {
     });
 
     test('panneau désactivé : bouton désactivé, clic sans effet, sauté par Tab', async ({ page }) => {
-        const titres = benchStage(page, 'expansion--desactive').locator('.v-expansion-panel-title');
+        const titres = benchStage(page, 'expansion--desactive').locator('.app-expansion-panel-title');
         await expect(titres.nth(1)).toBeDisabled();
         await titres.nth(1).click({ force: true });
         await expect(titres.nth(1)).toHaveAttribute('aria-expanded', 'false');
@@ -151,7 +151,7 @@ test.describe('Comportement — surfaces', () => {
 
     test('défilement virtuel : seuls les éléments visibles sont rendus, le défilement les remplace', async ({ page }) => {
         const stage = benchStage(page, 'virtual--comptes');
-        const scroller = stage.locator('.v-virtual-scroll');
+        const scroller = stage.locator('.app-virtual-scroll');
         const rendus = stage.locator('.accounts-list__virtual-item');
         await expect(scroller).toHaveCSS('height', '520px');
         const avant = await rendus.count();

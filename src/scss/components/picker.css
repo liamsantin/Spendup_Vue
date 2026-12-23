@@ -1,33 +1,33 @@
 /* Repris de `VPicker.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-picker.v-sheet {
+.app-picker.app-sheet {
     display: grid;
     grid-auto-rows: min-content;
     grid-template-areas: 'header' 'body';
     grid-template-columns: minmax(0, 1fr);
     overflow: hidden;
 }
-.v-picker.v-sheet {
+.app-picker.app-sheet {
     box-shadow:
-        0px 0px 0px 0px var(--v-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
-        0px 0px 0px 0px var(--v-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
-        0px 0px 0px 0px var(--v-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
+        0px 0px 0px 0px var(--app-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
+        0px 0px 0px 0px var(--app-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
+        0px 0px 0px 0px var(--app-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12));
 }
-.v-picker.v-sheet {
+.app-picker.app-sheet {
     border-radius: 4px;
 }
-.v-picker.v-sheet.v-picker--with-actions {
+.app-picker.app-sheet.app-picker--with-actions {
     grid-template-areas: 'header' 'body' 'actions';
 }
-.v-picker.v-sheet.v-picker--landscape {
+.app-picker.app-sheet.app-picker--landscape {
     grid-template-columns: auto 1fr;
     grid-template-areas: 'header body' 'header body';
 }
-.v-picker.v-sheet.v-picker--landscape.v-picker--with-actions {
+.app-picker.app-sheet.app-picker--landscape.app-picker--with-actions {
     grid-template-areas: 'header body' 'header actions';
 }
 
-.v-picker__body {
+.app-picker__body {
     grid-area: body;
     overflow: hidden;
     position: relative;
@@ -36,17 +36,17 @@
     flex-wrap: wrap;
 }
 
-.v-picker__header-wrapper {
+.app-picker__header-wrapper {
     grid-area: header;
 }
 
-.v-picker--divided .v-picker__header {
-    border-bottom-color: rgba(var(--v-border-color), var(--v-border-opacity));
+.app-picker--divided .app-picker__header {
+    border-bottom-color: rgba(var(--app-border-color), var(--app-border-opacity));
     border-bottom-style: solid;
     border-bottom-width: thin;
 }
 
-.v-picker-title {
+.app-picker-title {
     text-transform: uppercase;
     font-size: 0.75rem;
     padding-inline: 24px 12px;

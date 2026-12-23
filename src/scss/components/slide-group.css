@@ -1,12 +1,12 @@
 /* Repris de `VSlideGroup.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-slide-group {
+.kit-slide-group {
     display: flex;
     overflow: hidden;
 }
 
-.v-slide-group__next,
-.v-slide-group__prev {
+.kit-slide-group__next,
+.kit-slide-group__prev {
     align-items: center;
     display: flex;
     flex: 0 1 52px;
@@ -14,24 +14,24 @@
     min-width: 52px;
     cursor: pointer;
 }
-.v-slide-group__next--disabled,
-.v-slide-group__prev--disabled {
+.kit-slide-group__next--disabled,
+.kit-slide-group__prev--disabled {
     pointer-events: none;
-    opacity: var(--v-disabled-opacity);
+    opacity: var(--app-disabled-opacity);
 }
 
-.v-slide-group__content {
+.kit-slide-group__content {
     display: flex;
     flex: 1 0 auto;
     position: relative;
     transition: 0.2s all cubic-bezier(0.4, 0, 0.2, 1);
     white-space: nowrap;
 }
-.v-slide-group__content > * {
+.kit-slide-group__content > * {
     white-space: initial;
 }
 
-.v-slide-group__container {
+.kit-slide-group__container {
     contain: content;
     display: flex;
     flex: 1 1 auto;
@@ -40,19 +40,19 @@
     scrollbar-width: none;
     scrollbar-color: rgba(0, 0, 0, 0);
 }
-.v-slide-group__container::-webkit-scrollbar {
+.kit-slide-group__container::-webkit-scrollbar {
     display: none;
 }
 
-.v-slide-group--vertical {
+.kit-slide-group--vertical {
     max-height: inherit;
 }
-.v-slide-group--vertical,
-.v-slide-group--vertical .v-slide-group__container,
-.v-slide-group--vertical .v-slide-group__content {
+.kit-slide-group--vertical,
+.kit-slide-group--vertical .kit-slide-group__container,
+.kit-slide-group--vertical .kit-slide-group__content {
     flex-direction: column;
 }
-.v-slide-group--vertical .v-slide-group__container {
+.kit-slide-group--vertical .kit-slide-group__container {
     overflow-x: hidden;
     overflow-y: auto;
 }

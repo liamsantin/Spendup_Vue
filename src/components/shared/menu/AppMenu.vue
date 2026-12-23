@@ -1,6 +1,6 @@
 <script lang="ts">
 /**
- * Menu (`v-menu`), maison : reprise de `VMenu` de Vuetify 3.12.8 (licence MIT), mêmes
+ * Menu (`app-menu`), maison : reprise de `VMenu` de Vuetify 3.12.8 (licence MIT), mêmes
  * attributs ARIA, clavier, sous-menus et fermeture en chaîne, sur la surcouche maison (`AppOverlay`).
  * Usages : docs/components/composants-maison.md.
  */
@@ -60,12 +60,12 @@ export default defineComponent({
     },
     emits: ['update:modelValue'],
     setup(rawProps, { slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VMenu');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppMenu');
         const isActive = useProxiedModel<boolean>(props, 'modelValue');
         const scopeId = useScopeId();
         const { isRtl } = useRtl();
         const uid = useId();
-        const id = toRef(() => props.id || `v-menu-${uid}`);
+        const id = toRef(() => props.id || `app-menu-${uid}`);
         const overlay = ref<InstanceType<typeof AppOverlay> & { contentEl?: HTMLElement; activatorEl?: HTMLElement }>();
         const parent = inject<MenuProvide | null>(MENU_KEY, null);
         const openChildren = shallowRef(new Set<string>());
@@ -149,7 +149,7 @@ export default defineComponent({
             h(
                 AppOverlay,
                 mergeProps(
-                    { ref: overlay, id: id.value, class: ['v-menu', props.class], style: props.style } as Record<string, unknown>,
+                    { ref: overlay, id: id.value, class: ['app-menu', props.class], style: props.style } as Record<string, unknown>,
                     filterProps(props, OVERLAY_KEYS),
                     {
                         modelValue: isActive.value,
@@ -164,7 +164,7 @@ export default defineComponent({
                 ),
                 {
                     activator: slots.activator,
-                    default: (...args: unknown[]) => h(DefaultsProvider, { root: 'VMenu' }, { default: () => [slots.default?.(...args)] })
+                    default: (...args: unknown[]) => h(DefaultsProvider, { root: 'AppMenu' }, { default: () => [slots.default?.(...args)] })
                 }
             );
     }

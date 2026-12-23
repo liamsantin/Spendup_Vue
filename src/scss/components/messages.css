@@ -1,14 +1,14 @@
 /* Repris de `VMessages.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-messages {
+.kit-messages {
     flex: 1 1 auto;
     font-size: 12px;
     min-height: 14px;
     min-width: 1px;
-    opacity: var(--v-medium-emphasis-opacity);
+    opacity: var(--app-medium-emphasis-opacity);
     position: relative;
 }
-.v-messages__message {
+.kit-messages__message {
     line-height: 12px;
     word-break: break-word;
     overflow-wrap: break-word;

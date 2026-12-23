@@ -17,8 +17,8 @@ import { useRtl } from './theme';
 /**
  * Props et classes de style communes aux composants maison : reprise des composables
  * de Vuetify 3.12.8 (licence MIT) `component`, `color`, `variant`, `density`, `size`, `rounded`, `elevation`, `border`,
- * `dimensions`, `position`, `location` et `tag`, même calcul des classes `v-*` et des styles. Le préfixe des classes
- * (`v-btn`, `v-sheet`…) est donné par chaque composant.
+ * `dimensions`, `position`, `location` et `tag`, même calcul des classes et des styles. Le préfixe des classes
+ * (`app-button`, `app-sheet`…) est donné par chaque composant.
  */
 
 export type ClassValue = unknown;

@@ -14,12 +14,12 @@ import {
 } from '../support/bench';
 
 /**
- * Banc — champs texte : v-text-field, v-textarea, v-form, v-label, AppAmountRangeFields, AuthPasswordField,
+ * Banc — champs texte : AppTextField, AppTextarea, AppForm, AppLabel, AppAmountRangeFields, AuthPasswordField,
  * OtpDigitsInput (section `src/views/dev/visual-bench/sections/ChampsTexteBench.vue`).
  *
- * - Survol : forcé (protocole de Chromium) sur l'enveloppe `.v-field` (cible des règles `.v-field:hover …`) et sur
+ * - Survol : forcé (protocole de Chromium) sur l'enveloppe `.kit-field` (cible des règles `.kit-field:hover …`) et sur
  *   le contrôle lui-même (flèches d'un champ nombre, icône d'un champ date).
- * - Focus : le champ pose `v-field--focused` en JavaScript à l'événement `focus` ; on focalise donc réellement le champ
+ * - Focus : le champ pose `kit-field--focused` en JavaScript à l'événement `focus` ; on focalise donc réellement le champ
  *   (`locator.focus()`), forcer `:focus` ne suffirait pas.
  * - État ouvert : le filtre « Montant » (AppDropdownFilter + AppAmountRangeFields), contenu téléporté dans `body`
  *   (capture de la page). Les sélecteurs à surcouche (AppDatePicker, AppColorPicker) sont dans leurs familles.
@@ -34,7 +34,7 @@ function control(page: Page, id: string): Locator {
 
 /** Racine du premier champ du cas. */
 function fieldBox(page: Page, id: string): Locator {
-    return benchStage(page, id).locator('.v-field').first();
+    return benchStage(page, id).locator('.kit-field').first();
 }
 
 function themeSlug(theme: string): string {
@@ -62,7 +62,7 @@ async function snapFocused(page: Page, id: string, name = `${id}--focus`): Promi
 
 /**
  * Cas survolés : contours (gris dans les pages), icône « Vider », flèches du champ nombre, enveloppes maison.
- * Pas de champ désactivé : `.v-field--disabled` a `pointer-events: none`, il ne reçoit jamais le survol.
+ * Pas de champ désactivé : `.kit-field--disabled` a `pointer-events: none`, il ne reçoit jamais le survol.
  */
 const HOVER = [
     'text-field--vide',
@@ -197,7 +197,7 @@ test.describe('Banc — champs texte', () => {
     test('états après interaction : envoi vide, mot de passe affiché, saisie, champ autofocus', async ({ page }) => {
         await openBench(page, SECTION);
 
-        // v-form envoyé vide : messages des règles sous chaque champ.
+        // AppForm envoyé vide : messages des règles sous chaque champ.
         const form = benchStage(page, 'form--validation');
         await form.getByRole('button', { name: 'Créer un compte' }).click();
         await expect(form.getByText('Saisissez un nom d’utilisateur ou un e-mail.')).toBeVisible();
@@ -246,7 +246,7 @@ test.describe('Banc — champs texte', () => {
         await benchStage(page, id)
             .getByRole('button', { name: /Montant/ })
             .click();
-        const menu = page.locator('.v-overlay__content:has(.app-dropdown-filter)');
+        const menu = page.locator('.app-overlay__content:has(.app-dropdown-filter)');
         const min = menu.getByRole('textbox', { name: 'Montant min.' });
         await expect(min).toBeVisible();
         await page.mouse.move(0, 0);

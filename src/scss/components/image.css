@@ -1,10 +1,10 @@
 /* Repris de `VImg.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-img {
-    --v-theme-overlay-multiplier: 3;
+.app-image {
+    --app-theme-overlay-multiplier: 3;
     z-index: 0;
 }
-.v-img.v-img--absolute {
+.app-image.app-image--absolute {
     height: 100%;
     left: 0;
     overflow: hidden;
@@ -13,34 +13,34 @@
     width: 100%;
     z-index: -1;
 }
-.v-img.v-img--fit-content {
+.app-image.app-image--fit-content {
     max-width: fit-content;
 }
-.v-img.v-img--fit-content > .v-img__img {
+.app-image.app-image--fit-content > .app-image__img {
     position: relative;
 }
-.v-img.v-img--fit-content > .v-responsive__sizer {
+.app-image.app-image--fit-content > .kit-responsive__sizer {
     display: none;
 }
-.v-img--booting .v-responsive__sizer {
+.app-image--booting .kit-responsive__sizer {
     transition: none;
 }
-.v-img--rounded {
+.app-image--rounded {
     border-radius: 4px;
 }
 
-.v-img__img,
-.v-img__picture,
-.v-img__gradient,
-.v-img__placeholder,
-.v-img__error {
+.app-image__img,
+.app-image__picture,
+.app-image__gradient,
+.app-image__placeholder,
+.app-image__error {
     z-index: -1;
 }
-.v-img__img,
-.v-img__picture,
-.v-img__gradient,
-.v-img__placeholder,
-.v-img__error {
+.app-image__img,
+.app-image__picture,
+.app-image__gradient,
+.app-image__placeholder,
+.app-image__error {
     position: absolute;
     top: 0;
     left: 0;
@@ -48,16 +48,16 @@
     height: 100%;
 }
 
-.v-img__img--preload {
+.app-image__img--preload {
     filter: blur(4px);
 }
-.v-img__img--contain {
+.app-image__img--contain {
     object-fit: contain;
 }
-.v-img__img--cover {
+.app-image__img--cover {
     object-fit: cover;
 }
 
-.v-img__gradient {
+.app-image__gradient {
     background-repeat: no-repeat;
 }

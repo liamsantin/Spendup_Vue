@@ -21,7 +21,7 @@ test('créer un budget l’ajoute à la liste', async ({ page, checkA11y }) => {
     // Les boutons mois et année reprennent le texte affiché dans leur nom (WCAG 2.5.3).
     const calendar = page.getByRole('dialog', { name: 'Début' });
     await expect(calendar.getByRole('button', { name: /^Sélectionner un mois, \S+/ })).toBeVisible();
-    await checkA11y('.v-date-picker');
+    await checkA11y('.app-calendar');
     await calendar.getByRole('button', { name: 'Mois suivant' }).click();
     await calendar.getByRole('button', { name: /^Sélectionner une année, \d{4}$/ }).click();
     await expect(calendar.getByRole('button', { name: 'Mois suivant' })).toBeDisabled();

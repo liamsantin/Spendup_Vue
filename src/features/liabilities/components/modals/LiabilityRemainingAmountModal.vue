@@ -138,11 +138,11 @@ async function onSave() {
     min-width: 0;
 }
 
-.remaining-form__field :deep(.v-field) {
-    --v-input-control-height: 42px;
+.remaining-form__field :deep(.kit-field) {
+    --kit-input-control-height: 42px;
 }
 
-.remaining-form__field :deep(.v-text-field input) {
+.remaining-form__field :deep(.app-text-field input) {
     min-height: 42px;
     padding-top: 0;
     padding-bottom: 0;

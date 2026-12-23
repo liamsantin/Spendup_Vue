@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Carte (`v-card`), maison : reprise de `VCard` de Vuetify 3.12.8 (licence MIT), mêmes
- * classes, image, chargement, en-tête, texte, actions, voiles et onde. Usages : docs/components/composants-maison.md.
+ * Carte (`app-card`), maison : reprise de `VCard` de Vuetify 3.12.8 (licence MIT), même DOM,
+ * image, chargement, en-tête, texte, actions, voiles et onde. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/card.css';
 // Ordre des styles : carte, avatar, icône, image, progression, onde.
@@ -69,17 +69,17 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { attrs, slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VCard');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppCard');
         const { themeClasses } = provideTheme(props);
-        const { borderClasses } = useBorder(props, 'v-card');
-        const { colorClasses, colorStyles, variantClasses } = useVariant(props, 'v-card');
-        const { densityClasses } = useDensity(props, 'v-card');
+        const { borderClasses } = useBorder(props, 'app-card');
+        const { colorClasses, colorStyles, variantClasses } = useVariant(props, 'app-card');
+        const { densityClasses } = useDensity(props, 'app-card');
         const { dimensionStyles } = useDimension(props);
         const { elevationClasses } = useElevation(props);
-        const { loaderClasses } = useLoader(props, 'v-card');
+        const { loaderClasses } = useLoader(props, 'app-card');
         const { locationStyles } = useLocation(props);
-        const { positionClasses } = usePosition(props, 'v-card');
-        const { roundedClasses } = useRounded(props, 'v-card');
+        const { positionClasses } = usePosition(props, 'app-card');
+        const { roundedClasses } = useRounded(props, 'app-card');
         const link = useLink(props, attrs);
         const loadingColor = shallowRef<string>();
         watch(
@@ -108,12 +108,12 @@ export default defineComponent({
                     Tag as string,
                     mergeProps(link.linkProps, {
                         class: [
-                            'v-card',
+                            'app-card',
                             {
-                                'v-card--disabled': props.disabled,
-                                'v-card--flat': props.flat,
-                                'v-card--hover': props.hover && !(props.disabled || props.flat),
-                                'v-card--link': isClickable
+                                'app-card--disabled': props.disabled,
+                                'app-card--flat': props.flat,
+                                'app-card--hover': props.hover && !(props.disabled || props.flat),
+                                'app-card--link': isClickable
                             },
                             themeClasses.value,
                             borderClasses.value,
@@ -130,7 +130,7 @@ export default defineComponent({
                             colorStyles.value,
                             dimensionStyles.value,
                             locationStyles.value,
-                            { '--v-card-height': convertToUnit(props.height) },
+                            { '--app-card-height': convertToUnit(props.height) },
                             props.style
                         ],
                         onClick: isClickable && link.navigate.value,
@@ -139,7 +139,7 @@ export default defineComponent({
                     {
                         default: () => [
                             hasImage &&
-                                h('div', { key: 'image', class: 'v-card__image' }, [
+                                h('div', { key: 'image', class: 'app-card__image' }, [
                                     !slots.image
                                         ? h(AppImage, { key: 'image-img', cover: true, src: props.image })
                                         : h(
@@ -147,14 +147,14 @@ export default defineComponent({
                                               {
                                                   key: 'image-defaults',
                                                   disabled: !props.image,
-                                                  defaults: { VImg: { cover: true, src: props.image } }
+                                                  defaults: { AppImage: { cover: true, src: props.image } }
                                               },
                                               slots.image
                                           )
                                 ]),
                             h(
                                 LoaderSlot,
-                                { name: 'v-card', active: !!props.loading, color: loadingColor.value },
+                                { name: 'app-card', active: !!props.loading, color: loadingColor.value },
                                 { default: slots.loader }
                             ),
                             hasCardItem &&
@@ -180,7 +180,7 @@ export default defineComponent({
                             hasText && h(KitCardText, { key: 'text' }, { default: () => [slots.text?.() ?? props.text] }),
                             slots.default?.(),
                             slots.actions && h(KitCardActions, null, { default: slots.actions }),
-                            genOverlays(!!isClickable, 'v-card')
+                            genOverlays(!!isClickable, 'app-card')
                         ]
                     }
                 ),

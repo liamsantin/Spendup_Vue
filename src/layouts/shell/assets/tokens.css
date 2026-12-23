@@ -125,7 +125,7 @@
 }
 
 /* ── sombre : anthracite, jamais de noir profond ───────── */
-[class*='v-theme--DARK_'] {
+[class*='app-theme--DARK_'] {
     color-scheme: dark;
     --bg: #1d1f25;
     --side-bg: #22242a;

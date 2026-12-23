@@ -69,7 +69,7 @@ npm run test:visual
 - Animations et transitions coupées, curseur masqué au moment de la capture.
 - `settle()`, appelé avant chaque capture, attend : premier chargement, images visibles chargées et décodées (avatars
   apparus après coup), polices, positions de défilement immobiles sur deux images, rail de perfect-scrollbar rangé
-  (`.ps--scrolling-*`, environ 1 s après un défilement), effet d'onde fini (`.v-ripple__animation`), animations finies.
+  (`.ps--scrolling-*`, environ 1 s après un défilement), effet d'onde fini (`.kit-ripple__animation`), animations finies.
   Au-delà de 20 s, échec explicite (jamais une capture au hasard).
 - Instantanés ARIA : pour écrire une référence (`--update-snapshots=all`, ou référence absente), Playwright 1.66 compare
   la page à un modèle impossible jusqu'à expiration du délai d'expect (20 s par instantané). `snap` et `snapElement`
@@ -79,14 +79,14 @@ npm run test:visual
   écrivait un `.aria.yml` de 0 octet, tenu pour absent à chaque rejeu (« A snapshot doesn't exist… writing actual ») ;
   la capture et axe restent faits. Aucun `.aria.yml` de 0 octet ne doit exister dans `visual/__reference__/aria`.
 - Défiler comme l'application : `scrollLikeApp(page, { space })` (2026-12-16). L'application défile dans `<main>`
-  (AppShell : 100dvh, overflow hidden), le banc sur le document ; VMenu place ses surcouches par rapport au document.
+  (AppShell : 100dvh, overflow hidden), le banc sur le document ; un menu se place par rapport au document.
   L'aide fait défiler `.visual-bench__main` (hauteur 100vh) et attend que le document ne défile plus. `space: 'after'`
   ajoute un écran vide après la section (derniers cas amenés en haut de l'écran, choix-dates), `space: 'before'` un
   écran vide avant (cas amenés en bas de l'écran, menus ouverts au-dessus de leur activateur, superpositions). Seule
   aide pour les états ouverts des familles superpositions, listes et choix-dates : pas de copie locale.
 - Styles calculés (`expectStyles`) : animations infinies suspendues pendant le relevé (valeurs de base), puis rendues
   dans leur état. `toHaveScreenshot` relance (`play()`) toutes les animations infinies, même celles que le CSS met en
-  pause (traits de la barre de chargement cachée de chaque `v-field`) : sans cela, les largeurs relevées changeaient
+  pause (traits de la barre de chargement cachée de chaque `kit-field`) : sans cela, les largeurs relevées changeaient
   d'un passage à l'autre. Noms d'animation relevés sans le suffixe `scoped` (`-` et 8 caractères hexadécimaux) que Vue
   ajoute aux animations d'un style `scoped` : il change dès que le fichier du composant change (2026-12-21, phase 3,
   `AppAlert`), sans effet visible.
@@ -123,6 +123,10 @@ npm run test:visual
   remplace aussi `requestAnimationFrame` : le menu peut manquer son dernier replacement et rester décalé (notifications à
   320 px, 44 px, un passage sur une centaine, 2026-12-22 ; même blocage avec le menu de Vuetify, jamais avec l'horloge
   réelle).
+- Menu des banques du foyer (`foyer--creer-en-commun--banque`) à 1280 px : échec connu, à relancer. Les deux références
+  (clair et sombre) datent d'avant le dernier replacement : menu à 777 px du bord, au lieu de 750. Selon la charge, jusqu'à
+  un passage sur trois montre la bonne place et échoue (2026-12-23 ; même fréquence avec le menu de Vuetify). Reste à
+  faire : deux `resize` avant la capture, et ces deux références à reprendre.
 - Après une liste refermée (Échap), attendre la fin de son effacement (`settle`) avant de cliquer ailleurs. Au banc
   complet du 2026-12-21, à 320 px, la liste en cours d'effacement recouvrait le bouton « Débit / crédit » des imports au
   point du clic, et le clic est resté sans effet (cause exacte non établie) ; `snapComboboxes` finit désormais par

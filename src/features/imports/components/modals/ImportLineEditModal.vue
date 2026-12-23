@@ -640,7 +640,7 @@ const categoryDefaultType = computed(() => ((formAmount.value ?? 0) >= 0 ? 'reve
     gap: 12px;
 }
 
-.import-line-edit__row :deep(.is-faulty .v-field__outline) {
+.import-line-edit__row :deep(.is-faulty .kit-field__outline) {
     color: var(--danger);
 }
 

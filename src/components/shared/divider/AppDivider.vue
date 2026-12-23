@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Séparateur (`v-divider`), maison : reprise de `VDivider` de Vuetify 3.12.8
- * (licence MIT), même `<hr>`, mêmes classes, styles et attributs ARIA. Usages : docs/components/composants-maison.md.
+ * Séparateur (`app-divider`), maison : reprise de `VDivider` de Vuetify 3.12.8
+ * (licence MIT), même `<hr>`, mêmes styles et attributs ARIA. Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/divider.css';
 import { computed, defineComponent, h, toRef, type CSSProperties, type PropType } from 'vue';
@@ -32,7 +32,7 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { attrs, slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VDivider');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppDivider');
         const { themeClasses } = provideTheme(props);
         const { textColorClasses, textColorStyles } = useTextColor(() => props.color);
         const dividerStyles = computed(() => {
@@ -58,10 +58,10 @@ export default defineComponent({
             const divider = h('hr', {
                 class: [
                     {
-                        'v-divider': true,
-                        'v-divider--gradient': props.gradient && !slots.default,
-                        'v-divider--inset': props.inset,
-                        'v-divider--vertical': props.vertical
+                        'app-divider': true,
+                        'app-divider--gradient': props.gradient && !slots.default,
+                        'app-divider--inset': props.inset,
+                        'app-divider--vertical': props.vertical
                     },
                     themeClasses.value,
                     textColorClasses.value,
@@ -70,7 +70,7 @@ export default defineComponent({
                 style: [
                     dividerStyles.value,
                     textColorStyles.value,
-                    { '--v-border-opacity': props.opacity },
+                    { '--app-border-opacity': props.opacity },
                     { 'border-style': props.variant },
                     props.style
                 ],
@@ -82,15 +82,15 @@ export default defineComponent({
                 'div',
                 {
                     class: [
-                        'v-divider__wrapper',
+                        'app-divider__wrapper',
                         {
-                            'v-divider__wrapper--gradient': props.gradient,
-                            'v-divider__wrapper--inset': props.inset,
-                            'v-divider__wrapper--vertical': props.vertical
+                            'app-divider__wrapper--gradient': props.gradient,
+                            'app-divider__wrapper--inset': props.inset,
+                            'app-divider__wrapper--vertical': props.vertical
                         }
                     ]
                 },
-                [divider, h('div', { class: 'v-divider__content', style: contentStyles.value }, [slots.default()]), divider]
+                [divider, h('div', { class: 'app-divider__content', style: contentStyles.value }, [slots.default()]), divider]
             );
         };
     }

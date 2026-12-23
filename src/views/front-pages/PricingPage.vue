@@ -481,7 +481,7 @@ function yearlyTotal(plan: Pick<PlanConfig, 'priceYearly'>): string {
 @use '@/scss/frontpages/page-blocks';
 @use '@/scss/frontpages/pages/pricing';
 
-.plan-card__cta :deep(.v-btn__content) {
+.plan-card__cta :deep(.app-button__content) {
     flex-wrap: nowrap;
     white-space: nowrap;
 }

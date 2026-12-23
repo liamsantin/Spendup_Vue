@@ -1,7 +1,7 @@
 <script lang="ts">
 /**
- * Case à cocher (`v-checkbox`), maison : reprise de `VCheckbox` de Vuetify 3.12.8 (licence
- * MIT), mêmes classes, état mixte, libellé, messages et validation. `AppCheckbox` lui donne l'apparence de Spend.Up.
+ * Case à cocher (`app-checkbox-field`), maison : reprise de `VCheckbox` de Vuetify 3.12.8 (licence
+ * MIT), même DOM, état mixte, libellé, messages et validation. `AppCheckbox` lui donne l'apparence de Spend.Up.
  * Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/checkbox.css';
@@ -23,9 +23,9 @@ export default defineComponent({
     },
     emits: ['update:modelValue', 'update:focused'],
     setup(rawProps, { attrs, slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VCheckbox');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'AppCheckboxField');
         const model = useProxiedModel<unknown>(props, 'modelValue');
-        const { isFocused, focus, blur } = useFocus(props, 'v-checkbox');
+        const { isFocused, focus, blur } = useFocus(props, 'app-checkbox-field');
         const inputRef = ref();
         const uid = useId();
         const onUpdate = (value: unknown) => {
@@ -41,13 +41,18 @@ export default defineComponent({
             const checkboxProps = filterProps(props, KIT_CHECKBOX_BTN_KEYS);
             return h(
                 KitInput,
-                mergeProps({ ref: inputRef, class: ['v-checkbox', props.class] } as Record<string, unknown>, rootAttrs, inputProps, {
-                    modelValue: model.value,
-                    'onUpdate:modelValue': onUpdate,
-                    id: props.id || `checkbox-${uid}`,
-                    focused: isFocused.value,
-                    style: props.style
-                } as Record<string, unknown>),
+                mergeProps(
+                    { ref: inputRef, class: ['app-checkbox-field', props.class] } as Record<string, unknown>,
+                    rootAttrs,
+                    inputProps,
+                    {
+                        modelValue: model.value,
+                        'onUpdate:modelValue': onUpdate,
+                        id: props.id || `checkbox-${uid}`,
+                        focused: isFocused.value,
+                        style: props.style
+                    } as Record<string, unknown>
+                ),
                 {
                     ...slots,
                     default: ({ id, messagesId, isDisabled, isReadonly, isValid }: Record<string, Ref>) =>

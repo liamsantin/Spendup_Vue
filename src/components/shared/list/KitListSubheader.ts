@@ -3,7 +3,7 @@ import { asProp, useComponentDefaults } from '@/components/shared/kit/defaults';
 import { componentProps, useTextColor } from '@/components/shared/kit/styling';
 
 /**
- * Sous-titre de liste (`v-list-subheader`), pièce interne maison : reprise de
+ * Sous-titre de liste (`kit-list-subheader`), pièce interne maison : reprise de
  * `VListSubheader` de Vuetify 3.12.8 (licence MIT). Comme lui, seule une couleur du thème est appliquée (par classe).
  * Ses styles sont dans ceux de la liste.
  */
@@ -19,7 +19,7 @@ export default defineComponent({
         ...asProp
     },
     setup(rawProps, { slots }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VListSubheader');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitListSubheader');
         const { textColorClasses } = useTextColor(() => props.color);
         provideSubDefaults();
         return () =>
@@ -27,8 +27,8 @@ export default defineComponent({
                 props.tag as string,
                 {
                     class: [
-                        'v-list-subheader',
-                        { 'v-list-subheader--inset': props.inset, 'v-list-subheader--sticky': props.sticky },
+                        'kit-list-subheader',
+                        { 'kit-list-subheader--inset': props.inset, 'kit-list-subheader--sticky': props.sticky },
                         textColorClasses.value,
                         props.class
                     ],
@@ -37,7 +37,7 @@ export default defineComponent({
                 {
                     default: () => [
                         !!(slots.default || props.title) &&
-                            h('div', { class: 'v-list-subheader__text' }, [slots.default?.() ?? props.title])
+                            h('div', { class: 'kit-list-subheader__text' }, [slots.default?.() ?? props.title])
                     ]
                 }
             );

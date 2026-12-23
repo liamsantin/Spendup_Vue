@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * Banc visuel — choix et dates : v-checkbox et AppCheckbox, AppSwitch (v-switch), AppRadioButton (v-radio-group,
- * v-radio), AppDatePicker (champ + v-date-picker dans un menu), v-date-picker affiché à plat, AppColorPicker.
+ * Banc visuel — choix et dates : AppCheckboxField et AppCheckbox, AppSwitch (AppSwitch), AppRadioButton (AppRadioButton,
+ * AppRadioButton), AppDatePicker (champ + AppCalendar dans un menu), AppCalendar affiché à plat, AppColorPicker.
  *
  * Mêmes props que dans l'application (relevées dans `src`), dans leurs contextes réels, reproduits par une enveloppe
  * de classes globales (les règles qui retouchent ces composants en dépendent) :
@@ -16,7 +16,7 @@
  * dans les 12 thèmes et en allemand. Dans l'application, il n'apparaît que dans le menu d'AppDatePicker (capturé ouvert
  * par les tests). Le premier jour de semaine vient des réglages de l'utilisateur (lundi par défaut).
  *
- * `*--vraie-modale` : AppDatePicker et AppColorPicker dans une vraie modale (AppModalBase, donc v-dialog), ouverte par
+ * `*--vraie-modale` : AppDatePicker et AppColorPicker dans une vraie modale (AppModalBase, donc AppDialog), ouverte par
  * un bouton, mêmes props que VehicleMaintenanceFormModal (dates d'entretien) et CategoryFormModal (couleur) ; lignes
  * de formulaire AssetFormRow. Le calendrier et la palette s'ouvrent alors par-dessus la modale (deux surcouches).
  *
@@ -63,7 +63,7 @@ function maj<T>(cible: { modele: T; emis: Emis[] }, valeur: T): void {
     noter(cible, 'update:modelValue', valeur);
 }
 
-// ── v-checkbox ───────────────────────────────────────────────────────────────
+// ── AppCheckboxField ───────────────────────────────────────────────────────────────
 const noteTiers = journal<boolean | null>(false);
 const budgetsEchange = journal<string[]>(['courses', 'transports']);
 const BUDGETS_ECHANGE = [
@@ -152,7 +152,7 @@ const finContrat = journal<string | null>('2027-03-31');
 const depart = journal<string | null>('2027-01-01');
 const acquisitionModale = journal<string | null>('2025-09-01');
 
-// ── v-date-picker à plat (calendrier d'AppDatePicker) ───────────────────────
+// ── AppCalendar à plat (calendrier d'AppDatePicker) ───────────────────────
 /** Libellés du calendrier, dans la langue fournie à la page (comme AppDatePicker). */
 const uiText = useUiText();
 function controlLabel(key: 'selectMonth' | 'selectYear', visibleText: string): string {
@@ -194,7 +194,7 @@ const couleurVide = journal<string | null>(null);
 const couleurRemplie = journal<string | null>('#0EA5E9');
 const couleurModale = journal<string | null>('#10B981');
 
-// ── Vraies modales (AppModalBase, v-dialog) ──────────────────────────────────
+// ── Vraies modales (AppModalBase, AppDialog) ──────────────────────────────────
 const { t } = useI18n();
 /**
  * Modale ouverte par un bouton : état, valeurs des champs, puis événements dans l'ordre (`modale:…` pour la modale,
@@ -226,14 +226,14 @@ function majCategorie(valeur: string | null): void {
 </script>
 
 <template>
-    <!-- ── v-date-picker à plat (calendrier d'AppDatePicker) ─────────────────────── -->
+    <!-- ── AppCalendar à plat (calendrier d'AppDatePicker) ─────────────────────── -->
     <BenchCase v-for="cas in CALENDRIERS" :id="cas.id" :key="cas.id" :width="360">
         <div role="dialog" aria-label="Sélectionner une date">
             <AppCalendar color="primary" :show-adjacent-months="false" :first-day-of-week="1" v-bind="cas.props">
                 <template
                     #controls="{ disabled: off, monthText, yearText, prevMonth, nextMonth, prevYear, nextYear, openMonths, openYears }"
                 >
-                    <div class="v-date-picker-controls__month">
+                    <div class="kit-calendar-controls__month">
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-month')"
@@ -241,7 +241,7 @@ function majCategorie(valeur: string | null): void {
                             @click="prevMonth"
                         />
                         <AppButton
-                            class="v-date-picker-controls__only-month-btn"
+                            class="kit-calendar-controls__only-month-btn"
                             density="default"
                             rounded
                             append-icon="$subgroup"
@@ -258,7 +258,7 @@ function majCategorie(valeur: string | null): void {
                         />
                     </div>
                     <AppSpacer />
-                    <div class="v-date-picker-controls__year">
+                    <div class="kit-calendar-controls__year">
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-year')"
@@ -266,7 +266,7 @@ function majCategorie(valeur: string | null): void {
                             @click="prevYear"
                         />
                         <AppButton
-                            class="v-date-picker-controls__only-year-btn"
+                            class="kit-calendar-controls__only-year-btn"
                             density="default"
                             rounded
                             append-icon="$subgroup"
@@ -300,7 +300,7 @@ function majCategorie(valeur: string | null): void {
                 <template
                     #controls="{ disabled: off, monthText, yearText, prevMonth, nextMonth, prevYear, nextYear, openMonths, openYears }"
                 >
-                    <div class="v-date-picker-controls__month">
+                    <div class="kit-calendar-controls__month">
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-month')"
@@ -308,7 +308,7 @@ function majCategorie(valeur: string | null): void {
                             @click="prevMonth"
                         />
                         <AppButton
-                            class="v-date-picker-controls__only-month-btn"
+                            class="kit-calendar-controls__only-month-btn"
                             density="default"
                             rounded
                             append-icon="$subgroup"
@@ -325,7 +325,7 @@ function majCategorie(valeur: string | null): void {
                         />
                     </div>
                     <AppSpacer />
-                    <div class="v-date-picker-controls__year">
+                    <div class="kit-calendar-controls__year">
                         <AppButton
                             icon="$prev"
                             :disabled="off.includes('prev-year')"
@@ -333,7 +333,7 @@ function majCategorie(valeur: string | null): void {
                             @click="prevYear"
                         />
                         <AppButton
-                            class="v-date-picker-controls__only-year-btn"
+                            class="kit-calendar-controls__only-year-btn"
                             density="default"
                             rounded
                             append-icon="$subgroup"
@@ -354,7 +354,7 @@ function majCategorie(valeur: string | null): void {
         </div>
     </BenchCase>
 
-    <!-- ── v-checkbox (composant seul : échanges, récurrences, tiers) ───────────────── -->
+    <!-- ── AppCheckboxField (composant seul : échanges, récurrences, tiers) ───────────────── -->
     <BenchCase id="checkbox--compact" :value="noteTiers">
         <AppCheckboxField
             :model-value="noteTiers.modele"
@@ -511,7 +511,7 @@ function majCategorie(valeur: string | null): void {
             </template>
         </AppCheckbox>
     </BenchCase>
-    <!-- message d'erreur : prop transmise à v-checkbox, aucun usage dans l'application à ce jour -->
+    <!-- message d'erreur : prop transmise à AppCheckboxField, aucun usage dans l'application à ce jour -->
     <BenchCase id="app-checkbox--erreur">
         <AppCheckbox
             :model-value="false"
@@ -542,7 +542,7 @@ function majCategorie(valeur: string | null): void {
         </div>
     </BenchCase>
 
-    <!-- ── AppSwitch (v-switch inset) ────────────────────────────────────────────── -->
+    <!-- ── AppSwitch (AppSwitch inset) ────────────────────────────────────────────── -->
     <BenchCase id="app-switch--ligne-reglage" :width="480" :value="centimes">
         <div class="su-page">
             <div class="su-switch-row">
@@ -616,7 +616,7 @@ function majCategorie(valeur: string | null): void {
         </div>
     </BenchCase>
 
-    <!-- ── AppRadioButton (v-radio-group + v-radio) ─────────────────────────────── -->
+    <!-- ── AppRadioButton (AppRadioButton + AppRadioButton) ─────────────────────────────── -->
     <BenchCase id="app-radio--option-desactivee" :value="portee">
         <div class="app-modal-base su-modal">
             <AppRadioButton :model-value="portee.modele" :items="PORTEE" class="cal-scope" @update:model-value="maj(portee, $event)" />

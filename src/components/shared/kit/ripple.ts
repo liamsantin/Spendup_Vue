@@ -3,7 +3,7 @@ import '@/scss/components/ripple.css';
 
 /**
  * Onde au clic : reprise de la directive `v-ripple` de Vuetify 3.12.8 (licence MIT),
- * mêmes éléments (`.v-ripple__container`, `.v-ripple__animation`), mêmes calculs et mêmes délais.
+ * mêmes éléments (`.kit-ripple__container`, `.kit-ripple__animation`), mêmes calculs et mêmes délais.
  */
 
 interface RippleState {
@@ -81,11 +81,11 @@ const ripples = {
         const container = document.createElement('span');
         const animation = document.createElement('span');
         container.appendChild(animation);
-        container.className = 'v-ripple__container';
+        container.className = 'kit-ripple__container';
         if (value.class) container.className += ` ${value.class}`;
         const { radius, scale, x, y, centerX, centerY } = calculate(e, el, value);
         const size = `${radius * 2}px`;
-        animation.className = 'v-ripple__animation';
+        animation.className = 'kit-ripple__animation';
         animation.style.width = size;
         animation.style.height = size;
         el.appendChild(container);
@@ -94,14 +94,14 @@ const ripples = {
             el.style.position = 'relative';
             el.dataset.previousPosition = 'static';
         }
-        animation.classList.add('v-ripple__animation--enter');
-        animation.classList.add('v-ripple__animation--visible');
+        animation.classList.add('kit-ripple__animation--enter');
+        animation.classList.add('kit-ripple__animation--visible');
         transform(animation, `translate(${x}, ${y}) scale3d(${scale},${scale},${scale})`);
         animation.dataset.activated = String(performance.now());
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-                animation.classList.remove('v-ripple__animation--enter');
-                animation.classList.add('v-ripple__animation--in');
+                animation.classList.remove('kit-ripple__animation--enter');
+                animation.classList.add('kit-ripple__animation--in');
                 transform(animation, `translate(${centerX}, ${centerY}) scale3d(1,1,1)`);
             });
         });
@@ -109,7 +109,7 @@ const ripples = {
 
     hide(el: RippleElement | null) {
         if (!el?._ripple?.enabled) return;
-        const list = el.getElementsByClassName('v-ripple__animation');
+        const list = el.getElementsByClassName('kit-ripple__animation');
         if (list.length === 0) return;
         // `findLast` de Vuetify (la cible ES de l'application ne l'a pas) : dernière onde pas encore en retrait.
         const ripples = Array.from(list) as HTMLElement[];
@@ -120,10 +120,10 @@ const ripples = {
         const diff = performance.now() - Number(animation.dataset.activated);
         const delay = Math.max(250 - diff, 0);
         setTimeout(() => {
-            animation.classList.remove('v-ripple__animation--in');
-            animation.classList.add('v-ripple__animation--out');
+            animation.classList.remove('kit-ripple__animation--in');
+            animation.classList.add('kit-ripple__animation--out');
             setTimeout(() => {
-                const remaining = el.getElementsByClassName('v-ripple__animation');
+                const remaining = el.getElementsByClassName('kit-ripple__animation');
                 if (remaining.length === 1 && el.dataset.previousPosition) {
                     el.style.position = el.dataset.previousPosition;
                     delete el.dataset.previousPosition;

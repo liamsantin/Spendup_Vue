@@ -17,7 +17,7 @@ import { useProxiedModel } from '@/components/shared/kit/observers';
 import { useFocus } from '@/components/shared/kit/validation';
 
 /**
- * Interrupteur (`v-switch`), pièce interne maison : reprise de `VSwitch` de Vuetify 3.12.8
+ * Interrupteur (`kit-switch`), pièce interne maison : reprise de `VSwitch` de Vuetify 3.12.8
  * (licence MIT). Dans les pages : `AppSwitch`, qui lui donne l'apparence de Spend.Up.
  */
 export default defineComponent({
@@ -34,11 +34,11 @@ export default defineComponent({
     },
     emits: ['update:focused', 'update:modelValue', 'update:indeterminate'],
     setup(rawProps, { attrs, slots, expose }) {
-        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'VSwitch');
+        const { props, provideSubDefaults } = useComponentDefaults(rawProps, 'KitSwitch');
         const indeterminate = useProxiedModel<boolean>(props, 'indeterminate');
         const model = useProxiedModel<unknown>(props, 'modelValue');
-        const { loaderClasses } = useLoader(props, 'v-switch');
-        const { isFocused, focus, blur } = useFocus(props, 'v-switch');
+        const { loaderClasses } = useLoader(props, 'kit-switch');
+        const { isFocused, focus, blur } = useFocus(props, 'kit-switch');
         const control = ref<{ input?: HTMLInputElement }>();
         const inputRef = ref();
         const isForcedColorsModeActive =
@@ -73,10 +73,10 @@ export default defineComponent({
                     {
                         ref: inputRef,
                         class: [
-                            'v-switch',
-                            { 'v-switch--flat': props.flat },
-                            { 'v-switch--inset': props.inset },
-                            { 'v-switch--indeterminate': indeterminate.value },
+                            'kit-switch',
+                            { 'kit-switch--flat': props.flat },
+                            { 'kit-switch--inset': props.inset },
+                            { 'kit-switch--indeterminate': indeterminate.value },
                             loaderClasses.value,
                             props.class
                         ]
@@ -121,7 +121,7 @@ export default defineComponent({
                                         'div',
                                         {
                                             class: [
-                                                'v-switch__track',
+                                                'kit-switch__track',
                                                 !isForcedColorsModeActive ? backgroundColorClasses!.value : undefined
                                             ],
                                             style: backgroundColorStyles!.value,
@@ -129,11 +129,11 @@ export default defineComponent({
                                         },
                                         [
                                             slots['track-true'] &&
-                                                h('div', { key: 'prepend', class: 'v-switch__track-true' }, [
+                                                h('div', { key: 'prepend', class: 'kit-switch__track-true' }, [
                                                     slots['track-true'](slotProps)
                                                 ]),
                                             slots['track-false'] &&
-                                                h('div', { key: 'append', class: 'v-switch__track-false' }, [
+                                                h('div', { key: 'append', class: 'kit-switch__track-false' }, [
                                                     slots['track-false'](slotProps)
                                                 ])
                                         ]
@@ -155,8 +155,8 @@ export default defineComponent({
                                             'div',
                                             {
                                                 class: [
-                                                    'v-switch__thumb',
-                                                    { 'v-switch__thumb--filled': icon || props.loading },
+                                                    'kit-switch__thumb',
+                                                    { 'kit-switch__thumb--filled': icon || props.loading },
                                                     props.inset || isForcedColorsModeActive ? undefined : backgroundColorClasses.value
                                                 ],
                                                 style: props.inset ? undefined : backgroundColorStyles.value
@@ -165,7 +165,7 @@ export default defineComponent({
                                                 slots.thumb
                                                     ? h(
                                                           KitDefaultsProvider,
-                                                          { defaults: { VIcon: { icon, size: 'x-small' } } },
+                                                          { defaults: { AppIcon: { icon, size: 'x-small' } } },
                                                           { default: () => [slots.thumb!({ ...slotProps, icon })] }
                                                       )
                                                     : h(ScaleTransition, null, {
@@ -175,7 +175,7 @@ export default defineComponent({
                                                                   : h(
                                                                         LoaderSlot,
                                                                         {
-                                                                            name: 'v-switch',
+                                                                            name: 'kit-switch',
                                                                             active: true,
                                                                             color: isValid!.value === false ? undefined : loaderColor.value
                                                                         },

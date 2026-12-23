@@ -87,7 +87,7 @@
 
 // Micro-interactions des boutons landing --------------------------------------
 .front-wraper {
-    .v-btn:not(.v-btn--icon) {
+    .app-button:not(.app-button--icon) {
         transition:
             transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
             box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -95,33 +95,33 @@
             border-color 0.2s ease,
             color 0.2s ease;
 
-        .v-btn__content > svg:last-child {
+        .app-button__content > svg:last-child {
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        &:hover .v-btn__content > svg:last-child {
+        &:hover .app-button__content > svg:last-child {
             transform: translateX(3px);
         }
     }
 
-    .v-btn--variant-flat.bg-primary,
-    .v-btn--variant-flat[class*='bg-primary'],
-    .v-btn--variant-flat.text-white {
-        box-shadow: 0 10px 24px -10px rgba(var(--v-theme-primary), 0.55);
+    .app-button--variant-flat.bg-primary,
+    .app-button--variant-flat[class*='bg-primary'],
+    .app-button--variant-flat.text-white {
+        box-shadow: 0 10px 24px -10px rgba(var(--app-theme-primary), 0.55);
     }
 
-    .v-btn--variant-flat:not(.v-btn--icon):hover {
+    .app-button--variant-flat:not(.app-button--icon):hover {
         transform: translateY(-2px);
-        box-shadow: 0 16px 30px -10px rgba(var(--v-theme-primary), 0.6);
+        box-shadow: 0 16px 30px -10px rgba(var(--app-theme-primary), 0.6);
     }
 
-    .v-btn--variant-outlined:not(.v-btn--icon):hover {
+    .app-button--variant-outlined:not(.app-button--icon):hover {
         transform: translateY(-2px);
-        background: rgba(var(--v-theme-primary), 0.06);
+        background: rgba(var(--app-theme-primary), 0.06);
     }
 
-    .v-btn--variant-flat:not(.v-btn--icon):active,
-    .v-btn--variant-outlined:not(.v-btn--icon):active {
+    .app-button--variant-flat:not(.app-button--icon):active,
+    .app-button--variant-outlined:not(.app-button--icon):active {
         transform: translateY(0);
         transition-duration: 0.08s;
     }
@@ -142,8 +142,8 @@
         animation: none !important;
     }
 
-    .front-wraper .v-btn:not(.v-btn--icon),
-    .front-wraper .v-btn:not(.v-btn--icon):hover {
+    .front-wraper .app-button:not(.app-button--icon),
+    .front-wraper .app-button:not(.app-button--icon):hover {
         transform: none !important;
     }
 }

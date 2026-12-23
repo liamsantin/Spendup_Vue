@@ -222,8 +222,8 @@ function connectLocation(data: LocationData, props: LocationProps, contentStyles
             const page = document.documentElement;
             scrollParents.push(page);
             if (!(contentEl.style.top && contentEl.style.left)) {
-                contentBox.x -= parseFloat(page.style.getPropertyValue('--v-body-scroll-x') || '0');
-                contentBox.y -= parseFloat(page.style.getPropertyValue('--v-body-scroll-y') || '0');
+                contentBox.x -= parseFloat(page.style.getPropertyValue('--app-body-scroll-x') || '0');
+                contentBox.y -= parseFloat(page.style.getPropertyValue('--app-body-scroll-y') || '0');
             }
         }
         const viewport = getViewport(scrollParents);
@@ -308,7 +308,7 @@ function connectLocation(data: LocationData, props: LocationProps, contentStyles
         move(rest.x.before, rest.y.before);
 
         Object.assign(contentStyles.value, {
-            '--v-overlay-anchor-origin': `${placement.anchor.side} ${placement.anchor.align}`,
+            '--app-overlay-anchor-origin': `${placement.anchor.side} ${placement.anchor.align}`,
             transformOrigin: `${placement.origin.side} ${placement.origin.align}`,
             top: convertToUnit(pixelRound(y)),
             left: data.isRtl.value ? undefined : convertToUnit(pixelRound(x)),

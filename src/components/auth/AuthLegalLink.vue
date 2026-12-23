@@ -35,11 +35,11 @@ async function openOnDesktop() {
 .auth-legal-link {
     padding: 0;
     border: 0;
-    color: rgb(var(--v-theme-primary));
+    color: rgb(var(--app-theme-primary));
     font: inherit;
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: rgba(var(--v-theme-primary), 0.35);
+    text-decoration-color: rgba(var(--app-theme-primary), 0.35);
     text-underline-offset: 3px;
     background: none;
     cursor: pointer;

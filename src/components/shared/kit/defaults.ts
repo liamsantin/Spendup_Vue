@@ -17,7 +17,7 @@ import {
  * Vuetify 3.12.8 (licence MIT). Un composant peut en poser pour ceux qu'il contient (barre d'outils, liste…) ; à la
  * racine, les réglages de l'application (`APP_DEFAULTS`).
  *
- * Les défauts sont rangés sous le nom du composant d'origine (`VBtn`, `VCard`…), que chaque composant maison donne.
+ * Les défauts sont rangés sous le nom du composant (`AppButton`, `AppCard`, `KitField`…).
  */
 
 const DEFAULTS_KEY = Symbol.for('app:defaults');
@@ -29,12 +29,12 @@ const FIELD_DEFAULTS = { variant: 'outlined', density: 'comfortable', color: 'pr
 
 /** Réglages de l'application, pour tous les composants. */
 const APP_DEFAULTS: DefaultsInstance = {
-    VCard: { rounded: 'md' },
-    VTextField: FIELD_DEFAULTS,
-    VTextarea: FIELD_DEFAULTS,
-    VSelect: FIELD_DEFAULTS,
-    VListItem: { minHeight: '45px' },
-    VTooltip: { location: 'top' }
+    AppCard: { rounded: 'md' },
+    AppTextField: FIELD_DEFAULTS,
+    AppTextarea: FIELD_DEFAULTS,
+    AppSelectField: FIELD_DEFAULTS,
+    AppListItem: { minHeight: '45px' },
+    AppTooltip: { location: 'top' }
 };
 const ROOT_DEFAULTS: Ref<DefaultsInstance> = shallowRef(APP_DEFAULTS);
 

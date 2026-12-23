@@ -43,7 +43,7 @@ async function openDialog(page: Page, trigger: Locator, title: string | RegExp):
 /** Menu d’actions ouvert (celui qui propose « Modifier »), distinct d’une modale ouverte par-dessus. */
 function openMenu(page: Page): Locator {
     return page
-        .locator('.v-overlay--active .v-overlay__content')
+        .locator('.app-overlay--active .app-overlay__content')
         .filter({ has: page.getByRole('button', { name: 'Modifier', exact: true }) });
 }
 
@@ -80,7 +80,7 @@ async function overlayAtRest(list: Locator): Promise<void> {
         list.evaluate(
             (el) =>
                 new Promise<boolean>((resolve) => {
-                    const box = el.closest('.v-overlay__content') ?? el;
+                    const box = el.closest('.app-overlay__content') ?? el;
                     const first = JSON.stringify(box.getBoundingClientRect());
                     let frames = 0;
                     const tick = () => {

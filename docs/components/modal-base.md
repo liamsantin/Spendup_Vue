@@ -4,7 +4,7 @@
 > Shell modal — header fixe · body ± scroll · footer fixe  
 > Preview : `/components` → Modal (`VITE_APP_ENV=development`) · Catalogue : `catalog.md` · Relu : 2026-08-13
 
-**Règle :** ne pas utiliser `v-dialog` / `v-card` bruts pour les modales métier. Passer toujours par `AppModalBase`.
+**Règle :** une modale métier passe toujours par `AppModalBase`, jamais par `AppDialog` ou `AppCard` seuls.
 
 ---
 

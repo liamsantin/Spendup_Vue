@@ -103,7 +103,7 @@ export function useScrolling(listRef: Ref<ListRef | undefined>, textFieldRef: Re
             el.scrollTo({ top: e.key === 'Home' ? 0 : el.scrollHeight, behavior: 'smooth' });
         }
         await finishScrolling();
-        const children = [...el.querySelectorAll<HTMLElement>(':scope > :not(.v-virtual-scroll__spacer)')];
+        const children = [...el.querySelectorAll<HTMLElement>(':scope > :not(.app-virtual-scroll__spacer)')];
         if (e.key === 'PageDown' || e.key === 'Home') {
             const top = el.getBoundingClientRect().top;
             children.find((child) => child.getBoundingClientRect().top >= top)?.focus();

@@ -1,11 +1,11 @@
 /* Repris de `VDatePickerYears.css`, Vuetify 3.12.8 (licence MIT, docs/reference/licences.md). */
 
-.v-date-picker-years {
+.kit-calendar-years {
     height: 288px;
     overflow-y: scroll;
 }
 
-.v-date-picker-years__content {
+.kit-calendar-years__content {
     display: grid;
     flex: 1 1;
     justify-content: space-around;
@@ -13,6 +13,6 @@
     gap: 8px 24px;
     padding-inline: 32px;
 }
-.v-date-picker-years__content .v-btn {
+.kit-calendar-years__content .app-button {
     padding-inline: 8px;
 }
