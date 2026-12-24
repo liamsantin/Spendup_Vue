@@ -3,7 +3,6 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
-import AppModalPanelScroll from '@/components/shared/modal/AppModalPanelScroll.vue';
 import { UserPhotoAvatar, useFriendNicknameLabels } from '@/features/friends';
 import { PencilIcon } from 'vue-tabler-icons';
 import { getErrorMessage } from '@/utils/errors/app-error';
@@ -117,57 +116,55 @@ async function confirmRevoke() {
             </button>
         </header>
 
-        <AppModalPanelScroll>
-            <AppAlert
-                v-if="localError || store.error"
-                type="error"
-                class="mb-3"
-                closable
-                :dismiss-ms="3000"
-                @dismiss="
-                    localError = null;
-                    store.clearError();
-                "
-            >
-                {{ localError || store.error }}
-            </AppAlert>
+        <AppAlert
+            v-if="localError || store.error"
+            type="error"
+            class="mb-3"
+            closable
+            :dismiss-ms="3000"
+            @dismiss="
+                localError = null;
+                store.clearError();
+            "
+        >
+            {{ localError || store.error }}
+        </AppAlert>
 
-            <div v-if="store.loadingShares && !store.shares.length" class="su-loading">
-                <span class="su-spin" />
-            </div>
-            <div v-else-if="!store.shares.length" class="su-empty">
-                {{ t('comptesPage.share.empty') }}
-            </div>
-            <div v-else class="shares-panel__list">
-                <div v-for="share in store.shares" :key="share.publicId" class="su-person account-share-row">
-                    <UserPhotoAvatar
-                        :photo-url="share.photoUrl"
-                        :user-public-id="share.userPublicId"
-                        :fallback-label="shareLabel(share)"
-                        :size="36"
-                    />
-                    <div class="su-person__meta">
-                        <p class="su-person__name">{{ shareLabel(share) }}</p>
-                        <p class="su-person__sub">{{ formatDate(share.createdAt) }}</p>
-                        <p v-if="hiddenFieldsSummary(share)" class="su-person__sub">{{ hiddenFieldsSummary(share) }}</p>
-                    </div>
-                    <div class="su-person__actions account-share-row__meta">
-                        <span class="su-chip" :style="{ '--chip-color': share.role === 'pending' ? 'var(--violet)' : 'var(--blue)' }">
-                            {{ roleChipLabel(share) }}
-                        </span>
-                        <button
-                            type="button"
-                            class="su-orb"
-                            :aria-label="t('comptesPage.share.editTitle')"
-                            :disabled="store.acting"
-                            @click="openEdit(share)"
-                        >
-                            <PencilIcon :size="16" stroke-width="1.6" />
-                        </button>
-                    </div>
+        <div v-if="store.loadingShares && !store.shares.length" class="su-loading">
+            <span class="su-spin" />
+        </div>
+        <div v-else-if="!store.shares.length" class="su-empty">
+            {{ t('comptesPage.share.empty') }}
+        </div>
+        <div v-else class="shares-panel__list">
+            <div v-for="share in store.shares" :key="share.publicId" class="su-person account-share-row">
+                <UserPhotoAvatar
+                    :photo-url="share.photoUrl"
+                    :user-public-id="share.userPublicId"
+                    :fallback-label="shareLabel(share)"
+                    :size="36"
+                />
+                <div class="su-person__meta">
+                    <p class="su-person__name">{{ shareLabel(share) }}</p>
+                    <p class="su-person__sub">{{ formatDate(share.createdAt) }}</p>
+                    <p v-if="hiddenFieldsSummary(share)" class="su-person__sub">{{ hiddenFieldsSummary(share) }}</p>
+                </div>
+                <div class="su-person__actions account-share-row__meta">
+                    <span class="su-chip" :style="{ '--chip-color': share.role === 'pending' ? 'var(--violet)' : 'var(--blue)' }">
+                        {{ roleChipLabel(share) }}
+                    </span>
+                    <button
+                        type="button"
+                        class="su-orb"
+                        :aria-label="t('comptesPage.share.editTitle')"
+                        :disabled="store.acting"
+                        @click="openEdit(share)"
+                    >
+                        <PencilIcon :size="16" stroke-width="1.6" />
+                    </button>
                 </div>
             </div>
-        </AppModalPanelScroll>
+        </div>
 
         <ShareInviteModal v-model="inviteOpen" :account-public-id="accountPublicId" />
 
@@ -192,16 +189,8 @@ async function confirmRevoke() {
 </template>
 
 <style scoped>
-/* Partages : lignes su-person (avatar rond = photo), rôle en pastille carrée, action en bouton-icône. */
-.shares-panel {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-}
-
+/* Partages : lignes su-person (avatar rond = photo), rôle en pastille carrée, action en bouton-icône. La page défile, pas le panneau. */
 .shares-panel__header {
-    flex-shrink: 0;
     align-items: center;
     margin-bottom: 12px;
 }
