@@ -394,7 +394,6 @@
             "projected": "Solde prévu en fin de mois : {amount}",
             "savingsTransfers": "Viré vers l’épargne : {amount} (non compté dans les sorties)",
             "hidden": "{count} opération d’un compte partagé masqué non comptée | {count} opérations d’un compte partagé masqué non comptées",
-            "otherCurrencies": "Autres devises, non additionnées : {list}",
             "empty": "Aucune opération ce mois-ci.",
             "loadFailed": "Le reste à dépenser n’a pas pu être calculé.",
             "breakdown": "Répartition des sorties",
@@ -617,7 +616,7 @@
         },
         "snapshots": {
             "title": "Relevés de solde",
-            "subtitle": "Soldes bancaires déclarés manuellement.",
+            "subtitle": "Soldes constatés à la banque, saisis ou repris d’un relevé importé.",
             "add": "Ajouter",
             "edit": "Modifier",
             "addTitle": "Nouveau relevé de solde",
@@ -659,6 +658,39 @@
                 "notFound": "Relevé introuvable.",
                 "noteTooLong": "La note ne peut pas dépasser 255 caractères.",
                 "archived": "Ce compte est archivé. Restaurez-le avant de corriger un relevé."
+            }
+        },
+        "reconciliation": {
+            "unlock": {
+                "title": "Modifier une période verrouillée ?",
+                "body": "Cette opération touche une période pointée et verrouillée. Continuer retire le verrou ; vous pourrez verrouiller la période à nouveau après l’avoir vérifiée.",
+                "confirm": "Continuer"
+            },
+            "period": "{account}, du {from} au {to}",
+            "periodFromStart": "{account}, jusqu’au {to}",
+            "open": "Pointer les opérations",
+            "view": "Voir le pointage",
+            "locked": "Période verrouillée",
+            "title": "Pointage",
+            "opening": "Solde d’ouverture",
+            "openingInitial": "Solde initial du compte",
+            "closing": "Solde de clôture",
+            "expected": "Écart entre les deux soldes",
+            "pointed": "Pointé ({pointed} sur {total})",
+            "remaining": "Reste à expliquer",
+            "operations": "Opérations de la période",
+            "pointAll": "Tout pointer",
+            "carriedOver": "reportée d’une période précédente",
+            "empty": "Aucune opération dans cette période.",
+            "lock": "Verrouiller la période",
+            "removeLock": "Retirer le verrou",
+            "hints": {
+                "start": "Cochez les opérations qui figurent sur le relevé de votre banque.",
+                "gap": "Plus aucune opération à pointer, et il reste un écart : une opération manque ou est en double, ou un montant est faux.",
+                "balanced": "Tout est expliqué : le compte correspond à la banque.",
+                "unpointed": "Aucune opération ne sera reportée. | 1 opération non pointée passera sur le relevé suivant. | {count} opérations non pointées passeront sur le relevé suivant.",
+                "lock": "Verrouillez la période pour être averti avant tout changement.",
+                "locked": "Période vérifiée et verrouillée : un changement qui la touche demandera une confirmation."
             }
         }
     },
@@ -2347,7 +2379,7 @@
         "next": "Année suivante",
         "current": "Année en cours",
         "currency": "Devise",
-        "currencyNote": "Les montants sont calculés dans une seule devise à la fois, sans conversion : les autres devises ne sont pas additionnées.",
+        "currencyNote": "Les montants sont affichés dans une seule devise. Les autres y sont converties : au cours du jour pour le réel, au dernier cours connu pour les mois à venir. {source}.",
         "loadFailed": "Impossible de charger les prévisions.",
         "empty": "Rien à afficher pour cette année : ajoutez des transactions, des charges ou des revenus récurrents.",
         "cumulative": "Cumul depuis janvier",
@@ -3328,7 +3360,11 @@
             "hasAttachments": "{count} justificatif | {count} justificatif | {count} justificatifs",
             "sourceRecurrence": "Récurrence",
             "recurrenceDelta": "{delta} par rapport au prévu ({planned})",
-            "sourceImport": "Importée"
+            "sourceImport": "Importée",
+            "exchangeReceived": "reçu {amount}",
+            "exchangeDebited": "débité {amount}",
+            "exchangeFee": "frais {amount}",
+            "pointed": "Pointée"
         },
         "deleteModal": {
             "title": "Supprimer cette transaction ?",
@@ -3417,7 +3453,6 @@
             "archivedHint": "Ce compte est archivé. Restaurez-le pour modifier ses transactions.",
             "noCounterpartyOption": "Aucun compte cible",
             "noCounterpartyHint": "Aucun autre compte éditable n’est disponible. Créez un second compte pour faire un transfert.",
-            "noCounterpartySameCurrencyHint": "Aucun autre compte en {currency} n’est éditable. Un transfert exige deux comptes actifs, avec droit d’édition, dans la même devise.",
             "fields": {
                 "type": "Type",
                 "account": "Compte",
@@ -3485,7 +3520,11 @@
                 "counterpartyNotAllowed": "Un compte cible n’est accepté que pour un transfert.",
                 "counterpartySame": "Les deux comptes d’un transfert doivent être différents.",
                 "accountArchived": "Impossible de modifier un compte archivé. Restaurez-le d’abord.",
-                "currencyMismatch": "Les deux comptes d’un transfert doivent partager la même devise.",
+                "receivedRequired": "Indiquez le montant reçu : les deux comptes n’ont pas la même devise.",
+                "receivedInvalid": "Le montant reçu est invalide.",
+                "receivedNotPositive": "Le montant reçu doit être strictement positif.",
+                "feeInvalid": "Les frais de change sont invalides.",
+                "feeTooHigh": "Les frais de change doivent être inférieurs au montant débité.",
                 "forbidden": "Action non autorisée sur cette transaction.",
                 "savingsGoalInvalid": "Objectif d’épargne introuvable.",
                 "savingsGoalNoAccount": "Liez un compte à l’objectif avant d’y rattacher une transaction.",
@@ -3500,6 +3539,17 @@
                 "invoiced": "facturé {amount}",
                 "nature": "nature « remboursement de frais médicaux »",
                 "nothing": "Aucun décompte de prestations lisible dans ce fichier."
+            },
+            "exchange": {
+                "debited": "Montant débité",
+                "debitedHint": "Tel qu’il figure sur votre relevé, frais de change compris.",
+                "received": "Montant reçu",
+                "proposal": "Environ {amount} selon {reference}.",
+                "useProposal": "Reprendre",
+                "obtained": "Taux obtenu : {quote}.",
+                "reference": "Référence : {reference}.",
+                "fee": "Frais de change",
+                "feeHint": "Facultatif. Compris dans le montant débité, ils comptent comme une dépense du mois."
             }
         },
         "count": "{count} transaction | {count} transactions",
@@ -3533,8 +3583,8 @@
     },
     "importsPage": {
         "title": "Imports",
-        "subtitle": "Importez un relevé CSV ou Excel, vérifiez les lignes, puis créez les transactions en une fois.",
-        "subtitleDemo": "Importez un relevé CSV, vérifiez les lignes, puis créez les transactions en une fois.",
+        "subtitle": "Importez un relevé CSV, Excel ou camt, vérifiez les lignes, puis créez les transactions en une fois.",
+        "subtitleDemo": "Importez un relevé CSV ou camt, vérifiez les lignes, puis créez les transactions en une fois.",
         "count": "{count} import | {count} import | {count} imports",
         "loadMore": "Charger plus",
         "tabs": {
@@ -3582,6 +3632,8 @@
             "balance": "Solde",
             "category": "Catégorie",
             "tier": "Tiers",
+            "counterpartyIban": "IBAN de la contrepartie",
+            "paymentReference": "Référence de paiement",
             "paymentMethod": "Moyen de paiement",
             "recurringDue": "Échéance récurrente"
         },
@@ -3597,8 +3649,8 @@
             "deleteTemplate": "Supprimer le modèle"
         },
         "empty": {
-            "list": "Aucun import pour l’instant. Importez un relevé CSV ou Excel exporté depuis votre banque.",
-            "listDemo": "Aucun import pour l’instant. Importez un relevé CSV exporté depuis votre banque, ou le relevé d’exemple.",
+            "list": "Aucun import pour l’instant. Importez un relevé CSV, Excel ou camt exporté depuis votre banque.",
+            "listDemo": "Aucun import pour l’instant. Importez un relevé CSV ou camt exporté depuis votre banque, ou un relevé d’exemple.",
             "filtered": "Aucun import ne correspond à ces filtres."
         },
         "list": {
@@ -3622,7 +3674,8 @@
         "revertModal": {
             "title": "Annuler cet import ?",
             "body": "Aucune transaction ne sera supprimée. | 1 transaction sera supprimée, même si vous l’avez modifiée depuis l’import (catégorie, tags…). | {count} transactions seront supprimées, y compris celles modifiées depuis l’import (catégorie, tags…).",
-            "keepsEntities": "Les tiers, moyens de paiement et alias créés par l’import sont conservés."
+            "keepsEntities": "Les tiers, moyens de paiement et alias créés par l’import sont conservés.",
+            "removesSnapshot": "Le relevé de solde créé par l’import est retiré, avec son pointage."
         },
         "detail": {
             "title": "Import",
@@ -3635,13 +3688,15 @@
             "subtitle": "Rien n’est écrit sur le compte avant votre validation finale.",
             "account": "Compte cible",
             "pick": "Choisir un fichier ou le déposer ici",
-            "formats": ".csv (2 Mo max.), .xlsx (5 Mo max.) ou relevé .pdf (20 Mo max.)",
-            "formatsDemo": ".csv (2 Mo max.) ou relevé .pdf",
+            "formats": ".csv (2 Mo max.), .xlsx ou camt .xml (5 Mo max.), ou relevé .pdf (20 Mo max.)",
+            "formatsDemo": ".csv (2 Mo max.), camt .xml (5 Mo max.) ou relevé .pdf",
             "demo": {
                 "promise": "Le fichier est lu dans votre navigateur et n’est jamais envoyé à nos serveurs.",
                 "reload": "Recharger la page efface l’import et ses transactions, comme le reste de la démo.",
                 "sample": "Pas de relevé sous la main ?",
                 "useSample": "Utiliser le relevé d’exemple",
+                "useCamtSample": "ou le relevé camt d’exemple",
+                "camtSampleName": "releve-exemple.xml",
                 "downloadSample": "Télécharger",
                 "sampleName": "releve-exemple.csv",
                 "usePdfSample": "ou le relevé PDF d’exemple"
@@ -3667,8 +3722,8 @@
                 "empty": "Le fichier est vide.",
                 "legacyXls": "Format .xls non pris en charge : enregistrez le classeur en .xlsx ou .csv.",
                 "macroXlsm": "Les classeurs avec macros (.xlsm) ne sont pas acceptés : enregistrez en .xlsx.",
-                "unsupported": "Format non pris en charge. Utilisez un fichier .csv ou .xlsx (OFX et CAMT ne sont pas acceptés).",
-                "demoCsvOnly": "La démo lit les relevés au format CSV : exportez votre relevé en .csv depuis votre e-banking.",
+                "unsupported": "Format non pris en charge. Utilisez un fichier .csv, .xlsx ou camt .xml (OFX n’est pas accepté).",
+                "demoNoExcel": "La démo ne lit pas les classeurs Excel : exportez votre relevé en .csv ou en camt (.xml) depuis votre e-banking.",
                 "tooLarge": "Fichier trop volumineux (maximum {max})."
             },
             "pdf": {
@@ -3676,11 +3731,20 @@
                 "doubtful": "Aucune à vérifier. | 1 est à vérifier (signe ou solde incertain). | {n} sont à vérifier (signe ou solde incertain).",
                 "nothing": "Aucune opération lisible dans ce PDF. Essayez l’export CSV ou XLSX de votre banque.",
                 "templateHint": "Relevé PDF : lu sur votre appareil, sans modèle. Le PDF n’est pas envoyé, seules les opérations lues le sont."
+            },
+            "camt": {
+                "account": "Compte du relevé, reconnu par son IBAN",
+                "hint": "Relevé camt : lu sans modèle. Choisissez le compte vous-même si son IBAN n’y est pas renseigné, ou s’il est protégé par le Coffre."
             }
         },
         "warnings": {
             "alreadyImported": "Ce fichier a déjà été importé sur ce compte le {date}.",
             "periodOverlap": "Le dernier import validé de ce compte va jusqu’au {date} : les opérations communes apparaîtront comme doublons probables.",
+            "exportTruncated": "L’export est incomplet : le fichier dit que seules les premières transactions de la période ont été exportées.",
+            "otherAccountsSkipped": "Le fichier contient aussi les relevés d’autres comptes : seul celui de ce compte est repris.",
+            "accountUnverified": "L’IBAN du relevé n’a pas pu être comparé à celui du compte : vérifiez que c’est le bon compte.",
+            "pendingSkipped": "Des écritures en attente ne sont pas reprises : elles viendront avec un prochain relevé, une fois comptabilisées.",
+            "statementIncomplete": "Les écritures du relevé n’expliquent pas l’écart entre ses soldes d’ouverture et de clôture : il en manque peut-être.",
             "openPrevious": "Voir l’import précédent"
         },
         "mapping": {
@@ -3808,6 +3872,7 @@
                 "suggested": "Catégorie suggérée",
                 "recurringDue": "{name} du {date}",
                 "autoIgnored": "Ignorée automatiquement",
+                "alreadyImported": "Déjà importée",
                 "edited": "Corrigée",
                 "newTier": "Nouveau tiers : {name}",
                 "newPaymentMethod": "Nouveau moyen : {name}"
@@ -3886,6 +3951,10 @@
             },
             "balanceMismatch": "Solde du relevé : {bank} · écart : {difference}. Normal si le compte a un historique non importé.",
             "balanceUnavailable": "Le fichier n’a pas de colonne solde, ou le solde de ce compte partagé vous est masqué.",
+            "statementMatch": "Clôture du relevé au {date} : {bank}.",
+            "statementMismatch": "Clôture du relevé au {date} : {bank} · solde calculé ce jour-là : {computed} · écart : {difference}. Normal si le compte a un historique non importé.",
+            "statementUnavailable": "Ce relevé ne donne pas de solde de clôture, ou le solde de ce compte partagé vous est masqué.",
+            "statementNote": "Le solde de clôture sera gardé dans les relevés de solde du compte, et les opérations du relevé y seront pointées.",
             "unresolved": "Aucune ligne non tranchée. | 1 ligne reste à valider ou en erreur : elle sera ignorée. | {count} lignes restent à valider ou en erreur : elles seront ignorées.",
             "nothingToCreate": "Aucune ligne validée : validez au moins une ligne avant de continuer.",
             "note": "Tout ou rien : si une ligne pose problème, aucune transaction n’est créée.",
@@ -3905,11 +3974,16 @@
             "cancelledTitle": "Import annulé",
             "cancelledBody": "Abandonné, expiré après 30 jours sans activité, ou annulé après validation. Aucune transaction n’y est rattachée.",
             "viewTransactions": "Voir les transactions",
+            "viewSnapshots": "Voir les relevés de solde",
             "reverted": "Aucune transaction supprimée. | 1 transaction supprimée. | {count} transactions supprimées.",
             "templateSaved": "Modèle enregistré. Il sera proposé au prochain import.",
             "entitiesCreated": "{list} | {list} créé | {list} créés",
             "recurrencesDetected": "Aucune récurrence détectée | 1 récurrence détectée dans ton historique | {count} récurrences détectées dans ton historique",
             "internalTransfersLinked": "Aucun virement interne reconnu | 1 virement interne reconnu : il ne compte ni comme dépense ni comme revenu | {count} virements internes reconnus : ils ne comptent ni comme dépenses ni comme revenus",
+            "snapshotKept": "Solde de clôture gardé dans les relevés de solde du compte.",
+            "balanceMatch": "Votre compte correspond au relevé.",
+            "balanceDifference": "Écart restant avec le relevé : {difference}.",
+            "pointed": "Aucune opération pointée. | 1 opération pointée sur le relevé. | {count} opérations pointées sur le relevé.",
             "recurrencesTitle": "Aucune récurrence à suivre | 1 récurrence à suivre ? | {count} récurrences à suivre ?",
             "recurrencesHint": "Ces opérations reviennent régulièrement sur ce compte. Crée la récurrence pour anticiper les prochaines échéances."
         },
@@ -3943,6 +4017,12 @@
                 "nameTooLong": "Le nom dépasse {max} caractères."
             },
             "noBank": "Aucune"
+        },
+        "statement": {
+            "account": "Compte du relevé",
+            "opening": "Ouverture au {date}",
+            "closing": "Clôture au {date}",
+            "noBalance": "Ce fichier ne donne pas de solde de clôture."
         }
     },
     "sharesPage": {
@@ -6984,7 +7064,7 @@
             "withoutQuote": "dont aucun sans cours | dont {count} sans cours (au PRU) | dont {count} sans cours (au PRU)"
         },
         "excluded": {
-            "message": "Éléments dans une autre devise non comptés : {list}.",
+            "message": "Éléments dans une devise sans cours connu, non comptés : {list}.",
             "accounts": "aucun compte | {count} compte | {count} comptes",
             "assets": "aucun actif | {count} actif | {count} actifs",
             "liabilities": "aucun passif | {count} passif | {count} passifs"
@@ -7039,6 +7119,9 @@
         "errors": {
             "load": "Impossible de charger le patrimoine.",
             "snapshot": "Impossible d’enregistrer le snapshot."
+        },
+        "converted": {
+            "title": "Autres devises comprises dans ces totaux"
         }
     },
     "personalLoansPage": {
@@ -9080,5 +9163,19 @@
             "notice": { "days": "Préavis : {n} jours", "months": "Préavis : {n} mois" },
             "hint": "Accepter crée votre propre contrat, qui commence aujourd’hui : saisissez ensuite vos dates."
         }
+    },
+    "exchangeRates": {
+        "quote": "1 {from} = {rate} {to}",
+        "dated": "cours du {date}",
+        "sources": {
+            "ecb": "Source : BCE",
+            "manual": "cours saisi à la main",
+            "demo": "cours figé de la démo"
+        },
+        "included": "Compris dans ces montants, au cours du jour de chaque opération : {list}. {source}.",
+        "converted": "Autres devises converties. {source}.",
+        "notCounted": "Sans cours connu, non compté : {list}.",
+        "income": "revenus {original} ({converted})",
+        "expense": "sorties {original} ({converted})"
     }
 }

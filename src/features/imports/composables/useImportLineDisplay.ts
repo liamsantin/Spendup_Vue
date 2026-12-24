@@ -4,7 +4,14 @@ import { useCategoriesStore } from '@/features/categories/stores/categories-stor
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { formatOperationDate } from '@/features/transactions/format';
-import { formatImportAmount, hasUncorrectableIssue, importAmountTone, importLineDoubt, isAutoIgnored } from '@/features/imports/format';
+import {
+    formatImportAmount,
+    hasUncorrectableIssue,
+    importAmountTone,
+    importLineDoubt,
+    isAlreadyImported,
+    isAutoIgnored
+} from '@/features/imports/format';
 import { willCreatePaymentMethod, willCreateTier } from '@/features/imports/payload';
 import type { ImportLine } from '@/features/imports/types';
 
@@ -86,7 +93,9 @@ export function useImportLineDisplay(line: Ref<ImportLine>, currency: Ref<string
         if (item.categorySuggested && item.categoryPublicId) {
             list.push({ key: 'suggested', label: t('importsPage.lines.badges.suggested'), tone: 'info' });
         }
-        if (isAutoIgnored(item)) {
+        if (isAlreadyImported(item)) {
+            list.push({ key: 'alreadyImported', label: t('importsPage.lines.badges.alreadyImported'), tone: 'muted' });
+        } else if (isAutoIgnored(item)) {
             list.push({ key: 'autoIgnored', label: t('importsPage.lines.badges.autoIgnored'), tone: 'muted' });
         } else if (item.status === 'erreur' && item.issues.length) {
             list.push({ key: 'issue', label: item.issues[0].message, tone: 'error' });

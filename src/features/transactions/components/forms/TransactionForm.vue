@@ -9,10 +9,12 @@ import { computed, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
-import { parseAccountAmount } from '@/features/accounts/format';
+import { formatAccountBalance, parseAccountAmount } from '@/features/accounts/format';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
+import type { Currency } from '@/features/accounts/types';
 import CategoryFormModal from '@/features/categories/components/modals/CategoryFormModal.vue';
 import type { Category } from '@/features/categories/types';
+import { obtainedRate, proposedReceived, useExchangeRate, useExchangeRateText } from '@/features/exchange-rates';
 import PaymentMethodFormModal from '@/features/payment-methods/components/modals/PaymentMethodFormModal.vue';
 import { canWritePaymentMethods } from '@/features/payment-methods/rights';
 import type { PaymentMethod } from '@/features/payment-methods/types';
@@ -35,6 +37,8 @@ export type TransactionFormFieldErrors = {
     counterpartyAccountPublicId?: string | null;
     label?: string | null;
     amount?: string | null;
+    counterpartyAmount?: string | null;
+    feeAmount?: string | null;
     operationDate?: string | null;
     valueDate?: string | null;
     paymentMethodPublicId?: string | null;
@@ -66,6 +70,8 @@ const props = withDefaults(
         assetHint?: string | null;
         tagsHint?: string | null;
         recurrencePlannedAmount?: number | null;
+        /** Devises d'un transfert entre deux monnaies ; `null` pour tout le reste. */
+        exchange?: { from: string; to: string } | null;
         section?: 'operation' | 'classification' | 'all';
     }>(),
     {
@@ -81,6 +87,7 @@ const props = withDefaults(
         assetHint: null,
         tagsHint: null,
         recurrencePlannedAmount: null,
+        exchange: null,
         section: 'all'
     }
 );
@@ -131,6 +138,52 @@ const recurrenceAmountHint = computed(() => {
     };
 });
 
+/** Cours de référence du jour de l'opération : il propose un montant reçu, le relevé de la banque fait foi. */
+const { rate: referenceRate } = useExchangeRate(() => {
+    const pair = showOperation.value ? props.exchange : null;
+    const date = props.form.operationDate;
+    return pair && date && date <= todayUtc.value ? { ...pair, date } : null;
+});
+const { quote, origin } = useExchangeRateText();
+
+const debitedAmount = computed(() => parseAccountAmount(props.form.amount));
+const receivedAmount = computed(() => parseAccountAmount(props.form.counterpartyAmount));
+const feeAmount = computed(() => parseAccountAmount(props.form.feeAmount));
+
+/** « 1 CHF = 1.0745 EUR (cours du 18 déc. 2026 · Source : BCE) » */
+const referenceText = computed(() => {
+    const rate = referenceRate.value;
+    if (!rate || !props.exchange) return null;
+    return `${quote(props.exchange.from, props.exchange.to, rate.rate)} (${origin(rate.rateDate, rate.source)})`;
+});
+
+/** Montant reçu proposé tant que le champ est vide. */
+const receivedProposal = computed(() =>
+    props.form.counterpartyAmount?.trim() ? null : proposedReceived(debitedAmount.value, feeAmount.value, referenceRate.value)
+);
+
+const receivedProposalText = computed(() => {
+    if (receivedProposal.value == null || !props.exchange) return null;
+    return t('transactionsPage.form.exchange.proposal', {
+        amount: formatAccountBalance(receivedProposal.value, props.exchange.to as Currency, locale.value, { reveal: true }),
+        reference: referenceText.value
+    });
+});
+
+/** Taux de la banque, une fois les deux montants saisis. */
+const obtainedText = computed(() => {
+    const rate = obtainedRate(debitedAmount.value, feeAmount.value, receivedAmount.value);
+    if (rate == null || !props.exchange) return null;
+    const obtained = t('transactionsPage.form.exchange.obtained', { quote: quote(props.exchange.from, props.exchange.to, rate) });
+    return referenceText.value
+        ? `${obtained} ${t('transactionsPage.form.exchange.reference', { reference: referenceText.value })}`
+        : obtained;
+});
+
+function applyReceivedProposal() {
+    if (receivedProposal.value != null) props.form.counterpartyAmount = receivedProposal.value.toFixed(2);
+}
+
 const operationDateModel = computed({
     get: () => props.form.operationDate || null,
     set: (value: string | null) => {
@@ -145,8 +198,8 @@ const valueDateModel = computed({
     }
 });
 
-function onAmountInput(value: string) {
-    props.form.amount = value.replace(/[^\d.,]/g, '');
+function onAmountInput(value: string, field: 'amount' | 'counterpartyAmount' | 'feeAmount' = 'amount') {
+    props.form[field] = value.replace(/[^\d.,]/g, '');
 }
 
 function onCategoryCreated(category: Category) {
@@ -246,7 +299,7 @@ function openPaymentMethodCreate(name: string) {
         </div>
         <div v-if="showOperation" class="tx-form__row">
             <label class="tx-form__label" for="tx-form-amount">
-                {{ t('transactionsPage.form.fields.amount') }}
+                {{ exchange ? t('transactionsPage.form.exchange.debited') : t('transactionsPage.form.fields.amount') }}
                 <span class="tx-form__req" aria-hidden="true">*</span>
             </label>
             <div class="tx-form__field">
@@ -262,13 +315,63 @@ function openPaymentMethodCreate(name: string) {
                     :suffix="amountCurrency"
                     :error="!!fieldErrors.amount"
                     :error-messages="fieldErrors.amount || undefined"
-                    @update:model-value="onAmountInput"
+                    @update:model-value="onAmountInput($event)"
                 />
                 <p v-if="recurrenceAmountHint" class="tx-form__hint" :class="`is-${recurrenceAmountHint.tone}`">
                     {{ recurrenceAmountHint.text }}
                 </p>
+                <p v-if="exchange" class="tx-form__hint">{{ t('transactionsPage.form.exchange.debitedHint') }}</p>
             </div>
         </div>
+        <template v-if="showOperation && exchange">
+            <div class="tx-form__row">
+                <label class="tx-form__label" for="tx-form-received">
+                    {{ t('transactionsPage.form.exchange.received') }}
+                    <span class="tx-form__req" aria-hidden="true">*</span>
+                </label>
+                <div class="tx-form__field">
+                    <AppTextField
+                        id="tx-form-received"
+                        :model-value="form.counterpartyAmount"
+                        color="primary"
+                        variant="outlined"
+                        hide-details="auto"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        :suffix="exchange.to"
+                        :error="!!fieldErrors.counterpartyAmount"
+                        :error-messages="fieldErrors.counterpartyAmount || undefined"
+                        @update:model-value="onAmountInput($event, 'counterpartyAmount')"
+                    />
+                    <p v-if="receivedProposalText" class="tx-form__hint tx-form__proposal" data-test="tx-exchange-proposal">
+                        {{ receivedProposalText }}
+                        <button type="button" class="su-btn su-btn--ghost su-btn--sm" @click="applyReceivedProposal">
+                            {{ t('transactionsPage.form.exchange.useProposal') }}
+                        </button>
+                    </p>
+                    <p v-else-if="obtainedText" class="tx-form__hint" data-test="tx-exchange-rate">{{ obtainedText }}</p>
+                </div>
+            </div>
+            <div class="tx-form__row">
+                <label class="tx-form__label" for="tx-form-fee">{{ t('transactionsPage.form.exchange.fee') }}</label>
+                <div class="tx-form__field">
+                    <AppTextField
+                        id="tx-form-fee"
+                        :model-value="form.feeAmount"
+                        color="primary"
+                        variant="outlined"
+                        hide-details="auto"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        :suffix="exchange.from"
+                        :error="!!fieldErrors.feeAmount"
+                        :error-messages="fieldErrors.feeAmount || undefined"
+                        @update:model-value="onAmountInput($event, 'feeAmount')"
+                    />
+                    <p class="tx-form__hint">{{ t('transactionsPage.form.exchange.feeHint') }}</p>
+                </div>
+            </div>
+        </template>
         <div v-if="showOperation" class="tx-form__row">
             <label :for="`${fieldId}-operation-date`" class="tx-form__label">
                 {{ t('transactionsPage.form.fields.operationDate') }}
@@ -505,6 +608,14 @@ function openPaymentMethodCreate(name: string) {
 
 .tx-form__hint.is-error {
     color: var(--danger);
+}
+
+/* montant reçu proposé : texte et bouton « Reprendre » sur la même ligne, ou l'un sous l'autre */
+.tx-form__proposal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
 }
 
 .tx-form__hint.is-warn,

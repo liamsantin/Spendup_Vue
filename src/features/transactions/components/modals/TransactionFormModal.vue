@@ -6,6 +6,8 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalPanelScroll from '@/components/shared/modal/AppModalPanelScroll.vue';
 import AppModalTabs from '@/components/shared/modal/AppModalTabs.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
+import PeriodUnlockModal from '@/features/accounts/components/modals/PeriodUnlockModal.vue';
+import { usePeriodUnlock } from '@/features/accounts/composables/usePeriodUnlock';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
@@ -35,6 +37,8 @@ import { useTransactionsStore } from '@/features/transactions/stores/transaction
 import {
     buildCreateTransactionPayload,
     buildUpdateTransactionPayload,
+    exchangeToFormFields,
+    isExchangeTransfer,
     isTransactionFormDirty,
     recurrencePublicIdFromTransaction,
     type TransactionFormFields,
@@ -106,6 +110,7 @@ const filesStore = useFilesStore();
 const savingsGoalsStore = useSavingsGoalsStore();
 const assetsStore = useAssetsStore();
 const userSettings = useUserSettingsStore();
+const periodUnlock = usePeriodUnlock();
 
 /** Aujourd'hui dans le fuseau de l'utilisateur : celui que l'API applique pour refuser une date future. */
 function todayForUser(): string {
@@ -175,8 +180,17 @@ const counterpartyItems = computed(() => {
     const source = sourceAccount.value;
     if (!source) return [];
     return writableAccounts.value
-        .filter((a) => a.publicId !== source.publicId && a.currency === source.currency)
-        .map((a) => ({ title: a.name, value: a.publicId }));
+        .filter((a) => a.publicId !== source.publicId)
+        .map((a) => ({ title: a.currency === source.currency ? a.name : `${a.name} (${a.currency})`, value: a.publicId }));
+});
+
+/** Devises d'un transfert entre deux monnaies : montant reçu, frais et cours s'affichent alors. */
+const exchangePair = computed(() => {
+    if (!isExchangeTransfer(form, accountsStore.accounts)) return null;
+    const target = accountsStore.accounts.find((a) => a.publicId === form.counterpartyAccountPublicId);
+    const from = sourceAccount.value?.currency ?? editTransaction.value?.currency;
+    const to = target?.currency ?? editTransaction.value?.exchange?.counterpartyCurrency;
+    return from && to ? { from, to } : null;
 });
 
 const paymentMethodItems = computed(() => {
@@ -319,12 +333,7 @@ const archivedHint = computed(() => {
 const counterpartyHint = computed(() => {
     if (isEdit.value || form.type !== 'transfert') return null;
     if (counterpartyItems.value.length) return null;
-    const source = sourceAccount.value;
-    const others = writableAccounts.value.filter((a) => a.publicId !== source?.publicId);
-    if (!others.length) {
-        return t('transactionsPage.form.noCounterpartyHint');
-    }
-    return t('transactionsPage.form.noCounterpartySameCurrencyHint', { currency: source?.currency ?? '' });
+    return t('transactionsPage.form.noCounterpartyHint');
 });
 
 const localError = reactive({ message: null as string | null });
@@ -350,6 +359,8 @@ const form = reactive<TransactionFormFields>({
     counterpartyAccountPublicId: '',
     label: '',
     amount: '',
+    counterpartyAmount: '',
+    feeAmount: '',
     operationDate: todayForUser(),
     valueDate: null,
     paymentMethodPublicId: '',
@@ -441,6 +452,8 @@ function clearFieldErrors() {
     fieldErrors.counterpartyAccountPublicId = null;
     fieldErrors.label = null;
     fieldErrors.amount = null;
+    fieldErrors.counterpartyAmount = null;
+    fieldErrors.feeAmount = null;
     fieldErrors.operationDate = null;
     fieldErrors.valueDate = null;
     fieldErrors.paymentMethodPublicId = null;
@@ -495,6 +508,7 @@ function resetForm() {
         form.counterpartyAccountPublicId = targetAccountPublicId(transaction) ?? '';
         form.label = transaction.label;
         form.amount = formatAmountInput(transaction.amount);
+        Object.assign(form, exchangeToFormFields(transaction));
         form.operationDate = transaction.operationDate;
         form.valueDate = transaction.valueDate;
         form.paymentMethodPublicId = transaction.paymentMethodPublicId ?? '';
@@ -515,6 +529,8 @@ function resetForm() {
     form.counterpartyAccountPublicId = '';
     form.label = '';
     form.amount = '';
+    form.counterpartyAmount = '';
+    form.feeAmount = '';
     form.operationDate = todayForUser();
     form.valueDate = null;
     form.paymentMethodPublicId = '';
@@ -638,6 +654,16 @@ watch(
     }
 );
 
+// Montant reçu et frais saisis dans une autre monnaie : ils ne valent plus rien après un changement de compte.
+watch(
+    () => [exchangePair.value?.from, exchangePair.value?.to] as const,
+    ([from, to], [previousFrom, previousTo]) => {
+        if (isEdit.value) return;
+        if (to !== previousTo) form.counterpartyAmount = '';
+        if (from !== previousFrom) form.feeAmount = '';
+    }
+);
+
 async function onSave() {
     if (isEdit.value && !canSave.value) return;
     localError.message = null;
@@ -654,10 +680,13 @@ async function onSave() {
     }
     const previousGoalId = editTransaction.value?.savingsGoalPublicId ?? null;
     try {
-        const saved =
+        const written = await periodUnlock.run((unlockPeriod) =>
             isEdit.value && editTransaction.value
-                ? await store.updateTransaction(editTransaction.value.publicId, form)
-                : await store.createTransaction(form, { filePublicIds: pendingFiles.value.map((file) => file.publicId) });
+                ? store.updateTransaction(editTransaction.value.publicId, form, { unlockPeriod })
+                : store.createTransaction(form, { filePublicIds: pendingFiles.value.map((file) => file.publicId), unlockPeriod })
+        );
+        if (!written) return;
+        const saved = written.value;
         const goalIds = new Set([previousGoalId, saved.savingsGoalPublicId].filter((id): id is string => !!id?.trim()));
         for (const id of goalIds) {
             void savingsGoalsStore.fetchSavingsGoal(id, true).catch(() => undefined);
@@ -994,6 +1023,7 @@ function onOpenAttachment(file: TransactionFile) {
                     :archived-hint="archivedHint"
                     :counterparty-hint="counterpartyHint"
                     :recurrence-planned-amount="recurrencePlannedAmount"
+                    :exchange="exchangePair"
                     :savings-goal-hint="savingsGoalHint"
                 />
                 <button
@@ -1126,6 +1156,7 @@ function onOpenAttachment(file: TransactionFile) {
         </template>
     </AppModalTabs>
 
+    <PeriodUnlockModal :unlock="periodUnlock" />
     <TransactionFilePreviewModal v-model="previewOpen" :file="previewFile" />
     <RuleFormModal v-model="ruleOpen" :seed="ruleSeed" />
     <SharedDebtFormModal v-if="receiptSharePrefill" v-model="receiptShareOpen" :prefill="receiptSharePrefill" />

@@ -57,6 +57,7 @@ const overview: NetWorthOverview = {
     assetsByType: [{ type: 'vehicule', count: 1, total: 5000 }],
     liabilitiesByType: [{ type: 'hypotheque', count: 1, total: 300000 }],
     friendsBalance: { receivable: 100, payable: 200 },
+    converted: [],
     excluded: [],
     lastSnapshot: { periode: '2026-10-01', netWorth: -284800, delta: 0 }
 };

@@ -132,6 +132,8 @@ export type AccountChange =
     | 'balanceSnapshotCreated'
     | 'balanceSnapshotUpdated'
     | 'balanceSnapshotDeleted'
+    /** Opérations pointées sur un relevé de solde, période verrouillée ou déverrouillée. */
+    | 'reconciliationUpdated'
     | 'revoked'
     | 'roleChanged'
     | 'paymentMethodCreated'

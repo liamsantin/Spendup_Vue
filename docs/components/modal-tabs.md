@@ -62,6 +62,8 @@ Défauts modal : `maxWidth=640`, `height=720`.
 
 Onglet sans champ ni bouton (texte seul) : `<AppModalPanelScroll tabindex="0">`, pour le faire défiler au clavier.
 
+`AppModalPanelScroll` ne sert que dans une modale. Dans une page, qui défile déjà, son parent n'a pas de hauteur : il se réduit à ses marges et cache son contenu (onglet Partage d'un compte, corrigé le 2026-12-24).
+
 ---
 
 ## Exemple
@@ -87,5 +89,4 @@ Onglet sans champ ni bouton (texte seul) : `<AppModalPanelScroll tabindex="0">`,
 
 | Fichier                    | Pattern                                    |
 | -------------------------- | ------------------------------------------ |
-| `AccountDetailModal.vue`   | Détails / Relevé / Moyens / Partage        |
 | `TransactionFormModal.vue` | Opération / Classification / Justificatifs |

@@ -18,6 +18,7 @@ import { groupExpensesByKind, monthTransactionsQuery, SPENDING_KIND_COLORS } fro
 import { useMonthInsights } from '@/features/dashboard/composables/useMonthInsights';
 import { useFlowScope } from '@/features/dashboard/flow-scope';
 import FlowScopeFilter from '@/features/dashboard/components/FlowScopeFilter.vue';
+import { useExchangeRateText } from '@/features/exchange-rates';
 import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
@@ -79,7 +80,29 @@ const groups = computed(() => (data.value ? groupExpensesByKind(data.value, prop
 const otherCurrencies = computed(() =>
     (data.value?.otherCurrencies ?? []).map((row) => money(row.actualIncome - row.actualExpense, row.currency)).join(' · ')
 );
-const hasNotes = computed(() => !!data.value && (data.value.savingsTransfers > 0 || data.value.hiddenCount > 0 || !!otherCurrencies.value));
+const { defaultSource } = useExchangeRateText();
+/** « sorties 60.00 EUR (55.80 CHF) » : constaté et prévu, par devise convertie. */
+const convertedCurrencies = computed(() =>
+    (data.value?.convertedCurrencies ?? [])
+        .flatMap(({ original, converted }) =>
+            (['income', 'expense'] as const).map((side) => {
+                const sum = (row: typeof original) =>
+                    side === 'income' ? row.actualIncome + row.plannedIncome : row.actualExpense + row.plannedExpense;
+                if (!sum(original)) return null;
+                return t(`exchangeRates.${side}`, {
+                    original: money(sum(original), original.currency),
+                    converted: money(sum(converted), converted.currency)
+                });
+            })
+        )
+        .filter((text) => text != null)
+        .join(' · ')
+);
+const hasNotes = computed(
+    () =>
+        !!data.value &&
+        (data.value.savingsTransfers > 0 || data.value.hiddenCount > 0 || !!otherCurrencies.value || !!convertedCurrencies.value)
+);
 
 function transactionsLink(categoryPublicId?: string | null) {
     return { path: '/app/finances/transactions', query: data.value ? monthTransactionsQuery(data.value, categoryPublicId) : {} };
@@ -222,7 +245,10 @@ function transactionsLink(categoryPublicId?: string | null) {
                         <li v-if="data.hiddenCount > 0">
                             {{ t('dashboard.remaining.hidden', { count: data.hiddenCount }, data.hiddenCount) }}
                         </li>
-                        <li v-if="otherCurrencies">{{ t('dashboard.remaining.otherCurrencies', { list: otherCurrencies }) }}</li>
+                        <li v-if="convertedCurrencies" data-test="month-converted">
+                            {{ t('exchangeRates.included', { list: convertedCurrencies, source: defaultSource() }) }}
+                        </li>
+                        <li v-if="otherCurrencies">{{ t('exchangeRates.notCounted', { list: otherCurrencies }) }}</li>
                     </ul>
                 </section>
             </template>

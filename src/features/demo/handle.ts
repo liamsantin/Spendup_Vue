@@ -30,6 +30,8 @@ import { routeCalendar } from '@/features/demo/calendar';
 import { routeFamily } from '@/features/demo/family';
 import { routeLegacy } from '@/features/demo/legacy';
 import { routeImports } from '@/features/demo/imports/routes';
+import { routeBalanceSnapshots } from '@/features/demo/balance-snapshots';
+import { releaseLockedPeriods, touchesOf, type DemoMovement } from '@/features/demo/reconciliation';
 import { routeReimbursements } from '@/features/demo/reimbursements';
 import { buildInternalTransfer, detectInternalTransfers, linkInternalTransfer, unlinkInternalTransfer } from '@/features/demo/flows';
 import type { UpdateFileRequest } from '@/features/files/types';
@@ -61,6 +63,7 @@ import {
     currencyOr,
     demoDb,
     emptyPage,
+    localYmd,
     netWorthOverview,
     netWorthSnapshots,
     pageOf,
@@ -68,6 +71,7 @@ import {
     refreshBudgets,
     refreshGoals
 } from '@/features/demo/db';
+import { demoExchangeRates, resolveDemoExchange } from '@/features/demo/exchange-rates';
 import { demoMonthInsights, demoYearForecast } from '@/features/demo/insights';
 import {
     demoCompoundCreate,
@@ -249,7 +253,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (accountAction && method === 'POST' && (accountAction.action === 'archive' || accountAction.action === 'restore')) {
         return ok(setActive(accountAction.id, accountAction.action === 'restore'));
     }
-    if (path.includes('/balance-snapshots') && method === 'GET') return ok(emptyPage(query));
+    const balanceSnapshots = routeBalanceSnapshots(method, path, query, body);
+    if (balanceSnapshots) return balanceSnapshots;
     if (path.includes('/shares') && method === 'GET') return ok({ items: [] });
 
     if (path === '/api/transactions' && method === 'GET') return ok(listTransactions(query));
@@ -281,13 +286,17 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (txId && method === 'GET') return ok(findTx(txId.id));
     if (txId && method === 'PUT') return ok(updateTransaction(txId.id, body as UpdateTransactionPayload));
     if (txId && method === 'DELETE') {
-        removeTransaction(txId.id);
+        removeTransaction(txId.id, query.get('unlockPeriod') === 'true');
         return noContent();
     }
     if (path.startsWith('/api/transactions/') && path.endsWith('/files') && method === 'GET') return ok({ items: [], totalCount: 0 });
     if (path.startsWith('/api/attachments/') && path.endsWith('/files') && method === 'GET') return ok({ items: [], totalCount: 0 });
     if (path.startsWith('/api/attachments/') && path.includes('/files')) throw new AppError('Les fichiers ne sont pas dans la démo.', 403);
 
+    if (path === '/api/exchange-rates' && method === 'GET') {
+        const base = query.get('base')?.trim().toUpperCase() || db.settings.defaultCurrency || 'CHF';
+        return ok(demoExchangeRates(base, query.get('date'), localYmd(new Date())));
+    }
     if (path === '/api/tax-natures/suggest' && method === 'GET') return ok({ taxNature: null });
     if (path === '/api/tax-natures/suggest-for-tier' && method === 'GET')
         return ok(demoTierNatureSuggestion(db, query.get('tierPublicId'), query.get('type')));
@@ -564,6 +573,7 @@ function removeAccount(id: string) {
         throw new AppError('Ce compte a des transactions.', 400);
     }
     db.accounts = db.accounts.filter((item) => item.publicId !== id);
+    db.balanceSnapshots = db.balanceSnapshots.filter((item) => item.accountPublicId !== id);
 }
 
 function setPrimary(id: string) {
@@ -637,8 +647,9 @@ function listTransactions(query: URLSearchParams) {
 
 function createTransaction(body: CreateTransactionPayload) {
     const db = demoDb();
-    if (!findAccount(body.accountPublicId)) notFound('Compte introuvable.');
-    if (body.type === 'transfert' && body.counterpartyAccountPublicId) findAccount(body.counterpartyAccountPublicId);
+    const source = findAccount(body.accountPublicId);
+    const target = body.type === 'transfert' && body.counterpartyAccountPublicId ? findAccount(body.counterpartyAccountPublicId) : null;
+    const exchange = resolveDemoExchange(source, target, body.amount, body);
     const tx = {
         publicId: createPublicId(),
         type: body.type,
@@ -650,7 +661,8 @@ function createTransaction(body: CreateTransactionPayload) {
         duePlannedAmount: null,
         label: body.label,
         amount: body.amount,
-        currency: findAccount(body.accountPublicId).currency,
+        currency: source.currency,
+        exchange,
         operationDate: body.operationDate,
         valueDate: body.valueDate ?? body.operationDate,
         paymentMethodPublicId: body.paymentMethodPublicId ?? null,
@@ -661,12 +673,19 @@ function createTransaction(body: CreateTransactionPayload) {
         createdByPhotoUrl: null,
         createdAt: stamp(),
         updatedAt: null,
-        movements: buildMovements(body.type, body.accountPublicId, body.amount, body.counterpartyAccountPublicId),
+        movements: buildMovements(
+            body.type,
+            body.accountPublicId,
+            body.amount,
+            body.counterpartyAccountPublicId,
+            exchange?.counterpartyAmount
+        ),
         files: [],
         savingsGoalPublicId: body.savingsGoalPublicId ?? null,
         tagPublicIds: body.tagPublicIds ?? [],
         assetPublicId: body.assetPublicId ?? null
     };
+    releaseLockedPeriods(db, touchesOf(tx, tx.operationDate), [], body.unlockPeriod);
     db.transactions.unshift(tx);
     applyMovement(tx, 1);
     refreshBudgets(db);
@@ -702,11 +721,19 @@ function setTransactionTaxNature(id: string, body: SetTransactionTaxNaturePayloa
 function updateTransaction(id: string, body: UpdateTransactionPayload) {
     const db = demoDb();
     const tx = findTx(id);
-    applyMovement(tx, -1);
     const accountId = tx.movements[0]?.accountPublicId ?? '';
     const counterparty = tx.type === 'transfert' ? tx.movements[1]?.accountPublicId : null;
+    const exchange = resolveDemoExchange(findAccount(accountId), counterparty ? findAccount(counterparty) : null, body.amount, body);
+    const movements = buildMovements(tx.type, accountId, body.amount, counterparty, exchange?.counterpartyAmount);
+    const moved = tx.operationDate !== body.operationDate || movements.some((move, i) => move.amount !== tx.movements[i]?.amount);
+    if (moved) {
+        const touches = [...touchesOf(tx, tx.operationDate), ...touchesOf({ movements }, body.operationDate)];
+        releaseLockedPeriods(db, touches, [], body.unlockPeriod);
+    }
+    applyMovement(tx, -1);
     tx.label = body.label;
     tx.amount = body.amount;
+    tx.exchange = exchange;
     tx.operationDate = body.operationDate;
     tx.valueDate = body.valueDate;
     tx.paymentMethodPublicId = body.paymentMethodPublicId;
@@ -717,7 +744,13 @@ function updateTransaction(id: string, body: UpdateTransactionPayload) {
     tx.savingsGoalPublicId = body.savingsGoalPublicId;
     tx.assetPublicId = body.assetPublicId;
     tx.tagPublicIds = body.tagPublicIds ?? [];
-    tx.movements = buildMovements(tx.type, accountId, body.amount, counterparty);
+    // date ou montant changé : l'opération n'est plus celle vue sur le relevé, son pointage tombe
+    if (moved) {
+        tx.movements = movements.map((move, i) => ({
+            ...move,
+            bankReference: (tx.movements[i] as DemoMovement | undefined)?.bankReference
+        }));
+    }
     tx.updatedAt = stamp();
     applyMovement(tx, 1);
     refreshBudgets(db);
@@ -725,9 +758,10 @@ function updateTransaction(id: string, body: UpdateTransactionPayload) {
     return tx;
 }
 
-function removeTransaction(id: string) {
+function removeTransaction(id: string, unlockPeriod: boolean) {
     const db = demoDb();
     const tx = findTx(id);
+    releaseLockedPeriods(db, touchesOf(tx, tx.operationDate), [], unlockPeriod);
     applyMovement(tx, -1);
     db.transactions = db.transactions.filter((item) => item.publicId !== id);
     refreshBudgets(db);

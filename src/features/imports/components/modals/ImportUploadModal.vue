@@ -85,6 +85,21 @@ const templateItems = computed(() => [
     }))
 ]);
 
+/** Relevé camt : son IBAN désigne le compte. Un choix fait à la main l'emporte. */
+const isCamt = computed(() => sourceType.value === 'camt');
+const accountChosen = ref(false);
+const accountChoice = computed({
+    get: () => accountPublicId.value,
+    set: (value: string) => {
+        accountChosen.value = true;
+        accountPublicId.value = value;
+    }
+});
+const accountChoices = computed(() => [
+    ...(isCamt.value ? [{ title: t('importsPage.upload.camt.account'), value: '' }] : []),
+    ...accountItems.value
+]);
+
 /** Moyens actifs du compte choisi (relevé de carte : tout le fichier est payé avec la même carte). */
 const paymentMethodItems = computed(() => [
     { title: t('importsPage.upload.noPaymentMethod'), value: '' },
@@ -103,17 +118,20 @@ const canSubmit = computed(
     () =>
         !!file.value &&
         !fileError.value &&
-        !!accountPublicId.value &&
+        (!!accountPublicId.value || isCamt.value) &&
         !store.acting &&
         (!isPdf.value || (!!pdfReading.result.value && !pdfReading.reading.value))
 );
 
-function resetForm() {
+function defaultAccount(): string {
     const preferred = props.defaultAccountPublicId?.trim();
-    const fallback = writableAccounts.value.find((account) => account.isPrimary) ?? writableAccounts.value[0];
-    accountPublicId.value = writableAccounts.value.some((account) => account.publicId === preferred)
-        ? preferred!
-        : (fallback?.publicId ?? '');
+    if (preferred && writableAccounts.value.some((account) => account.publicId === preferred)) return preferred;
+    return (writableAccounts.value.find((account) => account.isPrimary) ?? writableAccounts.value[0])?.publicId ?? '';
+}
+
+function resetForm() {
+    accountPublicId.value = defaultAccount();
+    accountChosen.value = false;
     templatePublicId.value = '';
     paymentMethodPublicId.value = '';
     file.value = null;
@@ -129,7 +147,7 @@ watch(
         if (!value) return;
         resetForm();
         await Promise.all([accountsStore.loadAccounts().catch(() => undefined), store.loadTemplates().catch(() => undefined)]);
-        if (!accountPublicId.value) resetForm();
+        if (!accountPublicId.value && !isCamt.value) accountPublicId.value = defaultAccount();
         // Même compte qu’à la dernière ouverture : le watch du compte ne se redéclenche pas.
         loadPaymentMethods(accountPublicId.value);
     }
@@ -153,6 +171,13 @@ function fileErrorText(code: string, maxBytes?: number): string {
     return t(`importsPage.upload.errors.${code}`);
 }
 
+/** Le compte prérempli ne vaut pas pour un relevé camt, qui dit lui-même duquel il vient. */
+watch(isCamt, (camt) => {
+    if (accountChosen.value && accountPublicId.value) return;
+    accountPublicId.value = camt ? '' : defaultAccount();
+    accountChosen.value = false;
+});
+
 function pick(next: File | null) {
     localError.value = null;
     pdfReading.clear();
@@ -168,7 +193,7 @@ function pick(next: File | null) {
         }
         return;
     }
-    const check = validateImportFile(next, { csvOnly: demoActive.value });
+    const check = validateImportFile(next, { noExcel: demoActive.value });
     file.value = next;
     if (!check.ok) {
         sourceType.value = null;
@@ -204,6 +229,12 @@ async function useSample() {
     pick(demoSampleStatementFile(t('importsPage.upload.demo.sampleName')));
 }
 
+/** Démo : relevé camt d'exemple du compte courant, avec ses soldes. */
+async function useCamtSample() {
+    const { demoSampleCamtFile } = await import('@/features/demo/imports/sample-camt');
+    pick(demoSampleCamtFile(t('importsPage.upload.demo.camtSampleName')));
+}
+
 /** Démo : relevé PDF d'exemple (mêmes opérations), lu sur l'appareil comme un vrai (lot 4, principe 8). */
 async function usePdfSample() {
     const { demoOcrSampleFile } = await import('@/features/demo/ocr-samples/documents');
@@ -224,7 +255,7 @@ async function onSubmit() {
         const created = await store.uploadImport({
             file: pdf ? pdf.file : file.value,
             mapping: pdf ? pdf.mapping : null,
-            accountPublicId: accountPublicId.value,
+            accountPublicId: accountPublicId.value || null,
             importTemplatePublicId: pdf ? null : templatePublicId.value || null,
             paymentMethodPublicId: paymentMethodPublicId.value || null
         });
@@ -251,12 +282,14 @@ async function onSubmit() {
 
         <div class="import-upload">
             <AppSelect
-                v-model="accountPublicId"
-                :items="accountItems"
+                v-model="accountChoice"
+                :items="accountChoices"
                 :label="t('importsPage.upload.account')"
                 :disabled="store.acting || !accountItems.length"
+                :hint="isCamt ? t('importsPage.upload.camt.hint') : undefined"
+                :persistent-hint="isCamt"
+                :hide-details="!isCamt"
                 float-label
-                hide-details
             />
 
             <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- zone de dépôt ; au clavier, le bouton Parcourir -->
@@ -324,6 +357,11 @@ async function onSubmit() {
                     <button type="button" class="su-link" :disabled="store.acting" @click="useSample">
                         {{ t('importsPage.upload.demo.useSample') }}
                     </button>
+                    {{ ' ' }}
+                    <button type="button" class="su-link" :disabled="store.acting" @click="useCamtSample">
+                        {{ t('importsPage.upload.demo.useCamtSample') }}
+                    </button>
+                    {{ ' ' }}
                     <button type="button" class="su-link" :disabled="store.acting" @click="usePdfSample">
                         {{ t('importsPage.upload.demo.usePdfSample') }}
                     </button>
@@ -333,6 +371,7 @@ async function onSubmit() {
             </div>
 
             <AppSelect
+                v-if="!isCamt"
                 v-model="templatePublicId"
                 :items="templateItems"
                 :label="t('importsPage.upload.template')"
@@ -351,6 +390,7 @@ async function onSubmit() {
             />
 
             <AppSelect
+                v-if="accountPublicId || !isCamt"
                 v-model="paymentMethodPublicId"
                 :items="paymentMethodItems"
                 :label="t('importsPage.upload.paymentMethod')"

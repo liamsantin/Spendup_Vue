@@ -64,18 +64,22 @@ const {
     plannedAmountLabel,
     deltaAmountLabel,
     accountLine,
+    exchangeLine,
+    isPointed,
     isMine,
     authorLabel,
     categoryLabel,
     tierLabel
 } = useTransactionRowDisplay(toRef(props, 'transaction'), toRef(props, 'statementAccountPublicId'));
 
-/** Sous-ligne grise : compte · date (liste à plat) · origine · contrepartie · auteur (si autre). */
+/** Sous-ligne grise : compte · change · date (liste à plat) · origine · pointage · contrepartie · auteur (si autre). */
 const subLine = computed(() => {
     const parts: string[] = [accountLine.value];
+    if (exchangeLine.value) parts.push(exchangeLine.value);
     if (props.showDate) parts.push(formatOperationDate(props.transaction.operationDate, locale.value));
     if (props.transaction.source === 'recurrence') parts.push(t('transactionsPage.list.sourceRecurrence'));
     else if (props.transaction.source === 'import') parts.push(t('transactionsPage.list.sourceImport'));
+    if (isPointed.value) parts.push(t('transactionsPage.list.pointed'));
     if (tierLabel.value) parts.push(tierLabel.value);
     if (assetLabel.value) parts.push(assetLabel.value);
     if (!isMine.value) parts.push(authorLabel.value);

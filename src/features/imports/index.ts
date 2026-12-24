@@ -13,6 +13,7 @@ export {
     canRevertImport,
     canDeleteImport,
     canSaveImportAsTemplate,
+    hasImportMapping,
     unresolvedLineCount,
     reparseLosesReviewWork,
     importSourceTypeFromFileName,

@@ -56,6 +56,7 @@ export const useImportsStore = defineStore('imports', () => {
         linesHasMore: state.linesHasMore,
         preview: state.preview,
         previewLoading: state.previewLoading,
+        commitSummary: state.commitSummary,
         templates: state.templates,
         templatesLoading: state.templatesLoading,
         templatesLoaded: state.templatesLoaded,

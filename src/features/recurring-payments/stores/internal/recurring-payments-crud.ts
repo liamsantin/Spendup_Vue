@@ -1,5 +1,6 @@
 import { AppError } from '@/utils/errors/app-error';
 import { nextPageFromLoaded } from '@/utils/helpers/paging';
+import { isPeriodLocked } from '@/features/accounts/period-lock';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
 import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
@@ -640,7 +641,13 @@ export function createRecurringPaymentsCrud(state: RecurringPaymentsState) {
         if (options.finance) await refreshLinkedFinance(accountPublicId).catch(() => undefined);
     }
 
-    async function confirmDue(kind: RecurringKind, templatePublicId: string, duePublicId: string, fields?: ConfirmDueFormFields) {
+    async function confirmDue(
+        kind: RecurringKind,
+        templatePublicId: string,
+        duePublicId: string,
+        fields?: ConfirmDueFormFields,
+        options: { unlockPeriod?: boolean } = {}
+    ) {
         beginActing();
         clearError();
         try {
@@ -651,6 +658,7 @@ export function createRecurringPaymentsCrud(state: RecurringPaymentsState) {
                 if (!built.ok) throw new AppError(payloadErrorMessage(built.code), 400, built.code);
                 body = built.payload;
             }
+            if (options.unlockPeriod) body = { ...body, unlockPeriod: true };
             const due =
                 kind === 'expense'
                     ? await recurringExpensesApi.confirmDue(templatePublicId, duePublicId, body)
@@ -661,7 +669,8 @@ export function createRecurringPaymentsCrud(state: RecurringPaymentsState) {
             return due;
         } catch (e: unknown) {
             const err = AppError.fromUnknown(e);
-            error.value = err.status === 404 ? RECURRING_NOT_FOUND_MESSAGE : err.message;
+            // période verrouillée : l'écran demande confirmation, ce n'est pas une erreur à afficher
+            if (!isPeriodLocked(err)) error.value = err.status === 404 ? RECURRING_NOT_FOUND_MESSAGE : err.message;
             throw err;
         } finally {
             endActing();

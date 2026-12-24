@@ -83,6 +83,10 @@ export interface ParsedImportLine {
     paymentMethodName: string | null;
     isParasite: boolean;
     issues: ParsedIssue[];
+    /** Relevé camt seulement. */
+    counterpartyIban?: string | null;
+    paymentReference?: string | null;
+    bankReference?: string | null;
 }
 
 export interface ImportInterpretation {

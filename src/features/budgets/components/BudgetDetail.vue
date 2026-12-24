@@ -22,6 +22,7 @@ import {
 import { budgetLinkedTransactionsQuery } from '@/features/budgets/paths';
 import { useBudgetsStore } from '@/features/budgets/stores/budgets-store';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
+import { useExchangeRateText } from '@/features/exchange-rates';
 import BudgetLinkTransactionsModal from '@/features/budgets/components/modals/BudgetLinkTransactionsModal.vue';
 import { transactionFormFieldsWithCategory } from '@/features/budgets/link-transactions';
 import LinkedTransactionsPanel from '@/features/transactions/components/LinkedTransactionsPanel.vue';
@@ -100,6 +101,20 @@ const figures = computed(() => {
             value: money(Math.abs(current.remainingAmount)),
             tone: overspent.value ? 'su-over' : ''
         }
+    ];
+});
+
+const { defaultSource } = useExchangeRateText();
+/** Dépenses faites dans une autre devise : converties et comptées, ou sans cours connu et laissées de côté. */
+const currencyNotes = computed(() => {
+    const current = budget.value;
+    const rows = current?.otherCurrencies ?? [];
+    const original = (row: (typeof rows)[number]) => formatBudgetAmount(row.amount, row.currency, locale.value);
+    const converted = rows.filter((row) => row.convertedAmount != null).map((row) => `${original(row)} (${money(row.convertedAmount!)})`);
+    const missing = rows.filter((row) => row.convertedAmount == null).map(original);
+    return [
+        ...(converted.length ? [t('exchangeRates.included', { list: converted.join(' · '), source: defaultSource() })] : []),
+        ...(missing.length ? [t('exchangeRates.notCounted', { list: missing.join(' · ') })] : [])
     ];
 });
 
@@ -230,6 +245,8 @@ defineExpose({ openEdit, reload: loadBudget });
                     <p class="budget-detail__percent">{{ percentText }}</p>
                 </div>
 
+                <p v-for="note in currencyNotes" :key="note" class="budget-detail__note">{{ note }}</p>
+
                 <div class="budget-detail__sheet">
                     <div v-for="fact in facts" :key="fact.id" class="su-kv">
                         <span>{{ fact.label }}</span>
@@ -301,6 +318,12 @@ defineExpose({ openEdit, reload: loadBudget });
     color: var(--gray);
     font-size: 13px;
     font-variant-numeric: tabular-nums;
+}
+
+.budget-detail__note {
+    margin: 0;
+    color: var(--gray);
+    font-size: 14px;
 }
 
 .budget-detail__sheet {

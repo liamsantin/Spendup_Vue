@@ -3,6 +3,8 @@ import type { Account } from '@/features/accounts/types';
 import {
     buildCreateTransactionPayload,
     buildUpdateTransactionPayload,
+    exchangeToFormFields,
+    isExchangeTransfer,
     isTransactionFormDirty,
     type TransactionFormFields
 } from '@/features/transactions/payload';
@@ -95,7 +97,7 @@ describe('transaction payload', () => {
         });
     });
 
-    it('exige un compte cible différent, actif et même devise pour un transfert', () => {
+    it('exige un compte cible différent et actif pour un transfert', () => {
         expect(buildCreateTransactionPayload(fields({ type: 'transfert' }), { accounts, now })).toMatchObject({
             ok: false,
             code: 'counterpartyRequired'
@@ -106,14 +108,6 @@ describe('transaction payload', () => {
         expect(
             buildCreateTransactionPayload(fields({ type: 'depense', counterpartyAccountPublicId: 'acc-2' }), { accounts, now })
         ).toMatchObject({ ok: false, code: 'counterpartyNotAllowed' });
-
-        const eur = account({ publicId: 'acc-eur', currency: 'EUR', isPrimary: false });
-        expect(
-            buildCreateTransactionPayload(fields({ type: 'transfert', counterpartyAccountPublicId: 'acc-eur' }), {
-                accounts: [...accounts, eur],
-                now
-            })
-        ).toMatchObject({ ok: false, code: 'currencyMismatch' });
 
         const archived = account({ publicId: 'acc-2', isActive: false, isPrimary: false });
         expect(
@@ -130,7 +124,85 @@ describe('transaction payload', () => {
         expect(created.ok).toBe(true);
         if (created.ok) {
             expect(created.payload.counterpartyAccountPublicId).toBe('acc-2');
+            expect(created.payload).not.toHaveProperty('counterpartyAmount');
+            expect(created.payload).not.toHaveProperty('feeAmount');
         }
+    });
+
+    describe('transfert entre devises', () => {
+        const withEur = [...accounts, account({ publicId: 'acc-eur', currency: 'EUR', isPrimary: false })];
+        const exchange = (partial: Partial<TransactionFormFields> = {}) =>
+            fields({ type: 'transfert', counterpartyAccountPublicId: 'acc-eur', amount: '105', counterpartyAmount: '107.45', ...partial });
+        const create = (partial: Partial<TransactionFormFields> = {}) =>
+            buildCreateTransactionPayload(exchange(partial), { accounts: withEur, now });
+
+        it('envoie le montant reçu et les frais, 0 par défaut', () => {
+            expect(create()).toMatchObject({ ok: true, payload: { amount: 105, counterpartyAmount: 107.45, feeAmount: 0 } });
+            expect(create({ feeAmount: '5' })).toMatchObject({ ok: true, payload: { counterpartyAmount: 107.45, feeAmount: 5 } });
+            expect(buildUpdateTransactionPayload(exchange({ feeAmount: '5' }), { accounts: withEur, now })).toMatchObject({
+                ok: true,
+                payload: { amount: 105, counterpartyAmount: 107.45, feeAmount: 5 }
+            });
+        });
+
+        it.each([
+            [{ counterpartyAmount: '' }, 'receivedRequired', 'counterpartyAmount'],
+            [{ counterpartyAmount: 'x' }, 'receivedInvalid', 'counterpartyAmount'],
+            [{ counterpartyAmount: '0' }, 'receivedNotPositive', 'counterpartyAmount'],
+            [{ feeAmount: '1.2.3' }, 'feeInvalid', 'feeAmount'],
+            [{ feeAmount: '105' }, 'feeTooHigh', 'feeAmount']
+        ] as const)('refuse %o', (partial, code, field) => {
+            expect(create(partial)).toMatchObject({ ok: false, code, field });
+        });
+
+        it('ignore un montant reçu resté dans le formulaire quand les deux comptes ont la même devise', () => {
+            const result = buildCreateTransactionPayload(exchange({ counterpartyAccountPublicId: 'acc-2', feeAmount: '5' }), {
+                accounts: withEur,
+                now
+            });
+            expect(result.ok).toBe(true);
+            if (result.ok) expect(result.payload).not.toHaveProperty('counterpartyAmount');
+            expect(isExchangeTransfer(exchange({ type: 'depense' }), withEur)).toBe(false);
+        });
+
+        it('se fie au montant reçu enregistré si un des comptes n’est plus visible', () => {
+            expect(isExchangeTransfer(exchange(), accounts)).toBe(true);
+            expect(isExchangeTransfer(exchange({ counterpartyAmount: '' }), accounts)).toBe(false);
+        });
+
+        it('compare les deux champs pour savoir si le formulaire a changé', () => {
+            const saved = {
+                type: 'transfert' as const,
+                label: 'Courses',
+                amount: 105,
+                exchange: { counterpartyAmount: 107.45, counterpartyCurrency: 'EUR', feeAmount: 0, rate: 1.023333 },
+                operationDate: '2026-09-07',
+                valueDate: null,
+                paymentMethodPublicId: null,
+                categoryPublicId: null,
+                recurringExpensePublicId: null,
+                recurringIncomePublicId: null
+            };
+            expect(exchangeToFormFields(saved)).toEqual({ counterpartyAmount: '107.45', feeAmount: '' });
+            expect(isTransactionFormDirty(saved, exchange(exchangeToFormFields(saved)))).toBe(false);
+            expect(isTransactionFormDirty(saved, exchange({ counterpartyAmount: '107.40' }))).toBe(true);
+            expect(isTransactionFormDirty(saved, exchange({ feeAmount: '5' }))).toBe(true);
+            expect(isTransactionFormDirty(saved, exchange({ feeAmount: '0.00' }))).toBe(false);
+        });
+
+        it('lie un objectif selon la devise de son compte, pas selon celle du compte débité', () => {
+            const goal = { publicId: 'g-1', accountPublicId: 'acc-eur', currency: 'EUR' as const };
+            expect(
+                buildCreateTransactionPayload(exchange({ savingsGoalPublicId: 'g-1' }), { accounts: withEur, now, savingsGoals: [goal] })
+            ).toMatchObject({ ok: true, payload: { savingsGoalPublicId: 'g-1' } });
+            expect(
+                buildCreateTransactionPayload(exchange({ savingsGoalPublicId: 'g-1' }), {
+                    accounts: withEur,
+                    now,
+                    savingsGoals: [{ ...goal, currency: 'CHF' }]
+                })
+            ).toMatchObject({ ok: false, code: 'savingsGoalCurrencyMismatch' });
+        });
     });
 
     it('PUT envoie null pour vider valueDate et paymentMethodPublicId', () => {

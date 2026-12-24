@@ -92,6 +92,16 @@ describe('pages légales', () => {
         expect(pages.terms).toContain('ou avec Google ou Infomaniak');
     });
 
+    it('cite la BCE et dit que ses cours sont gratuits : c’est sa condition de réutilisation', () => {
+        expect(pages.terms).toContain('les cours de référence de la Banque centrale européenne (BCE), qu’elle publie gratuitement');
+        expect(pages.terms).toContain('https://www.ecb.europa.eu');
+    });
+
+    it('annonce ce qu’un relevé bancaire importé laisse dans les données', () => {
+        expect(pages.dataProtection).toContain('la référence que votre banque donne à chaque opération');
+        expect(pages.dataProtection).toContain('(jamais si vous utilisez le Coffre)');
+    });
+
     it('chiffre les durées de conservation des journaux', () => {
         expect(pages.dataProtection).not.toContain('pour une durée limitée');
         for (const duration of ['90 jours', '13 mois', '12 mois', '24 mois', '24 heures']) {

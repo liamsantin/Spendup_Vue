@@ -9,11 +9,13 @@ import { AlertTriangleIcon, CircleCheckIcon, InfoCircleIcon } from 'vue-tabler-i
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import PeriodUnlockModal from '@/features/accounts/components/modals/PeriodUnlockModal.vue';
+import { usePeriodUnlock } from '@/features/accounts/composables/usePeriodUnlock';
 import { formatOperationDate } from '@/features/transactions/format';
 import { importsApi } from '@/features/imports/api';
 import { countEntitiesToCreate, formatImportAmount, type ImportEntitiesToCreate } from '@/features/imports/format';
 import { useImportsStore } from '@/features/imports/stores/imports-store';
-import { IMPORT_LINES_PAGE_SIZE_MAX, type Import, type ImportCommitSummary, type ImportLine } from '@/features/imports/types';
+import { IMPORT_LINES_PAGE_SIZE_MAX, type Import, type ImportLine } from '@/features/imports/types';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -22,11 +24,11 @@ const props = defineProps<{
 
 const emit = defineEmits<{
     'update:modelValue': [value: boolean];
-    committed: [summary: ImportCommitSummary];
 }>();
 
 const { t, locale } = useI18n();
 const store = useImportsStore();
+const periodUnlock = usePeriodUnlock();
 
 const localError = ref<string | null>(null);
 const toCreateEntities = ref<ImportEntitiesToCreate | null>(null);
@@ -57,6 +59,37 @@ const periodLabel = computed(() => {
     if (!from || !to) return null;
     return t('importsPage.list.period', { from: formatOperationDate(from, locale.value), to: formatOperationDate(to, locale.value) });
 });
+
+/**
+ * Contrôle du solde. Un relevé camt date sa clôture : la comparaison porte sur le solde calculé ce jour-là, pas sur
+ * celui d’aujourd’hui.
+ */
+const balanceText = computed(() => {
+    const data = preview.value;
+    if (!data) return null;
+    const isCamt = props.item.sourceType === 'camt';
+    if (data.balanceCheck === 'unavailable') {
+        return isCamt ? t('importsPage.commit.statementUnavailable') : t('importsPage.commit.balanceUnavailable');
+    }
+    if (data.bankClosingDate) {
+        const values = { date: formatOperationDate(data.bankClosingDate, locale.value), bank: money(data.bankClosingBalance) };
+        return data.balanceCheck === 'match'
+            ? t('importsPage.commit.statementMatch', values)
+            : t('importsPage.commit.statementMismatch', {
+                  ...values,
+                  computed: money(data.balanceAtClosing),
+                  difference: money(data.balanceDifference)
+              });
+    }
+    if (data.balanceCheck === 'match') return null;
+    return t('importsPage.commit.balanceMismatch', {
+        bank: money(data.bankClosingBalance),
+        difference: money(data.balanceDifference)
+    });
+});
+
+/** Le solde de clôture devient un relevé de solde du compte, et ses opérations y sont pointées. */
+const keepsClosing = computed(() => props.item.analysis.statement?.closingBalance != null);
 
 /** « 12 tiers et 2 moyens de paiement seront créés. » */
 const entitiesText = computed(() => {
@@ -107,15 +140,10 @@ async function onCommit() {
     if (!canCommit.value) return;
     localError.value = null;
     try {
-        const result = await store.commitImport(props.item.publicId, { ignoreUnresolved: unresolved.value > 0 });
-        emit('committed', {
-            createdTransactions: result.createdTransactions,
-            createdTiers: result.createdTiers,
-            createdPaymentMethods: result.createdPaymentMethods,
-            detectedRecurrences: result.detectedRecurrences,
-            linkedInternalTransfers: result.linkedInternalTransfers ?? 0
-        });
-        open.value = false;
+        const done = await periodUnlock.run((unlockPeriod) =>
+            store.commitImport(props.item.publicId, { ignoreUnresolved: unresolved.value > 0, unlockPeriod })
+        );
+        if (done) open.value = false;
     } catch (e: unknown) {
         localError.value = getErrorMessage(e);
         // Lignes changées entre-temps (autre onglet, ligne supprimée) : relire l’aperçu.
@@ -168,17 +196,7 @@ async function onCommit() {
                 <InfoCircleIcon v-else :size="20" stroke-width="1.7" />
                 <div>
                     <p class="import-commit__check-title">{{ t(`importsPage.commit.balanceCheck.${preview.balanceCheck}`) }}</p>
-                    <p v-if="preview.balanceCheck === 'mismatch'" class="import-commit__check-body">
-                        {{
-                            t('importsPage.commit.balanceMismatch', {
-                                bank: money(preview.bankClosingBalance),
-                                difference: money(preview.balanceDifference)
-                            })
-                        }}
-                    </p>
-                    <p v-else-if="preview.balanceCheck === 'unavailable'" class="import-commit__check-body">
-                        {{ t('importsPage.commit.balanceUnavailable') }}
-                    </p>
+                    <p v-if="balanceText" class="import-commit__check-body">{{ balanceText }}</p>
                 </div>
             </div>
 
@@ -187,6 +205,7 @@ async function onCommit() {
                 {{ t('importsPage.commit.unresolved', { count: unresolved }, unresolved) }}
             </AppAlert>
             <AppAlert v-if="preview.toCreate === 0" type="info">{{ t('importsPage.commit.nothingToCreate') }}</AppAlert>
+            <p v-if="keepsClosing" class="import-commit__note">{{ t('importsPage.commit.statementNote') }}</p>
             <p class="import-commit__note">{{ t('importsPage.commit.note') }}</p>
         </div>
 
@@ -202,6 +221,8 @@ async function onCommit() {
             </button>
         </template>
     </AppModalBase>
+
+    <PeriodUnlockModal :unlock="periodUnlock" />
 </template>
 
 <style scoped>

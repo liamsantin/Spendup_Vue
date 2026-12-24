@@ -5,6 +5,7 @@ import {
     IMPORT_LINE_SORT_DEFAULT,
     IMPORT_PAGE_SIZE_DEFAULT,
     type Import,
+    type ImportCommitSummary,
     type ImportLine,
     type ImportLineSort,
     type ImportLineStatus,
@@ -54,6 +55,8 @@ export function createImportsState() {
 
     const preview = ref<ImportPreview | null>(null);
     const previewLoading = ref(false);
+    /** Bilan de la validation qui vient d’avoir lieu : la revue se ferme au changement de statut, le résultat le lit ici. */
+    const commitSummary = ref<ImportCommitSummary | null>(null);
 
     // Modèles perso (actifs et inactifs) puis système, ordre API.
     const templates = ref<ImportTemplate[]>([]);
@@ -145,6 +148,7 @@ export function createImportsState() {
         linesPage.value = 1;
         linesFilter.value = { ...EMPTY_LINES_FILTER };
         preview.value = null;
+        commitSummary.value = null;
     }
 
     function rememberLocalMutation(publicId: string) {
@@ -201,6 +205,7 @@ export function createImportsState() {
         linesLoadingMore,
         preview,
         previewLoading,
+        commitSummary,
         templates,
         templatesLoading,
         templatesLoaded,

@@ -1,7 +1,7 @@
 # Transactions — contrat front
 
 > Code : `src/features/transactions/`  
-> Statut : active · Relu : 2026-09-09  
+> Statut : active · Relu : 2026-12-24  
 > Voir aussi : `features/files/contract.md`, `architecture/realtime.md`, `patterns/app-page-shell.md`
 
 ## Boundaries
@@ -61,7 +61,10 @@ Delete Fichiers d’un PDF encore lié → 400 « Impossible de supprimer un fic
 ## Invariants
 
 - Types : `depense` \| `revenu` \| `transfert`. Type et comptes **immuables** après création.
-- Transfert : deux comptes actifs, editor+, **même devise**.
+- Transfert : deux comptes actifs, editor+, de même devise ou non.
+- **Transfert entre devises** (lot 1, 1.1) : `amount` = montant **débité**, frais compris ; `counterpartyAmount` (montant reçu) obligatoire, `feeAmount` facultatif ; refusés par l'API partout ailleurs. Réponse : `exchange` (`{ counterpartyAmount, counterpartyCurrency, feeAmount, rate }`), montants `null` si un solde est masqué. Le formulaire propose le montant reçu au cours du jour de l'opération (`useExchangeRate`, source citée) et ne le remplit que sur demande ; il affiche le taux obtenu. Les frais comptent comme une dépense sans catégorie.
+- **Période verrouillée** (lot 1, 1.3) : créer, supprimer, ou changer la date ou le montant dans une période pointée et verrouillée → `409 PERIOD_LOCKED`. L'écran demande confirmation (`usePeriodUnlock` + `PeriodUnlockModal`), puis renvoie la même écriture avec `unlockPeriod: true` (`?unlockPeriod=true` pour DELETE). Ce refus n'est pas rangé dans `store.error`.
+- `movements[].pointed` : opération vue sur un relevé de la banque ; mention « Pointée » sur la ligne, dans la vue d'un compte.
 - `categoryPublicId` / `tierPublicId` personnels (PUT `null` = détacher). Sur un compte partagé, un co-détenteur peut voir `null`.
 - `tagPublicIds: string[]` (jamais `null`) : tes tags seulement, max 10. PUT état complet : omettre ou `[]` détache **tes** tags (ceux d’un co-détenteur restent). Filtre `?tagPublicId=` (un seul, du caller). Voir `features/tags/contract.md`.
 - `savingsGoalPublicId` optionnel (POST / PUT). PUT état complet : omettre = `null` = détacher l’objectif. Renvoyé seulement au propriétaire de l’objectif. 400 si l’objectif n’a pas de compte, devise différente, ou aucun mouvement sur ce compte.
@@ -88,9 +91,12 @@ Delete Fichiers d’un PDF encore lié → 400 « Impossible de supprimer un fic
 - attache / détache → `transactionUpdated` → refetch liste / détail pour rafraîchir `files`
 - delete TX → `transactionDeleted`
 - commit / revert d’un import → **un seul** `transactionsImported` / `transactionsReverted` par compte (autres co-détenteurs ; l’acteur le rejoue localement)
+- pointage ou verrou d’une période → `reconciliationUpdated` → listes invalidées (mention « Pointée »)
 
 ## Tests critiques
 
 - `__tests__/payload.test.ts` — PUT sans `files` / `filePublicIds`
 - `__tests__/format.test.ts` — `files[]`, dédup max 5
 - `stores/__tests__/transactions-store.test.ts` — create + attach / detach
+- `__tests__/exchange-form.test.ts` — transfert entre devises, cours proposé, période verrouillée
+- `__tests__/transaction-row-display.test.ts` — montants d’un change, mention « Pointée »

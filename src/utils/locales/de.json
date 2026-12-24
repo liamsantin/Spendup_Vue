@@ -394,7 +394,6 @@
             "projected": "Prognostizierter Saldo Ende Monat: {amount}",
             "savingsTransfers": "Aufs Sparen überwiesen: {amount} (nicht in den Ausgängen gezählt)",
             "hidden": "{count} Buchung eines verborgenen geteilten Kontos nicht gezählt | {count} Buchungen eines verborgenen geteilten Kontos nicht gezählt",
-            "otherCurrencies": "Andere Währungen, nicht addiert: {list}",
             "empty": "Keine Buchungen in diesem Monat.",
             "loadFailed": "Der verfügbare Betrag konnte nicht berechnet werden.",
             "breakdown": "Aufteilung der Ausgänge",
@@ -617,7 +616,7 @@
         },
         "snapshots": {
             "title": "Saldoauszüge",
-            "subtitle": "Manuell erfasste Banksaldi.",
+            "subtitle": "Banksaldi, von Ihnen erfasst oder aus einem importierten Auszug übernommen.",
             "add": "Hinzufügen",
             "edit": "Bearbeiten",
             "addTitle": "Neuer Saldoauszug",
@@ -659,6 +658,39 @@
                 "notFound": "Auszug nicht gefunden.",
                 "noteTooLong": "Die Notiz darf höchstens 255 Zeichen lang sein.",
                 "archived": "Dieses Konto ist archiviert. Stellen Sie es wieder her, bevor Sie einen Auszug korrigieren."
+            }
+        },
+        "reconciliation": {
+            "unlock": {
+                "title": "Gesperrten Zeitraum ändern?",
+                "body": "Dieser Vorgang betrifft einen abgeglichenen und gesperrten Zeitraum. Wenn Sie fortfahren, wird die Sperre aufgehoben; nach der Kontrolle können Sie den Zeitraum erneut sperren.",
+                "confirm": "Fortfahren"
+            },
+            "period": "{account}, {from} bis {to}",
+            "periodFromStart": "{account}, bis {to}",
+            "open": "Buchungen abhaken",
+            "view": "Abgleich ansehen",
+            "locked": "Zeitraum gesperrt",
+            "title": "Abgleich",
+            "opening": "Eröffnungssaldo",
+            "openingInitial": "Anfangssaldo des Kontos",
+            "closing": "Schlusssaldo",
+            "expected": "Differenz zwischen den beiden Saldi",
+            "pointed": "Abgehakt ({pointed} von {total})",
+            "remaining": "Noch zu erklären",
+            "operations": "Buchungen des Zeitraums",
+            "pointAll": "Alle abhaken",
+            "carriedOver": "aus einem früheren Zeitraum übernommen",
+            "empty": "Keine Buchung in diesem Zeitraum.",
+            "lock": "Zeitraum sperren",
+            "removeLock": "Sperre aufheben",
+            "hints": {
+                "start": "Haken Sie die Buchungen ab, die auf Ihrem Bankauszug stehen.",
+                "gap": "Es gibt nichts mehr abzuhaken, und doch bleibt eine Abweichung: Eine Buchung fehlt oder ist doppelt, oder ein Betrag ist falsch.",
+                "balanced": "Alles ist erklärt: Das Konto stimmt mit der Bank überein.",
+                "unpointed": "Keine Buchung wird übertragen. | 1 nicht abgehakte Buchung geht auf den nächsten Auszug über. | {count} nicht abgehakte Buchungen gehen auf den nächsten Auszug über.",
+                "lock": "Sperren Sie den Zeitraum, um vor jeder Änderung gewarnt zu werden.",
+                "locked": "Zeitraum geprüft und gesperrt: Eine Änderung, die ihn betrifft, muss bestätigt werden."
             }
         }
     },
@@ -2347,7 +2379,7 @@
         "next": "Nächstes Jahr",
         "current": "Laufendes Jahr",
         "currency": "Währung",
-        "currencyNote": "Die Beträge werden jeweils in einer einzigen Währung berechnet, ohne Umrechnung: Andere Währungen werden nicht addiert.",
+        "currencyNote": "Die Beträge werden in einer einzigen Währung angezeigt. Die anderen werden umgerechnet: zum Tageskurs für die tatsächlichen Beträge, zum letzten bekannten Kurs für die kommenden Monate. {source}.",
         "loadFailed": "Die Prognosen konnten nicht geladen werden.",
         "empty": "Für dieses Jahr gibt es nichts anzuzeigen: Fügen Sie Transaktionen oder wiederkehrende Ausgaben bzw. Einnahmen hinzu.",
         "cumulative": "Kumuliert seit Januar",
@@ -3337,7 +3369,11 @@
             "hasAttachments": "{count} Beleg | {count} Beleg | {count} Belege",
             "sourceRecurrence": "Wiederkehrende Zahlung",
             "recurrenceDelta": "{delta} gegenüber dem geplanten Betrag ({planned})",
-            "sourceImport": "Importiert"
+            "sourceImport": "Importiert",
+            "exchangeReceived": "erhalten {amount}",
+            "exchangeDebited": "belastet {amount}",
+            "exchangeFee": "Gebühren {amount}",
+            "pointed": "Abgeglichen"
         },
         "deleteModal": {
             "title": "Diese Transaktion löschen?",
@@ -3426,7 +3462,6 @@
             "archivedHint": "Dieses Konto ist archiviert. Stellen Sie es wieder her, um seine Transaktionen zu bearbeiten.",
             "noCounterpartyOption": "Kein Zielkonto",
             "noCounterpartyHint": "Kein anderes bearbeitbares Konto verfügbar. Erstellen Sie ein zweites Konto, um einen Übertrag zu machen.",
-            "noCounterpartySameCurrencyHint": "Kein anderes Konto in {currency} ist bearbeitbar. Ein Übertrag erfordert zwei aktive Konten mit Bearbeitungsrecht in derselben Währung.",
             "fields": {
                 "type": "Typ",
                 "account": "Konto",
@@ -3494,7 +3529,11 @@
                 "counterpartyNotAllowed": "Ein Zielkonto ist nur bei einem Übertrag zulässig.",
                 "counterpartySame": "Die beiden Konten eines Übertrags müssen verschieden sein.",
                 "accountArchived": "Ein archiviertes Konto kann nicht geändert werden. Stellen Sie es zuerst wieder her.",
-                "currencyMismatch": "Die beiden Konten eines Übertrags müssen dieselbe Währung haben.",
+                "receivedRequired": "Geben Sie den gutgeschriebenen Betrag an: Die beiden Konten haben nicht dieselbe Währung.",
+                "receivedInvalid": "Der gutgeschriebene Betrag ist ungültig.",
+                "receivedNotPositive": "Der gutgeschriebene Betrag muss grösser als null sein.",
+                "feeInvalid": "Die Wechselgebühren sind ungültig.",
+                "feeTooHigh": "Die Wechselgebühren müssen tiefer sein als der belastete Betrag.",
                 "forbidden": "Aktion für diese Transaktion nicht erlaubt.",
                 "savingsGoalInvalid": "Sparziel nicht gefunden.",
                 "savingsGoalNoAccount": "Verknüpfen Sie ein Konto mit dem Sparziel, bevor Sie eine Transaktion zuordnen.",
@@ -3509,6 +3548,17 @@
                 "invoiced": "in Rechnung gestellt {amount}",
                 "nature": "Art «Rückerstattung von Krankheitskosten»",
                 "nothing": "Keine lesbare Leistungsabrechnung in dieser Datei."
+            },
+            "exchange": {
+                "debited": "Belasteter Betrag",
+                "debitedHint": "Wie auf Ihrem Kontoauszug, Wechselgebühren inbegriffen.",
+                "received": "Gutgeschriebener Betrag",
+                "proposal": "Rund {amount} gemäss {reference}.",
+                "useProposal": "Übernehmen",
+                "obtained": "Erhaltener Kurs: {quote}.",
+                "reference": "Referenz: {reference}.",
+                "fee": "Wechselgebühren",
+                "feeHint": "Optional. Im belasteten Betrag enthalten, zählen sie als Ausgabe des Monats."
             }
         },
         "count": "{count} Transaktion | {count} Transaktionen",
@@ -3542,8 +3592,8 @@
     },
     "importsPage": {
         "title": "Importe",
-        "subtitle": "Importieren Sie einen CSV- oder Excel-Auszug, prüfen Sie die Zeilen und erstellen Sie dann die Transaktionen auf einmal.",
-        "subtitleDemo": "Importieren Sie einen CSV-Auszug, prüfen Sie die Zeilen und erstellen Sie dann die Transaktionen auf einmal.",
+        "subtitle": "Importieren Sie einen CSV-, Excel- oder camt-Auszug, prüfen Sie die Zeilen und erstellen Sie dann die Transaktionen auf einmal.",
+        "subtitleDemo": "Importieren Sie einen CSV- oder camt-Auszug, prüfen Sie die Zeilen und erstellen Sie dann die Transaktionen auf einmal.",
         "count": "{count} Import | {count} Import | {count} Importe",
         "loadMore": "Mehr laden",
         "tabs": {
@@ -3591,6 +3641,8 @@
             "balance": "Saldo",
             "category": "Kategorie",
             "tier": "Kontakt",
+            "counterpartyIban": "IBAN der Gegenpartei",
+            "paymentReference": "Zahlungsreferenz",
             "paymentMethod": "Zahlungsmittel",
             "recurringDue": "Wiederkehrende Fälligkeit"
         },
@@ -3606,8 +3658,8 @@
             "deleteTemplate": "Vorlage löschen"
         },
         "empty": {
-            "list": "Noch keine Importe. Importieren Sie einen CSV- oder Excel-Auszug, den Sie aus Ihrem E-Banking exportiert haben.",
-            "listDemo": "Noch keine Importe. Importieren Sie einen CSV-Auszug aus Ihrem E-Banking oder den Beispielauszug.",
+            "list": "Noch keine Importe. Importieren Sie einen CSV-, Excel- oder camt-Auszug, den Sie aus Ihrem E-Banking exportiert haben.",
+            "listDemo": "Noch keine Importe. Importieren Sie einen CSV- oder camt-Auszug aus Ihrem E-Banking oder einen Beispielauszug.",
             "filtered": "Kein Import entspricht diesen Filtern."
         },
         "list": {
@@ -3631,7 +3683,8 @@
         "revertModal": {
             "title": "Diesen Import rückgängig machen?",
             "body": "Es wird keine Transaktion gelöscht. | 1 Transaktion wird gelöscht, auch wenn Sie sie seit dem Import geändert haben (Kategorie, Tags…). | {count} Transaktionen werden gelöscht, auch solche, die seit dem Import geändert wurden (Kategorie, Tags…).",
-            "keepsEntities": "Die durch den Import erstellten Kontakte, Zahlungsmittel und Aliasse bleiben erhalten."
+            "keepsEntities": "Die durch den Import erstellten Kontakte, Zahlungsmittel und Aliasse bleiben erhalten.",
+            "removesSnapshot": "Der durch den Import erstellte Saldoauszug wird mitsamt seinen Häkchen entfernt."
         },
         "detail": {
             "title": "Import",
@@ -3644,13 +3697,15 @@
             "subtitle": "Vor Ihrer endgültigen Bestätigung wird nichts auf das Konto geschrieben.",
             "account": "Zielkonto",
             "pick": "Datei auswählen oder hier ablegen",
-            "formats": ".csv (max. 2 MB), .xlsx (max. 5 MB) oder Auszug als .pdf (max. 20 MB)",
-            "formatsDemo": ".csv (max. 2 MB) oder Auszug als .pdf",
+            "formats": ".csv (max. 2 MB), .xlsx oder camt .xml (max. 5 MB) oder Auszug als .pdf (max. 20 MB)",
+            "formatsDemo": ".csv (max. 2 MB), camt .xml (max. 5 MB) oder Auszug als .pdf",
             "demo": {
                 "promise": "Die Datei wird in Ihrem Browser gelesen und nie an unsere Server gesendet.",
                 "reload": "Wenn Sie die Seite neu laden, werden der Import und seine Transaktionen gelöscht, wie der Rest der Demo.",
                 "sample": "Kein Auszug zur Hand?",
                 "useSample": "Beispielauszug verwenden",
+                "useCamtSample": "oder den Beispiel-Auszug im Format camt",
+                "camtSampleName": "auszug-beispiel.xml",
                 "downloadSample": "Herunterladen",
                 "sampleName": "releve-exemple.csv",
                 "usePdfSample": "oder den Beispiel-Kontoauszug als PDF"
@@ -3676,8 +3731,8 @@
                 "empty": "Die Datei ist leer.",
                 "legacyXls": "Das Format .xls wird nicht unterstützt: Speichern Sie die Arbeitsmappe als .xlsx oder .csv.",
                 "macroXlsm": "Arbeitsmappen mit Makros (.xlsm) werden nicht akzeptiert: Speichern Sie als .xlsx.",
-                "unsupported": "Format nicht unterstützt. Verwenden Sie eine .csv- oder .xlsx-Datei (OFX und CAMT werden nicht akzeptiert).",
-                "demoCsvOnly": "Die Demo liest Auszüge im CSV-Format: Exportieren Sie Ihren Auszug aus Ihrem E-Banking als .csv.",
+                "unsupported": "Format nicht unterstützt. Verwenden Sie eine .csv-, .xlsx- oder camt-Datei (.xml); OFX wird nicht akzeptiert.",
+                "demoNoExcel": "Die Demo liest keine Excel-Arbeitsmappen: Exportieren Sie Ihren Auszug aus Ihrem E-Banking als .csv oder camt (.xml).",
                 "tooLarge": "Datei zu gross (maximal {max})."
             },
             "pdf": {
@@ -3685,11 +3740,20 @@
                 "doubtful": "Keine ist zu prüfen. | 1 ist zu prüfen (Vorzeichen oder Saldo unsicher). | {n} sind zu prüfen (Vorzeichen oder Saldo unsicher).",
                 "nothing": "In diesem PDF ist keine Buchung lesbar. Versuchen Sie den CSV- oder XLSX-Export Ihrer Bank.",
                 "templateHint": "PDF-Auszug: auf Ihrem Gerät gelesen, ohne Vorlage. Das PDF wird nicht gesendet, nur die gelesenen Buchungen."
+            },
+            "camt": {
+                "account": "Konto des Auszugs, an der IBAN erkannt",
+                "hint": "camt-Auszug: ohne Vorlage gelesen. Wählen Sie das Konto selbst, wenn seine IBAN nicht erfasst ist oder vom Tresor geschützt wird."
             }
         },
         "warnings": {
             "alreadyImported": "Diese Datei wurde bereits am {date} auf dieses Konto importiert.",
             "periodOverlap": "Der letzte abgeschlossene Import dieses Kontos reicht bis {date}: Gemeinsame Buchungen erscheinen als wahrscheinliche Duplikate.",
+            "exportTruncated": "Der Export ist unvollständig: Laut Datei wurden nur die ersten Transaktionen des Zeitraums exportiert.",
+            "otherAccountsSkipped": "Die Datei enthält auch Auszüge anderer Konten: Nur jener dieses Kontos wird übernommen.",
+            "accountUnverified": "Die IBAN des Auszugs konnte nicht mit jener des Kontos verglichen werden: Prüfen Sie, ob es das richtige Konto ist.",
+            "pendingSkipped": "Vorgemerkte Buchungen werden nicht übernommen: Sie kommen mit einem späteren Auszug, sobald sie verbucht sind.",
+            "statementIncomplete": "Die Buchungen des Auszugs erklären die Differenz zwischen Eröffnungs- und Schlusssaldo nicht: Vielleicht fehlen einige.",
             "openPrevious": "Vorherigen Import anzeigen"
         },
         "mapping": {
@@ -3817,6 +3881,7 @@
                 "suggested": "Vorgeschlagene Kategorie",
                 "recurringDue": "{name} vom {date}",
                 "autoIgnored": "Automatisch ignoriert",
+                "alreadyImported": "Bereits importiert",
                 "edited": "Korrigiert",
                 "newTier": "Neuer Kontakt: {name}",
                 "newPaymentMethod": "Neues Zahlungsmittel: {name}"
@@ -3895,6 +3960,10 @@
             },
             "balanceMismatch": "Saldo laut Auszug: {bank} · Abweichung: {difference}. Normal, wenn das Konto einen nicht importierten Verlauf hat.",
             "balanceUnavailable": "Die Datei hat keine Saldospalte, oder der Saldo dieses geteilten Kontos ist für Sie verborgen.",
+            "statementMatch": "Abschluss des Auszugs am {date}: {bank}.",
+            "statementMismatch": "Abschluss des Auszugs am {date}: {bank} · an diesem Tag berechneter Saldo: {computed} · Abweichung: {difference}. Normal, wenn das Konto einen nicht importierten Verlauf hat.",
+            "statementUnavailable": "Dieser Auszug enthält keinen Schlusssaldo, oder der Saldo dieses geteilten Kontos ist für Sie verborgen.",
+            "statementNote": "Der Schlusssaldo wird in den Saldoauszügen des Kontos aufbewahrt, und die Buchungen des Auszugs werden dort abgehakt.",
             "unresolved": "Keine offene Zeile. | 1 Zeile ist noch zu bestätigen oder fehlerhaft: Sie wird ignoriert. | {count} Zeilen sind noch zu bestätigen oder fehlerhaft: Sie werden ignoriert.",
             "nothingToCreate": "Keine bestätigte Zeile: Bestätigen Sie mindestens eine Zeile, bevor Sie fortfahren.",
             "note": "Alles oder nichts: Wenn eine Zeile ein Problem verursacht, wird keine Transaktion erstellt.",
@@ -3914,11 +3983,16 @@
             "cancelledTitle": "Import storniert",
             "cancelledBody": "Verworfen, nach 30 Tagen ohne Aktivität abgelaufen oder nach dem Abschluss rückgängig gemacht. Keine Transaktion ist damit verknüpft.",
             "viewTransactions": "Transaktionen anzeigen",
+            "viewSnapshots": "Saldoauszüge anzeigen",
             "reverted": "Keine Transaktion gelöscht. | 1 Transaktion gelöscht. | {count} Transaktionen gelöscht.",
             "templateSaved": "Vorlage gespeichert. Sie wird beim nächsten Import vorgeschlagen.",
             "entitiesCreated": "{list} | {list} erstellt | {list} erstellt",
             "recurrencesDetected": "Keine wiederkehrende Zahlung erkannt | 1 wiederkehrende Zahlung in Ihrem Verlauf erkannt | {count} wiederkehrende Zahlungen in Ihrem Verlauf erkannt",
             "internalTransfersLinked": "Keine interne Überweisung erkannt | 1 interne Überweisung erkannt: Sie zählt weder als Ausgabe noch als Einnahme | {count} interne Überweisungen erkannt: Sie zählen weder als Ausgaben noch als Einnahmen",
+            "snapshotKept": "Schlusssaldo in den Saldoauszügen des Kontos aufbewahrt.",
+            "balanceMatch": "Ihr Konto stimmt mit dem Auszug überein.",
+            "balanceDifference": "Verbleibende Abweichung vom Auszug: {difference}.",
+            "pointed": "Keine Buchung abgehakt. | 1 Buchung auf dem Auszug abgehakt. | {count} Buchungen auf dem Auszug abgehakt.",
             "recurrencesTitle": "Keine wiederkehrende Zahlung zu verfolgen | 1 wiederkehrende Zahlung verfolgen? | {count} wiederkehrende Zahlungen verfolgen?",
             "recurrencesHint": "Diese Buchungen kommen regelmässig auf diesem Konto vor. Erstellen Sie die wiederkehrende Zahlung, um die nächsten Fälligkeiten vorwegzunehmen."
         },
@@ -3952,6 +4026,12 @@
                 "nameTooLong": "Der Name ist länger als {max} Zeichen."
             },
             "noBank": "Keine"
+        },
+        "statement": {
+            "account": "Konto des Auszugs",
+            "opening": "Eröffnung am {date}",
+            "closing": "Abschluss am {date}",
+            "noBalance": "Diese Datei enthält keinen Schlusssaldo."
         }
     },
     "sharesPage": {
@@ -7004,7 +7084,7 @@
             "withoutQuote": "davon keine ohne Kurs | davon {count} ohne Kurs (zum Einstandspreis) | davon {count} ohne Kurs (zum Einstandspreis)"
         },
         "excluded": {
-            "message": "Elemente in einer anderen Währung nicht gezählt: {list}.",
+            "message": "Posten in einer Währung ohne bekannten Kurs, nicht mitgezählt: {list}.",
             "accounts": "kein Konto | {count} Konto | {count} Konten",
             "assets": "kein Vermögenswert | {count} Vermögenswert | {count} Vermögenswerte",
             "liabilities": "keine Verbindlichkeit | {count} Verbindlichkeit | {count} Verbindlichkeiten"
@@ -7059,6 +7139,9 @@
         "errors": {
             "load": "Das Vermögen konnte nicht geladen werden.",
             "snapshot": "Der Snapshot konnte nicht gespeichert werden."
+        },
+        "converted": {
+            "title": "Andere Währungen in diesen Summen"
         }
     },
     "personalLoansPage": {
@@ -9108,5 +9191,19 @@
             "notice": { "days": "Kündigungsfrist: {n} Tage", "months": "Kündigungsfrist: {n} Monate" },
             "hint": "Annehmen erstellt Ihren eigenen Vertrag, der heute beginnt: Erfassen Sie danach Ihre Daten."
         }
+    },
+    "exchangeRates": {
+        "quote": "1 {from} = {rate} {to}",
+        "dated": "Kurs vom {date}",
+        "sources": {
+            "ecb": "Quelle: EZB",
+            "manual": "von Hand erfasster Kurs",
+            "demo": "fester Demo-Kurs"
+        },
+        "included": "In diesen Beträgen enthalten, zum Kurs des jeweiligen Tages: {list}. {source}.",
+        "converted": "Andere Währungen umgerechnet. {source}.",
+        "notCounted": "Ohne bekannten Kurs, nicht mitgezählt: {list}.",
+        "income": "Einnahmen {original} ({converted})",
+        "expense": "Ausgänge {original} ({converted})"
     }
 }

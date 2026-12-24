@@ -75,9 +75,11 @@ export function createAccountsCrud(state: AccountsState) {
 
     /**
      * Charge la liste des comptes (TTL cache).
-     * @param force Si `true`, ignore le TTL et refetch.
+     * @param force Si `true`, ignore le TTL et refetch. Un rechargement forcé suit une écriture : le solde calculé et le
+     * verrou des relevés de solde ont pu changer avec elle, ils seront relus.
      */
     async function loadAccounts(force = false) {
+        if (force) cache.invalidate('snapshots:*');
         await cache.ensure(
             KEY_ACCOUNTS,
             async () => {

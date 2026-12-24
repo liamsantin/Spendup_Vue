@@ -394,7 +394,6 @@
             "projected": "Projected end-of-month balance: {amount}",
             "savingsTransfers": "Moved to savings: {amount} (not counted as outgoings)",
             "hidden": "{count} transaction from a hidden shared account not counted | {count} transactions from a hidden shared account not counted",
-            "otherCurrencies": "Other currencies, not added up: {list}",
             "empty": "No transactions this month.",
             "loadFailed": "Left to spend could not be calculated.",
             "breakdown": "Outgoings breakdown",
@@ -617,7 +616,7 @@
         },
         "snapshots": {
             "title": "Balance Snapshots",
-            "subtitle": "Declared bank balances.",
+            "subtitle": "Bank balances you entered or that came from an imported statement.",
             "add": "Add",
             "edit": "Edit",
             "addTitle": "New balance snapshot",
@@ -659,6 +658,39 @@
                 "notFound": "Snapshot not found.",
                 "noteTooLong": "The note cannot exceed 255 characters.",
                 "archived": "This account is archived. Restore it before correcting a snapshot."
+            }
+        },
+        "reconciliation": {
+            "unlock": {
+                "title": "Change a locked period?",
+                "body": "This operation affects a reconciled and locked period. Continuing removes the lock; you can lock the period again once you have checked it.",
+                "confirm": "Continue"
+            },
+            "period": "{account}, {from} to {to}",
+            "periodFromStart": "{account}, up to {to}",
+            "open": "Tick off transactions",
+            "view": "View reconciliation",
+            "locked": "Period locked",
+            "title": "Reconciliation",
+            "opening": "Opening balance",
+            "openingInitial": "Account’s initial balance",
+            "closing": "Closing balance",
+            "expected": "Difference between the two balances",
+            "pointed": "Ticked off ({pointed} of {total})",
+            "remaining": "Left to explain",
+            "operations": "Transactions in the period",
+            "pointAll": "Tick off all",
+            "carriedOver": "carried over from an earlier period",
+            "empty": "No transactions in this period.",
+            "lock": "Lock the period",
+            "removeLock": "Remove the lock",
+            "hints": {
+                "start": "Tick off the transactions that appear on your bank statement.",
+                "gap": "Nothing left to tick off, yet a difference remains: a transaction is missing or duplicated, or an amount is wrong.",
+                "balanced": "Everything is explained: the account matches the bank.",
+                "unpointed": "No transaction will be carried over. | 1 transaction left unticked will move to the next snapshot. | {count} transactions left unticked will move to the next snapshot.",
+                "lock": "Lock the period to be warned before any change.",
+                "locked": "Period checked and locked: any change that affects it will ask for confirmation."
             }
         }
     },
@@ -2347,7 +2379,7 @@
         "next": "Next year",
         "current": "Current year",
         "currency": "Currency",
-        "currencyNote": "Amounts are calculated in one currency at a time, without conversion: other currencies are not added together.",
+        "currencyNote": "Amounts are shown in one currency. The others are converted into it: at the rate of the day for actual amounts, at the latest known rate for the months ahead. {source}.",
         "loadFailed": "Could not load the forecasts.",
         "empty": "Nothing to show for this year: add transactions, recurring expenses or recurring income.",
         "cumulative": "Running total since January",
@@ -3328,7 +3360,11 @@
             "hasAttachments": "{count} receipt | {count} receipt | {count} receipts",
             "sourceRecurrence": "Recurring",
             "recurrenceDelta": "{delta} vs planned ({planned})",
-            "sourceImport": "Imported"
+            "sourceImport": "Imported",
+            "exchangeReceived": "received {amount}",
+            "exchangeDebited": "debited {amount}",
+            "exchangeFee": "fee {amount}",
+            "pointed": "Reconciled"
         },
         "deleteModal": {
             "title": "Delete this transaction?",
@@ -3417,7 +3453,6 @@
             "archivedHint": "This account is archived. Restore it to edit its transactions.",
             "noCounterpartyOption": "No target account",
             "noCounterpartyHint": "No other editable account is available. Create a second account to make a transfer.",
-            "noCounterpartySameCurrencyHint": "No other editable {currency} account is available. A transfer requires two active accounts you can edit, in the same currency.",
             "fields": {
                 "type": "Type",
                 "account": "Account",
@@ -3485,7 +3520,11 @@
                 "counterpartyNotAllowed": "A target account is only accepted for a transfer.",
                 "counterpartySame": "The two accounts of a transfer must be different.",
                 "accountArchived": "Cannot modify an archived account. Restore it first.",
-                "currencyMismatch": "Both accounts of a transfer must share the same currency.",
+                "receivedRequired": "Enter the amount received: the two accounts use different currencies.",
+                "receivedInvalid": "The amount received is invalid.",
+                "receivedNotPositive": "The amount received must be strictly positive.",
+                "feeInvalid": "The exchange fee is invalid.",
+                "feeTooHigh": "The exchange fee must be lower than the amount debited.",
                 "forbidden": "You are not allowed to change this transaction.",
                 "savingsGoalInvalid": "Savings goal not found.",
                 "savingsGoalNoAccount": "Link an account to the goal before attaching a transaction.",
@@ -3500,6 +3539,17 @@
                 "invoiced": "invoiced {amount}",
                 "nature": "nature “medical reimbursement”",
                 "nothing": "No readable statement of benefits in this file."
+            },
+            "exchange": {
+                "debited": "Amount debited",
+                "debitedHint": "As shown on your statement, exchange fee included.",
+                "received": "Amount received",
+                "proposal": "About {amount} based on {reference}.",
+                "useProposal": "Use",
+                "obtained": "Rate obtained: {quote}.",
+                "reference": "Reference: {reference}.",
+                "fee": "Exchange fee",
+                "feeHint": "Optional. Included in the amount debited, it counts as an expense of the month."
             }
         },
         "count": "{count} transaction | {count} transactions",
@@ -3533,8 +3583,8 @@
     },
     "importsPage": {
         "title": "Imports",
-        "subtitle": "Import a CSV or Excel statement, review the lines, then create the transactions in one go.",
-        "subtitleDemo": "Import a CSV statement, review the lines, then create the transactions in one go.",
+        "subtitle": "Import a CSV, Excel or camt statement, review the lines, then create the transactions in one go.",
+        "subtitleDemo": "Import a CSV or camt statement, review the lines, then create the transactions in one go.",
         "count": "{count} import | {count} import | {count} imports",
         "loadMore": "Load more",
         "tabs": {
@@ -3582,6 +3632,8 @@
             "balance": "Balance",
             "category": "Category",
             "tier": "Counterparty",
+            "counterpartyIban": "Counterparty IBAN",
+            "paymentReference": "Payment reference",
             "paymentMethod": "Payment method",
             "recurringDue": "Recurring due"
         },
@@ -3597,8 +3649,8 @@
             "deleteTemplate": "Delete template"
         },
         "empty": {
-            "list": "No imports yet. Import a CSV or Excel statement exported from your bank.",
-            "listDemo": "No imports yet. Import a CSV statement exported from your bank, or the sample statement.",
+            "list": "No imports yet. Import a CSV, Excel or camt statement exported from your bank.",
+            "listDemo": "No imports yet. Import a CSV or camt statement exported from your bank, or a sample statement.",
             "filtered": "No import matches these filters."
         },
         "list": {
@@ -3622,7 +3674,8 @@
         "revertModal": {
             "title": "Undo this import?",
             "body": "No transaction will be deleted. | 1 transaction will be deleted, even if you edited it after the import (category, tags…). | {count} transactions will be deleted, including those edited after the import (category, tags…).",
-            "keepsEntities": "Counterparties, payment methods and aliases created by the import are kept."
+            "keepsEntities": "Counterparties, payment methods and aliases created by the import are kept.",
+            "removesSnapshot": "The balance snapshot created by the import is removed, along with its ticks."
         },
         "detail": {
             "title": "Import",
@@ -3635,13 +3688,15 @@
             "subtitle": "Nothing is written to the account before your final validation.",
             "account": "Target account",
             "pick": "Choose a file or drop it here",
-            "formats": ".csv (2 MB max.), .xlsx (5 MB max.) or .pdf statement (20 MB max.)",
-            "formatsDemo": ".csv (2 MB max.) or .pdf statement",
+            "formats": ".csv (2 MB max.), .xlsx or camt .xml (5 MB max.), or .pdf statement (20 MB max.)",
+            "formatsDemo": ".csv (2 MB max.), camt .xml (5 MB max.) or .pdf statement",
             "demo": {
                 "promise": "The file is read in your browser and never sent to our servers.",
                 "reload": "Reloading the page clears the import and its transactions, like the rest of the demo.",
                 "sample": "No statement at hand?",
                 "useSample": "Use the sample statement",
+                "useCamtSample": "or the sample camt statement",
+                "camtSampleName": "sample-statement.xml",
                 "downloadSample": "Download",
                 "sampleName": "sample-statement.csv",
                 "usePdfSample": "or the sample PDF statement"
@@ -3667,8 +3722,8 @@
                 "empty": "The file is empty.",
                 "legacyXls": ".xls is not supported: save the workbook as .xlsx or .csv.",
                 "macroXlsm": "Macro-enabled workbooks (.xlsm) are not accepted: save as .xlsx.",
-                "unsupported": "Unsupported format. Use a .csv or .xlsx file (OFX and CAMT are not accepted).",
-                "demoCsvOnly": "The demo reads CSV statements: export your statement as .csv from your e-banking.",
+                "unsupported": "Unsupported format. Use a .csv, .xlsx or camt .xml file (OFX is not accepted).",
+                "demoNoExcel": "The demo does not read Excel workbooks: export your statement as .csv or camt (.xml) from your e-banking.",
                 "tooLarge": "File too large ({max} max.)."
             },
             "pdf": {
@@ -3676,11 +3731,20 @@
                 "doubtful": "None to check. | 1 needs checking (sign or balance uncertain). | {n} need checking (sign or balance uncertain).",
                 "nothing": "No readable transaction in this PDF. Try your bank’s CSV or XLSX export.",
                 "templateHint": "PDF statement: read on your device, no template. The PDF is not sent, only the transactions read."
+            },
+            "camt": {
+                "account": "Statement account, recognised by its IBAN",
+                "hint": "camt statement: read without a template. Choose the account yourself if its IBAN is not filled in, or if the Vault protects it."
             }
         },
         "warnings": {
             "alreadyImported": "This file was already imported into this account on {date}.",
             "periodOverlap": "The last validated import of this account ends on {date}: shared operations will show up as probable duplicates.",
+            "exportTruncated": "The export is incomplete: the file says that only the first transactions of the period were exported.",
+            "otherAccountsSkipped": "The file also contains statements of other accounts: only this account’s statement is used.",
+            "accountUnverified": "The statement’s IBAN could not be compared with the account’s: check that this is the right account.",
+            "pendingSkipped": "Pending entries are left out: they will come with a later statement, once booked.",
+            "statementIncomplete": "The statement’s entries do not explain the gap between its opening and closing balances: some may be missing.",
             "openPrevious": "Open previous import"
         },
         "mapping": {
@@ -3808,6 +3872,7 @@
                 "suggested": "Suggested category",
                 "recurringDue": "{name} on {date}",
                 "autoIgnored": "Ignored automatically",
+                "alreadyImported": "Already imported",
                 "edited": "Corrected",
                 "newTier": "New counterparty: {name}",
                 "newPaymentMethod": "New payment method: {name}"
@@ -3886,6 +3951,10 @@
             },
             "balanceMismatch": "Statement balance: {bank} · difference: {difference}. Normal if the account has history that was not imported.",
             "balanceUnavailable": "The file has no balance column, or this shared account’s balance is hidden from you.",
+            "statementMatch": "Statement closing on {date}: {bank}.",
+            "statementMismatch": "Statement closing on {date}: {bank} · balance calculated that day: {computed} · difference: {difference}. Normal if the account has history that was not imported.",
+            "statementUnavailable": "This statement gives no closing balance, or this shared account’s balance is hidden from you.",
+            "statementNote": "The closing balance will be kept in the account’s balance snapshots, and the statement’s transactions will be ticked off against it.",
             "unresolved": "No undecided line. | 1 line is still to review or in error: it will be ignored. | {count} lines are still to review or in error: they will be ignored.",
             "nothingToCreate": "No validated line: validate at least one line before continuing.",
             "note": "All or nothing: if one line fails, no transaction is created.",
@@ -3905,11 +3974,16 @@
             "cancelledTitle": "Import cancelled",
             "cancelledBody": "Discarded, expired after 30 days without activity, or undone after validation. No transaction is attached to it.",
             "viewTransactions": "View transactions",
+            "viewSnapshots": "View balance snapshots",
             "reverted": "No transaction deleted. | 1 transaction deleted. | {count} transactions deleted.",
             "templateSaved": "Template saved. It will be offered on the next import.",
             "entitiesCreated": "{list} | {list} created | {list} created",
             "recurrencesDetected": "No recurrence detected | 1 recurrence detected in your history | {count} recurrences detected in your history",
             "internalTransfersLinked": "No internal transfer recognised | 1 internal transfer recognised: it counts neither as an expense nor as income | {count} internal transfers recognised: they count neither as expenses nor as income",
+            "snapshotKept": "Closing balance kept in the account’s balance snapshots.",
+            "balanceMatch": "Your account matches the statement.",
+            "balanceDifference": "Remaining difference from the statement: {difference}.",
+            "pointed": "No transaction ticked off. | 1 transaction ticked off against the statement. | {count} transactions ticked off against the statement.",
             "recurrencesTitle": "No recurrence to track | Track 1 recurrence? | Track {count} recurrences?",
             "recurrencesHint": "These transactions come back regularly on this account. Create the recurrence to anticipate upcoming dues."
         },
@@ -3943,6 +4017,12 @@
                 "nameTooLong": "The name exceeds {max} characters."
             },
             "noBank": "None"
+        },
+        "statement": {
+            "account": "Statement account",
+            "opening": "Opening on {date}",
+            "closing": "Closing on {date}",
+            "noBalance": "This file gives no closing balance."
         }
     },
     "sharesPage": {
@@ -6979,7 +7059,7 @@
             "withoutQuote": "none without a quote | including {count} without a quote (at cost) | including {count} without a quote (at cost)"
         },
         "excluded": {
-            "message": "Items in another currency are not counted: {list}.",
+            "message": "Items in a currency without a known rate, not counted: {list}.",
             "accounts": "no account | {count} account | {count} accounts",
             "assets": "no asset | {count} asset | {count} assets",
             "liabilities": "no liability | {count} liability | {count} liabilities"
@@ -7034,6 +7114,9 @@
         "errors": {
             "load": "Unable to load your wealth.",
             "snapshot": "Unable to save the snapshot."
+        },
+        "converted": {
+            "title": "Other currencies included in these totals"
         }
     },
     "personalLoansPage": {
@@ -9072,5 +9155,19 @@
             "notice": { "days": "Notice: {n} days", "months": "Notice: {n} months" },
             "hint": "Accepting creates your own contract, starting today: then enter your dates."
         }
+    },
+    "exchangeRates": {
+        "quote": "1 {from} = {rate} {to}",
+        "dated": "rate of {date}",
+        "sources": {
+            "ecb": "Source: ECB",
+            "manual": "rate entered by hand",
+            "demo": "fixed demo rate"
+        },
+        "included": "Included in these amounts, at the rate of each operation's day: {list}. {source}.",
+        "converted": "Other currencies converted. {source}.",
+        "notCounted": "No known rate, not counted: {list}.",
+        "income": "income {original} ({converted})",
+        "expense": "outgoings {original} ({converted})"
     }
 }

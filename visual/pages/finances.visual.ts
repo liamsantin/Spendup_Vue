@@ -373,7 +373,7 @@ async function chooseMenuEntry(entry: Locator, trigger: Locator): Promise<void> 
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 }
 
-/** Active un bouton au clavier (focus + Entrée) : pour un bouton présent mais coupé à l'écran. */
+/** Active un bouton au clavier (focus + Entrée) : le contour de focus de la modale ouverte, visible à l'image, en dépend. */
 async function pressButton(page: Page, button: Locator): Promise<void> {
     await button.focus();
     await page.keyboard.press('Enter');
@@ -607,15 +607,13 @@ test.describe('Fiche compte', () => {
         await addSnapshot(page, '4650', /\b1 décembre 2026/, 'Relevé e-banking');
         await addSnapshot(page, '4712.15', /\b8 décembre 2026/, '');
         await addSnapshot(page, '4820.40', null, 'Contrôle mensuel');
-        // Synthèse et historique rendus mais coupés à l'écran (corps du panneau sans hauteur) : capturés tels quels.
-        await expect(page.getByRole('main').getByText('Contrôle mensuel')).toBeAttached();
+        await expect(page.getByRole('main').getByText('Contrôle mensuel')).toBeVisible();
         await snapScreens(page, 'compte--releves--historique');
     });
 
     test('relevés de solde : correction et suppression', async ({ page }) => {
         await openDemo(page, '/finances/comptes/ACCCOUR?tab=snapshots', 'Compte courant');
         await addSnapshot(page, '4650', /\b1 décembre 2026/, 'Relevé e-banking');
-        // Boutons de l'historique atteints au clavier : l'historique est coupé à l'écran.
         const main = page.getByRole('main');
         await pressButton(page, main.getByRole('button', { name: 'Modifier' }).last());
         const edit = page.getByRole('dialog', { name: 'Corriger le relevé' });
@@ -751,11 +749,10 @@ test.describe('Partages d’un compte', () => {
     test('liste, modification et révocation @breakpoints', async ({ page }) => {
         await openDemo(page, '/finances/comptes/ACCCOUR?tab=shares', 'Compte courant');
         const main = page.getByRole('main');
-        // Liste rendue mais coupée à l'écran (corps du panneau sans hauteur, voir rapport) : présente dans la page.
-        await expect(main.getByText('En attente · Lecteur')).toBeAttached();
+        await expect(main.getByText('En attente · Lecteur')).toBeVisible();
         await snapScreens(page, 'compte--partage--liste');
 
-        // Lignes dans l'ordre du jeu : Marc (éditeur), Chloé (lecteur), Adam (invitation). Boutons atteints au clavier.
+        // Lignes dans l'ordre du jeu : Marc (éditeur), Chloé (lecteur), Adam (invitation).
         await pressButton(page, main.getByRole('button', { name: 'Modifier le partage' }).nth(1));
         const dialog = page.getByRole('dialog', { name: 'Modifier le partage' });
         const revoke = dialog.getByRole('button', { name: 'Révoquer', exact: true });
@@ -772,7 +769,7 @@ test.describe('Partages d’un compte', () => {
     test('invitation en attente', async ({ page }) => {
         await openDemo(page, '/finances/comptes/ACCCOUR?tab=shares', 'Compte courant');
         const main = page.getByRole('main');
-        await expect(main.getByText('En attente · Lecteur')).toBeAttached();
+        await expect(main.getByText('En attente · Lecteur')).toBeVisible();
         await pressButton(page, main.getByRole('button', { name: 'Modifier le partage' }).nth(2));
         const dialog = page.getByRole('dialog', { name: 'Modifier le partage' });
         await snapDialog(page, dialog, 'compte--partage--invitation-en-attente');

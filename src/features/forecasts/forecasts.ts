@@ -14,6 +14,9 @@ export type ForecastLine = {
     source: ForecastSource;
     recurrencePublicId: string | null;
     budgetPublicId: string | null;
+    /** Récurrence dans une autre devise : son montant d'origine, déjà converti dans `amount`. */
+    originalAmount?: number | null;
+    originalCurrency?: string | null;
 };
 
 export type ForecastSourceTotal = { source: ForecastSource; income: number; expense: number };
@@ -28,13 +31,15 @@ export type ForecastMonth = {
     lines: ForecastLine[];
 };
 
-/** Réponse de `GET /api/forecasts/year` : 12 mois, une seule devise. */
+/** Réponse de `GET /api/forecasts/year` : 12 mois dans une seule devise, les autres y sont converties. */
 export type YearForecast = {
     year: number;
     currency: string;
     months: ForecastMonth[];
     /** Devises en usage (comptes et récurrences actifs), triées ; sert au sélecteur. */
     currencies: string[];
+    /** Devises sans aucun cours connu : dans aucun montant. */
+    unconvertedCurrencies?: string[];
 };
 
 export const forecastsApi = {

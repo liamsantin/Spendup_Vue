@@ -15,6 +15,7 @@ import FlowScopeFilter from '@/features/dashboard/components/FlowScopeFilter.vue
 import { useFlowScope } from '@/features/dashboard/flow-scope';
 import { monthPageLocation } from '@/features/dashboard/month-page';
 import { DASHBOARD_MASKED_AMOUNT } from '@/features/dashboard/format';
+import { useExchangeRateText } from '@/features/exchange-rates';
 import {
     cumulativePoints,
     forecastsApi,
@@ -101,9 +102,12 @@ watch(
 );
 const currencies = computed(() => data.value?.currencies ?? []);
 
-function money(amount: number): string {
+const unconverted = computed(() => (data.value?.unconvertedCurrencies ?? []).join(', '));
+const { defaultSource } = useExchangeRateText();
+
+function money(amount: number, currency = data.value?.currency ?? userCurrency()): string {
     if (hideAmounts.value) return DASHBOARD_MASKED_AMOUNT;
-    return formatAccountBalance(amount, (data.value?.currency ?? userCurrency()) as Currency, locale.value);
+    return formatAccountBalance(amount, currency as Currency, locale.value);
 }
 
 function monthLabel(key: string): string {
@@ -175,7 +179,10 @@ function monthLink(month: ForecastMonth) {
                     </select>
                 </label>
             </nav>
-            <p v-if="currencies.length > 1" class="forecast__muted">{{ t('forecastsPage.currencyNote') }}</p>
+            <p v-if="currencies.length > 1" class="forecast__muted">
+                {{ t('forecastsPage.currencyNote', { source: defaultSource() }) }}
+                <template v-if="unconverted">{{ t('exchangeRates.notCounted', { list: unconverted }) }}</template>
+            </p>
 
             <div v-if="loading && !data" class="su-loading"><span class="su-spin" /></div>
             <p v-else-if="failed" class="forecast__muted">
@@ -260,7 +267,15 @@ function monthLink(month: ForecastMonth) {
                                                                 t(`forecastsPage.source.${line.source}`, { months: averageMonths })
                                                             }}</span>
                                                         </span>
-                                                        <span>{{ line.direction === 'revenu' ? '+' : '−' }}{{ money(line.amount) }}</span>
+                                                        <span>
+                                                            <small
+                                                                v-if="line.originalAmount != null && line.originalCurrency"
+                                                                class="forecast__muted"
+                                                            >
+                                                                {{ money(line.originalAmount, line.originalCurrency) }} ·
+                                                            </small>
+                                                            {{ line.direction === 'revenu' ? '+' : '−' }}{{ money(line.amount) }}
+                                                        </span>
                                                     </li>
                                                 </ul>
                                                 <p v-else class="forecast__muted">{{ t('forecastsPage.monthEmpty') }}</p>

@@ -1,8 +1,16 @@
 import { AppError } from '@/utils/errors/app-error';
-import { useNotificationsStore } from '@/features/notifications';
+import { isPeriodLocked } from '@/features/accounts/period-lock';
+import { useNotificationsStore, type AccountChange } from '@/features/notifications';
 import { importsApi } from '@/features/imports/api';
 import { canReviewImport, normalizeImport } from '@/features/imports/format';
-import { IMPORT_PAGE_SIZE_DEFAULT, type CreateImportPayload, type Import, type ReparseImportPayload } from '@/features/imports/types';
+import {
+    IMPORT_PAGE_SIZE_DEFAULT,
+    type CommitImportOptions,
+    type CreateImportPayload,
+    type Import,
+    type ImportCommitSummary,
+    type ReparseImportPayload
+} from '@/features/imports/types';
 import { IMPORT_NOT_FOUND_MESSAGE, type ImportsLines } from '@/features/imports/stores/internal/imports-lines';
 import type { ImportsListFilter, ImportsState } from '@/features/imports/stores/internal/imports-state';
 
@@ -27,6 +35,7 @@ export function createImportsCrud(state: ImportsState, deps: CrudDeps) {
         linesTotal,
         preview,
         previewLoading,
+        commitSummary,
         error,
         beginActing,
         endActing,
@@ -183,7 +192,8 @@ export function createImportsCrud(state: ImportsState, deps: CrudDeps) {
             if (err.status === 404) {
                 error.value = IMPORT_NOT_FOUND_MESSAGE;
                 removeImportLocal(publicId);
-            } else {
+            } else if (!isPeriodLocked(err)) {
+                // Période verrouillée : l’écran demande confirmation, ce n’est pas encore un échec.
                 error.value = err.message;
             }
             throw err;
@@ -259,39 +269,38 @@ export function createImportsCrud(state: ImportsState, deps: CrudDeps) {
 
     /**
      * L’API n’envoie `accountChanged` qu’aux **autres** co-détenteurs : rejouer l’événement ici
-     * pour que soldes, journal, budgets et objectifs de cette session se mettent à jour.
+     * pour que soldes, journal, budgets, objectifs et relevés de solde de cette session se mettent à jour.
      */
-    function notifyAccountTransactions(accountPublicId: string | null, change: 'transactionsImported' | 'transactionsReverted') {
+    function notifyAccount(accountPublicId: string | null, change: AccountChange) {
         if (!accountPublicId) return;
         useNotificationsStore().dispatchLocalAccountChanged({ change, accountPublicId });
     }
 
     /** Tout ou rien. `ignoreUnresolved` requis s’il reste des lignes à valider / en erreur. */
-    async function commitImport(publicId: string, options: { ignoreUnresolved?: boolean } = {}) {
+    async function commitImport(publicId: string, options: CommitImportOptions = {}) {
         return mutate(publicId, async () => {
-            const result = await importsApi.commit(publicId, !!options.ignoreUnresolved);
+            const result = await importsApi.commit(publicId, options);
+            const summary = {
+                createdTransactions: result.createdTransactions,
+                createdTiers: result.createdTiers ?? 0,
+                createdPaymentMethods: result.createdPaymentMethods ?? 0,
+                detectedRecurrences: result.detectedRecurrences ?? 0,
+                linkedInternalTransfers: result.linkedInternalTransfers ?? 0,
+                balanceSnapshotCreated: !!result.balanceSnapshotCreated,
+                balanceDifference: result.balanceDifference ?? null,
+                pointedTransactions: result.pointedTransactions ?? 0
+            } satisfies ImportCommitSummary;
+            if (current.value?.publicId === publicId) commitSummary.value = summary;
             const next = afterStatusChange(result.import);
             if (current.value?.publicId === publicId) {
                 await loadLines({ status: null, q: '' }).catch(() => undefined);
             }
-            const createdTiers = result.createdTiers ?? 0;
-            const createdPaymentMethods = result.createdPaymentMethods ?? 0;
             // Moyens créés : `accountChanged` ne revient pas à l’émetteur, on le rejoue (les tiers ont `tierChanged`).
-            if (createdPaymentMethods > 0 && next.accountPublicId) {
-                useNotificationsStore().dispatchLocalAccountChanged({
-                    change: 'paymentMethodCreated',
-                    accountPublicId: next.accountPublicId
-                });
-            }
-            notifyAccountTransactions(next.accountPublicId, 'transactionsImported');
-            return {
-                import: next,
-                createdTransactions: result.createdTransactions,
-                createdTiers,
-                createdPaymentMethods,
-                detectedRecurrences: result.detectedRecurrences ?? 0,
-                linkedInternalTransfers: result.linkedInternalTransfers ?? 0
-            };
+            if (summary.createdPaymentMethods > 0) notifyAccount(next.accountPublicId, 'paymentMethodCreated');
+            notifyAccount(next.accountPublicId, 'transactionsImported');
+            if (summary.balanceSnapshotCreated) notifyAccount(next.accountPublicId, 'balanceSnapshotCreated');
+            else if (summary.pointedTransactions > 0) notifyAccount(next.accountPublicId, 'reconciliationUpdated');
+            return { import: next, ...summary };
         });
     }
 
@@ -299,12 +308,13 @@ export function createImportsCrud(state: ImportsState, deps: CrudDeps) {
         return mutate(publicId, async () => afterStatusChange(await importsApi.cancel(publicId)));
     }
 
-    /** ⚠ Supprime aussi les transactions retouchées depuis l’import. */
-    async function revertImport(publicId: string) {
+    /** ⚠ Supprime aussi les transactions retouchées depuis l’import, et le relevé de solde qu’il avait créé. */
+    async function revertImport(publicId: string, options: { unlockPeriod?: boolean } = {}) {
         return mutate(publicId, async () => {
-            const result = await importsApi.revert(publicId);
+            const result = await importsApi.revert(publicId, !!options.unlockPeriod);
             const next = afterStatusChange(result.import);
-            notifyAccountTransactions(next.accountPublicId, 'transactionsReverted');
+            notifyAccount(next.accountPublicId, 'transactionsReverted');
+            if (next.sourceType === 'camt') notifyAccount(next.accountPublicId, 'balanceSnapshotDeleted');
             return { import: next, revertedTransactions: result.revertedTransactions };
         });
     }

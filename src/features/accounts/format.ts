@@ -339,14 +339,18 @@ export function snapshotAtForUpdate(formYmd: string, originalIso: string, now = 
     return ymdToSnapshotIso(formYmd, now, timeZone);
 }
 
+/** Affiche un jour `yyyy-MM-dd` sans dérive de fuseau. */
+export function formatYmd(ymd: string, locale?: string): string {
+    const [y, m, d] = ymd.split('-').map(Number);
+    const date = new Date(Date.UTC(y, m - 1, d, 12));
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
+}
+
 /**
  * Affiche la date calendaire d’un `snapshotAt` (même règle que `snapshotIsoToYmd`, dans `timeZone`) sans dérive timezone.
  */
 export function formatSnapshotDate(value: string, locale?: string, timeZone?: string | null): string {
-    const ymd = snapshotIsoToYmd(value, new Date(), timeZone);
-    const [y, m, d] = ymd.split('-').map(Number);
-    const date = new Date(Date.UTC(y, m - 1, d, 12));
-    return new Intl.DateTimeFormat(resolveFormatLocale(locale), { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
+    return formatYmd(snapshotIsoToYmd(value, new Date(), timeZone), locale);
 }
 
 /**

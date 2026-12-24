@@ -6,6 +6,8 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { amountInFilterRange, parseAmountFilter } from '@/components/shared/dropdown-filter/amount-range';
+import PeriodUnlockModal from '@/features/accounts/components/modals/PeriodUnlockModal.vue';
+import { usePeriodUnlock } from '@/features/accounts/composables/usePeriodUnlock';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { useAssetsStore } from '@/features/assets/stores/assets-store';
 import { useBudgetsStore } from '@/features/budgets/stores/budgets-store';
@@ -22,6 +24,7 @@ import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { isImportedTransaction } from '@/features/transactions/delete-warning';
 import { canWriteTransaction, canWriteTransactions } from '@/features/transactions/rights';
 import {
+    displayCurrency,
     formatOperationDate,
     involvedAccountPublicIds,
     matchesTransactionSearch,
@@ -33,7 +36,11 @@ import {
     TRANSACTION_SORT_DEFAULT
 } from '@/features/transactions/format';
 import { downloadCsv } from '@/utils/helpers/csv';
-import { amountSignOf, signedTransactionAmount } from '@/features/transactions/composables/useTransactionRowDisplay';
+import {
+    amountSignOf,
+    signedTotalsByCurrency,
+    signedTransactionAmount
+} from '@/features/transactions/composables/useTransactionRowDisplay';
 import { withAmountSign } from '@/features/accounts/format';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
 import { TRANSACTION_SEARCH_MAX, TRANSACTION_TYPES, type Transaction, type TransactionType } from '@/features/transactions/types';
@@ -44,7 +51,7 @@ import TransactionListItem from '@/features/transactions/components/list/Transac
 import TransactionFormModal from '@/features/transactions/components/modals/TransactionFormModal.vue';
 import ExchangeSendModal from '@/features/exchanges/components/ExchangeSendModal.vue';
 import { vAnnounce } from '@/app/a11y/announcer';
-import { resolveFormatLocale, userCurrency, userListPageSize, userMessageDuration } from '@/features/user-settings/display-preferences';
+import { resolveFormatLocale, userListPageSize, userMessageDuration } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{
     /** Si défini, force le filtre compte (fiche compte) et ignore la query. */
@@ -109,6 +116,7 @@ const tagsStore = useTagsStore();
 const tiersStore = useTiersStore();
 const paymentMethodsStore = usePaymentMethodsStore();
 const store = useTransactionsStore();
+const periodUnlock = usePeriodUnlock();
 
 const createOpen = ref(false);
 const editTarget = ref<Transaction | null>(null);
@@ -286,17 +294,6 @@ function formatSignedTotal(value: number, currency: string): string {
     return withAmountSign(amountSignOf(value), resolveTransactionAmountDisplay(Math.abs(value), currency, locale.value).text);
 }
 
-/** Total d'un jour : somme des montants signés connus ; `null` si aucun montant n'est lisible. */
-function sumSigned(items: readonly Transaction[]): number | null {
-    let total: number | null = null;
-    for (const item of items) {
-        const signed = signedTransactionAmount(item, filterAccountId.value);
-        if (signed == null) continue;
-        total = (total ?? 0) + signed;
-    }
-    return total;
-}
-
 const dateGroups = computed(() => {
     if (!groupByDate.value) {
         return [{ date: '_', label: '', day: '', weekday: '', total: null as string | null, totalTone: '', items: visibleItems.value }];
@@ -316,15 +313,14 @@ const dateGroups = computed(() => {
     return order.map((date) => {
         const items = map.get(date)!;
         const parsed = calendarDate(date);
-        const total = sumSigned(items);
-        const currency = items[0]?.currency ?? userCurrency();
+        const totals = signedTotalsByCurrency(items, filterAccountId.value);
         return {
             date,
             label: formatOperationDate(date, locale.value),
             day: parsed ? dayFormat.format(parsed) : date,
             weekday: parsed ? capitalize(weekdayFormat.format(parsed)) : '',
-            total: total == null ? null : formatSignedTotal(total, currency),
-            totalTone: total != null && total > 0 ? 'is-credit' : '',
+            total: totals.length ? totals.map(([currency, total]) => formatSignedTotal(total, currency)).join(' · ') : null,
+            totalTone: totals.length && totals.every(([, total]) => total > 0) ? 'is-credit' : '',
             items
         };
     });
@@ -334,8 +330,8 @@ const dateGroups = computed(() => {
 const summary = computed<TransactionsSummary | null>(() => {
     const items = visibleItems.value;
     if (!items.length) return null;
-    const currency = items[0]!.currency;
-    if (items.some((item) => item.currency !== currency)) return null;
+    const currency = displayCurrency(items[0]!, filterAccountId.value);
+    if (items.some((item) => displayCurrency(item, filterAccountId.value) !== currency)) return null;
     let inflow = 0;
     let inflowCount = 0;
     let outflow = 0;
@@ -653,10 +649,11 @@ function toggleSelected(publicId: string, value: boolean) {
 }
 
 async function confirmDelete() {
-    if (!deleteTarget.value) return;
+    const target = deleteTarget.value;
+    if (!target) return;
     localError.value = null;
     try {
-        await store.deleteTransaction(deleteTarget.value.publicId);
+        await periodUnlock.run((unlockPeriod) => store.deleteTransaction(target.publicId, { unlockPeriod }));
         deleteTarget.value = null;
     } catch (e: unknown) {
         const err = AppError.fromUnknown(e);
@@ -760,6 +757,8 @@ async function confirmDelete() {
             :loading="store.acting"
             @confirm="confirmDelete"
         />
+
+        <PeriodUnlockModal :unlock="periodUnlock" />
 
         <AppConfirmationModal
             v-model="unlinkOpen"

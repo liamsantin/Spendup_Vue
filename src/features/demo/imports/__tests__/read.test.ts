@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { ensureCsvSource, MAX_CSV_BYTES, readStatement, readStatementFile } from '@/features/demo/imports/read';
+import { demoSourceType, MAX_CSV_BYTES, readStatement, readStatementFile } from '@/features/demo/imports/read';
 import { toMappingSpec } from '@/features/demo/imports/mapping';
 import { isValidDateFormat, parseAmount, decToCents } from '@/features/demo/imports/values';
-import { IMPORT_DATE_FORMATS } from '@/features/imports/types';
+import { IMPORT_DATE_FORMATS, IMPORT_XML_MAX_BYTES } from '@/features/imports/types';
 
 const encode = (text: string) => new TextEncoder().encode(text);
 
@@ -36,15 +36,25 @@ describe('lecture locale des relevés : point d’entrée', () => {
         const zip = new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0, 0]);
         const ole = new Uint8Array([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
 
-        expect(() => ensureCsvSource(zip, 'releve.xlsx')).toThrow(/format CSV/);
-        expect(() => ensureCsvSource(zip, 'releve.csv')).toThrow(/format CSV/);
-        expect(() => ensureCsvSource(encode('a;b'), 'releve.xlsx')).toThrow(/format CSV/);
-        expect(() => ensureCsvSource(ole, 'releve.csv')).toThrow(/\.xls/);
-        expect(() => ensureCsvSource(encode('a;b'), 'releve.XLS')).toThrow(/\.xls/);
-        expect(() => ensureCsvSource(encode('a;b'), 'macro.xlsm')).toThrow(/macros/);
-        expect(() => ensureCsvSource(encode('a;b'), 'releve.pdf')).toThrow(/Format non supporté/);
-        expect(() => ensureCsvSource(new Uint8Array(), 'releve.csv')).toThrow('Le fichier est vide.');
-        expect(() => ensureCsvSource(new Uint8Array(MAX_CSV_BYTES + 1).fill(0x41), 'releve.csv')).toThrow(/2 Mo pour un CSV/);
+        expect(() => demoSourceType(zip, 'releve.xlsx')).toThrow(/classeurs Excel/);
+        expect(() => demoSourceType(zip, 'releve.csv')).toThrow(/classeurs Excel/);
+        expect(() => demoSourceType(encode('a;b'), 'releve.xlsx')).toThrow(/classeurs Excel/);
+        expect(() => demoSourceType(ole, 'releve.csv')).toThrow(/\.xls/);
+        expect(() => demoSourceType(encode('a;b'), 'releve.XLS')).toThrow(/\.xls/);
+        expect(() => demoSourceType(encode('a;b'), 'macro.xlsm')).toThrow(/macros/);
+        expect(() => demoSourceType(encode('a;b'), 'releve.pdf')).toThrow(/Format non supporté/);
+        expect(() => demoSourceType(new Uint8Array(), 'releve.csv')).toThrow('Le fichier est vide.');
+        expect(() => demoSourceType(new Uint8Array(MAX_CSV_BYTES + 1).fill(0x41), 'releve.csv')).toThrow(/2 Mo pour un CSV/);
+        expect(() => demoSourceType(new Uint8Array(IMPORT_XML_MAX_BYTES + 1).fill(0x41), 'releve.xml')).toThrow(/5 Mo pour un relevé camt/);
+    });
+
+    it('reconnaît un relevé camt par son extension ou par son espace de noms', () => {
+        const camt = encode('<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08"/>');
+
+        expect(demoSourceType(encode('<a/>'), 'releve.XML')).toBe('camt');
+        expect(demoSourceType(camt, 'releve.txt')).toBe('camt');
+        expect(demoSourceType(camt, null)).toBe('camt');
+        expect(demoSourceType(encode('Date;Libellé;Montant'), 'releve.csv')).toBe('csv');
     });
 
     it('accepte les extensions de texte et un nom sans extension', () => {
@@ -58,7 +68,7 @@ describe('lecture locale des relevés : point d’entrée', () => {
             'C:\\dossier.v2\\export',
             null
         ]) {
-            expect(() => ensureCsvSource(encode('a;b'), name)).not.toThrow();
+            expect(demoSourceType(encode('a;b'), name)).toBe('csv');
         }
     });
 

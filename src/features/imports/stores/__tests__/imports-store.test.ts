@@ -195,8 +195,12 @@ describe('useImportsStore', () => {
         });
         const result = await store.commitImport('imp-1', { ignoreUnresolved: true });
 
-        expect(api.commit).toHaveBeenCalledWith('imp-1', true);
+        expect(api.commit).toHaveBeenCalledWith('imp-1', { ignoreUnresolved: true });
         expect(result).toMatchObject({ createdTransactions: 2, createdTiers: 3, createdPaymentMethods: 1, detectedRecurrences: 2 });
+        // La revue a disparu avec le statut : le résultat lit le bilan dans le store, jusqu’à la fermeture de l’import.
+        expect(store.commitSummary).toMatchObject({ createdTransactions: 2, createdTiers: 3, detectedRecurrences: 2 });
+        // un CSV n'a pas de solde de clôture daté
+        expect(result).toMatchObject({ balanceSnapshotCreated: false, balanceDifference: null, pointedTransactions: 0 });
         expect(notifications.dispatchLocalAccountChanged).toHaveBeenCalledWith({
             change: 'paymentMethodCreated',
             accountPublicId: 'acc-1'
@@ -206,6 +210,40 @@ describe('useImportsStore', () => {
             change: 'transactionsImported',
             accountPublicId: 'acc-1'
         });
+        store.closeImport();
+        expect(store.commitSummary).toBeNull();
+    });
+
+    it.each([
+        { balanceSnapshotCreated: true, change: 'balanceSnapshotCreated' },
+        { balanceSnapshotCreated: false, change: 'reconciliationUpdated' }
+    ])('commit d’un relevé camt : annonce $change au compte', async ({ balanceSnapshotCreated, change }) => {
+        api.commit.mockResolvedValue({
+            import: makeImport({ status: 'valide', sourceType: 'camt' }),
+            createdTransactions: 2,
+            createdTiers: 0,
+            createdPaymentMethods: 0,
+            detectedRecurrences: 0,
+            balanceSnapshotCreated,
+            balanceDifference: 0,
+            pointedTransactions: 5
+        });
+
+        const result = await useImportsStore().commitImport('imp-1');
+
+        expect(result).toMatchObject({ balanceSnapshotCreated, balanceDifference: 0, pointedTransactions: 5 });
+        expect(notifications.dispatchLocalAccountChanged).toHaveBeenCalledWith({ change, accountPublicId: 'acc-1' });
+    });
+
+    it('période verrouillée : l’écran demande confirmation, l’import n’est pas en échec', async () => {
+        const store = useImportsStore();
+        api.commit.mockRejectedValue(new AppError('Période verrouillée', 409, 'PERIOD_LOCKED', { periods: [] }));
+        await expect(store.commitImport('imp-1')).rejects.toBeInstanceOf(AppError);
+        expect(store.error).toBeNull();
+
+        api.commit.mockResolvedValue({ import: makeImport({ status: 'valide' }), createdTransactions: 1 });
+        await store.commitImport('imp-1', { unlockPeriod: true });
+        expect(api.commit).toHaveBeenLastCalledWith('imp-1', { unlockPeriod: true });
     });
 
     it('revert : rejoue transactionsReverted', async () => {

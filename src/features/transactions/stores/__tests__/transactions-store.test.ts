@@ -208,9 +208,9 @@ describe('useTransactionsStore', () => {
         expect(api.update.mock.calls[0]?.[1]).not.toHaveProperty('files');
         expect(api.update.mock.calls[0]?.[1]).not.toHaveProperty('filePublicIds');
 
-        await store.deleteTransaction('tx-1');
+        await store.deleteTransaction('tx-1', { unlockPeriod: true });
         expect(store.items).toHaveLength(0);
-        expect(api.remove).toHaveBeenCalledWith('tx-1');
+        expect(api.remove).toHaveBeenCalledWith('tx-1', true);
     });
 
     it('envoie filePublicIds à la création puis attache / détache sans rafraîchir le solde', async () => {

@@ -48,6 +48,7 @@ const ACCOUNT_CHANGES = new Set<AccountChange>([
     'balanceSnapshotCreated',
     'balanceSnapshotUpdated',
     'balanceSnapshotDeleted',
+    'reconciliationUpdated',
     'revoked',
     'roleChanged',
     'paymentMethodCreated',

@@ -13,9 +13,11 @@ import { ASSETS_PATHS } from '@/features/assets/paths';
 import { INVESTMENTS_PATHS } from '@/features/investments/paths';
 import { DEBTS_PATHS } from '@/features/liabilities/paths';
 import { REAL_ESTATE_PATHS } from '@/features/real-estate/paths';
+import NetWorthConvertedList from '@/features/net-worth/components/NetWorthConvertedList.vue';
 import NetWorthEvolutionChart from '@/features/net-worth/components/NetWorthEvolutionChart.vue';
 import {
     breakdownLabel,
+    elementCountsText,
     evolutionSeries,
     formatCalendarDate,
     formatNetWorthAmount,
@@ -26,7 +28,7 @@ import {
     type BreakdownKind
 } from '@/features/net-worth/format';
 import { useNetWorthStore } from '@/features/net-worth/stores/net-worth-store';
-import type { NetWorthBucket } from '@/features/net-worth/types';
+import type { NetWorthBucket, NetWorthExcluded } from '@/features/net-worth/types';
 import { SWISS_MINUS, withAmountSign } from '@/features/accounts/format';
 import { userCurrency } from '@/features/user-settings/display-preferences';
 
@@ -97,22 +99,12 @@ const figs = computed(() => {
 });
 
 // ── devises exclues ──────────────────────────────────────────────────────────
-const excludedText = computed(() => {
-    const rows = overview.value?.excluded ?? [];
+function excludedMessage(rows: readonly NetWorthExcluded[]): string {
     if (!rows.length) return '';
-    const list = rows
-        .map((row) => {
-            const parts: string[] = [];
-            if (row.accountsCount > 0) parts.push(t('netWorthPage.excluded.accounts', { count: row.accountsCount }, row.accountsCount));
-            if (row.assetsCount > 0) parts.push(t('netWorthPage.excluded.assets', { count: row.assetsCount }, row.assetsCount));
-            if (row.liabilitiesCount > 0) {
-                parts.push(t('netWorthPage.excluded.liabilities', { count: row.liabilitiesCount }, row.liabilitiesCount));
-            }
-            return `${row.currency} — ${parts.join(', ')}`;
-        })
-        .join(' ; ');
-    return t('netWorthPage.excluded.message', { list });
-});
+    return t('netWorthPage.excluded.message', { list: rows.map((row) => `${row.currency} — ${elementCountsText(row, t)}`).join(' ; ') });
+}
+const excludedText = computed(() => excludedMessage(overview.value?.excluded ?? []));
+const householdExcludedText = computed(() => excludedMessage(household.value?.excluded ?? []));
 
 // ── répartition ──────────────────────────────────────────────────────────────
 type Segment = { key: string; value: number; share: number; color: string; label: string };
@@ -244,10 +236,19 @@ async function onRetry() {
                 </div>
             </section>
 
+            <NetWorthConvertedList v-if="overview.converted.length" :rows="overview.converted" :currency="currency" />
+
             <section v-if="household" class="nw-household" :aria-label="t('netWorthPage.household.title')">
                 <p class="nw-household__label">{{ t('netWorthPage.household.title') }}</p>
-                <p class="nw-household__num">{{ householdAmount }} {{ household.currency }}</p>
+                <p class="nw-household__num">{{ householdAmount }}</p>
                 <p class="nw-household__note">{{ t('netWorthPage.household.note') }}</p>
+                <p v-if="householdExcludedText" class="nw-household__note">{{ householdExcludedText }}</p>
+                <NetWorthConvertedList
+                    v-if="household.converted.length"
+                    class="nw-household__converted"
+                    :rows="household.converted"
+                    :currency="household.currency"
+                />
             </section>
 
             <!-- ── devises exclues ── -->
@@ -396,6 +397,10 @@ async function onRetry() {
     margin: 4px 0 0;
     color: var(--gray);
     font-size: 14px;
+}
+
+.nw-household__converted {
+    margin-top: 16px;
 }
 
 /* Page éditoriale : aucune carte, blocs séparés par l'espace (56 px) et les filets.

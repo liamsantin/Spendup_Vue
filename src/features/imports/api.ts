@@ -7,6 +7,7 @@ import {
     IMPORT_PAGE_SIZE_MAX,
     type BulkUpdateImportLinesPayload,
     type BulkUpdateImportLinesResult,
+    type CommitImportOptions,
     type CommitImportResult,
     type CreateImportPayload,
     type CreateImportTemplatePayload,
@@ -57,7 +58,7 @@ export const importsApi = {
     create(payload: CreateImportPayload, options: FetchFormOptions = {}) {
         const form = new FormData();
         form.append('file', payload.file);
-        form.append('accountPublicId', payload.accountPublicId);
+        if (payload.accountPublicId) form.append('accountPublicId', payload.accountPublicId);
         if (payload.mapping) form.append('mapping', JSON.stringify(payload.mapping));
         if (payload.importTemplatePublicId) form.append('importTemplatePublicId', payload.importTemplatePublicId);
         if (payload.paymentMethodPublicId) form.append('paymentMethodPublicId', payload.paymentMethodPublicId);
@@ -101,19 +102,21 @@ export const importsApi = {
     },
 
     /** Toujours un body JSON (`{}` au minimum). */
-    commit(publicId: string, ignoreUnresolved = false) {
-        return fetchWrapper.post(
-            importPath(publicId, '/commit'),
-            ignoreUnresolved ? { ignoreUnresolved: true } : {}
-        ) as Promise<CommitImportResult>;
+    commit(publicId: string, options: CommitImportOptions = {}) {
+        return fetchWrapper.post(importPath(publicId, '/commit'), {
+            ...(options.ignoreUnresolved ? { ignoreUnresolved: true } : {}),
+            ...(options.unlockPeriod ? { unlockPeriod: true } : {})
+        }) as Promise<CommitImportResult>;
     },
 
     cancel(publicId: string) {
         return fetchWrapper.post(importPath(publicId, '/cancel')) as Promise<Import>;
     },
 
-    revert(publicId: string) {
-        return fetchWrapper.post(importPath(publicId, '/revert')) as Promise<RevertImportResult>;
+    revert(publicId: string, unlockPeriod = false) {
+        return fetchWrapper.post(
+            importPath(publicId, unlockPeriod ? '/revert?unlockPeriod=true' : '/revert')
+        ) as Promise<RevertImportResult>;
     },
 
     remove(publicId: string) {

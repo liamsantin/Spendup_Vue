@@ -1,6 +1,6 @@
 import type { Account } from '@/features/accounts/types';
 import type { SavingsGoal } from '@/features/savings-goals/types';
-import { emptyToNull } from '@/features/transactions/format';
+import { displayCurrency, emptyToNull } from '@/features/transactions/format';
 import { canWriteTransaction } from '@/features/transactions/rights';
 import { transactionToFormFields, type TransactionFormFields } from '@/features/transactions/payload';
 import type { Transaction, TransactionStatus } from '@/features/transactions/types';
@@ -38,9 +38,9 @@ export function isSavingsGoalCompatibleWithTransactionForm(
     const accountId = goal.accountPublicId?.trim();
     if (!accountId) return false;
     if (!transactionFormInvolvedAccountIds(fields).includes(accountId)) return false;
-    const source = accounts.find((item) => item.publicId === fields.accountPublicId.trim());
-    if (source && source.currency !== goal.currency) return false;
-    return true;
+    // la devise qui compte est celle du compte de l'objectif : dans un transfert entre devises, la source peut différer
+    const linked = accounts.find((item) => item.publicId === accountId);
+    return !linked || linked.currency === goal.currency;
 }
 
 export function isTransactionLinkableToSavingsGoal(
@@ -52,9 +52,9 @@ export function isTransactionLinkableToSavingsGoal(
     if (transaction.amount == null) return false;
     if (!canWriteTransaction(transaction, accounts)) return false;
     if (transaction.savingsGoalPublicId) return false;
-    if (transaction.currency !== goal.currency) return false;
     if (!isCountedSavingsGoalTransactionStatus(transaction.status)) return false;
-    return transactionTouchesSavingsGoalAccount(transaction, goal.accountPublicId);
+    if (!transactionTouchesSavingsGoalAccount(transaction, goal.accountPublicId)) return false;
+    return displayCurrency(transaction, goal.accountPublicId) === goal.currency;
 }
 
 export function isTransactionUnlinkableFromSavingsGoal(

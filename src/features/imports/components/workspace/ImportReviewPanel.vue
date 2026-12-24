@@ -33,7 +33,8 @@ import ImportLineListItem from '@/features/imports/components/list/ImportLineLis
 import ImportLineTable from '@/features/imports/components/list/ImportLineTable.vue';
 import ImportCommitModal from '@/features/imports/components/modals/ImportCommitModal.vue';
 import ImportLineEditModal from '@/features/imports/components/modals/ImportLineEditModal.vue';
-import { isImportLineStatus, parseImportLineSort } from '@/features/imports/format';
+import ImportStatementSummary from '@/features/imports/components/workspace/ImportStatementSummary.vue';
+import { hasImportMapping, isImportLineStatus, parseImportLineSort } from '@/features/imports/format';
 import { importDetailPath, importLinesRouteQuery } from '@/features/imports/paths';
 import { isDemoSession } from '@/features/demo/session';
 import { useImportsStore } from '@/features/imports/stores/imports-store';
@@ -42,10 +43,10 @@ import {
     IMPORT_LINE_SORT_DEFAULT,
     type BulkUpdateImportLinesPayload,
     type Import,
-    type ImportCommitSummary,
     type ImportLine,
     type ImportLineSort,
-    type ImportLineStatus
+    type ImportLineStatus,
+    type ImportWarning
 } from '@/features/imports/types';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
@@ -58,7 +59,6 @@ const props = defineProps<{
 
 const emit = defineEmits<{
     remap: [];
-    committed: [summary: ImportCommitSummary];
 }>();
 
 const { t, locale } = useI18n();
@@ -198,11 +198,21 @@ const bulkShortcuts = computed<BulkShortcut[]>(() => {
 
 const warnings = computed(() => props.item.analysis.warnings);
 
-function warningText(code: string, fallback: string, date?: string | null) {
-    const formatted = date ? formatOperationDate(date, locale.value) : '';
-    if (code === 'FILE_ALREADY_IMPORTED') return t('importsPage.warnings.alreadyImported', { date: formatted });
-    if (code === 'PERIOD_OVERLAP') return t('importsPage.warnings.periodOverlap', { date: formatted });
-    return fallback;
+const WARNING_TEXTS: Record<string, string> = {
+    FILE_ALREADY_IMPORTED: 'alreadyImported',
+    PERIOD_OVERLAP: 'periodOverlap',
+    EXPORT_TRUNCATED: 'exportTruncated',
+    OTHER_ACCOUNTS_SKIPPED: 'otherAccountsSkipped',
+    STATEMENT_ACCOUNT_UNVERIFIED: 'accountUnverified',
+    PENDING_SKIPPED: 'pendingSkipped',
+    STATEMENT_INCOMPLETE: 'statementIncomplete'
+};
+
+/** Texte traduit d’un avertissement connu, sinon celui de l’API. */
+function warningText(warning: ImportWarning) {
+    const key = WARNING_TEXTS[warning.code];
+    if (!key) return warning.message;
+    return t(`importsPage.warnings.${key}`, { date: warning.date ? formatOperationDate(warning.date, locale.value) : '' });
 }
 
 const emptyCopy = computed(() => {
@@ -266,21 +276,20 @@ function confirmBulk() {
 
 <template>
     <div class="import-review">
-        <AppAlert
-            v-for="warning in warnings"
-            :key="`${warning.code}-${warning.importPublicId ?? ''}`"
-            type="warning"
-            class="import-review__banner"
-        >
-            {{ warningText(warning.code, warning.message, warning.date) }}
-            <RouterLink
-                v-if="warning.code === 'FILE_ALREADY_IMPORTED' && warning.importPublicId"
-                :to="importDetailPath(warning.importPublicId)"
-                class="import-review__link"
-            >
-                {{ t('importsPage.warnings.openPrevious') }}
-            </RouterLink>
+        <!-- un seul bandeau : empilés, ils ne laisseraient plus de place aux lignes sur un petit écran -->
+        <AppAlert v-if="warnings.length" type="warning" class="import-review__banner">
+            <p v-for="warning in warnings" :key="`${warning.code}-${warning.importPublicId ?? ''}`" class="import-review__warning">
+                {{ warningText(warning) }}
+                <RouterLink
+                    v-if="warning.code === 'FILE_ALREADY_IMPORTED' && warning.importPublicId"
+                    :to="importDetailPath(warning.importPublicId)"
+                    class="import-review__link"
+                >
+                    {{ t('importsPage.warnings.openPrevious') }}
+                </RouterLink>
+            </p>
         </AppAlert>
+        <ImportStatementSummary v-if="item.analysis.statement" :statement="item.analysis.statement" :currency="item.accountCurrency" />
         <AppAlert
             v-if="localError || store.error"
             type="error"
@@ -355,6 +364,7 @@ function confirmBulk() {
             </template>
             <template #actions>
                 <button
+                    v-if="hasImportMapping(item)"
                     type="button"
                     class="su-btn su-btn--ink"
                     :disabled="store.acting"
@@ -427,7 +437,7 @@ function confirmBulk() {
             :currency="item.accountCurrency"
             @notice="notice = $event"
         />
-        <ImportCommitModal v-model="commitOpen" :item="item" @committed="emit('committed', $event)" />
+        <ImportCommitModal v-model="commitOpen" :item="item" />
         <AppConfirmationModal
             v-model="bulkConfirmOpen"
             :title="t('importsPage.bulk.confirmTitle')"
@@ -450,6 +460,14 @@ function confirmBulk() {
 .import-review__banner {
     flex: none;
     margin-bottom: 12px;
+}
+
+.import-review__warning {
+    margin: 0;
+}
+
+.import-review__warning + .import-review__warning {
+    margin-top: 6px;
 }
 
 .import-review__link {

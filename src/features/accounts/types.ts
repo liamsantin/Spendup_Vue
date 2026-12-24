@@ -177,6 +177,11 @@ export type AccountBalanceSnapshot = {
     createdByPhotoUrl: string | null;
     /** Solde calculé par l'application à la date du relevé : l'écart se lit contre lui, pas contre le solde d'aujourd'hui. */
     computedBalance?: number | null;
+    /** Période pointée et verrouillée que ce relevé ferme ; `null` si elle est ouverte. */
+    lockedAt?: string | null;
+    /** Premier jour verrouillé (`yyyy-MM-dd`) ; `null` depuis l'ouverture du compte. */
+    lockedFrom?: string | null;
+    lockedTo?: string | null;
 };
 
 export type AccountBalanceSnapshotsListResult = {
@@ -203,7 +208,54 @@ export type UpdateBalanceSnapshotPayload = {
     balance: number;
     snapshotAt: string;
     note: string | null;
+    /** Confirme le retrait du verrou, quand le relevé ferme ou ouvre une période verrouillée. */
+    unlockPeriod?: boolean;
 };
+
+/** Période entre deux relevés de solde : les opérations pointées doivent expliquer l'écart entre les deux soldes. */
+export type ReconciliationSummary = {
+    accountPublicId: string;
+    balanceSnapshotPublicId: string;
+    openingSnapshotPublicId: string | null;
+    currency: Currency;
+    /** Premier jour (`yyyy-MM-dd`) ; `null` depuis l'ouverture du compte. */
+    from: string | null;
+    to: string;
+    openingBalance: number;
+    closingBalance: number;
+    expectedTotal: number;
+    pointedTotal: number;
+    /** Reste à expliquer. À zéro, la période peut être verrouillée. */
+    difference: number;
+    pointedCount: number;
+    unpointedCount: number;
+    unpointedTotal: number;
+    lockedAt: string | null;
+};
+
+export type ReconciliationItem = {
+    transactionPublicId: string;
+    operationDate: string;
+    valueDate: string | null;
+    label: string;
+    /** Montant signé, dans la devise du compte. */
+    amount: number;
+    pointed: boolean;
+    /** Datée d'une période précédente déjà verrouillée, où elle n'a pas été pointée. */
+    carriedOver: boolean;
+};
+
+export type Reconciliation = {
+    summary: ReconciliationSummary;
+    /** De la plus ancienne à la plus récente. */
+    items: ReconciliationItem[];
+    page: number;
+    pageSize: number;
+    totalCount: number;
+};
+
+/** Opérations à pointer (500 au plus), ou toutes celles de l'écran. */
+export type PointTransactionsPayload = { transactionPublicIds: string[]; pointed: boolean } | { all: true; pointed: boolean };
 
 export const ACCOUNT_TYPES: AccountType[] = ['courant', 'epargne', 'credit', 'cash', 'investissement', 'crypto', 'other'];
 

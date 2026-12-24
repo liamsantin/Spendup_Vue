@@ -268,6 +268,8 @@ export type ConfirmDueBody = {
     amount?: number | null;
     paymentMethodPublicId?: string | null;
     notes?: string | null;
+    /** Confirme un paiement daté dans une période pointée et verrouillée (retire le verrou). */
+    unlockPeriod?: boolean;
 };
 
 /** Lie une TX manuelle ou importée existante à une échéance ouverte (1 TX ↔ 1 due). */

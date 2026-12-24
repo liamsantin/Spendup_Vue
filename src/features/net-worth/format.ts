@@ -3,6 +3,7 @@ import type { Currency } from '@/features/accounts/types';
 import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 import type {
     NetWorthBucket,
+    NetWorthConverted,
     NetWorthEvolutionPoint,
     NetWorthExcluded,
     NetWorthHousehold,
@@ -87,6 +88,28 @@ function normalizeExcluded(raw: unknown): NetWorthExcluded[] {
         .filter((row) => row.currency && row.accountsCount + row.assetsCount + row.liabilitiesCount > 0);
 }
 
+/** Une ligne sans cours lisible est écartée : ni taux 0, ni source inventée. */
+function normalizeConverted(raw: unknown): NetWorthConverted[] {
+    const rows = Array.isArray(raw) ? (raw as (Partial<NetWorthConverted> | null)[]) : [];
+    const byCurrency = new Map(rows.map((row) => [toText(row?.currency), row]));
+    return normalizeExcluded(raw).flatMap((counts) => {
+        const row = byCurrency.get(counts.currency);
+        const rate = toNumber(row?.rate);
+        const source = row?.source;
+        if (!row || rate <= 0 || !source) return [];
+        return [
+            {
+                ...counts,
+                amount: toNumber(row.amount),
+                convertedAmount: toNumber(row.convertedAmount),
+                rate,
+                rateDate: toText(row.rateDate),
+                source
+            }
+        ];
+    });
+}
+
 function normalizeLastSnapshot(raw: unknown): NetWorthLastSnapshot | null {
     if (!raw || typeof raw !== 'object') return null;
     const last = raw as Partial<NetWorthLastSnapshot>;
@@ -111,6 +134,7 @@ export function normalizeOverview(raw: Partial<NetWorthOverview> | null | undefi
         assetsByType: normalizeBuckets(source.assetsByType),
         liabilitiesByType: normalizeBuckets(source.liabilitiesByType),
         friendsBalance: { receivable: toNumber(friends.receivable), payable: toNumber(friends.payable) },
+        converted: normalizeConverted(source.converted),
         excluded: normalizeExcluded(source.excluded),
         lastSnapshot: normalizeLastSnapshot(source.lastSnapshot),
         household: normalizeHousehold(source.household)
@@ -130,6 +154,7 @@ function normalizeHousehold(raw: NetWorthHousehold | null | undefined): NetWorth
         accountsByType: normalizeBuckets(raw.accountsByType),
         assetsByType: normalizeBuckets(raw.assetsByType),
         liabilitiesByType: normalizeBuckets(raw.liabilitiesByType),
+        converted: normalizeConverted(raw.converted),
         excluded: normalizeExcluded(raw.excluded)
     };
 }
@@ -284,6 +309,22 @@ export type BreakdownTranslator = {
     t: (key: string) => string;
     te: (key: string) => boolean;
 };
+
+/** « 1 compte, 2 actifs » : ce que contient une devise convertie ou exclue. */
+export function elementCountsText(
+    row: Pick<NetWorthExcluded, 'accountsCount' | 'assetsCount' | 'liabilitiesCount'>,
+    t: (key: string, named: Record<string, unknown>, plural: number) => string
+): string {
+    const counts = [
+        ['accounts', row.accountsCount],
+        ['assets', row.assetsCount],
+        ['liabilities', row.liabilitiesCount]
+    ] as const;
+    return counts
+        .filter(([, count]) => count > 0)
+        .map(([key, count]) => t(`netWorthPage.excluded.${key}`, { count }, count))
+        .join(', ');
+}
 
 /** Clé i18n du type d’un agrégat ; repli sur le type brut si la clé n’existe pas. */
 export function breakdownLabel(kind: BreakdownKind, type: string, i18n: BreakdownTranslator): string {
