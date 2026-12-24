@@ -5,7 +5,7 @@
 
 ## Contexte
 
-L’interface reposait sur Vuetify 3.12.8 : 51 composants, 181 fichiers `.vue`, 12 thèmes, environ 1 700 classes utilitaires et 655 sélecteurs `.v-*` écrits pour plier la bibliothèque à la charte Spend.Up. Décision prise le 2026-12-15 d’en sortir, avec une exigence : **aucun changement visible ni de comportement** (roadmap : `Spendup_Api/Conception/Interface/roadmap-sortie-vuetify.md`).
+L’interface reposait sur Vuetify 3.12.8 : 51 composants, 181 fichiers `.vue`, 12 thèmes, environ 1 700 classes utilitaires et 655 sélecteurs `.v-*` écrits pour plier la bibliothèque à la charte Spend.Up. Décision prise le 2026-12-15 d’en sortir, avec une exigence : **aucun changement visible ni de comportement** (roadmap : `Spendup_Api/Conception/_Archives/Interface/roadmap-sortie-vuetify.md`).
 
 ## Décision
 

@@ -2,7 +2,7 @@
 
 Compare chaque écran et chaque composant à une référence, avec une tolérance de zéro pixel : un changement de style ou de
 composant ne doit modifier que ce qui est voulu. Références prises avec Vuetify 3.12.8, avant son remplacement par les
-composants maison (roadmap : `Spendup_Api/Conception/Interface/roadmap-sortie-vuetify.md`).
+composants maison (roadmap : `Spendup_Api/Conception/_Archives/Interface/roadmap-sortie-vuetify.md`).
 
 ## Ce qui est comparé
 

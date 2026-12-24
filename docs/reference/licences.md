@@ -1,6 +1,6 @@
 # Code repris d'autres projets
 
-> Relu : 2026-12-22 · Dépendances npm : licence dans leur paquet ; ici, seulement le code recopié dans le dépôt.
+> Relu : 2026-12-23 · Dépendances npm : licence dans leur paquet ; ici, seulement le code recopié dans le dépôt.
 
 | Quoi                                                                                    | Où dans le dépôt                                                                  | Origine                                            | Licence    |
 | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------- | ---------- |
@@ -10,6 +10,9 @@
 
 L'en-tête de chaque fichier repris cite son origine : la garder. Texte de la licence Apache 2.0 :
 <https://www.apache.org/licenses/LICENSE-2.0>.
+
+Ces licences demandent que leur texte accompagne l'application : `public/licences.txt` le livre avec chaque build (site, démo, application
+de bureau). Le tenir à jour avec cette page.
 
 ## Vuetify
 
