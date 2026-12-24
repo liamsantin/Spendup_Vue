@@ -1184,6 +1184,8 @@ test.describe('AppColorPicker dans une vraie modale (AppModalBase, AppDialog)', 
         const order: string[] = [];
         for (let step = 0; step < 16; step += 1) {
             await page.keyboard.press('Tab');
+            // Le menu reprend le focus à l'image suivante (AppOverlay, captureFocus) : sur un PC lent, la lecture arrivait avant.
+            await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
             order.push(
                 `${await focusZone(page)}:${await page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent?.trim() ?? '')}`
             );
