@@ -373,7 +373,7 @@ async function chooseMenuEntry(entry: Locator, trigger: Locator): Promise<void> 
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 }
 
-/** Active un bouton au clavier (focus + Entrée) : pour un bouton présent mais coupé à l'écran. */
+/** Active un bouton au clavier (focus + Entrée) : le contour de focus de la modale ouverte, visible à l'image, en dépend. */
 async function pressButton(page: Page, button: Locator): Promise<void> {
     await button.focus();
     await page.keyboard.press('Enter');
@@ -749,11 +749,10 @@ test.describe('Partages d’un compte', () => {
     test('liste, modification et révocation @breakpoints', async ({ page }) => {
         await openDemo(page, '/finances/comptes/ACCCOUR?tab=shares', 'Compte courant');
         const main = page.getByRole('main');
-        // Liste rendue mais coupée à l'écran (corps du panneau sans hauteur, voir rapport) : présente dans la page.
-        await expect(main.getByText('En attente · Lecteur')).toBeAttached();
+        await expect(main.getByText('En attente · Lecteur')).toBeVisible();
         await snapScreens(page, 'compte--partage--liste');
 
-        // Lignes dans l'ordre du jeu : Marc (éditeur), Chloé (lecteur), Adam (invitation). Boutons atteints au clavier.
+        // Lignes dans l'ordre du jeu : Marc (éditeur), Chloé (lecteur), Adam (invitation).
         await pressButton(page, main.getByRole('button', { name: 'Modifier le partage' }).nth(1));
         const dialog = page.getByRole('dialog', { name: 'Modifier le partage' });
         const revoke = dialog.getByRole('button', { name: 'Révoquer', exact: true });
@@ -770,7 +769,7 @@ test.describe('Partages d’un compte', () => {
     test('invitation en attente', async ({ page }) => {
         await openDemo(page, '/finances/comptes/ACCCOUR?tab=shares', 'Compte courant');
         const main = page.getByRole('main');
-        await expect(main.getByText('En attente · Lecteur')).toBeAttached();
+        await expect(main.getByText('En attente · Lecteur')).toBeVisible();
         await pressButton(page, main.getByRole('button', { name: 'Modifier le partage' }).nth(2));
         const dialog = page.getByRole('dialog', { name: 'Modifier le partage' });
         await snapDialog(page, dialog, 'compte--partage--invitation-en-attente');
