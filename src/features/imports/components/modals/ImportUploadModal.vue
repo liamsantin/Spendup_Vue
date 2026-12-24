@@ -357,9 +357,11 @@ async function onSubmit() {
                     <button type="button" class="su-link" :disabled="store.acting" @click="useSample">
                         {{ t('importsPage.upload.demo.useSample') }}
                     </button>
+                    {{ ' ' }}
                     <button type="button" class="su-link" :disabled="store.acting" @click="useCamtSample">
                         {{ t('importsPage.upload.demo.useCamtSample') }}
                     </button>
+                    {{ ' ' }}
                     <button type="button" class="su-link" :disabled="store.acting" @click="usePdfSample">
                         {{ t('importsPage.upload.demo.usePdfSample') }}
                     </button>
