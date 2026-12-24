@@ -43,7 +43,7 @@
         "@tesseract.js-data/eng": "^1.0.0",
         "@tesseract.js-data/fra": "^1.0.0",
         "@tesseract.js-data/ita": "^1.0.0",
-        "axios": "^1.19.0",
+        "axios": "^1.22.0",
         "heic2any": "^0.0.4",
         "html5-qrcode": "^2.3.8",
         "pdfjs-dist": "^6.5.438",

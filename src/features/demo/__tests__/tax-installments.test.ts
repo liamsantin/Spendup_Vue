@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetDemoDb } from '@/features/demo/db';
 import { handleDemoRequest } from '@/features/demo/handle';
 import type { TaxInstallmentCandidate, TaxInstallments, TaxReminder } from '@/features/tax/types';
@@ -12,6 +12,9 @@ function list() {
 describe('tranches d’impôt en mode démo', () => {
     beforeEach(() => {
         resetDemoDb();
+    });
+    afterEach(() => {
+        vi.useRealTimers();
     });
 
     it('montre un acompte déjà rapproché, deux tranches à venir et leurs totaux', () => {
@@ -57,6 +60,8 @@ describe('tranches d’impôt en mode démo', () => {
         expect(() => handleDemoRequest('POST', `${BASE}/TXI0003/transactions`, { transactionPublicId: 'TXN0017' })).toThrow();
     });
     it('rappelle une tranche proche ou en retard, pas une payée ni une lointaine', () => {
+        // Date figée : du 24 décembre 2026 au 30 janvier 2027, la démo rappelle aussi ses deux tranches dues le 31 décembre.
+        vi.useFakeTimers({ now: new Date('2026-06-15T10:00:00Z'), toFake: ['Date'] });
         const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
         handleDemoRequest('POST', BASE, { competence: 'cantonal', dueDate: day(3), amount: 100 });
         handleDemoRequest('POST', BASE, { competence: 'federal', dueDate: day(-5), amount: 80 });

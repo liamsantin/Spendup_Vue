@@ -143,13 +143,17 @@ test.describe('Comportement — navigation', () => {
         // Défiler ne change pas la sélection.
         expect((await etat(page, 'app-base-tabs--pilled-debordement')).evenements).toEqual([]);
 
-        // Pas de 140 px au moins (65 % de la piste) : quelques clics jusqu'au bout.
-        for (let i = 0; i < 10 && (await next.isEnabled()); i++) await next.click();
-        await expect(next).toBeDisabled();
+        // Pas de 140 px au moins (65 % de la piste) : quelques clics jusqu'au bout. Clic limité dans le temps : sur un PC
+        // lent, la flèche se désactive parfois entre la lecture de son état et le clic, qui l'attendait jusqu'à l'échec.
+        const jusquAuBout = (fleche: Locator) =>
+            expect(async () => {
+                if (await fleche.isEnabled()) await fleche.click({ timeout: 1_000 });
+                await expect(fleche).toBeDisabled({ timeout: 500 });
+            }).toPass({ timeout: 30_000 });
+        await jusquAuBout(next);
         await expect.poll(() => entierementVisible(piste, stage.getByRole('tab', { name: 'Fichiers' }))).toBe(true);
 
-        for (let i = 0; i < 10 && (await prev.isEnabled()); i++) await prev.click();
-        await expect(prev).toBeDisabled();
+        await jusquAuBout(prev);
         await expect.poll(() => piste.evaluate((el) => el.scrollLeft)).toBe(0);
     });
 

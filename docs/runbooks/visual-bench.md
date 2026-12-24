@@ -2,7 +2,7 @@
 
 Compare chaque écran et chaque composant à une référence, avec une tolérance de zéro pixel : un changement de style ou de
 composant ne doit modifier que ce qui est voulu. Références prises avec Vuetify 3.12.8, avant son remplacement par les
-composants maison (roadmap : `Spendup_Api/Conception/Interface/roadmap-sortie-vuetify.md`).
+composants maison (roadmap : `Spendup_Api/Conception/_Archives/Interface/roadmap-sortie-vuetify.md`).
 
 ## Ce qui est comparé
 
@@ -41,9 +41,9 @@ npm run test:visual
 - Plusieurs passages en parallèle : un port par passage (`VISUAL_PORT=4321`, `4322`…). Build, résultats et rapport vont dans
   des dossiers suffixés par le port.
 - `VISUAL_SKIP_BUILD=1` : réutilise le build du port (aucun fichier de `src/` modifié depuis).
-- Sans traces (`--trace=off`) : 40 % de temps en moins, mêmes images (mesuré le 2026-12-22, 5 passages en parallèle). Les
-  garder pour `visual/behavior` : deux parcours comptent sur ce délai et échouent sans, avec ou sans Vuetify (palette de
-  couleurs au clavier dans une modale, flèches des onglets).
+- Sans traces (`--trace=off`) : 40 % de temps en moins, mêmes images (mesuré le 2026-12-22, 5 passages en parallèle).
+  Aussi pour `visual/behavior` depuis le 2026-12-24 : les deux parcours qui comptaient sur ce délai attendent maintenant
+  l'écran (palette de couleurs au clavier dans une modale, flèches des onglets).
 - Un fichier, un projet : `npx playwright test --config playwright.visual.config.ts visual/pages/finances.visual.ts --project=pages-w1280-light`.
 - Créer une référence manquante : `--update-snapshots=missing`. Refaire une référence existante : seulement pour un changement
   voulu et accepté, sur les écrans concernés (supprimer ses fichiers de référence, puis la même commande).
