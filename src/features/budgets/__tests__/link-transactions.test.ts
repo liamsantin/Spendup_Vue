@@ -104,6 +104,13 @@ describe('budgets link-transactions', () => {
         );
     });
 
+    it('compte et propose aussi une dépense dans une autre devise, convertie par l’API', () => {
+        const ids = new Set(['cat-food']);
+        const euro = tx({ currency: 'EUR' });
+        expect(isTransactionCountedInBudget({ ...euro, categoryPublicId: 'cat-food' }, budget(), ids)).toBe(true);
+        expect(isTransactionLinkableToBudget(euro, budget(), ids, owner)).toBe(true);
+    });
+
     it('propose les dépenses de la fenêtre pas encore liées', () => {
         const ids = new Set(['cat-food']);
         expect(isTransactionLinkableToBudget(tx(), budget(), ids, owner)).toBe(true);

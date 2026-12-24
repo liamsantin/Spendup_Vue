@@ -10,6 +10,7 @@ import { AppError } from '@/utils/errors/app-error';
 import type { Account } from '@/features/accounts/types';
 import type {
     BulkUpdateImportLinesPayload,
+    CommitImportOptions,
     CreateImportTemplatePayload,
     Import,
     ImportIssue,
@@ -43,15 +44,19 @@ import {
     type DemoDb
 } from '@/features/demo/db';
 import { cellDisplay, rowIsBlank, type ImportTable } from '@/features/demo/imports/csv';
-import { HEADER_SEARCH_ROWS, LABEL_MAX_LENGTH, parseRow, type ImportLayout } from '@/features/demo/imports/interpreter';
+import { camtAccount, readCamt } from '@/features/demo/imports/camt';
+import { HEADER_SEARCH_ROWS, LABEL_MAX_LENGTH } from '@/features/demo/imports/interpreter';
 import { toMappingSpec } from '@/features/demo/imports/mapping';
-import { ensureCsvSource, readStatement } from '@/features/demo/imports/read';
+import { demoSourceType, MAX_LINES, readStatement } from '@/features/demo/imports/read';
+import { keepClosingBalance, pointStatementLines } from '@/features/demo/imports/statement-balance';
 import { normalizeText, labelKey } from '@/features/demo/imports/text';
+import { balanceAt, movementOn, releaseLockedPeriods, removeSnapshot, touchesOf, type DemoMovement } from '@/features/demo/reconciliation';
 import {
     DemoImportLookups,
     ExistingTransactionIndex,
     MAX_AMOUNT,
     buildLines,
+    duplicateProbe,
     isCategoryCompatible,
     roundCents,
     statusAfterEdit,
@@ -60,12 +65,10 @@ import {
     type DemoImportLine
 } from '@/features/demo/imports/analysis';
 
-/** Import de la démo : la réponse de l'API, ses lignes et de quoi relire une ligne. */
+/** Import de la démo : la réponse de l'API et ses lignes. */
 export interface DemoImportJob {
     import: Import;
     lines: DemoImportLine[];
-    /** Disposition des colonnes, pour remettre une ligne à zéro. */
-    layout: ImportLayout | null;
     fileHash: string;
 }
 
@@ -263,12 +266,12 @@ function parseSourceType(raw: string | null | undefined): ImportSourceType {
 // --- Projections -------------------------------------------------------------------------------
 
 function toLineResponse(line: DemoImportLine): ImportLine {
-    const response: ImportLine & { cells?: unknown } = {
+    const response: ImportLine & { parsed?: unknown } = {
         ...line,
         issues: line.issues.map((item) => ({ ...item })),
         original: line.original ? { ...line.original } : null
     };
-    delete response.cells;
+    delete response.parsed;
     return response;
 }
 
@@ -310,19 +313,19 @@ function toResponse(job: DemoImportJob): Import {
             mapping: item.analysis.mapping ? structuredClone(item.analysis.mapping) : null,
             errors: item.analysis.errors.map((error) => ({ ...error })),
             warnings: item.analysis.warnings.map((warning) => ({ ...warning })),
-            suggestedTemplates: item.analysis.suggestedTemplates.map((suggestion) => ({ ...suggestion }))
+            suggestedTemplates: item.analysis.suggestedTemplates.map((suggestion) => ({ ...suggestion })),
+            statement: item.analysis.statement ? { ...item.analysis.statement } : null
         }
     };
 }
 
-/** Vide cellules brutes, valeurs d'origine et échantillon d'un import clos (`ImportRawDataPurge`). */
+/** Vide lignes brutes, valeurs d'origine et échantillon d'un import clos (`ImportRawDataPurge`). */
 function purgeRawData(job: DemoImportJob) {
     for (const line of job.lines) {
-        line.cells = null;
+        line.parsed = null;
         line.original = null;
     }
     job.import.analysis.sample = [];
-    job.layout = null;
     forgetFile(job.import.publicId);
 }
 
@@ -397,6 +400,21 @@ function resolveTemplateMapping(publicId: string): { mapping: ImportMapping; tem
     if (!template.isActive) invalid("Ce modèle est désactivé : réactivez-le pour l'utiliser.");
     if (template.sourceType !== sourceType) invalid(`Ce modèle lit des fichiers ${template.sourceType}, pas ${sourceType}.`);
     return { mapping: structuredClone(template.mapping), templatePublicId: template.publicId };
+}
+
+/** Mapping envoyé, ou celui du modèle choisi. Un relevé camt n'accepte ni l'un ni l'autre. */
+function resolveMapping(
+    sourceType: ImportSourceType,
+    mapping: ImportMapping | null,
+    templateId: string | null | undefined
+): { mapping: ImportMapping | null; templatePublicId: string | null } {
+    const template = templateId?.trim();
+    if (sourceType === 'camt' && (mapping || template)) {
+        invalid("Un relevé camt se lit tel quel : il n'accepte ni modèle, ni association de colonnes.");
+    }
+    if (!template) return { mapping, templatePublicId: null };
+    if (mapping) invalid('Choisissez soit un modèle, soit un mapping, pas les deux.');
+    return resolveTemplateMapping(template);
 }
 
 function referencedHeaders(mapping: ImportMapping): string[] {
@@ -506,34 +524,42 @@ function buildWarnings(
     return warnings;
 }
 
+/** Fichier lu selon son format. Un relevé camt n'a ni colonnes à associer, ni échantillon. */
+function readSource(db: DemoDb, account: Account, sourceType: ImportSourceType, bytes: Uint8Array, mapping: ImportMapping | null) {
+    if (sourceType !== 'camt') return { ...readStatement(bytes, mapping), statement: null, warnings: [] as ImportWarning[] };
+    const { lines, statement, warnings } = readCamt(db, account, bytes, MAX_LINES);
+    return {
+        table: { rows: [], encoding: null, separator: null },
+        interpretation: { headerRowNumber: null, columns: [], sample: [], lines, fatalErrors: [] },
+        retained: null,
+        statement,
+        warnings
+    };
+}
+
 /** Lit le fichier et construit statut, analyse et lignes (`ImportAnalyzer.AnalyzeAsync`). Ne persiste rien. */
 function analyze(
     db: DemoDb,
     account: Account,
+    sourceType: ImportSourceType,
     bytes: Uint8Array,
     mapping: ImportMapping | null,
     defaultPaymentMethodPublicId: string | null,
     fileHash: string,
     excludePublicId: string | null
 ) {
-    const { table, interpretation, retained } = readStatement(bytes, mapping);
+    const { table, interpretation, retained, statement, warnings } = readSource(db, account, sourceType, bytes, mapping);
     const fatal = interpretation.fatalErrors.length > 0;
-
-    let lines: DemoImportLine[] = [];
-    if (!fatal) {
-        const dates = interpretation.lines
-            .map((line) => line.operationDate)
-            .filter((date): date is string => !!date)
-            .sort();
-        lines = buildLines(interpretation.lines, {
-            accountCurrency: account.currency,
-            lookups: new DemoImportLookups(db, account.publicId, true),
-            existing: new ExistingTransactionIndex(db, account.publicId, dates[0] ?? null, dates.at(-1) ?? null),
-            defaultPaymentMethodPublicId,
-            today: today(),
-            newId: createPublicId
-        });
-    }
+    const lines = fatal
+        ? []
+        : buildLines(interpretation.lines, {
+              accountCurrency: account.currency,
+              lookups: new DemoImportLookups(db, account.publicId, true),
+              existing: new ExistingTransactionIndex(db, account.publicId),
+              defaultPaymentMethodPublicId,
+              today: today(),
+              newId: createPublicId
+          });
 
     const dated = lines
         .filter((line) => line.status !== 'ignoree' && line.operationDate)
@@ -545,7 +571,6 @@ function analyze(
     return {
         status: (fatal ? 'erreur' : 'aValider') as ImportStatus,
         lines,
-        layout: interpretation.layout,
         periodFrom,
         periodTo,
         analysis: {
@@ -558,13 +583,17 @@ function analyze(
             sample: interpretation.sample,
             mapping: retained,
             errors: interpretation.fatalErrors.map((error) => ({ code: error.code, field: error.field, message: error.message })),
-            warnings: buildWarnings(
-                { accountPublicId: account.publicId, fileHash, excludePublicId },
-                periodFrom,
-                table,
-                interpretation.headerRowNumber
-            ),
-            suggestedTemplates: mapping == null ? suggestTemplates(table, account) : []
+            warnings: [
+                ...buildWarnings(
+                    { accountPublicId: account.publicId, fileHash, excludePublicId },
+                    periodFrom,
+                    table,
+                    interpretation.headerRowNumber
+                ),
+                ...warnings
+            ],
+            suggestedTemplates: mapping == null && sourceType !== 'camt' ? suggestTemplates(table, account) : [],
+            statement
         }
     };
 }
@@ -576,7 +605,6 @@ function applyAnalysis(job: DemoImportJob, result: ReturnType<typeof analyze>, t
     job.import.periodTo = result.periodTo;
     job.import.analysis = result.analysis;
     job.lines = result.lines;
-    job.layout = result.layout;
     recount(job);
 }
 
@@ -618,24 +646,21 @@ export async function createDemoImport(body: unknown): Promise<Import> {
     if (!(file instanceof Blob)) invalid('Fichier manquant.');
     const fileName = file instanceof File ? file.name : 'import';
 
-    const account = findAccount(formText(body, 'accountPublicId'));
+    const db = demoDb();
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const sourceType = demoSourceType(bytes, fileName);
+    const accountId = formText(body, 'accountPublicId');
+    const account = accountId || sourceType !== 'camt' ? findAccount(accountId) : camtAccount(db, bytes);
     ensureActive(account, "d'importer des transactions sur");
     const defaultPaymentMethod = resolvePaymentMethod(formText(body, 'paymentMethodPublicId'), account);
-
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    ensureCsvSource(bytes, fileName);
-
-    let mapping = parseMappingField(formText(body, 'mapping'));
-    let templatePublicId: string | null = null;
-    const templateId = formText(body, 'importTemplatePublicId');
-    if (templateId) {
-        if (mapping) invalid('Choisissez soit un modèle, soit un mapping, pas les deux.');
-        ({ mapping, templatePublicId } = resolveTemplateMapping(templateId));
-    }
+    const { mapping, templatePublicId } = resolveMapping(
+        sourceType,
+        parseMappingField(formText(body, 'mapping')),
+        formText(body, 'importTemplatePublicId')
+    );
 
     const fileHash = await fingerprint(bytes);
-    const db = demoDb();
-    const result = analyze(db, account, bytes, mapping, defaultPaymentMethod?.publicId ?? null, fileHash, null);
+    const result = analyze(db, account, sourceType, bytes, mapping, defaultPaymentMethod?.publicId ?? null, fileHash, null);
 
     const now = stamp();
     const job: DemoImportJob = {
@@ -645,7 +670,7 @@ export async function createDemoImport(body: unknown): Promise<Import> {
             accountName: account.name,
             accountCurrency: account.currency,
             fileName: normalizeFileName(fileName),
-            sourceType: 'csv',
+            sourceType,
             status: result.status,
             templatePublicId,
             defaultPaymentMethodPublicId: defaultPaymentMethod?.publicId ?? null,
@@ -659,7 +684,6 @@ export async function createDemoImport(body: unknown): Promise<Import> {
             analysis: result.analysis
         },
         lines: [],
-        layout: null,
         fileHash
     };
     applyAnalysis(job, result, templatePublicId);
@@ -687,19 +711,15 @@ function reparse(job: DemoImportJob, body: unknown): Import {
         importTemplatePublicId?: string | null;
         paymentMethodPublicId?: string | null;
     };
-    let mapping = request.mapping ?? null;
-    let templatePublicId: string | null = null;
-    if (request.importTemplatePublicId?.trim()) {
-        if (mapping) invalid('Choisissez soit un modèle, soit un mapping, pas les deux.');
-        ({ mapping, templatePublicId } = resolveTemplateMapping(request.importTemplatePublicId));
-    }
+    const { sourceType } = job.import;
+    const { mapping, templatePublicId } = resolveMapping(sourceType, request.mapping ?? null, request.importTemplatePublicId);
 
     let defaultPaymentMethodPublicId = job.import.defaultPaymentMethodPublicId;
     if (has(body, 'paymentMethodPublicId')) {
         defaultPaymentMethodPublicId = resolvePaymentMethod(request.paymentMethodPublicId, account)?.publicId ?? null;
     }
 
-    const result = analyze(demoDb(), account, bytes, mapping, defaultPaymentMethodPublicId, job.fileHash, job.import.publicId);
+    const result = analyze(demoDb(), account, sourceType, bytes, mapping, defaultPaymentMethodPublicId, job.fileHash, job.import.publicId);
     applyAnalysis(job, result, templatePublicId);
     job.import.defaultPaymentMethodPublicId = defaultPaymentMethodPublicId;
     touch(job);
@@ -819,18 +839,16 @@ function refresh(line: DemoImportLine, issues: ImportIssue[]) {
     line.issues = issues;
 }
 
-/** Remet une ligne à zéro depuis ses cellules (`ImportAnalyzer.RebuildLineAsync`). */
+/** Remet une ligne à zéro, telle que lue dans le fichier (`ImportAnalyzer.RebuildLineAsync`). */
 function rebuildLine(job: DemoImportJob, line: DemoImportLine, account: Account) {
-    if (!line.cells) invalid("Les données d'origine de cette ligne ne sont plus disponibles.");
-    if (!job.layout) invalid('Impossible de relire cette ligne : relancez la lecture du fichier.');
-    const parsed = parseRow({ rowNumber: line.lineNumber, cells: line.cells }, job.layout);
+    if (!line.parsed) invalid("Les données d'origine de cette ligne ne sont plus disponibles.");
     const db = demoDb();
-    const existing = new ExistingTransactionIndex(db, account.publicId, parsed.operationDate, parsed.operationDate);
+    const existing = new ExistingTransactionIndex(db, account.publicId);
     // Une transaction déjà prise par une autre ligne n'est pas volée.
     for (const other of job.lines) {
         if (other !== line && other.duplicateOfTransactionPublicId) existing.consume(other.duplicateOfTransactionPublicId);
     }
-    const [rebuilt] = buildLines([parsed], {
+    const [rebuilt] = buildLines([line.parsed], {
         accountCurrency: account.currency,
         lookups: new DemoImportLookups(db, account.publicId, true),
         existing,
@@ -1050,6 +1068,19 @@ function applyBulk(
 
 // --- Aperçu, validation, annulation ------------------------------------------------------------
 
+/** Solde de clôture d'un CSV : dernière opération datée ; un export du plus récent au plus ancien met la plus récente en haut. */
+function lastLineBalance(job: DemoImportJob): number | null {
+    const withBalance = job.lines.filter((line) => line.balance != null && line.operationDate).sort((a, b) => a.lineNumber - b.lineNumber);
+    if (!withBalance.length) return null;
+    const newestFirst = (withBalance[0].operationDate as string) > (withBalance.at(-1)?.operationDate as string);
+    const lastDate = withBalance
+        .map((line) => line.operationDate as string)
+        .sort()
+        .at(-1);
+    const sameDay = withBalance.filter((line) => line.operationDate === lastDate);
+    return (newestFirst ? sameDay[0] : sameDay.at(-1))?.balance ?? null;
+}
+
 function preview(job: DemoImportJob): ImportPreview {
     ensureStatus(job, "de calculer l'aperçu", ['aValider']);
     const account = targetAccount(job);
@@ -1065,23 +1096,22 @@ function preview(job: DemoImportJob): ImportPreview {
     const before = account.currentBalance;
     const after = before == null ? null : roundCents(before + totalCredit - totalDebit);
 
-    // Solde de clôture : dernière opération datée ; un export du plus récent au plus ancien met la plus récente en haut.
-    const withBalance = job.lines.filter((line) => line.balance != null && line.operationDate).sort((a, b) => a.lineNumber - b.lineNumber);
-    let bankClosing: number | null = null;
-    if (withBalance.length > 0) {
-        const newestFirst = (withBalance[0].operationDate as string) > (withBalance.at(-1)?.operationDate as string);
-        const lastDate = withBalance
-            .map((line) => line.operationDate as string)
-            .sort()
-            .at(-1);
-        const sameDay = withBalance.filter((line) => line.operationDate === lastDate);
-        bankClosing = (newestFirst ? sameDay[0] : sameDay.at(-1))?.balance ?? null;
-    }
+    // Un relevé camt date son solde de clôture : la comparaison se fait ce jour-là, pas avec le solde d'aujourd'hui.
+    const { closingBalance = null, closingDate = null } = job.import.analysis.statement ?? {};
+    const dated = closingBalance != null && closingDate != null;
+    const bankClosing = dated ? closingBalance : lastLineBalance(job);
+    const atClosing =
+        dated && before != null
+            ? toCreate
+                  .filter((line) => line.operationDate && line.operationDate <= closingDate)
+                  .reduce((sum, line) => roundCents(sum + (line.amount ?? 0)), balanceAt(demoDb(), account, closingDate))
+            : null;
 
     let balanceDifference: number | null = null;
     let balanceCheck: ImportPreview['balanceCheck'] = 'unavailable';
-    if (bankClosing != null && after != null) {
-        balanceDifference = roundCents(bankClosing - after);
+    const compared = dated ? atClosing : after;
+    if (bankClosing != null && compared != null) {
+        balanceDifference = roundCents(bankClosing - compared);
         balanceCheck = balanceDifference === 0 ? 'match' : 'mismatch';
     }
 
@@ -1096,7 +1126,9 @@ function preview(job: DemoImportJob): ImportPreview {
         balanceAfter: after,
         bankClosingBalance: bankClosing,
         balanceCheck,
-        balanceDifference
+        balanceDifference,
+        bankClosingDate: dated ? closingDate : null,
+        balanceAtClosing: atClosing
     };
 }
 
@@ -1145,6 +1177,7 @@ function autoCreate(account: Account, lines: DemoImportLine[]) {
                     email: null,
                     phone: null,
                     website: null,
+                    iban: line.original?.counterpartyIban ?? null,
                     notes: null,
                     roles: [],
                     person: null,
@@ -1216,7 +1249,7 @@ function autoCreate(account: Account, lines: DemoImportLine[]) {
  * Les lignes encore ouvertes sont ignorées avec `ignoreUnresolved`.
  */
 function commit(job: DemoImportJob, body: unknown) {
-    const ignoreUnresolved = has(body, 'ignoreUnresolved') && (body as { ignoreUnresolved?: boolean }).ignoreUnresolved === true;
+    const { ignoreUnresolved, unlockPeriod } = (body ?? {}) as CommitImportOptions;
     ensureStatus(job, "de valider l'import", ['aValider']);
     const account = targetAccount(job);
     ensureActive(account, "d'importer des transactions sur");
@@ -1235,27 +1268,24 @@ function commit(job: DemoImportJob, body: unknown) {
     if (toWrite.length === 0) invalid('Aucune ligne validée à importer.');
 
     // Doublons apparus depuis l'analyse (transaction saisie entre-temps) : repassés « à valider ».
-    const candidates = toWrite.filter((line) => !line.duplicateOfTransactionPublicId && line.operationDate && line.amount && line.label);
-    if (candidates.length > 0) {
-        const dates = candidates.map((line) => line.operationDate as string).sort();
-        const index = new ExistingTransactionIndex(db, account.publicId, dates[0], dates.at(-1) ?? dates[0]);
-        for (const known of lines) if (known.duplicateOfTransactionPublicId) index.consume(known.duplicateOfTransactionPublicId);
-        let late = 0;
-        for (const line of candidates) {
-            const id = index.tryConsume(line.operationDate as string, line.amount as number, line.label);
-            if (!id) continue;
-            line.duplicateOfTransactionPublicId = id;
+    const index = new ExistingTransactionIndex(db, account.publicId);
+    for (const known of lines) if (known.duplicateOfTransactionPublicId) index.consume(known.duplicateOfTransactionPublicId);
+    const late = index.match(
+        toWrite.filter((line) => !line.duplicateOfTransactionPublicId).flatMap((line) => duplicateProbe(line, null) ?? [])
+    );
+    if (late.size > 0) {
+        for (const line of toWrite) {
+            const found = late.get(line.lineNumber);
+            if (!found) continue;
+            line.duplicateOfTransactionPublicId = found.transactionPublicId;
             line.status = 'aValider';
-            late += 1;
         }
-        if (late > 0) {
-            recount(job);
-            touch(job);
-            invalid(
-                `${late} ligne(s) correspondent à des opérations ajoutées au compte depuis l'analyse. ` +
-                    'Elles sont repassées « à valider » : vérifiez-les, puis validez de nouveau.'
-            );
-        }
+        recount(job);
+        touch(job);
+        invalid(
+            `${late.size} ligne(s) correspondent à des opérations ajoutées au compte depuis l'analyse. ` +
+                'Elles sont repassées « à valider » : vérifiez-les, puis validez de nouveau.'
+        );
     }
 
     // Tout est revalidé avant la première écriture : une ligne invalide ne laisse aucune transaction.
@@ -1276,13 +1306,21 @@ function commit(job: DemoImportJob, body: unknown) {
         }
     }
 
+    const touches = toWrite.map((line) => ({ accountPublicId: account.publicId, date: line.operationDate as string }));
+    releaseLockedPeriods(db, touches, [], unlockPeriod);
     const created = autoCreate(account, toWrite);
     for (const line of unresolved) line.status = 'ignoree';
 
     const now = stamp();
+    const references = new Set(db.transactions.map((tx) => movementOn(tx, account.publicId)?.bankReference));
     for (const line of toWrite) {
         const type = line.type as 'depense' | 'revenu';
         const amount = Math.abs(line.amount as number);
+        const movements: DemoMovement[] = buildMovements(type, account.publicId, amount);
+        // Écriture reprise malgré l'avertissement : son identifiant reste à la première transaction.
+        const reference = line.original?.bankReference;
+        if (reference && !references.has(reference)) movements[0].bankReference = reference;
+        references.add(reference);
         const tx: Transaction = {
             publicId: createPublicId(),
             type,
@@ -1305,7 +1343,7 @@ function commit(job: DemoImportJob, body: unknown) {
             createdByPhotoUrl: null,
             createdAt: now,
             updatedAt: null,
-            movements: buildMovements(type, account.publicId, amount),
+            movements,
             files: [],
             savingsGoalPublicId: null,
             tagPublicIds: [],
@@ -1315,6 +1353,14 @@ function commit(job: DemoImportJob, body: unknown) {
         applyMovement(tx, 1);
         line.transactionPublicId = tx.publicId;
     }
+    const statement = job.import.analysis.statement;
+    const closing = statement ? keepClosingBalance(db, account, statement) : null;
+    if (statement && closing?.created) statement.balanceSnapshotPublicId = closing.snapshot.publicId;
+    const pointedTransactions = closing ? pointStatementLines(db, account, closing.snapshot, lines) : 0;
+    const balanceDifference =
+        statement?.closingBalance != null && statement.closingDate
+            ? roundCents(statement.closingBalance - balanceAt(db, account, statement.closingDate))
+            : null;
     // virements internes : une ligne dont la contrepartie est sans ambiguïté sur un autre compte est reliée (comme l'API)
     const linkedInternalTransfers = detectInternalTransfers(
         db,
@@ -1338,7 +1384,10 @@ function commit(job: DemoImportJob, body: unknown) {
         createdTiers: created.createdTiers,
         createdPaymentMethods: created.createdPaymentMethods,
         detectedRecurrences: 0,
-        linkedInternalTransfers
+        linkedInternalTransfers,
+        balanceSnapshotCreated: !!closing?.created,
+        balanceDifference,
+        pointedTransactions
     };
 }
 
@@ -1350,24 +1399,28 @@ function cancel(job: DemoImportJob): Import {
     return toResponse(job);
 }
 
-/** `POST /api/imports/:id/revert` : retire les transactions encore présentes d'un import validé. */
-function revert(job: DemoImportJob) {
+/** `POST /api/imports/:id/revert` : retire les transactions encore présentes d'un import validé, et son relevé de solde. */
+function revert(job: DemoImportJob, unlockPeriod: boolean) {
     ensureStatus(job, "d'annuler l'import validé", ['valide']);
     targetAccount(job);
     const db = demoDb();
-    let reverted = 0;
-    for (const line of job.lines) {
-        const tx = line.transactionPublicId ? db.transactions.find((item) => item.publicId === line.transactionPublicId) : null;
-        if (!tx) continue;
-        applyMovement(tx, -1);
-        db.transactions = db.transactions.filter((item) => item !== tx);
-        reverted += 1;
-    }
+    const written = new Set(job.lines.map((line) => line.transactionPublicId));
+    const removed = db.transactions.filter((tx) => written.has(tx.publicId));
+    const snapshotId = job.import.analysis.statement?.balanceSnapshotPublicId;
+    releaseLockedPeriods(
+        db,
+        removed.flatMap((tx) => touchesOf(tx, tx.operationDate)),
+        snapshotId ? [snapshotId] : [],
+        unlockPeriod
+    );
+    for (const tx of removed) applyMovement(tx, -1);
+    db.transactions = db.transactions.filter((tx) => !removed.includes(tx));
+    if (snapshotId) removeSnapshot(db, snapshotId);
     refreshBudgets(db);
     refreshGoals(db);
     job.import.status = 'annule';
     touch(job);
-    return { import: toResponse(job), revertedTransactions: reverted };
+    return { import: toResponse(job), revertedTransactions: removed.length };
 }
 
 function remove(job: DemoImportJob) {
@@ -1378,6 +1431,7 @@ function remove(job: DemoImportJob) {
 }
 
 function saveAsTemplate(job: DemoImportJob, body: SaveImportAsTemplatePayload): ImportTemplate {
+    if (job.import.sourceType === 'camt') invalid("Un relevé camt se lit sans modèle : il n'y a rien à enregistrer.");
     if (job.import.status === 'erreur') invalid("Associez d'abord les colonnes : ce mapping ne lit pas encore le fichier.");
     const retained = job.import.analysis.mapping;
     if (!retained) invalid("Cet import n'a pas de mapping à enregistrer.");
@@ -1514,7 +1568,7 @@ export function routeImports(method: string, path: string, body: unknown, query:
         if (action.action === 'reparse') return ok(reparse(job, body));
         if (action.action === 'commit') return ok(commit(job, body));
         if (action.action === 'cancel') return ok(cancel(job));
-        if (action.action === 'revert') return ok(revert(job));
+        if (action.action === 'revert') return ok(revert(job, query.get('unlockPeriod') === 'true'));
         if (action.action === 'save-as-template') return ok(saveAsTemplate(job, body as SaveImportAsTemplatePayload));
     }
     return null;

@@ -7,9 +7,18 @@ import { ArrowBackUpIcon, CircleCheckIcon, InfoCircleIcon, TemplateIcon, TrashIc
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
+import PeriodUnlockModal from '@/features/accounts/components/modals/PeriodUnlockModal.vue';
+import { usePeriodUnlock } from '@/features/accounts/composables/usePeriodUnlock';
+import { accountDetailPath } from '@/features/accounts/paths';
 import RecurringSuggestionsPanel from '@/features/recurring-payments/components/RecurringSuggestionsPanel.vue';
 import ImportTemplateFormModal from '@/features/imports/components/modals/ImportTemplateFormModal.vue';
-import { canDeleteImport, canRevertImport, canSaveImportAsTemplate, formatImportTimestamp } from '@/features/imports/format';
+import {
+    canDeleteImport,
+    canRevertImport,
+    canSaveImportAsTemplate,
+    formatImportAmount,
+    formatImportTimestamp
+} from '@/features/imports/format';
 import { useImportsStore } from '@/features/imports/stores/imports-store';
 import type { Import, ImportCommitSummary } from '@/features/imports/types';
 
@@ -25,6 +34,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n();
 const store = useImportsStore();
+const periodUnlock = usePeriodUnlock();
 
 const revertOpen = ref(false);
 const deleteOpen = ref(false);
@@ -58,6 +68,38 @@ const internalTransfersText = computed(() => {
     return linked ? t('importsPage.result.internalTransfersLinked', { count: linked }, linked) : null;
 });
 
+/** Relevé camt : solde de clôture gardé, écart restant et opérations pointées, juste après le commit. */
+const statementTexts = computed(() => {
+    const summary = props.summary;
+    if (!summary || props.item.sourceType !== 'camt') return [];
+    const texts: string[] = [];
+    if (summary.balanceSnapshotCreated) texts.push(t('importsPage.result.snapshotKept'));
+    if (summary.balanceDifference === 0) texts.push(t('importsPage.result.balanceMatch'));
+    else if (summary.balanceDifference != null) {
+        const difference = formatImportAmount(summary.balanceDifference, props.item.accountCurrency, locale.value);
+        texts.push(t('importsPage.result.balanceDifference', { difference }));
+    }
+    const pointed = summary.pointedTransactions ?? 0;
+    if (pointed) texts.push(t('importsPage.result.pointed', { count: pointed }, pointed));
+    return texts;
+});
+
+/** Vers les relevés de solde du compte, où se pointe la période du relevé. */
+const snapshotsLink = computed(() => {
+    const { accountPublicId, analysis } = props.item;
+    const hasSnapshot = !!analysis.statement?.balanceSnapshotPublicId || !!props.summary?.pointedTransactions;
+    if (!isValid.value || !accountPublicId || !hasSnapshot) return null;
+    return { path: accountDetailPath(accountPublicId), query: { tab: 'snapshots' } };
+});
+
+const revertMessage = computed(() =>
+    [
+        t('importsPage.revertModal.body', { count: created.value }, created.value),
+        t('importsPage.revertModal.keepsEntities'),
+        ...(props.item.analysis.statement?.balanceSnapshotPublicId ? [t('importsPage.revertModal.removesSnapshot')] : [])
+    ].join(' ')
+);
+
 const transactionsLink = computed(() => {
     const query: Record<string, string> = {};
     if (props.item.accountPublicId) query.account = props.item.accountPublicId;
@@ -74,8 +116,10 @@ const templateDefaultName = computed(() => {
 async function confirmRevert() {
     localError.value = null;
     try {
-        const result = await store.revertImport(props.item.publicId);
-        notice.value = t('importsPage.result.reverted', { count: result.revertedTransactions }, result.revertedTransactions);
+        const done = await periodUnlock.run((unlockPeriod) => store.revertImport(props.item.publicId, { unlockPeriod }));
+        if (!done) return;
+        const count = done.value.revertedTransactions;
+        notice.value = t('importsPage.result.reverted', { count }, count);
     } catch (e: unknown) {
         localError.value = getErrorMessage(e);
     } finally {
@@ -127,6 +171,9 @@ function onTemplateSaved() {
                     <p v-if="internalTransfersText" class="import-result__text" data-test="import-result-internal-transfers">
                         {{ internalTransfersText }}
                     </p>
+                    <p v-if="statementTexts.length" class="import-result__text" data-test="import-result-statement">
+                        {{ statementTexts.join(' ') }}
+                    </p>
                 </template>
                 <template v-else>
                     <h2 class="su-h2">{{ t('importsPage.result.cancelledTitle') }}</h2>
@@ -139,6 +186,7 @@ function onTemplateSaved() {
             <RouterLink v-if="isValid && item.accountPublicId" :to="transactionsLink" class="su-btn su-btn--ink">
                 {{ t('importsPage.result.viewTransactions') }}
             </RouterLink>
+            <RouterLink v-if="snapshotsLink" :to="snapshotsLink" class="su-btn">{{ t('importsPage.result.viewSnapshots') }}</RouterLink>
             <button v-if="canSaveImportAsTemplate(item)" type="button" class="su-btn" :disabled="store.acting" @click="templateOpen = true">
                 <TemplateIcon :size="16" stroke-width="1.6" />
                 {{ t('importsPage.actions.saveAsTemplate') }}
@@ -177,7 +225,7 @@ function onTemplateSaved() {
         <AppConfirmationModal
             v-model="revertOpen"
             :title="t('importsPage.revertModal.title')"
-            :message="`${t('importsPage.revertModal.body', { count: created }, created)} ${t('importsPage.revertModal.keepsEntities')}`"
+            :message="revertMessage"
             :confirm-label="t('importsPage.actions.revert')"
             confirm-color="error"
             :loading="store.acting"
@@ -192,6 +240,7 @@ function onTemplateSaved() {
             :loading="store.acting"
             @confirm="confirmDelete"
         />
+        <PeriodUnlockModal :unlock="periodUnlock" />
         <ImportTemplateFormModal
             v-model="templateOpen"
             :import-public-id="item.publicId"

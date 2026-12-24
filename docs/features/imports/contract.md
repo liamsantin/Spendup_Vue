@@ -1,7 +1,7 @@
 # Imports — contrat front
 
 > Code : `src/features/imports/`  
-> Statut : Live (V1) · Relu : 2026-10-05  
+> Statut : Live (V1, camt depuis le lot 1) · Relu : 2026-12-24  
 > Voir aussi : `features/transactions/contract.md`, `features/accounts/contract.md`, `features/recurring-payments/contract.md`, `features/notifications/contract.md`, `architecture/realtime.md`
 
 ## Boundaries
@@ -20,7 +20,7 @@ Un import n’est visible **que par son créateur**, même sur un compte partag�
 ## Parcours
 
 ```
-Upload (compte + fichier + modèle optionnel)
+Upload (compte + fichier + modèle optionnel ; relevé camt : fichier seul)
   ├─ status erreur   → ImportMappingPanel (« Associe tes colonnes ») → POST /reparse { mapping }
   └─ status aValider → ImportReviewPanel (lignes) ─ Colonnes → mapping (⚠ reparse écrase les corrections)
                           └─ Valider l’import → ImportCommitModal (GET /preview) → POST /commit
@@ -34,27 +34,27 @@ annule  → ImportResultPanel (supprimer)
 
 Enveloppe `{ success, message, result }` sauf `DELETE` (`204`). `400` = message métier **français, affiché tel quel**. `404` couvre « import d’un autre utilisateur ».
 
-| Méthode | Endpoint                                          | Notes                                                                                                                                                                                                    |
-| ------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| POST    | `/api/imports`                                    | Multipart `file`, `accountPublicId`, `mapping` (JSON string) **ou** `importTemplatePublicId`, `paymentMethodPublicId?` (moyen par défaut, du compte cible)                                               |
-| GET     | `/api/imports`                                    | `status`, `accountPublicId`, `page`, `pageSize` (20, max 100) — récents d’abord                                                                                                                          |
-| GET     | `/api/imports/{id}`                               | `Import` (compteurs, analyse)                                                                                                                                                                            |
-| GET     | `/api/imports/{id}/lines`                         | `status`, `q` (≤ 100), `sort` (`lineNumber` · `date` · `amount` · `status`, `-` = desc), 50 / 200                                                                                                        |
-| GET     | `/api/imports/{id}/lines/{lineId}/recurring-dues` | Échéances ouvertes rapprochables (même sens, compte cible), les plus probables d’abord                                                                                                                   |
-| PATCH   | `/api/imports/{id}/lines/{lineId}`                | Champ **absent** = inchangé ; présent (y compris `null`) = appliqué. Aussi `paymentMethodPublicId`, `recurringDue` (`{ recurringPublicId, scheduledAt }` ou `null`), `status`, `reset`                   |
-| PATCH   | `/api/imports/{id}/lines`                         | Action groupée : `validate` · `ignore` · `setCategory` · `setTier` · `setPaymentMethod` ; sélection `linePublicIds` \| `sameLabelAs` \| `status`                                                         |
-| POST    | `/api/imports/{id}/reparse`                       | `{ mapping }` \| `{ importTemplatePublicId }` \| `{}` — **remplace toutes les lignes**. `paymentMethodPublicId` absent = défaut conservé, `null` = retiré                                                |
-| GET     | `/api/imports/{id}/preview`                       | Totaux, solde avant / après, `balanceCheck`                                                                                                                                                              |
-| POST    | `/api/imports/{id}/commit`                        | Body **toujours** JSON : `{}` ou `{ ignoreUnresolved: true }` — tout ou rien. Réponse : `createdTransactions`, `createdTiers`, `createdPaymentMethods`, `detectedRecurrences`, `linkedInternalTransfers` |
-| POST    | `/api/imports/{id}/cancel`                        | `erreur` / `aValider` → `annule`                                                                                                                                                                         |
-| POST    | `/api/imports/{id}/revert`                        | Supprime les TX créées (y compris retouchées)                                                                                                                                                            |
-| DELETE  | `/api/imports/{id}`                               | Refusé si `valide` (revert d’abord)                                                                                                                                                                      |
-| POST    | `/api/imports/{id}/save-as-template`              | `{ name, bankTierPublicId? }`                                                                                                                                                                            |
-| GET     | `/api/import-templates`                           | Perso (actifs **et** inactifs) puis système ; filtre `sourceType` (`csv` · `excel`)                                                                                                                      |
-| GET     | `/api/import-templates/{id}`                      | Détail                                                                                                                                                                                                   |
-| POST    | `/api/import-templates`                           | `{ name, sourceType, mapping, bankTierPublicId?, isActive? }`                                                                                                                                            |
-| PUT     | `/api/import-templates/{id}`                      | **État complet** : le store renvoie le `mapping` existant tel quel                                                                                                                                       |
-| DELETE  | `/api/import-templates/{id}`                      | `204` ; système → `400`                                                                                                                                                                                  |
+| Méthode | Endpoint                                          | Notes                                                                                                                                                                                                                                                                                                             |
+| ------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST    | `/api/imports`                                    | Multipart `file`, `accountPublicId` (facultatif pour un relevé camt), `mapping` (JSON string) **ou** `importTemplatePublicId` (refusés pour un camt), `paymentMethodPublicId?` (moyen par défaut, du compte cible)                                                                                                |
+| GET     | `/api/imports`                                    | `status`, `accountPublicId`, `page`, `pageSize` (20, max 100) — récents d’abord                                                                                                                                                                                                                                   |
+| GET     | `/api/imports/{id}`                               | `Import` (compteurs, analyse)                                                                                                                                                                                                                                                                                     |
+| GET     | `/api/imports/{id}/lines`                         | `status`, `q` (≤ 100), `sort` (`lineNumber` · `date` · `amount` · `status`, `-` = desc), 50 / 200                                                                                                                                                                                                                 |
+| GET     | `/api/imports/{id}/lines/{lineId}/recurring-dues` | Échéances ouvertes rapprochables (même sens, compte cible), les plus probables d’abord                                                                                                                                                                                                                            |
+| PATCH   | `/api/imports/{id}/lines/{lineId}`                | Champ **absent** = inchangé ; présent (y compris `null`) = appliqué. Aussi `paymentMethodPublicId`, `recurringDue` (`{ recurringPublicId, scheduledAt }` ou `null`), `status`, `reset`                                                                                                                            |
+| PATCH   | `/api/imports/{id}/lines`                         | Action groupée : `validate` · `ignore` · `setCategory` · `setTier` · `setPaymentMethod` ; sélection `linePublicIds` \| `sameLabelAs` \| `status`                                                                                                                                                                  |
+| POST    | `/api/imports/{id}/reparse`                       | `{ mapping }` \| `{ importTemplatePublicId }` \| `{}` — **remplace toutes les lignes**. `paymentMethodPublicId` absent = défaut conservé, `null` = retiré                                                                                                                                                         |
+| GET     | `/api/imports/{id}/preview`                       | Totaux, solde avant / après, `balanceCheck` ; relevé camt : `bankClosingDate`, `balanceAtClosing`                                                                                                                                                                                                                 |
+| POST    | `/api/imports/{id}/commit`                        | Body **toujours** JSON : `{}`, `{ ignoreUnresolved?: true, unlockPeriod?: true }` — tout ou rien. Réponse : `createdTransactions`, `createdTiers`, `createdPaymentMethods`, `detectedRecurrences`, `linkedInternalTransfers` ; relevé camt : `balanceSnapshotCreated`, `balanceDifference`, `pointedTransactions` |
+| POST    | `/api/imports/{id}/cancel`                        | `erreur` / `aValider` → `annule`                                                                                                                                                                                                                                                                                  |
+| POST    | `/api/imports/{id}/revert`                        | Supprime les TX créées (y compris retouchées), et le relevé de solde créé par un camt ; `?unlockPeriod=true` dans une période verrouillée                                                                                                                                                                         |
+| DELETE  | `/api/imports/{id}`                               | Refusé si `valide` (revert d’abord)                                                                                                                                                                                                                                                                               |
+| POST    | `/api/imports/{id}/save-as-template`              | `{ name, bankTierPublicId? }`                                                                                                                                                                                                                                                                                     |
+| GET     | `/api/import-templates`                           | Perso (actifs **et** inactifs) puis système ; filtre `sourceType` (`csv` · `excel`)                                                                                                                                                                                                                               |
+| GET     | `/api/import-templates/{id}`                      | Détail                                                                                                                                                                                                                                                                                                            |
+| POST    | `/api/import-templates`                           | `{ name, sourceType, mapping, bankTierPublicId?, isActive? }`                                                                                                                                                                                                                                                     |
+| PUT     | `/api/import-templates/{id}`                      | **État complet** : le store renvoie le `mapping` existant tel quel                                                                                                                                                                                                                                                |
+| DELETE  | `/api/import-templates/{id}`                      | `204` ; système → `400`                                                                                                                                                                                                                                                                                           |
 
 ## Statuts
 
@@ -66,6 +66,17 @@ Enveloppe `{ success, message, result }` sauf `DELETE` (`204`). `400` = message 
 | `annule`   | résultat               | supprimer                                                         |
 
 Lignes : `validee` (écrite au commit) · `aValider` (doute : doublon, catégorie inconnue) · `erreur` (voir `issues`) · `ignoree`. Onglets du hero = `import.counts` (`?status=` dans l’URL).
+
+## Relevé camt (lot 1, 1.2)
+
+- `.xml` ISO 20022 : camt.053 (relevé, avec soldes) ou camt.054 (avis, sans solde). Se lit tel quel : ni mapping, ni modèle, ni écran « Associe tes colonnes ». OFX refusé (décidé le 2026-12-22).
+- **Compte reconnu par son IBAN** : choix prérempli remplacé par « Compte du relevé, reconnu par son IBAN » ; un compte choisi à la main l’emporte. IBAN absent, ou protégé par le Coffre : à choisir soi-même.
+- `analysis.statement` : `{ kind, accountIbanEnding, openingDate, openingBalance, closingDate, closingBalance, balanceSnapshotPublicId }` → `ImportStatementSummary` au-dessus des lignes. Avertissements : autres comptes du fichier, IBAN non vérifié, écritures en attente, relevé incomplet.
+- Écriture groupée : une ligne par détail. Référence bancaire, IBAN et référence QR / SCOR de la contrepartie dans « Valeurs du fichier » de la modale de ligne.
+- `ALREADY_IMPORTED` : écriture déjà importée, ignorée d’office. Même jour et même montant qu’une saisie : « Doublon probable », à trancher.
+- Contrôle du solde **au jour de clôture**, pas au solde d’aujourd’hui.
+- Commit : le solde de clôture devient un relevé de solde du compte, et les opérations du relevé y sont pointées. Le résultat le dit et mène à l’onglet des relevés, où la période se vérifie et se verrouille (`features/accounts/contract.md`).
+- Limite de l’API : un relevé dont **toutes** les lignes sont déjà saisies ne se valide pas ; son solde n’est alors pas gardé.
 
 ## Invariants
 
@@ -82,8 +93,10 @@ Lignes : `validee` (écrite au commit) · `aValider` (doute : doublon, catégori
 - Moyen de paiement : défaut choisi à l’upload (moyens du compte cible) ; valeur du fichier non reconnue → `unmatchedPaymentMethodName`, créée au commit sauf retrait explicite (`PATCH … paymentMethodPublicId: null`). Idem tiers (`unmatchedTierName`).
 - Alias tiers / moyens (`features/aliases`, `AliasManager`, `/api/tiers|payment-methods/{id}/aliases`) : pris en compte à la prochaine analyse. Regex : validation locale permissive (`isPlausibleDotNetRegex`), l’API (.NET) tranche.
 - « Date future » : jugée dans le **fuseau des réglages utilisateur** (`todayYmdInTimeZone`), comme l’API. Montant nul et date de valeur antérieure bloquent le PATCH alors que l’API passerait seulement la ligne en `erreur` : choix d’UX assumé.
-- Revert : confirmation avec le nombre (`counts.validated`), mention des TX retouchées.
-- Upload : `.csv` ≤ 2 Mo, `.xlsx` ≤ 5 Mo, `.xls` / `.xlsm` / OFX / CAMT refusés côté client (`validateImportFile`), revalidés serveur. Comptes proposés : `canWriteTransactions` (owner / editor, actif). Modèles : actifs du `sourceType` du fichier.
+- Revert : confirmation avec le nombre (`counts.validated`), mention des TX retouchées et du relevé de solde retiré.
+- Commit et revert dans une période verrouillée : `409 PERIOD_LOCKED` → confirmation (`usePeriodUnlock`), puis même appel avec `unlockPeriod`.
+- Bilan du commit : `store.commitSummary`, lu par `ImportResultPanel` et vidé à la fermeture de l’import. Il ne passe **pas** par un événement de composant : la revue est démontée dès que le statut change.
+- Upload : `.csv` ≤ 2 Mo, `.xlsx` et camt `.xml` ≤ 5 Mo, `.xls` / `.xlsm` / OFX refusés côté client (`validateImportFile`), revalidés serveur. Comptes proposés : `canWriteTransactions` (owner / editor, actif). Modèles : actifs du `sourceType` du fichier.
 - Données brutes purgées 90 jours après clôture : `original` / `analysis.sample` peuvent être `null` / vides (`normalizeImport`).
 - Expiration 30 jours sans événement : relecture à l’ouverture de l’écran et au `visibilitychange`.
 
@@ -96,7 +109,7 @@ Lignes : `validee` (écrite au commit) · `aValider` (doute : doublon, catégori
 | `accountChanged`                                     | `transactionsImported` / `transactionsReverted` traités comme les `transaction*` (soldes, journal, budgets, objectifs, récurrences) via `isTransactionAccountChange` |
 | `recurringExpenseChanged` / `recurringIncomeChanged` | Poussés à l’importeur au commit **et** au revert pour chaque modèle dont une échéance est réglée / rouverte → `useRecurringPaymentsStore` relit                      |
 
-`accountChanged` n’est envoyé qu’aux **autres** co-détenteurs : après commit / revert, le store rejoue l’événement localement (`notifications.dispatchLocalAccountChanged`) pour la session acteur.
+`accountChanged` n’est envoyé qu’aux **autres** co-détenteurs : après commit / revert, le store rejoue l’événement localement (`notifications.dispatchLocalAccountChanged`) pour la session acteur. Relevé camt : aussi `balanceSnapshotCreated` / `balanceSnapshotDeleted`, ou `reconciliationUpdated` si seules des opérations ont été pointées.
 
 Les transactions créées ont `source: "import"` (pastille « Importée » dans le journal).
 
@@ -112,3 +125,5 @@ Les transactions créées ont `source: "import"` (pastille « Importée » dans 
 - `__tests__/format.test.ts` — contrôle fichier, tri, statuts
 - `__tests__/paths.test.ts`
 - `stores/__tests__/imports-store.test.ts` — ouverture, correction, commit / revert (rejeu `accountChanged`), écho SignalR
+- `__tests__/camt-screens.test.ts` — relevé camt du fichier au résultat, période verrouillée (démo à la place de l’API)
+- `features/demo/imports/__tests__/camt.test.ts` — lecture d’un camt en démo, mêmes règles que l’API

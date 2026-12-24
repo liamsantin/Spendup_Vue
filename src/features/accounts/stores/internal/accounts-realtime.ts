@@ -28,6 +28,7 @@ export function createAccountsRealtime(state: AccountsState, deps: RealtimeDeps)
         accounts,
         selectedAccount,
         shares,
+        balanceSnapshots,
         sharesByAccountId,
         cache,
         initialized,
@@ -55,6 +56,8 @@ export function createAccountsRealtime(state: AccountsState, deps: RealtimeDeps)
         const selected = selectedAccount.value?.publicId;
         if (selected && ids.includes(selected)) {
             void loadAccountDetail(selected, true).catch(() => undefined);
+            // Une opération écrite dans une période verrouillée en retire le verrou, sans autre événement.
+            if (balanceSnapshots.value.length) void loadBalanceSnapshots(selected, true).catch(() => undefined);
         }
     }
 
@@ -276,7 +279,12 @@ export function createAccountsRealtime(state: AccountsState, deps: RealtimeDeps)
             return;
         }
 
-        if (change === 'balanceSnapshotCreated' || change === 'balanceSnapshotUpdated' || change === 'balanceSnapshotDeleted') {
+        if (
+            change === 'balanceSnapshotCreated' ||
+            change === 'balanceSnapshotUpdated' ||
+            change === 'balanceSnapshotDeleted' ||
+            change === 'reconciliationUpdated'
+        ) {
             // Co-détenteur (sauf acteur) : invalider le cache relevés même si la modale est fermée.
             cache.invalidate(`snapshots:${id}`);
             if (selectedAccount.value?.publicId === id) {

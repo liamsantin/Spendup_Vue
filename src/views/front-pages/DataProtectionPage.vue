@@ -113,6 +113,11 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">Dettes, prêts entre particuliers et dépenses partagées</li>
                         <li class="mb-2">Tiers que vous enregistrez, avec leurs coordonnées</li>
                         <li class="mb-2">Documents PDF, photos de justificatifs et relevés que vous importez</li>
+                        <li class="mb-2">
+                            D’un relevé bancaire importé : la référence que votre banque donne à chaque opération, pour ne pas la compter
+                            deux fois, et l’IBAN de la personne ou de l’entreprise payée, dans la fiche du tiers créé à cette occasion
+                            (jamais si vous utilisez le Coffre)
+                        </li>
                     </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-6">
                         Une photo de justificatif est réduite sur votre appareil avant l’envoi, ce qui retire ses métadonnées, position GPS

@@ -196,6 +196,12 @@ const showLegalNotice = isLegalNoticePageEnabled();
                         données, pertes financières ou interruptions d’activité résultant de l’utilisation du service, ni des décisions
                         prises sur la base des informations qui y figurent.
                     </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        Vos montants dans une autre devise sont convertis avec les cours de référence de la Banque centrale européenne
+                        (BCE), qu’elle publie gratuitement sur
+                        <a href="https://www.ecb.europa.eu" target="_blank" rel="noopener noreferrer">ecb.europa.eu</a>. Ces cours sont
+                        indicatifs : ce ne sont ni ceux de votre banque, ni ceux de l’administration fiscale.
+                    </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Cette limitation ne s’applique pas aux dommages causés intentionnellement ou par une faute grave de l’éditeur (art.
                         100 du Code des obligations).

@@ -3,9 +3,11 @@ import {
     buildImportLineSort,
     canDeleteImport,
     canRevertImport,
+    canSaveImportAsTemplate,
     countEntitiesToCreate,
     importLineDoubt,
     importLineSortParts,
+    isAlreadyImported,
     normalizeImport,
     normalizeMatchValue,
     parseImportLineSort,
@@ -13,7 +15,7 @@ import {
     unresolvedLineCount,
     validateImportFile
 } from '@/features/imports/format';
-import { IMPORT_CSV_MAX_BYTES, IMPORT_XLSX_MAX_BYTES, type Import } from '@/features/imports/types';
+import { IMPORT_CSV_MAX_BYTES, IMPORT_XLSX_MAX_BYTES, IMPORT_XML_MAX_BYTES, type Import } from '@/features/imports/types';
 
 describe('imports format', () => {
     it('contrôle extension et taille par format', () => {
@@ -28,12 +30,26 @@ describe('imports format', () => {
             sourceType: 'excel'
         });
         expect(validateImportFile({ name: 'releve.xlsx', size: IMPORT_XLSX_MAX_BYTES + 1 })).toMatchObject({ ok: false, code: 'tooLarge' });
+        expect(validateImportFile({ name: 'releve.XML', size: IMPORT_CSV_MAX_BYTES + 1 })).toMatchObject({ ok: true, sourceType: 'camt' });
+        expect(validateImportFile({ name: 'releve.xml', size: IMPORT_XML_MAX_BYTES + 1 })).toMatchObject({ ok: false, code: 'tooLarge' });
     });
 
-    it('refuse un classeur en démo, qui ne lit que le CSV', () => {
-        expect(validateImportFile({ name: 'releve.xlsx', size: 10 }, { csvOnly: true })).toEqual({ ok: false, code: 'demoCsvOnly' });
-        expect(validateImportFile({ name: 'releve.csv', size: 10 }, { csvOnly: true })).toMatchObject({ ok: true, sourceType: 'csv' });
-        expect(validateImportFile({ name: 'releve.ofx', size: 10 }, { csvOnly: true })).toEqual({ ok: false, code: 'unsupported' });
+    it('refuse un classeur en démo, qui lit le CSV et le camt', () => {
+        expect(validateImportFile({ name: 'releve.xlsx', size: 10 }, { noExcel: true })).toEqual({ ok: false, code: 'demoNoExcel' });
+        expect(validateImportFile({ name: 'releve.csv', size: 10 }, { noExcel: true })).toMatchObject({ ok: true, sourceType: 'csv' });
+        expect(validateImportFile({ name: 'releve.xml', size: 10 }, { noExcel: true })).toMatchObject({ ok: true, sourceType: 'camt' });
+        expect(validateImportFile({ name: 'releve.ofx', size: 10 }, { noExcel: true })).toEqual({ ok: false, code: 'unsupported' });
+    });
+
+    it('un relevé camt n’a pas de modèle à enregistrer', () => {
+        expect(canSaveImportAsTemplate({ status: 'valide', sourceType: 'csv' })).toBe(true);
+        expect(canSaveImportAsTemplate({ status: 'erreur', sourceType: 'csv' })).toBe(false);
+        expect(canSaveImportAsTemplate({ status: 'valide', sourceType: 'camt' })).toBe(false);
+    });
+
+    it('reconnaît une écriture déjà importée', () => {
+        expect(isAlreadyImported({ issues: [{ code: 'ALREADY_IMPORTED', field: null, message: '' }] })).toBe(true);
+        expect(isAlreadyImported({ issues: [{ code: 'AUTO_IGNORED', field: null, message: '' }] })).toBe(false);
     });
 
     it('lit et construit le tri API', () => {
@@ -74,6 +90,7 @@ describe('imports format', () => {
         const normalized = normalizeImport(raw);
         expect(normalized.analysis.sample).toEqual([]);
         expect(normalized.analysis.columns).toEqual([]);
+        expect(normalized.analysis.statement).toBeNull();
         expect(normalized.counts.total).toBe(0);
     });
 });

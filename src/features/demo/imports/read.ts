@@ -6,7 +6,8 @@
  * (`Application/Imports`) ; `__tests__/fixtures/parsing-cases.json`, partagé avec les tests de
  * l'API, vérifie que les deux lecteurs donnent le même résultat.
  */
-import type { ImportMapping } from '@/features/imports/types';
+import { IMPORT_XML_MAX_BYTES, type ImportMapping } from '@/features/imports/types';
+import { looksLikeCamt } from '@/features/demo/imports/camt';
 import { readCsv, refuse, type ImportTable } from '@/features/demo/imports/csv';
 import { interpret, type ImportInterpretation, type ImportMappingSpec } from '@/features/demo/imports/interpreter';
 import { retainedMapping, toMappingSpec } from '@/features/demo/imports/mapping';
@@ -33,10 +34,10 @@ function extensionOf(fileName: string | null | undefined): string {
 }
 
 /**
- * Refuse ce que la démo ne lit pas. Mêmes messages que l'API pour les formats qu'elle refuse aussi ;
+ * Format du fichier, ou refus de ce que la démo ne lit pas. Mêmes messages que l'API pour les formats qu'elle refuse aussi ;
  * la démo refuse en plus les classeurs Excel, que seule l'application complète sait lire.
  */
-export function ensureCsvSource(bytes: Uint8Array, fileName: string | null | undefined): void {
+export function demoSourceType(bytes: Uint8Array, fileName: string | null | undefined): 'csv' | 'camt' {
     const extension = extensionOf(fileName);
     if (extension === '.xlsm' || extension === '.xltm') {
         refuse('Les classeurs contenant des macros (.xlsm) sont refusés : enregistrez-le en .xlsx.');
@@ -47,15 +48,19 @@ export function ensureCsvSource(bytes: Uint8Array, fileName: string | null | und
         refuse("L'ancien format Excel (.xls) n'est pas supporté : enregistrez le fichier en .xlsx ou .csv.");
     }
     if (isZip || extension === '.xlsx') {
-        refuse('La démo lit les relevés au format CSV : exportez votre relevé en .csv depuis votre e-banking.');
+        refuse('La démo ne lit pas les classeurs Excel : exportez votre relevé en .csv ou en camt (.xml) depuis votre e-banking.');
     }
-    if (!['', '.csv', '.txt', '.tsv', '.tab'].includes(extension)) {
-        refuse('Format non supporté : importez un fichier .csv ou .xlsx.');
+    const isCamt = looksLikeCamt(bytes, extension);
+    if (!isCamt && !['', '.csv', '.txt', '.tsv', '.tab'].includes(extension)) {
+        refuse('Format non supporté : importez un fichier .csv, .xlsx ou .xml (relevé camt.053 ou camt.054).');
     }
     if (bytes.length === 0) refuse('Le fichier est vide.');
-    if (bytes.length > MAX_CSV_BYTES) {
-        refuse(`Le fichier dépasse la taille maximale autorisée (${MAX_CSV_BYTES / (1024 * 1024)} Mo pour un CSV).`);
+    const max = isCamt ? IMPORT_XML_MAX_BYTES : MAX_CSV_BYTES;
+    if (bytes.length > max) {
+        const kind = isCamt ? 'relevé camt' : 'CSV';
+        refuse(`Le fichier dépasse la taille maximale autorisée (${max / (1024 * 1024)} Mo pour un ${kind}).`);
     }
+    return isCamt ? 'camt' : 'csv';
 }
 
 /**
@@ -73,6 +78,6 @@ export function readStatement(bytes: Uint8Array, mapping: ImportMapping | null |
 /** Lit le fichier choisi par le visiteur. Le contenu reste dans la mémoire de l'onglet. */
 export async function readStatementFile(file: File, mapping: ImportMapping | null | undefined): Promise<StatementReading> {
     const bytes = new Uint8Array(await file.arrayBuffer());
-    ensureCsvSource(bytes, file.name);
+    demoSourceType(bytes, file.name);
     return readStatement(bytes, mapping);
 }

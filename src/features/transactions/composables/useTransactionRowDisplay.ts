@@ -1,12 +1,14 @@
 import { computed, type Component, type Ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAuthStore } from '@/features/auth';
-import { sensitiveAmountsHidden } from '@/features/accounts/format';
+import { formatAccountBalance, sensitiveAmountsHidden } from '@/features/accounts/format';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
+import type { Currency } from '@/features/accounts/types';
 import { resolveCategoryIcon } from '@/features/categories/icons';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import {
+    displayCurrency,
     formatSignedAmountDelta,
     movementForAccount,
     recurrenceAmountVariance,
@@ -37,6 +39,24 @@ export function signedTransactionAmount(transaction: Transaction, statementAccou
     if (transaction.type === 'revenu') return Math.abs(amount);
     if (transaction.type === 'depense') return -Math.abs(amount);
     return null;
+}
+
+/**
+ * Totaux signés d'une liste, un par devise : des montants de devises différentes ne s'additionnent pas. Vide si aucun
+ * montant n'est lisible.
+ */
+export function signedTotalsByCurrency(
+    transactions: readonly Transaction[],
+    statementAccountPublicId?: string | null
+): [currency: string, total: number][] {
+    const totals = new Map<string, number>();
+    for (const transaction of transactions) {
+        const signed = signedTransactionAmount(transaction, statementAccountPublicId);
+        if (signed == null) continue;
+        const currency = displayCurrency(transaction, statementAccountPublicId);
+        totals.set(currency, (totals.get(currency) ?? 0) + signed);
+    }
+    return [...totals];
 }
 
 /** Préfixe de signe d’un montant signé : « + » bleu, « − » noir, rien pour zéro / neutre. */
@@ -93,7 +113,7 @@ export function useTransactionRowDisplay(transaction: Ref<Transaction>, statemen
 
     /** Montant absolu formaté (le signe est porté par `amountSign`). */
     const amountDisplay = computed(() => {
-        const currency = transaction.value.currency;
+        const currency = displayCurrency(transaction.value, statementAccountPublicId.value);
         if (hidden.value) return resolveTransactionAmountDisplay(null, currency, locale.value);
         const raw = signedAmount.value ?? transaction.value.amount ?? 0;
         return resolveTransactionAmountDisplay(Math.abs(raw), currency, locale.value);
@@ -150,6 +170,28 @@ export function useTransactionRowDisplay(transaction: Ref<Transaction>, statemen
         return accountName(sourceAccountPublicId(transaction.value));
     });
 
+    /**
+     * Autre montant d'un transfert entre devises (« reçu 107.45 EUR », ou « débité 105.00 CHF » sur le relevé du compte
+     * crédité), puis les frais. `null` sans change ou si un montant est masqué.
+     */
+    const exchangeLine = computed(() => {
+        const { exchange, amount, currency } = transaction.value;
+        if (!exchange || amount == null || exchange.counterpartyAmount == null) return null;
+        const money = (value: number, code: string) => formatAccountBalance(value, code as Currency, locale.value);
+        const parts = [
+            statementMovement.value?.sens === 'credit'
+                ? t('transactionsPage.list.exchangeDebited', { amount: money(amount, currency) })
+                : t('transactionsPage.list.exchangeReceived', {
+                      amount: money(exchange.counterpartyAmount, exchange.counterpartyCurrency)
+                  })
+        ];
+        if (exchange.feeAmount) parts.push(t('transactionsPage.list.exchangeFee', { amount: money(exchange.feeAmount, currency) }));
+        return parts.join(' · ');
+    });
+
+    /** Relevé de compte : opération déjà vue sur un relevé de la banque. */
+    const isPointed = computed(() => !!statementMovement.value?.pointed);
+
     const isMine = computed(() => {
         const mine = auth.user?.userPublicId;
         return !!mine && transaction.value.createdByUserPublicId === mine;
@@ -189,6 +231,8 @@ export function useTransactionRowDisplay(transaction: Ref<Transaction>, statemen
         plannedAmountLabel,
         deltaAmountLabel,
         accountLine,
+        exchangeLine,
+        isPointed,
         isMine,
         authorLabel,
         categoryLabel,

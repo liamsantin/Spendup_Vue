@@ -8,9 +8,11 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { parseAccountAmount, snapshotAtForUpdate, snapshotIsoToYmd, ymdToSnapshotIso } from '@/features/accounts/format';
+import { usePeriodUnlock } from '@/features/accounts/composables/usePeriodUnlock';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import type { AccountBalanceSnapshot, CreateBalanceSnapshotPayload, UpdateBalanceSnapshotPayload } from '@/features/accounts/types';
 import AccountSnapshotForm from '@/features/accounts/components/forms/AccountSnapshotForm.vue';
+import PeriodUnlockModal from '@/features/accounts/components/modals/PeriodUnlockModal.vue';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { todayInTimeZone } from '@/utils/helpers/today';
 
@@ -29,6 +31,7 @@ const { t } = useI18n();
 const settings = useUserSettingsStore();
 const { smAndDown } = useBreakpoints();
 const store = useAccountsStore();
+const periodUnlock = usePeriodUnlock();
 
 const open = computed({
     get: () => props.modelValue,
@@ -97,18 +100,18 @@ async function submit() {
     }
     const note = form.value.note.trim() || null;
     try {
-        if (isEdit.value && editSnapshot.value) {
+        const edited = isEdit.value ? editSnapshot.value : null;
+        if (edited) {
             const payload: UpdateBalanceSnapshotPayload = {
                 balance,
-                snapshotAt: snapshotAtForUpdate(
-                    form.value.snapshotAt,
-                    editSnapshot.value.snapshotAt,
-                    new Date(),
-                    settings.current.timezone
-                ),
+                snapshotAt: snapshotAtForUpdate(form.value.snapshotAt, edited.snapshotAt, new Date(), settings.current.timezone),
                 note
             };
-            await store.updateBalanceSnapshot(props.accountPublicId, editSnapshot.value.publicId, payload);
+            const saved = await periodUnlock.run((unlockPeriod) =>
+                store.updateBalanceSnapshot(props.accountPublicId, edited.publicId, unlockPeriod ? { ...payload, unlockPeriod } : payload)
+            );
+            // Verrou gardé : rien n'est écrit, la saisie reste à l'écran.
+            if (!saved) return;
         } else {
             const payload: CreateBalanceSnapshotPayload = {
                 balance,
@@ -179,4 +182,6 @@ async function restoreThenContinue() {
             </button>
         </template>
     </AppModalBase>
+
+    <PeriodUnlockModal :unlock="periodUnlock" />
 </template>

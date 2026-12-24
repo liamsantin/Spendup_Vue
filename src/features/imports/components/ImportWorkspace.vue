@@ -16,9 +16,16 @@ import ImportTemplateFormModal from '@/features/imports/components/modals/Import
 import ImportMappingPanel from '@/features/imports/components/workspace/ImportMappingPanel.vue';
 import ImportResultPanel from '@/features/imports/components/workspace/ImportResultPanel.vue';
 import ImportReviewPanel from '@/features/imports/components/workspace/ImportReviewPanel.vue';
-import { canCancelImport, canReviewImport, formatImportTimestamp, importTemplateLabel, isImportOpen } from '@/features/imports/format';
+import {
+    canCancelImport,
+    canReviewImport,
+    canSaveImportAsTemplate,
+    formatImportTimestamp,
+    importTemplateLabel,
+    isImportOpen
+} from '@/features/imports/format';
 import { useImportsStore } from '@/features/imports/stores/imports-store';
-import type { Import, ImportCommitSummary } from '@/features/imports/types';
+import type { Import } from '@/features/imports/types';
 
 const props = defineProps<{
     item: Import;
@@ -35,7 +42,6 @@ const store = useImportsStore();
 const paymentMethodsStore = usePaymentMethodsStore();
 
 const remapping = ref(false);
-const justCommitted = ref<ImportCommitSummary | null>(null);
 const cancelOpen = ref(false);
 const deleteOpen = ref(false);
 const templateOpen = ref(false);
@@ -46,7 +52,6 @@ watch(
     () => [props.item.publicId, props.item.status] as const,
     ([id, status], previous) => {
         if (!previous || previous[0] !== id || !canReviewImport({ status })) remapping.value = false;
-        if (previous && previous[0] !== id) justCommitted.value = null;
     }
 );
 
@@ -115,10 +120,6 @@ async function confirmDelete() {
         deleteOpen.value = false;
     }
 }
-
-function onCommitted(summary: ImportCommitSummary) {
-    justCommitted.value = summary;
-}
 </script>
 
 <template>
@@ -130,7 +131,7 @@ function onCommitted(summary: ImportCommitSummary) {
             </div>
             <div v-if="isImportOpen(item)" class="import-workspace__actions">
                 <button
-                    v-if="item.status === 'aValider'"
+                    v-if="canSaveImportAsTemplate(item)"
                     type="button"
                     class="su-btn su-btn--ghost"
                     :disabled="store.acting"
@@ -176,14 +177,8 @@ function onCommitted(summary: ImportCommitSummary) {
             @close="remapping = false"
             @done="remapping = false"
         />
-        <ImportReviewPanel
-            v-else-if="panel === 'review'"
-            :key="`review-${item.publicId}`"
-            :item="item"
-            @remap="remapping = true"
-            @committed="onCommitted"
-        />
-        <ImportResultPanel v-else :item="item" :summary="justCommitted" @deleted="emit('deleted')" />
+        <ImportReviewPanel v-else-if="panel === 'review'" :key="`review-${item.publicId}`" :item="item" @remap="remapping = true" />
+        <ImportResultPanel v-else :item="item" :summary="store.commitSummary" @deleted="emit('deleted')" />
 
         <AppConfirmationModal
             v-model="cancelOpen"

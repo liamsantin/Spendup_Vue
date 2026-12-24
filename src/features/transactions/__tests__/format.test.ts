@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+    displayCurrency,
     formatOperationDate,
     involvedAccountPublicIds,
     isOperationDateInFutureUtc,
     isValidYmd,
+    movementCurrency,
     movementForAccount,
     recurrenceAmountVariance,
     formatSignedAmountDelta,
@@ -78,6 +80,34 @@ describe('transactions format', () => {
         expect(sourceAccountPublicId(transfer)).toBe('acc-src');
         expect(targetAccountPublicId(transfer)).toBe('acc-dst');
         expect(involvedAccountPublicIds(transfer)).toEqual(['acc-src', 'acc-dst']);
+    });
+
+    it('donne la devise de chaque jambe d’un transfert entre devises', () => {
+        const transfer = tx({
+            type: 'transfert',
+            amount: 105,
+            exchange: { counterpartyAmount: 107.45, counterpartyCurrency: 'EUR', feeAmount: 5, rate: 1.0745 },
+            movements: [
+                { accountPublicId: 'acc-src', amount: 105, sens: 'debit' },
+                { accountPublicId: 'acc-dst', amount: 107.45, sens: 'credit' }
+            ]
+        });
+        expect(transfer.movements.map((movement) => movementCurrency(transfer, movement))).toEqual(['CHF', 'EUR']);
+        expect(displayCurrency(transfer)).toBe('CHF');
+        expect(displayCurrency(transfer, 'acc-src')).toBe('CHF');
+        expect(displayCurrency(transfer, 'acc-dst')).toBe('EUR');
+        expect(displayCurrency(tx(), 'acc-1')).toBe('CHF');
+    });
+
+    it('ne prend pas le compte crédité pour la source quand l’autre jambe a disparu', () => {
+        const orphan = tx({ type: 'transfert', movements: [{ accountPublicId: 'acc-dst', amount: 10, sens: 'credit' }] });
+        expect(sourceAccountPublicId(orphan)).toBeNull();
+        expect(targetAccountPublicId(orphan)).toBe('acc-dst');
+    });
+
+    it('garde l’origine « import » et un change absent à null', () => {
+        expect(normalizeTransaction(tx({ source: 'import' })).source).toBe('import');
+        expect(normalizeTransaction(tx()).exchange).toBeNull();
     });
 
     it('affiche un placeholder si le montant est masqué', () => {

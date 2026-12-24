@@ -20,6 +20,7 @@ import { parseAccountAmount } from '@/features/accounts/format';
 import CategoryFormModal from '@/features/categories/components/modals/CategoryFormModal.vue';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import type { Category } from '@/features/categories/types';
+import { formatIban } from '@/features/ocr/parse/iban';
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
 import TierPicker from '@/features/tiers/components/forms/TierPicker.vue';
 import { formatOperationDate } from '@/features/transactions/format';
@@ -239,6 +240,15 @@ const primaryAction = computed<'save' | 'validate'>(() => {
 });
 
 const original = computed(() => (live.value?.isEdited ? live.value.original : null));
+
+/** Relevé camt : ce que la banque dit du paiement et que la ligne n’affiche pas ailleurs. */
+const bankDetails = computed(() => {
+    const { counterpartyIban, paymentReference } = live.value?.original ?? {};
+    return [
+        { label: t('importsPage.fields.counterpartyIban'), value: counterpartyIban && formatIban(counterpartyIban) },
+        { label: t('importsPage.fields.paymentReference'), value: paymentReference }
+    ].filter((detail) => detail.value);
+});
 
 function resetForm() {
     const item = live.value;
@@ -534,26 +544,32 @@ const categoryDefaultType = computed(() => ((formAmount.value ?? 0) >= 0 ? 'reve
                     :label="t('importsPage.lines.edit.applySameLabel', { label: live.label })"
                 />
 
-                <div v-if="original" class="import-line-edit__original">
+                <div v-if="original || bankDetails.length" class="import-line-edit__original">
                     <p class="import-line-edit__original-title">{{ t('importsPage.lines.edit.original') }}</p>
                     <dl>
-                        <dt>{{ t('importsPage.fields.operationDate') }}</dt>
-                        <dd>{{ original.operationDate ? formatOperationDate(original.operationDate, locale) : '—' }}</dd>
-                        <dt>{{ t('importsPage.fields.label') }}</dt>
-                        <dd>{{ original.label || '—' }}</dd>
-                        <dt>{{ t('importsPage.fields.amount') }}</dt>
-                        <dd>{{ formatImportAmount(original.amount, original.currency || currency, locale) }}</dd>
-                        <template v-if="original.categoryName">
-                            <dt>{{ t('importsPage.fields.category') }}</dt>
-                            <dd>{{ original.categoryName }}</dd>
+                        <template v-if="original">
+                            <dt>{{ t('importsPage.fields.operationDate') }}</dt>
+                            <dd>{{ original.operationDate ? formatOperationDate(original.operationDate, locale) : '—' }}</dd>
+                            <dt>{{ t('importsPage.fields.label') }}</dt>
+                            <dd>{{ original.label || '—' }}</dd>
+                            <dt>{{ t('importsPage.fields.amount') }}</dt>
+                            <dd>{{ formatImportAmount(original.amount, original.currency || currency, locale) }}</dd>
+                            <template v-if="original.categoryName">
+                                <dt>{{ t('importsPage.fields.category') }}</dt>
+                                <dd>{{ original.categoryName }}</dd>
+                            </template>
+                            <template v-if="original.tierName">
+                                <dt>{{ t('importsPage.fields.tier') }}</dt>
+                                <dd>{{ original.tierName }}</dd>
+                            </template>
+                            <template v-if="original.paymentMethodName">
+                                <dt>{{ t('importsPage.fields.paymentMethod') }}</dt>
+                                <dd>{{ original.paymentMethodName }}</dd>
+                            </template>
                         </template>
-                        <template v-if="original.tierName">
-                            <dt>{{ t('importsPage.fields.tier') }}</dt>
-                            <dd>{{ original.tierName }}</dd>
-                        </template>
-                        <template v-if="original.paymentMethodName">
-                            <dt>{{ t('importsPage.fields.paymentMethod') }}</dt>
-                            <dd>{{ original.paymentMethodName }}</dd>
+                        <template v-for="detail in bankDetails" :key="detail.label">
+                            <dt>{{ detail.label }}</dt>
+                            <dd>{{ detail.value }}</dd>
                         </template>
                     </dl>
                 </div>

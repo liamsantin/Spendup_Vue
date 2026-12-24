@@ -29,6 +29,13 @@ export type OtherCurrencyFlows = {
     plannedExpense: number;
 };
 
+/** Devise convertie au cours du jour de chaque opération : **déjà comprise** dans les totaux, jamais à ajouter. */
+export type ConvertedCurrencyFlows = {
+    original: OtherCurrencyFlows;
+    /** Mêmes montants dans la devise du résumé. */
+    converted: OtherCurrencyFlows;
+};
+
 /** Périmètre de `GET /api/insights/month`. Absent = `visible`. */
 export type MonthScope = 'visible' | 'personnel' | 'foyer';
 
@@ -44,6 +51,8 @@ export type MonthInsights = {
     planned: MonthFlows;
     total: MonthFlows;
     savingsTransfers: number;
+    convertedCurrencies: ConvertedCurrencyFlows[];
+    /** Devises sans aucun cours connu : dans aucun total. */
     otherCurrencies: OtherCurrencyFlows[];
     hiddenCount: number;
     /** Sorties constatées par catégorie, de la plus grosse à la plus petite ; `null` = sans catégorie. */

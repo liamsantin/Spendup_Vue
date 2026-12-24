@@ -5,6 +5,14 @@ export type BudgetCurrency = 'CHF' | 'EUR' | 'USD' | 'GBP';
 /** Report d'une période sur la suivante (lot 3d) : aucun, reste positif seulement, reste et dépassement. */
 export type BudgetRollover = 'aucun' | 'reliquat' | 'integral';
 
+/** Dépenses de la période dans une autre devise. */
+export type BudgetOtherCurrency = {
+    currency: string;
+    amount: number;
+    /** Converti au cours du jour de chaque dépense, déjà dans `spentAmount` ; `null` = aucun cours connu, non compté. */
+    convertedAmount: number | null;
+};
+
 export type Budget = {
     publicId: string;
     name: string;
@@ -33,6 +41,7 @@ export type Budget = {
     availableAmount?: number;
     /** Début de la période à partir de laquelle le report se cumule. */
     rolloverSince?: string | null;
+    otherCurrencies?: BudgetOtherCurrency[] | null;
 };
 
 export type BudgetList = {

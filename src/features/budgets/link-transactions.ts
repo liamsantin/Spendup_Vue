@@ -26,16 +26,15 @@ export function isTransactionInBudgetWindow(
 
 /**
  * Dépense comptée dans l'enveloppe, comme côté API : une jambe de virement interne n'est pas une dépense ; une dépense
- * ventilée y compte dès qu'une de ses parts est dans les catégories du budget.
+ * ventilée y compte dès qu'une de ses parts est dans les catégories du budget. Une autre devise y est convertie.
  */
 export function isTransactionCountedInBudget(
-    transaction: Pick<Transaction, 'type' | 'operationDate' | 'categoryPublicId' | 'currency' | 'internalTransferPublicId' | 'splits'>,
-    budget: Pick<Budget, 'periodStart' | 'periodEnd' | 'currency' | 'categoryPublicId'>,
+    transaction: Pick<Transaction, 'type' | 'operationDate' | 'categoryPublicId' | 'internalTransferPublicId' | 'splits'>,
+    budget: Pick<Budget, 'periodStart' | 'periodEnd' | 'categoryPublicId'>,
     linkedCategoryIds: Set<string> | null
 ): boolean {
     if (transaction.type !== 'depense') return false;
     if (isInternalTransferLeg(transaction)) return false;
-    if (transaction.currency !== budget.currency) return false;
     if (!isTransactionInBudgetWindow(transaction, budget)) return false;
     if (!linkedCategoryIds) return true;
     if (transaction.splits?.length) return transaction.splits.some((part) => linkedCategoryIds.has(part.categoryPublicId));
@@ -44,7 +43,7 @@ export function isTransactionCountedInBudget(
 
 export function isTransactionLinkableToBudget(
     transaction: Transaction,
-    budget: Pick<Budget, 'periodStart' | 'periodEnd' | 'currency' | 'categoryPublicId'>,
+    budget: Pick<Budget, 'periodStart' | 'periodEnd' | 'categoryPublicId'>,
     linkedCategoryIds: Set<string> | null,
     accounts: readonly Pick<Account, 'publicId' | 'myRole' | 'isActive'>[]
 ): boolean {
@@ -54,14 +53,13 @@ export function isTransactionLinkableToBudget(
     if (isTransactionCountedInBudget(transaction, budget, linkedCategoryIds)) return false;
     if (transaction.type !== 'depense') return false;
     if (isInternalTransferLeg(transaction)) return false;
-    if (transaction.currency !== budget.currency) return false;
     return isTransactionInBudgetWindow(transaction, budget);
 }
 
 /** Dépense déjà dans l’enveloppe, que l’on peut retirer en vidant sa catégorie (pas une dépense ventilée : ses autres parts seraient perdues). */
 export function isTransactionUnlinkableFromBudget(
     transaction: Transaction,
-    budget: Pick<Budget, 'periodStart' | 'periodEnd' | 'currency' | 'categoryPublicId'>,
+    budget: Pick<Budget, 'periodStart' | 'periodEnd' | 'categoryPublicId'>,
     linkedCategoryIds: Set<string> | null,
     accounts: readonly Pick<Account, 'publicId' | 'myRole' | 'isActive'>[]
 ): boolean {

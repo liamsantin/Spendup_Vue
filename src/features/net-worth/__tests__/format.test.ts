@@ -58,6 +58,24 @@ describe('normalizeOverview / normalizeSnapshotsResult', () => {
         expect(result.friendsBalance).toEqual({ receivable: 0, payable: 0 });
     });
 
+    it('garde les devises converties, avec leur cours et sa source', () => {
+        const euro = {
+            currency: 'EUR',
+            accountsCount: 1,
+            assetsCount: 0,
+            liabilitiesCount: 0,
+            amount: 412.5,
+            convertedAmount: 383.63,
+            rate: 0.93,
+            rateDate: '2026-10-27',
+            source: 'ecb' as const
+        };
+        // sans cours lisible, la ligne est écartée plutôt que d'afficher un taux nul
+        const result = normalizeOverview({ converted: [euro, { ...euro, currency: 'USD', rate: 0 }] });
+        expect(result.converted).toEqual([euro]);
+        expect(normalizeOverview({}).converted).toEqual([]);
+    });
+
     it('accepte un tableau nu ou { items } et trie du plus ancien au plus récent', () => {
         const items = [snapshot('2026-10-01', 2), snapshot('2026-08-01', 1)];
         expect(normalizeSnapshotsResult(items).map((s) => s.periode)).toEqual(['2026-08-01', '2026-10-01']);

@@ -1,6 +1,14 @@
 import { accountsApi } from '@/features/accounts/api';
+import { isPeriodLocked } from '@/features/accounts/period-lock';
 import { canWriteBalanceSnapshots } from '@/features/accounts/rights';
-import type { AccountBalanceSnapshot, CreateBalanceSnapshotPayload, UpdateBalanceSnapshotPayload } from '@/features/accounts/types';
+import type {
+    AccountBalanceSnapshot,
+    CreateBalanceSnapshotPayload,
+    PointTransactionsPayload,
+    Reconciliation,
+    ReconciliationSummary,
+    UpdateBalanceSnapshotPayload
+} from '@/features/accounts/types';
 import { AppError } from '@/utils/errors/app-error';
 import { nextPageFromLoaded } from '@/utils/helpers/paging';
 import {
@@ -10,6 +18,9 @@ import {
     SNAPSHOT_NOT_FOUND_MESSAGE
 } from '@/features/accounts/stores/internal/accounts-authz';
 import type { AccountsState } from '@/features/accounts/stores/internal/accounts-state';
+
+/** Opérations lues par page à l'écran de pointage : un mois ordinaire tient dans la première. */
+const RECONCILIATION_PAGE_SIZE = 100;
 
 /** Ordre UI / chip écart : plus récent `snapshotAt` d’abord, puis `createdAt`. */
 function sortSnapshotsDesc(items: AccountBalanceSnapshot[]): AccountBalanceSnapshot[] {
@@ -229,7 +240,7 @@ export function createAccountsSnapshots(state: AccountsState) {
      * Corrige un relevé manuel (solde, date, note). Ne change pas `currentBalance`.
      * @param accountPublicId Identifiant public du compte.
      * @param snapshotPublicId Identifiant public du relevé.
-     * @param payload PUT complet (note vide → `null`).
+     * @param payload PUT complet (note vide → `null`). `unlockPeriod` confirme le retrait d'un verrou.
      * @returns Le relevé mis à jour.
      */
     async function updateBalanceSnapshot(accountPublicId: string, snapshotPublicId: string, payload: UpdateBalanceSnapshotPayload) {
@@ -246,6 +257,7 @@ export function createAccountsSnapshots(state: AccountsState) {
                 totalCount: prev?.totalCount ?? without.length + 1
             });
             bumpSnapshotsData(accountPublicId);
+            if (payload.unlockPeriod) await reloadLocks(accountPublicId);
             return snapshot;
         } catch (e: unknown) {
             const err = AppError.fromUnknown(e);
@@ -253,7 +265,8 @@ export function createAccountsSnapshots(state: AccountsState) {
                 removeSnapshotLocal(accountPublicId, snapshotPublicId);
                 bumpSnapshotsData(accountPublicId);
                 error.value = SNAPSHOT_NOT_FOUND_MESSAGE;
-            } else {
+            } else if (!isPeriodLocked(err)) {
+                // période verrouillée : l'écran demande confirmation, ce n'est pas une erreur à afficher
                 error.value = err.message;
             }
             throw err;
@@ -266,22 +279,58 @@ export function createAccountsSnapshots(state: AccountsState) {
      * Supprime un snapshot de solde.
      * @param accountPublicId Identifiant public du compte.
      * @param snapshotPublicId Identifiant public du snapshot à supprimer.
+     * @param unlockPeriod Confirme le retrait du verrou des périodes que ce relevé ferme ou ouvre.
      */
-    async function deleteBalanceSnapshot(accountPublicId: string, snapshotPublicId: string) {
+    async function deleteBalanceSnapshot(accountPublicId: string, snapshotPublicId: string, unlockPeriod = false) {
         beginActing();
         clearError();
         try {
             const local = requireLocalAccount(accounts.value, selectedAccount.value, accountPublicId);
             assertAccountAllowed(canWriteBalanceSnapshots(local));
-            await accountsApi.deleteBalanceSnapshot(accountPublicId, snapshotPublicId);
+            await accountsApi.deleteBalanceSnapshot(accountPublicId, snapshotPublicId, unlockPeriod);
             removeSnapshotLocal(accountPublicId, snapshotPublicId);
             bumpSnapshotsData(accountPublicId);
+            if (unlockPeriod) await reloadLocks(accountPublicId);
         } catch (e: unknown) {
-            error.value = e instanceof Error ? e.message : String(e);
+            if (!isPeriodLocked(e)) error.value = e instanceof Error ? e.message : String(e);
             throw e;
         } finally {
             endActing();
         }
+    }
+
+    /** Un relevé ferme une période et ouvre la suivante : les verrous retirés se lisent sur d'autres lignes que la sienne. */
+    async function reloadLocks(accountPublicId: string) {
+        await loadBalanceSnapshots(accountPublicId, true).catch(() => undefined);
+    }
+
+    /**
+     * Pointage d'un relevé. L'état reste à l'écran qui le demande, et l'erreur aussi : la liste des relevés, derrière, n'a
+     * pas à l'afficher.
+     * @param page Page d'opérations, de la plus ancienne à la plus récente.
+     */
+    function loadReconciliation(accountPublicId: string, snapshotPublicId: string, page = 1): Promise<Reconciliation> {
+        return accountsApi.getReconciliation(accountPublicId, snapshotPublicId, page, RECONCILIATION_PAGE_SIZE);
+    }
+
+    async function writeReconciliation(accountPublicId: string, write: () => Promise<ReconciliationSummary>) {
+        const local = requireLocalAccount(accounts.value, selectedAccount.value, accountPublicId);
+        assertAccountAllowed(canWriteBalanceSnapshots(local));
+        return write();
+    }
+
+    /** Pointe des opérations, ou les dépointe. @returns Les totaux à jour. */
+    function pointTransactions(accountPublicId: string, snapshotPublicId: string, payload: PointTransactionsPayload) {
+        return writeReconciliation(accountPublicId, () => accountsApi.pointTransactions(accountPublicId, snapshotPublicId, payload));
+    }
+
+    /** Verrouille la période ; refusé (400) tant qu'il reste un écart. */
+    function lockReconciliation(accountPublicId: string, snapshotPublicId: string) {
+        return writeReconciliation(accountPublicId, () => accountsApi.lockReconciliation(accountPublicId, snapshotPublicId));
+    }
+
+    function unlockReconciliation(accountPublicId: string, snapshotPublicId: string) {
+        return writeReconciliation(accountPublicId, () => accountsApi.unlockReconciliation(accountPublicId, snapshotPublicId));
     }
 
     return {
@@ -290,7 +339,11 @@ export function createAccountsSnapshots(state: AccountsState) {
         cancelPendingSnapshotsLoads,
         createBalanceSnapshot,
         updateBalanceSnapshot,
-        deleteBalanceSnapshot
+        deleteBalanceSnapshot,
+        loadReconciliation,
+        pointTransactions,
+        lockReconciliation,
+        unlockReconciliation
     };
 }
 

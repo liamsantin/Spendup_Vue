@@ -21,7 +21,7 @@ Les parcours principaux sont rejoués dans un vrai navigateur (Chromium), sur le
 - Chaque parcours échoue sur une erreur JS ou console (fixture `pageErrors`). Seul l'avertissement `frame-ancestors` de la CSP en `<meta>` est ignoré.
 - `checkA11y()` : audit axe-core WCAG 2.2 A/AA (mêmes règles que `src/test/axe.ts`), **contraste compris** (calculable dans un vrai navigateur, pas sous jsdom). Il attend d'abord la fin des animations (ouverture des modales), pour ne pas mesurer un texte en plein fondu.
 
-Parcours (`e2e/`) : entrée en démo et tableau de bord, Mon mois (mois précédent/suivant), ajout d'une dépense, import du relevé d'exemple (doublon ignoré, transactions créées), onglet Partage d'un compte (rien de coupé à l'écran), création d'un budget (calendrier ouvert audité), recherche du header (en 320 px, champ réduit à l'icône qui s'ouvre sur la barre) et boutons du header dans la largeur, changement de langue dans Préférences (gardé d'une page à l'autre).
+Parcours (`e2e/`) : entrée en démo et tableau de bord, Mon mois (mois précédent/suivant), ajout d'une dépense, transfert vers un compte en euros (montant reçu proposé au cours du jour), import du relevé d'exemple (doublon ignoré, transactions créées), import du relevé camt d'exemple puis pointage et verrou de sa période, onglet Partage d'un compte (rien de coupé à l'écran), création d'un budget (calendrier ouvert audité), recherche du header (en 320 px, champ réduit à l'icône qui s'ouvre sur la barre) et boutons du header dans la largeur, changement de langue dans Préférences (gardé d'une page à l'autre).
 
 ## Écrire un parcours
 

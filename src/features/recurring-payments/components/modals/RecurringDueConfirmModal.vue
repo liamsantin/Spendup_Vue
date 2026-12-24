@@ -6,6 +6,8 @@ import AppDatePicker from '@/components/shared/date-picker/AppDatePicker.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
+import PeriodUnlockModal from '@/features/accounts/components/modals/PeriodUnlockModal.vue';
+import { usePeriodUnlock } from '@/features/accounts/composables/usePeriodUnlock';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import PaymentMethodFormModal from '@/features/payment-methods/components/modals/PaymentMethodFormModal.vue';
 import { canWritePaymentMethods } from '@/features/payment-methods/rights';
@@ -39,6 +41,7 @@ const { t } = useI18n();
 const store = useRecurringPaymentsStore();
 const accountsStore = useAccountsStore();
 const paymentMethodsStore = usePaymentMethodsStore();
+const periodUnlock = usePeriodUnlock();
 const paymentMethodCreateOpen = ref(false);
 const paymentMethodCreateLabel = ref('');
 
@@ -110,7 +113,8 @@ watch(
 );
 
 async function onConfirm() {
-    if (!props.due) return;
+    const target = props.due;
+    if (!target) return;
     localError.message = null;
     fieldErrors.paymentDate = null;
     fieldErrors.amount = null;
@@ -126,8 +130,12 @@ async function onConfirm() {
         return;
     }
     try {
-        const due = await store.confirmDue(props.kind, props.templatePublicId, props.due.publicId, form);
-        emit('confirmed', due);
+        const done = await periodUnlock.run((unlockPeriod) =>
+            store.confirmDue(props.kind, props.templatePublicId, target.publicId, form, { unlockPeriod })
+        );
+        // Verrou gardé : rien n'est écrit, la saisie reste à l'écran.
+        if (!done) return;
+        emit('confirmed', done.value);
         open.value = false;
     } catch (e: unknown) {
         const err = AppError.fromUnknown(e);
@@ -238,6 +246,8 @@ async function onConfirm() {
         lock-account
         @saved="onPaymentMethodCreated"
     />
+
+    <PeriodUnlockModal :unlock="periodUnlock" />
 </template>
 
 <style scoped>

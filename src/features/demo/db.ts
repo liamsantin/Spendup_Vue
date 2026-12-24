@@ -11,7 +11,7 @@ import { internalCounterpart, reimbursementParts } from '@/features/demo/flows';
 import type { Account, AccountType, Currency } from '@/features/accounts/types';
 import type { Bank } from '@/features/banks/types';
 import type { Asset, AssetValuation, VehicleMaintenance, VehicleMileage } from '@/features/assets/types';
-import type { Budget } from '@/features/budgets/types';
+import type { Budget, BudgetOtherCurrency } from '@/features/budgets/types';
 import type { CategorizationRule } from '@/features/categorization-rules/types';
 import type { Category, CategoryType } from '@/features/categories/types';
 import type { FileDto } from '@/features/files/types';
@@ -44,12 +44,16 @@ import {
 } from '@/features/demo/sliding';
 import { seedWealth } from '@/features/demo/wealth';
 import { seedTaxReturns, type DemoTaxReturn } from '@/features/demo/tax';
+import { seedEuroAccount } from '@/features/demo/euro-seed';
+import { seedBalanceSnapshots, type DemoBalanceSnapshot } from '@/features/demo/reconciliation';
+import { demoConvert, demoRate } from '@/features/demo/exchange-rates';
 import type { Tag } from '@/features/tags/types';
 import type { Tier } from '@/features/tiers/types';
+import { movementCurrency } from '@/features/transactions/format';
 import type { Transaction, TransactionMovement, TransactionType } from '@/features/transactions/types';
 import { USER_SETTINGS_DEFAULTS, type UserSettings } from '@/features/user-settings/types';
-import { visualBenchSettings } from '@/utils/helpers/visual-bench-helpers';
-import type { NetWorthHousehold, NetWorthOverview, NetWorthSnapshot } from '@/features/net-worth/types';
+import { VISUAL_BENCH, visualBenchSettings } from '@/utils/helpers/visual-bench-helpers';
+import type { NetWorthConverted, NetWorthHousehold, NetWorthOverview, NetWorthSnapshot } from '@/features/net-worth/types';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
 import { seedDemoCalendarEvents, type DemoCalendarEvent } from '@/features/demo/calendar-events';
 
@@ -92,6 +96,8 @@ export type DemoDb = {
     /** Montant annuel d'impôts saisi (provision d'impôt) quand aucune décision n'existe. */
     taxProvisionReference?: number | null;
     accounts: Account[];
+    /** Relevés de solde, tous comptes. */
+    balanceSnapshots: DemoBalanceSnapshot[];
     transactions: Transaction[];
     categories: Category[];
     budgets: Budget[];
@@ -968,6 +974,7 @@ export function createDemoDb(): DemoDb {
         fileBlobs: {},
         taxReturns: seedTaxReturns(),
         reimbursementLinks: [],
+        balanceSnapshots: [],
         imports: [],
         importTemplates: [],
         importFiles: {},
@@ -1047,8 +1054,8 @@ function budgetCategoryIds(db: DemoDb, publicId: string | null): Set<string> | n
 }
 
 /**
- * Périmètre (comptes, devise, période, hors virements internes) et catégories d'un budget, comme l'API : sert au consommé
- * et au filtre « budget » de la liste des transactions (C-F4).
+ * Périmètre (comptes, période, hors virements internes) et catégories d'un budget, comme l'API : sert au consommé et au
+ * filtre « budget » de la liste des transactions (C-F4). Une autre devise y est, convertie.
  */
 export function budgetMatchers(db: DemoDb, budget: Budget) {
     const familyAccounts = new Set(db.accounts.filter((a) => a.isFamily).map((a) => a.publicId));
@@ -1058,32 +1065,46 @@ export function budgetMatchers(db: DemoDb, budget: Budget) {
     const inCategory = (categoryPublicId: string | null | undefined) => !ids || ids.has(categoryPublicId ?? '');
     const inScope = (tx: DemoDb['transactions'][number]) =>
         (budget.isFamily ? onFamilyAccount(tx) : !onFamilyAccount(tx)) &&
-        tx.currency === budget.currency &&
         tx.operationDate >= budget.periodStart &&
         tx.operationDate <= budget.periodEnd &&
         !internalCounterpart(db, tx);
     return { inScope, inCategory };
 }
 
-function spentForBudget(db: DemoDb, budget: Budget): number {
+/**
+ * Dépenses, moins la part reliée des remboursements arrivés dans la fenêtre (catégorie de la facture), comme l'API. Les frais
+ * de change n'ont pas de catégorie : seul un budget global les compte. Une autre devise est convertie, et détaillée.
+ */
+function spentForBudget(db: DemoDb, budget: Budget): { spent: number; otherCurrencies: BudgetOtherCurrency[] | null } {
     const { inScope, inCategory } = budgetMatchers(db, budget);
-    // dépenses, moins la part reliée des remboursements arrivés dans la fenêtre (catégorie de la facture), comme l'API
-    const spent = db.transactions
-        .filter((tx) => tx.type === 'depense' && inScope(tx) && inCategory(tx.categoryPublicId))
-        .reduce((sum, tx) => sum + (tx.amount ?? 0), 0);
-    const reimbursed = db.transactions
-        .filter((tx) => tx.type === 'revenu' && inScope(tx))
-        .flatMap((tx) => reimbursementParts(db, tx))
-        .filter((part) => inCategory(part.categoryPublicId))
-        .reduce((sum, part) => sum + part.amount, 0);
-    return roundMoney(spent - reimbursed);
+    const others = new Map<string, BudgetOtherCurrency>();
+    let spent = 0;
+    const count = (amount: number, currency: string) => {
+        const value = demoConvert(amount, currency, budget.currency);
+        spent += value ?? 0;
+        if (currency === budget.currency) return;
+        const row = others.get(currency) ?? { currency, amount: 0, convertedAmount: value == null ? null : 0 };
+        row.amount = roundMoney(row.amount + amount);
+        if (value != null) row.convertedAmount = roundMoney((row.convertedAmount ?? 0) + value);
+        others.set(currency, row);
+    };
+    for (const tx of db.transactions) {
+        if (tx.amount == null || !inScope(tx)) continue;
+        if (tx.type === 'depense' && inCategory(tx.categoryPublicId)) count(tx.amount, tx.currency);
+        if (tx.type === 'transfert' && tx.exchange?.feeAmount && inCategory(null)) count(tx.exchange.feeAmount, tx.currency);
+        if (tx.type === 'revenu') {
+            for (const part of reimbursementParts(db, tx)) if (inCategory(part.categoryPublicId)) count(-part.amount, tx.currency);
+        }
+    }
+    return { spent: roundMoney(spent), otherCurrencies: others.size ? [...others.values()] : null };
 }
 
 export function refreshBudgets(db: DemoDb): void {
     const today = localYmd(new Date());
     for (const budget of db.budgets) {
-        const spent = spentForBudget(db, budget);
+        const { spent, otherCurrencies } = spentForBudget(db, budget);
         budget.spentAmount = spent;
+        budget.otherCurrencies = otherCurrencies;
         // disponible = limite + report (lot 3d) ; la démo ne clôt pas de période, le report vaut 0 sauf donnée importée
         const available = roundMoney(budget.limitAmount + (budget.carriedAmount ?? 0));
         budget.availableAmount = available;
@@ -1093,9 +1114,19 @@ export function refreshBudgets(db: DemoDb): void {
     }
 }
 
+/** Montant compté dans un objectif : celui du mouvement de son compte, s'il est dans sa devise (sinon `null`). */
+function goalAmount(tx: Transaction, goal: SavingsGoal): number | null {
+    const move = tx.movements.find((item) => item.accountPublicId === goal.accountPublicId);
+    if ((move ? movementCurrency(tx, move) : tx.currency) !== goal.currency) return null;
+    return (move ?? tx).amount ?? 0;
+}
+
 function goalFromTransactions(db: DemoDb, goal: SavingsGoal): void {
-    const linked = db.transactions.filter((tx) => tx.savingsGoalPublicId === goal.publicId && tx.currency === goal.currency);
-    const contributed = roundMoney(linked.reduce((sum, tx) => sum + (tx.type === 'revenu' ? -(tx.amount ?? 0) : (tx.amount ?? 0)), 0));
+    const linked = db.transactions.flatMap((tx) => {
+        const amount = tx.savingsGoalPublicId === goal.publicId ? goalAmount(tx, goal) : null;
+        return amount == null ? [] : [{ tx, amount }];
+    });
+    const contributed = roundMoney(linked.reduce((sum, { tx, amount }) => sum + (tx.type === 'revenu' ? -amount : amount), 0));
     goal.contributedAmount = contributed;
     goal.currentAmount = roundMoney(goal.openingAmount + contributed);
     goal.remainingAmount = roundMoney(Math.max(0, goal.targetAmount - goal.currentAmount));
@@ -1103,13 +1134,13 @@ function goalFromTransactions(db: DemoDb, goal: SavingsGoal): void {
     goal.isOverdue = !!goal.targetDate && goal.targetDate < localYmd(new Date()) && goal.currentAmount < goal.targetAmount;
     goal.contributions = linked
         .slice()
-        .sort((a, b) => b.operationDate.localeCompare(a.operationDate))
+        .sort((a, b) => b.tx.operationDate.localeCompare(a.tx.operationDate))
         .slice(0, 20)
-        .map((tx) => ({
+        .map(({ tx, amount }) => ({
             transactionPublicId: tx.publicId,
             label: tx.label,
             operationDate: tx.operationDate,
-            amount: tx.type === 'depense' ? -(tx.amount ?? 0) : (tx.amount ?? 0)
+            amount: tx.type === 'depense' ? -amount : amount
         }));
 }
 
@@ -1243,10 +1274,13 @@ export function slideDemoDb(source: DemoDb, now?: Date): DemoDb {
 
 function freshDemoDb(): DemoDb {
     const fresh = createDemoDb();
+    if (!VISUAL_BENCH) seedEuroAccount(fresh);
     seedBudgetsAndGoals(fresh);
     // lignes importées des récurrences et solde repris des comptes de la démo, puis glissées avec le reste
     fresh.projections = seedProjections(fresh);
-    return slideDemoDb(fresh);
+    const slid = slideDemoDb(fresh);
+    if (!VISUAL_BENCH) seedBalanceSnapshots(slid);
+    return slid;
 }
 
 let db = freshDemoDb();
@@ -1275,10 +1309,12 @@ export function buildMovements(
     type: TransactionType,
     accountPublicId: string,
     amount: number,
-    counterparty?: string | null
+    counterparty?: string | null,
+    /** Montant reçu d'un transfert entre devises ; absent = le même montant des deux côtés. */
+    received?: number | null
 ): TransactionMovement[] {
     if (type === 'transfert') {
-        return [movement(accountPublicId, amount, 'debit'), movement(counterparty ?? '', amount, 'credit')];
+        return [movement(accountPublicId, amount, 'debit'), movement(counterparty ?? '', received ?? amount, 'credit')];
     }
     return [movement(accountPublicId, amount, type === 'revenu' ? 'credit' : 'debit')];
 }
@@ -1296,20 +1332,31 @@ export function pageOf<T>(items: T[], query: URLSearchParams, pageSizeDefault = 
     return { items: items.slice(start, start + pageSize), page, pageSize, totalCount: items.length };
 }
 
-function worthSlice(family: boolean) {
-    const accounts = db.accounts.filter((item) => item.isActive && (family ? item.isFamily === true : !item.isFamily));
-    const totalAccounts = roundMoney(accounts.reduce((sum, item) => sum + (item.currentBalance ?? 0), 0));
-    const assets = db.assets.filter((item) => item.isActive && (family ? item.isFamily === true : !item.isFamily));
-    const totalAssets = roundMoney(assets.reduce((sum, item) => sum + item.estimatedValue, 0));
-    const activeLiabilities = db.liabilities.filter(
-        (item) => item.status === 'active' && (family ? item.isFamily === true : !item.isFamily)
-    );
-    const totalLiabilities = roundMoney(activeLiabilities.reduce((sum, item) => sum + item.remainingAmount, 0));
-    const investments = roundMoney(
-        accounts
-            .filter((item) => item.type === 'investissement' || item.type === 'crypto')
-            .reduce((sum, item) => sum + (item.currentBalance ?? 0), 0)
-    );
+/** Élément du patrimoine : `value` est dans la devise de base, `amount` dans la sienne. */
+type WorthItem = { type: string; currency: string; amount: number; value: number };
+
+const sumValues = (items: readonly WorthItem[]) => roundMoney(items.reduce((sum, item) => sum + item.value, 0));
+
+/** Comptes, biens et passifs actifs du périmètre, convertis dans `base` au cours figé de la démo. */
+function worthSlice(family: boolean, base: string) {
+    const inScope = (item: { isFamily?: boolean }) => (family ? item.isFamily === true : !item.isFamily);
+    const item = (type: string, currency: string, amount: number): WorthItem => ({
+        type,
+        currency,
+        amount,
+        value: demoConvert(amount, currency, base) ?? 0
+    });
+    const accounts = db.accounts
+        .filter((row) => row.isActive && inScope(row))
+        .map((row) => item(row.type, row.currency, row.currentBalance ?? 0));
+    const assets = db.assets.filter((row) => row.isActive && inScope(row)).map((row) => item(row.type, row.currency, row.estimatedValue));
+    const activeLiabilities = db.liabilities
+        .filter((row) => row.status === 'active' && inScope(row))
+        .map((row) => item(row.type, row.currency, row.remainingAmount));
+    const totalAccounts = sumValues(accounts);
+    const totalAssets = sumValues(assets);
+    const totalLiabilities = sumValues(activeLiabilities);
+    const investments = sumValues(accounts.filter((row) => row.type === 'investissement' || row.type === 'crypto'));
     return {
         totalAccounts,
         totalAssets,
@@ -1318,49 +1365,63 @@ function worthSlice(family: boolean) {
         investments,
         accounts,
         assets,
-        activeLiabilities
+        activeLiabilities,
+        converted: convertedWorth(base, accounts, assets, activeLiabilities)
     };
+}
+
+/** Détail des autres devises, déjà comprises dans les totaux. */
+function convertedWorth(
+    base: string,
+    accounts: readonly WorthItem[],
+    assets: readonly WorthItem[],
+    liabilities: readonly WorthItem[]
+): NetWorthConverted[] {
+    const all = [...accounts, ...assets, ...liabilities];
+    const currencies = [...new Set(all.map((row) => row.currency))].filter((currency) => currency !== base).sort();
+    return currencies.flatMap((currency) => {
+        const rate = demoRate(currency, base, localYmd(new Date()));
+        if (!rate) return [];
+        const mine = (rows: readonly WorthItem[]) => rows.filter((row) => row.currency === currency);
+        const net = (field: 'amount' | 'value') =>
+            roundMoney(
+                [...mine(accounts), ...mine(assets)].reduce((sum, row) => sum + row[field], 0) -
+                    mine(liabilities).reduce((sum, row) => sum + row[field], 0)
+            );
+        return [
+            {
+                ...rate,
+                accountsCount: mine(accounts).length,
+                assetsCount: mine(assets).length,
+                liabilitiesCount: mine(liabilities).length,
+                amount: net('amount'),
+                convertedAmount: net('value')
+            }
+        ];
+    });
 }
 
 function worthBuckets(
     slice: ReturnType<typeof worthSlice>
 ): Pick<NetWorthOverview, 'accountsByType' | 'assetsByType' | 'liabilitiesByType'> {
+    const bucket = (rows: readonly WorthItem[], type: string) => {
+        const items = rows.filter((row) => row.type === type);
+        return { type, count: items.length, total: sumValues(items) };
+    };
+    const types = (rows: readonly WorthItem[]) => [...new Set(rows.map((row) => row.type))];
     return {
-        accountsByType: [
-            {
-                type: 'courant',
-                count: slice.accounts.filter((a) => a.type === 'courant').length,
-                total: slice.accounts.filter((a) => a.type === 'courant').reduce((s, a) => s + (a.currentBalance ?? 0), 0)
-            },
-            {
-                type: 'epargne',
-                count: slice.accounts.filter((a) => a.type === 'epargne').length,
-                total: slice.accounts.filter((a) => a.type === 'epargne').reduce((s, a) => s + (a.currentBalance ?? 0), 0)
-            },
-            {
-                type: 'cash',
-                count: slice.accounts.filter((a) => a.type === 'cash').length,
-                total: slice.accounts.filter((a) => a.type === 'cash').reduce((s, a) => s + (a.currentBalance ?? 0), 0)
-            }
-        ].filter((bucket) => bucket.count > 0),
-        assetsByType: [...new Map(slice.assets.map((asset) => [asset.type, asset])).keys()].map((type) => ({
-            type,
-            count: slice.assets.filter((asset) => asset.type === type).length,
-            total: roundMoney(slice.assets.filter((asset) => asset.type === type).reduce((sum, asset) => sum + asset.estimatedValue, 0))
-        })),
-        liabilitiesByType: [...new Set(slice.activeLiabilities.map((item) => item.type))].map((type) => ({
-            type,
-            count: slice.activeLiabilities.filter((item) => item.type === type).length,
-            total: roundMoney(
-                slice.activeLiabilities.filter((item) => item.type === type).reduce((sum, item) => sum + item.remainingAmount, 0)
-            )
-        }))
+        accountsByType: ['courant', 'epargne', 'cash'].map((type) => bucket(slice.accounts, type)).filter((row) => row.count > 0),
+        assetsByType: types(slice.assets).map((type) => bucket(slice.assets, type)),
+        liabilitiesByType: types(slice.activeLiabilities).map((type) => bucket(slice.activeLiabilities, type))
     };
 }
 
 export function netWorthOverview(scope?: string | null): NetWorthOverview {
-    const personal = worthSlice(false);
-    const familySlice = worthSlice(true);
+    const base = currencyOr(db.settings.defaultCurrency, 'CHF');
+    const personal = worthSlice(false, base);
+    const familySlice = worthSlice(true, db.family?.currency ?? base);
+    const owed = (rows: readonly { remainingAmount: number; currency: string }[]) =>
+        rows.reduce((sum, item) => sum + (demoConvert(item.remainingAmount, item.currency, base) ?? 0), 0);
     const household: NetWorthHousehold | null = db.family
         ? {
               currency: db.family.currency,
@@ -1371,13 +1432,14 @@ export function netWorthOverview(scope?: string | null): NetWorthOverview {
               investments: familySlice.investments,
               investmentsWithoutQuote: 0,
               ...worthBuckets(familySlice),
+              converted: familySlice.converted,
               excluded: []
           }
         : null;
     const foyer = scope === 'foyer' && household != null;
     const shown = foyer ? familySlice : personal;
     return {
-        currency: foyer ? household!.currency : 'CHF',
+        currency: foyer ? household!.currency : base,
         asOf: new Date().toISOString().slice(0, 10),
         totalAccounts: shown.totalAccounts,
         totalAssets: shown.totalAssets,
@@ -1390,22 +1452,15 @@ export function netWorthOverview(scope?: string | null): NetWorthOverview {
             ? { receivable: 0, payable: 0 }
             : {
                   receivable: roundMoney(
-                      db.sharedDebts
-                          .filter((item) => item.role === 'creditor' && item.status !== 'canceled')
-                          .reduce((sum, item) => sum + item.remainingAmount, 0) +
-                          db.personalLoans
-                              .filter((item) => item.direction === 'pret' && item.status === 'active')
-                              .reduce((sum, item) => sum + item.remainingAmount, 0)
+                      owed(db.sharedDebts.filter((item) => item.role === 'creditor' && item.status !== 'canceled')) +
+                          owed(db.personalLoans.filter((item) => item.direction === 'pret' && item.status === 'active'))
                   ),
                   payable: roundMoney(
-                      db.sharedDebts
-                          .filter((item) => item.role === 'debtor' && item.status !== 'canceled')
-                          .reduce((sum, item) => sum + item.remainingAmount, 0) +
-                          db.personalLoans
-                              .filter((item) => item.direction === 'emprunt' && item.status === 'active')
-                              .reduce((sum, item) => sum + item.remainingAmount, 0)
+                      owed(db.sharedDebts.filter((item) => item.role === 'debtor' && item.status !== 'canceled')) +
+                          owed(db.personalLoans.filter((item) => item.direction === 'emprunt' && item.status === 'active'))
                   )
               },
+        converted: shown.converted,
         excluded: [],
         lastSnapshot: foyer
             ? null
@@ -1436,7 +1491,7 @@ export function netWorthSnapshots(): NetWorthSnapshot[] {
             monthlyIncome: 6200,
             monthlyExpenses: 2100,
             savingsRate: 66,
-            currency: 'CHF',
+            currency: current.currency,
             computedAt: `${periode}T06:00:00.000Z`
         };
     });

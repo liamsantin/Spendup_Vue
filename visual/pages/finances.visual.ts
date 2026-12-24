@@ -607,15 +607,13 @@ test.describe('Fiche compte', () => {
         await addSnapshot(page, '4650', /\b1 décembre 2026/, 'Relevé e-banking');
         await addSnapshot(page, '4712.15', /\b8 décembre 2026/, '');
         await addSnapshot(page, '4820.40', null, 'Contrôle mensuel');
-        // Synthèse et historique rendus mais coupés à l'écran (corps du panneau sans hauteur) : capturés tels quels.
-        await expect(page.getByRole('main').getByText('Contrôle mensuel')).toBeAttached();
+        await expect(page.getByRole('main').getByText('Contrôle mensuel')).toBeVisible();
         await snapScreens(page, 'compte--releves--historique');
     });
 
     test('relevés de solde : correction et suppression', async ({ page }) => {
         await openDemo(page, '/finances/comptes/ACCCOUR?tab=snapshots', 'Compte courant');
         await addSnapshot(page, '4650', /\b1 décembre 2026/, 'Relevé e-banking');
-        // Boutons de l'historique atteints au clavier : l'historique est coupé à l'écran.
         const main = page.getByRole('main');
         await pressButton(page, main.getByRole('button', { name: 'Modifier' }).last());
         const edit = page.getByRole('dialog', { name: 'Corriger le relevé' });

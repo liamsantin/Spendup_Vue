@@ -7,6 +7,7 @@ import {
     IMPORT_LINE_STATUSES,
     IMPORT_STATUSES,
     IMPORT_XLSX_MAX_BYTES,
+    IMPORT_XML_MAX_BYTES,
     type Import,
     type ImportCounts,
     type ImportLine,
@@ -71,8 +72,13 @@ export function canDeleteImport(item: Pick<Import, 'status'>): boolean {
     return item.status !== 'valide';
 }
 
-export function canSaveImportAsTemplate(item: Pick<Import, 'status'>): boolean {
-    return item.status === 'aValider' || item.status === 'valide';
+/** Colonnes à associer, modèle : un relevé camt n’en a pas, ses colonnes sont fixes. */
+export function hasImportMapping(item: Pick<Import, 'sourceType'>): boolean {
+    return item.sourceType !== 'camt';
+}
+
+export function canSaveImportAsTemplate(item: Pick<Import, 'status' | 'sourceType'>): boolean {
+    return hasImportMapping(item) && (item.status === 'aValider' || item.status === 'valide');
 }
 
 /** Lignes `aValider` + `erreur` : le commit exige `ignoreUnresolved` si > 0. */
@@ -88,7 +94,7 @@ export function reparseLosesReviewWork(item: Pick<Import, 'status' | 'counts'>):
     return item.status === 'aValider' && item.counts.total > 0;
 }
 
-export type ImportFileCheckCode = 'required' | 'empty' | 'legacyXls' | 'macroXlsm' | 'unsupported' | 'tooLarge' | 'demoCsvOnly';
+export type ImportFileCheckCode = 'required' | 'empty' | 'legacyXls' | 'macroXlsm' | 'unsupported' | 'tooLarge' | 'demoNoExcel';
 
 export type ImportFileCheck =
     | { ok: true; sourceType: ImportSourceType; maxBytes: number }
@@ -104,16 +110,23 @@ export function importSourceTypeFromFileName(fileName: string): ImportSourceType
     const ext = extensionOf(fileName);
     if (ext === 'csv') return 'csv';
     if (ext === 'xlsx') return 'excel';
+    if (ext === 'xml') return 'camt';
     return null;
 }
 
+const MAX_BYTES: Record<ImportSourceType, number> = {
+    csv: IMPORT_CSV_MAX_BYTES,
+    excel: IMPORT_XLSX_MAX_BYTES,
+    camt: IMPORT_XML_MAX_BYTES
+};
+
 /**
  * Contrôle client avant upload (le serveur revalide) : extension, taille par format.
- * `csvOnly` : la démo ne lit pas les classeurs Excel.
+ * `noExcel` : la démo ne lit pas les classeurs.
  */
 export function validateImportFile(
     file: Pick<File, 'name' | 'size'> | null | undefined,
-    options: { csvOnly?: boolean } = {}
+    options: { noExcel?: boolean } = {}
 ): ImportFileCheck {
     if (!file) return { ok: false, code: 'required' };
     const ext = extensionOf(file.name);
@@ -121,8 +134,8 @@ export function validateImportFile(
     if (ext === 'xlsm') return { ok: false, code: 'macroXlsm' };
     const sourceType = importSourceTypeFromFileName(file.name);
     if (!sourceType) return { ok: false, code: 'unsupported' };
-    if (options.csvOnly && sourceType !== 'csv') return { ok: false, code: 'demoCsvOnly' };
-    const maxBytes = sourceType === 'csv' ? IMPORT_CSV_MAX_BYTES : IMPORT_XLSX_MAX_BYTES;
+    if (options.noExcel && sourceType === 'excel') return { ok: false, code: 'demoNoExcel' };
+    const maxBytes = MAX_BYTES[sourceType];
     if (file.size === 0) return { ok: false, code: 'empty' };
     if (file.size > maxBytes) return { ok: false, code: 'tooLarge', maxBytes };
     return { ok: true, sourceType, maxBytes };
@@ -154,6 +167,11 @@ export function hasUncorrectableIssue(line: Pick<ImportLine, 'issues'>): boolean
 
 export function isAutoIgnored(line: Pick<ImportLine, 'issues'>): boolean {
     return line.issues.some((issue) => issue.code === 'AUTO_IGNORED');
+}
+
+/** Relevé camt : la banque a déjà donné cette écriture dans un import précédent. Ignorée d’office, reprise possible. */
+export function isAlreadyImported(line: Pick<ImportLine, 'issues'>): boolean {
+    return line.issues.some((issue) => issue.code === 'ALREADY_IMPORTED');
 }
 
 /**
@@ -241,7 +259,8 @@ export function normalizeImport(item: Import): Import {
             mapping: analysis.mapping ?? null,
             errors: Array.isArray(analysis.errors) ? analysis.errors : [],
             warnings: Array.isArray(analysis.warnings) ? analysis.warnings : [],
-            suggestedTemplates: Array.isArray(analysis.suggestedTemplates) ? analysis.suggestedTemplates : []
+            suggestedTemplates: Array.isArray(analysis.suggestedTemplates) ? analysis.suggestedTemplates : [],
+            statement: analysis.statement ?? null
         }
     };
 }

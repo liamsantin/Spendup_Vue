@@ -19,6 +19,19 @@ export type TransactionMovement = {
     /** `null` si le viewer a le solde masqué sur un compte touché. */
     amount: number | null;
     sens: MovementSens;
+    /** Vu sur un relevé de la banque (pointage entre deux relevés de solde). */
+    pointed?: boolean;
+};
+
+/** Change d'un transfert entre devises. Montants `null` si le viewer a le solde masqué sur un compte touché. */
+export type TransactionExchange = {
+    /** Montant reçu, dans la devise du compte cible. */
+    counterpartyAmount: number | null;
+    counterpartyCurrency: string;
+    /** Frais compris dans le montant débité, dans la devise du compte source. */
+    feeAmount: number | null;
+    /** Taux réel hors frais : `1 devise débitée = taux devise reçue`. */
+    rate: number | null;
 };
 
 export type Transaction = {
@@ -50,6 +63,8 @@ export type Transaction = {
     createdAt: string;
     updatedAt: string | null;
     movements: TransactionMovement[];
+    /** Transfert entre devises seulement ; `amount` et `currency` sont alors le montant débité, frais compris. */
+    exchange?: TransactionExchange | null;
     /** Justificatifs PDF. Toujours un tableau (éventuellement vide). */
     files: TransactionFile[];
     /**
@@ -118,6 +133,15 @@ export type ListTransactionsQuery = {
     pageSize?: number;
 };
 
+/** Change d'un transfert entre devises : montant reçu obligatoire, frais compris dans `amount` ; refusés partout ailleurs. */
+export type TransactionExchangePayload = {
+    counterpartyAmount?: number;
+    feeAmount?: number;
+};
+
+/** Confirme une écriture dans une période pointée et verrouillée (`409 PERIOD_LOCKED` sinon) : le verrou est retiré. */
+export type UnlockPeriodPayload = { unlockPeriod?: boolean };
+
 export type CreateTransactionPayload = {
     type: TransactionType;
     accountPublicId: string;
@@ -141,7 +165,8 @@ export type CreateTransactionPayload = {
     assetPublicId?: string | null;
     /** Max 10, doublons ignorés. Omis ou `[]` = aucun tag. */
     tagPublicIds?: string[];
-};
+} & TransactionExchangePayload &
+    UnlockPeriodPayload;
 
 export type UpdateTransactionPayload = {
     label: string;
@@ -162,7 +187,8 @@ export type UpdateTransactionPayload = {
     assetPublicId: string | null;
     /** État complet : omettre ou `[]` détache **tes** tags (ceux d’un co-détenteur restent). */
     tagPublicIds: string[];
-};
+} & TransactionExchangePayload &
+    UnlockPeriodPayload;
 
 export type AttachTransactionFilePayload = {
     filePublicId: string;

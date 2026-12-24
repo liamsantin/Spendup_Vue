@@ -11,18 +11,19 @@ import type { ImportIssue, ImportLine, ImportLineType } from '@/features/imports
 import type { PaymentMethod } from '@/features/payment-methods/types';
 import type { Tier } from '@/features/tiers/types';
 import type { DemoDb } from '@/features/demo/db';
-import type { ImportCell } from '@/features/demo/imports/csv';
+import { camtEntryOf } from '@/features/demo/imports/camt';
 import { LABEL_MAX_LENGTH, type ParsedImportLine } from '@/features/demo/imports/interpreter';
 import { duplicateKey, labelKey, normalizeText } from '@/features/demo/imports/text';
+import { movementOn, signedAmount } from '@/features/demo/reconciliation';
 
 /** Plage de `decimal(15,2)` côté API. */
 export const MAX_AMOUNT = 9_999_999_999_999.99;
 const MAX_NAME_LENGTH = 150;
 
-/** Ligne d'import de la démo : la réponse de l'API, plus les cellules brutes (relecture d'une ligne). */
+/** Ligne d'import de la démo : la réponse de l'API, plus la ligne lue dans le fichier (remise à zéro). */
 export interface DemoImportLine extends ImportLine {
-    /** Cellules du fichier, vidées à la clôture de l'import. */
-    cells: ImportCell[] | null;
+    /** Ligne du fichier, vidée à la clôture de l'import. */
+    parsed: ParsedImportLine | null;
 }
 
 type DemoCategory = { publicId: string; name: string; type: CategoryType; parentPublicId: string | null };
@@ -215,6 +216,7 @@ export class DemoImportLookups {
     private readonly categoriesByName = new Map<string, DemoCategory[]>();
     private readonly tiersById = new Map<string, Tier>();
     private readonly tiersByName = new Map<string, Tier>();
+    private readonly tiersByIban = new Map<string, Tier>();
     private readonly methodsById = new Map<string, PaymentMethod>();
     private readonly methodsByName = new Map<string, PaymentMethod>();
     private readonly methodsByDigits = new Map<string, PaymentMethod>();
@@ -241,6 +243,7 @@ export class DemoImportLookups {
             this.tiersById.set(tier.publicId, tier);
             const key = normalizeText(tier.name);
             if (key && !this.tiersByName.has(key)) this.tiersByName.set(key, tier);
+            if (tier.iban && !this.tiersByIban.has(tier.iban)) this.tiersByIban.set(tier.iban, tier);
         }
 
         const methods = db.paymentMethods.filter((item) => item.accountPublicId === accountPublicId && item.isActive);
@@ -325,6 +328,10 @@ export class DemoImportLookups {
         return key ? (this.tiersByName.get(key) ?? null) : null;
     }
 
+    matchTierByIban(iban: string | null | undefined): Tier | null {
+        return iban ? (this.tiersByIban.get(iban) ?? null) : null;
+    }
+
     matchTierInLabel(originalLabel: string | null, label: string | null): Tier | null {
         return this.tierById(this.tierAliases.match(originalLabel, label));
     }
@@ -363,52 +370,118 @@ export class DemoImportLookups {
     }
 }
 
+/** Ligne à comparer aux transactions du compte. */
+export interface DuplicateProbe {
+    lineNumber: number;
+    date: string;
+    amount: number;
+    label: string;
+    originalLabel: string | null;
+    bankReference: string | null;
+}
+
+/** `certain` : même identifiant bancaire, donc la même écriture. Sinon un doublon probable, à confirmer. */
+export interface DuplicateMatch {
+    transactionPublicId: string;
+    certain: boolean;
+}
+
+/** Ligne comparable, ou `null` s'il lui manque la date, le montant ou le libellé. */
+export function duplicateProbe(line: DemoImportLine, originalLabel: string | null): DuplicateProbe | null {
+    const { lineNumber, operationDate, amount, label } = line;
+    if (!operationDate || !amount || !label?.trim()) return null;
+    return { lineNumber, date: operationDate, amount, label, originalLabel, bankReference: line.original?.bankReference ?? null };
+}
+
+function labelKeyOf(date: string, amount: number, label: string): string {
+    return `${date}|${cents(amount)}|${duplicateKey(label)}`;
+}
+
 /**
- * Transactions du compte sur la période du fichier, par (date, montant signé, libellé normalisé).
- * Chaque transaction ne sert qu'une fois : deux cafés identiques contre un seul en base, le second
+ * Transactions du compte. Chaque transaction ne sert qu'une fois : deux cafés identiques contre un seul en base, le second
  * est un doublon dans le fichier.
  */
 export class ExistingTransactionIndex {
-    private readonly byKey = new Map<string, string[]>();
+    private readonly byLabel = new Map<string, string[]>();
+    private readonly byAmount = new Map<string, string[]>();
+    private readonly byReference = new Map<string, string>();
+    private readonly detailByEntry = new Map<string, string>();
+    private readonly withReference = new Set<string>();
     private readonly consumed = new Set<string>();
 
-    constructor(db: DemoDb, accountPublicId: string, from: string | null, to: string | null) {
-        if (!from || !to) return;
-        const rows = db.transactions
-            .filter((tx) => tx.operationDate >= from && tx.operationDate <= to)
-            .slice()
-            .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-        for (const tx of rows) {
-            for (const move of tx.movements) {
-                if (move.accountPublicId !== accountPublicId || move.amount == null) continue;
-                const signed = move.sens === 'credit' ? move.amount : -move.amount;
-                const key = this.keyOf(tx.operationDate, signed, tx.label);
-                const list = this.byKey.get(key) ?? [];
-                list.push(tx.publicId);
-                this.byKey.set(key, list);
-            }
+    constructor(db: DemoDb, accountPublicId: string) {
+        const add = (index: Map<string, string[]>, key: string, id: string) => index.set(key, [...(index.get(key) ?? []), id]);
+        for (const tx of db.transactions.slice().sort((a, b) => a.createdAt.localeCompare(b.createdAt))) {
+            const move = movementOn(tx, accountPublicId);
+            if (move?.amount == null) continue;
+            add(this.byLabel, labelKeyOf(tx.operationDate, signedAmount(move), tx.label), tx.publicId);
+            add(this.byAmount, `${tx.operationDate}|${cents(signedAmount(move))}`, tx.publicId);
+            if (!move.bankReference) continue;
+            this.withReference.add(tx.publicId);
+            this.byReference.set(move.bankReference, tx.publicId);
+            const entry = camtEntryOf(move.bankReference);
+            if (entry !== move.bankReference && !this.detailByEntry.has(entry)) this.detailByEntry.set(entry, tx.publicId);
         }
     }
 
-    private keyOf(date: string, amount: number, label: string): string {
-        return `${date}|${cents(amount)}|${duplicateKey(label)}`;
-    }
-
+    /** Retire une transaction déjà attribuée à une ligne : elle ne servira pas une seconde fois. */
     consume(transactionPublicId: string) {
         this.consumed.add(transactionPublicId);
     }
 
-    tryConsume(date: string, amount: number, ...labels: (string | null)[]): string | null {
-        for (const label of labels) {
-            if (!label || !label.trim()) continue;
-            for (const id of this.byKey.get(this.keyOf(date, amount, label)) ?? []) {
-                if (!this.consumed.has(id)) {
-                    this.consumed.add(id);
-                    return id;
-                }
-            }
+    /**
+     * Attribue les transactions aux lignes, du plus sûr au moins sûr et chaque fois sur toutes les lignes : même identifiant
+     * bancaire (certain) ; même date, montant et libellé ; même date et montant quand un seul des deux porte un identifiant,
+     * car un relevé camt et une saisie ne donnent pas le même libellé à la même opération.
+     */
+    match(probes: readonly DuplicateProbe[]): Map<number, DuplicateMatch> {
+        const result = new Map<number, DuplicateMatch>();
+        for (const { lineNumber, bankReference } of probes) {
+            const match = bankReference ? this.matchReference(bankReference) : null;
+            if (match) result.set(lineNumber, match);
         }
-        return null;
+        const attribute = (find: (probe: DuplicateProbe) => string | null) => {
+            for (const probe of probes) {
+                const id = result.has(probe.lineNumber) ? null : find(probe);
+                if (id) result.set(probe.lineNumber, { transactionPublicId: id, certain: false });
+            }
+        };
+        attribute((probe) => {
+            const accepts = (id: string) => !probe.bankReference || !this.withReference.has(id);
+            for (const label of [probe.label, probe.originalLabel]) {
+                const id = label?.trim() ? this.take(this.byLabel.get(labelKeyOf(probe.date, probe.amount, label)), accepts) : null;
+                if (id) return id;
+            }
+            return null;
+        });
+        attribute((probe) =>
+            this.take(
+                this.byAmount.get(`${probe.date}|${cents(probe.amount)}`),
+                (id) => this.withReference.has(id) !== !!probe.bankReference
+            )
+        );
+        return result;
+    }
+
+    private matchReference(reference: string): DuplicateMatch | null {
+        const same = this.byReference.get(reference);
+        if (same) {
+            if (this.consumed.has(same)) return null;
+            this.consumed.add(same);
+            return { transactionPublicId: same, certain: true };
+        }
+        // Un détail d'une écriture déjà importée au total ; ou le total d'une écriture dont des détails le sont déjà.
+        const total = this.byReference.get(camtEntryOf(reference));
+        const found = total ?? this.detailByEntry.get(reference);
+        if (!found) return null;
+        this.consumed.add(found);
+        return { transactionPublicId: found, certain: !!total };
+    }
+
+    private take(ids: string[] | undefined, accepts: (id: string) => boolean): string | null {
+        const found = ids?.find((id) => !this.consumed.has(id) && accepts(id)) ?? null;
+        if (found) this.consumed.add(found);
+        return found;
     }
 }
 
@@ -459,13 +532,16 @@ function newLine(parsed: ParsedImportLine, publicId: string): DemoImportLine {
             currency: parsed.currency,
             categoryName: parsed.categoryName,
             tierName: parsed.tierName,
-            paymentMethodName: parsed.paymentMethodName
+            paymentMethodName: parsed.paymentMethodName,
+            counterpartyIban: parsed.counterpartyIban,
+            paymentReference: parsed.paymentReference,
+            bankReference: parsed.bankReference
         },
-        cells: parsed.cells
+        parsed
     };
 }
 
-/** Catégorie (colonne, sinon historique) puis tier (colonne, alias dans le libellé, historique). */
+/** Catégorie (colonne, sinon historique) puis tier (IBAN de l'autre partie, colonne, alias dans le libellé, historique). */
 function applyCategoryAndTier(line: DemoImportLine, parsed: ParsedImportLine, lookups: DemoImportLookups) {
     const learningLabel = parsed.originalLabel ?? parsed.label;
     if (parsed.categoryName != null) {
@@ -480,7 +556,10 @@ function applyCategoryAndTier(line: DemoImportLine, parsed: ParsedImportLine, lo
         }
     }
 
-    if (parsed.tierName != null) {
+    const byIban = lookups.matchTierByIban(parsed.counterpartyIban);
+    if (byIban) {
+        line.tierPublicId = byIban.publicId;
+    } else if (parsed.tierName != null) {
         const tier = lookups.matchTier(parsed.tierName);
         if (tier) line.tierPublicId = tier.publicId;
         else line.unmatchedTierName = truncate(parsed.tierName);
@@ -512,11 +591,17 @@ function applyPaymentMethod(line: DemoImportLine, parsed: ParsedImportLine, cont
  * dans le fichier, puis statut automatique.
  */
 export function buildLines(parsed: readonly ParsedImportLine[], context: LineBuildContext): DemoImportLine[] {
+    const drafts = parsed.map((p) => ({ p, line: newLine(p, context.newId()) }));
+    const probes = new Map(
+        drafts
+            .flatMap(({ p, line }) => (p.isParasite ? [] : (duplicateProbe(line, p.originalLabel) ?? [])))
+            .map((probe) => [probe.lineNumber, probe])
+    );
+    const existing = context.existing.match([...probes.values()]);
     const firstLineByKey = new Map<string, number>();
     const result: DemoImportLine[] = [];
 
-    for (const p of parsed) {
-        const line = newLine(p, context.newId());
+    for (const { p, line } of drafts) {
         if (p.isParasite) {
             const note = p.issues.find((item) => item.code === 'AUTO_IGNORED') ?? {
                 code: 'AUTO_IGNORED',
@@ -537,12 +622,26 @@ export function buildLines(parsed: readonly ParsedImportLine[], context: LineBui
         applyCategoryAndTier(line, p, context.lookups);
         applyPaymentMethod(line, p, context);
 
-        if (line.operationDate && line.amount != null && line.amount !== 0 && line.label) {
-            const key = `${line.operationDate}|${cents(line.amount)}|${duplicateKey(line.label)}`;
-            const duplicate = context.existing.tryConsume(line.operationDate, line.amount, line.label, p.originalLabel);
-            if (duplicate) line.duplicateOfTransactionPublicId = duplicate;
-            else if (firstLineByKey.has(key)) line.duplicateOfLineNumber = firstLineByKey.get(key) ?? null;
+        const match = existing.get(line.lineNumber);
+        const probe = probes.get(line.lineNumber);
+        if (probe) {
+            // Deux écritures du fichier : la même si la banque leur donne le même identifiant, sinon par date, montant et libellé.
+            const key = probe.bankReference ?? labelKeyOf(probe.date, probe.amount, probe.label);
+            line.duplicateOfTransactionPublicId = match?.transactionPublicId ?? null;
+            line.duplicateOfLineNumber = match ? null : (firstLineByKey.get(key) ?? null);
             if (!firstLineByKey.has(key)) firstLineByKey.set(key, line.lineNumber);
+        }
+        if (match?.certain) {
+            line.status = 'ignoree';
+            line.issues = [
+                issue(
+                    'ALREADY_IMPORTED',
+                    null,
+                    'Écriture déjà importée sur ce compte (même identifiant bancaire) : ignorée automatiquement.'
+                )
+            ];
+            result.push(line);
+            continue;
         }
 
         const categoryType = context.lookups.categoryById(line.categoryPublicId)?.type ?? null;

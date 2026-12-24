@@ -1,12 +1,21 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { MonthInsights } from '@/features/dashboard/insights';
 import { summarizeFlows, topCategoryTotals, topExpenseCategories } from '@/features/dashboard/format';
+import { demoConvert } from '@/features/demo/exchange-rates';
 import { handleDemoRequest } from '@/features/demo/handle';
 import { resetDemoDb } from '@/features/demo/db';
 import type { Transaction } from '@/features/transactions/types';
 import type { Category } from '@/features/categories/types';
 import { groupExpensesByKind } from '@/features/dashboard/month-page';
 import DemoRoutes from '@/router/DemoRoutes';
+
+/** Ce que l'ancien calcul ignorait : les autres devises, converties, et les frais de change. */
+function inFrancs(items: Transaction[]) {
+    return items.flatMap((tx) => [
+        { ...tx, amount: demoConvert(tx.amount ?? 0, tx.currency, 'CHF'), currency: 'CHF' },
+        ...(tx.exchange?.feeAmount ? [{ ...tx, type: 'depense' as const, amount: tx.exchange.feeAmount }] : [])
+    ]);
+}
 
 describe('GET /api/insights/month en démo', () => {
     beforeEach(() => {
@@ -17,7 +26,7 @@ describe('GET /api/insights/month en démo', () => {
         const listed = handleDemoRequest('GET', '/api/transactions?from=2026-11-01&to=2026-11-30&page=1&pageSize=200') as {
             items: Transaction[];
         };
-        const expected = summarizeFlows(listed.items, 'CHF');
+        const expected = summarizeFlows(inFrancs(listed.items), 'CHF');
 
         const result = handleDemoRequest('GET', '/api/insights/month?month=2026-11&currency=CHF') as MonthInsights;
 
@@ -39,8 +48,10 @@ describe('GET /api/insights/month en démo', () => {
         const result = handleDemoRequest('GET', '/api/insights/month?month=2026-11&currency=CHF&to=2026-11-15') as MonthInsights;
 
         expect(result.to).toBe('2026-11-15');
-        expect(result.actual.expense).toBeCloseTo(summarizeFlows(listed.items, 'CHF').expense, 2);
-        expect(topCategoryTotals(result.expenseByCategory)).toEqual(topExpenseCategories(listed.items, 'CHF'));
+        expect(result.actual.expense).toBeCloseTo(summarizeFlows(inFrancs(listed.items), 'CHF').expense, 2);
+        // les parts ne diffèrent que par l'ordre des additions
+        const top = (rows: ReturnType<typeof topCategoryTotals>) => rows.map((row) => ({ ...row, share: row.share.toFixed(9) }));
+        expect(top(topCategoryTotals(result.expenseByCategory))).toEqual(top(topExpenseCategories(inFrancs(listed.items), 'CHF')));
         expect(() => handleDemoRequest('GET', '/api/insights/month?month=2026-11&to=2026-12-01')).toThrow();
     });
 

@@ -45,6 +45,7 @@ function insights(partial: Partial<MonthInsights> = {}): MonthInsights {
         planned: flows,
         total: flows,
         savingsTransfers: 0,
+        convertedCurrencies: [],
         otherCurrencies: [],
         hiddenCount: 0,
         expenseByCategory: [],

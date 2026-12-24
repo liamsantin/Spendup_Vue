@@ -1,7 +1,7 @@
 # Accounts — contrat front
 
 > Code : `src/features/accounts/`  
-> Statut : active · Relu : 2026-08-23  
+> Statut : active · Relu : 2026-12-24  
 > Voir aussi : `features/friends/contract.md`, `features/notifications/contract.md`, `patterns/app-tabs-shell.md`
 
 ## Boundaries
@@ -24,7 +24,11 @@
 | PUT      | `/api/accounts/{id}` (état **complet**), `/api/accounts/{id}/shares/{userPublicId}`                                         |
 | DELETE   | `/api/accounts/{id}`, `/api/accounts/{id}/shares/{userPublicId}` → **204**                                                  |
 | GET/POST | `/api/accounts/{id}/balance-snapshots` — paginé (`page`, `pageSize`, `totalCount`) ; items incluent `createdBy*` (nullable) |
-| DELETE   | `/api/accounts/{id}/balance-snapshots/{snapshotId}` → **204**                                                               |
+| PUT      | `/api/accounts/{id}/balance-snapshots/{snapshotId}` (`unlockPeriod?`)                                                       |
+| DELETE   | `/api/accounts/{id}/balance-snapshots/{snapshotId}` (`?unlockPeriod=true`) → **204**                                        |
+| GET      | `…/balance-snapshots/{snapshotId}/reconciliation?page=&pageSize=` → `{ summary, items, page, pageSize, totalCount }`        |
+| PUT      | `…/reconciliation/points` : `{ transactionPublicIds, pointed }` (500 au plus) ou `{ all: true, pointed }` → `summary`       |
+| POST     | `…/reconciliation/lock` → `summary` (400 s’il reste un écart) · DELETE : retire le verrou                                   |
 
 ## Relevés — pagination & auteur
 
@@ -34,6 +38,17 @@
 - Viewer avec `balance` dans `hiddenFields` : onglet relevés masqué (API → 404).
 - `computedBalance` : solde calculé à la date du relevé ; l'écart affiché est `computedBalance − balance` (`snapshotBalanceDiff`), le solde du jour ne sert qu'en repli.
 - `snapshotAt` en UTC (`…Z`), pas dans le futur (sélecteur borné à aujourd’hui). Aujourd’hui → `now.toISOString()` ; jour passé → midi UTC (`…T12:00:00.000Z`).
+
+- Un relevé **importé** (`source` ≠ `manual`) ne se corrige ni ne se supprime ici (l’API refuse) : boutons masqués, il part avec l’annulation de son import.
+
+## Pointage entre deux relevés (lot 1, 1.3)
+
+- Depuis l’onglet des relevés : « Pointer les opérations » ouvre `AccountReconciliationModal` sur la période que ce relevé ferme. La période commence le lendemain du relevé précédent, ou à l’ouverture du compte.
+- `summary.difference` = reste à expliquer. À zéro, la période se verrouille ; verrouillée, elle se consulte sans pouvoir cocher.
+- Une opération jamais pointée d’une période déjà verrouillée est reprise sur la suivante (`carriedOver`).
+- Droits : owner et editor pointent et verrouillent (`canWriteBalanceSnapshots`) ; un viewer consulte.
+- `useReconciliation` : coches affichées tout de suite, écritures envoyées **une à la fois, dans l’ordre** ; un refus fait relire la période ; une lecture partie avant une coche est écartée. Fermer laisse partir les coches en attente, puis rejoue **un** `reconciliationUpdated` pour cette session.
+- **Verrou** : `lockedAt` / `lockedFrom` / `lockedTo` sur le relevé de clôture. Toute écriture qui touche une période verrouillée reçoit `409 PERIOD_LOCKED` (`details.periods`) ; `usePeriodUnlock().run(write)` demande, puis rejoue avec `unlockPeriod`. Posé sur : transactions, échéances confirmées, validation et annulation d’un import, relevés de solde.
 
 ## Champs masqués (viewer)
 
@@ -73,7 +88,8 @@ Mémoire process via `createResourceCache` (`src/utils/helpers/resource-cache.ts
 - `accountChanged` (`archived` / `restored`) : patch local `isActive` + refetch liste (pas d’inbox). Filet page : refetch au `visibilitychange`.
 - `accountChanged` (`updated`) : co-détenteurs (sauf acteur) après `PUT` compte — invalidate + refetch liste (+ détail si modale ouverte).
 - `accountChanged` (`visibility`) : destinataire refetch liste (+ détail si ouvert) quand seuls les `hiddenFields` changent — pas d’inbox. Changement de rôle → `accountShareRoleChanged` uniquement.
-- `accountChanged` (`balanceSnapshotCreated` / `balanceSnapshotDeleted`) : co-détenteurs (sauf acteur) invalident le cache relevés + refetch si le compte est ouvert — pas d’inbox.
+- `accountChanged` (`balanceSnapshotCreated` / `balanceSnapshotDeleted` / `reconciliationUpdated`) : co-détenteurs (sauf acteur) invalident le cache relevés + refetch si le compte est ouvert — pas d’inbox.
+- Solde calculé et verrou d’un relevé dépendent des transactions : `loadAccounts(true)` rend les relevés à relire, et un `transaction*` relit ceux du compte ouvert. Retirer un verrou n’a pas d’événement à lui.
 - Destinataire d’un partage actif : bouton **Quitter** → `POST …/shares/leave` ; owner reçoit `accountShareLeft` (inbox + SignalR) et rafraîchit les shares.
 - Relevés : cache mémoire par compte = `{ items, page, pageSize, totalCount }` — close/reopen (TTL OK) restaure aussi la pagination (`hasMore` / Load more).
 - Archive / restore UI : **owner owned** uniquement (pas l’editor partagé).
@@ -98,5 +114,8 @@ Mémoire process. `reset()` désabonne les listeners (logout).
 - `__tests__/rights.test.ts`
 - `__tests__/format.test.ts`
 - `__tests__/qa-checklist.test.ts` (checklist QA frontend, API mockée)
+- `__tests__/use-reconciliation.test.ts` (ordre des écritures, refus, co-détenteur, fermeture)
+- `__tests__/reconciliation-screen.test.ts` (pointer, verrouiller, rouvrir, avec la démo à la place de l’API)
+- `__tests__/period-unlock.test.ts` (confirmation puis même écriture)
 - `src/utils/helpers/__tests__/resource-cache.test.ts`
 - `src/features/friends/__tests__/list-all.test.ts`

@@ -15,6 +15,7 @@ import {
     TRANSACTION_TYPES,
     type CreateTransactionPayload,
     type Transaction,
+    type TransactionExchangePayload,
     type TransactionType,
     type UpdateTransactionPayload
 } from '@/features/transactions/types';
@@ -35,7 +36,11 @@ export type TransactionPayloadErrorCode =
     | 'counterpartyNotAllowed'
     | 'counterpartySame'
     | 'accountArchived'
-    | 'currencyMismatch'
+    | 'receivedRequired'
+    | 'receivedInvalid'
+    | 'receivedNotPositive'
+    | 'feeInvalid'
+    | 'feeTooHigh'
     | 'forbidden'
     | 'savingsGoalInvalid'
     | 'savingsGoalNoAccount'
@@ -48,6 +53,10 @@ export type TransactionFormFields = {
     counterpartyAccountPublicId: string;
     label: string;
     amount: string;
+    /** Montant reçu, seulement pour un transfert entre devises. */
+    counterpartyAmount?: string;
+    /** Frais de change compris dans `amount`, seulement pour un transfert entre devises. Vide = aucun. */
+    feeAmount?: string;
     operationDate: string;
     valueDate: string | null;
     paymentMethodPublicId: string;
@@ -159,6 +168,37 @@ function resolveAccount(
     return accounts.find((a) => a.publicId === publicId);
 }
 
+/**
+ * Transfert entre deux comptes de devises différentes. Si l'un des comptes n'est plus visible, un montant reçu déjà
+ * enregistré en tient lieu.
+ */
+export function isExchangeTransfer(fields: TransactionFormFields, accounts: TransactionPayloadContext['accounts']): boolean {
+    if (fields.type !== 'transfert') return false;
+    const source = resolveAccount(accounts, fields.accountPublicId.trim());
+    const target = resolveAccount(accounts, fields.counterpartyAccountPublicId.trim());
+    if (source && target) return source.currency !== target.currency;
+    return !!fields.counterpartyAmount?.trim();
+}
+
+/** Montant reçu (obligatoire) et frais (0 par défaut) d'un transfert entre devises ; vide pour tout le reste. */
+function exchangeFields(
+    fields: TransactionFormFields,
+    accounts: TransactionPayloadContext['accounts'],
+    amount: number
+): BuildTransactionPayloadResult<TransactionExchangePayload> {
+    if (!isExchangeTransfer(fields, accounts)) return { ok: true, payload: {} };
+    const receivedText = fields.counterpartyAmount?.trim() ?? '';
+    if (!receivedText) return fail('receivedRequired', 'counterpartyAmount');
+    const counterpartyAmount = parseAccountAmount(receivedText);
+    if (counterpartyAmount == null) return fail('receivedInvalid', 'counterpartyAmount');
+    if (counterpartyAmount <= 0) return fail('receivedNotPositive', 'counterpartyAmount');
+    const feeText = fields.feeAmount?.trim() ?? '';
+    const feeAmount = feeText ? parseAccountAmount(feeText) : 0;
+    if (feeAmount == null || feeAmount < 0) return fail('feeInvalid', 'feeAmount');
+    if (feeAmount >= amount) return fail('feeTooHigh', 'feeAmount');
+    return { ok: true, payload: { counterpartyAmount, feeAmount } };
+}
+
 function recurrencePayloadFields(
     type: TransactionType,
     recurrencePublicId: string | null
@@ -190,8 +230,9 @@ function savingsGoalLinkError(fields: TransactionFormFields, context: Transactio
     if (!involvedFormAccountIds(fields).includes(goal.accountPublicId)) {
         return fail('savingsGoalAccountMismatch', 'savingsGoalPublicId');
     }
-    const source = resolveAccount(context.accounts, fields.accountPublicId.trim());
-    if (source && source.currency !== goal.currency) {
+    // le mouvement compté est celui du compte de l'objectif : dans un transfert entre devises, la source peut différer
+    const linked = resolveAccount(context.accounts, goal.accountPublicId);
+    if (linked && linked.currency !== goal.currency) {
         return fail('savingsGoalCurrencyMismatch', 'savingsGoalPublicId');
     }
     return null;
@@ -222,24 +263,23 @@ export function buildCreateTransactionPayload(
         if (!counterpartyId) return fail('counterpartyRequired', 'counterpartyAccountPublicId');
         if (counterpartyId === accountPublicId) return fail('counterpartySame', 'counterpartyAccountPublicId');
         const target = resolveAccount(context.accounts, counterpartyId);
-        if (source && target) {
-            if (!canWriteTransfer(source, target)) {
-                return fail(!source.isActive || !target.isActive ? 'accountArchived' : 'forbidden', 'counterpartyAccountPublicId');
-            }
-            if (source.currency !== target.currency) {
-                return fail('currencyMismatch', 'counterpartyAccountPublicId');
-            }
+        if (source && target && !canWriteTransfer(source, target)) {
+            return fail(!source.isActive || !target.isActive ? 'accountArchived' : 'forbidden', 'counterpartyAccountPublicId');
         }
     } else if (counterpartyId) {
         return fail('counterpartyNotAllowed', 'counterpartyAccountPublicId');
     }
+
+    const exchange = exchangeFields(fields, context.accounts, common.amount);
+    if (!exchange.ok) return exchange;
 
     const payload: CreateTransactionPayload = {
         type: fields.type,
         accountPublicId,
         label: common.label,
         amount: common.amount,
-        operationDate: common.operationDate
+        operationDate: common.operationDate,
+        ...exchange.payload
     };
     if (fields.type === 'transfert') {
         payload.counterpartyAccountPublicId = counterpartyId;
@@ -286,6 +326,9 @@ export function buildUpdateTransactionPayload(
     const goalError = savingsGoalLinkError(fields, context);
     if (goalError) return goalError;
 
+    const exchange = exchangeFields(fields, context.accounts, common.amount);
+    if (!exchange.ok) return exchange;
+
     const recurrence = recurrencePayloadFields(fields.type, common.recurrencePublicId);
     const payload: UpdateTransactionPayload = {
         label: common.label,
@@ -299,7 +342,8 @@ export function buildUpdateTransactionPayload(
         recurringIncomePublicId: recurrence.recurringIncomePublicId,
         savingsGoalPublicId: emptyToNull(fields.savingsGoalPublicId),
         assetPublicId: emptyToNull(fields.assetPublicId),
-        tagPublicIds: sanitizeTagPublicIds(fields.tagPublicIds)
+        tagPublicIds: sanitizeTagPublicIds(fields.tagPublicIds),
+        ...exchange.payload
     };
     return { ok: true, payload };
 }
@@ -311,6 +355,12 @@ export function isTransactionFormDirty(
     if (normalizeLabel(fields.label) !== normalizeLabel(transaction.label)) return true;
     const formAmount = parseAccountAmount(fields.amount);
     if (formAmount == null || transaction.amount == null || formAmount !== Number(transaction.amount.toFixed(2))) return true;
+    if (transaction.exchange) {
+        if (parseAccountAmount(fields.counterpartyAmount) !== transaction.exchange.counterpartyAmount) return true;
+        // des frais illisibles comptent comme un changement : c'est l'enregistrement qui les refuse
+        const feeText = fields.feeAmount?.trim() ?? '';
+        if ((feeText ? parseAccountAmount(feeText) : 0) !== (transaction.exchange.feeAmount ?? 0)) return true;
+    }
     if (emptyToNull(fields.operationDate) !== emptyToNull(transaction.operationDate)) return true;
     if (emptyToNull(fields.valueDate) !== emptyToNull(transaction.valueDate)) return true;
     if (emptyToNull(fields.paymentMethodPublicId) !== emptyToNull(transaction.paymentMethodPublicId)) return true;
@@ -323,6 +373,12 @@ export function isTransactionFormDirty(
     return false;
 }
 
+/** Montant reçu et frais en texte de saisie ; vides hors transfert entre devises (aucuns frais = champ vide). */
+export function exchangeToFormFields(transaction: Pick<Transaction, 'exchange'>): { counterpartyAmount: string; feeAmount: string } {
+    const { counterpartyAmount, feeAmount } = transaction.exchange ?? {};
+    return { counterpartyAmount: counterpartyAmount?.toFixed(2) ?? '', feeAmount: feeAmount ? feeAmount.toFixed(2) : '' };
+}
+
 export function transactionToFormFields(transaction: Transaction): TransactionFormFields | null {
     if (transaction.amount == null) return null;
     const accountPublicId = sourceAccountPublicId(transaction);
@@ -333,6 +389,7 @@ export function transactionToFormFields(transaction: Transaction): TransactionFo
         counterpartyAccountPublicId: targetAccountPublicId(transaction) ?? '',
         label: transaction.label,
         amount: transaction.amount.toFixed(2),
+        ...exchangeToFormFields(transaction),
         operationDate: transaction.operationDate,
         valueDate: transaction.valueDate,
         paymentMethodPublicId: transaction.paymentMethodPublicId ?? '',
@@ -349,6 +406,7 @@ type TransactionFormDirtySource = {
     type: TransactionType;
     label: string;
     amount: number | null;
+    exchange?: Transaction['exchange'];
     operationDate: string;
     valueDate: string | null;
     paymentMethodPublicId: string | null;

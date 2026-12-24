@@ -11,10 +11,18 @@ import type {
     IncomingAccountSharesResult,
     InviteAccountSharePayload,
     ListBalanceSnapshotsQuery,
+    PointTransactionsPayload,
+    Reconciliation,
+    ReconciliationSummary,
     UpdateAccountPayload,
     UpdateAccountShareRolePayload,
     UpdateBalanceSnapshotPayload
 } from '@/features/accounts/types';
+
+/** Relevé de solde `snapshotPublicId` du compte ; `suffix` : pointage, verrou, query. */
+function snapshotPath(accountPublicId: string, snapshotPublicId: string, suffix = ''): string {
+    return `/api/accounts/${encodeURIComponent(accountPublicId)}/balance-snapshots/${encodeURIComponent(snapshotPublicId)}${suffix}`;
+}
 
 export const accountsApi = {
     list() {
@@ -112,15 +120,37 @@ export const accountsApi = {
     },
 
     updateBalanceSnapshot(accountPublicId: string, snapshotPublicId: string, body: UpdateBalanceSnapshotPayload) {
-        return fetchWrapper.put(
-            `/api/accounts/${encodeURIComponent(accountPublicId)}/balance-snapshots/${encodeURIComponent(snapshotPublicId)}`,
-            body
-        ) as Promise<AccountBalanceSnapshot>;
+        return fetchWrapper.put(snapshotPath(accountPublicId, snapshotPublicId), body) as Promise<AccountBalanceSnapshot>;
     },
 
-    deleteBalanceSnapshot(accountPublicId: string, snapshotPublicId: string) {
+    /** `unlockPeriod` confirme la suppression d'un relevé qui ferme ou ouvre une période verrouillée. */
+    deleteBalanceSnapshot(accountPublicId: string, snapshotPublicId: string, unlockPeriod = false) {
         return fetchWrapper.delete(
-            `/api/accounts/${encodeURIComponent(accountPublicId)}/balance-snapshots/${encodeURIComponent(snapshotPublicId)}`
+            snapshotPath(accountPublicId, snapshotPublicId, unlockPeriod ? '?unlockPeriod=true' : '')
         ) as Promise<void>;
+    },
+
+    /** Opérations entre ce relevé et le précédent, pointées ou non. */
+    getReconciliation(accountPublicId: string, snapshotPublicId: string, page: number, pageSize: number) {
+        return fetchWrapper.get(
+            snapshotPath(accountPublicId, snapshotPublicId, `/reconciliation?page=${page}&pageSize=${pageSize}`)
+        ) as Promise<Reconciliation>;
+    },
+
+    pointTransactions(accountPublicId: string, snapshotPublicId: string, body: PointTransactionsPayload) {
+        return fetchWrapper.put(
+            snapshotPath(accountPublicId, snapshotPublicId, '/reconciliation/points'),
+            body
+        ) as Promise<ReconciliationSummary>;
+    },
+
+    lockReconciliation(accountPublicId: string, snapshotPublicId: string) {
+        return fetchWrapper.post(snapshotPath(accountPublicId, snapshotPublicId, '/reconciliation/lock')) as Promise<ReconciliationSummary>;
+    },
+
+    unlockReconciliation(accountPublicId: string, snapshotPublicId: string) {
+        return fetchWrapper.delete(
+            snapshotPath(accountPublicId, snapshotPublicId, '/reconciliation/lock')
+        ) as Promise<ReconciliationSummary>;
     }
 };

@@ -84,6 +84,12 @@ describe('savings-goals link-transactions', () => {
         expect(isTransactionLinkableToSavingsGoal(tx({ savingsGoalPublicId: 'g-other' }), goal(), owner)).toBe(false);
     });
 
+    it('compte la devise reçue sur le compte de l’objectif, pas la devise débitée', () => {
+        const exchange = { counterpartyAmount: 380, counterpartyCurrency: 'EUR', feeAmount: 0, rate: 0.95 };
+        expect(isTransactionLinkableToSavingsGoal(tx({ exchange }), goal({ currency: 'EUR' }), owner)).toBe(true);
+        expect(isTransactionLinkableToSavingsGoal(tx({ exchange }), goal(), owner)).toBe(false);
+    });
+
     it('refuse une écriture dont le mouvement touche un autre compte', () => {
         expect(
             isTransactionLinkableToSavingsGoal(

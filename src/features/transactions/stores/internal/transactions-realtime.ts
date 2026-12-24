@@ -54,6 +54,12 @@ export function createTransactionsRealtime(state: TransactionsState, deps: Realt
             return;
         }
 
+        // Pointage d'un relevé : seule la mention « Pointée » change, relue à la prochaine ouverture de la liste.
+        if (change === 'reconciliationUpdated') {
+            invalidateAllLists();
+            return;
+        }
+
         if (isTransactionAccountChange(change)) {
             scheduleRefresh(accountPublicId);
         }

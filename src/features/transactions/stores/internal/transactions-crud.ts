@@ -1,6 +1,7 @@
 import { AppError } from '@/utils/errors/app-error';
 import { nextPageFromLoaded } from '@/utils/helpers/paging';
 import { ASSET_NOT_FOUND_MESSAGE } from '@/features/assets/types';
+import { isPeriodLocked } from '@/features/accounts/period-lock';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { involvedAccountPublicIds, normalizeTransaction, sanitizeFilePublicIds } from '@/features/transactions/format';
@@ -67,8 +68,16 @@ function payloadErrorMessage(code: string): string {
             return 'Les deux comptes d’un transfert doivent être différents.';
         case 'accountArchived':
             return 'Impossible de modifier un compte archivé. Restaurez-le d’abord.';
-        case 'currencyMismatch':
-            return 'Les deux comptes d’un transfert doivent partager la même devise.';
+        case 'receivedRequired':
+            return 'Le montant reçu est obligatoire pour un transfert entre devises.';
+        case 'receivedInvalid':
+            return 'Le montant reçu est invalide.';
+        case 'receivedNotPositive':
+            return 'Le montant reçu doit être strictement positif.';
+        case 'feeInvalid':
+            return 'Les frais de change sont invalides.';
+        case 'feeTooHigh':
+            return 'Les frais de change doivent être inférieurs au montant débité.';
         case 'forbidden':
             return TRANSACTION_FORBIDDEN_MESSAGE;
         case 'savingsGoalInvalid':
@@ -288,7 +297,8 @@ export function createTransactionsCrud(state: TransactionsState) {
         }
     }
 
-    async function createTransaction(fields: TransactionFormFields, options?: { filePublicIds?: string[] }) {
+    /** `unlockPeriod` (création, modification, suppression) : confirme une écriture dans une période verrouillée. */
+    async function createTransaction(fields: TransactionFormFields, options?: { filePublicIds?: string[]; unlockPeriod?: boolean }) {
         beginActing();
         clearError();
         try {
@@ -308,7 +318,11 @@ export function createTransactionsCrud(state: TransactionsState) {
                 throw new AppError(payloadErrorMessage(built.code), 400, built.code);
             }
             const filePublicIds = sanitizeFilePublicIds(options?.filePublicIds);
-            const payload = filePublicIds.length ? { ...built.payload, filePublicIds } : built.payload;
+            const payload = {
+                ...built.payload,
+                ...(filePublicIds.length ? { filePublicIds } : {}),
+                ...(options?.unlockPeriod ? { unlockPeriod: true } : {})
+            };
             const created = normalizeTransaction(await transactionsApi.create(payload));
             upsertItem(created);
             touchHydratedListCaches();
@@ -317,14 +331,17 @@ export function createTransactionsCrud(state: TransactionsState) {
             return created;
         } catch (e: unknown) {
             const err = AppError.fromUnknown(e);
-            error.value = err.status === 404 && !isAssetNotFound(err) ? TRANSACTION_NOT_FOUND_MESSAGE : err.message;
+            // période verrouillée : l'écran demande confirmation, ce n'est pas une erreur à afficher
+            if (!isPeriodLocked(err)) {
+                error.value = err.status === 404 && !isAssetNotFound(err) ? TRANSACTION_NOT_FOUND_MESSAGE : err.message;
+            }
             throw err;
         } finally {
             endActing();
         }
     }
 
-    async function updateTransaction(publicId: string, fields: TransactionFormFields) {
+    async function updateTransaction(publicId: string, fields: TransactionFormFields, options?: { unlockPeriod?: boolean }) {
         beginActing();
         clearError();
         try {
@@ -340,7 +357,8 @@ export function createTransactionsCrud(state: TransactionsState) {
             if (!built.ok) {
                 throw new AppError(payloadErrorMessage(built.code), 400, built.code);
             }
-            const updated = normalizeTransaction(await transactionsApi.update(publicId, built.payload));
+            const payload = options?.unlockPeriod ? { ...built.payload, unlockPeriod: true } : built.payload;
+            const updated = normalizeTransaction(await transactionsApi.update(publicId, payload));
             upsertItem(updated);
             touchHydratedListCaches();
             refreshTagCountersIfLoaded();
@@ -353,7 +371,7 @@ export function createTransactionsCrud(state: TransactionsState) {
             } else if (err.status === 404) {
                 rememberNotFound();
                 removeItemLocal(publicId);
-            } else {
+            } else if (!isPeriodLocked(err)) {
                 error.value = err.message;
             }
             throw err;
@@ -470,7 +488,7 @@ export function createTransactionsCrud(state: TransactionsState) {
         }
     }
 
-    async function deleteTransaction(publicId: string) {
+    async function deleteTransaction(publicId: string, options?: { unlockPeriod?: boolean }) {
         beginActing();
         clearError();
         const known = state.allKnownItems().find((item) => item.publicId === publicId);
@@ -482,7 +500,7 @@ export function createTransactionsCrud(state: TransactionsState) {
                     throw new AppError(TRANSACTION_FORBIDDEN_MESSAGE, 403, TRANSACTION_FORBIDDEN_CODE);
                 }
             }
-            await transactionsApi.remove(publicId);
+            await transactionsApi.remove(publicId, options?.unlockPeriod);
             removeItemLocal(publicId);
             touchHydratedListCaches();
             refreshTagCountersIfLoaded();
@@ -495,7 +513,7 @@ export function createTransactionsCrud(state: TransactionsState) {
                 removeItemLocal(publicId);
                 refreshTagCountersIfLoaded();
                 await notifyRecurringDuesAfterTransactionRemoved(publicId, known);
-            } else {
+            } else if (!isPeriodLocked(err)) {
                 error.value = err.message;
             }
             throw err;

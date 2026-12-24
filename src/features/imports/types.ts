@@ -4,7 +4,8 @@ export type ImportStatus = 'erreur' | 'aValider' | 'valide' | 'annule';
 /** Statut d’une ligne extraite du fichier. */
 export type ImportLineStatus = 'validee' | 'aValider' | 'erreur' | 'ignoree';
 
-export type ImportSourceType = 'csv' | 'excel';
+/** `camt` : relevé bancaire ISO 20022 (`.xml`), à colonnes fixes — ni mapping, ni modèle. */
+export type ImportSourceType = 'csv' | 'excel' | 'camt';
 
 export type ImportLineType = 'depense' | 'revenu';
 
@@ -64,7 +65,15 @@ export type ImportIssue = {
 };
 
 export type ImportWarning = {
-    code: 'FILE_ALREADY_IMPORTED' | 'PERIOD_OVERLAP' | (string & {});
+    code:
+        | 'FILE_ALREADY_IMPORTED'
+        | 'PERIOD_OVERLAP'
+        | 'EXPORT_TRUNCATED'
+        | 'OTHER_ACCOUNTS_SKIPPED'
+        | 'STATEMENT_ACCOUNT_UNVERIFIED'
+        | 'PENDING_SKIPPED'
+        | 'STATEMENT_INCOMPLETE'
+        | (string & {});
     message: string;
     importPublicId?: string | null;
     date?: string | null;
@@ -77,6 +86,19 @@ export type ImportWarning = {
 export type ImportTemplateSuggestion = {
     publicId: string;
     name: string;
+};
+
+/** Relevé camt : ouverture du premier relevé du fichier, clôture du dernier. Un avis (`camt.054`) n’a pas de solde. */
+export type ImportStatement = {
+    kind: 'camt.053' | 'camt.054' | (string & {});
+    /** Quatre derniers caractères de l’IBAN du relevé, précédés d’une ellipse (« …2957 »). */
+    accountIbanEnding: string | null;
+    openingDate: string | null;
+    openingBalance: number | null;
+    closingDate: string | null;
+    closingBalance: number | null;
+    /** Relevé de solde créé par la validation de l’import. */
+    balanceSnapshotPublicId: string | null;
 };
 
 export type ImportAnalysis = {
@@ -93,6 +115,8 @@ export type ImportAnalysis = {
     errors: ImportIssue[];
     warnings: ImportWarning[];
     suggestedTemplates: ImportTemplateSuggestion[];
+    /** Relevé camt seulement. */
+    statement?: ImportStatement | null;
 };
 
 export type Import = {
@@ -141,6 +165,10 @@ export type ImportLineOriginal = {
     categoryName: string | null;
     tierName: string | null;
     paymentMethodName?: string | null;
+    /** Relevé camt : identifiant de l’écriture chez la banque, référence QRR / SCOR, IBAN de l’autre partie. */
+    bankReference?: string | null;
+    paymentReference?: string | null;
+    counterpartyIban?: string | null;
 };
 
 /**
@@ -264,6 +292,9 @@ export type ImportPreview = {
     balanceCheck: ImportBalanceCheck;
     /** Solde banque − solde calculé. */
     balanceDifference: number | null;
+    /** Relevé camt : jour de clôture, et solde calculé ce jour-là, une fois l’import validé. */
+    bankClosingDate?: string | null;
+    balanceAtClosing?: number | null;
 };
 
 export type CommitImportResult = {
@@ -276,7 +307,16 @@ export type CommitImportResult = {
     detectedRecurrences: number;
     /** Lignes reliées à leur contrepartie sur un autre compte du titulaire : virements internes, hors revenus et dépenses. */
     linkedInternalTransfers?: number;
+    /** Relevé camt : le solde de clôture vient d’être gardé dans les relevés de solde du compte. */
+    balanceSnapshotCreated?: boolean;
+    /** Écart restant entre la clôture et le solde calculé ce jour-là ; `null` si le solde est masqué. */
+    balanceDifference?: number | null;
+    /** Opérations pointées sur le relevé de clôture. */
+    pointedTransactions?: number;
 };
+
+/** Options du commit. `unlockPeriod` : écrit même dans une période pointée et verrouillée (retire le verrou). */
+export type CommitImportOptions = { ignoreUnresolved?: boolean; unlockPeriod?: boolean };
 
 /** Ce que le commit vient de créer (panneau de résultat). */
 export type ImportCommitSummary = Omit<CommitImportResult, 'import'>;
@@ -288,7 +328,8 @@ export type RevertImportResult = {
 
 export type CreateImportPayload = {
     file: File;
-    accountPublicId: string;
+    /** Facultatif pour un relevé camt : le compte est alors reconnu par l’IBAN du fichier. */
+    accountPublicId?: string | null;
     mapping?: ImportMapping | null;
     importTemplatePublicId?: string | null;
     /** Moyen par défaut, du compte cible. */
@@ -367,9 +408,10 @@ export const IMPORT_DATE_FORMATS = ['dd.MM.yyyy', 'dd/MM/yyyy', 'dd-MM-yyyy', 'y
 
 export const IMPORT_CSV_MAX_BYTES = 2 * 1024 * 1024;
 export const IMPORT_XLSX_MAX_BYTES = 5 * 1024 * 1024;
-export const IMPORT_ACCEPT = '.csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-/** La démo ne lit que le CSV. */
-export const IMPORT_ACCEPT_DEMO = '.csv,text/csv';
+export const IMPORT_XML_MAX_BYTES = 5 * 1024 * 1024;
+/** La démo lit le CSV et le camt, pas les classeurs Excel. */
+export const IMPORT_ACCEPT_DEMO = '.csv,.xml,text/csv,text/xml,application/xml';
+export const IMPORT_ACCEPT = `${IMPORT_ACCEPT_DEMO},.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`;
 
 export const IMPORT_PAGE_SIZE_DEFAULT = 20;
 export const IMPORT_PAGE_SIZE_MAX = 100;

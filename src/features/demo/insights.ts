@@ -1,6 +1,13 @@
 import type { Category } from '@/features/categories/types';
-import type { MonthFlows, MonthInsights, MonthSpendingKind, OtherCurrencyFlows } from '@/features/dashboard/insights';
+import type {
+    ConvertedCurrencyFlows,
+    MonthFlows,
+    MonthInsights,
+    MonthSpendingKind,
+    OtherCurrencyFlows
+} from '@/features/dashboard/insights';
 import type { DemoDb } from '@/features/demo/db';
+import { demoConvert, savedByTransfer } from '@/features/demo/exchange-rates';
 import { internalCounterpart, reimbursementParts } from '@/features/demo/flows';
 import { financialMonthOf, financialMonthRange } from '@/features/dashboard/financial-month';
 import type { ForecastLine, ForecastMonth, ForecastSource, YearForecast } from '@/features/forecasts/forecasts';
@@ -57,6 +64,42 @@ function summarize(flows: readonly Flow[]): MonthFlows {
         savingsRate: income > 0 ? round((balance + savings) / income, 4) : null,
         byKind,
         count: flows.filter((f) => !f.offset).length
+    };
+}
+
+function emptyRow(currency: string): OtherCurrencyFlows {
+    return { currency, actualIncome: 0, actualExpense: 0, plannedIncome: 0, plannedExpense: 0 };
+}
+
+function addToRow(row: OtherCurrencyFlows, flow: Flow, amount: number): void {
+    const key = `${flow.planned ? 'planned' : 'actual'}${flow.isIncome ? 'Income' : 'Expense'}` as const;
+    row[key] = round(row[key] + amount);
+}
+
+/** Tout dans la devise du résumé. Une devise sans cours reste à part, dans aucun total. */
+function convertFlows(flows: readonly Flow[], main: string) {
+    const all: Flow[] = [];
+    const converted = new Map<string, ConvertedCurrencyFlows>();
+    const others = new Map<string, OtherCurrencyFlows>();
+    for (const flow of flows) {
+        const amount = demoConvert(flow.amount, flow.currency, main);
+        if (amount == null) {
+            const row = others.get(flow.currency) ?? emptyRow(flow.currency);
+            addToRow(row, flow, flow.amount);
+            others.set(flow.currency, row);
+            continue;
+        }
+        all.push({ ...flow, amount, currency: main });
+        if (flow.currency === main) continue;
+        const rows = converted.get(flow.currency) ?? { original: emptyRow(flow.currency), converted: emptyRow(main) };
+        addToRow(rows.original, flow, flow.amount);
+        addToRow(rows.converted, flow, amount);
+        converted.set(flow.currency, rows);
+    }
+    return {
+        all,
+        convertedCurrencies: [...converted.values()].sort((a, b) => a.original.currency.localeCompare(b.original.currency)),
+        otherCurrencies: [...others.values()].sort((a, b) => a.currency.localeCompare(b.currency))
     };
 }
 
@@ -125,7 +168,7 @@ export function demoMonthInsights(
             // virement interne : ni dépense ni revenu ; vers l'épargne depuis un autre compte, c'est de la nouvelle épargne
             const into = accountType.get(tx.movements[0]?.accountPublicId ?? '');
             const fromType = accountType.get(counterpart.movements[0]?.accountPublicId ?? '');
-            if (tx.type === 'revenu' && tx.currency === main && into === 'epargne' && fromType !== 'epargne') savingsTransfers += amount;
+            if (tx.type === 'revenu' && into === 'epargne' && fromType !== 'epargne') savingsTransfers += savedByTransfer(tx, main);
             continue;
         }
         if (tx.type === 'revenu') {
@@ -156,10 +199,13 @@ export function demoMonthInsights(
                 planned: false,
                 categoryPublicId: tx.categoryPublicId ?? null
             });
-        else if (tx.type === 'transfert' && tx.currency === main) {
+        else if (tx.type === 'transfert') {
+            // les frais de change sont une sortie sans catégorie, pas de l'épargne
+            const fee = tx.exchange?.feeAmount ?? 0;
+            if (fee > 0) flows.push({ amount: fee, currency: tx.currency, isIncome: false, kind: 'nonClasse', planned: false });
             const toSavings = tx.movements.some((m) => m.sens === 'credit' && accountType.get(m.accountPublicId) === 'epargne');
             const fromSavings = tx.movements.some((m) => m.sens === 'debit' && accountType.get(m.accountPublicId) === 'epargne');
-            if (toSavings && !fromSavings) savingsTransfers += amount;
+            if (toSavings && !fromSavings) savingsTransfers += savedByTransfer(tx, main);
         }
     }
 
@@ -192,23 +238,7 @@ export function demoMonthInsights(
         }
     }
 
-    const mainFlows = flows.filter((f) => f.currency === main);
-    const others = new Map<string, OtherCurrencyFlows>();
-    for (const f of flows.filter((x) => x.currency !== main)) {
-        const row = others.get(f.currency) ?? {
-            currency: f.currency,
-            actualIncome: 0,
-            actualExpense: 0,
-            plannedIncome: 0,
-            plannedExpense: 0
-        };
-        if (f.planned) {
-            if (f.isIncome) row.plannedIncome += f.amount;
-            else row.plannedExpense += f.amount;
-        } else if (f.isIncome) row.actualIncome += f.amount;
-        else row.actualExpense += f.amount;
-        others.set(f.currency, row);
-    }
+    const { all: mainFlows, convertedCurrencies, otherCurrencies } = convertFlows(flows, main);
 
     return {
         month: key,
@@ -219,7 +249,8 @@ export function demoMonthInsights(
         planned: summarize(mainFlows.filter((f) => f.planned)),
         total: summarize(mainFlows),
         savingsTransfers: round(savingsTransfers),
-        otherCurrencies: [...others.values()].sort((a, b) => a.currency.localeCompare(b.currency)),
+        convertedCurrencies,
+        otherCurrencies,
         hiddenCount: 0,
         expenseByCategory: expenseByCategory(
             mainFlows.filter((f) => !f.planned && !f.isIncome),
@@ -289,5 +320,5 @@ export function demoYearForecast(db: DemoDb, year: string | null, currency: stri
     const used = new Set<string>([main ?? 'CHF']);
     for (const account of db.accounts) if (account.isActive && account.currency) used.add(account.currency);
     for (const item of [...db.recurringExpenses, ...db.recurringIncomes]) if (item.currency) used.add(item.currency);
-    return { year: target, currency: main ?? 'CHF', months, currencies: [...used].sort() };
+    return { year: target, currency: main ?? 'CHF', months, currencies: [...used].sort(), unconvertedCurrencies: [] };
 }

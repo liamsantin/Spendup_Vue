@@ -1,6 +1,6 @@
 # Mode d'emploi
 
-**Version du guide :** 3 décembre 2026
+**Version du guide :** 24 décembre 2026
 **À qui s'adresse ce guide :** à toute personne qui utilise l'application, sur le web, sur mobile ou dans l'application de bureau. Il n'y a rien de technique à connaître.
 
 Les mots en **gras** sont ceux que vous voyez à l'écran : noms de menus, de boutons et de champs.
@@ -184,7 +184,7 @@ Pour changer ce que la page montre, ouvrez **Paramètres › Préférences**, ru
 - **Un compte courant ou d'épargne doit avoir une banque.** Avec un IBAN suisse, l'application la trouve toute seule.
 - **La devise ne peut plus être changée** après la création.
 - Votre premier compte devient le **compte principal**.
-- Les comptes dans une autre devise que celle par défaut ne sont pas additionnés dans la **Valeur nette**.
+- Les comptes dans une autre devise que celle par défaut ne sont pas additionnés dans la **Valeur nette** de la page Comptes. Ils sont convertis et comptés dans votre patrimoine net (13.1).
 
 ### 4.2 Gérer un compte
 
@@ -204,6 +204,16 @@ Cliquez sur un compte pour ouvrir ses onglets : **Détails**, **Relevé**, **Moy
 - L'application le compare au solde qu'elle calcule et signale **Écart détecté** ou **À jour**.
 - Un relevé ne modifie jamais le solde calculé : il sert seulement à repérer une transaction oubliée.
 - La date d'un relevé ne peut pas être dans le futur.
+
+**Pointer un relevé** : pour vérifier qu'un compte est juste entre deux relevés.
+
+1. Sous le relevé qui ferme la période, cliquez sur **Pointer les opérations**.
+2. Cochez les opérations qui figurent sur le relevé de votre banque. **Reste à expliquer** montre ce qui manque encore.
+3. À zéro, cliquez sur **Verrouiller la période**.
+
+- Une opération non cochée passe sur le relevé suivant.
+- Ensuite, ajouter ou supprimer une opération de cette période, ou changer sa date ou son montant, demande une confirmation et **retire le verrou**. Le libellé, la catégorie et les tags restent libres.
+- Après l'import d'un relevé camt (section 7), ses opérations sont déjà pointées.
 
 **Justificatifs** : seul le propriétaire du compte peut y joindre des PDF, par exemple une attestation de 3e pilier ou un relevé de fin d'année.
 
@@ -254,7 +264,7 @@ Une banque utilisée par un compte, même archivé, ne peut pas être supprimée
 - **Rechercher…** : la recherche porte aussi sur le nom des justificatifs.
 - **Trier** par date, libellé ou montant.
 - **Filtre** : compte, type, catégorie, tag, contrepartie, moyen de paiement, récurrence, budget, période et montant.
-- Une ligne peut porter les mentions **Récurrence** ou **Importée**, l'auteur (sur un compte partagé) et le nombre de justificatifs.
+- Une ligne peut porter les mentions **Récurrence** ou **Importée**, l'auteur (sur un compte partagé) et le nombre de justificatifs. Dans le relevé d'un compte, **Pointée** signale une opération déjà vérifiée (4.3).
 
 ### 5.2 Saisir une transaction
 
@@ -280,7 +290,13 @@ Cliquez sur **Ajouter**. La fenêtre a trois onglets.
 1. Choisissez le type **Transfert**.
 2. Choisissez le **compte source** et le **compte cible**.
 
-Les deux comptes doivent être actifs, différents, et dans la même devise.
+Les deux comptes doivent être actifs et différents.
+
+**Entre deux devises :**
+
+- saisissez le **Montant débité** et le **Montant reçu**, tels qu'ils figurent sur vos relevés ;
+- l'application propose le montant reçu au cours du jour (source : Banque centrale européenne). **Reprendre** le remplit ;
+- les **Frais de change** sont facultatifs. Compris dans le montant débité, ils comptent comme une dépense du mois.
 
 Pour alimenter un objectif d'épargne, faites un transfert vers le compte de l'objectif et choisissez l'objectif dans l'onglet Classification.
 
@@ -304,17 +320,18 @@ Pour alimenter un objectif d'épargne, faites un transfert vers le compte de l'o
 - **Sorties par type de dépense** : vos dépenses rangées en Obligatoire, Plaisir, Épargne et Non classé.
     - Le type vient de la catégorie.
     - **Classer mes catégories** vous aide à compléter les catégories non classées.
-- Les montants dans d'autres devises sont signalés à part. Ils ne sont pas additionnés.
+- Un montant dans une autre devise est converti au cours du jour de l'opération : un mois passé ne change plus. La page dit ce qui est converti. Sans cours connu, un montant n'est pas compté, et la page le signale.
 
 ---
 
 ## 7. Importer un relevé bancaire
 
-L'import transforme un relevé CSV ou Excel de votre banque en transactions. **Rien n'est écrit sur le compte avant votre validation finale.**
+L'import transforme un relevé de votre banque (CSV, Excel, camt ou PDF) en transactions. **Rien n'est écrit sur le compte avant votre validation finale.**
 
 Avant de commencer :
 
-- formats acceptés : **.csv** (2 Mo au plus) et **.xlsx** (5 Mo au plus), avec 2 000 lignes au plus ;
+- formats acceptés : **.csv** (2 Mo au plus), **.xlsx** et camt **.xml** (5 Mo au plus), ou relevé **.pdf** (20 Mo au plus), avec 2 000 lignes au plus ;
+- **le camt (.xml) est le plus sûr**, si votre e-banking le propose : c'est le relevé officiel des banques suisses. Pas de colonnes à associer, compte reconnu par son IBAN, opération déjà importée ignorée d'office, solde vérifié au jour de clôture ;
 - un .xls doit d'abord être enregistré en .xlsx ou en .csv ;
 - un virement entre deux de vos comptes serait compté deux fois si vous importez les relevés des deux comptes.
 
@@ -322,7 +339,7 @@ Avant de commencer :
 
 1. **Envoyer le fichier.**
     - Ouvrez **Finances › Import**, puis **Importer un relevé**.
-    - Choisissez le **Compte cible** et le fichier.
+    - Choisissez le **Compte cible** et le fichier. Pour un relevé camt, le compte se reconnaît tout seul : choisissez-le seulement si son IBAN n'est pas renseigné dans l'application, ou s'il est protégé par le Coffre.
     - Le **Modèle** est facultatif : par défaut, l'application détecte toute seule. Le **Moyen de paiement par défaut** est facultatif aussi.
     - Cliquez sur **Analyser le fichier**.
 2. **Associer les colonnes** (seulement si l'application ne les reconnaît pas).
@@ -336,10 +353,11 @@ Avant de commencer :
 4. **Valider l'import.**
     - Un récapitulatif montre le nombre de transactions, les dépenses, les revenus et le solde avant et après.
     - C'est **tout ou rien** : si une ligne pose problème, aucune transaction n'est créée.
+    - Relevé camt : le solde de clôture s'ajoute aux relevés de solde du compte, et ses opérations y sont pointées. **Voir les relevés de solde** vous y mène, pour vérifier et verrouiller la période (4.3).
 
 ### 7.2 Après l'import
 
-- **Annuler cet import** supprime toutes les transactions créées, même celles modifiées depuis. Les tiers et moyens de paiement créés restent.
+- **Annuler cet import** supprime toutes les transactions créées, même celles modifiées depuis. Les tiers et moyens de paiement créés restent. Pour un relevé camt, le relevé de solde créé est retiré aussi.
 - **Enregistrer comme modèle** retient la lecture du fichier pour la prochaine fois.
 - L'application peut proposer de **créer une récurrence** pour des opérations qui se répètent.
 - Un import non terminé **expire après 30 jours**.
@@ -467,6 +485,7 @@ La page montre ce qui est **dépensé**, le **reste**, le montant **disponible p
 À savoir :
 
 - **Mettre en pause** coupe les alertes.
+- Une dépense dans une autre devise compte dans le budget, convertie au cours du jour de l'opération.
 - Dans la fiche d'un budget, **Ajouter des transactions** ou **Retirer des transactions** change la catégorie de ces transactions.
 
 ### 10.2 Objectifs d'épargne
@@ -601,7 +620,7 @@ C'est une estimation sans valeur légale. Un seul profil est enregistré : l'enr
 Votre **patrimoine net** : comptes, actifs et placements, moins vos dettes.
 
 - **Photographier maintenant** enregistre l'état du jour. La courbe **Évolution** montre son historique.
-- Les éléments dans une autre devise sont signalés et ne sont pas additionnés.
+- Les éléments dans une autre devise sont convertis au cours du jour. La page donne le cours, sa date et sa source. Sans cours connu, un élément n'est pas compté, et la page le signale.
 - Un bien vendu ou une dette annulée sort du patrimoine net.
 
 ### 13.2 Actifs
@@ -977,13 +996,16 @@ Votre Coffre n'est pas ouvert sur cet appareil. Reconnectez-vous avec votre mot 
 Il est encore utilisé. Le message vous indique où : détachez-le d'abord, ou archivez le compte.
 
 **Mon solde ne correspond pas à celui de ma banque.**
-Ajoutez un **relevé de solde** (4.3) : l'écart vous signale qu'une transaction manque ou est en double.
+Ajoutez un **relevé de solde** (4.3) : l'écart vous signale qu'une transaction manque ou est en double. **Pointer les opérations** vous aide à trouver laquelle.
+
+**L'application demande « Modifier une période verrouillée ? ».**
+Votre changement touche une période déjà pointée et verrouillée (4.3). **Continuer** l'enregistre et retire le verrou. Vous pourrez verrouiller la période à nouveau après l'avoir vérifiée.
 
 **J'ai importé deux fois le même relevé.**
-Les lignes déjà présentes sont signalées **Doublon probable**. Si l'import est déjà validé, **Annuler cet import** supprime toutes ses transactions.
+Les lignes déjà présentes sont signalées **Doublon probable** ; avec un relevé camt, elles sont ignorées d'office. Si l'import est déjà validé, **Annuler cet import** supprime toutes ses transactions.
 
 **Un transfert vers un autre compte est refusé.**
-Les deux comptes doivent être actifs et dans la même devise.
+Les deux comptes doivent être actifs et différents. Entre deux devises, indiquez aussi le montant reçu (5.3).
 
 **Une page affiche « Disponible avec un compte ».**
 Vous êtes en mode démo. Créez un compte pour l'utiliser.
@@ -1012,7 +1034,7 @@ Dans **Paramètres › Sécurité** :
 | PDF (Fichiers, justificatifs)        | 10 Mo par fichier                                     |
 | Justificatifs d'une transaction      | 5 au plus                                             |
 | Tags d'une transaction               | 10 au plus                                            |
-| Relevé à importer                    | CSV 2 Mo ou XLSX 5 Mo, 2 000 lignes                   |
+| Relevé à importer                    | CSV 2 Mo, XLSX ou camt 5 Mo, PDF 20 Mo ; 2 000 lignes |
 | Import non terminé                   | expire après 30 jours                                 |
 | Jour de paiement d'une récurrence    | du 1 au 28                                            |
 | Catégories                           | 2 niveaux                                             |

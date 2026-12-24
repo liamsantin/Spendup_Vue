@@ -9,13 +9,13 @@ describe('handleDemoRequest', () => {
 
     it('sert le foyer de démo et filtre les transactions du mois', () => {
         const accounts = handleDemoRequest('GET', '/api/accounts') as { items: { publicId: string }[] };
-        expect(accounts.items.map((item) => item.publicId)).toEqual(['ACCCOUR', 'ACCSAVE', 'ACCCASH', 'ACCINV1']);
+        expect(accounts.items.map((item) => item.publicId)).toEqual(['ACCCOUR', 'ACCSAVE', 'ACCCASH', 'ACCINV1', 'ACCEURO']);
 
         const november = handleDemoRequest('GET', '/api/transactions?from=2026-11-01&to=2026-11-30&page=1&pageSize=50') as {
             items: { label: string }[];
             totalCount: number;
         };
-        expect(november.totalCount).toBe(8);
+        expect(november.totalCount).toBe(10);
         expect(november.items.some((item) => item.label === 'Salaire octobre')).toBe(false);
     });
 
@@ -105,7 +105,8 @@ describe('handleDemoRequest', () => {
         const budgets = handleDemoRequest('GET', '/api/budgets?isActive=true') as {
             items: { publicId: string; spentAmount: number }[];
         };
-        expect(budgets.items.find((item) => item.publicId === 'BDGFOOD')?.spentAmount).toBeCloseTo(86.4 + 4.5);
+        // 35.53 : l'achat en euros de la démo, converti
+        expect(budgets.items.find((item) => item.publicId === 'BDGFOOD')?.spentAmount).toBeCloseTo(86.4 + 35.53 + 4.5);
     });
 
     it('sert les tiers banque, le référentiel et un moyen de paiement', () => {

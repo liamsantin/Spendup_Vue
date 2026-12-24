@@ -70,13 +70,31 @@ export function movementForAccount(
 export function sourceAccountPublicId(transaction: Pick<Transaction, 'type' | 'movements'>): string | null {
     const debit = transaction.movements.find((m) => m.sens === 'debit');
     if (debit) return debit.accountPublicId;
+    // un transfert peut n'avoir plus que sa jambe créditée (compte de l'autre personne effacé) : source inconnue
+    if (transaction.type === 'transfert') return null;
     return transaction.movements[0]?.accountPublicId ?? null;
 }
 
 export function targetAccountPublicId(transaction: Pick<Transaction, 'type' | 'movements'>): string | null {
     if (transaction.type !== 'transfert') return null;
-    const credit = transaction.movements.find((m) => m.sens === 'credit');
-    return credit?.accountPublicId ?? transaction.movements[1]?.accountPublicId ?? null;
+    return transaction.movements.find((m) => m.sens === 'credit')?.accountPublicId ?? null;
+}
+
+/** Devise d'un mouvement : celle de la transaction, sauf le crédit d'un transfert entre devises. */
+export function movementCurrency(
+    transaction: Pick<Transaction, 'currency' | 'exchange'>,
+    movement: Pick<TransactionMovement, 'sens'>
+): string {
+    return movement.sens === 'credit' ? (transaction.exchange?.counterpartyCurrency ?? transaction.currency) : transaction.currency;
+}
+
+/** Devise du montant affiché : celle du mouvement de ce compte (relevé de compte), sinon celle de la transaction. */
+export function displayCurrency(
+    transaction: Pick<Transaction, 'currency' | 'exchange' | 'movements'>,
+    statementAccountPublicId?: string | null
+): string {
+    const movement = statementAccountPublicId ? movementForAccount(transaction, statementAccountPublicId) : undefined;
+    return movement ? movementCurrency(transaction, movement) : transaction.currency;
 }
 
 export function involvedAccountPublicIds(transaction: Pick<Transaction, 'movements'>): string[] {
@@ -231,10 +249,11 @@ function readDuePlannedAmount(transaction: Transaction): number | null {
 }
 
 export function normalizeTransaction(transaction: Transaction, previous?: Transaction | null): Transaction {
-    const source = transaction.source === 'recurrence' ? 'recurrence' : 'manuelle';
+    const source = transaction.source === 'recurrence' || transaction.source === 'import' ? transaction.source : 'manuelle';
     return {
         ...transaction,
         source,
+        exchange: transaction.exchange ?? null,
         recurringExpensePublicId: transaction.recurringExpensePublicId ?? null,
         recurringIncomePublicId: transaction.recurringIncomePublicId ?? null,
         duePublicId: transaction.duePublicId ?? null,

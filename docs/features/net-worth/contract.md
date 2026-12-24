@@ -1,7 +1,7 @@
 # Patrimoine net — contrat front
 
 > Code : `src/features/net-worth/`  
-> Statut : active · Relu : 2026-10-27  
+> Statut : active · Relu : 2026-12-24  
 > Voir aussi : `features/accounts/contract.md`, `architecture/realtime.md`, `patterns/app-page-shell.md`
 
 ## Boundaries
@@ -34,7 +34,8 @@ Auth JWT. Enveloppe `{ success, message, result }` déjà dépaquetée par `fetc
 - `netWorth = totalAccounts + totalAssets − totalLiabilities`, en devise de base. Totaux toujours positifs : l’UI affiche les passifs en négatif (vrai signe moins).
 - `investments` = part titres des comptes `investissement` / `crypto`, **déjà incluse** dans `totalAccounts` (la barre de répartition l’isole pour ne pas compter deux fois). `investmentsWithoutQuote` = positions comptées au PRU.
 - `accountsByType` / `assetsByType` / `liabilitiesByType` : `{ type, count, total }`. Types propres au calcul : `pretAccorde`, `dettePartagee` (actif ou passif), `compteCredit`, `emprunt` → libellés `netWorthPage.breakdown.*` ; sinon `assetsPage.types.*`, `liabilitiesPage.types.*`, `comptesPage.types.*`, repli sur le type brut (`breakdownLabel`).
-- `excluded` : éléments dans une autre devise, comptés mais jamais sommés → `AppAlert` warning. Lignes vides filtrées par `normalizeOverview`.
+- `converted` : éléments dans une autre devise, convertis au cours de la date affichée et **déjà compris** dans les totaux → `NetWorthConvertedList` (montant d’origine, cours, jour, source ; voir `features/exchange-rates/contract.md`).
+- `excluded` : éléments dans une devise **sans cours connu**, comptés mais jamais sommés → `AppAlert` warning. Lignes vides filtrées par `normalizeOverview`.
 - `lastSnapshot` : `{ periode, netWorth, delta }` ou `null` ; `delta = calcul courant − snapshot`.
 - Snapshot : `periode` = 1er du mois, `savingsRate` en % ou `null` sans revenu. L’historique accepte un tableau nu ou `{ items }` (`normalizeSnapshotsResult`).
 

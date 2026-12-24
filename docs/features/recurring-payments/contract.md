@@ -1,7 +1,7 @@
 # Récurrences — contrat front
 
 > Code : `src/features/recurring-payments/`  
-> Statut : active · Relu : 2026-10-05  
+> Statut : active · Relu : 2026-12-24  
 > Voir aussi : `features/transactions/contract.md`, `architecture/realtime.md`, `patterns/app-tabs-shell.md`
 
 ## Boundaries
@@ -67,6 +67,7 @@ Confirmable : prévu / généré-pending / retard. Retard recalculé à la lectu
 - Delete TX née d’une due : la due **revient** prévue/retard → UI ne doit pas rester « payée » orpheline.
 - Compte figé après 1re due payée/encaissée : changer `accountPublicId` → 400.
 - Compte archivé : lecture OK ; create/update cible et confirm → 400.
+- Confirmer à une date d’une période pointée et verrouillée → `409 PERIOD_LOCKED` : `RecurringDueConfirmModal` demande (`usePeriodUnlock`), puis renvoie la même échéance avec `unlockPeriod: true`. Voir `features/accounts/contract.md`.
 - PUT : envoyer **tout** l’état (y compris `isActive`). Omettre `isActive` n’est pas un no-op côté API.
 - PDF charges : `POST /api/files` puis attach. Max **5**. Detach avant delete fichier. Revenus : pas de PJ V1.
 - Catégorie : `depense`/`mixte` charge ; `transfert`/`mixte` virement permanent ; `revenu`/`mixte` revenu.

@@ -16,6 +16,7 @@ import { MONTH_PATH, SPENDING_KIND_COLORS } from '@/features/dashboard/month-pag
 import { useMonthInsights } from '@/features/dashboard/composables/useMonthInsights';
 import { useFlowScope } from '@/features/dashboard/flow-scope';
 import { useFinancialMonth } from '@/features/dashboard/composables/useFinancialMonth';
+import { useExchangeRateText } from '@/features/exchange-rates';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{ currency: string; hideAmounts: boolean }>();
@@ -41,6 +42,7 @@ const planned = computed(() => data.value?.planned ?? null);
 const hasPlanned = computed(() => !!planned.value && (planned.value.income > 0 || planned.value.expense > 0));
 const segments = computed(() => spendingSegments(actual.value));
 const isEmpty = computed(() => !!actual.value && actual.value.count === 0 && !hasPlanned.value);
+const { defaultSource } = useExchangeRateText();
 </script>
 
 <template>
@@ -104,6 +106,10 @@ const isEmpty = computed(() => !!actual.value && actual.value.count === 0 && !ha
                     <span class="month-rest__badge month-rest__badge--planned">{{ t('dashboard.remaining.planned') }}</span>
                     <p>{{ t('dashboard.remaining.projected', { amount: money(data.total.balance) }) }}</p>
                 </div>
+
+                <p v-if="data.convertedCurrencies?.length" class="month-rest__note">
+                    {{ t('exchangeRates.converted', { source: defaultSource() }) }}
+                </p>
             </template>
         </template>
     </section>
@@ -146,6 +152,12 @@ const isEmpty = computed(() => !!actual.value && actual.value.count === 0 && !ha
 
 .month-rest__breakdown {
     margin-top: 16px;
+}
+
+.month-rest__note {
+    margin: 12px 0 0;
+    color: var(--gray);
+    font-size: 0.875rem;
 }
 
 .month-rest__bar {

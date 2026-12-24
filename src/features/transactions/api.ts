@@ -76,8 +76,11 @@ export const transactionsApi = {
         return fetchWrapper.put(`/api/transactions/${encodeURIComponent(publicId)}`, body) as Promise<Transaction>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`/api/transactions/${encodeURIComponent(publicId)}`) as Promise<void>;
+    /** `unlockPeriod` confirme la suppression dans une période verrouillée. */
+    remove(publicId: string, unlockPeriod = false) {
+        return fetchWrapper.delete(
+            `/api/transactions/${encodeURIComponent(publicId)}${unlockPeriod ? '?unlockPeriod=true' : ''}`
+        ) as Promise<void>;
     },
 
     /** Confirme, écarte ou réinitialise la nature fiscale (module Impôts). */

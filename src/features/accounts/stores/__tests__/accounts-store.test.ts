@@ -1491,8 +1491,69 @@ describe('useAccountsStore', () => {
         expect(store.balanceSnapshots[0]?.publicId).toBe('snap-new');
 
         await store.deleteBalanceSnapshot('acc-1', 'snap-new');
-        expect(api.deleteBalanceSnapshot).toHaveBeenCalledWith('acc-1', 'snap-new');
+        expect(api.deleteBalanceSnapshot).toHaveBeenCalledWith('acc-1', 'snap-new', false);
         expect(store.balanceSnapshots).toHaveLength(0);
+    });
+
+    it('période verrouillée : le refus n’est pas affiché en erreur, et les verrous sont relus après confirmation', async () => {
+        const snapshot = (publicId: string, lockedAt: string | null) => ({
+            publicId,
+            accountPublicId: 'acc-1',
+            balance: 100,
+            snapshotAt: '2026-08-10T12:00:00.000Z',
+            source: 'manual' as const,
+            note: null,
+            createdAt: '2026-08-10T12:00:00.000Z',
+            updatedAt: null,
+            createdByUserPublicId: null,
+            createdByDisplayName: null,
+            createdByPhotoUrl: null,
+            lockedAt
+        });
+        const listed = (lockedAt: string | null) => ({
+            items: [snapshot('snap-1', lockedAt), snapshot('snap-2', lockedAt)],
+            page: 1,
+            pageSize: 50,
+            totalCount: 2
+        });
+        api.list.mockResolvedValue({ items: [ownedAccount] });
+        api.get.mockResolvedValue(ownedAccount);
+        api.listBalanceSnapshots.mockResolvedValue(listed('2026-08-11T00:00:00Z'));
+        const store = useAccountsStore();
+        await store.loadAccounts();
+        await store.loadAccountDetail('acc-1');
+        await store.loadBalanceSnapshots('acc-1');
+
+        const locked = new ApiError('Période verrouillée.', 409, 'PERIOD_LOCKED');
+        api.updateBalanceSnapshot.mockRejectedValueOnce(locked);
+        api.deleteBalanceSnapshot.mockRejectedValueOnce(locked);
+        const payload = { balance: 120, snapshotAt: '2026-08-10T12:00:00.000Z', note: null };
+        await expect(store.updateBalanceSnapshot('acc-1', 'snap-1', payload)).rejects.toMatchObject({ code: 'PERIOD_LOCKED' });
+        await expect(store.deleteBalanceSnapshot('acc-1', 'snap-1')).rejects.toMatchObject({ code: 'PERIOD_LOCKED' });
+        expect(store.error).toBeNull();
+        expect(store.balanceSnapshots).toHaveLength(2);
+
+        api.updateBalanceSnapshot.mockResolvedValue({ ...snapshot('snap-1', null), balance: 120 });
+        api.listBalanceSnapshots.mockClear();
+        api.listBalanceSnapshots.mockResolvedValue(listed(null));
+        await store.updateBalanceSnapshot('acc-1', 'snap-1', { ...payload, unlockPeriod: true });
+        expect(api.listBalanceSnapshots).toHaveBeenCalledTimes(1);
+        expect(store.balanceSnapshots.map((item) => item.lockedAt)).toEqual([null, null]);
+    });
+
+    it('une écriture sur les comptes fait relire les relevés : leur solde calculé et leur verrou en dépendent', async () => {
+        api.list.mockResolvedValue({ items: [ownedAccount] });
+        api.get.mockResolvedValue(ownedAccount);
+        api.listBalanceSnapshots.mockResolvedValue({ items: [], page: 1, pageSize: 50, totalCount: 0 });
+        const store = useAccountsStore();
+        await store.loadAccounts();
+        await store.loadAccountDetail('acc-1');
+        await store.loadBalanceSnapshots('acc-1');
+        await store.loadBalanceSnapshots('acc-1');
+        expect(api.listBalanceSnapshots).toHaveBeenCalledTimes(1);
+        await store.loadAccounts(true);
+        await store.loadBalanceSnapshots('acc-1');
+        expect(api.listBalanceSnapshots).toHaveBeenCalledTimes(2);
     });
 
     it('pagination relevés survit à clearSelected + réouverture (cache TTL)', async () => {
