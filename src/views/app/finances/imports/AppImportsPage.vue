@@ -152,7 +152,13 @@ useCreateFromQuery(onCreate, () => !store.acting);
                 </button>
             </template>
 
-            <div class="imports-page__body">
+            <!-- Les modèles peuvent n’avoir aucun élément cliquable : la zone reste atteinte au clavier pour défiler. -->
+            <div
+                class="imports-page__body"
+                role="group"
+                :tabindex="tab === 'templates' ? 0 : undefined"
+                :aria-label="t(`importsPage.tabs.${tab}`)"
+            >
                 <ImportsDirectory v-if="tab === 'history'" :status="filterStatus || null" :account-public-id="filterAccount || null" />
                 <ImportTemplatesDirectory v-else />
             </div>
@@ -169,6 +175,11 @@ useCreateFromQuery(onCreate, () => !store.acting);
     overflow-y: auto;
     padding: 0 0 24px;
     -webkit-overflow-scrolling: touch;
+}
+
+.imports-page__body:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .su-tabs--links .su-tab {

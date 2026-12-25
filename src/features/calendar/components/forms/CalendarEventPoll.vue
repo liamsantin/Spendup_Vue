@@ -5,6 +5,7 @@
  */
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { TrashIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { calendarApi } from '@/features/calendar/api';
 import {
@@ -141,12 +142,12 @@ watch(
                 </template>
                 <button
                     type="button"
-                    class="su-link"
+                    class="su-orb su-orb--danger"
                     :disabled="drafts.length <= POLL_MIN_OPTIONS"
                     :aria-label="t('calendarPage.poll.removeSlot')"
                     @click="drafts.splice(index, 1)"
                 >
-                    ✕
+                    <TrashIcon :size="16" stroke-width="1.6" />
                 </button>
             </div>
             <div class="cal-poll__actions">
@@ -230,7 +231,7 @@ watch(
 }
 .cal-poll__hint {
     margin: 0 0 8px;
-    color: var(--su-muted, #6b7280);
+    color: var(--gray);
     font-size: 0.875rem;
 }
 .cal-poll__draft {
@@ -241,7 +242,8 @@ watch(
 }
 .cal-poll__actions {
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
     align-items: center;
     margin-top: 8px;
 }
@@ -252,22 +254,24 @@ watch(
 }
 .cal-poll__option {
     padding: 8px 0;
-    border-bottom: 1px solid var(--su-border, #e5e7eb);
+    border-bottom: 1px solid var(--line);
 }
 .cal-poll__row {
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
     align-items: center;
 }
+/* sur téléphone, les dates prennent la première ligne */
 .cal-poll__label {
-    flex: 1;
+    flex: 1 1 12rem;
 }
 .cal-poll__label.is-best {
     font-weight: 600;
 }
 .cal-poll__counts {
     font-size: 0.875rem;
-    color: var(--su-muted, #6b7280);
+    color: var(--gray);
 }
 .cal-poll__answers {
     display: flex;

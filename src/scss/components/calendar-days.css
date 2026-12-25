@@ -19,6 +19,16 @@
     width: 100%;
 }
 
+/* Écran de 320 px : jours de 40 px gardés, sans écart entre eux. */
+@media (max-width: 351px) {
+    .kit-calendar-days {
+        padding-inline: 4px;
+    }
+    .kit-calendar-days__days {
+        column-gap: 0;
+    }
+}
+
 .kit-calendar-days__day {
     align-items: center;
     display: flex;

@@ -60,9 +60,8 @@ const operator = LEGAL_OPERATOR;
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">1. Responsable du traitement</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Le responsable du traitement est l’éditeur de Spend.Up : {{ operator.name }}, {{ operator.street }},
-                        {{ operator.postalCode }} {{ operator.city }}, {{ operator.country }}. Pour toute question sur vos données, écrivez
-                        à <a :href="`mailto:${operator.email}`">{{ operator.email }}</a> ou depuis la page
+                        Le responsable du traitement est l’éditeur de Spend.Up : {{ operator.name }} ({{ operator.country }}). Pour toute
+                        question sur vos données, écrivez à <a :href="`mailto:${operator.email}`">{{ operator.email }}</a> ou depuis la page
                         <RouterLink to="/contact">Contact</RouterLink>.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
@@ -280,8 +279,14 @@ const operator = LEGAL_OPERATOR;
                 <section class="mb-10">
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">5. Qui peut accéder à vos données</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Personne ne consulte vos données au quotidien. Notre console d’administration n’affiche que des statistiques
-                        globales, sans données individuelles.
+                        Personne ne consulte vos données au quotidien. Notre console d’administration affiche des statistiques globales et
+                        la liste des comptes : nom d’utilisateur, adresse e-mail, état, dernière activité, nombre d’éléments enregistrés et
+                        espace occupé. Elle ne montre jamais leur contenu : ni montant, ni libellé, ni document. Chaque affichage de cette
+                        liste est journalisé.
+                    </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
+                        Si un compte est compromis ou utilisé de façon abusive, nous pouvons déconnecter ses appareils ou le verrouiller.
+                        Vous en êtes prévenu par e-mail, avec la raison.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Un accès technique à votre espace reste exceptionnel, par exemple pour répondre à une demande d’assistance. Il suit
@@ -516,8 +521,25 @@ const operator = LEGAL_OPERATOR;
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">12. Suppression du compte</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
                         Vous pouvez supprimer votre compte vous-même, dans Paramètres, Compte. La suppression est définitive : votre compte
-                        et toutes les données associées sont effacés.
+                        et vos données sont effacés.
                     </p>
+                    <p class="text-body-1 text-medium-emphasis lh-lg mb-3">
+                        Ce qui fait partie des données d’une autre personne lui reste, notamment :
+                    </p>
+                    <ul class="text-body-1 text-medium-emphasis lh-lg ps-5 mb-4">
+                        <li class="mb-2">
+                            Au foyer : ses comptes, ses charges et les fichiers de son dossier commun, même si c’est vous qui les avez
+                            apportés. Si vous en êtes le seul membre, ils sont effacés avec votre compte.
+                        </li>
+                        <li class="mb-2">
+                            D’un virement entre votre compte et le sien : sa part, avec la date et le montant, sans le texte qu’elle ne
+                            pouvait pas lire.
+                        </li>
+                        <li class="mb-2">Les opérations que vous avez saisies sur son compte, sans votre nom.</li>
+                        <li class="mb-2">
+                            D’une déclaration d’impôts commune : la liste des pièces, sans les fichiers que vous aviez déposés.
+                        </li>
+                    </ul>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
                         Vos échanges sont effacés avec votre compte. Ce qu’un ami ou un membre de votre foyer a accepté de vous avant la
                         suppression reste chez lui. Une copie peut subsister dans les sauvegardes chiffrées jusqu’à leur expiration, au plus

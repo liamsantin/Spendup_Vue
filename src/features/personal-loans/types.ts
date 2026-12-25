@@ -1,3 +1,5 @@
+import type { ExchangeRate } from '@/features/exchange-rates/types';
+
 /**
  * Prêts entre personnes — contrat API `/api/personal-loans` (voir `docs/features/personal-loans/contract.md`).
  * La contrepartie est un tier (quelqu’un hors Spend.Up) ; pour un ami Spend.Up → dettes partagées.
@@ -43,8 +45,10 @@ export type PersonalLoansListResult = {
     /** Somme des restants des prêts actifs `emprunt`, en devise de base. */
     totalBorrowed: number;
     currency: PersonalLoanCurrency | null;
-    /** Prêts actifs dans une autre devise que `currency`, absents des deux totaux. */
+    /** Prêts actifs dans une autre devise que `currency` sans cours connu, absents des deux totaux. */
     otherCurrenciesCount?: number;
+    /** Cours des autres devises comprises dans les deux totaux. */
+    converted?: ExchangeRate[];
 };
 
 export type ListPersonalLoansQuery = {

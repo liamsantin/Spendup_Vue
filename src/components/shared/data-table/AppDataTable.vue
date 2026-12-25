@@ -198,7 +198,12 @@ const scroller = computed(() =>
     letter-spacing: inherit;
 }
 
+/* cible de 24 px au moins (WCAG 2.5.8), sans changer la hauteur de l'en-tête */
 button.app-data-table__label {
+    min-width: 24px;
+    margin-block: -3px;
+    padding-block: 3px;
+    text-align: inherit;
     cursor: pointer;
 }
 

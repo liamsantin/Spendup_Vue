@@ -35,6 +35,7 @@ import AppListItem from '@/components/shared/list/AppListItem.vue';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppProgressLinear from '@/components/shared/progress/AppProgressLinear.vue';
 import AppTooltip from '@/components/shared/tooltip/AppTooltip.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 defineOptions({ name: 'AccountDetail' });
 
@@ -321,9 +322,7 @@ function seeAllTransactions() {
     <div class="account-detail">
         <AppProgressLinear v-if="store.loadingDetail && account" indeterminate color="primary" class="mb-3 flex-shrink-0" height="2" />
 
-        <div v-if="store.loadingDetail && !account" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loadingDetail && !account" />
 
         <AppAlert
             v-else-if="localError || store.error"

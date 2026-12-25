@@ -152,6 +152,16 @@
     background: transparent;
 }
 
+// dans l'application (dialogues du Coffre), ces champs suivent le thème
+.su-modal .auth-field__label,
+.su-modal .auth-field__toggle:hover {
+    color: var(--ink);
+}
+
+.su-modal .auth-field__toggle {
+    color: var(--gray);
+}
+
 .auth-divider {
     position: relative;
     display: flex;

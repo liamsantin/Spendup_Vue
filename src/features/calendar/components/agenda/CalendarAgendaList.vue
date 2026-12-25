@@ -9,6 +9,7 @@ import CalendarOccurrenceRow from '@/features/calendar/components/list/CalendarO
 import { parseYmd } from '@/features/calendar/dates';
 import type { CalendarOccurrence } from '@/features/calendar/types';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const props = defineProps<{
     days: { ymd: string; items: CalendarOccurrence[] }[];
@@ -93,7 +94,7 @@ onBeforeUnmount(() => observer?.disconnect());
         <p v-else-if="!loading" class="cal-side__empty cal-agenda__empty">{{ t('calendarPage.agenda.empty', { date: untilLabel }) }}</p>
 
         <div ref="sentinel" class="cal-agenda__foot">
-            <span v-if="loading" class="su-spin" aria-hidden="true" />
+            <AppLoading v-if="loading" bare />
             <button v-else-if="canLoadMore" type="button" class="su-btn su-btn--ghost" @click="emit('more')">
                 {{ t('calendarPage.agenda.loadMore') }}
             </button>

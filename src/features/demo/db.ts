@@ -256,6 +256,8 @@ function transaction(input: {
     tierPublicId?: string | null;
     tagPublicIds?: string[];
     savingsGoalPublicId?: string | null;
+    recurringExpensePublicId?: string;
+    recurringIncomePublicId?: string;
     taxNature?: string | null;
     taxNatureStatus?: 'confirmee' | 'ecartee' | null;
     taxBeneficiary?: string | null;
@@ -273,8 +275,8 @@ function transaction(input: {
         type: input.type,
         status: 'validee',
         source: 'manuelle',
-        recurringExpensePublicId: null,
-        recurringIncomePublicId: null,
+        recurringExpensePublicId: input.recurringExpensePublicId ?? null,
+        recurringIncomePublicId: input.recurringIncomePublicId ?? null,
         duePublicId: null,
         duePlannedAmount: null,
         label: input.label,
@@ -376,7 +378,8 @@ export function createDemoDb(): DemoDb {
                 amount: 6200,
                 operationDate: '2026-11-01',
                 accountPublicId: 'ACCCOUR',
-                categoryPublicId: 'CATSALN'
+                categoryPublicId: 'CATSALN',
+                recurringIncomePublicId: 'RINSAL1'
             }),
             transaction({
                 publicId: 'TXN0002',
@@ -387,7 +390,8 @@ export function createDemoDb(): DemoDb {
                 accountPublicId: 'ACCCOUR',
                 categoryPublicId: 'CATLOYR',
                 tierPublicId: 'TIERREG',
-                tagPublicIds: ['TAGHOME']
+                tagPublicIds: ['TAGHOME'],
+                recurringExpensePublicId: 'REXLOYR'
             }),
             transaction({
                 publicId: 'TXN0003',
@@ -435,7 +439,8 @@ export function createDemoDb(): DemoDb {
                 amount: 6200,
                 operationDate: '2026-10-01',
                 accountPublicId: 'ACCCOUR',
-                categoryPublicId: 'CATSALN'
+                categoryPublicId: 'CATSALN',
+                recurringIncomePublicId: 'RINSAL1'
             }),
             transaction({
                 publicId: 'TXN0008',
@@ -445,7 +450,8 @@ export function createDemoDb(): DemoDb {
                 operationDate: '2026-10-02',
                 accountPublicId: 'ACCCOUR',
                 categoryPublicId: 'CATLOYR',
-                tierPublicId: 'TIERREG'
+                tierPublicId: 'TIERREG',
+                recurringExpensePublicId: 'REXLOYR'
             }),
             transaction({
                 publicId: 'TXN0009',

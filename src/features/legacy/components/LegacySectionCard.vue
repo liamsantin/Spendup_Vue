@@ -178,8 +178,15 @@ function titleOf(item: LegacyItem): string {
 </template>
 
 <style scoped>
+/* étroit : l'état passe sous le titre, les boutons sous le texte */
+.legacy-section .su-section__head {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
 .legacy-section__heading {
     display: flex;
+    flex: 1 1 14rem;
     align-items: flex-start;
     gap: 10px;
     min-width: 0;
@@ -212,9 +219,10 @@ function titleOf(item: LegacyItem): string {
 
 .legacy-item {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px 12px;
     padding: 10px 0;
     border-top: 1px solid var(--line);
 }
@@ -224,7 +232,7 @@ function titleOf(item: LegacyItem): string {
 }
 
 .legacy-item__content {
-    flex: 1;
+    flex: 1 1 12rem;
     min-width: 0;
 }
 
@@ -246,6 +254,7 @@ function titleOf(item: LegacyItem): string {
     display: flex;
     flex: none;
     gap: 4px;
+    margin-left: auto;
 }
 
 .legacy-section__empty {

@@ -38,6 +38,7 @@ export const useSharedDebtsStore = defineStore('shared-debts', () => {
         totalOwedToMe: state.totalOwedToMe,
         totalIOwe: state.totalIOwe,
         otherCurrenciesCount: state.otherCurrenciesCount,
+        converted: state.converted,
         totalsCurrency: state.totalsCurrency,
         loading: state.loading,
         acting: state.acting,

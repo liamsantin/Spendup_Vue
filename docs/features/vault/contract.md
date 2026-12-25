@@ -1,7 +1,7 @@
 # Coffre (chiffrement dans le navigateur) — contrat front
 
 > Code : `src/features/vault/`  
-> Statut : active (étapes 5b, 5c et 5c bis : `publicId` client, version en chaîne) · Relu : 2026-11-09  
+> Statut : active (étapes 5b, 5c et 5c bis : `publicId` client, version en chaîne) · Relu : 2026-12-24  
 > Voir aussi : `features/legacy/contract.md`, `features/auth/contract.md`, `features/user-settings/contract.md`, `features/accounts/contract.md`, `features/tiers/contract.md`, `features/assets/contract.md`, `features/files/contract.md` · côté API : `Spendup_Api/Docs/Features/security/feature-vault.md`, `Docs/security/cartographie-chiffrement.md`
 
 ## Boundaries
@@ -88,6 +88,8 @@ L’AAD a besoin du `publicId`. Création d’un compte, d’un actif ou d’un 
 CSV des tiers et des fichiers : valeurs déchiffrées quand le Coffre est ouvert ; un `enc:v1:` résiduel sort marqué **« Chiffré »** (`sensitiveExportValue`, `vault.encrypted`), jamais tel quel. Les autres exports (transactions, récurrences, moyens de paiement, échéances) ne portent aucun champ du catalogue.
 
 ## Affichage
+
+Dans le formulaire d’un tiers, un champ illisible est vide et gardé tel quel à l’enregistrement (`features/tiers/contract.md`).
 
 `Illisible` (`vault.unreadable`) pour un chiffré qu’on n’ouvre pas (clé absente, autre ligne), `Chiffré par le propriétaire` (`vault.foreign`) pour un compte partagé. Appliqué : listes de comptes, tiers (tableau et ligne mobile), fichiers (tableau, ligne), détail d’actif (plaque, notes), détail de bien (adresse), pièces jointes des transactions / récurrences / biens.
 

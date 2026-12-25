@@ -4,6 +4,7 @@ import { storeToRefs } from 'pinia';
 import { useI18n } from 'vue-i18n';
 import { useAuthStore } from '@/features/auth';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import SecurityTwoFactorCard from '@/features/user-settings/components/security/SecurityTwoFactorCard.vue';
@@ -123,9 +124,7 @@ defineExpose({
 
             <SecurityTransparencyLinksCard />
 
-            <div v-if="loading" class="d-flex justify-center py-6">
-                <span class="su-spin" />
-            </div>
+            <AppLoading v-if="loading" class="d-flex justify-center py-6" bare />
             <SecuritySessionCard v-else v-model="draft" :two-factor-enabled="twoFactorEnabled" />
         </div>
 

@@ -19,15 +19,17 @@ export function greetingPeriod(now = new Date()): GreetingPeriod {
     return 'evening';
 }
 
-/** Soldes visibles des comptes actifs, groupés par devise. L’avatar / hiddenFields restent hors total. */
+/** Soldes visibles des comptes actifs. L’avatar / hiddenFields restent hors total. */
+export function visibleBalances(accounts: Account[]): CurrencyTotal[] {
+    return accounts.flatMap(({ currency, currentBalance: amount, ...account }) =>
+        account.isActive && !isBalanceHidden(account) && amount != null && Number.isFinite(amount) ? [{ currency, amount }] : []
+    );
+}
+
+/** Soldes visibles, groupés par devise. */
 export function sumVisibleBalances(accounts: Account[]): CurrencyTotal[] {
     const totals = new Map<Currency, number>();
-    for (const account of accounts) {
-        if (!account.isActive) continue;
-        if (isBalanceHidden(account)) continue;
-        if (account.currentBalance == null || !Number.isFinite(account.currentBalance)) continue;
-        totals.set(account.currency, (totals.get(account.currency) ?? 0) + account.currentBalance);
-    }
+    for (const { currency, amount } of visibleBalances(accounts)) totals.set(currency, (totals.get(currency) ?? 0) + amount);
     return [...totals.entries()]
         .map(([currency, amount]) => ({ currency, amount }))
         .sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount) || a.currency.localeCompare(b.currency));

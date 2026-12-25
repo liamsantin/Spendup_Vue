@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAuthStore } from '@/features/auth';
 import { withStepUpRetry } from '@/features/auth/step-up';
@@ -18,6 +18,7 @@ const emit = defineEmits<{
 
 const auth = useAuthStore();
 const { t } = useI18n();
+const otpLabelId = useId();
 
 const code = ref('');
 const loading = ref(false);
@@ -68,8 +69,8 @@ async function disable(submittedCode?: string) {
         :max-width="440"
         :scrollable="false"
     >
-        <p class="two-factor-disable__label">{{ t('security.disableDialog.otpLabel') }}</p>
-        <OtpDigitsInput v-model="code" field-class="two-factor-disable-otp" @complete="disable" />
+        <p :id="otpLabelId" class="two-factor-disable__label">{{ t('security.disableDialog.otpLabel') }}</p>
+        <OtpDigitsInput v-model="code" :labelledby="otpLabelId" field-class="two-factor-disable-otp" @complete="disable" />
         <AppAlert v-if="error" type="error" class="mt-4">{{ error }}</AppAlert>
 
         <template #footer="{ close }">

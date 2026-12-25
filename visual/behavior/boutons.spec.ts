@@ -111,7 +111,7 @@ test.describe('AppButton', () => {
         await expect(benchStage(page, 'btn--contour-grand').getByRole('button')).toBeFocused();
     });
 
-    test('chargement : disabled, aria-busy, tabindex -1, roue de progression sans valeur, nom gardé', async ({ page }) => {
+    test('chargement : disabled, aria-busy, tabindex -1, roue de progression non lue, nom gardé', async ({ page }) => {
         const id = 'btn--envoi-xl-chargement';
         const button = benchStage(page, id).getByRole('button');
         await expect(button).toHaveAccessibleName('Envoyer le message');
@@ -119,11 +119,10 @@ test.describe('AppButton', () => {
         await expect(button).toHaveAttribute('aria-busy', 'true');
         await expect(button).toHaveAttribute('tabindex', '-1');
         await expect(button).toHaveClass(/app-button--loading/);
-        const spinner = button.locator('.app-button__loader').getByRole('progressbar');
+        // L'attente est dite par `aria-busy` : la roue, qui n'a pas de nom, est cachée aux lecteurs d'écran.
+        const spinner = button.locator('.app-button__loader [role="progressbar"]');
         await expect(spinner).toHaveCount(1);
-        await expect(spinner).not.toHaveAttribute('aria-valuenow', /.*/);
-        await expect(spinner).toHaveAttribute('aria-valuemin', '0');
-        await expect(spinner).toHaveAttribute('aria-valuemax', '100');
+        await expect(spinner).toHaveAttribute('aria-hidden', 'true');
         await button.click({ force: true });
         expect(await output(page, id)).toEqual({ evenements: [] });
     });
@@ -241,7 +240,7 @@ test.describe('AppButton', () => {
         await expect(overlay).toHaveCSS('opacity', '0');
     });
 
-    test('onde : un clic et Entrée créent une onde (.kit-ripple__animation), retirée ensuite ; Espace et désactivé, aucune', async ({
+    test('onde : un clic, Entrée et Espace créent une onde (.kit-ripple__animation), retirée ensuite ; désactivé, aucune', async ({
         page
     }) => {
         const button = benchStage(page, 'btn--primaire').getByRole('button');
@@ -255,10 +254,9 @@ test.describe('AppButton', () => {
         await page.keyboard.press('Enter');
         expect(await count()).toBe(1);
 
-        // Espace : clic émis mais aucune onde (le composant compare `event.key` à « Space », alors que la touche vaut « »).
         count = await watchRipples(button);
         await page.keyboard.press(' ');
-        expect(await count()).toBe(0);
+        expect(await count()).toBe(1);
 
         const disabled = benchStage(page, 'btn--texte-petit-desactive');
         count = await watchRipples(disabled);
@@ -295,7 +293,7 @@ test.describe('AppButton', () => {
 
 test.describe('AppChip', () => {
     test('puce simple : ni focalisable, ni rôle, ni bouton', async ({ page }) => {
-        for (const id of ['chip--tonal-arrondi', 'chip--petit-label', 'chip--aide-impots', 'app-chip--tonal-succes']) {
+        for (const id of ['chip--tonal-arrondi', 'chip--petit-label', 'app-chip--tonal-succes']) {
             const chip = benchStage(page, id).locator('.kit-chip');
             await expect(chip, id).not.toHaveAttribute('tabindex', /.*/);
             await expect(chip, id).not.toHaveAttribute('role', /.*/);
@@ -334,7 +332,7 @@ test.describe('AppChip', () => {
         expect(await output(page, id)).toEqual({ evenements: ['click:close', 'update:visible false', 'dismiss'] });
     });
 
-    test('AppChip cliquable : Entrée sur la croix émet click (la puce intercepte la touche) et ne ferme pas', async ({ page }) => {
+    test('AppChip cliquable : Entrée ou Espace sur la croix la ferme, sans émettre le clic de la puce', async ({ page }) => {
         const id = 'app-chip--ami';
         const stage = benchStage(page, id);
         const chip = stage.locator('.kit-chip');
@@ -343,13 +341,14 @@ test.describe('AppChip', () => {
         await page.keyboard.press('Tab');
         await expect(close).toBeFocused();
         await page.keyboard.press('Enter');
-        await rippleDone(page);
-        await expect(chip).toBeVisible();
-        expect(await output(page, id)).toEqual({ evenements: ['click'] });
+        await expect(chip).toHaveCount(0);
+        expect(await output(page, id)).toEqual({ evenements: ['click:close', 'update:visible false', 'dismiss'] });
+
+        await openBench(page, SECTION);
+        await focusByKeyboard(page, close);
         await page.keyboard.press(' ');
-        await rippleDone(page);
-        await expect(chip).toBeVisible();
-        expect(await output(page, id)).toEqual({ evenements: ['click', 'click'] });
+        await expect(chip).toHaveCount(0);
+        expect(await output(page, id)).toEqual({ evenements: ['click:close', 'update:visible false', 'dismiss'] });
     });
 
     test('AppChip fermable non cliquable : seule la croix reçoit le focus ; Entrée la ferme, le focus retombe sur body', async ({

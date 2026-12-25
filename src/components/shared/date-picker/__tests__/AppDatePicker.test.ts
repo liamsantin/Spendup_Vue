@@ -23,7 +23,7 @@ afterEach(() => {
 
 describe('AppDatePicker — accessibilité', () => {
     function mountWithActivator(open: boolean) {
-        const activator = `{ 'aria-expanded': '${open}', 'aria-haspopup': 'menu', 'aria-controls': 'app-menu-1', 'aria-owns': 'app-menu-1' }`;
+        const activator = `{ 'aria-expanded': '${open}', 'aria-haspopup': 'menu', 'aria-controls': 'app-menu-1' }`;
         return mount(AppDatePicker, {
             props: { modelValue: '2026-01-05', label: 'Début' },
             global: {
@@ -49,7 +49,6 @@ describe('AppDatePicker — accessibilité', () => {
         expect(input.attributes('aria-haspopup')).toBe('dialog');
         expect(input.attributes('aria-expanded')).toBe('false');
         expect(input.attributes('aria-controls')).toBeUndefined();
-        expect(input.attributes('aria-owns')).toBeUndefined();
         expect(wrapper.find('.kit-field').attributes('role')).toBeUndefined();
     });
 

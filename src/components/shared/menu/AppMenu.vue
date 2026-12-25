@@ -31,6 +31,7 @@ import { filterProps, forwardRefs, omit } from '@/components/shared/kit/inputHel
 import { useProxiedModel } from '@/components/shared/kit/observers';
 import { useRtl } from '@/components/shared/kit/theme';
 import { focusableChildren, focusChild, getNextElement } from '@/components/shared/list/listContext';
+import { giveFocus, whenVisible } from '@/components/shared/overlay/focusReturn';
 
 function isClickInside(e: MouseEvent, el: Element): boolean {
     const { left, right, top, bottom } = el.getBoundingClientRect();
@@ -50,6 +51,7 @@ export default defineComponent({
                 locationStrategy: 'connected',
                 location: undefined,
                 openDelay: 300,
+                returnFocus: true,
                 scrim: false,
                 scrollStrategy: 'reposition',
                 transition: { component: DialogTransition }
@@ -88,15 +90,14 @@ export default defineComponent({
 
         function closeToActivator(): void {
             isActive.value = false;
-            overlay.value?.activatorEl?.focus();
+            giveFocus(overlay.value?.activatorEl);
         }
         function onKeydown(e: KeyboardEvent): void {
             if (props.disabled) return;
             if (e.key === 'Tab' || (e.key === 'Enter' && !props.closeOnContentClick)) {
                 if (e.key === 'Enter') {
-                    const isTyping =
-                        e.target instanceof HTMLTextAreaElement || (e.target instanceof HTMLInputElement && !!e.target.closest('form'));
-                    if (isTyping) return;
+                    // Un bouton, un lien ou une option réagit lui-même à Entrée ; dans un formulaire, Entrée l'envoie.
+                    if (!(e.target instanceof HTMLInputElement) || e.target.closest('form')) return;
                     e.preventDefault();
                 }
                 const content = overlay.value?.contentEl;
@@ -115,7 +116,10 @@ export default defineComponent({
                 if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
                     e.preventDefault();
                     e.stopImmediatePropagation();
-                    focusChild(el, e.key === 'ArrowDown' ? 'next' : 'prev');
+                    whenVisible(
+                        () => overlay.value?.contentEl,
+                        (content) => isActive.value && focusChild(content, e.key === 'ArrowDown' ? 'next' : 'prev')
+                    );
                 } else if (props.submenu && e.key === previousKey) {
                     isActive.value = false;
                 } else if (props.submenu && e.key === nextKey) {
@@ -135,7 +139,6 @@ export default defineComponent({
                     'aria-haspopup': 'menu',
                     'aria-expanded': String(isActive.value),
                     'aria-controls': id.value,
-                    'aria-owns': id.value,
                     onKeydown: onActivatorKeydown
                 },
                 props.activatorProps

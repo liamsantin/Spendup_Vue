@@ -81,6 +81,28 @@ describe('mot de passe oublié et lien de réinitialisation', () => {
         expect(window.location.href).not.toContain('lien-2');
     });
 
+    it('sans lien, le code de l’e-mail se colle à la main ; changer de page referme la saisie', async () => {
+        await open('/auth/forgot-password');
+        await wrapper.get('.auth-shell__link').trigger('click');
+        expect(wrapper.text()).toContain(RESET_TITLE);
+        expect(wrapper.text()).toContain('Code de réinitialisation');
+        const submit = wrapper.get('button.auth-submit');
+        expect(submit.attributes('disabled')).toBeDefined();
+
+        await wrapper.get('input[type="text"]').setValue(' code-1 ');
+        for (const input of passwords()) await input.setValue('Sacha-2026');
+        // le Coffre du compte est lu avant l'envoi : sans quoi ses champs seraient perdus sans prévenir
+        expect(submit.attributes('disabled')).toBeDefined();
+        await vi.waitFor(() => expect(submit.attributes('disabled')).toBeUndefined(), { timeout: 2000 });
+        expect(resetPasswordVaultParams).toHaveBeenCalledExactlyOnceWith('code-1');
+        await submit.trigger('click');
+        await flushPromises();
+        expect(resetPassword).toHaveBeenCalledExactlyOnceWith('code-1', 'Sacha-2026', null);
+
+        await open('/auth/reset-password');
+        expect(wrapper.text()).toContain(REQUEST_TITLE);
+    });
+
     it('sans jeton, propose de demander un lien ; changer de page oublie le jeton', async () => {
         await open('/auth/reset-password');
         expect(wrapper.text()).toContain(REQUEST_TITLE);

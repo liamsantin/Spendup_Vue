@@ -36,10 +36,12 @@ import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 import { highlightResult, listFilterProps, useFilter } from './listFilter';
 import { useItems, type ListItem } from './listItems';
 import {
+    FRAME_ACTIVATOR_PROPS,
     isPrintable,
     selectProps,
     useFocusGroups,
     useFocusRepair,
+    useListLabel,
     useMenuActivator,
     useScrolling,
     type ListRef,
@@ -129,9 +131,10 @@ export default defineComponent({
         const { menuId, ariaExpanded, ariaControls } = useMenuActivator(menu);
         const menuProps = computed(() => ({
             ...props.menuProps,
-            activatorProps: { ...(props.menuProps?.activatorProps || {}), 'aria-haspopup': 'listbox' }
+            activatorProps: { ...props.menuProps?.activatorProps, ...FRAME_ACTIVATOR_PROPS }
         }));
         const listEvents = useScrolling(listRef, textFieldRef);
+        const listLabel = useListLabel(props, menu, textFieldRef);
         const repairOrphanedFocus = useFocusRepair(
             menu,
             () => menuRef.value?.contentEl,
@@ -397,8 +400,7 @@ export default defineComponent({
                                                     selected: selectedValues.value,
                                                     selectStrategy: props.multiple ? 'independent' : 'single-independent',
                                                     'aria-live': 'polite',
-                                                    'aria-labelledby': `${id.value}-label`,
-                                                    'aria-multiselectable': props.multiple,
+                                                    ...listLabel(id.value),
                                                     color: props.itemColor ?? props.color
                                                 },
                                                 listEvents,

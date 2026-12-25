@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n';
 import { AddressBookIcon, ArrowsSplitIcon, CategoryIcon, FileIcon, MessagesIcon, RepeatIcon, SendIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import FilePreview from '@/features/files/components/FilePreview.vue';
 import { useFriendAvatarUrl } from '@/features/friends/composables/useFriendAvatarUrl';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
@@ -150,7 +151,7 @@ async function onAck(publicId: string, value: ExchangeAck | null) {
 
 <template>
     <section class="chat">
-        <div v-if="store.loading && !store.thread" class="chat__center"><span class="su-spin" /></div>
+        <AppLoading v-if="store.loading && !store.thread" class="chat__center" bare />
         <div v-else-if="store.notFound" class="chat__center su-empty">{{ t('exchanges.notFound') }}</div>
         <template v-else-if="store.thread">
             <ExchangePersonHeader :thread="store.thread" :show-back="showBack" @back="emit('back')" />

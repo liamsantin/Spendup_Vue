@@ -28,7 +28,9 @@
         "minAmount": "Montant min.",
         "maxAmount": "Montant max.",
         "filters": "Filtres",
-        "done": "Terminé"
+        "done": "Terminé",
+        "loading": "Chargement…",
+        "supportReference": "{message} Référence pour le support : {reference}"
     },
     "shell": {
         "save": "Enregistrer",
@@ -2787,6 +2789,7 @@
             "createSubtitle": "Le type est déjà choisi. Vous pourrez ajouter des rôles ensuite, depuis la fiche.",
             "changeNature": "Changer",
             "natureChangeHint": "Changer la nature efface les détails de l’ancien volet.",
+            "unreadableHint": "Chiffré et illisible sur cet appareil. Laissez ce champ vide pour garder sa valeur.",
             "noRoles": "Aucun rôle sélectionné",
             "rolesHint": "Une personne peut être à la fois bailleur et prêteur.",
             "sections": {
@@ -3273,6 +3276,7 @@
         "subtitle": "Dépenses, revenus et transferts sur vos comptes.",
         "loadMore": "Charger plus",
         "unknownAccount": "Compte",
+        "deletedAccount": "Compte supprimé",
         "unknownRecurrence": "Récurrence",
         "unknownBudget": "Budget",
         "empty": {
@@ -4945,6 +4949,7 @@
                 "kind": "Nature",
                 "kinds": {
                     "consultation": "Consultation ouverte",
+                    "accounts": "Gestion des comptes",
                     "statistics": "Statistiques seulement",
                     "none": "Rien ouvert"
                 },
@@ -5344,6 +5349,7 @@
             "email": "Adresse e-mail",
             "submit": "Envoyer le lien",
             "backToLogin": "Retour à la connexion",
+            "haveCode": "J’ai déjà reçu un code",
             "verifiedEmailHint": "La réinitialisation nécessite un e-mail vérifié lié au compte.",
             "success": "Si un compte avec e-mail vérifié existe, vous recevrez bientôt un lien de réinitialisation.",
             "errors": {
@@ -5354,8 +5360,8 @@
         "resetPassword": {
             "title": "Réinitialiser le mot de passe",
             "subtitle": "Choisissez un nouveau mot de passe pour votre compte.",
-            "token": "Jeton (token)",
-            "manualTokenHint": "Collez le jeton reçu par e-mail si le lien n’était pas cliquable.",
+            "token": "Code de réinitialisation",
+            "manualTokenHint": "Collez le code reçu par e-mail.",
             "newPassword": "Nouveau mot de passe",
             "confirmPassword": "Confirmer le mot de passe",
             "submit": "Réinitialiser",
@@ -6372,7 +6378,6 @@
                 "remaining": "Restant dû",
                 "netValue": "Valeur nette",
                 "netValueNote": "Valeur estimée moins le restant dû",
-                "excluded": "Hors devise de l’actif : {count} dette | Hors devise de l’actif : {count} dettes",
                 "residual": "Valeur résiduelle {amount}"
             }
         },
@@ -7145,7 +7150,7 @@
             "lent": "Je prête",
             "borrowed": "J’emprunte",
             "note": "Restant des prêts en cours",
-            "otherCurrencies": "{count} prêt en cours dans une autre devise n’est pas compté dans ces totaux en {currency}. | {count} prêts en cours dans d’autres devises ne sont pas comptés dans ces totaux en {currency}."
+            "otherCurrencies": "{count} prêt en cours dans une devise sans cours connu n’est pas compté dans ces totaux en {currency}. | {count} prêts en cours dans des devises sans cours connu ne sont pas comptés dans ces totaux en {currency}."
         },
         "card": {
             "remaining": "Restant",
@@ -7280,7 +7285,7 @@
                 "valuedOn": "estimée le {date}",
                 "mortgage": "Hypothèque restante",
                 "noMortgage": "aucun passif lié",
-                "mortgageExcluded": "{count} passif dans une autre devise, non compté | {count} passifs dans une autre devise, non comptés",
+                "mortgageExcluded": "{count} passif sans cours de change connu, non compté | {count} passifs sans cours de change connu, non comptés",
                 "equity": "Fonds propres",
                 "rent": "Loyer mensuel",
                 "rentCharges": "+ {amount} de charges locatives",
@@ -7586,7 +7591,7 @@
             "owedToMeNote": "reste à rembourser",
             "iOwe": "Je dois",
             "iOweNote": "reste à rembourser",
-            "otherCurrencies": "{count} dette ouverte dans une autre devise n’est pas comptée dans ces totaux en {currency}. | {count} dettes ouvertes dans d’autres devises ne sont pas comptées dans ces totaux en {currency}."
+            "otherCurrencies": "{count} dette ouverte dans une devise sans cours connu n’est pas comptée dans ces totaux en {currency}. | {count} dettes ouvertes dans des devises sans cours connu ne sont pas comptées dans ces totaux en {currency}."
         },
         "tabs": {
             "label": "Point de vue",
@@ -8106,6 +8111,7 @@
         },
         "accept": "Accepter",
         "documentsTitle": "Pièces",
+        "documentGone": "{name} : fichier supprimé avec le compte de la personne qui l’avait déposé.",
         "attach": "Joindre un fichier",
         "line": "Ligne",
         "importStatement": "Importer un relevé eCH-0196",
@@ -9174,6 +9180,7 @@
         },
         "included": "Compris dans ces montants, au cours du jour de chaque opération : {list}. {source}.",
         "converted": "Autres devises converties. {source}.",
+        "convertedAt": "Montants en {currency} convertis : {quote} · {origin}.",
         "notCounted": "Sans cours connu, non compté : {list}.",
         "income": "revenus {original} ({converted})",
         "expense": "sorties {original} ({converted})"

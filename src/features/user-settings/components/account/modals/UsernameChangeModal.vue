@@ -2,6 +2,7 @@
 /**
  * Modal username — édition simple, ou création avec mot de passe si absent.
  */
+import { useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
@@ -28,6 +29,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const fieldId = useId();
 </script>
 
 <template>
@@ -43,8 +45,11 @@ const { t } = useI18n();
             <AppAlert v-if="error" type="error" class="mb-4" closable @dismiss="emit('update:error', null)">
                 {{ error }}
             </AppAlert>
-            <AppLabel class="mb-2 font-weight-medium">{{ t('accounts.usernameModal.fields.username') }}</AppLabel>
+            <AppLabel :for="`${fieldId}-username`" class="mb-2 font-weight-medium">{{
+                t('accounts.usernameModal.fields.username')
+            }}</AppLabel>
             <AppTextField
+                :id="`${fieldId}-username`"
                 :model-value="usernameDraft"
                 color="primary"
                 variant="outlined"
@@ -55,8 +60,11 @@ const { t } = useI18n();
             />
             <template v-if="includesPassword">
                 <div class="text-caption text-medium-emphasis mb-2">{{ t('accounts.usernameModal.usernameHint') }}</div>
-                <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.usernameModal.fields.password') }}</AppLabel>
+                <AppLabel :for="`${fieldId}-password`" class="mb-1 font-weight-medium">{{
+                    t('accounts.usernameModal.fields.password')
+                }}</AppLabel>
                 <AppTextField
+                    :id="`${fieldId}-password`"
                     :model-value="usernamePassword"
                     color="primary"
                     variant="outlined"
@@ -67,8 +75,11 @@ const { t } = useI18n();
                     class="mb-2"
                     @update:model-value="emit('update:usernamePassword', $event)"
                 />
-                <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.usernameModal.fields.confirmPassword') }}</AppLabel>
+                <AppLabel :for="`${fieldId}-confirm-password`" class="mb-1 font-weight-medium">{{
+                    t('accounts.usernameModal.fields.confirmPassword')
+                }}</AppLabel>
                 <AppTextField
+                    :id="`${fieldId}-confirm-password`"
                     :model-value="usernamePasswordConfirm"
                     color="primary"
                     variant="outlined"

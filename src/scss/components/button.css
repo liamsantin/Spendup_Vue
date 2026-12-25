@@ -15,7 +15,6 @@
     position: relative;
     text-decoration: none;
     text-indent: 0.0892857143em;
-    text-transform: capitalize;
     transition-property: box-shadow, transform, opacity, background;
     transition-duration: 0.28s;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);

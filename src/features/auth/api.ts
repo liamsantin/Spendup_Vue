@@ -1,5 +1,6 @@
 import axios, { type AxiosRequestConfig, type Method } from 'axios';
 import { authAxios, shouldSendBearerAuth } from '@/utils/helpers/axios-helpers';
+import { withSupportReference } from '@/utils/errors/support-reference';
 import { getDeviceInfo } from '@/features/auth/device';
 import { normalizeAuthDevices } from '@/features/auth/normalizeDevices';
 import type {
@@ -96,7 +97,8 @@ async function request<T>(method: Method, path: string, data?: unknown, accessTo
 
         const body = payload as ApiResponse<T>;
         if (status >= 400 || !body.success) {
-            throw new ApiError(body.message ?? `HTTP ${status}`, status, body.code ?? undefined, body.details);
+            const message = await withSupportReference(body.message ?? `HTTP ${status}`, status, body.requestId);
+            throw new ApiError(message, status, body.code ?? undefined, body.details);
         }
 
         return body.result;
@@ -247,7 +249,7 @@ export const authApi = {
 
             const body = payload as ApiResponse<UploadAvatarResult>;
             if (status >= 400 || !body.success) {
-                throw new ApiError(body.message ?? `HTTP ${status}`, status);
+                throw new ApiError(await withSupportReference(body.message ?? `HTTP ${status}`, status, body.requestId), status);
             }
 
             const result = body.result as UploadAvatarResult & Record<string, unknown>;

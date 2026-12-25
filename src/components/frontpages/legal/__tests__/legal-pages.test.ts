@@ -15,11 +15,11 @@ const flat = (source: string) => source.replace(/\s+/g, ' ');
 const pages = { dataProtection: flat(dataProtection), terms: flat(terms), legalNotice: flat(legalNotice) };
 
 describe('pages légales', () => {
-    it('identifie l’éditeur avec un nom, une adresse postale et une adresse de contact', () => {
+    it('identifie l’éditeur avec un nom, un pays et une adresse de contact, sans adresse postale (décision du 2026-12-24)', () => {
         expect(LEGAL_OPERATOR.name).not.toBe('');
-        expect(LEGAL_OPERATOR.street).not.toBe('');
-        expect(LEGAL_OPERATOR.postalCode).toMatch(/^\d{4}$/);
         expect(LEGAL_OPERATOR.email).toBe('contact@spendup.ch');
+        expect(Object.keys(LEGAL_OPERATOR)).toEqual(['name', 'country', 'email']);
+        for (const source of Object.values(pages)) expect(source).not.toMatch(/operator\.(street|postalCode|city)/);
     });
 
     it.each(Object.entries(pages))('%s reprend l’éditeur et la date commune', (_, source) => {
@@ -76,6 +76,24 @@ describe('pages légales', () => {
         expect(pages.dataProtection).toContain(
             'la reconnaissance de texte du système d’exploitation, qui travaille elle aussi sur l’appareil'
         );
+    });
+
+    it('dit ce que la console montre d’un compte, et que le titulaire est prévenu d’un verrouillage (registre T7)', () => {
+        expect(pages.dataProtection).not.toContain('sans données individuelles');
+        expect(pages.dataProtection).toContain('la liste des comptes : nom d’utilisateur, adresse e-mail, état, dernière activité');
+        expect(pages.dataProtection).toContain('Elle ne montre jamais leur contenu');
+        expect(pages.dataProtection).toContain('Vous en êtes prévenu par e-mail, avec la raison');
+    });
+
+    it('dit ce qui reste aux autres après la suppression d’un compte (registre T4)', () => {
+        expect(pages.dataProtection).not.toContain('toutes les données associées sont effacés');
+        for (const kept of [
+            'ses comptes, ses charges et les fichiers de son dossier commun',
+            'sa part, avec la date et le montant',
+            'Les opérations que vous avez saisies sur son compte, sans votre nom',
+            'la liste des pièces, sans les fichiers que vous aviez déposés'
+        ])
+            expect(pages.dataProtection).toContain(kept);
     });
 
     it('n’annonce que les destinataires réels, avec pays et garantie', () => {

@@ -63,19 +63,23 @@ const gridLines = computed(() => {
     return Array.from({ length: GRID_LINES }, (_, index) => top + ((bottom - top) * index) / (GRID_LINES - 1));
 });
 
-/** Libellés de mois sans chevauchement : on en garde un tous les `step` points. */
+/** Place de la dernière étiquette (« aujourd’hui »), alignée à droite, plus la moitié de la précédente, qui est centrée. */
+const LAST_LABEL_GAP = 92;
+
+/** Libellés de mois sans chevauchement : un tous les `step` points, sauf celui qui toucherait le dernier. */
 const axisLabels = computed(() => {
     const list = projected.value;
     if (!list.length) return [];
-    const step = Math.max(1, Math.ceil((MIN_LABEL_GAP * (list.length - 1)) / Math.max(1, width.value - 16)));
+    const last = list.length - 1;
+    const step = Math.max(1, Math.ceil((MIN_LABEL_GAP * last) / Math.max(1, width.value - 16)));
     return list
         .map((point, index) => ({ point, index }))
-        .filter(({ index }) => index % step === 0 || index === list.length - 1)
+        .filter(({ point, index }) => index === last || (index % step === 0 && (index === 0 || list[last].x - point.x >= LAST_LABEL_GAP)))
         .map(({ point, index }) => ({
             key: `${point.periode}-${index}`,
             x: point.x,
             text: point.isCurrent ? t('netWorthPage.evolution.today') : monthLabel(point.periode, props.locale),
-            anchor: index === 0 ? 'start' : index === list.length - 1 ? 'end' : 'middle',
+            anchor: index === 0 ? 'start' : index === last ? 'end' : 'middle',
             isCurrent: point.isCurrent
         }));
 });

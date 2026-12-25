@@ -14,7 +14,7 @@ const retryTo = computed(() => (auth.isAuthenticated ? auth.returnUrl || APP_HOM
 
 <template>
     <div class="d-flex justify-center align-center text-center h-100">
-        <div>
+        <div class="error-page">
             <img src="@/assets/images/backgrounds/maintenance.svg" width="500" alt="" />
             <h1 class="text-h1">{{ t('auth.pages.errorTitle') }}</h1>
             <p class="text-h4 my-8">{{ t('auth.pages.maintenanceBody') }}</p>
@@ -23,3 +23,16 @@ const retryTo = computed(() => (auth.isAuthenticated ? auth.returnUrl || APP_HOM
         </div>
     </div>
 </template>
+
+<style scoped>
+/* le dessin (500 px) et le texte tiennent aussi dans l’écran d’un téléphone */
+.error-page {
+    min-width: 0;
+    padding: 0 16px;
+}
+
+.error-page img {
+    max-width: 100%;
+    height: auto;
+}
+</style>

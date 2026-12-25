@@ -252,7 +252,7 @@ async function confirmLeave() {
     margin-left: 10px;
     padding: 1px 8px;
     border-radius: 999px;
-    background: var(--surface-2, rgba(0, 0, 0, 0.05));
+    background: var(--soft);
     font-size: 12px;
 }
 

@@ -198,6 +198,13 @@ test.describe('Mot de passe oublié', () => {
             panel.getByText('Si un compte avec e-mail vérifié existe, vous recevrez bientôt un lien de réinitialisation.')
         ).toBeVisible();
         await snapPanel(page, 'mot-de-passe-oublie--lien-envoye');
+
+        // Le code de l'e-mail peut aussi se coller à la main.
+        await panel.getByRole('button', { name: 'J’ai déjà reçu un code' }).click();
+        const code = panel.getByRole('textbox', { name: 'Code de réinitialisation' });
+        await expect(code).toBeFocused();
+        await blur(page);
+        await snapPanel(page, 'mot-de-passe-oublie--code');
     });
 
     test('réinitialisation : nouveau mot de passe, vide, erreurs, envoi en cours, refus, mot de passe changé', async ({ page }) => {

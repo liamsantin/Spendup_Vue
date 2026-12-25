@@ -201,6 +201,8 @@ async function decline(invitationPublicId: string) {
 <style scoped>
 .family-start {
     display: grid;
+    /* minmax(0, …) : la phrase d’une invitation se coupe au lieu de pousser « Refuser » hors de l’écran */
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
 }
 

@@ -199,6 +199,13 @@ function showLetter() {
     margin-left: 95mm !important;
 }
 
+/* aperçu sur un petit écran : la feuille est plus étroite que cette marge (l'impression garde 95 mm) */
+@media screen and (max-width: 767px) {
+    .contract-letter__recipient {
+        margin-left: 40% !important;
+    }
+}
+
 .contract-letter__date {
     margin: 0 0 10mm !important;
 }

@@ -10,6 +10,8 @@ import AppWindow from '@/components/shared/window/AppWindow.vue';
 import AppWindowItem from '@/components/shared/window/AppWindowItem.vue';
 import { computed, ref, watch, type Component } from 'vue';
 import { useAppBaseTabsOverflow } from '@/components/shared/tabs/useAppBaseTabsOverflow';
+import { useTabBar } from '@/components/shared/tabs/useTabBar';
+import { useUiText } from '@/components/shared/locale-provider/useUiText';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 import KitChip from '@/components/shared/chip/KitChip';
 import AppDivider from '@/components/shared/divider/AppDivider.vue';
@@ -32,7 +34,7 @@ export type AppBaseTabsItem = {
     label?: string;
     icon?: Component;
     disabled?: boolean;
-    /** Tooltip natif (utile pour un onglet disabled). */
+    /** Infobulle native d'un onglet désactivé ; nom d'un onglet sans libellé (icône seule). */
     title?: string;
     color?: string;
     /** Compteur / chip a droite du label (ex. invitations). */
@@ -117,6 +119,18 @@ const currentValue = computed({
         emit('update:modelValue', value);
     }
 });
+
+const uiText = useUiText();
+const { tabId, panelId, panelAttrs } = useTabBar(() => props.tabs, currentValue);
+
+/** Lien vers le panneau (quand la barre a les siens) et nom d'un onglet à icône seule. */
+function tabAttrs(item: AppBaseTabsItem) {
+    return {
+        ...(resolvedShowPanels.value ? { id: tabId(item.value), 'aria-controls': panelId(item.value) } : {}),
+        title: item.disabled || !item.label ? item.title : undefined,
+        'aria-label': item.label ? undefined : item.title
+    };
+}
 
 const isPilled = computed(() => props.pilled || props.preset === 'pilled');
 
@@ -230,7 +244,7 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                 type="button"
                 class="app-base-tabs__arrow app-base-tabs__arrow--prev"
                 :disabled="!canScrollPrev"
-                aria-label="Previous tabs"
+                :aria-label="uiText('$ui.tabs.previous')"
                 @click="scrollTabs(-1)"
             >
                 <svg class="app-base-tabs__arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -279,11 +293,11 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                     <KitTab
                         v-for="item in props.tabs"
                         :key="item.value"
+                        v-bind="tabAttrs(item)"
                         class="app-base-tabs__tab"
                         :class="{ 'app-base-tabs__tab--disabled': item.disabled }"
                         :value="item.value"
                         :disabled="item.disabled"
-                        :title="item.disabled ? item.title : undefined"
                         :color="item.color"
                         :ripple="false"
                     >
@@ -309,7 +323,7 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                 type="button"
                 class="app-base-tabs__arrow app-base-tabs__arrow--next"
                 :disabled="!canScrollNext"
-                aria-label="Next tabs"
+                :aria-label="uiText('$ui.tabs.next')"
                 @click="scrollTabs(1)"
             >
                 <svg class="app-base-tabs__arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -336,11 +350,11 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
                 <KitTab
                     v-for="item in props.tabs"
                     :key="item.value"
+                    v-bind="tabAttrs(item)"
                     class="app-base-tabs__tab"
                     :class="{ 'app-base-tabs__tab--disabled': item.disabled }"
                     :value="item.value"
                     :disabled="item.disabled"
-                    :title="item.disabled ? item.title : undefined"
                     :color="item.color"
                 >
                     <component
@@ -365,7 +379,7 @@ const { trackRef, rootRef, pillVisible, pillAnimate, pillStyle, isOverflowing, c
         <AppCardText v-if="resolvedShowPanels" :class="resolvedContentClass">
             <div :class="resolvedPanelClass">
                 <AppWindow v-model="currentValue">
-                    <AppWindowItem v-for="item in props.tabs" :key="item.value" :value="item.value">
+                    <AppWindowItem v-for="item in props.tabs" :key="item.value" v-bind="panelAttrs(item.value)" :value="item.value">
                         <slot :name="`panel-${item.value}`" :tab="item" :active-tab="currentValue">
                             {{ item.label || item.value }}
                         </slot>

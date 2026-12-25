@@ -4,7 +4,7 @@ exports[`composants maison > AppAutocomplete 1`] = `
 "div[data-v-app]
   div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single[data-v-parent]
     div.kit-input__control
-      div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
+      div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
         div.kit-field__overlay
         div.kit-field__loader
           div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -50,7 +50,7 @@ exports[`composants maison > AppButton 1`] = `
       span.app-button__underlay
       span.app-button__content[data-no-activator] Envoyer
       span.app-button__loader
-        div.app-progress-circular.app-progress-circular--indeterminate.app-theme--BLUE_THEME.app-progress-circular--size-default[style="--progress-reveal-duration: 900ms;"][role="progressbar"][aria-valuemin="0"][aria-valuemax="100"]
+        div.app-progress-circular.app-progress-circular--indeterminate.app-theme--BLUE_THEME.app-progress-circular--size-default[style="--progress-reveal-duration: 900ms;"][role="progressbar"][aria-valuemin="0"][aria-valuemax="100"][aria-hidden="true"]
           svg[style="transform: rotate(calc(-90deg + 0deg));"][xmlns="http://www.w3.org/2000/svg"][viewBox="0 0 42.666666666666664 42.666666666666664"]
             circle.app-progress-circular__underlay[fill="transparent"][cx="50%"][cy="50%"][r="20"][stroke-width="2.6666666666666665"][stroke-dasharray="125.66370614359172"][stroke-dashoffset="0"]
             circle.app-progress-circular__overlay[fill="transparent"][cx="50%"][cy="50%"][r="20"][stroke-width="2.6666666666666665"][stroke-dasharray="125.66370614359172"][stroke-dashoffset="125.66370614359172px"]"
@@ -309,8 +309,8 @@ exports[`composants maison > AppForm 1`] = `
 exports[`composants maison > AppMenu (fermé et ouvert) 1`] = `
 "div[data-v-app]
   div[data-v-parent]
-    button[data-v-parent][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
-    button[data-v-parent][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] Ouvert
+    button[data-v-parent][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] Ouvrir
+    button[data-v-parent][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"] Ouvert
 div.app-overlay-container
   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000; --app-overlay-opacity: 0;"][id="app-menu-v-1"][data-v-parent]
     transition-stub[name="fade-transition"][appear="true"][persisted="false"][css="true"]
@@ -334,7 +334,7 @@ exports[`composants maison > AppSelectField 1`] = `
 "div[data-v-app]
   div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--chips.app-select-field--multiple.app-select-field--selected[data-v-parent]
     div.kit-input__control
-      div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
+      div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
         div.kit-field__overlay
         div.kit-field__loader
           div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -405,7 +405,7 @@ exports[`composants maison > AppTextField 1`] = `
         div.kit-field__prepend-inner
           span[data-v-parent] CHF
         div.kit-field__field[data-no-activator]
-          input.kit-field__input[readonly][autocomplete="off"][placeholder="0.00"][size="1"][type="text"][aria-labelledby="montant-label"][id="montant"][inputmode="decimal"][maxlength="12"][step="0.01"][aria-label="Montant"][value="12.50"]
+          input.kit-field__input[readonly][autocomplete="off"][placeholder="0.00"][size="1"][type="text"][aria-labelledby="montant-label"][aria-invalid="true"][id="montant"][inputmode="decimal"][maxlength="12"][step="0.01"][aria-label="Montant"][value="12.50"]
           span.app-text-field__suffix
             span.app-text-field__suffix__text CHF
         transition-stub[name="expand-x-transition"][appear="false"][persisted="false"][css="true"]
@@ -440,7 +440,7 @@ exports[`composants maison > AppTooltip 1`] = `
     span[data-v-parent][aria-describedby="app-tooltip-v-0"] Cible
     span[data-v-parent][aria-describedby="app-tooltip-v-1"] Info
 div.app-overlay-container
-  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip.app-tooltip--interactive[style="z-index: 2000;"][id="app-tooltip-v-0"][role="tooltip"][data-v-parent]
+  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip.app-tooltip--interactive[style="z-index: 2000;"][id="app-tooltip-v-0"][data-v-parent]
     transition-stub[name="fade-transition"][appear="true"][persisted="false"][css="true"]
     transition-stub[name="fade-transition"][appear="true"][persisted="true"][css="true"][target="[object HTMLSpanElement]"]
       div.app-overlay__content[style="min-width: 0px; display: none;"] Aide
@@ -552,7 +552,7 @@ exports[`composants maison > autocomplétions (variantes) 1`] = `
   div[data-v-parent]
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -575,7 +575,7 @@ exports[`composants maison > autocomplétions (variantes) 1`] = `
         transition-group-stub.kit-messages[name="slide-y-transition"][tag="div"][appear="false"][persisted="false"][css="true"]
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--chips.app-autocomplete--selection-slot[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--loading.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-5"][aria-owns="menu-v-5"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--loading.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 2px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="false"][aria-valuemin="0"][aria-valuemax="100"]
@@ -610,7 +610,7 @@ exports[`composants maison > autocomplétions (variantes) 1`] = `
         transition-group-stub.kit-messages[name="slide-y-transition"][tag="div"][appear="false"][persisted="false"][css="true"]
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-compact.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.kit-input--readonly.app-text-field.app-autocomplete.app-autocomplete--multiple[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-14"][aria-owns="menu-v-14"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -634,7 +634,7 @@ exports[`composants maison > autocomplétions (variantes) 1`] = `
           div.kit-counter[style="display: none;"] 2
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--disabled.app-text-field.app-autocomplete.app-autocomplete--single[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--appended.kit-field--center-affix.kit-field--disabled.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-19"][aria-owns="menu-v-19"]
+        div.kit-field.kit-field--appended.kit-field--center-affix.kit-field--disabled.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -949,7 +949,7 @@ exports[`composants maison > cases à cocher (variantes) 1`] = `
             div.kit-selection-control__input
               i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
                 svg.app-icon__svg $checkboxOn
-              input[checked][id="checkbox-v-21"][aria-disabled="false"][type="checkbox"][name="accord"][aria-describedby="checkbox-v-21-messages"][value="oui"]
+              input[checked][id="checkbox-v-21"][aria-disabled="false"][type="checkbox"][name="accord"][aria-invalid="true"][aria-describedby="checkbox-v-21-messages"][value="oui"]
       div.kit-input__details[id="checkbox-v-21-messages"][role="alert"][aria-live="polite"]
         transition-group-stub.kit-messages[name="slide-y-transition"][tag="div"][appear="false"][persisted="false"][css="true"]
           div.kit-messages__message Requis
@@ -1161,7 +1161,7 @@ exports[`composants maison > champs texte (variantes) 1`] = `
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
           div.kit-field__field[data-no-activator]
             label.app-label.kit-field-label[id="input-v-31-label"][aria-hidden="false"][for="input-v-31"] Erreur
-            input.kit-field__input[size="1"][type="text"][aria-labelledby="input-v-31-label"][id="input-v-31"]
+            input.kit-field__input[size="1"][type="text"][aria-labelledby="input-v-31-label"][aria-invalid="true"][id="input-v-31"]
           div.kit-field__outline
             div.kit-field__outline__start
             div.kit-field__outline__notch
@@ -1174,7 +1174,7 @@ exports[`composants maison > champs texte (variantes) 1`] = `
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
           div.kit-field__field[data-no-activator]
-            input.kit-field__input[size="1"][type="text"][aria-labelledby="input-v-34-label"][id="input-v-34"][aria-describedby="input-v-34-messages"]
+            input.kit-field__input[size="1"][type="text"][aria-labelledby="input-v-34-label"][aria-invalid="true"][id="input-v-34"][aria-describedby="input-v-34-messages"]
           div.kit-field__outline
             div.kit-field__outline__start
             div.kit-field__outline__end
@@ -1184,7 +1184,7 @@ exports[`composants maison > champs texte (variantes) 1`] = `
           div.kit-messages__message Deux
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field[data-v-parent][style="color: red;"][data-test="nombre"]
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"]
+        div.kit-field.kit-field--active.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -1342,7 +1342,7 @@ exports[`composants maison > formulaire désactivé ou en lecture seule 1`] = `
             div.kit-selection-control__wrapper
               div.kit-switch__track
               div.kit-selection-control__input
-                input[disabled][id="switch-v-9"][aria-disabled="true"][aria-label="D"][type="checkbox"][aria-describedby="switch-v-9-messages"][value="true"]
+                input[disabled][id="switch-v-9"][aria-disabled="true"][aria-label="D"][type="checkbox"][aria-describedby="switch-v-9-messages"][role="switch"][value="true"]
                 div.kit-switch__thumb
                   transition-stub[name="scale-transition"][appear="false"][persisted="false"][css="true"]
             label.app-label.app-label--clickable[for="switch-v-9"] D
@@ -1382,7 +1382,7 @@ exports[`composants maison > formulaire désactivé ou en lecture seule 1`] = `
             div.kit-selection-control__wrapper
               div.kit-switch__track
               div.kit-selection-control__input
-                input[id="switch-v-18"][aria-disabled="false"][aria-label="D"][type="checkbox"][aria-describedby="switch-v-18-messages"][value="true"]
+                input[id="switch-v-18"][aria-disabled="false"][aria-label="D"][type="checkbox"][aria-describedby="switch-v-18-messages"][role="switch"][value="true"]
                 div.kit-switch__thumb
                   transition-stub[name="scale-transition"][appear="false"][persisted="false"][css="true"]
             label.app-label.app-label--clickable[for="switch-v-18"] D
@@ -1397,7 +1397,7 @@ exports[`composants maison > formulaire désactivé ou en lecture seule 1`] = `
             div.kit-field__loader
               div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
             div.kit-field__field[data-no-activator]
-              input.kit-field__input[size="1"][type="text"][aria-labelledby="input-v-22-label"][id="input-v-22"][aria-describedby="input-v-22-messages"]
+              input.kit-field__input[size="1"][type="text"][aria-labelledby="input-v-22-label"][id="input-v-22"][aria-describedby="input-v-22-messages"][aria-invalid="true"]
             div.kit-field__outline
               div.kit-field__outline__start
               div.kit-field__outline__end
@@ -1502,7 +1502,7 @@ exports[`composants maison > interrupteurs 1`] = `
           div.kit-selection-control__wrapper.text-primary
             div.kit-switch__track.bg-primary
             div.kit-selection-control__input
-              input[checked][id="switch-v-0"][aria-disabled="false"][aria-label="Actif"][type="checkbox"][value="true"]
+              input[checked][id="switch-v-0"][aria-disabled="false"][aria-label="Actif"][type="checkbox"][role="switch"][value="true"]
               div.kit-switch__thumb
                 transition-stub[name="scale-transition"][appear="false"][persisted="false"][css="true"]
           label.app-label.app-label--clickable[for="switch-v-0"] Actif
@@ -1512,7 +1512,7 @@ exports[`composants maison > interrupteurs 1`] = `
           div.kit-selection-control__wrapper
             div.kit-switch__track
             div.kit-selection-control__input
-              input[id="switch-v-3"][aria-disabled="false"][aria-label="Simple"][type="checkbox"][aria-describedby="switch-v-3-messages"][value="true"]
+              input[id="switch-v-3"][aria-disabled="false"][aria-label="Simple"][type="checkbox"][aria-describedby="switch-v-3-messages"][role="switch"][value="true"]
               div.kit-switch__thumb
                 transition-stub[name="scale-transition"][appear="false"][persisted="false"][css="true"]
           label.app-label.app-label--clickable[for="switch-v-3"] Simple
@@ -1524,7 +1524,7 @@ exports[`composants maison > interrupteurs 1`] = `
           div.kit-selection-control__wrapper
             div.kit-switch__track
             div.kit-selection-control__input
-              input[id="switch-v-6"][aria-disabled="false"][aria-label="Charge"][type="checkbox"][aria-describedby="switch-v-6-messages"][value="true"]
+              input[id="switch-v-6"][aria-disabled="false"][aria-label="Charge"][type="checkbox"][aria-describedby="switch-v-6-messages"][role="switch"][value="true"]
               div.kit-switch__thumb.kit-switch__thumb--filled
                 transition-stub[name="scale-transition"][appear="false"][persisted="false"][css="true"]
                   div.kit-switch__loader
@@ -1541,7 +1541,7 @@ exports[`composants maison > interrupteurs 1`] = `
           div.kit-selection-control__wrapper
             div.kit-switch__track
             div.kit-selection-control__input
-              input[checked][disabled][id="switch-v-9"][aria-disabled="true"][type="checkbox"][aria-describedby="switch-v-9-messages"][value="true"]
+              input[checked][disabled][id="switch-v-9"][aria-disabled="true"][type="checkbox"][aria-describedby="switch-v-9-messages"][role="switch"][value="true"]
               div.kit-switch__thumb
                 transition-stub[name="scale-transition"][appear="false"][persisted="false"][css="true"]
       div.kit-input__details[id="switch-v-9-messages"][role="alert"][aria-live="polite"]
@@ -1552,7 +1552,7 @@ exports[`composants maison > interrupteurs 1`] = `
           div.kit-selection-control__wrapper
             div.kit-switch__track
             div.kit-selection-control__input
-              input[checked][id="switch-v-12"][aria-disabled="false"][aria-label="Mixte"][type="checkbox"][aria-checked="mixed"][aria-describedby="switch-v-12-messages"][value="true"]
+              input[checked][id="switch-v-12"][aria-disabled="false"][aria-label="Mixte"][type="checkbox"][aria-checked="mixed"][aria-describedby="switch-v-12-messages"][role="switch"][value="true"]
               div.kit-switch__thumb.kit-switch__thumb--filled
                 transition-stub[name="scale-transition"][appear="false"][persisted="false"][css="true"]
                   i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-x-small[aria-hidden="true"]
@@ -1568,7 +1568,7 @@ exports[`composants maison > interrupteurs 1`] = `
               div.kit-switch__track-true O
               div.kit-switch__track-false N
             div.kit-selection-control__input
-              input[checked][id="switch-v-15"][aria-disabled="false"][type="checkbox"][aria-describedby="switch-v-15-messages"][value="oui"]
+              input[checked][id="switch-v-15"][aria-disabled="false"][type="checkbox"][aria-describedby="switch-v-15-messages"][role="switch"][value="oui"]
               div.kit-switch__thumb.bg-success ·
       div.kit-input__details[id="switch-v-15-messages"][role="alert"][aria-live="polite"]
         transition-group-stub.kit-messages[name="slide-y-transition"][tag="div"][appear="false"][persisted="false"][css="true"]
@@ -1625,7 +1625,7 @@ exports[`composants maison > listes (variantes) 1`] = `
         span.app-list-item__underlay
         div.app-list-item__content[data-no-activator]
           div.app-list-item-title X
-      div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-comfortable.app-list-item--one-line.rounded-0.app-list-item--variant-text[data-v-parent][style="min-height: 45px;"][aria-selected="false"][role="option"]
+      div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-comfortable.app-list-item--one-line.rounded-0.app-list-item--variant-text[data-v-parent][style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"]
         span.app-list-item__underlay
         div.app-list-item__content[data-no-activator]
           div.app-list-item-title Y
@@ -1648,7 +1648,7 @@ exports[`composants maison > listes 1`] = `
       div.app-list-item__content[data-no-activator]
         div.app-list-item-title Un
         div.app-list-item-subtitle Premier
-    div.app-list-item.app-list-item--disabled.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-compact.app-list-item--one-line.app-list-item--rounded.app-list-item--variant-text[data-v-parent][style="min-height: 45px;"][role="listitem"][data-test="deux"]
+    div.app-list-item.app-list-item--disabled.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-compact.app-list-item--one-line.app-list-item--rounded.app-list-item--variant-text[data-v-parent][style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][role="listitem"][data-test="deux"]
       span.app-list-item__underlay
       div.app-list-item__content[data-no-activator]
         div.app-list-item-title.titre[data-v-parent] Deux"
@@ -1659,7 +1659,7 @@ exports[`composants maison > listes de choix (variantes) 1`] = `
   div[data-v-parent]
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--single.app-select-field--selected[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -1693,7 +1693,7 @@ exports[`composants maison > listes de choix (variantes) 1`] = `
           div.kit-counter[style="display: none;"] 1
     div.kit-input.kit-input--horizontal.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.kit-input--plain-underlined.app-select-field.app-select-field--chips.app-select-field--multiple.app-select-field--selected[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--dirty.kit-field--variant-underlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-7"][aria-owns="menu-v-7"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--dirty.kit-field--variant-underlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -1735,7 +1735,7 @@ exports[`composants maison > listes de choix (variantes) 1`] = `
         transition-group-stub.kit-messages[name="slide-y-transition"][tag="div"][appear="false"][persisted="false"][css="true"]
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-compact.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--multiple.app-select-field--selected[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-19"][aria-owns="menu-v-19"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -1766,7 +1766,7 @@ exports[`composants maison > listes de choix (variantes) 1`] = `
             div.kit-field__outline__end
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--single.app-select-field--selected[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-25"][aria-owns="menu-v-25"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -1788,7 +1788,7 @@ exports[`composants maison > listes de choix (variantes) 1`] = `
         transition-group-stub.kit-messages[name="slide-y-transition"][tag="div"][appear="false"][persisted="false"][css="true"]
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.kit-input--disabled.app-text-field.app-select-field.app-select-field--single.app-select-field--selected[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--disabled.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-31"][aria-owns="menu-v-31"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--disabled.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -1810,7 +1810,7 @@ exports[`composants maison > listes de choix (variantes) 1`] = `
         transition-group-stub.kit-messages[name="slide-y-transition"][tag="div"][appear="false"][persisted="false"][css="true"]
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--single[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--appended.kit-field--center-affix.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-37"][aria-owns="menu-v-37"]
+        div.kit-field.kit-field--appended.kit-field--center-affix.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -1826,7 +1826,7 @@ exports[`composants maison > listes de choix (variantes) 1`] = `
         transition-group-stub.kit-messages[name="slide-y-transition"][tag="div"][appear="false"][persisted="false"][css="true"]
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.kit-input--dirty.app-text-field.app-select-field.app-select-field--multiple.app-select-field--selected.app-select-field--selection-slot[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--error.kit-field--prepended.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-43"][aria-owns="menu-v-43"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--error.kit-field--prepended.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -1840,7 +1840,7 @@ exports[`composants maison > listes de choix (variantes) 1`] = `
                 option[selected][value="c"]
               div.app-select-field__selection
                 i[data-v-parent] Aigle
-              input[size="1"][role="combobox"][type="text"][aria-labelledby="input-v-45-label"][id="input-v-45"][aria-describedby="input-v-45-messages"][inputmode="none"][aria-expanded="false"][aria-controls="menu-v-43"][value="Aigle, Coppet, absent"]
+              input[size="1"][role="combobox"][type="text"][aria-labelledby="input-v-45-label"][aria-invalid="true"][id="input-v-45"][aria-describedby="input-v-45-messages"][inputmode="none"][aria-expanded="false"][aria-controls="menu-v-43"][value="Aigle, Coppet, absent"]
           div.kit-field__append-inner
             b[data-v-parent] ap
             i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default.app-select-field__menu-icon[aria-hidden="true"]
@@ -1853,7 +1853,7 @@ exports[`composants maison > listes de choix (variantes) 1`] = `
           div.kit-messages__message Requis
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--multiple.app-select-field--selected[data-v-parent]
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-49"][aria-owns="menu-v-49"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -1922,7 +1922,7 @@ div[data-v-app]
   div
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -1949,7 +1949,7 @@ exports[`composants maison > parcours : autocomplétion : filtre, premier résul
 "{"données":{"choix":"b","villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":["recherche Bulle"]},"focus":"","champs":[["Bulle",false]],"page":["",null]}
 -     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single (et 4 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single.app-autocomplete--active-menu
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
++         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr
 +             label.app-label.kit-field-label.kit-field-label--floating.text-primary[aria-hidden="false"][for="a"] Ville
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="true"][aria-controls="menu-v-0"][value="Bulle"]
 +           div.kit-field__outline.text-primary
@@ -1980,7 +1980,7 @@ exports[`composants maison > parcours : autocomplétion : filtre, premier résul
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Coppet
-+           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
++           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
 +               div.app-list-item__spacer
@@ -2002,7 +2002,7 @@ exports[`composants maison > parcours : autocomplétion : filtre, premier résul
 -           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="1"][aria-setsize="5"] (et 1 dessous)
 -           div.app-list-item.app-list-item--active.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="true"][role="option"][aria-posinset="2"][aria-setsize="5"] (et 1 dessous)
 -           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="3"][aria-setsize="5"] (et 6 dessous)
--           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"] (et 5 dessous)
+-           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"] (et 5 dessous)
 -           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="5"][aria-setsize="5"] (et 6 dessous)
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="true"][aria-controls="menu-v-0"][value="le"]
 +           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="1"][aria-setsize="2"]
@@ -2027,7 +2027,7 @@ exports[`composants maison > parcours : autocomplétion : filtre, premier résul
 -               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="true"][aria-controls="menu-v-0"][value="le"]
 -         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="false"][aria-live="polite"][aria-labelledby="a-label"] (et 18 dessous)
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="true"][aria-controls="menu-v-0"][value="introuvable"]
-+         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="list"][aria-multiselectable="false"][aria-live="polite"][aria-labelledby="a-label"]
++         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="list"][aria-live="polite"][aria-labelledby="a-label"]
 +           div.app-list-item.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][role="listitem"]
 +               div.app-list-item-title Aucune donnée disponible"
 `;
@@ -2035,9 +2035,9 @@ exports[`composants maison > parcours : autocomplétion : filtre, premier résul
 exports[`composants maison > parcours : autocomplétion : filtre, premier résultat, effacement > étape 5 1`] = `
 "{"données":{"choix":"b","villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":["recherche Bulle","recherche le","recherche introuvable","recherche c"]},"focus":"","champs":[["c",false]],"page":["",null]}
 -               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="true"][aria-controls="menu-v-0"][value="introuvable"]
--         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="list"][aria-multiselectable="false"][aria-live="polite"][aria-labelledby="a-label"] (et 2 dessous)
+-         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="list"][aria-live="polite"][aria-labelledby="a-label"] (et 2 dessous)
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="true"][aria-controls="menu-v-0"][value="c"]
-+         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="false"][aria-live="polite"][aria-labelledby="a-label"]
++         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-live="polite"][aria-labelledby="a-label"][aria-multiselectable="false"]
 +           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="1"][aria-setsize="2"]
 +             span.app-list-item__overlay
 +             div.app-list-item__prepend
@@ -2046,7 +2046,7 @@ exports[`composants maison > parcours : autocomplétion : filtre, premier résul
 +                 span.app-autocomplete__unmask
 +                 span.app-autocomplete__mask C
 +                 span.app-autocomplete__unmask oppet
-+           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="2"][aria-setsize="2"]
++           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="2"][aria-setsize="2"]
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
 +               div.app-list-item__spacer
@@ -2059,19 +2059,17 @@ exports[`composants maison > parcours : autocomplétion : filtre, premier résul
 
 exports[`composants maison > parcours : autocomplétion : filtre, premier résultat, effacement > étape 6 1`] = `
 "{"données":{"choix":"c","villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":["recherche Bulle","recherche le","recherche introuvable","recherche c","c","recherche Coppet"]},"focus":"a","champs":[["Coppet",false]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single.app-autocomplete--active-menu (et 3 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single.app-autocomplete--active-menu (et 2 dessous)
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="menu-v-0"] (et 24 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
 +                 span.app-autocomplete__selection-text Coppet
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="false"][aria-controls="menu-v-0"][value="Coppet"]"
 `;
 
 exports[`composants maison > parcours : autocomplétion : filtre, premier résultat, effacement > étape 7 1`] = `
 "{"données":{"choix":"c","villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":["recherche Bulle","recherche le","recherche introuvable","recherche c","c","recherche Coppet"]},"focus":"a","champs":[["Coppet",false]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single (et 2 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single (et 1 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single.app-autocomplete--active-menu
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="true"][aria-controls="menu-v-0"][value="Coppet"]
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="menu-v-0"]
 +     div.app-overlay__content.app-autocomplete__content[style="max-height: 310px; --app-overlay-anchor-origin: top right; transform-origin: bottom right; top: 24px; left: 24px; min-width: 0px; max-width: 1000px;"]
@@ -2099,7 +2097,7 @@ exports[`composants maison > parcours : autocomplétion : filtre, premier résul
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Coppet
-+           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
++           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
 +               div.app-list-item__spacer
@@ -2120,7 +2118,7 @@ exports[`composants maison > parcours : autocomplétion : filtre, premier résul
 -     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--single.app-autocomplete--active-menu (et 5 dessous)
 -           div.app-list-item.app-list-item--active.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="true"][role="option"][aria-posinset="3"][aria-setsize="5"]
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-autocomplete.app-autocomplete--single.app-autocomplete--active-menu
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
++         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="true"][aria-controls="menu-v-0"][value]
 +           div.kit-field__clearable[style="display: none;"]
 +           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="3"][aria-setsize="5"]"
@@ -2131,7 +2129,7 @@ exports[`composants maison > parcours : autocomplétion : filtre, premier résul
 -     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-autocomplete.app-autocomplete--single.app-autocomplete--active-menu (et 5 dessous)
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="menu-v-0"] (et 39 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-autocomplete.app-autocomplete--single
-+         div.kit-field.kit-field--appended.kit-field--center-affix.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
++         div.kit-field.kit-field--appended.kit-field--center-affix.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr
 +             label.app-label.kit-field-label.kit-field-label--floating[aria-hidden="true"][style] Ville
 +             label.app-label.kit-field-label[id="a-label"][aria-hidden="false"][for="a"][style] Ville
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="false"][aria-controls="menu-v-0"][value]
@@ -2144,7 +2142,7 @@ div[data-v-app]
   div
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--chips.app-autocomplete--selection-slot
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -2173,7 +2171,7 @@ div[data-v-app]
         div.kit-messages
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-9"][aria-owns="menu-v-9"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -2196,17 +2194,17 @@ div[data-v-app]
 
 exports[`composants maison > parcours : autocomplétion multiple : puces au clavier, séparateurs, slots > étape 1 1`] = `
 "{"données":{"choix":["a","p"],"groupes":[{"type":"subheader","title":"Vaud"},{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"},{"type":"divider"},{"type":"subheader","title":"Valais","color":"primary"},{"title":"Sion","value":"s","props":{"prependIcon":"$next","prependAvatar":"/s.png"}}],"journal":[]},"focus":"","champs":[["",false],["",false]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--chips.app-autocomplete--selection-slot (et 2 dessous)
--           div.kit-field__outline
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--chips.app-autocomplete--selection-slot (et 1 dessous)
+-         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr (et 1 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--active-menu.app-autocomplete--chips.app-autocomplete--selection-slot
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
++         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="true"][aria-controls="menu-v-0"][value]
 +           div.kit-field__outline.text-primary
 + div.app-overlay-container
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="menu-v-0"]
 +     div.app-overlay__content.app-autocomplete__content[style="max-height: 310px; --app-overlay-anchor-origin: top right; transform-origin: bottom right; top: 12px; left: 12px; min-width: 0px; max-width: 1000px;"]
 +       div.app-sheet.app-theme--BLUE_THEME
-+         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="true"][aria-live="polite"][aria-labelledby="a-label"]
++         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="true"][aria-live="polite"]
 +           div.app-virtual-scroll__spacer[style="padding-top: 0px;"]
 +           div.kit-list-subheader[value="Vaud"]
 +             div.kit-list-subheader__text Vaud
@@ -2228,7 +2226,7 @@ exports[`composants maison > parcours : autocomplétion multiple : puces au clav
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Coppet
 +               div.app-list-item-subtitle n° 3
-+           div.app-list-item.app-list-item--disabled.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="5"][aria-setsize="9"]
++           div.app-list-item.app-list-item--disabled.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="5"][aria-setsize="9"]
 +             span.app-list-item__underlay
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Cully
@@ -2267,7 +2265,7 @@ exports[`composants maison > parcours : autocomplétion multiple : puces au clav
 -           div.app-list-item.app-list-item--active.app-list-item--link.app-list-item--prepend.app-theme--BLUE_THEME.text-primary.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="true"][role="option"][aria-posinset="2"][aria-setsize="9"] (et 2 dessous)
 -           div.app-list-item.app-list-item--link.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="3"][aria-setsize="9"] (et 4 dessous)
 -           div.app-list-item.app-list-item--link.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="9"] (et 5 dessous)
--           div.app-list-item.app-list-item--disabled.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="5"][aria-setsize="9"] (et 4 dessous)
+-           div.app-list-item.app-list-item--disabled.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="5"][aria-setsize="9"] (et 4 dessous)
 -           div.app-list-item.app-list-item--active.app-list-item--link.app-list-item--prepend.app-theme--BLUE_THEME.text-primary.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="true"][role="option"][aria-posinset="6"][aria-setsize="9"] (et 5 dessous)
 -           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="9"][aria-setsize="9"] (et 4 dessous)
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="true"][aria-controls="menu-v-0"][value="sio"]
@@ -2316,7 +2314,7 @@ exports[`composants maison > parcours : autocomplétion multiple : puces au clav
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Coppet
 +               div.app-list-item-subtitle n° 3
-+           div.app-list-item.app-list-item--disabled.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="5"][aria-setsize="9"]
++           div.app-list-item.app-list-item--disabled.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="5"][aria-setsize="9"]
 +             span.app-list-item__underlay
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Cully
@@ -2366,26 +2364,23 @@ exports[`composants maison > parcours : autocomplétion multiple : puces au clav
 
 exports[`composants maison > parcours : autocomplétion multiple : puces au clavier, séparateurs, slots > étape 8 1`] = `
 "{"données":{"choix":["a","s"],"groupes":[{"type":"subheader","title":"Vaud"},{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"},{"type":"divider"},{"type":"subheader","title":"Valais","color":"primary"},{"title":"Sion","value":"s","props":{"prependIcon":"$next","prependAvatar":"/s.png"}}],"journal":[["a","p","s"],["a","s"]]},"focus":"a","champs":[["",false],["",false]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--active-menu.app-autocomplete--chips.app-autocomplete--selection-slot (et 2 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--active-menu.app-autocomplete--chips.app-autocomplete--selection-slot (et 1 dessous)
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="menu-v-0"] (et 54 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--chips.app-autocomplete--selection-slot
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][aria-expanded="false"][aria-controls="menu-v-0"][value]"
 `;
 
 exports[`composants maison > parcours : autocomplétion multiple : puces au clavier, séparateurs, slots > étape 9 1`] = `
 "{"données":{"choix":["a","s"],"groupes":[{"type":"subheader","title":"Vaud"},{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"},{"type":"divider"},{"type":"subheader","title":"Valais","color":"primary"},{"title":"Sion","value":"s","props":{"prependIcon":"$next","prependAvatar":"/s.png"}}],"journal":[["a","p","s"],["a","s"]]},"focus":"","champs":[["",false],["",false],["true",true],["true",false],["true",false],["true",false],["true",false],["true",true]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--chips.app-autocomplete--selection-slot (et 1 dessous)
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple (et 2 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--chips.app-autocomplete--selection-slot
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple (et 1 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--chips.app-autocomplete--selection-slot
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-v-0"][aria-owns="menu-v-0"]
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-autocomplete.app-autocomplete--multiple.app-autocomplete--active-menu
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-filled.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="menu-v-9"][aria-owns="menu-v-9"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="b-label"][id="b"][aria-describedby="b-messages"][aria-expanded="true"][aria-controls="menu-v-9"][value]
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="menu-v-9"]
 +     div.app-overlay__content.app-autocomplete__content[style="max-height: 310px; --app-overlay-anchor-origin: top right; transform-origin: bottom right; top: 12px; left: 12px; min-width: 0px; max-width: 1000px;"]
 +       div.app-sheet.app-theme--BLUE_THEME
-+         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="true"][aria-live="polite"][aria-labelledby="b-label"]
++         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="true"][aria-live="polite"]
 +           div.app-virtual-scroll__spacer[style="padding-top: 0px;"]
 +           div.kit-list-subheader[value="Vaud"]
 +             div.kit-list-subheader__text Vaud
@@ -2393,12 +2388,12 @@ exports[`composants maison > parcours : autocomplétion multiple : puces au clav
 +             span.app-list-item__overlay
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
-+               div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                 div.kit-selection-control__wrapper
 +                   div.kit-selection-control__input
 +                     i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
 +                       svg.app-icon__svg $checkboxOn
-+                     input[checked][id="input-v-18"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
++                     input[checked][id="input-v-18"][aria-disabled="false"][type="checkbox"][value="true"]
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Aigle
@@ -2406,12 +2401,12 @@ exports[`composants maison > parcours : autocomplétion multiple : puces au clav
 +             span.app-list-item__overlay
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
-+               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                 div.kit-selection-control__wrapper
 +                   div.kit-selection-control__input
 +                     i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
 +                       svg.app-icon__svg $checkboxOff
-+                     input[id="input-v-19"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
++                     input[id="input-v-19"][aria-disabled="false"][type="checkbox"][value="true"]
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Bulle
@@ -2419,24 +2414,24 @@ exports[`composants maison > parcours : autocomplétion multiple : puces au clav
 +             span.app-list-item__overlay
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
-+               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                 div.kit-selection-control__wrapper
 +                   div.kit-selection-control__input
 +                     i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
 +                       svg.app-icon__svg $checkboxOff
-+                     input[id="input-v-20"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
++                     input[id="input-v-20"][aria-disabled="false"][type="checkbox"][value="true"]
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Coppet
-+           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="5"][aria-setsize="9"]
++           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="5"][aria-setsize="9"]
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
-+               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                 div.kit-selection-control__wrapper
 +                   div.kit-selection-control__input
 +                     i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
 +                       svg.app-icon__svg $checkboxOff
-+                     input[id="input-v-21"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
++                     input[id="input-v-21"][aria-disabled="false"][type="checkbox"][value="true"]
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Cully
@@ -2444,12 +2439,12 @@ exports[`composants maison > parcours : autocomplétion multiple : puces au clav
 +             span.app-list-item__overlay
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
-+               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                 div.kit-selection-control__wrapper
 +                   div.kit-selection-control__input
 +                     i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
 +                       svg.app-icon__svg $checkboxOff
-+                     input[id="input-v-22"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
++                     input[id="input-v-22"][aria-disabled="false"][type="checkbox"][value="true"]
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Prilly
@@ -2460,12 +2455,12 @@ exports[`composants maison > parcours : autocomplétion multiple : puces au clav
 +             span.app-list-item__overlay
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
-+               div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                 div.kit-selection-control__wrapper
 +                   div.kit-selection-control__input
 +                     i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
 +                       svg.app-icon__svg $checkboxOn
-+                     input[checked][id="input-v-23"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
++                     input[checked][id="input-v-23"][aria-disabled="false"][type="checkbox"][value="true"]
 +               div.app-avatar.app-theme--BLUE_THEME.app-avatar--density-default.app-avatar--size-default.app-avatar--variant-flat
 +                 div.kit-responsive.app-image.app-image--booting[aria-label]
 +                   div.kit-responsive__sizer
@@ -2508,7 +2503,7 @@ div[data-v-app]
           div.kit-selection-control__wrapper
             div.kit-switch__track
             div.kit-selection-control__input
-              input[id="s"][aria-disabled="false"][aria-label="S"][type="checkbox"][aria-describedby="s-messages"][value="true"]
+              input[id="s"][aria-disabled="false"][aria-label="S"][type="checkbox"][aria-describedby="s-messages"][role="switch"][value="true"]
               div.kit-switch__thumb
                 transition-stub[name="scale-transition"][appear="false"][persisted="false"][css="true"]
           label.app-label.app-label--clickable[for="s"] S
@@ -2537,14 +2532,14 @@ exports[`composants maison > parcours : boutons radio et interrupteur > étape 3
 "{"données":{"choix":"un","actif":true,"journal":["deux","un",true]},"focus":"","champs":[["un",true],["deux",false],["true",true]],"page":["",null]}
 -         div.kit-selection-control.kit-selection-control--density-default (et 1 dessous)
 +         div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default
-+               input[id="s"][aria-disabled="false"][aria-label="S"][type="checkbox"][aria-describedby="s-messages"][value="true"][checked]"
++               input[id="s"][aria-disabled="false"][aria-label="S"][type="checkbox"][aria-describedby="s-messages"][role="switch"][value="true"][checked]"
 `;
 
 exports[`composants maison > parcours : boutons radio et interrupteur > étape 4 1`] = `
 "{"données":{"choix":"un","actif":false,"journal":["deux","un",true,false]},"focus":"","champs":[["un",true],["deux",false],["true",false]],"page":["",null]}
 -         div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default (et 1 dessous)
 +         div.kit-selection-control.kit-selection-control--density-default
-+               input[id="s"][aria-disabled="false"][aria-label="S"][type="checkbox"][aria-describedby="s-messages"][value="true"]"
++               input[id="s"][aria-disabled="false"][aria-label="S"][type="checkbox"][aria-describedby="s-messages"][role="switch"][value="true"]"
 `;
 
 exports[`composants maison > parcours : boutons radio et interrupteur > étape 5 1`] = `
@@ -2630,7 +2625,7 @@ exports[`composants maison > parcours : case à cocher : clic, libellé, mixte, 
 -     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-checkbox-field (et 2 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.kit-input--dirty.app-checkbox-field
 +         div.kit-selection-control.kit-selection-control--error.kit-selection-control--density-default.kit-checkbox-btn
-+               input[id="a"][aria-disabled="false"][aria-label="A"][type="checkbox"][aria-describedby="a-messages"][value="true"]
++               input[id="a"][aria-disabled="false"][aria-label="A"][type="checkbox"][aria-describedby="a-messages"][value="true"][aria-invalid="true"]
 +           div.kit-messages__message Requis
 +                 svg.app-icon__svg $checkboxOff"
 `;
@@ -2767,7 +2762,7 @@ exports[`composants maison > parcours : champ texte : focus, saisie, effacement,
 -     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field (et 6 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.app-text-field
 +         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--error.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr
-+             input.kit-field__input[size="1"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][value]
++             input.kit-field__input[size="1"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][value][aria-invalid="true"]
 +             div.kit-field__clearable[style="display: none;"]
 +           div.kit-field__outline
 +           div.kit-messages__message Requis
@@ -2935,17 +2930,20 @@ div[data-v-app]
 
 exports[`composants maison > parcours : formulaire : validation, remise à zéro, soumission > étape 1 1`] = `
 "{"données":{"texte":"","note":"","coche":false,"valide":false,"journal":[false]},"focus":"","champs":[["",false],["",null],["true",false]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field (et 1 dessous)
--     div.kit-input.kit-input--horizontal.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-textarea.app-text-field[style="--app-textarea-scroll-bar-width: 0px;"] (et 1 dessous)
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-checkbox-field (et 1 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field (et 2 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-textarea.app-text-field[style="--app-textarea-scroll-bar-width: 0px;"] (et 2 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-checkbox-field (et 2 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.app-text-field
 +         div.kit-field.kit-field--center-affix.kit-field--error.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
++             input.kit-field__input[size="1"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][value][aria-invalid="true"]
 +           div.kit-messages__message Requis
 +     div.kit-input.kit-input--horizontal.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.app-textarea.app-text-field[style="--app-textarea-scroll-bar-width: 0px;"]
 +         div.kit-field.kit-field--error.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
++             textarea.kit-field__input[rows="5"][aria-labelledby="b-label"][id="b"][aria-describedby="b-messages"][value][aria-invalid="true"]
 +           div.kit-messages__message Pas ok
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.kit-input--dirty.app-checkbox-field
 +         div.kit-selection-control.kit-selection-control--error.kit-selection-control--density-default.kit-checkbox-btn
++               input[id="c"][aria-disabled="false"][type="checkbox"][aria-describedby="c-messages"][value="true"][aria-invalid="true"]
 +           div.kit-messages__message À cocher"
 `;
 
@@ -2961,7 +2959,7 @@ exports[`composants maison > parcours : formulaire : validation, remise à zéro
 -     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.app-text-field (et 2 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.kit-input--dirty.app-text-field
 +         div.kit-field.kit-field--active.kit-field--center-affix.kit-field--dirty.kit-field--error.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr
-+             input.kit-field__input[size="1"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][value="ab"]"
++             input.kit-field__input[size="1"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][value="ab"][aria-invalid="true"]"
 `;
 
 exports[`composants maison > parcours : formulaire : validation, remise à zéro, soumission > étape 4 1`] = `
@@ -2974,8 +2972,8 @@ exports[`composants maison > parcours : formulaire : validation, remise à zéro
 
 exports[`composants maison > parcours : formulaire : validation, remise à zéro, soumission > étape 5 1`] = `
 "{"données":{"texte":"abc","note":"","coche":false,"valide":false,"journal":[false]},"focus":"","champs":[["abc",false],["",null],["true",false]],"page":["",null]}
--             input.kit-field__input[size="1"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][value="ab"]
-+             input.kit-field__input[size="1"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][value="abc"]"
+-             input.kit-field__input[size="1"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][value="ab"][aria-invalid="true"]
++             input.kit-field__input[size="1"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][value="abc"][aria-invalid="true"]"
 `;
 
 exports[`composants maison > parcours : formulaire : validation, remise à zéro, soumission > étape 6 1`] = `
@@ -2991,17 +2989,19 @@ exports[`composants maison > parcours : formulaire : validation, remise à zéro
 -         div.kit-selection-control.kit-selection-control--error.kit-selection-control--density-default.kit-checkbox-btn (et 2 dessous)
 +         div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--error.kit-selection-control--density-default.kit-checkbox-btn
 +                 svg.app-icon__svg $checkboxOn
-+               input[id="c"][aria-disabled="false"][type="checkbox"][aria-describedby="c-messages"][value="true"][checked]"
++               input[id="c"][aria-disabled="false"][type="checkbox"][aria-describedby="c-messages"][value="true"][aria-invalid="true"][checked]"
 `;
 
 exports[`composants maison > parcours : formulaire : validation, remise à zéro, soumission > étape 8 1`] = `
 "{"données":{"texte":"abc","note":"ok","coche":true,"valide":true,"journal":[false,true]},"focus":"","champs":[["abc",false],["ok",null],["true",true]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.kit-input--dirty.app-text-field (et 2 dessous)
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.kit-input--dirty.app-checkbox-field (et 2 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.kit-input--dirty.app-text-field (et 3 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--error.kit-input--dirty.app-checkbox-field (et 3 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field
 +         div.kit-field.kit-field--active.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
++             input.kit-field__input[size="1"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][value="abc"]
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-default.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-checkbox-field
-+         div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn"
++         div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn
++               input[id="c"][aria-disabled="false"][type="checkbox"][aria-describedby="c-messages"][value="true"][checked]"
 `;
 
 exports[`composants maison > parcours : formulaire : validation, remise à zéro, soumission > étape 9 1`] = `
@@ -3032,7 +3032,7 @@ div[data-v-app]
   div
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--single
       div.kit-input__control
-        div.kit-field.kit-field--appended.kit-field--center-affix.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
+        div.kit-field.kit-field--appended.kit-field--center-affix.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -3065,7 +3065,7 @@ exports[`composants maison > parcours : liste de choix : ouverture, choix, premi
 "{"données":{"choix":null,"villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":["menu true"]},"focus":"","champs":[["",false]],"page":["",null]}
 -     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--single (et 5 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--active-menu.app-select-field--single
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="true"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
++         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr
 +             label.app-label.kit-field-label[id="a-label"][aria-hidden="true"][style] Ville
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][inputmode="none"][aria-expanded="true"][aria-controls="menu-v-1"][value]
 +           div.kit-field__outline.text-primary
@@ -3098,7 +3098,7 @@ exports[`composants maison > parcours : liste de choix : ouverture, choix, premi
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Coppet
-+           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
++           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
 +               div.app-list-item__spacer
@@ -3119,7 +3119,7 @@ exports[`composants maison > parcours : liste de choix : ouverture, choix, premi
 -     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--active-menu.app-select-field--single (et 4 dessous)
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="menu-v-1"] (et 40 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--single.app-select-field--selected
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
++         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr
 +                 option[value="b"][selected]
 +               div.app-select-field__selection
 +                 span.app-select-field__selection-text Bulle
@@ -3129,9 +3129,8 @@ exports[`composants maison > parcours : liste de choix : ouverture, choix, premi
 
 exports[`composants maison > parcours : liste de choix : ouverture, choix, première lettre, effacement > étape 3 1`] = `
 "{"données":{"choix":"b","villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":["menu true","b","menu false","menu true"]},"focus":"","champs":[["Bulle",false]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--single.app-select-field--selected (et 2 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--single.app-select-field--selected (et 1 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--active-menu.app-select-field--single.app-select-field--selected
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="true"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][inputmode="none"][aria-expanded="true"][aria-controls="menu-v-1"][value="Bulle"]
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="menu-v-1"]
 +     div.app-overlay__content.app-select-field__content[style="max-height: 310px; --app-overlay-anchor-origin: top right; transform-origin: bottom right; top: 24px; left: 24px; min-width: 0px; max-width: 1000px;"]
@@ -3160,7 +3159,7 @@ exports[`composants maison > parcours : liste de choix : ouverture, choix, premi
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Coppet
-+           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
++           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
 +               div.app-list-item__spacer
@@ -3210,10 +3209,9 @@ exports[`composants maison > parcours : liste de choix : ouverture, choix, premi
 
 exports[`composants maison > parcours : liste de choix : ouverture, choix, première lettre, effacement > étape 6 1`] = `
 "{"données":{"choix":"b","villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":["menu true","b","menu false","menu true","c","b","menu false"]},"focus":"a","champs":[["Bulle",false]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--active-menu.app-select-field--single.app-select-field--selected (et 2 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--active-menu.app-select-field--single.app-select-field--selected (et 1 dessous)
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="menu-v-1"] (et 40 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--single.app-select-field--selected
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][inputmode="none"][aria-expanded="false"][aria-controls="menu-v-1"][value="Bulle"]"
 `;
 
@@ -3226,7 +3224,7 @@ exports[`composants maison > parcours : liste de choix : ouverture, choix, premi
 "{"données":{"choix":null,"villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":["menu true","b","menu false","menu true","c","b","menu false",null]},"focus":"a","champs":[["",false]],"page":["",null]}
 -     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--single.app-select-field--selected (et 6 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--single
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
++         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr
 +                 option[value="b"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][inputmode="none"][aria-expanded="false"][aria-controls="menu-v-1"][value]
 +           div.kit-field__clearable[style="display: none;"]"
@@ -3238,7 +3236,7 @@ div[data-v-app]
   div
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--chips.app-select-field--multiple.app-select-field--selected
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -3268,7 +3266,7 @@ div[data-v-app]
         div.kit-messages
     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--multiple.app-select-field--selected
       div.kit-input__control
-        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-9"][aria-owns="menu-v-9"]
+        div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
           div.kit-field__overlay
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
@@ -3295,10 +3293,10 @@ div[data-v-app]
 
 exports[`composants maison > parcours : liste de choix multiple : puces, cases, recherche, éléments masqués > étape 1 1`] = `
 "{"données":{"choix":["a"],"recherche":"","villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":[]},"focus":"","champs":[["Aigle",false],["Aigle",false],["",false],["true",true],["true",false],["true",false],["true",false],["true",false]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--chips.app-select-field--multiple.app-select-field--selected (et 2 dessous)
--           div.kit-field__outline
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--chips.app-select-field--multiple.app-select-field--selected (et 1 dessous)
+-         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr (et 1 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--active-menu.app-select-field--chips.app-select-field--multiple.app-select-field--selected
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="true"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
++         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--dirty.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][inputmode="none"][aria-expanded="true"][aria-controls="menu-v-1"][value="Aigle"]
 +           div.kit-field__outline.text-primary
 + div.app-overlay-container
@@ -3307,18 +3305,18 @@ exports[`composants maison > parcours : liste de choix multiple : puces, cases, 
 +       div.app-sheet.app-theme--BLUE_THEME
 +         header
 +           input[id="chercher"]
-+         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="true"][aria-live="polite"][aria-labelledby="a-label"]
++         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="true"][aria-live="polite"]
 +           div.app-virtual-scroll__spacer[style="padding-top: 0px;"]
 +           div.app-list-item.app-list-item--active.app-list-item--link.app-theme--BLUE_THEME.text-primary.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="true"][role="option"][aria-posinset="1"][aria-setsize="5"]
 +             span.app-list-item__overlay
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
-+               div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                 div.kit-selection-control__wrapper
 +                   div.kit-selection-control__input
 +                     i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
 +                       svg.app-icon__svg $checkboxOn
-+                     input[checked][id="input-v-15"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
++                     input[checked][id="input-v-15"][aria-disabled="false"][type="checkbox"][value="true"]
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Aigle
@@ -3326,12 +3324,12 @@ exports[`composants maison > parcours : liste de choix multiple : puces, cases, 
 +             span.app-list-item__overlay
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
-+               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                 div.kit-selection-control__wrapper
 +                   div.kit-selection-control__input
 +                     i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
 +                       svg.app-icon__svg $checkboxOff
-+                     input[id="input-v-16"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
++                     input[id="input-v-16"][aria-disabled="false"][type="checkbox"][value="true"]
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Bulle
@@ -3339,24 +3337,24 @@ exports[`composants maison > parcours : liste de choix multiple : puces, cases, 
 +             span.app-list-item__overlay
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
-+               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                 div.kit-selection-control__wrapper
 +                   div.kit-selection-control__input
 +                     i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
 +                       svg.app-icon__svg $checkboxOff
-+                     input[id="input-v-17"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
++                     input[id="input-v-17"][aria-disabled="false"][type="checkbox"][value="true"]
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Coppet
-+           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
++           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
-+               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                 div.kit-selection-control__wrapper
 +                   div.kit-selection-control__input
 +                     i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
 +                       svg.app-icon__svg $checkboxOff
-+                     input[id="input-v-18"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
++                     input[id="input-v-18"][aria-disabled="false"][type="checkbox"][value="true"]
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Cully
@@ -3364,12 +3362,12 @@ exports[`composants maison > parcours : liste de choix multiple : puces, cases, 
 +             span.app-list-item__overlay
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
-+               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                 div.kit-selection-control__wrapper
 +                   div.kit-selection-control__input
 +                     i.app-icon.notranslate.app-theme--BLUE_THEME.app-icon--size-default[aria-hidden="true"]
 +                       svg.app-icon__svg $checkboxOff
-+                     input[id="input-v-19"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
++                     input[id="input-v-19"][aria-disabled="false"][type="checkbox"][value="true"]
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Prilly
@@ -3386,7 +3384,7 @@ exports[`composants maison > parcours : liste de choix multiple : puces, cases, 
 -                 span.app-select-field__selection-text Aigle
 -               input[size="1"][role="combobox"][type="text"][aria-labelledby="b-label"][id="b"][aria-describedby="b-messages"][inputmode="none"][aria-expanded="false"][aria-controls="menu-v-9"][value="Aigle"]
 -           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="2"][aria-setsize="5"] (et 1 dessous)
--               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn (et 1 dessous)
+-               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn[inert="true"] (et 1 dessous)
 +                 option[value="b"][selected]
 +                 span.kit-chip.app-theme--BLUE_THEME.kit-chip--density-default.kit-chip--size-small.kit-chip--variant-tonal[draggable="false"]
 +                   span.kit-chip__underlay
@@ -3404,9 +3402,9 @@ exports[`composants maison > parcours : liste de choix multiple : puces, cases, 
 +                 span.app-select-field__selection-text Bulle
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="b-label"][id="b"][aria-describedby="b-messages"][inputmode="none"][aria-expanded="false"][aria-controls="menu-v-9"][value="Aigle, Bulle"]
 +           div.app-list-item.app-list-item--active.app-list-item--link.app-theme--BLUE_THEME.text-primary.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="true"][role="option"][aria-posinset="2"][aria-setsize="5"]
-+               div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn
++               div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                       svg.app-icon__svg $checkboxOn
-+                     input[id="input-v-16"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"][checked]"
++                     input[id="input-v-16"][aria-disabled="false"][type="checkbox"][value="true"][checked]"
 `;
 
 exports[`composants maison > parcours : liste de choix multiple : puces, cases, recherche, éléments masqués > étape 3 1`] = `
@@ -3420,14 +3418,14 @@ exports[`composants maison > parcours : liste de choix multiple : puces, cases, 
 -               div.app-select-field__selection
 -               input[size="1"][role="combobox"][type="text"][aria-labelledby="b-label"][id="b"][aria-describedby="b-messages"][inputmode="none"][aria-expanded="false"][aria-controls="menu-v-9"][value="Aigle, Bulle"]
 -           div.app-list-item.app-list-item--active.app-list-item--link.app-theme--BLUE_THEME.text-primary.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="true"][role="option"][aria-posinset="1"][aria-setsize="5"] (et 1 dessous)
--               div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn (et 1 dessous)
+-               div.kit-selection-control.kit-selection-control--dirty.kit-selection-control--density-default.kit-checkbox-btn[inert="true"] (et 1 dessous)
 +                 option[value="a"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][inputmode="none"][aria-expanded="true"][aria-controls="menu-v-1"][value="Bulle"]
 +                 option[value="a"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="b-label"][id="b"][aria-describedby="b-messages"][inputmode="none"][aria-expanded="false"][aria-controls="menu-v-9"][value="Bulle"]
 +           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="1"][aria-setsize="5"]
-+                     input[id="input-v-15"][aria-disabled="false"][type="checkbox"][tabindex="-1"][aria-hidden="true"][value="true"]
-+               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn
++                     input[id="input-v-15"][aria-disabled="false"][type="checkbox"][value="true"]
++               div.kit-selection-control.kit-selection-control--density-default.kit-checkbox-btn[inert="true"]
 +                       svg.app-icon__svg $checkboxOff"
 `;
 
@@ -3436,7 +3434,7 @@ exports[`composants maison > parcours : liste de choix multiple : puces, cases, 
 -           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="1"][aria-setsize="5"] (et 2 dessous)
 -           div.app-list-item.app-list-item--active.app-list-item--link.app-theme--BLUE_THEME.text-primary.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="true"][role="option"][aria-posinset="2"][aria-setsize="5"] (et 12 dessous)
 -           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="3"][aria-setsize="5"] (et 11 dessous)
--           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"] (et 11 dessous)
+-           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"] (et 11 dessous)
 -           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="5"][aria-setsize="5"] (et 12 dessous)
 +           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="1"][aria-setsize="1"]
 +               div.app-list-item-title
@@ -3452,8 +3450,8 @@ exports[`composants maison > parcours : liste de choix multiple : puces, cases, 
 
 exports[`composants maison > parcours : liste de choix multiple : puces, cases, recherche, éléments masqués > étape 6 1`] = `
 "{"données":{"choix":["b"],"recherche":"zzz","villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":[["a","b"],["b"]]},"focus":"","champs":[["Bulle",false],["Bulle",false],["zzz",false]],"page":["",null]}
--         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="true"][aria-live="polite"][aria-labelledby="a-label"] (et 14 dessous)
-+         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="list"][aria-multiselectable="true"][aria-live="polite"][aria-labelledby="a-label"]
+-         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="true"][aria-live="polite"] (et 14 dessous)
++         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="list"][aria-live="polite"]
 +           div.app-list-item.app-list-item--prepend.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][role="listitem"]
 +               div.app-list-item-title Aucune donnée disponible"
 `;
@@ -3463,37 +3461,34 @@ exports[`composants maison > parcours : liste de choix multiple : puces, cases, 
 -     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--active-menu.app-select-field--chips.app-select-field--multiple.app-select-field--selected (et 10 dessous)
 -     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.kit-input--dirty.app-text-field.app-select-field.app-select-field--multiple.app-select-field--selected (et 5 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--active-menu.app-select-field--chips.app-select-field--multiple
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="true"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
++         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr
 +                 option[value="b"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][inputmode="none"][aria-expanded="true"][aria-controls="menu-v-1"][value]
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--multiple
-+         div.kit-field.kit-field--appended.kit-field--center-affix.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-9"][aria-owns="menu-v-9"]
++         div.kit-field.kit-field--appended.kit-field--center-affix.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr
 +                 option[value="b"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="b-label"][id="b"][aria-describedby="b-messages"][inputmode="none"][aria-expanded="false"][aria-controls="menu-v-9"][value]"
 `;
 
 exports[`composants maison > parcours : liste de choix multiple : puces, cases, recherche, éléments masqués > étape 8 1`] = `
 "{"données":{"choix":[],"recherche":"","villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":[["a","b"],["b"],[]]},"focus":"a","champs":[["",false],["",false]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--active-menu.app-select-field--chips.app-select-field--multiple (et 2 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--active-menu.app-select-field--chips.app-select-field--multiple (et 1 dessous)
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="menu-v-1"] (et 13 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--chips.app-select-field--multiple
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="a-label"][id="a"][aria-describedby="a-messages"][inputmode="none"][aria-expanded="false"][aria-controls="menu-v-1"][value]"
 `;
 
 exports[`composants maison > parcours : liste de choix multiple : puces, cases, recherche, éléments masqués > étape 9 1`] = `
 "{"données":{"choix":[],"recherche":"","villes":[{"title":"Aigle","value":"a"},{"title":"Bulle","value":"b"},{"title":"Coppet","value":"c"},{"title":"Cully","value":"d","props":{"disabled":true}},{"title":"Prilly","value":"p"}],"journal":[["a","b"],["b"],[]]},"focus":"","champs":[["",false],["",false]],"page":["",null]}
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--chips.app-select-field--multiple (et 1 dessous)
--     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--multiple (et 2 dessous)
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--chips.app-select-field--multiple
+-     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--multiple (et 1 dessous)
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--chips.app-select-field--multiple
-+         div.kit-field.kit-field--appended.kit-field--center-affix.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="false"][aria-controls="menu-v-1"][aria-owns="menu-v-1"]
 +     div.kit-input.kit-input--horizontal.kit-input--center-affix.kit-input--focused.kit-input--density-comfortable.app-theme--BLUE_THEME.app-locale--is-ltr.app-text-field.app-select-field.app-select-field--active-menu.app-select-field--multiple
-+         div.kit-field.kit-field--active.kit-field--appended.kit-field--center-affix.kit-field--no-label.kit-field--variant-outlined.app-theme--BLUE_THEME.kit-field--focused.app-locale--is-ltr[role="combobox"][aria-haspopup="listbox"][aria-expanded="true"][aria-controls="menu-v-9"][aria-owns="menu-v-9"]
 +               input[size="1"][role="combobox"][type="text"][aria-labelledby="b-label"][id="b"][aria-describedby="b-messages"][inputmode="none"][aria-expanded="true"][aria-controls="menu-v-9"][value]
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="menu-v-9"]
 +     div.app-overlay__content.app-select-field__content[style="max-height: 310px; --app-overlay-anchor-origin: top right; transform-origin: bottom right; top: 12px; left: 12px; min-width: 0px; max-width: 1000px;"]
 +       div.app-sheet.app-theme--BLUE_THEME
-+         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="true"][aria-live="polite"][aria-labelledby="b-label"]
++         div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="-1"][role="listbox"][aria-multiselectable="true"][aria-live="polite"]
 +           div.app-virtual-scroll__spacer[style="padding-top: 0px;"]
 +           div.app-list-item.app-list-item--link.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-2"][aria-selected="false"][role="option"][aria-posinset="1"][aria-setsize="5"]
 +             span.app-list-item__overlay
@@ -3516,7 +3511,7 @@ exports[`composants maison > parcours : liste de choix multiple : puces, cases, 
 +               div.app-list-item__spacer
 +             div.app-list-item__content[data-no-activator]
 +               div.app-list-item-title Coppet
-+           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
++           div.app-list-item.app-list-item--disabled.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[style="min-height: 45px;"][tabindex="-1"][aria-disabled="true"][aria-selected="false"][role="option"][aria-posinset="4"][aria-setsize="5"]
 +             span.app-list-item__underlay
 +             div.app-list-item__prepend
 +               div.app-list-item__spacer
@@ -3732,7 +3727,7 @@ exports[`composants maison > surcouche dans le slot d'un autre composant 1`] = `
   div.app-card.app-theme--BLUE_THEME.app-card--density-default.rounded-md.app-card--variant-elevated.carte[data-v-parent]
     div.app-card__loader
       div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
-    button[data-v-parent][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvert
+    button[data-v-parent][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] Ouvert
     span.app-card__underlay
 div.app-overlay-container
   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu.menu-page[style="z-index: 2000;"][id="app-menu-v-0"][data-v-parent]
@@ -3814,7 +3809,7 @@ exports[`composants maison > zones de texte (variantes) 1`] = `
           div.kit-field__loader
             div.app-progress-linear.app-theme--BLUE_THEME.app-locale--is-ltr[style="top: 0px; height: 0px; --app-progress-linear-height: 2px;"][role="progressbar"][aria-hidden="true"][aria-valuemin="0"][aria-valuemax="100"]
           div.kit-field__field[data-no-activator]
-            textarea.kit-field__input[disabled][rows="5"][aria-labelledby="input-v-7-label"][id="input-v-7"][aria-describedby="input-v-7-messages"][value="x"]
+            textarea.kit-field__input[disabled][rows="5"][aria-labelledby="input-v-7-label"][aria-invalid="true"][id="input-v-7"][aria-describedby="input-v-7-messages"][value="x"]
           div.kit-field__outline
             div.kit-field__outline__start
             div.kit-field__outline__end

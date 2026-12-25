@@ -285,6 +285,7 @@ async function confirmRevoke() {
 
 .legacy-contacts__item {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: 12px;
     padding: 12px;
@@ -293,6 +294,7 @@ async function confirmRevoke() {
 }
 
 .legacy-contacts__main {
+    flex: 1 1 240px;
     min-width: 0;
 }
 
@@ -319,7 +321,7 @@ async function confirmRevoke() {
 .legacy-contacts__status {
     padding: 1px 8px;
     border-radius: 999px;
-    background: var(--surface-2, rgba(0, 0, 0, 0.05));
+    background: var(--soft);
     font-size: 12px;
 }
 
@@ -341,9 +343,15 @@ async function confirmRevoke() {
     letter-spacing: 0.04em;
 }
 
+/* téléphone : les actions passent sous le proche */
 .legacy-contacts__actions {
     display: flex;
+    flex: none;
+    flex-wrap: wrap;
     align-items: flex-start;
+    justify-content: flex-end;
     gap: 6px;
+    max-width: 100%;
+    margin-left: auto;
 }
 </style>

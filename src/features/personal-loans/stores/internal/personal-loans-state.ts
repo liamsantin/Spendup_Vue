@@ -1,5 +1,6 @@
-import { computed, ref } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
 import { createResourceCache } from '@/utils/helpers/resource-cache';
+import type { ExchangeRate } from '@/features/exchange-rates/types';
 import { queryMatchesPersonalLoan } from '@/features/personal-loans/format';
 import type {
     ListPersonalLoansQuery,
@@ -33,6 +34,8 @@ export type PersonalLoansTotals = {
     totalBorrowed: number;
     currency: PersonalLoanCurrency | null;
     otherCurrenciesCount: number;
+    /** Cours des autres devises comprises dans les totaux. */
+    converted: ExchangeRate[];
 };
 
 export type PersonalLoansCacheEntry = PersonalLoansTotals & {
@@ -78,6 +81,7 @@ export function createPersonalLoansState() {
     const totalBorrowed = ref(0);
     const totalsCurrency = ref<PersonalLoanCurrency | null>(null);
     const otherCurrenciesCount = ref(0);
+    const converted = shallowRef<ExchangeRate[]>([]);
 
     const loading = ref(false);
     const acting = ref(false);
@@ -121,6 +125,7 @@ export function createPersonalLoansState() {
         totalBorrowed.value = entry?.totalBorrowed ?? 0;
         totalsCurrency.value = entry?.currency ?? null;
         otherCurrenciesCount.value = entry?.otherCurrenciesCount ?? 0;
+        converted.value = entry?.converted ?? [];
     }
 
     function setList(key: string, nextItems: PersonalLoan[], meta?: Partial<PersonalLoansTotals> & { totalCount?: number }) {
@@ -131,7 +136,8 @@ export function createPersonalLoansState() {
             totalLent: meta?.totalLent ?? prev?.totalLent ?? 0,
             totalBorrowed: meta?.totalBorrowed ?? prev?.totalBorrowed ?? 0,
             currency: meta?.currency !== undefined ? meta.currency : (prev?.currency ?? null),
-            otherCurrenciesCount: meta?.otherCurrenciesCount ?? prev?.otherCurrenciesCount ?? 0
+            otherCurrenciesCount: meta?.otherCurrenciesCount ?? prev?.otherCurrenciesCount ?? 0,
+            converted: meta?.converted ?? prev?.converted ?? []
         };
         itemsByListKey.set(key, entry);
         for (const item of nextItems) knownById.set(item.publicId, item);
@@ -232,6 +238,7 @@ export function createPersonalLoansState() {
         totalLent,
         totalBorrowed,
         otherCurrenciesCount,
+        converted,
         totalsCurrency,
         loading,
         acting,

@@ -155,6 +155,30 @@ describe('tier payload', () => {
         expect(isTierFormDirty(current, { ...form, company: { ...form.company, vatNumber: '' } })).toBe(true);
         expect(isTierFormDirty(current, { ...form, nature: 'person' })).toBe(true);
     });
+
+    it('garde une valeur chiffrée illisible tant que rien n’est écrit à sa place', () => {
+        const vatNumber = 'enc:v1:TvaChiffree';
+        const current = tier({
+            email: 'enc:v1:EmailChiffre',
+            iban: 'enc:v1:IbanChiffre',
+            company: { legalName: null, vatNumber, companyRegistrationNumber: null }
+        });
+        const form = tierToFormFields(current);
+        expect([form.email, form.iban, form.company.vatNumber]).toEqual(['', '', '']);
+        expect(isTierFormDirty(current, form)).toBe(false);
+
+        expect(buildUpdateTierPayload({ ...form, name: 'Migros SA' }, { now })).toMatchObject({
+            ok: true,
+            payload: { name: 'Migros SA', email: 'enc:v1:EmailChiffre', iban: 'enc:v1:IbanChiffre', company: { vatNumber } }
+        });
+
+        const typed = { ...form, email: 'nouveau@migros.ch' };
+        expect(isTierFormDirty(current, typed)).toBe(true);
+        expect(buildUpdateTierPayload(typed, { now })).toMatchObject({
+            ok: true,
+            payload: { email: 'nouveau@migros.ch', iban: 'enc:v1:IbanChiffre' }
+        });
+    });
 });
 
 describe('tier payload : volet banque', () => {

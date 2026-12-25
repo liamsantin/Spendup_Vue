@@ -211,7 +211,8 @@
                 gap: 8px;
             }
 
-            .app-base-tabs__icon {
+            // icône masquée à côté d'un libellé ; seule, c'est elle qui montre l'onglet
+            .app-base-tabs__icon:not(:only-child) {
                 display: none;
             }
 

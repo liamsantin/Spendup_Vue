@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n';
 import { SearchIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { displayDueStatus, formatCalendarDate, formatPlannedAmount, isDueLinkable } from '@/features/recurring-payments/format';
@@ -193,7 +194,7 @@ async function onConfirm() {
                 />
             </label>
 
-            <div v-if="transactionsStore.loading && !candidates.length" class="su-loading"><span class="su-spin" /></div>
+            <AppLoading v-if="transactionsStore.loading && !candidates.length" />
             <p v-else-if="!visibleItems.length" class="recurring-link-tx__empty">
                 {{ search.trim() ? t('recurrencesPage.linkTransactions.emptyFiltered') : t('recurrencesPage.linkTransactions.empty') }}
             </p>

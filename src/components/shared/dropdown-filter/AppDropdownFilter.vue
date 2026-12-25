@@ -9,6 +9,7 @@ import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { AdjustmentsHorizontalIcon } from 'vue-tabler-icons';
+import { convertToUnit } from '@/components/shared/kit/styling';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
 const props = withDefaults(
@@ -48,6 +49,8 @@ const emit = defineEmits<{
 const { t } = useI18n();
 const open = ref(false);
 const resolvedIcon = computed(() => props.icon ?? AdjustmentsHorizontalIcon);
+/** Largeur voulue, sans dépasser l'écran (marge de 12 px de chaque côté, comme `AppMenu`). */
+const panelMinWidth = computed(() => `min(${convertToUnit(props.minWidth)}, calc(100vw - 24px))`);
 
 function onReset() {
     if (props.resetDisabled) return;
@@ -70,7 +73,7 @@ function onReset() {
             elevation="0"
             class="su-menu app-dropdown-filter"
             :class="{ 'app-dropdown-filter--sheet': mobileSheet }"
-            :min-width="minWidth"
+            :min-width="panelMinWidth"
         >
             <div v-if="mobileSheet" class="app-dropdown-filter__sheet-head">
                 <span class="app-dropdown-filter__handle" aria-hidden="true" />

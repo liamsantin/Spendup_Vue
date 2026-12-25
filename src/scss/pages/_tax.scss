@@ -271,6 +271,7 @@
 
 .tax-form__actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
@@ -292,15 +293,6 @@
     &:focus-visible {
         color: var(--ink);
     }
-}
-
-// le chip est une pastille de texte, pas une étiquette d'une ligne
-.tax-help__chip {
-    height: auto;
-    max-width: 320px;
-    padding: 8px 12px;
-    white-space: normal;
-    line-height: 1.35;
 }
 
 .tax-copy {

@@ -35,7 +35,7 @@ async function openOnDesktop() {
 .auth-legal-link {
     padding: 0;
     border: 0;
-    color: rgb(var(--app-theme-primary));
+    color: var(--blue-ink);
     font: inherit;
     font-weight: 600;
     text-decoration: underline;

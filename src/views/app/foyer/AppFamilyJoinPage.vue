@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getFriendDisplayName } from '@/features/friends/display-name';
 import { FAMILY_PATH, familyApi, formatFamilyCode, isValidFamilyCode, normalizeFamilyCode, useFamilyStore } from '@/features/family';
 import type { FamilyJoinPreview } from '@/features/family';
@@ -48,9 +49,7 @@ async function join() {
 
 <template>
     <AppPageShell :title="t('familyPage.join.pageTitle')" :subtitle="t('familyPage.join.pageSubtitle', { code: formatFamilyCode(code) })">
-        <div v-if="loading" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="loading" />
         <template v-else>
             <AppAlert v-if="error" type="error" class="su-alert">{{ error }}</AppAlert>
             <section v-if="preview" class="su-section family-join">

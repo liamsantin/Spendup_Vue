@@ -69,7 +69,10 @@ function onPointerDown(event: PointerEvent) {
 }
 
 onMounted(() => {
-    void nextTick(() => input.value?.focus());
+    void nextTick(() => {
+        input.value?.focus({ preventScroll: true });
+        root.value?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    });
     document.addEventListener('pointerdown', onPointerDown, true);
 });
 
@@ -118,12 +121,20 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown,
     display: flex;
     flex-direction: column;
     gap: 10px;
-    width: 260px;
+    width: var(--quick-w, 260px);
     padding: 14px;
     border: 1px solid var(--line);
     background: var(--bg);
     box-shadow: 0 8px 24px rgba(11, 12, 16, 0.12);
     cursor: default;
+    scroll-margin: 8px;
+}
+
+/* téléphone : la barre d'onglets recouvre le bas de la page */
+@media (max-width: 767px) {
+    .cal-quick {
+        scroll-margin-bottom: calc(var(--tabbar-h, 0px) + env(safe-area-inset-bottom, 0px) + 8px);
+    }
 }
 
 .cal-quick__when {
@@ -158,6 +169,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown,
 
 .cal-quick__actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 8px;
 }

@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n';
 import { ShieldLockIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import FriendListItem from '@/features/friends/components/FriendListItem.vue';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
@@ -20,9 +21,7 @@ function formatDate(value: string) {
             {{ store.error }}
         </AppAlert>
 
-        <div v-if="store.loadingBlocked && !store.blockedUsers.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loadingBlocked && !store.blockedUsers.length" />
         <div v-else-if="!store.blockedUsers.length" class="su-empty">
             <span class="su-empty__mark"><ShieldLockIcon :size="24" stroke-width="1.5" /></span>
             {{ t('friendsPage.empty.blocked') }}

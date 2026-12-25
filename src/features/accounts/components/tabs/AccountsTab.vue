@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router';
 import { useBreakpoints } from '@/app/composables/useBreakpoints';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { shouldVirtualize } from '@/utils/helpers/list-virtualization';
+import { amountIn, ConvertedTotalNote, useConvertedTotal } from '@/features/exchange-rates';
 import { useUserSettingsStore } from '@/features/user-settings';
 import { isBalanceHidden, safeAccountColor, splitAmountParts } from '@/features/accounts/format';
 import { accountDetailPath } from '@/features/accounts/paths';
@@ -15,6 +16,7 @@ import AccountFormModal from '@/features/accounts/components/modals/AccountFormM
 import AccountListItem from '@/features/accounts/components/list/AccountListItem.vue';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import AppVirtualScroll from '@/components/shared/virtual-scroll/AppVirtualScroll.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 /** Hauteur d'un bloc compte en liste virtualisée (une colonne). */
 const VIRTUAL_ITEM_HEIGHT = 196;
@@ -41,10 +43,11 @@ const editAccount = ref<Account | null>(null);
 const visibleBalanceAccounts = computed(() =>
     store.accounts.filter((account) => account.isActive && !isBalanceHidden(account) && account.currentBalance != null)
 );
+const balanceOf = (account: Account) => ({ amount: account.currentBalance ?? 0, currency: account.currency });
 
 /**
  * Devise de la valeur nette : la devise par défaut des réglages si au moins un compte l'utilise,
- * sinon celle du premier compte visible. Les comptes d'une autre devise ne sont pas additionnés.
+ * sinon celle du premier compte visible. Les autres devises y sont converties au cours du jour.
  */
 const netWorthCurrency = computed(() => {
     const preferred = settings.current.defaultCurrency;
@@ -52,13 +55,15 @@ const netWorthCurrency = computed(() => {
     return visibleBalanceAccounts.value[0]?.currency ?? preferred;
 });
 
-const netWorthAccounts = computed(() => visibleBalanceAccounts.value.filter((account) => account.currency === netWorthCurrency.value));
-
-const netWorth = computed(() => netWorthAccounts.value.reduce((sum, account) => sum + (account.currentBalance ?? 0), 0));
+const {
+    result: netWorth,
+    rates,
+    pending: ratesPending
+} = useConvertedTotal(netWorthCurrency, () => visibleBalanceAccounts.value.map(balanceOf));
 
 /** Partie entière / décimales du chiffre héros (format unique des montants, masqué si l'utilisateur cache les montants). */
 const netWorthParts = computed(() => {
-    const parts = splitAmountParts(netWorth.value);
+    const parts = splitAmountParts(netWorth.value.total);
     return { integer: `${parts.sign}${parts.main}`, fraction: parts.decimals ?? '' };
 });
 
@@ -68,11 +73,13 @@ const percentFormatter = computed(
 
 /** Segments de la barre de répartition : un par compte à solde positif, coloré par la couleur du compte ou l'alternance de repli. */
 const segments = computed(() => {
-    const positive = netWorthAccounts.value.filter((account) => (account.currentBalance ?? 0) > 0);
-    const total = positive.reduce((sum, account) => sum + (account.currentBalance ?? 0), 0);
+    const positive = visibleBalanceAccounts.value
+        .map((account) => ({ account, amount: amountIn(netWorthCurrency.value, balanceOf(account), rates.value) ?? 0 }))
+        .filter(({ amount }) => amount > 0);
+    const total = positive.reduce((sum, { amount }) => sum + amount, 0);
     if (total <= 0) return [];
-    return positive.map((account, index) => {
-        const share = (account.currentBalance ?? 0) / total;
+    return positive.map(({ account, amount }, index) => {
+        const share = amount / total;
         return {
             publicId: account.publicId,
             name: account.name,
@@ -83,7 +90,7 @@ const segments = computed(() => {
     });
 });
 
-const showNetWorth = computed(() => store.initialized && netWorthAccounts.value.length > 0);
+const showNetWorth = computed(() => store.initialized && visibleBalanceAccounts.value.length > 0);
 
 function openDetail(account: Account) {
     void router.push(accountDetailPath(account.publicId));
@@ -117,9 +124,10 @@ defineExpose({ openCreate });
                 {{ t('comptesPage.hero.netWorth') }}
                 <span class="net-worth__currency">{{ netWorthCurrency }}</span>
             </p>
-            <p class="su-hero-num net-worth__num">
+            <p class="su-hero-num net-worth__num" :class="{ 'is-loading': ratesPending }">
                 {{ netWorthParts.integer }}<small>{{ netWorthParts.fraction }}</small>
             </p>
+            <ConvertedTotalNote v-if="!ratesPending" :rates="netWorth.rates" :missing="netWorth.missing" :currency="netWorthCurrency" />
             <div v-if="segments.length" class="net-worth__bar">
                 <div
                     v-for="segment in segments"
@@ -141,9 +149,7 @@ defineExpose({ openCreate });
             <section class="su-surface accounts-col">
                 <h2 class="su-h2 accounts-col__title">{{ t('comptesPage.sections.owned') }}</h2>
 
-                <div v-if="store.loadingAccounts && !store.ownedAccounts.length" class="su-loading">
-                    <span class="su-spin" />
-                </div>
+                <AppLoading v-if="store.loadingAccounts && !store.ownedAccounts.length" />
                 <div v-else-if="!store.ownedAccounts.length" class="su-empty">
                     {{ t('comptesPage.empty.owned') }}
                 </div>
@@ -199,9 +205,7 @@ defineExpose({ openCreate });
             <section class="su-surface accounts-col">
                 <h2 class="su-h2 accounts-col__title">{{ t('comptesPage.sections.shared') }}</h2>
 
-                <div v-if="store.loadingAccounts && !store.sharedAccounts.length" class="su-loading">
-                    <span class="su-spin" />
-                </div>
+                <AppLoading v-if="store.loadingAccounts && !store.sharedAccounts.length" />
                 <div v-else-if="!store.sharedAccounts.length" class="su-empty">
                     {{ t('comptesPage.empty.shared') }}
                 </div>
@@ -248,6 +252,10 @@ defineExpose({ openCreate });
 
 .net-worth__num {
     margin-top: 8px;
+}
+
+.net-worth__num.is-loading {
+    opacity: 0.35;
 }
 
 /* barre empilée carrée, 48 px : chaque segment porte sa légende dessous */

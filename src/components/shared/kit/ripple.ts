@@ -243,7 +243,7 @@ function updateRipple(el: RippleElement, binding: RippleDirectiveBinding, wasEna
     el._ripple.circle = modifiers.circle;
     const bindingValue = value !== null && typeof value === 'object' ? value : {};
     if (bindingValue.class) el._ripple.class = bindingValue.class;
-    const allowedKeys = bindingValue.keys ?? ['Enter', 'Space'];
+    const allowedKeys = bindingValue.keys ?? ['Enter', ' '];
     el._ripple.keyDownHandler = (e: KeyboardEvent) => keyboardRippleShow(e, allowedKeys);
     if (enabled && !wasEnabled) {
         if (modifiers.stop) {

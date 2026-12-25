@@ -1,7 +1,7 @@
 # Tiers (contreparties) — contrat front
 
 > Code : `src/features/tiers/`  
-> Statut : active · Relu : 2026-09-08  
+> Statut : active · Relu : 2026-12-24  
 > Voir aussi : `architecture/realtime.md`, `patterns/app-page-shell.md`, `features/categories/contract.md`
 
 ## Boundaries
@@ -49,6 +49,8 @@ Les rôles sont indépendants de la nature. En réponse, le volet de la nature e
 | `roles`            | énumération, sans doublon (casse ignorée), renvoyés dans l’ordre de l’énumération |
 | volet              | seul le volet de `nature` est envoyé, les autres à `null`                         |
 | `person.birthDate` | `yyyy-MM-dd`, jamais dans le futur (UTC)                                          |
+
+Champ du Coffre que l’appareil ne sait pas lire : montré **vide**, avec l’aide `tiersPage.form.unreadableHint`. Laissé vide, sa valeur chiffrée repart telle quelle (`fields.unreadable`) ; écrire dedans la remplace.
 
 Le formulaire n’affiche qu’un volet, selon la nature. À la création, le type se choisit d’abord (menu Ajouter ou première étape) ; les rôles ne sont pas demandés et restent vides. En édition, nature et rôles restent modifiables. Les codes `TierPayloadErrorCode` sont traduits dans `tiersPage.form.errors.*`.
 

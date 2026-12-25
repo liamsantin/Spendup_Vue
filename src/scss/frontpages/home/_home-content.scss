@@ -71,6 +71,7 @@ $bleed: calc(var(--s-gutter) + max(0px, (100vw - 1320px) / 2));
         display: grid;
         justify-items: start;
         gap: 32px;
+        padding-right: 40px; // le téléphone et son cadre blanc avancent sur cette colonne
 
         .s-display {
             max-width: 16ch;
@@ -871,6 +872,10 @@ $tax-rule: #cfcfca; // filet un peu plus soutenu que $hairline, lisible sur le f
     .how__intro,
     .steps {
         grid-row: auto;
+    }
+
+    .home-hero__copy {
+        padding-right: 0;
     }
 
     .home-hero__visual {

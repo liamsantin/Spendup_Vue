@@ -9,6 +9,7 @@ import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { CameraIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { ASSETS_PATHS } from '@/features/assets/paths';
 import { INVESTMENTS_PATHS } from '@/features/investments/paths';
 import { DEBTS_PATHS } from '@/features/liabilities/paths';
@@ -123,8 +124,11 @@ const segments = computed<Segment[]>(() => {
     return shares.filter((segment) => segment.share > 0);
 });
 
-/** Même gabarit de colonnes pour la barre et sa légende : la légende reste alignée sous chaque segment. */
-const segmentColumns = computed(() => segments.value.map((segment) => `minmax(0, ${segment.share}fr)`).join(' '));
+/**
+ * Même gabarit de colonnes pour la barre et sa légende, qui reste sous son segment ; une petite part garde au moins la
+ * largeur de son texte (`max-content`), sans passer sous la suivante.
+ */
+const segmentColumns = (min: '0' | 'max-content') => segments.value.map((segment) => `minmax(${min}, ${segment.share}fr)`).join(' ');
 
 function label(kind: BreakdownKind, type: string): string {
     return breakdownLabel(kind, type, { t, te });
@@ -209,7 +213,7 @@ async function onRetry() {
             </div>
         </AppAlert>
 
-        <div v-if="showLoading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="showLoading" />
 
         <template v-else-if="overview">
             <!-- ── en-tête éditorial : patrimoine net à gauche, chiffres clés à droite ── -->
@@ -261,8 +265,13 @@ async function onRetry() {
                     <p>{{ t('netWorthPage.breakdown.subtitle') }}</p>
                 </header>
 
-                <div v-if="segments.length" class="nw-stack" :style="{ '--nw-columns': segmentColumns }">
-                    <div class="nw-stack__bar" role="img" :aria-label="t('netWorthPage.breakdown.barLabel')">
+                <div v-if="segments.length" class="nw-stack">
+                    <div
+                        class="nw-stack__bar"
+                        role="img"
+                        :aria-label="t('netWorthPage.breakdown.barLabel')"
+                        :style="{ '--nw-columns': segmentColumns('0') }"
+                    >
                         <span
                             v-for="segment in segments"
                             :key="segment.key"
@@ -271,7 +280,7 @@ async function onRetry() {
                             :title="`${segment.label} · ${formatPercent(segment.share, locale)}`"
                         />
                     </div>
-                    <ul class="nw-stack__legend">
+                    <ul class="nw-stack__legend" :style="{ '--nw-columns': segmentColumns('max-content') }">
                         <li v-for="segment in segments" :key="segment.key" class="nw-stack__item">
                             <span class="nw-stack__name">
                                 <span class="su-sq" :style="{ '--sq-color': segment.color }" aria-hidden="true" />
@@ -338,7 +347,7 @@ async function onRetry() {
                     </button>
                 </header>
 
-                <div v-if="store.loadingSnapshots && !hasHistory" class="su-loading"><span class="su-spin" /></div>
+                <AppLoading v-if="store.loadingSnapshots && !hasHistory" />
                 <div v-else-if="!hasHistory" class="su-empty">
                     <p>{{ t('netWorthPage.evolution.empty') }}</p>
                 </div>
@@ -443,7 +452,7 @@ async function onRetry() {
 }
 
 .nw-figs .su-fig__num {
-    font-size: 26px;
+    font-size: clamp(18px, 13cqi, 26px);
     overflow-wrap: anywhere;
 }
 
@@ -516,6 +525,10 @@ async function onRetry() {
 
 .nw-stack__bar {
     height: 14px;
+}
+
+.nw-stack__legend {
+    column-gap: 16px;
 }
 
 .nw-stack__segment {

@@ -21,6 +21,7 @@ import { resolveFormatLocale } from '@/features/user-settings/display-preference
 import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
 import type { ExchangeToolLine } from '@/features/exchanges/types';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const PRIMINFO_URL = 'https://www.priminfo.admin.ch';
 /** Repères de saisie (exemples, pas des montants légaux). */
@@ -184,7 +185,7 @@ onMounted(() => void load());
 <template>
     <AppPageShell :title="t('lamalComparison.title')" :subtitle="t('lamalComparison.subtitle')">
         <div class="lamal">
-            <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
+            <AppLoading v-if="loading" />
             <p v-else-if="failed || !context" class="lamal__muted">
                 {{ t('lamalComparison.loadFailed') }}
                 <button type="button" class="su-link" @click="load()">{{ t('common.retry') }}</button>
@@ -428,6 +429,14 @@ onMounted(() => void load());
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 12px;
+}
+
+/* le libellé d’un long bouton passe à la ligne sur un téléphone */
+.lamal__save .su-btn {
+    max-width: 100%;
+    height: auto;
+    line-height: 1.2;
+    white-space: normal;
 }
 
 .lamal__table-wrap {

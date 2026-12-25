@@ -4,7 +4,8 @@
  * `#filters` : pastilles de filtre (gauche de la barre).
  * `#filters-pinned` : pastilles placées avant `#filters`, jamais repliées (voir ci-dessous).
  * `#bar` : recherche / compteur (suite de la barre).
- * `#actions` : boutons de l’encoche (libellés dans `.app-board__label`, masqués sur mobile).
+ * `#actions` : boutons de l’encoche (libellés dans `.app-board__label` : à l’écran l’icône seule sur mobile, le libellé
+ * reste le nom du bouton).
  *
  * `mobileFilters="sheet"` : sur téléphone, les pastilles sont repliées derrière un seul
  * bouton « Filtres » qui ouvre un panneau bas où elles s’empilent en pleine largeur.
@@ -188,8 +189,8 @@ const sheetOpen = ref(false);
 }
 
 .app-board .app-board__notch .su-btn--ink.app-board__primary:hover:not(:disabled) {
-    background: var(--blue-ink);
-    border-color: var(--blue-ink);
+    background: var(--blue-btn-hover);
+    border-color: var(--blue-btn-hover);
 }
 
 .app-board__panel {
@@ -238,9 +239,22 @@ const sheetOpen = ref(false);
         gap: 6px;
     }
 
-    .app-board__label,
     .app-board__count {
         display: none !important;
+    }
+
+    /* icône seule : le libellé reste lu par les lecteurs d'écran */
+    .app-board__notch .su-btn {
+        position: relative;
+    }
+
+    .app-board__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
     .app-board .app-board__notch .su-btn--ink {

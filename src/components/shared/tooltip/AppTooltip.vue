@@ -78,7 +78,8 @@ export default defineComponent({
                         absolute: true,
                         location: location.value,
                         origin: origin.value,
-                        role: 'tooltip',
+                        // Fermée, elle reste dans la page sans texte : elle n'est une infobulle que lorsqu'elle s'affiche.
+                        role: isActive.value ? 'tooltip' : undefined,
                         activatorProps: activatorProps.value,
                         _disableGlobalStack: true
                     } as Record<string, unknown>,

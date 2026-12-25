@@ -3,6 +3,7 @@ import { onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { LegacyDisclaimer, LegacyDossierView, LegacyEntrustedCard, LegacyVaultRequired, useLegacyStore } from '@/features/legacy';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 
@@ -30,9 +31,7 @@ watch(
             <AppAlert v-if="store.error" type="error" class="su-alert" closable data-test="legacy-error" @dismiss="store.clearError()">
                 {{ store.error }}
             </AppAlert>
-            <div v-if="store.loading && !store.loaded" class="su-loading">
-                <span class="su-spin" />
-            </div>
+            <AppLoading v-if="store.loading && !store.loaded" />
             <template v-else-if="store.loaded">
                 <LegacyVaultRequired
                     v-if="store.access === 'noVault' || store.access === 'locked'"

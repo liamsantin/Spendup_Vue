@@ -306,4 +306,22 @@ watch(
     display: flex;
     gap: 8px;
 }
+
+/* téléphone : les dossiers sur leur ligne ; dessous, tri, recherche et actions */
+@media (max-width: 767px) {
+    .files-page__board :deep(.app-board__top) {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .files-page__board :deep(.app-board__bar) {
+        display: contents;
+    }
+
+    .files-page__folders {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        order: -1;
+    }
+}
 </style>

@@ -155,14 +155,14 @@ async function cancelDialog(dialog: Locator): Promise<void> {
     await expect(dialog).toBeHidden();
 }
 
-/** Onglet d'une modale à onglets (navigation nommée comme la modale). */
+/** Onglet d'une modale à onglets (barre nommée comme la modale). */
 async function dialogTab(dialog: Locator, title: string, label: string): Promise<void> {
-    const tab = dialog.getByRole('navigation', { name: title }).getByRole('button', { name: label, exact: true });
+    const tab = dialog.getByRole('tablist', { name: title }).getByRole('tab', { name: label, exact: true });
     // Modale encore en train d'entrer : le clic intercepté est rejoué par Playwright avec un autre défilement de la
     // barre d'onglets (débordante à 320 px), d'où une position variable. On attend la fin des animations.
     await settle(dialog.page());
     await tab.click();
-    await expect(tab).toHaveAttribute('aria-current', 'page');
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
 }
 
 /** Onglet d'une page (navigation nommée, boutons ou liens marqués `aria-current`). */
@@ -233,12 +233,9 @@ async function snapComboboxes(
     await settle(page);
 }
 
-/**
- * Ouvre le sélecteur de tiers (bouton nommé), le capture et le referme. Liste cherchée dans le menu ouvert : elle
- * n'a pas de nom quand le champ est nommé par un <label> externe (formulaire des récurrences, voir rapport).
- */
+/** Ouvre le sélecteur de tiers (bouton nommé « libellé, valeur »), le capture et le referme. */
 async function snapTierPicker(page: Page, scope: Locator, label: string, name: string, pinScroll = false): Promise<void> {
-    const trigger = scope.getByRole('button', { name: label, exact: true });
+    const trigger = scope.getByRole('button', { name: new RegExp(`^${label}, `) });
     if (!pinScroll) {
         const menu = await openMenu(trigger);
         await expect(menu.getByRole('listbox')).toBeVisible();
@@ -255,13 +252,9 @@ async function snapTierPicker(page: Page, scope: Locator, label: string, name: s
 }
 
 /**
- * Ouvre une liste à recherche (tiers, banque) et vérifie son placement. Cause de la course (voir rapport) : les lignes
- * sont cherchées à chaque ouverture (`runSearch`, asynchrone) et le menu est placé à l'ouverture d'après sa
- * hauteur du moment. À la première ouverture la liste est encore vide (une ligne) : selon que les lignes arrivent
- * avant ou après ce calcul, elle se place au-dessus du champ, ou dessous, coupée par le bas de l'écran, sans rail
- * perfect-scrollbar. Aux ouvertures suivantes les lignes de la recherche précédente sont déjà là : le placement est
- * calculé sur la vraie hauteur, sans course. On fait donc une première ouverture « à froid » (non capturée) jusqu'à
- * l'arrivée des lignes, on referme, puis on rouvre une seule fois : le placement est vérifié sans nouvel essai.
+ * Ouvre une liste à recherche (tiers, banque) et vérifie son placement. Les lignes sont cherchées à l'ouverture
+ * (`runSearch`, asynchrone) : le menu doit être replacé quand elles arrivent, du côté qui a le plus de place, avec son
+ * rail de défilement.
  */
 async function openListWellPlaced(
     page: Page,
@@ -269,12 +262,6 @@ async function openListWellPlaced(
     trigger: Locator,
     open: () => Promise<{ menu: Locator; list: Locator }>
 ): Promise<void> {
-    await prepareOpen(page, scope);
-    const cold = await open();
-    await expect(cold.list.getByRole('option').nth(1)).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(cold.list).toBeHidden();
-
     await prepareOpen(page, scope);
     const { menu, list } = await open();
     await expect(list.getByRole('option').nth(1)).toBeVisible();
@@ -293,7 +280,7 @@ async function openListWellPlaced(
         box !== null &&
         field !== null &&
         viewport !== null &&
-        // Sous 600 px, la liste se place toujours sous le champ (pas de course observée).
+        // Sous 600 px, la liste se place toujours sous le champ.
         viewport.width >= 600 &&
         // Écran tactile (768 px) : la liste s'ouvre en panneau du bas, pleine largeur (mesuré le 2026-12-17, 3 sur 3) ;
         // pas de placement par rapport au champ.
@@ -326,10 +313,7 @@ async function closeCalendar(page: Page, field: Locator, label: string): Promise
     await expect(field).toHaveAttribute('aria-expanded', 'false');
 }
 
-/**
- * Ouvre un menu de filtre (AppDropdownFilter) depuis son bouton dans la page. Le menu ouvert est rattaché
- * au bouton (`aria-owns`) : le nom du bouton change, le bouton « Réinitialiser » du menu sert de repère.
- */
+/** Ouvre un menu de filtre (AppDropdownFilter) depuis son bouton dans la page ; son bouton « Réinitialiser » sert de repère. */
 async function openFilter(page: Page, label: string): Promise<void> {
     await page.getByRole('main').getByRole('button', { name: label, exact: true }).first().click();
     await expect(page.getByRole('button', { name: 'Réinitialiser', exact: true })).toBeVisible();
@@ -341,13 +325,13 @@ async function closeFilter(page: Page): Promise<void> {
     await expect(page.getByRole('button', { name: 'Réinitialiser', exact: true })).toBeHidden();
 }
 
-/** Ouvre un menu (AppMenu), attend que son déclencheur l'annonce ouvert et renvoie le menu (`aria-owns`). */
+/** Ouvre un menu (AppMenu), attend que son déclencheur l'annonce ouvert et renvoie le menu (`aria-controls`). */
 async function openMenu(trigger: Locator): Promise<Locator> {
     await trigger.click();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    const owned = await trigger.getAttribute('aria-owns');
-    expect(owned, 'menu rattaché à son déclencheur').toBeTruthy();
-    return trigger.page().locator(`[id="${owned}"]`);
+    const controlled = await trigger.getAttribute('aria-controls');
+    expect(controlled, 'menu rattaché à son déclencheur').toBeTruthy();
+    return trigger.page().locator(`[id="${controlled}"]`);
 }
 
 /** Referme un menu (Échap). */
@@ -433,7 +417,7 @@ test.describe('Comptes', () => {
         await openDemo(page, '/finances/comptes', 'Comptes');
         await snapScreens(page, 'comptes');
 
-        await page.getByRole('main').getByRole('button', { name: 'Invitations', exact: true }).click();
+        await page.getByRole('main').getByRole('tab', { name: 'Invitations', exact: true }).click();
         await expect(page.getByText('Aucune invitation en attente.')).toBeVisible();
         await shot(page, 'comptes--invitations');
     });
@@ -454,7 +438,7 @@ test.describe('Comptes', () => {
 
     test('création : banque et couleur', async ({ page }) => {
         const dialog = await openAccountCreate(page);
-        const bank = dialog.getByRole('button', { name: 'Banque', exact: true });
+        const bank = dialog.getByRole('button', { name: /^Banque, / });
         const banks = page.getByRole('listbox', { name: 'Banque' });
         await openListWellPlaced(page, dialog, bank, async () => {
             await bank.click();
@@ -497,7 +481,7 @@ test.describe('Comptes', () => {
 
     test('création : compte commun du foyer', async ({ page }) => {
         const dialog = await openAccountCreate(page);
-        const family = dialog.getByRole('checkbox', { name: /^Commun au foyer/ });
+        const family = dialog.getByRole('switch', { name: /^Commun au foyer/ });
         await family.check();
         await expect(family).toBeChecked();
         await snapDialog(page, dialog, 'comptes--creation--foyer');
@@ -664,10 +648,9 @@ test.describe('Fiche compte', () => {
         await page.getByRole('main').getByRole('button', { name: 'Inviter' }).click();
         const dialog = page.getByRole('dialog', { name: 'Partager ce compte' });
         await expect(dialog.getByRole('radiogroup', { name: 'Rôle' })).toBeVisible();
-        // Lignes d'amis sans rôle ARIA (cliquables à la souris) : repérées par le nom affiché ; la sélection
-        // n'existe qu'en classe (.is-focused) et en coche, sans état ARIA (voir rapport).
-        await dialog.getByText('Chlo', { exact: true }).click();
-        await expect(dialog.locator('.su-person.is-focused')).toContainText('Chlo');
+        const friend = dialog.getByRole('radiogroup', { name: 'Ami' }).getByRole('radio', { name: /Chlo/ });
+        await friend.click();
+        await expect(friend).toBeChecked();
         // À 320 px, le clic fait défiler la liste d'amis d'une quantité variable d'un passage à l'autre : remise en haut.
         await settle(page);
         await scrollScopeToTop(dialog);
@@ -695,14 +678,13 @@ test.describe('Comptes partagés, archivés et du foyer', () => {
         await expect(main.getByText('Épargne voyage', { exact: true }).first()).toBeVisible();
         await expect(main.getByText('Archivés', { exact: true })).toBeVisible();
         // Invitations préchargées quand le navigateur est inactif : la pastille de l'onglet arrive après la liste.
-        const invitations = main.getByRole('button', { name: /^Invitations/ });
+        const invitations = main.getByRole('tab', { name: /^Invitations/ });
         await expect(invitations).toHaveText(/3/);
         await snapScreens(page, 'comptes-partages');
 
         await invitations.click();
-        await expect(invitations).toHaveAttribute('aria-current', 'page');
-        // Sous 600 px, les boutons pleine largeur écrasent le nom du compte à 0 px (bug signalé) : on attend les boutons.
-        await expect(main.getByText('Portefeuille titres', { exact: true })).toBeAttached();
+        await expect(invitations).toHaveAttribute('aria-selected', 'true');
+        await expect(main.getByText('Portefeuille titres', { exact: true })).toBeVisible();
         await expect(main.getByRole('button', { name: 'Accepter', exact: true })).toHaveCount(3);
         await expect(main.getByRole('button', { name: 'Accepter', exact: true }).first()).toBeVisible();
         await snapScreens(page, 'comptes-partages--invitations');
@@ -1129,8 +1111,9 @@ test.describe('Moyens de paiement', () => {
     test('liste et tri @breakpoints', async ({ page }) => {
         await openDemo(page, '/finances/moyens-de-paiement', 'Moyens de paiement');
         await snapScreens(page, 'moyens-de-paiement');
-        if (!isMobile(page)) {
-            const header = page.getByRole('main').getByRole('columnheader', { name: /Type/ });
+        // tri par colonne : seulement où la page montre le tableau (panneau de 800 px au moins), sinon ce sont les cartes
+        const header = page.getByRole('main').getByRole('columnheader', { name: /Type/ });
+        if (await header.isVisible()) {
             await header.getByRole('button', { name: 'Type', exact: true }).click();
             await expect(header).toHaveAttribute('aria-sort', /ascending|descending/);
             await shot(page, 'moyens-de-paiement--tri');
@@ -1144,7 +1127,7 @@ test.describe('Moyens de paiement', () => {
         await closeFilter(page);
         await openFilter(page, 'Filtre');
         await shot(page, 'moyens-de-paiement--filtre');
-        const inactive = page.getByRole('checkbox', { name: 'Afficher les inactifs' });
+        const inactive = page.getByRole('switch', { name: 'Afficher les inactifs' });
         await inactive.click();
         await expect(inactive).not.toBeChecked();
         await expect(page.getByRole('button', { name: 'Réinitialiser', exact: true })).toBeEnabled();
@@ -1247,7 +1230,7 @@ test.describe('Banques', () => {
         await page.getByRole('main').getByRole('button', { name: 'Ajouter une banque' }).click();
         const dialog = page.getByRole('dialog', { name: 'Nouvelle banque' });
         await snapDialog(page, dialog, 'banques--creation');
-        await dialog.getByRole('button', { name: 'Établissement', exact: true }).click();
+        await dialog.getByRole('button', { name: /^Établissement, / }).click();
         const banks = page.getByRole('listbox', { name: 'Établissement' });
         await expect(banks.getByRole('option').first()).toBeVisible();
         await shot(page, 'banques--creation--etablissement');
@@ -1274,8 +1257,8 @@ test.describe('Banques', () => {
         await expect(dialog).toBeVisible();
         // La modale bascule sur l'onglet Détails, où se trouve l'erreur.
         await dialog.getByRole('button', { name: 'Enregistrer' }).click();
-        const details = dialog.getByRole('navigation', { name: 'Nouvelle banque' }).getByRole('button', { name: 'Détails', exact: true });
-        await expect(details).toHaveAttribute('aria-current', 'page');
+        const details = dialog.getByRole('tablist', { name: 'Nouvelle banque' }).getByRole('tab', { name: 'Détails', exact: true });
+        await expect(details).toHaveAttribute('aria-selected', 'true');
         await expect(dialog.getByText('Le nom du tiers est obligatoire.')).toBeVisible();
         await snapDialog(page, dialog, 'banques--creation--erreurs');
         await dialogTab(dialog, 'Nouvelle banque', 'Banque');
@@ -1407,13 +1390,10 @@ test.describe('Imports', () => {
         await openFilter(page, 'Trier');
         await shot(page, 'import--tri');
         await closeFilter(page);
-        // ≤ 767 px : bouton « Actions groupées » de largeur nulle dans la barre de filtres (voir rapport).
-        if (!isMobile(page)) {
-            const bulk = page.getByRole('main').getByRole('button', { name: 'Actions groupées' });
-            await openMenu(bulk);
-            await shot(page, 'import--actions-groupees');
-            await closeMenu(page, bulk);
-        }
+        const bulk = page.getByRole('main').getByRole('button', { name: 'Actions groupées' });
+        await openMenu(bulk);
+        await shot(page, 'import--actions-groupees');
+        await closeMenu(page, bulk);
         await boardSearch(page, 'zzzz');
         await expect(page.getByText('Aucune ligne ne correspond à cette recherche.')).toBeVisible();
         await shot(page, 'import--recherche-vide');
@@ -1593,7 +1573,7 @@ test.describe('Imports', () => {
         await name.press('Enter');
         await expect(save.getByText('Le nom est obligatoire.')).toBeVisible();
         await snapDialog(page, save, 'import--modele--erreurs');
-        await save.getByRole('button', { name: 'Banque', exact: true }).click();
+        await save.getByRole('button', { name: /^Banque, / }).click();
         const banks = page.getByRole('listbox', { name: 'Banque' });
         await expect(banks.getByRole('option').first()).toBeVisible();
         await shot(page, 'import--modele--banque');
@@ -1614,7 +1594,7 @@ test.describe('Imports', () => {
 
         await main.getByRole('button', { name: 'Modifier le modèle' }).click();
         const edit = page.getByRole('dialog', { name: 'Modifier le modèle' });
-        await expect(edit.getByRole('checkbox', { name: 'Proposer ce modèle à l’import' })).toBeChecked();
+        await expect(edit.getByRole('switch', { name: 'Proposer ce modèle à l’import' })).toBeChecked();
         await snapDialog(page, edit, 'imports--modeles--modification');
         await closeDialog(edit);
 
@@ -1856,7 +1836,7 @@ test.describe('Récurrences', () => {
 
     test('création d’une charge : pause et changement de tarif', async ({ page }) => {
         const dialog = await openExpenseCreate(page);
-        await dialog.getByRole('checkbox', { name: 'Actif', exact: true }).uncheck();
+        await dialog.getByRole('switch', { name: 'Actif', exact: true }).uncheck();
         await expect(dialog.getByText('Les échéances déjà prévues restent à traiter.')).toBeVisible();
         await dialog.getByRole('button', { name: 'Ajouter un changement de tarif' }).click();
         await expect(dialog.getByRole('button', { name: 'Retirer ce tarif' })).toBeVisible();
@@ -1930,7 +1910,6 @@ test.describe('Fiche récurrence', () => {
     test('charge : transactions liées', async ({ page }) => {
         await openDemo(page, '/finances/recurrences/charges/REXLOYR', 'Loyer');
         await pageTab(page, DETAIL_TABS, 'Transactions');
-        // La démo ne filtre pas la liste par récurrence : toutes les transactions s'affichent (voir rapport).
         await snapScreens(page, 'recurrence-charge--transactions');
         await page.getByRole('main').getByRole('button', { name: 'Lier', exact: true }).click();
         const link = page.getByRole('dialog', { name: 'Lier une transaction' });

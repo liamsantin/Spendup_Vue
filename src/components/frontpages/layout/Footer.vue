@@ -100,7 +100,7 @@ function chooseLocale(code: AppLocale) {
                             :class="{ 'footer-languages__option--active': locale === item.code }"
                             :lang="item.code"
                             :title="item.name"
-                            :aria-label="item.name"
+                            :aria-label="`${item.label} – ${item.name}`"
                             :aria-pressed="locale === item.code"
                             @click="chooseLocale(item.code)"
                         >

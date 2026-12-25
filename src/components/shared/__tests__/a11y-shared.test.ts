@@ -9,6 +9,8 @@ vi.mock('@/app/composables/useBreakpoints', () => ({ useBreakpoints: () => ({ sm
 
 import AppDataTable from '@/components/shared/data-table/AppDataTable.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 import AppChartData from '@/components/shared/chart/AppChartData.vue';
 import { axeViolations } from '@/test/axe';
 
@@ -50,8 +52,9 @@ describe('AppSelect — combobox', () => {
         { title: 'Transport', value: 'car' }
     ];
 
-    function mountSelect(props: Record<string, unknown> = {}) {
+    function mountSelect(props: Record<string, unknown> = {}, attachTo?: HTMLElement) {
         return mount(AppSelect, {
+            attachTo,
             props: { modelValue: 'home', items, label: 'Catégorie', ...props },
             global: {
                 stubs: {
@@ -88,6 +91,18 @@ describe('AppSelect — combobox', () => {
         expect(wrapper.find(`[id="${active}"]`).text()).toBe('Transport');
     });
 
+    it('sans libellé dans le champ, la liste prend celui du `<label for>` qui le vise', async () => {
+        const label = document.createElement('label');
+        label.htmlFor = 'ressort';
+        label.textContent = 'Ressort';
+        document.body.append(label);
+        const wrapper = mountSelect({ label: undefined, id: 'ressort' }, document.body);
+        await wrapper.find('input').trigger('keydown', { key: 'ArrowDown' });
+        expect(wrapper.find('[role="listbox"]').attributes('aria-label')).toBe('Ressort');
+        wrapper.unmount();
+        label.remove();
+    });
+
     it('à l’ouverture, l’option active est la valeur choisie, même changée depuis', async () => {
         const wrapper = mountSelect();
         await wrapper.setProps({ modelValue: 'car' });
@@ -104,6 +119,18 @@ describe('AppSelect — combobox', () => {
         const described = wrapper.find(`[id="${input.attributes('aria-describedby')}"]`);
         expect(described.attributes('aria-live')).toBe('polite');
         expect(described.text()).toBe('Choisissez une catégorie.');
+    });
+});
+
+describe('AppTextField, AppTextarea — erreur annoncée', () => {
+    it.each([
+        ['AppTextField', AppTextField, 'input'],
+        ['AppTextarea', AppTextarea, 'textarea']
+    ])('%s : le champ en erreur est annoncé invalide, puis redevient normal', async (_name, component, selector) => {
+        const wrapper = mount(component, { props: { modelValue: '', errorMessages: 'Le nom est obligatoire.' } });
+        expect(wrapper.find(selector).attributes('aria-invalid')).toBe('true');
+        await wrapper.setProps({ errorMessages: undefined });
+        expect(wrapper.find(selector).attributes('aria-invalid')).toBeUndefined();
     });
 });
 

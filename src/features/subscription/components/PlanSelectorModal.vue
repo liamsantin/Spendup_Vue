@@ -13,6 +13,7 @@ import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { comparisonRows } from '@/features/subscription/format';
 import { useSubscriptionStore } from '@/features/subscription/stores/subscription-store';
@@ -122,9 +123,7 @@ async function confirmChange() {
             {{ localError || store.error }}
         </AppAlert>
 
-        <div v-if="loading" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="loading" />
         <div v-else-if="!store.publicPlans.length" class="su-empty">
             {{ t('subscriptionPage.selector.empty') }}
         </div>

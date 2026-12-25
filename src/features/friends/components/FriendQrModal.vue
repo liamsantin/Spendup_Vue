@@ -9,11 +9,13 @@ import { useI18n } from 'vue-i18n';
 import { CameraIcon, QrcodeIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import { useTabBar } from '@/components/shared/tabs/useTabBar';
 import { useAuthStore } from '@/features/auth';
 import { useFriendQrGenerate } from '@/features/friends/composables/useFriendQrGenerate';
 import { useFriendQrScan } from '@/features/friends/composables/useFriendQrScan';
 import AppWindow from '@/components/shared/window/AppWindow.vue';
 import AppWindowItem from '@/components/shared/window/AppWindowItem.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 type FriendQrView = 'Qr' | 'Add';
 
@@ -40,6 +42,8 @@ const qrTabs = computed(() => [
     { value: 'Qr' as const, label: t('friendsPage.qr.tabs.qr'), icon: QrcodeIcon },
     { value: 'Add' as const, label: t('friendsPage.qr.tabs.add'), icon: CameraIcon }
 ]);
+
+const { tabAttrs, panelAttrs } = useTabBar(qrTabs, view);
 
 const publicId = computed(() => auth.user?.userPublicId?.trim().toUpperCase() || '');
 
@@ -85,25 +89,25 @@ watch(
     >
         <template #toolbar>
             <div class="app-modal-tabs__toolbar">
-                <nav class="app-modal-tabs__nav" :aria-label="t('friendsPage.qr.title')">
+                <div class="app-modal-tabs__nav" role="tablist" :aria-label="t('friendsPage.qr.title')">
                     <button
                         v-for="item in qrTabs"
                         :key="item.value"
+                        v-bind="tabAttrs(item.value)"
                         type="button"
                         class="app-modal-tabs__tab"
                         :class="{ 'is-active': view === item.value }"
-                        :aria-current="view === item.value ? 'page' : undefined"
                         @click="view = item.value"
                     >
                         <component :is="item.icon" v-if="item.icon" :size="16" stroke-width="1.6" />
                         <span class="app-modal-tabs__label">{{ item.label }}</span>
                     </button>
-                </nav>
+                </div>
             </div>
         </template>
 
         <AppWindow v-model="view">
-            <AppWindowItem value="Qr">
+            <AppWindowItem value="Qr" v-bind="panelAttrs('Qr')">
                 <div class="friend-qr-panel d-flex flex-column align-center text-center ga-3 py-2">
                     <AppAlert v-if="generate.qrError" type="error" class="w-100" closable @dismiss="generate.qrError = null">
                         {{ generate.qrError }}
@@ -119,7 +123,7 @@ watch(
                                 class="friend-qr-panel__img"
                                 :alt="t('friendsPage.qr.title')"
                             />
-                            <span v-else class="su-spin" />
+                            <AppLoading v-else bare />
                         </div>
                         <p v-if="publicId" class="friend-qr-panel__id">
                             {{ t('friendsPage.qr.yourId', { id: publicId }) }}
@@ -128,7 +132,7 @@ watch(
                 </div>
             </AppWindowItem>
 
-            <AppWindowItem value="Add">
+            <AppWindowItem value="Add" v-bind="panelAttrs('Add')">
                 <div class="friend-qr-panel d-flex flex-column align-center ga-3 py-2">
                     <p class="friend-qr-panel__hint text-center">{{ t('friendsPage.qr.scanHint') }}</p>
 
@@ -142,8 +146,8 @@ watch(
                     </button>
 
                     <div v-if="!cameraNeedsEnable || cameraStarting || scannerReady" class="friend-qr-scanner-wrap">
-                        <div v-if="cameraStarting" class="friend-qr-scanner-loading">
-                            <span class="su-spin" />
+                        <div v-if="cameraStarting" class="friend-qr-scanner-loading" role="status">
+                            <span class="su-spin" aria-hidden="true" />
                             <p>{{ t('friendsPage.qr.enableCamera') }}…</p>
                         </div>
                         <div

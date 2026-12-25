@@ -1,9 +1,9 @@
-import { computed, getCurrentInstance, nextTick, onScopeDispose, shallowRef, toRef, warn, watch, type Ref } from 'vue';
+import { computed, getCurrentInstance, onScopeDispose, shallowRef, toRef, warn, watch, type Ref } from 'vue';
 import type { Router } from 'vue-router';
 
 /**
- * Petits outils des surcouches : reprise de `teleport`, `lazy`, `scopeId` et
- * `useBackButton` (`router`) de Vuetify 3.12.8 (licence MIT).
+ * Petits outils des surcouches : reprise de `teleport`, `lazy` et `scopeId` de Vuetify 3.12.8 (licence MIT), et le
+ * retour arrière.
  */
 
 /**
@@ -51,35 +51,14 @@ export function useRouter(): Router | undefined {
     return (getCurrentInstance()?.proxy as { $router?: Router } | null | undefined)?.$router;
 }
 
-let inTransition = false;
-
-/** Retour arrière du navigateur ou du téléphone : `cb` peut rendre `false` pour rester sur la page. */
+/**
+ * Retour arrière (ou avance) du navigateur ou du téléphone : `cb` peut rendre `false` pour rester sur la page.
+ *
+ * L'adresse a alors déjà changé quand les gardes s'exécutent ; pour un lien, elle ne change qu'à la fin. Le repère vaut pour
+ * toute entrée de l'historique, même derrière une garde asynchrone (session).
+ */
 export function useBackButton(router: Router | undefined, cb: () => boolean | undefined): void {
-    if (!router?.beforeEach) return;
-    let popped = false;
-    let removeBefore: (() => void) | undefined;
-    let removeAfter: (() => void) | undefined;
-    nextTick(() => {
-        window.addEventListener('popstate', onPopstate);
-        removeBefore = router.beforeEach(() => {
-            if (inTransition) return popped ? cb() : undefined;
-            inTransition = true;
-            return new Promise((resolve) => {
-                setTimeout(() => resolve(popped ? cb() : undefined));
-            });
-        });
-        removeAfter = router.afterEach(() => {
-            inTransition = false;
-        });
-    });
-    onScopeDispose(() => {
-        window.removeEventListener('popstate', onPopstate);
-        removeBefore?.();
-        removeAfter?.();
-    });
-    function onPopstate(e: PopStateEvent): void {
-        if ((e.state as { replaced?: boolean } | null)?.replaced) return;
-        popped = true;
-        setTimeout(() => (popped = false));
-    }
+    const history = router?.options?.history;
+    if (!router?.beforeEach || !history) return;
+    onScopeDispose(router.beforeEach((to) => (history.location === to.fullPath ? cb() : undefined)));
 }

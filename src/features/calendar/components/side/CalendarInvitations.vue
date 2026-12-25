@@ -150,6 +150,5 @@ watch(
 
 .cal-invites__meta {
     font-size: 13px;
-    opacity: 0.75;
 }
 </style>

@@ -37,9 +37,9 @@ test.describe('Comportement — surfaces', () => {
             .evaluateAll((els) =>
                 els.map((el) => [el.getAttribute('role'), el.getAttribute('tabindex'), el.getAttribute('aria-disabled')].join('|'))
             );
-        // Liste focusable (0), éléments en tabindex -2 (focus par les flèches) ; l'élément désactivé n'a ni tabindex
-        // ni aria-disabled (seulement la classe app-list-item--disabled) : un lecteur d'écran ne le dit pas désactivé.
-        expect(attributs).toEqual(['list|0|', 'listitem||', 'listitem|-2|', 'listitem|-2|', 'listitem|-2|']);
+        // Liste focusable (0), éléments en tabindex -2 (focus par les flèches) ; l'élément désactivé est annoncé comme tel
+        // et hors du clavier.
+        expect(attributs).toEqual(['list|0|', 'listitem|-1|true', 'listitem|-2|', 'listitem|-2|', 'listitem|-2|']);
         await expect(items.nth(0)).toHaveClass(/app-list-item--disabled/);
 
         await items.nth(1).click();
@@ -223,13 +223,15 @@ test.describe('Comportement — surfaces', () => {
         await expect(stage.locator('button.app-data-table__arrow.is-active')).toHaveCount(1);
     });
 
-    test('plateau au téléphone : libellés de l’encoche masqués, boutons nommés @mobile', async ({ page }) => {
+    test('plateau au téléphone : icône seule dans l’encoche, boutons nommés @mobile', async ({ page }) => {
         const stage = benchStage(page, 'app-board--tableau');
         const creer = stage.locator('.app-board__primary');
         await expect(creer).toHaveAccessibleName(/.+/);
         const phone = (page.viewportSize()?.width ?? 1280) < 768;
-        if (phone) await expect(creer.locator('.app-board__label')).toBeHidden();
-        else await expect(creer.locator('.app-board__label')).toBeVisible();
+        // Au téléphone, le libellé (1 px, rogné) n'est plus que le nom lu par les lecteurs d'écran.
+        const label = await creer.locator('.app-board__label').boundingBox();
+        if (phone) expect(label?.width).toBe(1);
+        else expect(label?.width).toBeGreaterThan(20);
         // AppDataTable : défilement natif sous md (smAndDown), perfect-scrollbar au-dessus.
         const scroll = stage.locator('.app-data-table__scroll');
         if (phone) await expect(scroll).toHaveClass(/app-data-table__scroll--native/);

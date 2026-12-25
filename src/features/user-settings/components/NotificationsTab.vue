@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import PreferencesNotificationsCard from '@/features/user-settings/components/preferences/PreferencesNotificationsCard.vue';
@@ -65,9 +66,7 @@ defineExpose({
         <AppAlert v-if="localError" type="error" class="su-alert" closable @dismiss="localError = null">
             {{ localError }}
         </AppAlert>
-        <div v-if="loading" class="d-flex justify-center py-6">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="loading" class="d-flex justify-center py-6" bare />
         <PreferencesNotificationsCard v-else v-model="draft" />
     </div>
 </template>

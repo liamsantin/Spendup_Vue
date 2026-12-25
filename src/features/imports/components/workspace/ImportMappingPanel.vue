@@ -416,7 +416,8 @@ void store.loadTemplates().catch(() => undefined);
 
         <section v-if="analysis.sample.length" class="su-section import-mapping__card">
             <h2 class="su-h2 import-mapping__title">{{ t('importsPage.mapping.sampleTitle') }}</h2>
-            <div class="su-table-wrap import-mapping__sample">
+            <!-- eslint-disable-next-line vuejs-accessibility/no-noninteractive-tabindex -- tableau plus large que l’écran : défile au clavier -->
+            <div class="su-table-wrap import-mapping__sample" role="group" tabindex="0" :aria-label="t('importsPage.mapping.sampleTitle')">
                 <table class="su-table">
                     <thead>
                         <tr>
@@ -648,6 +649,8 @@ void store.loadTemplates().catch(() => undefined);
 
 .import-mapping__submit {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 8px;
     margin-left: auto;
 }

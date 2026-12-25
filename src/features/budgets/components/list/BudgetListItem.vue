@@ -286,9 +286,17 @@ function onActivate(event: MouseEvent) {
     color: var(--danger);
 }
 
+/* sur téléphone et tablette, la page coupe ce qui dépasse à droite : le bouton reste dans la ligne */
+@media (max-width: 959.98px) {
+    .budget-row__actions {
+        margin-right: 0;
+    }
+}
+
 @media (max-width: 599.98px) {
     .budget-row__foot {
         flex-direction: column;
+        align-items: stretch;
         gap: 2px;
     }
 

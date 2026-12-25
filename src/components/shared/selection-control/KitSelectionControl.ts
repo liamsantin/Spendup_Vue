@@ -125,7 +125,8 @@ export default defineComponent({
                         type: props.type,
                         value: trueValue.value,
                         name: props.name,
-                        'aria-checked': props.type === 'checkbox' ? model.value : undefined
+                        'aria-checked': props.type === 'checkbox' ? model.value : undefined,
+                        'aria-invalid': (props.type === 'checkbox' && props.error) || undefined
                     } as Record<string, unknown>,
                     inputAttrs
                 )

@@ -102,14 +102,20 @@ test.describe('Champs texte — saisie, v-model et événements', () => {
         await expect.poll(() => outlineWidth(stage)).toBe('1px');
     });
 
-    test('focus dans une page, l’authentification ou le site public : contour en couleur primaire', async ({ page }) => {
-        // Constat : le champ pose `text-primary` (!important) sur `.kit-field__outline` du champ focalisé ; les règles
+    test('focus dans une page, l’authentification ou le site public : contour en bleu lisible', async ({ page }) => {
+        // Le champ pose `text-primary` (!important) sur `.kit-field__outline` du champ focalisé ; les règles
         // « focus noir » (`.su-page .kit-field--focused .kit-field__outline`) et « focus rouge » (`.front-wraper …`) ne
-        // s'appliquent jamais.
-        const primary = await page
+        // s'appliquent jamais. `text-primary` vaut `--blue-ink` (`scss/layout/_a11y.scss`).
+        const blue = await page
             .locator('.app-root')
             .first()
-            .evaluate((el) => `rgb(${getComputedStyle(el).getPropertyValue('--app-theme-primary').trim().split(',').join(', ')})`);
+            .evaluate((el) => {
+                const probe = el.appendChild(document.createElement('i'));
+                probe.style.color = 'var(--blue-ink)';
+                const color = getComputedStyle(probe).color;
+                probe.remove();
+                return color;
+            });
         for (const [id, name] of [
             ['text-field--page-vide', 'Nom du compte'],
             ['text-field--auth-identifiant', 'Nom d’utilisateur / Email'],
@@ -122,9 +128,9 @@ test.describe('Champs texte — saisie, v-model et événements', () => {
                     .locator(CSS.outline)
                     .first()
                     .evaluate((el) => getComputedStyle(el).color);
-            expect(await outlineColor(), `${id} au repos`).not.toBe(primary);
+            expect(await outlineColor(), `${id} au repos`).not.toBe(blue);
             await input.focus();
-            await expect.poll(outlineColor, `${id} focalisé`).toBe(primary);
+            await expect.poll(outlineColor, `${id} focalisé`).toBe(blue);
             await input.blur();
         }
     });
@@ -307,8 +313,7 @@ test.describe('Champs texte — messages, indices et annonces', () => {
         await expect(zone).toHaveAttribute('aria-live', 'polite');
         await expect(zone).toHaveText('Le nom est obligatoire.');
         await expect(input).toHaveAttribute('required', '');
-        // Constat : un champ en erreur ne porte pas aria-invalid.
-        await expect(input).not.toHaveAttribute('aria-invalid');
+        await expect(input).toHaveAttribute('aria-invalid', 'true');
     });
 
     test('erreur sans message (hide-details) : bordure seule, ni zone de messages ni description', async ({ page }) => {
@@ -317,7 +322,7 @@ test.describe('Champs texte — messages, indices et annonces', () => {
         await expect(input).not.toHaveAttribute('aria-describedby');
         await expect(input).toHaveAccessibleDescription('');
         await expect(stage.getByRole('alert')).toHaveCount(0);
-        await expect(input).not.toHaveAttribute('aria-invalid');
+        await expect(input).toHaveAttribute('aria-invalid', 'true');
     });
 
     test('hide-details="auto" sans message : aucune zone de messages, aucune description', async ({ page }) => {
@@ -361,18 +366,16 @@ test.describe('Champs texte — messages, indices et annonces', () => {
         await expect(input).toHaveAccessibleDescription('4 / 40');
     });
 
-    test('libellé flottant : il nomme le champ ; un libellé AppLabel sans for ne nomme rien', async ({ page }) => {
+    test('libellé flottant ou AppLabel (for) : il nomme le champ, un clic dessus y met le focus', async ({ page }) => {
         await expect(benchStage(page, 'text-field--libelle-rempli').getByRole('textbox')).toHaveAccessibleName('Nom de la règle');
 
-        // Constat (modales des réglages) : <AppLabel> n'a pas de for, le champ de mot de passe n'a pas de nom accessible.
+        // Modales des réglages : le libellé AppLabel est relié à son champ.
         const stage = benchStage(page, 'label--champ-mot-de-passe');
-        const label = stage.getByText('Nouveau mot de passe');
-        await expect(label).not.toHaveAttribute('for');
         const input = stage.locator('input').first();
         await expect(input).toHaveAttribute('type', 'password');
-        await expect(input).toHaveAccessibleName('');
-        await label.click();
-        await expect(input).not.toBeFocused();
+        await expect(input).toHaveAccessibleName('Nouveau mot de passe');
+        await stage.getByText('Nouveau mot de passe').click();
+        await expect(input).toBeFocused();
     });
 });
 
@@ -486,8 +489,7 @@ test.describe('OtpDigitsInput', () => {
         await expect(digit(page, 1)).toBeFocused();
         expect(await emitted(page, id)).toEqual([]);
         expect((await journal(page, id)).modele).toBe('');
-        // Constat : la lettre reste affichée dans la case (le champ contrôlé n'est pas remis à blanc).
-        await expect(digit(page, 1)).toHaveValue('a');
+        await expect(digit(page, 1)).toHaveValue('');
     });
 
     test('collage : les chiffres du presse-papiers remplissent les cases, complete émis', async ({ page }) => {
@@ -514,10 +516,9 @@ test.describe('OtpDigitsInput', () => {
         for (const box of await boxes.all()) await expect(box).toBeDisabled();
     });
 
-    test('dans une modale sans aria-labelledby : groupe sans nom accessible', async ({ page }) => {
-        // Constat (StepUpDialog, TwoFactor*Dialog) : le libellé visible n'est pas relié au groupe des six cases.
+    test('dans une modale : le groupe des six cases est nommé par le libellé visible (labelledby)', async ({ page }) => {
         const group = benchStage(page, 'otp-digits-input--modale').getByRole('group');
-        await expect(group).toHaveAccessibleName('');
+        await expect(group).toHaveAccessibleName('Code d’authentification');
         await expect(group.getByRole('textbox')).toHaveCount(6);
         await expect(group.getByRole('textbox', { name: 'Chiffre 1 sur 6' })).toHaveValue('7');
         await expect(group.getByRole('textbox', { name: 'Chiffre 2 sur 6' })).toHaveValue('3');

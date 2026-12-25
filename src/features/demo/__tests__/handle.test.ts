@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { handleDemoRequest } from '@/features/demo/handle';
 import { demoDb, resetDemoDb } from '@/features/demo/db';
+import { DEMO_REFERENCE_TODAY } from '@/features/demo/sliding';
 
 describe('handleDemoRequest', () => {
     beforeEach(() => {
@@ -17,6 +18,31 @@ describe('handleDemoRequest', () => {
         };
         expect(november.totalCount).toBe(10);
         expect(november.items.some((item) => item.label === 'Salaire octobre')).toBe(false);
+    });
+
+    it('renvoie une copie : un changement en mémoire ne modifie pas une réponse déjà affichée', () => {
+        const before = handleDemoRequest('GET', '/api/categorization-rules') as { items: unknown[] };
+        handleDemoRequest('POST', '/api/categorization-rules', { name: 'Migros', labelContains: 'migros' });
+        const after = handleDemoRequest('GET', '/api/categorization-rules') as { items: unknown[] };
+        expect(before.items).toHaveLength(0);
+        expect(after.items).toHaveLength(1);
+        expect(after.items).not.toBe(before.items);
+    });
+
+    it('filtre les transactions d’une récurrence, comme l’API', () => {
+        const labels = (query: string) =>
+            (handleDemoRequest('GET', `/api/transactions?page=1&pageSize=50&${query}`) as { items: { label: string }[] }).items.map(
+                (item) => item.label
+            );
+        expect(labels('recurringExpensePublicId=REXLOYR')).toEqual(['Loyer', 'Loyer']);
+        expect(labels('recurringIncomePublicId=RINSAL1')).toEqual(['Salaire novembre', 'Salaire octobre']);
+        expect(labels('recurringExpensePublicId=REXNFL1')).toEqual([]);
+    });
+
+    it('n’écrit aucun échange daté après le jour de référence', () => {
+        const future = demoDb().exchanges.filter((entry) => entry.createdAt.slice(0, 10) > DEMO_REFERENCE_TODAY);
+        expect(future).toEqual([]);
+        expect(demoDb().sharedDebts.every((debt) => (debt.declaredRepayment?.date ?? '') <= DEMO_REFERENCE_TODAY)).toBe(true);
     });
 
     it('crée une règle du foyer et réserve leur application à un compte', () => {

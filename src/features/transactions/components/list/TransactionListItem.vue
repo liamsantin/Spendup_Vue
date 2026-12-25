@@ -383,6 +383,7 @@ function onActivate(event: MouseEvent) {
 /* actions au survol : glissent à gauche de la catégorie sans décaler le montant */
 .tx-row__orbs {
     display: flex;
+    flex: none;
     align-items: center;
     gap: 2px;
     width: 0;
@@ -409,6 +410,21 @@ function onActivate(event: MouseEvent) {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+/* liste étroite (menu latéral ouvert, tablette) : les actions prennent la place de la catégorie, pas celle du nom */
+@media (min-width: 768px) {
+    @container tx-rows (max-width: 639.98px) {
+        .tx-row:hover .tx-row__orbs,
+        .tx-row:focus-within .tx-row__orbs {
+            margin-right: 0;
+        }
+
+        .tx-row:hover .tx-row__category,
+        .tx-row:focus-within .tx-row__category {
+            display: none;
+        }
+    }
 }
 
 .tx-row__amounts {
@@ -556,6 +572,20 @@ function onActivate(event: MouseEvent) {
 
     .tx-row__tile {
         align-self: center;
+    }
+}
+
+/* petit téléphone, lignes à cocher : le pictogramme laisse sa place au nom */
+@container tx-rows (max-width: 319.98px) {
+    .tx-row.is-selectable {
+        grid-template-columns: 28px minmax(0, 1fr) auto 40px;
+        grid-template-areas:
+            'check meta amount more'
+            'check side side side';
+    }
+
+    .tx-row.is-selectable .tx-row__tile {
+        display: none;
     }
 }
 </style>

@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { ChevronLeftIcon, ChevronRightIcon } from 'vue-tabler-icons';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { formatAccountBalance } from '@/features/accounts/format';
 import type { Currency } from '@/features/accounts/types';
 import { budgetDetailPath } from '@/features/budgets/paths';
@@ -174,7 +175,11 @@ function monthLink(month: ForecastMonth) {
                 </button>
                 <label v-if="currencies.length > 1" class="forecast__currency">
                     <span>{{ t('forecastsPage.currency') }}</span>
-                    <select :value="data?.currency" @change="setCurrency(($event.target as HTMLSelectElement).value)">
+                    <select
+                        class="su-input su-input--sm"
+                        :value="data?.currency"
+                        @change="setCurrency(($event.target as HTMLSelectElement).value)"
+                    >
                         <option v-for="code in currencies" :key="code" :value="code">{{ code }}</option>
                     </select>
                 </label>
@@ -184,7 +189,7 @@ function monthLink(month: ForecastMonth) {
                 <template v-if="unconverted">{{ t('exchangeRates.notCounted', { list: unconverted }) }}</template>
             </p>
 
-            <div v-if="loading && !data" class="su-loading"><span class="su-spin" /></div>
+            <AppLoading v-if="loading && !data" />
             <p v-else-if="failed" class="forecast__muted">
                 {{ t('forecastsPage.loadFailed') }}
                 <button type="button" class="su-link" @click="load()">{{ t('common.retry') }}</button>
@@ -299,11 +304,19 @@ function monthLink(month: ForecastMonth) {
 <style scoped>
 .forecast {
     display: grid;
+    /* minmax(0, …) : le tableau défile dans son cadre au lieu d’élargir toute la page */
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+}
+
+.forecast .su-section__head {
+    flex-wrap: wrap;
+    gap: 4px 16px;
 }
 
 .forecast__nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
 }
@@ -336,6 +349,7 @@ function monthLink(month: ForecastMonth) {
 
 .forecast__scroll {
     overflow-x: auto;
+    container-type: inline-size;
 }
 
 .forecast__table {
@@ -371,6 +385,7 @@ function monthLink(month: ForecastMonth) {
 }
 
 .forecast__badge {
+    white-space: nowrap;
     margin-left: 8px;
     padding: 2px 8px;
     border-radius: 999px;
@@ -400,6 +415,22 @@ function monthLink(month: ForecastMonth) {
     display: flex;
     justify-content: space-between;
     gap: 8px;
+}
+
+/* tableau étroit (téléphone, tablette, menu ouvert) : il défile s'il le faut, un montant ne se coupe pas */
+@container (max-width: 767.98px) {
+    .forecast__table th,
+    .forecast__table td {
+        padding-inline: 5px;
+    }
+
+    .forecast__row td {
+        white-space: nowrap;
+    }
+
+    .forecast__row td small {
+        display: block;
+    }
 }
 
 .forecast__source {

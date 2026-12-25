@@ -28,7 +28,9 @@
         "minAmount": "Min. Betrag",
         "maxAmount": "Max. Betrag",
         "filters": "Filter",
-        "done": "Fertig"
+        "done": "Fertig",
+        "loading": "Wird geladen…",
+        "supportReference": "{message} Referenz für den Support: {reference}"
     },
     "shell": {
         "save": "Speichern",
@@ -2796,6 +2798,7 @@
             "createSubtitle": "Die Art ist bereits gewählt. Sie können später auf der Detailseite Rollen hinzufügen.",
             "changeNature": "Ändern",
             "natureChangeHint": "Wenn Sie die Art ändern, werden die Details des bisherigen Bereichs gelöscht.",
+            "unreadableHint": "Verschlüsselt und auf diesem Gerät unlesbar. Leer lassen, um den Wert zu behalten.",
             "noRoles": "Keine Rolle ausgewählt",
             "rolesHint": "Eine Person kann gleichzeitig Vermieter und Kreditgeber sein.",
             "sections": {
@@ -3282,6 +3285,7 @@
         "subtitle": "Ausgaben, Einnahmen und Überträge auf Ihren Konten.",
         "loadMore": "Mehr laden",
         "unknownAccount": "Konto",
+        "deletedAccount": "Gelöschtes Konto",
         "unknownRecurrence": "Wiederkehrende Zahlung",
         "unknownBudget": "Budget",
         "empty": {
@@ -4949,6 +4953,7 @@
                 "kind": "Art",
                 "kinds": {
                     "consultation": "Einsicht geöffnet",
+                    "accounts": "Kontoverwaltung",
                     "statistics": "Nur Statistiken",
                     "none": "Nichts geöffnet"
                 },
@@ -5348,6 +5353,7 @@
             "email": "E-Mail-Adresse",
             "submit": "Link senden",
             "backToLogin": "Zurück zur Anmeldung",
+            "haveCode": "Ich habe bereits einen Code erhalten",
             "verifiedEmailHint": "Das Zurücksetzen erfordert eine bestätigte, mit dem Konto verknüpfte E-Mail.",
             "success": "Wenn ein Konto mit bestätigter E-Mail existiert, erhalten Sie in Kürze einen Link zum Zurücksetzen.",
             "errors": {
@@ -5358,8 +5364,8 @@
         "resetPassword": {
             "title": "Passwort zurücksetzen",
             "subtitle": "Wählen Sie ein neues Passwort für Ihr Konto.",
-            "token": "Token",
-            "manualTokenHint": "Fügen Sie das per E-Mail erhaltene Token ein, falls der Link nicht anklickbar war.",
+            "token": "Code zum Zurücksetzen",
+            "manualTokenHint": "Fügen Sie den per E-Mail erhaltenen Code ein.",
             "newPassword": "Neues Passwort",
             "confirmPassword": "Passwort bestätigen",
             "submit": "Zurücksetzen",
@@ -6392,7 +6398,6 @@
                 "remaining": "Restschuld",
                 "netValue": "Nettowert",
                 "netValueNote": "Geschätzter Wert abzüglich Restschuld",
-                "excluded": "Ausserhalb der Währung des Vermögenswerts: {count} Schuld | Ausserhalb der Währung des Vermögenswerts: {count} Schulden",
                 "residual": "Restwert {amount}"
             }
         },
@@ -7165,7 +7170,7 @@
             "lent": "Ich leihe",
             "borrowed": "Ich borge",
             "note": "Restbetrag der laufenden Darlehen",
-            "otherCurrencies": "{count} laufendes Darlehen in einer anderen Währung ist in diesen Totalen in {currency} nicht enthalten. | {count} laufende Darlehen in anderen Währungen sind in diesen Totalen in {currency} nicht enthalten."
+            "otherCurrencies": "{count} laufendes Darlehen in einer Währung ohne bekannten Kurs ist in diesen Totalen in {currency} nicht enthalten. | {count} laufende Darlehen in Währungen ohne bekannten Kurs sind in diesen Totalen in {currency} nicht enthalten."
         },
         "card": {
             "remaining": "Verbleibend",
@@ -7300,7 +7305,7 @@
                 "valuedOn": "geschätzt am {date}",
                 "mortgage": "Verbleibende Hypothek",
                 "noMortgage": "keine verknüpfte Verbindlichkeit",
-                "mortgageExcluded": "{count} Verbindlichkeit in einer anderen Währung, nicht gezählt | {count} Verbindlichkeiten in einer anderen Währung, nicht gezählt",
+                "mortgageExcluded": "{count} Verbindlichkeit ohne bekannten Wechselkurs, nicht gezählt | {count} Verbindlichkeiten ohne bekannten Wechselkurs, nicht gezählt",
                 "equity": "Eigenmittel",
                 "rent": "Monatliche Miete",
                 "rentCharges": "+ {amount} Nebenkosten",
@@ -7606,7 +7611,7 @@
             "owedToMeNote": "noch zurückzuzahlen",
             "iOwe": "Ich schulde",
             "iOweNote": "noch zurückzuzahlen",
-            "otherCurrencies": "{count} offene Schuld in einer anderen Währung ist in diesen Totalen in {currency} nicht enthalten. | {count} offene Schulden in anderen Währungen sind in diesen Totalen in {currency} nicht enthalten."
+            "otherCurrencies": "{count} offene Schuld in einer Währung ohne bekannten Kurs ist in diesen Totalen in {currency} nicht enthalten. | {count} offene Schulden in Währungen ohne bekannten Kurs sind in diesen Totalen in {currency} nicht enthalten."
         },
         "tabs": {
             "label": "Sichtweise",
@@ -8134,6 +8139,7 @@
         },
         "accept": "Übernehmen",
         "documentsTitle": "Belege",
+        "documentGone": "{name}: Datei zusammen mit dem Konto der Person gelöscht, die sie abgelegt hatte.",
         "attach": "Datei anhängen",
         "line": "Zeile",
         "importStatement": "eCH-0196-Auszug importieren",
@@ -9202,6 +9208,7 @@
         },
         "included": "In diesen Beträgen enthalten, zum Kurs des jeweiligen Tages: {list}. {source}.",
         "converted": "Andere Währungen umgerechnet. {source}.",
+        "convertedAt": "Beträge in {currency} umgerechnet: {quote} · {origin}.",
         "notCounted": "Ohne bekannten Kurs, nicht mitgezählt: {list}.",
         "income": "Einnahmen {original} ({converted})",
         "expense": "Ausgänge {original} ({converted})"

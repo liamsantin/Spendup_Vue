@@ -1,16 +1,22 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { ensureAccessToken, refreshSession, accessTokenRef } = vi.hoisted(() => {
+const { ensureAccessToken, refreshSession, accessTokenRef, csrfToken, isAuthCookieMode, withUrl } = vi.hoisted(() => {
     const accessTokenRef = { value: null as string | null };
     return {
         accessTokenRef,
+        csrfToken: { value: null as string | null },
+        isAuthCookieMode: vi.fn(() => false),
+        withUrl: vi.fn(),
         ensureAccessToken: vi.fn(async () => accessTokenRef.value),
         refreshSession: vi.fn(async () => false)
     };
 });
 
 vi.mock('@/features/auth', () => ({
+    CSRF_HEADER_NAME: 'X-CSRF-Token',
+    getCsrfToken: () => csrfToken.value,
     useAuthStore: () => ({
+        isAuthenticated: true,
         ensureAccessToken,
         refreshSession,
         get accessToken() {
@@ -21,12 +27,13 @@ vi.mock('@/features/auth', () => ({
 
 vi.mock('@/utils/helpers/axios-helpers', () => ({
     getApiBaseUrl: () => 'http://localhost:5124',
-    isAuthCookieMode: () => false
+    isAuthCookieMode
 }));
 
 vi.mock('@microsoft/signalr', () => {
     class HubConnectionBuilder {
-        withUrl() {
+        withUrl(...args: unknown[]) {
+            withUrl(...args);
             return this;
         }
         withAutomaticReconnect() {
@@ -67,6 +74,27 @@ describe('notifications hub access token', () => {
         accessTokenRef.value = null;
         ensureAccessToken.mockReset().mockImplementation(async () => accessTokenRef.value);
         refreshSession.mockReset().mockResolvedValue(false);
+        isAuthCookieMode.mockReset().mockReturnValue(false);
+        withUrl.mockReset();
+    });
+
+    it('en cookies : envoie le jeton CSRF du moment à chaque négociation, jamais de JWT', async () => {
+        isAuthCookieMode.mockReturnValue(true);
+        csrfToken.value = 'jeton-1';
+        const { startNotificationsHub } = await import('../hub');
+        await startNotificationsHub();
+
+        const options = withUrl.mock.calls[0]![1] as {
+            withCredentials: boolean;
+            headers: Record<string, string>;
+            accessTokenFactory?: unknown;
+        };
+        expect(options.withCredentials).toBe(true);
+        expect(options.accessTokenFactory).toBeUndefined();
+        // SignalR recopie les en-têtes à chaque négociation : le jeton renouvelé doit suivre.
+        expect({ ...options.headers }).toEqual({ 'X-CSRF-Token': 'jeton-1' });
+        csrfToken.value = 'jeton-2';
+        expect({ ...options.headers }).toEqual({ 'X-CSRF-Token': 'jeton-2' });
     });
 
     it('échoue clairement sans JWT mémoire', async () => {

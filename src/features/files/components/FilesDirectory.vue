@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import {
     FILE_SORT_DEFAULT,
@@ -528,9 +529,7 @@ function onDrop(event: DragEvent) {
         </div>
 
         <div class="files-panel__scroll">
-            <div v-if="store.loading && !store.items.length" class="su-loading">
-                <span class="su-spin" />
-            </div>
+            <AppLoading v-if="store.loading && !store.items.length" />
             <div
                 v-else-if="!visibleItems.length"
                 :key="`empty-${searchRevealKey}`"
@@ -608,6 +607,7 @@ function onDrop(event: DragEvent) {
 
 <style scoped>
 .files-panel {
+    container: files / inline-size;
     position: relative;
     flex: 1 1 auto;
     min-height: 0;
@@ -750,6 +750,26 @@ function onDrop(event: DragEvent) {
         flex: 1 1 auto;
         min-height: 0;
         flex-direction: column;
+    }
+}
+
+/* panneau étroit (tablette, menu latéral ouvert) : la liste, où le nom et la date se lisent en entier */
+@container files (max-width: 699.98px) {
+    .files-panel__scroll {
+        overflow: auto;
+        scrollbar-width: thin;
+    }
+
+    .files-directory {
+        flex: none;
+    }
+
+    .files-directory__list {
+        display: flex;
+    }
+
+    .files-directory__table {
+        display: none;
     }
 }
 

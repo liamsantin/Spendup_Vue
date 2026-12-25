@@ -6,6 +6,7 @@ import { shouldVirtualize } from '@/utils/helpers/list-virtualization';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import IncomingShareListItem from '@/features/accounts/components/list/IncomingShareListItem.vue';
 import AppVirtualScroll from '@/components/shared/virtual-scroll/AppVirtualScroll.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const { t } = useI18n();
 const { smAndDown } = useBreakpoints();
@@ -32,9 +33,7 @@ function useVirtualList(length: number) {
                 </p>
             </header>
 
-            <div v-if="store.loadingIncoming && !store.incomingShares.length" class="su-loading">
-                <span class="su-spin" />
-            </div>
+            <AppLoading v-if="store.loadingIncoming && !store.incomingShares.length" />
             <div v-else-if="!store.incomingShares.length" class="su-empty">
                 {{ t('comptesPage.empty.invitations') }}
             </div>

@@ -239,15 +239,7 @@ test.describe('Accueil', () => {
         const dialog = await openTrip(page);
         await snapScrolled(page, 'calendrier--evenement', { container: modalBody(dialog) });
 
-        // Sous 768 px, le pied de la modale déborde à gauche et « Supprimer » sort de l'écran (anomalie signalée) :
-        // il n'est joignable qu'au clavier.
-        const remove = dialog.getByRole('button', { name: 'Supprimer', exact: true });
-        if (isNarrow(page)) {
-            await remove.focus();
-            await page.keyboard.press('Enter');
-        } else {
-            await remove.click();
-        }
+        await dialog.getByRole('button', { name: 'Supprimer', exact: true }).click();
         const confirm = page.getByRole('dialog', { name: 'Supprimer l’événement ?' });
         await expect(confirm).toBeVisible();
         await snap(page, 'calendrier--evenement--confirmation-suppression');

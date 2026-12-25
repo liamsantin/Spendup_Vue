@@ -160,11 +160,16 @@ export function useTransactionRowDisplay(transaction: Ref<Transaction>, statemen
         return accountsStore.accounts.find((a) => a.publicId === publicId)?.name ?? t('transactionsPage.unknownAccount');
     }
 
+    /** Jambe absente d'un transfert : partie avec le compte d'une personne qui a effacé le sien. */
+    function transferAccountName(publicId: string | null): string {
+        return publicId ? accountName(publicId) : t('transactionsPage.deletedAccount');
+    }
+
     const accountLine = computed(() => {
         if (transaction.value.type === 'transfert') {
             return t('transactionsPage.list.transferLine', {
-                from: accountName(sourceAccountPublicId(transaction.value)),
-                to: accountName(targetAccountPublicId(transaction.value))
+                from: transferAccountName(sourceAccountPublicId(transaction.value)),
+                to: transferAccountName(targetAccountPublicId(transaction.value))
             });
         }
         return accountName(sourceAccountPublicId(transaction.value));

@@ -185,7 +185,7 @@ function onCategoryCreated(category: Category) {
                     :error="!!fieldErrors.categoryPublicId"
                     :error-messages="fieldErrors.categoryPublicId || undefined"
                     :create-label="t('budgetsPage.form.createCategory')"
-                    :create-named-label="t('budgetsPage.form.createCategoryNamed')"
+                    :create-named-label="t('budgetsPage.form.createCategoryNamed', { name: '{name}' })"
                     @create="
                         categoryCreateName = $event;
                         categoryCreateOpen = true;

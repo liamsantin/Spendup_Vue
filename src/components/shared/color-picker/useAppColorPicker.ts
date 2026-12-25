@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, ref, toValue, watch, type MaybeRefOrGetter } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, toValue, watch, type MaybeRefOrGetter } from 'vue';
 
 const HEX_RE = /^#?([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
@@ -176,9 +176,15 @@ export function useAppColorPicker(options: {
      * @param raw Texte saisi.
      */
     function onHexInput(raw: string) {
-        hexInput.value = String(raw ?? '')
-            .replace(/[^0-9a-f]/gi, '')
-            .slice(0, 8);
+        const typed = String(raw ?? '');
+        const digits = typed.replace(/[^0-9a-f]/gi, '').slice(0, 8);
+        if (digits === hexInput.value && digits !== typed) {
+            // Caractère refusé : le champ ne se redessine que si sa valeur change.
+            hexInput.value = typed;
+            void nextTick(() => (hexInput.value = digits));
+            return;
+        }
+        hexInput.value = digits;
 
         if (!hexInput.value) {
             options.emit(null);

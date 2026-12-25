@@ -10,6 +10,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { HomeIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import AssetFormModal from '@/features/assets/components/modals/AssetFormModal.vue';
 import { useAssetsStore } from '@/features/assets/stores/assets-store';
@@ -126,9 +127,7 @@ defineExpose({ openCreate });
             {{ localError }}
         </AppAlert>
 
-        <div v-if="assetsStore.loading && !items.length" class="su-loading" :aria-label="t('realEstatePage.loading')">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="assetsStore.loading && !items.length" :label="t('realEstatePage.loading')" />
         <div v-else-if="!visibleItems.length" class="su-empty">
             <p>{{ emptyCopy }}</p>
         </div>

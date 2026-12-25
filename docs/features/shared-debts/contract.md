@@ -1,7 +1,7 @@
 # Dettes entre amis — contrat front
 
 > Code : `src/features/shared-debts/`  
-> Statut : active · Relu : 2026-10-27  
+> Statut : active · Relu : 2026-12-24  
 > Voir aussi : `features/friends/contract.md`, `features/transactions/contract.md`, `features/notifications/contract.md`, `architecture/realtime.md`
 
 ## Boundaries
@@ -22,21 +22,21 @@
 
 Auth JWT. JSON camelCase. Enveloppe `{ success, message, result }` sauf DELETE → **204**.
 
-| Méthode      | Route                                                     | Qui       | Résultat                                                    |
-| ------------ | --------------------------------------------------------- | --------- | ----------------------------------------------------------- |
-| GET          | `/api/shared-debts?role=&status=`                         | les deux  | `{ items, totalCount, totalOwedToMe, totalIOwe, currency }` |
-| GET          | `/api/shared-debts/{publicId}`                            | les deux  | Détail                                                      |
-| POST         | `/api/shared-debts`                                       | créancier | Création                                                    |
-| PUT          | `/api/shared-debts/{publicId}`                            | créancier | Libellé, montant, échéance                                  |
-| POST         | `/api/shared-debts/{publicId}/settle`                     | créancier | `{ amount?, date? }`                                        |
-| POST         | `/api/shared-debts/{publicId}/cancel`                     | créancier | Annulation                                                  |
-| DELETE       | `/api/shared-debts/{publicId}`                            | créancier | Soft-delete (disparaît pour les deux)                       |
-| POST         | `/api/shared-debts/{publicId}/remind`                     | créancier | Rappel, un par 7 jours                                      |
-| POST         | `/api/shared-debts/{publicId}/declare-repayment`          | débiteur  | `{ amount, date? }`                                         |
-| POST         | `/api/shared-debts/{publicId}/declared-repayment/confirm` | créancier | Même effet qu’un `settle` du montant déclaré                |
-| POST         | `/api/shared-debts/{publicId}/declared-repayment/contest` | créancier | Efface la déclaration                                       |
-| PUT / DELETE | `/api/shared-debts/{publicId}/attachment`                 | créancier | `{ filePublicId }` / retrait → dette                        |
-| GET          | `/api/shared-debts/{publicId}/attachment/content`         | les deux  | Blob (`fetchWrapper.getBlob`), jamais `/api/files`          |
+| Méthode      | Route                                                     | Qui       | Résultat                                                                                     |
+| ------------ | --------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------- |
+| GET          | `/api/shared-debts?role=&status=`                         | les deux  | `{ items, totalCount, totalOwedToMe, totalIOwe, currency, otherCurrenciesCount, converted }` |
+| GET          | `/api/shared-debts/{publicId}`                            | les deux  | Détail                                                                                       |
+| POST         | `/api/shared-debts`                                       | créancier | Création                                                                                     |
+| PUT          | `/api/shared-debts/{publicId}`                            | créancier | Libellé, montant, échéance                                                                   |
+| POST         | `/api/shared-debts/{publicId}/settle`                     | créancier | `{ amount?, date? }`                                                                         |
+| POST         | `/api/shared-debts/{publicId}/cancel`                     | créancier | Annulation                                                                                   |
+| DELETE       | `/api/shared-debts/{publicId}`                            | créancier | Soft-delete (disparaît pour les deux)                                                        |
+| POST         | `/api/shared-debts/{publicId}/remind`                     | créancier | Rappel, un par 7 jours                                                                       |
+| POST         | `/api/shared-debts/{publicId}/declare-repayment`          | débiteur  | `{ amount, date? }`                                                                          |
+| POST         | `/api/shared-debts/{publicId}/declared-repayment/confirm` | créancier | Même effet qu’un `settle` du montant déclaré                                                 |
+| POST         | `/api/shared-debts/{publicId}/declared-repayment/contest` | créancier | Efface la déclaration                                                                        |
+| PUT / DELETE | `/api/shared-debts/{publicId}/attachment`                 | créancier | `{ filePublicId }` / retrait → dette                                                         |
+| GET          | `/api/shared-debts/{publicId}/attachment/content`         | les deux  | Blob (`fetchWrapper.getBlob`), jamais `/api/files`                                           |
 
 404 → message neutre `Dette introuvable.` + retrait local + invalidation. 400 → `message` affiché tel quel (ex. « Seul le créancier peut modifier cette dette. »).
 
@@ -46,7 +46,7 @@ Auth JWT. JSON camelCase. Enveloppe `{ success, message, result }` sauf DELETE �
 
 Échanges, phase 1 (2026-12-10) : `declaredRepayment` (`{ amount, date, declaredAt }` ou `null`, visible des deux), `canRemind` / `nextReminderAt` (créancier seulement, `false` / `null` côté débiteur), `attachment` (`{ filePublicId, name, mimeType, sizeBytes }` ou `null`).
 
-Totaux de liste (`totalOwedToMe`, `totalIOwe`, `currency`) : jamais recalculés localement ; toute mutation invalide les listes et refetch la liste active en arrière-plan.
+Totaux de liste (`totalOwedToMe`, `totalIOwe`, `currency`) : toutes les dettes ouvertes, quel que soit le filtre ; autres devises converties par l'API (`converted`), sauf sans cours connu (`otherCurrenciesCount`), le tout dit par `ConvertedTotalNote`. Jamais recalculés localement ; toute mutation invalide les listes et refetch la liste active en arrière-plan.
 
 ## Règles (front)
 

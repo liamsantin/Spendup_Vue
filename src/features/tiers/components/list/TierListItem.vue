@@ -320,6 +320,7 @@ const tap = useRowTap(
     gap: 4px;
     min-width: 0;
     max-width: 100%;
+    min-height: 24px;
     color: inherit;
     text-decoration: none;
 }

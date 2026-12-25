@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n';
 import { AlertTriangleIcon, CircleCheckIcon, InfoCircleIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import PeriodUnlockModal from '@/features/accounts/components/modals/PeriodUnlockModal.vue';
 import { usePeriodUnlock } from '@/features/accounts/composables/usePeriodUnlock';
@@ -157,9 +158,7 @@ async function onCommit() {
     <AppModalBase v-model="open" :title="t('importsPage.commit.title')" :subtitle="item.fileName" :max-width="560" :height="700">
         <AppAlert v-if="localError" type="error" class="mb-4" closable @dismiss="localError = null">{{ localError }}</AppAlert>
 
-        <div v-if="store.previewLoading && !preview" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.previewLoading && !preview" />
 
         <div v-else-if="preview" class="import-commit">
             <div class="su-fig import-commit__hero">

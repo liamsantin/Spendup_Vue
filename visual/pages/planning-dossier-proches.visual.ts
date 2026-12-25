@@ -51,20 +51,6 @@ async function snapModal(page: Page, dialog: Locator, name: string): Promise<voi
 
 /* ── fin des aides communes ── */
 
-/**
- * À 320 px, la carte d'un proche est plus large que l'écran (`.su-page` en overflow-x: hidden ; signalé) : ses boutons
- * Modifier et Retirer sont hors de l'écran et `locator.click()` fait défiler la page à l'horizontale pour les atteindre,
- * ce qu'un doigt ne peut pas faire. Une fois la fenêtre ouverte (elle n'est pas attachée au bouton), la page est ramenée
- * à gauche : derrière la fenêtre, on voit la page telle qu'elle s'affiche.
- */
-async function unshift(page: Page): Promise<void> {
-    await page.evaluate(() => {
-        for (const el of Array.from(document.querySelectorAll('*'))) {
-            if (el.scrollLeft && getComputedStyle(el).overflowX === 'hidden') el.scrollLeft = 0;
-        }
-    });
-}
-
 /** Capture d'un aperçu d'impression (calque plein écran qui défile), puis le referme. */
 async function snapPrint(page: Page, label: string, name: string): Promise<void> {
     const overlay = page.getByRole('dialog', { name: label });
@@ -176,7 +162,6 @@ test.describe('Planning — dossier pour mes proches', () => {
         await main.getByRole('button', { name: 'Modifier les réglages de Marc' }).click();
         const settings = page.getByRole('dialog', { name: 'Réglages du proche' });
         await expect(settings).toBeVisible();
-        await unshift(page);
         await snapModal(page, settings, 'dossier--reglages-proche');
         await settings.getByRole('button', { name: 'Fermer' }).click();
         await expect(settings).toBeHidden();
@@ -184,7 +169,6 @@ test.describe('Planning — dossier pour mes proches', () => {
         await main.getByRole('button', { name: 'Retirer Marc' }).click();
         const revoke = page.getByRole('dialog', { name: 'Retirer ce proche ?' });
         await expect(revoke).toBeVisible();
-        await unshift(page);
         await snap(page, 'dossier--retrait-proche');
         await revoke.getByRole('button', { name: 'Annuler' }).click();
         await expect(revoke).toBeHidden();

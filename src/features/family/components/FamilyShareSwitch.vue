@@ -39,6 +39,11 @@ const id = useId();
     border-radius: 8px;
 }
 
+/* l'interrupteur garde sa largeur : c'est le texte qui va à la ligne */
+.family-share-switch > :first-child {
+    flex: none;
+}
+
 .family-share-switch__label {
     font-weight: 600;
     font-size: 14px;

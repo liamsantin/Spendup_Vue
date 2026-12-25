@@ -380,12 +380,11 @@ export function exchangeToFormFields(transaction: Pick<Transaction, 'exchange'>)
 }
 
 export function transactionToFormFields(transaction: Transaction): TransactionFormFields | null {
-    if (transaction.amount == null) return null;
-    const accountPublicId = sourceAccountPublicId(transaction);
-    if (!accountPublicId) return null;
+    if (transaction.amount == null || !transaction.movements.length) return null;
     return {
         type: transaction.type,
-        accountPublicId,
+        // vide : transfert réduit à sa jambe créditée. La modification n'envoie pas le compte.
+        accountPublicId: sourceAccountPublicId(transaction) ?? '',
         counterpartyAccountPublicId: targetAccountPublicId(transaction) ?? '',
         label: transaction.label,
         amount: transaction.amount.toFixed(2),

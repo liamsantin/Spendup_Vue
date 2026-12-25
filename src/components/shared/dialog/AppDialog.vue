@@ -6,7 +6,7 @@
  * Usages : docs/components/composants-maison.md.
  */
 import '@/scss/components/dialog.css';
-import { defineComponent, h, mergeProps, nextTick, ref, watch } from 'vue';
+import { defineComponent, h, mergeProps, ref } from 'vue';
 import AppOverlay from '@/components/shared/overlay/AppOverlay.vue';
 import { OVERLAY_KEYS } from '@/components/shared/overlay/overlayProps';
 import { useScopeId } from '@/components/shared/overlay/overlayTools';
@@ -36,11 +36,6 @@ export default defineComponent({
         function onAfterLeave(): void {
             emit('afterLeave');
         }
-        watch(isActive, async (val) => {
-            if (val) return;
-            await nextTick();
-            overlay.value?.activatorEl?.focus({ preventScroll: true });
-        });
 
         expose(forwardRefs({}, overlay));
         provideSubDefaults();

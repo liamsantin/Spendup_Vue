@@ -1,8 +1,50 @@
 import { describe, expect, it } from 'vitest';
-import { convertAmount, findRate, formatRate, obtainedRate, proposedReceived, roundCents } from '@/features/exchange-rates/convert';
+import {
+    amountIn,
+    convertAmount,
+    convertedTotal,
+    findRate,
+    formatRate,
+    obtainedRate,
+    proposedReceived,
+    roundCents
+} from '@/features/exchange-rates/convert';
 import type { ExchangeRate } from '@/features/exchange-rates/types';
 
 const eur: ExchangeRate = { currency: 'EUR', rate: 0.9281, rateDate: '2026-12-18', source: 'ecb' };
+
+describe('total de soldes', () => {
+    const rates = [
+        { currency: 'EUR', rate: 0.9277, rateDate: '2026-12-23', source: 'ecb' as const },
+        { currency: 'GBP', rate: 1.1077940843, rateDate: '2026-12-23', source: 'ecb' as const }
+    ];
+
+    it('convertit chaque solde puis additionne, et dit quels cours ont servi', () => {
+        const rows = [
+            { amount: 100, currency: 'CHF' },
+            { amount: 10.05, currency: 'EUR' },
+            { amount: 10.05, currency: 'EUR' }
+        ];
+        // deux fois 9.323385, arrondi à 9.32 : 18.64, et non 18.64677 arrondi à 18.65
+        expect(convertedTotal('CHF', rows, rates)).toEqual({ total: 118.64, rates: [rates[0]], missing: [] });
+        expect(amountIn('CHF', rows[1], rates)).toBe(9.32);
+    });
+
+    it('laisse hors du total une devise sans cours connu, et la rend à part', () => {
+        const rows = [
+            { amount: 100, currency: 'CHF' },
+            { amount: 10, currency: 'USD' },
+            { amount: 5.5, currency: 'USD' }
+        ];
+        expect(convertedTotal('CHF', rows, rates)).toEqual({ total: 100, rates: [], missing: [{ currency: 'USD', amount: 15.5 }] });
+        expect(amountIn('CHF', rows[1], rates)).toBeNull();
+    });
+
+    it('tombe au centime sur un gros solde', () => {
+        // 0.9277 / 0.83743 × 1 234 567.89, calculé sans arrondi intermédiaire
+        expect(amountIn('CHF', { amount: 1_234_567.89, currency: 'GBP' }, rates)).toBe(1_367_647.01);
+    });
+});
 
 describe('cours de change', () => {
     it('arrondit au centime, la moitié s’éloignant de zéro', () => {

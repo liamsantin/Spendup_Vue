@@ -877,7 +877,6 @@ function setModalOpen(value: boolean) {
     <BenchCase id="app-select--creation-budget" :width="272" :value="out('app-select--creation-budget')">
         <div class="su-field">
             <label class="su-field__label" for="listes-budget-category">{{ t('budgetsPage.form.fields.category') }}</label>
-            <!-- BudgetForm : `create-named-label` sans paramètre `name` (le libellé n'a plus de « {name} ») -->
             <AppSelect
                 id="listes-budget-category"
                 v-model="m['app-select--creation-budget']"
@@ -886,7 +885,7 @@ function setModalOpen(value: boolean) {
                 searchable
                 hide-details="auto"
                 :create-label="t('budgetsPage.form.createCategory')"
-                :create-named-label="t('budgetsPage.form.createCategoryNamed')"
+                :create-named-label="t('budgetsPage.form.createCategoryNamed', { name: '{name}' })"
                 @update:model-value="note('app-select--creation-budget', 'update:modelValue', $event)"
                 @create="note('app-select--creation-budget', 'create', $event)"
             />

@@ -616,7 +616,7 @@ function openPaymentMethodCreate(name: string) {
         <div v-if="showClassification" class="recurring-form__row">
             <label :for="`${fieldId}-tier`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.tier') }}</label>
             <div class="recurring-form__field">
-                <TierPicker :id="`${fieldId}-tier`" v-model="form.tierPublicId" />
+                <TierPicker :id="`${fieldId}-tier`" v-model="form.tierPublicId" :label="t('recurrencesPage.form.fields.tier')" />
             </div>
         </div>
         <div v-if="showClassification" class="recurring-form__row">
@@ -675,9 +675,19 @@ function openPaymentMethodCreate(name: string) {
 
 .recurring-form__price {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto;
     gap: 8px;
     align-items: center;
+}
+
+@media (max-width: 479px) {
+    .recurring-form__price {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .recurring-form__price > :first-child {
+        grid-column: 1 / -1;
+    }
 }
 
 /* Formulaire de fenêtre modale (maquette 04) : libellé à gauche sur 170 px | champ carré. */

@@ -21,16 +21,16 @@
 
 ## Auth
 
-| Route                             | Notes                         |
-| --------------------------------- | ----------------------------- |
-| `/auth/login`                     | + notice sessionStorage       |
-| `/auth/register`                  | → confirm-email               |
-| `/auth/forgot-password`           | `?token=` / `#token=` → reset |
-| `/auth/reset-password`            | alias forgot                  |
-| `/auth/two-step`                  | 2FA challenge                 |
-| `/auth/confirm-email`             |                               |
-| `/auth/confirm-email-change`      |                               |
-| `/auth/404` · `/auth/maintenance` |                               |
+| Route                             | Notes                                                                       |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| `/auth/login`                     | + notice sessionStorage                                                     |
+| `/auth/register`                  | → confirm-email                                                             |
+| `/auth/forgot-password`           | `?token=` / `#token=` → reset ; « J’ai déjà reçu un code » → saisie du code |
+| `/auth/reset-password`            | alias forgot                                                                |
+| `/auth/two-step`                  | 2FA challenge                                                               |
+| `/auth/confirm-email`             |                                                                             |
+| `/auth/confirm-email-change`      |                                                                             |
+| `/auth/404` · `/auth/maintenance` |                                                                             |
 
 ## Application (`FullLayout`, `requiresAuth`)
 
@@ -71,4 +71,4 @@
 | `/app/patrimoine/dettes/amis/:publicId?`       | shared-debts (onglet Entre amis)               |
 | `/app/applications`                            | redirect → `/app/parametres/compte`            |
 
-Catch-all → `Error`.
+Adresse inconnue sous `/app` → `AppNotFoundPage` (menu gardé). Catch-all → `Error`.

@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, settle, snap, snapScrolled, test } from '../support/bench';
+import { expect, openDemo, settle, snap, snapScrolled, test, untilStill } from '../support/bench';
 
 /**
  * Patrimoine › Immobilier (`/demo/patrimoine/immobilier/:publicId?`) : liste (actifs, cédés), formulaire d’un bien,
@@ -57,33 +57,23 @@ async function pageAtTop(page: Page): Promise<void> {
     await page.mouse.move(0, 0);
 }
 
-/** Corps de modale qui contient le champ (défilement perfect-scrollbar). */
-function scrollBody(trigger: Locator): Locator {
-    return trigger.locator('xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " app-modal-base__body ")][1]');
-}
-
 /**
  * Un champ hors de la zone visible de la modale (320 px) : le défilement fait par le clic varie d’un passage à
- * l’autre. On l’amène d’abord au milieu de la zone visible ; un champ déjà visible ne bouge pas. Renvoie la position
- * de défilement du corps, que l’ouverture de la liste peut changer (voir `snapList`).
+ * l’autre. On l’amène d’abord au milieu de la zone visible ; un champ déjà visible ne bouge pas.
  */
-async function revealField(trigger: Locator): Promise<number> {
-    return trigger.evaluate((el) => {
+async function revealField(trigger: Locator): Promise<void> {
+    await trigger.evaluate((el) => {
         const body = el.closest('.app-modal-base__body');
-        if (!body) return 0;
+        if (!body) return;
         const field = el.getBoundingClientRect();
         const view = body.getBoundingClientRect();
         if (field.top < view.top || field.bottom > view.bottom) el.scrollIntoView({ block: 'center' });
         // position entière : un défilement fractionnaire décale d’un pixel la bordure du champ
         body.scrollTop = Math.round(body.scrollTop);
-        return body.scrollTop;
     });
 }
 
-/**
- * Un menu est replacé après le chargement de ses options, parfois jamais : un événement resize lui fait
- * recalculer sa place, puis on attend que sa boîte reste immobile pendant dix images.
- */
+/** Un menu est replacé quand ses options arrivent : on attend que sa boîte reste immobile pendant dix images. */
 async function overlayAtRest(list: Locator): Promise<void> {
     // Pendant la transition d’ouverture (échelle), la surcouche retire la transformation par calcul (`nullifyTransforms`) :
     // un activateur à x,5 px (filtre des baux à 1280 px, 819,5) donne alors 819 ou 820 selon l’instant (mesuré : 2
@@ -96,7 +86,6 @@ async function overlayAtRest(list: Locator): Promise<void> {
                 .map((animation) => animation.finished.catch(() => undefined))
         )
     );
-    await list.evaluate(() => window.dispatchEvent(new Event('resize')));
     const steady = () =>
         list.evaluate(
             (el) =>
@@ -117,19 +106,14 @@ async function overlayAtRest(list: Locator): Promise<void> {
 
 /** Ouvre une liste déroulante, la capture, puis la referme par Échap. */
 async function snapList(page: Page, trigger: Locator, label: string, name: string, ready?: Locator): Promise<void> {
-    const top = await revealField(trigger);
+    // Modale finie d'ouvrir : le défilement se calcule sur sa taille finale, pas pendant son animation d'ouverture.
+    await settle(page);
+    await untilStill(trigger);
+    await revealField(trigger);
     await trigger.click();
     const list = page.getByRole('listbox', { name: label, exact: true });
     await expect(list).toBeVisible();
     if (ready) await expect(ready).toBeVisible();
-    // À 320 px, AppSelect fait défiler l’option choisie en vue (`scrollIntoView`) avant que la liste soit placée :
-    // selon le moment, le corps de la modale défile aussi (voir le rapport). On lui rend sa position d’avant le clic.
-    const body = scrollBody(trigger);
-    if ((await body.count()) > 0) {
-        await body.evaluate((el, value) => {
-            el.scrollTop = value;
-        }, top);
-    }
     await overlayAtRest(list);
     // la souris resterait sur le champ, survolé ou non selon la place prise par la liste
     await page.mouse.move(0, 0);
@@ -146,7 +130,7 @@ async function snapField(page: Page, dialog: Locator, label: string, name: strin
 /** Liste des tiers d’un formulaire (`TierPicker`, bouton) : attend les tiers, chargés à l’ouverture. */
 async function snapTier(page: Page, dialog: Locator, label: string, name: string): Promise<void> {
     const ready = page.getByRole('listbox', { name: label, exact: true }).getByRole('option', { name: /^Régie du Lac/ });
-    await snapList(page, dialog.getByRole('button', { name: label, exact: true }), label, name, ready);
+    await snapList(page, dialog.getByRole('button', { name: new RegExp(`^${label}, `) }), label, name, ready);
 }
 
 /** Ouvre le calendrier d’un champ date (clic), le capture, puis le referme par Échap. */
@@ -362,7 +346,6 @@ test.describe('Patrimoine — immobilier : documents et baux remplis', () => {
         await expect(main.getByRole('button', { name: 'Ouvrir Plan du 3e étage' })).toBeVisible();
         await snap(page, 'immobilier--fiche--documents-remplis');
 
-        // les lignes de ce tableau n’ont pas de nom accessible : repérées par leur bouton d’ouverture
         await main
             .getByRole('row')
             .filter({ has: page.getByRole('button', { name: 'Ouvrir Acte de vente', exact: true }) })
@@ -395,7 +378,7 @@ test.describe('Patrimoine — immobilier : documents et baux remplis', () => {
         await expect(menu).toBeHidden();
         const edit = page.getByRole('dialog', { name: 'Modifier le bail' });
         // locataire : nom du tiers, chargé à l’ouverture
-        await expect(edit.getByRole('button', { name: 'Locataire', exact: true })).toContainText('Croix-Rouge vaudoise');
+        await expect(edit.getByRole('button', { name: /^Locataire, / })).toContainText('Croix-Rouge vaudoise');
         await snapScrolled(page, 'immobilier--modale-bail-modification', { container: modalBody(edit) });
         await snapField(page, edit, 'Statut', 'immobilier--modale-bail-modification--liste-statut');
         await closeDialog(edit);

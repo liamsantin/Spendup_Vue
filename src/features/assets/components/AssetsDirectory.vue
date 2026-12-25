@@ -10,6 +10,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { assetDetailPath } from '@/features/assets/paths';
 import { filterDirectoryAssets, isAssetType, parseAssetStateFilter } from '@/features/assets/format';
@@ -179,9 +180,7 @@ async function confirmDelete() {
             {{ localError || store.error }}
         </AppAlert>
 
-        <div v-if="store.loading && !store.items.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loading && !store.items.length" />
         <div
             v-else-if="!visibleItems.length"
             :key="`empty-${searchRevealKey}`"

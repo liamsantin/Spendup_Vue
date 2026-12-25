@@ -10,6 +10,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { entityAttachmentSource } from '@/features/attachments/api';
 import EntityAttachmentsPanel from '@/features/attachments/components/EntityAttachmentsPanel.vue';
 import { calendarApi } from '@/features/calendar/api';
@@ -334,9 +335,7 @@ function onScope(scope: CalendarEventScope) {
             />
             <p v-if="naturalMiss" class="cal-modal__natural-hint">{{ t('calendarPage.natural.miss') }}</p>
         </div>
-        <div v-if="loading" class="cal-modal__loading" aria-busy="true">
-            <span class="su-spin" aria-hidden="true" />
-        </div>
+        <AppLoading v-if="loading" class="cal-modal__loading" bare />
         <fieldset v-else-if="!isEdit || event" class="cal-modal__fields" :disabled="!canEdit">
             <CalendarEventForm :form="form" :is-edit="isEdit" :calendar-items="canEdit ? calendarItems : []" :field-errors="fieldErrors" />
         </fieldset>

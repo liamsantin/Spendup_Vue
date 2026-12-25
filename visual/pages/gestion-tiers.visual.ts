@@ -116,14 +116,14 @@ test.describe('Gestion — tiers', () => {
         await rowAction(page, /^Swisscom /, 'Swisscom', 'Modifier', 'tiers--menu-ligne');
         const edit = page.getByRole('dialog', { name: 'Modifier le tiers' });
         await snapDetails(page, edit, 'tiers--modale-modification');
-        const tabs = edit.getByRole('navigation', { name: 'Modifier le tiers' });
-        await tabs.getByRole('button', { name: 'Banque', exact: true }).click();
+        const tabs = edit.getByRole('tablist', { name: 'Modifier le tiers' });
+        await tabs.getByRole('tab', { name: 'Banque', exact: true }).click();
         await expect(edit.getByText('Ce tiers est une banque')).toBeVisible();
         await snap(page, 'tiers--modale-modification--banque');
-        await tabs.getByRole('button', { name: /^Alias/ }).click();
+        await tabs.getByRole('tab', { name: /^Alias/ }).click();
         await expect(edit.getByText('Aucun alias.', { exact: false })).toBeVisible();
         await snap(page, 'tiers--modale-modification--alias');
-        await tabs.getByRole('button', { name: 'Détails', exact: true }).click();
+        await tabs.getByRole('tab', { name: 'Détails', exact: true }).click();
         await closeDialog(edit);
 
         await rowAction(page, /^Swisscom /, 'Swisscom', 'Supprimer');
@@ -137,8 +137,8 @@ test.describe('Gestion — tiers', () => {
         await openList(page);
         await rowAction(page, /^Swisscom /, 'Swisscom', 'Modifier');
         const edit = page.getByRole('dialog', { name: 'Modifier le tiers' });
-        const tabs = edit.getByRole('navigation', { name: 'Modifier le tiers' });
-        await tabs.getByRole('button', { name: /^Alias/ }).click();
+        const tabs = edit.getByRole('tablist', { name: 'Modifier le tiers' });
+        await tabs.getByRole('tab', { name: /^Alias/ }).click();
         await expect(edit.getByText('Aucun alias.', { exact: false })).toBeVisible();
 
         const match = edit.getByRole('combobox', { name: 'Correspondance', exact: true });
@@ -167,7 +167,7 @@ test.describe('Gestion — tiers', () => {
         await snap(page, 'tiers--modale-modification--alias--suppression');
         await closeDialog(confirm);
 
-        await tabs.getByRole('button', { name: 'Détails', exact: true }).click();
+        await tabs.getByRole('tab', { name: 'Détails', exact: true }).click();
         await closeDialog(edit);
     });
 

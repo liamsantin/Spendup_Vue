@@ -9,6 +9,7 @@ import AppWindow from '@/components/shared/window/AppWindow.vue';
 import AppWindowItem from '@/components/shared/window/AppWindowItem.vue';
 import { computed, ref, watch } from 'vue';
 import type { AppBaseTabsItem, AppBaseTabsPreset } from '../tabs/AppBaseTabs.vue';
+import { useTabBar } from '../tabs/useTabBar';
 import AppModalBase from './AppModalBase.vue';
 
 const props = withDefaults(
@@ -85,6 +86,7 @@ const currentTab = computed({
         emit('update:tab', value);
     }
 });
+const { tabAttrs, panelAttrs } = useTabBar(() => props.tabs, currentTab);
 </script>
 
 <template>
@@ -107,16 +109,16 @@ const currentTab = computed({
 
         <template #toolbar>
             <div class="app-modal-tabs__toolbar">
-                <nav class="app-modal-tabs__nav" :aria-label="title">
+                <div class="app-modal-tabs__nav" role="tablist" :aria-label="title">
                     <button
                         v-for="item in tabs"
                         :key="item.value"
+                        v-bind="tabAttrs(item.value)"
                         type="button"
                         class="app-modal-tabs__tab"
                         :class="{ 'is-active': currentTab === item.value }"
                         :disabled="item.disabled"
                         :title="item.title"
-                        :aria-current="currentTab === item.value ? 'page' : undefined"
                         @click="currentTab = item.value"
                     >
                         <component :is="item.icon" v-if="item.icon" :size="16" stroke-width="1.6" />
@@ -125,7 +127,7 @@ const currentTab = computed({
                         </span>
                         <span v-if="item.chip" class="app-modal-tabs__chip">{{ item.chip }}</span>
                     </button>
-                </nav>
+                </div>
             </div>
         </template>
 
@@ -133,7 +135,13 @@ const currentTab = computed({
             <slot :active-tab="currentTab" />
 
             <AppWindow v-model="currentTab" class="app-modal-tabs__window">
-                <AppWindowItem v-for="item in tabs" :key="item.value" :value="item.value" class="app-modal-tabs__item">
+                <AppWindowItem
+                    v-for="item in tabs"
+                    :key="item.value"
+                    v-bind="panelAttrs(item.value)"
+                    :value="item.value"
+                    class="app-modal-tabs__item"
+                >
                     <slot :name="`panel-${item.value}`" :tab="item" :active-tab="currentTab" />
                 </AppWindowItem>
             </AppWindow>
@@ -263,7 +271,7 @@ const currentTab = computed({
     height: 18px;
     padding: 0 5px;
     border-radius: 9px;
-    background: var(--blue);
+    background: var(--blue-btn);
     color: #fff;
     font-size: 11px;
     font-weight: 700;

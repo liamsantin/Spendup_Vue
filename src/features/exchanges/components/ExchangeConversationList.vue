@@ -6,6 +6,7 @@ import { SearchIcon } from 'vue-tabler-icons';
 import ExchangeConversationRow from '@/features/exchanges/components/ExchangeConversationRow.vue';
 import { sortExchangeContacts, type ExchangeContact } from '@/features/exchanges/contacts';
 import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const props = defineProps<{ contacts: ExchangeContact[]; selectedId: string | null; loading?: boolean }>();
 const { t, locale } = useI18n();
@@ -26,7 +27,7 @@ const visible = computed(() => {
             <input v-model="query" type="search" :placeholder="t('exchanges.chat.search')" :aria-label="t('exchanges.chat.search')" />
         </label>
         <div class="conv-list__items">
-            <div v-if="loading && !contacts.length" class="conv-list__state"><span class="su-spin" /></div>
+            <AppLoading v-if="loading && !contacts.length" class="conv-list__state" bare />
             <p v-else-if="!contacts.length" class="conv-list__state">{{ t('exchanges.send.noRecipient') }}</p>
             <p v-else-if="!visible.length" class="conv-list__state">{{ t('exchanges.chat.noMatch') }}</p>
             <ExchangeConversationRow

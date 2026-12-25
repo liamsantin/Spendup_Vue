@@ -576,7 +576,7 @@ function toggle(value: ExchangeAck) {
 
 .bubble__facts {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: fit-content(60%) 1fr;
     gap: 2px 12px;
     margin: 0;
     font-size: 0.85rem;
@@ -648,9 +648,17 @@ function toggle(value: ExchangeAck) {
 }
 
 .bubble__params summary {
+    padding-block: 3px;
     cursor: pointer;
     font-size: 0.8rem;
     color: var(--gray);
+}
+
+a.bubble__hint {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 24px;
 }
 
 .bubble__note {
@@ -670,6 +678,14 @@ function toggle(value: ExchangeAck) {
     flex-wrap: wrap;
     gap: 6px;
     padding: 2px 2px 0;
+}
+
+/* « Choisir le compte et accepter » tient dans une bulle étroite */
+.bubble__actions .su-btn {
+    max-width: 100%;
+    height: auto;
+    line-height: 1.2;
+    white-space: normal;
 }
 
 .bubble-row--sent .bubble__actions .su-btn {

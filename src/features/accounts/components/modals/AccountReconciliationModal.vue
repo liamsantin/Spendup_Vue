@@ -11,6 +11,7 @@ import { vAnnounce } from '@/app/a11y/announcer';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppCheckbox from '@/components/shared/checkbox/AppCheckbox.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { usePeriodText } from '@/features/accounts/composables/usePeriodText';
 import { useReconciliation } from '@/features/accounts/composables/useReconciliation';
 import { formatAccountBalance, formatYmd, SWISS_MINUS, withAmountSign } from '@/features/accounts/format';
@@ -130,7 +131,7 @@ watch(
 
         <AppAlert v-if="error" type="error" class="mb-4" closable @dismiss="error = null">{{ error }}</AppAlert>
 
-        <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading" />
 
         <template v-else-if="summary">
             <div class="reconciliation-balances">

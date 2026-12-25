@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { benchOutput, benchStage, expect, openBench, scrollLikeApp, test } from '../support/bench';
+import { benchOutput, benchStage, expect, openBench, scrollLikeApp, test, settle } from '../support/bench';
 
 /**
  * Caractérisation du comportement des choix et des dates (AppCheckboxField, AppCheckbox, AppSwitch, AppRadioButton,
@@ -170,15 +170,14 @@ test.describe('Cases à cocher (AppCheckboxField, AppCheckbox)', () => {
         const id = 'app-checkbox--indetermine';
         const stage = benchStage(page, id);
         const all = stage.getByRole('checkbox', { name: 'Tout cocher' });
-        // Constat : l'état mixte passe par aria-checked (la propriété DOM `indeterminate` reste fausse) ; le champ
-        // recopie alors le libellé dans aria-label.
+        // État mixte : la propriété `indeterminate` du navigateur et aria-checked disent la même chose.
         await expect(all).toHaveAttribute('aria-checked', 'mixed');
         await expect(all).toHaveAttribute('aria-label', 'Tout cocher');
-        expect(await all.evaluate((el) => (el as HTMLInputElement).indeterminate)).toBe(false);
-        await expect(all).not.toBeChecked();
+        await expect(all).toHaveJSProperty('indeterminate', true);
 
         await all.click();
         await expect(all).toBeChecked();
+        await expect(all).toHaveJSProperty('indeterminate', false);
         await expect(all).not.toHaveAttribute('aria-checked', /.*/);
         for (const name of ['Swisscom inOne mobile', 'Helsana assurance maladie', 'Netflix Standard']) {
             await expect(stage.getByRole('checkbox', { name })).toBeChecked();
@@ -194,6 +193,7 @@ test.describe('Cases à cocher (AppCheckboxField, AppCheckbox)', () => {
         // Une ligne cochée : « Tout cocher » redevient indéterminé ; toutes : coché.
         await stage.getByRole('checkbox', { name: 'Netflix Standard' }).click();
         await expect(all).toHaveAttribute('aria-checked', 'mixed');
+        await expect(all).toHaveJSProperty('indeterminate', true);
         await stage.getByRole('checkbox', { name: 'Swisscom inOne mobile' }).click();
         await stage.getByRole('checkbox', { name: 'Helsana assurance maladie' }).click();
         await expect(all).toBeChecked();
@@ -214,7 +214,7 @@ test.describe('Cases à cocher (AppCheckboxField, AppCheckbox)', () => {
         }
     });
 
-    test('règle (inscription) : message après coché puis décoché, relié par aria-describedby, sans aria-invalid', async ({ page }) => {
+    test('règle (inscription) : message après coché puis décoché, relié par aria-describedby, aria-invalid', async ({ page }) => {
         const id = 'checkbox--auth-conditions';
         const stage = benchStage(page, id);
         const box = stage.getByRole('checkbox', { name: /^J’accepte les conditions générales/ });
@@ -231,10 +231,10 @@ test.describe('Cases à cocher (AppCheckboxField, AppCheckbox)', () => {
         const describedBy = await box.getAttribute('aria-describedby');
         expect(describedBy).toBeTruthy();
         await expect(page.locator(`[id="${describedBy}"]`)).toHaveText(message);
-        // Constat : aucun aria-invalid sur la case en erreur.
-        await expect(box).not.toHaveAttribute('aria-invalid', /.*/);
+        await expect(box).toHaveAttribute('aria-invalid', 'true');
 
         await box.check();
+        await expect(box).not.toHaveAttribute('aria-invalid', /.*/);
         await expect(stage.getByText(message)).toHaveCount(0);
         await expect(stage.locator(CSS.inputError)).toHaveCount(0);
         expect(await emitted(page, id)).toEqual([
@@ -251,7 +251,7 @@ test.describe('Cases à cocher (AppCheckboxField, AppCheckbox)', () => {
         await expect(stage.getByRole('alert')).toHaveText(message);
         const describedBy = await box.getAttribute('aria-describedby');
         await expect(page.locator(`[id="${describedBy}"]`)).toHaveText(message);
-        await expect(box).not.toHaveAttribute('aria-invalid', /.*/);
+        await expect(box).toHaveAttribute('aria-invalid', 'true');
         await expect(stage.getByRole('link', { name: 'page Protection des données' })).toHaveAttribute('href', '/protection-des-donnees');
 
         // Sans message : la zone des messages existe quand même (alert vide, pas de hide-details).
@@ -273,20 +273,19 @@ test.describe('Cases à cocher (AppCheckboxField, AppCheckbox)', () => {
 });
 
 test.describe('Interrupteurs (AppSwitch)', () => {
-    test('rôle et état : case à cocher native (pas de rôle switch), cochée si actif', async ({ page }) => {
-        const sw = benchStage(page, 'app-switch--ligne-reglage').getByRole('checkbox', { name: 'Afficher les centimes' });
-        // Constat : AppSwitch expose une case à cocher ; aucun rôle « switch » pour les lecteurs d'écran.
-        await expect(benchStage(page, 'app-switch--ligne-reglage').getByRole('switch')).toHaveCount(0);
+    test('rôle et état : case à cocher native, annoncée comme interrupteur (rôle switch), cochée si actif', async ({ page }) => {
+        const sw = benchStage(page, 'app-switch--ligne-reglage').getByRole('switch', { name: 'Afficher les centimes' });
+        await expect(benchStage(page, 'app-switch--ligne-reglage').getByRole('checkbox')).toHaveCount(0);
         await expect(sw).toHaveAttribute('type', 'checkbox');
         await expect(sw).toBeChecked();
         await expect(sw).toHaveAttribute('id', 'banc-pref-centimes');
-        await expect(benchStage(page, 'app-switch--ligne-reglage-inactif').getByRole('checkbox')).not.toBeChecked();
+        await expect(benchStage(page, 'app-switch--ligne-reglage-inactif').getByRole('switch')).not.toBeChecked();
     });
 
     test('clavier : Espace bascule, Entrée ne fait rien ; clic sur le libellé externe (for=) bascule', async ({ page }) => {
         const id = 'app-switch--ligne-reglage';
         const stage = benchStage(page, id);
-        const sw = stage.getByRole('checkbox');
+        const sw = stage.getByRole('switch');
         await sw.focus();
         await page.keyboard.press('Space');
         await expect(sw).not.toBeChecked();
@@ -303,10 +302,10 @@ test.describe('Interrupteurs (AppSwitch)', () => {
     test('libellé interne (prop label) et sans libellé (aria-label, title)', async ({ page }) => {
         const labelled = benchStage(page, 'app-switch--libelle');
         await labelled.getByText('Proposer ce modèle à l’import').click();
-        await expect(labelled.getByRole('checkbox', { name: 'Proposer ce modèle à l’import' })).not.toBeChecked();
+        await expect(labelled.getByRole('switch', { name: 'Proposer ce modèle à l’import' })).not.toBeChecked();
         expect(await emitted(page, 'app-switch--libelle')).toEqual([['update:modelValue', false]]);
 
-        const bare = benchStage(page, 'app-switch--sans-libelle').getByRole('checkbox', { name: 'Actif' });
+        const bare = benchStage(page, 'app-switch--sans-libelle').getByRole('switch', { name: 'Actif' });
         await expect(bare).toHaveAttribute('aria-label', 'Actif');
         await expect(bare).toHaveAttribute('title', 'Actif');
         await bare.click();
@@ -316,7 +315,7 @@ test.describe('Interrupteurs (AppSwitch)', () => {
 
     test('focus visible au clavier, désactivé sans effet', async ({ page }) => {
         const stage = benchStage(page, 'app-switch--modale');
-        const sw = stage.getByRole('checkbox', { name: 'Actif' });
+        const sw = stage.getByRole('switch', { name: 'Actif' });
         await sw.focus();
         await page.keyboard.press('Shift+Tab');
         await page.keyboard.press('Tab');
@@ -327,7 +326,7 @@ test.describe('Interrupteurs (AppSwitch)', () => {
             ['app-switch--desactive', false],
             ['app-switch--desactive-actif', true]
         ] as const) {
-            const disabled = benchStage(page, id).getByRole('checkbox');
+            const disabled = benchStage(page, id).getByRole('switch');
             await expect(disabled).toBeDisabled();
             await benchStage(page, id).locator('label').click({ force: true });
             if (checked) await expect(disabled).toBeChecked();
@@ -457,24 +456,25 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         await expect(dateField(page, 'app-date-picker--placeholder-personnalise')).toHaveAccessibleName('Date d’opération');
     });
 
-    test('clavier sur le champ : Entrée et Espace n’ouvrent pas ; Flèche bas ouvre, le focus reste dans le champ', async ({ page }) => {
+    test('clavier sur le champ : Entrée et Espace ouvrent et ferment ; Flèche bas ouvre et entre dans le calendrier', async ({ page }) => {
         const field = dateField(page, 'app-date-picker--libelle');
         await showCase(page, 'app-date-picker--libelle');
         await field.focus();
         for (const key of ['Enter', 'Space']) {
             await page.keyboard.press(key);
+            await expect(field, key).toHaveAttribute('aria-expanded', 'true');
+            await expect(openOverlay(page).locator('.app-calendar'), key).toBeVisible();
+            await expect(field, key).toBeFocused();
+            await page.keyboard.press(key);
             await expect(field, key).toHaveAttribute('aria-expanded', 'false');
+            await overlaysClosed(page);
         }
         await page.keyboard.press('ArrowDown');
         await expect(field).toHaveAttribute('aria-expanded', 'true');
-        await expect(openOverlay(page).locator('.app-calendar')).toBeVisible();
-        await expect(field).toBeFocused();
-        // Tab entre ensuite dans le calendrier.
-        await page.keyboard.press('Tab');
         await expect(openOverlay(page).getByRole('button', { name: 'Mois précédent' })).toBeFocused();
     });
 
-    test('fermeture : re-clic sur le champ, Échap, clic à côté ; le focus ne revient pas au champ', async ({ page }) => {
+    test('fermeture : re-clic sur le champ, Échap, clic à côté ; le focus revient au champ', async ({ page }) => {
         const field = dateField(page, 'app-date-picker--libelle');
         await openDatePicker(page, 'app-date-picker--libelle');
         await field.click();
@@ -488,19 +488,18 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         await expect(field).toHaveAttribute('aria-expanded', 'false');
         await expect(field).toBeFocused();
 
-        // Échap, focus dans le calendrier : constat, le focus part sur body (AppMenu le rend à l'enveloppe du champ,
-        // qui n'est pas focalisable).
+        // Échap, focus dans le calendrier : il revient au champ.
         const overlay = await openDatePicker(page, 'app-date-picker--libelle');
         await page.keyboard.press('Tab');
         await expect(overlay.getByRole('button', { name: 'Mois précédent' })).toBeFocused();
         await page.keyboard.press('Escape');
         await overlaysClosed(page);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(field).toBeFocused();
 
         await openDatePicker(page, 'app-date-picker--libelle');
         await clickAside(page);
         await overlaysClosed(page);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(field).toBeFocused();
         expect(await emitted(page, 'app-date-picker--libelle')).toEqual([]);
     });
 
@@ -511,7 +510,7 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         await overlaysClosed(page);
         await expect(dateField(page, id)).toHaveValue('3 déc. 2026');
         expect(await emitted(page, id)).toEqual([['update:modelValue', '2026-12-03']]);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(dateField(page, id)).toBeFocused();
 
         const reopened = await openDatePicker(page, id);
         await expect(reopened.locator(CSS.selectedDay)).toHaveText('3');
@@ -524,9 +523,9 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         ]);
     });
 
-    test('clavier dans le calendrier : Tab parcourt contrôles puis jours, Espace choisit, Entrée ne choisit pas', async ({ page }) => {
+    test('clavier dans le calendrier : Tab parcourt contrôles puis jours, Entrée et Espace choisissent', async ({ page }) => {
         const id = 'app-date-picker--libelle';
-        const overlay = await openDatePicker(page, id);
+        let overlay = await openDatePicker(page, id);
         const order = [
             'Mois précédent',
             'Sélectionner un mois, déc.',
@@ -545,24 +544,27 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         await page.keyboard.press('ArrowRight');
         await page.keyboard.press('ArrowDown');
         await expect(overlay.getByRole('button', { name: 'mercredi, 2 décembre 2026' })).toBeFocused();
-        // Constat : Entrée sur un jour ne le choisit pas (AppMenu, close-on-content-click désactivé, intercepte Entrée).
         await page.keyboard.press('Enter');
-        await expect(activeOverlays(page)).toHaveCount(1);
-        expect(await emitted(page, id)).toEqual([]);
-        await overlay.getByRole('button', { name: 'mercredi, 2 décembre 2026' }).focus();
-        await page.keyboard.press('Space');
         await overlaysClosed(page);
         expect(await emitted(page, id)).toEqual([['update:modelValue', '2026-12-02']]);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(dateField(page, id)).toBeFocused();
+        overlay = await openDatePicker(page, id);
+        await overlay.getByRole('button', { name: 'jeudi, 3 décembre 2026' }).focus();
+        await page.keyboard.press('Space');
+        await overlaysClosed(page);
+        expect(await model(page, id)).toBe('2026-12-03');
+        await expect(dateField(page, id)).toBeFocused();
     });
 
-    test('piège du focus : Tab après le dernier jour ferme le calendrier ; Maj+Tab depuis le champ ouvert y entre', async ({ page }) => {
+    test('Tab après le dernier jour ferme le calendrier et passe au champ suivant ; Maj+Tab depuis le champ ouvert y entre', async ({
+        page
+    }) => {
         const id = 'app-date-picker--libelle';
         let overlay = await openDatePicker(page, id);
         await overlay.getByRole('button', { name: 'jeudi, 31 décembre 2026' }).focus();
         await page.keyboard.press('Tab');
         await overlaysClosed(page);
-        expect(await focusedElement(page)).toBe('body');
+        expect(await focusedElement(page)).toBe('input «  » (app-date-picker--placeholder)');
 
         overlay = await openDatePicker(page, id);
         await expect(dateField(page, id)).toBeFocused();
@@ -653,27 +655,24 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         await expect(field).toHaveAttribute('aria-expanded', 'false');
     });
 
-    test('aria-label, error et error-messages passés à AppDatePicker : posés sur la surcouche, pas sur le champ', async ({ page }) => {
-        // Constat : AppDatePicker n'a pas `inheritAttrs: false` ; les attributs non déclarés vont au AppMenu, puis à
-        // la surcouche (créée à l'ouverture). Le champ garde le nom du placeholder et n'affiche aucune erreur.
+    test('aria-label, error et error-messages passés à AppDatePicker : posés sur le champ, pas sur la surcouche', async ({ page }) => {
         const named = dateField(page, 'app-date-picker--aria-label');
-        await expect(named).toHaveAccessibleName('Sélectionner une date');
-        await expect(named).not.toHaveAttribute('aria-label', /.*/);
+        await expect(named).toHaveAccessibleName('Date de départ');
         await openDatePicker(page, 'app-date-picker--aria-label');
-        await expect(activeOverlays(page)).toHaveAttribute('aria-label', 'Date de départ');
-        await expect(openOverlay(page).getByRole('dialog')).toHaveAccessibleName('Sélectionner une date');
+        await expect(activeOverlays(page)).not.toHaveAttribute('aria-label', /.*/);
+        await expect(openOverlay(page).getByRole('dialog')).toHaveAccessibleName('Date de départ');
         await page.keyboard.press('Escape');
         await expect(activeOverlays(page)).toHaveCount(0);
 
         const stage = benchStage(page, 'app-date-picker--erreur');
-        await expect(stage.locator(CSS.inputError)).toHaveCount(0);
-        await expect(stage.getByText('La date de début est obligatoire.')).toHaveCount(0);
-        await expect(dateField(page, 'app-date-picker--erreur')).not.toHaveAttribute('aria-describedby', /.*/);
+        await expect(stage.locator(CSS.inputError)).toHaveCount(1);
+        await expect(stage.getByText('La date de début est obligatoire.')).toBeVisible();
+        await expect(dateField(page, 'app-date-picker--erreur')).toHaveAccessibleDescription('La date de début est obligatoire.');
         await openDatePicker(page, 'app-date-picker--erreur');
-        await expect(activeOverlays(page)).toHaveAttribute('error-messages', 'La date de début est obligatoire.');
+        await expect(activeOverlays(page)).not.toHaveAttribute('error-messages', /.*/);
     });
 
-    test('@mobile à 320 px : le calendrier (328 px) déborde de l’écran ; au milieu de l’écran, il recouvre le champ', async ({
+    test('@mobile à 320 px : le calendrier tient dans l’écran ; trop haut pour le milieu de l’écran, il y recouvre le champ', async ({
         page
     }, testInfo) => {
         test.skip(testInfo.project.name !== 'behavior-w320', 'Mesures propres à 320 px.');
@@ -683,17 +682,19 @@ test.describe('Sélecteur de date (AppDatePicker) — champ', () => {
         await field.click();
         const picker = openOverlay(page).locator('.app-calendar');
         await expect(picker).toBeVisible();
+        await settle(page);
         const fieldBox = await stage.locator('.kit-field').boundingBox();
         const pickerBox = await picker.boundingBox();
         expect(fieldBox && pickerBox).toBeTruthy();
-        expect(pickerBox!.width).toBe(328);
-        expect(pickerBox!.x + pickerBox!.width).toBeGreaterThan(320);
-        // Défaut connu : le haut du calendrier est au-dessus du bas du champ (le champ est recouvert).
+        // 12 px de marge de chaque côté ; jours, années et mois sans défilement horizontal.
+        expect([pickerBox!.x, pickerBox!.width]).toEqual([12, 296]);
+        const fits = () => picker.evaluate((el) => el.scrollWidth <= el.clientWidth);
+        expect(await fits()).toBe(true);
+        // 464 px de haut : ni le dessus ni le dessous du champ ne suffisent ; la date choisie est rappelée en tête.
         expect(pickerBox!.y).toBeLessThan(fieldBox!.y + fieldBox!.height);
         await openOverlay(page).getByRole('button', { name: 'Sélectionner une année, 2026' }).click();
         await expect(openOverlay(page).locator(CSS.yearView)).toBeVisible();
-        const yearsBox = await picker.boundingBox();
-        expect(yearsBox!.y).toBeLessThan(fieldBox!.y + fieldBox!.height);
+        expect(await fits()).toBe(true);
     });
 });
 
@@ -759,27 +760,27 @@ test.describe('Sélecteur de couleur (AppColorPicker)', () => {
         const panel = page.getByRole('dialog', { name: 'Couleur' });
         await expect(panel).toBeVisible();
         await expect(page.locator(`[id="${controls}"]`).getByRole('dialog', { name: 'Couleur' })).toBeVisible();
-        // Constat : après le clic sur l'icône, le focus est dans le champ hexadécimal (clic dans le KitField).
-        await expect(stage.getByRole('textbox')).toBeFocused();
+        await expect(button).toBeFocused();
         // Tab entre dans le panneau (premier bouton : Fermer).
         await page.keyboard.press('Tab');
         await expect(panel.getByRole('button', { name: 'Fermer' })).toBeFocused();
     });
 
-    test('ouverture au clavier : Entrée, Espace et Flèche bas sur l’icône ; le focus reste sur l’icône', async ({ page }) => {
+    test('ouverture au clavier : Entrée et Espace laissent le focus sur l’icône, Flèche bas entre dans le panneau', async ({ page }) => {
         const stage = await showCase(page, 'app-color-picker--vide');
         const button = stage.getByRole('button', { name: 'Couleur' });
         for (const key of ['Enter', 'Space', 'ArrowDown']) {
             await button.focus();
             await page.keyboard.press(key);
-            await expect(page.getByRole('dialog', { name: 'Couleur' }), key).toBeVisible();
-            await expect(button, key).toBeFocused();
+            const panel = page.getByRole('dialog', { name: 'Couleur' });
+            await expect(panel, key).toBeVisible();
+            await expect(key === 'ArrowDown' ? panel.getByRole('button', { name: 'Fermer' }) : button, key).toBeFocused();
             await page.keyboard.press('Escape');
             await expect(activeOverlays(page)).toHaveCount(0);
         }
     });
 
-    test('fermeture : Échap (focus gardé par le champ), Fermer, Terminé, clic à côté (focus sur body)', async ({ page }) => {
+    test('fermeture : Échap, Fermer, Terminé, clic à côté ; le focus revient à l’icône', async ({ page }) => {
         const stage = await showCase(page, 'app-color-picker--rempli');
         const button = stage.getByRole('button', { name: 'Couleur' });
         const panel = page.getByRole('dialog', { name: 'Couleur' });
@@ -791,9 +792,7 @@ test.describe('Sélecteur de couleur (AppColorPicker)', () => {
             else await panel.getByRole('button', { name: close }).click();
             await overlaysClosed(page);
             await expect(button, close).toHaveAttribute('aria-expanded', 'false');
-            // Après le clic sur l'icône, le focus était dans le champ hexadécimal : Échap l'y laisse ; un bouton du
-            // panneau le perd avec le panneau masqué (constat : aucun retour du focus).
-            expect(await focusedElement(page), close).toBe(close === 'Escape' ? 'input «  » (app-color-picker--rempli)' : 'body');
+            await expect(button, close).toBeFocused();
         }
         expect(await emitted(page, 'app-color-picker--rempli')).toEqual([]);
     });
@@ -861,10 +860,10 @@ test.describe('Sélecteur de couleur (AppColorPicker)', () => {
         await hex.pressSequentially('80');
         await expect.poll(() => model(page, id)).toBe('#0EA5E980');
 
-        // Caractère invalide : filtré du modèle ; constat : le champ l'affiche tant que la valeur filtrée ne change pas.
+        // Caractère invalide : refusé dans le champ comme dans le modèle.
         await hex.fill('');
         await hex.pressSequentially('12g');
-        await expect(hex).toHaveValue('12g');
+        await expect(hex).toHaveValue('12');
         await page.keyboard.press('Tab');
         await expect(hex).toHaveValue('');
         expect(await model(page, id)).toBeNull();
@@ -978,7 +977,7 @@ test.describe('Retour arrière du téléphone (page.goBack)', () => {
         expect(await emitted(page, id)).toEqual([]);
     });
 
-    test('panneau d’AppColorPicker ouvert : fermé, navigation annulée, aucun événement, focus gardé par le champ @mobile', async ({
+    test('panneau d’AppColorPicker ouvert : fermé, navigation annulée, aucun événement, focus gardé par l’icône @mobile', async ({
         page
     }) => {
         await pushBackEntry(page);
@@ -991,7 +990,7 @@ test.describe('Retour arrière du téléphone (page.goBack)', () => {
         await overlaysClosed(page);
         await expect(page).toHaveURL(BENCH_URL);
         await expect(button).toHaveAttribute('aria-expanded', 'false');
-        await expect(stage.getByRole('textbox')).toBeFocused();
+        await expect(button).toBeFocused();
         expect(await emitted(page, id)).toEqual([]);
     });
 
@@ -1023,12 +1022,12 @@ test.describe('Retour arrière du téléphone (page.goBack)', () => {
         page
     }) => {
         await pushBackEntry(page);
-        const { dialog, button, hex } = await openModalPalette(page);
+        const { dialog, button } = await openModalPalette(page);
         await page.goBack();
         await onlyModalLeft(page);
         await expect(page).toHaveURL(BENCH_URL);
         await expect(button).toHaveAttribute('aria-expanded', 'false');
-        await expect(hex).toBeFocused();
+        await expect(button).toBeFocused();
         await page.goBack();
         await expect(page).toHaveURL(BENCH_URL);
         await expect(dialog).toBeVisible();
@@ -1077,51 +1076,44 @@ test.describe('AppDatePicker dans une vraie modale (AppModalBase, AppDialog)', (
         expect(await emitted(page, ENTRETIEN)).toEqual([['declencheur'], ['modale:after-enter']]);
     });
 
-    test('clic sur le voile : ferme le calendrier seul, focus sur body (hors de la modale) ; second clic : la modale reste', async ({
-        page
-    }) => {
-        const { dialog } = await openModalCalendar(page);
+    test('clic sur le voile : ferme le calendrier seul, focus rendu au champ ; second clic : la modale reste', async ({ page }) => {
+        const { dialog, field } = await openModalCalendar(page);
         await clickAside(page);
         await onlyModalLeft(page);
-        // Constat : le focus quitte la modale (body), le piège du focus ne le ramène pas.
-        expect(await focusedElement(page)).toBe('body');
+        await expect(field).toBeFocused();
         await clickAside(page);
         await expect(dialog).toBeVisible();
         expect(await overlayStack(page)).toEqual(['dialog']);
         expect(await emitted(page, ENTRETIEN)).toEqual([['declencheur'], ['modale:after-enter']]);
     });
 
-    test('piège du focus : Tab après le dernier jour ferme le calendrier, focus sur body ; Tab suivant : page derrière la modale @mobile', async ({
+    test('piège du focus : Tab après le dernier jour ferme le calendrier et passe au champ suivant de la modale @mobile', async ({
         page
     }) => {
-        const { calendar } = await openModalCalendar(page);
+        const { dialog, calendar } = await openModalCalendar(page);
         // Ouvert sur novembre 2026 (date de l'entretien) ; Tab parcourt contrôles puis jours.
         await page.keyboard.press('Tab');
         await expect(calendar.getByRole('button', { name: 'Mois précédent' })).toBeFocused();
         await calendar.getByRole('button', { name: 'lundi, 30 novembre 2026' }).focus();
         await page.keyboard.press('Tab');
         await onlyModalLeft(page);
-        // Constat : le focus sort de la modale (body), comme hors modale.
-        expect(await focusedElement(page)).toBe('body');
-        // Constat : le Tab suivant part dans la page derrière la modale (premier lien du document), la modale
-        // restant ouverte : son piège du focus ne le rattrape pas.
+        await expect(dialog.getByRole('combobox').nth(1)).toBeFocused();
         await page.keyboard.press('Tab');
-        await expect.poll(() => focusedElement(page)).toBe('a « Aller au contenu » (page)');
+        expect(await focusZone(page)).toBe('dialog');
         expect(await overlayStack(page)).toEqual(['dialog']);
     });
 
-    test('Maj+Tab depuis le champ ouvert entre dans le calendrier ; Maj+Tab encore : calendrier fermé, focus sur Enregistrer @mobile', async ({
+    test('Maj+Tab depuis le champ ouvert entre dans le calendrier ; Maj+Tab encore : calendrier fermé, champ précédent @mobile', async ({
         page
     }) => {
-        const { calendar, field } = await openModalCalendar(page, 1);
+        const { dialog, calendar, field } = await openModalCalendar(page, 1);
         await expect(field).toBeFocused();
         await page.keyboard.press('Shift+Tab');
         await expect(calendar.getByRole('button', { name: 'Mois précédent' })).toBeFocused();
         expect(await overlayStack(page)).toEqual(['dialog', 'menu']);
         await page.keyboard.press('Shift+Tab');
         await onlyModalLeft(page);
-        // Le piège de la modale boucle sur son dernier élément (pied), pas sur le champ précédent.
-        await expect(page.getByRole('dialog', { name: 'Nouvel entretien' }).getByRole('button', { name: 'Enregistrer' })).toBeFocused();
+        await expect(dialog.getByRole('combobox').first()).toBeFocused();
     });
 
     test('choix d’un jour : émis, calendrier fermé, la modale reste ouverte ; le second champ prend ce jour pour min @mobile', async ({
@@ -1149,31 +1141,30 @@ test.describe('AppDatePicker dans une vraie modale (AppModalBase, AppDialog)', (
 });
 
 test.describe('AppColorPicker dans une vraie modale (AppModalBase, AppDialog)', () => {
-    test('palette par-dessus la modale ; Échap ne ferme qu’elle (focus gardé par le champ) ; clic dans la modale : palette seule fermée @mobile', async ({
+    test('palette par-dessus la modale ; Échap ne ferme qu’elle (focus gardé par l’icône) ; clic dans la modale : palette seule fermée @mobile', async ({
         page
     }) => {
-        const { dialog, button, hex } = await openModalPalette(page);
+        const { dialog, button } = await openModalPalette(page);
         expect(await overlayStack(page)).toEqual(['dialog', 'menu']);
-        await expect(hex).toBeFocused();
+        await expect(button).toBeFocused();
         await page.keyboard.press('Escape');
         await onlyModalLeft(page);
         await expect(button).toHaveAttribute('aria-expanded', 'false');
-        await expect(hex).toBeFocused();
+        await expect(button).toBeFocused();
 
         await button.click();
         await expect(page.getByRole('dialog', { name: 'Couleur' })).toBeVisible();
         await dialog.getByRole('heading', { name: 'Nouvelle catégorie' }).click();
         await onlyModalLeft(page);
         expect(await focusZone(page)).toBe('dialog');
-        await expect(hex).not.toBeFocused();
         expect(await emitted(page, CATEGORIE)).toEqual([['declencheur'], ['modale:after-enter']]);
     });
 
-    test('clic sur le voile : palette fermée seule, focus sur body (hors de la modale)', async ({ page }) => {
-        const { dialog } = await openModalPalette(page);
+    test('clic sur le voile : palette fermée seule, focus rendu à l’icône', async ({ page }) => {
+        const { dialog, button } = await openModalPalette(page);
         await clickAside(page);
         await onlyModalLeft(page);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(button).toBeFocused();
         await expect(dialog).toBeVisible();
     });
 

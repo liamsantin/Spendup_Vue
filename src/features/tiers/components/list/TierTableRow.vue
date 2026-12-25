@@ -162,6 +162,7 @@ function onDoubleClick(event: MouseEvent) {
 }
 
 .tier-table__link {
+    padding-block: 4px; /* cible de 24 px de haut, ligne inchangée */
     color: inherit;
     text-decoration: none;
 }

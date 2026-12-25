@@ -388,7 +388,7 @@ onBeforeUnmount(() => {
 
 .family-shared__error {
     margin: 0 0 12px;
-    color: var(--danger, #c62828);
+    color: var(--danger);
     font-size: 13px;
 }
 </style>

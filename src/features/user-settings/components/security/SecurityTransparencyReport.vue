@@ -6,15 +6,16 @@
  */
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { useTransparency } from '@/features/user-settings/composables/useTransparency';
 
 const { t } = useI18n();
 
 const transparency = useTransparency();
 
-/** Carré du badge de nature de visite : bleu si une consultation a été ouverte, gris sinon, filet si rien. */
+/** Carré du badge de nature de visite : bleu si des données de comptes ont été vues, gris sinon, filet si rien. */
 function visitKindColor(kind: string): string {
-    if (kind === 'consultation') return 'var(--blue)';
+    if (kind === 'consultation' || kind === 'accounts') return 'var(--blue)';
     if (kind === 'statistics') return 'var(--gray)';
     return 'var(--line)';
 }
@@ -28,9 +29,7 @@ function visitKindColor(kind: string): string {
             {{ transparency.error }}
         </AppAlert>
 
-        <div v-if="transparency.loading && !transparency.report" class="su-loading" data-test="transparency-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="transparency.loading && !transparency.report" data-test="transparency-loading" />
 
         <template v-else-if="transparency.report">
             <!-- En-tête : fenêtre couverte et heure de génération, sur filet 2 px. -->

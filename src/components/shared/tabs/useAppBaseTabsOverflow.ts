@@ -134,11 +134,18 @@ export function useAppBaseTabsOverflow(options: {
         trackRef.value.scrollBy({ left: direction * delta, behavior: 'smooth' });
     }
 
-    /** Amène l’onglet actif dans la zone visible. */
-    function scrollActiveIntoView() {
-        if (!trackRef.value || !isOverflowing.value) return;
-        const active = trackRef.value.querySelector<HTMLElement>('.kit-tab--selected');
-        active?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+    /**
+     * Amène l’onglet actif dans la zone visible ; seule la piste défile, pas la page.
+     * @param behavior `instant` à l'affichage, `smooth` à un changement d'onglet.
+     */
+    function scrollActiveIntoView(behavior: ScrollBehavior) {
+        const track = trackRef.value;
+        const active = track?.querySelector<HTMLElement>('.kit-tab--selected');
+        if (!track || !active || !isOverflowing.value) return;
+        const view = track.getBoundingClientRect();
+        const tab = active.getBoundingClientRect();
+        const left = tab.left < view.left ? tab.left - view.left : Math.max(0, tab.right - view.right);
+        if (left) track.scrollBy({ left, behavior });
     }
 
     /**
@@ -163,16 +170,17 @@ export function useAppBaseTabsOverflow(options: {
 
     /**
      * Recalcule layout après le prochain tick (+ rAF).
-     * @param animatePill Animer le pill et scroller l’actif.
+     * @param animatePill Animer le pill.
+     * @param scroll Défilement jusqu’à l’onglet actif, s’il est hors de la vue.
      */
-    function scheduleLayoutUpdate(animatePill = false) {
+    function scheduleLayoutUpdate(animatePill = false, scroll?: ScrollBehavior) {
         nextTick(() => {
             updateScrollState();
             // 2e frame : après application de --scrollable / flèches.
             requestAnimationFrame(() => {
                 updateScrollState();
                 updatePill(animatePill);
-                if (animatePill) scrollActiveIntoView();
+                if (scroll) scrollActiveIntoView(scroll);
             });
         });
     }
@@ -185,7 +193,7 @@ export function useAppBaseTabsOverflow(options: {
 
     watch(
         () => toValue(options.currentValue),
-        () => scheduleLayoutUpdate(true)
+        () => scheduleLayoutUpdate(true, 'smooth')
     );
     watch(
         () => toValue(options.isPilled),
@@ -216,7 +224,7 @@ export function useAppBaseTabsOverflow(options: {
     });
 
     onMounted(() => {
-        scheduleLayoutUpdate(false);
+        scheduleLayoutUpdate(false, 'instant');
         window.addEventListener('resize', handleWindowResize);
 
         nextTick(() => {

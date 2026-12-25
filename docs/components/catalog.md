@@ -14,6 +14,7 @@
 | Modale métier à onglets   | `AppModalTabs`                                       | `modal-tabs.md`              |
 | Page `/app` multi-onglets | `AppTabsShell`                                       | `patterns/app-tabs-shell.md` |
 | Page `/app` titre + body  | `AppPageShell`                                       | `patterns/app-page-shell.md` |
+| Chargement d’une zone     | `AppLoading`                                         | `composants-maison.md`       |
 | Tout autre composant      | `App<Nom>` (`AppTextField`, `AppButton`, `AppMenu`…) | `composants-maison.md`       |
 
 Pour du nouveau code : `AppCheckbox` et `AppAccordion`. `AppCheckboxField` et `AppExpansionPanels` servent aux écrans qui les

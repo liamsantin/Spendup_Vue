@@ -34,6 +34,7 @@ export const usePersonalLoansStore = defineStore('personal-loans', () => {
         totalLent: state.totalLent,
         totalBorrowed: state.totalBorrowed,
         otherCurrenciesCount: state.otherCurrenciesCount,
+        converted: state.converted,
         totalsCurrency: state.totalsCurrency,
         loading: state.loading,
         acting: state.acting,

@@ -12,7 +12,7 @@ const settle = async () => {
     await new Promise((resolve) => setTimeout(resolve));
 };
 
-function answer(base: string, date: string, rate: number): ExchangeRates {
+function answer(base: string, date = '2026-12-21', rate = 1.08): ExchangeRates {
     return { base, date, rates: [{ currency: 'CHF', rate, rateDate: date, source: 'ecb' }] };
 }
 

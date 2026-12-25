@@ -28,7 +28,7 @@ import {
     type TierNature,
     type TierRole
 } from '@/features/tiers/types';
-import type { TierFormFields } from '@/features/tiers/payload';
+import type { TierFormFields, TierVaultField } from '@/features/tiers/payload';
 import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
 import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
@@ -96,6 +96,12 @@ const panelTitle = computed(() => {
 });
 
 const natureTileClass = computed(() => tierNatureTileClass(props.form.nature));
+
+/** Valeur chiffrée que cet appareil ne lit pas : champ vide, qui dit que la valeur est gardée. */
+function unreadableProps(field: TierVaultField) {
+    if (!props.form.unreadable[field]) return {};
+    return { placeholder: t('vault.unreadable'), hint: t('tiersPage.form.unreadableHint'), persistentHint: true };
+}
 
 const birthDateModel = computed({
     get: () => props.form.person.birthDate,
@@ -222,6 +228,7 @@ function toggleRole(role: TierRole) {
                             :maxlength="TIER_PERSON_NAME_MAX"
                             :error="!!fieldErrors['person.firstName']"
                             :error-messages="fieldErrors['person.firstName'] || undefined"
+                            v-bind="unreadableProps('person.firstName')"
                         />
                     </div>
                 </div>
@@ -238,6 +245,7 @@ function toggleRole(role: TierRole) {
                             :maxlength="TIER_PERSON_NAME_MAX"
                             :error="!!fieldErrors['person.lastName']"
                             :error-messages="fieldErrors['person.lastName'] || undefined"
+                            v-bind="unreadableProps('person.lastName')"
                         />
                     </div>
                 </div>
@@ -289,6 +297,7 @@ function toggleRole(role: TierRole) {
                             :placeholder="t('tiersPage.form.placeholders.vatNumber')"
                             :error="!!fieldErrors['company.vatNumber']"
                             :error-messages="fieldErrors['company.vatNumber'] || undefined"
+                            v-bind="unreadableProps('company.vatNumber')"
                         />
                     </div>
                 </div>
@@ -308,6 +317,7 @@ function toggleRole(role: TierRole) {
                             :placeholder="t('tiersPage.form.placeholders.companyRegistrationNumber')"
                             :error="!!fieldErrors['company.companyRegistrationNumber']"
                             :error-messages="fieldErrors['company.companyRegistrationNumber'] || undefined"
+                            v-bind="unreadableProps('company.companyRegistrationNumber')"
                         />
                     </div>
                 </div>
@@ -383,6 +393,7 @@ function toggleRole(role: TierRole) {
                     :placeholder="t('tiersPage.form.placeholders.email')"
                     :error="!!fieldErrors.email"
                     :error-messages="fieldErrors.email || undefined"
+                    v-bind="unreadableProps('email')"
                 />
             </div>
         </div>
@@ -402,6 +413,7 @@ function toggleRole(role: TierRole) {
                     :placeholder="t('tiersPage.form.placeholders.phone')"
                     :error="!!fieldErrors.phone"
                     :error-messages="fieldErrors.phone || undefined"
+                    v-bind="unreadableProps('phone')"
                 />
             </div>
         </div>
@@ -420,6 +432,7 @@ function toggleRole(role: TierRole) {
                     :placeholder="t('tiersPage.form.placeholders.website')"
                     :error="!!fieldErrors.website"
                     :error-messages="fieldErrors.website || undefined"
+                    v-bind="unreadableProps('website')"
                 />
             </div>
         </div>
@@ -439,6 +452,7 @@ function toggleRole(role: TierRole) {
                     :hint="t('tiersPage.form.fields.ibanHint')"
                     :error="!!fieldErrors.iban"
                     :error-messages="fieldErrors.iban || undefined"
+                    v-bind="unreadableProps('iban')"
                     data-test="tier-iban"
                 />
             </div>
@@ -458,6 +472,7 @@ function toggleRole(role: TierRole) {
                     :placeholder="t('tiersPage.form.placeholders.notes')"
                     :error="!!fieldErrors.notes"
                     :error-messages="fieldErrors.notes || undefined"
+                    v-bind="unreadableProps('notes')"
                 />
             </div>
         </div>
@@ -502,7 +517,7 @@ function toggleRole(role: TierRole) {
 
 .tier-form__hint {
     margin: 4px 0 0;
-    color: var(--ink-3, inherit);
+    color: var(--gray);
     font-size: 0.875rem;
 }
 

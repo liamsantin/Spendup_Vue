@@ -37,15 +37,6 @@ async function upload(page: Page): Promise<void> {
     await expect(page.getByText('Le texte de ce scan ou de cette photo n', { exact: false })).toBeVisible();
 }
 
-/** Le centre de l’élément reçoit-il le clic (rien ne le recouvre) ? */
-async function isUncovered(target: Locator): Promise<boolean> {
-    return target.evaluate((el) => {
-        const box = el.getBoundingClientRect();
-        const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
-        return hit !== null && el.contains(hit);
-    });
-}
-
 async function fileAction(page: Page, action: string): Promise<void> {
     await page.getByRole('main').getByRole('button', { name: action, exact: true }).first().click();
 }
@@ -56,14 +47,7 @@ test.describe('Gestion — fichiers', () => {
         await expect(page.getByText('Aucun document pour l’instant.', { exact: false })).toBeVisible();
         await snap(page, 'fichiers--vide');
 
-        // sur téléphone, la barre déborde et « Trier » est recouvert par la recherche : ouvert au clavier (voir le rapport)
-        const sortButton = page.getByRole('main').getByRole('button', { name: 'Trier', exact: true });
-        if (await isUncovered(sortButton)) {
-            await sortButton.click();
-        } else {
-            await sortButton.focus();
-            await page.keyboard.press('Enter');
-        }
+        await page.getByRole('main').getByRole('button', { name: 'Trier', exact: true }).click();
         const sort = page.getByRole('radiogroup', { name: 'Trier' });
         await expect(sort).toBeVisible();
         await snap(page, 'fichiers--tri');
@@ -112,11 +96,12 @@ test.describe('Gestion — fichiers', () => {
         await expect(dialog.getByRole('textbox', { name: 'Nom', exact: true })).toHaveValue(FILE);
         await snap(page, 'fichiers--modale-modification');
 
-        // nom vidé : « Enregistrer » reste désactivé, le message d’erreur n’est pas atteignable (voir le rapport)
+        // nom vidé : l’enregistrement est refusé avec sa raison
         const name = dialog.getByRole('textbox', { name: 'Nom', exact: true });
         const save = dialog.getByRole('button', { name: 'Enregistrer', exact: true });
         await name.fill('');
-        await expect(save).toBeDisabled();
+        await save.click();
+        await expect(dialog.getByText('Le nom du fichier est obligatoire.')).toBeVisible();
         await snap(page, 'fichiers--modale-modification--nom-vide');
 
         await name.fill('Facture électricité novembre.jpg');

@@ -11,6 +11,7 @@ import { SearchIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppCheckbox from '@/components/shared/checkbox/AppCheckbox.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { ASSET_NOT_FOUND_MESSAGE } from '@/features/assets/types';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
@@ -20,7 +21,7 @@ import {
     matchesTransactionSearch,
     normalizeTransaction,
     resolveTransactionAmountDisplay,
-    sourceAccountPublicId
+    involvedAccountPublicIds
 } from '@/features/transactions/format';
 import {
     isTransactionLinkableToAsset,
@@ -103,7 +104,7 @@ function amountText(transaction: Transaction): string {
 }
 
 function accountName(transaction: Transaction): string {
-    const id = sourceAccountPublicId(transaction);
+    const [id] = involvedAccountPublicIds(transaction);
     if (!id) return '';
     return accountsStore.accounts.find((account) => account.publicId === id)?.name ?? '';
 }
@@ -245,7 +246,7 @@ async function onConfirm() {
             </div>
         </div>
 
-        <div v-if="loading && !candidates.length" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading && !candidates.length" />
         <p v-else-if="!visibleItems.length" class="asset-link-tx__empty">
             {{ search.trim() ? t(`${i18nPrefix}.emptyFiltered`) : t(`${i18nPrefix}.empty`) }}
         </p>
@@ -290,9 +291,10 @@ async function onConfirm() {
 <style scoped>
 .asset-link-tx__toolbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px 12px;
     margin-bottom: 8px;
     color: var(--gray);
     font-size: 13px;

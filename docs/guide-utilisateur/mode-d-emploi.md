@@ -77,6 +77,8 @@ Un nom d'utilisateur compte 3 à 30 caractères : lettres minuscules, chiffres, 
 2. Saisissez votre adresse e-mail, puis **Envoyer le lien**. Il faut une adresse e-mail confirmée sur le compte.
 3. Ouvrez le lien reçu par e-mail. Choisissez un **nouveau mot de passe** et confirmez-le.
 
+Le lien s'ouvre sur un autre appareil, ou vous utilisez l'application de bureau ? L'e-mail donne aussi un code : cliquez sur **J’ai déjà reçu un code** et collez-le.
+
 > **Attention à votre Coffre.** Si vous avez un code de récupération du Coffre, saisissez-le dans le champ prévu. Sans lui, les informations chiffrées du Coffre (IBAN, numéros de compte, plaques, notes…) sont **définitivement perdues**. Votre compte, lui, est récupéré. Voir la section 17.
 
 ### 1.5 Se déconnecter
@@ -106,6 +108,8 @@ Le menu est rangé en sections que vous ouvrez d'un clic :
 | Paramètres (en bas) | Profil, Préférences, Calendrier, Notifications, Confidentialité, Sécurité, Transparence                                                        |
 
 Les entrées grisées avec la mention **Bientôt** ne sont pas encore disponibles.
+
+Sur une tablette, le menu se réduit à ses icônes. Ouvert, il passe par-dessus la page ; il se referme dès que vous choisissez une page ou touchez à côté.
 
 **Changer l'ordre des sections :**
 
@@ -150,7 +154,7 @@ Plusieurs listes ont un bouton **Exporter** : Transactions, Banques, Moyens de p
 
 C'est la page d'accueil : vos comptes, vos dépenses du mois et ce qui arrive.
 
-- **En tête** : votre solde visible, ou un résumé du mois si vous avez masqué le solde.
+- **En tête** : votre solde visible, ou un résumé du mois si vous avez masqué le solde. Les comptes dans une autre devise y sont convertis au cours du jour ; le cours et sa source sont écrits dessous.
 - **Chiffres du mois** : revenus, dépenses, solde du mois et montants **À payer sous 30 jours**.
 - **À traiter** : budgets dépassés, objectifs en retard, demandes d'ami, notifications non lues.
 - **Reste à dépenser** : ce qui est entré et sorti, ce qui est encore prévu d'ici la fin du mois, et le solde attendu. Les virements vers l'épargne ne comptent pas comme des sorties.
@@ -184,7 +188,7 @@ Pour changer ce que la page montre, ouvrez **Paramètres › Préférences**, ru
 - **Un compte courant ou d'épargne doit avoir une banque.** Avec un IBAN suisse, l'application la trouve toute seule.
 - **La devise ne peut plus être changée** après la création.
 - Votre premier compte devient le **compte principal**.
-- Les comptes dans une autre devise que celle par défaut ne sont pas additionnés dans la **Valeur nette** de la page Comptes. Ils sont convertis et comptés dans votre patrimoine net (13.1).
+- La **Valeur nette** de la page Comptes additionne tous les comptes dont vous voyez le solde. Les autres devises y sont converties au cours du jour ; la page donne le cours, sa date et sa source.
 
 ### 4.2 Gérer un compte
 
@@ -657,6 +661,8 @@ Vos biens, avec leurs lots, charges, travaux, documents et baux.
     - **Documents** : des PDF de vos Fichiers ;
     - **Baux** : le locataire est choisi parmi vos tiers ; le loyer peut être relié à un revenu récurrent.
 
+Une hypothèque dans une autre devise que le bien est convertie au cours du jour, écrit sous le montant.
+
 La valeur fiscale est affichée à titre d'information. Elle n'est jamais comptée dans le patrimoine.
 
 ### 13.5 Dettes
@@ -667,10 +673,12 @@ La page a trois onglets.
     - Reliez la **mensualité** à une charge récurrente : chaque échéance payée réduit le restant dû.
     - **Simuler un remboursement** ouvre le calculateur.
 - **Prêts** : l'argent que vous prêtez ou empruntez à quelqu'un qui n'utilise pas l'application.
-- **Entre amis** : ce qu'un ami de l'application vous doit, ou ce que vous lui devez.
+- **Entre personnes** : ce qu'un ami ou un membre de votre foyer vous doit, ou ce que vous lui devez.
     - **Rembourser** enregistre un remboursement, total ou partiel.
     - **Annuler la dette** la garde visible, comme annulée.
-    - **Supprimer** la fait disparaître pour vous **et** pour votre ami.
+    - **Supprimer** la fait disparaître pour vous **et** pour l'autre personne.
+
+Les totaux des onglets **Prêts** et **Entre personnes** comprennent les autres devises, converties au cours du jour. La page donne le cours et le signale quand un montant n'a pas de cours connu.
 
 ---
 
@@ -988,6 +996,9 @@ La réponse est gratuite et vous parvient dans les 30 jours. Vous pouvez aussi v
 
 **Je ne reçois pas le code de confirmation.**
 Regardez dans les spams, puis cliquez sur **Renvoyer le code**.
+
+**Un message d'erreur donne une « Référence pour le support ».**
+Le serveur a rencontré un problème. Réessayez ; si cela continue, joignez cette référence à votre demande.
 
 **Un champ affiche « Illisible ».**
 Votre Coffre n'est pas ouvert sur cet appareil. Reconnectez-vous avec votre mot de passe, ou saisissez votre phrase de Coffre (section 17.3).

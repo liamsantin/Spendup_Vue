@@ -76,7 +76,7 @@
     }
 
     .su-split {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .su-hero-num {

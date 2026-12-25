@@ -147,6 +147,29 @@ describe('fetchWrapper', () => {
         });
     });
 
+    it('ajoute la référence pour le support à une erreur du serveur, pas à une erreur attendue', async () => {
+        const failure = { success: false, message: 'Une erreur interne est survenue.', requestId: 'K7QX2M9ABC' };
+        const withReference = 'Une erreur interne est survenue. Référence pour le support : K7QX2M9ABC';
+        axiosRequest.mockResolvedValue({ status: 500, data: failure, statusText: 'Internal Server Error' });
+        await expect(fetchWrapper.get('/api/accounts')).rejects.toMatchObject({ status: 500, message: withReference });
+
+        // Réponse binaire attendue : l'erreur arrive dans un blob.
+        axiosRequest.mockResolvedValue({ status: 500, data: new Blob([JSON.stringify(failure)]), statusText: 'Internal Server Error' });
+        await expect(fetchWrapper.getBlob('/api/files/abc/content')).rejects.toMatchObject({ message: withReference });
+
+        // Une erreur attendue n'est pas dans le journal de l'API : sa référence ne servirait à rien.
+        axiosRequest.mockResolvedValue({
+            status: 400,
+            data: { success: false, message: 'Montant invalide.', requestId: 'K7QX2M9ABC' },
+            statusText: 'Bad Request'
+        });
+        await expect(fetchWrapper.post('/api/transactions', {})).rejects.toMatchObject({ message: 'Montant invalide.' });
+
+        // Panne avant l'API (nginx) : aucune enveloppe, donc aucune référence.
+        axiosRequest.mockResolvedValue({ status: 502, data: '<html></html>', statusText: 'Bad Gateway' });
+        await expect(fetchWrapper.get('/api/accounts')).rejects.toMatchObject({ status: 502, message: 'Bad Gateway' });
+    });
+
     it('renvoie un blob et parse une erreur JSON encapsulée dans un blob', async () => {
         const pdf = new Blob(['%PDF-1.4'], { type: 'application/pdf' });
         axiosRequest.mockResolvedValue({

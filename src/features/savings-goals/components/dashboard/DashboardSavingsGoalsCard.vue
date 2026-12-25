@@ -6,6 +6,7 @@ import { SAVINGS_GOALS_PATHS, savingsGoalDetailPath } from '@/features/savings-g
 import { formatPercentReached, savingsGoalBarWidth, savingsGoalProgressTone } from '@/features/savings-goals/format';
 import { useSavingsGoalsStore } from '@/features/savings-goals/stores/savings-goals-store';
 import { DASHBOARD_MASKED_AMOUNT } from '@/features/dashboard/format';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 defineProps<{
     hideAmounts?: boolean;
@@ -24,9 +25,7 @@ const rows = computed(() => store.items.filter((item) => item.status === 'active
             <RouterLink :to="SAVINGS_GOALS_PATHS.list" class="su-link">{{ t('dashboard.actions.seeAll') }}</RouterLink>
         </header>
 
-        <div v-if="store.loading && !rows.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loading && !rows.length" />
         <div v-else-if="!rows.length" class="su-empty">
             <p>{{ t('dashboard.savingsGoals.empty') }}</p>
             <RouterLink :to="SAVINGS_GOALS_PATHS.list" class="su-btn su-btn--ink">

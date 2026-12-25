@@ -50,6 +50,11 @@ const line = computed(() => {
     font-size: 14px;
 }
 
+/* un lien d’une phrase entière passe à la ligne au lieu de sortir de l’écran d’un téléphone */
+.contract-expense-block .su-link {
+    white-space: normal;
+}
+
 .contract-expense-block__label,
 .contract-expense-block__line {
     color: var(--gray);

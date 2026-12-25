@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { downloadCsv } from '@/utils/helpers/csv';
 import { sensitiveExportValue } from '@/features/vault/display';
@@ -231,9 +232,7 @@ async function confirmDelete() {
         </AppAlert>
 
         <div class="tiers-panel__scroll">
-            <div v-if="store.loading && !store.items.length" class="su-loading">
-                <span class="su-spin" />
-            </div>
+            <AppLoading v-if="store.loading && !store.items.length" />
             <div
                 v-else-if="!visibleItems.length"
                 :key="`empty-${searchRevealKey}`"
@@ -317,6 +316,7 @@ async function confirmDelete() {
 }
 
 .tiers-directory {
+    container: tiers / inline-size;
     flex: 1 1 auto;
     min-height: 0;
     display: flex;

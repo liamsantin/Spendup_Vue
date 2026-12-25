@@ -90,8 +90,10 @@
     overflow: visible;
 }
 
+/* boutons trop larges pour une ligne (téléphone) : à la ligne, jamais hors de l'écran */
 .app-modal-base__footer,
 .app-confirmation-modal__footer {
+    flex-wrap: wrap;
     gap: 8px;
     width: 100%;
     padding: 16px 24px 20px;
@@ -153,6 +155,11 @@
 
 .app-calendar .app-button {
     border-radius: 0 !important;
+}
+
+.app-calendar .app-picker__header-wrapper.bg-primary,
+.app-calendar .app-calendar-header.bg-primary {
+    background: var(--blue-btn) !important;
 }
 
 .app-calendar .kit-calendar-days__day--selected .app-button,

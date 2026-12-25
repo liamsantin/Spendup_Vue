@@ -106,6 +106,7 @@ export default defineComponent({
                                     id: id!.value,
                                     'aria-describedby': messagesId!.value,
                                     type: 'checkbox',
+                                    role: 'switch',
                                     'aria-checked': indeterminate.value ? 'mixed' : undefined,
                                     disabled: isDisabled!.value,
                                     readonly: isReadonly!.value,

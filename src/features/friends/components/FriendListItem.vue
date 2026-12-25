@@ -96,4 +96,18 @@ const { avatarSrc } = useFriendAvatarUrl(
     position: relative;
     z-index: 2;
 }
+
+/* ligne étroite (téléphone, demi-colonne) : des actions trop larges passent sous le nom au lieu de l'écraser */
+.su-person {
+    flex-wrap: wrap;
+}
+
+.su-person__meta {
+    flex: 1 1 96px;
+}
+
+.su-person__actions {
+    max-width: 100%;
+    margin-left: auto;
+}
 </style>

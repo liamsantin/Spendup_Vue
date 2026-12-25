@@ -36,6 +36,7 @@ import {
     type UpdateAliasPayload
 } from '@/features/aliases/types';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const props = defineProps<{
     target: AliasTarget;
@@ -264,7 +265,7 @@ watch(
 
         <AppAlert v-if="localError" type="error" closable @dismiss="localError = null">{{ localError }}</AppAlert>
 
-        <div v-if="loading && !items.length" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading && !items.length" />
         <p v-else-if="!items.length" class="alias-manager__empty">{{ t('aliases.empty') }}</p>
         <!-- alias sur filets fins : valeur 700 + méta grise | interrupteur + actions -->
         <ul v-else class="alias-manager__list">
@@ -535,6 +536,7 @@ watch(
 
 .alias-manager__footer {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     align-items: center;
     justify-content: space-between;
@@ -543,6 +545,7 @@ watch(
 .alias-manager__buttons {
     display: flex;
     gap: 8px;
+    margin-left: auto;
 }
 
 /* lien « Options avancées → » : bouton nu au style su-link */

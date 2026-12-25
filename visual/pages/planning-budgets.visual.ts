@@ -83,59 +83,6 @@ async function snapCalendar(page: Page, field: Locator, name: string, years = fa
 
 /* ── fin des aides communes ── */
 
-/**
- * Clic de souris au centre de la partie visible de l'élément, après un défilement vertical seulement (s'il est en partie caché). À 320 px, la page
- * des budgets est plus large que l'écran (`.su-page` en overflow-x: hidden, barre d'outils trop large ; signalé) : le
- * bouton « Ajouter » et le ⋯ d'une ligne sont en partie coupés, et `locator.click()` ferait défiler la page à
- * l'horizontale pour les montrer en entier, ce qu'un doigt ne peut pas faire.
- */
-async function tap(page: Page, locator: Locator): Promise<void> {
-    await expect(locator).toBeVisible();
-    await expect(locator).toBeEnabled();
-    let point = { x: 0, y: 0, shown: false, hit: false };
-    await expect
-        .poll(async () => {
-            point = await locator.evaluate((el) => {
-                const clip = () => {
-                    const rect = el.getBoundingClientRect();
-                    const box = {
-                        left: Math.max(rect.left, 0),
-                        right: Math.min(rect.right, window.innerWidth),
-                        top: Math.max(rect.top, 0),
-                        bottom: Math.min(rect.bottom, window.innerHeight)
-                    };
-                    for (let node = el.parentElement; node; node = node.parentElement) {
-                        const style = getComputedStyle(node);
-                        const r = node.getBoundingClientRect();
-                        if (style.overflowX !== 'visible')
-                            [box.left, box.right] = [Math.max(box.left, r.left), Math.min(box.right, r.right)];
-                        if (style.overflowY !== 'visible')
-                            [box.top, box.bottom] = [Math.max(box.top, r.top), Math.min(box.bottom, r.bottom)];
-                    }
-                    return { rect, box };
-                };
-                const aim = () => {
-                    const { rect, box } = clip();
-                    const x = (box.left + box.right) / 2;
-                    const y = (box.top + box.bottom) / 2;
-                    const target = document.elementFromPoint(x, y);
-                    const shown = box.top <= rect.top + 0.5 && box.bottom >= rect.bottom - 0.5;
-                    return { x, y, shown, hit: box.right > box.left && !!target && el.contains(target) };
-                };
-                const first = aim();
-                if (first.shown && first.hit) return first;
-                const lefts: Array<[Element, number]> = [];
-                for (let node = el.parentElement; node; node = node.parentElement) lefts.push([node, node.scrollLeft]);
-                el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
-                for (const [node, left] of lefts) node.scrollLeft = left;
-                return aim();
-            });
-            return point.hit;
-        })
-        .toBe(true);
-    await page.mouse.click(point.x, point.y);
-}
-
 function budgetRow(page: Page, name: string): Locator {
     return page
         .getByRole('main')
@@ -150,14 +97,14 @@ async function openList(page: Page): Promise<void> {
 
 async function openCreate(page: Page): Promise<Locator> {
     await openList(page);
-    await tap(page, page.getByRole('main').getByRole('button', { name: 'Ajouter' }));
+    await page.getByRole('main').getByRole('button', { name: 'Ajouter' }).click();
     const dialog = page.getByRole('dialog', { name: 'Nouveau budget' });
     await expect(dialog).toBeVisible();
     return dialog;
 }
 
 async function openRowMenu(page: Page, name: string): Promise<Locator> {
-    await tap(page, budgetRow(page, name).getByRole('button', { name: 'Plus d’actions' }));
+    await budgetRow(page, name).getByRole('button', { name: 'Plus d’actions' }).click();
     const menu = page.locator('.budget-actions-menu');
     await expect(menu).toBeVisible();
     return menu;
@@ -235,11 +182,12 @@ test.describe('Planning — budgets', () => {
         await chooseInMenu(menu.getByRole('button', { name: 'Modifier', exact: true }));
         const edit = page.getByRole('dialog', { name: 'Modifier le budget' });
         await snapModal(page, edit, 'budgets--modification');
-        // Plafond 200 → 50 : la synthèse suit (550 CHF), la ligne garde 200 CHF (signalé).
+        // Plafond 200 → 50 : la ligne et la synthèse suivent.
         await edit.getByRole('spinbutton', { name: 'Montant limite *' }).fill('50');
         await edit.getByRole('button', { name: 'Enregistrer' }).click();
         await expect(edit).toBeHidden();
         await expect(page.getByRole('main').locator('.budgets-overview')).toContainText('550.00 CHF');
+        await expect(budgetRow(page, 'Sorties')).toContainText('50.00 CHF');
         await snapScrolled(page, 'budgets--apres-modification');
     });
 
@@ -309,14 +257,14 @@ test.describe('Planning — budgets', () => {
 
     test('création : nouvelle catégorie', async ({ page }) => {
         const dialog = await openCreate(page);
-        // Catégorie absente : le bouton de création n'affiche pas le nom saisi (signalé), modale de catégorie par-dessus.
+        // Catégorie absente : le bouton de création reprend le nom saisi, modale de catégorie par-dessus.
         const categorie = dialog.getByRole('combobox', { name: 'Catégorie', exact: true });
         await center(categorie);
         await openSelect(page, categorie);
         await categorie.fill('Jardin');
         const create = page.locator('.app-select__create');
         await expect(page.getByRole('option')).toHaveCount(0);
-        await expect(create).toBeVisible();
+        await expect(create).toHaveText('Créer « Jardin »');
         await snap(page, 'budgets--creation--categorie-a-creer');
         await create.click();
         const category = page.getByRole('dialog', { name: 'Nouvelle catégorie' });

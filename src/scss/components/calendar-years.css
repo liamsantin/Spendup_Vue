@@ -16,3 +16,9 @@
 .kit-calendar-years__content .app-button {
     padding-inline: 8px;
 }
+@media (max-width: 351px) {
+    .kit-calendar-years__content {
+        column-gap: 12px;
+        padding-inline: 20px;
+    }
+}

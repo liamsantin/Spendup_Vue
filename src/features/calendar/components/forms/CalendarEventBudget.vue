@@ -8,6 +8,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { calendarApi } from '@/features/calendar/api';
 import CalendarEventBudgetLines from '@/features/calendar/components/forms/CalendarEventBudgetLines.vue';
 import CalendarEventGoal from '@/features/calendar/components/forms/CalendarEventGoal.vue';
@@ -15,11 +16,11 @@ import CalendarEventSplit from '@/features/calendar/components/forms/CalendarEve
 import { formatOccurrenceAmount } from '@/features/calendar/occurrences';
 import { CALENDAR_BUDGET_TYPES, type CalendarBudgetTransaction, type CalendarEventBudget } from '@/features/calendar/types';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
-import { userCurrency } from '@/features/user-settings/display-preferences';
+import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 
 const props = defineProps<{ eventPublicId: string; title?: string }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const budget = ref<CalendarEventBudget | null>(null);
 const suggestions = ref<CalendarBudgetTransaction[]>([]);
@@ -37,6 +38,11 @@ const canSaveBudget = computed(() => Number.isFinite(planned.value) && planned.v
 
 function money(amount: number, currency: string): string {
     return formatOccurrenceAmount(amount, currency, false);
+}
+
+function day(ymd: string): string {
+    const [y, m, d] = ymd.split('-').map(Number);
+    return new Intl.DateTimeFormat(resolveFormatLocale(locale.value), { dateStyle: 'medium' }).format(new Date(y!, m! - 1, d!));
 }
 
 async function load() {
@@ -136,7 +142,7 @@ watch(
         </header>
 
         <AppAlert v-if="error" type="error" class="mb-2" closable @dismiss="error = null">{{ error }}</AppAlert>
-        <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading" />
 
         <template v-else-if="editing || !budget">
             <p v-if="!budget && !editing" class="cal-budget__hint">{{ t('calendarPage.budget.empty') }}</p>
@@ -176,7 +182,14 @@ watch(
                 <span> / {{ money(budget.plannedBudget, budget.currency) }}</span>
                 <span v-if="budget.percent != null" class="cal-budget__percent">{{ Math.round(budget.percent) }} %</span>
             </p>
-            <span class="su-gauge" role="progressbar" :aria-valuenow="Math.round(barWidth)" aria-valuemin="0" aria-valuemax="100">
+            <span
+                class="su-gauge"
+                role="progressbar"
+                :aria-label="t('calendarPage.budget.title')"
+                :aria-valuenow="Math.round(barWidth)"
+                aria-valuemin="0"
+                aria-valuemax="100"
+            >
                 <span
                     class="su-gauge__fill su-gauge__fill--blue"
                     :class="{ 'su-gauge__fill--over': budget.exceeded }"
@@ -199,12 +212,12 @@ watch(
             <p v-if="!budget.transactions.length" class="cal-budget__hint">{{ t('calendarPage.budget.noExpenses') }}</p>
             <ul v-else class="cal-budget__list">
                 <li v-for="item in budget.transactions" :key="item.publicId">
-                    <span class="cal-budget__date">{{ item.operationDate }}</span>
+                    <span class="cal-budget__date">{{ day(item.operationDate) }}</span>
                     <span class="cal-budget__label">{{ item.label }}</span>
                     <span class="cal-budget__amount">{{ money(item.amount, item.currency) }}</span>
                     <select
                         v-if="budget.lines?.length"
-                        class="su-input cal-budget__line"
+                        class="su-input su-input--sm cal-budget__line"
                         :value="item.linePublicId ?? ''"
                         :disabled="acting"
                         :aria-label="t('calendarPage.budget.lines.line')"
@@ -223,7 +236,7 @@ watch(
                 <h4 class="cal-budget__sub">{{ t('calendarPage.budget.suggestions') }}</h4>
                 <ul class="cal-budget__list">
                     <li v-for="item in suggestions.slice(0, 8)" :key="item.publicId">
-                        <span class="cal-budget__date">{{ item.operationDate }}</span>
+                        <span class="cal-budget__date">{{ day(item.operationDate) }}</span>
                         <span class="cal-budget__label">{{ item.label }}</span>
                         <span class="cal-budget__amount">{{ money(item.amount, item.currency) }}</span>
                         <button type="button" class="su-link" :disabled="acting" @click="attach(item)">
@@ -292,7 +305,7 @@ watch(
 }
 
 .cal-budget__warn {
-    color: var(--warning, #8a5a00);
+    color: var(--t-amber-ink);
     opacity: 1;
 }
 
@@ -318,20 +331,22 @@ watch(
 
 .cal-budget__list li {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 10px;
+    gap: 4px 10px;
     padding: 6px 0;
     border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.1));
 }
 
 .cal-budget__date {
-    min-width: 78px;
+    min-width: 88px;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
     opacity: 0.7;
 }
 
 .cal-budget__label {
-    flex: 1;
+    flex: 1 1 140px;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -340,13 +355,11 @@ watch(
 
 .cal-budget__amount {
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .cal-budget__line {
-    width: auto;
-    max-width: 140px;
-    padding: 2px 6px;
-    font-size: 13px;
+    max-width: 160px;
 }
 
 .cal-budget__remove {

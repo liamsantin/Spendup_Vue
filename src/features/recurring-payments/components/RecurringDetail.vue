@@ -15,6 +15,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import { ENTITY_FILES_MAX, entityAttachmentSource, type AttachmentSource } from '@/features/attachments/api';
 import EntityAttachmentsPanel from '@/features/attachments/components/EntityAttachmentsPanel.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import RecurringDueConfirmModal from '@/features/recurring-payments/components/modals/RecurringDueConfirmModal.vue';
@@ -393,7 +394,7 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
             {{ localError || store.error }}
         </AppAlert>
 
-        <div v-if="!template && loading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="!template && loading" />
 
         <template v-else-if="template">
             <!-- ── Informations ── -->
@@ -429,7 +430,7 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
 
             <!-- ── Échéances ── -->
             <div v-else-if="tab === 'dues'" class="recurring-detail__panel">
-                <div v-if="store.loadingDues && !dues.length" class="su-loading"><span class="su-spin" /></div>
+                <AppLoading v-if="store.loadingDues && !dues.length" />
                 <p v-else-if="!dues.length" class="recurring-detail__empty">{{ t('recurrencesPage.detail.duesEmpty') }}</p>
                 <div v-else class="recurring-detail-dues">
                     <section v-for="group in dueGroups" :key="group.key" class="recurring-dues-group">
@@ -498,7 +499,10 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
                                     >
                                         <EyeIcon :size="16" stroke-width="1.6" />
                                     </button>
-                                    <template v-else-if="group.key === 'upcoming' && isDueOpen(due, kind) && canConfirm">
+                                    <div
+                                        v-else-if="group.key === 'upcoming' && isDueOpen(due, kind) && canConfirm"
+                                        class="recurring-due-row__buttons"
+                                    >
                                         <button
                                             type="button"
                                             class="su-btn su-btn--sm su-btn--ink"
@@ -515,7 +519,7 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
                                         >
                                             {{ t('recurrencesPage.actions.skipDue') }}
                                         </button>
-                                    </template>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -762,6 +766,12 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
     gap: 6px;
 }
 
+.recurring-due-row__buttons {
+    display: flex;
+    flex: none;
+    gap: 6px;
+}
+
 .recurring-due-row__figures {
     display: flex;
     flex-direction: column;
@@ -814,7 +824,9 @@ defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canL
         gap: 8px 12px;
     }
 
+    /* les deux boutons passent ensemble sous le montant quand la ligne est trop courte */
     .recurring-due-row__actions {
+        flex-wrap: wrap;
         width: 100%;
         justify-content: flex-start;
         padding-left: 48px;

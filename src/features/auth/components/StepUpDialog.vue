@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch, useId } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useI18n } from 'vue-i18n';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
@@ -13,6 +13,7 @@ import AppLabel from '@/components/shared/label/AppLabel.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const { t } = useI18n();
+const fieldId = useId();
 const store = useStepUpStore();
 const { open, details } = storeToRefs(store);
 
@@ -91,8 +92,9 @@ function onOpenChange(value: boolean) {
         </AppAlert>
 
         <div v-if="needsPassword" class="mb-4">
-            <AppLabel class="mb-1 font-weight-medium">{{ t('auth.stepUp.fields.password') }}</AppLabel>
+            <AppLabel :for="`${fieldId}-password`" class="mb-1 font-weight-medium">{{ t('auth.stepUp.fields.password') }}</AppLabel>
             <AppTextField
+                :id="`${fieldId}-password`"
                 v-model="password"
                 type="password"
                 variant="outlined"
@@ -103,8 +105,8 @@ function onOpenChange(value: boolean) {
         </div>
 
         <div v-if="needsOtp" class="mb-4">
-            <AppLabel class="mb-2 font-weight-medium">{{ t('auth.stepUp.fields.otp') }}</AppLabel>
-            <OtpDigitsInput v-model="otp" />
+            <AppLabel :id="`${fieldId}-otp`" class="mb-2 font-weight-medium">{{ t('auth.stepUp.fields.otp') }}</AppLabel>
+            <OtpDigitsInput v-model="otp" :labelledby="`${fieldId}-otp`" />
         </div>
 
         <div v-if="needsGoogle" class="mb-2">

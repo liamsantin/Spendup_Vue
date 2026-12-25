@@ -764,27 +764,15 @@ watch(
                         @click="onDetectInternalTransfers"
                     >
                         <ArrowsExchangeIcon :size="16" stroke-width="1.6" />
-                        {{ t('transactionsPage.internalTransfer.detect') }}
+                        <span class="transactions-toolbar__detect-label">{{ t('transactionsPage.internalTransfer.detect') }}</span>
                     </button>
-                    <button
-                        type="button"
-                        class="su-btn"
-                        :disabled="!visibleCount"
-                        :aria-label="t('transactionsPage.actions.export')"
-                        @click="timelineRef?.exportCsv()"
-                    >
+                    <button type="button" class="su-btn" :disabled="!visibleCount" @click="timelineRef?.exportCsv()">
                         <FileExportIcon :size="16" stroke-width="1.6" />
-                        {{ t('transactionsPage.actions.export') }}
+                        <span class="su-btn__wide-label">{{ t('transactionsPage.actions.export') }}</span>
                     </button>
-                    <button
-                        type="button"
-                        class="su-btn su-btn--ink"
-                        :disabled="!canCreate || store.acting"
-                        :aria-label="t('transactionsPage.actions.create')"
-                        @click="onCreate"
-                    >
+                    <button type="button" class="su-btn su-btn--ink" :disabled="!canCreate || store.acting" @click="onCreate">
                         <PlusIcon :size="16" stroke-width="1.6" />
-                        {{ t('transactionsPage.actions.create') }}
+                        <span class="su-btn__wide-label">{{ t('transactionsPage.actions.create') }}</span>
                     </button>
                 </div>
             </div>
@@ -881,7 +869,24 @@ watch(
     display: flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+.transactions-toolbar__actions .su-btn {
     flex: none;
+}
+
+/* le plus long des trois : il se coupe avant que les autres ne sortent de l'écran */
+.transactions-toolbar__actions .su-btn--ghost {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.transactions-toolbar__detect-label {
+    overflow: hidden;
+    line-height: 1.4;
+    text-overflow: ellipsis;
 }
 
 /* déclencheurs des menus de filtre : bouton discret, texte gris, sans icône */

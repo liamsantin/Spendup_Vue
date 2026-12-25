@@ -1,7 +1,7 @@
 # User settings — contrat front
 
 > Code : `src/features/user-settings/`  
-> Statut : active · Relu : 2026-08-13  
+> Statut : active · Relu : 2026-12-24  
 > Voir aussi : `patterns/app-tabs-shell.md`, `features/auth/contract.md`
 
 ## Boundaries

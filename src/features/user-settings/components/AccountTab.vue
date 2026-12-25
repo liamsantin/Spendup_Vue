@@ -8,6 +8,7 @@ import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/features/auth';
 import { useCountriesStore } from '@/features/countries';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { useAccountProfileForm } from '@/features/user-settings/composables/useAccountProfileForm';
 import { useAccountAvatarEditor } from '@/features/user-settings/composables/useAccountAvatarEditor';
 import { useAccountUsernameChange } from '@/features/user-settings/composables/useAccountUsernameChange';
@@ -90,9 +91,7 @@ defineExpose({
 
 <template>
     <div class="account-tab">
-        <div v-if="profile.loading && !profile.baseline" class="d-flex justify-center py-10">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="profile.loading && !profile.baseline" class="d-flex justify-center py-10" bare />
 
         <div v-else class="account-tab__sections">
             <AccountPictureCard

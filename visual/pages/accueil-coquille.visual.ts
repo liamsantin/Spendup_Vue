@@ -77,14 +77,17 @@ test.describe('Accueil — coquille', () => {
             return;
         }
 
-        // Survol d'une section déplaçable : boutons « Monter / Descendre ».
+        // Tablette (≤ 959 px) : la colonne part repliée et s'ouvre par-dessus la page.
         const rail = navRail(page);
+        const burger = rail.getByRole('button', { name: 'Ouvrir ou fermer le menu', exact: true });
+        if ((await burger.getAttribute('aria-expanded')) === 'false') await burger.click();
+
+        // Survol d'une section déplaçable : boutons « Monter / Descendre ».
         await rail.getByRole('button', { name: 'Finances', exact: true }).hover();
         await expect(rail.getByRole('button', { name: 'Descendre « Finances »' })).toBeVisible();
         await snap(page, 'coquille--barre-laterale--survol');
 
         // Rail replié (burger de la colonne) : icônes seules.
-        const burger = rail.getByRole('button', { name: 'Ouvrir ou fermer le menu', exact: true });
         await burger.click();
         await expect(burger).toHaveAttribute('aria-expanded', 'false');
         await page.mouse.move(640, 400);
@@ -117,7 +120,7 @@ test.describe('Accueil — coquille', () => {
         const qr = page.getByRole('dialog', { name: 'Ajouter via QR' });
         await expect(qr.getByRole('img', { name: 'Ajouter via QR' })).toBeVisible();
         await snap(page, 'coquille--nouveau--qr');
-        await qr.getByRole('button', { name: 'Ajouter', exact: true }).click();
+        await qr.getByRole('tab', { name: 'Ajouter', exact: true }).click();
         await expect(qr.getByRole('button', { name: 'Activer la caméra' })).toBeVisible();
         await snap(page, 'coquille--nouveau--qr-scanner');
         await qr.getByRole('button', { name: 'Fermer' }).last().click();
@@ -153,31 +156,18 @@ test.describe('Accueil — coquille', () => {
         await menuAtRest(page);
         await snap(page, 'coquille--notifications');
 
-        // Sous 400 px, le menu (380 px de large) déborde de l'écran : « Tout lire » n'est plus atteignable (bogue signalé).
-        if ((page.viewportSize()?.width ?? 1280) >= 400) {
-            await page.getByRole('button', { name: 'Tout lire' }).click();
-            await expect(page.getByText('2 nouvelles', { exact: true })).toBeHidden();
-            // Pastille partie (fin de sa transition de sortie) : l'anti-crénelage de la cloche varie encore d'un
-            // passage à l'autre sur ce PC (mesuré le 2026-12-16), d'où le masque ; son nom sans compteur reste dans
-            // l'instantané ARIA.
-            await expect(bell.locator('.app-badge__badge')).toBeHidden();
-            await snap(page, 'coquille--notifications--lues', { mask: [bell] });
-        }
+        await page.getByRole('button', { name: 'Tout lire' }).click();
+        await expect(page.getByText('2 nouvelles', { exact: true })).toBeHidden();
+        // Pastille partie (fin de sa transition de sortie) : l'anti-crénelage de la cloche varie encore d'un passage à
+        // l'autre sur ce PC (mesuré le 2026-12-16), d'où le masque ; son nom sans compteur reste dans l'instantané ARIA.
+        await expect(bell.locator('.app-badge__badge')).toBeHidden();
+        await snap(page, 'coquille--notifications--lues', { mask: [bell] });
         await closeMenu(page, viewAll);
     });
 
     test('recherche : focus, saisie, un caractère, aucun résultat', async ({ page }) => {
         await openDemo(page, '/', 'Tableau de bord');
         const search = page.getByRole('searchbox', { name: 'Rechercher une page…' });
-
-        if (page.viewportSize()?.width === 768) {
-            // Bug de l'application relevé tel quel (2026-12-17) : à 768 px, menu latéral ouvert, l'en-tête manque de place ;
-            // le champ de recherche tombe à 0 px de large (seule la loupe reste : recherche inutilisable) et l'avatar du
-            // profil est coupé à droite. On fige cet état.
-            expect((await search.boundingBox())?.width ?? 0, 'champ de recherche réduit à 0 px').toBeLessThan(1);
-            await snap(page, 'coquille--recherche--champ-ecrase');
-            return;
-        }
 
         // Focus : suggestions (sous 480 px, le champ réduit à l'icône s'ouvre sur toute la barre).
         await search.click();

@@ -850,7 +850,9 @@ function closeReview() {
     readReport.value = null;
 }
 
-const attachedFiles = computed(() => (declaration.value?.documents ?? []).map((doc) => ({ publicId: doc.filePublicId })));
+const attachedFiles = computed(() =>
+    (declaration.value?.documents ?? []).filter((doc) => doc.filePublicId).map((doc) => ({ publicId: doc.filePublicId }))
+);
 
 /** Range un fichier de la bibliothèque sur la déclaration (et sur la ligne choisie dans l'étape, s'il y en a une). */
 async function attachFile(filePublicId: string) {
@@ -1779,7 +1781,7 @@ async function submitCorrection(payload: TaxCorrectPayload) {
     font-size: 11px;
     font-weight: 600;
     background: var(--ink);
-    color: var(--paper, #fff);
+    color: var(--bg);
 }
 
 .tax-person {

@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T extends string | number | null">
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
-import { computed, nextTick, ref, useAttrs, useId, watch } from 'vue';
+import { computed, nextTick, ref, useAttrs, useId, watch, type StyleValue } from 'vue';
 import { CheckIcon, ChevronDownIcon, PlusIcon } from 'vue-tabler-icons';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
 import { matchesSearchTokens } from '@/utils/helpers/text-search';
@@ -11,6 +11,7 @@ import {
     selectCreateMode
 } from '@/components/shared/select/select-completion';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
+import { outerLabel } from '@/components/shared/kit/inputHelpers';
 
 defineOptions({ name: 'AppSelect', inheritAttrs: false });
 
@@ -68,6 +69,12 @@ const emit = defineEmits<{
 }>();
 
 const attrs = useAttrs();
+
+/** `class` et `style` vont sur le cadre, où s'appliquent les règles de l'écran appelant ; le reste va sur le champ. */
+function inputAttrs(): Record<string, unknown> {
+    return Object.fromEntries(Object.entries(attrs).filter(([name]) => name !== 'class' && name !== 'style'));
+}
+
 // Combobox APG (WCAG 4.1.2) : l'option active est annoncée via `aria-activedescendant`, le focus reste dans le champ.
 const uid = useId();
 const inputId = computed(() => (typeof attrs.id === 'string' && attrs.id ? attrs.id : `${uid}-input`));
@@ -77,6 +84,8 @@ const optionId = (index: number) => `${uid}-option-${index}`;
 const open = ref(false);
 const query = ref('');
 const inputRef = ref<HTMLInputElement | null>(null);
+/** Nom de la liste quand le libellé est écrit hors du champ. */
+const listLabel = ref<string>();
 const highlightedIndex = ref(0);
 
 const trimmedQuery = computed(() => query.value.trim());
@@ -237,13 +246,25 @@ function onQueryInput(value: string) {
     openMenu();
 }
 
+/** Amène l'option active dans la vue : seule la liste défile, pas la modale ni la page autour. */
 function scrollToHighlight() {
-    void nextTick(() => document.getElementById(optionId(highlightedIndex.value))?.scrollIntoView?.({ block: 'nearest' }));
+    void nextTick(() => {
+        const option = document.getElementById(optionId(highlightedIndex.value));
+        const scroller = option?.closest<HTMLElement>('.app-select-menu__scroll');
+        if (!option || !scroller) return;
+        const view = scroller.getBoundingClientRect();
+        const box = option.getBoundingClientRect();
+        // Le menu s'agrandit en s'ouvrant : écart mesuré ramené à la taille réelle.
+        const scale = view.height / scroller.offsetHeight || 1;
+        if (box.top < view.top) scroller.scrollTop -= (view.top - box.top) / scale;
+        else if (box.bottom > view.bottom) scroller.scrollTop += (box.bottom - view.bottom) / scale;
+    });
 }
 
 /** À l'ouverture, l'option active part de la valeur choisie (elle a pu changer depuis le dernier filtrage). */
 function openMenu() {
     if (open.value) return;
+    if (!props.label) listLabel.value = outerLabel(inputRef.value);
     syncHighlight();
     open.value = true;
     scrollToHighlight();
@@ -286,8 +307,9 @@ function onKeydown(event: KeyboardEvent) {
         }
         return;
     }
-    if (event.key === 'Tab' && completion.value) {
-        acceptCompletion();
+    // Le champ garde le focus : Tab le quitte, la liste ne reste pas ouverte derrière.
+    if (event.key === 'Tab') {
+        if (!acceptCompletion()) open.value = false;
         return;
     }
     if (event.key === 'Enter') {
@@ -383,13 +405,17 @@ watch(open, (value) => {
 <template>
     <div
         class="app-select"
-        :class="{
-            'app-select--disabled': disabled,
-            'app-select--error': hasError,
-            'app-select--float': showsFloatLabel,
-            'app-select--open': open,
-            'app-select--active': !isPlaceholderValue(modelValue)
-        }"
+        :class="[
+            attrs.class,
+            {
+                'app-select--disabled': disabled,
+                'app-select--error': hasError,
+                'app-select--float': showsFloatLabel,
+                'app-select--open': open,
+                'app-select--active': !isPlaceholderValue(modelValue)
+            }
+        ]"
+        :style="attrs.style as StyleValue"
     >
         <label v-if="showsFloatLabel" class="app-select__legend" :for="inputId">{{ label }}</label>
         <AppMenu
@@ -397,6 +423,7 @@ watch(open, (value) => {
             :close-on-content-click="false"
             :open-on-click="false"
             :open-on-focus="false"
+            :return-focus="false"
             location="bottom"
             content-class="app-select-menu"
             :offset="6"
@@ -420,7 +447,7 @@ watch(open, (value) => {
                             <span class="app-select__ghost-rest">{{ completion.ghost }}</span>
                         </span>
                         <input
-                            v-bind="attrs"
+                            v-bind="inputAttrs()"
                             :id="inputId"
                             ref="inputRef"
                             class="app-select__input"
@@ -452,7 +479,7 @@ watch(open, (value) => {
 
             <AppSheet class="app-select-menu__surface" :class="{ 'app-select__menu': searchable }">
                 <PerfectScrollbar class="app-select-menu__scroll" :options="PERFECT_SCROLLBAR_OPTIONS">
-                    <div :id="listboxId" class="app-select-menu__options" role="listbox" :aria-label="label">
+                    <div :id="listboxId" class="app-select-menu__options" role="listbox" :aria-label="label || listLabel">
                         <button
                             v-for="(item, index) in visibleItems"
                             :id="optionId(index)"

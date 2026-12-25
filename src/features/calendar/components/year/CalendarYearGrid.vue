@@ -83,8 +83,9 @@ function dayLabel(ymd: string): string {
             </p>
             <p v-else-if="data && !isEmpty" class="cal-year__totals">{{ t('calendarPage.year.byCount') }}</p>
             <label class="cal-year__amounts">
-                <span class="sr-only">{{ t('calendarPage.year.amounts.label') }}</span>
+                <span class="d-sr-only">{{ t('calendarPage.year.amounts.label') }}</span>
                 <select
+                    class="su-input su-input--sm"
                     :value="amounts ?? 'all'"
                     data-test="cal-year-amounts"
                     :aria-label="t('calendarPage.year.amounts.label')"
@@ -190,7 +191,8 @@ function dayLabel(ymd: string): string {
 
 .cal-year__months {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    /* 186 px : un jour fait au moins 24 px de côté (WCAG 2.5.8) */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 186px), 1fr));
     gap: 20px 24px;
 }
 
@@ -292,11 +294,14 @@ function dayLabel(ymd: string): string {
 
 .lv-3 {
     background: color-mix(in srgb, var(--heat) 70%, var(--bg));
-    color: var(--on-ink);
 }
 
+/* encre foncée dans les deux thèmes : sur ce bleu, le blanc n'est pas lisible */
 .lv-4 {
     background: var(--heat);
+}
+
+[class*='app-theme--DARK_'] .lv-4 {
     color: var(--on-ink);
 }
 </style>

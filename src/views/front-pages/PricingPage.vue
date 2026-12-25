@@ -335,7 +335,7 @@ function yearlyTotal(plan: Pick<PlanConfig, 'priceYearly'>): string {
                                     <thead>
                                         <tr>
                                             <th scope="col" class="compare-table__feature-col">
-                                                <span class="sr-only">{{ t('landing.pricing.compare.feature') }}</span>
+                                                <span class="d-sr-only">{{ t('landing.pricing.compare.feature') }}</span>
                                             </th>
                                             <th
                                                 v-for="plan in plans"
@@ -362,7 +362,7 @@ function yearlyTotal(plan: Pick<PlanConfig, 'priceYearly'>): string {
                                             >
                                                 <template v-if="row.values[plan.code] === true">
                                                     <CheckIcon size="17" stroke-width="2.6" aria-hidden="true" />
-                                                    <span class="sr-only">{{ t('landing.pricing.compare.included') }}</span>
+                                                    <span class="d-sr-only">{{ t('landing.pricing.compare.included') }}</span>
                                                 </template>
                                                 <span v-else-if="row.values[plan.code] === 'limited'" class="compare-table__limited">
                                                     {{ t('landing.pricing.compare.limited') }}
@@ -371,7 +371,7 @@ function yearlyTotal(plan: Pick<PlanConfig, 'priceYearly'>): string {
                                                     {{ t('landing.pricing.compare.preview') }}
                                                 </span>
                                                 <span v-else class="compare-table__no"
-                                                    >–<span class="sr-only"> {{ t('landing.pricing.compare.notIncluded') }}</span></span
+                                                    >–<span class="d-sr-only"> {{ t('landing.pricing.compare.notIncluded') }}</span></span
                                                 >
                                             </td>
                                         </tr>

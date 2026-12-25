@@ -1,16 +1,16 @@
 # Realtime (SignalR)
 
 > Implémentation : `features/notifications/hub.ts` · Contrat : `features/notifications/contract.md`  
-> Statut : active · Relu : 2026-08-13
+> Statut : active · Relu : 2026-12-24
 
 ## Hub
 
-| Élément   | Valeur                                                  |
-| --------- | ------------------------------------------------------- |
-| URL       | `{VITE_API_BASE_URL}/hubs/realtime`                     |
-| Auth      | `accessTokenFactory` (Bearer header / `?access_token=`) |
-| Lifecycle | démarré par `notifications` store après session auth    |
-| Reconnect | auto + retry après `refreshSession` si échec start      |
+| Élément   | Valeur                                                                                                                                                                             |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| URL       | `{VITE_API_BASE_URL}/hubs/realtime`                                                                                                                                                |
+| Auth      | web (cookies) : cookie `spendup_access`, et `X-CSRF-Token` sur la négociation (un POST, refusé sans lui) ; bureau (Bearer) : `accessTokenFactory` (en-tête, puis `?access_token=`) |
+| Lifecycle | démarré par `notifications` store après session auth                                                                                                                               |
+| Reconnect | auto + retry après `refreshSession` si échec start                                                                                                                                 |
 
 ## Événements consommés (front)
 

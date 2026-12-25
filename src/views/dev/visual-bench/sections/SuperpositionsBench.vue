@@ -457,7 +457,7 @@ const STACK_LOOSE = 'modale--empilees-non-persistantes';
             <template #activator="{ props: menuProps }">
                 <button type="button" class="su-btn" v-bind="menuProps" :aria-label="t('importsPage.bulk.label')">
                     <ChecksIcon :size="16" stroke-width="1.6" />
-                    <span class="app-board__label">{{ t('importsPage.bulk.label') }}</span>
+                    {{ t('importsPage.bulk.label') }}
                     <ChevronDownIcon :size="14" stroke-width="1.8" />
                 </button>
             </template>

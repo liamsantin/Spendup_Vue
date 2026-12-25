@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import QRCode from 'qrcode';
 import { useAuthStore, type TwoFactorSetup } from '@/features/auth';
@@ -9,6 +9,7 @@ import AppCheckbox from '@/components/shared/checkbox/AppCheckbox.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import OtpDigitsInput from '@/components/auth/OtpDigitsInput.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -21,6 +22,7 @@ const emit = defineEmits<{
 
 const auth = useAuthStore();
 const { t } = useI18n();
+const otpLabelId = useId();
 const modalRef = ref<InstanceType<typeof AppModalBase> | null>(null);
 
 const step = ref<'loading' | 'setup' | 'verify'>('loading');
@@ -137,9 +139,7 @@ async function enable(submittedCode?: string) {
         :max-width="520"
         :height="640"
     >
-        <div v-if="step === 'loading'" class="d-flex justify-center py-10">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="step === 'loading'" class="d-flex justify-center py-10" bare />
 
         <template v-else-if="step === 'setup' && setup">
             <!-- Code QR dans un carré à cadre 1 px noir. -->
@@ -192,8 +192,8 @@ async function enable(submittedCode?: string) {
         </template>
 
         <template v-else-if="step === 'verify'">
-            <p class="two-factor-setup__label">{{ t('security.setupDialog.otpLabel') }}</p>
-            <OtpDigitsInput v-model="code" field-class="two-factor-enable-otp" @complete="enable" />
+            <p :id="otpLabelId" class="two-factor-setup__label">{{ t('security.setupDialog.otpLabel') }}</p>
+            <OtpDigitsInput v-model="code" :labelledby="otpLabelId" field-class="two-factor-enable-otp" @complete="enable" />
         </template>
 
         <AppAlert v-if="error" type="error" class="mt-4">{{ error }}</AppAlert>

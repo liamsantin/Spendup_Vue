@@ -10,13 +10,14 @@
                 </p>
 
                 <template v-if="showBalance">
-                    <p class="su-hero-num dash-lead__num">
+                    <p class="su-hero-num dash-lead__num" :class="{ 'is-loading': balancePending }">
                         <span>{{ hero.main }}</span>
                         <small v-if="hero.decimals || hero.currency"
                             >{{ hero.decimals ?? '' }}{{ hero.currency ? ` ${hero.currency}` : '' }}</small
                         >
                     </p>
                     <p class="dash-lead__meta">{{ heroMeta }}</p>
+                    <ConvertedTotalNote v-if="!balancePending" :rates="balance.rates" :missing="balance.missing" :currency="currency" />
                 </template>
                 <template v-else>
                     <p class="dash-lead__greeting">{{ greeting }}</p>
@@ -105,7 +106,7 @@
                         <p>{{ t(monthTextKey('spendingSubtitle'), { month: monthLabel }) }}</p>
                     </header>
 
-                    <div v-if="month.loading.value" class="su-loading"><span class="su-spin" /></div>
+                    <AppLoading v-if="month.loading.value" />
                     <p v-else-if="!spending.length" class="dash-empty">{{ t('dashboard.spending.empty') }}</p>
                     <ul v-else class="dash-bars">
                         <li v-for="(row, index) in spending" :key="row.key" class="dash-bar">
@@ -134,7 +135,7 @@
                         <RouterLink :to="RECURRENCES_PATHS.echeances" class="su-link">{{ t('dashboard.actions.seeAll') }}</RouterLink>
                     </header>
 
-                    <div v-if="month.loading.value" class="su-loading"><span class="su-spin" /></div>
+                    <AppLoading v-if="month.loading.value" />
                     <p v-else-if="!upcomingList.length" class="dash-empty">{{ t('dashboard.upcoming.empty') }}</p>
                     <ul v-else class="dash-rows">
                         <li v-for="due in upcomingList" :key="`${due.kind}-${due.publicId}`" class="dash-row dash-row--due">
@@ -196,10 +197,12 @@ import { DashboardBudgetsCard } from '@/features/budgets';
 import { DashboardCalendarCard } from '@/features/calendar';
 import { DashboardContractsDeadlineCard } from '@/features/contracts';
 import { BUDGETS_PATHS } from '@/features/budgets/paths';
+import { ConvertedTotalNote } from '@/features/exchange-rates';
 import { DashboardSavingsGoalsCard } from '@/features/savings-goals';
 import { SAVINGS_GOALS_PATHS } from '@/features/savings-goals/paths';
 import { RECURRENCES_PATHS } from '@/features/recurring-payments/paths';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import {
     resolveFormatLocale,
     userCurrency,
@@ -237,7 +240,8 @@ const {
     hideAmounts,
     primaryCurrency,
     primaryTotal,
-    otherTotals,
+    balance,
+    balancePending,
     accountCount,
     topAccounts,
     activeAccountCount,
@@ -298,12 +302,8 @@ const upcomingOutflow = computed(() =>
 /** Chiffre héros : entier en 76 px, décimales et devise en petit gris. */
 const hero = computed(() => splitHeroAmount(primaryTotal.value?.text ?? t('common.emptyValue')));
 
-/** Sous le chiffre héros : nombre de comptes, puis les totaux des autres devises, en gris. */
-const heroMeta = computed(() =>
-    [t('dashboard.hero.accountsMeta', { count: accountCount.value }, accountCount.value), ...otherTotals.value.map((row) => row.text)].join(
-        ' · '
-    )
-);
+/** Sous le chiffre héros : nombre de comptes. */
+const heroMeta = computed(() => t('dashboard.hero.accountsMeta', { count: accountCount.value }, accountCount.value));
 
 function money(amount: number, cur: string = currency.value): string {
     if (hideAmounts.value) return DASHBOARD_MASKED_AMOUNT;
@@ -484,8 +484,10 @@ function txAmount(tx: Transaction) {
 </script>
 
 <style scoped>
-/* Page éditoriale : aucune carte, les blocs flottent sur le fond et sont séparés par l'espace et les filets. */
+/* Page éditoriale : aucune carte, les blocs flottent sur le fond et sont séparés par l'espace et les filets.
+   La mise en page suit la largeur réelle du corps (conteneur) : le menu ouvert en mange une partie. */
 .dash {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: var(--section-gap);
@@ -515,16 +517,12 @@ function txAmount(tx: Transaction) {
 }
 
 .dash-figs .su-fig__num {
-    font-size: 26px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: clamp(18px, 13cqi, 26px);
 }
 
 @media (max-width: 767px) {
     .dash-figs .su-fig__num {
         font-size: 18px;
-        overflow: visible;
-        white-space: normal;
     }
 }
 
@@ -538,10 +536,11 @@ function txAmount(tx: Transaction) {
     color: var(--gray);
 }
 
+/* un solde n'est jamais abrégé : trop long, il passe à la ligne */
 .dash-lead__num {
     margin-top: 12px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .dash-lead__num small {
@@ -563,6 +562,7 @@ function txAmount(tx: Transaction) {
     line-height: 1.4;
 }
 
+.dash-lead__num.is-loading,
 .su-fig__num.is-loading {
     opacity: 0.35;
 }
@@ -780,6 +780,20 @@ function txAmount(tx: Transaction) {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
     text-align: right;
+}
+
+/* ── corps étroit (menu latéral ouvert sur un écran moyen) : tout s'empile, comme sur téléphone ── */
+@container (max-width: 759.98px) {
+    .dash-top {
+        row-gap: 32px;
+    }
+
+    .dash-lead,
+    .dash-figs,
+    .dash-col--main,
+    .dash-col--side {
+        grid-column: 1 / -1;
+    }
 }
 
 /* ── mobile : tout s'empile, le chiffre héros se resserre ── */

@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDemo, scrollToStart, settle, snap, snapScrolled, test } from '../support/bench';
+import { expect, openDemo, scrollToStart, settle, snap, snapScrolled, test, untilStill } from '../support/bench';
 
 /**
  * Patrimoine › Placements (`/demo/patrimoine/placements/:accountPublicId?`) : compte titres ACCINV1 (NESN, CHSPI),
@@ -45,35 +45,24 @@ async function openPage(page: Page, path = LIST): Promise<void> {
     await expect(page.getByRole('main').getByRole('button', { name: 'Mettre à jour le cours de NESN' })).toBeVisible();
 }
 
-/** Corps de modale qui contient le champ (défilement perfect-scrollbar). */
-function scrollBody(trigger: Locator): Locator {
-    return trigger.locator('xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " app-modal-base__body ")][1]');
-}
-
 /**
  * Un champ hors de la zone visible de la modale (320 px) : le défilement fait par le clic varie d’un passage à
- * l’autre. On l’amène d’abord au milieu de la zone visible ; un champ déjà visible ne bouge pas. Renvoie la position
- * de défilement du corps, que l’ouverture de la liste peut changer (voir `snapList`).
+ * l’autre. On l’amène d’abord au milieu de la zone visible ; un champ déjà visible ne bouge pas.
  */
-async function revealField(trigger: Locator): Promise<number> {
-    return trigger.evaluate((el) => {
+async function revealField(trigger: Locator): Promise<void> {
+    await trigger.evaluate((el) => {
         const body = el.closest('.app-modal-base__body');
-        if (!body) return 0;
+        if (!body) return;
         const field = el.getBoundingClientRect();
         const view = body.getBoundingClientRect();
         if (field.top < view.top || field.bottom > view.bottom) el.scrollIntoView({ block: 'center' });
         // position entière : un défilement fractionnaire décale d’un pixel la bordure du champ
         body.scrollTop = Math.round(body.scrollTop);
-        return body.scrollTop;
     });
 }
 
-/**
- * Un menu est replacé après le chargement de ses options, parfois jamais : un événement resize lui fait
- * recalculer sa place, puis on attend que sa boîte reste immobile pendant dix images.
- */
+/** Un menu est replacé quand ses options arrivent : on attend que sa boîte reste immobile pendant dix images. */
 async function overlayAtRest(list: Locator): Promise<void> {
-    await list.evaluate(() => window.dispatchEvent(new Event('resize')));
     const steady = () =>
         list.evaluate(
             (el) =>
@@ -94,19 +83,14 @@ async function overlayAtRest(list: Locator): Promise<void> {
 
 /** Ouvre une liste déroulante, la capture, puis la referme par Échap. */
 async function snapList(page: Page, trigger: Locator, label: string, name: string, ready?: Locator): Promise<void> {
-    const top = await revealField(trigger);
+    // Modale finie d'ouvrir : le défilement se calcule sur sa taille finale, pas pendant son animation d'ouverture.
+    await settle(page);
+    await untilStill(trigger);
+    await revealField(trigger);
     await trigger.click();
     const list = page.getByRole('listbox', { name: label, exact: true });
     await expect(list).toBeVisible();
     if (ready) await expect(ready).toBeVisible();
-    // À 320 px, AppSelect fait défiler l’option choisie en vue (`scrollIntoView`) avant que la liste soit placée :
-    // selon le moment, le corps de la modale défile aussi (voir le rapport). On lui rend sa position d’avant le clic.
-    const body = scrollBody(trigger);
-    if ((await body.count()) > 0) {
-        await body.evaluate((el, value) => {
-            el.scrollTop = value;
-        }, top);
-    }
     await overlayAtRest(list);
     // la souris resterait sur le champ, survolé ou non selon la place prise par la liste
     await page.mouse.move(0, 0);
@@ -194,7 +178,7 @@ test.describe('Patrimoine — placements', () => {
         await snapScrolled(page, 'placements--modale-operation--erreurs', { container: modalBody(dialog) });
         await snapList(
             page,
-            dialog.getByRole('button', { name: 'Instrument', exact: true }),
+            dialog.getByRole('button', { name: /^Instrument, / }),
             'Instrument',
             'placements--modale-operation--liste-instrument',
             page.getByRole('option', { name: /NESN/ })

@@ -4,7 +4,8 @@ import type { Liability } from '@/features/liabilities/types';
 import type { PersonalLoan } from '@/features/personal-loans/types';
 import type { SharedDebt } from '@/features/shared-debts/types';
 import { AppError } from '@/utils/errors/app-error';
-import { createPublicId, demoDb, pageOf } from '@/features/demo/db';
+import { createPublicId, currencyOr, demoDb, localYmd, pageOf } from '@/features/demo/db';
+import { demoConvertedTotals } from '@/features/demo/exchange-rates';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
 import { recordDemoDebtSignal } from '@/features/demo/exchanges';
 
@@ -141,10 +142,10 @@ export function seedWealth(): {
                 dueDate: '2026-11-30',
                 settledAt: null,
                 transactionPublicId: null,
-                createdAt,
+                createdAt: '2026-11-10T20:30:00.000Z',
                 updatedAt: null,
                 // roadmap Échanges, phase 1 : Marc dit avoir remboursé une partie, le ticket est joint
-                declaredRepayment: { amount: 20, date: '2026-11-28', declaredAt: createdAt },
+                declaredRepayment: { amount: 20, date: '2026-11-13', declaredAt: '2026-11-14T08:00:00.000Z' },
                 canRemind: true,
                 nextReminderAt: null,
                 // justificatif absent du dossier de démo : servi par la dette seulement
@@ -329,10 +330,13 @@ export function positionsFor(accountPublicId: string): PositionsResult {
     };
 }
 
-export function mortgageRemainingFor(assetPublicId: string): number {
-    return demoDb()
-        .liabilities.filter((item) => item.assetPublicId === assetPublicId && item.type === 'hypotheque' && item.status === 'active')
-        .reduce((sum, item) => sum + item.remainingAmount, 0);
+/** Hypothèques en cours d'un bien, dans sa devise, et cours des autres devises comprises. */
+export function mortgageOf(asset: { publicId: string; currency: string }) {
+    const rows = demoDb().liabilities.filter(
+        (item) => item.assetPublicId === asset.publicId && item.type === 'hypotheque' && item.status === 'active'
+    );
+    const { sum, converted } = demoConvertedTotals(rows, asset.currency, localYmd(new Date()));
+    return { remaining: sum(rows, (item) => item.remainingAmount), converted };
 }
 
 export function bucketOf<T>(record: Record<string, T[]>, assetId: string): T[] {
@@ -422,20 +426,23 @@ export function routeWealth(method: string, path: string, query: URLSearchParams
         const direction = query.get('direction');
         if (status) items = items.filter((item) => item.status === status);
         if (direction) items = items.filter((item) => item.direction === direction);
+        // Totaux de tous les prêts en cours, quel que soit le filtre, comme l'API.
+        const live = db.personalLoans.filter((item) => item.status === 'active');
+        const currency = currencyOr(db.settings.defaultCurrency, 'CHF');
+        const { sum, converted } = demoConvertedTotals(live, currency, localYmd(new Date()));
+        const total = (side: PersonalLoan['direction']) =>
+            sum(
+                live.filter((item) => item.direction === side),
+                (item) => item.remainingAmount
+            );
         return ok({
             items,
             totalCount: items.length,
-            totalLent: round(
-                items
-                    .filter((item) => item.direction === 'pret' && item.status === 'active')
-                    .reduce((sum, item) => sum + item.remainingAmount, 0)
-            ),
-            totalBorrowed: round(
-                items
-                    .filter((item) => item.direction === 'emprunt' && item.status === 'active')
-                    .reduce((sum, item) => sum + item.remainingAmount, 0)
-            ),
-            currency: 'CHF'
+            totalLent: total('pret'),
+            totalBorrowed: total('emprunt'),
+            currency,
+            otherCurrenciesCount: 0,
+            converted
         });
     }
     if (path === '/api/personal-loans' && method === 'POST') return ok(createLoan(body));
@@ -649,7 +656,17 @@ function updateLoan(id: string, body: unknown) {
 }
 
 function listShared(query: URLSearchParams) {
-    let items = demoDb().sharedDebts.map((item) => refreshShared(item));
+    const db = demoDb();
+    let items = db.sharedDebts.map((item) => refreshShared(item));
+    // Totaux de toutes les dettes ouvertes, quel que soit le filtre, comme l'API.
+    const open = items.filter((item) => item.status === 'aRembourser' || item.status === 'partiellementRemboursee');
+    const currency = currencyOr(db.settings.defaultCurrency, 'CHF');
+    const { sum, converted } = demoConvertedTotals(open, currency, localYmd(new Date()));
+    const total = (side: SharedDebt['role']) =>
+        sum(
+            open.filter((item) => item.role === side),
+            (item) => item.remainingAmount
+        );
     const role = query.get('role');
     const status = query.get('status');
     if (role) items = items.filter((item) => item.role === role);
@@ -657,9 +674,11 @@ function listShared(query: URLSearchParams) {
     return {
         items,
         totalCount: items.length,
-        totalOwedToMe: round(items.filter((item) => item.role === 'creditor').reduce((sum, item) => sum + item.remainingAmount, 0)),
-        totalIOwe: round(items.filter((item) => item.role === 'debtor').reduce((sum, item) => sum + item.remainingAmount, 0)),
-        currency: 'CHF' as const
+        totalOwedToMe: total('creditor'),
+        totalIOwe: total('debtor'),
+        currency,
+        otherCurrenciesCount: 0,
+        converted
     };
 }
 

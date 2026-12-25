@@ -207,7 +207,6 @@ test.describe('Banc — superpositions', () => {
         const stage = await showCase(page, 'menu--bords');
         for (const [name, trigger] of [
             ['gauche', stage.getByRole('button', { name: 'Actions au bord gauche' })],
-            // Nommé par son texte : son nom accessible change quand le menu est ouvert (aria-owns), repéré par sa classe.
             ['centre', stage.locator('button.su-btn')],
             ['droite', stage.getByRole('button', { name: 'Recherche au bord droit' })]
         ] as const) {
@@ -317,12 +316,12 @@ test.describe('Banc — superpositions', () => {
         await openForOverlays(page);
         const dialog = await openDialog(page, 'modale--onglets');
         await snapScrolled(page, 'modale--onglets--ouvert', { container: dialog.locator('.app-modal-panel-scroll').first() });
-        await dialog.getByRole('button', { name: 'Valorisations' }).click();
+        await dialog.getByRole('tab', { name: 'Valorisations' }).click();
         await expect(dialog.getByText('24 500.00 CHF')).toBeVisible();
         await page.mouse.move(0, 0);
         await snap(page, 'modale--onglets--valorisations');
         // Onglet inactif : survol et focus clavier forcés, capture de la modale (téléportée hors de la scène du cas).
-        const tab = dialog.getByRole('button', { name: 'Relevés' });
+        const tab = dialog.getByRole('tab', { name: 'Relevés' });
         for (const forced of [['hover'], ['focus', 'focus-visible']] as ForcedState[][]) {
             const release = await forceState(tab, forced);
             await snapElement(dialog, `modale--onglets--onglet--${forced.at(-1)}`, { aria: false });

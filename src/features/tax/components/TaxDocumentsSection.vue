@@ -46,7 +46,13 @@ const lineItems = computed(() => props.lines.map((line) => ({ title: line.label,
     <section class="tax-form">
         <h2 class="tax-form__legend">{{ t('taxPage.documentsTitle') }}</h2>
         <article v-for="doc in documents" :key="doc.publicId" class="tax-fiche">
-            <p class="tax-fiche__title">{{ displayFileName(doc.filePublicId, doc.fileName, t('vault.unreadable')) }}</p>
+            <p class="tax-fiche__title">
+                {{
+                    doc.filePublicId
+                        ? displayFileName(doc.filePublicId, doc.fileName, t('vault.unreadable'))
+                        : t('taxPage.documentGone', { name: doc.fileName })
+                }}
+            </p>
             <button type="button" class="su-btn" :disabled="saving" @click="emit('detach', doc.publicId)">
                 {{ t('taxPage.fiches.remove') }}
             </button>

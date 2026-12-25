@@ -1,7 +1,7 @@
 # Immobilier — contrat front
 
 > Code : `src/features/real-estate/`  
-> Statut : active · Relu : 2026-10-27  
+> Statut : active · Relu : 2026-12-24  
 > Voir aussi : `features/assets/contract.md`, `features/liabilities/contract.md`, `features/recurring-payments/contract.md`, `features/files/contract.md`, `architecture/realtime.md`, `patterns/app-page-shell.md`
 
 ## Boundaries
@@ -39,7 +39,7 @@ Listes : `{ items, totalCount }` ou tableau nu (normalisé par `normalizeListRes
 - Travaux : `currency`, `providerTierName`. Tri : plus récent d’abord.
 - Document : `name` (défaut nom du fichier), `documentDate` (défaut date du fichier), `file { publicId, nameOriginal, sizeBytes, mimeType }`.
 - Bail : `status` **effectif** (`active` · `aVenir` · `suspendue` · `terminee`), `storedStatus`, `tenantName`, `currency`. Tri : actifs, à venir, suspendus, terminés puis début décroissant (`sortRentals`).
-- Synthèse (`realEstate.summary`, GET détail d’actif seulement) : hypothèque restante (passifs liés dans la devise du bien, `mortgageExcludedCount` pour les autres devises), fonds propres, loyer et charges locatives si loué, charges mensuelles, total travaux, compteurs par sous-liste (onglets).
+- Synthèse (`realEstate.summary`, GET détail d’actif seulement) : hypothèque restante (passifs liés, convertis dans la devise du bien : `mortgageConverted` donne les cours, `mortgageExcludedCount` compte les passifs sans cours connu), fonds propres, loyer et charges locatives si loué, charges mensuelles, total travaux, compteurs par sous-liste (onglets).
 
 ## Règles (validation client dans `payload.ts`, le reste délégué à l’API)
 

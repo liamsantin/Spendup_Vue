@@ -7,6 +7,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import AuthShell from '@/components/auth/AuthShell.vue';
 import { clearPasswordResetTokenFromUrl, readPasswordResetToken } from '@/features/auth/password-reset-token';
 import { calendarApi } from '@/features/calendar/api';
@@ -97,7 +98,7 @@ async function respond(status: CalendarRsvpStatus) {
 
 <template>
     <AuthShell :title="t('calendarGuestPage.title')">
-        <div v-if="loading" class="su-loading" aria-busy="true"><span class="su-spin" /></div>
+        <AppLoading v-if="loading" />
         <AppAlert v-if="error" type="error" class="mb-3">{{ error }}</AppAlert>
         <div v-if="invitation" class="guest-inv" data-test="guest-invitation">
             <p class="guest-inv__from">{{ t('calendarGuestPage.from', { name: invitation.organizerName }) }}</p>
@@ -164,7 +165,7 @@ async function respond(status: CalendarRsvpStatus) {
 <style scoped>
 .guest-inv__from {
     margin: 0 0 4px;
-    color: var(--su-muted, #6b7280);
+    color: var(--gray);
 }
 .guest-inv__title {
     margin: 0 0 12px;
@@ -188,18 +189,18 @@ async function respond(status: CalendarRsvpStatus) {
 }
 .guest-inv__option {
     padding: 8px 0;
-    border-bottom: 1px solid var(--su-border, #e5e7eb);
+    border-bottom: 1px solid var(--line);
 }
 .guest-inv__option .guest-inv__answers {
     margin: 6px 0 0;
 }
 .guest-inv__saved {
     margin: 0 0 8px;
-    color: var(--su-success, #15803d);
+    color: var(--t-green-ink);
 }
 .guest-inv__hint {
     margin: 12px 0 0;
     font-size: 0.85rem;
-    color: var(--su-muted, #6b7280);
+    color: var(--gray);
 }
 </style>

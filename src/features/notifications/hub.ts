@@ -1,5 +1,5 @@
 import { HubConnection, HubConnectionBuilder, HubConnectionState, LogLevel } from '@microsoft/signalr';
-import { useAuthStore } from '@/features/auth';
+import { CSRF_HEADER_NAME, getCsrfToken, useAuthStore } from '@/features/auth';
 import { getApiBaseUrl, isAuthCookieMode } from '@/utils/helpers/axios-helpers';
 import { isDemoSession } from '@/features/demo/session';
 import type {
@@ -137,6 +137,15 @@ async function accessTokenFactory(): Promise<string> {
     throw new Error(HUB_ACCESS_TOKEN_REQUIRED);
 }
 
+/** Cookies : la négociation est un POST, l'API y exige le jeton CSRF. Relu à chaque tentative, il change avec la session. */
+function csrfHeaders(): Record<string, string> {
+    return {
+        get [CSRF_HEADER_NAME]() {
+            return getCsrfToken() ?? '';
+        }
+    };
+}
+
 function attachHandlers(conn: HubConnection) {
     conn.off('connected');
     conn.off('notificationReceived');
@@ -253,7 +262,7 @@ function attachHandlers(conn: HubConnection) {
 function buildConnection(): HubConnection {
     const cookieMode = isAuthCookieMode();
     const builder = new HubConnectionBuilder()
-        .withUrl(hubUrl(), cookieMode ? { withCredentials: true } : { accessTokenFactory, withCredentials: false })
+        .withUrl(hubUrl(), cookieMode ? { withCredentials: true, headers: csrfHeaders() } : { accessTokenFactory, withCredentials: false })
         .withAutomaticReconnect()
         .configureLogging(import.meta.env.DEV ? LogLevel.Information : LogLevel.Warning);
 

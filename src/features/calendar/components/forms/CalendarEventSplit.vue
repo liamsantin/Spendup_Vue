@@ -7,6 +7,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { calendarApi } from '@/features/calendar/api';
 import { formatOccurrenceAmount } from '@/features/calendar/occurrences';
 import {
@@ -163,7 +164,7 @@ defineExpose({ reload: load });
     <div class="cal-split">
         <h4 class="cal-split__sub">{{ t('calendarPage.split.title') }}</h4>
         <AppAlert v-if="error" type="error" class="mb-2" closable @dismiss="error = null">{{ error }}</AppAlert>
-        <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading" />
 
         <template v-else-if="split">
             <p v-if="split.people.length < 2" class="cal-split__hint">{{ t('calendarPage.split.alone') }}</p>
@@ -359,7 +360,7 @@ defineExpose({ reload: load });
 }
 
 .cal-split__balance.is-owed {
-    color: var(--success, #2f7d4f);
+    color: var(--t-green-ink);
 }
 
 .cal-split__balance.is-owing {

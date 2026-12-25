@@ -9,6 +9,7 @@ defineOptions({ name: 'TierDetail' });
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { entityAttachmentSource } from '@/features/attachments/api';
 import EntityAttachmentsPanel from '@/features/attachments/components/EntityAttachmentsPanel.vue';
@@ -176,9 +177,7 @@ defineExpose({ openEdit, reload: loadTier });
             <button type="button" class="su-link tier-detail__retry" @click="loadTier">{{ t('common.retry') }}</button>
         </AppAlert>
 
-        <div v-if="!tier && loading" class="su-loading" :aria-label="t('tiersPage.detail.loading')">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="!tier && loading" :label="t('tiersPage.detail.loading')" />
 
         <template v-else-if="tier">
             <div v-if="tab === 'informations'" class="tier-detail__info">

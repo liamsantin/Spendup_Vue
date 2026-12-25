@@ -1,12 +1,13 @@
 import { Fragment, h, shallowRef, watchEffect, type PropType, type Ref, type VNodeChild } from 'vue';
 import { wrapInArray } from '@/components/shared/kit/inputHelpers';
 import { getPropertyFromItem } from '@/components/shared/kit/itemProperty';
+import { foldSearchText } from '@/utils/helpers/text-search';
 import type { ListItem } from './listItems';
 
 /**
  * Filtre d'une liste de choix ou d'une autocomplétion : reprise de `filter` de Vuetify
- * 3.12.8 (licence MIT) — recherche sans tenir compte des majuscules, passages trouvés mis en évidence, séparateurs et
- * sous-titres gardés seulement s'il reste un élément après eux.
+ * 3.12.8 (licence MIT) — recherche sans tenir compte des majuscules ni des accents, passages trouvés mis en évidence,
+ * séparateurs et sous-titres gardés seulement s'il reste un élément après eux.
  */
 type FilterMatch = boolean | number | [number, number] | [number, number][];
 type FilterFunction = (value: string, query: string, item?: ListItem) => FilterMatch;
@@ -22,11 +23,19 @@ export const listFilterProps = {
     noFilter: Boolean
 };
 
+/** Sans majuscules ni accents, lettre par lettre : la longueur reste la même, les passages trouvés gardent leur place. */
+function foldInPlace(text: string): string {
+    return Array.from(text, (char) => {
+        const folded = foldSearchText(char);
+        return folded.length === char.length ? folded : char;
+    }).join('');
+}
+
 const defaultFilter: FilterFunction = (value, query) => {
     if (value == null || query == null) return -1;
     if (!query.length) return 0;
-    const text = value.toString().toLocaleLowerCase();
-    const search = query.toString().toLocaleLowerCase();
+    const text = foldInPlace(value.toString());
+    const search = foldInPlace(query.toString());
     const result: [number, number][] = [];
     let idx = text.indexOf(search);
     while (~idx) {

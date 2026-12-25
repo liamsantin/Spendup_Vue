@@ -67,9 +67,10 @@
 - Compte **primaire** : exactement un parmi les comptes `isOwned` ; promouvoir en démote l’ancien (`POST …/primary` ou create `isPrimary: true`). Pas d’archive ni delete. Le PUT n’envoie pas un bascule `isPrimary` (400 si on tente de retirer le statut sans en promouvoir un autre).
 - Archive / restore : owner owned uniquement (editor partagé : non).
 - Devise **immuable** après création (UI disabled + PUT renvoie la devise d’origine).
+- « Valeur nette » : tous les comptes actifs dont le solde est visible, partagés compris, dans la devise par défaut si un compte l’utilise (sinon celle du premier). Les autres devises sont converties au cours du jour, comme les parts de la barre (`useConvertedTotal`, `features/exchange-rates/contract.md`).
 - Delete bloqué avec mouvements → message API + proposition d’archiver.
 - Archive / delete bloqué si un objectif d’épargne vivant est lié → 400 + modale pour détacher (`accountPublicId: null`) ou supprimer l’objectif.
-- Partage : invite via `listAllFriends()` (pagination complète), exclus déjà présents dans `shares`.
+- Partage : invite via `listAllFriends()` (pagination complète), exclus déjà présents dans `shares`. Choix de l’ami : groupe de boutons radio (`ShareInviteFriendList`), au clavier comme à la souris.
 - `onAuthenticatedSession()` (guard) : branche realtime **sans** charger les listes ; `bootstrap(tab)` page charge **l’onglet actif** (TTL + idle prefetch incoming pour le chip).
 - Deep-link query : `?tab=Accounts|Invitations`, `?account=`, `?share=` → force l’onglet adapté, désactive temporairement le virtual-scroll, scroll + focus clavier, highlight ~2.8s puis clear. L’URL `tab` est synchronisée au switch.
 - Hors scope : payment methods, transactions, foyer Family.

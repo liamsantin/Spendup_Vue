@@ -321,6 +321,11 @@ const AppRoutes: RouteRecordRaw = {
         {
             path: 'applications',
             redirect: SETTINGS_PATHS.account
+        },
+        {
+            name: 'AppNotFound',
+            path: ':pathMatch(.*)*',
+            component: () => import('@/views/app/AppNotFoundPage.vue')
         }
     ]
 };

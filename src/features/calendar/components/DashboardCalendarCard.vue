@@ -11,6 +11,7 @@ import { formatAccountBalance } from '@/features/accounts/format';
 import { userCurrency, userDashboardItemCount, userLowBalanceThreshold } from '@/features/user-settings/display-preferences';
 import { useUserSettingsStore } from '@/features/user-settings/stores/user-settings-store';
 import { useTodayYmd } from '@/utils/helpers/today';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const DAYS = 7;
 
@@ -73,7 +74,7 @@ onMounted(async () => {
             <RouterLink to="/app/calendrier" class="su-link">{{ t('dashboard.actions.seeAll') }}</RouterLink>
         </header>
 
-        <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading" />
         <p v-else-if="failed" class="dash-empty">{{ t('dashboard.calendar.failed') }}</p>
         <template v-else>
             <RouterLink v-if="riskDate && !hideAmounts" to="/app/calendrier" class="dash-cal__risk">
@@ -145,8 +146,8 @@ onMounted(async () => {
     display: block;
     margin-bottom: 8px;
     padding: 8px 10px;
-    border-left: 3px solid #d12f2f;
-    color: #d12f2f;
+    border-left: 3px solid var(--danger);
+    color: var(--danger);
     text-decoration: none;
 }
 </style>

@@ -20,6 +20,7 @@ import { useFlowScope } from '@/features/dashboard/flow-scope';
 import FlowScopeFilter from '@/features/dashboard/components/FlowScopeFilter.vue';
 import { useExchangeRateText } from '@/features/exchange-rates';
 import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const props = defineProps<{
     month: string;
@@ -135,7 +136,7 @@ function transactionsLink(categoryPublicId?: string | null) {
             <FlowScopeFilter />
         </nav>
 
-        <div v-if="loading && !data" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading && !data" />
         <p v-else-if="failed" class="month-page__empty">
             {{ t('dashboard.remaining.loadFailed') }}
             <button type="button" class="su-link" @click="reload()">{{ t('common.retry') }}</button>

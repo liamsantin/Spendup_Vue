@@ -7,6 +7,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CurrencyDollarIcon, PencilIcon } from 'vue-tabler-icons';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import type { Account } from '@/features/accounts/types';
 import {
     formatCalendarDate,
@@ -112,9 +113,7 @@ function quoteDate(position: Position): string {
         </div>
         <p v-if="mixed" class="positions__mixed">{{ t('investmentsPage.positions.mixedCurrencies') }}</p>
 
-        <div v-if="loading && !result" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="loading && !result" />
         <div v-else-if="!items.length" class="su-empty">
             <p>{{ includeClosed ? t('investmentsPage.positions.emptyAll') : t('investmentsPage.positions.empty') }}</p>
         </div>

@@ -50,6 +50,7 @@ import {
 } from '@/features/imports/types';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 type BulkShortcut = { key: string; label: string; count: number; payload: BulkUpdateImportLinesPayload; confirm?: string };
 
@@ -329,7 +330,7 @@ function confirmBulk() {
                             :aria-label="t('importsPage.bulk.label')"
                         >
                             <ChecksIcon :size="16" stroke-width="1.6" />
-                            <span class="app-board__label">{{ t('importsPage.bulk.label') }}</span>
+                            {{ t('importsPage.bulk.label') }}
                             <ChevronDownIcon :size="14" stroke-width="1.8" />
                         </button>
                     </template>
@@ -387,9 +388,7 @@ function confirmBulk() {
             </template>
 
             <div class="import-review__scroll">
-                <div v-if="store.linesLoading && !store.lines.length" class="su-loading">
-                    <span class="su-spin" />
-                </div>
+                <AppLoading v-if="store.linesLoading && !store.lines.length" />
                 <div v-else-if="!store.lines.length" class="su-empty">
                     <p>{{ emptyCopy }}</p>
                 </div>
@@ -450,7 +449,9 @@ function confirmBulk() {
 </template>
 
 <style scoped>
+/* conteneur : le tableau ou la liste selon la largeur du panneau, qui dépend aussi du menu latéral */
 .import-review {
+    container-type: inline-size;
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
@@ -492,7 +493,7 @@ function confirmBulk() {
     padding: 0 0 10px;
 }
 
-/* mobile : lignes à filet fin, la première fermée par un filet 2 px */
+/* panneau étroit : lignes à filet fin, la première fermée par un filet 2 px */
 .import-review__list {
     display: flex;
     flex-direction: column;
@@ -503,7 +504,7 @@ function confirmBulk() {
     display: none;
 }
 
-@media (min-width: 768px) {
+@container (min-width: 800px) {
     .import-review__list {
         display: none;
     }
@@ -516,7 +517,7 @@ function confirmBulk() {
     }
 }
 
-@media (max-width: 767px) {
+@container (max-width: 799.98px) {
     .import-review__scroll {
         display: block;
         overflow: auto;

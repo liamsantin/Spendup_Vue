@@ -137,7 +137,7 @@ const stateLabel = computed(() => {
 }
 
 .file-sync-panel__item.is-alert {
-    color: var(--red-ink, #b42318);
+    color: var(--danger);
 }
 
 .file-sync-panel__path {

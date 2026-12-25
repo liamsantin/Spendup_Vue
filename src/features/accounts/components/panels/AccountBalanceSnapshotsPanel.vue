@@ -5,6 +5,7 @@ import { PlusIcon, Receipt2Icon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppAccordion from '@/components/shared/accordion/AppAccordion.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { useAuthStore } from '@/features/auth';
 import { formatAccountBalance, formatSnapshotDate, snapshotBalanceDiff, withAmountSign } from '@/features/accounts/format';
@@ -227,9 +228,7 @@ async function onLoadMore() {
                 </div>
             </AppAccordion>
 
-            <div v-if="store.loadingSnapshots && !store.balanceSnapshots.length" class="su-loading">
-                <span class="su-spin" />
-            </div>
+            <AppLoading v-if="store.loadingSnapshots && !store.balanceSnapshots.length" />
 
             <div v-else-if="!store.balanceSnapshots.length" class="su-empty">
                 <span class="su-empty__mark"><Receipt2Icon :size="22" stroke-width="1.5" /></span>

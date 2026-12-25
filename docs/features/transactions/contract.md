@@ -61,7 +61,7 @@ Delete Fichiers d’un PDF encore lié → 400 « Impossible de supprimer un fic
 ## Invariants
 
 - Types : `depense` \| `revenu` \| `transfert`. Type et comptes **immuables** après création.
-- Transfert : deux comptes actifs, editor+, de même devise ou non.
+- Transfert : deux comptes actifs, editor+, de même devise ou non. Autre compte effacé avec son titulaire (RGPD) : le transfert n’a plus qu’une jambe, l’écran dit « Compte supprimé » à sa place et la modification garde cette jambe seule.
 - **Transfert entre devises** (lot 1, 1.1) : `amount` = montant **débité**, frais compris ; `counterpartyAmount` (montant reçu) obligatoire, `feeAmount` facultatif ; refusés par l'API partout ailleurs. Réponse : `exchange` (`{ counterpartyAmount, counterpartyCurrency, feeAmount, rate }`), montants `null` si un solde est masqué. Le formulaire propose le montant reçu au cours du jour de l'opération (`useExchangeRate`, source citée) et ne le remplit que sur demande ; il affiche le taux obtenu. Les frais comptent comme une dépense sans catégorie.
 - **Période verrouillée** (lot 1, 1.3) : créer, supprimer, ou changer la date ou le montant dans une période pointée et verrouillée → `409 PERIOD_LOCKED`. L'écran demande confirmation (`usePeriodUnlock` + `PeriodUnlockModal`), puis renvoie la même écriture avec `unlockPeriod: true` (`?unlockPeriod=true` pour DELETE). Ce refus n'est pas rangé dans `store.error`.
 - `movements[].pointed` : opération vue sur un relevé de la banque ; mention « Pointée » sur la ligne, dans la vue d'un compte.

@@ -363,11 +363,11 @@ if (!categoriesStore.initialized) {
                 </AppDropdownFilter>
                 <button v-if="store.items.length" type="button" class="su-btn" data-test="budgets-send" @click="openSend([])">
                     <SendIcon :size="16" stroke-width="1.6" />
-                    {{ t('budgetsPage.actions.send') }}
+                    <span class="su-btn__wide-label">{{ t('budgetsPage.actions.send') }}</span>
                 </button>
                 <button type="button" class="su-btn su-btn--ink" :disabled="store.acting" @click="onCreate">
                     <PlusIcon :size="16" stroke-width="1.6" />
-                    {{ t('budgetsPage.actions.create') }}
+                    <span class="su-btn__wide-label">{{ t('budgetsPage.actions.create') }}</span>
                 </button>
             </div>
         </template>

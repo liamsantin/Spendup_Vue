@@ -23,6 +23,7 @@
     --blue: #5d87ff;
     --blue-ink: #2f5bd9;
     --blue-btn: #3d63e0;
+    --blue-btn-hover: #2f5bd9; /* blanc dessus : 5.8:1, en clair comme en sombre */
     --blue-soft: rgba(93, 135, 255, 0.1);
     --violet: #775cff;
     --violet-ink: #5a3fe6;
@@ -47,25 +48,12 @@
     --t-gray-bg: #f1f2f4;
     --t-gray-ink: #5f626c;
 
-    /* ── alias hérités du kit verre ─────────────────────── */
-    --ink-soft: var(--ink);
     --ink-mute: #3a3d47;
-    --ink-muted: var(--gray);
     --on-ink: #ffffff;
-    --hair: var(--line);
-    --thread: var(--line);
-    --thread-node: var(--gray);
-    --accent: var(--violet);
     /* Montants : positif en bleu lisible, négatif en noir (jamais de vert). */
     --amount-debit: 11, 12, 16;
     --amount-credit: 47, 91, 217;
 
-    --surface: var(--bg);
-    --surface-overlay: var(--raise);
-    --surface-hover: var(--soft);
-    --surface-hover-soft: var(--soft);
-    --surface-raised: var(--raise);
-    --stroke: var(--line);
     --blur: none;
 
     /* ombre décalée nette, réservée aux menus et fenêtres modales */
@@ -77,7 +65,6 @@
     --shell-pad: 16px;
     --shadow-rest: none;
     --shadow-lifted: none;
-    --shadow-overlay: var(--shadow-offset);
     --shadow-hover: none;
     --shadow-pill: none;
     --shadow-pill-soft: none;
@@ -122,6 +109,19 @@
     --font-ui: 'Helvetica Neue', Helvetica, 'Inter Tight', Arial, sans-serif;
     --font-heading: var(--font-ui);
     --font-mono: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+/*
+ * Alias hérités du kit verre : recalculés sur l'élément qui porte le thème. Posés sur `:root` seul, ils garderaient
+ * leur valeur claire en mode sombre.
+ */
+:root,
+[class*='app-theme--'] {
+    --ink-muted: var(--gray);
+    --thread: var(--line);
+    --stroke: var(--line);
+    --surface-overlay: var(--raise);
+    --shadow-overlay: var(--shadow-offset);
 }
 
 /* ── sombre : anthracite, jamais de noir profond ───────── */

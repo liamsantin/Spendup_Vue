@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import ImportListItem from '@/features/imports/components/list/ImportListItem.vue';
 import { importDetailPath } from '@/features/imports/paths';
@@ -97,9 +98,7 @@ async function confirmDelete() {
             {{ localError || store.error }}
         </AppAlert>
 
-        <div v-if="store.loading && !store.items.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loading && !store.items.length" />
         <div v-else-if="!store.items.length" class="su-empty">
             <p>
                 {{

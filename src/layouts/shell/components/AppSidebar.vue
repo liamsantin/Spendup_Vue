@@ -5,16 +5,18 @@ import BaseIcon from './BaseIcon.vue';
 import BurgerButton from './BurgerButton.vue';
 import NavRow from './NavRow.vue';
 import Logo from '@/layouts/full/logo/Logo.vue';
-import { useIsMobile } from '../composables/useBreakpoint';
+import { OVERLAY_NAV_BREAKPOINT, useIsMobile } from '../composables/useBreakpoint';
 import { useScrollLock } from '../composables/useScrollLock';
+import { SIDEBAR_ID } from '../composables/useShellNav';
 import { LOCKED_NAV_IDS, moveNavId, shiftNavId } from '../navOrder';
 import type { NavItem, NavLeaf as NavLeafType } from '../types/navigation';
 
 /**
  * Sidebar Swiss : logo, puis navigation en groupes (libellé 12 px gris, entrées
  * de 40 px séparées par un filet fin). En bas, filet 2 px noir puis « Paramètres ».
- * Sur desktop elle se replie en rail d'icônes (burger ou clic sur le logo) ; sur
- * mobile elle devient un volet.
+ * Sur desktop elle se replie en rail d'icônes (burger ou clic sur le logo) ; sur tablette
+ * elle se déploie par-dessus la page, puis se referme après un choix ; sur mobile elle
+ * devient un volet.
  */
 const props = withDefaults(
     defineProps<{
@@ -41,6 +43,8 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 const isMobile = useIsMobile();
+/** Mobile et tablette : déployée, elle recouvre la page ; un choix, Échap ou un clic sur le voile la referme. */
+const isOverlay = useIsMobile(OVERLAY_NAV_BREAKPOINT);
 const surface = ref<HTMLElement | null>(null);
 
 /** Sur mobile le volet est toujours déployé : seul le desktop connaît le rail replié. */
@@ -59,7 +63,7 @@ function selectLeaf(leaf: NavLeafType) {
     if (leaf.disabled) return;
     activeId.value = leaf.id;
     emit('select', leaf);
-    if (isMobile.value) open.value = false;
+    if (isOverlay.value) open.value = false;
 }
 
 /* rail replié : l'icône d'une section déploie la colonne sur cette section ; une entrée seule navigue */
@@ -173,7 +177,7 @@ watch(open, async (isOpen) => {
 });
 
 function onKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && open.value && isMobile.value) open.value = false;
+    if (event.key === 'Escape' && open.value && isOverlay.value) open.value = false;
 }
 
 onMounted(() => window.addEventListener('keydown', onKeydown));
@@ -186,6 +190,7 @@ void props;
 <template>
     <div class="sidebar" :class="{ 'is-expanded': open }">
         <div
+            :id="SIDEBAR_ID"
             ref="surface"
             class="surface"
             tabindex="-1"
@@ -268,7 +273,7 @@ void props;
             </nav>
         </div>
 
-        <!-- voile de fond, uniquement sur mobile -->
+        <!-- voile de fond, sur mobile et tablette -->
         <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- voile ; au clavier, Échap et le bouton Fermer -->
         <div class="scrim" @click="open = false" />
     </div>
@@ -399,12 +404,12 @@ void props;
     border-top: 1px solid var(--line);
 }
 
-/* ── éléments réservés au mobile ───────────────────────── */
+/* ── voile : mobile et tablette ────────────────────────── */
 .scrim {
     display: none;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 959px) {
     .scrim {
         display: block;
         position: fixed;
@@ -420,6 +425,14 @@ void props;
         pointer-events: auto;
     }
 
+    .surface {
+        position: relative;
+        z-index: 5;
+    }
+}
+
+/* ── éléments réservés au mobile ───────────────────────── */
+@media (max-width: 767px) {
     .surface {
         position: fixed;
         top: 0;

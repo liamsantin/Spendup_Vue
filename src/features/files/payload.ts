@@ -21,9 +21,10 @@ export function fileToFormFields(file: FileDto): FileFormFields {
     };
 }
 
+/** Une saisie refusée est aussi un changement : l'enregistrement reste possible, et en donne la raison. */
 export function isFileFormDirty(original: FileDto, fields: FileFormFields): boolean {
     const built = buildUpdateFileRequest(original, fields);
-    return built.ok && built.hasChanges;
+    return !built.ok || built.hasChanges;
 }
 
 /**

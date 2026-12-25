@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { canWritePaymentMethods } from '@/features/payment-methods/rights';
@@ -200,9 +201,7 @@ async function confirmDelete() {
         </AppAlert>
 
         <div class="wallet-panel__scroll">
-            <div v-if="store.loading && !store.items.length" class="su-loading">
-                <span class="su-spin" />
-            </div>
+            <AppLoading v-if="store.loading && !store.items.length" />
             <div v-else-if="!visibleItems.length" class="su-empty">
                 <p>{{ emptyCopy }}</p>
             </div>
@@ -256,6 +255,7 @@ async function confirmDelete() {
 
 <style scoped>
 .wallet-panel {
+    container: wallet / inline-size;
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
@@ -297,6 +297,26 @@ async function confirmDelete() {
         flex: 1 1 auto;
         min-height: 0;
         flex-direction: column;
+    }
+}
+
+/* panneau étroit (tablette, menu latéral ouvert) : les cartes, où tout se lit ; le tableau couperait le numéro et l'expiration */
+@container wallet (max-width: 799.98px) {
+    .wallet-panel__scroll {
+        overflow: auto;
+        scrollbar-width: thin;
+    }
+
+    .wallet-directory {
+        flex: none;
+    }
+
+    .wallet-directory__list {
+        display: flex;
+    }
+
+    .wallet-directory__table {
+        display: none;
     }
 }
 

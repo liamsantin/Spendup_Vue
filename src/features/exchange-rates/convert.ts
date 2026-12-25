@@ -1,5 +1,5 @@
 import { formatSwissNumber } from '@/features/accounts/format';
-import type { ExchangeRate, ExchangeRates } from '@/features/exchange-rates/types';
+import type { ExchangeRate, ExchangeRates, Money } from '@/features/exchange-rates/types';
 
 /** Arrondi au centime, la moitié s'éloignant de zéro (règle de l'API). */
 export function roundCents(value: number): number {
@@ -16,6 +16,32 @@ export function convertAmount(amount: number, rate: number): number {
 /** Cours d'une devise vers la devise de base ; `null` sans cours connu. */
 export function findRate(rates: ExchangeRates | null | undefined, currency: string): ExchangeRate | null {
     return rates?.rates.find((item) => item.currency === currency) ?? null;
+}
+
+/** Montant dans une devise ; `null` sans cours connu. */
+export function amountIn(target: string, row: Money, rates: readonly ExchangeRate[]): number | null {
+    if (row.currency === target) return row.amount;
+    const rate = rates.find((item) => item.currency === row.currency);
+    return rate ? convertAmount(row.amount, rate.rate) : null;
+}
+
+/**
+ * Total de soldes dans une devise, comme l'API : chaque montant est converti puis additionné. Rend aussi les cours utilisés et,
+ * par devise, les montants sans cours connu, absents du total.
+ */
+export function convertedTotal(target: string, rows: readonly Money[], rates: readonly ExchangeRate[]) {
+    const missing = new Map<string, number>();
+    let total = 0;
+    for (const row of rows) {
+        const amount = amountIn(target, row, rates);
+        if (amount === null) missing.set(row.currency, roundCents((missing.get(row.currency) ?? 0) + row.amount));
+        else total += amount;
+    }
+    return {
+        total: roundCents(total),
+        rates: rates.filter((rate) => rows.some((row) => row.currency === rate.currency)),
+        missing: [...missing].map(([currency, amount]): Money => ({ currency, amount }))
+    };
 }
 
 /**

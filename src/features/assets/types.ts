@@ -1,3 +1,5 @@
+import type { ExchangeRate } from '@/features/exchange-rates/types';
+
 /**
  * Actifs patrimoniaux — contrat API `/api/assets` (voir `docs/features/assets/contract.md`).
  * Un actif = une racine + **un** objet de détail selon `type`. Type et devise figés après création.
@@ -112,10 +114,12 @@ export type RealEstateDetails = {
 
 /** Synthèse d’un bien — renseignée sur `GET /api/assets/{id}` uniquement. */
 export type RealEstateSummary = {
-    /** Σ passifs actifs liés, dans la devise du bien. */
+    /** Σ passifs actifs liés, convertis dans la devise du bien. */
     mortgageRemaining: number;
-    /** Passifs liés dans une autre devise (non sommés). */
+    /** Passifs liés dans une autre devise sans cours connu (non sommés). */
     mortgageExcludedCount: number;
+    /** Cours des autres devises comprises dans `mortgageRemaining`. */
+    mortgageConverted?: ExchangeRate[];
     /** Valeur estimée − hypothèque. */
     equity: number;
     isRented: boolean;

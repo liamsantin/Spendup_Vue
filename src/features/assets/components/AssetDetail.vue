@@ -10,6 +10,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import AssetFormModal from '@/features/assets/components/modals/AssetFormModal.vue';
@@ -246,9 +247,7 @@ defineExpose({ openEdit, reload: loadAsset });
             <button type="button" class="su-link asset-detail__retry" @click="loadAsset">{{ t('common.retry') }}</button>
         </AppAlert>
 
-        <div v-if="!asset && loading" class="su-loading" :aria-label="t('assetsPage.loading')">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="!asset && loading" :label="t('assetsPage.loading')" />
 
         <template v-else-if="asset">
             <div v-if="activeTab === 'informations'" class="asset-detail__info">

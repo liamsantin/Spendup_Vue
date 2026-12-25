@@ -113,8 +113,7 @@ function money(value: number) {
 .tax-review__origin {
     margin: 0;
     font-size: 13px;
-    color: var(--ink-3, var(--ink));
-    opacity: 0.8;
+    color: var(--gray);
 }
 
 .tax-review__checks.is-warn {

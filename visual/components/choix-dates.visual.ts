@@ -396,11 +396,11 @@ test.describe('Banc — choix et dates', () => {
 
         // Interrupteur basculé au clic : piste grise, curseur à gauche.
         const sw = benchStage(page, 'app-switch--ligne-reglage');
-        await sw.getByRole('checkbox').click();
-        await expect(sw.getByRole('checkbox')).not.toBeChecked();
+        await sw.getByRole('switch').click();
+        await expect(sw.getByRole('switch')).not.toBeChecked();
         await page.mouse.move(0, 0);
         await rippleDone(page);
-        await sw.getByRole('checkbox').blur();
+        await sw.getByRole('switch').blur();
         await snapElement(sw, 'app-switch--ligne-reglage--bascule', { aria: false });
 
         // Couleur saisie en trois chiffres : appliquée à la sortie du champ (#AA11BB).

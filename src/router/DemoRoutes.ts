@@ -45,7 +45,8 @@ const OPEN_DEMO_PATHS = new Set([
     'patrimoine/dettes/prets/:publicId?',
     'patrimoine/dettes/amis/:publicId?',
     'patrimoine/dettes/:publicId?',
-    'planning/impots/:publicId?'
+    'planning/impots/:publicId?',
+    ':pathMatch(.*)*'
 ]);
 
 function toDemoChild(child: RouteRecordRaw): RouteRecordRaw {

@@ -10,7 +10,9 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
+import { ConvertedTotalNote } from '@/features/exchange-rates';
 import { personalLoanDetailPath } from '@/features/liabilities/paths';
 import {
     LOAN_STATUS_ALL,
@@ -65,6 +67,10 @@ const visibleItems = computed(() => {
 });
 
 const totalsCurrency = computed(() => store.totalsCurrency ?? settings.current.defaultCurrency);
+const uncountedLoans = computed(() => {
+    const count = store.otherCurrenciesCount;
+    return count > 0 ? t('personalLoansPage.figs.otherCurrencies', { count, currency: totalsCurrency.value }, count) : null;
+});
 const figs = computed(() => [
     {
         id: 'lent',
@@ -204,19 +210,9 @@ async function confirmDelete() {
                 <p class="su-fig__note">{{ t('personalLoansPage.figs.note') }}</p>
             </div>
         </div>
-        <p v-if="store.otherCurrenciesCount > 0" class="su-fig__note">
-            {{
-                t(
-                    'personalLoansPage.figs.otherCurrencies',
-                    { count: store.otherCurrenciesCount, currency: totalsCurrency },
-                    store.otherCurrenciesCount
-                )
-            }}
-        </p>
+        <ConvertedTotalNote class="loans-figs-note" :rates="store.converted" :currency="totalsCurrency" :uncounted="uncountedLoans" />
 
-        <div v-if="store.loading && !store.items.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loading && !store.items.length" />
         <div
             v-else-if="!visibleItems.length"
             :key="`empty-${searchRevealKey}`"
@@ -259,6 +255,11 @@ async function confirmDelete() {
     margin: 8px 0 32px;
 }
 
+/* note des devises : près des chiffres, à distance de la liste */
+.loans-figs-note {
+    margin: -24px 0 32px;
+}
+
 .loans-figs .su-fig__num.is-loading {
     opacity: 0.35;
 }
@@ -290,6 +291,10 @@ async function confirmDelete() {
 @media (max-width: 767px) {
     .loans-figs {
         margin: 0 0 24px;
+    }
+
+    .loans-figs-note {
+        margin: -16px 0 24px;
     }
 
     .loans-directory {

@@ -6,7 +6,14 @@ import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import { useBudgetsStore } from '@/features/budgets/stores/budgets-store';
 import { useSavingsGoalsStore } from '@/features/savings-goals/stores/savings-goals-store';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
-import { DASHBOARD_MASKED_AMOUNT, greetingPeriod, pickPrimaryCurrency, sumVisibleBalances } from '@/features/dashboard/format';
+import {
+    DASHBOARD_MASKED_AMOUNT,
+    greetingPeriod,
+    pickPrimaryCurrency,
+    sumVisibleBalances,
+    visibleBalances
+} from '@/features/dashboard/format';
+import { useConvertedTotal } from '@/features/exchange-rates';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import { useNotificationsStore } from '@/features/notifications/stores/notifications-store';
 import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
@@ -46,28 +53,22 @@ export function useDashboardOverview() {
     const showBalance = computed(() => settings.current.showBalanceOnDashboard);
     const hideAmounts = computed(() => settings.current.hideSensitiveAmounts);
 
-    const balanceTotals = computed(() => sumVisibleBalances(accounts.activeOwnedAccounts));
-    const primaryCurrency = computed(() => pickPrimaryCurrency(accounts.activeOwnedAccounts, balanceTotals.value));
+    const primaryCurrency = computed(() =>
+        pickPrimaryCurrency(accounts.activeOwnedAccounts, sumVisibleBalances(accounts.activeOwnedAccounts))
+    );
+    /** Solde visible : les autres devises y sont converties au cours du jour. */
+    const balance = useConvertedTotal(
+        () => primaryCurrency.value ?? '',
+        () => visibleBalances(accounts.activeOwnedAccounts)
+    );
 
     const primaryTotal = computed(() => {
         const currency = primaryCurrency.value;
         if (!currency) return null;
-        const row = balanceTotals.value.find((item) => item.currency === currency);
-        if (!row) return null;
         return {
             currency,
-            text: hideAmounts.value ? DASHBOARD_MASKED_AMOUNT : formatAccountBalance(row.amount, currency, locale.value)
+            text: hideAmounts.value ? DASHBOARD_MASKED_AMOUNT : formatAccountBalance(balance.result.value.total, currency, locale.value)
         };
-    });
-
-    const otherTotals = computed(() => {
-        const currency = primaryCurrency.value;
-        return balanceTotals.value
-            .filter((row) => row.currency !== currency)
-            .map((row) => ({
-                currency: row.currency,
-                text: hideAmounts.value ? DASHBOARD_MASKED_AMOUNT : formatAccountBalance(row.amount, row.currency, locale.value)
-            }));
     });
 
     const recentTransactions = computed(() => transactions.items.slice(0, userDashboardItemCount()));
@@ -106,7 +107,8 @@ export function useDashboardOverview() {
         hideAmounts,
         primaryCurrency,
         primaryTotal,
-        otherTotals,
+        balance: balance.result,
+        balancePending: balance.pending,
         accountCount: computed(() => accounts.activeOwnedAccounts.length),
         topAccounts,
         activeAccountCount,

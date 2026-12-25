@@ -8,6 +8,7 @@ import { useBudgetsStore } from '@/features/budgets/stores/budgets-store';
 import { useUserSettingsStore } from '@/features/user-settings';
 import { BUDGET_GAUGE_SEGMENTS, DASHBOARD_MASKED_AMOUNT, summarizeBudgets } from '@/features/dashboard/format';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const props = defineProps<{
     hideAmounts?: boolean;
@@ -55,9 +56,7 @@ function budgetSub(budget: (typeof rows.value)[number]): string {
             <RouterLink :to="BUDGETS_PATHS.list" class="su-link">{{ t('dashboard.actions.seeAll') }}</RouterLink>
         </header>
 
-        <div v-if="store.loading && !rows.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loading && !rows.length" />
         <div v-else-if="!rows.length" class="su-empty">
             <p>{{ t('dashboard.budgets.empty') }}</p>
             <RouterLink :to="BUDGETS_PATHS.list" class="su-btn su-btn--ink">

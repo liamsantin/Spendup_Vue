@@ -18,6 +18,7 @@ import { useFlowScope } from '@/features/dashboard/flow-scope';
 import { useFinancialMonth } from '@/features/dashboard/composables/useFinancialMonth';
 import { useExchangeRateText } from '@/features/exchange-rates';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const props = defineProps<{ currency: string; hideAmounts: boolean }>();
 
@@ -52,7 +53,7 @@ const { defaultSource } = useExchangeRateText();
             <RouterLink :to="MONTH_PATH" class="su-link">{{ t('dashboard.remaining.seeMonth') }}</RouterLink>
         </header>
 
-        <div v-if="loading && !data" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading && !data" />
         <p v-else-if="failed" class="dash-empty">
             {{ t('dashboard.remaining.loadFailed') }}
             <button type="button" class="su-link" @click="reload()">{{ t('common.retry') }}</button>

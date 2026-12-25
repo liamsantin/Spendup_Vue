@@ -820,7 +820,7 @@ async function onSend() {
 }
 
 .exchange-send__input[aria-invalid='true'] {
-    border-color: var(--t-red-ink, #b91c1c);
+    border-color: var(--danger);
 }
 
 .exchange-send__facts {
@@ -837,7 +837,7 @@ async function onSend() {
 }
 
 .exchange-send__hint--error {
-    color: var(--t-red-ink, #b91c1c);
+    color: var(--danger);
 }
 
 .exchange-send__label {

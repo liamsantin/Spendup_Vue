@@ -3,7 +3,7 @@
  * Modal détachement d'un fournisseur externe (Google par défaut, ou Infomaniak) — exige le mot de passe local avant
  * confirmation.
  */
-import { computed } from 'vue';
+import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
@@ -29,6 +29,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const fieldId = useId();
 /** Préfixe des textes : `accounts.unlinkGoogleModal` ou `accounts.unlinkInfomaniakModal`. */
 const keys = computed(() => (props.provider === 'infomaniak' ? 'accounts.unlinkInfomaniakModal' : 'accounts.unlinkGoogleModal'));
 const formId = computed(() => `account-unlink-${props.provider}-form`);
@@ -47,8 +48,11 @@ const formId = computed(() => `account-unlink-${props.provider}-form`);
             <AppAlert v-if="error" type="error" class="mb-3" closable @dismiss="emit('update:error', null)">
                 {{ error }}
             </AppAlert>
-            <AppLabel class="mb-1 font-weight-medium">{{ t(`${keys}.fields.currentPassword`) }}</AppLabel>
+            <AppLabel :for="`${fieldId}-current-password`" class="mb-1 font-weight-medium">{{
+                t(`${keys}.fields.currentPassword`)
+            }}</AppLabel>
             <AppTextField
+                :id="`${fieldId}-current-password`"
                 :model-value="password"
                 color="primary"
                 variant="outlined"

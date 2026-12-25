@@ -9,6 +9,7 @@ import { getFriendDisplayName } from '@/features/friends/display-name';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import type { FriendSearchItem } from '@/features/friends/types';
 import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const { t } = useI18n();
 const store = useFriendsStore();
@@ -58,9 +59,7 @@ async function confirmSendRequest() {
             {{ store.error }}
         </AppAlert>
 
-        <div v-if="store.searching && !store.searchResults.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.searching && !store.searchResults.length" />
         <div v-else-if="store.searchQuery.trim().length >= 2 && !store.searchResults.length" class="su-empty">
             <span class="su-empty__mark"><UserHeartIcon :size="24" stroke-width="1.5" /></span>
             {{ t('friendsPage.empty.search') }}

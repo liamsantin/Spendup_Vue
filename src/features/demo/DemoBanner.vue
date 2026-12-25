@@ -28,7 +28,7 @@ function exit() {
 </script>
 
 <template>
-    <section class="su-box demo-banner" role="status">
+    <section class="su-box demo-banner" :class="{ 'demo-banner--imports': onImports }" role="status">
         <p class="demo-banner__text">
             {{ t('demo.banner') }}
             <template v-if="onImports">
@@ -65,7 +65,19 @@ function exit() {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
+    gap: 8px 16px;
+}
+
+/* bandeau sur plusieurs lignes (petit écran, pages d'import) : il garde sa hauteur ; la coquille le tasserait, et
+   « Quitter » en sortirait */
+.page-content > .demo-banner--imports.su-box {
+    flex: none;
+}
+
+@media (max-width: 959px) {
+    .page-content > .demo-banner.su-box {
+        flex: none;
+    }
 }
 
 button.su-link {

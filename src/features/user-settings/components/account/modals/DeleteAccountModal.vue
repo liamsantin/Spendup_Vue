@@ -2,6 +2,7 @@
 /**
  * Modal suppression de compte — confirmation via mot de passe et/ou Google.
  */
+import { useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
@@ -33,6 +34,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const fieldId = useId();
 </script>
 
 <template>
@@ -78,8 +80,11 @@ const { t } = useI18n();
                 </button>
 
                 <template v-if="passwordExpanded && !googleIdToken">
-                    <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.deleteModal.fields.currentPassword') }}</AppLabel>
+                    <AppLabel :for="`${fieldId}-current-password`" class="mb-1 font-weight-medium">{{
+                        t('accounts.deleteModal.fields.currentPassword')
+                    }}</AppLabel>
                     <AppTextField
+                        :id="`${fieldId}-current-password`"
                         :model-value="password"
                         color="primary"
                         variant="outlined"

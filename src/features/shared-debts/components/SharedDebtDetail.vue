@@ -14,6 +14,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import FilePreview from '@/features/files/components/FilePreview.vue';
 import { useFilesStore } from '@/features/files/stores/files-store';
 import { sharedDebtsApi } from '@/features/shared-debts/api';
@@ -324,9 +325,7 @@ defineExpose({ openEdit, openSettle, openCancel, openDelete, reload: loadDebt })
             <button type="button" class="su-link debt-detail__retry" @click="loadDebt">{{ t('common.retry') }}</button>
         </AppAlert>
 
-        <div v-if="!debt && loading" class="su-loading" :aria-label="t('debtsPage.loading')">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="!debt && loading" :label="t('debtsPage.loading')" />
 
         <template v-else-if="debt">
             <div class="debt-detail__info">
@@ -536,8 +535,16 @@ defineExpose({ openEdit, openSettle, openCancel, openDelete, reload: loadDebt })
 
 .debt-detail__declared-actions {
     display: inline-flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin-left: 12px;
+}
+
+/* téléphone : les deux boutons, sous la phrase, tiennent dans le bandeau */
+@media (max-width: 599.98px) {
+    .debt-detail__declared-actions {
+        margin: 8px 0 0;
+    }
 }
 
 .debt-detail__signal-row,
@@ -560,7 +567,17 @@ defineExpose({ openEdit, openSettle, openCancel, openDelete, reload: loadDebt })
 
 .debt-detail__proof-value {
     display: inline-flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 12px;
+    min-width: 0;
+}
+
+/* un long nom de fichier se coupe au lieu de sortir de l’écran d’un téléphone */
+.debt-detail__proof-value .su-link {
+    overflow-wrap: anywhere;
+    text-align: right;
+    white-space: normal;
 }
 
 .debt-detail__preview {

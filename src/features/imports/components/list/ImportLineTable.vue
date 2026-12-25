@@ -14,14 +14,15 @@ const COLUMN_SORT: Partial<Record<string, ImportLineSortKey>> = {
     status: 'status'
 };
 
-const COLUMN_WIDTH: Record<string, string> = {
-    lineNumber: '7%',
-    date: '12%',
-    label: '31%',
-    category: '15%',
-    tier: '12%',
-    amount: '12%',
-    status: '11%'
+/** Date, montant et statut entiers dans les quatre langues ; le libellé prend la place qui reste. */
+const COLUMN_WIDTH: Record<string, string | undefined> = {
+    lineNumber: '50px',
+    date: '100px',
+    label: undefined,
+    category: '12%',
+    tier: '9.5%',
+    amount: '116px',
+    status: '112px'
 };
 
 const props = defineProps<{

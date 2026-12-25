@@ -10,10 +10,12 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import AssetFormModal from '@/features/assets/components/modals/AssetFormModal.vue';
 import { useAssetsStore } from '@/features/assets/stores/assets-store';
 import type { Asset } from '@/features/assets/types';
+import { useExchangeRateText } from '@/features/exchange-rates';
 import { isCipher } from '@/features/vault/crypto';
 import {
     activeRealEstateDetailTab,
@@ -42,6 +44,7 @@ const emit = defineEmits<{
 }>();
 
 const { t, locale } = useI18n();
+const { converted } = useExchangeRateText();
 const route = useRoute();
 const assetsStore = useAssetsStore();
 const store = useRealEstateStore();
@@ -69,16 +72,18 @@ const figures = computed(() => {
         { id: 'value', label: t('realEstatePage.detail.figs.value'), value: money(a.estimatedValue), note: valueNote.value }
     ];
     if (!s) return list;
+    const mortgageNotes = [
+        ...(s.mortgageExcludedCount
+            ? [t('realEstatePage.detail.figs.mortgageExcluded', { count: s.mortgageExcludedCount }, s.mortgageExcludedCount)]
+            : []),
+        ...(s.mortgageConverted ?? []).map((rate) => converted(rate, a.currency))
+    ];
     list.push({
         id: 'mortgage',
         label: t('realEstatePage.detail.figs.mortgage'),
         value: s.mortgageRemaining > 0 ? formatSignedRealEstateAmount(-s.mortgageRemaining, a.currency, locale.value) : money(0),
         tone: s.mortgageRemaining > 0 ? 'su-neg' : undefined,
-        note: s.mortgageExcludedCount
-            ? t('realEstatePage.detail.figs.mortgageExcluded', { count: s.mortgageExcludedCount }, s.mortgageExcludedCount)
-            : s.mortgageRemaining > 0
-              ? null
-              : t('realEstatePage.detail.figs.noMortgage')
+        note: mortgageNotes.join(' · ') || (s.mortgageRemaining > 0 ? null : t('realEstatePage.detail.figs.noMortgage'))
     });
     list.push({
         id: 'equity',
@@ -233,9 +238,7 @@ defineExpose({ openEdit, reload: loadAsset });
             <button type="button" class="su-link re-detail__retry" @click="loadAsset">{{ t('common.retry') }}</button>
         </AppAlert>
 
-        <div v-if="!asset && loading" class="su-loading" :aria-label="t('realEstatePage.loading')">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="!asset && loading" :label="t('realEstatePage.loading')" />
 
         <template v-else-if="asset">
             <div v-if="activeTab === 'informations'" class="re-detail__info">

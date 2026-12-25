@@ -4,6 +4,8 @@ export type ApiResponse<T> = {
     result: T;
     code?: string | null;
     details?: unknown;
+    /** Identifiant de la requête, dans les erreurs seulement (référence à donner au support). */
+    requestId?: string | null;
 };
 
 /** Une ligne de l'export de compte : colonnes sous leur nom SQL. */
@@ -182,8 +184,11 @@ export type TransparencyConsultation = {
     codeUsed: boolean;
 };
 
-/** Nature d’une visite de la console : consultation ouverte, statistiques seulement, rien ouvert. */
-export type TransparencyConsoleVisitKind = 'consultation' | 'statistics' | 'none';
+/**
+ * Nature d’une visite de la console : consultation ouverte, liste des comptes ouverte ou compte verrouillé (jamais leur
+ * contenu), statistiques seulement, rien ouvert.
+ */
+export type TransparencyConsoleVisitKind = 'consultation' | 'accounts' | 'statistics' | 'none';
 
 export type TransparencyConsoleVisit = {
     day: string;

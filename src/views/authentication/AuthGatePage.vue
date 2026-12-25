@@ -79,7 +79,7 @@ async function onInfomaniakCode(proof: InfomaniakCodeProof) {
                     type="button"
                     class="su-tab"
                     :class="{ 'is-active': !isRegister }"
-                    :aria-selected="!isRegister"
+                    :aria-pressed="!isRegister"
                     @click="isRegister = false"
                 >
                     <span class="su-tab__label" :data-label="t('auth.pages.tabLogin')">{{ t('auth.pages.tabLogin') }}</span>
@@ -88,7 +88,7 @@ async function onInfomaniakCode(proof: InfomaniakCodeProof) {
                     type="button"
                     class="su-tab"
                     :class="{ 'is-active': isRegister }"
-                    :aria-selected="isRegister"
+                    :aria-pressed="isRegister"
                     @click="isRegister = true"
                 >
                     <span class="su-tab__label" :data-label="t('auth.pages.tabRegister')">{{ t('auth.pages.tabRegister') }}</span>

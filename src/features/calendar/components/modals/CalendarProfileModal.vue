@@ -95,7 +95,7 @@ const selected = ref<CalendarProfile>('equilibre');
 
 .cal-profile__error {
     margin: 12px 0 0;
-    color: var(--red, #dc2626);
+    color: var(--danger);
     font-size: 13px;
 }
 

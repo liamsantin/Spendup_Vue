@@ -12,6 +12,7 @@ import { useSecurityDevices } from '@/features/user-settings/composables/useSecu
 import AppList from '@/components/shared/list/AppList.vue';
 import AppListItem from '@/components/shared/list/AppListItem.vue';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const emit = defineEmits<{
     success: [message: string];
@@ -45,9 +46,7 @@ const devices = useSecurityDevices({
             </AppAlert>
 
             <div class="is-full">
-                <div v-if="devices.devicesLoading" class="su-loading">
-                    <span class="su-spin" />
-                </div>
+                <AppLoading v-if="devices.devicesLoading" />
 
                 <div v-else-if="devices.devices.length === 0" class="su-empty">
                     {{ t('security.devices.empty') }}

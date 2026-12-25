@@ -1,5 +1,6 @@
 import { computed, shallowRef, toRef, useId, watch, type ComponentPublicInstance, type PropType, type Ref } from 'vue';
 import { IconValueProp, type IconValue } from '@/components/shared/icon/iconComponents';
+import { outerLabel } from '@/components/shared/kit/inputHelpers';
 import { focusableChildren } from '@/components/shared/list/listContext';
 import { listItemsProps, type ListItem } from './listItems';
 
@@ -60,11 +61,23 @@ export function isPrintable(e: KeyboardEvent): boolean {
     return e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
 }
 
+/** Le menu s'accroche au cadre du champ, mais c'est le champ qui porte le rôle et l'état de la liste : rien sur le cadre. */
+export const FRAME_ACTIVATOR_PROPS = { 'aria-haspopup': undefined, 'aria-expanded': undefined, 'aria-controls': undefined };
+
 /** Identifiant du menu et attributs ARIA du champ qui l'ouvre. */
 export function useMenuActivator(isOpen: Ref<boolean>) {
     const uid = useId();
     const menuId = computed(() => `menu-${uid}`);
     return { menuId, ariaExpanded: toRef(() => isOpen.value), ariaControls: toRef(() => menuId.value) };
+}
+
+/** Nom de la liste : le libellé du champ, sinon celui que l'écran écrit hors du champ (relevé à l'ouverture). */
+export function useListLabel(props: { label?: string }, isOpen: Ref<boolean>, field: Ref<TextFieldRef | undefined>) {
+    const outer = shallowRef<string>();
+    watch(isOpen, (open) => {
+        if (open && !props.label) outer.value = outerLabel(field.value?.$el.querySelector('input'));
+    });
+    return (id: string) => (props.label ? { 'aria-labelledby': `${id}-label` } : { 'aria-label': outer.value });
 }
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));

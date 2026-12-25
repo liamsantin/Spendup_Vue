@@ -101,7 +101,8 @@ export function createPersonalLoansCrud(state: PersonalLoansState) {
                             totalLent: Number(result?.totalLent) || 0,
                             totalBorrowed: Number(result?.totalBorrowed) || 0,
                             currency: isPersonalLoanCurrency(result?.currency) ? result.currency : null,
-                            otherCurrenciesCount: Number(result?.otherCurrenciesCount) || 0
+                            otherCurrenciesCount: Number(result?.otherCurrenciesCount) || 0,
+                            converted: result?.converted ?? []
                         });
                         applied = true;
                     } catch (e: unknown) {

@@ -182,7 +182,7 @@ const liensPublics = ['Fonctionnalités', 'Tarifs', 'À propos', 'Contact'];
         <AppBaseTabs model-value="repartition" :tabs="ongletsIcones" :show-panels="false" />
     </BenchCase>
 
-    <!-- débordement : flèches maison « Previous tabs » / « Next tabs » -->
+    <!-- débordement : flèches maison « Onglets précédents » / « Onglets suivants » -->
     <BenchCase id="app-base-tabs--pilled-debordement" :width="320" :value="etat('app-base-tabs--pilled-debordement')">
         <AppBaseTabs
             :model-value="valeurs['app-base-tabs--pilled-debordement']"

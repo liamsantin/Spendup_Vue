@@ -18,6 +18,7 @@ import {
     type UpcomingDueSort
 } from '@/features/recurring-payments/format';
 import { amountInFilterRange, parseAmountFilter, isAmountRangeFilterActive } from '@/components/shared/dropdown-filter/amount-range';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import RecurringUpcomingTable from '@/features/recurring-payments/components/list/RecurringUpcomingTable.vue';
@@ -181,7 +182,7 @@ defineExpose({ exportCsv, visibleCount });
     <div class="recurring-panel">
         <AppAlert v-if="localError" type="error" class="su-alert" closable @dismiss="localError = null">{{ localError }}</AppAlert>
         <div class="recurring-panel__scroll">
-            <div v-if="loading && !rows.length" class="su-loading"><span class="su-spin" /></div>
+            <AppLoading v-if="loading && !rows.length" />
             <div v-else-if="!visibleRows.length" class="su-empty">
                 <p>{{ emptyCopy }}</p>
             </div>

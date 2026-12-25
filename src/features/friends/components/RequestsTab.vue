@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import FriendListItem from '@/features/friends/components/FriendListItem.vue';
 import { useFriendsStore } from '@/features/friends/stores/friends-store';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
@@ -29,9 +30,7 @@ function formatDate(value: string) {
                     <span v-if="store.incomingCount > 0" class="requests-head__count">{{ store.incomingCount }}</span>
                 </header>
 
-                <div v-if="store.loadingIncoming && !store.incomingRequests.length" class="su-loading">
-                    <span class="su-spin" />
-                </div>
+                <AppLoading v-if="store.loadingIncoming && !store.incomingRequests.length" />
                 <div v-else-if="!store.incomingRequests.length" class="su-empty">
                     {{ t('friendsPage.empty.incoming') }}
                 </div>
@@ -94,9 +93,7 @@ function formatDate(value: string) {
                     <span v-if="store.outgoingCount > 0" class="requests-head__count">{{ store.outgoingCount }}</span>
                 </header>
 
-                <div v-if="store.loadingOutgoing && !store.outgoingRequests.length" class="su-loading">
-                    <span class="su-spin" />
-                </div>
+                <AppLoading v-if="store.loadingOutgoing && !store.outgoingRequests.length" />
                 <div v-else-if="!store.outgoingRequests.length" class="su-empty">
                     {{ t('friendsPage.empty.outgoing') }}
                 </div>

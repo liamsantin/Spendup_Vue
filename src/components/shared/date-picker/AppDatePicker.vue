@@ -1,13 +1,14 @@
 <script setup lang="ts">
 /**
  * Sélecteur de date Spend.Up — champ + `app-calendar` (réf. Modernize Calendar).
- * `modelValue` : jour calendaire `YYYY-MM-DD` ou `null`.
+ * `modelValue` : jour calendaire `YYYY-MM-DD` ou `null`. Les attributs non déclarés (`aria-label`, `error-messages`,
+ * `class`) vont au champ.
  */
-defineOptions({ name: 'AppDatePicker' });
+defineOptions({ name: 'AppDatePicker', inheritAttrs: false });
 
 import AppCalendar from '@/components/shared/date-picker/AppCalendar.vue';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
-import { computed, isRef, ref, type ComponentPublicInstance } from 'vue';
+import { computed, isRef, mergeProps, ref, useAttrs, watch, type ComponentPublicInstance } from 'vue';
 import { CalendarIcon } from 'vue-tabler-icons';
 import { useLocale } from '@/components/shared/kit/theme';
 import { i18n } from '@/plugins/i18n';
@@ -37,10 +38,10 @@ const props = withDefaults(
     {
         modelValue: null,
         label: undefined,
-        placeholder: 'Sélectionner une date',
+        placeholder: undefined,
         color: 'primary',
         variant: 'outlined',
-        hideDetails: true,
+        hideDetails: 'auto',
         disabled: false,
         readonly: false,
         clearable: true,
@@ -55,10 +56,22 @@ const emit = defineEmits<{
     'update:modelValue': [value: string | null];
 }>();
 
+const attrs = useAttrs();
 const menuOpen = ref(false);
 
 /** Libellés du calendrier, dans la langue fournie à la page. */
 const { t: uiText } = useLocale();
+const placeholderText = computed(() => props.placeholder ?? uiText('$ui.datePicker.title'));
+
+/** Champ de saisie, et son libellé quand il est posé à l'extérieur (`<label for>`), lu à l'ouverture. */
+let input: HTMLInputElement | null = null;
+const externalLabel = ref('');
+watch(menuOpen, (open) => {
+    if (open) externalLabel.value = input?.labels?.[0]?.textContent?.trim() ?? '';
+});
+const calendarLabel = computed(
+    () => props.label || (attrs['aria-label'] as string | undefined) || externalLabel.value || placeholderText.value
+);
 
 /**
  * Nom des boutons mois et année : le libellé du calendrier suivi du texte affiché (« déc. », « 2026 »),
@@ -122,7 +135,15 @@ function onPick(value: unknown) {
  */
 function applyComboboxRole(field: unknown): void {
     const root = (field as ComponentPublicInstance | null)?.$el as HTMLElement | undefined;
-    root?.querySelector?.('input')?.setAttribute('role', 'combobox');
+    input = root?.querySelector?.('input') ?? null;
+    input?.setAttribute('role', 'combobox');
+}
+
+/** Entrée et Espace ouvrent et ferment le calendrier, comme un clic : le champ est en lecture seule. */
+function onFieldKeydown(event: KeyboardEvent): void {
+    if ((event.key !== 'Enter' && event.key !== ' ') || props.disabled || props.readonly) return;
+    event.preventDefault();
+    menuOpen.value = !menuOpen.value;
 }
 
 /**
@@ -146,13 +167,12 @@ function activatorFieldRef(menuRef: unknown): (field: unknown) => void {
 /**
  * Props d'activation du menu pour le champ (WCAG 4.1.2) : le champ est une combobox qui ouvre un calendrier
  * (`aria-haspopup="dialog"`, `aria-expanded`). `aria-controls` ne désigne le calendrier que lorsqu'il est
- * dans la page (ouvert) ; `aria-owns` est retiré, il rattacherait le calendrier au champ texte.
+ * dans la page (ouvert).
  */
 function fieldActivatorProps(activatorProps: Record<string, unknown>): Record<string, unknown> {
     const rest: Record<string, unknown> = { ...activatorProps, ref: activatorFieldRef(activatorProps.ref) };
-    delete rest['aria-owns'];
     if (!menuOpen.value) delete rest['aria-controls'];
-    return rest;
+    return mergeProps(attrs, rest, { onKeydown: onFieldKeydown });
 }
 
 function clear() {
@@ -167,7 +187,7 @@ function clear() {
                 :id="id"
                 :model-value="displayValue"
                 :label="label"
-                :placeholder="placeholder"
+                :placeholder="placeholderText"
                 :color="color"
                 :variant="variant"
                 :hide-details="hideDetails"
@@ -184,7 +204,7 @@ function clear() {
             </AppTextField>
         </template>
 
-        <div role="dialog" :aria-label="label || placeholder">
+        <div role="dialog" :aria-label="calendarLabel">
             <AppCalendar
                 :model-value="pickerValue"
                 :color="color"

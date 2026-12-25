@@ -21,6 +21,8 @@
 
 Toujours lire **HTTP status** + `body.success`. Payload métier = `body.result`. JSON camelCase.
 
+**Référence pour le support** : une erreur 5xx porte l'identifiant de la requête (`requestId` du corps, en-tête `X-Request-Id`). `withSupportReference` (`src/utils/errors/support-reference.ts`) l'ajoute au message (`common.supportReference`), dans `fetchWrapper` comme dans l'API d'authentification. Rien sous 500 : l'API n'écrit que ces erreurs dans son journal avec cet identifiant. Le mot « code » reste au code d'assistance, qui ouvre la consultation d'un compte.
+
 Exceptions : réponses **binaires** (`GET /api/files/{id}/content`, avatars uploadés) et **`204`** (pas d’enveloppe).
 
 ## Refresh & session

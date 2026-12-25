@@ -4,6 +4,7 @@
  */
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { useVaultSecurity } from '@/features/user-settings/composables/useVaultSecurity';
 import VaultRecoveryDialog from '@/features/user-settings/components/security/VaultRecoveryDialog.vue';
 import VaultDisableDialog from '@/features/vault/components/VaultDisableDialog.vue';
@@ -32,9 +33,7 @@ const vaultSecurity = useVaultSecurity();
             <!-- État = petit carré (bleu actif, violet en cours, gris absent) + texte. -->
             <div class="is-full security-vault__row">
                 <div class="security-vault__text">
-                    <div v-if="vaultSecurity.loading" class="su-loading security-vault__loading">
-                        <span class="su-spin" />
-                    </div>
+                    <AppLoading v-if="vaultSecurity.loading" class="security-vault__loading" />
                     <span
                         v-else
                         class="su-chip security-vault__status"
@@ -85,10 +84,10 @@ const vaultSecurity = useVaultSecurity();
             </div>
 
             <!-- Périmètre couvert : socle pour tous, étendu selon l’offre. -->
-            <div v-if="vaultSecurity.exists" class="is-full su-kv security-vault__scope" data-test="vault-scope">
+            <dl v-if="vaultSecurity.exists" class="is-full su-kv security-vault__scope" data-test="vault-scope">
                 <dt>{{ t('security.vault.scope.label') }}</dt>
                 <dd>{{ vaultSecurity.scopeText }}</dd>
-            </div>
+            </dl>
 
             <!-- Code de récupération : rappel honnête tant qu’il n’existe pas, renouvellement ensuite. -->
             <div v-if="vaultSecurity.canManageRecovery" class="is-full security-vault__recovery" data-test="vault-recovery">
@@ -197,8 +196,8 @@ const vaultSecurity = useVaultSecurity();
 
 .security-vault__actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    flex: none;
 }
 
 .security-vault__recovery-title {

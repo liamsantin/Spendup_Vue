@@ -35,6 +35,11 @@ assets/glass/
 
 - Police : **Helvetica Neue / Helvetica**, repli **Inter Tight** (Google Fonts dans `index.html`) puis Arial ; deux graisses seulement (400 / 700), chiffres tabulaires.
 - Couleurs de marque : bleu `--blue` / `--blue-ink` / `--blue-btn` (donnée clé, action, positif) et violet `--violet` (épargne, dépassement) ; le reste noir / gris / blanc. Sombre = anthracite `#1d1f25`.
+- Une couleur se prend dans `tokens.css` (`--gray`, `--danger`, `--t-amber-ink`…). Jamais `var(--inconnue, #hex)` : le repli reste figé et devient illisible en sombre (contrôlé par `src/theme/__tests__/base-css.test.ts`).
+- Texte blanc sur bleu : fond `--blue-btn`, survol `--blue-btn-hover` ; jamais `--blue` (trop clair) ni `--blue-ink` (clair en sombre). Un alias qui reprend une couleur du thème se déclare sur `:root, [class*='app-theme--']`, sinon il garde sa valeur claire en sombre. Les deux règles sont contrôlées par le même test.
+- Texte d'exemple (`placeholder`) et lien dans une phrase : réglés une fois pour toutes (`_base.scss`, `components/field.css`, `glass/page.css`), rien à ajouter dans l'écran.
+- Texte pour les lecteurs d'écran seulement : `d-sr-only`, la seule classe de ce genre.
+- Champ natif : `su-input`, et `su-input su-input--sm` dans une ligne ou une barre ; une liste `<select class="su-input">` porte sa flèche.
 - Couleurs du thème : `color="primary"`, `rgb(var(--app-theme-primary))`, classes `.text-16`, `.su-*`, etc.
 - Classes des composants maison : `app-<composant>` (BEM), `kit-<pièce>` pour une pièce interne ; détail : `components/composants-maison.md`.
 - Thèmes : `theme/LightTheme.ts`, `DarkTheme.ts` ; runtime via `useAppSettingsStore`.

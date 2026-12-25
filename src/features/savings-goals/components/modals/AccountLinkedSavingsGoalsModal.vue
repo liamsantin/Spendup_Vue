@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { formatSavingsGoalAmount } from '@/features/savings-goals/format';
 import { useSavingsGoalsStore } from '@/features/savings-goals/stores/savings-goals-store';
@@ -104,9 +105,7 @@ async function remove(goal: SavingsGoal) {
             {{ localError }}
         </AppAlert>
 
-        <div v-if="loading && !linked.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="loading && !linked.length" />
         <p v-else-if="!hasLinked" class="linked-goals__empty">
             {{ t('savingsGoalsPage.linkedAccount.empty') }}
         </p>

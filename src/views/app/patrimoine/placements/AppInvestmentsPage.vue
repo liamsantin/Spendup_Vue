@@ -9,6 +9,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { ChartLineIcon, PlusIcon } from 'vue-tabler-icons';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
 import AppTitleTile from '@/components/shared/page-shell/AppTitleTile.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { useAccountsStore } from '@/features/accounts';
 import {
     InvestmentAccountPicker,
@@ -118,9 +119,7 @@ function onCreateInstrument() {
             </div>
         </template>
 
-        <div v-if="!ready || (accountsStore.loadingAccounts && !investmentAccounts.length)" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="!ready || (accountsStore.loadingAccounts && !investmentAccounts.length)" />
         <div v-else-if="!investmentAccounts.length" class="su-empty">
             <p>{{ t('investmentsPage.empty.noAccount') }}</p>
             <RouterLink to="/app/finances/comptes" class="su-link">{{ t('investmentsPage.empty.goToAccounts') }}</RouterLink>

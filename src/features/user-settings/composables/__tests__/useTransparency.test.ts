@@ -34,7 +34,8 @@ function report(overrides: Partial<TransparencyReport> = {}): TransparencyReport
         consoleVisits: [
             { day: '2026-11-05', durationMinutes: 24, kind: 'consultation' },
             { day: '2026-11-03', durationMinutes: 2, kind: 'none' },
-            { day: '2026-11-02', durationMinutes: 75, kind: 'statistics' }
+            { day: '2026-11-02', durationMinutes: 75, kind: 'statistics' },
+            { day: '2026-11-02', durationMinutes: 6, kind: 'accounts' }
         ],
         months: [
             { month: '2026-11', consoleVisits: 6, consultations: 1, usersConsulted: 1, loginsRefused: 3 },
@@ -138,7 +139,8 @@ describe('useTransparency', () => {
                 'security.common.duration.hours:{"h":1,"m":"15"}',
                 'statistics',
                 'security.transparency.visits.kinds.statistics'
-            ]
+            ],
+            ['2 nov. 2026', 'security.common.duration.minutes:{"n":6}', 'accounts', 'security.transparency.visits.kinds.accounts']
         ]);
     });
 

@@ -214,9 +214,11 @@ $red: #d0021b;
     color: $grey;
     font-size: 13px;
 
+    // Une mention longue (allemand) va à la ligne au lieu de sortir de la page
     &--corner {
-        flex-shrink: 0;
+        min-width: 0;
         padding-bottom: clamp(16px, 2vw, 28px);
+        text-align: right;
     }
 
     &--inline {

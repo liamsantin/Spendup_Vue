@@ -895,8 +895,9 @@ function envoyer(): void {
     <!-- ── AppLabel au-dessus d'un champ (modales des réglages) ─────────────────────── -->
     <BenchCase id="label--champ-mot-de-passe" :width="360">
         <div class="app-modal-base su-modal">
-            <AppLabel class="mb-1 font-weight-medium">Nouveau mot de passe</AppLabel>
+            <AppLabel for="banc-label-mot-de-passe" class="mb-1 font-weight-medium">Nouveau mot de passe</AppLabel>
             <AppTextField
+                id="banc-label-mot-de-passe"
                 model-value=""
                 color="primary"
                 variant="outlined"
@@ -906,8 +907,9 @@ function envoyer(): void {
                 hide-details
                 class="mb-2"
             />
-            <AppLabel class="mb-1 font-weight-medium">Phrase du coffre</AppLabel>
+            <AppLabel for="banc-label-phrase" class="mb-1 font-weight-medium">Phrase du coffre</AppLabel>
             <AppTextField
+                id="banc-label-phrase"
                 model-value=""
                 color="primary"
                 variant="outlined"
@@ -1038,8 +1040,8 @@ function envoyer(): void {
     <BenchCase id="otp-digits-input--modale" :width="400">
         <div class="app-modal-base su-modal">
             <div class="mb-4">
-                <AppLabel class="mb-2 font-weight-medium">Code d’authentification</AppLabel>
-                <OtpDigitsInput model-value="73" />
+                <AppLabel id="banc-otp-modale" class="mb-2 font-weight-medium">Code d’authentification</AppLabel>
+                <OtpDigitsInput model-value="73" labelledby="banc-otp-modale" />
             </div>
         </div>
     </BenchCase>

@@ -293,9 +293,10 @@
     backdrop-filter: none;
 }
 
+/* minmax(0) : sans lui, une ligne trop large pousse l'autre colonne hors de la page */
 .su-split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 40px 32px;
     align-items: start;
 }
@@ -341,10 +342,31 @@
 
 .su-toolbar__actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: 8px;
+    max-width: 100%;
     margin-left: auto;
     flex: none;
+}
+
+/* bouton à icône d'une barre d'outils : sur téléphone, l'icône seule ; le libellé reste lu par les lecteurs d'écran */
+@media (max-width: 767px) {
+    .su-btn:has(> .su-btn__wide-label) {
+        position: relative;
+        width: 40px;
+        padding: 0;
+    }
+
+    .su-btn__wide-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
 }
 
 .su-tab:disabled {
@@ -448,7 +470,8 @@
 
 .su-fig__num {
     margin: 6px 0 0;
-    font-size: 30px;
+    /* le montant suit la largeur de sa case (30 px au plus) : à cinq chiffres, il ne déborde plus sur la voisine */
+    font-size: clamp(18px, 13cqi, 30px);
     font-weight: 700;
     letter-spacing: -0.045em;
     line-height: 1.1;
@@ -472,6 +495,7 @@
 
 /* rangée de chiffres clés = une seule carte, séparateurs verticaux fins */
 .su-figs > .su-fig {
+    container-type: inline-size;
     padding: 20px 24px 22px;
     box-shadow: -1px 0 0 var(--line);
 }
@@ -505,6 +529,11 @@
     font-weight: 400;
     color: var(--gray);
     letter-spacing: -0.02em;
+}
+
+/* lien dans une phrase, sans style à lui : sans cela, le bleu brut du navigateur */
+:where(a:any-link) {
+    color: var(--blue-ink);
 }
 
 /* lien d'action « Tout voir → » */

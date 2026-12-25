@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppCheckbox from '@/components/shared/checkbox/AppCheckbox.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { formatOperationDate } from '@/features/transactions/format';
 import { categorizationRulesApi } from '@/features/categorization-rules/api';
@@ -114,7 +115,7 @@ async function onApply() {
         <template v-else>
             <AppCheckbox v-model="overwrite" density="compact" :disabled="applying" :label="t('rulesPage.applyModal.overwrite')" />
 
-            <div v-if="loading && !preview" class="su-loading"><span class="su-spin" /></div>
+            <AppLoading v-if="loading && !preview" />
             <template v-else-if="preview">
                 <p class="rule-apply__summary">
                     {{ t('rulesPage.applyModal.matched', { count: preview.matched }, preview.matched) }}

@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { BellIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { UserPhotoAvatar } from '@/features/friends';
 import { isPriorityNotificationType, resolveNotificationLink, useNotificationsStore } from '@/features/notifications';
 import type { AppNotification } from '@/features/notifications';
@@ -67,9 +68,7 @@ async function onLoadMore() {
         {{ store.error }}
     </AppAlert>
 
-    <div v-if="store.loading && !store.items.length" class="su-loading">
-        <span class="su-spin" />
-    </div>
+    <AppLoading v-if="store.loading && !store.items.length" />
     <div v-else-if="!store.items.length" class="su-empty">
         <span class="su-empty__mark"><BellIcon :size="24" stroke-width="1.5" /></span>
         {{ t('header.notifications.empty') }}

@@ -292,7 +292,7 @@ function onRowClick() {
     height: 18px;
     padding: 0 5px;
     border-radius: 9px;
-    background: var(--blue);
+    background: var(--blue-btn);
     color: #fff;
     font-size: 11px;
     font-weight: 700;

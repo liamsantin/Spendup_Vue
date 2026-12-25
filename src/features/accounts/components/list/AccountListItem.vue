@@ -85,7 +85,7 @@ function onEdit() {
         <p class="su-fig__num account-block__balance">
             <LockIcon v-if="balanceDisplay.hidden" :size="18" stroke-width="1.5" aria-hidden="true" />
             <span>{{ balanceDisplay.text }}</span>
-            <span v-if="balanceDisplay.hidden" class="sr-only">{{ t('comptesPage.detail.fieldHidden') }}</span>
+            <span v-if="balanceDisplay.hidden" class="d-sr-only">{{ t('comptesPage.detail.fieldHidden') }}</span>
         </p>
 
         <p v-if="ibanHidden" class="account-block__iban">
@@ -268,17 +268,5 @@ function onEdit() {
     .account-block__actions {
         opacity: 1;
     }
-}
-
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
 }
 </style>

@@ -330,7 +330,7 @@ watch(
 }
 
 .tx-split__row.is-invalid {
-    outline: 1px solid var(--error, #c62828);
+    outline: 1px solid var(--danger);
 }
 
 .tx-split__row-actions {
@@ -354,7 +354,7 @@ watch(
 .tx-split__error {
     margin: 0;
     font-size: 13px;
-    color: var(--error, #c62828);
+    color: var(--danger);
 }
 
 .tx-split__actions {

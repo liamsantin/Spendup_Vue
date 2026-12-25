@@ -55,10 +55,12 @@ function isGroupActive(group: AppSortGroup<T>): boolean {
     padding: 4px 2px 2px;
 }
 
+/* panneau étroit : le sens passe sous le critère */
 .app-sort__row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 6px 10px;
     min-height: 48px;
     padding: 6px 4px;
     border-radius: 0;
@@ -114,6 +116,7 @@ function isGroupActive(group: AppSortGroup<T>): boolean {
     display: inline-flex;
     flex: none;
     gap: 0;
+    margin-left: auto;
     padding: 0;
     border: 1px solid var(--line);
     border-radius: 0;

@@ -94,3 +94,25 @@ function onSort(value: AppDataTableSort) {
         />
     </AppDataTable>
 </template>
+
+<style scoped>
+/* tableau étroit (tablette, menu latéral ouvert) : nom, nature et rôles restent lisibles, les coordonnées sont dans la fiche */
+@container tiers (max-width: 799.98px) {
+    :deep(:is(col, th, td):nth-child(n + 4):nth-child(-n + 6)) {
+        display: none;
+    }
+
+    /* la place rendue va aux trois colonnes restantes (leur largeur est posée en ligne par le tableau) */
+    :deep(col:nth-child(1)) {
+        width: 41% !important;
+    }
+
+    :deep(col:nth-child(2)) {
+        width: 22% !important;
+    }
+
+    :deep(col:nth-child(3)) {
+        width: 20.5% !important;
+    }
+}
+</style>

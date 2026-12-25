@@ -303,7 +303,7 @@ function remove(line: CalendarBudgetLine) {
 }
 
 .cal-lines__near {
-    color: var(--warning, #8a5a00);
+    color: var(--t-amber-ink);
 }
 
 .cal-lines__list {
@@ -324,7 +324,7 @@ function remove(line: CalendarBudgetLine) {
 }
 
 .cal-lines__label {
-    flex: 1;
+    flex: 1 1 140px;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;

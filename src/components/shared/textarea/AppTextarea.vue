@@ -262,7 +262,8 @@ export default defineComponent({
                                                         autocomplete: autocomplete.fieldAutocomplete.value,
                                                         onFocus,
                                                         onBlur: blur,
-                                                        'aria-labelledby': `${id!.value}-label`
+                                                        'aria-labelledby': `${id!.value}-label`,
+                                                        'aria-invalid': isValid!.value === false || undefined
                                                     } as Record<string, unknown>,
                                                     slotProps,
                                                     inputAttrs

@@ -148,7 +148,7 @@ function toggleMonth(key: string) {
 
         <!-- ── lignes ── -->
         <section class="su-section pj-detail__lines">
-            <header class="su-section__head">
+            <header class="su-section__head pj-detail__lines-head">
                 <h2>{{ t('projections.detail.linesTitle') }}</h2>
                 <div class="pj-detail__line-actions">
                     <button
@@ -498,6 +498,11 @@ function toggleMonth(key: string) {
 }
 
 @media (max-width: 600px) {
+    /* titre au-dessus : « Importer… » est aussi large que l'écran */
+    .pj-detail__lines-head {
+        flex-wrap: wrap;
+    }
+
     .pj-line {
         grid-template-columns: minmax(0, 1fr) auto;
     }

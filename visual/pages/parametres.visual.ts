@@ -144,7 +144,7 @@ async function openAccount(page: Page, path = '/parametres/compte'): Promise<voi
 async function openPreferences(page: Page): Promise<void> {
     await openDemo(page, '/parametres/preferences', 'Préférences');
     await expect(combo(main(page), 'Langue')).toHaveValue('Français (Suisse)');
-    await expect(main(page).getByRole('checkbox', { name: 'Patrimoine' })).toBeVisible();
+    await expect(main(page).getByRole('switch', { name: 'Patrimoine' })).toBeVisible();
     await settle(page);
 }
 
@@ -196,7 +196,7 @@ test.describe('Paramètres — profil', () => {
     test('page, ouverte par /parametres @breakpoints', async ({ page }) => {
         await openAccount(page);
         await snapScrolled(page, 'compte');
-        // `/parametres` mène au profil une fois la démo entrée (dans un onglet neuf, page de connexion : voir le rapport).
+        // `/parametres` mène au profil.
         await page.goto('/demo/parametres');
         await expect(page).toHaveURL(/\/demo\/parametres\/compte$/);
         await expect(page.getByRole('heading', { name: 'Profil', level: 1 })).toBeVisible();
@@ -266,7 +266,7 @@ test.describe('Paramètres — profil', () => {
         await openAccount(page);
         const content = main(page);
 
-        await content.getByRole('button', { name: 'Nom d’utilisateur', exact: true }).click();
+        await content.getByRole('button', { name: /^Nom d’utilisateur / }).click();
         const username = page.getByRole('dialog', { name: 'Modifier le nom d’utilisateur' });
         await expect(username).toBeVisible();
         await snap(page, 'compte--nom-utilisateur');
@@ -287,7 +287,7 @@ test.describe('Paramètres — profil', () => {
 
         // Compte sans mot de passe : l'e-mail se change par Google (bouton) ; le formulaire n'a pas de bouton d'envoi,
         // Entrée dans le champ vide l'envoie (adresse refusée).
-        await content.getByRole('button', { name: 'E-mail', exact: true }).click();
+        await content.getByRole('button', { name: /^E-mail / }).click();
         const email = page.getByRole('dialog', { name: 'Changer l’e-mail' });
         await expect(email).toBeVisible();
         await snap(page, 'compte--email');
@@ -428,7 +428,7 @@ test.describe('Paramètres — calendrier', () => {
     test('listes finance, invitations, résumé et fuseaux', async ({ page }) => {
         await openCalendarSettings(page);
         const content = main(page);
-        const projected = content.getByRole('checkbox', { name: 'Solde projeté' });
+        const projected = content.getByRole('switch', { name: 'Solde projeté' });
         await projected.click();
         await expect(projected).toBeChecked();
         // Pastille de l'interrupteur : rare écart de 3 px au rejeu (w320 sombre), sa transition n'était pas finie.
@@ -503,7 +503,7 @@ test.describe('Paramètres — calendrier', () => {
         await openCalendarSettings(page);
         const feeds = settingsSection(page, 'Flux d’abonnement');
         await feeds.getByRole('textbox', { name: 'Nom du flux' }).fill('Téléphone');
-        await feeds.getByRole('checkbox', { name: 'Afficher les montants' }).click();
+        await feeds.getByRole('switch', { name: 'Afficher les montants' }).click();
         await feeds.getByRole('button', { name: 'Créer un flux' }).click();
         const created = feeds.locator('[data-test="feed-created"]');
         await expect(created).toBeVisible();
@@ -631,7 +631,7 @@ test.describe('Paramètres — notifications', () => {
         await snapSelect(page, combo(content, 'Rappel de résiliation des contrats'), 'notifications--rappel-contrats');
         await snapSelect(page, combo(content, 'Fréquence du résumé'), 'notifications--resume');
 
-        await content.getByRole('checkbox', { name: 'Heures calmes' }).click();
+        await content.getByRole('switch', { name: 'Heures calmes' }).click();
         const start = combo(content, 'Début');
         const end = combo(content, 'Fin');
         await expect(start).toBeVisible();
@@ -731,7 +731,7 @@ test.describe('Paramètres — sécurité', () => {
     test('session modifiée et sortie sans enregistrer', async ({ page }) => {
         await openSecurity(page);
         const content = main(page);
-        await content.getByRole('checkbox', { name: 'Déconnexion après inactivité' }).click();
+        await content.getByRole('switch', { name: 'Déconnexion après inactivité' }).click();
         await expect(content.getByRole('spinbutton', { name: 'Minutes d’inactivité' })).toBeEnabled();
         await expect(pageAction(page, 'Enregistrer')).toBeEnabled();
         await center(content.getByRole('heading', { name: 'Session', level: 2 }));

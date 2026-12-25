@@ -7,6 +7,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { accountsApi } from '@/features/accounts/api';
 import { calendarApi } from '@/features/calendar/api';
 import { useCalendarPreferences } from '@/features/calendar/composables/useCalendarPreferences';
@@ -236,9 +237,7 @@ defineExpose({
 </script>
 
 <template>
-    <div v-if="loading" class="cal-settings__loading" aria-busy="true">
-        <span class="su-spin" aria-hidden="true" />
-    </div>
+    <AppLoading v-if="loading" class="cal-settings__loading" bare />
     <div v-else-if="draft" class="cal-settings">
         <p v-if="error" class="cal-settings__error" role="alert">{{ error }}</p>
 
@@ -545,7 +544,7 @@ defineExpose({
 .cal-settings__note {
     margin: 0;
     font-size: 14px;
-    color: var(--text-muted, #6b7280);
+    color: var(--gray);
 }
 
 .cal-settings__error {

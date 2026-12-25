@@ -1,5 +1,6 @@
-import { computed, ref } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
 import { createResourceCache } from '@/utils/helpers/resource-cache';
+import type { ExchangeRate } from '@/features/exchange-rates/types';
 import type { Transaction } from '@/features/transactions/types';
 import { queryMatchesSharedDebt } from '@/features/shared-debts/format';
 import {
@@ -37,6 +38,8 @@ export type SharedDebtsCacheEntry = {
     totalIOwe: number;
     currency: SharedDebtCurrency | null;
     otherCurrenciesCount: number;
+    /** Cours des autres devises comprises dans les totaux. */
+    converted: ExchangeRate[];
 };
 
 export type SharedDebtsListMeta = Partial<Omit<SharedDebtsCacheEntry, 'items'>>;
@@ -82,6 +85,7 @@ export function createSharedDebtsState() {
     const totalIOwe = ref(0);
     const totalsCurrency = ref<SharedDebtCurrency | null>(null);
     const otherCurrenciesCount = ref(0);
+    const converted = shallowRef<ExchangeRate[]>([]);
 
     const loading = ref(false);
     const acting = ref(false);
@@ -126,6 +130,7 @@ export function createSharedDebtsState() {
         totalIOwe.value = entry?.totalIOwe ?? 0;
         totalsCurrency.value = entry?.currency ?? null;
         otherCurrenciesCount.value = entry?.otherCurrenciesCount ?? 0;
+        converted.value = entry?.converted ?? [];
     }
 
     function setList(key: string, nextItems: SharedDebt[], meta: SharedDebtsListMeta = {}) {
@@ -136,7 +141,8 @@ export function createSharedDebtsState() {
             totalOwedToMe: meta.totalOwedToMe ?? prev?.totalOwedToMe ?? 0,
             totalIOwe: meta.totalIOwe ?? prev?.totalIOwe ?? 0,
             currency: meta.currency ?? prev?.currency ?? null,
-            otherCurrenciesCount: meta.otherCurrenciesCount ?? prev?.otherCurrenciesCount ?? 0
+            otherCurrenciesCount: meta.otherCurrenciesCount ?? prev?.otherCurrenciesCount ?? 0,
+            converted: meta.converted ?? prev?.converted ?? []
         };
         itemsByListKey.set(key, entry);
         for (const item of nextItems) knownById.set(item.publicId, item);
@@ -243,6 +249,7 @@ export function createSharedDebtsState() {
         totalOwedToMe,
         totalIOwe,
         otherCurrenciesCount,
+        converted,
         totalsCurrency,
         loading,
         acting,

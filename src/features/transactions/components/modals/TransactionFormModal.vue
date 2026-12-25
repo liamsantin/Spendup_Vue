@@ -160,8 +160,9 @@ const writableAccounts = computed(() => accountsStore.accounts.filter((a) => can
 const accountItems = computed(() => {
     if (isEdit.value && editTransaction.value) {
         const id = sourceAccountPublicId(editTransaction.value);
+        if (!id) return [{ title: t('transactionsPage.deletedAccount'), value: '' }];
         const account = accountsStore.accounts.find((a) => a.publicId === id);
-        return [{ title: account?.name ?? t('transactionsPage.unknownAccount'), value: id ?? '' }];
+        return [{ title: account?.name ?? t('transactionsPage.unknownAccount'), value: id }];
     }
     return writableAccounts.value.map((a) => ({ title: a.name, value: a.publicId }));
 });
@@ -173,7 +174,7 @@ const sourceAccount = computed(() => accountsStore.accounts.find((a) => a.public
 const counterpartyItems = computed(() => {
     if (isEdit.value && editTransaction.value) {
         const id = targetAccountPublicId(editTransaction.value);
-        if (!id) return [];
+        if (!id) return [{ title: t('transactionsPage.deletedAccount'), value: '' }];
         const account = accountsStore.accounts.find((a) => a.publicId === id);
         return [{ title: account?.name ?? t('transactionsPage.unknownAccount'), value: id }];
     }
@@ -1215,7 +1216,7 @@ function onOpenAttachment(file: TransactionFile) {
 .tx-form-modal .app-modal-tabs__chip,
 .tx-form-modal .app-modal-tabs__tab.is-active .app-modal-tabs__chip {
     border-radius: 0;
-    background: var(--blue);
+    background: var(--blue-btn);
     color: #fff;
     font-weight: 700;
 }

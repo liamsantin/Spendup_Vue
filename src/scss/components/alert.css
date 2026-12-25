@@ -168,6 +168,7 @@
     align-self: center;
     grid-area: content;
     overflow: hidden;
+    overflow-wrap: anywhere;
 }
 
 .kit-alert__append,

@@ -111,6 +111,11 @@ function sectionOf(section: string): string {
 </template>
 
 <style scoped>
+.su-section__head {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+}
+
 .legacy-opened__actions {
     display: flex;
     flex-wrap: wrap;

@@ -117,7 +117,9 @@ async function apply(due: ImportLineRecurringDue | null) {
                     </button>
                 </li>
             </ul>
-            <p v-if="loading" class="import-due-menu__hint"><span class="su-spin" /> {{ t('importsPage.lines.dueMenu.loading') }}</p>
+            <p v-if="loading" class="import-due-menu__hint" role="status">
+                <span class="su-spin" aria-hidden="true" /> {{ t('importsPage.lines.dueMenu.loading') }}
+            </p>
             <p v-else-if="options.length === 1" class="import-due-menu__hint">{{ t('importsPage.lines.dueMenu.noOther') }}</p>
             <div class="import-due-menu__sep" />
             <button type="button" class="import-due-menu__item is-danger" @click="apply(null)">

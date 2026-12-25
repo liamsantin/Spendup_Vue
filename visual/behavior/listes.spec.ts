@@ -83,21 +83,17 @@ test.describe('AppSelectField simple (impôts)', () => {
         await expect(vSelectMenu(page)).toHaveCount(0);
     });
 
-    test('ARIA : rôle combobox en double, sur le cadre .kit-field (sans nom) et sur le champ, mêmes aria-controls', async ({ page }) => {
+    test('ARIA : un seul rôle combobox, sur le champ ; le cadre .kit-field n’en porte ni le rôle ni l’état', async ({ page }) => {
         const stage = benchStage(page, 'v-select--libelle-vide');
         const comboboxes = stage.getByRole('combobox');
-        await expect(comboboxes).toHaveCount(2);
-        const frame = stage.locator('.kit-field[role="combobox"]');
+        await expect(comboboxes).toHaveCount(1);
+        const frame = stage.locator('.kit-field');
         const input = vField(page, 'v-select--libelle-vide', 'Paiement à rapprocher');
-        await expect(frame).toHaveAttribute('aria-haspopup', 'listbox');
-        await expect(frame).toHaveAttribute('aria-expanded', 'false');
-        await expect(frame).toHaveAccessibleName('');
         await expect(input).toHaveJSProperty('tagName', 'INPUT');
         await expect(input).toHaveAttribute('inputmode', 'none');
-        expect(await frame.getAttribute('aria-controls')).toBe(await input.getAttribute('aria-controls'));
-        await stage.locator('.kit-field').click();
-        await expect(frame).toHaveAttribute('aria-expanded', 'true');
+        await frame.click();
         await expect(input).toHaveAttribute('aria-expanded', 'true');
+        for (const name of ['role', 'aria-haspopup', 'aria-expanded', 'aria-controls']) await expect(frame).not.toHaveAttribute(name, /.*/);
         await expect(input).not.toHaveAttribute('aria-activedescendant', /.*/);
     });
 
@@ -376,14 +372,14 @@ test.describe('AppAutocomplete (pays)', () => {
         expect(await output(page, id)).toEqual({ valeur: 9, evenements: ['update:modelValue 9'] });
     });
 
-    test('saisie : les accents comptent (« etats » ne trouve pas « États-Unis »)', async ({ page }) => {
+    test('saisie : accents et majuscules ignorés (« etats » trouve « États-Unis »), passage trouvé mis en évidence', async ({ page }) => {
         const input = vField(page, 'v-autocomplete--vide', 'Pays');
         await input.click();
         await page.keyboard.type('etats');
-        await expect(vAutocompleteMenu(page).getByRole('option')).toHaveCount(0);
-        await expect(vAutocompleteMenu(page)).toContainText('Aucun pays disponible');
+        await expect(vAutocompleteMenu(page).getByRole('option')).toHaveText(['États-Unis']);
+        await expect(vAutocompleteMenu(page).locator('.app-autocomplete__mask')).toHaveText('États');
         await page.keyboard.press('Control+A');
-        await page.keyboard.type('états');
+        await page.keyboard.type('états-u');
         await expect(vAutocompleteMenu(page).getByRole('option')).toHaveText(['États-Unis']);
     });
 
@@ -595,13 +591,13 @@ test.describe('AppSelect', () => {
         expect(await output(page, id)).toEqual({ valeur: '', evenements: ['create ""', 'create "Vacances d’été"'] });
     });
 
-    test('création (BudgetForm) : le libellé nommé a perdu « {name} » et affiche « Créer «  » »', async ({ page }) => {
+    test('création (BudgetForm) : le bouton reprend le texte tapé', async ({ page }) => {
         const id = 'app-select--creation-budget';
         const input = benchStage(page, id).getByRole('combobox', { name: 'Catégorie' });
         await input.focus();
         await page.keyboard.type('Vacances d’été');
         const create = appSelectMenu(page).locator('.app-select-menu__create');
-        await expect(create).toHaveText('Créer «  »');
+        await expect(create).toHaveText('Créer « Vacances d’été »');
         await create.click();
         expect(await output(page, id)).toEqual({ valeur: '', evenements: ['create "Vacances d’été"'] });
     });
@@ -690,17 +686,15 @@ test.describe('AppSelect', () => {
         expect(await output(page, id)).toEqual({ valeur: 'objetValeur', evenements: ['update:modelValue "objetValeur"'] });
     });
 
-    test('Tab sans complétion : le focus part, la liste reste ouverte jusqu’au prochain clic', async ({ page }) => {
+    test('Tab sans complétion : la liste se ferme, le focus passe au champ suivant', async ({ page }) => {
         const id = 'app-select--filtre-tous';
         const input = benchStage(page, id).getByRole('combobox', { name: 'Compte' });
         await input.focus();
         await expect(appSelectMenu(page)).toBeVisible();
         await page.keyboard.press('Tab');
         await expect(benchStage(page, 'app-dropdown-filter--defaut').getByRole('button', { name: 'Filtrer' })).toBeFocused();
-        await expect(appSelectMenu(page)).toBeVisible();
-        await expect(input).toHaveAttribute('aria-expanded', 'true');
-        await clickAside(page);
         await expect(appSelectMenu(page)).toHaveCount(0);
+        await expect(input).toHaveAttribute('aria-expanded', 'false');
         expect(await output(page, id)).toEqual({ valeur: '', evenements: [] });
     });
 
@@ -780,17 +774,14 @@ test.describe('AppDropdownFilter', () => {
         await expect(benchStage(page, 'app-dropdown-filter--defaut').getByRole('button')).toHaveAccessibleName('Filtrer');
     });
 
-    test('menu ouvert : aria-owns rattache le menu au bouton, dont le nom accessible reprend alors tout le contenu', async ({ page }) => {
+    test('menu ouvert : désigné par aria-controls, le nom accessible du bouton ne change pas', async ({ page }) => {
         const trigger = benchStage(page, 'app-dropdown-filter--compteur').getByRole('button');
         const menuId = await trigger.getAttribute('aria-controls');
         expect(menuId).toMatch(/^app-menu-/);
-        await expect(trigger).toHaveAttribute('aria-owns', menuId ?? '');
         await trigger.click();
         await expect(dropdownMenu(page)).toBeVisible();
         await expect(page.locator(`[id="${menuId}"]`)).toHaveCount(1);
-        await expect(trigger).toHaveAccessibleName('Filtrer 2 Période Mensuel Catégorie Loisirs Réinitialiser');
-        await page.keyboard.press('Escape');
-        await expect(dropdownMenu(page)).toHaveCount(0);
+        await expect(trigger).not.toHaveAttribute('aria-owns', /.*/);
         await expect(trigger).toHaveAccessibleName('Filtrer 2');
     });
 
@@ -846,19 +837,13 @@ test.describe('AppDropdownFilter', () => {
         await expect(trigger).toBeFocused();
     });
 
-    test('clavier : flèche bas sur le déclencheur ouvre le menu ; une seconde flèche, menu affiché, va au premier élément', async ({
-        page
-    }) => {
+    test('clavier : flèche bas sur le déclencheur ouvre le menu et va au premier élément', async ({ page }) => {
         const trigger = benchStage(page, 'app-dropdown-filter--icone').getByRole('button');
         await trigger.focus();
         await page.keyboard.press('ArrowDown');
         const menu = dropdownMenu(page);
         await expect(menu).toBeVisible();
         await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-        // AppMenu tente de donner le focus deux setTimeout plus tard, pendant que la transition d'ouverture masque encore
-        // le contenu (visibility: hidden, deux images) : la tentative se perd en général, le focus reste sur le bouton.
-        // Une seconde flèche, menu affiché, le donne au premier élément (sans effet si la première tentative a abouti).
-        await page.keyboard.press('ArrowDown');
         await expect(menu.getByRole('option', { name: 'Tous les comptes' })).toBeFocused();
     });
 
@@ -868,7 +853,6 @@ test.describe('AppDropdownFilter', () => {
         await page.keyboard.press('ArrowDown');
         const menu = dropdownMenu(page);
         await expect(menu).toBeVisible();
-        await page.keyboard.press('ArrowDown');
         await expect(menu.getByRole('option').first()).toBeFocused();
         for (let index = 1; index < 6; index += 1) await page.keyboard.press('Tab');
         await expect(menu.getByRole('option', { name: 'Pilier 3a' })).toBeFocused();
@@ -1033,7 +1017,7 @@ test.describe('AppBoardSearch', () => {
         await expect(input).toHaveValue('x'.repeat(60));
     });
 
-    test('téléphone : icône « Rechercher », popover ouvert mais le focus reste sur l’icône ; Échap dans le champ rend le focus @mobile', async ({
+    test('téléphone : icône « Rechercher », popover ouvert avec le focus dans le champ ; Échap rend le focus à l’icône @mobile', async ({
         page
     }) => {
         test.skip(!isPhone(page), 'popover sous 1200 px seulement');
@@ -1046,11 +1030,7 @@ test.describe('AppBoardSearch', () => {
         await expect(trigger).toHaveAttribute('aria-expanded', 'true');
         const input = page.locator('.su-search-pop').getByRole('searchbox', { name: 'Rechercher…' });
         await expect(input).toBeVisible();
-        // AppBoardSearch focalise le champ au nextTick de l'ouverture, pendant que la transition du menu le masque
-        // encore (visibility: hidden) : l'appel est sans effet, le focus reste sur l'icône.
-        await expect(trigger).toBeFocused();
-        await expect(input).not.toBeFocused();
-        await input.click();
+        await expect(input).toBeFocused();
         await page.keyboard.type('Ma');
         await expect(trigger).toHaveClass(/is-active/);
         await page.keyboard.press('Escape');
@@ -1096,23 +1076,21 @@ test.describe('TierPicker, BankPicker, InstrumentPicker (démo)', () => {
         await openBenchInDemo(page);
     });
 
-    test('au repos : bouton à menu nommé par aria-label (le <label for> est ignoré), aria-invalid en erreur, désactivé', async ({
-        page
-    }) => {
+    test('au repos : bouton à menu nommé par son libellé et sa valeur, erreur annoncée, désactivé', async ({ page }) => {
         const trigger = pickerTrigger(page, 'tier-picker--vide');
-        await expect(trigger).toHaveAccessibleName('Fournisseur');
+        await expect(trigger).toHaveAccessibleName('Fournisseur, Aucun fournisseur');
         await expect(trigger).toHaveAttribute('aria-expanded', 'false');
         await expect(trigger).toHaveText('Aucun fournisseur');
         await expect(trigger).not.toHaveAttribute('aria-invalid');
         await expect(pickerMenu(page)).toHaveCount(0);
 
-        // Erreur : aria-invalid, message affiché sous le champ mais relié par rien (ni aria-describedby, ni zone vivante).
+        // Erreur : aria-invalid, et le message affiché sous le champ le décrit (aria-describedby).
         const error = pickerTrigger(page, 'tier-picker--erreur');
         await expect(error).toHaveAttribute('aria-invalid', 'true');
-        await expect(error).not.toHaveAttribute('aria-describedby');
+        await expect(error).toHaveAccessibleDescription('Champ requis.');
         await expect(benchStage(page, 'tier-picker--erreur').locator('.tier-picker__details')).toHaveText('Champ requis.');
         await expect(pickerTrigger(page, 'instrument-picker--erreur')).toHaveAttribute('aria-invalid', 'true');
-        await expect(benchStage(page, 'instrument-picker--erreur')).toContainText('Choisissez un instrument.');
+        await expect(pickerTrigger(page, 'instrument-picker--erreur')).toHaveAccessibleDescription('Choisissez un instrument.');
         await expect(pickerTrigger(page, 'bank-picker--erreur')).toHaveAttribute('aria-invalid', 'true');
         await expect(pickerTrigger(page, 'bank-picker--erreur')).toHaveText('Choisir une banque');
 
@@ -1165,14 +1143,14 @@ test.describe('TierPicker, BankPicker, InstrumentPicker (démo)', () => {
         expect((await output(page, 'tier-picker--vide')).evenements).toEqual([]);
     });
 
-    test('choix : émet le publicId, ferme le menu ; le focus tombe sur body (pas rendu au déclencheur)', async ({ page }) => {
+    test('choix : émet le publicId, ferme le menu, rend le focus au déclencheur', async ({ page }) => {
         const trigger = pickerTrigger(page, 'tier-picker--vide');
         const menu = await openPicker(page, 'tier-picker--vide', TIER_OPTIONS);
         await menu.getByRole('option', { name: 'Swisscom Entreprise' }).click();
         await expect(menu).toHaveCount(0);
         await expect(trigger).toHaveText('Swisscom');
         await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-        expect(await focusedElement(page)).toBe('body');
+        await expect(trigger).toBeFocused();
         expect(await output(page, 'tier-picker--vide')).toEqual({ valeur: 'TIERSWC', evenements: ['update:modelValue "TIERSWC"'] });
 
         // Valeur choisie : cochée à la réouverture ; « Aucun » émet "".
@@ -1197,15 +1175,15 @@ test.describe('TierPicker, BankPicker, InstrumentPicker (démo)', () => {
         expect(await output(page, 'tier-picker--valeur')).toEqual({ valeur: 'TIERSWC', evenements: [] });
     });
 
-    test('clic à côté : ferme sans choisir, le focus tombe sur body', async ({ page }) => {
+    test('clic à côté : ferme sans choisir, le focus revient au déclencheur', async ({ page }) => {
         const menu = await openPicker(page, 'tier-picker--vide', TIER_OPTIONS);
         await clickAside(page);
         await expect(menu).toHaveCount(0);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(pickerTrigger(page, 'tier-picker--vide')).toBeFocused();
         expect((await output(page, 'tier-picker--vide')).evenements).toEqual([]);
     });
 
-    test('clavier : Entrée et Espace ouvrent, flèche bas entre dans la recherche, Tab parcourt les options, Entrée n’y fait rien, Espace choisit', async ({
+    test('clavier : Entrée et Espace ouvrent, flèches de la recherche aux options et retour, Début et Fin, Entrée ou Espace choisit', async ({
         page
     }) => {
         const trigger = pickerTrigger(page, 'tier-picker--vide');
@@ -1222,23 +1200,40 @@ test.describe('TierPicker, BankPicker, InstrumentPicker (démo)', () => {
         await settle(page);
         await page.keyboard.press('ArrowDown');
         await expect(menu.getByRole('searchbox')).toBeFocused();
-        // Les options sont des boutons : Tab les parcourt, Entrée choisit.
+        const options = menu.getByRole('option');
+        await page.keyboard.press('ArrowDown');
+        await expect(options.first()).toBeFocused();
+        await page.keyboard.press('ArrowUp');
+        await expect(menu.getByRole('searchbox')).toBeFocused();
+        // Les options sont aussi des boutons : Tab les parcourt.
         await page.keyboard.press('Tab');
-        await expect(menu.getByRole('option', { name: 'Aucun fournisseur' })).toBeFocused();
-        await page.keyboard.press('Tab');
-        await expect(menu.getByRole('option').nth(1)).toBeFocused();
-        // Entrée sur une option (bouton) ne fait rien : ni choix ni fermeture. Espace choisit.
+        await expect(options.first()).toBeFocused();
+        // Fin : la dernière entrée du menu, le bouton « Nouvelle contrepartie » du pied.
+        await page.keyboard.press('End');
+        await expect(menu.locator('.app-select-menu__footer').getByRole('button')).toBeFocused();
+        await page.keyboard.press('ArrowUp');
+        await expect(options.last()).toBeFocused();
+        await page.keyboard.press('Home');
+        await expect(options.first()).toBeFocused();
+        await page.keyboard.press('ArrowDown');
+        await expect(options.nth(1)).toBeFocused();
         await page.keyboard.press('Enter');
-        await expect(menu).toBeVisible();
-        await expect(menu.getByRole('option').nth(1)).toBeFocused();
-        expect((await output(page, 'tier-picker--vide')).evenements).toEqual([]);
+        await expect(menu).toHaveCount(0);
+        await expect(trigger).toBeFocused();
+        expect(await output(page, 'tier-picker--vide')).toEqual({ valeur: 'TIERIMP', evenements: ['update:modelValue "TIERIMP"'] });
+
+        await page.keyboard.press('Enter');
+        await expect(options).toHaveCount(TIER_OPTIONS);
+        await settle(page);
+        await page.keyboard.press('ArrowDown');
+        await page.keyboard.press('ArrowDown');
+        await expect(options.first()).toBeFocused();
         await page.keyboard.press('Space');
         await expect(menu).toHaveCount(0);
-        expect(await focusedElement(page)).toBe('body');
-        expect(await output(page, 'tier-picker--vide')).toEqual({ valeur: 'TIERIMP', evenements: ['update:modelValue "TIERIMP"'] });
+        expect((await output(page, 'tier-picker--vide')).valeur).toBe('');
     });
 
-    test('pied « Créer » : ferme le menu et ouvre TierFormModal (persistante), le focus tombe sur body à sa fermeture', async ({
+    test('pied « Créer » : ferme le menu et ouvre TierFormModal (persistante), le focus revient au déclencheur à sa fermeture', async ({
         page
     }) => {
         const menu = await openPicker(page, 'tier-picker--vide', TIER_OPTIONS);
@@ -1253,7 +1248,7 @@ test.describe('TierPicker, BankPicker, InstrumentPicker (démo)', () => {
         await expect(dialog).toBeVisible();
         await dialog.getByRole('button', { name: 'Fermer' }).click();
         await expect(dialog).toHaveCount(0);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(pickerTrigger(page, 'tier-picker--vide')).toBeFocused();
         expect((await output(page, 'tier-picker--vide')).evenements).toEqual([]);
     });
 
@@ -1285,7 +1280,7 @@ test.describe('TierPicker, BankPicker, InstrumentPicker (démo)', () => {
         await menu.getByRole('option', { name: /^Raiffeisen/ }).click();
         await expect(menu).toHaveCount(0);
         await expect(pickerTrigger(page, 'bank-picker--vide')).toHaveText(/^\s*Raiffeisen\s*Banque Raiffeisen\s*$/);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(pickerTrigger(page, 'bank-picker--vide')).toBeFocused();
         const out = await output(page, 'bank-picker--vide');
         expect(out.evenements).toHaveLength(1);
         expect(out.valeur).toMatchObject({ kind: 'tier', tierPublicId: 'TIERRFF', name: 'Raiffeisen', bankName: 'Banque Raiffeisen' });
@@ -1344,19 +1339,20 @@ async function openFromIndex(page: Page): Promise<void> {
     await scrollLikeApp(page);
 }
 
-/**
- * Retour arrière : la page précédente s'affiche, la surcouche disparaît avec la section. Le retour arrière ferme normalement
- * une surcouche (closeOnBack) et annule la navigation, mais la garde asynchrone de l'application
- * (auth-guard) passe après la fenêtre où la surcouche reconnaît le retour : la navigation a lieu.
- */
-async function expectBackLeavesPage(page: Page, overlay: Locator): Promise<void> {
+/** Retour arrière : il ferme la surcouche du dessus (closeOnBack), la page reste. Le suivant quitte la page. */
+async function expectBackClosesOverlay(page: Page, overlay: Locator): Promise<void> {
     await expect(overlay).toBeVisible();
+    await page.goBack();
+    await expect(overlay).toHaveCount(0);
+    expect(new URL(page.url()).pathname).toBe('/banc-visuel/ListesBench');
+    await expect(page.getByRole('heading', { level: 1, name: 'Banc visuel — ListesBench' })).toBeVisible();
+}
+
+async function expectBackLeavesPage(page: Page): Promise<void> {
     await page.goBack();
     await expect(page.getByRole('heading', { level: 1, name: 'Banc visuel', exact: true })).toBeVisible();
     expect(new URL(page.url()).pathname).toBe('/banc-visuel');
-    await expect(overlay).toHaveCount(0);
     await expect(page.locator('.app-overlay--active')).toHaveCount(0);
-    await expect(page.locator('[data-bench]')).toHaveCount(0);
 }
 
 test.describe('Retour arrière avec une liste ouverte', () => {
@@ -1364,34 +1360,39 @@ test.describe('Retour arrière avec une liste ouverte', () => {
         await openFromIndex(page);
     });
 
-    test('AppSelectField ouvert : le retour arrière quitte la page (la liste n’est pas seulement fermée) @mobile', async ({ page }) => {
+    test('AppSelectField ouvert : le retour arrière ferme la liste, le suivant quitte la page @mobile', async ({ page }) => {
         await benchStage(page, 'v-select--puces-vide').locator('.app-select-field__menu-icon').click();
-        await expectBackLeavesPage(page, vSelectMenu(page));
+        await expectBackClosesOverlay(page, vSelectMenu(page));
+        await expectBackLeavesPage(page);
     });
 
-    test('AppSelect ouvert (panneau du bas sur téléphone) : le retour arrière quitte la page @mobile', async ({ page }) => {
+    test('AppSelect ouvert (panneau du bas sur téléphone) : le retour arrière ferme la liste @mobile', async ({ page }) => {
         await benchStage(page, 'app-select--valeur').getByRole('combobox').click();
-        await expectBackLeavesPage(page, appSelectMenu(page));
+        await expectBackClosesOverlay(page, appSelectMenu(page));
     });
 
-    test('AppDropdownFilter ouvert (panneau du bas sur téléphone) : le retour arrière quitte la page @mobile', async ({ page }) => {
+    test('AppDropdownFilter ouvert (panneau du bas sur téléphone) : le retour arrière ferme le menu @mobile', async ({ page }) => {
         await benchStage(page, 'app-dropdown-filter--panneau').getByRole('button').first().click();
-        await expectBackLeavesPage(page, dropdownMenu(page));
+        await expectBackClosesOverlay(page, dropdownMenu(page));
     });
 
-    test('AppBoardSearch, popover ouvert : le retour arrière quitte la page @mobile', async ({ page }) => {
+    test('AppBoardSearch, popover ouvert : le retour arrière ferme la recherche @mobile', async ({ page }) => {
         test.skip(!isPhone(page), 'popover sous 1200 px seulement');
         await benchStage(page, 'app-board-search--telephone').getByRole('button', { name: 'Rechercher' }).click();
-        await expectBackLeavesPage(page, page.locator('.su-search-pop'));
+        await expectBackClosesOverlay(page, page.locator('.su-search-pop'));
     });
 
-    test('AppSelectField ouvert dans une modale : le retour arrière quitte la page, modale comprise @mobile', async ({ page }) => {
+    test('AppSelectField ouvert dans une modale : le retour arrière ferme la liste, la modale reste @mobile', async ({ page }) => {
         await benchStage(page, 'modale--listes').getByRole('button').click();
         const dialog = page.getByRole('dialog', { name: 'Nouveau contrat' });
         await expect(dialog).toBeVisible();
         await dialog.locator('.app-select-field__menu-icon').click();
-        await expect(vSelectMenu(page)).toBeVisible();
-        await expectBackLeavesPage(page, dialog);
+        await expectBackClosesOverlay(page, vSelectMenu(page));
+        await expect(dialog).toBeVisible();
+        // Modale persistante : elle résiste aussi au retour suivant, la saisie n'est pas perdue.
+        await page.goBack();
+        await settle(page);
+        await expect(dialog).toBeVisible();
     });
 });
 
@@ -1442,14 +1443,14 @@ test.describe('Listes dans une vraie modale (AppModalBase)', () => {
         expect(await focusedElement(page)).toMatch(/^div « Nouveau contrat/);
     });
 
-    test('AppSelectField : Tab dans la liste ouverte passe au champ suivant de la modale, la liste reste ouverte', async ({ page }) => {
+    test('AppSelectField : Tab dans la liste ouverte la ferme et passe au champ suivant de la modale', async ({ page }) => {
         const dialog = await openListsModal(page);
         await dialog.locator('.app-select-field__menu-icon').click();
         const menu = vSelectMenu(page);
         await expect(menu.getByRole('option', { name: /^Loyer/ })).toBeFocused();
         await page.keyboard.press('Tab');
         await expect(dialog.getByRole('combobox', { name: 'Catégorie' })).toBeFocused();
-        await expect(menu).toBeVisible();
+        await expect(menu).toHaveCount(0);
         await expect(dialog).toBeVisible();
     });
 

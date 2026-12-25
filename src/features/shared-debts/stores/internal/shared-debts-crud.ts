@@ -120,7 +120,8 @@ export function createSharedDebtsCrud(state: SharedDebtsState) {
                             totalOwedToMe: Number(result?.totalOwedToMe) || 0,
                             totalIOwe: Number(result?.totalIOwe) || 0,
                             currency: result?.currency ?? null,
-                            otherCurrenciesCount: Number(result?.otherCurrenciesCount) || 0
+                            otherCurrenciesCount: Number(result?.otherCurrenciesCount) || 0,
+                            converted: result?.converted ?? []
                         });
                         applied = true;
                     } catch (e: unknown) {

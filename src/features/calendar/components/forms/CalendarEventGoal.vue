@@ -8,6 +8,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { calendarApi } from '@/features/calendar/api';
 import { formatOccurrenceAmount } from '@/features/calendar/occurrences';
 import type { CalendarEventSavingsGoal } from '@/features/calendar/types';
@@ -104,7 +105,7 @@ watch(
     <div class="cal-goal">
         <h4 class="cal-goal__sub">{{ t('calendarPage.goal.title') }}</h4>
         <AppAlert v-if="error" type="error" class="mb-2" closable @dismiss="error = null">{{ error }}</AppAlert>
-        <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading" />
 
         <template v-else-if="state && goal">
             <p class="cal-goal__figures">

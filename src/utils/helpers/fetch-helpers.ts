@@ -3,6 +3,7 @@ import { useAuthStore } from '@/features/auth';
 import { csrfHeaderRecord } from '@/features/auth/csrf';
 import { createApiAxios, getApiBaseUrl, isAuthCookieMode } from '@/utils/helpers/axios-helpers';
 import { AppError, unwrapSpendupEnvelope } from '@/utils/errors/app-error';
+import { withSupportReference } from '@/utils/errors/support-reference';
 import { isDemoSession } from '@/features/demo/session';
 
 /**
@@ -153,7 +154,9 @@ async function authHeader(url: string): Promise<Record<string, string>> {
     return {};
 }
 
-async function readEnvelopeError(data: unknown, statusText: string): Promise<{ message: string; code?: string; details?: unknown }> {
+type EnvelopeError = { message: string; code?: string; details?: unknown; requestId?: string };
+
+async function readEnvelopeError(data: unknown, statusText: string): Promise<EnvelopeError> {
     let payload: unknown = data;
     if (typeof Blob !== 'undefined' && data instanceof Blob) {
         try {
@@ -163,11 +166,12 @@ async function readEnvelopeError(data: unknown, statusText: string): Promise<{ m
             payload = null;
         }
     }
-    const envelope = payload && typeof payload === 'object' ? (payload as { message?: string; code?: string; details?: unknown }) : null;
+    const envelope = payload && typeof payload === 'object' ? (payload as Partial<EnvelopeError>) : null;
     return {
         message: envelope?.message || statusText || 'Request failed',
         code: envelope?.code,
-        details: envelope?.details
+        details: envelope?.details,
+        requestId: envelope?.requestId
     };
 }
 
@@ -198,7 +202,7 @@ async function handleResponse(
 
     if (status >= 400) {
         const err = await readEnvelopeError(data, statusText);
-        return Promise.reject(new AppError(err.message, status, err.code, err.details));
+        return Promise.reject(new AppError(await withSupportReference(err.message, status, err.requestId), status, err.code, err.details));
     }
 
     if (status === 204 || data == null || data === '') {

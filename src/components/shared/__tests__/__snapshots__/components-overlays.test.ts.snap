@@ -23,8 +23,7 @@ exports[`retour arrière > dialogue qui refuse de se fermer > étape 2 1`] = `
 
 exports[`retour arrière > dialogue qui refuse de se fermer > étape 3 1`] = `
 "{"données":{"un":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
--     p /a
-+     p /"
+"
 `;
 
 exports[`retour arrière > dialogue qui refuse de se fermer > étape 4 1`] = `
@@ -60,45 +59,47 @@ exports[`retour arrière > dialogue, puis menu par-dessus, puis page > étape 3 
 +     div.app-overlay__scrim
 +     div.app-overlay__content[tabindex="-1"]
 +       div
-+         button[id="ancre"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] Ancre"
++         button[id="ancre"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"] Ancre"
 `;
 
 exports[`retour arrière > dialogue, puis menu par-dessus, puis page > étape 4 1`] = `
 "{"données":{"un":true,"deux":true,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
--         button[id="ancre"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] Ancre
-+         button[id="ancre"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] Ancre
+-         button[id="ancre"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"] Ancre
++         button[id="ancre"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"] Ancre
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2410;"][id="app-menu-v-1"]
 +     div.app-overlay__content[style="position: fixed; top: 12px; left: 12px; --app-overlay-anchor-origin: top right; transform-origin: bottom right; min-width: 0px; max-width: 1000px; max-height: 744px;"]
 +       b Menu"
 `;
 
 exports[`retour arrière > dialogue, puis menu par-dessus, puis page > étape 5 1`] = `
-"{"données":{"un":true,"deux":true,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
--     p[id="chemin"] /b
-+     p[id="chemin"] /a"
+"{"données":{"un":true,"deux":false,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
+-         button[id="ancre"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"] Ancre
+-   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2410;"][id="app-menu-v-1"] (et 2 dessous)
++         button[id="ancre"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"] Ancre"
 `;
 
 exports[`retour arrière > dialogue, puis menu par-dessus, puis page > étape 6 1`] = `
-"{"données":{"un":true,"deux":true,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
--     p[id="chemin"] /a
-+     p[id="chemin"] /"
+"{"données":{"un":false,"deux":false,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
+-   div.app-overlay.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-dialog[style="z-index: 2400;"][aria-modal="true"][role="dialog"] (et 4 dessous)"
 `;
 
 exports[`retour arrière > dialogue, puis menu par-dessus, puis page > étape 7 1`] = `
-"{"données":{"un":true,"deux":true,"trois":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
-+   div.app-overlay.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr[style="z-index: 2420;"]
+"{"données":{"un":false,"deux":false,"trois":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
++   div.app-overlay.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr[style="z-index: 2000;"]
 +     div.app-overlay__scrim
 +     div.app-overlay__content"
 `;
 
 exports[`retour arrière > dialogue, puis menu par-dessus, puis page > étape 8 1`] = `
-"{"données":{"un":true,"deux":true,"trois":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
-"
+"{"données":{"un":false,"deux":false,"trois":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
+-     p[id="chemin"] /b
++     p[id="chemin"] /a"
 `;
 
 exports[`retour arrière > dialogue, puis menu par-dessus, puis page > étape 9 1`] = `
-"{"données":{"un":true,"deux":true,"trois":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
-"
+"{"données":{"un":false,"deux":false,"trois":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
+-     p[id="chemin"] /a
++     p[id="chemin"] /"
 `;
 
 exports[`surcouches maison > dialogues (variantes) 1`] = `
@@ -136,7 +137,7 @@ exports[`surcouches maison > infobulles (variantes) 1`] = `
     b[data-v-parent][aria-describedby="app-tooltip-v-1"] B
     b[data-v-parent][aria-describedby="app-tooltip-v-2"] C
 div.app-overlay-container
-  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"][role="tooltip"][data-v-parent]
+  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"][data-v-parent]
     transition-stub[name="fade-transition"][appear="true"][persisted="false"][css="true"]
     transition-stub[name="fade-transition"][appear="true"][persisted="true"][css="true"][target="[object HTMLElement]"]
       div.app-overlay__content[style="min-width: 0px; display: none;"] Texte
@@ -144,7 +145,7 @@ div.app-overlay-container
     transition-stub[name="fade-transition"][appear="true"][persisted="false"][css="true"]
     transition-stub[name="scale-transition"][appear="true"][persisted="true"][css="true"][target="[object HTMLElement]"]
       div.app-overlay__content[style="max-width: 200px; min-width: 0px;"] Visible
-  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="aide"][role="tooltip"][data-v-parent]
+  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="aide"][data-v-parent]
     transition-stub[name="fade-transition"][appear="true"][persisted="false"][css="true"]
     transition-stub[name="fade-transition"][appear="true"][persisted="true"][css="true"]
       div.app-overlay__content.tax-help__tip[style="min-width: 0px; display: none;"] Slot"
@@ -153,11 +154,11 @@ div.app-overlay-container
 exports[`surcouches maison > menus (variantes) 1`] = `
 "div[data-v-app]
   div[data-v-parent]
-    button[data-v-parent][id="cible"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Cible
-    button.ouvert[data-v-parent][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] B
+    button[data-v-parent][id="cible"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] Cible
+    button.ouvert[data-v-parent][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"] B
     i[data-v-parent]
-      button[data-v-parent][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-c"][aria-owns="menu-c"] C
-    button.d[data-v-parent][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-4"][aria-owns="app-menu-v-4"][title="Ouvrir"] D
+      button[data-v-parent][aria-haspopup="menu"][aria-expanded="false"][aria-controls="menu-c"] C
+    button.d[data-v-parent][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-4"][title="Ouvrir"] D
 div.app-overlay-container
   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"][data-v-parent]
     transition-stub[name="fade-transition"][appear="true"][persisted="false"][css="true"]
@@ -341,18 +342,18 @@ div[data-v-app]
     span[id="b"][aria-describedby="app-tooltip-v-1"] B
     button[id="c"][aria-describedby="app-tooltip-v-2"] C
 div.app-overlay-container
-  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"][role="tooltip"]
+  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"]
     div.app-overlay__content[style="min-width: 0px; display: none;"][target="[object HTMLButtonElement]"] Aide
-  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip.app-tooltip--interactive[style="z-index: 2000;"][id="app-tooltip-v-1"][role="tooltip"]
+  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip.app-tooltip--interactive[style="z-index: 2000;"][id="app-tooltip-v-1"]
     div.app-overlay__content[style="min-width: 0px; display: none;"][target="[object HTMLSpanElement]"]
       a[id="lien"][href="#x"] Lien
-  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-2"][role="tooltip"]
+  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-2"]
     div.app-overlay__content[style="min-width: 0px; display: none;"][target="[object HTMLButtonElement]"] Focus"
 `;
 
 exports[`surcouches maison > parcours : infobulle : survol, délais, focus, contenu interactif > étape 1 1`] = `
 "{"données":{"visible":false,"journal":[true]},"focus":"","champs":[],"page":["",null]}
--   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"][role="tooltip"] (et 1 dessous)
+-   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"] (et 1 dessous)
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"][role="tooltip"]
 +     div.app-overlay__content[style="min-width: 0px; --app-overlay-anchor-origin: bottom center; transform-origin: top center; top: 12px; left: 12px; max-width: 1000px; max-height: 744px;"][target="[object HTMLButtonElement]"] Aide"
 `;
@@ -360,13 +361,13 @@ exports[`surcouches maison > parcours : infobulle : survol, délais, focus, cont
 exports[`surcouches maison > parcours : infobulle : survol, délais, focus, contenu interactif > étape 2 1`] = `
 "{"données":{"visible":false,"journal":[true,false]},"focus":"","champs":[],"page":["",null]}
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"][role="tooltip"] (et 1 dessous)
-+   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"][role="tooltip"]
++   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"]
 +     div.app-overlay__content[style="min-width: 0px; --app-overlay-anchor-origin: bottom center; transform-origin: top center; top: 12px; left: 12px; max-width: 1000px; max-height: 744px; display: none;"][target="[object HTMLButtonElement]"] Aide"
 `;
 
 exports[`surcouches maison > parcours : infobulle : survol, délais, focus, contenu interactif > étape 3 1`] = `
 "{"données":{"visible":true,"journal":[true,false]},"focus":"","champs":[],"page":["",null]}
--   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip.app-tooltip--interactive[style="z-index: 2000;"][id="app-tooltip-v-1"][role="tooltip"] (et 1 dessous)
+-   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip.app-tooltip--interactive[style="z-index: 2000;"][id="app-tooltip-v-1"] (et 1 dessous)
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip.app-tooltip--interactive[style="z-index: 2000;"][id="app-tooltip-v-1"][role="tooltip"]
 +     div.app-overlay__content[style="min-width: 0px; --app-overlay-anchor-origin: bottom center; transform-origin: top center; top: 12px; left: 12px; max-width: 1000px; max-height: 744px;"][target="[object HTMLSpanElement]"]"
 `;
@@ -374,7 +375,7 @@ exports[`surcouches maison > parcours : infobulle : survol, délais, focus, cont
 exports[`surcouches maison > parcours : infobulle : survol, délais, focus, contenu interactif > étape 4 1`] = `
 "{"données":{"visible":false,"journal":[true,false]},"focus":"","champs":[],"page":["",null]}
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip.app-tooltip--interactive[style="z-index: 2000;"][id="app-tooltip-v-1"][role="tooltip"] (et 1 dessous)
-+   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip.app-tooltip--interactive[style="z-index: 2000;"][id="app-tooltip-v-1"][role="tooltip"]
++   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip.app-tooltip--interactive[style="z-index: 2000;"][id="app-tooltip-v-1"]
 +     div.app-overlay__content[style="min-width: 0px; --app-overlay-anchor-origin: bottom center; transform-origin: top center; top: 12px; left: 12px; max-width: 1000px; max-height: 744px; display: none;"][target="[object HTMLSpanElement]"]"
 `;
 
@@ -385,7 +386,7 @@ exports[`surcouches maison > parcours : infobulle : survol, délais, focus, cont
 
 exports[`surcouches maison > parcours : infobulle : survol, délais, focus, contenu interactif > étape 6 1`] = `
 "{"données":{"visible":false,"journal":[true,false]},"focus":"c","champs":[],"page":["",null]}
--   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-2"][role="tooltip"] (et 1 dessous)
+-   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-2"] (et 1 dessous)
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-2"][role="tooltip"]
 +     div.app-overlay__content[style="min-width: 0px; --app-overlay-anchor-origin: bottom center; transform-origin: top center; top: 12px; left: 12px; max-width: 1000px; max-height: 744px;"][target="[object HTMLButtonElement]"] Focus"
 `;
@@ -393,7 +394,7 @@ exports[`surcouches maison > parcours : infobulle : survol, délais, focus, cont
 exports[`surcouches maison > parcours : infobulle : survol, délais, focus, contenu interactif > étape 7 1`] = `
 "{"données":{"visible":false,"journal":[true,false]},"focus":"","champs":[],"page":["",null]}
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-2"][role="tooltip"] (et 1 dessous)
-+   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-2"][role="tooltip"]
++   div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-2"]
 +     div.app-overlay__content[style="min-width: 0px; --app-overlay-anchor-origin: bottom center; transform-origin: top center; top: 12px; left: 12px; max-width: 1000px; max-height: 744px; display: none;"][target="[object HTMLButtonElement]"] Focus"
 `;
 
@@ -401,7 +402,7 @@ exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, cl
 "{"données":{"ouvert":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
 div[data-v-app]
   div
-    button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
+    button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] Ouvrir
     button[id="ailleurs"] Ailleurs"
 `;
 
@@ -412,8 +413,8 @@ exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, cl
 
 exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, clic à côté, Tab > étape 2 1`] = `
 "{"données":{"ouvert":true,"journal":[true]},"focus":"un","champs":[],"page":["",null]}
--     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
-+     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
+-     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] Ouvrir
++     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] Ouvrir
 + div.app-overlay-container
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: bottom left; transform-origin: top left; top: 12px; left: 12px; min-width: 0px; max-width: 1000px; max-height: 744px;"]
@@ -436,16 +437,16 @@ exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, cl
 `;
 
 exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, clic à côté, Tab > étape 4 1`] = `
-"{"données":{"ouvert":false,"journal":[true,"deux",false]},"focus":"","champs":[],"page":["",null]}
--     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
+"{"données":{"ouvert":false,"journal":[true,"deux",false]},"focus":"ouvrir","champs":[],"page":["",null]}
+-     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] Ouvrir
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"] (et 12 dessous)
-+     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir"
++     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] Ouvrir"
 `;
 
 exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, clic à côté, Tab > étape 5 1`] = `
-"{"données":{"ouvert":true,"journal":[true,"deux",false,true,"clic"]},"focus":"","champs":[],"page":["",null]}
--     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
-+     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
+"{"données":{"ouvert":true,"journal":[true,"deux",false,true,"clic"]},"focus":"ouvrir","champs":[],"page":["",null]}
+-     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] Ouvrir
++     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] Ouvrir
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: bottom left; transform-origin: top left; top: 24px; left: 24px; min-width: 0px; max-width: 1000px; max-height: 744px;"]
 +       div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="0"][role="list"]
@@ -462,16 +463,16 @@ exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, cl
 `;
 
 exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, clic à côté, Tab > étape 6 1`] = `
-"{"données":{"ouvert":false,"journal":[true,"deux",false,true,"clic",false]},"focus":"","champs":[],"page":["",null]}
--     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
+"{"données":{"ouvert":false,"journal":[true,"deux",false,true,"clic",false]},"focus":"ouvrir","champs":[],"page":["",null]}
+-     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] Ouvrir
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"] (et 12 dessous)
-+     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir"
++     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] Ouvrir"
 `;
 
 exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, clic à côté, Tab > étape 7 1`] = `
-"{"données":{"ouvert":true,"journal":[true,"deux",false,true,"clic",false,true,"clic"]},"focus":"","champs":[],"page":["",null]}
--     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
-+     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
+"{"données":{"ouvert":true,"journal":[true,"deux",false,true,"clic",false,true,"clic"]},"focus":"ouvrir","champs":[],"page":["",null]}
+-     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] Ouvrir
++     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] Ouvrir
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: bottom left; transform-origin: top left; top: 36px; left: 36px; min-width: 0px; max-width: 1000px; max-height: 744px;"]
 +       div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="0"][role="list"]
@@ -488,16 +489,16 @@ exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, cl
 `;
 
 exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, clic à côté, Tab > étape 8 1`] = `
-"{"données":{"ouvert":false,"journal":[true,"deux",false,true,"clic",false,true,"clic",false]},"focus":"","champs":[],"page":["",null]}
--     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
+"{"données":{"ouvert":false,"journal":[true,"deux",false,true,"clic",false,true,"clic",false]},"focus":"ouvrir","champs":[],"page":["",null]}
+-     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] Ouvrir
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"] (et 12 dessous)
-+     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir"
++     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] Ouvrir"
 `;
 
 exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, clic à côté, Tab > étape 9 1`] = `
-"{"données":{"ouvert":true,"journal":[true,"deux",false,true,"clic",false,true,"clic",false,true,"clic"]},"focus":"","champs":[],"page":["",null]}
--     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
-+     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
+"{"données":{"ouvert":true,"journal":[true,"deux",false,true,"clic",false,true,"clic",false,true,"clic"]},"focus":"ouvrir","champs":[],"page":["",null]}
+-     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] Ouvrir
++     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] Ouvrir
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: bottom left; transform-origin: top left; top: 48px; left: 48px; min-width: 0px; max-width: 1000px; max-height: 744px;"]
 +       div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="0"][role="list"]
@@ -520,15 +521,15 @@ exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, cl
 
 exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, clic à côté, Tab > étape 11 1`] = `
 "{"données":{"ouvert":false,"journal":[true,"deux",false,true,"clic",false,true,"clic",false,true,"clic",false]},"focus":"ouvrir","champs":[],"page":["",null]}
--     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
+-     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] Ouvrir
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"] (et 12 dessous)
-+     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir"
++     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] Ouvrir"
 `;
 
 exports[`surcouches maison > parcours : menu : clic, flèches, choix, Échap, clic à côté, Tab > étape 12 1`] = `
 "{"données":{"ouvert":true,"journal":[true,"deux",false,true,"clic",false,true,"clic",false,true,"clic",false,true,"clic"]},"focus":"ouvrir","champs":[],"page":["",null]}
--     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
-+     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] Ouvrir
+-     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] Ouvrir
++     button[id="ouvrir"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] Ouvrir
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: bottom left; transform-origin: top left; top: 60px; left: 60px; min-width: 0px; max-width: 1000px; max-height: 744px;"]
 +       div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="0"][role="list"]
@@ -558,15 +559,15 @@ exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voil
 "{"données":{"un":false,"deux":false,"bloque":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
 div[data-v-app]
   div
-    button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
-    button[id="b"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] B
+    button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] A
+    button[id="b"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"] B
     button[id="bloquer"] Bloquer"
 `;
 
 exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voile, fermeture persistante, désactivation > étape 1 1`] = `
 "{"données":{"un":true,"deux":false,"bloque":false,"journal":[]},"focus":"","champs":[["",false],["",null],["",false]],"page":["",null]}
--     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
-+     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
+-     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] A
++     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] A
 + div.app-overlay-container
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"]
 +     div.app-overlay__scrim
@@ -599,29 +600,29 @@ exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voil
 `;
 
 exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voile, fermeture persistante, désactivation > étape 6 1`] = `
-"{"données":{"un":false,"deux":false,"bloque":false,"journal":["dedans"]},"focus":"","champs":[],"page":["",null]}
--     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
+"{"données":{"un":false,"deux":false,"bloque":false,"journal":["dedans"]},"focus":"a","champs":[],"page":["",null]}
+-     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] A
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"] (et 7 dessous)
-+     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A"
++     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] A"
 `;
 
 exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voile, fermeture persistante, désactivation > étape 7 1`] = `
-"{"données":{"un":false,"deux":true,"bloque":false,"journal":["dedans"]},"focus":"","champs":[],"page":["",null]}
--     button[id="b"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] B
-+     button[id="b"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] B
+"{"données":{"un":false,"deux":true,"bloque":false,"journal":["dedans"]},"focus":"a","champs":[],"page":["",null]}
+-     button[id="b"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"] B
++     button[id="b"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"] B
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-1"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: top right; transform-origin: bottom right; top: 12px; left: 12px; min-width: 0px; max-width: 1000px; max-height: 744px;"] B"
 `;
 
 exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voile, fermeture persistante, désactivation > étape 8 1`] = `
-"{"données":{"un":false,"deux":true,"bloque":false,"journal":["dedans"]},"focus":"","champs":[],"page":["",null]}
+"{"données":{"un":false,"deux":true,"bloque":false,"journal":["dedans"]},"focus":"a","champs":[],"page":["",null]}
 "
 `;
 
 exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voile, fermeture persistante, désactivation > étape 9 1`] = `
-"{"données":{"un":true,"deux":true,"bloque":false,"journal":["dedans"]},"focus":"","champs":[["",false],["",null],["",false]],"page":["",null]}
--     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
-+     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
+"{"données":{"un":true,"deux":true,"bloque":false,"journal":["dedans"]},"focus":"a","champs":[["",false],["",null],["",false]],"page":["",null]}
+-     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] A
++     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] A
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2010;"][id="app-menu-v-0"]
 +     div.app-overlay__scrim
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: top right; transform-origin: bottom right; top: 24px; left: 24px; min-width: 0px; max-width: 1000px; max-height: 744px;"]
@@ -633,26 +634,26 @@ exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voil
 `;
 
 exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voile, fermeture persistante, désactivation > étape 10 1`] = `
-"{"données":{"un":true,"deux":false,"bloque":true,"journal":["dedans"]},"focus":"","champs":[["",false],["",null],["",false]],"page":["",null]}
--     button[id="b"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] B
+"{"données":{"un":true,"deux":false,"bloque":true,"journal":["dedans"]},"focus":"a","champs":[["",false],["",null],["",false]],"page":["",null]}
+-     button[id="b"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"] B
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-1"] (et 1 dessous)
-+     button[id="b"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] B"
++     button[id="b"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"] B"
 `;
 
 exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voile, fermeture persistante, désactivation > étape 11 1`] = `
-"{"données":{"un":true,"deux":false,"bloque":true,"journal":["dedans"]},"focus":"","champs":[["",false],["",null],["",false]],"page":["",null]}
+"{"données":{"un":true,"deux":false,"bloque":true,"journal":["dedans"]},"focus":"a","champs":[["",false],["",null],["",false]],"page":["",null]}
 "
 `;
 
 exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voile, fermeture persistante, désactivation > étape 12 1`] = `
-"{"données":{"un":true,"deux":false,"bloque":false,"journal":["dedans"]},"focus":"","champs":[["",false],["",null],["",false]],"page":["",null]}
+"{"données":{"un":true,"deux":false,"bloque":false,"journal":["dedans"]},"focus":"a","champs":[["",false],["",null],["",false]],"page":["",null]}
 "
 `;
 
 exports[`surcouches maison > parcours : menu : reste ouvert au clic dedans, voile, fermeture persistante, désactivation > étape 13 1`] = `
-"{"données":{"un":true,"deux":true,"bloque":false,"journal":["dedans"]},"focus":"","champs":[["",false],["",null],["",false]],"page":["",null]}
--     button[id="b"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] B
-+     button[id="b"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] B
+"{"données":{"un":true,"deux":true,"bloque":false,"journal":["dedans"]},"focus":"a","champs":[["",false],["",null],["",false]],"page":["",null]}
+-     button[id="b"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"] B
++     button[id="b"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"] B
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2020;"][id="app-menu-v-1"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: top right; transform-origin: bottom right; top: 24px; left: 24px; min-width: 0px; max-width: 1000px; max-height: 744px;"] B"
 `;
@@ -663,7 +664,7 @@ div[data-v-app]
   div
     button[id="ouvrir"][aria-describedby="app-tooltip-v-0"] Ouvrir
 div.app-overlay-container
-  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"][role="tooltip"]
+  div.app-overlay.app-overlay--absolute.app-theme--BLUE_THEME.app-locale--is-ltr.app-tooltip[style="z-index: 2000;"][id="app-tooltip-v-0"]
     div.app-overlay__content[style="min-width: 0px; display: none;"][target="[object HTMLButtonElement]"] Aide"
 `;
 
@@ -673,13 +674,13 @@ exports[`surcouches maison > parcours : menu dans un dialogue : Échap ferme le 
 +     div.app-overlay__scrim
 +     div.app-overlay__content[tabindex="-1"]
 +       div
-+         button[id="menu"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] Menu"
++         button[id="menu"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"] Menu"
 `;
 
 exports[`surcouches maison > parcours : menu dans un dialogue : Échap ferme le menu, puis le dialogue > étape 2 1`] = `
 "{"données":{"un":true,"deux":true,"journal":[]},"focus":"","champs":[],"page":["",null]}
--         button[id="menu"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] Menu
-+         button[id="menu"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] Menu
+-         button[id="menu"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"] Menu
++         button[id="menu"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"] Menu
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2410;"][id="app-menu-v-1"]
 +     div.app-overlay__content[style="position: fixed; top: 12px; left: 12px; --app-overlay-anchor-origin: top right; transform-origin: bottom right; min-width: 0px; max-width: 1000px; max-height: 744px;"]
 +       div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="0"][role="list"]
@@ -696,9 +697,9 @@ exports[`surcouches maison > parcours : menu dans un dialogue : Échap ferme le 
 
 exports[`surcouches maison > parcours : menu dans un dialogue : Échap ferme le menu, puis le dialogue > étape 4 1`] = `
 "{"données":{"un":true,"deux":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
--         button[id="menu"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] Menu
+-         button[id="menu"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-1"] Menu
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2410;"][id="app-menu-v-1"] (et 6 dessous)
-+         button[id="menu"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"][aria-owns="app-menu-v-1"] Menu"
++         button[id="menu"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-1"] Menu"
 `;
 
 exports[`surcouches maison > parcours : menu dans un dialogue : Échap ferme le menu, puis le dialogue > étape 5 1`] = `
@@ -749,23 +750,23 @@ exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en cha�
 "{"données":{"un":false,"deux":false,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
 div[data-v-app]
   div
-    button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
+    button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] A
     button[id="ailleurs"] Ailleurs"
 `;
 
 exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en chaîne > étape 1 1`] = `
 "{"données":{"un":true,"deux":false,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
--     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
-+     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
+-     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] A
++     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] A
 + div.app-overlay-container
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: top right; transform-origin: bottom right; top: 12px; left: 12px; min-width: 0px; max-width: 1000px; max-height: 744px;"]
 +       div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="0"][role="list"]
-+         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-2"][aria-owns="app-menu-v-2"]
++         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-2"]
 +           span.app-list-item__underlay
 +           div.app-list-item__content[data-no-activator]
 +             div.app-list-item-title X
-+         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="z"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-3"][aria-owns="app-menu-v-3"]
++         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="z"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-3"]
 +           span.app-list-item__underlay
 +           div.app-list-item__content[data-no-activator]
 +             div.app-list-item-title Z"
@@ -778,8 +779,8 @@ exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en cha�
 
 exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en chaîne > étape 3 1`] = `
 "{"données":{"un":true,"deux":true,"trois":false,"journal":[]},"focus":"y","champs":[],"page":["",null]}
--         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-2"][aria-owns="app-menu-v-2"]
-+         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-2"][aria-owns="app-menu-v-2"]
+-         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-2"]
++         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-2"]
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2010;"][id="app-menu-v-2"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: left bottom; transform-origin: right bottom; top: 12px; left: 12px; max-width: 1000px; max-height: 744px;"]
 +       div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="0"][role="list"]
@@ -792,15 +793,15 @@ exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en cha�
 
 exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en chaîne > étape 4 1`] = `
 "{"données":{"un":true,"deux":false,"trois":false,"journal":[]},"focus":"","champs":[],"page":["",null]}
--         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-2"][aria-owns="app-menu-v-2"]
+-         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-2"]
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2010;"][id="app-menu-v-2"] (et 7 dessous)
-+         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-2"][aria-owns="app-menu-v-2"]"
++         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-2"]"
 `;
 
 exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en chaîne > étape 5 1`] = `
 "{"données":{"un":true,"deux":true,"trois":false,"journal":[]},"focus":"y","champs":[],"page":["",null]}
--         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-2"][aria-owns="app-menu-v-2"]
-+         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-2"][aria-owns="app-menu-v-2"]
+-         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-2"]
++         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-2"]
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2010;"][id="app-menu-v-2"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: left bottom; transform-origin: right bottom; top: 24px; left: 24px; max-width: 1000px; max-height: 744px;"]
 +       div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="0"][role="list"]
@@ -812,34 +813,34 @@ exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en cha�
 `;
 
 exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en chaîne > étape 6 1`] = `
-"{"données":{"un":false,"deux":false,"trois":false,"journal":["y"]},"focus":"","champs":[],"page":["",null]}
--     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
+"{"données":{"un":false,"deux":false,"trois":false,"journal":["y"]},"focus":"a","champs":[],"page":["",null]}
+-     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] A
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"] (et 10 dessous)
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2010;"][id="app-menu-v-2"] (et 7 dessous)
-+     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A"
++     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] A"
 `;
 
 exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en chaîne > étape 7 1`] = `
-"{"données":{"un":true,"deux":false,"trois":false,"journal":["y"]},"focus":"","champs":[],"page":["",null]}
--     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
-+     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
+"{"données":{"un":true,"deux":false,"trois":false,"journal":["y"]},"focus":"a","champs":[],"page":["",null]}
+-     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] A
++     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] A
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: top right; transform-origin: bottom right; top: 24px; left: 24px; min-width: 0px; max-width: 1000px; max-height: 744px;"]
 +       div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="0"][role="list"]
-+         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-7"][aria-owns="app-menu-v-7"]
++         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="x"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-7"]
 +           span.app-list-item__underlay
 +           div.app-list-item__content[data-no-activator]
 +             div.app-list-item-title X
-+         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="z"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-8"][aria-owns="app-menu-v-8"]
++         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="z"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-8"]
 +           span.app-list-item__underlay
 +           div.app-list-item__content[data-no-activator]
 +             div.app-list-item-title Z"
 `;
 
 exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en chaîne > étape 8 1`] = `
-"{"données":{"un":true,"deux":false,"trois":true,"journal":["y"]},"focus":"","champs":[],"page":["",null]}
--         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="z"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-8"][aria-owns="app-menu-v-8"]
-+         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="z"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-8"][aria-owns="app-menu-v-8"]
+"{"données":{"un":true,"deux":false,"trois":true,"journal":["y"]},"focus":"a","champs":[],"page":["",null]}
+-         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="z"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-8"]
++         div.app-list-item.app-theme--BLUE_THEME.app-list-item--density-default.app-list-item--one-line.rounded-0.app-list-item--variant-text[id="z"][style="min-height: 45px;"][role="listitem"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-8"]
 +   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2010;"][id="app-menu-v-8"]
 +     div.app-overlay__content[style="--app-overlay-anchor-origin: left bottom; transform-origin: right bottom; top: 12px; left: 12px; max-width: 1000px; max-height: 744px;"]
 +       div.app-list.app-theme--BLUE_THEME.app-list--density-default.app-list--one-line[tabindex="0"][role="list"]
@@ -855,11 +856,11 @@ exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en cha�
 `;
 
 exports[`surcouches maison > parcours : sous-menus : flèches, fermeture en chaîne > étape 10 1`] = `
-"{"données":{"un":false,"deux":false,"trois":false,"journal":["y"]},"focus":"","champs":[],"page":["",null]}
--     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
+"{"données":{"un":false,"deux":false,"trois":false,"journal":["y"]},"focus":"a","champs":[],"page":["",null]}
+-     button[id="a"][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] A
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2000;"][id="app-menu-v-0"] (et 10 dessous)
 -   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-ltr.app-menu[style="z-index: 2010;"][id="app-menu-v-8"] (et 6 dessous)
-+     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A"
++     button[id="a"][aria-haspopup="menu"][aria-expanded="false"][aria-controls="app-menu-v-0"] A"
 `;
 
 exports[`surcouches maison > parcours : surcouche contenue dans une zone qui défile > départ 1`] = `
@@ -917,7 +918,7 @@ exports[`surcouches maison > parcours : surcouche contenue dans une zone qui dé
 exports[`surcouches maison > surcouche dans une autre langue et de droite à gauche 1`] = `
 "div[data-v-app]
   div.app-locale-provider.app-locale--is-rtl[data-v-parent]
-    button[data-v-parent][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"][aria-owns="app-menu-v-0"] A
+    button[data-v-parent][aria-haspopup="menu"][aria-expanded="true"][aria-controls="app-menu-v-0"] A
 div.app-overlay-container
   div.app-overlay.app-overlay--absolute.app-overlay--active.app-theme--BLUE_THEME.app-locale--is-rtl.app-menu[style="z-index: 2000;"][id="app-menu-v-0"][data-v-parent]
     transition-stub[name="fade-transition"][appear="true"][persisted="false"][css="true"]

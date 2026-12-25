@@ -3,6 +3,8 @@
 .app-calendar {
     overflow: hidden;
     width: 328px;
+    /* Écran de 320 px : la largeur que laissent les marges du menu (12 px de chaque côté). */
+    max-width: calc(100vw - 24px);
     --app-calendar-landscape-header-width: 170px;
 }
 .app-calendar--show-week {

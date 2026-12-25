@@ -477,7 +477,8 @@ onBeforeUnmount(() => {
             </div>
 
             <!-- heures -->
-            <div ref="scroller" class="cal-week__scroll">
+            <!-- eslint-disable-next-line vuejs-accessibility/no-noninteractive-tabindex -- zone qui défile, atteinte au clavier même sans événement -->
+            <div ref="scroller" class="cal-week__scroll" role="group" tabindex="0" :aria-label="label">
                 <div class="cal-week__row cal-week__body">
                     <div class="cal-week__gutter cal-week__hours" aria-hidden="true">
                         <span v-for="hour in hours" :key="hour.hour" class="cal-week__hour" :style="{ top: `${hour.top}px` }">
@@ -531,18 +532,19 @@ onBeforeUnmount(() => {
                                 {{ block.occurrence.title }}
                             </span>
                             <span class="cal-week__block-time">{{ occurrenceTimeRange(block.occurrence, locale) }}</span>
+                            <!-- Poignées à la souris ou au doigt ; au clavier, l’heure se change dans la fiche de l’événement. -->
                             <template v-if="canDrag(block.occurrence)">
-                                <button
-                                    type="button"
+                                <span
                                     class="cal-week__resize cal-week__resize--start"
-                                    :aria-label="t('calendarPage.drag.resizeStart')"
+                                    :title="t('calendarPage.drag.resizeStart')"
+                                    aria-hidden="true"
                                     @pointerdown.stop="startDrag($event, block, column.ymd, 'resizeStart')"
                                     @click.stop
                                 />
-                                <button
-                                    type="button"
+                                <span
                                     class="cal-week__resize cal-week__resize--end"
-                                    :aria-label="t('calendarPage.drag.resizeEnd')"
+                                    :title="t('calendarPage.drag.resizeEnd')"
+                                    aria-hidden="true"
                                     @pointerdown.stop="startDrag($event, block, column.ymd, 'resizeEnd')"
                                     @click.stop
                                 />
@@ -592,7 +594,8 @@ onBeforeUnmount(() => {
                                     (quick.endMin ?? quick.startMin) >= QUICK_ABOVE_FROM
                                         ? quick.startMin
                                         : (quick.endMin ?? quick.startMin + duration)
-                                )
+                                ),
+                                '--col': index
                             }"
                             @created="onCreated"
                             @more="onMore"
@@ -903,9 +906,6 @@ onBeforeUnmount(() => {
     left: 0;
     right: 0;
     height: 8px;
-    padding: 0;
-    border: 0;
-    background: transparent;
     cursor: ns-resize;
 }
 
@@ -922,6 +922,11 @@ onBeforeUnmount(() => {
     opacity: 0.92;
     box-shadow: inset 0 0 0 1px var(--ink);
     pointer-events: none;
+}
+
+.cal-week__scroll:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .cal-week__block:focus-visible {
@@ -985,12 +990,18 @@ onBeforeUnmount(() => {
     pointer-events: none;
 }
 
+/* encart de 260 px gardé entre le premier et le dernier jour affichés (100 % = une colonne) ; plus étroit si la grille l'est */
+.cal-week__quick,
+.cal-week__quick--end {
+    --quick-w: min(260px, calc(var(--days) * 100% - 8px));
+}
+
 .cal-week__quick {
-    left: 4px;
+    left: min(4px, calc((var(--days) - var(--col)) * 100% - var(--quick-w) - 4px));
 }
 
 .cal-week__quick--end {
-    right: 4px;
+    right: min(4px, calc((var(--col) + 1) * 100% - var(--quick-w) - 4px));
 }
 
 .cal-week__quick--above {

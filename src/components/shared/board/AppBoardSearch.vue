@@ -5,9 +5,10 @@
 defineOptions({ name: 'AppBoardSearch' });
 
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
-import { nextTick, ref, watch } from 'vue';
+import { ref, watch } from 'vue';
 import { SearchIcon, XIcon } from 'vue-tabler-icons';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
+import { whenVisible } from '@/components/shared/overlay/focusReturn';
 
 const props = withDefaults(
     defineProps<{
@@ -35,7 +36,10 @@ function onInput(event: Event) {
 
 watch(popoverOpen, (open) => {
     if (!open) return;
-    void nextTick(() => popoverFieldRef.value?.focus());
+    whenVisible(
+        () => popoverFieldRef.value,
+        (field) => field.focus()
+    );
 });
 </script>
 

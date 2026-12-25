@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { useNotificationsStore } from '@/features/notifications';
-import { demoActive } from '@/features/demo/session';
+import { asAppPath, demoActive } from '@/features/demo/session';
 import { BUDGETS_PATHS } from '@/features/budgets/paths';
 import { IMPORTS_PATHS } from '@/features/imports/paths';
 import { SAVINGS_GOALS_PATHS } from '@/features/savings-goals/paths';
@@ -92,6 +92,9 @@ import {
 import type { NavIcon, NavItem, NavLeaf } from '../types/navigation';
 import { applyNavOrder, LOCKED_NAV_IDS, mergeVisibleNavOrder, migrateLegacyNavOrder, useNavOrder, withoutHiddenNav } from '../navOrder';
 
+/** Identifiant du menu latéral, désigné par l'onglet « Menu » du téléphone (`aria-controls`). */
+export const SIDEBAR_ID = 'app-sidebar';
+
 export const SHELL_NAV_IDS = {
     dashboard: 'dashboard',
     calendar: 'calendar',
@@ -155,9 +158,7 @@ function pathIs(path: string, prefix: string): boolean {
 }
 
 export function idsFromPath(path: string): { openId: string | null; activeId: string | null } {
-    if (path === '/demo' || path.startsWith('/demo/')) {
-        path = `/app${path.slice('/demo'.length)}`;
-    }
+    path = asAppPath(path);
     if (path === '/app' || path === '/app/') {
         return { openId: SHELL_NAV_IDS.dashboard, activeId: SHELL_NAV_IDS.dashboard };
     }

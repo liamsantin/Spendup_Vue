@@ -12,97 +12,97 @@ exports[`placement des surcouches > après défilement de la page bloquée 1`] =
 exports[`placement des surcouches > autour d’un point de l’écran 1`] = `
 "5,5 ← 180×90 | position: fixed; top: 12px; left: 12px; ancre: bottom left; transformOrigin: top left; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px
 5,5 ← 520×300 | position: fixed; top: 12px; left: 12px; ancre: bottom left; transformOrigin: top left; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px
-5,5 ← 1400×900 | position: fixed; top: 12px; left: 12px; ancre: bottom left; transformOrigin: top left; minWidth: 0px; maxWidth: 600px; maxHeight: 588px | position: fixed; top: 12px; left: 12px; ancre: bottom left; transformOrigin: top left; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px
+5,5 ← 1400×900 | position: fixed; top: 12px; left: 12px; ancre: bottom left; transformOrigin: top left; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px
 1000,700 ← 180×90 | position: fixed; top: 610px; left: 820px; ancre: top right; transformOrigin: bottom right; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px
 1000,700 ← 520×300 | position: fixed; top: 400px; left: 480px; ancre: top right; transformOrigin: bottom right; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px
-1000,700 ← 1400×900 | position: fixed; top: 12px; left: 12px; ancre: top right; transformOrigin: bottom right; minWidth: 0px; maxWidth: 600px; maxHeight: 588px | position: fixed; top: 112px; left: 400px; ancre: top right; transformOrigin: bottom right; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px
+1000,700 ← 1400×900 | position: fixed; top: 12px; left: 12px; ancre: top right; transformOrigin: bottom right; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px
 500,300 ← 180×90 | position: fixed; top: 300px; left: 500px; ancre: bottom left; transformOrigin: top left; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px
 500,300 ← 520×300 | position: fixed; top: 300px; left: 492px; ancre: bottom left; transformOrigin: top left; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px
-500,300 ← 1400×900 | position: fixed; top: 12px; left: 12px; ancre: bottom left; transformOrigin: top left; minWidth: 0px; maxWidth: 600px; maxHeight: 588px | position: fixed; top: 168px; left: 412px; ancre: bottom left; transformOrigin: top left; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px"
+500,300 ← 1400×900 | position: fixed; top: 12px; left: 12px; ancre: bottom left; transformOrigin: top left; minWidth: 0px; maxWidth: 1000px; maxHeight: 744px"
 `;
 
 exports[`placement des surcouches > collé à sa cible 1`] = `
 "10,8,120,40 ← 180×90 | ancre: right top; transformOrigin: left top; top: 8px; left: 140px; maxWidth: 1000px; maxHeight: 744px
 10,8,120,40 ← 520×300 | ancre: right top; transformOrigin: left top; top: 8px; left: 140px; maxWidth: 1000px; maxHeight: 744px
-10,8,120,40 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 8px; left: 10px; maxWidth: 600px; maxHeight: 588px | ancre: right top; transformOrigin: left top; top: 8px; left: 140px; maxWidth: 1000px; maxHeight: 744px
+10,8,120,40 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 8px; left: 10px; maxWidth: 1000px; maxHeight: 744px
 880,8,120,40 ← 180×90 | ancre: left top; transformOrigin: right top; top: 8px; left: 690px; maxWidth: 1000px; maxHeight: 744px
 880,8,120,40 ← 520×300 | ancre: left top; transformOrigin: right top; top: 8px; left: 350px; maxWidth: 1000px; maxHeight: 744px
-880,8,120,40 ← 1400×900 | ancre: left top; transformOrigin: right top; top: 8px; left: 12px; maxWidth: 600px; maxHeight: 588px | ancre: left top; transformOrigin: right top; top: 8px; left: 270px; maxWidth: 1000px; maxHeight: 744px
+880,8,120,40 ← 1400×900 | ancre: left top; transformOrigin: right top; top: 8px; left: 12px; maxWidth: 1000px; maxHeight: 744px
 452,360,120,40 ← 180×90 | ancre: right top; transformOrigin: left top; top: 360px; left: 582px; maxWidth: 1000px; maxHeight: 744px
 452,360,120,40 ← 520×300 | ancre: right top; transformOrigin: left top; top: 360px; left: 492px; maxWidth: 1000px; maxHeight: 744px
-452,360,120,40 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 12px; left: 12px; maxWidth: 600px; maxHeight: 588px | ancre: right top; transformOrigin: left top; top: 168px; left: 412px; maxWidth: 1000px; maxHeight: 744px
+452,360,120,40 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 12px; left: 12px; maxWidth: 1000px; maxHeight: 744px
 0,700,200,60 ← 180×90 | ancre: right bottom; transformOrigin: left bottom; top: 670px; left: 210px; maxWidth: 1000px; maxHeight: 748px
 0,700,200,60 ← 520×300 | ancre: right bottom; transformOrigin: left bottom; top: 460px; left: 210px; maxWidth: 1000px; maxHeight: 748px
-0,700,200,60 ← 1400×900 | ancre: right bottom; transformOrigin: left bottom; top: 12px; left: 0px; maxWidth: 600px; maxHeight: 596px | ancre: right bottom; transformOrigin: left bottom; top: 164px; left: 210px; maxWidth: 1000px; maxHeight: 748px
+0,700,200,60 ← 1400×900 | ancre: right bottom; transformOrigin: left bottom; top: 12px; left: 0px; maxWidth: 1000px; maxHeight: 748px
 900,720,100,40 ← 180×90 | ancre: left bottom; transformOrigin: right bottom; top: 670px; left: 710px; maxWidth: 1000px; maxHeight: 748px
 900,720,100,40 ← 520×300 | ancre: left bottom; transformOrigin: right bottom; top: 460px; left: 370px; maxWidth: 1000px; maxHeight: 748px
-900,720,100,40 ← 1400×900 | ancre: left bottom; transformOrigin: right bottom; top: 12px; left: 12px; maxWidth: 600px; maxHeight: 596px | ancre: left bottom; transformOrigin: right bottom; top: 164px; left: 290px; maxWidth: 1000px; maxHeight: 748px
+900,720,100,40 ← 1400×900 | ancre: left bottom; transformOrigin: right bottom; top: 12px; left: 12px; maxWidth: 1000px; maxHeight: 748px
 -40,300,60,20 ← 180×90 | ancre: right top; transformOrigin: left top; top: 300px; left: 30px; maxWidth: 1000px; maxHeight: 744px
 -40,300,60,20 ← 520×300 | ancre: right top; transformOrigin: left top; top: 300px; left: 30px; maxWidth: 1000px; maxHeight: 744px
--40,300,60,20 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 12px; left: -40px; maxWidth: 600px; maxHeight: 588px | ancre: right top; transformOrigin: left top; top: 168px; left: 30px; maxWidth: 1000px; maxHeight: 744px"
+-40,300,60,20 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 12px; left: -40px; maxWidth: 1000px; maxHeight: 744px"
 `;
 
 exports[`placement des surcouches > de droite à gauche 1`] = `
 "10,8,120,40 ← 180×90 | ancre: right top; transformOrigin: left top; top: 12px; right: -134px; maxWidth: 1000px; maxHeight: 744px | ancre: right top; transformOrigin: left top; top: 12px; right: 710px; maxWidth: 1000px; maxHeight: 744px
 10,8,120,40 ← 520×300 | ancre: right top; transformOrigin: left top; top: 12px; right: -134px; maxWidth: 1000px; maxHeight: 744px | ancre: right top; transformOrigin: left top; top: 12px; right: 370px; maxWidth: 1000px; maxHeight: 744px
-10,8,120,40 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 12px; right: -12px; maxWidth: 600px; maxHeight: 588px | ancre: right top; transformOrigin: left top; top: 12px; right: 290px; maxWidth: 1000px; maxHeight: 744px
+10,8,120,40 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 12px; right: -12px; maxWidth: 1000px; maxHeight: 744px | ancre: right top; transformOrigin: left top; top: 12px; right: 12px; maxWidth: 1000px; maxHeight: 744px
 880,8,120,40 ← 180×90 | ancre: left top; transformOrigin: right top; top: 12px; right: -696px; maxWidth: 1000px; maxHeight: 744px | ancre: left top; transformOrigin: right top; top: 12px; right: 148px; maxWidth: 1000px; maxHeight: 744px
 880,8,120,40 ← 520×300 | ancre: left top; transformOrigin: right top; top: 12px; right: -356px; maxWidth: 1000px; maxHeight: 744px | ancre: left top; transformOrigin: right top; top: 12px; right: 148px; maxWidth: 1000px; maxHeight: 744px
-880,8,120,40 ← 1400×900 | ancre: left top; transformOrigin: right top; top: 12px; right: -12px; maxWidth: 600px; maxHeight: 588px | ancre: left top; transformOrigin: right top; top: 12px; right: 148px; maxWidth: 1000px; maxHeight: 744px
+880,8,120,40 ← 1400×900 | ancre: left top; transformOrigin: right top; top: 12px; right: -12px; maxWidth: 1000px; maxHeight: 744px | ancre: left top; transformOrigin: right top; top: 12px; right: 12px; maxWidth: 1000px; maxHeight: 744px
 452,360,120,40 ← 180×90 | ancre: right top; transformOrigin: left top; top: 358px; right: -576px; maxWidth: 1000px; maxHeight: 744px | ancre: right top; transformOrigin: left top; top: 358px; right: 268px; maxWidth: 1000px; maxHeight: 744px
 452,360,120,40 ← 520×300 | ancre: right top; transformOrigin: left top; top: 358px; right: -492px; maxWidth: 1000px; maxHeight: 744px | ancre: right top; transformOrigin: left top; top: 358px; right: 12px; maxWidth: 1000px; maxHeight: 744px
-452,360,120,40 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 12px; right: -12px; maxWidth: 600px; maxHeight: 588px | ancre: right top; transformOrigin: left top; top: 168px; right: 12px; maxWidth: 1000px; maxHeight: 744px
+452,360,120,40 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 12px; right: -12px; maxWidth: 1000px; maxHeight: 744px | ancre: right top; transformOrigin: left top; top: 12px; right: 12px; maxWidth: 1000px; maxHeight: 744px
 0,700,200,60 ← 180×90 | ancre: right bottom; transformOrigin: left bottom; top: 666px; right: -204px; maxWidth: 1000px; maxHeight: 744px | ancre: right bottom; transformOrigin: left bottom; top: 666px; right: 640px; maxWidth: 1000px; maxHeight: 744px
 0,700,200,60 ← 520×300 | ancre: right bottom; transformOrigin: left bottom; top: 456px; right: -204px; maxWidth: 1000px; maxHeight: 744px | ancre: right bottom; transformOrigin: left bottom; top: 456px; right: 300px; maxWidth: 1000px; maxHeight: 744px
-0,700,200,60 ← 1400×900 | ancre: right bottom; transformOrigin: left bottom; top: 12px; right: -12px; maxWidth: 600px; maxHeight: 588px | ancre: right bottom; transformOrigin: left bottom; top: 168px; right: 220px; maxWidth: 1000px; maxHeight: 744px
+0,700,200,60 ← 1400×900 | ancre: right bottom; transformOrigin: left bottom; top: 12px; right: -12px; maxWidth: 1000px; maxHeight: 744px | ancre: right bottom; transformOrigin: left bottom; top: 12px; right: 12px; maxWidth: 1000px; maxHeight: 744px
 900,720,100,40 ← 180×90 | ancre: left bottom; transformOrigin: right bottom; top: 666px; right: -716px; maxWidth: 1000px; maxHeight: 744px | ancre: left bottom; transformOrigin: right bottom; top: 666px; right: 128px; maxWidth: 1000px; maxHeight: 744px
 900,720,100,40 ← 520×300 | ancre: left bottom; transformOrigin: right bottom; top: 456px; right: -376px; maxWidth: 1000px; maxHeight: 744px | ancre: left bottom; transformOrigin: right bottom; top: 456px; right: 128px; maxWidth: 1000px; maxHeight: 744px
-900,720,100,40 ← 1400×900 | ancre: left bottom; transformOrigin: right bottom; top: 12px; right: -12px; maxWidth: 600px; maxHeight: 588px | ancre: left bottom; transformOrigin: right bottom; top: 168px; right: 128px; maxWidth: 1000px; maxHeight: 744px
+900,720,100,40 ← 1400×900 | ancre: left bottom; transformOrigin: right bottom; top: 12px; right: -12px; maxWidth: 1000px; maxHeight: 744px | ancre: left bottom; transformOrigin: right bottom; top: 12px; right: 12px; maxWidth: 1000px; maxHeight: 744px
 -40,300,60,20 ← 180×90 | ancre: right top; transformOrigin: left top; top: 298px; right: -24px; maxWidth: 1000px; maxHeight: 744px | ancre: right top; transformOrigin: left top; top: 298px; right: 820px; maxWidth: 1000px; maxHeight: 744px
 -40,300,60,20 ← 520×300 | ancre: right top; transformOrigin: left top; top: 298px; right: -24px; maxWidth: 1000px; maxHeight: 744px | ancre: right top; transformOrigin: left top; top: 298px; right: 480px; maxWidth: 1000px; maxHeight: 744px
--40,300,60,20 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 12px; right: -12px; maxWidth: 600px; maxHeight: 588px | ancre: right top; transformOrigin: left top; top: 168px; right: 400px; maxWidth: 1000px; maxHeight: 744px"
+-40,300,60,20 ← 1400×900 | ancre: right top; transformOrigin: left top; top: 12px; right: -12px; maxWidth: 1000px; maxHeight: 744px | ancre: right top; transformOrigin: left top; top: 12px; right: 12px; maxWidth: 1000px; maxHeight: 744px"
 `;
 
 exports[`placement des surcouches > grands contenus 1`] = `
 "10,8,120,40 ← 180×90 | ancre: bottom left; transformOrigin: top left; top: 48px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 10,8,120,40 ← 520×300 | ancre: bottom left; transformOrigin: top left; top: 48px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
-10,8,120,40 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 120px; maxWidth: 600px; maxHeight: 588px | ancre: bottom left; transformOrigin: top left; top: 48px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
+10,8,120,40 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 880,8,120,40 ← 180×90 | ancre: bottom right; transformOrigin: top right; top: 48px; left: 820px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 880,8,120,40 ← 520×300 | ancre: bottom right; transformOrigin: top right; top: 48px; left: 480px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
-880,8,120,40 ← 1400×900 | ancre: bottom right; transformOrigin: top right; top: 12px; left: 12px; minWidth: 120px; maxWidth: 600px; maxHeight: 588px | ancre: bottom right; transformOrigin: top right; top: 48px; left: 400px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
+880,8,120,40 ← 1400×900 | ancre: bottom right; transformOrigin: top right; top: 12px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 452,360,120,40 ← 180×90 | ancre: bottom left; transformOrigin: top left; top: 400px; left: 452px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 452,360,120,40 ← 520×300 | ancre: bottom left; transformOrigin: top left; top: 400px; left: 452px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
-452,360,120,40 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 120px; maxWidth: 600px; maxHeight: 588px | ancre: bottom left; transformOrigin: top left; top: 168px; left: 412px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
+452,360,120,40 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 0,700,200,60 ← 180×90 | ancre: top right; transformOrigin: bottom right; top: 610px; left: 20px; minWidth: 200px; maxWidth: 1000px; maxHeight: 744px
 0,700,200,60 ← 520×300 | ancre: top left; transformOrigin: bottom left; top: 400px; left: 12px; minWidth: 200px; maxWidth: 1000px; maxHeight: 744px
-0,700,200,60 ← 1400×900 | ancre: top left; transformOrigin: bottom left; top: 12px; left: 12px; minWidth: 200px; maxWidth: 600px; maxHeight: 588px | ancre: top left; transformOrigin: bottom left; top: 112px; left: 12px; minWidth: 200px; maxWidth: 1000px; maxHeight: 744px
+0,700,200,60 ← 1400×900 | ancre: top left; transformOrigin: bottom left; top: 12px; left: 12px; minWidth: 200px; maxWidth: 1000px; maxHeight: 744px
 900,720,100,40 ← 180×90 | ancre: top right; transformOrigin: bottom right; top: 630px; left: 820px; minWidth: 100px; maxWidth: 1000px; maxHeight: 744px
 900,720,100,40 ← 520×300 | ancre: top right; transformOrigin: bottom right; top: 420px; left: 480px; minWidth: 100px; maxWidth: 1000px; maxHeight: 744px
-900,720,100,40 ← 1400×900 | ancre: top right; transformOrigin: bottom right; top: 12px; left: 12px; minWidth: 100px; maxWidth: 600px; maxHeight: 588px | ancre: top right; transformOrigin: bottom right; top: 132px; left: 400px; minWidth: 100px; maxWidth: 1000px; maxHeight: 744px
+900,720,100,40 ← 1400×900 | ancre: top right; transformOrigin: bottom right; top: 12px; left: 12px; minWidth: 100px; maxWidth: 1000px; maxHeight: 744px
 -40,300,60,20 ← 180×90 | ancre: bottom left; transformOrigin: top left; top: 320px; left: 12px; minWidth: 60px; maxWidth: 1000px; maxHeight: 744px
 -40,300,60,20 ← 520×300 | ancre: bottom left; transformOrigin: top left; top: 320px; left: 12px; minWidth: 60px; maxWidth: 1000px; maxHeight: 744px
--40,300,60,20 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 60px; maxWidth: 600px; maxHeight: 588px | ancre: bottom left; transformOrigin: top left; top: 168px; left: 12px; minWidth: 60px; maxWidth: 1000px; maxHeight: 744px"
+-40,300,60,20 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 60px; maxWidth: 1000px; maxHeight: 744px"
 `;
 
 exports[`placement des surcouches > largeur minimale plus grande que la cible 1`] = `
 "10,8,120,40 ← 180×90 | ancre: bottom left; transformOrigin: top left; top: 52px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 10,8,120,40 ← 520×300 | ancre: bottom left; transformOrigin: top left; top: 52px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
-10,8,120,40 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 120px; maxWidth: 600px; maxHeight: 588px | ancre: bottom left; transformOrigin: top left; top: 52px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
+10,8,120,40 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 880,8,120,40 ← 180×90 | ancre: bottom right; transformOrigin: top right; top: 52px; left: 820px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 880,8,120,40 ← 520×300 | ancre: bottom right; transformOrigin: top right; top: 52px; left: 480px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
-880,8,120,40 ← 1400×900 | ancre: bottom right; transformOrigin: top right; top: 12px; left: 12px; minWidth: 120px; maxWidth: 600px; maxHeight: 588px | ancre: bottom right; transformOrigin: top right; top: 52px; left: 400px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
+880,8,120,40 ← 1400×900 | ancre: bottom right; transformOrigin: top right; top: 12px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 452,360,120,40 ← 180×90 | ancre: bottom left; transformOrigin: top left; top: 404px; left: 452px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 452,360,120,40 ← 520×300 | ancre: bottom left; transformOrigin: top left; top: 404px; left: 452px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
-452,360,120,40 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 120px; maxWidth: 600px; maxHeight: 588px | ancre: bottom left; transformOrigin: top left; top: 168px; left: 412px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
+452,360,120,40 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 120px; maxWidth: 1000px; maxHeight: 744px
 0,700,200,60 ← 180×90 | ancre: top right; transformOrigin: bottom right; top: 606px; left: 20px; minWidth: 200px; maxWidth: 1000px; maxHeight: 744px
 0,700,200,60 ← 520×300 | ancre: top left; transformOrigin: bottom left; top: 396px; left: 12px; minWidth: 200px; maxWidth: 1000px; maxHeight: 744px
-0,700,200,60 ← 1400×900 | ancre: top left; transformOrigin: bottom left; top: 12px; left: 12px; minWidth: 200px; maxWidth: 600px; maxHeight: 588px | ancre: top left; transformOrigin: bottom left; top: 108px; left: 12px; minWidth: 200px; maxWidth: 1000px; maxHeight: 744px
+0,700,200,60 ← 1400×900 | ancre: top left; transformOrigin: bottom left; top: 12px; left: 12px; minWidth: 200px; maxWidth: 1000px; maxHeight: 744px
 900,720,100,40 ← 180×90 | ancre: top right; transformOrigin: bottom right; top: 626px; left: 820px; minWidth: 100px; maxWidth: 1000px; maxHeight: 744px
 900,720,100,40 ← 520×300 | ancre: top right; transformOrigin: bottom right; top: 416px; left: 480px; minWidth: 100px; maxWidth: 1000px; maxHeight: 744px
-900,720,100,40 ← 1400×900 | ancre: top right; transformOrigin: bottom right; top: 12px; left: 12px; minWidth: 100px; maxWidth: 600px; maxHeight: 588px | ancre: top right; transformOrigin: bottom right; top: 128px; left: 400px; minWidth: 100px; maxWidth: 1000px; maxHeight: 744px
+900,720,100,40 ← 1400×900 | ancre: top right; transformOrigin: bottom right; top: 12px; left: 12px; minWidth: 100px; maxWidth: 1000px; maxHeight: 744px
 -40,300,60,20 ← 180×90 | ancre: bottom left; transformOrigin: top left; top: 324px; left: 12px; minWidth: 60px; maxWidth: 1000px; maxHeight: 744px
 -40,300,60,20 ← 520×300 | ancre: bottom left; transformOrigin: top left; top: 324px; left: 12px; minWidth: 60px; maxWidth: 1000px; maxHeight: 744px
--40,300,60,20 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 60px; maxWidth: 600px; maxHeight: 588px | ancre: bottom left; transformOrigin: top left; top: 168px; left: 12px; minWidth: 60px; maxWidth: 1000px; maxHeight: 744px"
+-40,300,60,20 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 12px; left: 12px; minWidth: 60px; maxWidth: 1000px; maxHeight: 744px"
 `;
 
 exports[`placement des surcouches > location="bottom center" 1`] = `
@@ -237,19 +237,19 @@ exports[`placement des surcouches > marge et tailles imposées 1`] = `
 10,8,120,40 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 48px; left: 40px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px
 880,8,120,40 ← 180×90 | ancre: bottom right; transformOrigin: top right; top: 48px; left: 804px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px
 880,8,120,40 ← 520×300 | ancre: bottom right; transformOrigin: top right; top: 48px; left: 480px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px | ancre: bottom right; transformOrigin: top right; top: 48px; left: 584px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px
-880,8,120,40 ← 1400×900 | ancre: bottom right; transformOrigin: top right; top: 48px; left: 40px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px | ancre: bottom right; transformOrigin: top right; top: 48px; left: 584px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px
+880,8,120,40 ← 1400×900 | ancre: bottom right; transformOrigin: top right; top: 48px; left: 56px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px | ancre: bottom right; transformOrigin: top right; top: 48px; left: 584px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px
 452,360,120,40 ← 180×90 | ancre: bottom right; transformOrigin: top right; top: 400px; left: 392px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px
 452,360,120,40 ← 520×300 | ancre: bottom right; transformOrigin: top right; top: 400px; left: 52px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px | ancre: bottom right; transformOrigin: top right; top: 400px; left: 172px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px
-452,360,120,40 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 400px; left: 452px; minWidth: 120px; maxWidth: 300px; maxHeight: 116px | ancre: bottom right; transformOrigin: top right; top: 400px; left: 272px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px
+452,360,120,40 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 400px; left: 452px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px | ancre: bottom right; transformOrigin: top right; top: 400px; left: 172px; minWidth: 120px; maxWidth: 400px; maxHeight: 200px
 0,700,200,60 ← 180×90 | ancre: top right; transformOrigin: bottom right; top: 610px; left: 40px; minWidth: 200px; maxWidth: 400px; maxHeight: 200px
 0,700,200,60 ← 520×300 | ancre: top left; transformOrigin: bottom left; top: 400px; left: 40px; minWidth: 200px; maxWidth: 400px; maxHeight: 200px | ancre: top left; transformOrigin: bottom left; top: 500px; left: 40px; minWidth: 200px; maxWidth: 400px; maxHeight: 200px
-0,700,200,60 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 528px; left: 40px; minWidth: 200px; maxWidth: 400px; maxHeight: 60px | ancre: top left; transformOrigin: bottom left; top: 640px; left: 40px; minWidth: 200px; maxWidth: 400px; maxHeight: 200px
+0,700,200,60 ← 1400×900 | ancre: top left; transformOrigin: bottom left; top: 40px; left: 40px; minWidth: 200px; maxWidth: 400px; maxHeight: 200px | ancre: top left; transformOrigin: bottom left; top: 500px; left: 40px; minWidth: 200px; maxWidth: 400px; maxHeight: 200px
 900,720,100,40 ← 180×90 | ancre: top right; transformOrigin: bottom right; top: 630px; left: 804px; minWidth: 100px; maxWidth: 400px; maxHeight: 200px
 900,720,100,40 ← 520×300 | ancre: top right; transformOrigin: bottom right; top: 420px; left: 480px; minWidth: 100px; maxWidth: 400px; maxHeight: 200px | ancre: top right; transformOrigin: bottom right; top: 520px; left: 584px; minWidth: 100px; maxWidth: 400px; maxHeight: 200px
-900,720,100,40 ← 1400×900 | ancre: bottom right; transformOrigin: top right; top: 528px; left: 40px; minWidth: 100px; maxWidth: 400px; maxHeight: 60px | ancre: top right; transformOrigin: bottom right; top: 660px; left: 584px; minWidth: 100px; maxWidth: 400px; maxHeight: 200px
+900,720,100,40 ← 1400×900 | ancre: top right; transformOrigin: bottom right; top: 40px; left: 56px; minWidth: 100px; maxWidth: 400px; maxHeight: 200px | ancre: top right; transformOrigin: bottom right; top: 520px; left: 584px; minWidth: 100px; maxWidth: 400px; maxHeight: 200px
 -40,300,60,20 ← 180×90 | ancre: bottom left; transformOrigin: top left; top: 320px; left: 40px; minWidth: 60px; maxWidth: 400px; maxHeight: 200px
 -40,300,60,20 ← 520×300 | ancre: bottom left; transformOrigin: top left; top: 320px; left: 40px; minWidth: 60px; maxWidth: 400px; maxHeight: 200px
--40,300,60,20 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 320px; left: 40px; minWidth: 60px; maxWidth: 400px; maxHeight: 196px | ancre: bottom left; transformOrigin: top left; top: 320px; left: 40px; minWidth: 60px; maxWidth: 400px; maxHeight: 200px"
+-40,300,60,20 ← 1400×900 | ancre: bottom left; transformOrigin: top left; top: 320px; left: 40px; minWidth: 60px; maxWidth: 400px; maxHeight: 200px"
 `;
 
 exports[`placement des surcouches > origin="bottom end" 1`] = `

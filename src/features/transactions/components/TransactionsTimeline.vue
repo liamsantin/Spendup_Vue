@@ -6,6 +6,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { amountInFilterRange, parseAmountFilter } from '@/components/shared/dropdown-filter/amount-range';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import PeriodUnlockModal from '@/features/accounts/components/modals/PeriodUnlockModal.vue';
 import { usePeriodUnlock } from '@/features/accounts/composables/usePeriodUnlock';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
@@ -578,8 +579,8 @@ function exportCsv() {
         const account =
             item.type === 'transfert'
                 ? t('transactionsPage.list.transferLine', {
-                      from: accountNameOf(sourceAccountPublicId(item)),
-                      to: accountNameOf(targetAccountPublicId(item))
+                      from: accountNameOf(sourceAccountPublicId(item)) || t('transactionsPage.deletedAccount'),
+                      to: accountNameOf(targetAccountPublicId(item)) || t('transactionsPage.deletedAccount')
                   })
                 : accountNameOf(sourceAccountPublicId(item));
         return [
@@ -681,9 +682,7 @@ async function confirmDelete() {
             {{ localError || store.error }}
         </AppAlert>
 
-        <div v-if="store.loading && !store.items.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loading && !store.items.length" />
         <div
             v-else-if="!visibleItems.length"
             :key="`empty-${searchRevealKey}`"
@@ -799,6 +798,7 @@ async function confirmDelete() {
 }
 
 .tx-days {
+    container: tx-days / inline-size;
     display: flex;
     flex-direction: column;
 }
@@ -871,6 +871,7 @@ async function confirmDelete() {
 }
 
 .tx-day__rows {
+    container: tx-rows / inline-size;
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -936,8 +937,9 @@ async function confirmDelete() {
     }
 }
 
-@media (max-width: 767px) {
-    /* mobile : la colonne jour devient une ligne d'en-tête (numéro 32 px + jour + total) */
+/* corps étroit (téléphone, tablette, menu latéral ouvert) : la colonne jour devient une ligne d'en-tête
+   (numéro 32 px + jour + total), les opérations gardent toute la largeur */
+@container tx-days (max-width: 735.98px) {
     .tx-day {
         display: block;
         padding: 14px 0 4px;
@@ -984,7 +986,9 @@ async function confirmDelete() {
     .tx-days--flat .tx-day__rows {
         border-top: 0;
     }
+}
 
+@media (max-width: 767px) {
     .tx-more {
         flex-direction: column;
         align-items: stretch;

@@ -105,14 +105,16 @@ function summary(proposal: LegacyProposal): string {
 
 .legacy-proposals__item {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px 12px;
     padding: 6px 0;
 }
 
 .legacy-proposals__content {
     display: flex;
+    flex: 1 1 10rem;
     flex-direction: column;
     min-width: 0;
 }
@@ -131,5 +133,6 @@ function summary(proposal: LegacyProposal): string {
     display: flex;
     flex: none;
     gap: 4px;
+    margin-left: auto;
 }
 </style>

@@ -144,6 +144,16 @@ function onActivate(event: MouseEvent) {
     min-height: 60px;
 }
 
+/* le nom se coupe, l'objet et les dates vont à la ligne : rien ne passe sous le statut */
+.shared-debt-row .su-person__name,
+.shared-debt-row .su-person__sub {
+    display: block;
+}
+
+.shared-debt-row .su-person__sub {
+    white-space: normal;
+}
+
 .shared-debt-row:has(.su-card-open:focus-visible) {
     outline: 2px solid var(--ink);
     outline-offset: -2px;

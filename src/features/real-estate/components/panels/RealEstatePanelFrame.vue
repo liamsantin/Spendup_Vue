@@ -7,6 +7,7 @@ defineOptions({ name: 'RealEstatePanelFrame' });
 import { useI18n } from 'vue-i18n';
 import { PlusIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 withDefaults(
     defineProps<{
@@ -52,9 +53,7 @@ const { t } = useI18n();
             {{ error }}
         </AppAlert>
 
-        <div v-if="loading && empty" class="su-loading" :aria-label="t('realEstatePage.loading')">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="loading && empty" :label="t('realEstatePage.loading')" />
         <div v-else-if="empty" class="su-empty">
             <p>{{ emptyText }}</p>
         </div>

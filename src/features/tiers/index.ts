@@ -28,7 +28,13 @@ export {
     emptyTierBankFormFields,
     tierToFormFields
 } from '@/features/tiers/payload';
-export type { TierFormFields, TierBankFormFields, TierPayloadErrorCode, TierPayloadContext } from '@/features/tiers/payload';
+export type {
+    TierFormFields,
+    TierBankFormFields,
+    TierPayloadErrorCode,
+    TierPayloadContext,
+    TierVaultField
+} from '@/features/tiers/payload';
 export type {
     Tier,
     TierList,

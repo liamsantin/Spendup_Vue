@@ -4,6 +4,7 @@ import { componentProps, dimensionProps } from '@/components/shared/kit/styling'
 import { themeProps } from '@/components/shared/kit/theme';
 import { transitionProps } from '@/components/shared/kit/transition';
 import { activatorProps } from './activator';
+import { focusReturnProps } from './focusReturn';
 import { focusTrapProps } from './focusTrap';
 import { locationStrategyProps } from './placement';
 import { scrollStrategyProps } from './scrollStrategy';
@@ -33,6 +34,7 @@ export const overlayProps = {
     ...locationStrategyProps,
     ...scrollStrategyProps,
     ...focusTrapProps,
+    ...focusReturnProps,
     ...themeProps,
     ...transitionProps()
 };

@@ -21,7 +21,7 @@ import { isTransactionSort, sortTransactions } from '@/features/transactions/for
 import { invalidPlanningFields } from '@/features/user-settings/planning';
 import type { UserSettings } from '@/features/user-settings/types';
 import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
-import { mortgageRemainingFor, routeWealth } from '@/features/demo/wealth';
+import { mortgageOf, routeWealth } from '@/features/demo/wealth';
 import { routeContracts } from '@/features/demo/contracts';
 import { routeProjections } from '@/features/demo/projections';
 import { routeExchanges } from '@/features/demo/exchanges';
@@ -136,7 +136,17 @@ function stamp() {
 export function handleDemoRequest(method: string, url: string, body?: unknown): unknown {
     const result = dispatch(method.toUpperCase(), pathOf(url), body);
     if (result.status === 204) return undefined;
-    return result.body;
+    return copyOf(result.body);
+}
+
+/**
+ * Une réponse est une copie, comme le JSON d'une API. Rendre l'objet gardé en mémoire, puis modifié sur place, cacherait
+ * ses changements aux écrans : pour Vue, une même référence n'a pas changé.
+ */
+function copyOf(body: unknown): unknown {
+    if (body instanceof Promise) return body.then(copyOf);
+    if (!body || typeof body !== 'object' || body instanceof Blob) return body;
+    return JSON.parse(JSON.stringify(body));
 }
 
 function dispatch(method: string, target: { path: string; query: URLSearchParams }, body: unknown): DemoResult {
@@ -599,6 +609,8 @@ function listTransactions(query: URLSearchParams) {
     const category = query.get('categoryPublicId');
     const tag = query.get('tagPublicId');
     const tier = query.get('tierPublicId');
+    const recurringExpense = query.get('recurringExpensePublicId');
+    const recurringIncome = query.get('recurringIncomePublicId');
     const asset = query.get('assetPublicId');
     const type = query.get('type');
     const from = query.get('from');
@@ -608,6 +620,8 @@ function listTransactions(query: URLSearchParams) {
     if (category) items = items.filter((tx) => tx.categoryPublicId === category);
     if (tag) items = items.filter((tx) => tx.tagPublicIds.includes(tag));
     if (tier) items = items.filter((tx) => tx.tierPublicId === tier);
+    if (recurringExpense) items = items.filter((tx) => tx.recurringExpensePublicId === recurringExpense);
+    if (recurringIncome) items = items.filter((tx) => tx.recurringIncomePublicId === recurringIncome);
     if (asset) items = items.filter((tx) => tx.assetPublicId === asset);
     if (type) items = items.filter((tx) => tx.type === type);
     if (from) items = items.filter((tx) => tx.operationDate >= from);
@@ -2003,11 +2017,12 @@ function findAsset(id: string) {
     const item = demoDb().assets.find((row) => row.publicId === id);
     if (!item) notFound('Actif introuvable.');
     if (item.realEstate) {
-        const mortgage = mortgageRemainingFor(item.publicId);
+        const mortgage = mortgageOf(item);
         item.realEstate.summary = {
-            mortgageRemaining: mortgage,
+            mortgageRemaining: mortgage.remaining,
             mortgageExcludedCount: 0,
-            equity: item.estimatedValue - mortgage,
+            mortgageConverted: mortgage.converted,
+            equity: item.estimatedValue - mortgage.remaining,
             isRented: false,
             monthlyRent: 0,
             monthlyRentalCharges: 0,

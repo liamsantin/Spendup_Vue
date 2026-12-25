@@ -12,6 +12,7 @@ import { SearchIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppCheckbox from '@/components/shared/checkbox/AppCheckbox.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import {
@@ -225,7 +226,7 @@ async function onConfirm() {
             </div>
         </div>
 
-        <div v-if="transactionsStore.loading && !candidates.length" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="transactionsStore.loading && !candidates.length" />
         <p v-else-if="!visibleItems.length" class="goal-link-tx__empty">
             {{ search.trim() ? t(`${i18nPrefix}.emptyFiltered`) : t(`${i18nPrefix}.empty`) }}
         </p>
@@ -272,9 +273,10 @@ async function onConfirm() {
 <style scoped>
 .goal-link-tx__toolbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px 12px;
     margin-bottom: 8px;
     color: var(--gray);
     font-size: 13px;

@@ -1,7 +1,7 @@
 # Auth — contrat front
 
 > Code : `src/features/auth/` + `components/auth/` + `app/guards/auth-guard.ts`  
-> Statut : active · Relu : 2026-08-13  
+> Statut : active · Relu : 2026-12-24  
 > Voir aussi : `architecture/http.md`, `adr/0003-auth-cookie-mode.md`, `components/alert.md`  
 > Backend : `Docs/Features/authentication/feature-authentification.md` (repo API)
 
@@ -247,7 +247,8 @@ POST /reset-password  { token, newPassword }
 L’API envoie un mail avec lien basé sur `Email:PasswordResetBaseUrl`  
 → configurer vers la route Vue : `https://app…/auth/reset-password`  
 Le mail ajoute **`#token=…`** (fragment, non envoyé en Referer).  
-Le front accepte encore `?token=` en legacy, retire le jeton de l’URL au boot.
+Le front accepte encore `?token=` en legacy, retire le jeton de l’URL au boot.  
+Le mail donne aussi le jeton en clair (« code ») : lien « J’ai déjà reçu un code » sur `/auth/forgot-password`, pour l’application de bureau ou un lien ouvert sur un autre appareil. L’envoi reste bloqué tant que l’API n’a pas dit si le compte a un Coffre.
 
 ### 5.7 2FA (TOTP)
 

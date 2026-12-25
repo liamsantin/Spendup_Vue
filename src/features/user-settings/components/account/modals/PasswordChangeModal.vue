@@ -2,6 +2,7 @@
 /**
  * Modal création / changement de mot de passe (champ actuel optionnel selon le compte).
  */
+import { useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
@@ -32,6 +33,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const fieldId = useId();
 </script>
 
 <template>
@@ -48,8 +50,11 @@ const { t } = useI18n();
                 {{ error }}
             </AppAlert>
             <template v-if="requiresCurrentPassword">
-                <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.currentPassword') }}</AppLabel>
+                <AppLabel :for="`${fieldId}-current-password`" class="mb-1 font-weight-medium">{{
+                    t('accounts.passwordModal.fields.currentPassword')
+                }}</AppLabel>
                 <AppTextField
+                    :id="`${fieldId}-current-password`"
                     :model-value="currentPassword"
                     color="primary"
                     variant="outlined"
@@ -62,8 +67,11 @@ const { t } = useI18n();
                 />
             </template>
             <template v-if="requiresVaultPhrase">
-                <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.vaultPhrase') }}</AppLabel>
+                <AppLabel :for="`${fieldId}-vault-phrase`" class="mb-1 font-weight-medium">{{
+                    t('accounts.passwordModal.fields.vaultPhrase')
+                }}</AppLabel>
                 <AppTextField
+                    :id="`${fieldId}-vault-phrase`"
                     :model-value="vaultPhrase ?? ''"
                     color="primary"
                     variant="outlined"
@@ -77,8 +85,11 @@ const { t } = useI18n();
                     @update:model-value="emit('update:vaultPhrase', $event)"
                 />
             </template>
-            <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.newPassword') }}</AppLabel>
+            <AppLabel :for="`${fieldId}-new-password`" class="mb-1 font-weight-medium">{{
+                t('accounts.passwordModal.fields.newPassword')
+            }}</AppLabel>
             <AppTextField
+                :id="`${fieldId}-new-password`"
                 :model-value="newPassword"
                 color="primary"
                 variant="outlined"
@@ -89,8 +100,11 @@ const { t } = useI18n();
                 class="mb-2"
                 @update:model-value="emit('update:newPassword', $event)"
             />
-            <AppLabel class="mb-1 font-weight-medium">{{ t('accounts.passwordModal.fields.confirmPassword') }}</AppLabel>
+            <AppLabel :for="`${fieldId}-confirm-password`" class="mb-1 font-weight-medium">{{
+                t('accounts.passwordModal.fields.confirmPassword')
+            }}</AppLabel>
             <AppTextField
+                :id="`${fieldId}-confirm-password`"
                 :model-value="confirmPassword"
                 color="primary"
                 variant="outlined"

@@ -106,6 +106,18 @@ describe('dossier de justificatifs', () => {
         expect(text).toContain('%PDF F3');
         expect(text).not.toContain('%PDF F1');
     });
+
+    it('annonce une pièce dont le fichier est parti avec un compte effacé, sans tenter de la lire', async () => {
+        loadReadablePdf.mockImplementation(async (id: string) => new Blob([`%PDF ${id}`]));
+        const source = tax();
+        source.documents[0] = { ...source.documents[0], filePublicId: '', fileName: 'Pilier 3a' };
+        const bundle = await buildTaxBundle(source, t, new Date(2026, 10, 17));
+        expect(loadReadablePdf.mock.calls.flat()).toEqual(['F0', 'F1']);
+        expect(bundle.skipped).toBe(1);
+        const text = new TextDecoder().decode(new Uint8Array(await bundle.blob.arrayBuffer()));
+        expect(text).toContain('taxPage.documentGone {"name":"Pilier 3a"}');
+        expect(text).not.toContain('03 - ');
+    });
 });
 
 describe('withReadableNames', () => {

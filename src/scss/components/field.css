@@ -199,11 +199,12 @@
 .kit-field__input input {
     letter-spacing: inherit;
 }
+/* Le champ est déjà estompé (`opacity` ci-dessus) : l'exemple part de la couleur du texte pour rester lisible. */
 .kit-field__input input::placeholder,
 input.kit-field__input::placeholder,
 textarea.kit-field__input::placeholder {
     color: currentColor;
-    opacity: var(--app-disabled-opacity);
+    opacity: 0.7;
 }
 
 .kit-field__input:focus,

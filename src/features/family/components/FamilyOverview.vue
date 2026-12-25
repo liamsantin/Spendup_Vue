@@ -330,8 +330,10 @@ async function confirmDissolve() {
 </template>
 
 <style scoped>
+/* minmax(0) : sans lui, la ligne la plus large d'une carte élargit toute la page */
 .family-overview {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
 }
 
@@ -404,11 +406,11 @@ async function confirmDissolve() {
     padding: 12px 16px;
     border-radius: 12px;
     border: 1px solid var(--line, rgba(0, 0, 0, 0.08));
-    background: var(--surface-warn, rgba(255, 193, 7, 0.12));
+    background: var(--t-amber-bg);
     font-size: 14px;
 }
 
 .family-plan--readOnly {
-    background: var(--surface-danger, rgba(198, 40, 40, 0.1));
+    background: var(--danger-soft);
 }
 </style>

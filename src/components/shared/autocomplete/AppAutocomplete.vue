@@ -19,10 +19,12 @@ import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import { highlightResult, listFilterProps, useFilter } from '@/components/shared/select-field/listFilter';
 import { useItems, type ListItem } from '@/components/shared/select-field/listItems';
 import {
+    FRAME_ACTIVATOR_PROPS,
     isPrintable,
     selectProps,
     useFocusGroups,
     useFocusRepair,
+    useListLabel,
     useMenuActivator,
     useScrolling,
     type ListRef,
@@ -116,6 +118,7 @@ export default defineComponent({
         const headerRef = ref<HTMLElement>();
         const footerRef = ref<HTMLElement>();
         const listEvents = useScrolling(listRef, textFieldRef);
+        const listLabel = useListLabel(props, menu, textFieldRef);
         const repairOrphanedFocus = useFocusRepair(
             menu,
             () => menuRef.value?.contentEl,
@@ -377,10 +380,10 @@ export default defineComponent({
                                         onAfterLeave
                                     } as Record<string, unknown>,
                                     props.menuProps ?? {},
-                                    { contentClass: ['app-autocomplete__content', props.menuProps?.contentClass] } as Record<
-                                        string,
-                                        unknown
-                                    >
+                                    {
+                                        activatorProps: { ...props.menuProps?.activatorProps, ...FRAME_ACTIVATOR_PROPS },
+                                        contentClass: ['app-autocomplete__content', props.menuProps?.contentClass]
+                                    } as Record<string, unknown>
                                 ),
                                 {
                                     default: () => [
@@ -406,8 +409,7 @@ export default defineComponent({
                                                     onMousedown: (e: MouseEvent) => e.preventDefault(),
                                                     onFocusout,
                                                     'aria-live': 'polite',
-                                                    'aria-labelledby': `${id.value}-label`,
-                                                    'aria-multiselectable': props.multiple,
+                                                    ...listLabel(id.value),
                                                     color: props.itemColor ?? props.color
                                                 },
                                                 listEvents,

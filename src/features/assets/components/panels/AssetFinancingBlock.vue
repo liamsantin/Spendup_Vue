@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Bloc « Financement » de la fiche d’un actif : les dettes actives qui le financent (leasing, crédit, hypothèque),
- * leur restant dû, et la valeur nette (valeur estimée moins restant dû, dans la devise de l’actif).
+ * leur restant dû, et la valeur nette (valeur estimée moins restant dû), dans la devise de l’actif au cours du jour.
  * Rien n’est affiché si aucune dette n’est liée.
  */
 defineOptions({ name: 'AssetFinancingBlock' });
@@ -10,6 +10,8 @@ import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatAssetValue } from '@/features/assets/format';
 import type { Asset } from '@/features/assets/types';
+import ConvertedTotalNote from '@/features/exchange-rates/components/ConvertedTotalNote.vue';
+import { useConvertedTotal } from '@/features/exchange-rates/composables/useConvertedTotal';
 import { formatLiabilityAmount } from '@/features/liabilities/format';
 import { liabilityDetailPath } from '@/features/liabilities/paths';
 import { useLiabilitiesStore } from '@/features/liabilities/stores/liabilities-store';
@@ -26,11 +28,15 @@ const debts = computed(() =>
     liabilitiesStore.allKnownItems().filter((item) => item.assetPublicId === props.asset.publicId && item.status === 'active')
 );
 
-/** Seules les dettes dans la devise de l’actif entrent dans les totaux. */
-const sameCurrency = computed(() => debts.value.filter((item) => item.currency === props.asset.currency));
-const excludedCount = computed(() => debts.value.length - sameCurrency.value.length);
-const remainingTotal = computed(() => sameCurrency.value.reduce((sum, item) => sum + item.remainingAmount, 0));
-const netValue = computed(() => props.asset.estimatedValue - remainingTotal.value);
+const {
+    result: remaining,
+    rates,
+    pending
+} = useConvertedTotal(
+    () => props.asset.currency,
+    () => debts.value.map((item) => ({ amount: item.remainingAmount, currency: item.currency }))
+);
+const netValue = computed(() => props.asset.estimatedValue - remaining.value.total);
 
 const money = (amount: number) => formatAssetValue(amount, props.asset.currency, locale.value);
 
@@ -46,11 +52,11 @@ onMounted(() => {
         <div class="su-figs asset-financing__figs">
             <div class="su-fig">
                 <p class="su-fig__label">{{ t('assetsPage.detail.financing.remaining') }}</p>
-                <p class="su-fig__num">{{ money(remainingTotal) }}</p>
+                <p class="su-fig__num" :class="{ 'is-loading': pending }">{{ money(remaining.total) }}</p>
             </div>
             <div class="su-fig">
                 <p class="su-fig__label">{{ t('assetsPage.detail.financing.netValue') }}</p>
-                <p class="su-fig__num" :class="netValue < 0 ? 'su-over' : 'su-pos'">{{ money(netValue) }}</p>
+                <p class="su-fig__num" :class="[netValue < 0 ? 'su-over' : 'su-pos', { 'is-loading': pending }]">{{ money(netValue) }}</p>
                 <p class="su-fig__note">{{ t('assetsPage.detail.financing.netValueNote') }}</p>
             </div>
         </div>
@@ -76,9 +82,7 @@ onMounted(() => {
             </li>
         </ul>
 
-        <p v-if="excludedCount" class="asset-financing__note">
-            {{ t('assetsPage.detail.financing.excluded', { count: excludedCount }, excludedCount) }}
-        </p>
+        <ConvertedTotalNote :rates="rates" :currency="asset.currency" :missing="remaining.missing" />
     </section>
 </template>
 
@@ -105,7 +109,11 @@ onMounted(() => {
 }
 
 .asset-financing__figs .su-fig__num {
-    font-size: 26px;
+    font-size: clamp(18px, 13cqi, 26px);
+}
+
+.su-fig__num.is-loading {
+    opacity: 0.35;
 }
 
 /* une ligne par dette : nom cliquable + type, restant dû à droite, filet fin */
@@ -141,10 +149,6 @@ onMounted(() => {
 .asset-financing__note {
     color: var(--gray);
     font-size: 13px;
-}
-
-.asset-financing__note {
-    margin: 0;
 }
 
 .asset-financing__amount {

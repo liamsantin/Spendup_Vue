@@ -11,6 +11,7 @@ import { displayFileName } from '@/features/files/file-name-display';
 import { fileSizeParts } from '@/features/files/format';
 import { formatOperationDate } from '@/features/transactions/format';
 import type { Transaction, TransactionFile } from '@/features/transactions/types';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 defineProps<{
     groups: { transaction: Transaction; files: TransactionFile[] }[];
@@ -32,7 +33,7 @@ function fileSizeLabel(bytes: number) {
 </script>
 
 <template>
-    <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
+    <AppLoading v-if="loading" />
     <p v-else-if="!groups.length" class="tx-files__empty">{{ emptyText }}</p>
     <div v-else class="tx-files">
         <article v-for="group in groups" :key="group.transaction.publicId" class="tx-files__group">

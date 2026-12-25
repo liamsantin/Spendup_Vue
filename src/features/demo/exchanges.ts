@@ -223,7 +223,7 @@ export function seedDemoExchanges(): ExchangeEntry[] {
             canAccept: true,
             canWithdraw: false
         },
-        signal('EXCMARC', 'repaymentDeclared', 'received', 'FRDMARC', 'SHDMARC', 'Restaurant', 20, 'CHF', '2026-11-28T18:00:00.000Z'),
+        signal('EXCMARC', 'repaymentDeclared', 'received', 'FRDMARC', 'SHDMARC', 'Restaurant', 20, 'CHF', '2026-11-14T08:00:00.000Z'),
         seedObject('EXCCHLOSHARE', 'FRDCHLO', '2026-11-13T12:10:00.000Z', 'On partage les courses de samedi ?', {
             kind: 'expenseShare',
             expenseShare: {

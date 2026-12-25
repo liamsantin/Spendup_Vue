@@ -5,6 +5,7 @@ import {
     isTransactionUnlinkableFromAsset,
     transactionFormFieldsWithAsset
 } from '@/features/transactions/link-asset';
+import { buildUpdateTransactionPayload } from '@/features/transactions/payload';
 import type { Transaction } from '@/features/transactions/types';
 
 function account(partial: Partial<Account> = {}): Account {
@@ -86,5 +87,13 @@ describe('lien transaction → actif', () => {
         expect(fields?.assetPublicId).toBe('asset-1');
         expect(fields?.categoryPublicId).toBe('cat-1');
         expect(fields?.label).toBe('Courses');
+    });
+
+    it('relie aussi un transfert dont le compte débité est parti avec la personne qui l’a effacé', () => {
+        const received = tx({ type: 'transfert', movements: [{ accountPublicId: 'acc-1', amount: 42.5, sens: 'credit' }] });
+        const fields = transactionFormFieldsWithAsset(received, 'asset-1');
+        expect(fields).toMatchObject({ accountPublicId: '', counterpartyAccountPublicId: 'acc-1', assetPublicId: 'asset-1' });
+        const built = buildUpdateTransactionPayload(fields!, { accounts, now: new Date('2026-09-08T12:00:00Z') });
+        expect(built).toMatchObject({ ok: true, payload: { amount: 42.5, assetPublicId: 'asset-1' } });
     });
 });

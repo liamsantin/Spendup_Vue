@@ -15,7 +15,7 @@
 
 Lecture seule : comptes, transactions, fichiers (`usage`), amis, notifications, catégories, tiers, moyens de paiement, budgets, objectifs d’épargne.
 
-- Soldes : somme des comptes **possédés actifs**, hors `hiddenFields.balance`, groupée par devise. Respecte `showBalanceOnDashboard` et `hideSensitiveAmounts`.
+- « Solde visible » : somme des comptes **possédés actifs**, hors `hiddenFields.balance`, dans la devise principale (`pickPrimaryCurrency`) ; les autres devises y sont converties au cours du jour (`useConvertedTotal`), cours et source cités dessous. Respecte `showBalanceOnDashboard` et `hideSensitiveAmounts`.
 - Transactions récentes : 6 premières de la liste store (pageSize par défaut — ne pas charger une page de 6, ça polluerait le cache).
 - Quota fichiers : `GET /api/files/usage`, jamais la somme de `GET /api/files`.
 

@@ -8,6 +8,7 @@ defineOptions({ name: 'AppTabsShell' });
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppPageBodyScroll from '@/components/shared/page-shell/AppPageBodyScroll.vue';
+import { useTabBar } from '@/components/shared/tabs/useTabBar';
 import { FriendLiveChips } from '@/features/notifications';
 
 export type ShellTab = {
@@ -77,6 +78,8 @@ const currentTab = computed({
     set: (value: string) => emit('update:modelValue', value)
 });
 
+const { tabAttrs, panelAttrs } = useTabBar(() => props.tabs, currentTab);
+
 function selectTab(value: string) {
     currentTab.value = value;
 }
@@ -89,21 +92,21 @@ function selectTab(value: string) {
                 <div class="su-hero__heading">
                     <h1 v-if="title">{{ title }}</h1>
                 </div>
-                <nav class="su-tabs" :aria-label="title">
+                <div class="su-tabs" role="tablist" :aria-label="title">
                     <button
                         v-for="item in tabs"
                         :key="item.value"
+                        v-bind="tabAttrs(item.value)"
                         type="button"
                         class="su-tab"
                         :class="{ 'is-active': currentTab === item.value }"
-                        :aria-current="currentTab === item.value ? 'page' : undefined"
                         @click="selectTab(item.value)"
                     >
                         <component :is="item.icon" v-if="item.icon" :size="18" stroke-width="1.6" />
                         <span class="su-tab__label" :data-label="item.label">{{ item.label }}</span>
                         <span v-if="item.chip" class="su-tab__chip">{{ item.chip }}</span>
                     </button>
-                </nav>
+                </div>
                 <div v-if="!hideActions || $slots.actions" class="su-hero__actions">
                     <slot name="actions" />
                     <template v-if="!hideActions">
@@ -124,10 +127,10 @@ function selectTab(value: string) {
 
         <FriendLiveChips v-if="!props.embedded" />
 
-        <AppPageBodyScroll v-if="useBodyScroll">
+        <AppPageBodyScroll v-if="useBodyScroll" v-bind="panelAttrs(currentTab)">
             <slot />
         </AppPageBodyScroll>
-        <div v-else class="su-body">
+        <div v-else class="su-body" v-bind="panelAttrs(currentTab)">
             <slot />
         </div>
     </div>

@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { budgetsApi } from '@/features/budgets/api';
 import { BUDGETS_PATHS } from '@/features/budgets/paths';
@@ -226,9 +227,7 @@ defineExpose({ openCreate });
             {{ localError || store.error }}
         </AppAlert>
 
-        <div v-if="store.loading && !store.items.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loading && !store.items.length" />
         <div v-else-if="!store.items.length" class="su-empty">
             <p class="mb-3">{{ t('categoriesPage.empty.tree') }}</p>
             <button type="button" class="su-btn su-btn--ink" :disabled="store.acting" @click="openCreate()">

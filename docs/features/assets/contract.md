@@ -1,7 +1,7 @@
 # Actifs patrimoniaux — contrat front
 
 > Code : `src/features/assets/`  
-> Statut : active · Relu : 2026-10-27  
+> Statut : active · Relu : 2026-12-24  
 > Voir aussi : `features/real-estate/contract.md`, `features/liabilities/contract.md`, `features/net-worth/contract.md`, `features/accounts/contract.md`, `architecture/realtime.md`, `patterns/app-page-shell.md`
 
 ## Boundaries
@@ -62,6 +62,7 @@ Codes d’erreur client (`AssetPayloadErrorCode`) → libellés `assetsPage.form
 - `AssetsDirectory` : grille 3 colonnes (2 tablette, 1 mobile) d’`AssetListItem` ; `defineExpose({ openCreate })`.
 - `AssetListItem` : carré 36 px teinté (`assetTypeTile`), nom, « type · détail court », valeur + devise, date de dernière valorisation, « cédé » ; menu Modifier / Supprimer.
 - `AssetFormModal` (`modelValue`, `asset?`, `lockedType?`, `defaultType?` ; emits `update:modelValue`, `saved`) : création `AppModalBase`, fiche `AppModalTabs` : Détails · Valorisations (sauf `isValueFromAccount`) · Relevés + Entretiens (véhicule).
+- `AssetFinancingBlock` (`asset`) : dettes actives liées, restant dû et valeur nette dans la devise de l’actif ; les autres devises sont converties au cours du jour (`useConvertedTotal`), cours et montants sans cours connu dits par `ConvertedTotalNote`.
 - `AssetValuationsPanel` (`asset`) exporté pour la fiche Immobilier.
 
 ## Realtime

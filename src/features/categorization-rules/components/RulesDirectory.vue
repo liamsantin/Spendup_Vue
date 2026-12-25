@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n';
 import { PencilIcon, PlayerPlayIcon, SendIcon, TrashIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
@@ -150,7 +151,7 @@ defineExpose({
     <div>
         <AppAlert v-if="error" type="error" class="su-alert" closable @dismiss="error = null">{{ error }}</AppAlert>
 
-        <div v-if="loading && !initialized" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading && !initialized" />
         <div v-else-if="!visible.length" class="su-empty">
             <p>{{ props.search?.trim() ? t('rulesPage.empty.filtered') : t('rulesPage.empty.list') }}</p>
         </div>
@@ -314,6 +315,28 @@ defineExpose({
 @media (hover: none) {
     .rule-row__actions {
         opacity: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .rule-row {
+        flex-wrap: wrap;
+        gap: 4px 14px;
+    }
+
+    .rule-row__main {
+        flex-basis: 200px;
+    }
+
+    .rule-row__name,
+    .rule-row__detail,
+    .rule-row__effect {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .rule-row__actions {
+        margin-left: auto;
     }
 }
 </style>

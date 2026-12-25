@@ -167,8 +167,14 @@ watch(
 <style scoped>
 .sg-proj {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     min-width: 0;
+}
+
+/* un lien d’une phrase entière passe à la ligne au lieu de sortir de l’écran d’un téléphone */
+.sg-proj > .su-link {
+    white-space: normal;
 }
 
 .sg-proj__muted {

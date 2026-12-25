@@ -28,7 +28,9 @@
         "minAmount": "Min. amount",
         "maxAmount": "Max. amount",
         "filters": "Filters",
-        "done": "Done"
+        "done": "Done",
+        "loading": "Loading…",
+        "supportReference": "{message} Reference for support: {reference}"
     },
     "shell": {
         "save": "Save",
@@ -2787,6 +2789,7 @@
             "createSubtitle": "The type is already chosen. You can add roles later from the record.",
             "changeNature": "Change",
             "natureChangeHint": "Changing the nature clears the previous panel details.",
+            "unreadableHint": "Encrypted and unreadable on this device. Leave this field empty to keep its value.",
             "noRoles": "No role selected",
             "rolesHint": "A person can be both landlord and lender.",
             "sections": {
@@ -3273,6 +3276,7 @@
         "subtitle": "Expenses, income and transfers across your accounts.",
         "loadMore": "Load more",
         "unknownAccount": "Account",
+        "deletedAccount": "Deleted account",
         "unknownRecurrence": "Recurrence",
         "unknownBudget": "Budget",
         "empty": {
@@ -4940,6 +4944,7 @@
                 "kind": "Kind",
                 "kinds": {
                     "consultation": "Review opened",
+                    "accounts": "Account management",
                     "statistics": "Statistics only",
                     "none": "Nothing opened"
                 },
@@ -5339,6 +5344,7 @@
             "email": "Email address",
             "submit": "Send reset link",
             "backToLogin": "Back to sign in",
+            "haveCode": "I already have a code",
             "verifiedEmailHint": "Password reset requires a verified email on the account.",
             "success": "If an account with a verified email exists, you will soon receive a reset link.",
             "errors": {
@@ -5349,8 +5355,8 @@
         "resetPassword": {
             "title": "Reset password",
             "subtitle": "Choose a new password for your account.",
-            "token": "Token",
-            "manualTokenHint": "Paste the token from the email if the link was not clickable.",
+            "token": "Reset code",
+            "manualTokenHint": "Paste the code from the email.",
             "newPassword": "New password",
             "confirmPassword": "Confirm password",
             "submit": "Reset password",
@@ -6367,7 +6373,6 @@
                 "remaining": "Remaining",
                 "netValue": "Net value",
                 "netValueNote": "Estimated value minus the remaining amount",
-                "excluded": "Outside the asset currency: {count} debt | Outside the asset currency: {count} debts",
                 "residual": "Residual value {amount}"
             }
         },
@@ -7140,7 +7145,7 @@
             "lent": "I lend",
             "borrowed": "I borrow",
             "note": "Remaining on ongoing loans",
-            "otherCurrencies": "{count} ongoing loan in another currency is not counted in these {currency} totals. | {count} ongoing loans in other currencies are not counted in these {currency} totals."
+            "otherCurrencies": "{count} ongoing loan in a currency with no known rate is not counted in these {currency} totals. | {count} ongoing loans in currencies with no known rate are not counted in these {currency} totals."
         },
         "card": {
             "remaining": "Remaining",
@@ -7275,7 +7280,7 @@
                 "valuedOn": "estimated on {date}",
                 "mortgage": "Remaining mortgage",
                 "noMortgage": "no linked liability",
-                "mortgageExcluded": "{count} liability in another currency, not counted | {count} liabilities in another currency, not counted",
+                "mortgageExcluded": "{count} liability with no known exchange rate, not counted | {count} liabilities with no known exchange rate, not counted",
                 "equity": "Equity",
                 "rent": "Monthly rent",
                 "rentCharges": "+ {amount} of rental charges",
@@ -7581,7 +7586,7 @@
             "owedToMeNote": "still to be repaid",
             "iOwe": "I owe",
             "iOweNote": "still to be repaid",
-            "otherCurrencies": "{count} open debt in another currency is not counted in these {currency} totals. | {count} open debts in other currencies are not counted in these {currency} totals."
+            "otherCurrencies": "{count} open debt in a currency with no known rate is not counted in these {currency} totals. | {count} open debts in currencies with no known rate are not counted in these {currency} totals."
         },
         "tabs": {
             "label": "Point of view",
@@ -8101,6 +8106,7 @@
         },
         "accept": "Accept",
         "documentsTitle": "Documents",
+        "documentGone": "{name}: file deleted together with the account of the person who added it.",
         "attach": "Attach a file",
         "line": "Line",
         "importStatement": "Import an eCH-0196 statement",
@@ -9166,6 +9172,7 @@
         },
         "included": "Included in these amounts, at the rate of each operation's day: {list}. {source}.",
         "converted": "Other currencies converted. {source}.",
+        "convertedAt": "Amounts in {currency} converted: {quote} · {origin}.",
         "notCounted": "No known rate, not counted: {list}.",
         "income": "income {original} ({converted})",
         "expense": "outgoings {original} ({converted})"

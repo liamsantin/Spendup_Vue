@@ -123,8 +123,7 @@ export default defineComponent({
                                     ref: vFieldRef,
                                     onMousedown: onControlMousedown,
                                     onClick: onControlClick,
-                                    'onClick:clear': (e: MouseEvent) => onClear(e, reset),
-                                    role: props.role
+                                    'onClick:clear': (e: MouseEvent) => onClear(e, reset)
                                 } as Record<string, unknown>,
                                 omit(fieldProps, ['onClick:clear']),
                                 {
@@ -162,7 +161,8 @@ export default defineComponent({
                                                 type: props.type,
                                                 onFocus: focus,
                                                 onBlur: blur,
-                                                'aria-labelledby': `${id!.value}-label`
+                                                'aria-labelledby': `${id!.value}-label`,
+                                                'aria-invalid': isValid!.value === false || undefined
                                             } as Record<string, unknown>,
                                             slotProps,
                                             inputAttrs

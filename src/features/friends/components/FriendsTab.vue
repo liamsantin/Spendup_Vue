@@ -15,6 +15,7 @@ import { useExchangesStore } from '@/features/exchanges/stores/exchanges-store';
 import { exchangeConversationPath } from '@/features/exchanges/paths';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const { t, locale } = useI18n();
 const store = useFriendsStore();
@@ -80,9 +81,7 @@ async function confirmRemoveFriend() {
             {{ store.error }}
         </AppAlert>
 
-        <div v-if="store.loadingFriends && !store.friends.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loadingFriends && !store.friends.length" />
         <div v-else-if="!store.friends.length" class="su-empty">
             <span class="su-empty__mark"><UsersIcon :size="24" stroke-width="1.5" /></span>
             {{ t('friendsPage.empty.friends') }}

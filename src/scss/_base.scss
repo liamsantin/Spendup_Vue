@@ -175,6 +175,12 @@ textarea {
     font: inherit; /* Specify font inheritance of form elements */
 }
 
+/* Texte d'exemple d'un champ : lisible (WCAG 1.4.3). L'opacité vaut pour Firefox, qui l'estompe d'office. */
+::placeholder {
+    color: var(--gray);
+    opacity: 1;
+}
+
 optgroup {
     font-weight: bold; /* Restore the font weight unset by the previous rule */
 }

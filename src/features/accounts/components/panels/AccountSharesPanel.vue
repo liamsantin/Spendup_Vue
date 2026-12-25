@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { UserPhotoAvatar, useFriendNicknameLabels } from '@/features/friends';
 import { PencilIcon } from 'vue-tabler-icons';
 import { getErrorMessage } from '@/utils/errors/app-error';
@@ -130,9 +131,7 @@ async function confirmRevoke() {
             {{ localError || store.error }}
         </AppAlert>
 
-        <div v-if="store.loadingShares && !store.shares.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loadingShares && !store.shares.length" />
         <div v-else-if="!store.shares.length" class="su-empty">
             {{ t('comptesPage.share.empty') }}
         </div>

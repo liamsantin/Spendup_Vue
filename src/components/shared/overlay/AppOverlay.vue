@@ -29,6 +29,7 @@ import { provideTheme, useRtl } from '@/components/shared/kit/theme';
 import { MaybeTransition } from '@/components/shared/kit/transition';
 import { useActivator } from './activator';
 import { vClickOutside, type ClickOutsideValue } from './clickOutside';
+import { giveFocus, useFocusReturn } from './focusReturn';
 import { useFocusTrap } from './focusTrap';
 import { overlayProps } from './overlayProps';
 import { useStack } from './overlayStack';
@@ -114,6 +115,7 @@ export default defineComponent({
             return isActive.value && localTop.value && (!props.scrim || e.target === scrimEl.value);
         }
         useFocusTrap(props, { isActive, localTop, contentEl });
+        useFocusReturn(props, { isActive, contentEl, activatorEl });
         watch(
             isActive,
             (val) => {
@@ -125,7 +127,8 @@ export default defineComponent({
         onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
 
         function onKeydown(e: KeyboardEvent): void {
-            if (e.key !== 'Escape' || !globalTop.value) return;
+            // `localTop` : une infobulle ouverte dans la surcouche se ferme d'abord, seule.
+            if (e.key !== 'Escape' || !globalTop.value || !localTop.value) return;
             const isFocusInside = (): boolean => !!contentEl.value?.contains(document.activeElement);
             if (!isFocusInside()) emit('keydown', e);
             if (props.persistent) {
@@ -133,7 +136,7 @@ export default defineComponent({
                 return;
             }
             isActive.value = false;
-            if (isFocusInside()) activatorEl.value?.focus();
+            if (isFocusInside()) giveFocus(activatorEl.value);
         }
         function onKeydownSelf(e: KeyboardEvent): void {
             if (e.key === 'Escape' && !globalTop.value) return;

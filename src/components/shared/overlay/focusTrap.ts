@@ -53,6 +53,21 @@ function onKeydown(e: KeyboardEvent): void {
     }
 }
 
+/** Vrai si `el` n'est pas derrière une modale ouverte : la plus haute doit le contenir. */
+export function modalAllowsFocus(el: Element): boolean {
+    let top: HTMLElement | undefined;
+    let topLevel = -Infinity;
+    for (const { isActive, contentEl } of registry.values()) {
+        const content = contentEl.value;
+        if (!isActive.value || !content) continue;
+        const level = Number(content.closest<HTMLElement>('.app-overlay')?.style.zIndex || 0);
+        if (level > topLevel) [top, topLevel] = [content, level];
+    }
+    if (!top || top.contains(el)) return true;
+    // Menu ouvert depuis la modale : rendu à côté d'elle, au-dessus.
+    return Number(el.closest<HTMLElement>('.app-overlay')?.style.zIndex || 0) > topLevel;
+}
+
 export function useFocusTrap(
     props: { retainFocus: boolean; captureFocus: boolean },
     { isActive, localTop, contentEl }: Trap & { localTop: Readonly<Ref<boolean>> }

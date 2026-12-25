@@ -6,7 +6,7 @@
  */
 defineOptions({ name: 'InstrumentPicker', inheritAttrs: false });
 
-import { computed, onUnmounted, ref, watch } from 'vue';
+import { computed, onUnmounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CheckIcon, ChevronDownIcon, PlusIcon, SearchIcon } from 'vue-tabler-icons';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
@@ -16,6 +16,7 @@ import { INSTRUMENT_SEARCH_MAX, INSTRUMENT_SYMBOL_MAX, type Instrument, type Ins
 import InstrumentFormModal from '@/features/investments/components/modals/InstrumentFormModal.vue';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
+import { onPickerKeydown, usePickerScrollbar } from '@/components/shared/select/pickerMenu';
 
 const SEARCH_DEBOUNCE_MS = 250;
 
@@ -51,9 +52,11 @@ const emit = defineEmits<{
 const { t } = useI18n();
 const store = useInstrumentsStore();
 
+const detailsId = useId();
 const open = ref(false);
 const query = ref('');
 const searching = ref(false);
+const { scrollbar, onOpened } = usePickerScrollbar(open, searching);
 const results = ref<Instrument[]>([]);
 const createOpen = ref(false);
 const createSymbol = ref('');
@@ -65,6 +68,8 @@ const selectedTitle = computed(() => {
     if (!props.modelValue) return t('investmentsPage.instrumentPicker.placeholder');
     return selected.value ? instrumentLabel(selected.value) : (props.fallbackLabel ?? props.modelValue);
 });
+/** Libellé puis valeur : le nom accessible doit contenir le texte affiché (WCAG 2.5.3). */
+const accessibleName = computed(() => (props.label ? `${props.label}, ${selectedTitle.value}` : undefined));
 
 const trimmedQuery = computed(() => query.value.trim());
 const canCreateNamed = computed(() => {
@@ -147,6 +152,7 @@ onUnmounted(() => {
             content-class="app-select-menu"
             :offset="6"
             :disabled="disabled"
+            @after-enter="onOpened"
         >
             <template #activator="{ props: activatorProps }">
                 <button
@@ -155,8 +161,9 @@ onUnmounted(() => {
                     class="instrument-picker__control"
                     :class="{ 'instrument-picker__control--open': open }"
                     :disabled="disabled"
-                    :aria-label="label"
+                    :aria-label="accessibleName"
                     :aria-invalid="hasError || undefined"
+                    :aria-describedby="messages.length || hint ? detailsId : undefined"
                 >
                     <span class="instrument-picker__value" :class="{ 'instrument-picker__value--empty': !modelValue }">{{
                         selectedTitle
@@ -165,7 +172,7 @@ onUnmounted(() => {
                 </button>
             </template>
 
-            <AppSheet class="app-select-menu__surface instrument-picker__menu">
+            <AppSheet class="app-select-menu__surface instrument-picker__menu" @keydown="onPickerKeydown">
                 <label class="instrument-picker__search">
                     <SearchIcon :size="16" stroke-width="1.8" class="instrument-picker__search-icon" />
                     <input
@@ -179,7 +186,7 @@ onUnmounted(() => {
                         @input="onQueryInput(($event.target as HTMLInputElement).value)"
                     />
                 </label>
-                <PerfectScrollbar class="app-select-menu__scroll" :options="PERFECT_SCROLLBAR_OPTIONS">
+                <PerfectScrollbar ref="scrollbar" class="app-select-menu__scroll" :options="PERFECT_SCROLLBAR_OPTIONS">
                     <div class="app-select-menu__options" role="listbox" :aria-label="label">
                         <button
                             v-for="instrument in results"
@@ -226,6 +233,7 @@ onUnmounted(() => {
 
         <div
             v-if="messages.length || hint"
+            :id="detailsId"
             class="instrument-picker__details"
             :class="{ 'instrument-picker__details--error': messages.length }"
         >

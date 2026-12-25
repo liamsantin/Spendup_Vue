@@ -15,7 +15,7 @@ import { appThemeStylesheet } from '../appTheme';
 const UTILITY =
     /^(?:d|flex|justify|align|ga|[mp][atrblsexy]|rounded|elevation|text|font-weight|opacity|position|top|right|bottom|left|cursor|overflow|h|w|border|float|order|offset|bg|hidden)-[a-z0-9-]+$/;
 /** Utilitaires sans suffixe : reconnus dans un attribut `class` seulement (`rounded` est aussi une propriété). */
-const BARE_UTILITY = /^(?:rounded|border|fill-height)$/;
+const BARE_UTILITY = /^(?:rounded|border|fill-height|sr-only|visually-hidden)$/;
 /** Hérités du gabarit d'origine des pages publiques, sans règle depuis toujours. */
 const WITHOUT_RULE = ['h-23', 'h-43', 'rounded-16', 'text-14', 'text-15', 'text-16'];
 /** Chaînes de même forme qui ne sont pas des classes : propriétés CSS, animation. */
@@ -27,6 +27,12 @@ const SASS: Options<'sync'> = {
     importers: [{ findFileUrl: (url) => (url.startsWith('@/') ? pathToFileURL(path.join(ROOT, 'src', url.slice(2))) : null) }]
 };
 const read = (file: string) => fs.readFileSync(file, 'utf8');
+
+/** Règles CSS d'un fichier : tout, ou les seuls blocs `<style>` d'un composant. */
+function readStyles(file: string): string {
+    const text = read(file);
+    return file.endsWith('.vue') ? [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((match) => match[1]).join('\n') : text;
+}
 
 /** Code sans styles ni commentaires. Le banc visuel est écarté : ses identifiants de cas ressemblent à des classes. */
 const sources = appSourceFiles()
@@ -63,6 +69,66 @@ describe('styles de base', () => {
             }
         }
         expect([...missing].filter((name) => !NOT_CLASSES.includes(name)).sort()).toEqual(WITHOUT_RULE);
+    });
+
+    it('chaque couleur vise une variable qui existe : un repli écrit en dur ne suit pas le mode sombre', () => {
+        const styles = appSourceFiles(/\.(vue|css|scss|ts)$/).map(read);
+        const defined = new Set(styles.flatMap((text) => [...text.matchAll(/(?<![\w-])(--[\w-]+)['"`\]]*\s*:/g)].map((match) => match[1])));
+        const used = styles.flatMap((text) =>
+            [...text.matchAll(/var\(\s*(--[\w-]+)\s*,\s*(?:#[\da-f]{3,8}|rgba?\()/gi)].map((match) => match[1]!)
+        );
+        expect(used.length).toBeGreaterThan(10);
+        // `--app-…` : posées par le thème à l'exécution.
+        expect([...new Set(used)].filter((name) => !name.startsWith('--app-') && !defined.has(name))).toEqual([]);
+    });
+
+    it('un alias de jeton suit le thème : posé sur `:root` seul, il garderait sa valeur claire en mode sombre', () => {
+        const css = read(path.join(ROOT, 'src/layouts/shell/assets/tokens.css')).replace(/\/\*[\s\S]*?\*\//g, '');
+        const fixed = new Map<string, string>();
+        const themed = new Set<string>();
+        for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+            for (const [, name, value] of body!.matchAll(/(--[\w-]+):\s*([^;]+);/g)) {
+                if (selector!.includes('app-theme--')) themed.add(name!);
+                else fixed.set(name!, value!);
+            }
+        }
+        const stuck = [...fixed].filter(
+            ([name, value]) => !themed.has(name) && [...value.matchAll(/var\((--[\w-]+)/g)].some((match) => themed.has(match[1]!))
+        );
+        expect(themed.size).toBeGreaterThan(20);
+        expect(stuck.map(([name]) => name)).toEqual([]);
+    });
+
+    it('le blanc se pose sur `--blue-btn` : `--blue` est trop clair, et `--blue-ink` le devient en mode sombre', () => {
+        const wrong: string[] = [];
+        for (const file of appSourceFiles(/\.(vue|css|scss)$/)) {
+            for (const [, selector, body] of readStyles(file).matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
+                const blue = /background(?:-color)?:\s*var\(--(blue(?:-ink)?)\)/.exec(body!)?.[1];
+                if (blue === 'blue-ink' || (blue && /(?:^|[;\s])color:\s*(?:#fff(?:fff)?|white)\b/i.test(body!))) {
+                    wrong.push(`${path.relative(ROOT, file)} ${selector!.trim()}`);
+                }
+            }
+        }
+        expect(wrong).toEqual([]);
+    });
+
+    it("le texte d'exemple d'un champ n'est pas estompé sous le seuil de lisibilité (axe ne le mesure pas)", () => {
+        const opacities = appSourceFiles(/\.(vue|css|scss)$/).flatMap((file) =>
+            [...readStyles(file).matchAll(/::placeholder[^{}]*\{([^{}]*)\}/g)].flatMap(
+                (match) => /opacity:\s*([^;]+);/.exec(match[1]!)?.[1] ?? []
+            )
+        );
+        expect(opacities).toContain('1');
+        // 0 : masqué, quand le libellé du champ occupe sa place.
+        expect(opacities.filter((value) => value !== '0' && !(Number(value) >= 0.7))).toEqual([]);
+    });
+
+    it('les couleurs de texte lisibles passent devant celles du thème, dont la feuille vient après', () => {
+        const themed = new Set([...appThemeStylesheet().matchAll(/^(\.(?:text|bg)-[\w-]+) \{/gm)].map((match) => match[1]));
+        const css = compile(path.join(ROOT, 'src/scss/layout/_a11y.scss'), SASS).css.replace(/\/\*[\s\S]*?\*\//g, '');
+        const selectors = [...css.matchAll(/([^{}]+)\{/g)].flatMap((match) => match[1]!.split(',').map((one) => one.trim()));
+        expect(selectors).toEqual(expect.arrayContaining([':root .text-primary', ':root .text-info']));
+        expect(selectors.filter((selector) => themed.has(selector))).toEqual([]);
     });
 
     it('chaque animation nommée dans le code a ses classes', () => {

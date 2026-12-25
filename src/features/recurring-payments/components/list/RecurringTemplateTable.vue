@@ -102,6 +102,7 @@ const groups = computed<Group[]>(() => {
 
 <style scoped>
 .recurring-groups {
+    container: recurring / inline-size;
     display: flex;
     flex-direction: column;
     gap: 40px;
@@ -117,7 +118,7 @@ const groups = computed<Group[]>(() => {
 }
 
 /* le total s'aligne sur la colonne des montants (la colonne d'actions de 84 px reste à droite) */
-@media (min-width: 960px) {
+@container recurring (min-width: 768px) {
     .recurring-group__head {
         padding-right: calc(84px + 14px);
     }

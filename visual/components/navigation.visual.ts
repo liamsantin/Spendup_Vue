@@ -24,7 +24,7 @@ const CIBLES: Cible[] = [
     { id: 'app-base-tabs--pilled', nom: 'inactif', cible: onglet(/Invitations/) },
     { id: 'app-base-tabs--pilled', nom: 'actif', cible: onglet(/Comptes/) },
     { id: 'app-base-tabs--pilled', nom: 'desactive', cible: onglet(/Archives/) },
-    { id: 'app-base-tabs--pilled-debordement', nom: 'fleche-suivante', cible: bouton('Next tabs') },
+    { id: 'app-base-tabs--pilled-debordement', nom: 'fleche-suivante', cible: bouton('Onglets suivants') },
     { id: 'app-base-tabs--basic', nom: 'inactif', cible: onglet(/Invitations/) },
     { id: 'app-base-tabs--basic', nom: 'actif', cible: onglet(/Comptes/) },
     { id: 'app-base-tabs--basic', nom: 'desactive', cible: onglet(/Archives/) },
@@ -32,8 +32,8 @@ const CIBLES: Cible[] = [
     { id: 'app-base-tabs--icon', nom: 'inactif', cible: (stage) => stage.getByRole('tab').first() },
     { id: 'app-base-tabs--colors', nom: 'inactif', cible: onglet('Revenus') },
     { id: 'app-base-tabs--custom-icons', nom: 'fleche-suivante', cible: (stage) => stage.locator('.kit-slide-group__next') },
-    { id: 'app-tabs-shell--comptes', nom: 'inactif', cible: bouton(/Invitations/) },
-    { id: 'app-tabs-shell--comptes', nom: 'actif', cible: bouton(/^Comptes/) }
+    { id: 'app-tabs-shell--comptes', nom: 'inactif', cible: onglet(/Invitations/) },
+    { id: 'app-tabs-shell--comptes', nom: 'actif', cible: onglet(/^Comptes/) }
 ];
 
 async function transitionsDone(target: Locator): Promise<void> {
@@ -109,8 +109,8 @@ test.describe('Banc — navigation', () => {
         }
 
         const debord = benchStage(page, 'app-base-tabs--pilled-debordement');
-        await clicPose(page, debord.getByRole('button', { name: 'Next tabs' }));
-        await expect(debord.getByRole('button', { name: 'Previous tabs' })).toBeEnabled();
+        await clicPose(page, debord.getByRole('button', { name: 'Onglets suivants' }));
+        await expect(debord.getByRole('button', { name: 'Onglets précédents' })).toBeEnabled();
         await snapElement(debord, 'app-base-tabs--pilled-debordement--defile');
         await clicPose(page, debord.getByRole('tab', { name: 'Fichiers' }));
         await expect(debord.getByRole('tab', { name: 'Fichiers' })).toHaveAttribute('aria-selected', 'true');
@@ -126,7 +126,7 @@ test.describe('Banc — navigation', () => {
         await snapElement(fenetre, 'v-window--ami-qr--ajouter');
 
         const shell = benchStage(page, 'app-tabs-shell--amis');
-        await clicPose(page, shell.getByRole('button', { name: /Demandes/ }));
+        await clicPose(page, shell.getByRole('tab', { name: /Demandes/ }));
         await snapElement(shell, 'app-tabs-shell--amis--demandes');
     });
 

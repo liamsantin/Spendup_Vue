@@ -16,6 +16,7 @@ import { useUserSettingsStore } from '@/features/user-settings/stores/user-setti
 import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToolShareButton.vue';
 import type { ExchangeToolLine } from '@/features/exchanges/types';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 /** `shareable` : bouton « Envoyer à un ami » (roadmap Échanges, phase 8), sur la page Provision seulement. */
 const props = withDefaults(defineProps<{ showHead?: boolean; shareable?: boolean }>(), { showHead: true, shareable: false });
@@ -100,7 +101,7 @@ onMounted(() => void load());
             <p>{{ t('taxProvision.subtitle') }}</p>
         </header>
 
-        <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading" />
         <p v-else-if="failed && !provision" class="provision__muted">
             {{ t('taxProvision.loadFailed') }}
             <button type="button" class="su-link" @click="load()">{{ t('common.retry') }}</button>

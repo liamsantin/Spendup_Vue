@@ -4,7 +4,7 @@ import AuthRoutes from './AuthRoutes';
 import DemoRoutes from './DemoRoutes';
 import FrontPagesRoutes from './FrontPagesRoutes';
 import { authGuard } from '@/app/guards/auth-guard';
-import { appToDemoPath, isDemoSession } from '@/features/demo/session';
+import { createDemoGuard } from '@/app/guards/demo-guard';
 import { isTauri } from '@/utils/helpers/platform-helpers';
 import { SECURITY_PATHS } from '@/features/user-settings/settings-paths';
 import { APP_TARGET, crossHref } from '@/utils/helpers/app-target';
@@ -57,8 +57,10 @@ function routesForTarget(): RouteRecordRaw[] {
     }
 }
 
+const history = createWebHistory(import.meta.env.BASE_URL);
+
 export const router = createRouter({
-    history: createWebHistory(import.meta.env.BASE_URL),
+    history,
     scrollBehavior(to, from, savedPosition) {
         if (savedPosition) return savedPosition;
         // Ancres des landings (`/#fonctionnalites`, `#journey-01`…) : défilement vers la section, sous le header fixe.
@@ -71,16 +73,7 @@ export const router = createRouter({
 
 installRouteA11y(router);
 
-router.beforeEach((to) => {
-    if (!isDemoSession()) return;
-    if (to.path !== '/app' && !to.path.startsWith('/app/')) return;
-    return {
-        path: appToDemoPath(to.path),
-        query: to.query,
-        hash: to.hash,
-        replace: true
-    };
-});
+router.beforeEach(createDemoGuard(history));
 
 if (APP_TARGET === 'landing') {
     // Anciennes adresses (e-mails, favoris) : /auth, /app, /demo, /security vivent sur d'autres domaines.

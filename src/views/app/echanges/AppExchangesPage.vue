@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Page Échanges : conversations à gauche (amis et membres du foyer), fil de la personne choisie à droite.
- * Chemins : `/app/echanges` et `/app/echanges/:publicId` (identifiant public de l’utilisateur). Sur petit écran, une
+ * Chemins : `/app/echanges` et `/app/echanges/:publicId` (identifiant public de l’utilisateur). Dans un corps étroit, une
  * seule colonne à la fois : la liste, ou la conversation avec un retour.
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -75,6 +75,7 @@ function backToList() {
 }
 
 :global(.su-page:has(.exchanges-page) > .su-body) {
+    container: exchanges / inline-size;
     padding: 10px 0 12px;
 }
 
@@ -134,13 +135,10 @@ function backToList() {
     display: none;
 }
 
-@media (max-width: 899px) {
-    /* une colonne : la conversation tient dans l’écran, barre d’envoi visible au-dessus de la barre d’onglets */
+/* une colonne dès que le corps est étroit : petit écran, ou menu latéral ouvert sur un écran moyen */
+@container exchanges (max-width: 735.98px) {
     .exchanges-page {
-        grid-template-columns: 1fr;
-        height: calc(100dvh - var(--exchanges-chrome, 172px));
-        min-height: 420px;
-        border-radius: 0;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .exchanges-page.has-selection .exchanges-page__list,
@@ -150,6 +148,15 @@ function backToList() {
 
     .exchanges-page :deep(.chat-head__back) {
         display: inline-flex;
+    }
+}
+
+@media (max-width: 899px) {
+    /* la conversation tient dans l’écran, barre d’envoi visible au-dessus de la barre d’onglets */
+    .exchanges-page {
+        height: calc(100dvh - var(--exchanges-chrome, 172px));
+        min-height: 420px;
+        border-radius: 0;
     }
 
     /* conversation ouverte : l’en-tête de la conversation remplace le titre de la page */

@@ -147,7 +147,7 @@ function onAccept() {
 .recurring-accept__warning {
     margin: 0;
     font-size: 0.85rem;
-    color: var(--orange, #b26a00);
+    color: var(--t-amber-ink);
 }
 
 .recurring-accept__date {

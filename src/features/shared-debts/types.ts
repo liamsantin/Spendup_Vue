@@ -1,3 +1,5 @@
+import type { ExchangeRate } from '@/features/exchange-rates/types';
+
 export type SharedDebtRole = 'creditor' | 'debtor';
 
 export type SharedDebtStatus = 'aRembourser' | 'partiellementRemboursee' | 'remboursee' | 'canceled';
@@ -71,8 +73,10 @@ export type SharedDebtsListResult = {
     /** Reste que je dois (rôle débiteur), devise `currency`. */
     totalIOwe: number;
     currency: SharedDebtCurrency;
-    /** Dettes ouvertes dans une autre devise que `currency`, absentes des deux totaux. */
+    /** Dettes ouvertes dans une autre devise que `currency` sans cours connu, absentes des deux totaux. */
     otherCurrenciesCount?: number;
+    /** Cours des autres devises comprises dans les deux totaux. */
+    converted?: ExchangeRate[];
 };
 
 export type ListSharedDebtsQuery = {

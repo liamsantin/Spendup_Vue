@@ -9,6 +9,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { formatCalendarDate, formatPercentRepaid, formatPersonalLoanAmount } from '@/features/personal-loans/format';
 import { usePersonalLoansStore } from '@/features/personal-loans/stores/personal-loans-store';
@@ -160,9 +161,7 @@ defineExpose({ openEdit, reload: loadLoan });
             <button type="button" class="su-link debt-detail__retry" @click="loadLoan">{{ t('common.retry') }}</button>
         </AppAlert>
 
-        <div v-if="!loan && loading" class="su-loading" :aria-label="t('debtsPage.loading')">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="!loan && loading" :label="t('debtsPage.loading')" />
 
         <template v-else-if="loan">
             <div class="debt-detail__info">

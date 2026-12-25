@@ -122,19 +122,26 @@ function money(value: number): string {
 const lowest = computed(() => ({ date: props.result.lowestDate, balance: props.result.lowestBalance }));
 const final = computed(() => series.value[series.value.length - 1]);
 
-/** Étiquettes de mois, sans chevauchement. */
+/** Demi-largeur d’une étiquette de mois (« sept. 2027 »), marge comprise. */
+const LABEL_HALF = 32;
+
+/** Étiquettes de mois, sans chevauchement : la deuxième s’efface si elle touche la première, la dernière reste dans le dessin. */
 const axisLabels = computed(() => {
     const months = props.result.months;
     const step = Math.max(1, Math.ceil((72 * months.length) / Math.max(1, width.value - 32)));
     return months
         .map((m, i) => ({ m, i }))
         .filter(({ i }) => i % step === 0)
-        .map(({ m, i }) => ({
-            key: `${m.year}-${m.month}`,
-            x: px(m.from),
-            text: formatProjectionMonth(m.year, m.month, locale.value),
-            anchor: i === 0 ? 'start' : 'middle'
-        }));
+        .filter(({ m }, rank, list) => rank !== 1 || px(m.from) - px(list[0].m.from) >= 3 * LABEL_HALF)
+        .map(({ m, i }) => {
+            const atEdge = px(m.from) + LABEL_HALF > width.value;
+            return {
+                key: `${m.year}-${m.month}`,
+                x: atEdge ? width.value - 2 : px(m.from),
+                text: formatProjectionMonth(m.year, m.month, locale.value),
+                anchor: i === 0 ? 'start' : atEdge ? 'end' : 'middle'
+            };
+        });
 });
 
 /* ── survol et clavier ── */
@@ -174,7 +181,14 @@ const tooltipStyle = computed(() => {
     if (!m) return {};
     const x = px(m.to);
     const alignRight = x > width.value / 2;
-    return alignRight ? { right: `${width.value - x + 10}px`, top: `${PADDING.top}px` } : { left: `${x + 10}px`, top: `${PADDING.top}px` };
+    // La bulle tient entre le mois et le bord du graphique : son texte passe à la ligne sur un téléphone.
+    const room = `${Math.round((alignRight ? x : width.value - x) - 10)}px`;
+    return {
+        ...(alignRight ? { right: `${width.value - x + 10}px` } : { left: `${x + 10}px` }),
+        top: `${PADDING.top}px`,
+        maxWidth: room,
+        minWidth: `min(160px, ${room})`
+    };
 });
 
 /** Résumé lu à la place du dessin (WCAG 1.1.1). */
@@ -381,7 +395,6 @@ const dataRows = computed(() =>
 .pj-chart__tip {
     position: absolute;
     z-index: 1;
-    min-width: 160px;
     padding: 8px 10px;
     border: 1px solid var(--line);
     background: var(--bg);

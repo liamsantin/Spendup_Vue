@@ -8,6 +8,7 @@ defineOptions({ name: 'SubscriptionTab' });
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { useSubscriptionStore } from '@/features/subscription/stores/subscription-store';
 import SubscriptionOverviewCard from '@/features/subscription/components/SubscriptionOverviewCard.vue';
@@ -62,7 +63,7 @@ defineExpose({ reload: load });
                 {{ successMessage }}
             </AppAlert>
 
-            <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
+            <AppLoading v-if="loading" />
 
             <template v-else-if="store.subscription">
                 <SubscriptionOverviewCard :subscription="store.subscription" :disabled="store.changing" @change-plan="openSelector" />

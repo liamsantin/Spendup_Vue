@@ -18,6 +18,11 @@ export function callEvent(handler: unknown, ...args: unknown[]): void {
     }
 }
 
+/** Libellé d'un champ écrit hors du composant : `aria-label` posé sur le champ, sinon le `<label for>` qui le vise. */
+export function outerLabel(input: HTMLInputElement | null | undefined): string | undefined {
+    return input?.getAttribute('aria-label') || input?.labels?.[0]?.textContent?.trim() || undefined;
+}
+
 export function wrapInArray<T>(v: T | readonly T[] | null | undefined): T[] {
     return v == null ? [] : Array.isArray(v) ? (v as T[]) : [v as T];
 }

@@ -7,6 +7,7 @@
 import { useI18n } from 'vue-i18n';
 import { ShieldCheckIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { useAccessLog } from '@/features/user-settings/composables/useAccessLog';
 
 const { t } = useI18n();
@@ -22,9 +23,7 @@ const accessLog = useAccessLog();
             {{ accessLog.error }}
         </AppAlert>
 
-        <div v-if="accessLog.loading && !accessLog.rows.length" class="su-loading" data-test="access-log-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="accessLog.loading && !accessLog.rows.length" data-test="access-log-loading" />
 
         <div v-else-if="accessLog.isEmpty" class="su-empty" data-test="access-log-empty">
             <span class="su-empty__mark"><ShieldCheckIcon :size="24" stroke-width="1.5" /></span>

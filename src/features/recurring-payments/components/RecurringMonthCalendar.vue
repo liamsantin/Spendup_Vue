@@ -95,7 +95,8 @@ defineExpose({ hasTicks });
                 <li><span class="su-sq" style="--sq-color: var(--blue)" aria-hidden="true" /> {{ t('recurrencesPage.kinds.income') }}</li>
             </ul>
         </header>
-        <div class="recurring-calendar__scroll">
+        <!-- eslint-disable-next-line vuejs-accessibility/no-noninteractive-tabindex -- zone qui défile sans élément cliquable : atteinte au clavier -->
+        <div class="recurring-calendar__scroll" role="group" tabindex="0" :aria-label="monthLabel">
             <div class="recurring-calendar__chart" role="list">
                 <div
                     v-for="tick in ticks"
@@ -162,6 +163,11 @@ defineExpose({ hasTicks });
 .recurring-calendar__scroll {
     overflow-x: auto;
     scrollbar-width: thin;
+}
+
+.recurring-calendar__scroll:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 /* zone de dessin : 4 hauteurs d’étiquettes (58 px chacune) + axe */

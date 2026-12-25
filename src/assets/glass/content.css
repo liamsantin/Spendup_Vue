@@ -52,7 +52,7 @@
     height: 22px;
     padding: 0 7px;
     border-radius: 11px;
-    background: var(--blue);
+    background: var(--blue-btn);
     color: #fff;
     font-size: 12px;
     font-weight: 700;
@@ -364,6 +364,7 @@
 
 /* ── page de réglages : 4/12 titre + explication | 8/12 champs ── */
 .su-settings {
+    container: settings / inline-size;
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     gap: 24px 32px;
@@ -401,9 +402,10 @@
     color: var(--danger);
 }
 
-@media (max-width: 959.98px) {
-    .su-settings {
-        grid-template-columns: minmax(0, 1fr);
+/* bloc étroit (téléphone, tablette, menu latéral ouvert) : l'explication passe au-dessus, un champ par ligne */
+@container settings (max-width: 767.98px) {
+    .su-settings > * {
+        grid-column: 1 / -1;
     }
 
     .su-settings__fields {
@@ -437,6 +439,8 @@
 
 /* ── tableau éditorial ───────────────────────────────── */
 .su-table-wrap {
+    /* contient aussi les textes réservés aux lecteurs d’écran (« Actions »), sinon la page défile de côté avec le tableau */
+    position: relative;
     overflow-x: auto;
 }
 
@@ -538,6 +542,34 @@
 
 textarea.su-input {
     padding: 10px 12px;
+}
+
+/* taille réduite, à la largeur du contenu (dans une ligne, une barre) */
+.su-input--sm {
+    width: auto;
+    max-width: 100%;
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+/* liste native : la base retire son apparence, la flèche la distingue d'un champ texte */
+select.su-input:not([multiple]) {
+    padding-right: 30px;
+    background-image:
+        linear-gradient(45deg, transparent 43%, currentColor 43%, currentColor 57%, transparent 57%),
+        linear-gradient(-45deg, transparent 43%, currentColor 43%, currentColor 57%, transparent 57%);
+    background-position:
+        right 16px center,
+        right 11px center;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+select.su-input:disabled {
+    cursor: default;
 }
 
 .su-input::placeholder {

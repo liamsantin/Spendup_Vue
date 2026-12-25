@@ -86,12 +86,13 @@ const gridLines = computed(() =>
     Array.from({ length: GRID_LINES }, (_, i) => plot.value.top + ((plot.value.bottom - plot.value.top) * i) / (GRID_LINES - 1))
 );
 
-/** Une étiquette d’année tous les `step` points, sans chevauchement. */
+/** Une étiquette d’année tous les `step` points, sans chevauchement : la dernière, alignée à droite, écarte celle qui la touche. */
 const axisLabels = computed(() => {
     const list = series.value;
-    const step = Math.max(1, Math.ceil((80 * (list.length - 1)) / Math.max(1, width.value - 32)));
+    const end = list.length - 1;
+    const step = Math.max(1, Math.ceil((80 * end) / Math.max(1, width.value - 32)));
     return list
-        .filter((p, i) => i % step === 0 || i === list.length - 1)
+        .filter((p, i) => i === end || (i % step === 0 && (i === 0 || plot.value.right - px(p.year) >= 70)))
         .map((p, i, all) => ({
             key: p.year,
             x: px(p.year),

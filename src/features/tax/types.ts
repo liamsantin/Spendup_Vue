@@ -176,6 +176,7 @@ export interface TaxCorrection {
 
 export interface TaxDocumentLink {
     publicId: string;
+    /** Vide : le fichier est parti avec le compte effacé de la personne qui l'avait déposé. */
     filePublicId: string;
     fileName: string;
     lineCode: string | null;

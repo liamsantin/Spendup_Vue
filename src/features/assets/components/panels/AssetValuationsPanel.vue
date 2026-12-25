@@ -22,6 +22,7 @@ import { useAssetsStore } from '@/features/assets/stores/assets-store';
 import type { Asset, AssetValuation } from '@/features/assets/types';
 import AssetFormRow from '@/features/assets/components/forms/AssetFormRow.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const props = defineProps<{
     asset: Asset;
@@ -135,9 +136,7 @@ function sourceLabel(item: AssetValuation): string {
             </button>
         </div>
 
-        <div v-if="store.loadingValuations && !items.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loadingValuations && !items.length" />
         <p v-else-if="!items.length" class="asset-subpanel__empty">{{ t('assetsPage.valuations.empty') }}</p>
         <div v-else class="su-table-wrap">
             <table class="su-table">

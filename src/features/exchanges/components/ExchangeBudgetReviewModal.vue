@@ -19,6 +19,7 @@ import { budgetCurrentPeriodStart, budgetLinePathLabel, defaultBudgetLineChoices
 import type { ExchangeAcceptChoice, ExchangeBudgetLine, ExchangeEntry } from '@/features/exchanges/types';
 import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const props = defineProps<{ modelValue: boolean; entry: ExchangeEntry | null; acting?: boolean }>();
 const emit = defineEmits<{
@@ -133,7 +134,7 @@ function onSubmit() {
         <div class="exchange-review">
             <AppAlert v-if="error" type="error" class="su-alert">{{ error }}</AppAlert>
             <p class="exchange-review__hint">{{ t('exchanges.budget.reviewHint') }}</p>
-            <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
+            <AppLoading v-if="loading" />
             <section
                 v-for="(row, index) in rows"
                 v-else
@@ -251,7 +252,7 @@ function onSubmit() {
 .exchange-review__conflict {
     margin: 0;
     font-size: 0.85rem;
-    color: var(--red, #c62828);
+    color: var(--danger);
 }
 
 .exchange-review__amount {

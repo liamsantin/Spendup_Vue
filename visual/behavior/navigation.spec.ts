@@ -29,7 +29,7 @@ test.describe('Comportement — navigation', () => {
         await openBench(page, SECTION);
     });
 
-    test('AppBaseTabs : rôles tablist / tab, aria-selected, onglet désactivé, aucun tabpanel ni aria-controls', async ({ page }) => {
+    test('AppBaseTabs : rôles tablist / tab / tabpanel, aria-selected, onglet désactivé, onglet relié à son panneau', async ({ page }) => {
         for (const id of ['app-base-tabs--pilled', 'app-base-tabs--basic']) {
             const stage = benchStage(page, id);
             await expect(stage.getByRole('tablist')).toHaveCount(1);
@@ -40,9 +40,11 @@ test.describe('Comportement — navigation', () => {
             await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'false');
             await expect(tabs.nth(2)).toBeDisabled();
             await expect(tabs.nth(2)).toHaveAttribute('title', 'Bientôt disponible');
-            await expect(tabs.nth(0)).not.toHaveAttribute('aria-controls', /.*/);
-            await expect(stage.getByRole('tabpanel')).toHaveCount(0);
-            // Panneaux AppWindow : seul celui de l'onglet actif est affiché.
+            // Panneaux AppWindow : seul celui de l'onglet actif est affiché, nommé par son onglet.
+            const panel = stage.getByRole('tabpanel');
+            await expect(panel).toHaveCount(1);
+            await expect(panel).toHaveAccessibleName('Comptes');
+            await expect(tabs.nth(0)).toHaveAttribute('aria-controls', (await panel.getAttribute('id'))!);
             await expect(stage.getByText('4 comptes actifs dans 2 banques.')).toBeVisible();
             await expect(stage.getByText('3 invitations en attente de réponse.')).toHaveCount(0);
         }
@@ -127,10 +129,10 @@ test.describe('Comportement — navigation', () => {
         expect((await etat(page, id)).evenements).toEqual(['update:modelValue invitations']);
     });
 
-    test('débordement (pilled) : flèches maison en anglais, défilement de la piste, états activé / désactivé', async ({ page }) => {
+    test('débordement (pilled) : flèches maison nommées, défilement de la piste, états activé / désactivé', async ({ page }) => {
         const stage = benchStage(page, 'app-base-tabs--pilled-debordement');
-        const prev = stage.getByRole('button', { name: 'Previous tabs' });
-        const next = stage.getByRole('button', { name: 'Next tabs' });
+        const prev = stage.getByRole('button', { name: 'Onglets précédents' });
+        const next = stage.getByRole('button', { name: 'Onglets suivants' });
         const piste = stage.locator('.app-base-tabs__track');
         await expect(prev).toBeVisible();
         await expect(prev).toBeDisabled();
@@ -167,13 +169,16 @@ test.describe('Comportement — navigation', () => {
         await expect.poll(() => entierementVisible(piste, coupe)).toBe(true);
     });
 
-    test('débordement (pilled) : onglet actif hors de la vue au montage, laissé hors de la vue', async ({ page }) => {
+    test('débordement (pilled) : onglet actif hors de la vue au montage, amené dans la vue sans faire défiler la page', async ({
+        page
+    }) => {
         const stage = benchStage(page, 'app-base-tabs--pilled-actif-hors-vue');
         const piste = stage.locator('.app-base-tabs__track');
         await expect(stage.getByRole('tab', { name: 'Fichiers' })).toHaveAttribute('aria-selected', 'true');
-        expect(await piste.evaluate((el) => el.scrollLeft)).toBe(0);
-        expect(await entierementVisible(piste, stage.getByRole('tab', { name: 'Fichiers' }))).toBe(false);
-        await expect(stage.getByRole('button', { name: 'Next tabs' })).toBeEnabled();
+        await expect.poll(() => entierementVisible(piste, stage.getByRole('tab', { name: 'Fichiers' }))).toBe(true);
+        await expect(stage.getByRole('button', { name: 'Onglets suivants' })).toBeDisabled();
+        await expect(stage.getByRole('button', { name: 'Onglets précédents' })).toBeEnabled();
+        expect(await page.evaluate(() => window.scrollY)).toBe(0);
     });
 
     test('flèches intégrées (custom-icons, show-arrows) : défilement des onglets sans sélection', async ({ page }) => {
@@ -203,26 +208,33 @@ test.describe('Comportement — navigation', () => {
         expect(await etat(page, id)).toEqual({ valeur: 'Add', evenements: ['update:modelValue Add'] });
     });
 
-    test('AppTabsShell : nav nommée par le titre, boutons aria-current, pas de rôle tab, flèches sans effet', async ({ page }) => {
+    test('AppTabsShell : onglets nommés par le titre, un seul arrêt Tab, flèches puis Entrée, corps en tabpanel', async ({ page }) => {
         const id = 'app-tabs-shell--amis';
         const stage = benchStage(page, id);
-        const nav = stage.getByRole('navigation', { name: 'Amis' });
-        await expect(nav).toBeVisible();
-        await expect(stage.getByRole('tab')).toHaveCount(0);
-        const boutons = nav.getByRole('button');
-        await expect(boutons).toHaveCount(4);
-        await expect(boutons.nth(0)).toHaveAttribute('aria-current', 'page');
-        await expect(boutons.nth(1)).not.toHaveAttribute('aria-current', /.*/);
-        await expect(boutons.nth(1)).toHaveAccessibleName('Demandes 4');
+        const onglets = stage.getByRole('tablist', { name: 'Amis' }).getByRole('tab');
+        await expect(onglets).toHaveCount(4);
+        await expect(onglets.nth(0)).toHaveAttribute('aria-selected', 'true');
+        await expect(onglets.nth(1)).toHaveAttribute('aria-selected', 'false');
+        await expect(onglets.nth(1)).toHaveAccessibleName('Demandes 4');
+        const corps = stage.getByRole('tabpanel');
+        await expect(corps).toHaveAccessibleName('Mes amis');
 
-        await boutons.nth(0).focus();
+        await onglets.nth(0).focus();
         await page.keyboard.press('ArrowRight');
-        await expect(boutons.nth(0)).toBeFocused();
-        await page.keyboard.press('Tab');
-        await expect(boutons.nth(1)).toBeFocused();
+        await expect(onglets.nth(1)).toBeFocused();
+        await page.keyboard.press('ArrowLeft');
+        await page.keyboard.press('ArrowLeft');
+        await expect(onglets.nth(3)).toBeFocused();
+        await page.keyboard.press('Home');
+        await expect(onglets.nth(0)).toBeFocused();
+        // Le focus seul ne change pas d'onglet.
+        expect((await etat(page, id)).evenements).toEqual([]);
+        await page.keyboard.press('ArrowRight');
         await page.keyboard.press('Enter');
-        await expect(boutons.nth(1)).toHaveAttribute('aria-current', 'page');
-        await expect(boutons.nth(0)).not.toHaveAttribute('aria-current', /.*/);
+        await expect(onglets.nth(1)).toHaveAttribute('aria-selected', 'true');
+        await expect(onglets.nth(1)).toHaveAttribute('tabindex', '0');
+        await expect(onglets.nth(0)).toHaveAttribute('tabindex', '-1');
+        await expect(corps).toHaveAccessibleName('Demandes 4');
         expect(await etat(page, id)).toEqual({ valeur: 'Requests', evenements: ['update:modelValue Requests'] });
     });
 

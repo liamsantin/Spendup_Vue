@@ -126,6 +126,9 @@ function balanceText(net: number, currency: string): string {
 }
 
 .chat-head__facts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     color: var(--gray);
     text-decoration: none;
 }

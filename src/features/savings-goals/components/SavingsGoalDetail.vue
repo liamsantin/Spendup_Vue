@@ -9,6 +9,7 @@ defineOptions({ name: 'SavingsGoalDetail' });
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import SavingsGoalProjection from '@/features/savings-goals/components/SavingsGoalProjection.vue';
@@ -170,7 +171,7 @@ defineExpose({ openEdit, reload: loadGoal });
             <button type="button" class="su-link goal-detail__retry" @click="loadGoal">{{ t('common.retry') }}</button>
         </AppAlert>
 
-        <div v-if="!goal && loading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="!goal && loading" />
 
         <template v-else-if="goal">
             <div v-if="tab === 'informations'" class="goal-detail__info">

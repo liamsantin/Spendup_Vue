@@ -9,6 +9,7 @@ defineOptions({ name: 'EntityAttachmentsPanel' });
 import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import type { AttachmentSource } from '@/features/attachments/api';
 import { isQuotaExceededMessage, wouldExceedQuota } from '@/features/files/format';
@@ -165,7 +166,7 @@ defineExpose({ reload: load, openFile });
         <div class="entity-attachments__grid" :class="{ 'entity-attachments__grid--pair': !!$slots.default }">
             <section class="entity-attachments__block">
                 <h2 v-if="title" class="entity-attachments__title">{{ title }}</h2>
-                <div v-if="loading && !files.length" class="su-loading"><span class="su-spin" /></div>
+                <AppLoading v-if="loading && !files.length" />
                 <TransactionAttachments
                     v-else
                     :files="files"

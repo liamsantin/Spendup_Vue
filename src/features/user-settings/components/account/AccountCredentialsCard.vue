@@ -54,10 +54,10 @@ const { t } = useI18n();
                 <button
                     type="button"
                     class="account-credentials__field"
-                    aria-labelledby="account-credential-username"
+                    aria-labelledby="account-credential-username account-credential-username-value"
                     @click="emit('editUsername')"
                 >
-                    <span class="account-credentials__value">{{ username }}</span>
+                    <span id="account-credential-username-value" class="account-credentials__value">{{ username }}</span>
                     <span class="su-orb account-credentials__pen" aria-hidden="true">
                         <PencilIcon :size="18" stroke-width="1.5" />
                     </span>
@@ -68,10 +68,10 @@ const { t } = useI18n();
                 <button
                     type="button"
                     class="account-credentials__field"
-                    aria-labelledby="account-credential-email"
+                    aria-labelledby="account-credential-email account-credential-email-value"
                     @click="emit('editEmail')"
                 >
-                    <span class="account-credentials__value">{{ email }}</span>
+                    <span id="account-credential-email-value" class="account-credentials__value">{{ email }}</span>
                     <span class="su-orb account-credentials__pen" aria-hidden="true">
                         <PencilIcon :size="18" stroke-width="1.5" />
                     </span>

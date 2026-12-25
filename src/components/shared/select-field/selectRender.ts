@@ -78,8 +78,8 @@ export function renderMenuContent(o: MenuContentOptions): VNode {
                                   key: item.value as PropertyKey,
                                   modelValue: isSelected,
                                   ripple: false,
-                                  tabindex: '-1',
-                                  'aria-hidden': true,
+                                  // Décor de l'option, qui porte déjà le choix : hors du clavier, des lecteurs d'écran et du clic.
+                                  inert: true,
                                   onClick: (event: Event) => event.preventDefault()
                               } as Attrs)
                             : undefined,

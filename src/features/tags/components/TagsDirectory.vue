@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { matchesTagSearch } from '@/features/tags/format';
 import { useTagsStore } from '@/features/tags/stores/tags-store';
@@ -139,9 +140,7 @@ const sendOpen = computed({
             {{ localError || store.error }}
         </AppAlert>
 
-        <div v-if="store.loading && !store.items.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loading && !store.items.length" />
         <div v-else-if="!visibleItems.length" class="su-empty">
             <p>{{ props.search?.trim() ? t('tagsPage.empty.filtered') : t('tagsPage.empty.list') }}</p>
         </div>

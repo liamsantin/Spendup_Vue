@@ -2,11 +2,12 @@
 import { computed, nextTick, reactive, ref, watch, type Component } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
+import { asAppPath } from '@/features/demo/session';
 import { FriendQrModal, useFriendsStore } from '@/features/friends';
 import { BUDGETS_PATHS } from '@/features/budgets/paths';
 import { RECURRENCES_PATHS } from '@/features/recurring-payments/paths';
 import { SAVINGS_GOALS_PATHS } from '@/features/savings-goals/paths';
-import { SHELL_NAV_IDS, idsFromPath } from '../composables/useShellNav';
+import { SHELL_NAV_IDS, SIDEBAR_ID, idsFromPath } from '../composables/useShellNav';
 import {
     BudgetsNavIcon,
     DashboardNavIcon,
@@ -94,7 +95,7 @@ const currentSection = computed(() => {
     const { openId } = idsFromPath(route.path);
     // idsFromPath retombe sur le tableau de bord pour les pages hors menu (notifications,
     // applications…) : ici seul `/app` est l'Accueil, le reste relève de l'onglet Menu.
-    if (openId === SHELL_NAV_IDS.dashboard && route.path.replace(/\/$/, '') !== '/app') return null;
+    if (openId === SHELL_NAV_IDS.dashboard && asAppPath(route.path).replace(/\/$/, '') !== '/app') return null;
     return openId;
 });
 const currentTab = computed(() => allTabs.value.find((tab) => tab.sections.includes(currentSection.value ?? '')) ?? null);
@@ -139,12 +140,26 @@ const pagesSheet = ref<SectionTab | null>(null);
 const pagesGroups = computed(() => (pagesSheet.value ? groupsOf(pagesSheet.value) : []));
 const currentLeafId = computed(() => idsFromPath(route.path).activeId);
 
+/** Onglet de la section courante : un appui ouvre la liste de ses pages, au lieu de changer de page. */
+function opensPages(tab: SectionTab): boolean {
+    return currentTab.value?.id === tab.id && groupsOf(tab).length > 0;
+}
+
+/** Attributs d'un onglet de section : page courante, et liste de pages ouverte ou non quand il l'ouvre. */
+function tabAttrs(tab: SectionTab) {
+    return {
+        'aria-current': isActive(tab) ? ('page' as const) : undefined,
+        'aria-haspopup': opensPages(tab) ? ('dialog' as const) : undefined,
+        'aria-expanded': opensPages(tab) ? pagesSheet.value?.id === tab.id : undefined
+    };
+}
+
 function onTab(tab: SectionTab) {
     menuOpen.value = false;
     if (currentTab.value?.id === tab.id) {
         // déjà dans la section : on propose ses pages, ou on revient à la racine
-        if (groupsOf(tab).length) pagesSheet.value = tab;
-        else if (route.fullPath !== tab.root) void router.push(tab.root);
+        if (opensPages(tab)) pagesSheet.value = tab;
+        else if (asAppPath(route.fullPath) !== tab.root) void router.push(tab.root);
         return;
     }
     void router.push(lastVisited[tab.id] ?? tab.root);
@@ -218,10 +233,10 @@ const quickActions = computed<{ id: string; icon: Component; label: string; run:
         <button
             v-for="tab in tabs.left"
             :key="tab.id"
+            v-bind="tabAttrs(tab)"
             type="button"
             class="tab"
             :class="{ 'is-active': isActive(tab), 'has-pages': groupsOf(tab).length > 0 }"
-            :aria-current="isActive(tab) ? 'page' : undefined"
             @click="onTab(tab)"
         >
             <span class="tab__icon"><ShellNavIcon :icon="tab.icon" :size="24" /></span>
@@ -245,17 +260,25 @@ const quickActions = computed<{ id: string; icon: Component; label: string; run:
         <button
             v-for="tab in tabs.right"
             :key="tab.id"
+            v-bind="tabAttrs(tab)"
             type="button"
             class="tab"
             :class="{ 'is-active': isActive(tab), 'has-pages': groupsOf(tab).length > 0 }"
-            :aria-current="isActive(tab) ? 'page' : undefined"
             @click="onTab(tab)"
         >
             <span class="tab__icon"><ShellNavIcon :icon="tab.icon" :size="24" /></span>
             <span class="tab__label">{{ tab.label }}</span>
         </button>
 
-        <button type="button" class="tab" :class="{ 'is-active': menuActive }" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">
+        <button
+            type="button"
+            class="tab"
+            :class="{ 'is-active': menuActive }"
+            aria-haspopup="dialog"
+            :aria-expanded="menuOpen"
+            :aria-controls="SIDEBAR_ID"
+            @click="menuOpen = !menuOpen"
+        >
             <span class="tab__icon"><ShellNavIcon :icon="MenuNavIcon" :size="24" /></span>
             <span class="tab__label">{{ t('nav.tabBar.menu') }}</span>
         </button>

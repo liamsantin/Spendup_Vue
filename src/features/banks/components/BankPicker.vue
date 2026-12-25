@@ -7,7 +7,7 @@
  */
 defineOptions({ name: 'BankPicker', inheritAttrs: false });
 
-import { computed, onUnmounted, ref, watch } from 'vue';
+import { computed, onUnmounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CheckIcon, ChevronDownIcon, SearchIcon } from 'vue-tabler-icons';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
@@ -26,6 +26,7 @@ import {
 } from '@/features/banks/types';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
+import { onPickerKeydown, usePickerScrollbar } from '@/components/shared/select/pickerMenu';
 
 const SEARCH_DEBOUNCE_MS = 250;
 const REGISTRY_PAGE_SIZE = 30;
@@ -72,10 +73,12 @@ const emit = defineEmits<{
 const { t } = useI18n();
 const tiersStore = useTiersStore();
 
+const detailsId = useId();
 const open = ref(false);
 const query = ref('');
 const country = ref<BankCountry>(BANK_COUNTRY_DEFAULT);
 const searching = ref(false);
+const { scrollbar, onOpened } = usePickerScrollbar(open, searching);
 const myBanks = ref<Tier[]>([]);
 const registry = ref<Bank[]>([]);
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
@@ -94,6 +97,10 @@ const selectedSubtitle = computed(() => {
     if (choice?.kind !== 'tier' || !choice.bankName) return null;
     return choice.bankName.trim().toLowerCase() === choice.name.trim().toLowerCase() ? null : choice.bankName;
 });
+/** Libellé puis valeur : le nom accessible doit contenir le texte affiché (WCAG 2.5.3). */
+const accessibleName = computed(() =>
+    props.label ? [`${props.label}, ${selectedTitle.value}`, selectedSubtitle.value].filter(Boolean).join(' ') : undefined
+);
 const visibleRegistry = computed(() => dedupeRegistryBanks(registry.value, myBanks.value));
 const trimmedQuery = computed(() => query.value.trim());
 const hasResults = computed(() => myBanks.value.length > 0 || visibleRegistry.value.length > 0);
@@ -190,6 +197,7 @@ onUnmounted(() => {
             content-class="app-select-menu"
             :offset="6"
             :disabled="disabled"
+            @after-enter="onOpened"
         >
             <template #activator="{ props: activatorProps }">
                 <button
@@ -198,8 +206,9 @@ onUnmounted(() => {
                     class="bank-picker__control"
                     :class="{ 'bank-picker__control--open': open }"
                     :disabled="disabled"
-                    :aria-label="label"
+                    :aria-label="accessibleName"
                     :aria-invalid="hasError || undefined"
+                    :aria-describedby="showDetails ? detailsId : undefined"
                 >
                     <span class="bank-picker__value" :class="{ 'bank-picker__value--empty': !modelValue }">
                         <span class="text-truncate">{{ selectedTitle }}</span>
@@ -209,7 +218,7 @@ onUnmounted(() => {
                 </button>
             </template>
 
-            <AppSheet class="app-select-menu__surface bank-picker__menu">
+            <AppSheet class="app-select-menu__surface bank-picker__menu" @keydown="onPickerKeydown">
                 <label class="bank-picker__search">
                     <SearchIcon :size="16" stroke-width="1.8" class="bank-picker__search-icon" />
                     <input
@@ -236,7 +245,7 @@ onUnmounted(() => {
                         {{ t(`banks.picker.countries.${code}`) }}
                     </button>
                 </div>
-                <PerfectScrollbar class="app-select-menu__scroll" :options="PERFECT_SCROLLBAR_OPTIONS">
+                <PerfectScrollbar ref="scrollbar" class="app-select-menu__scroll" :options="PERFECT_SCROLLBAR_OPTIONS">
                     <div class="app-select-menu__options" role="listbox" :aria-label="label">
                         <button
                             v-if="allowNone"
@@ -305,7 +314,7 @@ onUnmounted(() => {
             </AppSheet>
         </AppMenu>
 
-        <div v-if="showDetails" class="bank-picker__details" :class="{ 'bank-picker__details--error': hasError }">
+        <div v-if="showDetails" :id="detailsId" class="bank-picker__details" :class="{ 'bank-picker__details--error': hasError }">
             {{ messages[0] || hint }}
         </div>
     </div>

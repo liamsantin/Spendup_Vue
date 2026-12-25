@@ -4,6 +4,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import ImportTemplateListItem from '@/features/imports/components/list/ImportTemplateListItem.vue';
@@ -86,9 +87,7 @@ async function confirmDelete() {
             {{ localError || store.error }}
         </AppAlert>
 
-        <div v-if="store.templatesLoading && !store.templates.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.templatesLoading && !store.templates.length" />
         <template v-else>
             <section class="su-section import-templates__section">
                 <header class="su-section__head">

@@ -136,7 +136,7 @@ test.describe('Connexion', () => {
         await page.goto('/auth/register');
         await expect(page).toHaveURL(/\/auth$/);
         await expect(authPanel(page).getByRole('heading', { name: REGISTER_TITLE })).toBeVisible();
-        await expect(authPanel(page).getByRole('button', { name: 'Inscription' })).toHaveAttribute('aria-selected', 'true');
+        await expect(authPanel(page).getByRole('button', { name: 'Inscription' })).toHaveAttribute('aria-pressed', 'true');
     });
 
     test('connexion : erreurs de saisie', async ({ page }) => {

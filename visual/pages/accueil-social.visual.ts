@@ -44,21 +44,10 @@ async function openThread(page: Page, path: string, text: string): Promise<void>
     await openDemo(page, path, page.getByText(text));
 }
 
-/**
- * Ramène à gauche tout ce qui a défilé horizontalement. Page Foyer à 320 px : le contenu déborde à droite (bug
- * signalé) et un clic sur un bouton hors écran décale la page. Sans effet quand rien n'a défilé.
- */
-async function resetScrollX(page: Page): Promise<void> {
-    await page.evaluate(() => {
-        for (const el of Array.from(document.querySelectorAll('*'))) if (el.scrollLeft !== 0) el.scrollLeft = 0;
-    });
-}
-
 /** Amène un élément en haut de son conteneur qui défile (section d'une longue page), une fois la page posée. */
 async function scrollToTop(page: Page, locator: Locator): Promise<void> {
     await settle(page);
     await locator.evaluate((el) => el.scrollIntoView({ block: 'start' }));
-    await resetScrollX(page);
 }
 
 /**
@@ -71,14 +60,13 @@ async function scrollToStart(page: Page, locator: Locator): Promise<void> {
         for (let node = el.parentElement; node; node = node.parentElement) node.scrollTop = 0;
         if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
     });
-    await resetScrollX(page);
 }
 
-/** Onglet de la page Amis (`?tab=`), sélectionné quand il porte aria-current. */
+/** Onglet de la page Amis (`?tab=`). */
 async function friendsTab(page: Page, name: RegExp): Promise<void> {
-    const tab = page.getByRole('navigation', { name: 'Amis' }).getByRole('button', { name });
+    const tab = page.getByRole('tablist', { name: 'Amis' }).getByRole('tab', { name });
     await tab.click();
-    await expect(tab).toHaveAttribute('aria-current', /.+/);
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
     await imagesLoaded(page);
 }
 
@@ -287,7 +275,7 @@ test.describe('Accueil — réseau', () => {
         // option « aucune » puis grandit quand la recherche répond : selon que le menu est placé avant ou après cette
         // arrivée, il se retrouve au-dessus ou en dessous du bouton (mesuré le 2026-12-16 au second rejeu, 5 workers).
         // Premier passage pour charger la liste, puis réouverture : le menu s'ouvre d'emblée à sa taille finale.
-        const bank = main.getByRole('button', { name: 'Banque', exact: true });
+        const bank = main.getByRole('button', { name: /^Banque, / });
         const banks = page.getByRole('listbox', { name: 'Banque', exact: true });
         await bank.click();
         await expect(banks.getByRole('option').nth(1)).toBeVisible();
@@ -367,13 +355,11 @@ test.describe('Accueil — réseau', () => {
         const leave = main.getByRole('button', { name: 'Quitter le foyer' });
         await expect(leave).toBeVisible();
         await expect(main.getByRole('button', { name: 'Dissoudre le foyer' })).toBeHidden();
-        await resetScrollX(page);
         await snapScrolled(page, 'foyer--admin');
 
         await leave.click();
         const confirm = page.getByRole('dialog', { name: 'Quitter le foyer ?' });
         await expect(confirm).toBeVisible();
-        await resetScrollX(page);
         await snap(page, 'foyer--admin--confirmation-quitter');
         await confirm.getByRole('button', { name: 'Annuler' }).click();
         await expect(confirm).toBeHidden();

@@ -244,7 +244,8 @@ function onActivate(event: MouseEvent) {
     }
 }
 
-@media (max-width: 959.98px) {
+/* liste étroite (tablette, menu latéral ouvert) : fréquence et prochaine échéance passent sous le nom */
+@container recurring (max-width: 767.98px) {
     .recurring-row {
         grid-template-columns: 36px minmax(0, 1fr) 120px 84px;
         grid-template-areas:

@@ -6,23 +6,21 @@ import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import { ColorPickerIcon, XIcon } from 'vue-tabler-icons';
 import { useAppColorPicker } from '@/components/shared/color-picker/useAppColorPicker';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import { useUiText } from '@/components/shared/locale-provider/useUiText';
 
 const props = withDefaults(
     defineProps<{
         modelValue?: string | null;
         colors?: readonly string[];
-        label?: string;
+        label: string;
         clearLabel?: string;
-        doneLabel?: string;
         disabled?: boolean;
         hideLabel?: boolean;
     }>(),
     {
         modelValue: null,
         colors: () => [],
-        label: 'Couleur',
-        clearLabel: 'Aucune couleur',
-        doneLabel: 'Terminé',
+        clearLabel: undefined,
         disabled: false,
         hideLabel: false
     }
@@ -31,6 +29,8 @@ const props = withDefaults(
 const emit = defineEmits<{
     'update:modelValue': [value: string | null];
 }>();
+
+const uiText = useUiText();
 
 const {
     hue,
@@ -96,6 +96,7 @@ const {
                     content-class="app-color-picker__menu"
                 >
                     <template #activator="{ props: menuProps }">
+                        <!-- `mousedown.stop` : sinon le champ prend le focus à la place du bouton. -->
                         <button
                             type="button"
                             class="app-color-picker__icon-btn"
@@ -104,6 +105,7 @@ const {
                             :aria-label="label"
                             :aria-expanded="isOpen"
                             v-bind="menuProps"
+                            @mousedown.stop
                         >
                             <ColorPickerIcon :size="20" />
                         </button>
@@ -112,7 +114,7 @@ const {
                     <div class="app-color-picker__panel" role="dialog" :aria-label="label">
                         <header class="app-color-picker__header">
                             <span class="app-color-picker__title">{{ label }}</span>
-                            <button type="button" class="app-color-picker__close" aria-label="Fermer" @click="isOpen = false">
+                            <button type="button" class="app-color-picker__close" :aria-label="uiText('$ui.close')" @click="isOpen = false">
                                 <XIcon :size="18" />
                             </button>
                         </header>
@@ -142,7 +144,7 @@ const {
                             class="app-color-picker__hue"
                             role="slider"
                             tabindex="0"
-                            aria-label="Teinte"
+                            :aria-label="uiText('$ui.colorPicker.hue')"
                             :aria-valuenow="Math.round(hue)"
                             aria-valuemin="0"
                             aria-valuemax="360"
@@ -168,13 +170,13 @@ const {
                                     spellcheck="false"
                                     maxlength="8"
                                     placeholder="RRGGBB"
-                                    aria-label="Code hexadécimal"
+                                    :aria-label="uiText('$ui.colorPicker.hex')"
                                     @input="onHexInput(($event.target as HTMLInputElement).value)"
                                     @blur="onHexBlur"
                                 />
                             </div>
                             <button type="button" class="app-color-picker__clear" @click="clearColor">
-                                {{ clearLabel }}
+                                {{ clearLabel ?? uiText('$ui.colorPicker.clear') }}
                             </button>
                         </div>
 
@@ -193,7 +195,7 @@ const {
 
                         <footer class="app-color-picker__footer">
                             <button type="button" class="app-color-picker__done" @click="isOpen = false">
-                                {{ doneLabel }}
+                                {{ uiText('$ui.colorPicker.done') }}
                             </button>
                         </footer>
                     </div>

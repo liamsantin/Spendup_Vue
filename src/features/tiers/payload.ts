@@ -1,5 +1,6 @@
 import { formatIban, isValidIban, normalizeIban } from '@/features/ocr/parse/iban';
 import { isValidBic, isValidIid, normalizeBic, normalizeIid } from '@/features/banks/format';
+import { isCipher } from '@/features/vault/crypto';
 import {
     emptyToNull,
     hasDuplicateRoles,
@@ -78,6 +79,18 @@ export type TierBankFormFields = {
     iid: string;
 };
 
+/** Champs qu’un Coffre peut chiffrer (`vault-fields.ts`), nommés comme les erreurs du formulaire. */
+export type TierVaultField =
+    | 'email'
+    | 'phone'
+    | 'website'
+    | 'iban'
+    | 'notes'
+    | 'person.firstName'
+    | 'person.lastName'
+    | 'company.vatNumber'
+    | 'company.companyRegistrationNumber';
+
 /** Champs UI : un seul formulaire de volet, commuté par `nature`. Les volets non concernés sont ignorés à l’envoi. */
 export type TierFormFields = {
     name: string;
@@ -93,6 +106,11 @@ export type TierFormFields = {
     organization: { officialName: string; organizationType: string };
     donationEligible: boolean;
     bank: TierBankFormFields;
+    /**
+     * Valeurs chiffrées que cet appareil ne sait pas lire : leur champ est montré vide, et elles repartent telles quelles
+     * tant que rien n’est écrit à leur place.
+     */
+    unreadable: Partial<Record<TierVaultField, string>>;
 };
 
 export type BuildTierPayloadOk<T> = { ok: true; payload: T };
@@ -117,7 +135,8 @@ export function emptyTierFormFields(nature: TierNature = 'company'): TierFormFie
         company: { legalName: '', vatNumber: '', companyRegistrationNumber: '' },
         organization: { officialName: '', organizationType: '' },
         donationEligible: false,
-        bank: emptyTierBankFormFields()
+        bank: emptyTierBankFormFields(),
+        unreadable: {}
     };
 }
 
@@ -139,31 +158,39 @@ function tierBankToFormFields(tier: Tier): TierBankFormFields {
 }
 
 export function tierToFormFields(tier: Tier): TierFormFields {
+    const unreadable: TierFormFields['unreadable'] = {};
+    const read = (field: TierVaultField, value: string | null | undefined): string => {
+        if (!isCipher(value)) return value ?? '';
+        unreadable[field] = value;
+        return '';
+    };
+    const iban = read('iban', tier.iban);
     return {
         name: tier.name,
         nature: tier.nature,
-        email: tier.email ?? '',
-        phone: tier.phone ?? '',
-        website: tier.website ?? '',
-        iban: tier.iban ? formatIban(tier.iban) : '',
-        notes: tier.notes ?? '',
+        email: read('email', tier.email),
+        phone: read('phone', tier.phone),
+        website: read('website', tier.website),
+        iban: iban ? formatIban(iban) : '',
+        notes: read('notes', tier.notes),
         roles: normalizeRoles(tier.roles),
         person: {
-            firstName: tier.person?.firstName ?? '',
-            lastName: tier.person?.lastName ?? '',
+            firstName: read('person.firstName', tier.person?.firstName),
+            lastName: read('person.lastName', tier.person?.lastName),
             birthDate: tier.person?.birthDate ?? null
         },
         company: {
             legalName: tier.company?.legalName ?? '',
-            vatNumber: tier.company?.vatNumber ?? '',
-            companyRegistrationNumber: tier.company?.companyRegistrationNumber ?? ''
+            vatNumber: read('company.vatNumber', tier.company?.vatNumber),
+            companyRegistrationNumber: read('company.companyRegistrationNumber', tier.company?.companyRegistrationNumber)
         },
         organization: {
             officialName: tier.organization?.officialName ?? '',
             organizationType: tier.organization?.organizationType ?? ''
         },
         donationEligible: tier.donationEligible === true,
-        bank: tierBankToFormFields(tier)
+        bank: tierBankToFormFields(tier),
+        unreadable
     };
 }
 
@@ -175,6 +202,11 @@ type PanelResult =
           company: TierCompanyPayload | null;
           organization: TierOrganizationPayload | null;
       };
+
+/** Rien d’écrit dans le champ : la valeur chiffrée illisible, s’il y en a une, repart telle quelle. */
+function typedOrKept(fields: TierFormFields, field: TierVaultField, typed: string | null): string | null {
+    return typed ?? fields.unreadable[field] ?? null;
+}
 
 function buildPanel(fields: TierFormFields, now?: Date): PanelResult {
     switch (fields.nature) {
@@ -188,7 +220,16 @@ function buildPanel(fields: TierFormFields, now?: Date): PanelResult {
                 if (!isValidYmd(birthDate)) return fail('personBirthDateInvalid', 'person.birthDate');
                 if (isDateInFutureUtc(birthDate, now)) return fail('personBirthDateFuture', 'person.birthDate');
             }
-            return { ok: true, person: { firstName, lastName, birthDate }, company: null, organization: null };
+            return {
+                ok: true,
+                person: {
+                    firstName: typedOrKept(fields, 'person.firstName', firstName),
+                    lastName: typedOrKept(fields, 'person.lastName', lastName),
+                    birthDate
+                },
+                company: null,
+                organization: null
+            };
         }
         case 'company': {
             const legalName = emptyToNull(fields.company.legalName);
@@ -199,7 +240,16 @@ function buildPanel(fields: TierFormFields, now?: Date): PanelResult {
             if (companyRegistrationNumber && companyRegistrationNumber.length > TIER_COMPANY_IDENTIFIER_MAX) {
                 return fail('companyRegistrationNumberTooLong', 'company.companyRegistrationNumber');
             }
-            return { ok: true, person: null, company: { legalName, vatNumber, companyRegistrationNumber }, organization: null };
+            return {
+                ok: true,
+                person: null,
+                company: {
+                    legalName,
+                    vatNumber: typedOrKept(fields, 'company.vatNumber', vatNumber),
+                    companyRegistrationNumber: typedOrKept(fields, 'company.companyRegistrationNumber', companyRegistrationNumber)
+                },
+                organization: null
+            };
         }
         case 'organization': {
             const officialName = emptyToNull(fields.organization.officialName);
@@ -295,11 +345,11 @@ export function buildTierPayload(fields: TierFormFields, context: TierPayloadCon
         payload: {
             name,
             nature: fields.nature,
-            email,
-            phone,
-            website,
-            iban,
-            notes,
+            email: typedOrKept(fields, 'email', email),
+            phone: typedOrKept(fields, 'phone', phone),
+            website: typedOrKept(fields, 'website', website),
+            iban: typedOrKept(fields, 'iban', iban),
+            notes: typedOrKept(fields, 'notes', notes),
             roles,
             person: panel.person,
             company: panel.company,
@@ -338,13 +388,14 @@ function isTierBankDirty(tier: Tier, bank: TierBankFormFields | undefined): bool
 }
 
 export function isTierFormDirty(tier: Tier, fields: TierFormFields): boolean {
+    const sent = (field: TierVaultField, typed: string) => typedOrKept(fields, field, emptyToNull(typed));
     if (normalizeName(fields.name) !== normalizeName(tier.name)) return true;
     if (fields.nature !== tier.nature) return true;
-    if (normalizeEmail(fields.email) !== normalizeEmail(tier.email)) return true;
-    if (!sameNullable(fields.phone, tier.phone)) return true;
-    if (!sameNullable(fields.website, tier.website)) return true;
-    if ((emptyToNull(fields.iban) ? normalizeIban(fields.iban) : null) !== (tier.iban ?? null)) return true;
-    if (!sameNullable(fields.notes, tier.notes)) return true;
+    if (normalizeEmail(sent('email', fields.email)) !== normalizeEmail(tier.email)) return true;
+    if (!sameNullable(sent('phone', fields.phone), tier.phone)) return true;
+    if (!sameNullable(sent('website', fields.website), tier.website)) return true;
+    if (sent('iban', normalizeIban(fields.iban)) !== (tier.iban ?? null)) return true;
+    if (!sameNullable(sent('notes', fields.notes), tier.notes)) return true;
     const formRoles = normalizeRoles(fields.roles);
     const tierRoles = normalizeRoles(tier.roles);
     if (formRoles.length !== tierRoles.length || formRoles.some((role, i) => role !== tierRoles[i])) return true;
@@ -353,15 +404,18 @@ export function isTierFormDirty(tier: Tier, fields: TierFormFields): boolean {
     switch (fields.nature) {
         case 'person':
             return (
-                !sameNullable(fields.person.firstName, tier.person?.firstName) ||
-                !sameNullable(fields.person.lastName, tier.person?.lastName) ||
+                !sameNullable(sent('person.firstName', fields.person.firstName), tier.person?.firstName) ||
+                !sameNullable(sent('person.lastName', fields.person.lastName), tier.person?.lastName) ||
                 !sameNullable(fields.person.birthDate, tier.person?.birthDate)
             );
         case 'company':
             return (
                 !sameNullable(fields.company.legalName, tier.company?.legalName) ||
-                !sameNullable(fields.company.vatNumber, tier.company?.vatNumber) ||
-                !sameNullable(fields.company.companyRegistrationNumber, tier.company?.companyRegistrationNumber)
+                !sameNullable(sent('company.vatNumber', fields.company.vatNumber), tier.company?.vatNumber) ||
+                !sameNullable(
+                    sent('company.companyRegistrationNumber', fields.company.companyRegistrationNumber),
+                    tier.company?.companyRegistrationNumber
+                )
             );
         case 'organization':
             return (

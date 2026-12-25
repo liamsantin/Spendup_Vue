@@ -543,10 +543,6 @@ const INFOMANIAK_URL = 'https://www.infomaniak.com/fr';
             <AppChip class="app-base-tabs__chip" color="primary" size="x-small" variant="flat">12</AppChip>
         </div>
     </BenchCase>
-    <!-- TaxHelpTip : texte d'aide d'une case (contenu de l'infobulle) -->
-    <BenchCase id="chip--aide-impots">
-        <AppChip class="tax-help__chip" color="primary" variant="flat" label>Montant net du certificat de salaire, chiffre 11.</AppChip>
-    </BenchCase>
     <!-- FriendLiveChips : notification d'un ami (cliquable, fermable, photo), dans une page -->
     <BenchCase id="app-chip--ami" :width="420" :value="{ evenements: journal['app-chip--ami'] }">
         <div class="su-page">

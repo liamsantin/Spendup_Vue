@@ -45,6 +45,7 @@
 }
 
 .cal-list__item {
+    container: cal-item / inline-size;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -112,9 +113,25 @@
     flex: none;
 }
 
-// titre et montant sur la 1re ligne, la méta dessous (toute la largeur) : les titres ne sont plus coupés par le montant
 .cal-list__main {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+// titre et montant sur la 1re ligne, la méta dessous (toute la largeur) : les titres ne sont plus coupés par le montant
+.cal-list__row > .cal-list__main {
     display: contents;
+}
+
+// listes des réglages : le détail sous le nom, et les actions dessous quand la place manque
+.su-settings__fields .cal-list__item {
+    flex-wrap: wrap;
+
+    > .cal-list__main {
+        flex: 1 1 160px;
+    }
 }
 
 .cal-list__sq {
@@ -135,6 +152,18 @@
 .cal-list__meta {
     grid-row: 2;
     grid-column: 2 / -1;
+}
+
+// ligne étroite (agenda sur petit téléphone) : le montant sous le titre, qui garde toute la largeur
+@container cal-item (max-width: 239.98px) {
+    .cal-list__amount {
+        grid-row: 2;
+        grid-column: 2 / -1;
+    }
+
+    .cal-list__meta {
+        grid-row: 3;
+    }
 }
 
 .cal-list__title,
@@ -168,7 +197,7 @@
 }
 
 .cal-list__meta--overdue {
-    color: var(--red, #dc2626);
+    color: var(--danger);
 }
 
 // Statut de règlement d'une échéance (pastilles du mois, puces de la semaine) : payé estompé, en retard en rouge.
@@ -177,6 +206,6 @@
 }
 
 .cal-pay--overdue {
-    --tone-ink: var(--red, #dc2626);
-    color: var(--red, #dc2626);
+    --tone-ink: var(--danger);
+    color: var(--danger);
 }

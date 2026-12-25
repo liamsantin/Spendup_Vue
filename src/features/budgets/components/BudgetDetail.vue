@@ -9,6 +9,7 @@ defineOptions({ name: 'BudgetDetail' });
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import BudgetFormModal from '@/features/budgets/components/modals/BudgetFormModal.vue';
 import {
@@ -221,7 +222,7 @@ defineExpose({ openEdit, reload: loadBudget });
             <button type="button" class="su-link budget-detail__retry" @click="loadBudget">{{ t('common.retry') }}</button>
         </AppAlert>
 
-        <div v-if="!budget && loading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="!budget && loading" />
 
         <template v-else-if="budget">
             <div v-if="tab === 'informations'" class="budget-detail__info">

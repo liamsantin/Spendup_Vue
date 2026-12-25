@@ -3,7 +3,7 @@ import { onMounted, ref, watch } from 'vue';
 import AppHeader from './AppHeader.vue';
 import AppSidebar from './AppSidebar.vue';
 import MobileTabBar from './MobileTabBar.vue';
-import { useIsMobile } from '../composables/useBreakpoint';
+import { OVERLAY_NAV_BREAKPOINT, useIsMobile } from '../composables/useBreakpoint';
 import type { NavItem, NavLeaf } from '../types/navigation';
 
 /**
@@ -32,7 +32,7 @@ withDefaults(
     }
 );
 
-/** Desktop : sidebar déployée (sinon rail d'icônes) ; mobile : volet ouvert. */
+/** Desktop : sidebar déployée (sinon rail d'icônes) ; tablette : déployée par-dessus la page ; mobile : volet ouvert. */
 const open = defineModel<boolean>('open', { default: false });
 const openId = defineModel<string | null>('openId', { default: null });
 const activeId = defineModel<string | null>('activeId', { default: null });
@@ -46,10 +46,10 @@ const emit = defineEmits<{
 }>();
 
 /* ── repli desktop mémorisé ──────────────────────────────
- * Le même booléen sert de volet sur mobile (fermé au chargement) et de repli sur
+ * Le même booléen sert de volet sur mobile et tablette (fermé au chargement) et de repli sur
  * desktop (déployé par défaut, puis selon le dernier choix de l'utilisateur). */
 const STORAGE_KEY = 'spendup_shell_sidebar';
-const isMobile = useIsMobile();
+const isOverlay = useIsMobile(OVERLAY_NAV_BREAKPOINT);
 /** Les transitions ne démarrent qu'après le premier rendu, pour ne pas animer l'état initial. */
 const ready = ref(false);
 
@@ -71,19 +71,19 @@ function storeOpen(value: boolean) {
 }
 
 onMounted(() => {
-    if (!isMobile.value) open.value = readStoredOpen();
+    if (!isOverlay.value) open.value = readStoredOpen();
     requestAnimationFrame(() => {
         ready.value = true;
     });
 });
 
 watch(open, (value) => {
-    if (!isMobile.value) storeOpen(value);
+    if (!isOverlay.value) storeOpen(value);
 });
 
 /* au passage d'un point de rupture à l'autre, le booléen change de sens */
-watch(isMobile, (mobile) => {
-    open.value = mobile ? false : readStoredOpen();
+watch(isOverlay, (overlay) => {
+    open.value = overlay ? false : readStoredOpen();
 });
 </script>
 
@@ -207,6 +207,19 @@ watch(isMobile, (mobile) => {
     .shell__content > :deep(.page-content) {
         --content-pad-x: 32px;
         --content-pad-y: 24px;
+    }
+}
+
+/* tablette : la page garde la place laissée par le rail, le menu déployé passe par-dessus */
+@media (min-width: 768px) and (max-width: 959px) {
+    .shell {
+        grid-template-columns: var(--sidebar-collapsed-w) minmax(0, 1fr);
+    }
+    .shell__aside {
+        width: var(--sidebar-w);
+    }
+    .shell.is-ready .shell__aside {
+        transition: width var(--dur-expand) var(--ease);
     }
 }
 

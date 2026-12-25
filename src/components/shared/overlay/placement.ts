@@ -129,6 +129,18 @@ function getIntrinsicSize(el: HTMLElement, isRtl: boolean): Box {
     return contentBox;
 }
 
+/**
+ * Hauteur que demande le contenu, sans la limite posée par le calcul précédent : des options arrivées après l'ouverture
+ * peuvent demander à être placées de l'autre côté.
+ */
+function getGrownSize(el: HTMLElement, isRtl: boolean, maxHeight: number | string | undefined): Box {
+    const limited = el.style.maxHeight;
+    el.style.maxHeight = convertToUnit(maxHeight) ?? '';
+    const box = getIntrinsicSize(el, isRtl);
+    el.style.maxHeight = limited;
+    return box;
+}
+
 /** Partie visible commune à tous les parents qui défilent. */
 function getViewport(scrollParents: HTMLElement[]): Box {
     return scrollParents.map(getElementBox).reduce((box, scrollBox) => {
@@ -168,11 +180,12 @@ function connectLocation(data: LocationData, props: LocationProps, contentStyles
     });
 
     let observe = false;
+    /** Contenu redimensionné pendant un calcul (options arrivées aussitôt) : signalé une seule fois, donc repris juste après. */
+    let missed = false;
     let lastFrame = -1;
     /** Quatre derniers retournements, pour repérer une boucle de redimensionnement. */
     let flips: { x: boolean; y: boolean }[] = [];
-    const observer = new ResizeObserver(() => {
-        if (!observe) return;
+    const onResize = (isContentResized: boolean): void => {
         requestAnimationFrame((newTime) => {
             if (newTime !== lastFrame) flips = [];
             requestAnimationFrame((newNewTime) => {
@@ -180,8 +193,13 @@ function connectLocation(data: LocationData, props: LocationProps, contentStyles
             });
         });
         if (flips.length === 4 && deepEqual(flips[3], flips[1]) && !deepEqual(flips[3], flips[2])) return;
-        const result = updateLocation();
+        const result = updateLocation(isContentResized);
         if (result) flips = [...flips, result.flipped].slice(-4);
+    };
+    const observer = new ResizeObserver((entries) => {
+        const isContentResized = entries.some(({ target }) => target === data.contentEl.value);
+        if (observe) onResize(isContentResized);
+        else missed ||= isContentResized;
     });
     let targetBox = new Box({ x: 0, y: 0, width: 0, height: 0 });
     watch(
@@ -204,18 +222,28 @@ function connectLocation(data: LocationData, props: LocationProps, contentStyles
         },
         { immediate: true }
     );
-    onScopeDispose(() => observer.disconnect());
+    onScopeDispose(() => {
+        observer.disconnect();
+        missed = false;
+    });
 
-    function updateLocation() {
+    function updateLocation(isContentResized = false) {
         observe = false;
-        requestAnimationFrame(() => (observe = true));
+        requestAnimationFrame(() => {
+            observe = true;
+            if (!missed) return;
+            missed = false;
+            onResize(true);
+        });
         const target = data.target.value;
         const contentEl = data.contentEl.value;
         if (!target || !contentEl) return undefined;
         // Élément caché : garder sa dernière position connue.
         if (Array.isArray(target) || target.offsetParent || target.getClientRects().length) targetBox = getTargetBox(target);
 
-        const contentBox = getIntrinsicSize(contentEl, data.isRtl.value);
+        const contentBox = isContentResized
+            ? getGrownSize(contentEl, data.isRtl.value, props.maxHeight)
+            : getIntrinsicSize(contentEl, data.isRtl.value);
         const scrollParents = getScrollParents(contentEl);
         const margin = Number(props.viewportMargin);
         if (!scrollParents.length) {
@@ -238,6 +266,9 @@ function connectLocation(data: LocationData, props: LocationProps, contentStyles
             viewport.width -= margin * 2;
             viewport.height -= margin * 2;
         }
+        // Contenu plus grand que l'écran : il y sera réduit (`maxWidth`, `maxHeight` ci-dessous), sa position se calcule sur cette taille.
+        contentBox.width = Math.min(contentBox.width, viewport.width);
+        contentBox.height = Math.min(contentBox.height, viewport.height);
         const [minWidth, minHeight, maxWidth, maxHeight] = [limit('minWidth'), limit('minHeight'), limit('maxWidth'), limit('maxHeight')];
 
         function checkOverflow({ anchor, origin }: Placement) {
@@ -334,5 +365,5 @@ function connectLocation(data: LocationData, props: LocationProps, contentStyles
         });
     });
 
-    return updateLocation;
+    return () => void updateLocation();
 }

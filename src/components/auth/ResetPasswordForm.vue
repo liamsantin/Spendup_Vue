@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Réinitialisation du mot de passe par jeton e-mail. Si le compte a un Coffre, les paramètres sont lus
+ * Réinitialisation du mot de passe par le jeton reçu par e-mail : celui du lien, ou collé à la main. Si le compte a un Coffre, les paramètres sont lus
  * avec le jeton (`POST /api/auth/reset-password/vault`, jeton dans le corps) : le code de récupération déballe la DEK et la
  * ré-emballe avec le nouveau mot de passe (`vaultWrap`). Sans code, l’utilisateur confirme explicitement
  * que les champs du Coffre seront perdus avant l’envoi sans `vaultWrap`.
@@ -18,7 +18,7 @@ import AuthPasswordField from '@/components/auth/AuthPasswordField.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 
 const props = defineProps<{
-    /** Jeton du lien reçu par e-mail. Absent : le jeton se colle à la main. */
+    /** Jeton du lien reçu par e-mail. Absent : il se colle à la main (« code » dans l’e-mail et à l’écran). */
     linkToken?: string | null;
 }>();
 
@@ -67,6 +67,7 @@ async function loadVaultParams(current: string) {
     const trimmed = current.trim();
     if (!trimmed) {
         vaultParams.value = null;
+        vaultParamsLoading.value = false;
         return;
     }
     vaultParamsLoading.value = true;
@@ -95,6 +96,8 @@ watch(
             void loadVaultParams(value);
             return;
         }
+        // envoi bloqué dès la saisie : il faut savoir si le compte a un Coffre
+        vaultParamsLoading.value = true;
         vaultParamsTimer = setTimeout(() => {
             vaultParamsTimer = null;
             void loadVaultParams(value);
@@ -152,7 +155,14 @@ async function submit() {
             <AppAlert type="info" class="mb-4">{{ t('auth.resetPassword.manualTokenHint') }}</AppAlert>
             <div class="auth-field">
                 <label :for="`${fieldId}-token`" class="auth-field__label">{{ t('auth.resetPassword.token') }}</label>
-                <AppTextField :id="`${fieldId}-token`" v-model="token" :rules="tokenRules" hide-details="auto" autocomplete="off" />
+                <AppTextField
+                    :id="`${fieldId}-token`"
+                    v-model="token"
+                    :rules="tokenRules"
+                    hide-details="auto"
+                    autocomplete="off"
+                    autofocus
+                />
             </div>
         </template>
 
@@ -199,7 +209,7 @@ async function submit() {
         <button
             type="button"
             class="su-btn su-btn--ink auth-submit"
-            :disabled="loading || vaultParamsLoading || (mustAcceptLoss && !acceptLoss)"
+            :disabled="loading || vaultParamsLoading || !token.trim() || (mustAcceptLoss && !acceptLoss)"
             @click="submit"
         >
             <span v-if="loading" class="su-spin" aria-hidden="true" />

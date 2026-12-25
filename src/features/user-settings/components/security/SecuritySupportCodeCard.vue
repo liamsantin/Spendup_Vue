@@ -5,6 +5,7 @@
  */
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { useSupportCode } from '@/features/user-settings/composables/useSupportCode';
 import { vAnnounce } from '@/app/a11y/announcer';
 
@@ -27,9 +28,7 @@ const supportCode = useSupportCode();
             <!-- État = petit carré (bleu actif, gris sinon) + texte ; action principale à droite. -->
             <div class="is-full security-support-code__row">
                 <div class="security-support-code__text">
-                    <div v-if="supportCode.statusLoading" class="su-loading security-support-code__loading">
-                        <span class="su-spin" />
-                    </div>
+                    <AppLoading v-if="supportCode.statusLoading" class="security-support-code__loading" />
                     <span
                         v-else-if="supportCode.status"
                         class="su-chip security-support-code__status"

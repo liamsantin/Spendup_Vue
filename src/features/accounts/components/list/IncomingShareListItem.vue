@@ -118,7 +118,16 @@ async function onRefuse() {
     gap: 8px;
 }
 
+/* téléphone : les boutons passent sous le compte et la personne */
 @media (max-width: 599.98px) {
+    .incoming-share {
+        flex-wrap: wrap;
+    }
+
+    .incoming-share .su-person__meta {
+        flex: 1 1 0;
+    }
+
     .incoming-share__actions {
         width: 100%;
         justify-content: stretch;

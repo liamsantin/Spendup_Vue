@@ -69,6 +69,9 @@ function onDigitUpdate(index: number, raw: string | number | null) {
         .replace(/\D/g, '')
         .slice(-1);
     digits.value[index] = value;
+    // Lettre refusée : le chiffre ne change pas, Vue ne redessine pas le champ.
+    const input = inputRefs.value[index];
+    if (input && input.value !== value) input.value = value;
     const nextCode = digits.value.join('');
     emitCode(nextCode, nextCode.length === 6);
     if (value && index < 5) {

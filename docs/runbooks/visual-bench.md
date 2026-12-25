@@ -112,37 +112,27 @@ npm run test:visual
   n'attend que les animations déjà commencées ; si l'entrée de la modale démarre une image plus tard, le clic part
   pendant le mouvement. Playwright juge alors la cible instable et réessaie en la faisant défiler à chaque essai (bord
   bas, centre, puis haut de son conteneur) : à 320 px, la modale finit défilée de 0 à 125 px selon la charge de la
-  machine (listes des catégories et des budgets, 2026-12-21).
+  machine (listes des catégories et des budgets, 2026-12-21). Même règle avant `revealField` : un défilement calculé
+  pendant l'ouverture dépend de la taille du moment (listes du patrimoine à 320 px, 2026-12-25).
 - Même règle après un changement d'onglet dans une modale : le panneau glisse pendant 300 ms, et une liste ouverte avant
   l'arrêt garde la position du moment (« Correspondance » d'un tiers décalée de 14 px, 2026-12-22 ; même écart avec le
   menu de Vuetify).
 - Clic juste après la fermeture d'une modale : rien à ajouter, le socle attend la fin du voile (`addLocatorHandler` dans
   `visual/support/bench.ts`). Sans cela, Playwright fait défiler la page pour atteindre le bouton (décalage de 16 px à
   768 px, un passage sur trois).
-- Menu dont le contenu se charge après l'ouverture (notifications, listes à options chargées) : un ou deux événements
-  `resize` avant la capture (`menuAtRest` dans `visual/support/bench.ts`, `overlayAtRest` dans les fichiers de pages).
+- Menu dont le contenu se charge après l'ouverture (notifications) : deux événements `resize` avant la capture
+  (`menuAtRest` dans `visual/support/bench.ts`). Depuis le 2026-12-24, l'application replace elle-même un menu qui se
+  remplit : `overlayAtRest`, dans les fichiers de pages, attend seulement que la liste ne bouge plus.
   L'horloge simulée de Playwright remplace aussi `requestAnimationFrame` : le menu peut manquer son dernier replacement et
   rester décalé (notifications à 320 px, 44 px, un passage sur une centaine, 2026-12-22 ; même blocage avec le menu de
   Vuetify, jamais avec l'horloge réelle).
-- Sur le PC de 16 Go, `boutons.visual.ts:140` et `:152` échouent à chaque passage, sans régression : la pastille de la
-  cloche demande `Roboto, sans-serif`, et la police de repli diffère de celle du PC de 32 Go, où les images ont été prises.
-- Menu des banques du foyer (`foyer--creer-en-commun--banque`) à 1280 px : les images d'avant le 2026-12-23 le montrent
-  avant son dernier replacement (777 px du bord au lieu de 750). Refaites ce jour-là sur le PC de 16 Go, avec `menuAtRest`.
-  Sur un PC qui a encore les anciennes, le test échoue à chaque passage : supprimer ces deux images (projets
-  `pages-w1280-light` et `pages-w1280-dark`), puis lancer « foyer : listes de la page » avec `--update-snapshots=missing`.
-- Bugs corrigés le 2026-12-23 (tiers, banques, événement du calendrier, lien de réinitialisation) : images refaites ce
-  jour-là sur le PC de 16 Go. Sur un PC qui a encore les anciennes, supprimer dans tous les projets
-  `tiers--modale-creation`, `tiers--modale-modification`, `banques--creation--erreurs`, `banques--modification`,
-  `calendrier--evenement` (avec `--defile-*`, `--confirmation-suppression`, `--objectif`, `--role`, `--sondage`,
-  `--sondage--modification`) et `reinitialisation--lien-avec-jeton`, puis relancer `gestion-tiers`, `finances` et
-  `accueil` avec `--update-snapshots=missing`.
-- Modales à onglets sous 960 px : l'onglet défile depuis le 2026-12-23. La suite de chaque onglet est une image de plus
-  (`--defile-1`…), à créer avec la même option. Dix images déjà là ont changé de position ou de lissage, à supprimer
-  avant : à 320 px `moyens-de-paiement--creation--calendrier`, `recurrences--creation--facture-unique`,
-  `recurrences--creation--pause-et-tarif`, `transactions--creation--actif`, `transactions--creation--date-de-valeur`,
-  `transactions--modification--nature-fiscale`, `transactions--modification--ventilation` et
-  `transactions--modification--ventilation--erreur` ; à 320 et 768 px `immobilier--modale-modification`
-  (`patrimoine-immobilier`).
+- Les images sont propres à chaque PC : la pastille de la cloche (`boutons.visual.ts`) demande `Roboto, sans-serif`, et la
+  police de repli change d'un PC à l'autre. Les prendre sur place, ne jamais les copier.
+- Toutes les images ont été reprises le 2026-12-25 sur le PC de 16 Go, une fois la liste des bugs vidée
+  (`Spendup_Api/Conception/Interface/bugs-application.md`) et l'adresse postale retirée des pages légales : presque toutes
+  ont changé (menu en icônes à 768 px, bandeau de la démo à 320 px, champs, menus, bleu des textes). Sur un PC qui a encore
+  les anciennes, ne pas trier : supprimer `visual/__reference__/win32/**/*.png` et tout reprendre depuis le commit de ce lot
+  avec `--update-snapshots=missing`.
 - Après une liste refermée (Échap), attendre la fin de son effacement (`settle`) avant de cliquer ailleurs. Au banc
   complet du 2026-12-21, à 320 px, la liste en cours d'effacement recouvrait le bouton « Débit / crédit » des imports au
   point du clic, et le clic est resté sans effet (cause exacte non établie) ; `snapComboboxes` finit désormais par
@@ -191,9 +181,9 @@ test('comptes', async ({ page }) => {
 - `visual/components/<famille>.visual.ts` : `sweepSection(page, '<Famille>Bench')` (cas en BLUE / DARK_BLUE, styles calculés,
   section dans les 12 thèmes et en allemand), puis états forcés (`forceState` : survol, focus clavier, appui) et états
   ouverts (`snap` de la page : les surcouches sont hors de la scène).
-- `visual/behavior/<famille>.spec.ts` : caractérisation du comportement actuel (clavier, clic à côté, Échap, focus piégé
-  et rendu, retour arrière, `v-model` et événements lus dans `benchOutput`). Le test décrit ce qui se passe aujourd'hui,
-  même si c'est étrange ; l'écart est signalé, pas corrigé.
+- `visual/behavior/<famille>.spec.ts` : comportement au clavier et à la souris (clic à côté, Échap, focus piégé et rendu,
+  retour arrière, `v-model` et événements lus dans `benchOutput`). Le test dit ce qui est voulu. Un défaut trouvé en
+  l'écrivant va dans `Spendup_Api/Conception/Interface/bugs-application.md`, puis se corrige avec son test.
 
 ## Quand une comparaison échoue
 

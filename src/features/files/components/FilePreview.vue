@@ -2,6 +2,7 @@
 import { computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import PdfViewer from '@/features/files/components/PdfViewer.vue';
 import { useFileContentUrl } from '@/features/files/composables/useFileContentUrl';
 import { isImageKind, kindOfMime } from '@/features/files/kinds';
@@ -57,9 +58,7 @@ defineExpose({ download });
             {{ error }}
         </AppAlert>
 
-        <div v-if="loading" class="file-reader__state">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="loading" class="file-reader__state" bare />
         <div v-else-if="blob && isImage && objectUrl" class="file-reader__image">
             <img :src="objectUrl" :alt="title" />
         </div>

@@ -50,6 +50,7 @@ export default defineComponent({
                     type: 'checkbox',
                     falseIcon: falseIcon.value,
                     trueIcon: trueIcon.value,
+                    indeterminate: indeterminate.value,
                     'aria-checked': indeterminate.value ? 'mixed' : undefined
                 } as Record<string, unknown>),
                 slots

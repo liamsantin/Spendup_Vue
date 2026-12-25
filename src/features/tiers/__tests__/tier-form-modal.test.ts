@@ -86,6 +86,24 @@ describe('modale d’un tiers', () => {
         expect(api.update).toHaveBeenCalledExactlyOnceWith(publicId, { ...kept, phone: '+41 21 555 10 21' });
     });
 
+    it('un champ chiffré illisible est montré vide, avec sa raison, et sa valeur est gardée', async () => {
+        const locked = { ...association, email: 'enc:v1:EmailChiffre', iban: 'enc:v1:IbanChiffre' };
+        const wrapper = mountModal({ tier: locked });
+        await open(wrapper);
+        expect(['email', 'iban'].map((id) => value(wrapper, id))).toEqual(['', '']);
+        expect(wrapper.get('#tier-form-email').attributes('placeholder')).toBe('Illisible');
+        expect(wrapper.html()).not.toContain('enc:v1:');
+        expect(wrapper.text().split('Chiffré et illisible sur cet appareil.')).toHaveLength(3);
+        expect(saveButton(wrapper).attributes('disabled')).toBeDefined();
+
+        await wrapper.get('#tier-form-phone').setValue('+41 21 555 10 21');
+        await save(wrapper);
+        expect(api.update).toHaveBeenLastCalledWith(
+            association.publicId,
+            expect.objectContaining({ email: 'enc:v1:EmailChiffre', iban: 'enc:v1:IbanChiffre', phone: '+41 21 555 10 21' })
+        );
+    });
+
     it('une création ne reprend rien du tiers créé juste avant', async () => {
         const wrapper = mountModal({ defaultNature: 'company' });
         await open(wrapper);

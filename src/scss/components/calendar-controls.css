@@ -8,6 +8,11 @@
     height: var(--kit-calendar-controls-height, 56px);
     padding: 4px 12px;
 }
+@media (max-width: 351px) {
+    .kit-calendar-controls {
+        padding-inline: 4px;
+    }
+}
 .kit-calendar-controls .app-button {
     text-transform: none;
     font-weight: 400;

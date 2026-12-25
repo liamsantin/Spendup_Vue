@@ -131,7 +131,7 @@ function apply() {
 .tax-salary-read__warnings {
     margin: 0;
     padding-left: 18px;
-    color: var(--warning, #b45309);
+    color: var(--t-amber-ink);
     font-size: 13px;
 }
 </style>

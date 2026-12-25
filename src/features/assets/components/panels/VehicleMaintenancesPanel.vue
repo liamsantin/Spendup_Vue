@@ -10,6 +10,7 @@ import { useI18n } from 'vue-i18n';
 import { PencilIcon, PlusIcon, TrashIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { formatAssetAmount, formatAssetInteger, formatCalendarDate } from '@/features/assets/format';
 import { useAssetsStore } from '@/features/assets/stores/assets-store';
@@ -102,9 +103,7 @@ function nextText(item: VehicleMaintenance): string {
             </button>
         </div>
 
-        <div v-if="store.loadingVehicle && !items.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loadingVehicle && !items.length" />
         <p v-else-if="!items.length" class="asset-maintenances__empty">{{ t('assetsPage.maintenances.empty') }}</p>
         <div v-else class="su-table-wrap">
             <table class="su-table asset-maintenances__table">

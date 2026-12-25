@@ -207,6 +207,7 @@ async function copyLink() {
 <style scoped>
 .family-invite {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
     padding-top: 12px;
 }
@@ -250,6 +251,7 @@ async function copyLink() {
 
 .family-code__main {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     min-width: 0;
     flex: 1 1 260px;

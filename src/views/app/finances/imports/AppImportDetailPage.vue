@@ -6,6 +6,7 @@ import { ArrowLeftIcon, FileImportIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
 import AppTitleTile from '@/components/shared/page-shell/AppTitleTile.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { IMPORTS_PATHS, ImportWorkspace, importDetailPath, isImportLineStatus, useImportsStore } from '@/features/imports';
 import type { ImportLineStatus } from '@/features/imports';
 
@@ -118,9 +119,7 @@ function onDeleted() {
             }}</RouterLink>
         </div>
         <AppAlert v-else-if="loadError && !item" type="error" class="su-alert">{{ loadError }}</AppAlert>
-        <div v-else-if="!item" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-else-if="!item" />
         <ImportWorkspace v-else :item="item" @deleted="onDeleted" @layout="layout = $event" />
     </AppPageShell>
 </template>

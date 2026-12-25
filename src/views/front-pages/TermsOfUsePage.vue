@@ -59,9 +59,9 @@ const showLegalNotice = isLegalNoticePageEnabled();
                         opération bancaire.
                     </p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">
-                        Spend.Up est édité par {{ operator.name }}, à {{ operator.city }} ({{ operator.country }}), ci-après « l’éditeur ».
+                        Spend.Up est édité par {{ operator.name }} ({{ operator.country }}), ci-après « l’éditeur ».
                         <template v-if="showLegalNotice">
-                            Ses coordonnées complètes figurent dans les <RouterLink to="/mentions-legales">Mentions légales</RouterLink>.
+                            Son adresse de contact figure dans les <RouterLink to="/mentions-legales">Mentions légales</RouterLink>.
                         </template>
                         <template v-else
                             >Pour le joindre : <a :href="`mailto:${operator.email}`">{{ operator.email }}</a
@@ -231,9 +231,9 @@ const showLegalNotice = isLegalNoticePageEnabled();
                     <h2 class="text-h5 font-weight-bold textPrimary mb-4">11. Droit applicable et for</h2>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-4">Les présentes conditions sont soumises au droit suisse.</p>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">
-                        Le for est au domicile de l’éditeur, à {{ operator.city }} (canton du Jura). Si vous utilisez Spend.Up à titre
-                        privé, vous pouvez aussi agir devant le tribunal de votre domicile, et les règles impératives de protection des
-                        consommateurs de votre pays de résidence restent réservées.
+                        Le for est au domicile de l’éditeur, dans le canton du Jura. Si vous utilisez Spend.Up à titre privé, vous pouvez
+                        aussi agir devant le tribunal de votre domicile, et les règles impératives de protection des consommateurs de votre
+                        pays de résidence restent réservées.
                     </p>
                 </section>
 

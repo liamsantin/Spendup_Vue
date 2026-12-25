@@ -101,7 +101,7 @@ async function onItemClick(item: AppNotification) {
                 </AppBadge>
             </button>
         </template>
-        <AppSheet rounded="0" width="380" elevation="0" class="su-menu">
+        <AppSheet rounded="0" width="380" max-width="100%" elevation="0" class="su-menu">
             <div class="px-4 pb-3 pt-3">
                 <div class="d-flex align-center justify-space-between">
                     <h6 class="text-h5">{{ t('header.notifications.title') }}</h6>

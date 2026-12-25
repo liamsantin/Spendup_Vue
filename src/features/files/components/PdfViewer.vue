@@ -7,6 +7,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch 
 import { useI18n } from 'vue-i18n';
 import { ArrowAutofitWidthIcon, MinusIcon, PlusIcon } from 'vue-tabler-icons';
 import type { PDFDocumentLoadingTask, PDFDocumentProxy } from 'pdfjs-dist';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 /** pdf.js chargé à la première ouverture : il touche `DOMMatrix` dès l’import, et pèse lourd dans le bundle. */
 let pdfjsReady: Promise<typeof import('pdfjs-dist')> | null = null;
@@ -258,7 +259,7 @@ watch(
 
         <div ref="scroller" class="pdf-viewer__scroller" @scroll.passive="onScroll">
             <p v-if="failed" class="pdf-viewer__state">{{ t('filesPage.preview.unavailable') }}</p>
-            <div v-else-if="!pageCount" class="pdf-viewer__state"><span class="su-spin" /></div>
+            <AppLoading v-else-if="!pageCount" class="pdf-viewer__state" bare />
             <template v-else>
                 <div
                     v-for="(_, index) in ratios"

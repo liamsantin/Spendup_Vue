@@ -220,6 +220,8 @@ export default defineComponent({
                                 h('span', { key: 'loader', class: 'app-button__loader' }, [
                                     slots.loader?.() ??
                                         h(AppProgressCircular, {
+                                            // Le bouton annonce déjà l'attente (`aria-busy`).
+                                            'aria-hidden': 'true',
                                             color: typeof props.loading === 'boolean' ? undefined : props.loading,
                                             indeterminate: true,
                                             width: '2'

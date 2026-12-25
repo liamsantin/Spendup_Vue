@@ -6,6 +6,7 @@
 import { computed, onMounted, onUnmounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import ContractCard from '@/features/contracts/components/list/ContractCard.vue';
 import { isContractOpen, matchesContractSearch } from '@/features/contracts/format';
@@ -67,7 +68,7 @@ onUnmounted(() => document.removeEventListener('visibilitychange', onVisibilityC
 <template>
     <div class="contracts-directory">
         <AppAlert v-if="loadError" type="error" class="su-alert" closable @dismiss="store.clearError()">{{ loadError }}</AppAlert>
-        <div v-if="store.loading && !store.items.length" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="store.loading && !store.items.length" />
         <div v-else-if="!visible.length" class="su-empty">
             <p>{{ emptyCopy }}</p>
         </div>

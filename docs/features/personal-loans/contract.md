@@ -1,7 +1,7 @@
 # Prêts entre personnes — contrat front
 
 > Code : `src/features/personal-loans/`  
-> Statut : active · Relu : 2026-10-27  
+> Statut : active · Relu : 2026-12-24  
 > Voir aussi : `features/liabilities/contract.md` (chemins de la page Dettes), `features/tiers/contract.md`, `architecture/realtime.md`
 
 ## Boundaries
@@ -29,7 +29,7 @@ Auth JWT. JSON camelCase. Enveloppe `{ success, message, result }` sauf DELETE �
 | PUT     | `/api/personal-loans/{publicId}`         | État complet   |
 | DELETE  | `/api/personal-loans/{publicId}`         | Soft-delete    |
 
-Liste : `{ items, totalCount, totalLent, totalBorrowed, currency }` — totaux des prêts **actifs** en devise de base. 404 neutre (`Prêt introuvable.`) → retrait local + invalidation. 400 : `message` tel quel.
+Liste : `{ items, totalCount, totalLent, totalBorrowed, currency, otherCurrenciesCount, converted }` — totaux de tous les prêts **actifs**, quel que soit le filtre, en devise de base. `converted` : cours des autres devises comprises ; `otherCurrenciesCount` : prêts sans cours connu, hors des totaux. Les deux se lisent sous les chiffres (`ConvertedTotalNote`). 404 neutre (`Prêt introuvable.`) → retrait local + invalidation. 400 : `message` tel quel.
 
 ## Objet renvoyé
 

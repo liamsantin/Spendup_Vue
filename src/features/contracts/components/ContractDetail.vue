@@ -6,6 +6,7 @@
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { entityAttachmentSource } from '@/features/attachments/api';
 import EntityAttachmentsPanel from '@/features/attachments/components/EntityAttachmentsPanel.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
@@ -127,7 +128,7 @@ const facts = computed(() => {
             <button type="button" class="su-link contract-detail__retry" @click="load">{{ t('common.retry') }}</button>
         </AppAlert>
 
-        <div v-if="!contract && loading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="!contract && loading" />
 
         <template v-else-if="contract">
             <p v-if="statusLine" class="contract-detail__status" :class="statusLine.tone ? `is-${statusLine.tone}` : null">

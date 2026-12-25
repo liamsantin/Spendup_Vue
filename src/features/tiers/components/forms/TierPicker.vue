@@ -5,7 +5,7 @@
  */
 defineOptions({ name: 'TierPicker', inheritAttrs: false });
 
-import { computed, onUnmounted, ref, watch } from 'vue';
+import { computed, onUnmounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CheckIcon, ChevronDownIcon, PlusIcon, SearchIcon } from 'vue-tabler-icons';
 import { PERFECT_SCROLLBAR_OPTIONS } from '@/utils/helpers/scrollbar-helpers';
@@ -15,6 +15,7 @@ import { TIER_NAME_MAX, TIER_SEARCH_MAX, type Tier } from '@/features/tiers/type
 import TierFormModal from '@/features/tiers/components/modals/TierFormModal.vue';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
+import { onPickerKeydown, usePickerScrollbar } from '@/components/shared/select/pickerMenu';
 
 const SEARCH_DEBOUNCE_MS = 250;
 
@@ -53,9 +54,11 @@ const emit = defineEmits<{
 const { t } = useI18n();
 const store = useTiersStore();
 
+const detailsId = useId();
 const open = ref(false);
 const query = ref('');
 const searching = ref(false);
+const { scrollbar, onOpened } = usePickerScrollbar(open, searching);
 const results = ref<Tier[]>([]);
 const createOpen = ref(false);
 const createName = ref('');
@@ -67,6 +70,8 @@ const selectedTitle = computed(() => {
     if (!props.modelValue) return props.noneLabel ?? t('transactionsPage.form.noTier');
     return selectedTier.value?.name ?? props.fallbackLabel ?? props.modelValue;
 });
+/** Libellé puis valeur : le nom accessible doit contenir le texte affiché (WCAG 2.5.3). */
+const accessibleName = computed(() => (props.label ? `${props.label}, ${selectedTitle.value}` : undefined));
 
 const trimmedQuery = computed(() => query.value.trim());
 const canCreateNamed = computed(() => {
@@ -160,6 +165,7 @@ onUnmounted(() => {
             content-class="app-select-menu"
             :offset="6"
             :disabled="disabled"
+            @after-enter="onOpened"
         >
             <template #activator="{ props: activatorProps }">
                 <button
@@ -168,15 +174,16 @@ onUnmounted(() => {
                     class="tier-picker__control"
                     :class="{ 'tier-picker__control--open': open }"
                     :disabled="disabled"
-                    :aria-label="label"
+                    :aria-label="accessibleName"
                     :aria-invalid="hasError || undefined"
+                    :aria-describedby="showDetails ? detailsId : undefined"
                 >
                     <span class="tier-picker__value" :class="{ 'tier-picker__value--empty': !modelValue }">{{ selectedTitle }}</span>
                     <ChevronDownIcon class="tier-picker__chevron" :size="19" stroke-width="1.6" />
                 </button>
             </template>
 
-            <AppSheet class="app-select-menu__surface tier-picker__menu">
+            <AppSheet class="app-select-menu__surface tier-picker__menu" @keydown="onPickerKeydown">
                 <label class="tier-picker__search">
                     <SearchIcon :size="16" stroke-width="1.8" class="tier-picker__search-icon" />
                     <input
@@ -190,7 +197,7 @@ onUnmounted(() => {
                         @input="onQueryInput(($event.target as HTMLInputElement).value)"
                     />
                 </label>
-                <PerfectScrollbar class="app-select-menu__scroll" :options="PERFECT_SCROLLBAR_OPTIONS">
+                <PerfectScrollbar ref="scrollbar" class="app-select-menu__scroll" :options="PERFECT_SCROLLBAR_OPTIONS">
                     <div class="app-select-menu__options" role="listbox" :aria-label="label">
                         <button
                             type="button"
@@ -241,7 +248,7 @@ onUnmounted(() => {
             </AppSheet>
         </AppMenu>
 
-        <div v-if="showDetails" class="tier-picker__details" :class="{ 'tier-picker__details--error': hasError }">
+        <div v-if="showDetails" :id="detailsId" class="tier-picker__details" :class="{ 'tier-picker__details--error': hasError }">
             {{ messages[0] || hint }}
         </div>
 

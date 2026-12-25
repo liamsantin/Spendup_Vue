@@ -9,6 +9,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useAssetsStore } from '@/features/assets';
 import { assetDetailPath } from '@/features/assets/paths';
@@ -222,9 +223,7 @@ defineExpose({ openEdit, openRemaining, reload: loadLiability });
             <button type="button" class="su-link debt-detail__retry" @click="loadLiability">{{ t('common.retry') }}</button>
         </AppAlert>
 
-        <div v-if="!liability && loading" class="su-loading" :aria-label="t('debtsPage.loading')">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="!liability && loading" :label="t('debtsPage.loading')" />
 
         <template v-else-if="liability">
             <div class="debt-detail__info">

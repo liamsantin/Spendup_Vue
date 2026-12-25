@@ -23,6 +23,7 @@ import type { OperationsFilters, OperationsPage } from '@/features/investments/s
 import { OPERATION_TYPES, type Instrument, type InvestmentOperation } from '@/features/investments/types';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -160,9 +161,7 @@ function amountClass(operation: InvestmentOperation): string {
             </button>
         </div>
 
-        <div v-if="loading && !items.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="loading && !items.length" />
         <div v-else-if="!items.length" class="su-empty">
             <p>{{ hasFilters ? t('investmentsPage.operations.emptyFiltered') : t('investmentsPage.operations.empty') }}</p>
         </div>

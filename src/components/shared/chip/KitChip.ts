@@ -145,6 +145,8 @@ export default defineComponent({
         }
 
         function onKeyDown(e: KeyboardEvent) {
+            // Touche sur la croix : c'est elle qui répond.
+            if (e.target !== e.currentTarget) return;
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 onClick(e);

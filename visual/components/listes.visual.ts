@@ -555,16 +555,12 @@ test.describe('Banc — listes', () => {
         await openForMenus(page);
         const popover = page.locator('.su-search-pop');
 
-        // À l'ouverture, le focus reste sur la loupe : le champ du popover est focalisé pendant que la transition du
-        // menu le masque encore (voir le test de comportement). On tape donc dans le champ après l'avoir touché.
+        // À l'ouverture, le champ du popover prend le focus dès qu'il est visible : on tape tout de suite.
         let stage = await showCase(page, 'app-board-search--telephone');
-        const trigger = stage.getByRole('button', { name: 'Rechercher' });
-        await trigger.click();
-        await expect(popover.getByRole('searchbox')).toBeVisible();
-        await expect(trigger).toBeFocused();
+        await stage.getByRole('button', { name: 'Rechercher' }).click();
+        await expect(popover.getByRole('searchbox')).toBeFocused();
         await rippleDone(page);
         await snap(page, 'app-board-search--telephone--popover');
-        await popover.getByRole('searchbox').click();
         await page.keyboard.type('Swiss');
         await expect(popover.getByRole('button', { name: 'Effacer la recherche' })).toBeVisible();
         await snap(page, 'app-board-search--telephone--popover--saisie');
@@ -574,6 +570,7 @@ test.describe('Banc — listes', () => {
         stage = await showCase(page, 'app-board-search--telephone-valeur');
         await stage.getByRole('button', { name: 'Rechercher' }).click();
         await expect(popover.getByRole('searchbox')).toHaveValue('Swisscom');
+        await expect(popover.getByRole('searchbox')).toBeFocused();
         await snap(page, 'app-board-search--telephone-valeur--popover');
         await closeWithEscape(page, popover);
     });

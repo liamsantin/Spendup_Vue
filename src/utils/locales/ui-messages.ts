@@ -21,6 +21,16 @@ export const UI_MESSAGES: Record<AppLocale, UiMessages> = {
             prependAction: '{0} action avant',
             appendAction: '{0} action après'
         },
+        tabs: {
+            previous: 'Onglets précédents',
+            next: 'Onglets suivants'
+        },
+        colorPicker: {
+            done: 'Terminé',
+            hue: 'Teinte',
+            hex: 'Code hexadécimal',
+            clear: 'Aucune couleur'
+        },
         datePicker: {
             title: 'Sélectionner une date',
             header: 'Entrer une date',
@@ -45,6 +55,16 @@ export const UI_MESSAGES: Record<AppLocale, UiMessages> = {
             clear: 'Clear {0}',
             prependAction: '{0} prepended action',
             appendAction: '{0} appended action'
+        },
+        tabs: {
+            previous: 'Previous tabs',
+            next: 'Next tabs'
+        },
+        colorPicker: {
+            done: 'Done',
+            hue: 'Hue',
+            hex: 'Hex code',
+            clear: 'No colour'
         },
         datePicker: {
             title: 'Select date',
@@ -71,6 +91,16 @@ export const UI_MESSAGES: Record<AppLocale, UiMessages> = {
             prependAction: '{0} vorangestellte Aktion',
             appendAction: '{0} angehängte Aktion'
         },
+        tabs: {
+            previous: 'Vorherige Tabs',
+            next: 'Nächste Tabs'
+        },
+        colorPicker: {
+            done: 'Fertig',
+            hue: 'Farbton',
+            hex: 'Hex-Code',
+            clear: 'Keine Farbe'
+        },
         datePicker: {
             title: 'Datum auswählen',
             header: 'Datum eingeben',
@@ -95,6 +125,16 @@ export const UI_MESSAGES: Record<AppLocale, UiMessages> = {
             clear: 'Cancella {0}',
             prependAction: 'Azione precedente {0}',
             appendAction: 'Azione successiva {0}'
+        },
+        tabs: {
+            previous: 'Schede precedenti',
+            next: 'Schede successive'
+        },
+        colorPicker: {
+            done: 'Fine',
+            hue: 'Tonalità',
+            hex: 'Codice esadecimale',
+            clear: 'Nessun colore'
         },
         datePicker: {
             title: 'Seleziona data',

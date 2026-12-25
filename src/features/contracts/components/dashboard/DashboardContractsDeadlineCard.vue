@@ -56,7 +56,10 @@ onMounted(() => {
     list-style: none;
 }
 
+/* le délai passe sous le nom quand les deux ne tiennent pas sur la ligne */
 .dash-contract {
+    flex-wrap: wrap;
+    gap: 2px 16px;
     padding: 12px 0;
     color: inherit;
     text-decoration: none;

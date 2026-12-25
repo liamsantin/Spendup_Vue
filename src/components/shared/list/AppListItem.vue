@@ -274,7 +274,8 @@ export default defineComponent({
                             dimensionStyles.value,
                             props.style
                         ],
-                        tabindex: props.tabindex ?? (isClickable.value ? (list ? -2 : 0) : undefined),
+                        tabindex: props.tabindex ?? (isClickable.value ? (list ? -2 : 0) : props.disabled ? -1 : undefined),
+                        'aria-disabled': props.disabled || undefined,
                         'aria-selected': ariaSelected.value,
                         role: role.value,
                         onClick,

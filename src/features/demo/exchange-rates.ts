@@ -29,11 +29,21 @@ function lastRateDay(ymd: string): string {
     return date.toISOString().slice(0, 10);
 }
 
-/** Cours d'une devise vers une autre (6 décimales) et son jour ; `null` pour une devise sans cours. */
+/** Cours d'une devise vers une autre (10 décimales) et son jour ; `null` pour une devise sans cours. */
 export function demoRate(currency: string, base: string, date: string): ExchangeRate | null {
     const [source, target] = [perEuro(currency), perEuro(base)];
     if (source == null || target == null) return null;
-    return { currency, rate: Math.round((target / source) * 1_000_000) / 1_000_000, rateDate: lastRateDay(date), source: 'demo' };
+    return { currency, rate: Number((target / source).toFixed(10)), rateDate: lastRateDay(date), source: 'demo' };
+}
+
+/** Total de soldes et cours des autres devises qu'il comprend, comme `ConvertedTotals` de l'API : chacun converti puis additionné. */
+export function demoConvertedTotals<T extends { currency: string }>(rows: readonly T[], base: string, today: string) {
+    const others = [...new Set(rows.map((row) => row.currency))].filter((currency) => currency !== base).sort();
+    return {
+        sum: (part: readonly T[], amountOf: (row: T) => number) =>
+            roundCents(part.reduce((total, row) => total + (demoConvert(amountOf(row), row.currency, base) ?? 0), 0)),
+        converted: others.flatMap((currency) => demoRate(currency, base, today) ?? [])
+    };
 }
 
 /** `GET /api/exchange-rates` */

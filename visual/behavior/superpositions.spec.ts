@@ -167,7 +167,6 @@ test.describe('AppMenu : activateur, ARIA, souris', () => {
         await expect(trigger).toHaveAttribute('aria-expanded', 'false');
         const controls = await trigger.getAttribute('aria-controls');
         expect(controls).toMatch(/^app-menu-/);
-        await expect(trigger).toHaveAttribute('aria-owns', controls ?? '');
         await expect(page.locator(`[id="${controls}"]`)).toHaveCount(0);
 
         // Ouvert : la racine téléportée porte l'id, sans rôle ; refermée, elle est retirée de la page (après la transition).
@@ -183,18 +182,16 @@ test.describe('AppMenu : activateur, ARIA, souris', () => {
         await expect(root).toHaveCount(0);
     });
 
-    test('aria-owns : le menu ouvert est rattaché à son activateur ; un bouton nommé par son texte prend aussi le texte du menu', async ({
+    test('nom accessible du bouton inchangé quand son menu est ouvert (pas d’aria-owns, qui y ajouterait le texte du menu)', async ({
         page
     }) => {
         const stage = await showCase(page, 'menu--bords');
         const center = stage.locator('button.su-btn');
         await expect(center).toHaveAccessibleName('Centré');
         await openMenu(center);
-        await expect(center).toHaveAttribute('aria-owns', (await center.getAttribute('aria-controls')) ?? '');
-        await expect(center).toHaveAccessibleName('Centré Modifier');
-        await page.keyboard.press('Escape');
+        await expect(center).not.toHaveAttribute('aria-owns', /.*/);
         await expect(center).toHaveAccessibleName('Centré');
-        // Nommé par aria-label : le nom ne change pas.
+        await page.keyboard.press('Escape');
         const left = stage.getByRole('button', { name: 'Actions au bord gauche' });
         await openMenu(left);
         await expect(left).toHaveAccessibleName('Actions au bord gauche');
@@ -221,7 +218,9 @@ test.describe('AppMenu : activateur, ARIA, souris', () => {
         await expect(shortcut).toHaveAttribute('aria-expanded', 'false');
     });
 
-    test('clic : ouvre ; une entrée referme le menu (close-on-content-click) et émet ; le focus quitte le menu', async ({ page }) => {
+    test('clic : ouvre ; une entrée referme le menu (close-on-content-click) et émet ; le focus revient à l’activateur', async ({
+        page
+    }) => {
         const id = 'menu--actions-ligne';
         const trigger = menuTrigger(page, id);
         const content = await openMenu(trigger);
@@ -234,7 +233,7 @@ test.describe('AppMenu : activateur, ARIA, souris', () => {
             ouvert: false,
             evenements: ['update:modelValue:true', 'clic:modifier', 'update:modelValue:false']
         });
-        expect(await focusedElement(page)).toBe('body');
+        await expect(trigger).toBeFocused();
     });
 
     test('clic sur l’activateur ouvert : referme le menu', async ({ page }) => {
@@ -308,25 +307,20 @@ test.describe('AppMenu : clavier et focus', () => {
         expect(await output(page, id)).toEqual({ ouvert: false, evenements: ['update:modelValue:true', 'update:modelValue:false'] });
     });
 
-    test('flèche bas ou haut sur l’activateur fermé : ouvre le menu, le focus reste sur l’activateur', async ({ page }) => {
+    test('flèche bas ou haut sur l’activateur fermé : ouvre le menu et va à la première ou à la dernière entrée', async ({ page }) => {
         const id = 'menu--actions-ligne';
         const trigger = menuTrigger(page, id);
         await trigger.focus();
         await page.keyboard.press('ArrowDown');
         const content = await menuContent(trigger);
         await expect(content).toBeVisible();
-        await settle(page);
-        await expect(trigger).toBeFocused();
+        await expect(content.getByRole('button').first()).toBeFocused();
         await page.keyboard.press('Escape');
         await expect(content).toBeHidden();
         await expect(trigger).toBeFocused();
 
         await page.keyboard.press('ArrowUp');
         await expect(content).toBeVisible();
-        await settle(page);
-        await expect(trigger).toBeFocused();
-        // Une seconde flèche, menu ouvert, entre dans le menu (dernière entrée pour flèche haut).
-        await page.keyboard.press('ArrowUp');
         await expect(content.getByRole('button', { name: 'Supprimer' })).toBeFocused();
         // Les flèches dans le menu ne parcourent pas les entrées (boutons simples, sans AppList).
         await page.keyboard.press('ArrowUp');
@@ -458,7 +452,7 @@ test.describe('AppMenu : choix et événements', () => {
             evenements: ['update:modelValue:true', 'choix:pilier-3a'],
             choix: 'pilier-3a'
         });
-        expect(await focusedElement(page)).toBe('body');
+        await expect(trigger).toBeFocused();
     });
 
     test('filtre déroulant : voile, choix (ferme au clic), compteur, Réinitialiser', async ({ page }) => {
@@ -500,8 +494,9 @@ test.describe('AppMenu : placement (algorithme « connected »)', () => {
      * Couples position / décalage de l'application, cas en haut de l'écran, page neuve pour chaque cas (le journal
      * d'un cas élargit sa case : la mise en page dépend de ce qui a été ouvert avant). Mesures relevées le 2026-12-16.
      * 1280 : chaque menu se colle à son activateur ; il se retourne s'il déborderait (création compacte).
-     * 320 : la plupart débordent, ils se décalent à 12 px du bord et rétrécissent ; liste de choix et filtre
-     * `mobile-sheet` deviennent des panneaux du bas (CSS de l'application) ; la liste longue est bornée à l'écran.
+     * 320 : les menus trop larges prennent l'écran moins 12 px de chaque côté (296 px, depuis le 2026-12-24) ; liste
+     * de choix et filtre `mobile-sheet` deviennent des panneaux du bas (CSS de l'application) ; la liste longue est
+     * bornée à l'écran.
      */
     const PLACEMENTS: Record<'large' | 'telephone', ReadonlyArray<[string, Partial<Placement>]>> = {
         large: [
@@ -529,19 +524,19 @@ test.describe('AppMenu : placement (algorithme « connected »)', () => {
         telephone: [
             ['menu--actions-ligne', { dessous: 4, droite: 0 }],
             ['menu--actions-decalage-8', { dessous: 8, droite: 0 }],
-            ['menu--liste-compacte', { dessous: 0, menuGauche: 12, largeur: 272 }],
+            ['menu--liste-compacte', { dessous: 0, menuGauche: 12, largeur: 296 }],
             ['menu--creation-voile', { dessous: 8, menuGauche: 12, largeur: 296 }],
             ['menu--creation-voile-compact', { dessous: 8, menuGauche: 12, largeur: 296 }],
             ['menu--recherche', { dessous: 8, menuGauche: 12, largeur: 296 }],
             ['menu--recherche-voile', { dessous: 8, menuGauche: 12, largeur: 296 }],
-            ['menu--action-groupee', { dessous: 8, menuGauche: 12, largeur: 272 }],
-            ['menu--echeance', { dessous: 6.5, menuGauche: 12, largeur: 292 }],
+            ['menu--action-groupee', { dessous: 8, menuGauche: 12, largeur: 296 }],
+            ['menu--echeance', { dessous: 6.5, menuGauche: 12, largeur: 296 }],
             ['menu--liste-choix', { menuGauche: 0, largeur: 320, menuBas: 0 }],
             ['menu--filtre', { dessous: 0, droite: 0, largeur: 240 }],
             ['menu--filtre-panneau-mobile', { menuGauche: 0, largeur: 320, menuBas: 0 }],
-            ['menu--en-tete-nouveau', { dessous: 12, menuGauche: 12, largeur: 292 }],
-            ['menu--en-tete-profil', { dessous: 12, menuGauche: 12, largeur: 252 }],
-            ['menu--en-tete-notifications', { dessous: 0, menuGauche: 12, largeur: 212 }],
+            ['menu--en-tete-nouveau', { dessous: 12, menuGauche: 12, largeur: 296 }],
+            ['menu--en-tete-profil', { dessous: 12, menuGauche: 12, largeur: 296 }],
+            ['menu--en-tete-notifications', { dessous: 0, menuGauche: 12, largeur: 296 }],
             ['menu--en-tete-raccourcis', { dessous: 0, menuGauche: 12, largeur: 280 }],
             ['menu--largeur-libre-fin', { dessous: 8, droite: 0 }],
             ['menu--largeur-libre-debut', { dessous: 0, gauche: 0 }],
@@ -568,20 +563,20 @@ test.describe('AppMenu : placement (algorithme « connected »)', () => {
             [
                 'gauche',
                 stage.getByRole('button', { name: 'Actions au bord gauche' }),
-                phone ? { dessous: 4, menuGauche: 12, largeur: 292 } : { dessous: 4, gauche: 0, largeur: 300 }
+                phone ? { dessous: 4, menuGauche: 12, largeur: 296 } : { dessous: 4, gauche: 0, largeur: 300 }
             ],
             // bottom (centré) tout à droite : le menu (480 px) finit au bord droit de l'activateur ; sur téléphone,
-            // il est rejeté à gauche et réduit à 112 px.
+            // il prend l'écran moins 12 px de chaque côté.
             [
                 'centre',
                 stage.locator('button.su-btn'),
-                phone ? { dessous: 6, menuGauche: 12, largeur: 112 } : { dessous: 6, droite: 0, largeur: 480 }
+                phone ? { dessous: 6, menuGauche: 12, largeur: 296 } : { dessous: 6, droite: 0, largeur: 480 }
             ],
             // bottom start tout à droite : il s'aligne sur le bord droit de l'activateur (end).
             [
                 'droite',
                 stage.getByRole('button', { name: 'Recherche au bord droit' }),
-                phone ? { dessous: 8, menuGauche: 12, largeur: 292 } : { dessous: 8, droite: 0, largeur: 300 }
+                phone ? { dessous: 8, menuGauche: 12, largeur: 296 } : { dessous: 8, droite: 0, largeur: 300 }
             ]
         ] as const) {
             const content = await openMenu(trigger);
@@ -662,7 +657,7 @@ test.describe('AppTooltip', () => {
         // Infobulle « eager » : présente dès le départ, inactive.
         const root = page.locator(`[id="${described}"]`);
         await expect(root).toHaveCount(1);
-        await expect(root).toHaveAttribute('role', 'tooltip');
+        await expect(root).not.toHaveAttribute('role');
         await expect(root).not.toHaveClass(/app-overlay--active/);
         await expect(archive).toHaveAttribute('aria-disabled', 'true');
         // Infobulle cachée : la description est vide tant qu'elle n'est pas affichée.
@@ -671,6 +666,7 @@ test.describe('AppTooltip', () => {
         await archive.hover();
         await expect(activeTooltip(page)).toHaveText('Le compte principal ne peut pas être archivé.');
         await expect(root).toHaveClass(/app-overlay--active/);
+        await expect(root).toHaveAttribute('role', 'tooltip');
         await expect(archive).toHaveAccessibleDescription('Le compte principal ne peut pas être archivé.');
         await page.mouse.move(0, 0);
         await expect(activeTooltip(page)).toHaveCount(0);
@@ -751,7 +747,7 @@ test.describe('modales (AppModalBase)', () => {
         expect(await output(page, id)).toEqual({ ouvert: true, evenements: ['declencheur', 'after-enter'] });
     });
 
-    test('fermeture par ✕ ou Annuler : update:modelValue false puis after-leave ; le focus ne revient pas au bouton d’origine', async ({
+    test('fermeture par ✕ ou Annuler : update:modelValue false puis after-leave ; le focus revient au bouton d’origine', async ({
         page
     }) => {
         const id = 'modale--statique';
@@ -761,11 +757,12 @@ test.describe('modales (AppModalBase)', () => {
         await expect
             .poll(() => output(page, id))
             .toEqual({ ouvert: false, evenements: ['declencheur', 'after-enter', 'update:modelValue:false', 'after-leave'] });
-        expect(await focusedElement(page)).toBe('body');
+        await expect(benchStage(page, id).getByRole('button')).toBeFocused();
 
         dialog = await openDialog(page, id);
         await dialog.getByRole('button', { name: 'Annuler' }).click();
         await expect(dialog).toBeHidden();
+        await expect(benchStage(page, id).getByRole('button')).toBeFocused();
         await expect.poll(async () => (await output(page, id)).evenements.length).toBe(8);
         expect((await output(page, id)).evenements.slice(4)).toEqual([
             'declencheur',
@@ -817,17 +814,23 @@ test.describe('modales (AppModalBase)', () => {
         expect(await main.evaluate((el) => el.scrollTop)).toBe(top);
     });
 
-    test('modale à onglets : onglet actif aria-current, clic émet update:tab, onglet désactivé', async ({ page }) => {
+    test('modale à onglets : rôles tab et tabpanel, clic émet update:tab, flèches sautent l’onglet désactivé', async ({ page }) => {
         const id = 'modale--onglets';
         const dialog = await openDialog(page, id);
-        const tabs = dialog.getByRole('navigation', { name: 'Actif' }).getByRole('button');
+        const tabs = dialog.getByRole('tablist', { name: 'Actif' }).getByRole('tab');
         await expect(tabs).toHaveText(['Détails', 'Valorisations', 'Relevés', 'Entretiens']);
-        await expect(tabs.nth(0)).toHaveAttribute('aria-current', 'page');
+        await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
         await expect(tabs.nth(3)).toBeDisabled();
         await tabs.nth(1).click();
-        await expect(tabs.nth(1)).toHaveAttribute('aria-current', 'page');
-        await expect(tabs.nth(0)).not.toHaveAttribute('aria-current', /.*/);
+        await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+        await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'false');
         await expect(dialog.getByText('24 500.00 CHF')).toBeVisible();
+        const panel = dialog.getByRole('tabpanel', { name: 'Valorisations' });
+        await expect(tabs.nth(1)).toHaveAttribute('aria-controls', (await panel.getAttribute('id'))!);
+        await page.keyboard.press('End');
+        await expect(tabs.nth(2)).toBeFocused();
+        await page.keyboard.press('ArrowRight');
+        await expect(tabs.nth(0)).toBeFocused();
         const state = await output(page, id);
         expect(state.onglet).toBe('valuations');
         expect(state.evenements).toEqual(['declencheur', 'update:tab:valuations']);
@@ -934,7 +937,8 @@ test.describe('surcouches empilées', () => {
                 'confirmation:update:modelValue:false'
             ]
         });
-        expect(await focusedElement(page)).toBe('body');
+        // L'entrée « Supprimer » n'existe plus : le focus va au bouton du menu, dans la modale restée ouverte.
+        await expect(dialog.locator('[aria-controls^="app-menu-"]')).toBeFocused();
     });
 
     test('piège du focus avec deux modales : Tab reste dans la confirmation', async ({ page }) => {
@@ -994,7 +998,7 @@ test.describe('surcouches empilées', () => {
         ]);
     });
 
-    test('infobulle ouverte dans une modale non persistante : Échap ferme l’infobulle et la modale', async ({ page }) => {
+    test('infobulle ouverte dans une modale non persistante : Échap ferme l’infobulle, un second la modale', async ({ page }) => {
         const id = 'modale--empilees-non-persistantes';
         const dialog = await openDialog(page, id);
         // Au clavier (focus visible) : ✕ puis l'aide ; l'infobulle s'ouvre après 100 ms.
@@ -1005,6 +1009,9 @@ test.describe('surcouches empilées', () => {
         await settle(page);
         await page.keyboard.press('Escape');
         await expect(activeTooltip(page)).toHaveCount(0);
+        await settle(page);
+        await expect(dialog).toBeVisible();
+        await page.keyboard.press('Escape');
         await expect(dialog).toBeHidden();
         expect((await output(page, id)).evenements).toEqual(['modale:declencheur', 'modale:update:modelValue:false']);
     });
@@ -1116,10 +1123,11 @@ test.describe('AppBottomSheet', () => {
         expect(await list.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
     });
 
-    test('panneau du bas : focus sur le contenu à l’ouverture (clic ou Entrée), Tab et Maj+Tab bouclent ; Échap, voile ou Terminé : le focus va à body @mobile', async ({
+    test('panneau du bas : focus sur le contenu à l’ouverture (clic ou Entrée), Tab et Maj+Tab bouclent ; Échap, voile ou Terminé : le focus revient au bouton @mobile', async ({
         page
     }) => {
         const id = 'panneau-bas--filtres';
+        const trigger = benchStage(page, id).getByRole('button');
         let sheet = await openDialog(page, id);
         // Comme les modales : le contenu (tabindex -1) reçoit le focus, pas le premier bouton.
         await expect(sheet).toBeFocused();
@@ -1135,26 +1143,24 @@ test.describe('AppBottomSheet', () => {
         await page.keyboard.press('Shift+Tab');
         await expect(order.at(-2) as Locator).toBeFocused();
 
-        // Échap : le focus ne revient pas au bouton « Filtres » (il tombe sur body).
         await page.keyboard.press('Escape');
         await expect(sheet).toBeHidden();
         await settle(page);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(trigger).toBeFocused();
 
         sheet = await openDialog(page, id);
         await page.mouse.click(5, 5);
         await expect(sheet).toBeHidden();
         await settle(page);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(trigger).toBeFocused();
 
         sheet = await openDialog(page, id);
         await sheet.getByRole('button', { name: 'Terminé' }).click();
         await expect(sheet).toBeHidden();
         await settle(page);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(trigger).toBeFocused();
 
-        // Ouvert au clavier (Entrée sur le bouton) : même chose, le focus est perdu à la fermeture.
-        await benchStage(page, id).getByRole('button').focus();
+        // Ouvert au clavier (Entrée sur le bouton) : même retour.
         await page.keyboard.press('Enter');
         sheet = topDialog(page);
         await expect(sheet).toBeVisible();
@@ -1163,7 +1169,7 @@ test.describe('AppBottomSheet', () => {
         await page.keyboard.press('Escape');
         await expect(sheet).toBeHidden();
         await settle(page);
-        expect(await focusedElement(page)).toBe('body');
+        await expect(trigger).toBeFocused();
         expect((await output(page, id)).evenements.filter((event) => event === 'update:modelValue:false')).toHaveLength(4);
     });
 });
@@ -1278,18 +1284,14 @@ test.describe('retour arrière (téléphone)', () => {
         await expect(overlay).toBeVisible();
     });
 
-    test('retour vers l’entrée initiale (posée par router.replace) : le menu reste ouvert, la navigation a lieu @mobile', async ({
-        page
-    }) => {
-        // Une surcouche ignore un retour arrière vers une entrée « replaced » (l'entrée de chargement de l'application).
+    test('retour vers l’entrée initiale (posée par router.replace) : le menu se ferme, la page reste @mobile', async ({ page }) => {
         await routerPush(page, `${BENCH_PATH}#retour`);
         const id = 'menu--actions-ligne';
         const content = await openMenu(menuTrigger(page, id));
         await page.goBack();
-        await expect(page).toHaveURL(/\/banc-visuel\/SuperpositionsBench\?theme=BLUE_THEME&lang=fr$/);
-        await settle(page);
-        await expect(content).toBeVisible();
-        expect(await output(page, id)).toEqual({ ouvert: true, evenements: ['update:modelValue:true'] });
+        await expect(content).toBeHidden();
+        await expect(page).toHaveURL(/\/banc-visuel\/SuperpositionsBench\?theme=BLUE_THEME&lang=fr#retour$/);
+        expect(await output(page, id)).toEqual({ ouvert: false, evenements: ['update:modelValue:true', 'update:modelValue:false'] });
     });
 });
 
@@ -1307,9 +1309,10 @@ async function openSheet(trigger: Locator): Promise<Locator> {
     return sheet;
 }
 
-async function expectFocusLost(page: Page): Promise<void> {
-    await settle(page);
-    expect(await focusedElement(page)).toBe('body');
+/** Le focus revient au bouton qui a ouvert le panneau, une fois celui-ci fermé. */
+async function expectFocusBack(trigger: Locator): Promise<void> {
+    await settle(trigger.page());
+    await expect(trigger).toBeFocused();
 }
 
 test.describe('barre d’onglets mobile (MobileTabBar, banc)', () => {
@@ -1330,9 +1333,9 @@ test.describe('barre d’onglets mobile (MobileTabBar, banc)', () => {
         const menu = tabbar.getByRole('button', { name: 'Menu', exact: true });
         await expect(menu).toHaveAttribute('aria-expanded', 'false');
         await expect(menu).toHaveClass(/is-active/);
-        // L'onglet Menu n'a pas d'aria-haspopup ni d'aria-controls : seul aria-expanded suit le volet.
-        await expect(menu).not.toHaveAttribute('aria-haspopup', /.*/);
-        await expect(menu).not.toHaveAttribute('aria-controls', /.*/);
+        // L'onglet Menu annonce le volet du menu latéral, et le désigne.
+        await expect(menu).toHaveAttribute('aria-haspopup', 'dialog');
+        await expect(menu).toHaveAttribute('aria-controls', 'app-sidebar');
         await menu.click();
         await expect(menu).toHaveAttribute('aria-expanded', 'true');
         await menu.click();
@@ -1349,7 +1352,7 @@ test.describe('barre d’onglets mobile (MobileTabBar, banc)', () => {
         });
     });
 
-    test('ajout rapide : dialog modal nommé, focus sur le contenu, Tab et Maj+Tab bouclent ; Échap, voile, ✕ : le focus va à body @mobile', async ({
+    test('ajout rapide : dialog modal nommé, focus sur le contenu, Tab et Maj+Tab bouclent ; Échap, voile, ✕ : le focus revient à « + » @mobile', async ({
         page
     }) => {
         test.skip(!isPhone(page), TAB_BAR_ONLY_PHONE);
@@ -1378,20 +1381,19 @@ test.describe('barre d’onglets mobile (MobileTabBar, banc)', () => {
         await page.keyboard.press('Escape');
         await expect(sheet).toBeHidden();
         await expect(add).toHaveAttribute('aria-expanded', 'false');
-        await expectFocusLost(page);
+        await expectFocusBack(add);
 
         sheet = await openSheet(add);
         await page.mouse.click(5, 5);
         await expect(sheet).toBeHidden();
-        await expectFocusLost(page);
+        await expectFocusBack(add);
 
         sheet = await openSheet(add);
         await sheet.getByRole('button', { name: 'Fermer' }).click();
         await expect(sheet).toBeHidden();
-        await expectFocusLost(page);
+        await expectFocusBack(add);
 
-        // Ouvert au clavier : le focus n'est pas rendu au bouton « + » non plus.
-        await add.focus();
+        // Ouvert au clavier : même retour.
         await page.keyboard.press('Enter');
         sheet = topDialog(page);
         await expect(sheet).toBeVisible();
@@ -1399,7 +1401,7 @@ test.describe('barre d’onglets mobile (MobileTabBar, banc)', () => {
         await expect(sheet).toBeFocused();
         await page.keyboard.press('Escape');
         await expect(sheet).toBeHidden();
-        await expectFocusLost(page);
+        await expectFocusBack(add);
     });
 
     test('ajout rapide puis « Ami » : le panneau se ferme, la modale QR s’ouvre (focus dedans) @mobile', async ({ page }) => {
@@ -1447,17 +1449,16 @@ test.describe(`${IN_DEMO} barre d’onglets mobile (MobileTabBar dans la coquill
         await expect(page).toHaveURL(/\/demo\/finances\/transactions#retour$/);
     }
 
-    test('onglet de la page courante : aria-current page ; accueil de la démo (/demo) : aucun onglet courant, Menu surligné @mobile', async ({
+    test('onglet de la page courante : aria-current page, Accueil compris sur /demo ; l’onglet ajoute une entrée d’historique @mobile', async ({
         page
     }) => {
         await openDemo(page, '/', 'Tableau de bord');
         const tabbar = tabBar(page);
-        // Étrange : l'Accueil n'est reconnu que sur /app ; sur /demo, Menu est surligné.
-        await expect(tabbar.locator('[aria-current]')).toHaveCount(0);
-        await expect(tabbar.getByRole('button', { name: 'Menu', exact: true })).toHaveClass(/is-active/);
-        await expect(tabbar.getByRole('button', { name: 'Accueil', exact: true })).not.toHaveClass(/is-active/);
+        await expect(tabbar.locator('[aria-current="page"]')).toHaveText('Accueil');
+        await expect(tabbar.getByRole('button', { name: 'Accueil', exact: true })).toHaveClass(/is-active/);
+        await expect(tabbar.getByRole('button', { name: 'Menu', exact: true })).not.toHaveClass(/is-active/);
 
-        // Premier appui sur un onglet de section : navigation, qui remplace l'entrée d'historique en démo.
+        // Premier appui sur un onglet de section : navigation, avec sa propre entrée d'historique.
         await tabbar.getByRole('button', { name: 'Finances', exact: true }).click();
         await expect(page).toHaveURL(/\/demo\/finances\/transactions$/);
         await expect(tabbar.locator('[aria-current="page"]')).toHaveText('Finances');
@@ -1469,22 +1470,24 @@ test.describe(`${IN_DEMO} barre d’onglets mobile (MobileTabBar dans la coquill
                 replaced: (history.state as { replaced: unknown }).replaced
             }))
         ).toEqual({
-            back: null,
-            replaced: true
+            back: '/demo',
+            replaced: false
         });
     });
 
-    test('pages de la section : second appui sur l’onglet courant ; dialog nommé, page courante aria-current ; Échap, voile, ✕ : le focus va à body @mobile', async ({
+    test('pages de la section : second appui sur l’onglet courant ; dialog nommé, page courante aria-current ; Échap, voile, ✕ : le focus revient à l’onglet @mobile', async ({
         page
     }) => {
         await openSectionPage(page);
         const finances = tabBar(page).getByRole('button', { name: 'Finances', exact: true });
         await expect(finances).toHaveAttribute('aria-current', 'page');
-        // L'onglet n'annonce pas qu'il ouvre un panneau (ni aria-haspopup ni aria-expanded).
-        await expect(finances).not.toHaveAttribute('aria-haspopup', /.*/);
-        await expect(finances).not.toHaveAttribute('aria-expanded', /.*/);
+        // L'onglet courant annonce le panneau qu'il ouvre ; un autre onglet change de page et n'annonce rien.
+        await expect(finances).toHaveAttribute('aria-haspopup', 'dialog');
+        await expect(finances).toHaveAttribute('aria-expanded', 'false');
+        await expect(tabBar(page).getByRole('button', { name: 'Planning', exact: true })).not.toHaveAttribute('aria-haspopup', /.*/);
 
         let sheet = await openSheet(finances);
+        await expect(finances).toHaveAttribute('aria-expanded', 'true');
         const named = page.getByRole('dialog', { name: 'Pages de la section Finances' });
         await expect(named).toBeVisible();
         await expect(named).toHaveAttribute('aria-modal', 'true');
@@ -1511,27 +1514,26 @@ test.describe(`${IN_DEMO} barre d’onglets mobile (MobileTabBar dans la coquill
 
         await page.keyboard.press('Escape');
         await expect(sheet).toBeHidden();
-        await expectFocusLost(page);
+        await expectFocusBack(finances);
 
         sheet = await openSheet(finances);
         await page.mouse.click(5, 5);
         await expect(sheet).toBeHidden();
-        await expectFocusLost(page);
+        await expectFocusBack(finances);
 
         sheet = await openSheet(finances);
         await sheet.getByRole('button', { name: 'Fermer' }).click();
         await expect(sheet).toBeHidden();
-        await expectFocusLost(page);
+        await expectFocusBack(finances);
 
-        // Ouvert au clavier : le focus ne revient pas à l'onglet.
-        await finances.focus();
+        // Ouvert au clavier : même retour.
         await page.keyboard.press('Enter');
         sheet = topDialog(page);
         await expect(sheet).toBeVisible();
         await settle(page);
         await page.keyboard.press('Escape');
         await expect(sheet).toBeHidden();
-        await expectFocusLost(page);
+        await expectFocusBack(finances);
         await expect(page).toHaveURL(/\/demo\/finances\/transactions#retour$/);
 
         // Une page choisie : le panneau se ferme, la navigation a lieu.
@@ -1541,7 +1543,7 @@ test.describe(`${IN_DEMO} barre d’onglets mobile (MobileTabBar dans la coquill
         await expect(page).toHaveURL(/\/demo\/finances\/comptes\?tab=Accounts$/);
     });
 
-    test('ajout rapide dans la coquille : dialog nommé, aria-expanded, focus ; Échap, voile, ✕ : le focus va à body ; une action ouvre le formulaire de création de sa page @mobile', async ({
+    test('ajout rapide dans la coquille : dialog nommé, aria-expanded, focus ; Échap, voile, ✕ : le focus revient à « + » ; une action ouvre le formulaire de création de sa page @mobile', async ({
         page
     }) => {
         await openSectionPage(page);
@@ -1558,17 +1560,17 @@ test.describe(`${IN_DEMO} barre d’onglets mobile (MobileTabBar dans la coquill
         await page.keyboard.press('Escape');
         await expect(sheet).toBeHidden();
         await expect(add).toHaveAttribute('aria-expanded', 'false');
-        await expectFocusLost(page);
+        await expectFocusBack(add);
 
         sheet = await openSheet(add);
         await page.mouse.click(5, 5);
         await expect(sheet).toBeHidden();
-        await expectFocusLost(page);
+        await expectFocusBack(add);
 
         sheet = await openSheet(add);
         await sheet.getByRole('button', { name: 'Fermer' }).click();
         await expect(sheet).toBeHidden();
-        await expectFocusLost(page);
+        await expectFocusBack(add);
 
         sheet = await openSheet(add);
         await sheet.getByRole('button', { name: 'Budget', exact: true }).click();
@@ -1613,7 +1615,7 @@ test.describe(`${IN_DEMO} barre d’onglets mobile (MobileTabBar dans la coquill
         await expect(qr).toBeVisible();
         await qr.getByRole('button', { name: 'Fermer' }).first().click();
         await expect(qr).toBeHidden();
-        await expectFocusLost(page);
+        await expectFocusBack(add);
         await expect(page).toHaveURL(/\/demo\/finances\/transactions#retour$/);
     });
 });

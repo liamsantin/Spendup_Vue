@@ -150,4 +150,41 @@ describe('placement des surcouches', () => {
             document.documentElement.removeAttribute('style');
         }
     });
+
+    it('replace un menu dont les options arrivent pendant le calcul', async () => {
+        const observers: Array<(entries: Array<{ target: Element }>) => void> = [];
+        vi.stubGlobal(
+            'ResizeObserver',
+            class {
+                constructor(callback: (entries: Array<{ target: Element }>) => void) {
+                    observers.push(callback);
+                }
+                observe() {}
+                unobserve() {}
+                disconnect() {}
+            }
+        );
+        const contentEl = box([0, 0, 180, 40]);
+        const scope = effectScope();
+        const { contentStyles } = scope.run(() =>
+            useLocationStrategies(
+                { locationStrategy: 'connected', location: 'bottom', origin: 'auto', stickToTarget: false, viewportMargin: 12 },
+                {
+                    isRtl: ref(false),
+                    contentEl: shallowRef(contentEl),
+                    target: shallowRef(box([452, 600, 120, 40])),
+                    isActive: ref(true)
+                }
+            )
+        )!;
+        await nextTick();
+        expect(contentStyles.value).toMatchObject({ '--app-overlay-anchor-origin': 'bottom left', top: '640px' });
+
+        // La liste grandit avant l'image suivante : le navigateur ne le signale qu'une fois.
+        contentEl.dataset.boite = '0,0,180,400';
+        observers.forEach((notify) => notify([{ target: contentEl }]));
+        for (let i = 0; i < 2; i++) await new Promise((resolve) => requestAnimationFrame(resolve));
+        expect(contentStyles.value).toMatchObject({ '--app-overlay-anchor-origin': 'top left', top: '200px' });
+        scope.stop();
+    });
 });

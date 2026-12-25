@@ -12,8 +12,10 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useTodayYmd } from '@/utils/helpers/today';
+import { ConvertedTotalNote } from '@/features/exchange-rates';
 import { useFriendNicknameLabels } from '@/features/friends';
 import { DEBTS_PATHS, sharedDebtDetailPath } from '@/features/liabilities/paths';
 import { useUserSettingsStore } from '@/features/user-settings';
@@ -85,6 +87,10 @@ const visibleItems = computed(() => {
 });
 
 const totalsCurrency = computed(() => store.totalsCurrency ?? settings.current.defaultCurrency);
+const uncountedDebts = computed(() => {
+    const count = store.otherCurrenciesCount;
+    return count > 0 ? t('sharedDebtsPage.figures.otherCurrencies', { count, currency: totalsCurrency.value }, count) : null;
+});
 
 const owedToMeText = computed(() => {
     const value = formatSharedDebtAmount(store.totalOwedToMe, totalsCurrency.value, locale.value);
@@ -275,15 +281,12 @@ watch(filterSearch, (search, previousSearch) => {
                 <p class="su-fig__note">{{ t('sharedDebtsPage.figures.iOweNote') }}</p>
             </div>
         </div>
-        <p v-if="store.otherCurrenciesCount > 0" class="su-fig__note shared-debts-panel__other-currencies">
-            {{
-                t(
-                    'sharedDebtsPage.figures.otherCurrencies',
-                    { count: store.otherCurrenciesCount, currency: totalsCurrency },
-                    store.otherCurrenciesCount
-                )
-            }}
-        </p>
+        <ConvertedTotalNote
+            class="shared-debts-panel__figs-note"
+            :rates="store.converted"
+            :currency="totalsCurrency"
+            :uncounted="uncountedDebts"
+        />
 
         <nav class="su-tabs shared-debts-panel__tabs" :aria-label="t('sharedDebtsPage.tabs.label')">
             <RouterLink
@@ -299,9 +302,7 @@ watch(filterSearch, (search, previousSearch) => {
             </RouterLink>
         </nav>
 
-        <div v-if="store.loading && !store.items.length" class="su-loading">
-            <span class="su-spin" />
-        </div>
+        <AppLoading v-if="store.loading && !store.items.length" />
         <div
             v-else-if="!visibleItems.length"
             :key="`empty-${searchRevealKey}`"
@@ -368,6 +369,11 @@ watch(filterSearch, (search, previousSearch) => {
 
 .shared-debts-panel__figs .su-neg {
     color: var(--ink);
+}
+
+/* note des devises : plus près des chiffres que des onglets */
+.shared-debts-panel__figs-note {
+    margin-top: -12px;
 }
 
 .shared-debts-panel__tabs .su-tab {

@@ -77,7 +77,7 @@ const visible = computed(() => sync.ready || status.value === 'elsewhere');
 
 .file-sync-badge.is-missing,
 .file-sync-badge.is-blocked {
-    color: var(--red-ink, #b42318);
+    color: var(--danger);
 }
 
 .file-sync-badge__label {

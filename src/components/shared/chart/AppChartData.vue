@@ -18,7 +18,8 @@ const { t } = useI18n();
 <template>
     <details class="app-chart-data">
         <summary class="app-chart-data__toggle">{{ t('common.chartData') }}</summary>
-        <div class="app-chart-data__scroll">
+        <!-- eslint-disable-next-line vuejs-accessibility/no-noninteractive-tabindex -- zone qui défile sans élément cliquable : atteinte au clavier -->
+        <div class="app-chart-data__scroll" role="group" tabindex="0" :aria-label="caption">
             <table class="app-chart-data__table">
                 <caption class="d-sr-only">
                     {{
@@ -65,6 +66,11 @@ const { t } = useI18n();
 .app-chart-data__toggle:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 2px;
+}
+
+.app-chart-data__scroll:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
 }
 
 .app-chart-data__scroll {

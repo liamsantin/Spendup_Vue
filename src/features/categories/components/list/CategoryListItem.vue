@@ -269,9 +269,16 @@ function onDoubleClick(event: MouseEvent) {
 
 @media (max-width: 600px) {
     .category-row {
-        gap: 10px;
+        flex-wrap: wrap;
+        gap: 4px 10px;
         padding-left: 0;
         padding-right: 0;
+    }
+
+    .category-row__name {
+        flex-basis: 96px;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 
     .category-row--nested {
@@ -285,6 +292,7 @@ function onDoubleClick(event: MouseEvent) {
 
     .category-row__actions {
         min-width: 0;
+        margin-left: auto;
     }
 }
 </style>

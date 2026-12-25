@@ -29,7 +29,7 @@ const host = LEGAL_HOST;
                 <span class="legal-kicker">Qui édite Spend.Up</span>
                 <LegalLanguageNotice />
                 <h1 class="textPrimary">Mentions légales</h1>
-                <p class="text-medium-emphasis">L’éditeur du site et de l’application, son adresse et l’hébergeur du service.</p>
+                <p class="text-medium-emphasis">L’éditeur du site et de l’application, comment le joindre et l’hébergeur du service.</p>
                 <div class="legal-hero__meta">
                     <span><MapPinIcon size="16" /> Édité en Suisse</span>
                     <span><ScaleIcon size="16" /> Droit suisse</span>
@@ -49,8 +49,6 @@ const host = LEGAL_HOST;
                     <address class="legal-address mb-4">
                         <strong class="textPrimary">{{ operator.name }}</strong
                         ><br />
-                        {{ operator.street }}<br />
-                        {{ operator.postalCode }} {{ operator.city }}<br />
                         {{ operator.country }}
                     </address>
                     <p class="text-body-1 text-medium-emphasis lh-lg mb-0">

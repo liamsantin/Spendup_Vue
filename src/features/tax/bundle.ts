@@ -106,9 +106,10 @@ export interface TaxBundle {
 
 /** Télécharge les pièces (déchiffrées sur l'appareil), le PDF de travail et le JSON, puis assemble l'archive. */
 export async function buildTaxBundle(tax: TaxReturn, t: ComposerTranslation, now: Date = new Date()): Promise<TaxBundle> {
-    const plan = bundlePlan(await withReadableNames(tax));
+    const present = tax.documents.filter((doc) => doc.filePublicId);
+    const plan = bundlePlan(await withReadableNames({ ...tax, documents: present }));
     const entries: ZipEntry[] = [];
-    const skipped: string[] = [];
+    const skipped = tax.documents.filter((doc) => !doc.filePublicId).map((doc) => t('taxPage.documentGone', { name: doc.fileName }));
     for (const item of plan) {
         try {
             const blob = await loadReadableFile(item.filePublicId);

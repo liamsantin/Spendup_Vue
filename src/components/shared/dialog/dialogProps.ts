@@ -8,6 +8,7 @@ export const dialogProps = {
     scrollable: Boolean,
     ...withDefaults(overlayProps, {
         captureFocus: true,
+        returnFocus: true,
         origin: 'center center',
         scrollStrategy: 'block',
         transition: { component: DialogTransition },

@@ -28,7 +28,9 @@
         "minAmount": "Importo min.",
         "maxAmount": "Importo max.",
         "filters": "Filtri",
-        "done": "Fatto"
+        "done": "Fatto",
+        "loading": "Caricamento…",
+        "supportReference": "{message} Riferimento per l’assistenza: {reference}"
     },
     "shell": {
         "save": "Salva",
@@ -2796,6 +2798,7 @@
             "createSubtitle": "Il tipo è già scelto. Potrà aggiungere ruoli in seguito, dalla scheda.",
             "changeNature": "Cambia",
             "natureChangeHint": "Cambiare la natura cancella i dettagli della sezione precedente.",
+            "unreadableHint": "Cifrato e illeggibile su questo dispositivo. Lasci vuoto questo campo per mantenerne il valore.",
             "noRoles": "Nessun ruolo selezionato",
             "rolesHint": "Una persona può essere contemporaneamente locatore e creditore.",
             "sections": {
@@ -3282,6 +3285,7 @@
         "subtitle": "Spese, entrate e trasferimenti sui suoi conti.",
         "loadMore": "Carica altro",
         "unknownAccount": "Conto",
+        "deletedAccount": "Conto eliminato",
         "unknownRecurrence": "Ricorrenza",
         "unknownBudget": "Budget",
         "empty": {
@@ -4949,6 +4953,7 @@
                 "kind": "Natura",
                 "kinds": {
                     "consultation": "Consultazione aperta",
+                    "accounts": "Gestione degli account",
                     "statistics": "Solo statistiche",
                     "none": "Nulla aperto"
                 },
@@ -5348,6 +5353,7 @@
             "email": "Indirizzo e-mail",
             "submit": "Invia il link",
             "backToLogin": "Torna all'accesso",
+            "haveCode": "Ho già ricevuto un codice",
             "verifiedEmailHint": "La reimpostazione richiede un'e-mail verificata collegata all'account.",
             "success": "Se esiste un account con e-mail verificata, riceverà a breve un link di reimpostazione.",
             "errors": {
@@ -5358,8 +5364,8 @@
         "resetPassword": {
             "title": "Reimposta la password",
             "subtitle": "Scelga una nuova password per il suo account.",
-            "token": "Token",
-            "manualTokenHint": "Incolli il token ricevuto via e-mail se il link non era cliccabile.",
+            "token": "Codice di reimpostazione",
+            "manualTokenHint": "Incolli il codice ricevuto via e-mail.",
             "newPassword": "Nuova password",
             "confirmPassword": "Conferma la password",
             "submit": "Reimposta",
@@ -6392,7 +6398,6 @@
                 "remaining": "Residuo",
                 "netValue": "Valore netto",
                 "netValueNote": "Valore stimato meno il residuo",
-                "excluded": "Fuori dalla valuta dell'attivo: {count} debito | Fuori dalla valuta dell'attivo: {count} debiti",
                 "residual": "Valore residuo {amount}"
             }
         },
@@ -7165,7 +7170,7 @@
             "lent": "Presto",
             "borrowed": "Prendo in prestito",
             "note": "Residuo dei prestiti in corso",
-            "otherCurrencies": "{count} prestito in corso in un'altra valuta non è conteggiato in questi totali in {currency}. | {count} prestiti in corso in altre valute non sono conteggiati in questi totali in {currency}."
+            "otherCurrencies": "{count} prestito in corso in una valuta senza cambio noto non è conteggiato in questi totali in {currency}. | {count} prestiti in corso in valute senza cambio noto non sono conteggiati in questi totali in {currency}."
         },
         "card": {
             "remaining": "Residuo",
@@ -7300,7 +7305,7 @@
                 "valuedOn": "stimato il {date}",
                 "mortgage": "Ipoteca residua",
                 "noMortgage": "nessun passivo collegato",
-                "mortgageExcluded": "{count} passivo in un'altra valuta, non conteggiato | {count} passivi in un'altra valuta, non conteggiati",
+                "mortgageExcluded": "{count} passivo senza cambio noto, non conteggiato | {count} passivi senza cambio noto, non conteggiati",
                 "equity": "Fondi propri",
                 "rent": "Affitto mensile",
                 "rentCharges": "+ {amount} di spese accessorie",
@@ -7606,7 +7611,7 @@
             "owedToMeNote": "ancora da rimborsare",
             "iOwe": "Devo",
             "iOweNote": "ancora da rimborsare",
-            "otherCurrencies": "{count} debito aperto in un'altra valuta non è conteggiato in questi totali in {currency}. | {count} debiti aperti in altre valute non sono conteggiati in questi totali in {currency}."
+            "otherCurrencies": "{count} debito aperto in una valuta senza cambio noto non è conteggiato in questi totali in {currency}. | {count} debiti aperti in valute senza cambio noto non sono conteggiati in questi totali in {currency}."
         },
         "tabs": {
             "label": "Punto di vista",
@@ -8134,6 +8139,7 @@
         },
         "accept": "Accetta",
         "documentsTitle": "Documenti",
+        "documentGone": "{name}: file eliminato insieme all’account della persona che lo aveva depositato.",
         "attach": "Allega un file",
         "line": "Riga",
         "importStatement": "Importa un estratto eCH-0196",
@@ -9202,6 +9208,7 @@
         },
         "included": "Compresi in questi importi, al cambio del giorno di ogni operazione: {list}. {source}.",
         "converted": "Altre valute convertite. {source}.",
+        "convertedAt": "Importi in {currency} convertiti: {quote} · {origin}.",
         "notCounted": "Senza cambio noto, non conteggiato: {list}.",
         "income": "entrate {original} ({converted})",
         "expense": "uscite {original} ({converted})"

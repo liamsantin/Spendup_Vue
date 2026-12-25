@@ -10,6 +10,7 @@ import { useNotificationsStore } from '@/features/notifications/stores/notificat
 import { useI18n } from 'vue-i18n';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
+import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { useAuthStore } from '@/features/auth/stores/auth-store';
 import { calendarApi } from '@/features/calendar/api';
 import { FREE_SLOTS_SHOWN, freeSlotsQuery } from '@/features/calendar/free-slots';
@@ -185,7 +186,7 @@ onBeforeUnmount(stopRsvp);
         </header>
 
         <AppAlert v-if="error" type="error" class="mb-2" closable @dismiss="error = null">{{ error }}</AppAlert>
-        <div v-if="loading" class="su-loading"><span class="su-spin" /></div>
+        <AppLoading v-if="loading" />
 
         <template v-else>
             <!-- Réponse réservée aux invités : un calendrier reçu en lecture (ami, famille) ne fait pas de vous un invité. -->
@@ -312,10 +313,19 @@ onBeforeUnmount(stopRsvp);
 .cal-guests__by-email {
     margin-left: 6px;
     font-size: 0.75rem;
-    color: var(--su-muted, #6b7280);
+    color: var(--gray);
 }
 .cal-guests__slots {
     margin: 8px 0 12px;
+}
+.cal-guests__slots .su-link {
+    text-align: left;
+    white-space: normal;
+}
+.cal-guests__slots label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 .cal-guests__slot-list {
     display: flex;
@@ -344,8 +354,8 @@ onBeforeUnmount(stopRsvp);
 
 .cal-guests__count,
 .cal-guests__hint {
+    color: var(--gray);
     font-size: 13px;
-    opacity: 0.75;
 }
 
 .cal-guests__hint {
@@ -389,7 +399,7 @@ onBeforeUnmount(stopRsvp);
 }
 
 .cal-guests__status.is-accepte {
-    color: var(--success, #2f7d4f);
+    color: var(--t-green-ink);
     opacity: 1;
 }
 
