@@ -82,14 +82,9 @@
       - /url: /app/finances/recurrences/echeances
   - paragraph: 9 récurrences actives · 1 échéance en décembre
   - button "Trier"
-  - button "Montant Montant min. Montant max. Réinitialiser" [expanded]:
-    - text: ""
-    - textbox "Montant min."
-    - text: ""
-    - textbox "Montant max."
-    - button "Réinitialiser" [disabled]
+  - button "Montant" [expanded]
   - button "Compte"
-  - checkbox "Actif"
+  - switch "Actif"
   - text: Actif
   - img
   - searchbox "Rechercher…"
@@ -110,7 +105,7 @@
     - paragraph:
       - button "Salaire"
     - paragraph: Salaire · Compte courant
-    - text: /Mensuelle · le 1 Prochaine \d+\.\d+ \+6’\d+\.\d+ CHF/
+    - text: /Mensuelle · le 1 · Prochaine \d+\.\d+ \+6’\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -118,7 +113,7 @@
     - paragraph:
       - button "Allocations familiales"
     - paragraph: Allocation · Compte courant
-    - text: /Mensuelle · le \d+ Prochaine \d+\.\d+ \+\d+\.\d+ CHF/
+    - text: /Mensuelle · le \d+ · Prochaine \d+\.\d+ \+\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -129,7 +124,7 @@
     - paragraph:
       - button "Assurance maladie"
     - paragraph: Assurance · Compte courant
-    - text: /Mensuel · le 1 Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - text: /Mensuel · le 1 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -137,7 +132,7 @@
     - paragraph:
       - button "Loyer"
     - paragraph: Loyer · Compte courant Maison
-    - text: /Mensuel · le 2 Prochaine \d+\.\d+ −1’\d+\.\d+ CHF/
+    - text: /Mensuel · le 2 · Prochaine \d+\.\d+ −1’\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -145,7 +140,7 @@
     - paragraph:
       - button "Décompte de charges"
     - paragraph: Loyer · Compte courant Maison
-    - text: /Mensuel · le 4 Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - text: /Mensuel · le 4 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -153,7 +148,7 @@
     - paragraph:
       - button "Acompte d’impôts"
     - paragraph: Impôt · Compte courant
-    - text: /Trimestriel · le \d+ Prochaine \d+\.\d+ −2’\d+\.\d+ CHF/
+    - text: /Trimestriel · le \d+ · Prochaine \d+\.\d+ −2’\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -164,7 +159,7 @@
     - paragraph:
       - button "Swisscom"
     - paragraph: Abonnement · Compte courant
-    - text: /Mensuel · le \d+ Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - text: /Mensuel · le \d+ · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -172,7 +167,7 @@
     - paragraph:
       - button "Abonnement CFF"
     - paragraph: Abonnement · Compte courant
-    - text: /Mensuel · le 8 Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - text: /Mensuel · le 8 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -180,7 +175,7 @@
     - paragraph:
       - button "Netflix"
     - paragraph: Abonnement · Compte courant
-    - text: /Mensuel · le \d+ Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - text: /Mensuel · le \d+ · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -190,8 +185,9 @@
     - list "Légende":
       - listitem: Charge
       - listitem: Revenu
-    - list:
-      - listitem: /\d+ Swisscom −\d+\.\d+ CHF/
+    - group /Décembre \d+/:
+      - list:
+        - listitem: /\d+ Swisscom −\d+\.\d+ CHF/
   - complementary:
     - heading "Par mois" [level=2]
     - term: Charges fixes / mois
@@ -221,3 +217,8 @@
       - /url: /app/finances/recurrences/echeances
 - status
 - alert
+- text: Montant min.
+- textbox "Montant min."
+- text: Montant max.
+- textbox "Montant max."
+- button "Réinitialiser" [disabled]

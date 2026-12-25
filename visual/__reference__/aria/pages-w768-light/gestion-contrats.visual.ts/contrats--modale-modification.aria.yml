@@ -1,55 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
-      - button "Référentiels" [expanded]
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
-      - list:
-        - listitem:
-          - link "Catégories":
-            - /url: /app/gestion/categories
-        - listitem:
-          - link "Tiers":
-            - /url: /app/gestion/tiers
-        - listitem:
-          - link "Tags":
-            - /url: /app/gestion/tags
-        - listitem:
-          - link "Règles":
-            - /url: /app/gestion/regles
-        - listitem:
-          - link "Fichiers":
-            - /url: /app/gestion/files
-        - listitem:
-          - link "Contrats":
-            - /url: /app/gestion/contrats
+      - button "Référentiels"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -119,8 +87,8 @@
     - text: Type * Type
     - combobox "Type": Bail
     - text: Fournisseur
-    - button "Fournisseur":
-      - text: Régie du Lac
+    - button "Fournisseur, Régie du Lac":
+      - text: ""
       - img
     - text: N° de contrat ou de police
     - textbox "N° de contrat ou de police": /BAIL-\d+-\d+/
@@ -133,7 +101,7 @@
     - img
     - paragraph: Vide pour un contrat à durée indéterminée (bail, abonnement résiliable chaque mois).
     - text: Reconduction tacite
-    - checkbox "Reconduction tacite"
+    - switch "Reconduction tacite"
     - text: Préavis
     - spinbutton "Préavis": "3"
     - text: Unité du préavis
@@ -142,15 +110,12 @@
     - text: Résiliable Résiliable
     - combobox "Résiliable": Pour la fin d’un mois
     - paragraph: "/Dernier jour pour résilier : \\d+ déc\\. \\d+ \\(dans \\d+ jours\\), pour une fin le \\d+ mars \\d+\\./"
-    - text: Charges liées
-    - combobox:
-      - text: /Loyer · 1’\d+\.\d+ CHF/
-      - button "Fermer"
-      - combobox "Charges liées": /Loyer · 1’\d+\.\d+ CHF/
+    - text: /Charges liées Loyer · 1’\d+\.\d+ CHF/
+    - button "Fermer"
+    - combobox "Charges liées": /Loyer · 1’\d+\.\d+ CHF/
     - paragraph: L’argent du contrat reste dans ses charges récurrentes. Une charge n’a qu’un contrat.
     - text: Revenus liés
-    - combobox:
-      - combobox "Revenus liés"
+    - combobox "Revenus liés"
     - paragraph: Par exemple la part d’un colocataire, une sous-location ou la rétribution d’une installation solaire. Un revenu n’a qu’un contrat.
     - text: Rappel
     - spinbutton "Rappel"

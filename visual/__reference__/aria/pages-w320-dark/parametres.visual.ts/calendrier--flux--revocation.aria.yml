@@ -86,11 +86,11 @@
   - text: Fin de la plage
   - combobox "Fin de la plage": /\d+/
   - text: Afficher les week-ends
-  - checkbox "Afficher les week-ends" [checked]
+  - switch "Afficher les week-ends" [checked]
   - text: Numéros de semaine
-  - checkbox "Numéros de semaine"
+  - switch "Numéros de semaine"
   - text: /Format \d+ heures/
-  - checkbox /Format \d+ heures/ [checked]
+  - switch /Format \d+ heures/ [checked]
   - heading "Création" [level=2]
   - paragraph: Valeurs proposées pour un nouvel événement. Ce qui est saisi l’emporte.
   - text: Calendrier par défaut
@@ -105,10 +105,10 @@
   - paragraph: Les montants des sources financières dans le calendrier.
   - text: Mode discret
   - paragraph: Masque tous les montants (utile en présentant votre écran). Rien n’est envoyé par le serveur.
-  - checkbox "Mode discret"
+  - switch "Mode discret"
   - text: Solde projeté
   - paragraph: Affiche, sous chaque jour du mois, le solde estimé de vos comptes (charges, revenus et impôts à venir). Un solde sous votre solde plancher (Préférences, 0 par défaut) est signalé.
-  - checkbox "Solde projeté"
+  - switch "Solde projeté"
   - text: Compte de référence
   - combobox "Compte de référence" [disabled]: Tous les comptes
   - text: Le solde projeté ne tient compte que de ce compte.
@@ -118,10 +118,10 @@
   - combobox "Qui peut m'inviter": Mes amis
   - text: Les membres de votre famille peuvent toujours vous inviter, sauf « Personne ». Accepter d'office les invitations de la famille
   - paragraph: L'événement s'ajoute directement à votre agenda.
-  - checkbox "Accepter d'office les invitations de la famille"
+  - switch "Accepter d'office les invitations de la famille"
   - text: Garder les invitations refusées
   - paragraph: Elles restent visibles dans l'agenda.
-  - checkbox "Garder les invitations refusées"
+  - switch "Garder les invitations refusées"
   - heading "Notifications" [level=2]
   - paragraph: Résumé de vos journées ou de vos semaines.
   - text: Résumé du calendrier
@@ -144,7 +144,7 @@
   - paragraph: Choisir un profil remplace les réglages par source.
   - article:
     - text: Dépense récurrente
-    - checkbox "Dépense récurrente" [checked]
+    - switch "Dépense récurrente" [checked]
     - text: Affichage
     - combobox "Affichage": Détaillé
     - text: Montant minimum
@@ -152,17 +152,15 @@
     - text: CHF Rappel
     - combobox "Rappel": Aucun rappel
     - text: Comptes
-    - combobox:
-      - combobox "Comptes"
+    - combobox "Comptes"
     - text: Catégories
-    - combobox:
-      - combobox "Catégories"
+    - combobox "Catégories"
     - text: Partager avec la famille
-    - checkbox "Partager avec la famille"
+    - switch "Partager avec la famille"
     - button /Aperçu des \d+ prochains jours →/
   - article:
     - text: Revenu récurrent
-    - checkbox "Revenu récurrent" [checked]
+    - switch "Revenu récurrent" [checked]
     - text: Affichage
     - combobox "Affichage": Détaillé
     - text: Montant minimum
@@ -170,17 +168,15 @@
     - text: CHF Rappel
     - combobox "Rappel": Aucun rappel
     - text: Comptes
-    - combobox:
-      - combobox "Comptes"
+    - combobox "Comptes"
     - text: Catégories
-    - combobox:
-      - combobox "Catégories"
+    - combobox "Catégories"
     - text: Partager avec la famille
-    - checkbox "Partager avec la famille"
+    - switch "Partager avec la famille"
     - button /Aperçu des \d+ prochains jours →/
   - article:
     - text: Objectif d’épargne
-    - checkbox "Objectif d’épargne" [checked]
+    - switch "Objectif d’épargne" [checked]
     - text: Affichage
     - combobox "Affichage": Détaillé
     - text: Montant minimum
@@ -188,11 +184,11 @@
     - text: CHF Rappel
     - combobox "Rappel": Aucun rappel
     - text: Partager avec la famille
-    - checkbox "Partager avec la famille"
+    - switch "Partager avec la famille"
     - button /Aperçu des \d+ prochains jours →/
   - article:
     - text: Dette partagée
-    - checkbox "Dette partagée" [checked]
+    - switch "Dette partagée" [checked]
     - text: Affichage
     - combobox "Affichage": Détaillé
     - text: Montant minimum
@@ -200,11 +196,11 @@
     - text: CHF Rappel
     - combobox "Rappel": Aucun rappel
     - text: Partager avec la famille
-    - checkbox "Partager avec la famille"
+    - switch "Partager avec la famille"
     - button /Aperçu des \d+ prochains jours →/
   - article:
     - text: Prêt entre proches
-    - checkbox "Prêt entre proches" [checked]
+    - switch "Prêt entre proches" [checked]
     - text: Affichage
     - combobox "Affichage": Détaillé
     - text: Montant minimum
@@ -212,11 +208,11 @@
     - text: CHF Rappel
     - combobox "Rappel": Aucun rappel
     - text: Partager avec la famille
-    - checkbox "Partager avec la famille"
+    - switch "Partager avec la famille"
     - button /Aperçu des \d+ prochains jours →/
   - article:
     - text: Dette
-    - checkbox "Dette" [checked]
+    - switch "Dette" [checked]
     - text: Affichage
     - combobox "Affichage": Détaillé
     - text: Montant minimum
@@ -224,11 +220,11 @@
     - text: CHF Rappel
     - combobox "Rappel": Aucun rappel
     - text: Partager avec la famille
-    - checkbox "Partager avec la famille"
+    - switch "Partager avec la famille"
     - button /Aperçu des \d+ prochains jours →/
   - article:
     - text: Contrats et assurances
-    - checkbox "Contrats et assurances" [checked]
+    - switch "Contrats et assurances" [checked]
     - text: Affichage
     - combobox "Affichage": Détaillé
     - text: Montant minimum
@@ -236,7 +232,7 @@
     - text: CHF Rappel
     - combobox "Rappel": Aucun rappel
     - text: Partager avec la famille
-    - checkbox "Partager avec la famille"
+    - switch "Partager avec la famille"
     - button /Aperçu des \d+ prochains jours →/
   - heading "Partage" [level=2]
   - paragraph: Partagez un calendrier avec un ami ou avec votre famille, et gérez les calendriers qu'on vous partage. Les calendriers Famille sont visibles de tous les membres.
@@ -257,7 +253,7 @@
   - textbox "Nom du flux":
     - /placeholder: Nom (ex. Téléphone)
   - text: Afficher les montants
-  - checkbox "Afficher les montants"
+  - switch "Afficher les montants"
   - button "Créer un flux"
   - list:
     - listitem:
@@ -277,19 +273,19 @@
   - heading "Sources incluses" [level=3]
   - paragraph: Vos événements sont toujours inclus. Cochez les éléments financiers à ajouter aux flux ; les montants n’apparaissent que dans les flux qui les affichent.
   - text: Dépense récurrente
-  - checkbox "Dépense récurrente"
+  - switch "Dépense récurrente"
   - text: Revenu récurrent
-  - checkbox "Revenu récurrent"
+  - switch "Revenu récurrent"
   - text: Objectif d’épargne
-  - checkbox "Objectif d’épargne"
+  - switch "Objectif d’épargne"
   - text: Dette partagée
-  - checkbox "Dette partagée"
+  - switch "Dette partagée"
   - text: Prêt entre proches
-  - checkbox "Prêt entre proches"
+  - switch "Prêt entre proches"
   - text: Dette
-  - checkbox "Dette"
+  - switch "Dette"
   - text: Contrats et assurances
-  - checkbox "Contrats et assurances"
+  - switch "Contrats et assurances"
   - heading "Abonnements à d’autres calendriers" [level=2]
   - paragraph: Affichez dans Spendup les jours fériés de votre canton ou un calendrier externe (agenda pro, vacances scolaires…). Ces calendriers sont en lecture seule et se mettent à jour tout seuls.
   - combobox "Type": Jours fériés d’un canton

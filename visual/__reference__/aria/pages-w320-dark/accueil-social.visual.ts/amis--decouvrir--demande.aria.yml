@@ -61,30 +61,31 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Amis" [level=1]
-  - navigation "Amis":
-    - button "Mes amis"
-    - button "Demandes 2"
-    - button "Découvrir"
-    - button "Bloqués"
+  - tablist "Amis":
+    - tab "Mes amis"
+    - tab "Demandes 2"
+    - tab "Découvrir" [selected]
+    - tab "Bloqués"
   - button "QR code":
     - img
   - img
   - searchbox "Rechercher des utilisateurs": ar
   - button "Effacer":
     - img
-  - img "marc"
-  - paragraph: marc
-  - paragraph: marc
-  - text: Ami
-  - img "sarah"
-  - paragraph: sarah
-  - paragraph: sarah
-  - text: En attente
-  - button "Annuler"
-  - img "ines"
-  - paragraph: ines
-  - paragraph: ines
-  - button "Ajouter"
+  - tabpanel "Découvrir":
+    - img "marc"
+    - paragraph: marc
+    - paragraph: marc
+    - text: Ami
+    - img "sarah"
+    - paragraph: sarah
+    - paragraph: sarah
+    - text: En attente
+    - button "Annuler"
+    - img "ines"
+    - paragraph: ines
+    - paragraph: ines
+    - button "Ajouter"
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"

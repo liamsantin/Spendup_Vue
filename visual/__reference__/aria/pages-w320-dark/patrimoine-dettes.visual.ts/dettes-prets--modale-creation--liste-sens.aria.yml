@@ -113,8 +113,8 @@
     - text: Sens * Sens
     - combobox "Sens" [expanded]: Je prête
     - text: Contrepartie *
-    - button "Contrepartie":
-      - text: Aucune
+    - button "Contrepartie, Aucune":
+      - text: ""
       - img
     - paragraph: Une personne de vos tiers. Pour un ami ou un membre du foyer, utilisez l’onglet Entre personnes.
     - text: Libellé

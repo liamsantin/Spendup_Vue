@@ -107,8 +107,8 @@
   - paragraph: Alors
   - text: Catégorie
   - combobox "Catégorie" [expanded]: Ne pas changer
-  - button "Tier":
-    - text: Aucune
+  - button "Tier, Aucune":
+    - text: ""
     - img
   - text: Nature fiscale
   - combobox "Nature fiscale": Ne pas changer

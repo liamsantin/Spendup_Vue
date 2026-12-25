@@ -1,3 +1,3 @@
-- textbox "Nom de la règle": Loyer
+- textbox "Nom de la règle" [invalid]: Loyer
 - text: Nom de la règle
 - alert: Une règle porte déjà ce nom.

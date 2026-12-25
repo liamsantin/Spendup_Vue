@@ -1,4 +1,2 @@
-- text: Comptes
-- combobox:
-  - text: Compte courant Compte joint
-  - combobox "Comptes" [disabled]: Compte courant, Compte joint
+- text: Comptes Compte courant Compte joint
+- combobox "Comptes" [disabled]: Compte courant, Compte joint

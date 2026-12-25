@@ -115,11 +115,11 @@
   - button "Fermer"
   - separator
   - region "Nouveau budget":
-    - checkbox "Commun au foyer « Famille Démo »"
+    - switch "Commun au foyer « Famille Démo »"
     - text: Commun au foyer « Famille Démo »
     - paragraph: Porte sur toutes les dépenses des comptes communs, sans catégorie.
     - text: Actif
-    - checkbox "Actif" [checked]
+    - switch "Actif" [checked]
     - text: Nom *
     - textbox "Nom *"
     - text: Montant limite *

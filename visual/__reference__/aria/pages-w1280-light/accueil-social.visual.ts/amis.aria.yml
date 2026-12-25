@@ -71,31 +71,32 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Amis" [level=1]
-  - navigation "Amis":
-    - button "Mes amis"
-    - button "Demandes 2"
-    - button "Découvrir"
-    - button "Bloqués"
+  - tablist "Amis":
+    - tab "Mes amis" [selected]
+    - tab "Demandes 2"
+    - tab "Découvrir"
+    - tab "Bloqués"
   - paragraph: Retrouvez vos proches, les demandes en attente et de nouvelles personnes.
-  - link /marc marc Amis depuis \d+ avr\. \d+ 3 Plus d’actions/:
-    - img "marc"
-    - paragraph: marc
-    - paragraph: /Amis depuis \d+ avr\. \d+/
-    - text: ""
-    - button "Plus d’actions":
-      - img
-  - link /Chlo Chlo chloe · Amis depuis 2 déc\. \d+ 3 Plus d’actions/:
-    - img "Chlo"
-    - paragraph: Chlo
-    - paragraph: /chloe · Amis depuis 2 déc\. \d+/
-    - text: ""
-    - button "Plus d’actions":
-      - img
-  - link /Adam bureau Adam bureau adam · Amis depuis \d+ févr\. \d+ Plus d’actions/:
-    - img "Adam bureau"
-    - paragraph: Adam bureau
-    - paragraph: /adam · Amis depuis \d+ févr\. \d+/
-    - button "Plus d’actions":
-      - img
+  - tabpanel "Mes amis":
+    - link /marc marc Amis depuis \d+ avr\. \d+ 3 Plus d’actions/:
+      - img "marc"
+      - paragraph: marc
+      - paragraph: /Amis depuis \d+ avr\. \d+/
+      - text: ""
+      - button "Plus d’actions":
+        - img
+    - link /Chlo Chlo chloe · Amis depuis 2 déc\. \d+ 3 Plus d’actions/:
+      - img "Chlo"
+      - paragraph: Chlo
+      - paragraph: /chloe · Amis depuis 2 déc\. \d+/
+      - text: ""
+      - button "Plus d’actions":
+        - img
+    - link /Adam bureau Adam bureau adam · Amis depuis \d+ févr\. \d+ Plus d’actions/:
+      - img "Adam bureau"
+      - paragraph: Adam bureau
+      - paragraph: /adam · Amis depuis \d+ févr\. \d+/
+      - button "Plus d’actions":
+        - img
 - status
 - alert

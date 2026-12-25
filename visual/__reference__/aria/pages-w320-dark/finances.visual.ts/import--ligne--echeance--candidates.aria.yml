@@ -89,8 +89,10 @@
     - img
   - button "Colonnes":
     - img
+    - text: ""
   - button "Valider l’import":
     - img
+    - text: ""
   - article:
     - paragraph:
       - button "MIGROS LAUSANNE"
@@ -219,8 +221,8 @@
     - alert: Négatif = dépense, positif = revenu (CHF).
     - text: Catégorie
     - combobox "Catégorie": Aucune catégorie
-    - button "Tiers":
-      - text: Aucune
+    - button "Tiers, Aucune":
+      - text: ""
       - img
     - text: Moyen de paiement
     - combobox "Moyen de paiement": Aucun moyen de paiement

@@ -104,5 +104,4 @@
   - button "Voir toutes les transactions →"
 - status
 - alert
-- tooltip
 - tooltip "Le compte principal ne peut pas être supprimé."

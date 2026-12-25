@@ -75,11 +75,6 @@
     - text: ""
   - button "Plus d’actions" [expanded]:
     - img
-    - button "Préparer la lettre de résiliation"
-    - button "Envoyer à un ami"
-    - button "Enregistrer une résiliation"
-    - button "Reprendre"
-    - button "Supprimer"
   - paragraph: Suspendu
   - paragraph: Dernier jour pour résilier
   - paragraph: —
@@ -108,3 +103,8 @@
   - button "Menu"
 - status
 - alert
+- button "Préparer la lettre de résiliation"
+- button "Envoyer à un ami"
+- button "Enregistrer une résiliation"
+- button "Reprendre"
+- button "Supprimer"

@@ -1,4 +1,3 @@
 - text: Pays
-- combobox:
-  - progressbar
-  - combobox "Pays" [disabled]
+- progressbar
+- combobox "Pays" [disabled]

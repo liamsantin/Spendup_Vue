@@ -1,3 +1,3 @@
-- textbox "Adresse e-mail": anna.muller@exemple
+- textbox "Adresse e-mail" [invalid]: anna.muller@exemple
 - text: Adresse e-mail
 - alert: Indiquez une adresse e-mail valide.

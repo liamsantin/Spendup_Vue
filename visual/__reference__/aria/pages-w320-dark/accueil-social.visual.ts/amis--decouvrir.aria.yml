@@ -61,16 +61,17 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Amis" [level=1]
-  - navigation "Amis":
-    - button "Mes amis"
-    - button "Demandes 2"
-    - button "Découvrir"
-    - button "Bloqués"
+  - tablist "Amis":
+    - tab "Mes amis"
+    - tab "Demandes 2"
+    - tab "Découvrir" [selected]
+    - tab "Bloqués"
   - paragraph: Retrouvez vos proches, les demandes en attente et de nouvelles personnes.
   - button "QR code":
     - img
   - img
   - searchbox "Rechercher des utilisateurs"
+  - tabpanel "Découvrir"
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"

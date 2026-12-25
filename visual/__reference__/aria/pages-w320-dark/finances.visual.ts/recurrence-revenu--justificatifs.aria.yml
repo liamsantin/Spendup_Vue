@@ -92,13 +92,7 @@
       - button "Détacher":
         - img
   - heading "Sur les transactions" [level=2]
-  - article:
-    - button /Dentiste 9 nov\. \d+/
-    - list:
-      - listitem:
-        - button /facture-dentiste\.pdf \d+\.\d+ Ko/:
-          - img
-          - text: ""
+  - paragraph: Aucun justificatif lié aux transactions de cette récurrence.
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"

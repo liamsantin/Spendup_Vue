@@ -71,15 +71,16 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Amis" [level=1]
-  - navigation "Amis":
-    - button "Mes amis"
-    - button "Demandes 2"
-    - button "Découvrir"
-    - button "Bloqués"
+  - tablist "Amis":
+    - tab "Mes amis"
+    - tab "Demandes 2"
+    - tab "Découvrir"
+    - tab "Bloqués" [selected]
   - paragraph: Retrouvez vos proches, les demandes en attente et de nouvelles personnes.
-  - img "adam"
-  - paragraph: adam
-  - paragraph: /Bloqué le \d+ déc\. \d+/
-  - button "Débloquer"
+  - tabpanel "Bloqués":
+    - img "adam"
+    - paragraph: adam
+    - paragraph: /Bloqué le \d+ déc\. \d+/
+    - button "Débloquer"
 - status
 - alert

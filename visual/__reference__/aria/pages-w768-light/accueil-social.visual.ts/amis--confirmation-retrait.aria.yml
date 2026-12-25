@@ -1,49 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
-      - button "Réseau" [expanded]
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
-      - list:
-        - listitem:
-          - link "Amis":
-            - /url: /app/friends
-        - listitem:
-          - link "Échanges":
-            - /url: /app/echanges
-        - listitem:
-          - link "Foyer":
-            - /url: /app/foyer
-        - listitem:
-          - link "Partages":
-            - /url: /app/partages
+      - button "Réseau"
   - list:
     - listitem:
       - button "Paramètres"
@@ -71,32 +45,33 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Amis" [level=1]
-  - navigation "Amis":
-    - button "Mes amis"
-    - button "Demandes 2"
-    - button "Découvrir"
-    - button "Bloqués"
+  - tablist "Amis":
+    - tab "Mes amis" [selected]
+    - tab "Demandes 2"
+    - tab "Découvrir"
+    - tab "Bloqués"
   - paragraph: Retrouvez vos proches, les demandes en attente et de nouvelles personnes.
-  - link /marc marc Amis depuis \d+ avr\. \d+ 3 Plus d’actions/:
-    - img "marc"
-    - paragraph: marc
-    - paragraph: /Amis depuis \d+ avr\. \d+/
-    - text: ""
-    - button "Plus d’actions":
-      - img
-  - link /Chlo Chlo chloe · Amis depuis 2 déc\. \d+ 3 Plus d’actions/:
-    - img "Chlo"
-    - paragraph: Chlo
-    - paragraph: /chloe · Amis depuis 2 déc\. \d+/
-    - text: ""
-    - button "Plus d’actions":
-      - img
-  - link /Adam bureau Adam bureau adam · Amis depuis \d+ févr\. \d+ Plus d’actions/:
-    - img "Adam bureau"
-    - paragraph: Adam bureau
-    - paragraph: /adam · Amis depuis \d+ févr\. \d+/
-    - button "Plus d’actions":
-      - img
+  - tabpanel "Mes amis":
+    - link /marc marc Amis depuis \d+ avr\. \d+ 3 Plus d’actions/:
+      - img "marc"
+      - paragraph: marc
+      - paragraph: /Amis depuis \d+ avr\. \d+/
+      - text: ""
+      - button "Plus d’actions":
+        - img
+    - link /Chlo Chlo chloe · Amis depuis 2 déc\. \d+ 3 Plus d’actions/:
+      - img "Chlo"
+      - paragraph: Chlo
+      - paragraph: /chloe · Amis depuis 2 déc\. \d+/
+      - text: ""
+      - button "Plus d’actions":
+        - img
+    - link /Adam bureau Adam bureau adam · Amis depuis \d+ févr\. \d+ Plus d’actions/:
+      - img "Adam bureau"
+      - paragraph: Adam bureau
+      - paragraph: /adam · Amis depuis \d+ févr\. \d+/
+      - button "Plus d’actions":
+        - img
 - status
 - alert
 - dialog "Retirer cet ami ?":

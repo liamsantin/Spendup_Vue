@@ -265,13 +265,14 @@
   - text: La nature détermine le volet de détails. Les rôles sont libres et cumulables.
   - button "Fermer"
   - separator
-  - navigation "Modifier le tiers":
-    - button "Détails"
-    - button "Banque"
-    - button "Alias"
-  - text: Ce tiers est une banque
-  - checkbox "Ce tiers est une banque"
-  - paragraph: Seuls les tiers banque peuvent être la banque d’un compte ou d’un modèle d’import. Le rôle « Banque » est ajouté automatiquement.
+  - tablist "Modifier le tiers":
+    - tab "Détails"
+    - tab "Banque" [selected]
+    - tab "Alias"
+  - tabpanel "Banque":
+    - text: Ce tiers est une banque
+    - switch "Ce tiers est une banque"
+    - paragraph: Seuls les tiers banque peuvent être la banque d’un compte ou d’un modèle d’import. Le rôle « Banque » est ajouté automatiquement.
   - separator
   - button "Annuler"
   - button "Enregistrer" [disabled]

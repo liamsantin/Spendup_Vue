@@ -314,7 +314,7 @@
   - button "Menu"
 - status
 - alert
-- listbox:
+- listbox "Thème":
   - option "Tous les thèmes" [selected]
   - option "Santé"
   - option "Famille"

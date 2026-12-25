@@ -273,10 +273,10 @@
     - /url: https://www.instagram.com/spendupapp/
     - img
   - navigation "Sprache der Website":
-    - button "Deutsch" [pressed]: DE
-    - button "Français": FR
-    - button "Italiano": IT
-    - button "English": EN
+    - button "DE – Deutsch" [pressed]
+    - button "FR – Français"
+    - button "IT – Italiano"
+    - button "EN – English"
   - navigation "Produkt":
     - heading "Produkt" [level=3]
     - link "Funktionen":

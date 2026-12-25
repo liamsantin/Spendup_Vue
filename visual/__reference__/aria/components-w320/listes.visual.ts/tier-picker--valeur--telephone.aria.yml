@@ -1,4 +1,4 @@
 - text: Garage
-- button "Garage":
-  - text: Swisscom
+- button "Garage, Swisscom":
+  - text: ""
   - img

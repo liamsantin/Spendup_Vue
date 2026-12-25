@@ -13,9 +13,11 @@
   - paragraph: "Indiquez l’e-mail associé à votre compte : nous vous enverrons un lien pour réinitialiser votre mot de passe."
   - alert: La réinitialisation nécessite un e-mail vérifié lié au compte.
   - text: Adresse e-mail
-  - textbox "Adresse e-mail" [required]
+  - textbox "Adresse e-mail" [invalid] [required]
   - alert: Champ requis.
   - button "Envoyer le lien" [disabled]
+  - paragraph:
+    - button "J’ai déjà reçu un code"
   - link "Retour à la connexion":
     - /url: /auth
 - status

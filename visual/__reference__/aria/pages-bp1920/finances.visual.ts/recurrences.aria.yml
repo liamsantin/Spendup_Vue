@@ -84,7 +84,7 @@
   - button "Trier"
   - button "Montant"
   - button "Compte"
-  - checkbox "Actif"
+  - switch "Actif"
   - text: Actif
   - img
   - searchbox "Rechercher…"
@@ -185,8 +185,9 @@
     - list "Légende":
       - listitem: Charge
       - listitem: Revenu
-    - list:
-      - listitem: /\d+ Swisscom −\d+\.\d+ CHF/
+    - group /Décembre \d+/:
+      - list:
+        - listitem: /\d+ Swisscom −\d+\.\d+ CHF/
   - complementary:
     - heading "Par mois" [level=2]
     - term: Charges fixes / mois

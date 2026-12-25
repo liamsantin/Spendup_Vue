@@ -157,8 +157,8 @@
   - button "Fermer"
   - separator
   - text: Locataire
-  - button "Locataire":
-    - text: Croix-Rouge vaudoise
+  - button "Locataire, Croix-Rouge vaudoise":
+    - text: ""
     - img
   - paragraph: Le rôle locataire est ajouté automatiquement au tiers.
   - text: Lot Lot

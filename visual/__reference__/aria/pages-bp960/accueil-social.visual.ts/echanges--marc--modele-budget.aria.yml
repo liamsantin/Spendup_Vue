@@ -71,15 +71,8 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Échanges" [level=1]
-  - complementary:
+  - button "Retour":
     - img
-    - searchbox "Rechercher une personne"
-    - link "Chlo 3 en attente de votre réponse 3":
-      - /url: /app/echanges/FRDCHLO
-    - link "marc 3 en attente de votre réponse 3":
-      - /url: /app/echanges/FRDMARC
-    - link "Adam bureau Ami":
-      - /url: /app/echanges/FRDADAM
   - img "marc"
   - paragraph: marc Ami Foyer
   - paragraph:
@@ -133,7 +126,7 @@
     - button "Revoir et accepter"
     - button "Refuser"
     - time: /\d+:\d+/
-  - text: /Lundi \d+ décembre/
+  - text: Hier
   - article:
     - paragraph:
       - img

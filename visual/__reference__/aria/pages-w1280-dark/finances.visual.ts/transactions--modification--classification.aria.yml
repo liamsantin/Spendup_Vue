@@ -320,38 +320,39 @@
   - heading "Modifier la transaction" [level=2]
   - text: Le type et les comptes ne peuvent pas être changés après création.
   - button "Fermer"
-  - navigation "Modifier la transaction":
-    - button "Opération"
-    - button "Classification"
-    - button "Justificatifs"
-  - text: Récurrence
-  - combobox "Récurrence": Aucune
-  - text: Moyen de paiement Moyen de paiement
-  - combobox "Moyen de paiement": Carte UBS
-  - text: Ma catégorie Ma catégorie
-  - combobox "Ma catégorie": ↳ Supermarché
-  - text: Mes tags
-  - button "Retirer Courses":
-    - text: ""
-    - img
-  - combobox "Ajouter un tag"
-  - text: Ma contrepartie
-  - button "Ma contrepartie":
-    - text: Migros
-    - img
-  - text: Objectif d’épargne
-  - combobox "Objectif d’épargne": Aucun
-  - text: Aucun objectif compatible. Liez un compte à l’objectif, puis une écriture qui le touche. Actif
-  - combobox "Actif": Aucun
-  - text: Optionnel. La devise de la transaction peut différer de celle de l’actif. Sur un compte partagé, seul le propriétaire de l’actif voit ce lien.
-  - region "Ventilation":
-    - text: ""
-    - paragraph: Une dépense qui mélange plusieurs postes (courses et pharmacie) peut être répartie sur plusieurs catégories. Chaque part compte dans sa catégorie pour Mon mois, les budgets et les prévisions.
-    - button "Ventiler sur plusieurs catégories"
-  - region "Nature fiscale":
-    - text: Nature fiscale Aucune
-    - paragraph: "Aucune nature. Facultatif : sert à préparer votre déclaration d’impôts."
-    - button "Choisir une nature"
+  - tablist "Modifier la transaction":
+    - tab "Opération"
+    - tab "Classification" [selected]
+    - tab "Justificatifs"
+  - tabpanel "Classification":
+    - text: Récurrence
+    - combobox "Récurrence": Aucune
+    - text: Moyen de paiement Moyen de paiement
+    - combobox "Moyen de paiement": Carte UBS
+    - text: Ma catégorie Ma catégorie
+    - combobox "Ma catégorie": ↳ Supermarché
+    - text: Mes tags
+    - button "Retirer Courses":
+      - text: ""
+      - img
+    - combobox "Ajouter un tag"
+    - text: Ma contrepartie
+    - button "Ma contrepartie, Migros":
+      - text: ""
+      - img
+    - text: Objectif d’épargne
+    - combobox "Objectif d’épargne": Aucun
+    - text: Aucun objectif compatible. Liez un compte à l’objectif, puis une écriture qui le touche. Actif
+    - combobox "Actif": Aucun
+    - text: Optionnel. La devise de la transaction peut différer de celle de l’actif. Sur un compte partagé, seul le propriétaire de l’actif voit ce lien.
+    - region "Ventilation":
+      - text: ""
+      - paragraph: Une dépense qui mélange plusieurs postes (courses et pharmacie) peut être répartie sur plusieurs catégories. Chaque part compte dans sa catégorie pour Mon mois, les budgets et les prévisions.
+      - button "Ventiler sur plusieurs catégories"
+    - region "Nature fiscale":
+      - text: Nature fiscale Aucune
+      - paragraph: "Aucune nature. Facultatif : sert à préparer votre déclaration d’impôts."
+      - button "Choisir une nature"
   - separator
   - button "Créer une règle"
   - button "Annuler"

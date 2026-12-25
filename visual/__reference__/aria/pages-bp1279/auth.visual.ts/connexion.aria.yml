@@ -18,7 +18,7 @@
     - heading "Votre plateforme de gestion financière" [level=1]
     - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
   - navigation "Bienvenue sur Spend.Up":
-    - button "Connexion"
+    - button "Connexion" [pressed]
     - button "Inscription"
   - heading "Bon retour" [level=2]
   - paragraph: Retrouvez vos comptes, budgets et partages.

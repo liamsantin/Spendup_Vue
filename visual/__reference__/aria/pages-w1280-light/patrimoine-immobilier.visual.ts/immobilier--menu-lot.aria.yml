@@ -113,11 +113,11 @@
         - cell "Plus d’actions":
           - button "Plus d’actions" [expanded]:
             - img
-            - button "Modifier":
-              - img
-              - text: ""
-            - button "Supprimer":
-              - img
-              - text: ""
 - status
 - alert
+- button "Modifier":
+  - img
+  - text: ""
+- button "Supprimer":
+  - img
+  - text: ""

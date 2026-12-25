@@ -1,10 +1,5 @@
 [
  {
-  "id": "aria-tooltip-name",
-  "impact": "serious",
-  "nodes": 3
- },
- {
   "id": "label-content-name-mismatch",
   "impact": "serious",
   "nodes": 2

@@ -115,7 +115,7 @@
   - text: Les dates et le préavis donnent le dernier jour pour résilier.
   - button "Fermer"
   - separator
-  - checkbox "Commun au foyer « Famille Démo »"
+  - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
   - paragraph: Contrat du foyer (bail, assurance ménage), lié à des charges du foyer. Éteint par défaut.
   - text: Nom *
@@ -123,8 +123,8 @@
   - text: Type *
   - combobox "Type"
   - text: Fournisseur
-  - button "Fournisseur":
-    - text: Aucun fournisseur
+  - button "Fournisseur, Aucun fournisseur":
+    - text: ""
     - img
   - text: N° de contrat ou de police
   - textbox "N° de contrat ou de police"
@@ -137,7 +137,7 @@
   - img
   - paragraph: Vide pour un contrat à durée indéterminée (bail, abonnement résiliable chaque mois).
   - text: Reconduction tacite
-  - checkbox "Reconduction tacite"
+  - switch "Reconduction tacite"
   - text: Préavis
   - spinbutton "Préavis"
   - text: Unité du préavis
@@ -146,12 +146,10 @@
   - text: Résiliable
   - combobox "Résiliable" [expanded]: Déduit (échéance s’il y a une fin, sinon à tout moment)
   - text: Charges liées
-  - combobox:
-    - combobox "Charges liées"
+  - combobox "Charges liées"
   - paragraph: L’argent du contrat reste dans ses charges récurrentes. Une charge n’a qu’un contrat.
   - text: Revenus liés
-  - combobox:
-    - combobox "Revenus liés"
+  - combobox "Revenus liés"
   - paragraph: Par exemple la part d’un colocataire, une sous-location ou la rétribution d’une installation solaire. Un revenu n’a qu’un contrat.
   - text: Rappel
   - spinbutton "Rappel"

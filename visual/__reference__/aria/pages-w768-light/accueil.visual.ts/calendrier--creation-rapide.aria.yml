@@ -1,36 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -76,11 +63,12 @@
   - button "Nouvel événement"
   - region /Mardi, \d+ décembre \d+/:
     - text: /mar\. \d+ Journée/
-    - dialog "Création rapide":
-      - paragraph: /mar\. \d+ déc\. · \d+:\d+/
-      - textbox "Titre":
-        - /placeholder: Ajouter un titre
-      - button "Plus d’options"
-      - button "Créer" [disabled]
+    - group /Mardi, \d+ décembre \d+/:
+      - dialog "Création rapide":
+        - paragraph: /mar\. \d+ déc\. · \d+:\d+/
+        - textbox "Titre":
+          - /placeholder: Ajouter un titre
+        - button "Plus d’options"
+        - button "Créer" [disabled]
 - status
 - alert

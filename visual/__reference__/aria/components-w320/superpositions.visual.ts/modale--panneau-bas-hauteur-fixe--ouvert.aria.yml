@@ -44,6 +44,7 @@
     - heading "menu--action-groupee" [level=2]
     - button "Actions groupées":
       - img
+      - text: ""
       - img
     - status "menu--action-groupee — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
   - region "menu--echeance":
@@ -215,11 +216,17 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - navigation "Navigation principale":
+      - button "Accueil"
+      - button "Finances"
+      - button "Ajouter"
+      - button "Planning"
+      - button "Menu"
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Modifier le fichier":
   - heading "Modifier le fichier" [level=2]
   - text: Ces informations n’apparaissent que dans Spend.Up.

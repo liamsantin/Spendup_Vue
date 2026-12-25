@@ -18,7 +18,7 @@
   - paragraph: "Spend.Up ne se connecte jamais à votre banque et ne vend jamais vos données. Elles sont hébergées en Suisse, chez Infomaniak, et chiffrées sur nos serveurs. Vos informations les plus sensibles sont en plus chiffrées dans votre navigateur : personne d’autre que vous ne peut les lire, pas même nous."
   - heading "1. Responsable du traitement" [level=2]
   - paragraph:
-    - text: "/Le responsable du traitement est l’éditeur de Spend\\.Up : Liam Santin, Sur la Maille 9, \\d+ Alle, Suisse\\. Pour toute question sur vos données, écrivez à/"
+    - text: "Le responsable du traitement est l’éditeur de Spend.Up : Liam Santin (Suisse). Pour toute question sur vos données, écrivez à"
     - link "contact@spendup.ch":
       - /url: mailto:contact@spendup.ch
     - text: ou depuis la page
@@ -52,6 +52,7 @@
     - listitem: Dettes, prêts entre particuliers et dépenses partagées
     - listitem: Tiers que vous enregistrez, avec leurs coordonnées
     - listitem: Documents PDF, photos de justificatifs et relevés que vous importez
+    - listitem: "D’un relevé bancaire importé : la référence que votre banque donne à chaque opération, pour ne pas la compter deux fois, et l’IBAN de la personne ou de l’entreprise payée, dans la fiche du tiers créé à cette occasion (jamais si vous utilisez le Coffre)"
   - paragraph: "Une photo de justificatif est réduite sur votre appareil avant l’envoi, ce qui retire ses métadonnées, position GPS comprise. La lecture d’un document se fait aussi sur votre appareil : photo de ticket (montant et date), facture, police d’assurance, décompte de prestations, certificat de salaire ou de prévoyance, document fiscal, relevé de compte, de carte ou de portefeuille, contrat de prêt ou hypothécaire, avis d’exécution, bail ou avis de hausse de loyer. Ni la photo ni le document ne sont envoyés à personne pour cela. D’un relevé en PDF, seules les opérations lues, que vous revoyez avant de valider, sont envoyées : le PDF lui-même ne l’est pas. Pour reconnaître un document déposé et le retrouver par un mot qu’il contient, son texte est lu et gardé sur votre appareil seulement : jamais envoyé, chiffré s’il vient de votre Coffre, effacé avec le document et à la déconnexion. Une page photographiée avec la caméra pour être lue est redressée sur votre appareil et n’est gardée que si vous l’ajoutez vous-même à vos documents. Dans l’app de bureau, la lecture peut passer par la reconnaissance de texte du système d’exploitation, qui travaille elle aussi sur l’appareil."
   - heading "Les personnes que vous mentionnez" [level=3]
   - paragraph: Vos tiers, les membres de votre foyer ou les personnes avec qui vous partagez une dépense peuvent figurer dans vos données. Vous les saisissez sous votre responsabilité, pour votre propre usage. Spend.Up ne contacte jamais ces personnes, sauf celles que vous invitez vous-même à rejoindre l’application ou à un événement de votre calendrier. Une personne sans compte invitée à un événement reçoit un e-mail d’invitation (le fichier de l’événement et un lien pour répondre, aussi au sondage de dates s’il y en a un), puis un e-mail seulement si l’événement change ou est annulé ; son adresse et ses réponses ne servent qu’à cette invitation et disparaissent quand vous la retirez, annulez l’événement ou effacez votre compte.
@@ -110,7 +111,8 @@
   - paragraph: "Dans Paramètres, Sécurité, vous pouvez générer un code de récupération. Il est affiché une seule fois : conservez-le en lieu sûr. En cas d’oubli du mot de passe, il permet de rouvrir votre Coffre."
   - alert: Sans code de récupération, un mot de passe oublié rend les champs du Coffre définitivement illisibles. Nous ne pouvons pas les récupérer à votre place. Votre compte, vos montants et vos libellés, eux, sont conservés.
   - heading "5. Qui peut accéder à vos données" [level=2]
-  - paragraph: Personne ne consulte vos données au quotidien. Notre console d’administration n’affiche que des statistiques globales, sans données individuelles.
+  - paragraph: "Personne ne consulte vos données au quotidien. Notre console d’administration affiche des statistiques globales et la liste des comptes : nom d’utilisateur, adresse e-mail, état, dernière activité, nombre d’éléments enregistrés et espace occupé. Elle ne montre jamais leur contenu : ni montant, ni libellé, ni document. Chaque affichage de cette liste est journalisé."
+  - paragraph: Si un compte est compromis ou utilisé de façon abusive, nous pouvons déconnecter ses appareils ou le verrouiller. Vous en êtes prévenu par e-mail, avec la raison.
   - paragraph: "Un accès technique à votre espace reste exceptionnel, par exemple pour répondre à une demande d’assistance. Il suit une procédure stricte :"
   - list:
     - listitem: Il est limité dans le temps et se fait en lecture seule.
@@ -200,7 +202,13 @@
       - /url: /contact
     - text: /\. La réponse est gratuite et vous parvient dans les \d+ jours\. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence \(PFPDT\)\./
   - heading /\d+\. Suppression du compte/ [level=2]
-  - paragraph: "Vous pouvez supprimer votre compte vous-même, dans Paramètres, Compte. La suppression est définitive : votre compte et toutes les données associées sont effacés."
+  - paragraph: "Vous pouvez supprimer votre compte vous-même, dans Paramètres, Compte. La suppression est définitive : votre compte et vos données sont effacés."
+  - paragraph: "Ce qui fait partie des données d’une autre personne lui reste, notamment :"
+  - list:
+    - listitem: "Au foyer : ses comptes, ses charges et les fichiers de son dossier commun, même si c’est vous qui les avez apportés. Si vous en êtes le seul membre, ils sont effacés avec votre compte."
+    - listitem: "D’un virement entre votre compte et le sien : sa part, avec la date et le montant, sans le texte qu’elle ne pouvait pas lire."
+    - listitem: Les opérations que vous avez saisies sur son compte, sans votre nom.
+    - listitem: "D’une déclaration d’impôts commune : la liste des pièces, sans les fichiers que vous aviez déposés."
   - paragraph: /Vos échanges sont effacés avec votre compte\. Ce qu’un ami ou un membre de votre foyer a accepté de vous avant la suppression reste chez lui\. Une copie peut subsister dans les sauvegardes chiffrées jusqu’à leur expiration, au plus tard \d+ mois après\./
   - heading /\d+\. Modifications et contact/ [level=2]
   - paragraph: Cette page évolue avec le service et la réglementation. La date de sa dernière mise à jour figure ci-dessous.
@@ -239,10 +247,10 @@
     - /url: https://www.instagram.com/spendupapp/
     - img
   - navigation "Langue du site":
-    - button "Deutsch": DE
-    - button "Français" [pressed]: FR
-    - button "Italiano": IT
-    - button "English": EN
+    - button "DE – Deutsch"
+    - button "FR – Français" [pressed]
+    - button "IT – Italiano"
+    - button "EN – English"
   - navigation "Produit":
     - heading "Produit" [level=3]
     - link "Fonctionnalités":

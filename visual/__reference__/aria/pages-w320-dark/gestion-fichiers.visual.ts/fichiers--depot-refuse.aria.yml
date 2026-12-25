@@ -75,8 +75,10 @@
     - img
   - button "Exporter" [disabled]:
     - img
+    - text: ""
   - button "Ajouter un fichier":
     - img
+    - text: ""
   - alert:
     - text: "notes.txt : Seuls les PDF et les photos (JPEG, PNG, HEIC) sont acceptés."
     - button "Fermer"

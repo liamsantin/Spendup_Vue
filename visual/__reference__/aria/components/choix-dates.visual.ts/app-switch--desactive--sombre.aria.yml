@@ -1,2 +1,2 @@
 - text: Exiger la 2FA pour les actions sensibles
-- checkbox "Exiger la 2FA pour les actions sensibles" [disabled]
+- switch "Exiger la 2FA pour les actions sensibles" [disabled]

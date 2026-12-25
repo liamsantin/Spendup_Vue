@@ -85,11 +85,6 @@
     - text: ""
   - button "Plus d’actions" [expanded]:
     - img
-    - button "Préparer la lettre de résiliation"
-    - button "Envoyer à un ami"
-    - button "Enregistrer une résiliation"
-    - button "Reprendre"
-    - button "Supprimer"
   - paragraph: Suspendu
   - paragraph: Dernier jour pour résilier
   - paragraph: —
@@ -112,3 +107,8 @@
   - paragraph: "Dates calculées à partir de ce que vous avez saisi. Vérifiez les conditions de votre contrat : Spend.Up n’envoie rien au fournisseur."
 - status
 - alert
+- button "Préparer la lettre de résiliation"
+- button "Envoyer à un ami"
+- button "Enregistrer une résiliation"
+- button "Reprendre"
+- button "Supprimer"

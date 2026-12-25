@@ -91,9 +91,6 @@
   - text: Principal
   - button "Plus d’actions" [expanded]:
     - img
-    - list:
-      - listitem: Archiver Le compte principal ne peut pas être archivé.
-      - listitem: Supprimer Le compte principal ne peut pas être supprimé.
   - button "Voir toutes les transactions →"
 - navigation "Navigation principale":
   - button "Accueil"
@@ -103,3 +100,6 @@
   - button "Menu"
 - status
 - alert
+- list:
+  - listitem: Archiver Le compte principal ne peut pas être archivé.
+  - listitem: Supprimer Le compte principal ne peut pas être supprimé.

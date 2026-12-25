@@ -39,8 +39,6 @@
     - heading "menu--recherche-voile" [level=2]
     - button "Rechercher" [expanded]:
       - img
-      - img
-      - searchbox "Rechercher un actif"
     - status "menu--recherche-voile — valeur": "{ \"ouvert\": true, \"evenements\": [ \"update:modelValue:true\" ], \"recherche\": \"\" }"
   - region "menu--action-groupee":
     - heading "menu--action-groupee" [level=2]
@@ -218,8 +216,10 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- img
+- searchbox "Rechercher un actif"

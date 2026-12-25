@@ -1,12 +1,1 @@
-[
- {
-  "id": "aria-input-field-name",
-  "impact": "serious",
-  "nodes": 1
- },
- {
-  "id": "label-content-name-mismatch",
-  "impact": "serious",
-  "nodes": 2
- }
-]
+[]

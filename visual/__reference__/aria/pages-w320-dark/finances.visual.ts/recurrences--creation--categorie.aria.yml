@@ -76,8 +76,10 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Suggestions":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - region "Charges fixes":
@@ -155,21 +157,22 @@
   - text: Les échéances sont générées par le serveur. Confirmez-les ensuite.
   - button "Fermer"
   - separator
-  - navigation "Nouvelle charge récurrente":
-    - button "Récurrence"
-    - button "Classification"
-  - text: Moyen de paiement
-  - combobox "Moyen de paiement": Aucun
-  - text: Catégorie
-  - combobox "Catégorie" [expanded]: Aucune
-  - text: Tags
-  - combobox "Ajouter un tag"
-  - text: Tiers
-  - button "Tiers":
-    - text: Aucune
-    - img
-  - text: Notes
-  - textbox "Notes"
+  - tablist "Nouvelle charge récurrente":
+    - tab "Récurrence"
+    - tab "Classification" [selected]
+  - tabpanel "Classification":
+    - text: Moyen de paiement
+    - combobox "Moyen de paiement": Aucun
+    - text: Catégorie
+    - combobox "Catégorie" [expanded]: Aucune
+    - text: Tags
+    - combobox "Ajouter un tag"
+    - text: Tiers
+    - button "Tiers, Aucune":
+      - text: ""
+      - img
+    - text: Notes
+    - textbox "Notes"
   - separator
   - button "Annuler"
   - button "Enregistrer"

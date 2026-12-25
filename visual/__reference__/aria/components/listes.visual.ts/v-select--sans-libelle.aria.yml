@@ -1,4 +1,2 @@
-- text: Document
-- combobox:
-  - text: Décision de taxation
-  - combobox "Document": Décision de taxation
+- text: Document Décision de taxation
+- combobox "Document": Décision de taxation

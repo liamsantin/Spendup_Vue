@@ -81,19 +81,7 @@
     - link "Échéances":
       - /url: /app/finances/recurrences/echeances
   - paragraph: 9 récurrences actives · 1 échéance en décembre
-  - button "Trier Trier Réinitialiser" [expanded]:
-    - text: ""
-    - radiogroup "Trier":
-      - text: Échéance
-      - radio "Date (proche → lointain)" [checked]: Proche
-      - radio "Date (lointain → proche)": Lointaine
-      - text: Nom
-      - radio "Nom (A → Z)"
-      - radio "Nom (Z → A)"
-      - text: Montant
-      - radio "Montant (décroissant)": Élevé
-      - radio "Montant (croissant)": Faible
-    - button "Réinitialiser" [disabled]
+  - button "Trier" [expanded]
   - button "Filtre"
   - img
   - searchbox "Rechercher…"
@@ -214,3 +202,14 @@
   - button /Swisscom Compte courant · Prévue Charge −\d+\.\d+ CHF/
 - status
 - alert
+- radiogroup "Trier":
+  - text: Échéance
+  - radio "Date (proche → lointain)" [checked]: Proche
+  - radio "Date (lointain → proche)": Lointaine
+  - text: Nom
+  - radio "Nom (A → Z)"
+  - radio "Nom (Z → A)"
+  - text: Montant
+  - radio "Montant (décroissant)": Élevé
+  - radio "Montant (croissant)": Faible
+- button "Réinitialiser" [disabled]

@@ -244,30 +244,31 @@
   - heading "Nouvelle transaction" [level=2]
   - text: Le type et les comptes ne peuvent pas être changés après création.
   - button "Fermer"
-  - navigation "Nouvelle transaction":
-    - button "Opération"
-    - button "Classification"
-    - button "Justificatifs"
-  - text: Type Type
-  - combobox "Type": Dépense
-  - text: Compte Compte
-  - combobox "Compte": Compte courant
-  - text: Libellé
-  - textbox "Libellé"
-  - text: Montant
-  - textbox "Montant":
-    - /placeholder: "42.50"
-  - text: CHF Date d’opération
-  - combobox "Date d’opération": /\d+ déc\. \d+/
-  - button "Vider"
-  - img
-  - text: Date de valeur
-  - combobox "Date de valeur" [expanded]
-  - img
+  - tablist "Nouvelle transaction":
+    - tab "Opération" [selected]
+    - tab "Classification"
+    - tab "Justificatifs"
+  - tabpanel "Opération":
+    - text: Type Type
+    - combobox "Type": Dépense
+    - text: Compte Compte
+    - combobox "Compte": Compte courant
+    - text: Libellé
+    - textbox "Libellé"
+    - text: Montant
+    - textbox "Montant":
+      - /placeholder: "42.50"
+    - text: CHF Date d’opération
+    - combobox "Date d’opération": /\d+ déc\. \d+/
+    - button "Vider"
+    - img
+    - text: Date de valeur
+    - combobox "Date de valeur" [expanded]
+    - img
   - separator
   - button "Annuler"
   - button "Enregistrer"
-- dialog "Date de valeur (optionnel)":
+- dialog "Date de valeur":
   - text: Sélectionner une date Entrer une date
   - button "Mois précédent" [disabled]
   - button "Sélectionner un mois, déc."

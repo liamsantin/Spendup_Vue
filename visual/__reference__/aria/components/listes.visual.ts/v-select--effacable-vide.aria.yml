@@ -1,3 +1,2 @@
 - text: Fichier reçu
-- combobox:
-  - combobox "Fichier reçu"
+- combobox "Fichier reçu"

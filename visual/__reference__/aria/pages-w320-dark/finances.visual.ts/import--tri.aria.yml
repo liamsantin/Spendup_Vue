@@ -83,29 +83,16 @@
     - img
   - button "Supprimer":
     - img
-  - button "Trier Trier Réinitialiser" [expanded]:
-    - text: ""
-    - radiogroup "Trier":
-      - text: Ordre du fichier
-      - 'radio "Ordre du fichier : Début" [checked]'
-      - 'radio "Ordre du fichier : Fin"'
-      - text: Date
-      - 'radio "Date : Récentes"'
-      - 'radio "Date : Anciennes"'
-      - text: Montant
-      - 'radio "Montant : Dépenses"'
-      - 'radio "Montant : Revenus"'
-      - text: Statut
-      - 'radio "Statut : A → Z"'
-      - 'radio "Statut : Z → A"'
-    - button "Réinitialiser" [disabled]
+  - button "Trier" [expanded]
   - button "Actions groupées"
   - button "Rechercher":
     - img
   - button "Colonnes":
     - img
+    - text: ""
   - button "Valider l’import":
     - img
+    - text: ""
   - article:
     - paragraph:
       - button "MIGROS LAUSANNE"
@@ -215,3 +202,17 @@
   - button "Menu"
 - status
 - alert
+- radiogroup "Trier":
+  - text: Ordre du fichier
+  - 'radio "Ordre du fichier : Début" [checked]'
+  - 'radio "Ordre du fichier : Fin"'
+  - text: Date
+  - 'radio "Date : Récentes"'
+  - 'radio "Date : Anciennes"'
+  - text: Montant
+  - 'radio "Montant : Dépenses"'
+  - 'radio "Montant : Revenus"'
+  - text: Statut
+  - 'radio "Statut : A → Z"'
+  - 'radio "Statut : Z → A"'
+- button "Réinitialiser" [disabled]

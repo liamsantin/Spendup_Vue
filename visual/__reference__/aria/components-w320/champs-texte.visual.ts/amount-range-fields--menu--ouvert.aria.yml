@@ -49,20 +49,20 @@
     - text: Couleur
   - region "text-field--erreur":
     - heading "text-field--erreur" [level=2]
-    - textbox "Nom du compte" [required]
+    - textbox "Nom du compte" [invalid] [required]
     - alert: Le nom est obligatoire.
   - region "text-field--erreur-libelle":
     - heading "text-field--erreur-libelle" [level=2]
-    - textbox "Nom de la règle": Loyer
+    - textbox "Nom de la règle" [invalid]: Loyer
     - text: Nom de la règle
     - alert: Une règle porte déjà ce nom.
   - region "text-field--erreur-sans-message":
     - heading "text-field--erreur-sans-message" [level=2]
-    - textbox /Prime pour une franchise de \d+ CHF/:
+    - textbox /Prime pour une franchise de \d+ CHF/ [invalid]:
       - /placeholder: Prime
   - region "text-field--erreur-message-long":
     - heading "text-field--erreur-message-long" [level=2]
-    - textbox "Montant": /\d+,\d+\.\d+/
+    - textbox "Montant" [invalid]: /\d+,\d+\.\d+/
     - alert: /Le montant doit être un nombre positif avec au plus deux décimales, par exemple \d+\.\d+\./
   - region "text-field--indice-persistant":
     - heading "text-field--indice-persistant" [level=2]
@@ -162,11 +162,11 @@
     - text: CHF
   - region "text-field--page-erreur":
     - heading "text-field--page-erreur" [level=2]
-    - textbox "Nom du compte" [required]
+    - textbox "Nom du compte" [invalid] [required]
     - alert: Le nom est obligatoire.
   - region "text-field--page-erreur-sans-message":
     - heading "text-field--page-erreur-sans-message" [level=2]
-    - textbox /Prime pour une franchise de \d+ CHF/:
+    - textbox /Prime pour une franchise de \d+ CHF/ [invalid]:
       - /placeholder: Prime
   - region "text-field--page-indice-persistant":
     - heading "text-field--page-indice-persistant" [level=2]
@@ -234,7 +234,7 @@
       - /placeholder: Notes, contexte, référence…
   - region "textarea--erreur":
     - heading "textarea--erreur" [level=2]
-    - textbox "Notes": Prêt accordé à Marc pour l’achat de son vélo.
+    - textbox "Notes" [invalid]: Prêt accordé à Marc pour l’achat de son vélo.
     - alert: /Les notes ne peuvent pas dépasser \d+ caractères\./
   - region "textarea--indice-compteur":
     - heading "textarea--indice-compteur" [level=2]
@@ -246,7 +246,7 @@
     - status "textarea--fixe — valeur": "/\\{\"modele\":\"Contrat signé le 3 mars\\.\\\\nRésiliation possible chaque année au \\d+ décembre\\.\\\\nPréavis : trois mois\\.\\\\nInterlocutrice : Mme Rochat\\.\\\\nNuméro de police : \\d+-\\d+-\\d+\\.\\\\nDocuments scannés dans le coffre\\.\",\"emis\":\\[\\]\\}/"
   - region "textarea--compteur-depasse":
     - heading "textarea--compteur-depasse" [level=2]
-    - textbox "Note": Merci pour le repas de dimanche !
+    - textbox "Note" [invalid]: Merci pour le repas de dimanche !
     - alert
     - status "textarea--compteur-depasse — valeur": "{\"modele\":\"Merci pour le repas de dimanche !\",\"emis\":[]}"
   - region "textarea--page-vide":
@@ -257,7 +257,7 @@
     - textbox "Notes": "/Contrat signé le 3 mars\\. Résiliation possible chaque année au \\d+ décembre\\. Préavis : trois mois\\. Interlocutrice : Mme Rochat\\. Numéro de police : \\d+-\\d+-\\d+\\. Documents scannés dans le coffre\\./"
   - region "textarea--page-erreur":
     - heading "textarea--page-erreur" [level=2]
-    - textbox "Description"
+    - textbox "Description" [invalid]
     - alert: La description est obligatoire.
   - region "textarea--page-indice-compteur":
     - heading "textarea--page-indice-compteur" [level=2]
@@ -266,9 +266,9 @@
   - region "label--champ-mot-de-passe":
     - heading "label--champ-mot-de-passe" [level=2]
     - text: Nouveau mot de passe
-    - textbox
+    - textbox "Nouveau mot de passe"
     - text: Phrase du coffre
-    - textbox
+    - textbox "Phrase du coffre"
     - alert: La phrase choisie à la création du coffre.
   - region "text-field--public-vide":
     - heading "text-field--public-vide" [level=2]
@@ -277,7 +277,7 @@
     - alert
   - region "text-field--public-erreur":
     - heading "text-field--public-erreur" [level=2]
-    - textbox "Adresse e-mail": anna.muller@exemple
+    - textbox "Adresse e-mail" [invalid]: anna.muller@exemple
     - text: Adresse e-mail
     - alert: Indiquez une adresse e-mail valide.
   - region "textarea--public-compteur":
@@ -288,7 +288,7 @@
     - status "textarea--public-compteur — valeur": "{\"modele\":\"Bonjour, comment exporter mes transactions ?\",\"emis\":[]}"
   - region "textarea--public-erreur":
     - heading "textarea--public-erreur" [level=2]
-    - textbox "Votre message": Bonjour
+    - textbox "Votre message" [invalid]: Bonjour
     - text: Votre message
     - alert: /Votre message doit compter au moins \d+ caractères\./
   - region "text-field--auth-identifiant":
@@ -354,7 +354,7 @@
   - region "otp-digits-input--modale":
     - heading "otp-digits-input--modale" [level=2]
     - text: Code d’authentification
-    - group:
+    - group "Code d’authentification":
       - textbox "Chiffre 1 sur 6": "7"
       - textbox "Chiffre 2 sur 6": "3"
       - textbox "Chiffre 3 sur 6"
@@ -381,13 +381,13 @@
     - status "amount-range-fields--vide — valeur": "{\"min\":\"\",\"max\":\"\",\"emis\":[]}"
   - region "amount-range-fields--menu":
     - heading "amount-range-fields--menu" [level=2]
-    - button /Montant 1 \d+ Montant min\. Montant max\. Réinitialiser/ [expanded]:
+    - button "Montant 1" [expanded]:
       - img
       - text: ""
-      - textbox "Montant min.": /\d+/
-      - text: ""
-      - textbox "Montant max."
-      - button "Réinitialiser"
     - status "amount-range-fields--menu — valeur": "/\\{\"min\":\"\\d+\",\"max\":\"\",\"emis\":\\[\\]\\}/"
 - status
 - alert
+- textbox "Montant min.": /\d+/
+- text: Montant min. Montant max.
+- textbox "Montant max."
+- button "Réinitialiser"

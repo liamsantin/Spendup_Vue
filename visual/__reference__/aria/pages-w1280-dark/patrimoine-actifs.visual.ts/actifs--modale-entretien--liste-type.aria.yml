@@ -129,8 +129,8 @@
   - text: Kilométrage
   - spinbutton "Kilométrage"
   - text: km Garage
-  - button "Garage":
-    - text: Aucun garage
+  - button "Garage, Aucun garage":
+    - text: ""
     - img
   - text: Coût (CHF)
   - spinbutton "Coût (CHF)"

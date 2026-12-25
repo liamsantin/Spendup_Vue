@@ -76,20 +76,7 @@
       - text: ""
   - region "menu--en-tete-nouveau":
     - heading "menu--en-tete-nouveau" [level=2]
-    - button "Nouveau Transactions Transaction Fichiers Fichier Amis Ajouter un ami via QR" [expanded]:
-      - text: ""
-      - button "Transactions Transaction":
-        - img
-        - paragraph: Transactions
-        - paragraph: Transaction
-      - button "Fichiers Fichier":
-        - img
-        - paragraph: Fichiers
-        - paragraph: Fichier
-      - button "Amis Ajouter un ami via QR":
-        - img
-        - paragraph: Amis
-        - paragraph: Ajouter un ami via QR
+    - button "Nouveau" [expanded]
     - status "menu--en-tete-nouveau — valeur": "{ \"ouvert\": true, \"evenements\": [ \"update:modelValue:true\" ] }"
   - region "menu--en-tete-profil":
     - heading "menu--en-tete-profil" [level=2]
@@ -229,8 +216,20 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- button "Transactions Transaction":
+  - img
+  - paragraph: Transactions
+  - paragraph: Transaction
+- button "Fichiers Fichier":
+  - img
+  - paragraph: Fichiers
+  - paragraph: Fichier
+- button "Amis Ajouter un ami via QR":
+  - img
+  - paragraph: Amis
+  - paragraph: Ajouter un ami via QR

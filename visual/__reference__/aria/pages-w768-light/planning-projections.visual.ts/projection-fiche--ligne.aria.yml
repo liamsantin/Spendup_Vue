@@ -1,36 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -84,7 +71,7 @@
   - paragraph: /\d+’\d+\.\d+ CHF/
   - paragraph: /Le 2 déc\. \d+/
   - heading "Évolution du solde" [level=2]
-  - 'img /Solde projeté : départ \d+’\d+\.\d+ CHF, fin \d+’\d+\.\d+ CHF, point bas \d+’\d+\.\d+ CHF le 2 déc\. \d+\./': /\d+’\d+\.\d+ CHF déc\. \d+ mars \d+ juin \d+ sept\. \d+ déc\. \d+/
+  - 'img /Solde projeté : départ \d+’\d+\.\d+ CHF, fin \d+’\d+\.\d+ CHF, point bas \d+’\d+\.\d+ CHF le 2 déc\. \d+\./': /\d+’\d+\.\d+ CHF déc\. \d+ avr\. \d+ juin \d+ août \d+ oct\. \d+ déc\. \d+/
   - paragraph: "/Point bas de la projection : \\d+’\\d+\\.\\d+ CHF le 2 déc\\. \\d+/"
   - group: Voir les données du graphique
   - heading "Lignes" [level=2]
@@ -101,7 +88,7 @@
       - paragraph: /Mensuel dès le 1 janv\. \d+, jusqu’au \d+ juin \d+/
       - paragraph: "Importé de : Salaire"
       - paragraph: /\+6’\d+\.\d+ CHF/
-      - checkbox "Salaire comptée dans la projection" [checked]
+      - switch "Salaire comptée dans la projection" [checked]
       - button "Modifier Salaire":
         - img
       - button "Dupliquer Salaire":
@@ -112,7 +99,7 @@
       - paragraph: 13e salaire
       - paragraph: /Une fois, le \d+ janv\. \d+/
       - paragraph: /\+6’\d+\.\d+ CHF/
-      - checkbox "13e salaire comptée dans la projection" [checked]
+      - switch "13e salaire comptée dans la projection" [checked]
       - button "Modifier 13e salaire":
         - img
       - button "Dupliquer 13e salaire":
@@ -123,7 +110,7 @@
       - paragraph: /Indemnités de chômage \(\d+ %\)/
       - paragraph: /Mensuel dès le 5 août \d+/
       - paragraph: /\+4’\d+\.\d+ CHF/
-      - checkbox /Indemnités de chômage \(\d+ %\) comptée dans la projection/ [checked]
+      - switch /Indemnités de chômage \(\d+ %\) comptée dans la projection/ [checked]
       - button /Modifier Indemnités de chômage \(\d+ %\)/:
         - img
       - button /Dupliquer Indemnités de chômage \(\d+ %\)/:
@@ -137,7 +124,7 @@
       - paragraph: /Mensuel dès le 2 janv\. \d+/
       - paragraph: "Importé de : Loyer"
       - paragraph: /−1’\d+\.\d+ CHF/
-      - checkbox "Loyer comptée dans la projection" [checked]
+      - switch "Loyer comptée dans la projection" [checked]
       - button "Modifier Loyer":
         - img
       - button "Dupliquer Loyer":
@@ -149,7 +136,7 @@
       - paragraph: /Mensuel dès le 1 janv\. \d+/
       - paragraph: "Importé de : Assurance maladie"
       - paragraph: /−\d+\.\d+ CHF/
-      - checkbox "Assurance maladie comptée dans la projection" [checked]
+      - switch "Assurance maladie comptée dans la projection" [checked]
       - button "Modifier Assurance maladie":
         - img
       - button "Dupliquer Assurance maladie":
@@ -161,7 +148,7 @@
       - paragraph: /Mensuel dès le 8 janv\. \d+/
       - paragraph: "Importé de : Abonnement CFF"
       - paragraph: /−\d+\.\d+ CHF/
-      - checkbox "Abonnement CFF comptée dans la projection" [checked]
+      - switch "Abonnement CFF comptée dans la projection" [checked]
       - button "Modifier Abonnement CFF":
         - img
       - button "Dupliquer Abonnement CFF":
@@ -173,7 +160,7 @@
       - paragraph: /Mensuel dès le \d+ déc\. \d+/
       - paragraph: "Importé de : Swisscom"
       - paragraph: /−\d+\.\d+ CHF/
-      - checkbox "Swisscom comptée dans la projection" [checked]
+      - switch "Swisscom comptée dans la projection" [checked]
       - button "Modifier Swisscom":
         - img
       - button "Dupliquer Swisscom":
@@ -185,7 +172,7 @@
       - paragraph: /Mensuel dès le \d+ janv\. \d+/
       - paragraph: "Importé de : Netflix"
       - paragraph: /−\d+\.\d+ CHF/
-      - checkbox "Netflix comptée dans la projection" [checked]
+      - switch "Netflix comptée dans la projection" [checked]
       - button "Modifier Netflix":
         - img
       - button "Dupliquer Netflix":
@@ -197,7 +184,7 @@
       - paragraph: /Trimestriel dès le \d+ déc\. \d+/
       - paragraph: "Importé de : Acompte d’impôts"
       - paragraph: /−2’\d+\.\d+ CHF/
-      - checkbox "Acompte d’impôts comptée dans la projection" [checked]
+      - switch "Acompte d’impôts comptée dans la projection" [checked]
       - button "Modifier Acompte d’impôts":
         - img
       - button "Dupliquer Acompte d’impôts":
@@ -208,7 +195,7 @@
       - paragraph: Dépenses courantes (estimation)
       - paragraph: /Mensuel dès le \d+ déc\. \d+/
       - paragraph: /−2’\d+\.\d+ CHF/
-      - checkbox "Dépenses courantes (estimation) comptée dans la projection" [checked]
+      - switch "Dépenses courantes (estimation) comptée dans la projection" [checked]
       - button "Modifier Dépenses courantes (estimation)":
         - img
       - button "Dupliquer Dépenses courantes (estimation)":
@@ -322,10 +309,10 @@
   - text: CHF Fréquence
   - combobox "Fréquence": Chaque mois
   - text: Première date
-  - combobox "Sélectionner une date": /\d+ déc\. \d+/
+  - combobox "Première date": /\d+ déc\. \d+/
   - img
   - text: Fin (facultative)
-  - combobox "Sans fin"
+  - combobox "Fin (facultative)"
   - img
   - paragraph: Complète la ligne pour voir son effet.
   - separator

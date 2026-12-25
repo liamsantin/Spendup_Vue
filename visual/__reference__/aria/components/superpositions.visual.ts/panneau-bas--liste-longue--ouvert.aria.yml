@@ -221,9 +221,6 @@
     - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog /Filtres — \d+/:
   - banner:
     - paragraph: Filtres

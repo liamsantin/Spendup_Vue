@@ -1,12 +1,1 @@
-[
- {
-  "id": "aria-allowed-attr",
-  "impact": "critical",
-  "nodes": 2
- },
- {
-  "id": "color-contrast",
-  "impact": "serious",
-  "nodes": 1
- }
-]
+[]

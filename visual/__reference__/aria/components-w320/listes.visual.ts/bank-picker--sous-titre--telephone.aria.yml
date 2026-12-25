@@ -1,4 +1,4 @@
 - text: Banque
-- button "Banque":
-  - text: Mon UBS UBS Switzerland AG
+- button "Banque, Mon UBS UBS Switzerland AG":
+  - text: ""
   - img

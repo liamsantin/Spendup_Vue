@@ -211,7 +211,7 @@
    "background-color": "rgb(255, 255, 255)",
    "background-image": "none",
    "color": "rgb(104, 107, 117)",
-   "opacity": "0.28",
+   "opacity": "1",
    "font-family": "\"Helvetica Neue\", Helvetica, \"Inter Tight\", Arial, sans-serif",
    "font-size": "16px",
    "font-weight": "400",
@@ -233,7 +233,7 @@
    "transition": "all",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "default",
+   "cursor": "pointer",
    "visibility": "visible",
    "fill": "rgb(0, 0, 0)",
    "stroke": "none"
@@ -293,7 +293,7 @@
    "transition": "all",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "default",
+   "cursor": "pointer",
    "visibility": "visible",
    "fill": "none",
    "stroke": "rgb(104, 107, 117)"
@@ -353,7 +353,7 @@
    "transition": "all",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "default",
+   "cursor": "pointer",
    "visibility": "visible",
    "fill": "none",
    "stroke": "rgb(104, 107, 117)"
@@ -4079,7 +4079,7 @@
    "background-color": "rgb(255, 255, 255)",
    "background-image": "none",
    "color": "rgb(104, 107, 117)",
-   "opacity": "1",
+   "opacity": "0.28",
    "font-family": "\"Helvetica Neue\", Helvetica, \"Inter Tight\", Arial, sans-serif",
    "font-size": "16px",
    "font-weight": "400",
@@ -4101,7 +4101,7 @@
    "transition": "all",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "pointer",
+   "cursor": "default",
    "visibility": "visible",
    "fill": "rgb(0, 0, 0)",
    "stroke": "none"
@@ -4161,7 +4161,7 @@
    "transition": "all",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "pointer",
+   "cursor": "default",
    "visibility": "visible",
    "fill": "none",
    "stroke": "rgb(104, 107, 117)"
@@ -4221,7 +4221,7 @@
    "transition": "all",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "pointer",
+   "cursor": "default",
    "visibility": "visible",
    "fill": "none",
    "stroke": "rgb(104, 107, 117)"

@@ -76,27 +76,10 @@
     - button "Non précisés 0"
   - button "Rechercher":
     - img
-  - button "Rôle · Tous Tous les rôles Réinitialiser" [expanded]:
-    - text: ""
-    - listbox "Rôle":
-      - option "Tous les rôles" [selected]:
-        - text: ""
-        - img
-      - option "Contact personnel"
-      - option "Banque"
-      - option "Assurance"
-      - option "Employeur"
-      - option "Bailleur"
-      - option "Service"
-      - option "Fournisseur"
-      - option "Administration"
-      - option "Médecin"
-      - option "Prêteur"
-      - option "Emprunteur"
-      - option "Autre"
-    - button "Réinitialiser" [disabled]
+  - button "Rôle · Tous" [expanded]
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - paragraph:
@@ -197,3 +180,20 @@
   - button "Menu"
 - status
 - alert
+- listbox "Rôle":
+  - option "Tous les rôles" [selected]:
+    - text: ""
+    - img
+  - option "Contact personnel"
+  - option "Banque"
+  - option "Assurance"
+  - option "Employeur"
+  - option "Bailleur"
+  - option "Service"
+  - option "Fournisseur"
+  - option "Administration"
+  - option "Médecin"
+  - option "Prêteur"
+  - option "Emprunteur"
+  - option "Autre"
+- button "Réinitialiser" [disabled]

@@ -85,12 +85,9 @@
   - img
   - searchbox "Rechercher une personne ou un libellé"
   - text: 1 prêt
-  - button "Filtres Tous les sens En cours Réinitialiser" [expanded]:
+  - button "Filtres" [expanded]:
     - img
     - text: ""
-    - combobox "Sens" [expanded]: Tous les sens
-    - combobox "Statut": En cours
-    - button "Réinitialiser" [disabled]
   - button "Ajouter":
     - img
     - text: ""
@@ -112,6 +109,9 @@
     - text: /Restant \d+\.\d+ CHF Montant initial \d+\.\d+ CHF Échéance \d+ janv\. \d+/
 - status
 - alert
+- combobox "Sens" [expanded]: Tous les sens
+- combobox "Statut": En cours
+- button "Réinitialiser" [disabled]
 - listbox "Sens":
   - option "Tous les sens" [selected]
   - option "Je prête"

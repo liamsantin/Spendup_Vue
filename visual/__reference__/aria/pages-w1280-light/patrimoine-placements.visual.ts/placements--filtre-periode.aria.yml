@@ -85,7 +85,7 @@
     - img
     - text: ""
   - heading "Positions" [level=2]
-  - checkbox "Positions soldées"
+  - switch "Positions soldées"
   - text: Positions soldées
   - group "Totaux des positions":
     - paragraph: Coût total
@@ -134,15 +134,9 @@
   - text: 2 opérations
   - combobox "Instrument": Tous les instruments
   - combobox "Type": Tous les types
-  - button "Période Du Au Réinitialiser" [expanded]:
+  - button "Période" [expanded]:
     - img
     - text: ""
-    - combobox "Du"
-    - img
-    - text: ""
-    - combobox "Au"
-    - img
-    - button "Réinitialiser" [disabled]
   - table:
     - rowgroup:
       - row "Date Instrument Type Quantité Prix unitaire Montant Actions":
@@ -176,3 +170,10 @@
             - img
 - status
 - alert
+- text: Du
+- combobox "Du"
+- img
+- text: Au
+- combobox "Au"
+- img
+- button "Réinitialiser" [disabled]

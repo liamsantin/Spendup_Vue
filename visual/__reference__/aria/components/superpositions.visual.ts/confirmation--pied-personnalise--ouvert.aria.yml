@@ -221,9 +221,6 @@
     - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Supprimer ce fichier ?":
   - heading "Supprimer ce fichier ?" [level=2]
   - paragraph: Ce document est aussi en ligne. Le supprimer partout, ou seulement de cet ordinateur (il restera en ligne) ?

@@ -75,7 +75,7 @@
     - img
     - text: ""
   - heading "Positions" [level=2]
-  - checkbox "Positions soldées"
+  - switch "Positions soldées"
   - text: Positions soldées
   - group "Totaux des positions":
     - paragraph: Coût total
@@ -173,8 +173,8 @@
   - separator
   - region "Modifier l’opération":
     - text: Instrument *
-    - button "Instrument":
-      - text: NESN · Nestlé
+    - button "Instrument, NESN · Nestlé":
+      - text: ""
       - img
     - text: Type * Type
     - combobox "Type": Achat

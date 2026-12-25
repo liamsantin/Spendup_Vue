@@ -82,28 +82,28 @@
       - /url: /app/finances/imports
     - link "Modèles":
       - /url: /app/finances/imports/modeles
-  - paragraph: Importez un relevé CSV, vérifiez les lignes, puis créez les transactions en une fois.
+  - paragraph: Importez un relevé CSV ou camt, vérifiez les lignes, puis créez les transactions en une fois.
   - button "Statut"
-  - button "Compte Tous les comptes Réinitialiser" [expanded]:
-    - text: ""
-    - listbox "Compte":
-      - option "Tous les comptes" [selected]:
-        - text: ""
-        - img
-      - option "Compte courant"
-      - option "Épargne"
-      - option "Espèces"
-      - option "Compte titres"
-    - button "Réinitialiser" [disabled]
+  - button "Compte" [expanded]
   - text: 1 import
   - button "Importer un relevé":
     - img
     - text: ""
-  - link /releve-exemple\.csv Compte courant · du \d+ nov\. \d+ au \d+ déc\. \d+ · \d+ déc\. \d+ \d+ transactions créées Validé/:
-    - img
-    - paragraph: releve-exemple.csv
-    - paragraph: /Compte courant · du \d+ nov\. \d+ au \d+ déc\. \d+ · \d+ déc\. \d+/
-    - paragraph: /\d+ transactions créées/
-    - text: ""
+  - group "Historique":
+    - link /releve-exemple\.csv Compte courant · du \d+ nov\. \d+ au \d+ déc\. \d+ · \d+ déc\. \d+ \d+ transactions créées Validé/:
+      - img
+      - paragraph: releve-exemple.csv
+      - paragraph: /Compte courant · du \d+ nov\. \d+ au \d+ déc\. \d+ · \d+ déc\. \d+/
+      - paragraph: /\d+ transactions créées/
+      - text: ""
 - status
 - alert
+- listbox "Compte":
+  - option "Tous les comptes" [selected]:
+    - text: ""
+    - img
+  - option "Compte courant"
+  - option "Épargne"
+  - option "Espèces"
+  - option "Compte titres"
+- button "Réinitialiser" [disabled]

@@ -416,7 +416,7 @@
   - heading "Inviter un proche" [level=2]
   - button "Fermer"
   - separator
-  - textbox "Adresse e-mail": marc@
+  - textbox "Adresse e-mail" [invalid]: marc@
   - text: Adresse e-mail
   - alert: Adresse e-mail invalide.
   - text: Lien avec vous

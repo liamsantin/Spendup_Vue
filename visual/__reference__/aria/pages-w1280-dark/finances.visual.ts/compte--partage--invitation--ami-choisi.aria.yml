@@ -103,16 +103,20 @@
   - separator
   - text: Ami
   - textbox "Rechercher un ami"
-  - img "marc"
-  - paragraph: marc
-  - paragraph: marc
-  - img "Chlo"
-  - paragraph: Chlo
-  - paragraph: chloe
-  - img
-  - img "Adam bureau"
-  - paragraph: Adam bureau
-  - paragraph: adam
+  - radiogroup "Ami":
+    - radio "marc marc marc":
+      - img "marc"
+      - paragraph: marc
+      - paragraph: marc
+    - radio "Chlo Chlo chloe" [checked]:
+      - img "Chlo"
+      - paragraph: Chlo
+      - paragraph: chloe
+      - img
+    - radio "Adam bureau Adam bureau adam":
+      - img "Adam bureau"
+      - paragraph: Adam bureau
+      - paragraph: adam
   - text: Rôle
   - radiogroup "Rôle":
     - radio "Lecteur Consulte les soldes et les relevés." [checked]

@@ -73,8 +73,9 @@
   - button "Rechercher":
     - img
   - button "Type · Tous"
-  - button:
+  - button "Ajouter":
     - img
+    - text: ""
   - text: 3 charges n’ont pas de contrat.
   - button "Les reprendre →"
   - paragraph: Aucun contrat ne correspond à ces filtres.

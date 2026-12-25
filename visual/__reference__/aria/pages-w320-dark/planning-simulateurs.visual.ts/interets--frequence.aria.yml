@@ -110,7 +110,7 @@
   - button "Menu"
 - status
 - alert
-- listbox:
+- listbox "Fréquence des versements":
   - option "Chaque mois" [selected]
   - option "Chaque trimestre"
   - option "Chaque année"

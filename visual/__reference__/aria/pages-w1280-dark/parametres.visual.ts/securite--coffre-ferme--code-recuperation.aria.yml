@@ -131,7 +131,7 @@
   - paragraph: Déconnexion après inactivité, appareils de confiance et 2FA sensible.
   - text: Déconnexion après inactivité
   - paragraph: Appliqué côté serveur (refresh et API) et localement pour une déconnexion immédiate.
-  - checkbox "Déconnexion après inactivité"
+  - switch "Déconnexion après inactivité"
   - text: Minutes d’inactivité
   - spinbutton "Minutes d’inactivité" [disabled]
   - paragraph: /Entre 5 et \d+ minutes\./
@@ -140,7 +140,7 @@
   - paragraph: /Durée appliquée à chaque « Faire confiance » \(1–\d+ jours\)\./
   - text: Exiger la 2FA pour les actions sensibles
   - paragraph: Activez d’abord la double authentification pour utiliser cette option.
-  - checkbox "Exiger la 2FA pour les actions sensibles" [disabled]
+  - switch "Exiger la 2FA pour les actions sensibles" [disabled]
 - status
 - alert
 - dialog "Code de récupération":

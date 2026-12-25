@@ -74,12 +74,9 @@
   - paragraph: L’argent prêté ou emprunté à quelqu’un hors Spend.Up.
   - img
   - searchbox "Rechercher une personne ou un libellé"
-  - button "Filtres Tous les sens En cours Réinitialiser" [expanded]:
+  - button "Filtres" [expanded]:
     - img
     - text: ""
-    - combobox "Sens" [expanded]: Tous les sens
-    - combobox "Statut": En cours
-    - button "Réinitialiser" [disabled]
   - button "Ajouter":
     - img
     - text: ""
@@ -107,6 +104,9 @@
   - button "Menu"
 - status
 - alert
+- combobox "Sens" [expanded]: Tous les sens
+- combobox "Statut": En cours
+- button "Réinitialiser" [disabled]
 - listbox "Sens":
   - option "Tous les sens" [selected]
   - option "Je prête"

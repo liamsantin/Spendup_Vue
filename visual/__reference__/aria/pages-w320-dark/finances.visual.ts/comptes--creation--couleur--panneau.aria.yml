@@ -67,58 +67,59 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Comptes" [level=1]
-  - navigation "Comptes":
-    - button "Comptes"
-    - button "Invitations"
+  - tablist "Comptes":
+    - tab "Comptes" [selected]
+    - tab "Invitations"
   - paragraph: 4 comptes · 1 banque
   - button "Nouveau compte":
     - img
     - text: ""
-  - region "Valeur nette":
-    - paragraph: Valeur nette CHF
-    - paragraph: /\d+’\d+\.\d+/
-    - text: /Compte courant \d+% Épargne \d+% Compte titres \d+%/
-  - heading "Mes comptes" [level=2]
-  - article:
-    - button "Compte courant"
-    - heading "Compte courant" [level=3]
-    - paragraph: UBS · CHF
-    - paragraph: /4’\d+\.\d+ CHF/
-    - paragraph: /CH93 \d+ \d+ \d+ \d+ 7/
-    - paragraph: Principal
-    - button "Modifier":
-      - img
-    - button "Détail du compte":
-      - img
-  - article:
-    - button "Épargne"
-    - heading "Épargne" [level=3]
-    - paragraph: UBS · CHF
-    - paragraph: /\d+’\d+\.\d+ CHF/
-    - button "Modifier":
-      - img
-    - button "Détail du compte":
-      - img
-  - article:
-    - button "Espèces"
-    - heading "Espèces" [level=3]
-    - paragraph: Espèces · CHF
-    - paragraph: /\d+\.\d+ CHF/
-    - button "Modifier":
-      - img
-    - button "Détail du compte":
-      - img
-  - article:
-    - button "Compte titres"
-    - heading "Compte titres" [level=3]
-    - paragraph: UBS · CHF
-    - paragraph: /3’\d+\.\d+ CHF/
-    - button "Modifier":
-      - img
-    - button "Détail du compte":
-      - img
-  - heading "Partagés avec moi" [level=2]
-  - text: Aucun compte partagé.
+  - tabpanel "Comptes":
+    - region "Valeur nette":
+      - paragraph: Valeur nette CHF
+      - paragraph: /\d+’\d+\.\d+/
+      - text: /Compte courant \d+% Épargne \d+% Compte titres \d+%/
+    - heading "Mes comptes" [level=2]
+    - article:
+      - button "Compte courant"
+      - heading "Compte courant" [level=3]
+      - paragraph: UBS · CHF
+      - paragraph: /4’\d+\.\d+ CHF/
+      - paragraph: /CH93 \d+ \d+ \d+ \d+ 7/
+      - paragraph: Principal
+      - button "Modifier":
+        - img
+      - button "Détail du compte":
+        - img
+    - article:
+      - button "Épargne"
+      - heading "Épargne" [level=3]
+      - paragraph: UBS · CHF
+      - paragraph: /\d+’\d+\.\d+ CHF/
+      - button "Modifier":
+        - img
+      - button "Détail du compte":
+        - img
+    - article:
+      - button "Espèces"
+      - heading "Espèces" [level=3]
+      - paragraph: Espèces · CHF
+      - paragraph: /\d+\.\d+ CHF/
+      - button "Modifier":
+        - img
+      - button "Détail du compte":
+        - img
+    - article:
+      - button "Compte titres"
+      - heading "Compte titres" [level=3]
+      - paragraph: UBS · CHF
+      - paragraph: /3’\d+\.\d+ CHF/
+      - button "Modifier":
+        - img
+      - button "Détail du compte":
+        - img
+    - heading "Partagés avec moi" [level=2]
+    - text: Aucun compte partagé.
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"
@@ -133,11 +134,11 @@
   - button "Fermer"
   - separator
   - region "Nouveau compte":
-    - checkbox "Commun au foyer « Famille Démo »"
+    - switch "Commun au foyer « Famille Démo »"
     - text: Commun au foyer « Famille Démo »
     - paragraph: "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer."
     - text: Compte principal
-    - checkbox "Compte principal"
+    - switch "Compte principal"
     - text: Nom
     - textbox "Nom" [required]
     - text: Type Type
@@ -151,8 +152,8 @@
     - text: N° de compte
     - textbox "N° de compte"
     - text: Banque
-    - button "Banque":
-      - text: Choisir une banque
+    - button "Banque, Choisir une banque":
+      - text: ""
       - img
     - text: Obligatoire pour un compte courant ou d’épargne. Un IBAN suisse permet de la déduire. Couleur
     - radiogroup "Couleur":
@@ -170,26 +171,26 @@
     - textbox "RRGGBB": 4F46E5
     - button "Couleur" [expanded]:
       - img
-      - dialog "Couleur":
-        - banner:
-          - text: Couleur
-          - button "Fermer":
-            - img
-        - slider "Teinte"
-        - text: "#"
-        - textbox "Code hexadécimal":
-          - /placeholder: RRGGBB
-          - text: 4F46E5
-        - button "Sans couleur"
-        - button "#4F46E5"
-        - button "#0EA5E9"
-        - button "#10B981"
-        - button "#F59E0B"
-        - button "#EF4444"
-        - button "#8B5CF6"
-        - button /#[\d,.]+[bkmBKM]+/
-        - contentinfo:
-          - button "Terminé"
   - separator
   - button "Annuler"
   - button "Enregistrer"
+- dialog "Couleur":
+  - banner:
+    - text: Couleur
+    - button "Fermer":
+      - img
+  - slider "Teinte"
+  - text: "#"
+  - textbox "Code hexadécimal":
+    - /placeholder: RRGGBB
+    - text: 4F46E5
+  - button "Sans couleur"
+  - button "#4F46E5"
+  - button "#0EA5E9"
+  - button "#10B981"
+  - button "#F59E0B"
+  - button "#EF4444"
+  - button "#8B5CF6"
+  - button /#[\d,.]+[bkmBKM]+/
+  - contentinfo:
+    - button "Terminé"

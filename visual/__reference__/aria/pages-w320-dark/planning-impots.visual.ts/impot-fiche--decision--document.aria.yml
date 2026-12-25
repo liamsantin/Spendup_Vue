@@ -113,10 +113,8 @@
     - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
     - button "Marquer comme payée"
     - button "Supprimer"
-  - text: Impôt
-  - combobox:
-    - text: Canton et commune
-    - combobox "Impôt": Canton et commune
+  - text: Impôt Canton et commune
+  - combobox "Impôt": Canton et commune
   - text: Échéance
   - textbox "Échéance"
   - text: Montant
@@ -129,19 +127,10 @@
   - paragraph: Aucune décision saisie.
   - button "Lire le PDF de la décision"
   - paragraph: "Le PDF (original de l'administration, pas un scan) est lu sur votre appareil : rien n'est envoyé pour la lecture. Seules les cases vides sont remplies ; relisez avant d'enregistrer."
-  - text: Document
-  - combobox [expanded]:
-    - text: Décision de taxation
-    - combobox "Document" [expanded]: Décision de taxation
-    - listbox:
-      - option "Décision de taxation" [selected]
-      - option "Décision sur réclamation"
-      - option "Décompte intermédiaire"
-      - option "Décompte final"
-  - text: Impôt
-  - combobox:
-    - text: Canton et commune
-    - combobox "Impôt": Canton et commune
+  - text: Document Décision de taxation
+  - combobox "Document" [expanded]: Décision de taxation
+  - text: Impôt Canton et commune
+  - combobox "Impôt": Canton et commune
   - text: Date du document
   - textbox "Date du document"
   - text: Revenu imposable
@@ -163,8 +152,7 @@
   - text: Note
   - textbox "Note"
   - text: Fichier reçu
-  - combobox:
-    - combobox "Fichier reçu"
+  - combobox "Fichier reçu"
   - button "Ajouter un écart"
   - button "Enregistrer le document"
   - button "Valider Paiements"
@@ -176,42 +164,8 @@
   - button "Menu"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
+- listbox "Document":
+  - option "Décision de taxation" [selected]
+  - option "Décision sur réclamation"
+  - option "Décompte intermédiaire"
+  - option "Décompte final"

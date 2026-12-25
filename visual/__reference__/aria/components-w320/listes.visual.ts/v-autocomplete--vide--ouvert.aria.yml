@@ -5,149 +5,102 @@
   - region "v-select--puces-vide":
     - heading "v-select--puces-vide" [level=2]
     - text: Comptes
-    - combobox:
-      - combobox "Comptes"
+    - combobox "Comptes"
     - status "v-select--puces-vide — valeur": "{\"valeur\":[],\"evenements\":[]}"
   - region "v-select--puces-une":
     - heading "v-select--puces-une" [level=2]
-    - text: Comptes
-    - combobox:
-      - text: Compte courant
-      - button "Fermer"
-      - combobox "Comptes": Compte courant
+    - text: Comptes Compte courant
+    - button "Fermer"
+    - combobox "Comptes": Compte courant
     - status "v-select--puces-une — valeur": "{\"valeur\":[\"cpt-courant\"],\"evenements\":[]}"
   - region "v-select--puces-plusieurs":
     - heading "v-select--puces-plusieurs" [level=2]
-    - text: Comptes
-    - combobox:
-      - text: Compte courant
-      - button "Fermer"
-      - text: Compte épargne
-      - button "Fermer"
-      - text: Compte joint
-      - button "Fermer"
-      - text: Pilier 3a
-      - button "Fermer"
-      - combobox "Comptes": Compte courant, Compte épargne, Compte joint, Pilier 3a
+    - text: Comptes Compte courant
+    - button "Fermer"
+    - text: Compte épargne
+    - button "Fermer"
+    - text: Compte joint
+    - button "Fermer"
+    - text: Pilier 3a
+    - button "Fermer"
+    - combobox "Comptes": Compte courant, Compte épargne, Compte joint, Pilier 3a
     - status "v-select--puces-plusieurs — valeur": "{\"valeur\":[\"cpt-courant\",\"cpt-epargne\",\"cpt-joint\",\"cpt-3a\"],\"evenements\":[]}"
   - region "v-select--puces-desactive":
     - heading "v-select--puces-desactive" [level=2]
-    - text: Comptes
-    - combobox:
-      - text: Compte courant Compte joint
-      - combobox "Comptes" [disabled]: Compte courant, Compte joint
+    - text: Comptes Compte courant Compte joint
+    - combobox "Comptes" [disabled]: Compte courant, Compte joint
     - status "v-select--puces-desactive — valeur": "{\"valeur\":[\"cpt-courant\",\"cpt-joint\"],\"evenements\":[]}"
   - region "v-select--puces-modale":
     - heading "v-select--puces-modale" [level=2]
-    - text: Charges liées
-    - combobox:
-      - text: /Loyer · 1’\d+\.\d+ CHF/
-      - button "Fermer"
-      - text: /Abonnement Swisscom · \d+\.\d+ CHF/
-      - button "Fermer"
-      - combobox "Charges liées": /Loyer · 1’\d+\.\d+ CHF, Abonnement Swisscom · \d+\.\d+ CHF/
+    - text: /Charges liées Loyer · 1’\d+\.\d+ CHF/
+    - button "Fermer"
+    - text: /Abonnement Swisscom · \d+\.\d+ CHF/
+    - button "Fermer"
+    - combobox "Charges liées": /Loyer · 1’\d+\.\d+ CHF, Abonnement Swisscom · \d+\.\d+ CHF/
     - paragraph: L’argent du contrat reste dans ses charges récurrentes. Une charge n’a qu’un contrat.
     - status "v-select--puces-modale — valeur": "{\"valeur\":[\"exp-loyer\",\"exp-swisscom\"],\"evenements\":[]}"
   - region "v-select--libelle-vide":
     - heading "v-select--libelle-vide" [level=2]
-    - combobox:
-      - text: Paiement à rapprocher
-      - combobox "Paiement à rapprocher"
+    - text: Paiement à rapprocher
+    - combobox "Paiement à rapprocher"
     - status "v-select--libelle-vide — valeur": "{\"valeur\":null,\"evenements\":[]}"
   - region "v-select--libelle-valeur":
     - heading "v-select--libelle-valeur" [level=2]
-    - combobox:
-      - text: /Acompte ICC · \d+\.\d+\.\d+ · CHF 2’\d+\.\d+/
-      - combobox "Paiement à rapprocher": /Acompte ICC · \d+\.\d+\.\d+ · CHF 2’\d+\.\d+/
-      - button "Vider Paiement à rapprocher"
-      - text: Paiement à rapprocher
+    - text: /Acompte ICC · \d+\.\d+\.\d+ · CHF 2’\d+\.\d+/
+    - combobox "Paiement à rapprocher": /Acompte ICC · \d+\.\d+\.\d+ · CHF 2’\d+\.\d+/
+    - button "Vider Paiement à rapprocher"
+    - text: Paiement à rapprocher
     - status "v-select--libelle-valeur — valeur": "{\"valeur\":\"tx-icc-1\",\"evenements\":[]}"
   - region "v-select--sans-libelle":
     - heading "v-select--sans-libelle" [level=2]
-    - text: Document
-    - combobox:
-      - text: Décision de taxation
-      - combobox "Document": Décision de taxation
+    - text: Document Décision de taxation
+    - combobox "Document": Décision de taxation
     - status "v-select--sans-libelle — valeur": "{\"valeur\":\"assessment\",\"evenements\":[]}"
   - region "v-select--effacable-vide":
     - heading "v-select--effacable-vide" [level=2]
     - text: Fichier reçu
-    - combobox:
-      - combobox "Fichier reçu"
+    - combobox "Fichier reçu"
     - status "v-select--effacable-vide — valeur": "{\"valeur\":null,\"evenements\":[]}"
   - region "v-select--effacable-valeur":
     - heading "v-select--effacable-valeur" [level=2]
-    - text: Fichier reçu
-    - combobox:
-      - text: /Décision de taxation \d+\.pdf/
-      - combobox "Fichier reçu": /Décision de taxation \d+\.pdf/
-      - button "Vider"
+    - text: /Fichier reçu Décision de taxation \d+\.pdf/
+    - combobox "Fichier reçu": /Décision de taxation \d+\.pdf/
+    - button "Vider"
     - status "v-select--effacable-valeur — valeur": "{\"valeur\":\"fic-decision\",\"evenements\":[]}"
   - region "v-select--liste-longue":
     - heading "v-select--liste-longue" [level=2]
-    - text: Ligne
-    - combobox:
-      - text: /\d+ · Cotisations 3e pilier A/
-      - combobox "Ligne": /\d+ · Cotisations 3e pilier A/
+    - text: /Ligne \d+ · Cotisations 3e pilier A/
+    - combobox "Ligne": /\d+ · Cotisations 3e pilier A/
     - status "v-select--liste-longue — valeur": "/\\{\"valeur\":\"\\d+\",\"evenements\":\\[\\]\\}/"
   - region "v-autocomplete--vide":
     - heading "v-autocomplete--vide" [level=2]
     - text: Pays
-    - combobox [expanded]:
-      - combobox "Pays" [expanded]
-      - listbox:
-        - option "Allemagne"
-        - option "Autriche"
-        - option "Belgique"
-        - option "Canada"
-        - option "Danemark"
-        - option "Espagne"
-        - option "États-Unis"
-        - option "Finlande"
-        - option "France"
-        - option "Grèce"
-        - option "Irlande"
-        - option "Italie"
-        - option "Liechtenstein"
-        - option "Luxembourg"
-        - option "Norvège"
-        - option "Pays-Bas"
-        - option "Pologne"
-        - option "Portugal"
-        - option "Royaume-Uni"
-        - option "Suède"
-        - option "Suisse"
-        - option "Tchéquie"
+    - combobox "Pays" [expanded]
     - status "v-autocomplete--vide — valeur": "{\"valeur\":null,\"evenements\":[]}"
   - region "v-autocomplete--valeur":
     - heading "v-autocomplete--valeur" [level=2]
-    - text: Pays
-    - combobox:
-      - text: Suisse
-      - combobox "Pays"
-      - button "Vider"
+    - text: Pays Suisse
+    - combobox "Pays"
+    - button "Vider"
     - status "v-autocomplete--valeur — valeur": "/\\{\"valeur\":\\d+,\"evenements\":\\[\\]\\}/"
   - region "v-autocomplete--chargement":
     - heading "v-autocomplete--chargement" [level=2]
     - text: Pays
-    - combobox:
-      - progressbar
-      - text: Suisse
-      - combobox "Pays"
-      - button "Vider"
+    - progressbar
+    - text: Suisse
+    - combobox "Pays"
+    - button "Vider"
     - status "v-autocomplete--chargement — valeur": "/\\{\"valeur\":\\d+,\"evenements\":\\[\\]\\}/"
   - region "v-autocomplete--desactive":
     - heading "v-autocomplete--desactive" [level=2]
     - text: Pays
-    - combobox:
-      - progressbar
-      - combobox "Pays" [disabled]
+    - progressbar
+    - combobox "Pays" [disabled]
     - status "v-autocomplete--desactive — valeur": "{\"valeur\":null,\"evenements\":[]}"
   - region "v-autocomplete--erreur-chargement":
     - heading "v-autocomplete--erreur-chargement" [level=2]
     - text: Pays
-    - combobox:
-      - combobox "Pays"
+    - combobox "Pays"
     - status "v-autocomplete--erreur-chargement — valeur": "{\"valeur\":null,\"evenements\":[]}"
   - region "app-select--vide":
     - heading "app-select--vide" [level=2]
@@ -321,94 +274,94 @@
   - region "tier-picker--vide":
     - heading "tier-picker--vide" [level=2]
     - text: Fournisseur
-    - button "Fournisseur":
-      - text: Aucun fournisseur
+    - button "Fournisseur, Aucun fournisseur":
+      - text: ""
       - img
     - status "tier-picker--vide — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
   - region "tier-picker--valeur":
     - heading "tier-picker--valeur" [level=2]
     - text: Garage
-    - button "Garage":
-      - text: Swisscom
+    - button "Garage, Swisscom":
+      - text: ""
       - img
     - status "tier-picker--valeur — valeur": "{\"valeur\":\"TIERSWC\",\"evenements\":[]}"
   - region "tier-picker--erreur":
     - heading "tier-picker--erreur" [level=2]
     - text: Garage
-    - button "Garage":
-      - text: Aucun garage
+    - button "Garage, Aucun garage":
+      - text: ""
       - img
     - text: Champ requis.
     - status "tier-picker--erreur — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
   - region "tier-picker--desactive":
     - heading "tier-picker--desactive" [level=2]
     - text: Fournisseur
-    - button "Fournisseur" [disabled]:
-      - text: Swisscom
+    - button "Fournisseur, Swisscom" [disabled]:
+      - text: ""
       - img
     - status "tier-picker--desactive — valeur": "{\"valeur\":\"TIERSWC\",\"evenements\":[]}"
   - region "bank-picker--vide":
     - heading "bank-picker--vide" [level=2]
     - text: Banque
-    - button "Banque":
-      - text: Aucune
+    - button "Banque, Aucune":
+      - text: ""
       - img
     - status "bank-picker--vide — valeur": "{\"valeur\":null,\"evenements\":[]}"
   - region "bank-picker--sous-titre":
     - heading "bank-picker--sous-titre" [level=2]
     - text: Banque
-    - button "Banque":
-      - text: Mon UBS UBS Switzerland AG
+    - button "Banque, Mon UBS UBS Switzerland AG":
+      - text: ""
       - img
     - status "bank-picker--sous-titre — valeur": "/\\{\"valeur\":\\{\"kind\":\"tier\",\"tierPublicId\":\"TIERUBS\",\"name\":\"Mon UBS\",\"bankPublicId\":\"bank-\\d+\",\"bankName\":\"UBS Switzerland AG\"\\},\"evenements\":\\[\\]\\}/"
   - region "bank-picker--mes-banques":
     - heading "bank-picker--mes-banques" [level=2]
-    - button "Banque":
-      - text: Aucune
+    - button "Banque, Aucune":
+      - text: ""
       - img
     - text: "Optionnel : une de vos banques. Le modèle sera proposé en premier pour ses comptes."
     - status "bank-picker--mes-banques — valeur": "{\"valeur\":null,\"evenements\":[]}"
   - region "bank-picker--erreur":
     - heading "bank-picker--erreur" [level=2]
     - text: Banque
-    - button "Banque":
-      - text: Choisir une banque
+    - button "Banque, Choisir une banque":
+      - text: ""
       - img
     - text: "Une banque est obligatoire pour un compte courant ou d’épargne : choisissez-la, ou saisissez un IBAN suisse."
     - status "bank-picker--erreur — valeur": "{\"valeur\":null,\"evenements\":[]}"
   - region "bank-picker--desactive":
     - heading "bank-picker--desactive" [level=2]
-    - button "Banque" [disabled]:
-      - text: Mon UBS UBS Switzerland AG
+    - button "Banque, Mon UBS UBS Switzerland AG" [disabled]:
+      - text: ""
       - img
     - status "bank-picker--desactive — valeur": "/\\{\"valeur\":\\{\"kind\":\"tier\",\"tierPublicId\":\"TIERUBS\",\"name\":\"Mon UBS\",\"bankPublicId\":\"bank-\\d+\",\"bankName\":\"UBS Switzerland AG\"\\},\"evenements\":\\[\\]\\}/"
   - region "instrument-picker--vide":
     - heading "instrument-picker--vide" [level=2]
     - text: ""
-    - button "Instrument":
-      - text: Choisir un instrument
+    - button "Instrument, Choisir un instrument":
+      - text: ""
       - img
     - status "instrument-picker--vide — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
   - region "instrument-picker--valeur":
     - heading "instrument-picker--valeur" [level=2]
     - text: ""
-    - button "Instrument":
-      - text: NESN · Nestlé
+    - button "Instrument, NESN · Nestlé":
+      - text: ""
       - img
     - status "instrument-picker--valeur — valeur": "{\"valeur\":\"INSNESN\",\"evenements\":[]}"
   - region "instrument-picker--erreur":
     - heading "instrument-picker--erreur" [level=2]
     - text: ""
-    - button "Instrument":
-      - text: Choisir un instrument
+    - button "Instrument, Choisir un instrument":
+      - text: ""
       - img
     - text: Choisissez un instrument.
     - status "instrument-picker--erreur — valeur": "{\"valeur\":\"\",\"evenements\":[]}"
   - region "instrument-picker--desactive":
     - heading "instrument-picker--desactive" [level=2]
     - text: ""
-    - button "Instrument" [disabled]:
-      - text: NESN · Nestlé
+    - button "Instrument, NESN · Nestlé" [disabled]:
+      - text: ""
       - img
     - status "instrument-picker--desactive — valeur": "{\"valeur\":\"INSNESN\",\"evenements\":[]}"
   - region "modale--listes":
@@ -417,3 +370,26 @@
     - status "modale--listes — valeur": "/\\{\"valeur\":\\{\"ouverte\":false,\"depenses\":\\[\"exp-loyer\"\\],\"categorie\":\"\",\"pays\":\\d+,\"tiers\":\"\"\\},\"evenements\":\\[\\]\\}/"
 - status
 - alert
+- listbox "Pays":
+  - option "Allemagne"
+  - option "Autriche"
+  - option "Belgique"
+  - option "Canada"
+  - option "Danemark"
+  - option "Espagne"
+  - option "États-Unis"
+  - option "Finlande"
+  - option "France"
+  - option "Grèce"
+  - option "Irlande"
+  - option "Italie"
+  - option "Liechtenstein"
+  - option "Luxembourg"
+  - option "Norvège"
+  - option "Pays-Bas"
+  - option "Pologne"
+  - option "Portugal"
+  - option "Royaume-Uni"
+  - option "Suède"
+  - option "Suisse"
+  - option "Tchéquie"

@@ -75,8 +75,10 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter un fichier":
     - img
+    - text: ""
   - paragraph: Déposer le fichier ici
   - paragraph: /Un fichier à la fois, \d+ Mo maximum\./
   - button "Ajouter un fichier"
@@ -113,9 +115,10 @@
   - button "Fermer"
   - separator
   - text: Nom
-  - textbox "Nom":
+  - textbox "Nom" [invalid]:
     - /placeholder: Nom du fichier
     - text: Facture électricité novembre.jpg
+  - alert: Le nom du fichier est obligatoire.
   - text: Date du document
   - combobox "Date du document"
   - img

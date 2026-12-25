@@ -96,12 +96,7 @@
   - button "Supprimer":
     - img
   - button "Trier"
-  - button "Actions groupées" [expanded]:
-    - text: ""
-    - button "Valider la ligne à valider"
-    - button "Ignorer la ligne à valider"
-    - button "Aucune erreur" [disabled]
-    - paragraph: Pour catégoriser toutes les lignes d’un même libellé, ouvrez une ligne et cochez « Appliquer aux lignes au même libellé ».
+  - button "Actions groupées" [expanded]
   - img
   - searchbox "Rechercher un libellé"
   - text: /\d+ lignes/
@@ -276,3 +271,7 @@
               - img
 - status
 - alert
+- button "Valider la ligne à valider"
+- button "Ignorer la ligne à valider"
+- button "Aucune erreur" [disabled]
+- paragraph: Pour catégoriser toutes les lignes d’un même libellé, ouvrez une ligne et cochez « Appliquer aux lignes au même libellé ».

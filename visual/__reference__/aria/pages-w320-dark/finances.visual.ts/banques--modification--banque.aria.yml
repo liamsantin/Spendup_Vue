@@ -71,8 +71,10 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter une banque":
     - img
+    - text: ""
   - paragraph:
     - button "PostFinance"
   - paragraph: PostFinance AG
@@ -114,17 +116,18 @@
   - text: Choisissez l’établissement, puis complétez les coordonnées si besoin.
   - button "Fermer"
   - separator
-  - navigation "Modifier la banque":
-    - button "Détails"
-    - button "Banque"
-    - button "Alias"
-  - paragraph: Choisissez l’établissement dans le référentiel SIX, ou saisissez une banque hors référentiel. Le rôle « Banque » est ajouté automatiquement.
-  - text: Établissement
-  - button "Établissement":
-    - text: PostFinance AG
-    - img
-  - text: Votre banque n’est pas dans la liste ?
-  - button "Banque hors référentiel"
+  - tablist "Modifier la banque":
+    - tab "Détails"
+    - tab "Banque" [selected]
+    - tab "Alias"
+  - tabpanel "Banque":
+    - paragraph: Choisissez l’établissement dans le référentiel SIX, ou saisissez une banque hors référentiel. Le rôle « Banque » est ajouté automatiquement.
+    - text: Établissement
+    - button "Établissement, PostFinance AG":
+      - text: ""
+      - img
+    - text: Votre banque n’est pas dans la liste ?
+    - button "Banque hors référentiel"
   - separator
   - button "Annuler"
   - button "Enregistrer" [disabled]

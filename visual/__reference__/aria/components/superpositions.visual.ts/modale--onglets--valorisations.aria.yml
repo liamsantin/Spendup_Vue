@@ -216,21 +216,21 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Actif":
   - heading "Actif" [level=2]
   - text: Valeur estimée, acquisition et détails selon le type.
   - button "Fermer"
   - separator
-  - navigation "Actif":
-    - button "Détails"
-    - button "Valorisations"
-    - button "Relevés"
-    - button "Entretiens" [disabled]
-  - text: /\d+\.\d+\.\d+ \d+ \d+\.\d+ CHF \d+\.\d+\.\d+ \d+ \d+\.\d+ CHF/
+  - tablist "Actif":
+    - tab "Détails"
+    - tab "Valorisations" [selected]
+    - tab "Relevés"
+    - tab "Entretiens" [disabled]
+  - tabpanel "Valorisations": /\d+\.\d+\.\d+ \d+ \d+\.\d+ CHF \d+\.\d+\.\d+ \d+ \d+\.\d+ CHF/
   - separator
   - button "Fermer"

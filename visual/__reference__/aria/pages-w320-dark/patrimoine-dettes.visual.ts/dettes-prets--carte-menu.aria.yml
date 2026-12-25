@@ -91,12 +91,6 @@
     - paragraph: /Je prête · \d+ % remboursé/
     - button "Plus d’actions" [expanded]:
       - img
-      - button "Modifier":
-        - img
-        - text: ""
-      - button "Supprimer":
-        - img
-        - text: ""
     - heading "Marie Dubois" [level=3]:
       - button "Marie Dubois"
     - paragraph: Avance vacances
@@ -110,3 +104,9 @@
   - button "Menu"
 - status
 - alert
+- button "Modifier":
+  - img
+  - text: ""
+- button "Supprimer":
+  - img
+  - text: ""

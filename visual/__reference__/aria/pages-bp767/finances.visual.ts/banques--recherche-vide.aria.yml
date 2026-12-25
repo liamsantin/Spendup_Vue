@@ -69,14 +69,12 @@
   - heading "Banques" [level=1]
   - button "Rechercher" [expanded]:
     - img
-    - img
-    - searchbox "Rechercher une banque": zzzz
-    - button "Effacer la recherche":
-      - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter une banque":
     - img
+    - text: ""
   - paragraph: Aucun tiers ne correspond à ces filtres.
 - navigation "Navigation principale":
   - button "Accueil"
@@ -86,3 +84,7 @@
   - button "Menu"
 - status
 - alert
+- img
+- searchbox "Rechercher une banque": zzzz
+- button "Effacer la recherche":
+  - img

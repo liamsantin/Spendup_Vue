@@ -1,4 +1,2 @@
-- text: Ligne
-- combobox:
-  - text: /\d+ · Cotisations 3e pilier A/
-  - combobox "Ligne": /\d+ · Cotisations 3e pilier A/
+- text: /Ligne \d+ · Cotisations 3e pilier A/
+- combobox "Ligne": /\d+ · Cotisations 3e pilier A/

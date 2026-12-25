@@ -129,6 +129,6 @@
   - paragraph: "Estimation sans valeur légale : les caisses AVS et LPP font foi. Ce n’est pas un conseil en prévoyance."
 - status
 - alert
-- listbox:
+- listbox "Sexe":
   - option "Femme"
   - option "Homme" [selected]

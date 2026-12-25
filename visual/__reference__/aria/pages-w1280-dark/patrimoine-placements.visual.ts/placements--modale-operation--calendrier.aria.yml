@@ -85,7 +85,7 @@
     - img
     - text: ""
   - heading "Positions" [level=2]
-  - checkbox "Positions soldées"
+  - switch "Positions soldées"
   - text: Positions soldées
   - group "Totaux des positions":
     - paragraph: Coût total
@@ -179,8 +179,8 @@
   - button "Essayer avec un document d’exemple →"
   - button "Photographier le document →"
   - text: Avis d’exécution ou relevé de portefeuille, lu sur votre appareil. Instrument *
-  - button "Instrument":
-    - text: Choisir un instrument
+  - button "Instrument, Choisir un instrument":
+    - text: ""
     - img
   - text: Type * Type
   - combobox "Type": Achat

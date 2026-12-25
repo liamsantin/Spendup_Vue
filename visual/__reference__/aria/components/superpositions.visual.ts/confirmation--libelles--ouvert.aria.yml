@@ -221,9 +221,6 @@
     - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Annuler les modifications ?":
   - heading "Annuler les modifications ?" [level=2]
   - paragraph: Les changements non enregistrés seront perdus.

@@ -1,12 +1,1 @@
-[
- {
-  "id": "button-name",
-  "impact": "critical",
-  "nodes": 1
- },
- {
-  "id": "label-content-name-mismatch",
-  "impact": "serious",
-  "nodes": 1
- }
-]
+[]

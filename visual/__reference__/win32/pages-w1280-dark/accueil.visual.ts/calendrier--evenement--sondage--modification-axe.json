@@ -1,12 +1,1 @@
-[
- {
-  "id": "aria-progressbar-name",
-  "impact": "serious",
-  "nodes": 1
- },
- {
-  "id": "color-contrast",
-  "impact": "serious",
-  "nodes": 5
- }
-]
+[]

@@ -74,12 +74,9 @@
   - paragraph: "Crédits, hypothèques et cartes : seuls les passifs en cours entrent dans le patrimoine net."
   - img
   - searchbox "Rechercher un passif ou un prêteur"
-  - button "Filtres Tous les types En cours Réinitialiser" [expanded]:
+  - button "Filtres" [expanded]:
     - img
     - text: ""
-    - combobox "Type": Tous les types
-    - combobox "Statut": En cours
-    - button "Réinitialiser" [disabled]
   - button "Ajouter":
     - img
     - text: ""
@@ -111,3 +108,6 @@
   - button "Menu"
 - status
 - alert
+- combobox "Type": Tous les types
+- combobox "Statut": En cours
+- button "Réinitialiser" [disabled]

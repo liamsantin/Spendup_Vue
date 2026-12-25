@@ -72,39 +72,41 @@
       - /url: /app/finances/imports
     - link "Modèles":
       - /url: /app/finances/imports/modeles
-  - paragraph: Importez un relevé CSV, vérifiez les lignes, puis créez les transactions en une fois.
+  - paragraph: Importez un relevé CSV ou camt, vérifiez les lignes, puis créez les transactions en une fois.
   - button "Importer un relevé":
     - img
-  - heading "Mes modèles" [level=2]
-  - img
-  - paragraph: Relevé UBS
-  - paragraph: CSV
-  - checkbox "Proposer ce modèle à l’import" [checked]
-  - button "Modifier le modèle":
+    - text: ""
+  - group "Modèles":
+    - heading "Mes modèles" [level=2]
     - img
-  - button "Supprimer le modèle":
+    - paragraph: Relevé UBS
+    - paragraph: CSV
+    - switch "Proposer ce modèle à l’import" [checked]
+    - button "Modifier le modèle":
+      - img
+    - button "Supprimer le modèle":
+      - img
+    - heading "Modèles Spend.Up" [level=2]
     - img
-  - heading "Modèles Spend.Up" [level=2]
-  - img
-  - paragraph: PostFinance (CSV)
-  - paragraph: CSV · Export CSV e-finance (FR / DE). Lignes d'informations avant l'en-tête et colonnes crédit / débit détectées.
-  - img
-  - img
-  - paragraph: UBS (CSV)
-  - paragraph: CSV · Export CSV UBS e-banking (FR / DE / EN). Colonnes débit / crédit et solde détectées.
-  - img
-  - img
-  - paragraph: Raiffeisen (CSV)
-  - paragraph: CSV · Export CSV Raiffeisen e-banking. Montant signé et solde détectés.
-  - img
-  - img
-  - paragraph: Carte de crédit — achats en positif (CSV)
-  - paragraph: "CSV · Relevés de carte où les achats sont positifs et les remboursements négatifs : le signe est inversé. · signe inversé"
-  - img
-  - img
-  - paragraph: Carte de crédit — achats en positif (Excel)
-  - paragraph: "Excel · Relevés de carte où les achats sont positifs et les remboursements négatifs : le signe est inversé. · signe inversé"
-  - img
+    - paragraph: PostFinance (CSV)
+    - paragraph: CSV · Export CSV e-finance (FR / DE). Lignes d'informations avant l'en-tête et colonnes crédit / débit détectées.
+    - img
+    - img
+    - paragraph: UBS (CSV)
+    - paragraph: CSV · Export CSV UBS e-banking (FR / DE / EN). Colonnes débit / crédit et solde détectées.
+    - img
+    - img
+    - paragraph: Raiffeisen (CSV)
+    - paragraph: CSV · Export CSV Raiffeisen e-banking. Montant signé et solde détectés.
+    - img
+    - img
+    - paragraph: Carte de crédit — achats en positif (CSV)
+    - paragraph: "CSV · Relevés de carte où les achats sont positifs et les remboursements négatifs : le signe est inversé. · signe inversé"
+    - img
+    - img
+    - paragraph: Carte de crédit — achats en positif (Excel)
+    - paragraph: "Excel · Relevés de carte où les achats sont positifs et les remboursements négatifs : le signe est inversé. · signe inversé"
+    - img
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"
@@ -120,11 +122,11 @@
   - separator
   - textbox "Nom": Relevé UBS
   - text: Nom
-  - button "Banque":
-    - text: Aucune
+  - button "Banque, Aucune":
+    - text: ""
     - img
   - text: "Optionnel : une de vos banques. Le modèle sera proposé en premier pour ses comptes."
-  - checkbox "Proposer ce modèle à l’import" [checked]
+  - switch "Proposer ce modèle à l’import" [checked]
   - text: Proposer ce modèle à l’import
   - separator
   - button "Annuler"

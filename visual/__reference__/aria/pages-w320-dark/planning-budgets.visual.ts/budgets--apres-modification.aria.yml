@@ -99,8 +99,8 @@
   - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
   - button "Plus d’actions":
     - img
-  - img /\d+,\d+ %/
-  - text: /Reste \d+\.\d+ CHF Sorties · Mensuel · 1 déc\. \d+ → \d+ déc\. \d+/
+  - img /\d+ %/
+  - text: /Dépassé de \d+\.\d+ CHF Sorties · Mensuel · 1 déc\. \d+ → \d+ déc\. \d+/
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"

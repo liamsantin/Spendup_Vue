@@ -110,6 +110,6 @@
   - button "Menu"
 - status
 - alert
-- listbox:
+- listbox "Moment du versement":
   - option "En fin de période" [selected]
   - option "Au début de la période"

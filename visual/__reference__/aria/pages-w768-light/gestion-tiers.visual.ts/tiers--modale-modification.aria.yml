@@ -1,55 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
-      - button "Référentiels" [expanded]
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
-      - list:
-        - listitem:
-          - link "Catégories":
-            - /url: /app/gestion/categories
-        - listitem:
-          - link "Tiers":
-            - /url: /app/gestion/tiers
-        - listitem:
-          - link "Tags":
-            - /url: /app/gestion/tags
-        - listitem:
-          - link "Règles":
-            - /url: /app/gestion/regles
-        - listitem:
-          - link "Fichiers":
-            - /url: /app/gestion/files
-        - listitem:
-          - link "Contrats":
-            - /url: /app/gestion/contrats
+      - button "Référentiels"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -99,160 +67,109 @@
     - table "Tiers":
       - caption: Tiers
       - rowgroup:
-        - row "Nom Nature Rôles E-mail Téléphone Site Actions":
+        - row "Nom Nature Rôles Actions":
           - columnheader "Nom":
             - button "Nom"
           - columnheader "Nature":
             - button "Nature"
           - columnheader "Rôles":
             - button "Rôles"
-          - columnheader "E-mail":
-            - button "E-mail"
-          - columnheader "Téléphone":
-            - button "Téléphone"
-          - columnheader "Site":
-            - button "Site"
           - columnheader "Actions"
       - rowgroup:
-        - row "Administration cantonale des impôts Administration Administration — — — Modifier Supprimer":
+        - row "Administration cantonale des impôts Administration Administration Modifier Supprimer":
           - cell "Administration cantonale des impôts"
           - cell "Administration"
           - cell "Administration"
-          - cell "—"
-          - cell "—"
-          - cell "—"
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row "Atelier Horizon Atelier Horizon SA Entreprise Employeur rh@atelier-horizon.ch — — Modifier Supprimer":
+        - row "Atelier Horizon Atelier Horizon SA Entreprise Employeur Modifier Supprimer":
           - cell "Atelier Horizon Atelier Horizon SA"
           - cell "Entreprise"
           - cell "Employeur"
-          - cell "rh@atelier-horizon.ch":
-            - link "rh@atelier-horizon.ch":
-              - /url: mailto:rh@atelier-horizon.ch
-          - cell "—"
-          - cell "—"
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row "CFF Chemins de fer fédéraux Entreprise Service — — cff.ch Modifier Supprimer":
+        - row "CFF Chemins de fer fédéraux Entreprise Service Modifier Supprimer":
           - cell "CFF Chemins de fer fédéraux"
           - cell "Entreprise"
           - cell "Service"
-          - cell "—"
-          - cell "—"
-          - cell "cff.ch":
-            - link "cff.ch":
-              - /url: https://www.cff.ch
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row "Croix-Rouge vaudoise Croix-Rouge vaudoise · association Organisation Autre — — — Modifier Supprimer":
+        - row "Croix-Rouge vaudoise Croix-Rouge vaudoise · association Organisation Autre Modifier Supprimer":
           - cell "Croix-Rouge vaudoise Croix-Rouge vaudoise · association"
           - cell "Organisation"
           - cell "Autre"
-          - cell "—"
-          - cell "—"
-          - cell "—"
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row "CSS Assurance Entreprise Assurance — — css.ch Modifier Supprimer":
+        - row "CSS Assurance Entreprise Assurance Modifier Supprimer":
           - cell "CSS Assurance"
           - cell "Entreprise"
           - cell "Assurance"
-          - cell "—"
-          - cell "—"
-          - cell "css.ch":
-            - link "css.ch":
-              - /url: https://www.css.ch
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row "Dr Alain Rochat Alain Rochat Personne Médecin — — — Modifier Supprimer":
+        - row "Dr Alain Rochat Alain Rochat Personne Médecin Modifier Supprimer":
           - cell "Dr Alain Rochat Alain Rochat"
           - cell "Personne"
           - cell "Médecin"
-          - cell "—"
-          - cell "—"
-          - cell "—"
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row /Marie Dubois Personne Contact personnel marie\.dubois@example\.ch \+\d+ \d+ \d+ \d+ \d+ — Modifier Supprimer/:
+        - row "Marie Dubois Personne Contact personnel Modifier Supprimer":
           - cell "Marie Dubois"
           - cell "Personne"
           - cell "Contact personnel"
-          - cell "marie.dubois@example.ch":
-            - link "marie.dubois@example.ch":
-              - /url: mailto:marie.dubois@example.ch
-          - cell /\+\d+ \d+ \d+ \d+ \d+/:
-            - link /\+\d+ \d+ \d+ \d+ \d+/:
-              - /url: tel:+41790000000
-          - cell "—"
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row "Migros Entreprise Fournisseur — — — Modifier Supprimer":
+        - row "Migros Entreprise Fournisseur Modifier Supprimer":
           - cell "Migros"
           - cell "Entreprise"
           - cell "Fournisseur"
-          - cell "—"
-          - cell "—"
-          - cell "—"
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row "Netflix Netflix International Entreprise Fournisseur — — — Modifier Supprimer":
+        - row "Netflix Netflix International Entreprise Fournisseur Modifier Supprimer":
           - cell "Netflix Netflix International"
           - cell "Entreprise"
           - cell "Fournisseur"
-          - cell "—"
-          - cell "—"
-          - cell "—"
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row "Régie du Lac Entreprise Bailleur — — — Modifier Supprimer":
+        - row "Régie du Lac Entreprise Bailleur Modifier Supprimer":
           - cell "Régie du Lac"
           - cell "Entreprise"
           - cell "Bailleur"
-          - cell "—"
-          - cell "—"
-          - cell "—"
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row "Swisscom Swisscom SA Entreprise Service — — swisscom.ch Modifier Supprimer":
+        - row "Swisscom Swisscom SA Entreprise Service Modifier Supprimer":
           - cell "Swisscom Swisscom SA"
           - cell "Entreprise"
           - cell "Service"
-          - cell "—"
-          - cell "—"
-          - cell "swisscom.ch":
-            - link "swisscom.ch":
-              - /url: https://www.swisscom.ch
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
@@ -265,60 +182,61 @@
   - text: La nature détermine le volet de détails. Les rôles sont libres et cumulables.
   - button "Fermer"
   - separator
-  - navigation "Modifier le tiers":
-    - button "Détails"
-    - button "Banque"
-    - button "Alias"
-  - heading "Identité" [level=2]
-  - text: Nom
-  - textbox "Nom":
-    - /placeholder: Ex. Migros
-    - text: Swisscom
-  - text: Nature Nature
-  - combobox "Nature": Entreprise
-  - text: Rôles
-  - group "Rôles":
-    - button "Contact personnel"
-    - button "Banque"
-    - button "Assurance"
-    - button "Employeur"
-    - button "Bailleur"
-    - button "Service" [pressed]:
-      - img
-      - text: ""
-    - button "Fournisseur"
-    - button "Administration"
-    - button "Médecin"
-    - button "Prêteur"
-    - button "Emprunteur"
-    - button "Autre"
-  - paragraph: Une personne peut être à la fois bailleur et prêteur.
-  - heading "Détails de l’entreprise" [level=2]
-  - text: Raison sociale
-  - textbox "Raison sociale": Swisscom SA
-  - text: Numéro TVA
-  - textbox "Numéro TVA":
-    - /placeholder: CHE-123.456.789 TVA
-  - text: Numéro d’entreprise (IDE)
-  - textbox "Numéro d’entreprise (IDE)":
-    - /placeholder: CHE-123.456.789
-  - heading "Contact" [level=2]
-  - text: E-mail
-  - textbox "E-mail":
-    - /placeholder: contact@exemple.ch
-  - text: Téléphone
-  - textbox "Téléphone":
-    - /placeholder: +41 58 570 00 00
-  - text: Site web
-  - textbox "Site web":
-    - /placeholder: exemple.ch
-    - text: https://www.swisscom.ch
-  - text: IBAN
-  - textbox "IBAN":
-    - /placeholder: CH44 3199 9123 0008 8901 2
-  - text: Notes
-  - textbox "Notes":
-    - /placeholder: Informations utiles, horaires, référence client…
+  - tablist "Modifier le tiers":
+    - tab "Détails" [selected]
+    - tab "Banque"
+    - tab "Alias"
+  - tabpanel "Détails":
+    - heading "Identité" [level=2]
+    - text: Nom
+    - textbox "Nom":
+      - /placeholder: Ex. Migros
+      - text: Swisscom
+    - text: Nature Nature
+    - combobox "Nature": Entreprise
+    - text: Rôles
+    - group "Rôles":
+      - button "Contact personnel"
+      - button "Banque"
+      - button "Assurance"
+      - button "Employeur"
+      - button "Bailleur"
+      - button "Service" [pressed]:
+        - img
+        - text: ""
+      - button "Fournisseur"
+      - button "Administration"
+      - button "Médecin"
+      - button "Prêteur"
+      - button "Emprunteur"
+      - button "Autre"
+    - paragraph: Une personne peut être à la fois bailleur et prêteur.
+    - heading "Détails de l’entreprise" [level=2]
+    - text: Raison sociale
+    - textbox "Raison sociale": Swisscom SA
+    - text: Numéro TVA
+    - textbox "Numéro TVA":
+      - /placeholder: CHE-123.456.789 TVA
+    - text: Numéro d’entreprise (IDE)
+    - textbox "Numéro d’entreprise (IDE)":
+      - /placeholder: CHE-123.456.789
+    - heading "Contact" [level=2]
+    - text: E-mail
+    - textbox "E-mail":
+      - /placeholder: contact@exemple.ch
+    - text: Téléphone
+    - textbox "Téléphone":
+      - /placeholder: +41 58 570 00 00
+    - text: Site web
+    - textbox "Site web":
+      - /placeholder: exemple.ch
+      - text: https://www.swisscom.ch
+    - text: IBAN
+    - textbox "IBAN":
+      - /placeholder: CH44 3199 9123 0008 8901 2
+    - text: Notes
+    - textbox "Notes":
+      - /placeholder: Informations utiles, horaires, référence client…
   - separator
   - button "Annuler"
   - button "Enregistrer" [disabled]

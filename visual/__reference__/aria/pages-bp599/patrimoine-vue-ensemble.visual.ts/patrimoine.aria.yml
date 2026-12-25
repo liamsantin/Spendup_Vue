@@ -82,7 +82,7 @@
     - paragraph: /3’\d+\.\d+ CHF/
   - region "Patrimoine du foyer":
     - paragraph: Patrimoine du foyer
-    - paragraph: /\d+\.\d+ CHF CHF/
+    - paragraph: /\d+\.\d+ CHF/
     - paragraph: Compté une fois, identique pour chaque membre. Absent de votre patrimoine personnel.
   - heading "Répartition" [level=2]
   - paragraph: Comptes, actifs, placements et passifs

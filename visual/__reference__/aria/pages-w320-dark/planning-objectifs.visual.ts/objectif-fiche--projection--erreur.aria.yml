@@ -76,7 +76,7 @@
     - button "Transactions"
   - paragraph: /Si vous continuez à épargner chaque mois, voici ce que votre objectif vaudrait, en partant de 1’\d+\.\d+ CHF déjà épargnés\./
   - text: Versement mensuel
-  - textbox "Versement mensuel": "-5"
+  - textbox "Versement mensuel" [invalid]: "-5"
   - paragraph: Rythme des 3 derniers mois (versements liés à l’objectif). Modifiez-le pour tester un autre montant.
   - text: Rendement annuel supposé (%)
   - textbox "Rendement annuel supposé (%)":

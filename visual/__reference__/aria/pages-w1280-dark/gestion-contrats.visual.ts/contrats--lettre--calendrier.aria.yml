@@ -132,7 +132,7 @@
   - separator
   - button "Annuler"
   - button "Afficher la lettre"
-- dialog "Sélectionner une date":
+- dialog "Fin souhaitée":
   - text: /Sélectionner une date mer\. \d+ mars/
   - button "Mois précédent"
   - button "Sélectionner un mois, mars"

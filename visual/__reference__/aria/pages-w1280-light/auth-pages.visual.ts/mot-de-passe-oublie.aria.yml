@@ -30,6 +30,8 @@
   - text: Adresse e-mail
   - textbox "Adresse e-mail" [required]
   - button "Envoyer le lien" [disabled]
+  - paragraph:
+    - button "J’ai déjà reçu un code"
   - link "Retour à la connexion":
     - /url: /auth
 - status

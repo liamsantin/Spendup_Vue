@@ -79,10 +79,6 @@
   - heading "Banques" [level=1]
   - button "Rechercher" [expanded]:
     - img
-    - img
-    - searchbox "Rechercher une banque": zzzz
-    - button "Effacer la recherche":
-      - img
   - button "Exporter":
     - img
     - text: ""
@@ -92,3 +88,7 @@
   - paragraph: Aucun tiers ne correspond à ces filtres.
 - status
 - alert
+- img
+- searchbox "Rechercher une banque": zzzz
+- button "Effacer la recherche":
+  - img

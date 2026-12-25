@@ -113,32 +113,9 @@
     - text: Sens * Sens
     - combobox "Sens": Je prête
     - text: Contrepartie *
-    - button "Contrepartie" [expanded]:
-      - text: Aucune
+    - button "Contrepartie, Aucune" [expanded]:
+      - text: ""
       - img
-      - img
-      - searchbox "Rechercher une contrepartie…"
-      - listbox "Contrepartie":
-        - option "Aucune" [selected]:
-          - text: ""
-          - img
-        - option "Administration cantonale des impôts Administration"
-        - option "Atelier Horizon Entreprise"
-        - option "CFF Entreprise"
-        - option "Croix-Rouge vaudoise Organisation"
-        - option "CSS Assurance Entreprise"
-        - option "Dr Alain Rochat Personne"
-        - option "Marie Dubois Personne"
-        - option "Migros Entreprise"
-        - option "Netflix Entreprise"
-        - option "PostFinance Entreprise"
-        - option "Raiffeisen Entreprise"
-        - option "Régie du Lac Entreprise"
-        - option "Swisscom Entreprise"
-        - option "UBS Entreprise"
-      - button "Nouvelle contrepartie":
-        - img
-        - text: ""
     - paragraph: Une personne de vos tiers. Pour un ami ou un membre du foyer, utilisez l’onglet Entre personnes.
     - text: Libellé
     - textbox "Libellé":
@@ -163,3 +140,26 @@
   - separator
   - button "Annuler"
   - button "Enregistrer"
+- img
+- searchbox "Rechercher une contrepartie…"
+- listbox "Contrepartie":
+  - option "Aucune" [selected]:
+    - text: ""
+    - img
+  - option "Administration cantonale des impôts Administration"
+  - option "Atelier Horizon Entreprise"
+  - option "CFF Entreprise"
+  - option "Croix-Rouge vaudoise Organisation"
+  - option "CSS Assurance Entreprise"
+  - option "Dr Alain Rochat Personne"
+  - option "Marie Dubois Personne"
+  - option "Migros Entreprise"
+  - option "Netflix Entreprise"
+  - option "PostFinance Entreprise"
+  - option "Raiffeisen Entreprise"
+  - option "Régie du Lac Entreprise"
+  - option "Swisscom Entreprise"
+  - option "UBS Entreprise"
+- button "Nouvelle contrepartie":
+  - img
+  - text: ""

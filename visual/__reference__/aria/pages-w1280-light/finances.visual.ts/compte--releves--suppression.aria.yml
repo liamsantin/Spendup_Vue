@@ -91,7 +91,7 @@
     - button "Justificatifs"
   - paragraph: Courant
   - heading "Relevés de solde" [level=2]
-  - paragraph: Soldes bancaires déclarés manuellement.
+  - paragraph: Soldes constatés à la banque, saisis ou repris d’un relevé importé.
   - button "Ajouter":
     - img
     - text: ""
@@ -100,11 +100,13 @@
   - paragraph: /4’\d+\.\d+ CHF/
   - paragraph: /1 déc\. \d+/
   - paragraph: Écart
-  - paragraph: /\+\d+\.\d+ CHF/
+  - paragraph: /\+2’\d+\.\d+ CHF/
   - paragraph: Écart avec le solde calculé à cette date
   - paragraph: Historique
   - paragraph: /1 déc\. \d+/
   - paragraph: Manuel · Relevé e-banking
+  - paragraph:
+    - button "Pointer les opérations →"
   - paragraph: /4’\d+\.\d+ CHF/
   - button "Modifier":
     - img

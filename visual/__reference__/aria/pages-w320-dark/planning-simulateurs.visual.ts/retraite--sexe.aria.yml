@@ -125,6 +125,6 @@
   - button "Menu"
 - status
 - alert
-- listbox:
+- listbox "Sexe":
   - option "Femme"
   - option "Homme" [selected]

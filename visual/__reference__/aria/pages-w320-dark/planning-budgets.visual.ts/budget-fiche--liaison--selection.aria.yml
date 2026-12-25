@@ -107,24 +107,25 @@
   - text: Dépenses de la période qui n’entrent pas encore dans cette enveloppe. Elles seront classées dans « Courses ».
   - button "Fermer"
   - separator
-  - img
-  - searchbox "Rechercher une transaction"
-  - text: 1 sélectionnée
-  - button "Tout sélectionner"
-  - button "Tout désélectionner"
-  - list:
-    - listitem:
-      - checkbox "Restaurant" [checked]
-      - text: /Restaurant \d+ déc\. \d+ · Restaurants \d+\.\d+ CHF/
-    - listitem:
-      - checkbox "CFF"
-      - text: /CFF 8 déc\. \d+ · Transports publics \d+\.\d+ CHF/
-    - listitem:
-      - checkbox "Loyer"
-      - text: /Loyer 2 déc\. \d+ · Loyer 1’\d+\.\d+ CHF/
-    - listitem:
-      - checkbox "Prime assurance maladie"
-      - text: /Prime assurance maladie 1 déc\. \d+ · Assurance maladie \d+\.\d+ CHF/
+  - region "Ajouter des transactions":
+    - img
+    - searchbox "Rechercher une transaction"
+    - text: 1 sélectionnée
+    - button "Tout sélectionner"
+    - button "Tout désélectionner"
+    - list:
+      - listitem:
+        - checkbox "Restaurant" [checked]
+        - text: /Restaurant \d+ déc\. \d+ · Restaurants \d+\.\d+ CHF/
+      - listitem:
+        - checkbox "CFF"
+        - text: /CFF 8 déc\. \d+ · Transports publics \d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Loyer"
+        - text: /Loyer 2 déc\. \d+ · Loyer 1’\d+\.\d+ CHF/
+      - listitem:
+        - checkbox "Prime assurance maladie"
+        - text: /Prime assurance maladie 1 déc\. \d+ · Assurance maladie \d+\.\d+ CHF/
   - separator
   - button "Annuler"
   - button "Ajouter 1 transaction"

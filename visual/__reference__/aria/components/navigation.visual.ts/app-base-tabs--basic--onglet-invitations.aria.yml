@@ -9,4 +9,4 @@
     - img
     - text: ""
 - separator
-- text: 3 invitations en attente de réponse.
+- tabpanel "Invitations 3": 3 invitations en attente de réponse.

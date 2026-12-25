@@ -115,7 +115,7 @@
     - button "Revoir et accepter"
     - button "Refuser"
     - time: /\d+:\d+/
-  - text: /Lundi \d+ décembre/
+  - text: Hier
   - article:
     - paragraph:
       - img

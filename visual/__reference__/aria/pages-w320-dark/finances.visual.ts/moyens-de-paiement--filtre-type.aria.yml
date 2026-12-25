@@ -67,29 +67,16 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Moyens de paiement" [level=1]
-  - button "Type Tous les types Réinitialiser" [expanded]:
-    - text: ""
-    - listbox "Type":
-      - option "Tous les types" [selected]:
-        - text: ""
-        - img
-      - option "Carte"
-      - option "Virement"
-      - option "Prélèvement"
-      - option "Espèces"
-      - option "TWINT"
-      - option "PayPal"
-      - option "Apple Pay"
-      - option "Google Pay"
-      - option "Autre"
-    - button "Réinitialiser" [disabled]
+  - button "Type" [expanded]
   - button "Filtre"
   - button "Rechercher":
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter":
     - img
+    - text: ""
   - img
   - paragraph: Carte UBS
   - paragraph: /Carte · Compte courant · •••• \d+ · Exp\. \d+ sept\. \d+/
@@ -120,3 +107,17 @@
   - button "Menu"
 - status
 - alert
+- listbox "Type":
+  - option "Tous les types" [selected]:
+    - text: ""
+    - img
+  - option "Carte"
+  - option "Virement"
+  - option "Prélèvement"
+  - option "Espèces"
+  - option "TWINT"
+  - option "PayPal"
+  - option "Apple Pay"
+  - option "Google Pay"
+  - option "Autre"
+- button "Réinitialiser" [disabled]

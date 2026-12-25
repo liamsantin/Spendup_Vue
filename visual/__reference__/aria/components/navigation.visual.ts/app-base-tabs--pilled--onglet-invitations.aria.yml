@@ -2,4 +2,4 @@
   - tab "Comptes"
   - tab "Invitations 3" [selected]
   - tab "Archives" [disabled]
-- text: 3 invitations en attente de réponse.
+- tabpanel "Invitations 3": 3 invitations en attente de réponse.

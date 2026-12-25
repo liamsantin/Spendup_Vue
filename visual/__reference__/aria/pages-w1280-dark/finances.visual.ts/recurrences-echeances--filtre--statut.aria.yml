@@ -82,16 +82,7 @@
       - /url: /app/finances/recurrences/echeances
   - paragraph: 9 récurrences actives · 1 échéance en décembre
   - button "Trier"
-  - button "Filtre Tous les comptes Charges et revenus Tous les statuts Montant min. Montant max. Réinitialiser" [expanded]:
-    - text: ""
-    - combobox "Compte": Tous les comptes
-    - combobox "Type": Charges et revenus
-    - combobox "Statut" [expanded]: Tous les statuts
-    - text: ""
-    - textbox "Montant min."
-    - text: ""
-    - textbox "Montant max."
-    - button "Réinitialiser" [disabled]
+  - button "Filtre" [expanded]
   - img
   - searchbox "Rechercher…"
   - text: /\d+ échéances/
@@ -211,6 +202,14 @@
   - button /Swisscom Compte courant · Prévue Charge −\d+\.\d+ CHF/
 - status
 - alert
+- combobox "Compte": Tous les comptes
+- combobox "Type": Charges et revenus
+- combobox "Statut" [expanded]: Tous les statuts
+- text: Montant min.
+- textbox "Montant min."
+- text: Montant max.
+- textbox "Montant max."
+- button "Réinitialiser" [disabled]
 - listbox "Statut":
   - option "Tous les statuts" [selected]
   - option "Prévu"

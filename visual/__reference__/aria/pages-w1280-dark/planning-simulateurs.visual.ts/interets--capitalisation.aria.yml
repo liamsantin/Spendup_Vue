@@ -114,7 +114,7 @@
   - paragraph: "Hypothèse, pas une promesse : aucun rendement n’est garanti. Ce n’est ni une prévision ni un conseil en placement."
 - status
 - alert
-- listbox:
+- listbox "Capitalisation des intérêts":
   - option "Chaque jour"
   - option "Chaque mois" [selected]
   - option "Chaque trimestre"

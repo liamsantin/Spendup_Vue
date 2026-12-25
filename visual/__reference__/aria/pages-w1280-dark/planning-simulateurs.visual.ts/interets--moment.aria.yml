@@ -114,6 +114,6 @@
   - paragraph: "Hypothèse, pas une promesse : aucun rendement n’est garanti. Ce n’est ni une prévision ni un conseil en placement."
 - status
 - alert
-- listbox:
+- listbox "Moment du versement":
   - option "En fin de période" [selected]
   - option "Au début de la période"

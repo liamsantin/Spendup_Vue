@@ -1,63 +1,26 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
-      - button "Paramètres" [expanded]
-      - list:
-        - listitem:
-          - link "Profil":
-            - /url: /app/parametres/compte
-        - listitem:
-          - link "Préférences":
-            - /url: /app/parametres/preferences
-        - listitem:
-          - link "Calendrier":
-            - /url: /app/parametres/calendrier
-        - listitem:
-          - link "Notifications":
-            - /url: /app/parametres/notifications
-        - listitem:
-          - link "Confidentialité":
-            - /url: /app/parametres/confidentialite
-        - listitem:
-          - link "Sécurité":
-            - /url: /app/parametres/securite
-        - listitem:
-          - link "Transparence":
-            - /url: /app/parametres/securite/transparence
-        - listitem:
-          - button "Abonnement Bientôt" [disabled]
+      - button "Paramètres"
 - banner:
   - searchbox "Rechercher une page…"
   - button "Nouveau"
@@ -88,36 +51,36 @@
   - heading "Notifications" [level=2]
   - paragraph: E-mail, alertes in-app et fréquence du résumé.
   - text: E-mail Alertes de sécurité (e-mail)
-  - checkbox "Alertes de sécurité (e-mail)" [checked]
+  - switch "Alertes de sécurité (e-mail)" [checked]
   - text: Demandes d’amis (e-mail)
-  - checkbox "Demandes d’amis (e-mail)" [checked]
+  - switch "Demandes d’amis (e-mail)" [checked]
   - text: Alertes financières (e-mail)
-  - checkbox "Alertes financières (e-mail)" [checked]
+  - switch "Alertes financières (e-mail)" [checked]
   - text: "Calendrier : invitations, modifications, annulations (e-mail)"
-  - 'checkbox "Calendrier : invitations, modifications, annulations (e-mail)" [checked]'
+  - 'switch "Calendrier : invitations, modifications, annulations (e-mail)" [checked]'
   - text: "Échanges : envoi reçu"
-  - 'checkbox "Échanges : envoi reçu"'
+  - 'switch "Échanges : envoi reçu"'
   - text: "Contrats : dernier jour pour résilier (e-mail)"
-  - 'checkbox "Contrats : dernier jour pour résilier (e-mail)"'
+  - 'switch "Contrats : dernier jour pour résilier (e-mail)"'
   - text: Alertes in-app Notifications push
-  - checkbox "Notifications push" [checked]
+  - switch "Notifications push" [checked]
   - text: Alertes de sécurité (in-app)
-  - checkbox "Alertes de sécurité (in-app)" [checked]
+  - switch "Alertes de sécurité (in-app)" [checked]
   - text: Demandes d’amis (in-app)
-  - checkbox "Demandes d’amis (in-app)" [checked]
+  - switch "Demandes d’amis (in-app)" [checked]
   - text: Alertes financières (in-app)
-  - checkbox "Alertes financières (in-app)" [checked]
+  - switch "Alertes financières (in-app)" [checked]
   - text: "Calendrier : invitations, modifications, annulations, rappels (in-app)"
-  - 'checkbox "Calendrier : invitations, modifications, annulations, rappels (in-app)" [checked]'
+  - 'switch "Calendrier : invitations, modifications, annulations, rappels (in-app)" [checked]'
   - text: "Échanges : envois reçus et réponses"
-  - 'checkbox "Échanges : envois reçus et réponses" [checked]'
+  - 'switch "Échanges : envois reçus et réponses" [checked]'
   - text: "Contrats : dernier jour pour résilier (in-app)"
-  - 'checkbox "Contrats : dernier jour pour résilier (in-app)" [checked]'
+  - 'switch "Contrats : dernier jour pour résilier (in-app)" [checked]'
   - text: Rappel de résiliation des contrats
   - combobox "Rappel de résiliation des contrats": /\d+ jours avant/
   - paragraph: Premier rappel avant le dernier jour pour résilier, puis un dernier rappel 7 jours avant. Un contrat peut fixer son propre délai.
   - text: Heures calmes
-  - checkbox "Heures calmes" [checked]
+  - switch "Heures calmes" [checked]
   - combobox "Début": /\d+:\d+/
   - combobox "Fin": /\d+:\d+/
   - paragraph: Pendant ces heures, ni bandeau ni notification système (les alertes de sécurité passent). Les notifications restent dans la boîte.

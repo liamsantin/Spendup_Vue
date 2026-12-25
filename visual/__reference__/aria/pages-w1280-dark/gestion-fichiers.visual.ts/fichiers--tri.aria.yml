@@ -77,22 +77,7 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Fichiers" [level=1]
-  - button "Trier Trier Réinitialiser" [expanded]:
-    - text: ""
-    - radiogroup "Trier":
-      - text: Date d’ajout
-      - radio "Plus récents" [checked]: Récents
-      - radio "Plus anciens": Anciens
-      - text: Nom
-      - radio "Nom (A → Z)"
-      - radio "Nom (Z → A)"
-      - text: Taille
-      - radio "Plus légers": Légers
-      - radio "Plus volumineux": Lourds
-      - text: Date du document
-      - radio "Date du document (récente → ancienne)": Récente
-      - radio "Date du document (ancienne → récente)": Ancienne
-    - button "Réinitialiser" [disabled]
+  - button "Trier" [expanded]
   - group "Dossier":
     - button "Mes fichiers" [pressed]
     - button "Foyer"
@@ -112,3 +97,17 @@
   - paragraph: Aucun document pour l’instant. Ajoutez un PDF ou une photo pour le conserver ici.
 - status
 - alert
+- radiogroup "Trier":
+  - text: Date d’ajout
+  - radio "Plus récents" [checked]: Récents
+  - radio "Plus anciens": Anciens
+  - text: Nom
+  - radio "Nom (A → Z)"
+  - radio "Nom (Z → A)"
+  - text: Taille
+  - radio "Plus légers": Légers
+  - radio "Plus volumineux": Lourds
+  - text: Date du document
+  - radio "Date du document (récente → ancienne)": Récente
+  - radio "Date du document (ancienne → récente)": Ancienne
+- button "Réinitialiser" [disabled]

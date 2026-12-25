@@ -84,7 +84,7 @@
   - button "Trier"
   - button "Montant"
   - button "Compte"
-  - checkbox "Actif"
+  - switch "Actif"
   - text: Actif
   - button "Rechercher":
     - img
@@ -105,7 +105,7 @@
     - paragraph:
       - button "Salaire"
     - paragraph: Salaire · Compte courant
-    - text: /Mensuelle · le 1 Prochaine \d+\.\d+ \+6’\d+\.\d+ CHF/
+    - text: /Mensuelle · le 1 · Prochaine \d+\.\d+ \+6’\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -113,7 +113,7 @@
     - paragraph:
       - button "Allocations familiales"
     - paragraph: Allocation · Compte courant
-    - text: /Mensuelle · le \d+ Prochaine \d+\.\d+ \+\d+\.\d+ CHF/
+    - text: /Mensuelle · le \d+ · Prochaine \d+\.\d+ \+\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":

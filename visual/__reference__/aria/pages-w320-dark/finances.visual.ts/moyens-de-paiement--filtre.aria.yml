@@ -68,17 +68,15 @@
     - button "Quitter →"
   - heading "Moyens de paiement" [level=1]
   - button "Type"
-  - button "Filtre Afficher les inactifs Afficher les inactifs Réinitialiser" [expanded]:
-    - text: ""
-    - checkbox "Afficher les inactifs" [checked]
-    - text: ""
-    - button "Réinitialiser" [disabled]
+  - button "Filtre" [expanded]
   - button "Rechercher":
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter":
     - img
+    - text: ""
   - img
   - paragraph: Carte UBS
   - paragraph: /Carte · Compte courant · •••• \d+ · Exp\. \d+ sept\. \d+/
@@ -109,3 +107,6 @@
   - button "Menu"
 - status
 - alert
+- switch "Afficher les inactifs" [checked]
+- text: Afficher les inactifs
+- button "Réinitialiser" [disabled]

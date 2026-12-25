@@ -1,36 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -118,102 +105,103 @@
   - paragraph: Coût des frais
   - paragraph: /9’\d+\.\d+ CHF/
   - paragraph: Ce que les frais retirent de la valeur finale.
-  - 'img /Dans \d+ ans : valeur projetée \d+’\d+\.\d+ CHF, dont \d+’\d+\.\d+ CHF versés\./': /\d+’\d+\.\d+ CHF Aujourd’hui 5 ans \d+ ans \d+ ans \d+ ans/
+  - 'img /Dans \d+ ans : valeur projetée \d+’\d+\.\d+ CHF, dont \d+’\d+\.\d+ CHF versés\./': /\d+’\d+\.\d+ CHF Aujourd’hui 3 ans 6 ans 9 ans \d+ ans \d+ ans \d+ ans/
   - paragraph: Valeur projetée Total versé
   - group:
     - text: Voir les données du graphique
-    - table "Courbe de la valeur projetée et du total versé":
-      - caption: Courbe de la valeur projetée et du total versé
-      - rowgroup:
-        - row "Année Valeur projetée Total versé":
-          - columnheader "Année"
-          - columnheader "Valeur projetée"
-          - columnheader "Total versé"
-      - rowgroup:
-        - row /Aujourd’hui \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader "Aujourd’hui"
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /1 an \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader "1 an"
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /2 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader "2 ans"
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /3 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader "3 ans"
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /4 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader "4 ans"
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /5 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader "5 ans"
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /6 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader "6 ans"
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /7 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader "7 ans"
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /8 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader "8 ans"
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /9 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader "9 ans"
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /\d+’\d+\.\d+ CHF/
-          - cell /\d+’\d+\.\d+ CHF/
+    - group "Courbe de la valeur projetée et du total versé":
+      - table "Courbe de la valeur projetée et du total versé":
+        - caption: Courbe de la valeur projetée et du total versé
+        - rowgroup:
+          - row "Année Valeur projetée Total versé":
+            - columnheader "Année"
+            - columnheader "Valeur projetée"
+            - columnheader "Total versé"
+        - rowgroup:
+          - row /Aujourd’hui \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader "Aujourd’hui"
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /1 an \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader "1 an"
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /2 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader "2 ans"
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /3 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader "3 ans"
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /4 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader "4 ans"
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /5 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader "5 ans"
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /6 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader "6 ans"
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /7 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader "7 ans"
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /8 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader "8 ans"
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /9 ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader "9 ans"
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /\d+ ans \d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /\d+’\d+\.\d+ CHF/
+            - cell /\d+’\d+\.\d+ CHF/
   - heading "Et si le rendement était différent ?" [level=3]
   - table:
     - rowgroup:

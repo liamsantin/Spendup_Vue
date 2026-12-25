@@ -276,11 +276,11 @@
   - text: Réutilisez ce mapping pour les prochains relevés de cette banque.
   - button "Fermer"
   - separator
-  - textbox "Nom"
+  - textbox "Nom" [invalid]
   - text: Nom
   - alert: Le nom est obligatoire.
-  - button "Banque":
-    - text: Aucune
+  - button "Banque, Aucune":
+    - text: ""
     - img
   - text: "Optionnel : une de vos banques. Le modèle sera proposé en premier pour ses comptes."
   - separator

@@ -1,4 +1,4 @@
-- checkbox "J’accepte les conditions générales d’utilisation et la page Protection des données."
+- checkbox "J’accepte les conditions générales d’utilisation et la page Protection des données." [invalid]
 - text: J’accepte les
 - link "conditions générales d’utilisation":
   - /url: /conditions-utilisation

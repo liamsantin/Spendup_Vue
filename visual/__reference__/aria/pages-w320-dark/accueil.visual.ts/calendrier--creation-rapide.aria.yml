@@ -67,12 +67,13 @@
   - button "Nouvel événement"
   - region /Mardi, \d+ décembre \d+/:
     - text: /mar\. \d+ Journée/
-    - dialog "Création rapide":
-      - paragraph: /mar\. \d+ déc\. · \d+:\d+/
-      - textbox "Titre":
-        - /placeholder: Ajouter un titre
-      - button "Plus d’options"
-      - button "Créer" [disabled]
+    - group /Mardi, \d+ décembre \d+/:
+      - dialog "Création rapide":
+        - paragraph: /mar\. \d+ déc\. · \d+:\d+/
+        - textbox "Titre":
+          - /placeholder: Ajouter un titre
+        - button "Plus d’options"
+        - button "Créer" [disabled]
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"

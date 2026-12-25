@@ -105,7 +105,7 @@
   - button "Fermer"
   - separator
   - text: Abandonner
-  - checkbox "Abandonner" [checked]
+  - switch "Abandonner" [checked]
   - paragraph: Un objectif abandonné le reste, même si le montant couvre la cible. Pas de notification.
   - text: Nom *
   - textbox "Nom *": Vacances d’été

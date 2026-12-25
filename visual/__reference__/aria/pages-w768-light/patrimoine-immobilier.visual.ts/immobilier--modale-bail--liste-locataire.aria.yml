@@ -1,52 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
-      - button "Patrimoine" [expanded]
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
-      - list:
-        - listitem:
-          - link "Vue d’ensemble":
-            - /url: /app/patrimoine
-        - listitem:
-          - link "Actifs":
-            - /url: /app/patrimoine/actifs
-        - listitem:
-          - link "Placements":
-            - /url: /app/patrimoine/placements
-        - listitem:
-          - link "Immobilier":
-            - /url: /app/patrimoine/immobilier
-        - listitem:
-          - link "Dettes":
-            - /url: /app/patrimoine/dettes
+      - button "Patrimoine"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -102,32 +73,9 @@
   - button "Fermer"
   - separator
   - text: Locataire
-  - button "Locataire" [expanded]:
-    - text: Choisir un locataire
+  - button "Locataire, Choisir un locataire" [expanded]:
+    - text: ""
     - img
-    - img
-    - searchbox "Rechercher une contrepartie…"
-    - listbox "Locataire":
-      - option "Choisir un locataire" [selected]:
-        - text: ""
-        - img
-      - option "Administration cantonale des impôts Administration"
-      - option "Atelier Horizon Entreprise"
-      - option "CFF Entreprise"
-      - option "Croix-Rouge vaudoise Organisation"
-      - option "CSS Assurance Entreprise"
-      - option "Dr Alain Rochat Personne"
-      - option "Marie Dubois Personne"
-      - option "Migros Entreprise"
-      - option "Netflix Entreprise"
-      - option "PostFinance Entreprise"
-      - option "Raiffeisen Entreprise"
-      - option "Régie du Lac Entreprise"
-      - option "Swisscom Entreprise"
-      - option "UBS Entreprise"
-    - button "Nouvelle contrepartie":
-      - img
-      - text: ""
   - paragraph: Le rôle locataire est ajouté automatiquement au tiers.
   - text: Lot
   - combobox "Lot": Bien entier
@@ -153,3 +101,26 @@
   - separator
   - button "Annuler"
   - button "Enregistrer"
+- img
+- searchbox "Rechercher une contrepartie…"
+- listbox "Locataire":
+  - option "Choisir un locataire" [selected]:
+    - text: ""
+    - img
+  - option "Administration cantonale des impôts Administration"
+  - option "Atelier Horizon Entreprise"
+  - option "CFF Entreprise"
+  - option "Croix-Rouge vaudoise Organisation"
+  - option "CSS Assurance Entreprise"
+  - option "Dr Alain Rochat Personne"
+  - option "Marie Dubois Personne"
+  - option "Migros Entreprise"
+  - option "Netflix Entreprise"
+  - option "PostFinance Entreprise"
+  - option "Raiffeisen Entreprise"
+  - option "Régie du Lac Entreprise"
+  - option "Swisscom Entreprise"
+  - option "UBS Entreprise"
+- button "Nouvelle contrepartie":
+  - img
+  - text: ""

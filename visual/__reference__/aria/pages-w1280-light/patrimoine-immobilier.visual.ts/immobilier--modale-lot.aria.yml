@@ -131,7 +131,7 @@
   - text: Étage
   - spinbutton "Étage"
   - text: Louable
-  - checkbox "Louable" [checked]
+  - switch "Louable" [checked]
   - paragraph: Seul un lot louable peut recevoir un bail.
   - text: Notes
   - textbox "Notes"

@@ -84,7 +84,7 @@
   - button "Trier"
   - button "Montant"
   - button "Compte"
-  - checkbox "Actif"
+  - switch "Actif"
   - text: Actif
   - img
   - searchbox "Rechercher…"
@@ -105,7 +105,7 @@
     - paragraph:
       - button "Assurance maladie"
     - paragraph: Assurance · Compte courant
-    - text: /Mensuel · le 1 Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - text: /Mensuel · le 1 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -113,7 +113,7 @@
     - paragraph:
       - button "Loyer"
     - paragraph: Loyer · Compte courant Maison
-    - text: /Mensuel · le 2 Prochaine \d+\.\d+ −1’\d+\.\d+ CHF/
+    - text: /Mensuel · le 2 · Prochaine \d+\.\d+ −1’\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -121,7 +121,7 @@
     - paragraph:
       - button "Décompte de charges"
     - paragraph: Loyer · Compte courant Maison
-    - text: /Mensuel · le 4 Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - text: /Mensuel · le 4 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -129,7 +129,7 @@
     - paragraph:
       - button "Acompte d’impôts"
     - paragraph: Impôt · Compte courant
-    - text: /Trimestriel · le \d+ Prochaine \d+\.\d+ −2’\d+\.\d+ CHF/
+    - text: /Trimestriel · le \d+ · Prochaine \d+\.\d+ −2’\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -140,7 +140,7 @@
     - paragraph:
       - button "Swisscom"
     - paragraph: Abonnement · Compte courant
-    - text: /Mensuel · le \d+ Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - text: /Mensuel · le \d+ · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -148,7 +148,7 @@
     - paragraph:
       - button "Abonnement CFF"
     - paragraph: Abonnement · Compte courant
-    - text: /Mensuel · le 8 Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - text: /Mensuel · le 8 · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -156,7 +156,7 @@
     - paragraph:
       - button "Netflix"
     - paragraph: Abonnement · Compte courant
-    - text: /Mensuel · le \d+ Prochaine \d+\.\d+ −\d+\.\d+ CHF/
+    - text: /Mensuel · le \d+ · Prochaine \d+\.\d+ −\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -193,40 +193,41 @@
   - text: Les échéances sont générées par le serveur. Confirmez-les ensuite.
   - button "Fermer"
   - separator
-  - navigation "Nouvelle charge récurrente":
-    - button "Récurrence"
-    - button "Classification"
-  - button "Lire une facture"
-  - button "Photographier le document →"
-  - text: "Photo, PDF ou capture : lu sur votre appareil, rien n’est envoyé."
-  - checkbox "Commun au foyer « Famille Démo »"
-  - text: Commun au foyer « Famille Démo »
-  - paragraph: Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.
-  - text: Actif
-  - checkbox "Actif" [checked]
-  - text: Compte * Compte
-  - combobox "Compte" [expanded]: Compte courant
-  - text: Nom *
-  - textbox "Nom *"
-  - text: Type de charge * Type de charge
-  - combobox "Type de charge": Abonnement
-  - text: Fréquence * Fréquence
-  - combobox "Fréquence": Mensuel
-  - text: Montant prévu *
-  - textbox "Montant prévu *"
-  - text: Début *
-  - combobox "Début": /\d+ déc\. \d+/
-  - button "Vider Début"
-  - img
-  - text: Début Fin Fin
-  - combobox "Fin"
-  - img
-  - checkbox "Une seule échéance (facture)"
-  - text: Une seule échéance (facture) Évolution du tarif
-  - paragraph: "Hausse de loyer ou de prime : à partir de la date indiquée, chaque échéance prend le nouveau montant."
-  - button "Ajouter un changement de tarif":
+  - tablist "Nouvelle charge récurrente":
+    - tab "Récurrence" [selected]
+    - tab "Classification"
+  - tabpanel "Récurrence":
+    - button "Lire une facture"
+    - button "Photographier le document →"
+    - text: "Photo, PDF ou capture : lu sur votre appareil, rien n’est envoyé."
+    - switch "Commun au foyer « Famille Démo »"
+    - text: Commun au foyer « Famille Démo »
+    - paragraph: Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.
+    - text: Actif
+    - switch "Actif" [checked]
+    - text: Compte * Compte
+    - combobox "Compte" [expanded]: Compte courant
+    - text: Nom *
+    - textbox "Nom *"
+    - text: Type de charge * Type de charge
+    - combobox "Type de charge": Abonnement
+    - text: Fréquence * Fréquence
+    - combobox "Fréquence": Mensuel
+    - text: Montant prévu *
+    - textbox "Montant prévu *"
+    - text: Début *
+    - combobox "Début": /\d+ déc\. \d+/
+    - button "Vider Début"
     - img
-    - text: ""
+    - text: Début Fin Fin
+    - combobox "Fin"
+    - img
+    - checkbox "Une seule échéance (facture)"
+    - text: Une seule échéance (facture) Évolution du tarif
+    - paragraph: "Hausse de loyer ou de prime : à partir de la date indiquée, chaque échéance prend le nouveau montant."
+    - button "Ajouter un changement de tarif":
+      - img
+      - text: ""
   - separator
   - button "Annuler"
   - button "Enregistrer"

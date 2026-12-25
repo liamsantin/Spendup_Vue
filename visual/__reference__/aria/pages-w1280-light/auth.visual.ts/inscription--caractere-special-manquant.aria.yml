@@ -26,7 +26,7 @@
     - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
   - navigation "Bienvenue sur Spend.Up":
     - button "Connexion"
-    - button "Inscription"
+    - button "Inscription" [pressed]
   - heading "Créer votre espace" [level=2]
   - paragraph: Moins d’une minute. Sans carte bancaire.
   - button "S’inscrire avec Google":

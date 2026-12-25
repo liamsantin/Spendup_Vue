@@ -95,15 +95,6 @@
     - paragraph: /\d+ % remboursé/
     - button "Plus d’actions" [expanded]:
       - img
-      - button "Modifier":
-        - img
-        - text: ""
-      - button "Mettre à jour le restant":
-        - img
-        - text: ""
-      - button "Supprimer":
-        - img
-        - text: ""
     - heading "Hypothèque Lausanne" [level=3]:
       - button "Hypothèque Lausanne"
     - paragraph: UBS · Hypothèque
@@ -122,3 +113,12 @@
     - paragraph: Finance Volkswagen Golf
 - status
 - alert
+- button "Modifier":
+  - img
+  - text: ""
+- button "Mettre à jour le restant":
+  - img
+  - text: ""
+- button "Supprimer":
+  - img
+  - text: ""

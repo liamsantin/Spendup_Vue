@@ -85,29 +85,6 @@
     - paragraph: VD
     - button "Plus d’actions" [expanded]:
       - img
-      - button "Ouvrir":
-        - img
-        - text: ""
-      - button "Exporter…":
-        - img
-        - text: ""
-      - button /Créer \d+/:
-        - img
-        - text: ""
-      - separator
-      - button "Marquer comme déposée":
-        - img
-        - text: ""
-      - button "Marquer prête à recopier":
-        - img
-        - text: ""
-      - button "Archiver":
-        - img
-        - text: ""
-      - separator
-      - button "Supprimer":
-        - img
-        - text: ""
     - heading /\d+/ [level=3]:
       - button /\d+/
     - paragraph: En cours
@@ -115,3 +92,26 @@
     - text: /4 cases remplies sur \d+ \d+%/
 - status
 - alert
+- button "Ouvrir":
+  - img
+  - text: ""
+- button "Exporter…":
+  - img
+  - text: ""
+- button /Créer \d+/:
+  - img
+  - text: ""
+- separator
+- button "Marquer comme déposée":
+  - img
+  - text: ""
+- button "Marquer prête à recopier":
+  - img
+  - text: ""
+- button "Archiver":
+  - img
+  - text: ""
+- separator
+- button "Supprimer":
+  - img
+  - text: ""

@@ -108,17 +108,17 @@
     - text: /Restaurant · \d+ déc\. \d+ · échéance \d+ déc\. \d+ À rembourser \+\d+\.\d+ CHF/
     - button "Plus d’actions" [expanded]:
       - img
-      - button "Rembourser":
-        - img
-        - text: ""
-      - button "Modifier":
-        - img
-        - text: ""
-      - button "Annuler la dette":
-        - img
-        - text: ""
-      - button "Supprimer":
-        - img
-        - text: ""
 - status
 - alert
+- button "Rembourser":
+  - img
+  - text: ""
+- button "Modifier":
+  - img
+  - text: ""
+- button "Annuler la dette":
+  - img
+  - text: ""
+- button "Supprimer":
+  - img
+  - text: ""

@@ -73,8 +73,10 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter":
     - img
+    - text: ""
   - img
   - paragraph: Carte UBS
   - paragraph: /Carte · Compte courant · •••• \d+ · Exp\. \d+ sept\. \d+/
@@ -110,29 +112,30 @@
   - text: Les numéros de carte complets ne sont jamais demandés.
   - button "Fermer"
   - separator
-  - navigation "Modifier le moyen de paiement":
-    - button "Détails"
-    - button "Alias 1"
-  - heading "Reconnaissance à l’import" [level=2]
-  - img /Recherchés dans la colonne Moyen de paiement, sinon dans le libellé\. Casse, accents et ponctuation ignorés \(« VISA-\d+ » = « visa \d+ »\)\./
-  - paragraph: Textes qui désignent ce moyen dans vos relevés.
-  - list:
-    - listitem:
-      - text: /UBS VISA \d+ Exact/
-      - checkbox "Actif" [checked]
-      - button "Modifier":
-        - img
-      - button "Supprimer":
-        - img
-  - textbox "Modifier l’alias":
-    - /placeholder: ex. COOP-4521, twint
-    - text: /UBS VISA \d+/
-  - text: Modifier l’alias Correspondance
-  - combobox "Correspondance": Exact
-  - button "Options avancées →"
-  - button "Annuler"
-  - button "Mettre à jour"
-  - paragraph: S’applique aux prochains imports, pas aux transactions existantes.
+  - tablist "Modifier le moyen de paiement":
+    - tab "Détails"
+    - tab "Alias 1" [selected]
+  - tabpanel "Alias 1":
+    - heading "Reconnaissance à l’import" [level=2]
+    - img /Recherchés dans la colonne Moyen de paiement, sinon dans le libellé\. Casse, accents et ponctuation ignorés \(« VISA-\d+ » = « visa \d+ »\)\./
+    - paragraph: Textes qui désignent ce moyen dans vos relevés.
+    - list:
+      - listitem:
+        - text: /UBS VISA \d+ Exact/
+        - switch "Actif" [checked]
+        - button "Modifier":
+          - img
+        - button "Supprimer":
+          - img
+    - textbox "Modifier l’alias":
+      - /placeholder: ex. COOP-4521, twint
+      - text: /UBS VISA \d+/
+    - text: Modifier l’alias Correspondance
+    - combobox "Correspondance": Exact
+    - button "Options avancées →"
+    - button "Annuler"
+    - button "Mettre à jour"
+    - paragraph: S’applique aux prochains imports, pas aux transactions existantes.
   - separator
   - button "Fermer"
 - dialog "Supprimer cet alias ?":

@@ -44,6 +44,7 @@
     - heading "menu--action-groupee" [level=2]
     - button "Actions groupées":
       - img
+      - text: ""
       - img
     - status "menu--action-groupee — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
   - region "menu--echeance":
@@ -226,9 +227,6 @@
     - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Abandonner cet import ?":
   - heading "Abandonner cet import ?" [level=2]
   - paragraph: Aucune transaction ne sera créée. L’import reste dans l’historique avec le statut Annulé.

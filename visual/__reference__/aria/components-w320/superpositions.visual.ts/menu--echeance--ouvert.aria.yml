@@ -44,20 +44,12 @@
     - heading "menu--action-groupee" [level=2]
     - button "Actions groupées":
       - img
+      - text: ""
       - img
     - status "menu--action-groupee — valeur": "{ \"ouvert\": false, \"evenements\": [ \"update:modelValue:true\", \"update:modelValue:false\" ] }"
   - region "menu--echeance":
     - heading "menu--echeance" [level=2]
-    - 'button /Échéance rapprochée : Loyer du \d+\.\d+\. Cliquer pour changer ou détacher\./ [expanded]':
-      - text: ""
-      - paragraph: Changer d’échéance
-      - button /Loyer \d+\.\d+\.\d+ · 1 \d+\.\d+ CHF/:
-        - text: ""
-        - img
-      - button /Loyer \d+\.\d+\.\d+ · 1 \d+\.\d+ CHF/
-      - button "Détacher l’échéance":
-        - img
-        - text: ""
+    - 'button /Échéance rapprochée : Loyer du \d+\.\d+\. Cliquer pour changer ou détacher\./ [expanded]'
     - status "menu--echeance — valeur": "{ \"ouvert\": true, \"evenements\": [ \"update:modelValue:true\" ] }"
   - region "menu--liste-choix":
     - heading "menu--liste-choix" [level=2]
@@ -224,8 +216,22 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - navigation "Navigation principale":
+      - button "Accueil"
+      - button "Finances"
+      - button "Ajouter"
+      - button "Planning"
+      - button "Menu"
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- paragraph: Changer d’échéance
+- button /Loyer \d+\.\d+\.\d+ · 1 \d+\.\d+ CHF/:
+  - text: ""
+  - img
+- button /Loyer \d+\.\d+\.\d+ · 1 \d+\.\d+ CHF/
+- button "Détacher l’échéance":
+  - img
+  - text: ""

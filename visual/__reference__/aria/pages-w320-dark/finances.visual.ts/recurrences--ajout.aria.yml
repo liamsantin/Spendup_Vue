@@ -76,13 +76,12 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Suggestions":
     - img
+    - text: ""
   - button "Ajouter" [expanded]:
     - img
-    - list:
-      - listitem: Une dépense Loyer, abonnement, assurance…
-      - listitem: Un revenu Salaire, freelance, loyer encaissé…
   - region "Revenus":
     - heading "Revenus" [level=2]
     - text: /\+6’\d+\.\d+ CHF/
@@ -172,3 +171,6 @@
   - button "Menu"
 - status
 - alert
+- list:
+  - listitem: Une dépense Loyer, abonnement, assurance…
+  - listitem: Un revenu Salaire, freelance, loyer encaissé…

@@ -86,14 +86,7 @@
   - img
   - searchbox "Rechercher"
   - button "Filtre"
-  - button "Période Du Au Réinitialiser" [expanded]:
-    - text: ""
-    - combobox "Du" [expanded]
-    - img
-    - text: ""
-    - combobox "Au"
-    - img
-    - button "Réinitialiser" [disabled]
+  - button "Période" [expanded]
   - button "Montant"
   - button "Trier"
   - button "Repérer les virements internes":
@@ -323,6 +316,13 @@
   - text: /−\d+\.\d+ CHF/
 - status
 - alert
+- text: Du
+- combobox "Du" [expanded]
+- img
+- text: Au
+- combobox "Au"
+- img
+- button "Réinitialiser" [disabled]
 - dialog "Du":
   - text: Sélectionner une date Entrer une date
   - button "Mois précédent"

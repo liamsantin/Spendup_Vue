@@ -162,7 +162,7 @@
       - text: Titre *
       - textbox "Titre *"
       - text: Journée entière
-      - checkbox "Journée entière"
+      - switch "Journée entière"
       - text: Début *
       - combobox "Début *": /\d+ déc\. \d+/
       - img

@@ -160,10 +160,10 @@
       - /placeholder: Ex. « Dîner chez Léa demain 19h30 » puis Entrée
     - group:
       - text: Titre *
-      - textbox "Titre *"
+      - textbox "Titre *" [invalid]
       - alert: Le titre est obligatoire.
       - text: Journée entière
-      - checkbox "Journée entière"
+      - switch "Journée entière"
       - text: Début *
       - combobox "Début *": /\d+ déc\. \d+/
       - img

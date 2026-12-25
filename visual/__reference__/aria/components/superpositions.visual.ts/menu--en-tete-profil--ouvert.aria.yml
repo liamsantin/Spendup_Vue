@@ -82,24 +82,6 @@
     - heading "menu--en-tete-profil" [level=2]
     - button "Profil utilisateur" [expanded]:
       - img
-      - link "Mon compte Compte et préférences":
-        - /url: /app/parametres/compte
-        - img
-        - paragraph: Mon compte
-        - paragraph: Compte et préférences
-      - link "Mes amis Liste, demandes & découverte":
-        - /url: /app/friends
-        - img
-        - paragraph: Mes amis
-        - paragraph: Liste, demandes & découverte
-      - link "Sécurité Mot de passe et connexion":
-        - /url: /app/parametres/securite
-        - img
-        - paragraph: Sécurité
-        - paragraph: Mot de passe et connexion
-      - button "Se déconnecter":
-        - img
-        - text: ""
     - status "menu--en-tete-profil — valeur": "{ \"ouvert\": true, \"evenements\": [ \"update:modelValue:true\" ] }"
   - region "menu--en-tete-notifications":
     - heading "menu--en-tete-notifications" [level=2]
@@ -234,8 +216,26 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- link "Mon compte Compte et préférences":
+  - /url: /app/parametres/compte
+  - img
+  - paragraph: Mon compte
+  - paragraph: Compte et préférences
+- link "Mes amis Liste, demandes & découverte":
+  - /url: /app/friends
+  - img
+  - paragraph: Mes amis
+  - paragraph: Liste, demandes & découverte
+- link "Sécurité Mot de passe et connexion":
+  - /url: /app/parametres/securite
+  - img
+  - paragraph: Sécurité
+  - paragraph: Mot de passe et connexion
+- button "Se déconnecter":
+  - img
+  - text: ""

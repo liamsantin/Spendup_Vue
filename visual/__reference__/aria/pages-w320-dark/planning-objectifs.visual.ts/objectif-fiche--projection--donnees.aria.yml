@@ -90,62 +90,63 @@
   - paragraph: /9’\d+\.\d+ CHF/
   - paragraph: Intérêts
   - paragraph: /\d+\.\d+ CHF/
-  - 'img /Dans \d+ ans : valeur projetée 9’\d+\.\d+ CHF, dont 9’\d+\.\d+ CHF versés\./': /9’\d+\.\d+ CHF Aujourd’hui 3 ans 6 ans 9 ans \d+ ans/
+  - 'img /Dans \d+ ans : valeur projetée 9’\d+\.\d+ CHF, dont 9’\d+\.\d+ CHF versés\./': /9’\d+\.\d+ CHF Aujourd’hui 4 ans \d+ ans/
   - paragraph: Valeur projetée Total versé
   - group:
     - text: Voir les données du graphique
-    - table "Courbe de la valeur projetée et du total versé":
-      - caption: Courbe de la valeur projetée et du total versé
-      - rowgroup:
-        - row "Année Valeur projetée Total versé":
-          - columnheader "Année"
-          - columnheader "Valeur projetée"
-          - columnheader "Total versé"
-      - rowgroup:
-        - row /Aujourd’hui 1’\d+\.\d+ CHF 1’\d+\.\d+ CHF/:
-          - rowheader "Aujourd’hui"
-          - cell /1’\d+\.\d+ CHF/
-          - cell /1’\d+\.\d+ CHF/
-        - row /1 an 1’\d+\.\d+ CHF 1’\d+\.\d+ CHF/:
-          - rowheader "1 an"
-          - cell /1’\d+\.\d+ CHF/
-          - cell /1’\d+\.\d+ CHF/
-        - row /2 ans 2’\d+\.\d+ CHF 2’\d+\.\d+ CHF/:
-          - rowheader "2 ans"
-          - cell /2’\d+\.\d+ CHF/
-          - cell /2’\d+\.\d+ CHF/
-        - row /3 ans 3’\d+\.\d+ CHF 3’\d+\.\d+ CHF/:
-          - rowheader "3 ans"
-          - cell /3’\d+\.\d+ CHF/
-          - cell /3’\d+\.\d+ CHF/
-        - row /4 ans 4’\d+\.\d+ CHF 4’\d+\.\d+ CHF/:
-          - rowheader "4 ans"
-          - cell /4’\d+\.\d+ CHF/
-          - cell /4’\d+\.\d+ CHF/
-        - row /5 ans 5’\d+\.\d+ CHF 5’\d+\.\d+ CHF/:
-          - rowheader "5 ans"
-          - cell /5’\d+\.\d+ CHF/
-          - cell /5’\d+\.\d+ CHF/
-        - row /6 ans 5’\d+\.\d+ CHF 5’\d+\.\d+ CHF/:
-          - rowheader "6 ans"
-          - cell /5’\d+\.\d+ CHF/
-          - cell /5’\d+\.\d+ CHF/
-        - row /7 ans 6’\d+\.\d+ CHF 6’\d+\.\d+ CHF/:
-          - rowheader "7 ans"
-          - cell /6’\d+\.\d+ CHF/
-          - cell /6’\d+\.\d+ CHF/
-        - row /8 ans 7’\d+\.\d+ CHF 7’\d+\.\d+ CHF/:
-          - rowheader "8 ans"
-          - cell /7’\d+\.\d+ CHF/
-          - cell /7’\d+\.\d+ CHF/
-        - row /9 ans 8’\d+\.\d+ CHF 8’\d+\.\d+ CHF/:
-          - rowheader "9 ans"
-          - cell /8’\d+\.\d+ CHF/
-          - cell /8’\d+\.\d+ CHF/
-        - row /\d+ ans 9’\d+\.\d+ CHF 9’\d+\.\d+ CHF/:
-          - rowheader /\d+ ans/
-          - cell /9’\d+\.\d+ CHF/
-          - cell /9’\d+\.\d+ CHF/
+    - group "Courbe de la valeur projetée et du total versé":
+      - table "Courbe de la valeur projetée et du total versé":
+        - caption: Courbe de la valeur projetée et du total versé
+        - rowgroup:
+          - row "Année Valeur projetée Total versé":
+            - columnheader "Année"
+            - columnheader "Valeur projetée"
+            - columnheader "Total versé"
+        - rowgroup:
+          - row /Aujourd’hui 1’\d+\.\d+ CHF 1’\d+\.\d+ CHF/:
+            - rowheader "Aujourd’hui"
+            - cell /1’\d+\.\d+ CHF/
+            - cell /1’\d+\.\d+ CHF/
+          - row /1 an 1’\d+\.\d+ CHF 1’\d+\.\d+ CHF/:
+            - rowheader "1 an"
+            - cell /1’\d+\.\d+ CHF/
+            - cell /1’\d+\.\d+ CHF/
+          - row /2 ans 2’\d+\.\d+ CHF 2’\d+\.\d+ CHF/:
+            - rowheader "2 ans"
+            - cell /2’\d+\.\d+ CHF/
+            - cell /2’\d+\.\d+ CHF/
+          - row /3 ans 3’\d+\.\d+ CHF 3’\d+\.\d+ CHF/:
+            - rowheader "3 ans"
+            - cell /3’\d+\.\d+ CHF/
+            - cell /3’\d+\.\d+ CHF/
+          - row /4 ans 4’\d+\.\d+ CHF 4’\d+\.\d+ CHF/:
+            - rowheader "4 ans"
+            - cell /4’\d+\.\d+ CHF/
+            - cell /4’\d+\.\d+ CHF/
+          - row /5 ans 5’\d+\.\d+ CHF 5’\d+\.\d+ CHF/:
+            - rowheader "5 ans"
+            - cell /5’\d+\.\d+ CHF/
+            - cell /5’\d+\.\d+ CHF/
+          - row /6 ans 5’\d+\.\d+ CHF 5’\d+\.\d+ CHF/:
+            - rowheader "6 ans"
+            - cell /5’\d+\.\d+ CHF/
+            - cell /5’\d+\.\d+ CHF/
+          - row /7 ans 6’\d+\.\d+ CHF 6’\d+\.\d+ CHF/:
+            - rowheader "7 ans"
+            - cell /6’\d+\.\d+ CHF/
+            - cell /6’\d+\.\d+ CHF/
+          - row /8 ans 7’\d+\.\d+ CHF 7’\d+\.\d+ CHF/:
+            - rowheader "8 ans"
+            - cell /7’\d+\.\d+ CHF/
+            - cell /7’\d+\.\d+ CHF/
+          - row /9 ans 8’\d+\.\d+ CHF 8’\d+\.\d+ CHF/:
+            - rowheader "9 ans"
+            - cell /8’\d+\.\d+ CHF/
+            - cell /8’\d+\.\d+ CHF/
+          - row /\d+ ans 9’\d+\.\d+ CHF 9’\d+\.\d+ CHF/:
+            - rowheader /\d+ ans/
+            - cell /9’\d+\.\d+ CHF/
+            - cell /9’\d+\.\d+ CHF/
   - link "Ouvrir dans le calculateur d’intérêts composés →":
     - /url: /app/planning/interets-composes?years=10&target=3000&initial=1000&contribution=66.67
   - paragraph: "Hypothèse : sans frais, impôts ni inflation, versements en fin de mois. Ce n’est ni une prévision ni un conseil en placement."

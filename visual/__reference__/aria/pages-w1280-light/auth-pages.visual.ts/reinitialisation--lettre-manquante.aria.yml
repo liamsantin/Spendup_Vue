@@ -27,12 +27,12 @@
   - heading "Réinitialiser le mot de passe" [level=2]
   - paragraph: Choisissez un nouveau mot de passe pour votre compte.
   - text: Nouveau mot de passe
-  - textbox "Nouveau mot de passe": /\d+/
+  - textbox "Nouveau mot de passe" [invalid]: /\d+/
   - button "Afficher le mot de passe":
     - img
   - alert: Au moins une lettre.
   - text: Confirmer le mot de passe
-  - textbox "Confirmer le mot de passe"
+  - textbox "Confirmer le mot de passe" [invalid]
   - button "Afficher le mot de passe":
     - img
   - alert: Champ requis.

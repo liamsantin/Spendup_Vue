@@ -1,49 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
-      - button "Récurrences" [expanded]
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
-      - list:
-        - listitem:
-          - link "Vue d’ensemble":
-            - /url: /app/finances/recurrences
-        - listitem:
-          - link "Charges":
-            - /url: /app/finances/recurrences/charges
-        - listitem:
-          - link "Revenus":
-            - /url: /app/finances/recurrences/revenus
-        - listitem:
-          - link "Échéances":
-            - /url: /app/finances/recurrences/echeances
+      - button "Récurrences"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -84,7 +58,7 @@
   - button "Trier"
   - button "Montant"
   - button "Compte"
-  - checkbox "Actif"
+  - switch "Actif"
   - text: Actif
   - button "Rechercher":
     - img
@@ -138,32 +112,33 @@
   - text: Les échéances sont générées par le serveur. Confirmez-les ensuite.
   - button "Fermer"
   - separator
-  - navigation "Modifier le revenu":
-    - button "Récurrence"
-    - button "Classification"
-  - text: Actif
-  - checkbox "Actif" [checked]
-  - text: Compte * Compte
-  - combobox "Compte": Compte courant
-  - text: Nom *
-  - textbox "Nom *": Salaire
-  - text: Type de revenu * Type de revenu
-  - combobox "Type de revenu": Salaire
-  - text: Fréquence * Fréquence
-  - combobox "Fréquence": Mensuelle
-  - text: Jour de paiement
-  - textbox "Jour de paiement":
-    - /placeholder: 1–28
-    - text: "1"
-  - text: Montant prévu *
-  - textbox "Montant prévu *": /\d+/
-  - text: Début *
-  - combobox "Début": /1 janv\. \d+/
-  - button "Vider Début"
-  - img
-  - text: Début Fin Fin
-  - combobox "Fin"
-  - img
+  - tablist "Modifier le revenu":
+    - tab "Récurrence" [selected]
+    - tab "Classification"
+  - tabpanel "Récurrence":
+    - text: Actif
+    - switch "Actif" [checked]
+    - text: Compte * Compte
+    - combobox "Compte": Compte courant
+    - text: Nom *
+    - textbox "Nom *": Salaire
+    - text: Type de revenu * Type de revenu
+    - combobox "Type de revenu": Salaire
+    - text: Fréquence * Fréquence
+    - combobox "Fréquence": Mensuelle
+    - text: Jour de paiement
+    - textbox "Jour de paiement":
+      - /placeholder: 1–28
+      - text: "1"
+    - text: Montant prévu *
+    - textbox "Montant prévu *": /\d+/
+    - text: Début *
+    - combobox "Début": /1 janv\. \d+/
+    - button "Vider Début"
+    - img
+    - text: Début Fin Fin
+    - combobox "Fin"
+    - img
   - separator
   - button "Annuler"
   - button "Enregistrer" [disabled]

@@ -122,13 +122,8 @@
     - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
     - button "Marquer comme payée"
     - button "Supprimer"
-  - text: Impôt
-  - combobox [expanded]:
-    - text: Canton et commune
-    - combobox "Impôt" [expanded]: Canton et commune
-    - listbox:
-      - option "Canton et commune" [selected]
-      - option "Impôt fédéral"
+  - text: Impôt Canton et commune
+  - combobox "Impôt" [expanded]: Canton et commune
   - text: Échéance
   - textbox "Échéance"
   - text: Montant
@@ -142,42 +137,6 @@
   - button "Valider Paiements"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
+- listbox "Impôt":
+  - option "Canton et commune" [selected]
+  - option "Impôt fédéral"

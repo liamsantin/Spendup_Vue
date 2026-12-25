@@ -92,11 +92,11 @@
   - text: Valeur estimée, acquisition et détails selon le type.
   - button "Fermer"
   - separator
-  - checkbox "Commun au foyer « Famille Démo »"
+  - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
   - paragraph: Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.
   - text: Nom *
-  - textbox "Nom *"
+  - textbox "Nom *" [invalid]
   - alert: Le nom est obligatoire.
   - text: Type * Type
   - combobox "Type" [disabled]: Immobilier
@@ -138,13 +138,13 @@
   - text: Année de rénovation
   - spinbutton "Année de rénovation"
   - text: Ascenseur
-  - checkbox "Ascenseur"
+  - switch "Ascenseur"
   - text: Balcon
-  - checkbox "Balcon"
+  - switch "Balcon"
   - text: Cave
-  - checkbox "Cave"
+  - switch "Cave"
   - text: Garage
-  - checkbox "Garage"
+  - switch "Garage"
   - text: Valeur fiscale
   - spinbutton "Valeur fiscale"
   - text: CHF

@@ -100,37 +100,18 @@
   - text: /0\.0 Mo \/ \d+ Mo 1 document · 1 fichier unique/
   - progressbar /0\.0 Mo \/ \d+ Mo/
   - button "Lire les scans et photos (1) →"
-  - region "Fichiers":
-    - table "Fichiers":
-      - caption: Fichiers
-      - rowgroup:
-        - row "Nom Date du document Taille Ajouté le Actions":
-          - columnheader "Nom":
-            - button "Nom"
-          - columnheader "Date du document":
-            - button "Date du document"
-          - columnheader "Taille":
-            - button "Taille"
-          - columnheader "Ajouté le":
-            - button "Ajouté le"
-          - columnheader "Actions"
-      - rowgroup:
-        - row /facture-electricite\.jpg JPG · \d+ o — \d+ o \d+ déc\. \d+ Aperçu Télécharger Envoyer à… Modifier Supprimer/:
-          - cell /facture-electricite\.jpg JPG · \d+ o/
-          - cell "—"
-          - cell /\d+ o/
-          - cell /\d+ déc\. \d+/
-          - cell "Aperçu Télécharger Envoyer à… Modifier Supprimer":
-            - button "Aperçu":
-              - img
-            - button "Télécharger":
-              - img
-            - button "Envoyer à…":
-              - img
-            - button "Modifier":
-              - img
-            - button "Supprimer":
-              - img
+  - paragraph: facture-electricite.jpg
+  - paragraph: /JPG · \d+ o · ajouté le \d+ déc\. \d+/
+  - button "Aperçu":
+    - img
+  - button "Télécharger":
+    - img
+  - button "Envoyer à…":
+    - img
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
 - status: Envoi de facture-electricite.jpg… 0 %
 - alert
 - dialog "Modifier le fichier":
@@ -139,8 +120,9 @@
   - button "Fermer"
   - separator
   - text: Nom
-  - textbox "Nom":
+  - textbox "Nom" [invalid]:
     - /placeholder: Nom du fichier
+  - alert: Le nom du fichier est obligatoire.
   - text: Date du document
   - combobox "Date du document"
   - img
@@ -149,4 +131,4 @@
     - /placeholder: Notes, contexte, référence…
   - separator
   - button "Annuler"
-  - button "Enregistrer" [disabled]
+  - button "Enregistrer"

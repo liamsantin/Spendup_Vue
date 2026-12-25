@@ -71,18 +71,9 @@
     - status "menu--filtre — valeur": "{ \"ouvert\": false, \"evenements\": [], \"filtre\": \"\" }"
   - region "menu--filtre-panneau-mobile":
     - heading "menu--filtre-panneau-mobile" [level=2]
-    - button "Filtres 2 Validé Réinitialiser" [expanded]:
+    - button "Filtres 2" [expanded]:
       - img
       - text: ""
-      - listbox "Filtres":
-        - option "Tous les statuts"
-        - option "Colonnes à associer"
-        - option "En revue"
-        - option "Validé" [selected]:
-          - text: ""
-          - img
-        - option "Annulé"
-      - button "Réinitialiser"
   - region "menu--en-tete-nouveau":
     - heading "menu--en-tete-nouveau" [level=2]
     - button "Nouveau"
@@ -225,8 +216,17 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- listbox "Filtres":
+  - option "Tous les statuts"
+  - option "Colonnes à associer"
+  - option "En revue"
+  - option "Validé" [selected]:
+    - text: ""
+    - img
+  - option "Annulé"
+- button "Réinitialiser"

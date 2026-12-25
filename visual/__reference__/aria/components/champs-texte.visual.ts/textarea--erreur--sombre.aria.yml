@@ -1,2 +1,2 @@
-- textbox "Notes": Prêt accordé à Marc pour l’achat de son vélo.
+- textbox "Notes" [invalid]: Prêt accordé à Marc pour l’achat de son vélo.
 - alert: /Les notes ne peuvent pas dépasser \d+ caractères\./

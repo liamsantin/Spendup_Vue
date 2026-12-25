@@ -71,8 +71,10 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter une banque":
     - img
+    - text: ""
   - paragraph:
     - button "PostFinance"
   - paragraph: PostFinance AG

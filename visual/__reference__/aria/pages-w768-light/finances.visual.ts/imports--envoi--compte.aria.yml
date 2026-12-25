@@ -1,55 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
-      - button "Finances" [expanded]
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
-      - list:
-        - listitem:
-          - link "Mon mois":
-            - /url: /app/finances/mois
-        - listitem:
-          - link "Transactions":
-            - /url: /app/finances/transactions
-        - listitem:
-          - link "Comptes":
-            - /url: /app/finances/comptes
-        - listitem:
-          - link "Moyens de paiement":
-            - /url: /app/finances/moyens-de-paiement
-        - listitem:
-          - link "Banques":
-            - /url: /app/finances/banques
-        - listitem:
-          - link "Import":
-            - /url: /app/finances/imports
+      - button "Finances"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -82,13 +50,14 @@
       - /url: /app/finances/imports
     - link "Modèles":
       - /url: /app/finances/imports/modeles
-  - paragraph: Importez un relevé CSV, vérifiez les lignes, puis créez les transactions en une fois.
+  - paragraph: Importez un relevé CSV ou camt, vérifiez les lignes, puis créez les transactions en une fois.
   - button "Statut"
   - button "Compte"
   - button "Importer un relevé":
     - img
     - text: ""
-  - paragraph: Aucun import pour l’instant. Importez un relevé CSV exporté depuis votre banque, ou le relevé d’exemple.
+  - group "Historique":
+    - paragraph: Aucun import pour l’instant. Importez un relevé CSV ou camt exporté depuis votre banque, ou un relevé d’exemple.
 - status
 - alert
 - dialog "Importer un relevé":
@@ -99,7 +68,7 @@
   - region "Importer un relevé":
     - text: Compte cible
     - combobox "Compte cible" [expanded]: Compte courant
-    - button "Choisir un fichier ou le déposer ici .csv (2 Mo max.) ou relevé .pdf":
+    - button "Choisir un fichier ou le déposer ici .csv (2 Mo max.), camt .xml (5 Mo max.) ou relevé .pdf":
       - img
       - text: ""
     - paragraph:
@@ -108,6 +77,7 @@
     - paragraph:
       - text: Pas de relevé sous la main ?
       - button "Utiliser le relevé d’exemple →"
+      - button "ou le relevé camt d’exemple →"
       - button "ou le relevé PDF d’exemple →"
       - text: ·
       - button "Télécharger →"

@@ -221,9 +221,6 @@
     - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Supprimer un événement récurrent":
   - heading "Supprimer un événement récurrent" [level=2]
   - paragraph: "La répétition a changé : elle ne s’applique pas à un seul événement."

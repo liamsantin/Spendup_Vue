@@ -85,12 +85,9 @@
   - img
   - searchbox "Rechercher un passif ou un prêteur"
   - text: 2 passifs
-  - button "Filtres Tous les types En cours Réinitialiser" [expanded]:
+  - button "Filtres" [expanded]:
     - img
     - text: ""
-    - combobox "Type": Tous les types
-    - combobox "Statut": En cours
-    - button "Réinitialiser" [disabled]
   - button "Ajouter":
     - img
     - text: ""
@@ -116,3 +113,6 @@
     - paragraph: Finance Volkswagen Golf
 - status
 - alert
+- combobox "Type": Tous les types
+- combobox "Statut": En cours
+- button "Réinitialiser" [disabled]

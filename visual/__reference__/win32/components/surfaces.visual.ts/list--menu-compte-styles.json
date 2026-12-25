@@ -173,7 +173,7 @@
    "transition": "all",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "auto",
+   "cursor": "default",
    "visibility": "visible",
    "fill": "rgb(0, 0, 0)",
    "stroke": "none"
@@ -235,7 +235,7 @@
    "transition": "opacity 0.2s ease-in-out",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "auto",
+   "cursor": "default",
    "visibility": "visible",
    "fill": "rgb(0, 0, 0)",
    "stroke": "none"
@@ -295,7 +295,7 @@
    "transition": "all",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "auto",
+   "cursor": "default",
    "visibility": "visible",
    "fill": "rgb(0, 0, 0)",
    "stroke": "none"
@@ -355,7 +355,7 @@
    "transition": "all",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "auto",
+   "cursor": "default",
    "visibility": "visible",
    "fill": "rgb(0, 0, 0)",
    "stroke": "none"
@@ -415,7 +415,7 @@
    "transition": "all",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "auto",
+   "cursor": "default",
    "visibility": "visible",
    "fill": "rgb(0, 0, 0)",
    "stroke": "none"
@@ -475,7 +475,7 @@
    "transition": "all",
    "animation-name": "none",
    "animation-duration": "0s",
-   "cursor": "auto",
+   "cursor": "default",
    "visibility": "visible",
    "fill": "rgb(0, 0, 0)",
    "stroke": "none"

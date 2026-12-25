@@ -244,27 +244,28 @@
   - heading "Nouvelle transaction" [level=2]
   - text: Le type et les comptes ne peuvent pas être changés après création.
   - button "Fermer"
-  - navigation "Nouvelle transaction":
-    - button "Opération"
-    - button "Classification"
-    - button "Justificatifs"
-  - text: Récurrence
-  - combobox "Récurrence" [expanded]: Aucune
-  - text: Moyen de paiement
-  - combobox "Moyen de paiement": Aucun
-  - text: Ma catégorie
-  - combobox "Ma catégorie": Aucune
-  - text: Mes tags
-  - combobox "Ajouter un tag"
-  - text: Ma contrepartie
-  - button "Ma contrepartie":
-    - text: Aucune
-    - img
-  - text: Objectif d’épargne
-  - combobox "Objectif d’épargne": Aucun
-  - text: Aucun objectif compatible. Liez un compte à l’objectif, puis une écriture qui le touche. Actif
-  - combobox "Actif": Aucun
-  - text: Optionnel. La devise de la transaction peut différer de celle de l’actif. Sur un compte partagé, seul le propriétaire de l’actif voit ce lien.
+  - tablist "Nouvelle transaction":
+    - tab "Opération"
+    - tab "Classification" [selected]
+    - tab "Justificatifs"
+  - tabpanel "Classification":
+    - text: Récurrence
+    - combobox "Récurrence" [expanded]: Aucune
+    - text: Moyen de paiement
+    - combobox "Moyen de paiement": Aucun
+    - text: Ma catégorie
+    - combobox "Ma catégorie": Aucune
+    - text: Mes tags
+    - combobox "Ajouter un tag"
+    - text: Ma contrepartie
+    - button "Ma contrepartie, Aucune":
+      - text: ""
+      - img
+    - text: Objectif d’épargne
+    - combobox "Objectif d’épargne": Aucun
+    - text: Aucun objectif compatible. Liez un compte à l’objectif, puis une écriture qui le touche. Actif
+    - combobox "Actif": Aucun
+    - text: Optionnel. La devise de la transaction peut différer de celle de l’actif. Sur un compte partagé, seul le propriétaire de l’actif voit ce lien.
   - separator
   - button "Annuler"
   - button "Enregistrer"

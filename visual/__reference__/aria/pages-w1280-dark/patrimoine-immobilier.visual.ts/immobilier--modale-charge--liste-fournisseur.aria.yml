@@ -143,32 +143,32 @@
   - text: Lot
   - combobox "Lot": Bien entier
   - text: Fournisseur
-  - button "Fournisseur" [expanded]:
-    - text: Aucun
+  - button "Fournisseur, Aucun" [expanded]:
+    - text: ""
     - img
-    - img
-    - searchbox "Rechercher une contrepartie…"
-    - listbox "Fournisseur":
-      - option "Aucun" [selected]:
-        - text: ""
-        - img
-      - option "Administration cantonale des impôts Administration"
-      - option "Atelier Horizon Entreprise"
-      - option "CFF Entreprise"
-      - option "Croix-Rouge vaudoise Organisation"
-      - option "CSS Assurance Entreprise"
-      - option "Dr Alain Rochat Personne"
-      - option "Marie Dubois Personne"
-      - option "Migros Entreprise"
-      - option "Netflix Entreprise"
-      - option "PostFinance Entreprise"
-      - option "Raiffeisen Entreprise"
-      - option "Régie du Lac Entreprise"
-      - option "Swisscom Entreprise"
-      - option "UBS Entreprise"
-    - button "Nouvelle contrepartie":
-      - img
-      - text: ""
   - separator
   - button "Annuler"
   - button "Enregistrer"
+- img
+- searchbox "Rechercher une contrepartie…"
+- listbox "Fournisseur":
+  - option "Aucun" [selected]:
+    - text: ""
+    - img
+  - option "Administration cantonale des impôts Administration"
+  - option "Atelier Horizon Entreprise"
+  - option "CFF Entreprise"
+  - option "Croix-Rouge vaudoise Organisation"
+  - option "CSS Assurance Entreprise"
+  - option "Dr Alain Rochat Personne"
+  - option "Marie Dubois Personne"
+  - option "Migros Entreprise"
+  - option "Netflix Entreprise"
+  - option "PostFinance Entreprise"
+  - option "Raiffeisen Entreprise"
+  - option "Régie du Lac Entreprise"
+  - option "Swisscom Entreprise"
+  - option "UBS Entreprise"
+- button "Nouvelle contrepartie":
+  - img
+  - text: ""

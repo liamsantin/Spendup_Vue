@@ -72,8 +72,10 @@
     - img
   - button "Appliquer" [disabled]:
     - img
+    - text: ""
   - button "Ajouter":
     - img
+    - text: ""
   - paragraph: Aucune règle pour l’instant. Créez-en une, par exemple « MIGROS » rangé en Courses.
 - navigation "Navigation principale":
   - button "Accueil"
@@ -102,32 +104,9 @@
     - paragraph: Alors
     - text: Catégorie
     - combobox "Catégorie": Ne pas changer
-    - button "Tier" [expanded]:
-      - text: Aucune
+    - button "Tier, Aucune" [expanded]:
+      - text: ""
       - img
-      - img
-      - searchbox "Rechercher une contrepartie…"
-      - listbox "Tier":
-        - option "Aucune" [selected]:
-          - text: ""
-          - img
-        - option "Administration cantonale des impôts Administration"
-        - option "Atelier Horizon Entreprise"
-        - option "CFF Entreprise"
-        - option "Croix-Rouge vaudoise Organisation"
-        - option "CSS Assurance Entreprise"
-        - option "Dr Alain Rochat Personne"
-        - option "Marie Dubois Personne"
-        - option "Migros Entreprise"
-        - option "Netflix Entreprise"
-        - option "PostFinance Entreprise"
-        - option "Raiffeisen Entreprise"
-        - option "Régie du Lac Entreprise"
-        - option "Swisscom Entreprise"
-        - option "UBS Entreprise"
-      - button "Nouvelle contrepartie":
-        - img
-        - text: ""
     - text: Nature fiscale
     - combobox "Nature fiscale": Ne pas changer
     - text: Confirmée sur les transactions de vos propres comptes.
@@ -142,3 +121,26 @@
   - separator
   - button "Annuler"
   - button "Enregistrer"
+- img
+- searchbox "Rechercher une contrepartie…"
+- listbox "Tier":
+  - option "Aucune" [selected]:
+    - text: ""
+    - img
+  - option "Administration cantonale des impôts Administration"
+  - option "Atelier Horizon Entreprise"
+  - option "CFF Entreprise"
+  - option "Croix-Rouge vaudoise Organisation"
+  - option "CSS Assurance Entreprise"
+  - option "Dr Alain Rochat Personne"
+  - option "Marie Dubois Personne"
+  - option "Migros Entreprise"
+  - option "Netflix Entreprise"
+  - option "PostFinance Entreprise"
+  - option "Raiffeisen Entreprise"
+  - option "Régie du Lac Entreprise"
+  - option "Swisscom Entreprise"
+  - option "UBS Entreprise"
+- button "Nouvelle contrepartie":
+  - img
+  - text: ""

@@ -75,10 +75,8 @@
     - button /dimanche \d+ décembre/: /dim\. \d+/
     - text: Journée
     - button "Week-end au Tessin"
-    - button /Cours de natation \d+:\d+ – \d+:\d+ Modifier l’heure de début Modifier l’heure de fin/:
-      - text: ""
-      - button "Modifier l’heure de début"
-      - button "Modifier l’heure de fin"
+    - group /\d+–\d+ décembre \d+/:
+      - button /Cours de natation \d+:\d+ – \d+:\d+/
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"

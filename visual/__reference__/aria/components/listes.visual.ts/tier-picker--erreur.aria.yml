@@ -1,5 +1,5 @@
 - text: Garage
-- button "Garage":
-  - text: Aucun garage
+- button "Garage, Aucun garage":
+  - text: ""
   - img
 - text: Champ requis.

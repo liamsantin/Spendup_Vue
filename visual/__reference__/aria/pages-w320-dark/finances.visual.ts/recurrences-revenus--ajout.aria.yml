@@ -76,23 +76,12 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Suggestions":
     - img
+    - text: ""
   - button "Ajouter" [expanded]:
     - img
-    - list:
-      - listitem: Salaire
-      - listitem: Prime
-      - listitem: 13e salaire
-      - listitem: Freelance
-      - listitem: Loyer encaissé
-      - listitem: Dividende
-      - listitem: Intérêt
-      - listitem: Rente
-      - listitem: Pension
-      - listitem: Allocation
-      - listitem: Remboursement
-      - listitem: Autre
   - region "Revenus":
     - heading "Revenus" [level=2]
     - text: /\+6’\d+\.\d+ CHF/
@@ -121,3 +110,16 @@
   - button "Menu"
 - status
 - alert
+- list:
+  - listitem: Salaire
+  - listitem: Prime
+  - listitem: 13e salaire
+  - listitem: Freelance
+  - listitem: Loyer encaissé
+  - listitem: Dividende
+  - listitem: Intérêt
+  - listitem: Rente
+  - listitem: Pension
+  - listitem: Allocation
+  - listitem: Remboursement
+  - listitem: Autre

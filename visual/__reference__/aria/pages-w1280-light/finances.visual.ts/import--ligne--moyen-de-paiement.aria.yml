@@ -289,8 +289,8 @@
   - alert: Négatif = dépense, positif = revenu (CHF).
   - text: Catégorie
   - combobox "Catégorie": Aucune catégorie
-  - button "Tiers":
-    - text: Aucune
+  - button "Tiers, Aucune":
+    - text: ""
     - img
   - text: Moyen de paiement
   - combobox "Moyen de paiement" [expanded]: Aucun moyen de paiement

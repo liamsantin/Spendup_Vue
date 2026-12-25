@@ -1,2 +1,2 @@
-- textbox /Prime pour une franchise de \d+ CHF/:
+- textbox /Prime pour une franchise de \d+ CHF/ [invalid]:
   - /placeholder: Prime

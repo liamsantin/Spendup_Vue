@@ -85,13 +85,13 @@
   - combobox "Demandes d’amis" [expanded]: Tout le monde
   - text: Visible dans la recherche
   - paragraph: Désactivé par défaut. Activez-le pour que d’autres personnes puissent vous trouver et vous envoyer une demande d’ami.
-  - checkbox "Visible dans la recherche"
+  - switch "Visible dans la recherche"
   - text: Accepter les rappels de dette
   - paragraph: Un ami ou un membre du foyer à qui vous devez de l’argent peut vous envoyer un rappel, au plus une fois par semaine.
-  - checkbox "Accepter les rappels de dette" [checked]
+  - switch "Accepter les rappels de dette" [checked]
   - text: Recevoir des envois
   - paragraph: Vos amis et les membres de votre foyer peuvent vous envoyer un fichier, une fiche ou un modèle. Rien n’entre sans votre accord.
-  - checkbox "Recevoir des envois" [checked]
+  - switch "Recevoir des envois" [checked]
   - heading "Exporter mes données" [level=2]
   - paragraph: Téléchargez une copie de toutes les données de votre compte, dans un format lisible par d’autres programmes.
   - list:

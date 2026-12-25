@@ -1,3 +1,4 @@
 - text: Début
-- combobox "Début"
+- combobox "Début" [invalid]
 - img
+- alert: La date de début est obligatoire.

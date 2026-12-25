@@ -72,6 +72,7 @@
     - img
   - button "Ajouter":
     - img
+    - text: ""
   - paragraph:
     - button "Courses"
   - text: 2 transactions

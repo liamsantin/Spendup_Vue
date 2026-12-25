@@ -221,9 +221,6 @@
     - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Valorisations":
   - heading "Valorisations" [level=2]
   - text: Une valorisation par jour. La valeur affichée est la plus récente par date.
@@ -232,11 +229,11 @@
   - text: /\d+\.\d+\.\d+ · \d+ \d+\.\d+ CHF/
   - button "Plus d’actions" [expanded]:
     - img
-    - button "Modifier":
-      - img
-      - text: ""
-    - button "Supprimer":
-      - img
-      - text: ""
   - separator
   - button "Fermer"
+- button "Modifier":
+  - img
+  - text: ""
+- button "Supprimer":
+  - img
+  - text: ""

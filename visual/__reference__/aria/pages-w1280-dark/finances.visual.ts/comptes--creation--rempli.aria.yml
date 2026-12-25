@@ -77,58 +77,59 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Comptes" [level=1]
-  - navigation "Comptes":
-    - button "Comptes"
-    - button "Invitations"
+  - tablist "Comptes":
+    - tab "Comptes" [selected]
+    - tab "Invitations"
   - paragraph: 4 comptes · 1 banque
   - button "Nouveau compte":
     - img
     - text: ""
-  - region "Valeur nette":
-    - paragraph: Valeur nette CHF
-    - paragraph: /\d+’\d+\.\d+/
-    - text: /Compte courant \d+% Épargne \d+% Compte titres \d+%/
-  - heading "Mes comptes" [level=2]
-  - article:
-    - button "Compte courant"
-    - heading "Compte courant" [level=3]
-    - paragraph: UBS · CHF
-    - paragraph: /4’\d+\.\d+ CHF/
-    - paragraph: /CH93 \d+ \d+ \d+ \d+ 7/
-    - paragraph: Principal
-    - button "Modifier":
-      - img
-    - button "Détail du compte":
-      - img
-  - article:
-    - button "Épargne"
-    - heading "Épargne" [level=3]
-    - paragraph: UBS · CHF
-    - paragraph: /\d+’\d+\.\d+ CHF/
-    - button "Modifier":
-      - img
-    - button "Détail du compte":
-      - img
-  - article:
-    - button "Espèces"
-    - heading "Espèces" [level=3]
-    - paragraph: Espèces · CHF
-    - paragraph: /\d+\.\d+ CHF/
-    - button "Modifier":
-      - img
-    - button "Détail du compte":
-      - img
-  - article:
-    - button "Compte titres"
-    - heading "Compte titres" [level=3]
-    - paragraph: UBS · CHF
-    - paragraph: /3’\d+\.\d+ CHF/
-    - button "Modifier":
-      - img
-    - button "Détail du compte":
-      - img
-  - heading "Partagés avec moi" [level=2]
-  - text: Aucun compte partagé.
+  - tabpanel "Comptes":
+    - region "Valeur nette":
+      - paragraph: Valeur nette CHF
+      - paragraph: /\d+’\d+\.\d+/
+      - text: /Compte courant \d+% Épargne \d+% Compte titres \d+%/
+    - heading "Mes comptes" [level=2]
+    - article:
+      - button "Compte courant"
+      - heading "Compte courant" [level=3]
+      - paragraph: UBS · CHF
+      - paragraph: /4’\d+\.\d+ CHF/
+      - paragraph: /CH93 \d+ \d+ \d+ \d+ 7/
+      - paragraph: Principal
+      - button "Modifier":
+        - img
+      - button "Détail du compte":
+        - img
+    - article:
+      - button "Épargne"
+      - heading "Épargne" [level=3]
+      - paragraph: UBS · CHF
+      - paragraph: /\d+’\d+\.\d+ CHF/
+      - button "Modifier":
+        - img
+      - button "Détail du compte":
+        - img
+    - article:
+      - button "Espèces"
+      - heading "Espèces" [level=3]
+      - paragraph: Espèces · CHF
+      - paragraph: /\d+\.\d+ CHF/
+      - button "Modifier":
+        - img
+      - button "Détail du compte":
+        - img
+    - article:
+      - button "Compte titres"
+      - heading "Compte titres" [level=3]
+      - paragraph: UBS · CHF
+      - paragraph: /3’\d+\.\d+ CHF/
+      - button "Modifier":
+        - img
+      - button "Détail du compte":
+        - img
+    - heading "Partagés avec moi" [level=2]
+    - text: Aucun compte partagé.
 - status
 - alert
 - dialog "Nouveau compte":
@@ -136,13 +137,13 @@
   - text: Renseignez les informations du compte.
   - button "Fermer"
   - separator
-  - checkbox "Commun au foyer « Famille Démo »"
+  - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
   - paragraph: "Compte du foyer : tous les membres y saisissent des transactions. Jamais principal, dans la devise du foyer."
   - text: Compte principal
-  - checkbox "Compte principal"
+  - switch "Compte principal"
   - text: Nom
-  - textbox "Nom" [required]: Compte joint
+  - textbox "Nom" [invalid] [required]: Compte joint
   - alert: Le nom est obligatoire.
   - text: Type Type
   - combobox "Type" [required]: Courant
@@ -155,8 +156,8 @@
   - text: N° de compte
   - textbox "N° de compte"
   - text: Banque
-  - button "Banque":
-    - text: UBS UBS Switzerland AG
+  - button "Banque, UBS UBS Switzerland AG":
+    - text: ""
     - img
   - text: Obligatoire pour un compte courant ou d’épargne. Un IBAN suisse permet de la déduire.
   - alert: "Banque détectée : UBS Switzerland AG"

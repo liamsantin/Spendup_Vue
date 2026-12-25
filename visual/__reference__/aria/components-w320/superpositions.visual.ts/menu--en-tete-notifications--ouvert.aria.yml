@@ -44,6 +44,7 @@
     - heading "menu--action-groupee" [level=2]
     - button "Actions groupées":
       - img
+      - text: ""
       - img
     - status "menu--action-groupee — valeur": "{ \"ouvert\": false, \"evenements\": [ \"update:modelValue:true\", \"update:modelValue:false\" ] }"
   - region "menu--echeance":
@@ -86,12 +87,6 @@
     - heading "menu--en-tete-notifications" [level=2]
     - button "Notifications" [expanded]:
       - img
-      - heading "Notifications" [level=6]
-      - button "Tout lire" [disabled]:
-        - img
-      - text: Aucune notification
-      - link "Toutes les notifications":
-        - /url: /app/notifications
     - status "menu--en-tete-notifications — valeur": "{ \"ouvert\": true, \"evenements\": [ \"update:modelValue:true\" ] }"
   - region "menu--en-tete-raccourcis":
     - heading "menu--en-tete-raccourcis" [level=2]
@@ -221,8 +216,20 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - navigation "Navigation principale":
+      - button "Accueil"
+      - button "Finances"
+      - button "Ajouter"
+      - button "Planning"
+      - button "Menu"
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- heading "Notifications" [level=6]
+- button "Tout lire" [disabled]:
+  - img
+- text: Aucune notification
+- link "Toutes les notifications":
+  - /url: /app/notifications

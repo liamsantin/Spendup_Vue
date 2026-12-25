@@ -75,8 +75,10 @@
     - img
   - button "Exporter" [disabled]:
     - img
+    - text: ""
   - button "Ajouter un fichier":
     - img
+    - text: ""
   - paragraph: Déposer le fichier ici
   - paragraph: /Un fichier à la fois, \d+ Mo maximum\./
   - button "Ajouter un fichier"

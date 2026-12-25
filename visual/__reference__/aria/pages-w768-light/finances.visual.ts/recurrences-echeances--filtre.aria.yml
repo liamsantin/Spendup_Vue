@@ -1,49 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
-      - button "Récurrences" [expanded]
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
-      - list:
-        - listitem:
-          - link "Vue d’ensemble":
-            - /url: /app/finances/recurrences
-        - listitem:
-          - link "Charges":
-            - /url: /app/finances/recurrences/charges
-        - listitem:
-          - link "Revenus":
-            - /url: /app/finances/recurrences/revenus
-        - listitem:
-          - link "Échéances":
-            - /url: /app/finances/recurrences/echeances
+      - button "Récurrences"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -82,16 +56,7 @@
       - /url: /app/finances/recurrences/echeances
   - paragraph: 9 récurrences actives · 1 échéance en décembre
   - button "Trier"
-  - button "Filtre Tous les comptes Charges et revenus Tous les statuts Montant min. Montant max. Réinitialiser" [expanded]:
-    - text: ""
-    - combobox "Compte": Tous les comptes
-    - combobox "Type": Charges et revenus
-    - combobox "Statut": Tous les statuts
-    - text: ""
-    - textbox "Montant min."
-    - text: ""
-    - textbox "Montant max."
-    - button "Réinitialiser" [disabled]
+  - button "Filtre" [expanded]
   - button "Rechercher":
     - img
   - text: /\d+ échéances/
@@ -211,3 +176,11 @@
   - button /Swisscom Compte courant · Prévue Charge −\d+\.\d+ CHF/
 - status
 - alert
+- combobox "Compte": Tous les comptes
+- combobox "Type": Charges et revenus
+- combobox "Statut": Tous les statuts
+- text: Montant min.
+- textbox "Montant min."
+- text: Montant max.
+- textbox "Montant max."
+- button "Réinitialiser" [disabled]

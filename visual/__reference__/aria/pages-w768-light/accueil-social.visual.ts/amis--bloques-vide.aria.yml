@@ -1,49 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
-      - button "Réseau" [expanded]
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
-      - list:
-        - listitem:
-          - link "Amis":
-            - /url: /app/friends
-        - listitem:
-          - link "Échanges":
-            - /url: /app/echanges
-        - listitem:
-          - link "Foyer":
-            - /url: /app/foyer
-        - listitem:
-          - link "Partages":
-            - /url: /app/partages
+      - button "Réseau"
   - list:
     - listitem:
       - button "Paramètres"
@@ -71,13 +45,14 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Amis" [level=1]
-  - navigation "Amis":
-    - button "Mes amis"
-    - button "Demandes 2"
-    - button "Découvrir"
-    - button "Bloqués"
+  - tablist "Amis":
+    - tab "Mes amis"
+    - tab "Demandes 2"
+    - tab "Découvrir"
+    - tab "Bloqués" [selected]
   - paragraph: Retrouvez vos proches, les demandes en attente et de nouvelles personnes.
-  - img
-  - text: Aucun utilisateur bloqué.
+  - tabpanel "Bloqués":
+    - img
+    - text: Aucun utilisateur bloqué.
 - status
 - alert

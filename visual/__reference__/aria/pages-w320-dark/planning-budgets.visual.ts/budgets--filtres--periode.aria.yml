@@ -71,12 +71,9 @@
   - paragraph: /Budget de décembre · \d+ jours restants/
   - img
   - searchbox "Rechercher un budget"
-  - button "Filtrer Toutes les périodes Toutes les catégories Réinitialiser" [expanded]:
+  - button "Filtrer" [expanded]:
     - img
     - text: ""
-    - combobox "Période" [expanded]: Toutes les périodes
-    - combobox "Catégorie": Toutes les catégories
-    - button "Réinitialiser" [disabled]
   - button "Envoyer à…":
     - img
     - text: ""
@@ -112,6 +109,9 @@
   - button "Menu"
 - status
 - alert
+- combobox "Période" [expanded]: Toutes les périodes
+- combobox "Catégorie": Toutes les catégories
+- button "Réinitialiser" [disabled]
 - listbox "Période":
   - option "Toutes les périodes" [selected]
   - option "Hebdomadaire"

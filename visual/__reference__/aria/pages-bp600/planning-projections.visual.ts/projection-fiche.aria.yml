@@ -77,7 +77,7 @@
   - paragraph: /\d+’\d+\.\d+ CHF/
   - paragraph: /Le 2 déc\. \d+/
   - heading "Évolution du solde" [level=2]
-  - 'img /Solde projeté : départ \d+’\d+\.\d+ CHF, fin \d+’\d+\.\d+ CHF, point bas \d+’\d+\.\d+ CHF le 2 déc\. \d+\./': /\d+’\d+\.\d+ CHF déc\. \d+ févr\. \d+ avr\. \d+ juin \d+ août \d+ oct\. \d+ déc\. \d+/
+  - 'img /Solde projeté : départ \d+’\d+\.\d+ CHF, fin \d+’\d+\.\d+ CHF, point bas \d+’\d+\.\d+ CHF le 2 déc\. \d+\./': /\d+’\d+\.\d+ CHF déc\. \d+ avr\. \d+ juin \d+ août \d+ oct\. \d+ déc\. \d+/
   - paragraph: "/Point bas de la projection : \\d+’\\d+\\.\\d+ CHF le 2 déc\\. \\d+/"
   - group: Voir les données du graphique
   - heading "Mois par mois" [level=2]

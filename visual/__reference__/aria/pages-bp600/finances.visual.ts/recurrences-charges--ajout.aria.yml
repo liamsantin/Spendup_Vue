@@ -76,21 +76,12 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Suggestions":
     - img
+    - text: ""
   - button "Ajouter" [expanded]:
     - img
-    - list:
-      - listitem: Leasing
-      - listitem: Assurance
-      - listitem: Crédit
-      - listitem: Abonnement
-      - listitem: Loyer
-      - listitem: Impôt
-      - listitem: Service
-      - listitem: Entretien
-      - listitem: Virement permanent
-      - listitem: Autre
   - region "Charges fixes":
     - heading "Charges fixes" [level=2]
     - text: /−4’\d+\.\d+ CHF/
@@ -168,3 +159,14 @@
   - button "Menu"
 - status
 - alert
+- list:
+  - listitem: Leasing
+  - listitem: Assurance
+  - listitem: Crédit
+  - listitem: Abonnement
+  - listitem: Loyer
+  - listitem: Impôt
+  - listitem: Service
+  - listitem: Entretien
+  - listitem: Virement permanent
+  - listitem: Autre

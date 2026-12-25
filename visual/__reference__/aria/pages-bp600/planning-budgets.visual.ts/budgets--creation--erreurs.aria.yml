@@ -114,13 +114,13 @@
   - text: Une enveloppe récurrente. Le consommé est calculé à chaque lecture.
   - button "Fermer"
   - separator
-  - checkbox "Commun au foyer « Famille Démo »"
+  - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
   - paragraph: Porte sur toutes les dépenses des comptes communs, sans catégorie.
   - text: Actif
-  - checkbox "Actif" [checked]
+  - switch "Actif" [checked]
   - text: Nom *
-  - textbox "Nom *"
+  - textbox "Nom *" [invalid]
   - alert: Le nom du budget est obligatoire.
   - text: Montant limite *
   - spinbutton "Montant limite *"

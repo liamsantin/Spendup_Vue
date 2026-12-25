@@ -221,9 +221,6 @@
     - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Valorisations":
   - heading "Valorisations" [level=2]
   - text: Une valorisation par jour. La valeur affichée est la plus récente par date.

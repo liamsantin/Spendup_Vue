@@ -182,15 +182,16 @@
   - text: Montrez votre code ou scannez celui d’un ami.
   - button "Fermer"
   - separator
-  - navigation "Ajouter via QR":
-    - button "QR":
+  - tablist "Ajouter via QR":
+    - tab "QR" [selected]:
       - img
       - text: ""
-    - button "Ajouter":
+    - tab "Ajouter":
       - img
       - text: ""
-  - paragraph: Demandez à un ami de scanner ce code pour vous trouver.
-  - img "Ajouter via QR"
-  - paragraph: "Votre identifiant : DEMO001"
+  - tabpanel "QR":
+    - paragraph: Demandez à un ami de scanner ce code pour vous trouver.
+    - img "Ajouter via QR"
+    - paragraph: "Votre identifiant : DEMO001"
   - separator
   - button "Fermer"

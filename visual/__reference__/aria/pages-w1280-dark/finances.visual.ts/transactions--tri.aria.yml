@@ -88,17 +88,7 @@
   - button "Filtre"
   - button "Période"
   - button "Montant"
-  - button "Trier Date (récent → ancien)" [expanded]:
-    - text: ""
-    - listbox "Trier":
-      - option "Date (récent → ancien)" [selected]:
-        - text: ""
-        - img
-      - option "Date (ancien → récent)"
-      - option "Libellé (A → Z)"
-      - option "Libellé (Z → A)"
-      - option "Montant (décroissant)"
-      - option "Montant (croissant)"
+  - button "Trier" [expanded]
   - button "Repérer les virements internes":
     - img
     - text: ""
@@ -326,3 +316,12 @@
   - text: /−\d+\.\d+ CHF/
 - status
 - alert
+- listbox "Trier":
+  - option "Date (récent → ancien)" [selected]:
+    - text: ""
+    - img
+  - option "Date (ancien → récent)"
+  - option "Libellé (A → Z)"
+  - option "Libellé (Z → A)"
+  - option "Montant (décroissant)"
+  - option "Montant (croissant)"

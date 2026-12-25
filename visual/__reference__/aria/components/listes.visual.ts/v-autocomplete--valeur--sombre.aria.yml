@@ -1,5 +1,3 @@
-- text: Pays
-- combobox:
-  - text: Suisse
-  - combobox "Pays"
-  - button "Vider"
+- text: Pays Suisse
+- combobox "Pays"
+- button "Vider"

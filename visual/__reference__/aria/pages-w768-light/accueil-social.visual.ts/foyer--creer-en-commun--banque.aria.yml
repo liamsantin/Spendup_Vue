@@ -1,49 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
-      - button "Réseau" [expanded]
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
-      - list:
-        - listitem:
-          - link "Amis":
-            - /url: /app/friends
-        - listitem:
-          - link "Échanges":
-            - /url: /app/echanges
-        - listitem:
-          - link "Foyer":
-            - /url: /app/foyer
-        - listitem:
-          - link "Partages":
-            - /url: /app/partages
+      - button "Réseau"
   - list:
     - listitem:
       - button "Paramètres"
@@ -93,20 +67,9 @@
   - textbox "Nom"
   - text: Solde initial (CHF)
   - textbox "Solde initial (CHF)"
-  - button "Banque" [expanded]:
-    - text: Choisir une banque
+  - button "Banque, Choisir une banque" [expanded]:
+    - text: ""
     - img
-    - img
-    - searchbox "Nom, BIC ou numéro de clearing…"
-    - group "Pays":
-      - button "Suisse" [pressed]
-      - button "Liechtenstein"
-    - listbox "Banque":
-      - text: Toutes les banques
-      - option "UBS Switzerland AG UBSWCHZH80A · Zürich"
-      - option "PostFinance AG POFICHBEXXX · Bern"
-      - option "Banque Raiffeisen RAIFCH22XXX · St. Gallen"
-      - option "Banque Cantonale Vaudoise BCVLCH2LXXX · Lausanne"
   - button "Créer" [disabled]
   - paragraph: Compte courant dans la devise du foyer. Tous les membres y saisissent des transactions.
   - heading "Mettre un de vos comptes en commun" [level=3]
@@ -155,3 +118,14 @@
   - button "Dissoudre le foyer"
 - status
 - alert
+- img
+- searchbox "Nom, BIC ou numéro de clearing…"
+- group "Pays":
+  - button "Suisse" [pressed]
+  - button "Liechtenstein"
+- listbox "Banque":
+  - text: Toutes les banques
+  - option "UBS Switzerland AG UBSWCHZH80A · Zürich"
+  - option "PostFinance AG POFICHBEXXX · Bern"
+  - option "Banque Raiffeisen RAIFCH22XXX · St. Gallen"
+  - option "Banque Cantonale Vaudoise BCVLCH2LXXX · Lausanne"

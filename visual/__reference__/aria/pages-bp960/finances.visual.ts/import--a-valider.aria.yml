@@ -106,38 +106,16 @@
   - button "Valider l’import":
     - img
     - text: ""
-  - region "Imports":
-    - table "Imports":
-      - caption: Imports
-      - rowgroup:
-        - row "Ligne Date Libellé Catégorie Tiers Montant Statut Actions":
-          - columnheader "Ligne":
-            - button "Ligne"
-          - columnheader "Date":
-            - button "Date"
-          - columnheader "Libellé"
-          - columnheader "Catégorie"
-          - columnheader "Tiers"
-          - columnheader "Montant":
-            - button "Montant"
-          - columnheader "Statut":
-            - button "Statut"
-          - columnheader "Actions"
-      - rowgroup:
-        - row /\d+ 8 déc\. \d+ Café de la Gare Identique à la ligne \d+ — — −\d+\.\d+ CHF À valider Valider Ignorer Corriger/:
-          - cell /\d+/
-          - cell /8 déc\. \d+/
-          - cell /Café de la Gare Identique à la ligne \d+/
-          - cell "—"
-          - cell "—"
-          - cell /−\d+\.\d+ CHF/
-          - cell "À valider"
-          - cell "Valider Ignorer Corriger":
-            - button "Valider":
-              - img
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
+  - article:
+    - paragraph:
+      - button "Café de la Gare"
+    - paragraph: /Ligne \d+ · 8 déc\. \d+/
+    - text: /−\d+\.\d+ CHF Identique à la ligne \d+ À valider/
+    - button "Valider":
+      - img
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
 - status
 - alert

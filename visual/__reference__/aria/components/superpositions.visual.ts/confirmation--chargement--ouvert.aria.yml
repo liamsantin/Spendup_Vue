@@ -221,9 +221,6 @@
     - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Supprimer ce budget ?":
   - heading "Supprimer ce budget ?" [level=2]
   - paragraph: L’enveloppe disparaîtra. Vous pourrez recréer le même couple catégorie / période / date de début ensuite.

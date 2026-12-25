@@ -154,28 +154,29 @@
   - text: Les numéros de carte complets ne sont jamais demandés.
   - button "Fermer"
   - separator
-  - navigation "Modifier le moyen de paiement":
-    - button "Détails"
-    - button "Alias"
-  - text: Actif
-  - checkbox "Actif" [checked]
-  - text: Compte Compte
-  - combobox "Compte" [disabled]: Compte courant
-  - text: Type Type
-  - combobox "Type": Carte
-  - text: Libellé
-  - textbox "Libellé": Carte UBS
-  - text: Référence
-  - textbox "Référence":
-    - /placeholder: IBAN, e-mail PayPal… (pas un numéro de carte)
-  - text: 4 derniers chiffres
-  - textbox "4 derniers chiffres":
-    - /placeholder: "4242"
-    - text: /\d+/
-  - text: Expiration
-  - combobox "Date d’expiration": /\d+ sept\. \d+/
-  - button "Vider"
-  - img
+  - tablist "Modifier le moyen de paiement":
+    - tab "Détails" [selected]
+    - tab "Alias"
+  - tabpanel "Détails":
+    - text: Actif
+    - switch "Actif" [checked]
+    - text: Compte Compte
+    - combobox "Compte" [disabled]: Compte courant
+    - text: Type Type
+    - combobox "Type": Carte
+    - text: Libellé
+    - textbox "Libellé": Carte UBS
+    - text: Référence
+    - textbox "Référence":
+      - /placeholder: IBAN, e-mail PayPal… (pas un numéro de carte)
+    - text: 4 derniers chiffres
+    - textbox "4 derniers chiffres":
+      - /placeholder: "4242"
+      - text: /\d+/
+    - text: Expiration
+    - combobox "Date d’expiration": /\d+ sept\. \d+/
+    - button "Vider"
+    - img
   - separator
   - button "Annuler"
   - button "Enregistrer" [disabled]

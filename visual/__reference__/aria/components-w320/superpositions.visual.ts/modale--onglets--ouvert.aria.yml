@@ -44,6 +44,7 @@
     - heading "menu--action-groupee" [level=2]
     - button "Actions groupées":
       - img
+      - text: ""
       - img
     - status "menu--action-groupee — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
   - region "menu--echeance":
@@ -215,21 +216,27 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - navigation "Navigation principale":
+      - button "Accueil"
+      - button "Finances"
+      - button "Ajouter"
+      - button "Planning"
+      - button "Menu"
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Actif":
   - heading "Actif" [level=2]
   - text: Valeur estimée, acquisition et détails selon le type.
   - button "Fermer"
   - separator
-  - navigation "Actif":
-    - button "Détails"
-    - button "Valorisations"
-    - button "Relevés"
-    - button "Entretiens" [disabled]
-  - text: /Catégorie Alimentation Période Mensuelle Montant \d+\.\d+ CHF Date de début \d+\.\d+\.\d+ Report du solde Oui, chaque mois Alerte À \d+ % du montant Compte Compte courant Partage Foyer Martin Visibilité Tous les membres Étiquettes Courses, Marché Notes Courses de la semaine et marché du samedi Créé le \d+\.\d+\.\d+ Modifié le \d+\.\d+\.\d+ Identifiant BUD-\d+-\d+/
+  - tablist "Actif":
+    - tab "Détails" [selected]
+    - tab "Valorisations"
+    - tab "Relevés"
+    - tab "Entretiens" [disabled]
+  - tabpanel "Détails": /Catégorie Alimentation Période Mensuelle Montant \d+\.\d+ CHF Date de début \d+\.\d+\.\d+ Report du solde Oui, chaque mois Alerte À \d+ % du montant Compte Compte courant Partage Foyer Martin Visibilité Tous les membres Étiquettes Courses, Marché Notes Courses de la semaine et marché du samedi Créé le \d+\.\d+\.\d+ Modifié le \d+\.\d+\.\d+ Identifiant BUD-\d+-\d+/
   - separator
   - button "Fermer"

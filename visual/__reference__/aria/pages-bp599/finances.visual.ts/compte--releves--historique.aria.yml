@@ -81,7 +81,7 @@
     - button "Justificatifs"
   - paragraph: Courant
   - heading "Relevés de solde" [level=2]
-  - paragraph: Soldes bancaires déclarés manuellement.
+  - paragraph: Soldes constatés à la banque, saisis ou repris d’un relevé importé.
   - button "Ajouter":
     - img
     - text: ""
@@ -95,6 +95,8 @@
   - paragraph: Historique
   - paragraph: /\d+ déc\. \d+/
   - paragraph: Manuel · Contrôle mensuel
+  - paragraph:
+    - button "Pointer les opérations →"
   - paragraph: /4’\d+\.\d+ CHF/
   - button "Modifier":
     - img
@@ -102,6 +104,8 @@
     - img
   - paragraph: /8 déc\. \d+/
   - paragraph: Manuel
+  - paragraph:
+    - button "Pointer les opérations →"
   - paragraph: /4’\d+\.\d+ CHF/
   - button "Modifier":
     - img
@@ -109,6 +113,8 @@
     - img
   - paragraph: /1 déc\. \d+/
   - paragraph: Manuel · Relevé e-banking
+  - paragraph:
+    - button "Pointer les opérations →"
   - paragraph: /4’\d+\.\d+ CHF/
   - button "Modifier":
     - img

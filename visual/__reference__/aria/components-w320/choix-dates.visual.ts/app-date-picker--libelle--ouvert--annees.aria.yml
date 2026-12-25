@@ -670,7 +670,7 @@
     - status "checkbox--public-consentement — valeur": "{\"modele\":false,\"emis\":[]}"
   - region "checkbox--public-consentement-erreur":
     - heading "checkbox--public-consentement-erreur" [level=2]
-    - checkbox "J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la page Protection des données)."
+    - checkbox "J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la page Protection des données)." [invalid]
     - text: J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la
     - link "page Protection des données":
       - /url: /protection-des-donnees
@@ -687,7 +687,7 @@
     - text: Règle active
   - region "app-checkbox--indetermine":
     - heading "app-checkbox--indetermine" [level=2]
-    - checkbox "Tout cocher"
+    - checkbox "Tout cocher" [checked=mixed]
     - text: Tout cocher
     - checkbox "Swisscom inOne mobile"
     - text: Swisscom inOne mobile
@@ -721,7 +721,7 @@
     - text: /Compte courant UBS12’\d+\.\d+ CHF/
   - region "app-checkbox--erreur":
     - heading "app-checkbox--erreur" [level=2]
-    - checkbox "J’ai enregistré mes codes de récupération"
+    - checkbox "J’ai enregistré mes codes de récupération" [invalid]
     - text: J’ai enregistré mes codes de récupération
     - alert: Confirmez avoir enregistré vos codes.
   - region "app-checkbox--modale-liste":
@@ -741,41 +741,41 @@
     - heading "app-switch--ligne-reglage" [level=2]
     - text: Afficher les centimes
     - paragraph: Sinon, les montants affichés sont arrondis à l’unité (la saisie et les exports gardent les centimes).
-    - checkbox "Afficher les centimes" [checked]
+    - switch "Afficher les centimes" [checked]
     - status "app-switch--ligne-reglage — valeur": "{\"modele\":true,\"emis\":[]}"
   - region "app-switch--ligne-reglage-inactif":
     - heading "app-switch--ligne-reglage-inactif" [level=2]
     - text: Garder les filtres des listes
     - paragraph: Filtres, tri et éléments inactifs retrouvés en revenant sur la liste, pendant la session.
-    - checkbox "Garder les filtres des listes"
+    - switch "Garder les filtres des listes"
   - region "app-switch--desactive":
     - heading "app-switch--desactive" [level=2]
     - text: Exiger la 2FA pour les actions sensibles
-    - checkbox "Exiger la 2FA pour les actions sensibles" [disabled]
+    - switch "Exiger la 2FA pour les actions sensibles" [disabled]
   - region "app-switch--desactive-actif":
     - heading "app-switch--desactive-actif" [level=2]
     - text: Tableau de bord
-    - checkbox "Tableau de bord" [checked] [disabled]
+    - switch "Tableau de bord" [checked] [disabled]
   - region "app-switch--libelle":
     - heading "app-switch--libelle" [level=2]
-    - checkbox "Proposer ce modèle à l’import" [checked]
+    - switch "Proposer ce modèle à l’import" [checked]
     - text: Proposer ce modèle à l’import
     - status "app-switch--libelle — valeur": "{\"modele\":true,\"emis\":[]}"
   - region "app-switch--libelle-inactif":
     - heading "app-switch--libelle-inactif" [level=2]
-    - checkbox "Afficher les inactifs"
+    - switch "Afficher les inactifs"
     - text: Afficher les inactifs
   - region "app-switch--sans-libelle":
     - heading "app-switch--sans-libelle" [level=2]
-    - checkbox "Actif" [checked]
+    - switch "Actif" [checked]
     - status "app-switch--sans-libelle — valeur": "{\"modele\":true,\"emis\":[]}"
   - region "app-switch--sans-libelle-inactif":
     - heading "app-switch--sans-libelle-inactif" [level=2]
-    - checkbox "Actif"
+    - switch "Actif"
   - region "app-switch--modale":
     - heading "app-switch--modale" [level=2]
     - text: Actif
-    - checkbox "Actif" [checked]
+    - switch "Actif" [checked]
     - status "app-switch--modale — valeur": "{\"modele\":true,\"emis\":[]}"
   - region "app-radio--option-desactivee":
     - heading "app-radio--option-desactivee" [level=2]
@@ -909,11 +909,12 @@
   - region "app-date-picker--erreur":
     - heading "app-date-picker--erreur" [level=2]
     - text: Début
-    - combobox "Début"
+    - combobox "Début" [invalid]
     - img
+    - alert: La date de début est obligatoire.
   - region "app-date-picker--aria-label":
     - heading "app-date-picker--aria-label" [level=2]
-    - combobox "Sélectionner une date": /1 janv\. \d+/
+    - combobox "Date de départ": /1 janv\. \d+/
     - img
     - status "app-date-picker--aria-label — valeur": "/\\{\"modele\":\"\\d+-\\d+-\\d+\",\"emis\":\\[\\]\\}/"
   - region "app-date-picker--modale":

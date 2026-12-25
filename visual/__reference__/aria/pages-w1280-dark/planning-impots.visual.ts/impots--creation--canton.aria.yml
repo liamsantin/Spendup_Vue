@@ -105,10 +105,10 @@
   - text: Canton Canton
   - combobox "Canton" [expanded]: Vaud
   - text: Déclaration commune
-  - checkbox "Déclaration commune"
+  - switch "Déclaration commune"
   - paragraph: Un autre adulte du foyer doit accepter. Avant cela, ses comptes ne sont pas lus.
   - text: Couple (personne 2)
-  - checkbox "Couple (personne 2)"
+  - switch "Couple (personne 2)"
   - heading "Personne 1" [level=3]
   - text: Nom
   - textbox "Nom"

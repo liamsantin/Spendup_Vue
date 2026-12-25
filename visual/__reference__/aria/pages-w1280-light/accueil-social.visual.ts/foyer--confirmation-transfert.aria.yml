@@ -93,8 +93,8 @@
   - textbox "Nom"
   - text: Solde initial (CHF)
   - textbox "Solde initial (CHF)"
-  - button "Banque":
-    - text: Choisir une banque
+  - button "Banque, Choisir une banque":
+    - text: ""
     - img
   - button "Créer" [disabled]
   - paragraph: Compte courant dans la devise du foyer. Tous les membres y saisissent des transactions.

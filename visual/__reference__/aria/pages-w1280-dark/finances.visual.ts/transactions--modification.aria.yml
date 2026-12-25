@@ -320,28 +320,29 @@
   - heading "Modifier la transaction" [level=2]
   - text: Le type et les comptes ne peuvent pas être changés après création.
   - button "Fermer"
-  - navigation "Modifier la transaction":
-    - button "Opération"
-    - button "Classification"
-    - button "Justificatifs"
-  - text: Type Type
-  - combobox "Type" [disabled]: Dépense
-  - text: Compte Compte
-  - combobox "Compte" [disabled]: Compte courant
-  - text: Libellé
-  - textbox "Libellé": Migros
-  - text: Montant
-  - textbox "Montant":
-    - /placeholder: "42.50"
-    - text: /\d+\.\d+/
-  - text: CHF Date d’opération
-  - combobox "Date d’opération": /5 déc\. \d+/
-  - button "Vider"
-  - img
-  - text: Date de valeur
-  - combobox "Date de valeur": /5 déc\. \d+/
-  - button "Vider"
-  - img
+  - tablist "Modifier la transaction":
+    - tab "Opération" [selected]
+    - tab "Classification"
+    - tab "Justificatifs"
+  - tabpanel "Opération":
+    - text: Type Type
+    - combobox "Type" [disabled]: Dépense
+    - text: Compte Compte
+    - combobox "Compte" [disabled]: Compte courant
+    - text: Libellé
+    - textbox "Libellé": Migros
+    - text: Montant
+    - textbox "Montant":
+      - /placeholder: "42.50"
+      - text: /\d+\.\d+/
+    - text: CHF Date d’opération
+    - combobox "Date d’opération": /5 déc\. \d+/
+    - button "Vider"
+    - img
+    - text: Date de valeur
+    - combobox "Date de valeur": /5 déc\. \d+/
+    - button "Vider"
+    - img
   - separator
   - button "Créer une règle"
   - button "Annuler"

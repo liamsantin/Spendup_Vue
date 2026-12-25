@@ -87,14 +87,12 @@
   - button "Actions groupées"
   - button "Rechercher" [expanded]:
     - img
-    - img
-    - searchbox "Rechercher un libellé": zzzz
-    - button "Effacer la recherche":
-      - img
   - button "Colonnes":
     - img
+    - text: ""
   - button "Valider l’import":
     - img
+    - text: ""
   - paragraph: Aucune ligne ne correspond à cette recherche.
 - navigation "Navigation principale":
   - button "Accueil"
@@ -104,3 +102,7 @@
   - button "Menu"
 - status
 - alert
+- img
+- searchbox "Rechercher un libellé": zzzz
+- button "Effacer la recherche":
+  - img

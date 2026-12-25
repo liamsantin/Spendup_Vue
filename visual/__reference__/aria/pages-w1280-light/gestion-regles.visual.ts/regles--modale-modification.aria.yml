@@ -81,7 +81,7 @@
   - img
   - searchbox "Rechercher une règle"
   - text: 2 règles
-  - button "Appliquer" [disabled]:
+  - button "Appliquer":
     - img
     - text: ""
   - button "Ajouter":
@@ -133,8 +133,8 @@
   - paragraph: Alors
   - text: Catégorie
   - combobox "Catégorie": ↳ Supermarché
-  - button "Tier":
-    - text: Aucune
+  - button "Tier, Aucune":
+    - text: ""
     - img
   - text: Nature fiscale
   - combobox "Nature fiscale": Ne pas changer

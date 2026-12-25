@@ -75,8 +75,10 @@
     - img
   - button "Exporter" [disabled]:
     - img
+    - text: ""
   - button "Ajouter un fichier":
     - img
+    - text: ""
   - alert:
     - text: Ce fichier n’est plus disponible.
     - button "Fermer"

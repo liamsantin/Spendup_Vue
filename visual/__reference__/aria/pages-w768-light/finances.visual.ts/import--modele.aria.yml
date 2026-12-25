@@ -1,55 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
-      - button "Finances" [expanded]
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
-      - list:
-        - listitem:
-          - link "Mon mois":
-            - /url: /app/finances/mois
-        - listitem:
-          - link "Transactions":
-            - /url: /app/finances/transactions
-        - listitem:
-          - link "Comptes":
-            - /url: /app/finances/comptes
-        - listitem:
-          - link "Moyens de paiement":
-            - /url: /app/finances/moyens-de-paiement
-        - listitem:
-          - link "Banques":
-            - /url: /app/finances/banques
-        - listitem:
-          - link "Import":
-            - /url: /app/finances/imports
+      - button "Finances"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -106,169 +74,107 @@
   - button "Valider l’import":
     - img
     - text: ""
-  - region "Imports":
-    - table "Imports":
-      - caption: Imports
-      - rowgroup:
-        - row "Ligne Date Libellé Catégorie Tiers Montant Statut Actions":
-          - columnheader "Ligne":
-            - button "Ligne"
-          - columnheader "Date":
-            - button "Date"
-          - columnheader "Libellé"
-          - columnheader "Catégorie"
-          - columnheader "Tiers"
-          - columnheader "Montant":
-            - button "Montant"
-          - columnheader "Statut":
-            - button "Statut"
-          - columnheader "Actions"
-      - rowgroup:
-        - row /4 \d+ nov\. \d+ MIGROS LAUSANNE — Migros −\d+\.\d+ CHF Validée Ignorer Corriger/:
-          - cell "4"
-          - cell /\d+ nov\. \d+/
-          - cell "MIGROS LAUSANNE"
-          - cell "—"
-          - cell "Migros"
-          - cell /−\d+\.\d+ CHF/
-          - cell "Validée"
-          - cell "Ignorer Corriger":
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
-        - row /5 \d+ nov\. \d+ CFF Catégorie suggérée Transports publics — Carte UBS −\d+\.\d+ CHF Validée Ignorer Corriger/:
-          - cell "5"
-          - cell /\d+ nov\. \d+/
-          - cell "CFF Catégorie suggérée"
-          - cell "Transports publics"
-          - cell "— Carte UBS"
-          - cell /−\d+\.\d+ CHF/
-          - cell "Validée"
-          - cell "Ignorer Corriger":
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
-        - row /6 1 déc\. \d+ Restaurant Catégorie suggérée Restaurants — Carte UBS −\d+\.\d+ CHF Validée Ignorer Corriger/:
-          - cell "6"
-          - cell /1 déc\. \d+/
-          - cell "Restaurant Catégorie suggérée"
-          - cell "Restaurants"
-          - cell "— Carte UBS"
-          - cell /−\d+\.\d+ CHF/
-          - cell "Validée"
-          - cell "Ignorer Corriger":
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
-        - row /7 3 déc\. \d+ Swisscom Mobile — — −\d+\.\d+ CHF Validée Ignorer Corriger/:
-          - cell "7"
-          - cell /3 déc\. \d+/
-          - cell "Swisscom Mobile"
-          - cell "—"
-          - cell "—"
-          - cell /−\d+\.\d+ CHF/
-          - cell "Validée"
-          - cell "Ignorer Corriger":
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
-        - row /8 5 déc\. \d+ Remboursement Camille — — \+\d+\.\d+ CHF Validée Ignorer Corriger/:
-          - cell "8"
-          - cell /5 déc\. \d+/
-          - cell "Remboursement Camille"
-          - cell "—"
-          - cell "—"
-          - cell /\+\d+\.\d+ CHF/
-          - cell "Validée"
-          - cell "Ignorer Corriger":
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
-        - row /9 6 déc\. \d+ Pharmacie du Marché — — −\d+\.\d+ CHF Validée Ignorer Corriger/:
-          - cell "9"
-          - cell /6 déc\. \d+/
-          - cell "Pharmacie du Marché"
-          - cell "—"
-          - cell "—"
-          - cell /−\d+\.\d+ CHF/
-          - cell "Validée"
-          - cell "Ignorer Corriger":
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
-        - row /\d+ 8 déc\. \d+ Café de la Gare — — −\d+\.\d+ CHF Validée Ignorer Corriger/:
-          - cell /\d+/
-          - cell /8 déc\. \d+/
-          - cell "Café de la Gare"
-          - cell "—"
-          - cell "—"
-          - cell /−\d+\.\d+ CHF/
-          - cell "Validée"
-          - cell "Ignorer Corriger":
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
-        - row /\d+ 8 déc\. \d+ Café de la Gare Identique à la ligne \d+ — — −\d+\.\d+ CHF À valider Valider Ignorer Corriger/:
-          - cell /\d+/
-          - cell /8 déc\. \d+/
-          - cell /Café de la Gare Identique à la ligne \d+/
-          - cell "—"
-          - cell "—"
-          - cell /−\d+\.\d+ CHF/
-          - cell "À valider"
-          - cell "Valider Ignorer Corriger":
-            - button "Valider":
-              - img
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
-        - row /\d+ \d+ déc\. \d+ MIGROS LAUSANNE — Migros −\d+\.\d+ CHF Validée Ignorer Corriger/:
-          - cell /\d+/
-          - cell /\d+ déc\. \d+/
-          - cell "MIGROS LAUSANNE"
-          - cell "—"
-          - cell "Migros"
-          - cell /−\d+\.\d+ CHF/
-          - cell "Validée"
-          - cell "Ignorer Corriger":
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
-        - row /\d+ \d+ déc\. \d+ Librairie Payot — — −\d+\.\d+ CHF Validée Ignorer Corriger/:
-          - cell /\d+/
-          - cell /\d+ déc\. \d+/
-          - cell "Librairie Payot"
-          - cell "—"
-          - cell "—"
-          - cell /−\d+\.\d+ CHF/
-          - cell "Validée"
-          - cell "Ignorer Corriger":
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
-        - row /\d+ \d+ déc\. \d+ Coop Pronto — — −\d+\.\d+ CHF Validée Ignorer Corriger/:
-          - cell /\d+/
-          - cell /\d+ déc\. \d+/
-          - cell "Coop Pronto"
-          - cell "—"
-          - cell "—"
-          - cell /−\d+\.\d+ CHF/
-          - cell "Validée"
-          - cell "Ignorer Corriger":
-            - button "Ignorer":
-              - img
-            - button "Corriger":
-              - img
+  - article:
+    - paragraph:
+      - button "MIGROS LAUSANNE"
+    - paragraph: /Ligne 4 · \d+ nov\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "CFF"
+    - paragraph: /Ligne 5 · \d+ nov\. \d+ · Transports publics · Carte UBS/
+    - text: /−\d+\.\d+ CHF Catégorie suggérée Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Restaurant"
+    - paragraph: /Ligne 6 · 1 déc\. \d+ · Restaurants · Carte UBS/
+    - text: /−\d+\.\d+ CHF Catégorie suggérée Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Swisscom Mobile"
+    - paragraph: /Ligne 7 · 3 déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Remboursement Camille"
+    - paragraph: /Ligne 8 · 5 déc\. \d+/
+    - text: /\+\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Pharmacie du Marché"
+    - paragraph: /Ligne 9 · 6 déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Café de la Gare"
+    - paragraph: /Ligne \d+ · 8 déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Café de la Gare"
+    - paragraph: /Ligne \d+ · 8 déc\. \d+/
+    - text: /−\d+\.\d+ CHF Identique à la ligne \d+ À valider/
+    - button "Valider":
+      - img
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "MIGROS LAUSANNE"
+    - paragraph: /Ligne \d+ · \d+ déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Librairie Payot"
+    - paragraph: /Ligne \d+ · \d+ déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
+  - article:
+    - paragraph:
+      - button "Coop Pronto"
+    - paragraph: /Ligne \d+ · \d+ déc\. \d+/
+    - text: /−\d+\.\d+ CHF Validée/
+    - button "Ignorer":
+      - img
+    - button "Corriger":
+      - img
 - status
 - alert
 - dialog "Enregistrer comme modèle":
@@ -278,8 +184,8 @@
   - separator
   - textbox "Nom": Compte courant · releve-exemple
   - text: Nom
-  - button "Banque":
-    - text: Aucune
+  - button "Banque, Aucune":
+    - text: ""
     - img
   - text: "Optionnel : une de vos banques. Le modèle sera proposé en premier pour ses comptes."
   - separator

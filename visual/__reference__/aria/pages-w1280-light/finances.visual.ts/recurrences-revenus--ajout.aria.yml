@@ -84,7 +84,7 @@
   - button "Trier"
   - button "Montant"
   - button "Compte"
-  - checkbox "Actif"
+  - switch "Actif"
   - text: Actif
   - img
   - searchbox "Rechercher…"
@@ -99,26 +99,13 @@
     - img
     - text: ""
     - img
-    - list:
-      - listitem: Salaire
-      - listitem: Prime
-      - listitem: 13e salaire
-      - listitem: Freelance
-      - listitem: Loyer encaissé
-      - listitem: Dividende
-      - listitem: Intérêt
-      - listitem: Rente
-      - listitem: Pension
-      - listitem: Allocation
-      - listitem: Remboursement
-      - listitem: Autre
   - region "Revenus":
     - heading "Revenus" [level=2]
     - text: /\+6’\d+\.\d+ CHF/
     - paragraph:
       - button "Salaire"
     - paragraph: Salaire · Compte courant
-    - text: /Mensuelle · le 1 Prochaine \d+\.\d+ \+6’\d+\.\d+ CHF/
+    - text: /Mensuelle · le 1 · Prochaine \d+\.\d+ \+6’\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -126,7 +113,7 @@
     - paragraph:
       - button "Allocations familiales"
     - paragraph: Allocation · Compte courant
-    - text: /Mensuelle · le \d+ Prochaine \d+\.\d+ \+\d+\.\d+ CHF/
+    - text: /Mensuelle · le \d+ · Prochaine \d+\.\d+ \+\d+\.\d+ CHF/
     - button "Modifier":
       - img
     - button "Supprimer":
@@ -146,3 +133,16 @@
       - /url: /app/finances/recurrences/echeances
 - status
 - alert
+- list:
+  - listitem: Salaire
+  - listitem: Prime
+  - listitem: 13e salaire
+  - listitem: Freelance
+  - listitem: Loyer encaissé
+  - listitem: Dividende
+  - listitem: Intérêt
+  - listitem: Rente
+  - listitem: Pension
+  - listitem: Allocation
+  - listitem: Remboursement
+  - listitem: Autre

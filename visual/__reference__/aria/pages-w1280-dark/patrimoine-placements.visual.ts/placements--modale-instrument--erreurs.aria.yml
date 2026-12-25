@@ -85,7 +85,7 @@
     - img
     - text: ""
   - heading "Positions" [level=2]
-  - checkbox "Positions soldées"
+  - switch "Positions soldées"
   - text: Positions soldées
   - group "Totaux des positions":
     - paragraph: Coût total
@@ -176,7 +176,7 @@
   - button "Fermer"
   - separator
   - text: Symbole *
-  - textbox "Symbole *"
+  - textbox "Symbole *" [invalid]
   - alert: Le symbole est obligatoire.
   - text: Nom *
   - textbox "Nom *"

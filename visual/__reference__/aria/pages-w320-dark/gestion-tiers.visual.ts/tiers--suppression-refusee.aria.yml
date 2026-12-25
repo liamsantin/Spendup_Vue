@@ -79,6 +79,7 @@
   - button "Rôle · Tous"
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - paragraph:

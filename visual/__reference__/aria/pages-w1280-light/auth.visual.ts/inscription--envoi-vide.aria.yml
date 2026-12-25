@@ -26,7 +26,7 @@
     - paragraph: 2FA, contrôle des appareils et données hébergées en Suisse.
   - navigation "Bienvenue sur Spend.Up":
     - button "Connexion"
-    - button "Inscription"
+    - button "Inscription" [pressed]
   - heading "Créer votre espace" [level=2]
   - paragraph: Moins d’une minute. Sans carte bancaire.
   - button "S’inscrire avec Google":
@@ -44,21 +44,21 @@
       - /url: /protection-des-donnees
     - text: .
   - text: ou Nom d’utilisateur / Email
-  - textbox "Nom d’utilisateur / Email" [required]:
+  - textbox "Nom d’utilisateur / Email" [invalid] [required]:
     - /placeholder: Nom d’utilisateur ou e-mail
   - alert: Saisissez un nom d’utilisateur ou un e-mail.
   - text: Mot de passe
-  - textbox "Mot de passe"
+  - textbox "Mot de passe" [invalid]
   - button "Afficher le mot de passe":
     - img
   - alert: Le mot de passe doit contenir au moins 8 caractères, une lettre, un chiffre et un caractère spécial.
   - paragraph: 8 caractères minimum, dont une lettre, un chiffre et un caractère spécial.
   - text: Confirmation du mot de passe
-  - textbox "Confirmation du mot de passe"
+  - textbox "Confirmation du mot de passe" [invalid]
   - button "Afficher le mot de passe":
     - img
   - alert: La confirmation ne correspond pas au mot de passe.
-  - checkbox "J’accepte les conditions générales d’utilisation et la page Protection des données."
+  - checkbox "J’accepte les conditions générales d’utilisation et la page Protection des données." [invalid]
   - text: J’accepte les
   - link "conditions générales d’utilisation":
     - /url: /conditions-utilisation

@@ -154,26 +154,27 @@
   - text: Les numéros de carte complets ne sont jamais demandés.
   - button "Fermer"
   - separator
-  - navigation "Nouveau moyen de paiement":
-    - button "Détails"
-    - button "Alias"
-  - text: Actif
-  - checkbox "Actif" [checked]
-  - text: Compte Compte
-  - combobox "Compte" [expanded]: Compte courant
-  - text: Type Type
-  - combobox "Type": Carte
-  - text: Libellé
-  - textbox "Libellé"
-  - text: Référence
-  - textbox "Référence":
-    - /placeholder: IBAN, e-mail PayPal… (pas un numéro de carte)
-  - text: 4 derniers chiffres
-  - textbox "4 derniers chiffres":
-    - /placeholder: "4242"
-  - text: Expiration
-  - combobox "Date d’expiration"
-  - img
+  - tablist "Nouveau moyen de paiement":
+    - tab "Détails" [selected]
+    - tab "Alias"
+  - tabpanel "Détails":
+    - text: Actif
+    - switch "Actif" [checked]
+    - text: Compte Compte
+    - combobox "Compte" [expanded]: Compte courant
+    - text: Type Type
+    - combobox "Type": Carte
+    - text: Libellé
+    - textbox "Libellé"
+    - text: Référence
+    - textbox "Référence":
+      - /placeholder: IBAN, e-mail PayPal… (pas un numéro de carte)
+    - text: 4 derniers chiffres
+    - textbox "4 derniers chiffres":
+      - /placeholder: "4242"
+    - text: Expiration
+    - combobox "Date d’expiration"
+    - img
   - separator
   - button "Annuler"
   - button "Enregistrer"

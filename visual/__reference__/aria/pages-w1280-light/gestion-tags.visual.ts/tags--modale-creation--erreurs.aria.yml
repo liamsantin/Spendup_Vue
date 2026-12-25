@@ -110,7 +110,7 @@
   - button "Fermer"
   - separator
   - text: Nom
-  - textbox "Nom"
+  - textbox "Nom" [invalid]
   - alert: Le nom du tag est obligatoire.
   - text: Couleur
   - group "Couleur":

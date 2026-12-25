@@ -73,8 +73,9 @@
   - button "Rechercher":
     - img
   - button "Type · Tous"
-  - button:
+  - button "Ajouter":
     - img
+    - text: ""
   - article:
     - paragraph: Résilié
     - heading "Salle de sport" [level=3]:

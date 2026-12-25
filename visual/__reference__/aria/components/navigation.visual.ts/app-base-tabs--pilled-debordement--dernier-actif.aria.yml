@@ -1,4 +1,4 @@
-- button "Previous tabs"
+- button "Onglets précédents"
 - tablist:
   - tab "Vue d’ensemble"
   - tab "Transactions"
@@ -7,4 +7,4 @@
   - tab "Règles"
   - tab "Tiers"
   - tab "Fichiers" [selected]
-- button "Next tabs" [disabled]
+- button "Onglets suivants" [disabled]

@@ -110,7 +110,7 @@
   - button "Menu"
 - status
 - alert
-- listbox:
+- listbox "Capitalisation des intérêts":
   - option "Chaque jour"
   - option "Chaque mois" [selected]
   - option "Chaque trimestre"

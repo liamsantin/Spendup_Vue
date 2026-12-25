@@ -182,16 +182,17 @@
   - text: Montrez votre code ou scannez celui d’un ami.
   - button "Fermer"
   - separator
-  - navigation "Ajouter via QR":
-    - button "QR":
+  - tablist "Ajouter via QR":
+    - tab "QR":
       - img
       - text: ""
-    - button "Ajouter":
+    - tab "Ajouter" [selected]:
       - img
       - text: ""
-  - paragraph: Pointez la caméra vers le QR code Spend.Up d’un ami.
-  - button "Activer la caméra":
-    - img
-    - text: ""
+  - tabpanel "Ajouter":
+    - paragraph: Pointez la caméra vers le QR code Spend.Up d’un ami.
+    - button "Activer la caméra":
+      - img
+      - text: ""
   - separator
   - button "Fermer"

@@ -320,18 +320,19 @@
   - heading "Modifier la transaction" [level=2]
   - text: Le type et les comptes ne peuvent pas être changés après création.
   - button "Fermer"
-  - navigation "Modifier la transaction":
-    - button "Opération"
-    - button "Classification"
-    - button "Justificatifs"
-  - paragraph: PDF ou photo, 5 maximum. Détacher ne supprime pas le fichier de votre bibliothèque.
-  - paragraph: Aucun justificatif.
-  - button "Choisir dans Fichiers" [disabled]:
-    - img
-    - text: ""
-  - button "Ajouter un PDF ou une photo":
-    - img
-    - text: ""
+  - tablist "Modifier la transaction":
+    - tab "Opération"
+    - tab "Classification"
+    - tab "Justificatifs" [selected]
+  - tabpanel "Justificatifs":
+    - paragraph: PDF ou photo, 5 maximum. Détacher ne supprime pas le fichier de votre bibliothèque.
+    - paragraph: Aucun justificatif.
+    - button "Choisir dans Fichiers" [disabled]:
+      - img
+      - text: ""
+    - button "Ajouter un PDF ou une photo":
+      - img
+      - text: ""
   - separator
   - button "Créer une règle"
   - button "Annuler"

@@ -79,6 +79,7 @@
   - button "Rôle · Tous"
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - paragraph:
@@ -171,12 +172,6 @@
       - text: ""
   - button "Plus d’actions" [expanded]:
     - img
-    - button "Modifier":
-      - img
-      - text: ""
-    - button "Supprimer":
-      - img
-      - text: ""
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"
@@ -185,3 +180,9 @@
   - button "Menu"
 - status
 - alert
+- button "Modifier":
+  - img
+  - text: ""
+- button "Supprimer":
+  - img
+  - text: ""

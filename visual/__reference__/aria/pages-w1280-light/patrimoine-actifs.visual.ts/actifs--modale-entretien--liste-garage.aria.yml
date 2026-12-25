@@ -129,32 +129,9 @@
   - text: Kilométrage
   - spinbutton "Kilométrage"
   - text: km Garage
-  - button "Garage" [expanded]:
-    - text: Aucun garage
+  - button "Garage, Aucun garage" [expanded]:
+    - text: ""
     - img
-    - img
-    - searchbox "Rechercher une contrepartie…"
-    - listbox "Garage":
-      - option "Aucun garage" [selected]:
-        - text: ""
-        - img
-      - option "Administration cantonale des impôts Administration"
-      - option "Atelier Horizon Entreprise"
-      - option "CFF Entreprise"
-      - option "Croix-Rouge vaudoise Organisation"
-      - option "CSS Assurance Entreprise"
-      - option "Dr Alain Rochat Personne"
-      - option "Marie Dubois Personne"
-      - option "Migros Entreprise"
-      - option "Netflix Entreprise"
-      - option "PostFinance Entreprise"
-      - option "Raiffeisen Entreprise"
-      - option "Régie du Lac Entreprise"
-      - option "Swisscom Entreprise"
-      - option "UBS Entreprise"
-    - button "Nouvelle contrepartie":
-      - img
-      - text: ""
   - text: Coût (CHF)
   - spinbutton "Coût (CHF)"
   - text: CHF Description
@@ -177,3 +154,26 @@
   - separator
   - button "Annuler"
   - button "Enregistrer"
+- img
+- searchbox "Rechercher une contrepartie…"
+- listbox "Garage":
+  - option "Aucun garage" [selected]:
+    - text: ""
+    - img
+  - option "Administration cantonale des impôts Administration"
+  - option "Atelier Horizon Entreprise"
+  - option "CFF Entreprise"
+  - option "Croix-Rouge vaudoise Organisation"
+  - option "CSS Assurance Entreprise"
+  - option "Dr Alain Rochat Personne"
+  - option "Marie Dubois Personne"
+  - option "Migros Entreprise"
+  - option "Netflix Entreprise"
+  - option "PostFinance Entreprise"
+  - option "Raiffeisen Entreprise"
+  - option "Régie du Lac Entreprise"
+  - option "Swisscom Entreprise"
+  - option "UBS Entreprise"
+- button "Nouvelle contrepartie":
+  - img
+  - text: ""

@@ -81,7 +81,7 @@
   - img
   - searchbox "Rechercher une règle"
   - text: 2 règles
-  - button "Appliquer" [disabled]:
+  - button "Appliquer":
     - img
     - text: ""
   - button "Ajouter":

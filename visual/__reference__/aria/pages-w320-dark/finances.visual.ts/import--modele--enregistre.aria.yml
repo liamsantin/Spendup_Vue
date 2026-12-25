@@ -92,8 +92,10 @@
     - img
   - button "Colonnes":
     - img
+    - text: ""
   - button "Valider l’import":
     - img
+    - text: ""
   - article:
     - paragraph:
       - button "MIGROS LAUSANNE"

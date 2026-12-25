@@ -1,2 +1,2 @@
-- textbox "Description"
+- textbox "Description" [invalid]
 - alert: La description est obligatoire.

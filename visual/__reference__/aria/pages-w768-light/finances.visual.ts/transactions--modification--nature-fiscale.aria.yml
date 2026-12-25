@@ -1,55 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
-      - button "Finances" [expanded]
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
-      - list:
-        - listitem:
-          - link "Mon mois":
-            - /url: /app/finances/mois
-        - listitem:
-          - link "Transactions":
-            - /url: /app/finances/transactions
-        - listitem:
-          - link "Comptes":
-            - /url: /app/finances/comptes
-        - listitem:
-          - link "Moyens de paiement":
-            - /url: /app/finances/moyens-de-paiement
-        - listitem:
-          - link "Banques":
-            - /url: /app/finances/banques
-        - listitem:
-          - link "Import":
-            - /url: /app/finances/imports
+      - button "Finances"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -320,40 +288,41 @@
   - heading "Modifier la transaction" [level=2]
   - text: Le type et les comptes ne peuvent pas être changés après création.
   - button "Fermer"
-  - navigation "Modifier la transaction":
-    - button "Opération"
-    - button "Classification"
-    - button "Justificatifs"
-  - text: Récurrence
-  - combobox "Récurrence": Aucune
-  - text: Moyen de paiement Moyen de paiement
-  - combobox "Moyen de paiement": Carte UBS
-  - text: Ma catégorie Ma catégorie
-  - combobox "Ma catégorie": ↳ Supermarché
-  - text: Mes tags
-  - button "Retirer Courses":
-    - text: ""
-    - img
-  - combobox "Ajouter un tag"
-  - text: Ma contrepartie
-  - button "Ma contrepartie":
-    - text: Migros
-    - img
-  - text: Objectif d’épargne
-  - combobox "Objectif d’épargne": Aucun
-  - text: Aucun objectif compatible. Liez un compte à l’objectif, puis une écriture qui le touche. Actif
-  - combobox "Actif": Aucun
-  - text: Optionnel. La devise de la transaction peut différer de celle de l’actif. Sur un compte partagé, seul le propriétaire de l’actif voit ce lien.
-  - region "Ventilation":
-    - text: ""
-    - paragraph: Une dépense qui mélange plusieurs postes (courses et pharmacie) peut être répartie sur plusieurs catégories. Chaque part compte dans sa catégorie pour Mon mois, les budgets et les prévisions.
-    - button "Ventiler sur plusieurs catégories"
-    - alert: Chaque part doit avoir un montant positif (deux décimales au plus).
-  - region "Nature fiscale":
-    - text: Nature fiscale Aucune
-    - paragraph: "Aucune nature. Facultatif : sert à préparer votre déclaration d’impôts."
-    - combobox "Choisir une nature" [expanded]
-    - button "Annuler"
+  - tablist "Modifier la transaction":
+    - tab "Opération"
+    - tab "Classification" [selected]
+    - tab "Justificatifs"
+  - tabpanel "Classification":
+    - text: Récurrence
+    - combobox "Récurrence": Aucune
+    - text: Moyen de paiement Moyen de paiement
+    - combobox "Moyen de paiement": Carte UBS
+    - text: Ma catégorie Ma catégorie
+    - combobox "Ma catégorie": ↳ Supermarché
+    - text: Mes tags
+    - button "Retirer Courses":
+      - text: ""
+      - img
+    - combobox "Ajouter un tag"
+    - text: Ma contrepartie
+    - button "Ma contrepartie, Migros":
+      - text: ""
+      - img
+    - text: Objectif d’épargne
+    - combobox "Objectif d’épargne": Aucun
+    - text: Aucun objectif compatible. Liez un compte à l’objectif, puis une écriture qui le touche. Actif
+    - combobox "Actif": Aucun
+    - text: Optionnel. La devise de la transaction peut différer de celle de l’actif. Sur un compte partagé, seul le propriétaire de l’actif voit ce lien.
+    - region "Ventilation":
+      - text: ""
+      - paragraph: Une dépense qui mélange plusieurs postes (courses et pharmacie) peut être répartie sur plusieurs catégories. Chaque part compte dans sa catégorie pour Mon mois, les budgets et les prévisions.
+      - button "Ventiler sur plusieurs catégories"
+      - alert: Chaque part doit avoir un montant positif (deux décimales au plus).
+    - region "Nature fiscale":
+      - text: Nature fiscale Aucune
+      - paragraph: "Aucune nature. Facultatif : sert à préparer votre déclaration d’impôts."
+      - combobox "Choisir une nature" [expanded]
+      - button "Annuler"
   - separator
   - button "Créer une règle"
   - button "Annuler"

@@ -75,17 +75,7 @@
   - paragraph: /\d+ opérations/
   - img
   - searchbox "Rechercher"
-  - button "Filtre Filtre Tous les comptes Toutes les catégories Tous les tags Toutes les contreparties Tous les moyens de paiement Toutes les récurrences Tous les budgets Réinitialiser" [expanded]:
-    - text: ""
-    - paragraph: Filtre
-    - combobox "Compte": Tous les comptes
-    - combobox "Catégorie": Toutes les catégories
-    - combobox "Tag": Tous les tags
-    - combobox "Contrepartie": Toutes les contreparties
-    - combobox "Moyen de paiement": Tous les moyens de paiement
-    - combobox "Récurrence": Toutes les récurrences
-    - combobox "Budget": Tous les budgets
-    - button "Réinitialiser" [disabled]
+  - button "Filtre" [expanded]
   - button "Période"
   - button "Montant"
   - button "Trier"
@@ -250,3 +240,12 @@
   - button "Menu"
 - status
 - alert
+- paragraph: Filtre
+- combobox "Compte": Tous les comptes
+- combobox "Catégorie": Toutes les catégories
+- combobox "Tag": Tous les tags
+- combobox "Contrepartie": Toutes les contreparties
+- combobox "Moyen de paiement": Tous les moyens de paiement
+- combobox "Récurrence": Toutes les récurrences
+- combobox "Budget": Tous les budgets
+- button "Réinitialiser" [disabled]

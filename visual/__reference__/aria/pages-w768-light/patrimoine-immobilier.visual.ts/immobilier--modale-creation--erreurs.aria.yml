@@ -1,52 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
-      - button "Patrimoine" [expanded]
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
-      - list:
-        - listitem:
-          - link "Vue d’ensemble":
-            - /url: /app/patrimoine
-        - listitem:
-          - link "Actifs":
-            - /url: /app/patrimoine/actifs
-        - listitem:
-          - link "Placements":
-            - /url: /app/patrimoine/placements
-        - listitem:
-          - link "Immobilier":
-            - /url: /app/patrimoine/immobilier
-        - listitem:
-          - link "Dettes":
-            - /url: /app/patrimoine/dettes
+      - button "Patrimoine"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -93,11 +64,11 @@
   - button "Fermer"
   - separator
   - region "Nouvel actif":
-    - checkbox "Commun au foyer « Famille Démo »"
+    - switch "Commun au foyer « Famille Démo »"
     - text: Commun au foyer « Famille Démo »
     - paragraph: Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.
     - text: Nom *
-    - textbox "Nom *"
+    - textbox "Nom *" [invalid]
     - alert: Le nom est obligatoire.
     - text: Type * Type
     - combobox "Type" [disabled]: Immobilier
@@ -139,13 +110,13 @@
     - text: Année de rénovation
     - spinbutton "Année de rénovation"
     - text: Ascenseur
-    - checkbox "Ascenseur"
+    - switch "Ascenseur"
     - text: Balcon
-    - checkbox "Balcon"
+    - switch "Balcon"
     - text: Cave
-    - checkbox "Cave"
+    - switch "Cave"
     - text: Garage
-    - checkbox "Garage"
+    - switch "Garage"
     - text: Valeur fiscale
     - spinbutton "Valeur fiscale"
     - text: CHF

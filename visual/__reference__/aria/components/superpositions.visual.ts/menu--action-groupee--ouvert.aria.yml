@@ -46,10 +46,6 @@
       - img
       - text: ""
       - img
-      - button "Valider les 3 lignes à valider"
-      - button "Ignorer les 3 lignes à valider"
-      - button "Aucune erreur" [disabled]
-      - paragraph: Pour catégoriser toutes les lignes d’un même libellé, ouvrez une ligne et cochez « Appliquer aux lignes au même libellé ».
     - status "menu--action-groupee — valeur": "{ \"ouvert\": true, \"evenements\": [ \"update:modelValue:true\" ] }"
   - region "menu--echeance":
     - heading "menu--echeance" [level=2]
@@ -220,8 +216,12 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- button "Valider les 3 lignes à valider"
+- button "Ignorer les 3 lignes à valider"
+- button "Aucune erreur" [disabled]
+- paragraph: Pour catégoriser toutes les lignes d’un même libellé, ouvrez une ligne et cochez « Appliquer aux lignes au même libellé ».

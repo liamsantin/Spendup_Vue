@@ -92,15 +92,6 @@
     - paragraph: /\d+,\d+ %/
     - button "Plus d’actions" [expanded]:
       - img
-      - button "Modifier":
-        - img
-        - text: ""
-      - button "Envoyer à…":
-        - img
-        - text: ""
-      - button "Supprimer":
-        - img
-        - text: ""
     - heading "Vacances d’été" [level=3]:
       - button "Vacances d’été"
     - paragraph: Épargne
@@ -108,3 +99,12 @@
     - text: /Épargné 1’\d+\.\d+ CHF Objectif 3’\d+\.\d+ CHF Échéance 1 juil\. \d+/
 - status
 - alert
+- button "Modifier":
+  - img
+  - text: ""
+- button "Envoyer à…":
+  - img
+  - text: ""
+- button "Supprimer":
+  - img
+  - text: ""

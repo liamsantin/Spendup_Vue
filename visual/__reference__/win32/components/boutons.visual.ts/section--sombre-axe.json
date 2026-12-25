@@ -2,11 +2,11 @@
  {
   "id": "aria-progressbar-name",
   "impact": "serious",
-  "nodes": 5
+  "nodes": 3
  },
  {
   "id": "color-contrast",
   "impact": "serious",
-  "nodes": 3
+  "nodes": 2
  }
 ]

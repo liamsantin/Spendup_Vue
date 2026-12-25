@@ -118,41 +118,18 @@
     - button "Essayer avec un document d’exemple →"
     - button "Photographier le document →"
     - text: Contrat de prêt ou contrat hypothécaire, lu sur votre appareil.
-    - checkbox "Commun au foyer « Famille Démo »"
+    - switch "Commun au foyer « Famille Démo »"
     - text: Commun au foyer « Famille Démo »
     - paragraph: Crédit ou hypothèque du foyer, rattaché à un bien du foyer. Éteint par défaut.
     - text: Nom *
-    - textbox "Nom *"
+    - textbox "Nom *" [invalid]
     - alert: Le nom est obligatoire.
     - text: Type *
     - combobox "Type"
     - text: Prêteur
-    - button "Prêteur" [expanded]:
-      - text: Aucun prêteur
+    - button "Prêteur, Aucun prêteur" [expanded]:
+      - text: ""
       - img
-      - img
-      - searchbox "Rechercher une contrepartie…"
-      - listbox "Prêteur":
-        - option "Aucun prêteur" [selected]:
-          - text: ""
-          - img
-        - option "Administration cantonale des impôts Administration"
-        - option "Atelier Horizon Entreprise"
-        - option "CFF Entreprise"
-        - option "Croix-Rouge vaudoise Organisation"
-        - option "CSS Assurance Entreprise"
-        - option "Dr Alain Rochat Personne"
-        - option "Marie Dubois Personne"
-        - option "Migros Entreprise"
-        - option "Netflix Entreprise"
-        - option "PostFinance Entreprise"
-        - option "Raiffeisen Entreprise"
-        - option "Régie du Lac Entreprise"
-        - option "Swisscom Entreprise"
-        - option "UBS Entreprise"
-      - button "Nouvelle contrepartie":
-        - img
-        - text: ""
     - paragraph: Banque ou prêteur, parmi vos tiers.
     - text: Montant initial *
     - spinbutton "Montant initial *"
@@ -180,3 +157,26 @@
   - separator
   - button "Annuler"
   - button "Enregistrer"
+- img
+- searchbox "Rechercher une contrepartie…"
+- listbox "Prêteur":
+  - option "Aucun prêteur" [selected]:
+    - text: ""
+    - img
+  - option "Administration cantonale des impôts Administration"
+  - option "Atelier Horizon Entreprise"
+  - option "CFF Entreprise"
+  - option "Croix-Rouge vaudoise Organisation"
+  - option "CSS Assurance Entreprise"
+  - option "Dr Alain Rochat Personne"
+  - option "Marie Dubois Personne"
+  - option "Migros Entreprise"
+  - option "Netflix Entreprise"
+  - option "PostFinance Entreprise"
+  - option "Raiffeisen Entreprise"
+  - option "Régie du Lac Entreprise"
+  - option "Swisscom Entreprise"
+  - option "UBS Entreprise"
+- button "Nouvelle contrepartie":
+  - img
+  - text: ""

@@ -76,8 +76,10 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Suggestions":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - region "Revenus":
@@ -182,5 +184,5 @@
   - button "Compte":
     - img
     - text: ""
-  - checkbox "Actif"
+  - switch "Actif"
   - text: Actif

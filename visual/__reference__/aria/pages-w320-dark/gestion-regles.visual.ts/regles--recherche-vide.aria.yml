@@ -72,8 +72,10 @@
     - img
   - button "Appliquer" [disabled]:
     - img
+    - text: ""
   - button "Ajouter":
     - img
+    - text: ""
   - paragraph: Aucune règle ne correspond à cette recherche.
 - navigation "Navigation principale":
   - button "Accueil"

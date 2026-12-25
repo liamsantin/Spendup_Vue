@@ -108,46 +108,47 @@
   - text: Les échéances sont générées par le serveur. Confirmez-les ensuite.
   - button "Fermer"
   - separator
-  - navigation "Modifier la charge":
-    - button "Récurrence"
-    - button "Classification"
-  - text: Actif
-  - checkbox "Actif" [checked]
-  - text: Compte * Compte
-  - combobox "Compte": Compte courant
-  - text: Nom *
-  - textbox "Nom *": Assurance maladie
-  - text: Type de charge * Type de charge
-  - combobox "Type de charge": Assurance
-  - text: Fréquence * Fréquence
-  - combobox "Fréquence": Mensuel
-  - text: Montant prévu *
-  - textbox "Montant prévu *": /\d+\.\d+/
-  - text: Début *
-  - combobox "Début": /1 janv\. \d+/
-  - button "Vider Début"
-  - img
-  - text: Début Fin Fin
-  - combobox "Fin"
-  - img
-  - checkbox "Une seule échéance (facture)"
-  - text: Une seule échéance (facture) Évolution du tarif
-  - paragraph: "Hausse de loyer ou de prime : à partir de la date indiquée, chaque échéance prend le nouveau montant."
-  - button "Ajouter un changement de tarif":
+  - tablist "Modifier la charge":
+    - tab "Récurrence" [selected]
+    - tab "Classification"
+  - tabpanel "Récurrence":
+    - text: Actif
+    - switch "Actif" [checked]
+    - text: Compte * Compte
+    - combobox "Compte": Compte courant
+    - text: Nom *
+    - textbox "Nom *": Assurance maladie
+    - text: Type de charge * Type de charge
+    - combobox "Type de charge": Assurance
+    - text: Fréquence * Fréquence
+    - combobox "Fréquence": Mensuel
+    - text: Montant prévu *
+    - textbox "Montant prévu *": /\d+\.\d+/
+    - text: Début *
+    - combobox "Début": /1 janv\. \d+/
+    - button "Vider Début"
     - img
-    - text: ""
-  - text: Type d’assurance Type d’assurance
-  - combobox "Type d’assurance": Assurance maladie de base
-  - text: Primes déductibles de vos impôts. Prime brute
-  - textbox "Prime brute": /\d+\.\d+/
-  - text: Réduction de primes
-  - textbox "Réduction de primes": /\d+/
-  - text: Franchise
-  - textbox "Franchise": /\d+/
-  - text: Contrat
-  - link "Assurance maladie (LAMal) →":
-    - /url: /app/gestion/contrats/CTRLAMA
-  - text: "/N° de police : \\d+\\.\\d+\\.\\d+\\.\\d+ Renouvellement : \\d+ déc\\. \\d+ Numéro de police et échéance sont lus sur le contrat : modifiez-les depuis le contrat\\./"
+    - text: Début Fin Fin
+    - combobox "Fin"
+    - img
+    - checkbox "Une seule échéance (facture)"
+    - text: Une seule échéance (facture) Évolution du tarif
+    - paragraph: "Hausse de loyer ou de prime : à partir de la date indiquée, chaque échéance prend le nouveau montant."
+    - button "Ajouter un changement de tarif":
+      - img
+      - text: ""
+    - text: Type d’assurance Type d’assurance
+    - combobox "Type d’assurance": Assurance maladie de base
+    - text: Primes déductibles de vos impôts. Prime brute
+    - textbox "Prime brute": /\d+\.\d+/
+    - text: Réduction de primes
+    - textbox "Réduction de primes": /\d+/
+    - text: Franchise
+    - textbox "Franchise": /\d+/
+    - text: Contrat
+    - link "Assurance maladie (LAMal) →":
+      - /url: /app/gestion/contrats/CTRLAMA
+    - text: "/N° de police : \\d+\\.\\d+\\.\\d+\\.\\d+ Renouvellement : \\d+ déc\\. \\d+ Numéro de police et échéance sont lus sur le contrat : modifiez-les depuis le contrat\\./"
   - separator
   - button "Annuler"
   - button "Enregistrer" [disabled]

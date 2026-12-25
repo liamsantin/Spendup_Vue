@@ -211,6 +211,6 @@
   - paragraph: "Hypothèse, pas une promesse : aucun rendement n’est garanti. Ce n’est ni une prévision ni un conseil en placement."
 - status: Calcul enregistré.
 - alert
-- listbox:
+- listbox "Reprendre un calcul enregistré":
   - option "Nouveau calcul"
   - option "Épargne enfants" [selected]

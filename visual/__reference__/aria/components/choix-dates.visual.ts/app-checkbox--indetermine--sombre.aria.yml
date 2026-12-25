@@ -1,4 +1,4 @@
-- checkbox "Tout cocher"
+- checkbox "Tout cocher" [checked=mixed]
 - text: Tout cocher
 - checkbox "Swisscom inOne mobile"
 - text: Swisscom inOne mobile

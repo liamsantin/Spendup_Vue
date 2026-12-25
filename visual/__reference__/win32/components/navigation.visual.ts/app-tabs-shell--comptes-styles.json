@@ -421,7 +421,7 @@
  },
  {
   "path": "0/0/0/0/0/1",
-  "tag": "nav",
+  "tag": "div",
   "styles": {
    "display": "flex",
    "position": "static",
@@ -1994,7 +1994,7 @@
    "height": "40px",
    "min-width": "auto",
    "min-height": "auto",
-   "max-width": "none",
+   "max-width": "100%",
    "max-height": "none",
    "margin-top": "0px",
    "margin-right": "0px",
@@ -2029,7 +2029,7 @@
    "gap": "8px",
    "flex-direction": "row",
    "align-items": "center",
-   "justify-content": "normal",
+   "justify-content": "flow-end",
    "overflow-x": "visible",
    "overflow-y": "visible",
    "z-index": "auto",

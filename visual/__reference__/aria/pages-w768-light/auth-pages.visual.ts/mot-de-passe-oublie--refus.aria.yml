@@ -16,6 +16,8 @@
   - textbox "Adresse e-mail" [required]: sacha@example.ch
   - button "Envoyer le lien"
   - alert: Trop d'emails de réinitialisation de mot de passe envoyés. Réessayez plus tard.
+  - paragraph:
+    - button "J’ai déjà reçu un code"
   - link "Retour à la connexion":
     - /url: /auth
 - status

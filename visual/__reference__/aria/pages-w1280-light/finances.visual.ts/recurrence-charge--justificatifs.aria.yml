@@ -93,12 +93,6 @@
   - paragraph: PDF ou photo, 5 maximum. Détacher ne supprime pas le fichier de votre bibliothèque.
   - paragraph: Aucun justificatif.
   - heading "Sur les transactions" [level=2]
-  - article:
-    - button /Dentiste 9 nov\. \d+/
-    - list:
-      - listitem:
-        - button /facture-dentiste\.pdf \d+\.\d+ Ko/:
-          - img
-          - text: ""
+  - paragraph: Aucun justificatif lié aux transactions de cette récurrence.
 - status
 - alert

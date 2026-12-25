@@ -44,6 +44,7 @@
     - heading "menu--action-groupee" [level=2]
     - button "Actions groupées":
       - img
+      - text: ""
       - img
     - status "menu--action-groupee — valeur": "{ \"ouvert\": false, \"evenements\": [ \"update:modelValue:true\", \"update:modelValue:false\" ] }"
   - region "menu--echeance":
@@ -105,46 +106,10 @@
     - status "menu--largeur-libre-debut — valeur": "{ \"ouvert\": false, \"evenements\": [ \"update:modelValue:true\", \"update:modelValue:false\" ] }"
   - region "menu--longue-liste":
     - heading "menu--longue-liste" [level=2]
-    - button "Catégorie Alimentation Logement Transports Santé Assurances Impôts Loisirs Restaurants Vêtements Éducation Cadeaux Épargne" [expanded]:
+    - button "Catégorie" [expanded]:
       - img
       - text: ""
       - img
-      - button "Alimentation":
-        - img
-        - text: ""
-      - button "Logement":
-        - img
-        - text: ""
-      - button "Transports":
-        - img
-        - text: ""
-      - button "Santé":
-        - img
-        - text: ""
-      - button "Assurances":
-        - img
-        - text: ""
-      - button "Impôts":
-        - img
-        - text: ""
-      - button "Loisirs":
-        - img
-        - text: ""
-      - button "Restaurants":
-        - img
-        - text: ""
-      - button "Vêtements":
-        - img
-        - text: ""
-      - button "Éducation":
-        - img
-        - text: ""
-      - button "Cadeaux":
-        - img
-        - text: ""
-      - button "Épargne":
-        - img
-        - text: ""
     - status "menu--longue-liste — valeur": "{ \"ouvert\": true, \"evenements\": [ \"update:modelValue:true\" ] }"
   - region "menu--bords":
     - heading "menu--bords" [level=2]
@@ -251,8 +216,50 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - navigation "Navigation principale":
+      - button "Accueil"
+      - button "Finances"
+      - button "Ajouter"
+      - button "Planning"
+      - button "Menu"
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- button "Alimentation":
+  - img
+  - text: ""
+- button "Logement":
+  - img
+  - text: ""
+- button "Transports":
+  - img
+  - text: ""
+- button "Santé":
+  - img
+  - text: ""
+- button "Assurances":
+  - img
+  - text: ""
+- button "Impôts":
+  - img
+  - text: ""
+- button "Loisirs":
+  - img
+  - text: ""
+- button "Restaurants":
+  - img
+  - text: ""
+- button "Vêtements":
+  - img
+  - text: ""
+- button "Éducation":
+  - img
+  - text: ""
+- button "Cadeaux":
+  - img
+  - text: ""
+- button "Épargne":
+  - img
+  - text: ""

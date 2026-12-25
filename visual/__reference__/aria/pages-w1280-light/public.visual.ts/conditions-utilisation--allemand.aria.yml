@@ -73,7 +73,7 @@
   - paragraph: Spend.Up est une plateforme de gestion financière personnelle. Elle permet de suivre vos comptes, vos dépenses, vos budgets et votre patrimoine, seul ou avec vos proches, sans aucune connexion à votre banque.
   - paragraph: Spend.Up est un outil de suivi. Il ne fournit aucun conseil financier, fiscal ou juridique, et n’exécute aucune opération bancaire.
   - paragraph:
-    - text: Spend.Up est édité par Liam Santin, à Alle (Suisse), ci-après « l’éditeur ». Ses coordonnées complètes figurent dans les
+    - text: Spend.Up est édité par Liam Santin (Suisse), ci-après « l’éditeur ». Son adresse de contact figure dans les
     - link "Mentions légales":
       - /url: /mentions-legales
     - text: .
@@ -120,6 +120,11 @@
   - heading "9. Limitation de responsabilité" [level=2]
   - paragraph: Spend.Up est fourni « en l’état ».
   - paragraph: Dans les limites autorisées par la loi, l’éditeur ne peut être tenu responsable des dommages indirects, pertes de données, pertes financières ou interruptions d’activité résultant de l’utilisation du service, ni des décisions prises sur la base des informations qui y figurent.
+  - paragraph:
+    - text: Vos montants dans une autre devise sont convertis avec les cours de référence de la Banque centrale européenne (BCE), qu’elle publie gratuitement sur
+    - link "ecb.europa.eu":
+      - /url: https://www.ecb.europa.eu
+    - text: ". Ces cours sont indicatifs : ce ne sont ni ceux de votre banque, ni ceux de l’administration fiscale."
   - paragraph: /Cette limitation ne s’applique pas aux dommages causés intentionnellement ou par une faute grave de l’éditeur \(art\. \d+ du Code des obligations\)\./
   - heading /\d+\. Évolution des conditions/ [level=2]
   - paragraph: Ces conditions peuvent être modifiées pour tenir compte de l’évolution du service, des exigences légales ou des améliorations de sécurité.
@@ -127,7 +132,7 @@
   - paragraph: Continuer à utiliser Spend.Up après l’entrée en vigueur vaut acceptation des nouvelles conditions.
   - heading /\d+\. Droit applicable et for/ [level=2]
   - paragraph: Les présentes conditions sont soumises au droit suisse.
-  - paragraph: Le for est au domicile de l’éditeur, à Alle (canton du Jura). Si vous utilisez Spend.Up à titre privé, vous pouvez aussi agir devant le tribunal de votre domicile, et les règles impératives de protection des consommateurs de votre pays de résidence restent réservées.
+  - paragraph: Le for est au domicile de l’éditeur, dans le canton du Jura. Si vous utilisez Spend.Up à titre privé, vous pouvez aussi agir devant le tribunal de votre domicile, et les règles impératives de protection des consommateurs de votre pays de résidence restent réservées.
   - heading /\d+\. Contact/ [level=2]
   - paragraph:
     - text: Pour toute question sur ces conditions, écrivez à
@@ -164,10 +169,10 @@
     - /url: https://www.instagram.com/spendupapp/
     - img
   - navigation "Sprache der Website":
-    - button "Deutsch" [pressed]: DE
-    - button "Français": FR
-    - button "Italiano": IT
-    - button "English": EN
+    - button "DE – Deutsch" [pressed]
+    - button "FR – Français"
+    - button "IT – Italiano"
+    - button "EN – English"
   - navigation "Produkt":
     - heading "Produkt" [level=3]
     - link "Funktionen":

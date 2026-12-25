@@ -91,7 +91,7 @@
     - img
     - text: ""
   - paragraph: On me doit
-  - paragraph: /\d+\.\d+ CHF/
+  - paragraph: /\+\d+\.\d+ CHF/
   - paragraph: reste à rembourser
   - paragraph: Je dois
   - paragraph: /\d+\.\d+ CHF/

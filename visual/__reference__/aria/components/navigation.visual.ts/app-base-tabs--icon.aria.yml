@@ -1,9 +1,9 @@
 - tablist:
-  - tab:
+  - tab "Comptes":
     - img
-  - tab [selected]:
+  - tab "Répartition" [selected]:
     - img
-  - tab:
+  - tab "Archives":
     - img
 - separator
-- text: repartition
+- tabpanel "Répartition": repartition

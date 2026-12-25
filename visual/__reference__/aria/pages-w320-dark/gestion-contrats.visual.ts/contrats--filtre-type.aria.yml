@@ -72,22 +72,10 @@
     - button "Terminés 1"
   - button "Rechercher":
     - img
-  - button "Type · Tous Tous les types Réinitialiser" [expanded]:
-    - text: ""
-    - listbox "Type":
-      - option "Tous les types" [selected]:
-        - text: ""
-        - img
-      - option "Assurance"
-      - option "Abonnement"
-      - option "Bail"
-      - option "Leasing"
-      - option "Crédit"
-      - option "Service"
-      - option "Autre"
-    - button "Réinitialiser" [disabled]
-  - button:
+  - button "Type · Tous" [expanded]
+  - button "Ajouter":
     - img
+    - text: ""
   - text: 3 charges n’ont pas de contrat.
   - button "Les reprendre →"
   - heading "À résilier bientôt" [level=2]
@@ -118,3 +106,15 @@
   - button "Menu"
 - status
 - alert
+- listbox "Type":
+  - option "Tous les types" [selected]:
+    - text: ""
+    - img
+  - option "Assurance"
+  - option "Abonnement"
+  - option "Bail"
+  - option "Leasing"
+  - option "Crédit"
+  - option "Service"
+  - option "Autre"
+- button "Réinitialiser" [disabled]

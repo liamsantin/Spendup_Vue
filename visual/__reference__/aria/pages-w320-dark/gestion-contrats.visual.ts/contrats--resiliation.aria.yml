@@ -122,7 +122,7 @@
     - button "Vider"
     - img
     - paragraph: "/Prochaine fin possible selon le contrat : \\d+ mars \\d+\\./"
-    - checkbox "Arrêter la charge liée à la fin effective" [checked]
+    - switch "Arrêter la charge liée à la fin effective" [checked]
     - text: Arrêter la charge liée à la fin effective
   - separator
   - button "Annuler"

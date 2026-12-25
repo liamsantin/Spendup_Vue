@@ -72,6 +72,7 @@
     - img
   - button "Ajouter":
     - img
+    - text: ""
   - paragraph: Aucun tag ne correspond à cette recherche.
 - navigation "Navigation principale":
   - button "Accueil"

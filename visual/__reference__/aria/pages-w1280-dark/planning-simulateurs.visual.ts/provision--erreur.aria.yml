@@ -62,7 +62,7 @@
   - region "Provision d'impôts":
     - paragraph: Aucune décision de taxation enregistrée. Saisissez un montant annuel d'impôts pour obtenir une provision mensuelle.
     - text: Montant annuel d'impôts (CHF)
-    - textbox "Montant annuel d'impôts (CHF)":
+    - textbox "Montant annuel d'impôts (CHF)" [invalid]:
       - /placeholder: Ex. 9 711
       - text: /-\d+/
     - button "Enregistrer"

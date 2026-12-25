@@ -1,52 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
-      - button "Planification" [expanded]
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
-      - list:
-        - listitem:
-          - link "Budgets":
-            - /url: /app/planning/budgets
-        - listitem:
-          - link "Objectifs":
-            - /url: /app/planning/objectifs
-        - listitem:
-          - link "Prévisions":
-            - /url: /app/planning/previsions
-        - listitem:
-          - link "Impôts":
-            - /url: /app/planning/impots
-        - listitem:
-          - link "Dossier pour mes proches":
-            - /url: /app/planning/dossier-proches
+      - button "Planification"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -123,10 +94,8 @@
     - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
     - button "Marquer comme payée"
     - button "Supprimer"
-  - text: Impôt
-  - combobox:
-    - text: Canton et commune
-    - combobox "Impôt": Canton et commune
+  - text: Impôt Canton et commune
+  - combobox "Impôt": Canton et commune
   - text: Échéance
   - textbox "Échéance"
   - text: Montant
@@ -139,17 +108,10 @@
   - paragraph: Aucune décision saisie.
   - button "Lire le PDF de la décision"
   - paragraph: "Le PDF (original de l'administration, pas un scan) est lu sur votre appareil : rien n'est envoyé pour la lecture. Seules les cases vides sont remplies ; relisez avant d'enregistrer."
-  - text: Document
-  - combobox:
-    - text: Décision de taxation
-    - combobox "Document": Décision de taxation
-  - text: Impôt
-  - combobox [expanded]:
-    - text: Canton et commune
-    - combobox "Impôt" [expanded]: Canton et commune
-    - listbox:
-      - option "Canton et commune" [selected]
-      - option "Impôt fédéral"
+  - text: Document Décision de taxation
+  - combobox "Document": Décision de taxation
+  - text: Impôt Canton et commune
+  - combobox "Impôt" [expanded]: Canton et commune
   - text: Date du document
   - textbox "Date du document"
   - text: Revenu imposable
@@ -171,49 +133,12 @@
   - text: Note
   - textbox "Note"
   - text: Fichier reçu
-  - combobox:
-    - combobox "Fichier reçu"
+  - combobox "Fichier reçu"
   - button "Ajouter un écart"
   - button "Enregistrer le document"
   - button "Valider Paiements"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
+- listbox "Impôt":
+  - option "Canton et commune" [selected]
+  - option "Impôt fédéral"

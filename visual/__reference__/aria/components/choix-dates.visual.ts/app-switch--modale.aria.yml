@@ -1,2 +1,2 @@
 - text: Actif
-- checkbox "Actif" [checked]
+- switch "Actif" [checked]

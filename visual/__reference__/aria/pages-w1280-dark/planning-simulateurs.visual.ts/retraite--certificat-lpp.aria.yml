@@ -129,7 +129,7 @@
   - paragraph: "Estimation sans valeur légale : les caisses AVS et LPP font foi. Ce n’est pas un conseil en prévoyance."
 - status
 - alert
-- listbox:
+- listbox "Votre certificat LPP indique":
   - option "Une rente annuelle projetée" [selected]
   - option "Un capital projeté"
   - option "Seulement mon avoir actuel"

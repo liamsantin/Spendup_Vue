@@ -1,36 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -95,7 +82,7 @@
     - text: mois
   - paragraph: /Jusqu’au \d+ juin \d+/
   - text: Date de départ
-  - combobox "Sélectionner une date" [expanded]: /\d+ déc\. \d+/
+  - combobox "Date de départ" [expanded]: /\d+ déc\. \d+/
   - img
   - text: Devise
   - combobox "Devise": CHF
@@ -104,7 +91,7 @@
   - separator
   - button "Annuler"
   - button "Suivant"
-- dialog "Sélectionner une date":
+- dialog "Date de départ":
   - text: /Sélectionner une date mar\. \d+ déc\./
   - button "Mois précédent"
   - button "Sélectionner un mois, déc."

@@ -122,7 +122,7 @@
   - button "Essayer avec un document d’exemple →"
   - button "Photographier le document →"
   - text: Contrat de prêt ou contrat hypothécaire, lu sur votre appareil.
-  - checkbox "Commun au foyer « Famille Démo »"
+  - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
   - paragraph: Crédit ou hypothèque du foyer, rattaché à un bien du foyer. Éteint par défaut.
   - text: Nom *
@@ -130,8 +130,8 @@
   - text: Type *
   - combobox "Type"
   - text: Prêteur
-  - button "Prêteur":
-    - text: Aucun prêteur
+  - button "Prêteur, Aucun prêteur":
+    - text: ""
     - img
   - paragraph: Banque ou prêteur, parmi vos tiers.
   - text: Montant initial *

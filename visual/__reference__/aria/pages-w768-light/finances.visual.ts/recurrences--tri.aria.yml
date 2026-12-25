@@ -1,49 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
-      - button "Récurrences" [expanded]
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
-      - list:
-        - listitem:
-          - link "Vue d’ensemble":
-            - /url: /app/finances/recurrences
-        - listitem:
-          - link "Charges":
-            - /url: /app/finances/recurrences/charges
-        - listitem:
-          - link "Revenus":
-            - /url: /app/finances/recurrences/revenus
-        - listitem:
-          - link "Échéances":
-            - /url: /app/finances/recurrences/echeances
+      - button "Récurrences"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -81,22 +55,10 @@
     - link "Échéances":
       - /url: /app/finances/recurrences/echeances
   - paragraph: 9 récurrences actives · 1 échéance en décembre
-  - button "Trier Trier Réinitialiser" [expanded]:
-    - text: ""
-    - radiogroup "Trier":
-      - text: Échéance
-      - radio "Date (proche → lointain)" [checked]: Proche
-      - radio "Date (lointain → proche)": Lointaine
-      - text: Nom
-      - radio "Nom (A → Z)"
-      - radio "Nom (Z → A)"
-      - text: Montant
-      - radio "Montant (décroissant)": Élevé
-      - radio "Montant (croissant)": Faible
-    - button "Réinitialiser" [disabled]
+  - button "Trier" [expanded]
   - button "Montant"
   - button "Compte"
-  - checkbox "Actif"
+  - switch "Actif"
   - text: Actif
   - button "Rechercher":
     - img
@@ -221,3 +183,14 @@
       - /url: /app/finances/recurrences/echeances
 - status
 - alert
+- radiogroup "Trier":
+  - text: Échéance
+  - radio "Date (proche → lointain)" [checked]: Proche
+  - radio "Date (lointain → proche)": Lointaine
+  - text: Nom
+  - radio "Nom (A → Z)"
+  - radio "Nom (Z → A)"
+  - text: Montant
+  - radio "Montant (décroissant)": Élevé
+  - radio "Montant (croissant)": Faible
+- button "Réinitialiser" [disabled]

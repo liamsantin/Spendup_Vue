@@ -100,11 +100,11 @@
   - button "Fermer"
   - separator
   - region "Nouvel objectif":
-    - checkbox "Commun au foyer « Famille Démo »"
+    - switch "Commun au foyer « Famille Démo »"
     - text: Commun au foyer « Famille Démo »
     - paragraph: Visible par tous les membres ; rattachable à un compte commun seulement.
     - text: Nom *
-    - textbox "Nom *"
+    - textbox "Nom *" [invalid]
     - alert: Le nom de l’objectif est obligatoire.
     - text: Montant cible *
     - spinbutton "Montant cible *"

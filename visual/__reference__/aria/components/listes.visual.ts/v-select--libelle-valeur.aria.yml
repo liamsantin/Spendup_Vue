@@ -1,5 +1,4 @@
-- combobox:
-  - text: /Acompte ICC · \d+\.\d+\.\d+ · CHF 2’\d+\.\d+/
-  - combobox "Paiement à rapprocher": /Acompte ICC · \d+\.\d+\.\d+ · CHF 2’\d+\.\d+/
-  - button "Vider Paiement à rapprocher"
-  - text: Paiement à rapprocher
+- text: /Acompte ICC · \d+\.\d+\.\d+ · CHF 2’\d+\.\d+/
+- combobox "Paiement à rapprocher": /Acompte ICC · \d+\.\d+\.\d+ · CHF 2’\d+\.\d+/
+- button "Vider Paiement à rapprocher"
+- text: Paiement à rapprocher

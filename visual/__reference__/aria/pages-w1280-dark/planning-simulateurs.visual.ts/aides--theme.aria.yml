@@ -318,7 +318,7 @@
     - listitem: Chaque lien est relu à la date indiquée. Si une page a changé ou disparu, signalez-le nous.
 - status
 - alert
-- listbox:
+- listbox "Thème":
   - option "Tous les thèmes" [selected]
   - option "Santé"
   - option "Famille"

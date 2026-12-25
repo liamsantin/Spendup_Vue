@@ -79,6 +79,7 @@
   - button "Rôle · Tous"
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - paragraph:
@@ -184,39 +185,40 @@
   - text: Le type est déjà choisi. Vous pourrez ajouter des rôles ensuite, depuis la fiche.
   - button "Fermer"
   - separator
-  - navigation "Nouvelle personne":
-    - button "Détails"
-    - button "Alias"
-  - heading "Identité" [level=2]
-  - text: Nom
-  - textbox "Nom":
-    - /placeholder: Ex. Marie Dupont
-  - text: Nature Personne
-  - button "Changer"
-  - heading "Détails de la personne" [level=2]
-  - text: Prénom
-  - textbox "Prénom"
-  - text: Nom de famille
-  - textbox "Nom de famille"
-  - text: Date de naissance
-  - combobox "Date de naissance"
-  - img
-  - heading "Contact" [level=2]
-  - text: E-mail
-  - textbox "E-mail":
-    - /placeholder: contact@exemple.ch
-  - text: Téléphone
-  - textbox "Téléphone":
-    - /placeholder: +41 58 570 00 00
-  - text: Site web
-  - textbox "Site web":
-    - /placeholder: exemple.ch
-  - text: IBAN
-  - textbox "IBAN":
-    - /placeholder: CH44 3199 9123 0008 8901 2
-  - text: Notes
-  - textbox "Notes":
-    - /placeholder: Informations utiles, horaires, référence client…
+  - tablist "Nouvelle personne":
+    - tab "Détails" [selected]
+    - tab "Alias"
+  - tabpanel "Détails":
+    - heading "Identité" [level=2]
+    - text: Nom
+    - textbox "Nom":
+      - /placeholder: Ex. Marie Dupont
+    - text: Nature Personne
+    - button "Changer"
+    - heading "Détails de la personne" [level=2]
+    - text: Prénom
+    - textbox "Prénom"
+    - text: Nom de famille
+    - textbox "Nom de famille"
+    - text: Date de naissance
+    - combobox "Date de naissance"
+    - img
+    - heading "Contact" [level=2]
+    - text: E-mail
+    - textbox "E-mail":
+      - /placeholder: contact@exemple.ch
+    - text: Téléphone
+    - textbox "Téléphone":
+      - /placeholder: +41 58 570 00 00
+    - text: Site web
+    - textbox "Site web":
+      - /placeholder: exemple.ch
+    - text: IBAN
+    - textbox "IBAN":
+      - /placeholder: CH44 3199 9123 0008 8901 2
+    - text: Notes
+    - textbox "Notes":
+      - /placeholder: Informations utiles, horaires, référence client…
   - separator
   - button "Annuler"
   - button "Enregistrer"

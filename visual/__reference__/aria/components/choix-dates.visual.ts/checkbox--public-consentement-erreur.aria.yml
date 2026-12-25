@@ -1,4 +1,4 @@
-- checkbox "J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la page Protection des données)."
+- checkbox "J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la page Protection des données)." [invalid]
 - text: J’accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir la
 - link "page Protection des données":
   - /url: /protection-des-donnees

@@ -221,9 +221,6 @@
     - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Retirer du budget ?":
   - heading "Retirer du budget ?" [level=2]
   - paragraph: Elle redeviendra sans catégorie et ne comptera plus dans ce budget.

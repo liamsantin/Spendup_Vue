@@ -81,7 +81,7 @@
     - button "Justificatifs"
   - paragraph: Courant
   - heading "Relevés de solde" [level=2]
-  - paragraph: Soldes bancaires déclarés manuellement.
+  - paragraph: Soldes constatés à la banque, saisis ou repris d’un relevé importé.
   - button "Ajouter":
     - img
     - text: ""

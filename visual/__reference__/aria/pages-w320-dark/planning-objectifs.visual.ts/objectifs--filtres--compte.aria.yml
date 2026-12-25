@@ -71,11 +71,9 @@
     - button "Abandonnés"
   - img
   - searchbox "Rechercher un objectif"
-  - button "Filtrer Tous les comptes Réinitialiser" [expanded]:
+  - button "Filtrer" [expanded]:
     - img
     - text: ""
-    - combobox "Compte" [expanded]: Tous les comptes
-    - button "Réinitialiser" [disabled]
   - button "Ajouter":
     - img
     - text: ""
@@ -96,6 +94,8 @@
   - button "Menu"
 - status
 - alert
+- combobox "Compte" [expanded]: Tous les comptes
+- button "Réinitialiser" [disabled]
 - listbox "Compte":
   - option "Tous les comptes" [selected]
   - option "Compte courant"

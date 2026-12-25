@@ -102,32 +102,9 @@
   - button "Fermer"
   - separator
   - text: Locataire
-  - button "Locataire" [expanded]:
-    - text: Choisir un locataire
+  - button "Locataire, Choisir un locataire" [expanded]:
+    - text: ""
     - img
-    - img
-    - searchbox "Rechercher une contrepartie…"
-    - listbox "Locataire":
-      - option "Choisir un locataire" [selected]:
-        - text: ""
-        - img
-      - option "Administration cantonale des impôts Administration"
-      - option "Atelier Horizon Entreprise"
-      - option "CFF Entreprise"
-      - option "Croix-Rouge vaudoise Organisation"
-      - option "CSS Assurance Entreprise"
-      - option "Dr Alain Rochat Personne"
-      - option "Marie Dubois Personne"
-      - option "Migros Entreprise"
-      - option "Netflix Entreprise"
-      - option "PostFinance Entreprise"
-      - option "Raiffeisen Entreprise"
-      - option "Régie du Lac Entreprise"
-      - option "Swisscom Entreprise"
-      - option "UBS Entreprise"
-    - button "Nouvelle contrepartie":
-      - img
-      - text: ""
   - paragraph: Le rôle locataire est ajouté automatiquement au tiers.
   - text: Lot
   - combobox "Lot": Bien entier
@@ -153,3 +130,26 @@
   - separator
   - button "Annuler"
   - button "Enregistrer"
+- img
+- searchbox "Rechercher une contrepartie…"
+- listbox "Locataire":
+  - option "Choisir un locataire" [selected]:
+    - text: ""
+    - img
+  - option "Administration cantonale des impôts Administration"
+  - option "Atelier Horizon Entreprise"
+  - option "CFF Entreprise"
+  - option "Croix-Rouge vaudoise Organisation"
+  - option "CSS Assurance Entreprise"
+  - option "Dr Alain Rochat Personne"
+  - option "Marie Dubois Personne"
+  - option "Migros Entreprise"
+  - option "Netflix Entreprise"
+  - option "PostFinance Entreprise"
+  - option "Raiffeisen Entreprise"
+  - option "Régie du Lac Entreprise"
+  - option "Swisscom Entreprise"
+  - option "UBS Entreprise"
+- button "Nouvelle contrepartie":
+  - img
+  - text: ""

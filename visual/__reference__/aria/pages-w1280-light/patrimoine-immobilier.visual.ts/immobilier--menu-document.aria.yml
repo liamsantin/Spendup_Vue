@@ -115,12 +115,6 @@
         - cell "Plus d’actions":
           - button "Plus d’actions" [expanded]:
             - img
-            - button "Modifier":
-              - img
-              - text: ""
-            - button "Délier":
-              - img
-              - text: ""
       - row /Ouvrir bail-dubois-\d+\.pdf Contrat de bail \d+ mars \d+ Appartement \d+\.\d+ Ko Plus d’actions/:
         - cell /Ouvrir bail-dubois-\d+\.pdf/:
           - button /Ouvrir bail-dubois-\d+\.pdf/:
@@ -161,3 +155,9 @@
             - img
 - status
 - alert
+- button "Modifier":
+  - img
+  - text: ""
+- button "Délier":
+  - img
+  - text: ""

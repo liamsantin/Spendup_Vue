@@ -107,7 +107,7 @@
   - paragraph: Coût des frais
   - paragraph: /6’\d+\.\d+ CHF/
   - paragraph: Ce que les frais retirent de la valeur finale.
-  - 'img /Dans \d+ ans : valeur projetée \d+’\d+\.\d+ CHF, dont \d+’\d+\.\d+ CHF versés\./': /\d+’\d+\.\d+ CHF Aujourd’hui 3 ans 6 ans 9 ans \d+ ans \d+ ans \d+ ans \d+ ans/
+  - 'img /Dans \d+ ans : valeur projetée \d+’\d+\.\d+ CHF, dont \d+’\d+\.\d+ CHF versés\./': /\d+’\d+\.\d+ CHF Aujourd’hui 3 ans 6 ans 9 ans \d+ ans \d+ ans \d+ ans/
   - paragraph: Valeur projetée Total versé
   - group: Voir les données du graphique
   - heading "Et si le rendement était différent ?" [level=3]

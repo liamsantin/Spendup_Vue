@@ -9,4 +9,4 @@
     - img
     - text: ""
 - separator
-- text: Comptes
+- tabpanel "Comptes"

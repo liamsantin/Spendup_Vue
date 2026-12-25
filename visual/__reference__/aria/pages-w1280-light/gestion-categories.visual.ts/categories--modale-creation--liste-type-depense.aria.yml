@@ -375,7 +375,7 @@
       - img
     - button "tag":
       - img
-  - checkbox "Commun au foyer « Famille Démo »"
+  - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
   - paragraph: "Catégorie du foyer : le même classement pour tous les membres. Éteinte par défaut."
   - separator

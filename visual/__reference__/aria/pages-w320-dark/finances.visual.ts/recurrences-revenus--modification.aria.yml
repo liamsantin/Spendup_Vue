@@ -76,8 +76,10 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Suggestions":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - region "Revenus":
@@ -113,32 +115,33 @@
   - text: Les échéances sont générées par le serveur. Confirmez-les ensuite.
   - button "Fermer"
   - separator
-  - navigation "Modifier le revenu":
-    - button "Récurrence"
-    - button "Classification"
-  - text: Actif
-  - checkbox "Actif" [checked]
-  - text: Compte * Compte
-  - combobox "Compte": Compte courant
-  - text: Nom *
-  - textbox "Nom *": Salaire
-  - text: Type de revenu * Type de revenu
-  - combobox "Type de revenu": Salaire
-  - text: Fréquence * Fréquence
-  - combobox "Fréquence": Mensuelle
-  - text: Jour de paiement
-  - textbox "Jour de paiement":
-    - /placeholder: 1–28
-    - text: "1"
-  - text: Montant prévu *
-  - textbox "Montant prévu *": /\d+/
-  - text: Début *
-  - combobox "Début": /1 janv\. \d+/
-  - button "Vider Début"
-  - img
-  - text: Début Fin Fin
-  - combobox "Fin"
-  - img
+  - tablist "Modifier le revenu":
+    - tab "Récurrence" [selected]
+    - tab "Classification"
+  - tabpanel "Récurrence":
+    - text: Actif
+    - switch "Actif" [checked]
+    - text: Compte * Compte
+    - combobox "Compte": Compte courant
+    - text: Nom *
+    - textbox "Nom *": Salaire
+    - text: Type de revenu * Type de revenu
+    - combobox "Type de revenu": Salaire
+    - text: Fréquence * Fréquence
+    - combobox "Fréquence": Mensuelle
+    - text: Jour de paiement
+    - textbox "Jour de paiement":
+      - /placeholder: 1–28
+      - text: "1"
+    - text: Montant prévu *
+    - textbox "Montant prévu *": /\d+/
+    - text: Début *
+    - combobox "Début": /1 janv\. \d+/
+    - button "Vider Début"
+    - img
+    - text: Début Fin Fin
+    - combobox "Fin"
+    - img
   - separator
   - button "Annuler"
   - button "Enregistrer" [disabled]

@@ -8,4 +8,4 @@
   - tab "Archives" [disabled]:
     - img
     - text: ""
-- text: Comptes
+- tabpanel "Comptes"

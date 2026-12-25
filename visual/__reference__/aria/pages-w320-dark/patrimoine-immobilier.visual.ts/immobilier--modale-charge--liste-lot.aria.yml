@@ -140,8 +140,8 @@
     - text: Lot
     - combobox "Lot" [expanded]: Bien entier
     - text: Fournisseur
-    - button "Fournisseur":
-      - text: Aucun
+    - button "Fournisseur, Aucun":
+      - text: ""
       - img
   - separator
   - button "Annuler"

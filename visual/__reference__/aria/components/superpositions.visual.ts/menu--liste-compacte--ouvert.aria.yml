@@ -16,10 +16,6 @@
     - heading "menu--liste-compacte" [level=2]
     - button "Plus d’actions" [expanded]:
       - img
-      - list:
-        - listitem: Archiver Le compte principal ne peut pas être archivé.
-        - listitem: Restaurer
-        - listitem: Supprimer
     - status "menu--liste-compacte — valeur": "{ \"ouvert\": true, \"evenements\": [ \"update:modelValue:true\" ] }"
   - region "menu--creation-voile":
     - heading "menu--creation-voile" [level=2]
@@ -220,8 +216,12 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- list:
+  - listitem: Archiver Le compte principal ne peut pas être archivé.
+  - listitem: Restaurer
+  - listitem: Supprimer

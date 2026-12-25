@@ -111,6 +111,6 @@
   - button "Plus d’actions":
     - img
   - img /\d+,\d+ %/
-  - text: /Reste \d+\.\d+ CHF Sorties · Mensuel · 1 déc\. \d+ → \d+ déc\. \d+/
+  - text: /En pause Sorties · Mensuel · 1 déc\. \d+ → \d+ déc\. \d+/
 - status
 - alert

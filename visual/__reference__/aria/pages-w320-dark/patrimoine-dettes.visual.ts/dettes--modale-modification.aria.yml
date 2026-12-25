@@ -96,15 +96,15 @@
   - separator
   - region "Hypothèque Lausanne":
     - text: Annulé
-    - checkbox "Annulé"
+    - switch "Annulé"
     - paragraph: Un passif annulé sort du patrimoine net et le reste.
     - text: Nom *
     - textbox "Nom *": Hypothèque Lausanne
     - text: Type * Type
     - combobox "Type": Hypothèque
     - text: Prêteur
-    - button "Prêteur":
-      - text: UBS
+    - button "Prêteur, UBS":
+      - text: ""
       - img
     - paragraph: Banque ou prêteur, parmi vos tiers.
     - text: Montant initial *

@@ -44,6 +44,7 @@
     - heading "menu--action-groupee" [level=2]
     - button "Actions groupées":
       - img
+      - text: ""
       - img
     - status "menu--action-groupee — valeur": "{ \"ouvert\": false, \"evenements\": [ \"update:modelValue:true\", \"update:modelValue:false\" ] }"
   - region "menu--echeance":
@@ -70,19 +71,9 @@
     - status "menu--filtre — valeur": "{ \"ouvert\": false, \"evenements\": [], \"filtre\": \"\" }"
   - region "menu--filtre-panneau-mobile":
     - heading "menu--filtre-panneau-mobile" [level=2]
-    - button "Filtres 2 Filtres Validé Réinitialiser" [expanded]:
+    - button "Filtres 2" [expanded]:
       - img
       - text: ""
-      - paragraph: Filtres
-      - listbox "Filtres":
-        - option "Tous les statuts"
-        - option "Colonnes à associer"
-        - option "En revue"
-        - option "Validé" [selected]:
-          - text: ""
-          - img
-        - option "Annulé"
-      - button "Réinitialiser"
   - region "menu--en-tete-nouveau":
     - heading "menu--en-tete-nouveau" [level=2]
     - button "Nouveau"
@@ -225,8 +216,24 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - navigation "Navigation principale":
+      - button "Accueil"
+      - button "Finances"
+      - button "Ajouter"
+      - button "Planning"
+      - button "Menu"
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- paragraph: Filtres
+- listbox "Filtres":
+  - option "Tous les statuts"
+  - option "Colonnes à associer"
+  - option "En revue"
+  - option "Validé" [selected]:
+    - text: ""
+    - img
+  - option "Annulé"
+- button "Réinitialiser"

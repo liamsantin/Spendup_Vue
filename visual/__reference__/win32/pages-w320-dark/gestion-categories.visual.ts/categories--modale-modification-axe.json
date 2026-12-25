@@ -1,1 +1,7 @@
-[]
+[
+ {
+  "id": "target-size",
+  "impact": "serious",
+  "nodes": 2
+ }
+]

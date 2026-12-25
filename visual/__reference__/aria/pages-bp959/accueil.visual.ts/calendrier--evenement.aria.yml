@@ -1,36 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -136,7 +123,7 @@
       - text: Titre *
       - textbox "Titre *": Week-end au Tessin
       - text: Journée entière
-      - checkbox "Journée entière" [checked] [disabled]
+      - switch "Journée entière" [checked] [disabled]
       - paragraph: Le calendrier et le type (horaire ou journée entière) ne changent plus après la création.
       - text: Début *
       - combobox "Début *": /\d+ déc\. \d+/
@@ -170,7 +157,7 @@
       - paragraph:
         - strong: /\d+\.\d+ CHF/
         - text: /\/ \d+\.\d+ CHF \d+ %/
-      - progressbar
+      - progressbar "Budget"
       - paragraph: /Il reste \d+\.\d+ CHF/
       - heading "Postes" [level=4]
       - list:
@@ -194,7 +181,7 @@
       - heading "Dépenses rattachées" [level=4]
       - list:
         - listitem:
-          - text: /\d+-\d+-\d+ CFF — Lausanne ⇄ Lugano \d+\.\d+ CHF/
+          - text: /5 déc\. \d+ CFF — Lausanne ⇄ Lugano \d+\.\d+ CHF/
           - combobox "Poste de la dépense":
             - option "Hors poste"
             - option "Transport" [selected]
@@ -202,7 +189,7 @@
             - option "Repas"
           - button "Détacher →"
         - listitem:
-          - text: /\d+-\d+-\d+ Hôtel Lago — acompte \d+\.\d+ CHF/
+          - text: /8 déc\. \d+ Hôtel Lago — acompte \d+\.\d+ CHF/
           - combobox "Poste de la dépense":
             - option "Hors poste"
             - option "Transport"
@@ -210,7 +197,7 @@
             - option "Repas"
           - button "Détacher →"
         - listitem:
-          - text: /\d+-\d+-\d+ Librairie Payot — guide du Tessin \d+\.\d+ CHF/
+          - text: /\d+ déc\. \d+ Librairie Payot — guide du Tessin \d+\.\d+ CHF/
           - combobox "Poste de la dépense":
             - option "Hors poste" [selected]
             - option "Transport"

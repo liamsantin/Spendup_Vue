@@ -74,14 +74,12 @@
   - button "Filtres"
   - button "Rechercher" [expanded]:
     - img
-    - img
-    - searchbox "Rechercher…": zzzz
-    - button "Effacer la recherche":
-      - img
   - button "Exporter" [disabled]:
     - img
+    - text: ""
   - button "Suggestions":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - paragraph: Aucune récurrence ne correspond à ces filtres.
@@ -93,3 +91,7 @@
   - button "Menu"
 - status
 - alert
+- img
+- searchbox "Rechercher…": zzzz
+- button "Effacer la recherche":
+  - img

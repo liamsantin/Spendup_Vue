@@ -111,14 +111,13 @@
   - text: N°
   - textbox "N°"
   - text: Pays
-  - combobox:
-    - combobox "Pays"
+  - combobox "Pays"
   - heading "Informations du compte" [level=2]
   - paragraph: Identifiants de connexion. Modifiez-les via l’icône crayon.
   - text: Nom d’utilisateur
-  - button "Nom d’utilisateur": sacha
+  - button "Nom d’utilisateur sacha"
   - text: E-mail
-  - button "E-mail": sacha@demo.spendup.ch
+  - button "E-mail sacha@demo.spendup.ch"
   - text: Mot de passe
   - button "Mot de passe": ••••••••
   - heading "Zone danger" [level=2]
@@ -128,7 +127,7 @@
   - button "Supprimer mon compte"
 - status
 - alert
-- dialog "Sélectionner une date":
+- dialog "Date de naissance":
   - text: Sélectionner une date Entrer une date
   - button "Mois précédent"
   - button "Sélectionner un mois, déc."

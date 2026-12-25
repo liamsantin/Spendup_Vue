@@ -87,12 +87,7 @@
   - searchbox "Rechercher"
   - button "Filtre"
   - button "Période"
-  - button "Montant Montant min. Montant max. Réinitialiser" [expanded]:
-    - text: ""
-    - textbox "Montant min."
-    - text: ""
-    - textbox "Montant max."
-    - button "Réinitialiser" [disabled]
+  - button "Montant" [expanded]
   - button "Trier"
   - button "Repérer les virements internes":
     - img
@@ -321,3 +316,8 @@
   - text: /−\d+\.\d+ CHF/
 - status
 - alert
+- text: Montant min.
+- textbox "Montant min."
+- text: Montant max.
+- textbox "Montant max."
+- button "Réinitialiser" [disabled]

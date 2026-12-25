@@ -78,11 +78,7 @@
     - button "Quitter →"
   - heading "Moyens de paiement" [level=1]
   - button "Type"
-  - button "Filtre 1 Afficher les inactifs Afficher les inactifs Réinitialiser" [expanded]:
-    - text: ""
-    - checkbox "Afficher les inactifs"
-    - text: ""
-    - button "Réinitialiser"
+  - button "Filtre 1" [expanded]
   - img
   - searchbox "Rechercher…"
   - text: 3 moyens de paiement
@@ -153,3 +149,6 @@
               - img
 - status
 - alert
+- switch "Afficher les inactifs"
+- text: Afficher les inactifs
+- button "Réinitialiser"

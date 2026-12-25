@@ -1,55 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
-      - button "Finances" [expanded]
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
-      - list:
-        - listitem:
-          - link "Mon mois":
-            - /url: /app/finances/mois
-        - listitem:
-          - link "Transactions":
-            - /url: /app/finances/transactions
-        - listitem:
-          - link "Comptes":
-            - /url: /app/finances/comptes
-        - listitem:
-          - link "Moyens de paiement":
-            - /url: /app/finances/moyens-de-paiement
-        - listitem:
-          - link "Banques":
-            - /url: /app/finances/banques
-        - listitem:
-          - link "Import":
-            - /url: /app/finances/imports
+      - button "Finances"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -88,65 +56,28 @@
   - button "Ajouter":
     - img
     - text: ""
-  - region "Moyens de paiement":
-    - table "Moyens de paiement":
-      - caption: Moyens de paiement
-      - rowgroup:
-        - row "Libellé Type Compte Numéro Expiration Statut Actions":
-          - columnheader "Libellé":
-            - button "Libellé"
-          - columnheader "Type":
-            - button "Type"
-          - columnheader "Compte":
-            - button "Compte"
-          - columnheader "Numéro"
-          - columnheader "Expiration":
-            - button "Expiration"
-          - columnheader "Statut"
-          - columnheader "Actions"
-      - rowgroup:
-        - row /Carte UBS Carte Compte courant •••• \d+ \d+ sept\. \d+ Actif Modifier Supprimer/:
-          - cell "Carte UBS":
-            - img
-            - text: ""
-          - cell "Carte"
-          - cell "Compte courant"
-          - cell /•••• \d+/
-          - cell /\d+ sept\. \d+/
-          - cell "Actif"
-          - cell "Modifier Supprimer":
-            - button "Modifier":
-              - img
-            - button "Supprimer":
-              - img
-        - row "Prélèvement loyer Régie du Lac Prélèvement Compte courant — — Actif Modifier Supprimer":
-          - cell "Prélèvement loyer Régie du Lac":
-            - img
-            - text: ""
-          - cell "Prélèvement"
-          - cell "Compte courant"
-          - cell "—"
-          - cell "—"
-          - cell "Actif"
-          - cell "Modifier Supprimer":
-            - button "Modifier":
-              - img
-            - button "Supprimer":
-              - img
-        - row "TWINT TWINT Compte courant — — Actif Modifier Supprimer":
-          - cell "TWINT":
-            - img
-            - text: ""
-          - cell "TWINT"
-          - cell "Compte courant"
-          - cell "—"
-          - cell "—"
-          - cell "Actif"
-          - cell "Modifier Supprimer":
-            - button "Modifier":
-              - img
-            - button "Supprimer":
-              - img
+  - img
+  - paragraph: Carte UBS
+  - paragraph: /Carte · Compte courant · •••• \d+ · Exp\. \d+ sept\. \d+/
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - img
+  - paragraph: Prélèvement loyer
+  - paragraph: Prélèvement · Compte courant
+  - paragraph: Régie du Lac
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
+  - img
+  - paragraph: TWINT
+  - paragraph: TWINT · Compte courant
+  - button "Modifier":
+    - img
+  - button "Supprimer":
+    - img
 - status
 - alert
 - dialog "Modifier le moyen de paiement":
@@ -154,28 +85,29 @@
   - text: Les numéros de carte complets ne sont jamais demandés.
   - button "Fermer"
   - separator
-  - navigation "Modifier le moyen de paiement":
-    - button "Détails"
-    - button "Alias 1"
-  - heading "Reconnaissance à l’import" [level=2]
-  - img /Recherchés dans la colonne Moyen de paiement, sinon dans le libellé\. Casse, accents et ponctuation ignorés \(« VISA-\d+ » = « visa \d+ »\)\./
-  - paragraph: Textes qui désignent ce moyen dans vos relevés.
-  - list:
-    - listitem:
-      - text: /UBS VISA \d+ Exact/
-      - checkbox "Actif" [checked]
-      - button "Modifier":
-        - img
-      - button "Supprimer":
-        - img
-  - textbox "Modifier l’alias":
-    - /placeholder: ex. COOP-4521, twint
-    - text: /UBS VISA \d+/
-  - text: Modifier l’alias Correspondance
-  - combobox "Correspondance": Exact
-  - button "Options avancées →"
-  - button "Annuler"
-  - button "Mettre à jour"
-  - paragraph: S’applique aux prochains imports, pas aux transactions existantes.
+  - tablist "Modifier le moyen de paiement":
+    - tab "Détails"
+    - tab "Alias 1" [selected]
+  - tabpanel "Alias 1":
+    - heading "Reconnaissance à l’import" [level=2]
+    - img /Recherchés dans la colonne Moyen de paiement, sinon dans le libellé\. Casse, accents et ponctuation ignorés \(« VISA-\d+ » = « visa \d+ »\)\./
+    - paragraph: Textes qui désignent ce moyen dans vos relevés.
+    - list:
+      - listitem:
+        - text: /UBS VISA \d+ Exact/
+        - switch "Actif" [checked]
+        - button "Modifier":
+          - img
+        - button "Supprimer":
+          - img
+    - textbox "Modifier l’alias":
+      - /placeholder: ex. COOP-4521, twint
+      - text: /UBS VISA \d+/
+    - text: Modifier l’alias Correspondance
+    - combobox "Correspondance": Exact
+    - button "Options avancées →"
+    - button "Annuler"
+    - button "Mettre à jour"
+    - paragraph: S’applique aux prochains imports, pas aux transactions existantes.
   - separator
   - button "Fermer"

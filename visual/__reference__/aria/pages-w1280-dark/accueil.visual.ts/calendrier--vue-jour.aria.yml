@@ -74,6 +74,8 @@
     - text: ""
   - button "Réglages du calendrier"
   - button "Nouvel événement"
-  - region /Mardi, \d+ décembre \d+/: /mar\. \d+ Journée/
+  - region /Mardi, \d+ décembre \d+/:
+    - text: /mar\. \d+ Journée/
+    - group /Mardi, \d+ décembre \d+/
 - status
 - alert

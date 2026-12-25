@@ -71,8 +71,10 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter une banque":
     - img
+    - text: ""
   - paragraph:
     - button "PostFinance"
   - paragraph: PostFinance AG
@@ -114,19 +116,20 @@
   - text: Choisissez l’établissement, puis complétez les coordonnées si besoin.
   - button "Fermer"
   - separator
-  - navigation "Nouvelle banque":
-    - button "Détails"
-    - button "Banque"
-    - button "Alias"
-  - paragraph: Choisissez l’établissement dans le référentiel SIX, ou saisissez une banque hors référentiel. Le rôle « Banque » est ajouté automatiquement.
-  - text: BIC
-  - textbox "BIC":
-    - /placeholder: UBSWCHZH80A
-  - text: IID (clearing)
-  - textbox "IID (clearing)":
-    - /placeholder: "00230"
-  - text: "Néobanque ou banque étrangère : saisissez son BIC et/ou son IID."
-  - button "Choisir dans le référentiel"
+  - tablist "Nouvelle banque":
+    - tab "Détails"
+    - tab "Banque" [selected]
+    - tab "Alias"
+  - tabpanel "Banque":
+    - paragraph: Choisissez l’établissement dans le référentiel SIX, ou saisissez une banque hors référentiel. Le rôle « Banque » est ajouté automatiquement.
+    - text: BIC
+    - textbox "BIC":
+      - /placeholder: UBSWCHZH80A
+    - text: IID (clearing)
+    - textbox "IID (clearing)":
+      - /placeholder: "00230"
+    - text: "Néobanque ou banque étrangère : saisissez son BIC et/ou son IID."
+    - button "Choisir dans le référentiel"
   - separator
   - button "Annuler"
   - button "Enregistrer"

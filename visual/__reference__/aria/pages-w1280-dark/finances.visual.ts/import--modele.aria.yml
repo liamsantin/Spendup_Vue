@@ -278,8 +278,8 @@
   - separator
   - textbox "Nom": Compte courant · releve-exemple
   - text: Nom
-  - button "Banque":
-    - text: Aucune
+  - button "Banque, Aucune":
+    - text: ""
     - img
   - text: "Optionnel : une de vos banques. Le modèle sera proposé en premier pour ses comptes."
   - separator

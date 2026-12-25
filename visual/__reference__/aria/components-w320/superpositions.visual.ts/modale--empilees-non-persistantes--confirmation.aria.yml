@@ -44,6 +44,7 @@
     - heading "menu--action-groupee" [level=2]
     - button "Actions groupées":
       - img
+      - text: ""
       - img
     - status "menu--action-groupee — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
   - region "menu--echeance":
@@ -226,9 +227,6 @@
     - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Photo de profil":
   - heading "Photo de profil" [level=2]
   - button "Fermer"
@@ -239,7 +237,6 @@
     - img
   - separator
   - button "Supprimer"
-- tooltip
 - dialog "Supprimer l’actif ?":
   - heading "Supprimer l’actif ?" [level=2]
   - paragraph: « Volkswagen Golf » et son historique ne seront plus visibles. Pour le garder hors du patrimoine, marquez-le plutôt comme cédé.

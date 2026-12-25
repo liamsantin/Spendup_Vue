@@ -56,12 +56,6 @@
     - button "Compte" [expanded]:
       - text: Compte épargne
       - img
-      - listbox "Compte":
-        - option "Compte courant"
-        - option "Compte épargne" [selected]
-        - option "Pilier 3a"
-        - option "Carte de crédit"
-        - option "Espèces"
     - status "menu--liste-choix — valeur": "{ \"ouvert\": true, \"evenements\": [ \"update:modelValue:true\" ], \"choix\": \"epargne\" }"
   - region "menu--liste-choix-desactivee":
     - heading "menu--liste-choix-desactivee" [level=2]
@@ -222,8 +216,14 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- listbox "Compte":
+  - option "Compte courant"
+  - option "Compte épargne" [selected]
+  - option "Pilier 3a"
+  - option "Carte de crédit"
+  - option "Espèces"

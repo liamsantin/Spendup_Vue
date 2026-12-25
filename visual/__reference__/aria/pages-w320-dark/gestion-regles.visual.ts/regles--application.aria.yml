@@ -72,8 +72,10 @@
     - img
   - button "Appliquer":
     - img
+    - text: ""
   - button "Ajouter":
     - img
+    - text: ""
   - paragraph:
     - button "Loyer"
     - text: Désactivée

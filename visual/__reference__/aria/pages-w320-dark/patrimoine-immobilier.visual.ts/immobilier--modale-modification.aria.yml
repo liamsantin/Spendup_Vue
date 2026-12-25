@@ -106,76 +106,77 @@
   - text: Valeur estimée, acquisition et détails selon le type.
   - button "Fermer"
   - separator
-  - navigation "Appartement Lausanne":
-    - button "Détails"
-    - button "Valorisations"
-  - text: Nom *
-  - textbox "Nom *": Appartement Lausanne
-  - text: Type * Type
-  - combobox "Type" [disabled]: Immobilier
-  - paragraph: Le type d’un actif ne peut pas être modifié.
-  - text: Valeur estimée
-  - textbox "Valeur estimée": /\d+/
-  - text: CHF
-  - paragraph: Une valorisation datée d’aujourd’hui est enregistrée avec cette valeur.
-  - text: Devise Devise
-  - combobox "Devise" [disabled]: CHF
-  - paragraph: La devise d’un actif ne peut pas être modifiée.
-  - paragraph: Immobilier
-  - text: Type de bien * Type de bien
-  - combobox "Type de bien": Appartement
-  - text: Adresse
-  - textbox "Adresse": /Avenue de Cour \d+/
-  - text: Complément d’adresse
-  - textbox "Complément d’adresse"
-  - text: NPA
-  - textbox "NPA": /\d+/
-  - text: Localité
-  - textbox "Localité": Lausanne
-  - text: Pays
-  - textbox "Pays": CH
-  - paragraph: Code pays à 2 lettres (ex. CH).
-  - text: Surface habitable (m²)
-  - textbox "Surface habitable (m²)": /\d+/
-  - text: m² Surface du terrain (m²)
-  - textbox "Surface du terrain (m²)"
-  - text: m² Pièces
-  - textbox "Pièces": "3.5"
-  - text: Chambres
-  - spinbutton "Chambres": "2"
-  - text: Salles d’eau
-  - spinbutton "Salles d’eau": "1"
-  - text: Étage
-  - spinbutton "Étage": "3"
-  - text: Année de construction
-  - spinbutton "Année de construction": /\d+/
-  - text: Année de rénovation
-  - spinbutton "Année de rénovation": /\d+/
-  - text: Ascenseur
-  - checkbox "Ascenseur" [checked]
-  - text: Balcon
-  - checkbox "Balcon" [checked]
-  - text: Cave
-  - checkbox "Cave" [checked]
-  - text: Garage
-  - checkbox "Garage"
-  - text: Valeur fiscale
-  - spinbutton "Valeur fiscale": /\d+/
-  - text: CHF
-  - paragraph: Information seulement, jamais comptée dans le patrimoine.
-  - text: Date d’acquisition
-  - combobox "Date d’acquisition": /\d+ avr\. \d+/
-  - button "Vider Date d’acquisition"
-  - img
-  - text: Date d’acquisition Prix d’acquisition
-  - spinbutton "Prix d’acquisition": /\d+/
-  - text: CHF Description
-  - textbox "Description"
-  - text: Notes
-  - textbox "Notes"
-  - text: Cédé ou vendu
-  - checkbox "Cédé ou vendu"
-  - paragraph: Un actif cédé reste dans la liste « Cédés » mais sort du patrimoine net.
+  - tablist "Appartement Lausanne":
+    - tab "Détails" [selected]
+    - tab "Valorisations"
+  - tabpanel "Détails":
+    - text: Nom *
+    - textbox "Nom *": Appartement Lausanne
+    - text: Type * Type
+    - combobox "Type" [disabled]: Immobilier
+    - paragraph: Le type d’un actif ne peut pas être modifié.
+    - text: Valeur estimée
+    - textbox "Valeur estimée": /\d+/
+    - text: CHF
+    - paragraph: Une valorisation datée d’aujourd’hui est enregistrée avec cette valeur.
+    - text: Devise Devise
+    - combobox "Devise" [disabled]: CHF
+    - paragraph: La devise d’un actif ne peut pas être modifiée.
+    - paragraph: Immobilier
+    - text: Type de bien * Type de bien
+    - combobox "Type de bien": Appartement
+    - text: Adresse
+    - textbox "Adresse": /Avenue de Cour \d+/
+    - text: Complément d’adresse
+    - textbox "Complément d’adresse"
+    - text: NPA
+    - textbox "NPA": /\d+/
+    - text: Localité
+    - textbox "Localité": Lausanne
+    - text: Pays
+    - textbox "Pays": CH
+    - paragraph: Code pays à 2 lettres (ex. CH).
+    - text: Surface habitable (m²)
+    - textbox "Surface habitable (m²)": /\d+/
+    - text: m² Surface du terrain (m²)
+    - textbox "Surface du terrain (m²)"
+    - text: m² Pièces
+    - textbox "Pièces": "3.5"
+    - text: Chambres
+    - spinbutton "Chambres": "2"
+    - text: Salles d’eau
+    - spinbutton "Salles d’eau": "1"
+    - text: Étage
+    - spinbutton "Étage": "3"
+    - text: Année de construction
+    - spinbutton "Année de construction": /\d+/
+    - text: Année de rénovation
+    - spinbutton "Année de rénovation": /\d+/
+    - text: Ascenseur
+    - switch "Ascenseur" [checked]
+    - text: Balcon
+    - switch "Balcon" [checked]
+    - text: Cave
+    - switch "Cave" [checked]
+    - text: Garage
+    - switch "Garage"
+    - text: Valeur fiscale
+    - spinbutton "Valeur fiscale": /\d+/
+    - text: CHF
+    - paragraph: Information seulement, jamais comptée dans le patrimoine.
+    - text: Date d’acquisition
+    - combobox "Date d’acquisition": /\d+ avr\. \d+/
+    - button "Vider Date d’acquisition"
+    - img
+    - text: Date d’acquisition Prix d’acquisition
+    - spinbutton "Prix d’acquisition": /\d+/
+    - text: CHF Description
+    - textbox "Description"
+    - text: Notes
+    - textbox "Notes"
+    - text: Cédé ou vendu
+    - switch "Cédé ou vendu"
+    - paragraph: Un actif cédé reste dans la liste « Cédés » mais sort du patrimoine net.
   - separator
   - button "Annuler"
   - button "Enregistrer" [disabled]

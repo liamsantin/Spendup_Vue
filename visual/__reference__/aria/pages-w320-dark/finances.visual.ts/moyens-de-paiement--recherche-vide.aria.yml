@@ -71,14 +71,12 @@
   - button "Filtre"
   - button "Rechercher" [expanded]:
     - img
-    - img
-    - searchbox "Rechercher…": zzzz
-    - button "Effacer la recherche":
-      - img
   - button "Exporter" [disabled]:
     - img
+    - text: ""
   - button "Ajouter":
     - img
+    - text: ""
   - paragraph: Aucun moyen de paiement ne correspond à ces filtres.
 - navigation "Navigation principale":
   - button "Accueil"
@@ -88,3 +86,7 @@
   - button "Menu"
 - status
 - alert
+- img
+- searchbox "Rechercher…": zzzz
+- button "Effacer la recherche":
+  - img

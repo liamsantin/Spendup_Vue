@@ -114,7 +114,7 @@
   - text: Valeur estimée, acquisition et détails selon le type.
   - button "Fermer"
   - separator
-  - checkbox "Commun au foyer « Famille Démo »"
+  - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
   - paragraph: Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.
   - text: Nom *
@@ -140,7 +140,7 @@
   - text: Lieu de conservation
   - textbox "Lieu de conservation"
   - text: Assuré
-  - checkbox "Assuré"
+  - switch "Assuré"
   - text: Date d’acquisition Date d’acquisition
   - combobox "Date d’acquisition"
   - img

@@ -1,55 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
-      - button "Référentiels" [expanded]
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
-      - list:
-        - listitem:
-          - link "Catégories":
-            - /url: /app/gestion/categories
-        - listitem:
-          - link "Tiers":
-            - /url: /app/gestion/tiers
-        - listitem:
-          - link "Tags":
-            - /url: /app/gestion/tags
-        - listitem:
-          - link "Règles":
-            - /url: /app/gestion/regles
-        - listitem:
-          - link "Fichiers":
-            - /url: /app/gestion/files
-        - listitem:
-          - link "Contrats":
-            - /url: /app/gestion/contrats
+      - button "Référentiels"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -139,8 +107,9 @@
   - button "Fermer"
   - separator
   - text: Nom
-  - textbox "Nom":
+  - textbox "Nom" [invalid]:
     - /placeholder: Nom du fichier
+  - alert: Le nom du fichier est obligatoire.
   - text: Date du document
   - combobox "Date du document"
   - img
@@ -149,4 +118,4 @@
     - /placeholder: Notes, contexte, référence…
   - separator
   - button "Annuler"
-  - button "Enregistrer" [disabled]
+  - button "Enregistrer"

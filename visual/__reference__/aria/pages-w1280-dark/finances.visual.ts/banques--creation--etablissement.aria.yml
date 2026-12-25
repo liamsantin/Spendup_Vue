@@ -152,28 +152,29 @@
   - text: Choisissez l’établissement, puis complétez les coordonnées si besoin.
   - button "Fermer"
   - separator
-  - navigation "Nouvelle banque":
-    - button "Détails"
-    - button "Banque"
-    - button "Alias"
-  - paragraph: Choisissez l’établissement dans le référentiel SIX, ou saisissez une banque hors référentiel. Le rôle « Banque » est ajouté automatiquement.
-  - text: Établissement
-  - button "Établissement" [expanded]:
-    - text: Choisir une banque
-    - img
-    - img
-    - searchbox "Nom, BIC ou numéro de clearing…"
-    - group "Pays":
-      - button "Suisse" [pressed]
-      - button "Liechtenstein"
-    - listbox "Établissement":
-      - text: Toutes les banques
-      - option "UBS Switzerland AG UBSWCHZH80A · Zürich"
-      - option "PostFinance AG POFICHBEXXX · Bern"
-      - option "Banque Raiffeisen RAIFCH22XXX · St. Gallen"
-      - option "Banque Cantonale Vaudoise BCVLCH2LXXX · Lausanne"
-  - text: Votre banque n’est pas dans la liste ?
-  - button "Banque hors référentiel"
+  - tablist "Nouvelle banque":
+    - tab "Détails"
+    - tab "Banque" [selected]
+    - tab "Alias"
+  - tabpanel "Banque":
+    - paragraph: Choisissez l’établissement dans le référentiel SIX, ou saisissez une banque hors référentiel. Le rôle « Banque » est ajouté automatiquement.
+    - text: Établissement
+    - button "Établissement, Choisir une banque" [expanded]:
+      - text: ""
+      - img
+    - text: Votre banque n’est pas dans la liste ?
+    - button "Banque hors référentiel"
   - separator
   - button "Annuler"
   - button "Enregistrer"
+- img
+- searchbox "Nom, BIC ou numéro de clearing…"
+- group "Pays":
+  - button "Suisse" [pressed]
+  - button "Liechtenstein"
+- listbox "Établissement":
+  - text: Toutes les banques
+  - option "UBS Switzerland AG UBSWCHZH80A · Zürich"
+  - option "PostFinance AG POFICHBEXXX · Bern"
+  - option "Banque Raiffeisen RAIFCH22XXX · St. Gallen"
+  - option "Banque Cantonale Vaudoise BCVLCH2LXXX · Lausanne"

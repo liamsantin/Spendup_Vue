@@ -79,6 +79,7 @@
   - button "Rôle · Tous"
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - paragraph:
@@ -184,31 +185,32 @@
   - text: La nature détermine le volet de détails. Les rôles sont libres et cumulables.
   - button "Fermer"
   - separator
-  - navigation "Modifier le tiers":
-    - button "Détails"
-    - button "Banque"
-    - button "Alias 1"
-  - heading "Reconnaissance à l’import" [level=2]
-  - img /Recherchés dans la colonne Tiers, sinon dans le libellé\. Casse, accents et ponctuation ignorés \(« COOP-\d+ » = « coop \d+ »\)\./
-  - paragraph: Textes qui désignent ce tiers dans vos relevés.
-  - list:
-    - listitem:
-      - text: SWISSCOM (SCHWEIZ) AG Exact
-      - checkbox "Actif" [checked]
-      - button "Modifier":
-        - img
-      - button "Supprimer":
-        - img
-  - text: Nouvel alias
-  - textbox "Nouvel alias":
-    - /placeholder: ex. COOP-4521, twint
-  - text: Correspondance
-  - combobox "Correspondance": Exact
-  - button "Options avancées →"
-  - button "Ajouter" [disabled]:
-    - img
-    - text: ""
-  - paragraph: S’applique aux prochains imports, pas aux transactions existantes.
+  - tablist "Modifier le tiers":
+    - tab "Détails"
+    - tab "Banque"
+    - tab "Alias 1" [selected]
+  - tabpanel "Alias 1":
+    - heading "Reconnaissance à l’import" [level=2]
+    - img /Recherchés dans la colonne Tiers, sinon dans le libellé\. Casse, accents et ponctuation ignorés \(« COOP-\d+ » = « coop \d+ »\)\./
+    - paragraph: Textes qui désignent ce tiers dans vos relevés.
+    - list:
+      - listitem:
+        - text: SWISSCOM (SCHWEIZ) AG Exact
+        - switch "Actif" [checked]
+        - button "Modifier":
+          - img
+        - button "Supprimer":
+          - img
+    - text: Nouvel alias
+    - textbox "Nouvel alias":
+      - /placeholder: ex. COOP-4521, twint
+    - text: Correspondance
+    - combobox "Correspondance": Exact
+    - button "Options avancées →"
+    - button "Ajouter" [disabled]:
+      - img
+      - text: ""
+    - paragraph: S’applique aux prochains imports, pas aux transactions existantes.
   - separator
   - button "Fermer"
 - dialog "Supprimer cet alias ?":

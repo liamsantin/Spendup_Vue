@@ -290,26 +290,6 @@
   - textbox "RRGGBB"
   - button "Couleur" [expanded]:
     - img
-    - dialog "Couleur":
-      - banner:
-        - text: Couleur
-        - button "Fermer":
-          - img
-      - slider "Teinte"
-      - text: "#"
-      - textbox "Code hexadécimal":
-        - /placeholder: RRGGBB
-      - button "Aucune couleur"
-      - button "#4F46E5"
-      - button "#0EA5E9"
-      - button "#10B981"
-      - button "#F59E0B"
-      - button "#EF4444"
-      - button "#8B5CF6"
-      - button /#[\d,.]+[bkmBKM]+/
-      - button "#2A9D8F"
-      - contentinfo:
-        - button "Terminé"
   - text: Icône
   - group:
     - button "Aucune icône" [pressed]: —
@@ -395,9 +375,29 @@
       - img
     - button "tag":
       - img
-  - checkbox "Commun au foyer « Famille Démo »"
+  - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
   - paragraph: "Catégorie du foyer : le même classement pour tous les membres. Éteinte par défaut."
   - separator
   - button "Annuler"
   - button "Enregistrer"
+- dialog "Couleur":
+  - banner:
+    - text: Couleur
+    - button "Fermer":
+      - img
+  - slider "Teinte"
+  - text: "#"
+  - textbox "Code hexadécimal":
+    - /placeholder: RRGGBB
+  - button "Aucune couleur"
+  - button "#4F46E5"
+  - button "#0EA5E9"
+  - button "#10B981"
+  - button "#F59E0B"
+  - button "#EF4444"
+  - button "#8B5CF6"
+  - button /#[\d,.]+[bkmBKM]+/
+  - button "#2A9D8F"
+  - contentinfo:
+    - button "Terminé"

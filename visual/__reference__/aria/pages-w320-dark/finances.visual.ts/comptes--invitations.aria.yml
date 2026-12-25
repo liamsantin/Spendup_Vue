@@ -67,13 +67,14 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Comptes" [level=1]
-  - navigation "Comptes":
-    - button "Comptes"
-    - button "Invitations"
+  - tablist "Comptes":
+    - tab "Comptes"
+    - tab "Invitations" [selected]
   - paragraph: 4 comptes · 1 banque
-  - heading "Invitations reçues" [level=2]
-  - paragraph: Acceptez ou refusez les partages de comptes.
-  - text: Aucune invitation en attente.
+  - tabpanel "Invitations":
+    - heading "Invitations reçues" [level=2]
+    - paragraph: Acceptez ou refusez les partages de comptes.
+    - text: Aucune invitation en attente.
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"

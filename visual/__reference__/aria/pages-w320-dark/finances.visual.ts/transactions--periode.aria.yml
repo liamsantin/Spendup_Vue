@@ -76,14 +76,7 @@
   - img
   - searchbox "Rechercher"
   - button "Filtre"
-  - button "Période Du Au Réinitialiser" [expanded]:
-    - text: ""
-    - combobox "Du"
-    - img
-    - text: ""
-    - combobox "Au"
-    - img
-    - button "Réinitialiser" [disabled]
+  - button "Période" [expanded]
   - button "Montant"
   - button "Trier"
   - button "Repérer les virements internes":
@@ -247,3 +240,10 @@
   - button "Menu"
 - status
 - alert
+- text: Du
+- combobox "Du"
+- img
+- text: Au
+- combobox "Au"
+- img
+- button "Réinitialiser" [disabled]

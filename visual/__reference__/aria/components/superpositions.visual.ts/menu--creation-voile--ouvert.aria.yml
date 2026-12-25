@@ -23,22 +23,6 @@
       - img
       - text: ""
       - img
-      - list:
-        - listitem:
-          - img
-          - text: Une personne Particulier, contact, médecin
-        - listitem:
-          - img
-          - text: Une entreprise Commerçant, banque, employeur
-        - listitem:
-          - img
-          - text: Une organisation Association, fondation, club
-        - listitem:
-          - img
-          - text: Une administration Commune, impôts, caisse
-        - listitem:
-          - img
-          - text: Un tiers non précisé Le type n’est pas encore clair
     - status "menu--creation-voile — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
   - region "menu--creation-voile-compact":
     - heading "menu--creation-voile-compact" [level=2]
@@ -232,8 +216,24 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- list:
+  - listitem:
+    - img
+    - text: Une personne Particulier, contact, médecin
+  - listitem:
+    - img
+    - text: Une entreprise Commerçant, banque, employeur
+  - listitem:
+    - img
+    - text: Une organisation Association, fondation, club
+  - listitem:
+    - img
+    - text: Une administration Commune, impôts, caisse
+  - listitem:
+    - img
+    - text: Un tiers non précisé Le type n’est pas encore clair

@@ -115,8 +115,8 @@
     - text: Type * Type
     - combobox "Type": Bail
     - text: Fournisseur
-    - button "Fournisseur":
-      - text: Régie du Lac
+    - button "Fournisseur, Régie du Lac":
+      - text: ""
       - img
     - text: N° de contrat ou de police
     - textbox "N° de contrat ou de police": /BAIL-\d+-\d+/
@@ -129,7 +129,7 @@
     - img
     - paragraph: Vide pour un contrat à durée indéterminée (bail, abonnement résiliable chaque mois).
     - text: Reconduction tacite
-    - checkbox "Reconduction tacite"
+    - switch "Reconduction tacite"
     - text: Préavis
     - spinbutton "Préavis": "3"
     - text: Unité du préavis
@@ -138,15 +138,12 @@
     - text: Résiliable Résiliable
     - combobox "Résiliable": Pour la fin d’un mois
     - paragraph: "/Dernier jour pour résilier : \\d+ déc\\. \\d+ \\(dans \\d+ jours\\), pour une fin le \\d+ mars \\d+\\./"
-    - text: Charges liées
-    - combobox:
-      - text: /Loyer · 1’\d+\.\d+ CHF/
-      - button "Fermer"
-      - combobox "Charges liées": /Loyer · 1’\d+\.\d+ CHF/
+    - text: /Charges liées Loyer · 1’\d+\.\d+ CHF/
+    - button "Fermer"
+    - combobox "Charges liées": /Loyer · 1’\d+\.\d+ CHF/
     - paragraph: L’argent du contrat reste dans ses charges récurrentes. Une charge n’a qu’un contrat.
     - text: Revenus liés
-    - combobox:
-      - combobox "Revenus liés"
+    - combobox "Revenus liés"
     - paragraph: Par exemple la part d’un colocataire, une sous-location ou la rétribution d’une installation solaire. Un revenu n’a qu’un contrat.
     - text: Rappel
     - spinbutton "Rappel"

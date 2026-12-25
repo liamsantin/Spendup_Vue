@@ -221,7 +221,7 @@
   - button "Menu"
 - status
 - alert
-- listbox:
+- listbox "Canton":
   - option "Confédération seulement" [selected]
   - option "Tous les cantons du catalogue"
   - option "Jura (JU)"

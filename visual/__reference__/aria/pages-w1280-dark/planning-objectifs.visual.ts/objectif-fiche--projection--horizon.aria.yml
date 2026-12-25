@@ -108,7 +108,7 @@
   - paragraph: "Hypothèse : sans frais, impôts ni inflation, versements en fin de mois. Ce n’est ni une prévision ni un conseil en placement."
 - status
 - alert
-- listbox:
+- listbox "Horizon":
   - option "1 an"
   - option "3 ans"
   - option "5 ans"

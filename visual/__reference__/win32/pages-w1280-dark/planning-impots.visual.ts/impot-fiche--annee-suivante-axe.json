@@ -1,12 +1,1 @@
-[
- {
-  "id": "aria-tooltip-name",
-  "impact": "serious",
-  "nodes": 39
- },
- {
-  "id": "color-contrast",
-  "impact": "serious",
-  "nodes": 1
- }
-]
+[]

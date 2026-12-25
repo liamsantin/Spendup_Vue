@@ -65,18 +65,9 @@
     - status "menu--liste-choix-desactivee — valeur": "{ \"ouvert\": false, \"evenements\": [] }"
   - region "menu--filtre":
     - heading "menu--filtre" [level=2]
-    - button "Statut Tous les statuts Réinitialiser" [expanded]:
+    - button "Statut" [expanded]:
       - img
       - text: ""
-      - listbox "Statut":
-        - option "Tous les statuts" [selected]:
-          - text: ""
-          - img
-        - option "Colonnes à associer"
-        - option "En revue"
-        - option "Validé"
-        - option "Annulé"
-      - button "Réinitialiser" [disabled]
     - status "menu--filtre — valeur": "{ \"ouvert\": false, \"evenements\": [], \"filtre\": \"\" }"
   - region "menu--filtre-panneau-mobile":
     - heading "menu--filtre-panneau-mobile" [level=2]
@@ -225,8 +216,17 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- listbox "Statut":
+  - option "Tous les statuts" [selected]:
+    - text: ""
+    - img
+  - option "Colonnes à associer"
+  - option "En revue"
+  - option "Validé"
+  - option "Annulé"
+- button "Réinitialiser" [disabled]

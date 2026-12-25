@@ -79,6 +79,7 @@
   - button "Rôle · Tous"
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - paragraph:
@@ -184,41 +185,42 @@
   - text: Le type est déjà choisi. Vous pourrez ajouter des rôles ensuite, depuis la fiche.
   - button "Fermer"
   - separator
-  - navigation "Nouvelle organisation":
-    - button "Détails"
-    - button "Alias"
-  - heading "Identité" [level=2]
-  - text: Nom
-  - textbox "Nom":
-    - /placeholder: Ex. Croix-Rouge
-  - text: Nature Organisation
-  - button "Changer"
-  - heading "Détails de l’organisation" [level=2]
-  - text: Nom officiel
-  - textbox "Nom officiel"
-  - text: Type d’organisation
-  - textbox "Type d’organisation":
-    - /placeholder: Association, fondation, club…
-  - text: Dons
-  - checkbox "Cet organisme reçoit des dons déductibles"
-  - text: Cet organisme reçoit des dons déductibles
-  - paragraph: /Vos paiements à cet organisme sont proposés comme dons, et un reçu est attendu dès \d+ CHF par an\./
-  - heading "Contact" [level=2]
-  - text: E-mail
-  - textbox "E-mail":
-    - /placeholder: contact@exemple.ch
-  - text: Téléphone
-  - textbox "Téléphone":
-    - /placeholder: +41 58 570 00 00
-  - text: Site web
-  - textbox "Site web":
-    - /placeholder: exemple.ch
-  - text: IBAN
-  - textbox "IBAN":
-    - /placeholder: CH44 3199 9123 0008 8901 2
-  - text: Notes
-  - textbox "Notes":
-    - /placeholder: Informations utiles, horaires, référence client…
+  - tablist "Nouvelle organisation":
+    - tab "Détails" [selected]
+    - tab "Alias"
+  - tabpanel "Détails":
+    - heading "Identité" [level=2]
+    - text: Nom
+    - textbox "Nom":
+      - /placeholder: Ex. Croix-Rouge
+    - text: Nature Organisation
+    - button "Changer"
+    - heading "Détails de l’organisation" [level=2]
+    - text: Nom officiel
+    - textbox "Nom officiel"
+    - text: Type d’organisation
+    - textbox "Type d’organisation":
+      - /placeholder: Association, fondation, club…
+    - text: Dons
+    - checkbox "Cet organisme reçoit des dons déductibles"
+    - text: Cet organisme reçoit des dons déductibles
+    - paragraph: /Vos paiements à cet organisme sont proposés comme dons, et un reçu est attendu dès \d+ CHF par an\./
+    - heading "Contact" [level=2]
+    - text: E-mail
+    - textbox "E-mail":
+      - /placeholder: contact@exemple.ch
+    - text: Téléphone
+    - textbox "Téléphone":
+      - /placeholder: +41 58 570 00 00
+    - text: Site web
+    - textbox "Site web":
+      - /placeholder: exemple.ch
+    - text: IBAN
+    - textbox "IBAN":
+      - /placeholder: CH44 3199 9123 0008 8901 2
+    - text: Notes
+    - textbox "Notes":
+      - /placeholder: Informations utiles, horaires, référence client…
   - separator
   - button "Annuler"
   - button "Enregistrer"

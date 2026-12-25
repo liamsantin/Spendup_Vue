@@ -78,7 +78,7 @@
   - button "Menu"
 - status
 - alert
-- listbox:
+- listbox "Reprendre une dette":
   - option "Saisie libre" [selected]
   - option "Hypothèque Lausanne"
   - option "Leasing Golf"

@@ -101,7 +101,7 @@
   - separator
   - region "Vacances d’été":
     - text: Abandonner
-    - checkbox "Abandonner"
+    - switch "Abandonner"
     - paragraph: Un objectif abandonné le reste, même si le montant couvre la cible. Pas de notification.
     - text: Nom *
     - textbox "Nom *": Vacances d’été

@@ -91,13 +91,7 @@
   - region "menu--en-tete-raccourcis":
     - heading "menu--en-tete-raccourcis" [level=2]
     - navigation "Raccourcis":
-      - button "Gestion" [expanded]:
-        - paragraph: Gestion
-        - link "Tiers":
-          - /url: /demo/gestion/tiers
-        - link "Fichiers":
-          - /url: /demo/gestion/files
-        - text: Intégrations Bientôt
+      - button "Gestion" [expanded]
   - region "menu--largeur-libre-fin":
     - heading "menu--largeur-libre-fin" [level=2]
     - 'button "Couleur : bleu"':
@@ -222,8 +216,14 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- paragraph: Gestion
+- link "Tiers":
+  - /url: /demo/gestion/tiers
+- link "Fichiers":
+  - /url: /demo/gestion/files
+- text: Intégrations Bientôt

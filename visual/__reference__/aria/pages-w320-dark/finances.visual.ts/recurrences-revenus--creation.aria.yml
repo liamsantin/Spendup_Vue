@@ -76,8 +76,10 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Suggestions":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - region "Revenus":
@@ -113,34 +115,35 @@
   - text: Les échéances sont générées par le serveur. Confirmez-les ensuite.
   - button "Fermer"
   - separator
-  - navigation "Nouveau revenu récurrent":
-    - button "Récurrence"
-    - button "Classification"
-  - checkbox "Commun au foyer « Famille Démo »"
-  - text: Commun au foyer « Famille Démo »
-  - paragraph: Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.
-  - text: Actif
-  - checkbox "Actif" [checked]
-  - text: Compte * Compte
-  - combobox "Compte": Compte courant
-  - text: Nom *
-  - textbox "Nom *"
-  - text: Type de revenu * Type de revenu
-  - combobox "Type de revenu": Salaire
-  - text: Fréquence * Fréquence
-  - combobox "Fréquence": Mensuelle
-  - text: Jour de paiement
-  - textbox "Jour de paiement":
-    - /placeholder: 1–28
-  - text: Montant prévu *
-  - textbox "Montant prévu *"
-  - text: Début *
-  - combobox "Début": /\d+ déc\. \d+/
-  - button "Vider Début"
-  - img
-  - text: Début Fin Fin
-  - combobox "Fin"
-  - img
+  - tablist "Nouveau revenu récurrent":
+    - tab "Récurrence" [selected]
+    - tab "Classification"
+  - tabpanel "Récurrence":
+    - switch "Commun au foyer « Famille Démo »"
+    - text: Commun au foyer « Famille Démo »
+    - paragraph: Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.
+    - text: Actif
+    - switch "Actif" [checked]
+    - text: Compte * Compte
+    - combobox "Compte": Compte courant
+    - text: Nom *
+    - textbox "Nom *"
+    - text: Type de revenu * Type de revenu
+    - combobox "Type de revenu": Salaire
+    - text: Fréquence * Fréquence
+    - combobox "Fréquence": Mensuelle
+    - text: Jour de paiement
+    - textbox "Jour de paiement":
+      - /placeholder: 1–28
+    - text: Montant prévu *
+    - textbox "Montant prévu *"
+    - text: Début *
+    - combobox "Début": /\d+ déc\. \d+/
+    - button "Vider Début"
+    - img
+    - text: Début Fin Fin
+    - combobox "Fin"
+    - img
   - separator
   - button "Annuler"
   - button "Enregistrer"

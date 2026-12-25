@@ -6,12 +6,6 @@
     - heading "menu--actions-ligne" [level=2]
     - button "Plus d’actions" [expanded]:
       - img
-      - button "Modifier":
-        - img
-        - text: ""
-      - button "Supprimer":
-        - img
-        - text: ""
     - status "menu--actions-ligne — valeur": "{ \"ouvert\": true, \"evenements\": [ \"update:modelValue:true\" ] }"
   - region "menu--actions-decalage-8":
     - heading "menu--actions-decalage-8" [level=2]
@@ -222,8 +216,14 @@
       - paragraph: Votre compte Google sert seulement à vous identifier.
       - button "Continuer"
     - status "surcouche--connexion — valeur": "{ \"actif\": false, \"evenements\": [] }"
+  - region "barre-onglets--mobile":
+    - heading "barre-onglets--mobile" [level=2]
+    - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
+- button "Modifier":
+  - img
+  - text: ""
+- button "Supprimer":
+  - img
+  - text: ""

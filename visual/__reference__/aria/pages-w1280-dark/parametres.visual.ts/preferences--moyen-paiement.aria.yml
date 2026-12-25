@@ -123,9 +123,9 @@
   - combobox "Page d’accueil": Tableau de bord
   - paragraph: Page ouverte après la connexion.
   - text: Afficher le solde
-  - checkbox "Afficher le solde" [checked]
+  - switch "Afficher le solde" [checked]
   - text: Masquer les montants sensibles
-  - checkbox "Masquer les montants sensibles"
+  - switch "Masquer les montants sensibles"
   - text: Éléments par liste
   - spinbutton "Éléments par liste": "5"
   - paragraph: /Transactions récentes, catégories, échéances, comptes et calendrier\. Entre 3 et \d+\./
@@ -135,23 +135,23 @@
   - paragraph: /Jours couverts par « Prochaines échéances » et le total à venir\. Entre 7 et \d+ jours\./
   - paragraph: Widgets affichés
   - text: Reste du mois
-  - checkbox "Reste du mois" [checked]
+  - switch "Reste du mois" [checked]
   - text: Transactions récentes
-  - checkbox "Transactions récentes" [checked]
+  - switch "Transactions récentes" [checked]
   - text: Dépenses par catégorie
-  - checkbox "Dépenses par catégorie" [checked]
+  - switch "Dépenses par catégorie" [checked]
   - text: Prochaines échéances
-  - checkbox "Prochaines échéances" [checked]
+  - switch "Prochaines échéances" [checked]
   - text: Calendrier
-  - checkbox "Calendrier" [checked]
+  - switch "Calendrier" [checked]
   - text: À résilier bientôt
-  - checkbox "À résilier bientôt" [checked]
+  - switch "À résilier bientôt" [checked]
   - text: Comptes
-  - checkbox "Comptes" [checked]
+  - switch "Comptes" [checked]
   - text: Budgets
-  - checkbox "Budgets" [checked]
+  - switch "Budgets" [checked]
   - text: Objectifs d’épargne
-  - checkbox "Objectifs d’épargne" [checked]
+  - switch "Objectifs d’épargne" [checked]
   - heading "Alertes et calculs" [level=2]
   - paragraph: Seuils des alertes, échéances proches, moyennes des prévisions et début du mois.
   - text: Seuil d’alerte des budgets
@@ -203,10 +203,10 @@
   - paragraph: Montants, listes et messages.
   - text: Afficher les centimes
   - paragraph: Sinon, les montants affichés sont arrondis à l’unité (la saisie et les exports gardent les centimes).
-  - checkbox "Afficher les centimes" [checked]
+  - switch "Afficher les centimes" [checked]
   - text: Garder les filtres des listes
   - paragraph: Filtres, tri et éléments inactifs retrouvés en revenant sur la liste, pendant la session.
-  - checkbox "Garder les filtres des listes"
+  - switch "Garder les filtres des listes"
   - text: Éléments par page
   - spinbutton "Éléments par page": /\d+/
   - paragraph: /Transactions chargées à la fois\. Entre \d+ et \d+\./
@@ -222,19 +222,19 @@
   - paragraph: Sections affichées dans le menu. Une section masquée reste accessible par son adresse.
   - text: Tableau de bord
   - paragraph: Toujours visible
-  - checkbox "Tableau de bord" [checked] [disabled]
+  - switch "Tableau de bord" [checked] [disabled]
   - text: Finances
-  - checkbox "Finances" [checked]
+  - switch "Finances" [checked]
   - text: Récurrences
-  - checkbox "Récurrences" [checked]
+  - switch "Récurrences" [checked]
   - text: Planification
-  - checkbox "Planification" [checked]
+  - switch "Planification" [checked]
   - text: Patrimoine
-  - checkbox "Patrimoine" [checked]
+  - switch "Patrimoine" [checked]
   - text: Référentiels
-  - checkbox "Référentiels" [checked]
+  - switch "Référentiels" [checked]
   - text: Réseau
-  - checkbox "Réseau" [checked]
+  - switch "Réseau" [checked]
 - status
 - alert
 - listbox "Moyen de paiement":

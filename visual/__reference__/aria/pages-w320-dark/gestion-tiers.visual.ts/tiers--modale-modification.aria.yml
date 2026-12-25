@@ -79,6 +79,7 @@
   - button "Rôle · Tous"
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - paragraph:
@@ -184,60 +185,61 @@
   - text: La nature détermine le volet de détails. Les rôles sont libres et cumulables.
   - button "Fermer"
   - separator
-  - navigation "Modifier le tiers":
-    - button "Détails"
-    - button "Banque"
-    - button "Alias"
-  - heading "Identité" [level=2]
-  - text: Nom
-  - textbox "Nom":
-    - /placeholder: Ex. Migros
-    - text: Swisscom
-  - text: Nature Nature
-  - combobox "Nature": Entreprise
-  - text: Rôles
-  - group "Rôles":
-    - button "Contact personnel"
-    - button "Banque"
-    - button "Assurance"
-    - button "Employeur"
-    - button "Bailleur"
-    - button "Service" [pressed]:
-      - img
-      - text: ""
-    - button "Fournisseur"
-    - button "Administration"
-    - button "Médecin"
-    - button "Prêteur"
-    - button "Emprunteur"
-    - button "Autre"
-  - paragraph: Une personne peut être à la fois bailleur et prêteur.
-  - heading "Détails de l’entreprise" [level=2]
-  - text: Raison sociale
-  - textbox "Raison sociale": Swisscom SA
-  - text: Numéro TVA
-  - textbox "Numéro TVA":
-    - /placeholder: CHE-123.456.789 TVA
-  - text: Numéro d’entreprise (IDE)
-  - textbox "Numéro d’entreprise (IDE)":
-    - /placeholder: CHE-123.456.789
-  - heading "Contact" [level=2]
-  - text: E-mail
-  - textbox "E-mail":
-    - /placeholder: contact@exemple.ch
-  - text: Téléphone
-  - textbox "Téléphone":
-    - /placeholder: +41 58 570 00 00
-  - text: Site web
-  - textbox "Site web":
-    - /placeholder: exemple.ch
-    - text: https://www.swisscom.ch
-  - text: IBAN
-  - textbox "IBAN":
-    - /placeholder: CH44 3199 9123 0008 8901 2
-  - text: Notes
-  - textbox "Notes":
-    - /placeholder: Informations utiles, horaires, référence client…
+  - tablist "Modifier le tiers":
+    - tab "Détails" [selected]
+    - tab "Banque"
+    - tab "Alias"
+  - tabpanel "Détails":
+    - heading "Identité" [level=2]
+    - text: Nom
+    - textbox "Nom":
+      - /placeholder: Ex. Migros
+      - text: Swisscom
+    - text: Nature Nature
+    - combobox "Nature": Entreprise
+    - text: Rôles
+    - group "Rôles":
+      - button "Contact personnel"
+      - button "Banque"
+      - button "Assurance"
+      - button "Employeur"
+      - button "Bailleur"
+      - button "Service" [pressed]:
+        - img
+        - text: ""
+      - button "Fournisseur"
+      - button "Administration"
+      - button "Médecin"
+      - button "Prêteur"
+      - button "Emprunteur"
+      - button "Autre"
+    - paragraph: Une personne peut être à la fois bailleur et prêteur.
+    - heading "Détails de l’entreprise" [level=2]
+    - text: Raison sociale
+    - textbox "Raison sociale": Swisscom SA
+    - text: Numéro TVA
+    - textbox "Numéro TVA":
+      - /placeholder: CHE-123.456.789 TVA
+    - text: Numéro d’entreprise (IDE)
+    - textbox "Numéro d’entreprise (IDE)":
+      - /placeholder: CHE-123.456.789
+    - heading "Contact" [level=2]
+    - text: E-mail
+    - textbox "E-mail":
+      - /placeholder: contact@exemple.ch
+    - text: Téléphone
+    - textbox "Téléphone":
+      - /placeholder: +41 58 570 00 00
+    - text: Site web
+    - textbox "Site web":
+      - /placeholder: exemple.ch
+      - text: https://www.swisscom.ch
+    - text: IBAN
+    - textbox "IBAN":
+      - /placeholder: CH44 3199 9123 0008 8901 2
+    - text: Notes
+    - textbox "Notes":
+      - /placeholder: Informations utiles, horaires, référence client…
   - separator
   - button "Annuler"
   - button "Enregistrer" [disabled]

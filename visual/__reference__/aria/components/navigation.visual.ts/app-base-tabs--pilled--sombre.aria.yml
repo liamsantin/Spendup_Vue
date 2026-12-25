@@ -2,4 +2,4 @@
   - tab "Comptes" [selected]
   - tab "Invitations 3"
   - tab "Archives" [disabled]
-- text: 4 comptes actifs dans 2 banques.
+- tabpanel "Comptes": 4 comptes actifs dans 2 banques.

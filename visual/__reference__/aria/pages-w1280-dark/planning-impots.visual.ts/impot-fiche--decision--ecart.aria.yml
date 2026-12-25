@@ -123,10 +123,8 @@
     - paragraph: /\d+\.\d+ CHF \/ \d+\.\d+ CHF/
     - button "Marquer comme payée"
     - button "Supprimer"
-  - text: Impôt
-  - combobox:
-    - text: Canton et commune
-    - combobox "Impôt": Canton et commune
+  - text: Impôt Canton et commune
+  - combobox "Impôt": Canton et commune
   - text: Échéance
   - textbox "Échéance"
   - text: Montant
@@ -139,14 +137,10 @@
   - paragraph: Aucune décision saisie.
   - button "Lire le PDF de la décision"
   - paragraph: "Le PDF (original de l'administration, pas un scan) est lu sur votre appareil : rien n'est envoyé pour la lecture. Seules les cases vides sont remplies ; relisez avant d'enregistrer."
-  - text: Document
-  - combobox:
-    - text: Décision de taxation
-    - combobox "Document": Décision de taxation
-  - text: Impôt
-  - combobox:
-    - text: Canton et commune
-    - combobox "Impôt": Canton et commune
+  - text: Document Décision de taxation
+  - combobox "Document": Décision de taxation
+  - text: Impôt Canton et commune
+  - combobox "Impôt": Canton et commune
   - text: Date du document
   - textbox "Date du document"
   - text: Revenu imposable
@@ -168,54 +162,9 @@
   - text: Note
   - textbox "Note"
   - text: Fichier reçu
-  - combobox:
-    - combobox "Fichier reçu"
+  - combobox "Fichier reçu"
   - text: Ligne
-  - combobox [expanded]:
-    - combobox "Ligne" [expanded]
-    - listbox:
-      - option "Salaire et revenus d'une activité dépendante"
-      - option "Revenus d'une activité indépendante"
-      - option "Bénéfice de liquidation"
-      - option "Rentes AVS"
-      - option "Rentes AI"
-      - option "Indemnités de chômage et pour perte de gain"
-      - option "Allocations pour enfants et familiales"
-      - option "Pensions alimentaires reçues"
-      - option "Revenus des avoirs et des titres"
-      - option "Droit à l'impôt anticipé"
-      - option "Revenus immobiliers"
-      - option "Autres revenus"
-      - option "Cotisations au 2e pilier"
-      - option "Rachats dans le 2e pilier"
-      - option "Cotisations au 3e pilier a"
-      - option "Primes d'assurance et intérêts de capitaux d'épargne"
-      - option "Frais de maladie et d'accident, brut"
-      - option "Remboursements de frais de maladie et d'accident"
-      - option "Frais de maladie et d'accident déductibles"
-      - option "Frais liés à un handicap"
-      - option "Pensions alimentaires versées"
-      - option "Frais de garde par des tiers"
-      - option "Déductions sociales"
-      - option "Frais professionnels"
-      - option "Intérêts des dettes"
-      - option "Frais de formation et de perfectionnement"
-      - option "Dons"
-      - option "Cotisations et dons aux partis politiques"
-      - option "Autres déductions"
-      - option "Avoirs et titres"
-      - option "Valeur fiscale des immeubles"
-      - option "Participations qualifiées, fortune privée"
-      - option "Participations qualifiées, fortune commerciale"
-      - option "Cryptomonnaies"
-      - option "Autres éléments de fortune"
-      - option "Déductions générales sur la fortune"
-      - option "Dettes"
-      - option "Prestation en capital du 2e pilier"
-      - option "Prestation en capital du 3e pilier a"
-      - option "Prestation en capital de libre passage"
-      - option "Autres prestations en capital"
-      - option "Donations, avances d'hoirie et successions"
+  - combobox "Ligne" [expanded]
   - text: Montant retenu
   - textbox "Montant retenu"
   - button "Retirer"
@@ -224,42 +173,46 @@
   - button "Valider Paiements"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
-- tooltip
+- listbox "Ligne":
+  - option "Salaire et revenus d'une activité dépendante"
+  - option "Revenus d'une activité indépendante"
+  - option "Bénéfice de liquidation"
+  - option "Rentes AVS"
+  - option "Rentes AI"
+  - option "Indemnités de chômage et pour perte de gain"
+  - option "Allocations pour enfants et familiales"
+  - option "Pensions alimentaires reçues"
+  - option "Revenus des avoirs et des titres"
+  - option "Droit à l'impôt anticipé"
+  - option "Revenus immobiliers"
+  - option "Autres revenus"
+  - option "Cotisations au 2e pilier"
+  - option "Rachats dans le 2e pilier"
+  - option "Cotisations au 3e pilier a"
+  - option "Primes d'assurance et intérêts de capitaux d'épargne"
+  - option "Frais de maladie et d'accident, brut"
+  - option "Remboursements de frais de maladie et d'accident"
+  - option "Frais de maladie et d'accident déductibles"
+  - option "Frais liés à un handicap"
+  - option "Pensions alimentaires versées"
+  - option "Frais de garde par des tiers"
+  - option "Déductions sociales"
+  - option "Frais professionnels"
+  - option "Intérêts des dettes"
+  - option "Frais de formation et de perfectionnement"
+  - option "Dons"
+  - option "Cotisations et dons aux partis politiques"
+  - option "Autres déductions"
+  - option "Avoirs et titres"
+  - option "Valeur fiscale des immeubles"
+  - option "Participations qualifiées, fortune privée"
+  - option "Participations qualifiées, fortune commerciale"
+  - option "Cryptomonnaies"
+  - option "Autres éléments de fortune"
+  - option "Déductions générales sur la fortune"
+  - option "Dettes"
+  - option "Prestation en capital du 2e pilier"
+  - option "Prestation en capital du 3e pilier a"
+  - option "Prestation en capital de libre passage"
+  - option "Autres prestations en capital"
+  - option "Donations, avances d'hoirie et successions"

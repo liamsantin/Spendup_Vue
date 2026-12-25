@@ -71,33 +71,34 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Amis" [level=1]
-  - navigation "Amis":
-    - button "Mes amis"
-    - button "Demandes 2"
-    - button "Découvrir"
-    - button "Bloqués"
+  - tablist "Amis":
+    - tab "Mes amis"
+    - tab "Demandes 2" [selected]
+    - tab "Découvrir"
+    - tab "Bloqués"
   - paragraph: Retrouvez vos proches, les demandes en attente et de nouvelles personnes.
-  - heading "Demandes reçues" [level=2]
-  - paragraph: Invitations en attente de votre réponse.
-  - text: "2"
-  - img "elena"
-  - paragraph: elena
-  - paragraph: /\d+ déc\. \d+, \d+:\d+/
-  - button "Accepter"
-  - button "Refuser"
-  - button "Bloquer"
-  - img "paul"
-  - paragraph: paul
-  - paragraph: /\d+ déc\. \d+, \d+:\d+/
-  - button "Accepter"
-  - button "Refuser"
-  - button "Bloquer"
-  - heading "Demandes envoyées" [level=2]
-  - paragraph: Invitations que vous avez envoyées.
-  - text: "1"
-  - img "sarah"
-  - paragraph: sarah
-  - paragraph: /8 déc\. \d+, \d+:\d+/
-  - button "Annuler"
+  - tabpanel "Demandes 2":
+    - heading "Demandes reçues" [level=2]
+    - paragraph: Invitations en attente de votre réponse.
+    - text: ""
+    - img "elena"
+    - paragraph: elena
+    - paragraph: /\d+ déc\. \d+, \d+:\d+/
+    - button "Accepter"
+    - button "Refuser"
+    - button "Bloquer"
+    - img "paul"
+    - paragraph: paul
+    - paragraph: /\d+ déc\. \d+, \d+:\d+/
+    - button "Accepter"
+    - button "Refuser"
+    - button "Bloquer"
+    - heading "Demandes envoyées" [level=2]
+    - paragraph: Invitations que vous avez envoyées.
+    - text: "1"
+    - img "sarah"
+    - paragraph: sarah
+    - paragraph: /8 déc\. \d+, \d+:\d+/
+    - button "Annuler"
 - status
 - alert

@@ -100,13 +100,13 @@
   - button "Fermer"
   - separator
   - text: Annulé
-  - checkbox "Annulé"
+  - switch "Annulé"
   - paragraph: Un prêt annulé sort des totaux et le reste.
   - text: Sens * Sens
   - combobox "Sens": Je prête
   - text: Contrepartie *
-  - button "Contrepartie":
-    - text: Marie Dubois
+  - button "Contrepartie, Marie Dubois":
+    - text: ""
     - img
   - paragraph: Une personne de vos tiers. Pour un ami ou un membre du foyer, utilisez l’onglet Entre personnes.
   - text: Libellé

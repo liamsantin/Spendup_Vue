@@ -82,13 +82,14 @@
       - /url: /app/finances/imports
     - link "Modèles":
       - /url: /app/finances/imports/modeles
-  - paragraph: Importez un relevé CSV, vérifiez les lignes, puis créez les transactions en une fois.
+  - paragraph: Importez un relevé CSV ou camt, vérifiez les lignes, puis créez les transactions en une fois.
   - button "Statut"
   - button "Compte"
   - button "Importer un relevé":
     - img
     - text: ""
-  - paragraph: Aucun import pour l’instant. Importez un relevé CSV exporté depuis votre banque, ou le relevé d’exemple.
+  - group "Historique":
+    - paragraph: Aucun import pour l’instant. Importez un relevé CSV ou camt exporté depuis votre banque, ou un relevé d’exemple.
 - status
 - alert
 - dialog "Importer un relevé":
@@ -98,7 +99,7 @@
   - separator
   - text: Compte cible
   - combobox "Compte cible" [expanded]: Compte courant
-  - button "Choisir un fichier ou le déposer ici .csv (2 Mo max.) ou relevé .pdf":
+  - button "Choisir un fichier ou le déposer ici .csv (2 Mo max.), camt .xml (5 Mo max.) ou relevé .pdf":
     - img
     - text: ""
   - paragraph:
@@ -107,6 +108,7 @@
   - paragraph:
     - text: Pas de relevé sous la main ?
     - button "Utiliser le relevé d’exemple →"
+    - button "ou le relevé camt d’exemple →"
     - button "ou le relevé PDF d’exemple →"
     - text: ·
     - button "Télécharger →"

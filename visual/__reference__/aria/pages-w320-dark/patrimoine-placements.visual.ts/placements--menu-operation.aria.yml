@@ -75,7 +75,7 @@
     - img
     - text: ""
   - heading "Positions" [level=2]
-  - checkbox "Positions soldées"
+  - switch "Positions soldées"
   - text: Positions soldées
   - group "Totaux des positions":
     - paragraph: Coût total
@@ -148,12 +148,6 @@
         - cell "Actions sur l’opération NESN":
           - button "Actions sur l’opération NESN" [expanded]:
             - img
-            - button "Modifier":
-              - img
-              - text: ""
-            - button "Supprimer":
-              - img
-              - text: ""
       - row /2 juil\. \d+ CHSPI iShares Core SPI Achat \d+ \d+\.\d+ CHF −1’\d+\.\d+ CHF Actions sur l’opération CHSPI/:
         - cell /2 juil\. \d+/
         - cell "CHSPI iShares Core SPI"
@@ -172,3 +166,9 @@
   - button "Menu"
 - status
 - alert
+- button "Modifier":
+  - img
+  - text: ""
+- button "Supprimer":
+  - img
+  - text: ""

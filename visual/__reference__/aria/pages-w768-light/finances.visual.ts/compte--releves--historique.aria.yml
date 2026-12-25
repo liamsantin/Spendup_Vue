@@ -1,55 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
-      - button "Finances" [expanded]
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
-      - list:
-        - listitem:
-          - link "Mon mois":
-            - /url: /app/finances/mois
-        - listitem:
-          - link "Transactions":
-            - /url: /app/finances/transactions
-        - listitem:
-          - link "Comptes":
-            - /url: /app/finances/comptes
-        - listitem:
-          - link "Moyens de paiement":
-            - /url: /app/finances/moyens-de-paiement
-        - listitem:
-          - link "Banques":
-            - /url: /app/finances/banques
-        - listitem:
-          - link "Import":
-            - /url: /app/finances/imports
+      - button "Finances"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -91,7 +59,7 @@
     - button "Justificatifs"
   - paragraph: Courant
   - heading "Relevés de solde" [level=2]
-  - paragraph: Soldes bancaires déclarés manuellement.
+  - paragraph: Soldes constatés à la banque, saisis ou repris d’un relevé importé.
   - button "Ajouter":
     - img
     - text: ""
@@ -105,6 +73,8 @@
   - paragraph: Historique
   - paragraph: /\d+ déc\. \d+/
   - paragraph: Manuel · Contrôle mensuel
+  - paragraph:
+    - button "Pointer les opérations →"
   - paragraph: /4’\d+\.\d+ CHF/
   - button "Modifier":
     - img
@@ -112,6 +82,8 @@
     - img
   - paragraph: /8 déc\. \d+/
   - paragraph: Manuel
+  - paragraph:
+    - button "Pointer les opérations →"
   - paragraph: /4’\d+\.\d+ CHF/
   - button "Modifier":
     - img
@@ -119,6 +91,8 @@
     - img
   - paragraph: /1 déc\. \d+/
   - paragraph: Manuel · Relevé e-banking
+  - paragraph:
+    - button "Pointer les opérations →"
   - paragraph: /4’\d+\.\d+ CHF/
   - button "Modifier":
     - img

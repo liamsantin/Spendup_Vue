@@ -55,7 +55,7 @@
   - combobox "Reprendre une dette": Saisie libre
   - paragraph: Capital restant, taux et mensualité estimée (part de capital + intérêts du premier mois) sont repris de la dette choisie. Ajustez-les si besoin.
   - text: Capital restant dû
-  - textbox "Capital restant dû": "-5"
+  - textbox "Capital restant dû" [invalid]: "-5"
   - text: Taux annuel (%)
   - textbox "Taux annuel (%)":
     - /placeholder: "0"

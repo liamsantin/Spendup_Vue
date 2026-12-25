@@ -265,7 +265,7 @@
   - button "Fermer"
   - separator
   - text: Nom
-  - textbox "Nom"
+  - textbox "Nom" [invalid]
   - alert: Le nom de la catégorie est obligatoire.
   - text: Type Type
   - combobox "Type": Dépense
@@ -376,7 +376,7 @@
       - img
     - button "tag":
       - img
-  - checkbox "Commun au foyer « Famille Démo »"
+  - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
   - paragraph: "Catégorie du foyer : le même classement pour tous les membres. Éteinte par défaut."
   - separator

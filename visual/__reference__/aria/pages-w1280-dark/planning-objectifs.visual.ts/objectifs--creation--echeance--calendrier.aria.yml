@@ -104,7 +104,7 @@
   - text: L’ouverture est l’argent déjà de côté avant Spend.Up. Le reste vient des transactions liées.
   - button "Fermer"
   - separator
-  - checkbox "Commun au foyer « Famille Démo »"
+  - switch "Commun au foyer « Famille Démo »"
   - text: Commun au foyer « Famille Démo »
   - paragraph: Visible par tous les membres ; rattachable à un compte commun seulement.
   - text: Nom *

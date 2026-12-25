@@ -49,26 +49,6 @@
   - button "Notifications, 2 nouvelles" [expanded]:
     - img
     - status "Badge": "2"
-    - heading "Notifications" [level=6]
-    - text: ""
-    - button "Tout lire":
-      - img
-    - button /Budget Courses \d+\.\d+\.\d+ \d+:\d+ il y a 2j Budget Courses Novembre/:
-      - img "Budget Courses":
-        - img "Budget Courses"
-      - paragraph: /\d+\.\d+\.\d+ \d+:\d+/
-      - paragraph: il y a 2j
-      - paragraph: Budget Courses
-      - paragraph: Novembre
-    - 'button /Bienvenue dans la démo \d+\.\d+\.\d+ \d+:\d+ il y a 1j Bienvenue dans la démo Ajoutez une transaction : elle reste dans ce navigateur\./':
-      - img "Bienvenue dans la démo":
-        - img "Bienvenue dans la démo"
-      - paragraph: /\d+\.\d+\.\d+ \d+:\d+/
-      - paragraph: il y a 1j
-      - paragraph: Bienvenue dans la démo
-      - paragraph: "Ajoutez une transaction : elle reste dans ce navigateur."
-    - link "Toutes les notifications":
-      - /url: /app/notifications
   - button "Profil utilisateur"
 - main:
   - status:
@@ -197,3 +177,23 @@
         - /url: /app/planning/objectifs/GOALVAC
 - status
 - alert
+- heading "Notifications" [level=6]
+- text: 2 nouvelles
+- button "Tout lire":
+  - img
+- button /Budget Courses \d+\.\d+\.\d+ \d+:\d+ il y a 2j Budget Courses Novembre/:
+  - img "Budget Courses":
+    - img "Budget Courses"
+  - paragraph: /\d+\.\d+\.\d+ \d+:\d+/
+  - paragraph: il y a 2j
+  - paragraph: Budget Courses
+  - paragraph: Novembre
+- 'button /Bienvenue dans la démo \d+\.\d+\.\d+ \d+:\d+ il y a 1j Bienvenue dans la démo Ajoutez une transaction : elle reste dans ce navigateur\./':
+  - img "Bienvenue dans la démo":
+    - img "Bienvenue dans la démo"
+  - paragraph: /\d+\.\d+\.\d+ \d+:\d+/
+  - paragraph: il y a 1j
+  - paragraph: Bienvenue dans la démo
+  - paragraph: "Ajoutez une transaction : elle reste dans ce navigateur."
+- link "Toutes les notifications":
+  - /url: /app/notifications

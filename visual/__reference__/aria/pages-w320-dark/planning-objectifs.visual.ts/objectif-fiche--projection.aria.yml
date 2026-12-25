@@ -90,7 +90,7 @@
   - paragraph: /9’\d+\.\d+ CHF/
   - paragraph: Intérêts
   - paragraph: /\d+\.\d+ CHF/
-  - 'img /Dans \d+ ans : valeur projetée 9’\d+\.\d+ CHF, dont 9’\d+\.\d+ CHF versés\./': /9’\d+\.\d+ CHF Aujourd’hui 3 ans 6 ans 9 ans \d+ ans/
+  - 'img /Dans \d+ ans : valeur projetée 9’\d+\.\d+ CHF, dont 9’\d+\.\d+ CHF versés\./': /9’\d+\.\d+ CHF Aujourd’hui 4 ans \d+ ans/
   - paragraph: Valeur projetée Total versé
   - group: Voir les données du graphique
   - link "Ouvrir dans le calculateur d’intérêts composés →":

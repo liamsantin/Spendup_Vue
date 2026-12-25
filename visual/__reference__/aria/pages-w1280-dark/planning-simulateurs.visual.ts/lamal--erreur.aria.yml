@@ -97,7 +97,7 @@
           - radio /Franchise \d+ — Ma franchise/
         - rowheader /\d+/
         - cell "-5":
-          - textbox /Prime mensuelle, franchise \d+/:
+          - textbox /Prime mensuelle, franchise \d+/ [invalid]:
             - /placeholder: Prime
             - text: "-5"
         - cell "—"

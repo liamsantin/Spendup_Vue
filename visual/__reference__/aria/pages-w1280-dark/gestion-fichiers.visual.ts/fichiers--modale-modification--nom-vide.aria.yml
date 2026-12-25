@@ -139,8 +139,9 @@
   - button "Fermer"
   - separator
   - text: Nom
-  - textbox "Nom":
+  - textbox "Nom" [invalid]:
     - /placeholder: Nom du fichier
+  - alert: Le nom du fichier est obligatoire.
   - text: Date du document
   - combobox "Date du document"
   - img
@@ -149,4 +150,4 @@
     - /placeholder: Notes, contexte, référence…
   - separator
   - button "Annuler"
-  - button "Enregistrer" [disabled]
+  - button "Enregistrer"

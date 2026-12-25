@@ -95,22 +95,6 @@
     - img
     - text: ""
     - img
-    - list:
-      - listitem:
-        - img
-        - text: Une personne Particulier, contact, médecin
-      - listitem:
-        - img
-        - text: Une entreprise Commerçant, banque, employeur
-      - listitem:
-        - img
-        - text: Une organisation Association, fondation, club
-      - listitem:
-        - img
-        - text: Une administration Commune, impôts, caisse
-      - listitem:
-        - img
-        - text: Un tiers non précisé Le type n’est pas encore clair
   - region "Tiers":
     - table "Tiers":
       - caption: Tiers
@@ -276,3 +260,19 @@
               - img
 - status
 - alert
+- list:
+  - listitem:
+    - img
+    - text: Une personne Particulier, contact, médecin
+  - listitem:
+    - img
+    - text: Une entreprise Commerçant, banque, employeur
+  - listitem:
+    - img
+    - text: Une organisation Association, fondation, club
+  - listitem:
+    - img
+    - text: Une administration Commune, impôts, caisse
+  - listitem:
+    - img
+    - text: Un tiers non précisé Le type n’est pas encore clair

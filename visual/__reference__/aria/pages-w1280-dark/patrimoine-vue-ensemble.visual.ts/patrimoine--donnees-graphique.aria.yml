@@ -92,7 +92,7 @@
     - paragraph: /3’\d+\.\d+ CHF/
   - region "Patrimoine du foyer":
     - paragraph: Patrimoine du foyer
-    - paragraph: /\d+\.\d+ CHF CHF/
+    - paragraph: /\d+\.\d+ CHF/
     - paragraph: Compté une fois, identique pour chaque membre. Absent de votre patrimoine personnel.
   - heading "Répartition" [level=2]
   - paragraph: Comptes, actifs, placements et passifs
@@ -140,31 +140,32 @@
   - 'img /Patrimoine net : \d+’\d+\.\d+ CHF en juil\. \d+, \d+’\d+\.\d+ CHF en déc\. \d+\./': /\d+’\d+\.\d+ CHF \d+’\d+\.\d+ CHF juil\. \d+ août \d+ sept\. \d+ oct\. \d+ nov\. \d+ aujourd’hui/
   - group:
     - text: Voir les données du graphique
-    - table "Courbe d’évolution du patrimoine net":
-      - caption: Courbe d’évolution du patrimoine net
-      - rowgroup:
-        - row "Mois Patrimoine net":
-          - columnheader "Mois"
-          - columnheader "Patrimoine net"
-      - rowgroup:
-        - row /juil\. \d+ \d+’\d+\.\d+ CHF/:
-          - rowheader /juil\. \d+/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /août \d+ \d+’\d+\.\d+ CHF/:
-          - rowheader /août \d+/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /sept\. \d+ \d+’\d+\.\d+ CHF/:
-          - rowheader /sept\. \d+/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /oct\. \d+ \d+’\d+\.\d+ CHF/:
-          - rowheader /oct\. \d+/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /nov\. \d+ \d+’\d+\.\d+ CHF/:
-          - rowheader /nov\. \d+/
-          - cell /\d+’\d+\.\d+ CHF/
-        - row /déc\. \d+ \d+’\d+\.\d+ CHF/:
-          - rowheader /déc\. \d+/
-          - cell /\d+’\d+\.\d+ CHF/
+    - group "Courbe d’évolution du patrimoine net":
+      - table "Courbe d’évolution du patrimoine net":
+        - caption: Courbe d’évolution du patrimoine net
+        - rowgroup:
+          - row "Mois Patrimoine net":
+            - columnheader "Mois"
+            - columnheader "Patrimoine net"
+        - rowgroup:
+          - row /juil\. \d+ \d+’\d+\.\d+ CHF/:
+            - rowheader /juil\. \d+/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /août \d+ \d+’\d+\.\d+ CHF/:
+            - rowheader /août \d+/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /sept\. \d+ \d+’\d+\.\d+ CHF/:
+            - rowheader /sept\. \d+/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /oct\. \d+ \d+’\d+\.\d+ CHF/:
+            - rowheader /oct\. \d+/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /nov\. \d+ \d+’\d+\.\d+ CHF/:
+            - rowheader /nov\. \d+/
+            - cell /\d+’\d+\.\d+ CHF/
+          - row /déc\. \d+ \d+’\d+\.\d+ CHF/:
+            - rowheader /déc\. \d+/
+            - cell /\d+’\d+\.\d+ CHF/
   - paragraph: Un snapshot est recalculé chaque jour pour le mois en cours.
   - heading "Dernier snapshot" [level=2]
   - paragraph: /Mois du 1 déc\. \d+/

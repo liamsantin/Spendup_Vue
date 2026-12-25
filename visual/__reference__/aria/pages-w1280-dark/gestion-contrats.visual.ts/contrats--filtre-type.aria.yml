@@ -82,20 +82,7 @@
     - button "Terminés 1"
   - img
   - searchbox "Rechercher un contrat, un fournisseur, un numéro"
-  - button "Type · Tous Tous les types Réinitialiser" [expanded]:
-    - text: ""
-    - listbox "Type":
-      - option "Tous les types" [selected]:
-        - text: ""
-        - img
-      - option "Assurance"
-      - option "Abonnement"
-      - option "Bail"
-      - option "Leasing"
-      - option "Crédit"
-      - option "Service"
-      - option "Autre"
-    - button "Réinitialiser" [disabled]
+  - button "Type · Tous" [expanded]
   - button "Ajouter":
     - img
     - text: ""
@@ -123,3 +110,15 @@
     - text: /Prochaine fin possible \d+ déc\. \d+ Préavis 1 mois · Pour l’échéance Coût lié \d+\.\d+ CHF \/ mois/
 - status
 - alert
+- listbox "Type":
+  - option "Tous les types" [selected]:
+    - text: ""
+    - img
+  - option "Assurance"
+  - option "Abonnement"
+  - option "Bail"
+  - option "Leasing"
+  - option "Crédit"
+  - option "Service"
+  - option "Autre"
+- button "Réinitialiser" [disabled]

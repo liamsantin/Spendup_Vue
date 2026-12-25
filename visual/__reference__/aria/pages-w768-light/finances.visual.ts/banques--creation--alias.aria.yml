@@ -1,55 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
-      - button "Finances" [expanded]
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
-      - list:
-        - listitem:
-          - link "Mon mois":
-            - /url: /app/finances/mois
-        - listitem:
-          - link "Transactions":
-            - /url: /app/finances/transactions
-        - listitem:
-          - link "Comptes":
-            - /url: /app/finances/comptes
-        - listitem:
-          - link "Moyens de paiement":
-            - /url: /app/finances/moyens-de-paiement
-        - listitem:
-          - link "Banques":
-            - /url: /app/finances/banques
-        - listitem:
-          - link "Import":
-            - /url: /app/finances/imports
+      - button "Finances"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -90,56 +58,37 @@
     - table "Tiers":
       - caption: Tiers
       - rowgroup:
-        - row "Nom Nature Rôles E-mail Téléphone Site Actions":
+        - row "Nom Nature Rôles Actions":
           - columnheader "Nom":
             - button "Nom"
           - columnheader "Nature":
             - button "Nature"
           - columnheader "Rôles":
             - button "Rôles"
-          - columnheader "E-mail":
-            - button "E-mail"
-          - columnheader "Téléphone":
-            - button "Téléphone"
-          - columnheader "Site":
-            - button "Site"
           - columnheader "Actions"
       - rowgroup:
-        - row "PostFinance PostFinance AG Entreprise Banque — — postfinance.ch Modifier Supprimer":
+        - row "PostFinance PostFinance AG Entreprise Banque Modifier Supprimer":
           - cell "PostFinance PostFinance AG"
           - cell "Entreprise"
           - cell "Banque"
-          - cell "—"
-          - cell "—"
-          - cell "postfinance.ch":
-            - link "postfinance.ch":
-              - /url: https://www.postfinance.ch
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row "Raiffeisen Banque Raiffeisen Entreprise Banque — — — Modifier Supprimer":
+        - row "Raiffeisen Banque Raiffeisen Entreprise Banque Modifier Supprimer":
           - cell "Raiffeisen Banque Raiffeisen"
           - cell "Entreprise"
           - cell "Banque"
-          - cell "—"
-          - cell "—"
-          - cell "—"
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
             - button "Supprimer":
               - img
-        - row "UBS UBS Switzerland AG Entreprise Banque — — ubs.com Modifier Supprimer":
+        - row "UBS UBS Switzerland AG Entreprise Banque Modifier Supprimer":
           - cell "UBS UBS Switzerland AG"
           - cell "Entreprise"
           - cell "Banque"
-          - cell "—"
-          - cell "—"
-          - cell "ubs.com":
-            - link "ubs.com":
-              - /url: https://www.ubs.com
           - cell "Modifier Supprimer":
             - button "Modifier":
               - img
@@ -152,24 +101,25 @@
   - text: Choisissez l’établissement, puis complétez les coordonnées si besoin.
   - button "Fermer"
   - separator
-  - navigation "Nouvelle banque":
-    - button "Détails"
-    - button "Banque"
-    - button "Alias"
-  - heading "Reconnaissance à l’import" [level=2]
-  - img /Recherchés dans la colonne Tiers, sinon dans le libellé\. Casse, accents et ponctuation ignorés \(« COOP-\d+ » = « coop \d+ »\)\./
-  - paragraph: Textes qui désignent ce tiers dans vos relevés.
-  - paragraph: Aucun alias. Ils s’ajoutent aussi automatiquement à l’import.
-  - text: Nouvel alias
-  - textbox "Nouvel alias":
-    - /placeholder: ex. COOP-4521, twint
-  - text: Correspondance
-  - combobox "Correspondance": Exact
-  - button "Options avancées →"
-  - button "Ajouter" [disabled]:
-    - img
-    - text: ""
-  - paragraph: S’applique aux prochains imports, pas aux transactions existantes.
+  - tablist "Nouvelle banque":
+    - tab "Détails"
+    - tab "Banque"
+    - tab "Alias" [selected]
+  - tabpanel "Alias":
+    - heading "Reconnaissance à l’import" [level=2]
+    - img /Recherchés dans la colonne Tiers, sinon dans le libellé\. Casse, accents et ponctuation ignorés \(« COOP-\d+ » = « coop \d+ »\)\./
+    - paragraph: Textes qui désignent ce tiers dans vos relevés.
+    - paragraph: Aucun alias. Ils s’ajoutent aussi automatiquement à l’import.
+    - text: Nouvel alias
+    - textbox "Nouvel alias":
+      - /placeholder: ex. COOP-4521, twint
+    - text: Correspondance
+    - combobox "Correspondance": Exact
+    - button "Options avancées →"
+    - button "Ajouter" [disabled]:
+      - img
+      - text: ""
+    - paragraph: S’applique aux prochains imports, pas aux transactions existantes.
   - separator
   - button "Annuler"
   - button "Enregistrer"

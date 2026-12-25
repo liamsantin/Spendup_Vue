@@ -70,10 +70,12 @@
   - paragraph: "Rangez automatiquement les transactions qui se ressemblent : à l’import, puis d’un clic sur l’existant."
   - button "Rechercher":
     - img
-  - button "Appliquer" [disabled]:
+  - button "Appliquer":
     - img
+    - text: ""
   - button "Ajouter":
     - img
+    - text: ""
   - paragraph:
     - button "Loyer"
     - text: Désactivée

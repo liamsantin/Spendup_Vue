@@ -75,10 +75,6 @@
     - text: ""
   - button "Plus d’actions" [expanded]:
     - img
-    - button "Préparer la lettre de résiliation"
-    - button "Envoyer à un ami"
-    - button "Annuler la résiliation"
-    - button "Supprimer"
   - paragraph: /Résiliation envoyée le \d+ déc\. \d+ · fin le \d+ mars \d+/
   - paragraph: Dernier jour pour résilier
   - paragraph: —
@@ -107,3 +103,7 @@
   - button "Menu"
 - status
 - alert
+- button "Préparer la lettre de résiliation"
+- button "Envoyer à un ami"
+- button "Annuler la résiliation"
+- button "Supprimer"

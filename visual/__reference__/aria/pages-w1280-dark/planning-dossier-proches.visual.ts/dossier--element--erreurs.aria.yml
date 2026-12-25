@@ -419,7 +419,7 @@
   - text: Partie Partie
   - combobox "Partie": Documents originaux
   - text: Titre *
-  - textbox "Titre *"
+  - textbox "Titre *" [invalid]
   - alert: Le titre est obligatoire.
   - text: Où trouver l’original
   - textbox "Où trouver l’original"

@@ -120,7 +120,7 @@
   - button "Fermer"
   - separator
   - text: Actif
-  - checkbox "Actif" [checked]
+  - switch "Actif" [checked]
   - text: Nom *
   - textbox "Nom *": Sorties
   - text: Montant limite *

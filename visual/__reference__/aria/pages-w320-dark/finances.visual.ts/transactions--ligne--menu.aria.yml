@@ -113,12 +113,6 @@
   - text: /Restaurants −\d+\.\d+ CHF/
   - button "Plus d’actions" [expanded]:
     - img
-    - button "Modifier":
-      - img
-      - text: ""
-    - button "Supprimer":
-      - img
-      - text: ""
   - paragraph: "8"
   - paragraph: Mardi
   - paragraph: 1 opération
@@ -246,3 +240,9 @@
   - button "Menu"
 - status
 - alert
+- button "Modifier":
+  - img
+  - text: ""
+- button "Supprimer":
+  - img
+  - text: ""

@@ -92,8 +92,6 @@
   - button "Envoyer le message" [disabled]:
     - img
     - text: ""
-    - progressbar:
-      - img
   - text: Votre message nous parvient directement, sans ouvrir votre messagerie.
   - paragraph: Toute votre vie financière, au même endroit.
   - list:
@@ -117,10 +115,10 @@
     - /url: https://www.instagram.com/spendupapp/
     - img
   - navigation "Langue du site":
-    - button "Deutsch": DE
-    - button "Français" [pressed]: FR
-    - button "Italiano": IT
-    - button "English": EN
+    - button "DE – Deutsch"
+    - button "FR – Français" [pressed]
+    - button "IT – Italiano"
+    - button "EN – English"
   - navigation "Produit":
     - heading "Produit" [level=3]
     - link "Fonctionnalités":

@@ -56,8 +56,6 @@
     - text: ""
   - button "Plus d’actions" [expanded]:
     - img
-    - button "Dupliquer"
-    - button "Supprimer"
   - paragraph: /\d+ mois, du \d+ déc\. \d+ au \d+ déc\. \d+/
   - paragraph: "Fin de contrat au printemps : combien de temps le solde tient-il avec le chômage ?"
   - navigation "Parties de la projection":
@@ -79,7 +77,7 @@
   - paragraph: /\d+’\d+\.\d+ CHF/
   - paragraph: /Le 2 déc\. \d+/
   - heading "Évolution du solde" [level=2]
-  - 'img /Solde projeté : départ \d+’\d+\.\d+ CHF, fin \d+’\d+\.\d+ CHF, point bas \d+’\d+\.\d+ CHF le 2 déc\. \d+\./': /\d+’\d+\.\d+ CHF déc\. \d+ avr\. \d+ août \d+ déc\. \d+/
+  - 'img /Solde projeté : départ \d+’\d+\.\d+ CHF, fin \d+’\d+\.\d+ CHF, point bas \d+’\d+\.\d+ CHF le 2 déc\. \d+\./': /\d+’\d+\.\d+ CHF déc\. \d+ août \d+ déc\. \d+/
   - paragraph: "/Point bas de la projection : \\d+’\\d+\\.\\d+ CHF le 2 déc\\. \\d+/"
   - group: Voir les données du graphique
   - heading "Mois par mois" [level=2]
@@ -178,3 +176,5 @@
   - button "Menu"
 - status
 - alert
+- button "Dupliquer"
+- button "Supprimer"

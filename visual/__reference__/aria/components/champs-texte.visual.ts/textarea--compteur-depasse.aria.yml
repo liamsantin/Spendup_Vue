@@ -1,2 +1,2 @@
-- textbox "Note": Merci pour le repas de dimanche !
+- textbox "Note" [invalid]: Merci pour le repas de dimanche !
 - alert

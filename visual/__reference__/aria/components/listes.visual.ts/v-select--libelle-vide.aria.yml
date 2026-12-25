@@ -1,3 +1,2 @@
-- combobox:
-  - text: Paiement à rapprocher
-  - combobox "Paiement à rapprocher"
+- text: Paiement à rapprocher
+- combobox "Paiement à rapprocher"

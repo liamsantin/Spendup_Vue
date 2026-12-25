@@ -76,8 +76,10 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Suggestions":
     - img
+    - text: ""
   - button "Ajouter":
     - img
   - region "Charges fixes":
@@ -155,48 +157,49 @@
   - text: Les échéances sont générées par le serveur. Confirmez-les ensuite.
   - button "Fermer"
   - separator
-  - navigation "Nouvelle charge récurrente":
-    - button "Récurrence"
-    - button "Classification"
-  - button "Lire une facture"
-  - button "Photographier le document →"
-  - text: "Photo, PDF ou capture : lu sur votre appareil, rien n’est envoyé."
-  - checkbox "Commun au foyer « Famille Démo »"
-  - text: Commun au foyer « Famille Démo »
-  - paragraph: Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.
-  - text: Actif
-  - checkbox "Actif"
-  - paragraph: Les échéances déjà prévues restent à traiter.
-  - text: Compte * Compte
-  - combobox "Compte": Compte courant
-  - text: Nom *
-  - textbox "Nom *"
-  - text: Type de charge * Type de charge
-  - combobox "Type de charge": Abonnement
-  - text: Fréquence * Fréquence
-  - combobox "Fréquence": Mensuel
-  - text: Montant prévu *
-  - textbox "Montant prévu *"
-  - text: Début *
-  - combobox "Début": /\d+ déc\. \d+/
-  - button "Vider Début"
-  - img
-  - text: Début Fin Fin
-  - combobox "Fin"
-  - img
-  - checkbox "Une seule échéance (facture)"
-  - text: Une seule échéance (facture) Évolution du tarif
-  - paragraph: "Hausse de loyer ou de prime : à partir de la date indiquée, chaque échéance prend le nouveau montant."
-  - text: À partir du
-  - combobox "À partir du"
-  - img
-  - text: Nouveau montant
-  - textbox "Nouveau montant"
-  - button "Retirer ce tarif":
+  - tablist "Nouvelle charge récurrente":
+    - tab "Récurrence" [selected]
+    - tab "Classification"
+  - tabpanel "Récurrence":
+    - button "Lire une facture"
+    - button "Photographier le document →"
+    - text: "Photo, PDF ou capture : lu sur votre appareil, rien n’est envoyé."
+    - switch "Commun au foyer « Famille Démo »"
+    - text: Commun au foyer « Famille Démo »
+    - paragraph: Loyer, salaire ou assurance du foyer, sur un compte du foyer. Éteinte par défaut.
+    - text: Actif
+    - switch "Actif"
+    - paragraph: Les échéances déjà prévues restent à traiter.
+    - text: Compte * Compte
+    - combobox "Compte": Compte courant
+    - text: Nom *
+    - textbox "Nom *"
+    - text: Type de charge * Type de charge
+    - combobox "Type de charge": Abonnement
+    - text: Fréquence * Fréquence
+    - combobox "Fréquence": Mensuel
+    - text: Montant prévu *
+    - textbox "Montant prévu *"
+    - text: Début *
+    - combobox "Début": /\d+ déc\. \d+/
+    - button "Vider Début"
     - img
-  - button "Ajouter un changement de tarif":
+    - text: Début Fin Fin
+    - combobox "Fin"
     - img
-    - text: ""
+    - checkbox "Une seule échéance (facture)"
+    - text: Une seule échéance (facture) Évolution du tarif
+    - paragraph: "Hausse de loyer ou de prime : à partir de la date indiquée, chaque échéance prend le nouveau montant."
+    - text: À partir du
+    - combobox "À partir du"
+    - img
+    - text: Nouveau montant
+    - textbox "Nouveau montant"
+    - button "Retirer ce tarif":
+      - img
+    - button "Ajouter un changement de tarif":
+      - img
+      - text: ""
   - separator
   - button "Annuler"
   - button "Enregistrer"

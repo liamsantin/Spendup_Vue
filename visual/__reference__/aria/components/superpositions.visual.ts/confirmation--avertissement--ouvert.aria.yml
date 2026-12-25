@@ -221,9 +221,6 @@
     - status "barre-onglets--mobile — valeur": "{ \"menu\": false, \"evenements\": [] }"
 - status
 - alert
-- tooltip
-- tooltip
-- tooltip
 - dialog "Abandonner cet import ?":
   - heading "Abandonner cet import ?" [level=2]
   - paragraph: Aucune transaction ne sera créée. L’import reste dans l’historique avec le statut Annulé.

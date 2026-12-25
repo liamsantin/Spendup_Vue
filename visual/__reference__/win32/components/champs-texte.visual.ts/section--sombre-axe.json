@@ -2,11 +2,6 @@
  {
   "id": "color-contrast",
   "impact": "serious",
-  "nodes": 11
- },
- {
-  "id": "label",
-  "impact": "critical",
-  "nodes": 2
+  "nodes": 12
  }
 ]

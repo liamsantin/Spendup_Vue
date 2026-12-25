@@ -139,9 +139,10 @@
   - button "Fermer"
   - separator
   - text: Nom
-  - textbox "Nom":
+  - textbox "Nom" [invalid]:
     - /placeholder: Nom du fichier
     - text: Facture électricité novembre.jpg
+  - alert: Le nom du fichier est obligatoire.
   - text: Date du document
   - combobox "Date du document"
   - img

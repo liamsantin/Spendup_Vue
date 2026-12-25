@@ -67,35 +67,36 @@
       - /url: /auth?tab=register
     - button "Quitter →"
   - heading "Comptes" [level=1]
-  - navigation "Comptes":
-    - button "Comptes"
-    - button "Invitations 3"
+  - tablist "Comptes":
+    - tab "Comptes"
+    - tab "Invitations 3" [selected]
   - paragraph: 7 comptes · 4 banques
-  - heading "Invitations reçues" [level=2]
-  - paragraph: 3 · Acceptez ou refusez les partages de comptes.
-  - img "Marc Engel":
-    - img "Marc Engel"
-  - paragraph: Compte vacances
-  - paragraph: De Marc Engel · Courant · CHF
-  - paragraph: /Éditeur · \d+ déc\. \d+, \d+:\d+/
-  - button "Accepter"
-  - button "Refuser"
-  - img "Chlo":
-    - img "Chlo"
-  - paragraph: Épargne colocation
-  - paragraph: De Chlo · Épargne · CHF
-  - paragraph: /Lecteur · 3 déc\. \d+, \d+:\d+/
-  - paragraph: "Champs masqués : IBAN, N° de compte"
-  - button "Accepter"
-  - button "Refuser"
-  - img "Adam bureau":
-    - img "Adam bureau"
-  - paragraph: Portefeuille titres
-  - paragraph: De Adam bureau · Investissement · EUR
-  - paragraph: /Lecteur · \d+ nov\. \d+, \d+:\d+/
-  - paragraph: Tous les champs seront visibles.
-  - button "Accepter"
-  - button "Refuser"
+  - tabpanel "Invitations 3":
+    - heading "Invitations reçues" [level=2]
+    - paragraph: 3 · Acceptez ou refusez les partages de comptes.
+    - img "Marc Engel":
+      - img "Marc Engel"
+    - paragraph: Compte vacances
+    - paragraph: De Marc Engel · Courant · CHF
+    - paragraph: /Éditeur · \d+ déc\. \d+, \d+:\d+/
+    - button "Accepter"
+    - button "Refuser"
+    - img "Chlo":
+      - img "Chlo"
+    - paragraph: Épargne colocation
+    - paragraph: De Chlo · Épargne · CHF
+    - paragraph: /Lecteur · 3 déc\. \d+, \d+:\d+/
+    - paragraph: "Champs masqués : IBAN, N° de compte"
+    - button "Accepter"
+    - button "Refuser"
+    - img "Adam bureau":
+      - img "Adam bureau"
+    - paragraph: Portefeuille titres
+    - paragraph: De Adam bureau · Investissement · EUR
+    - paragraph: /Lecteur · \d+ nov\. \d+, \d+:\d+/
+    - paragraph: Tous les champs seront visibles.
+    - button "Accepter"
+    - button "Refuser"
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"

@@ -1,55 +1,29 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
 - banner:
   - searchbox "Rechercher une page…"
-  - button "Nouveau Transactions Transaction Fichiers Fichier Amis Ajouter un ami via QR" [expanded]:
-    - text: ""
-    - button "Transactions Transaction":
-      - img
-      - paragraph: Transactions
-      - paragraph: Transaction
-    - button "Fichiers Fichier":
-      - img
-      - paragraph: Fichiers
-      - paragraph: Fichier
-    - button "Amis Ajouter un ami via QR":
-      - img
-      - paragraph: Amis
-      - paragraph: Ajouter un ami via QR
+  - button "Nouveau" [expanded]
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -190,3 +164,15 @@
         - /url: /app/planning/objectifs/GOALVAC
 - status
 - alert
+- button "Transactions Transaction":
+  - img
+  - paragraph: Transactions
+  - paragraph: Transaction
+- button "Fichiers Fichier":
+  - img
+  - paragraph: Fichiers
+  - paragraph: Fichier
+- button "Amis Ajouter un ami via QR":
+  - img
+  - paragraph: Amis
+  - paragraph: Ajouter un ami via QR

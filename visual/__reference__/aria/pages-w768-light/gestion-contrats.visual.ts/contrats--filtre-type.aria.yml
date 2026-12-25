@@ -1,55 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
-      - button "Référentiels" [expanded]
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
-      - list:
-        - listitem:
-          - link "Catégories":
-            - /url: /app/gestion/categories
-        - listitem:
-          - link "Tiers":
-            - /url: /app/gestion/tiers
-        - listitem:
-          - link "Tags":
-            - /url: /app/gestion/tags
-        - listitem:
-          - link "Règles":
-            - /url: /app/gestion/regles
-        - listitem:
-          - link "Fichiers":
-            - /url: /app/gestion/files
-        - listitem:
-          - link "Contrats":
-            - /url: /app/gestion/contrats
+      - button "Référentiels"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -82,20 +50,7 @@
     - button "Terminés 1"
   - button "Rechercher":
     - img
-  - button "Type · Tous Tous les types Réinitialiser" [expanded]:
-    - text: ""
-    - listbox "Type":
-      - option "Tous les types" [selected]:
-        - text: ""
-        - img
-      - option "Assurance"
-      - option "Abonnement"
-      - option "Bail"
-      - option "Leasing"
-      - option "Crédit"
-      - option "Service"
-      - option "Autre"
-    - button "Réinitialiser" [disabled]
+  - button "Type · Tous" [expanded]
   - button "Ajouter":
     - img
     - text: ""
@@ -123,3 +78,15 @@
     - text: /Prochaine fin possible \d+ déc\. \d+ Préavis 1 mois · Pour l’échéance Coût lié \d+\.\d+ CHF \/ mois/
 - status
 - alert
+- listbox "Type":
+  - option "Tous les types" [selected]:
+    - text: ""
+    - img
+  - option "Assurance"
+  - option "Abonnement"
+  - option "Bail"
+  - option "Leasing"
+  - option "Crédit"
+  - option "Service"
+  - option "Autre"
+- button "Réinitialiser" [disabled]

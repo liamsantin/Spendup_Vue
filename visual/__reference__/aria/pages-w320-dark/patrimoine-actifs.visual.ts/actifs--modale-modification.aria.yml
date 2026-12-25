@@ -153,7 +153,7 @@
     - text: Notes
     - textbox "Notes"
     - text: Cédé ou vendu
-    - checkbox "Cédé ou vendu"
+    - switch "Cédé ou vendu"
     - paragraph: Un actif cédé reste dans la liste « Cédés » mais sort du patrimoine net.
   - separator
   - button "Annuler"

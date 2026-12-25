@@ -74,11 +74,9 @@
   - paragraph: /2 actifs · valeur totale \d+’\d+\.\d+ CHF/
   - img
   - searchbox "Rechercher un actif"
-  - button "Filtrer État Actifs Réinitialiser" [expanded]:
+  - button "Filtrer" [expanded]:
     - img
     - text: ""
-    - combobox "État" [expanded]: Actifs
-    - button "Réinitialiser" [disabled]
   - button "Ajouter":
     - img
     - text: ""
@@ -106,6 +104,9 @@
   - button "Menu"
 - status
 - alert
+- text: État
+- combobox "État" [expanded]: Actifs
+- button "Réinitialiser" [disabled]
 - listbox "État":
   - option "Actifs" [selected]
   - option "Cédés"

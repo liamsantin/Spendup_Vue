@@ -60,36 +60,9 @@
   - button "Période suivante":
     - img
   - button "Aujourd’hui"
-  - button "Filtres Filtres Événements 7 Dépense récurrente 5 Revenu récurrent 3 Objectif d’épargne 1 Dette partagée 0 Prêt entre proches 0 Dette 0 Contrats et assurances 2 Réinitialiser" [expanded]:
+  - button "Filtres" [expanded]:
     - img
     - text: ""
-    - paragraph: Filtres
-    - list:
-      - listitem:
-        - checkbox "Événements 7" [checked]
-        - text: Événements 7
-      - listitem:
-        - checkbox "Dépense récurrente 5" [checked]
-        - text: Dépense récurrente 5
-      - listitem:
-        - checkbox "Revenu récurrent 3" [checked]
-        - text: Revenu récurrent 3
-      - listitem:
-        - checkbox "Objectif d’épargne 1" [checked]
-        - text: Objectif d’épargne 1
-      - listitem:
-        - checkbox "Dette partagée 0" [checked]
-        - text: Dette partagée 0
-      - listitem:
-        - checkbox "Prêt entre proches 0" [checked]
-        - text: Prêt entre proches 0
-      - listitem:
-        - checkbox "Dette 0" [checked]
-        - text: Dette 0
-      - listitem:
-        - checkbox "Contrats et assurances 2" [checked]
-        - text: Contrats et assurances 2
-    - button "Réinitialiser" [disabled]
   - button "Réglages du calendrier"
   - button "Nouvel événement"
   - region /Décembre \d+/:
@@ -153,3 +126,30 @@
   - button "Menu"
 - status
 - alert
+- paragraph: Filtres
+- list:
+  - listitem:
+    - checkbox "Événements 7" [checked]
+    - text: Événements 7
+  - listitem:
+    - checkbox "Dépense récurrente 5" [checked]
+    - text: Dépense récurrente 5
+  - listitem:
+    - checkbox "Revenu récurrent 3" [checked]
+    - text: Revenu récurrent 3
+  - listitem:
+    - checkbox "Objectif d’épargne 1" [checked]
+    - text: Objectif d’épargne 1
+  - listitem:
+    - checkbox "Dette partagée 0" [checked]
+    - text: Dette partagée 0
+  - listitem:
+    - checkbox "Prêt entre proches 0" [checked]
+    - text: Prêt entre proches 0
+  - listitem:
+    - checkbox "Dette 0" [checked]
+    - text: Dette 0
+  - listitem:
+    - checkbox "Contrats et assurances 2" [checked]
+    - text: Contrats et assurances 2
+- button "Réinitialiser" [disabled]

@@ -110,7 +110,7 @@
   - button "Fermer"
   - separator
   - region "Nouvel actif":
-    - checkbox "Commun au foyer « Famille Démo »"
+    - switch "Commun au foyer « Famille Démo »"
     - text: Commun au foyer « Famille Démo »
     - paragraph: Bien ou logement du foyer. Une épargne ne se rattache qu'à un compte du foyer. Éteint par défaut.
     - text: Nom *
@@ -133,7 +133,7 @@
     - text: Taux d’intérêt (%)
     - textbox "Taux d’intérêt (%)"
     - text: "% Fonds bloqués"
-    - checkbox "Fonds bloqués"
+    - switch "Fonds bloqués"
     - text: Date de libération
     - combobox "Date de libération" [expanded]
     - img

@@ -1,24 +1,25 @@
 - heading "Comptes" [level=1]
-- navigation "Comptes":
-  - button "Comptes"
-  - button "Invitations 2"
+- tablist "Comptes":
+  - tab "Comptes" [selected]
+  - tab "Invitations 2"
 - paragraph: 8 comptes · 6 banques
 - button "Nouveau compte":
   - img
   - text: ""
-- strong: Compte privé
-- text: /UBS Switzerland AG \d+ \d+\.\d+ CHF/
-- strong: Compte épargne
-- text: /UBS Switzerland AG \d+ \d+\.\d+ CHF/
-- strong: Compte courant
-- text: /PostFinance SA 3 \d+\.\d+ CHF/
-- strong: Carte de crédit
-- text: /Cornèr Banca SA −\d+\.\d+ CHF/
-- strong: Pilier 3a
-- text: /VIAC \d+ \d+\.\d+ CHF/
-- strong: Compte commun
-- text: /Banque Cantonale Vaudoise 5 \d+\.\d+ CHF/
-- strong: Compte titres
-- text: /Swissquote Bank SA \d+ \d+\.\d+ CHF/
-- strong: Compte en euros
-- text: /PostFinance SA 1 \d+\.\d+ EUR/
+- tabpanel "Comptes":
+  - strong: Compte privé
+  - text: /UBS Switzerland AG \d+ \d+\.\d+ CHF/
+  - strong: Compte épargne
+  - text: /UBS Switzerland AG \d+ \d+\.\d+ CHF/
+  - strong: Compte courant
+  - text: /PostFinance SA 3 \d+\.\d+ CHF/
+  - strong: Carte de crédit
+  - text: /Cornèr Banca SA −\d+\.\d+ CHF/
+  - strong: Pilier 3a
+  - text: /VIAC \d+ \d+\.\d+ CHF/
+  - strong: Compte commun
+  - text: /Banque Cantonale Vaudoise 5 \d+\.\d+ CHF/
+  - strong: Compte titres
+  - text: /Swissquote Bank SA \d+ \d+\.\d+ CHF/
+  - strong: Compte en euros
+  - text: /PostFinance SA 1 \d+\.\d+ EUR/

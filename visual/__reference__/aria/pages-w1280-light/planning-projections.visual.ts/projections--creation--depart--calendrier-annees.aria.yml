@@ -95,7 +95,7 @@
     - text: mois
   - paragraph: /Jusqu’au \d+ juin \d+/
   - text: Date de départ
-  - combobox "Sélectionner une date" [expanded]: /\d+ déc\. \d+/
+  - combobox "Date de départ" [expanded]: /\d+ déc\. \d+/
   - img
   - text: Devise
   - combobox "Devise": CHF
@@ -104,7 +104,7 @@
   - separator
   - button "Annuler"
   - button "Suivant"
-- dialog "Sélectionner une date":
+- dialog "Date de départ":
   - text: /Sélectionner une date mar\. \d+ déc\./
   - button "Mois précédent" [disabled]
   - button "Sélectionner un mois, déc."

@@ -1,52 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
-      - button "Patrimoine" [expanded]
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
-      - list:
-        - listitem:
-          - link "Vue d’ensemble":
-            - /url: /app/patrimoine
-        - listitem:
-          - link "Actifs":
-            - /url: /app/patrimoine/actifs
-        - listitem:
-          - link "Placements":
-            - /url: /app/patrimoine/placements
-        - listitem:
-          - link "Immobilier":
-            - /url: /app/patrimoine/immobilier
-        - listitem:
-          - link "Dettes":
-            - /url: /app/patrimoine/dettes
+      - button "Patrimoine"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -94,12 +65,6 @@
   - article:
     - button "Plus d’actions" [expanded]:
       - img
-      - button "Modifier":
-        - img
-        - text: ""
-      - button "Supprimer":
-        - img
-        - text: ""
     - heading "Volkswagen Golf" [level=3]:
       - button "Volkswagen Golf"
     - paragraph: Véhicule · Volkswagen Golf
@@ -115,3 +80,9 @@
     - text: /valorisé le \d+ nov\. \d+/
 - status
 - alert
+- button "Modifier":
+  - img
+  - text: ""
+- button "Supprimer":
+  - img
+  - text: ""

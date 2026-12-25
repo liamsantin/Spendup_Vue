@@ -85,11 +85,9 @@
   - img
   - searchbox "Rechercher un actif"
   - text: 2 actifs
-  - button "Filtrer État Actifs Réinitialiser" [expanded]:
+  - button "Filtrer" [expanded]:
     - img
     - text: ""
-    - combobox "État" [expanded]: Actifs
-    - button "Réinitialiser" [disabled]
   - button "Ajouter":
     - img
     - text: ""
@@ -111,6 +109,9 @@
     - text: /valorisé le \d+ nov\. \d+/
 - status
 - alert
+- text: État
+- combobox "État" [expanded]: Actifs
+- button "Réinitialiser" [disabled]
 - listbox "État":
   - option "Actifs" [selected]
   - option "Cédés"

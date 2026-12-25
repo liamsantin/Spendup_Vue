@@ -99,8 +99,8 @@
   - separator
   - region "Nouveau bail":
     - text: Locataire
-    - button "Locataire":
-      - text: Choisir un locataire
+    - button "Locataire, Choisir un locataire":
+      - text: ""
       - img
     - paragraph: Le rôle locataire est ajouté automatiquement au tiers.
     - text: Lot

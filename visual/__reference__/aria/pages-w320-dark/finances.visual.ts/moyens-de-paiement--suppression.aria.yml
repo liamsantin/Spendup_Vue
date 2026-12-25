@@ -73,8 +73,10 @@
     - img
   - button "Exporter":
     - img
+    - text: ""
   - button "Ajouter":
     - img
+    - text: ""
   - img
   - paragraph: Carte UBS
   - paragraph: /Carte · Compte courant · •••• \d+ · Exp\. \d+ sept\. \d+/

@@ -36,20 +36,7 @@
       - button "Paramètres"
 - banner:
   - searchbox "Rechercher une page…"
-  - button "Nouveau Transactions Transaction Fichiers Fichier Amis Ajouter un ami via QR" [expanded]:
-    - text: ""
-    - button "Transactions Transaction":
-      - img
-      - paragraph: Transactions
-      - paragraph: Transaction
-    - button "Fichiers Fichier":
-      - img
-      - paragraph: Fichiers
-      - paragraph: Fichier
-    - button "Amis Ajouter un ami via QR":
-      - img
-      - paragraph: Amis
-      - paragraph: Ajouter un ami via QR
+  - button "Nouveau" [expanded]
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -190,3 +177,15 @@
         - /url: /app/planning/objectifs/GOALVAC
 - status
 - alert
+- button "Transactions Transaction":
+  - img
+  - paragraph: Transactions
+  - paragraph: Transaction
+- button "Fichiers Fichier":
+  - img
+  - paragraph: Fichiers
+  - paragraph: Fichier
+- button "Amis Ajouter un ami via QR":
+  - img
+  - paragraph: Amis
+  - paragraph: Ajouter un ami via QR

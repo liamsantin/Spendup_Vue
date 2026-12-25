@@ -72,8 +72,10 @@
     - img
   - button "Appliquer" [disabled]:
     - img
+    - text: ""
   - button "Ajouter":
     - img
+    - text: ""
   - paragraph: Aucune règle pour l’instant. Créez-en une, par exemple « MIGROS » rangé en Courses.
 - navigation "Navigation principale":
   - button "Accueil"
@@ -102,8 +104,8 @@
     - paragraph: Alors
     - text: Catégorie
     - combobox "Catégorie": Ne pas changer
-    - button "Tier":
-      - text: Aucune
+    - button "Tier, Aucune":
+      - text: ""
       - img
     - text: Nature fiscale
     - combobox "Nature fiscale" [expanded]: Ne pas changer

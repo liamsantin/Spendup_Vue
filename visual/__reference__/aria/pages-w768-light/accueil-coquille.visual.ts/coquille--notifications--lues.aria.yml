@@ -1,36 +1,23 @@
 - link "Aller au contenu":
   - /url: "#main-content"
 - navigation "Menu":
-  - button "Ouvrir ou fermer le menu" [expanded]
-  - button "Spend.Up, Ouvrir ou fermer le menu" [expanded]
+  - button "Ouvrir ou fermer le menu"
   - list:
     - listitem:
       - link "Tableau de bord":
         - /url: /app
     - listitem:
       - button "Finances"
-      - button "Monter « Finances »" [disabled]
-      - button "Descendre « Finances »"
     - listitem:
       - button "Récurrences"
-      - button "Monter « Récurrences »"
-      - button "Descendre « Récurrences »"
     - listitem:
       - button "Planification"
-      - button "Monter « Planification »"
-      - button "Descendre « Planification »"
     - listitem:
       - button "Patrimoine"
-      - button "Monter « Patrimoine »"
-      - button "Descendre « Patrimoine »"
     - listitem:
       - button "Référentiels"
-      - button "Monter « Référentiels »"
-      - button "Descendre « Référentiels »"
     - listitem:
       - button "Réseau"
-      - button "Monter « Réseau »"
-      - button "Descendre « Réseau »" [disabled]
   - list:
     - listitem:
       - button "Paramètres"
@@ -48,25 +35,6 @@
       - /url: /app/echanges
   - button "Notifications" [expanded]:
     - img
-    - heading "Notifications" [level=6]
-    - button "Tout lire" [disabled]:
-      - img
-    - button /Budget Courses \d+\.\d+\.\d+ \d+:\d+ il y a 2j Budget Courses Novembre/:
-      - img "Budget Courses":
-        - img "Budget Courses"
-      - paragraph: /\d+\.\d+\.\d+ \d+:\d+/
-      - paragraph: il y a 2j
-      - paragraph: Budget Courses
-      - paragraph: Novembre
-    - 'button /Bienvenue dans la démo \d+\.\d+\.\d+ \d+:\d+ il y a 1j Bienvenue dans la démo Ajoutez une transaction : elle reste dans ce navigateur\./':
-      - img "Bienvenue dans la démo":
-        - img "Bienvenue dans la démo"
-      - paragraph: /\d+\.\d+\.\d+ \d+:\d+/
-      - paragraph: il y a 1j
-      - paragraph: Bienvenue dans la démo
-      - paragraph: "Ajoutez une transaction : elle reste dans ce navigateur."
-    - link "Toutes les notifications":
-      - /url: /app/notifications
   - button "Profil utilisateur"
 - main:
   - status:
@@ -193,3 +161,22 @@
         - /url: /app/planning/objectifs/GOALVAC
 - status
 - alert
+- heading "Notifications" [level=6]
+- button "Tout lire" [disabled]:
+  - img
+- button /Budget Courses \d+\.\d+\.\d+ \d+:\d+ il y a 2j Budget Courses Novembre/:
+  - img "Budget Courses":
+    - img "Budget Courses"
+  - paragraph: /\d+\.\d+\.\d+ \d+:\d+/
+  - paragraph: il y a 2j
+  - paragraph: Budget Courses
+  - paragraph: Novembre
+- 'button /Bienvenue dans la démo \d+\.\d+\.\d+ \d+:\d+ il y a 1j Bienvenue dans la démo Ajoutez une transaction : elle reste dans ce navigateur\./':
+  - img "Bienvenue dans la démo":
+    - img "Bienvenue dans la démo"
+  - paragraph: /\d+\.\d+\.\d+ \d+:\d+/
+  - paragraph: il y a 1j
+  - paragraph: Bienvenue dans la démo
+  - paragraph: "Ajoutez une transaction : elle reste dans ce navigateur."
+- link "Toutes les notifications":
+  - /url: /app/notifications

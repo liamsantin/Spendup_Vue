@@ -82,11 +82,9 @@
   - img
   - searchbox "Rechercher un objectif"
   - text: 1 objectif
-  - button "Filtrer Tous les comptes Réinitialiser" [expanded]:
+  - button "Filtrer" [expanded]:
     - img
     - text: ""
-    - combobox "Compte" [expanded]: Tous les comptes
-    - button "Réinitialiser" [disabled]
   - button "Ajouter":
     - img
     - text: ""
@@ -101,6 +99,8 @@
     - text: /Épargné 1’\d+\.\d+ CHF Objectif 3’\d+\.\d+ CHF Échéance 1 juil\. \d+/
 - status
 - alert
+- combobox "Compte" [expanded]: Tous les comptes
+- button "Réinitialiser" [disabled]
 - listbox "Compte":
   - option "Tous les comptes" [selected]
   - option "Compte courant"

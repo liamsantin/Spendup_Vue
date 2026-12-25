@@ -76,13 +76,14 @@
   - button "Nouvel événement"
   - region /Mardi, \d+ décembre \d+/:
     - text: /mar\. \d+ Journée/
-    - dialog "Création rapide":
-      - paragraph: /mar\. \d+ déc\. · \d+:\d+/
-      - textbox "Titre":
-        - /placeholder: Ajouter un titre
-        - text: Café avec Marc
-      - alert: Calendrier introuvable.
-      - button "Plus d’options"
-      - button "Créer"
+    - group /Mardi, \d+ décembre \d+/:
+      - dialog "Création rapide":
+        - paragraph: /mar\. \d+ déc\. · \d+:\d+/
+        - textbox "Titre":
+          - /placeholder: Ajouter un titre
+          - text: Café avec Marc
+        - alert: Calendrier introuvable.
+        - button "Plus d’options"
+        - button "Créer"
 - status
 - alert

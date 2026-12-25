@@ -234,7 +234,7 @@
     - img
 - navigation "Navigation principale":
   - button "Accueil"
-  - button "Finances"
+  - button "Finances" [expanded]
   - button "Ajouter"
   - button "Planning"
   - button "Menu"
