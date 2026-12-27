@@ -26,7 +26,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -200,6 +200,11 @@
   - img
   - paragraph: Sécurité
   - paragraph: Mot de passe et connexion
+- link "Aide Accueil guidé et glossaire":
+  - /url: /app/aide
+  - img
+  - paragraph: Aide
+  - paragraph: Accueil guidé et glossaire
 - button "Revenir à l'accueil":
   - img
   - text: ""

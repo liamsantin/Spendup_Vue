@@ -26,7 +26,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier

@@ -1,0 +1,61 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu"
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+    - listitem:
+      - button "Récurrences"
+    - listitem:
+      - button "Planification"
+    - listitem:
+      - button "Patrimoine"
+    - listitem:
+      - button "Référentiels"
+    - listitem:
+      - button "Réseau"
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - combobox "Rechercher ou lancer une action"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Aide" [level=1]
+  - paragraph: Reprendre l’accueil guidé, apprendre un raccourci, comprendre un terme.
+  - heading "Accueil guidé" [level=2]
+  - paragraph: 4 étapes faites sur 5
+  - paragraph: "Reprenez où vous en étiez : langue et canton, premier compte, catégories, premières transactions, premier budget."
+  - link "Ouvrir l’accueil guidé":
+    - /url: /app/bienvenue
+  - heading "Glossaire" [level=2]
+  - paragraph: Les termes suisses des assurances, de la prévoyance, des impôts et de la banque, en mots simples. Chaque fiche renvoie à la page officielle.
+  - text: Chercher un terme
+  - searchbox "Chercher un terme": zzz
+  - status: Aucun terme ne correspond.
+  - paragraph: Explications générales, sans valeur de conseil. Les montants et les taux en vigueur sont sur la page officielle.
+- status
+- alert

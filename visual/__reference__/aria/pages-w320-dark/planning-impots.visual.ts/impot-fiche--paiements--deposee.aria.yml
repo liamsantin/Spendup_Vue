@@ -42,7 +42,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -89,7 +89,9 @@
     - button /\d+ Paiements \(Paiements de l'impôt\), Étape à faire/ [pressed]
   - paragraph: Brouillon à recopier dans la déclaration cantonale. Seuls les montants que vous saisissez y entrent.
   - status: "/Déposée le \\d+ déc\\. \\d+ : les montants sont verrouillés\\. Pour en changer un, utilisez « Corriger » sur la ligne ; chaque correction est journalisée avec son motif\\./"
-  - heading "Paiements de l'impôt" [level=2]
+  - 'heading "Paiements de l''impôt Acomptes d’impôt : Paiements provisoires versés pendant l’année fiscale, avant que le montant définitif de l’impôt soit connu." [level=2]':
+    - text: ""
+    - 'button "Acomptes d’impôt : Paiements provisoires versés pendant l’année fiscale, avant que le montant définitif de l’impôt soit connu."'
   - paragraph: "Information seulement : recopiez les tranches de votre facture (échéance et montant). Rien n'est calculé ni proposé, et rien n'est transmis au canton."
   - paragraph: /Prévu 1 \d+\.\d+ CHF · payé \d+\.\d+ CHF · reste \d+\.\d+ CHF/
   - article:
@@ -122,7 +124,9 @@
   - text: Note
   - textbox "Note"
   - button "Ajouter la tranche"
-  - heading "Décision de taxation" [level=2]
+  - 'heading "Décision de taxation Décision de taxation : Lettre de l’administration fiscale qui fixe votre revenu et votre fortune imposables et le montant d’impôt à payer pour une année." [level=2]':
+    - text: ""
+    - 'button "Décision de taxation : Lettre de l’administration fiscale qui fixe votre revenu et votre fortune imposables et le montant d’impôt à payer pour une année."'
   - paragraph: "Information seulement : recopiez ce que l'administration a retenu (décision, décompte). L'application ne calcule rien et compare seulement au déclaré."
   - paragraph: Aucune décision saisie.
   - button "Lire le PDF de la décision"
@@ -134,6 +138,7 @@
   - text: Date du document
   - textbox "Date du document"
   - text: Revenu imposable
+  - 'button "Revenu imposable : Montant sur lequel l’impôt sur le revenu est calculé : vos revenus moins les déductions admises."'
   - textbox "Revenu imposable"
   - text: Fortune imposable
   - textbox "Fortune imposable"

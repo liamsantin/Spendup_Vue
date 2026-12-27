@@ -35,24 +35,42 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…": am
+  - combobox "Rechercher ou lancer une action" [expanded]: am
   - button "Effacer":
     - img
-  - paragraph: Dans l’application
-  - button "Amis Liste, demandes et découverte":
-    - img
-    - paragraph: Amis
-    - paragraph: Liste, demandes et découverte
-  - button "Mon compte Profil, préférences et sécurité":
-    - img
-    - paragraph: Mon compte
-    - paragraph: Profil, préférences et sécurité
-  - paragraph: Personnes
-  - button "adam adam @adam · Ami":
-    - img "adam":
-      - img "adam"
-    - paragraph: adam
-    - paragraph: "@adam · Ami"
+  - listbox "Résultats de la recherche":
+    - group "Actions":
+      - text: ""
+      - option "Importer un relevé" [selected]
+    - group "Dans l’application":
+      - text: ""
+      - option "Amis Réseau"
+      - option "Profil Paramètres"
+      - option "Préférences Paramètres"
+      - option "Calendrier Paramètres"
+      - option "Notifications Paramètres"
+    - group "Tiers":
+      - text: ""
+      - option "Marie Dubois"
+    - group "Récurrences":
+      - text: ""
+      - option /Allocations familiales \d+ janv\. \d+ \+\d+\.\d+ CHF/
+    - group "Contrats":
+      - text: ""
+      - option "Assurance maladie (LAMal) CSS Assurance"
+    - group "Personnes":
+      - text: ""
+      - option "adam adam @adam · Ami":
+        - img "adam":
+          - img "adam"
+        - text: ""
+    - group "Glossaire":
+      - text: ""
+      - 'option "Amortissement direct et indirect Remboursement d’une partie de l’hypothèque : directement à la banque, ou par une épargne mise en gage."'
+      - option "Assurance obligatoire des soins (LAMal) Assurance-maladie de base que toute personne domiciliée en Suisse doit avoir, avec les mêmes prestations chez tous les assureurs."
+      - option "Modèles d’assurance alternatifs Formes de l’assurance de base où vous contactez d’abord un interlocuteur défini, pour une prime qui peut être plus basse."
+      - option "Prime d’assurance-maladie Montant que vous versez à votre assureur-maladie, en principe chaque mois, que vous ayez besoin de soins ou non."
+      - option "Réduction de primes (subside) Aide publique qui diminue la prime d’assurance-maladie des personnes de condition économique modeste."
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -192,5 +210,5 @@
     - listitem:
       - link /Vacances d’été \d+,\d+ % atteint/:
         - /url: /app/planning/objectifs/GOALVAC
-- status
+- status: /\d+ résultats/
 - alert

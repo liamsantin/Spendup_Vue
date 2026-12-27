@@ -26,7 +26,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -67,7 +67,15 @@
     - heading "Comparer les primes d’assurance-maladie (Priminfo)" [level=4]
     - text: Confédération
     - paragraph: "Comparateur officiel de la Confédération : primes par assureur, franchise et modèle d’assurance. Changer d’assureur ou de franchise peut réduire sensiblement vos primes."
-    - text: /Franchise ordinaire LAMal \d+ CHF\/an Franchises à option LAMal \d+ \/ 1 \d+ \/ 1 \d+ \/ 2 \d+ \/ 2 \d+ CHF\/an Quote-part LAMal \d+ % Plafond annuel de la quote-part, adulte \d+ CHF\/an/
+    - text: Franchise ordinaire LAMal
+    - 'button "Franchise : Montant que vous payez vous-même chaque année pour vos soins avant que l’assurance-maladie commence à rembourser."'
+    - text: /\d+ CHF\/an Franchises à option LAMal/
+    - 'button "Franchise : Montant que vous payez vous-même chaque année pour vos soins avant que l’assurance-maladie commence à rembourser."'
+    - text: /\d+ \/ 1 \d+ \/ 1 \d+ \/ 2 \d+ \/ 2 \d+ CHF\/an Quote-part LAMal/
+    - 'button /Quote-part : Part de \d+ % des frais de soins que vous payez une fois la franchise atteinte, jusqu’à un maximum par année\./'
+    - text: /\d+ % Plafond annuel de la quote-part, adulte/
+    - 'button /Quote-part : Part de \d+ % des frais de soins que vous payez une fois la franchise atteinte, jusqu’à un maximum par année\./'
+    - text: /\d+ CHF\/an/
     - heading "Conditions indicatives" [level=5]
     - list:
       - listitem: L’assurance de base est obligatoire pour toute personne domiciliée en Suisse
@@ -83,7 +91,11 @@
     - heading "Allocations familiales" [level=4]
     - text: Confédération
     - paragraph: "Allocation mensuelle par enfant, allocation de formation pour les jeunes en formation, et allocation de naissance ou d’adoption selon le canton. Les montants indiqués sont les minimums fédéraux : de nombreux cantons versent davantage."
-    - text: /Allocation pour enfant, minimum fédéral \d+ CHF\/mois Allocation de formation, minimum fédéral \d+ CHF\/mois/
+    - text: Allocation pour enfant, minimum fédéral
+    - 'button "Allocations familiales : Somme versée chaque mois aux parents pour couvrir une partie des frais liés à un enfant."'
+    - text: /\d+ CHF\/mois Allocation de formation, minimum fédéral/
+    - 'button "Allocations familiales : Somme versée chaque mois aux parents pour couvrir une partie des frais liés à un enfant."'
+    - text: /\d+ CHF\/mois/
     - heading "Conditions indicatives" [level=5]
     - list:
       - listitem: Être salarié·e ou indépendant·e, ou sans activité avec un revenu modeste (plafond fixé par le canton)
@@ -132,7 +144,13 @@
     - heading "Rente de vieillesse AVS" [level=4]
     - text: Confédération
     - paragraph: Rente mensuelle versée à partir de l’âge de référence, calculée selon vos années de cotisation et votre revenu moyen. La rente complète se situe entre un minimum et un maximum fixés chaque année.
-    - text: /Rente AVS complète minimale 1 \d+ CHF\/mois Rente AVS complète maximale 2 \d+ CHF\/mois Plafond des deux rentes d’un couple 3 \d+ CHF\/mois/
+    - text: Rente AVS complète minimale
+    - 'button "Assurance-vieillesse et survivants (AVS) : Assurance obligatoire de l’État qui verse une rente à l’âge de la retraite, ou aux proches survivants en cas de décès."'
+    - text: /1 \d+ CHF\/mois Rente AVS complète maximale/
+    - 'button "Assurance-vieillesse et survivants (AVS) : Assurance obligatoire de l’État qui verse une rente à l’âge de la retraite, ou aux proches survivants en cas de décès."'
+    - text: /2 \d+ CHF\/mois Plafond des deux rentes d’un couple/
+    - 'button "Assurance-vieillesse et survivants (AVS) : Assurance obligatoire de l’État qui verse une rente à l’âge de la retraite, ou aux proches survivants en cas de décès."'
+    - text: /3 \d+ CHF\/mois/
     - heading "Conditions indicatives" [level=5]
     - list:
       - listitem: Avoir cotisé à l’AVS au moins une année complète

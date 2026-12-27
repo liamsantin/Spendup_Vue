@@ -51,7 +51,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -103,7 +103,9 @@
   - paragraph: Un passif annulé sort du patrimoine net et le reste.
   - text: Nom *
   - textbox "Nom *": Hypothèque Lausanne
-  - text: Type * Type
+  - text: Type *
+  - 'button /Hypothèque de 1er et de 2e rang : Les deux parts d’un crédit immobilier : la première va jusqu’à environ \d+ % de la valeur du bien, la seconde jusqu’à \d+ %\./'
+  - text: Type
   - combobox "Type": Hypothèque
   - text: Prêteur
   - button "Prêteur, UBS":

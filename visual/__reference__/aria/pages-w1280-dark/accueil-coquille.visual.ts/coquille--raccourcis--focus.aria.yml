@@ -1,5 +1,5 @@
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":

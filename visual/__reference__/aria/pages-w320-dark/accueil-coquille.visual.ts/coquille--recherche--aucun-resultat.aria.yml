@@ -26,10 +26,10 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…": zzz
+  - combobox "Rechercher ou lancer une action" [expanded]: zzz
   - button "Effacer":
     - img
-  - text: Aucun résultat
+  - paragraph: Aucun résultat
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -174,5 +174,5 @@
   - button "Ajouter"
   - button "Planning"
   - button "Menu"
-- status
+- status: Aucun résultat
 - alert

@@ -1,0 +1,108 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu"
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+    - listitem:
+      - button "Récurrences"
+    - listitem:
+      - button "Planification"
+    - listitem:
+      - button "Patrimoine"
+    - listitem:
+      - button "Référentiels"
+    - listitem:
+      - button "Réseau"
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - combobox "Rechercher ou lancer une action"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs. Un relevé importé est lu dans votre navigateur et n’est jamais envoyé à nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Importer des données" [level=1]
+  - link "Imports":
+    - /url: /app/finances/imports/donnees
+  - navigation "Étapes de l’import":
+    - button "1. Fichier"
+    - button "2. Colonnes"
+    - button "3. Revue"
+    - button "4. Résultat" [disabled]
+  - paragraph: Reprenez vos comptes, tiers, catégories, budgets ou transactions depuis un fichier Excel ou CSV.
+  - group "Revue":
+    - text: Type
+    - combobox "Type": Tous les types
+    - text: Éléments déjà présents
+    - combobox "Éléments déjà présents": Laisser tel quel
+    - group "État":
+      - button /Tout \d+/
+      - button /À créer \d+/
+      - button "Déjà présent 1"
+      - button "À corriger 1" [pressed]
+    - list:
+      - listitem:
+        - paragraph: Anniversaire de Léa
+        - paragraph: Transactions · Ligne 5
+        - paragraph: /6 déc\. \d+ · environ \d+ · Compte courant/
+        - paragraph: "/Montant : « environ \\d+ » n’est pas un montant\\./"
+        - text: À corriger
+        - button "Actions pour Anniversaire de Léa"
+    - button "Retour"
+    - button /Importer \d+ éléments/
+    - paragraph: 1 ligne à corriger ne sera pas importée.
+- status
+- alert
+- dialog "Corriger la ligne":
+  - heading "Corriger la ligne" [level=2]
+  - text: Transactions · Ligne 5
+  - button "Fermer"
+  - separator
+  - textbox "Date *": /\d+-\d+-\d+/
+  - text: Date *
+  - textbox "Libellé *": Anniversaire de Léa
+  - text: Libellé *
+  - textbox "Montant *" [invalid]: /environ \d+/
+  - text: Montant *
+  - alert: /« environ \d+ » n’est pas un montant\./
+  - text: Débit
+  - textbox "Débit"
+  - text: Crédit
+  - textbox "Crédit"
+  - textbox "Compte *": Compte courant
+  - text: Compte *
+  - textbox "Catégorie": Cadeaux
+  - text: Catégorie Tiers
+  - textbox "Tiers"
+  - text: Moyen de paiement
+  - textbox "Moyen de paiement"
+  - text: Date de valeur
+  - textbox "Date de valeur"
+  - text: Devise
+  - combobox "Devise": —
+  - separator
+  - button "Annuler"
+  - button "Appliquer"

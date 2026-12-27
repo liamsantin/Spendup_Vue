@@ -1,0 +1,85 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- dialog "Menu":
+  - navigation "Menu":
+    - link "Spend.Up":
+      - /url: /
+    - button "Fermer le menu"
+    - list:
+      - listitem:
+        - link "Tableau de bord":
+          - /url: /app
+      - listitem:
+        - button "Finances"
+      - listitem:
+        - button "Récurrences"
+      - listitem:
+        - button "Planification"
+      - listitem:
+        - button "Patrimoine"
+      - listitem:
+        - button "Référentiels"
+      - listitem:
+        - button "Réseau"
+    - list:
+      - listitem:
+        - button "Paramètres"
+- banner:
+  - button "Ouvrir ou fermer le menu"
+  - combobox "Rechercher ou lancer une action"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Bienvenue" [level=1]
+  - link "Plus tard":
+    - /url: /app
+  - paragraph: Cinq étapes pour commencer. Aucune n’est obligatoire, et vous pourrez y revenir.
+  - status: 4 étapes faites sur 5
+  - paragraph:
+    - text: Vous tenez déjà vos comptes dans Excel ou un autre outil ?
+    - link "Importer mes données →":
+      - /url: /app/finances/imports/donnees/nouveau
+  - list:
+    - listitem:
+      - heading "Langue et canton" [level=2]:
+        - button "Langue et canton"
+    - listitem:
+      - heading "Premier compte Fait" [level=2]:
+        - button "Premier compte Fait"
+    - listitem:
+      - heading "Catégories Fait" [level=2]:
+        - button "Catégories Fait"
+    - listitem:
+      - heading "Premières transactions Fait" [level=2]:
+        - button "Premières transactions Fait"
+    - listitem:
+      - heading "Premier budget Fait" [level=2]:
+        - button "Premier budget Fait" [expanded]
+      - paragraph: Fixez une limite, pour toutes vos dépenses ou pour une seule catégorie. L’application vous prévient quand elle approche.
+      - button "Continuer"
+      - button "Créer un budget"
+- navigation "Navigation principale":
+  - button "Accueil"
+  - button "Finances"
+  - button "Ajouter"
+  - button "Planning"
+  - button "Menu"
+- status
+- alert

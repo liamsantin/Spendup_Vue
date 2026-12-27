@@ -39,7 +39,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -65,22 +65,22 @@
   - heading "Ce que j'ai partagé" [level=2]
   - list:
     - listitem:
-      - button "Compte courant Compte prêté · Avec Marc Engel · editor":
+      - button "Compte courant Compte prêté · Avec Marc Engel · Éditeur":
         - strong: Compte courant
         - text: ""
       - button "Révoquer"
     - listitem:
-      - button "Compte courant Compte prêté · Avec Adam Rossi · pending":
+      - button "Compte courant Compte prêté · Avec Adam Rossi · En attente":
         - strong: Compte courant
         - text: ""
       - button "Révoquer"
     - listitem:
-      - button "Épargne Compte prêté · Avec Chloé Nguyen · viewer":
+      - button "Épargne Compte prêté · Avec Chloé Nguyen · Lecteur":
         - strong: Épargne
         - text: ""
       - button "Révoquer"
     - listitem:
-      - button "Compte du ménage Compte · Foyer · owner":
+      - button "Compte du ménage Compte · Foyer · Propriétaire":
         - strong: Compte du ménage
         - text: ""
       - button "Retirer"
@@ -97,12 +97,12 @@
   - heading "Partagé avec moi" [level=2]
   - list:
     - listitem:
-      - button "Compte vacances de Marc Compte prêté · Compte prêté · editor":
+      - button "Compte vacances de Marc Compte prêté · Éditeur":
         - strong: Compte vacances de Marc
         - text: ""
       - button "Quitter"
     - listitem:
-      - button "Cagnotte colocation Compte prêté · Compte prêté · viewer":
+      - button "Cagnotte colocation Compte prêté · Lecteur":
         - strong: Cagnotte colocation
         - text: ""
       - button "Quitter"

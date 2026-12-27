@@ -45,7 +45,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -70,6 +70,8 @@
   - navigation "Vue":
     - link "Historique":
       - /url: /app/finances/imports
+    - link "Données":
+      - /url: /app/finances/imports/donnees
     - link "Modèles":
       - /url: /app/finances/imports/modeles
   - paragraph: Importez un relevé CSV ou camt, vérifiez les lignes, puis créez les transactions en une fois.
@@ -100,6 +102,8 @@
     - paragraph: Carte de crédit — achats en positif (Excel)
     - paragraph: "Excel · Relevés de carte où les achats sont positifs et les remboursements négatifs : le signe est inversé. · signe inversé"
     - img
+    - heading "Modèles d’import de données" [level=2]
+    - paragraph: Aucun modèle. Pendant un import, enregistrez vos réglages de colonnes avec « Enregistrer comme modèle ».
 - navigation "Navigation principale":
   - button "Accueil"
   - button "Finances"

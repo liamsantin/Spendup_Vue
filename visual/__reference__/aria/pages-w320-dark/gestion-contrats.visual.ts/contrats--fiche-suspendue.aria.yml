@@ -45,7 +45,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -101,5 +101,8 @@
   - button "Ajouter"
   - button "Planning"
   - button "Menu"
-- status
+- status: Contrat suspendu.
 - alert
+- paragraph: Contrat suspendu.
+- button "Annuler"
+- button "Fermer"

@@ -35,7 +35,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -77,17 +77,23 @@
     - button /Frais élevés · 3 \d+/ [pressed]
   - paragraph: "Aucun frais médical confirmé l'an dernier : choisissez un repère ou saisissez une estimation."
   - heading "2. Les primes de vos devis" [level=2]
-  - paragraph: Saisissez la prime mensuelle de chaque devis. Une franchise sans prime n'est pas comparée.
+  - paragraph:
+    - text: Saisissez la prime mensuelle de chaque devis. Une franchise sans prime n'est pas comparée.
+    - 'button "Modèles d’assurance alternatifs : Formes de l’assurance de base où vous contactez d’abord un interlocuteur défini, pour une prime qui peut être plus basse."'
   - paragraph:
     - text: Prime et franchise actuelles reprises de « Assurance maladie ».
     - link "Voir l'assurance →":
       - /url: /app/finances/recurrences/charges/REXCSS1
   - table:
     - rowgroup:
-      - row "Ma franchise Franchise Prime par mois (CHF) Coût estimé (an) Coût maximal (an) Écart vs ma franchise":
+      - 'row "Ma franchise Franchise Franchise : Montant que vous payez vous-même chaque année pour vos soins avant que l’assurance-maladie commence à rembourser. Prime par mois (CHF) Prime d’assurance-maladie : Montant que vous versez à votre assureur-maladie, en principe chaque mois, que vous ayez besoin de soins ou non. Coût estimé (an) Coût maximal (an) Écart vs ma franchise"':
         - columnheader "Ma franchise"
-        - columnheader "Franchise"
-        - columnheader "Prime par mois (CHF)"
+        - 'columnheader "Franchise Franchise : Montant que vous payez vous-même chaque année pour vos soins avant que l’assurance-maladie commence à rembourser."':
+          - text: ""
+          - 'button "Franchise : Montant que vous payez vous-même chaque année pour vos soins avant que l’assurance-maladie commence à rembourser."'
+        - 'columnheader "Prime par mois (CHF) Prime d’assurance-maladie : Montant que vous versez à votre assureur-maladie, en principe chaque mois, que vous ayez besoin de soins ou non."':
+          - text: ""
+          - 'button "Prime d’assurance-maladie : Montant que vous versez à votre assureur-maladie, en principe chaque mois, que vous ayez besoin de soins ou non."'
         - columnheader "Coût estimé (an)"
         - columnheader "Coût maximal (an)"
         - columnheader "Écart vs ma franchise"
@@ -162,7 +168,9 @@
     - strong: "/Franchise la moins chère : \\d+ CHF/"
     - text: /— 2’\d+\.\d+ CHF d'économie par an par rapport à votre franchise actuelle/
   - paragraph: /Avec cette franchise, de très gros frais vous coûteraient jusqu'à 5’\d+\.\d+ CHF par an \(primes comprises\)\./
-  - paragraph: "/Quote-part : \\d+ % des frais au-delà de la franchise, plafonnée à \\d+\\.\\d+ CHF par an\\./"
+  - paragraph:
+    - text: "/Quote-part : \\d+ % des frais au-delà de la franchise, plafonnée à \\d+\\.\\d+ CHF par an\\./"
+    - 'button /Quote-part : Part de \d+ % des frais de soins que vous payez une fois la franchise atteinte, jusqu’à un maximum par année\./'
   - button "Mettre à jour la comparaison enregistrée"
   - button "Supprimer la comparaison enregistrée"
   - paragraph: "/Comparaison enregistrée le \\d+\\.\\d+\\.\\d+ : vos primes et vos frais prévus sont repris à l'ouverture\\./"

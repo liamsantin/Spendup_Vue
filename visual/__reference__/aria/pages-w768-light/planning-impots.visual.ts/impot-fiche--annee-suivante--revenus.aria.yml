@@ -22,7 +22,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -72,6 +72,7 @@
   - button "Lire le certificat de salaire"
   - button "Photographier le document →"
   - text: /Formulaire \d+ \(PDF, scan ou photo\), lu par cases sur votre appareil\./
+  - 'button "Certificat de salaire : Formulaire annuel qui atteste tout ce que votre employeur vous a versé, à utiliser pour votre déclaration d’impôt."'
   - heading "Propositions" [level=2]
   - article:
     - paragraph: Allocations pour enfants et familiales

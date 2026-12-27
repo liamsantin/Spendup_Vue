@@ -22,7 +22,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -83,5 +83,8 @@
     - img
   - img /\d+,\d+ %/
   - text: /En pause Sorties · Mensuel · 1 déc\. \d+ → \d+ déc\. \d+/
-- status
+- status: Budget mis en pause.
 - alert
+- paragraph: Budget mis en pause.
+- button "Annuler"
+- button "Fermer"

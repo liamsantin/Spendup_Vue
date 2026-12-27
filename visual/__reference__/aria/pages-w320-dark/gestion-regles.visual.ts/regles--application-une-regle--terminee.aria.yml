@@ -45,7 +45,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -108,8 +108,11 @@
   - button "Ajouter"
   - button "Planning"
   - button "Menu"
-- status
+- status: Règles appliquées.
 - alert
+- paragraph: Règles appliquées.
+- button "Annuler"
+- button "Fermer"
 - dialog "Appliquer « Courses Migros »":
   - heading "Appliquer « Courses Migros »" [level=2]
   - text: Seules vos propres transactions sont concernées. Par défaut, seuls les champs vides sont remplis.

@@ -42,7 +42,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -99,7 +99,9 @@
   - switch "Couple (personne 2)"
   - text: /État civil \(au \d+\.\d+\)/
   - combobox /État civil \(au \d+\.\d+\)/: Non indiqué
-  - text: Mode de taxation Mode de taxation
+  - text: Mode de taxation
+  - 'button "Impôt à la source : Impôt retenu chaque mois sur le salaire par l’employeur, surtout pour les personnes étrangères sans permis C."'
+  - text: Mode de taxation
   - combobox "Mode de taxation": Ordinaire
   - text: N° de contribuable
   - textbox "N° de contribuable"

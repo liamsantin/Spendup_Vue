@@ -54,7 +54,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -105,5 +105,8 @@
   - paragraph: Aucun justificatif.
   - paragraph: Résiliation par lettre recommandée, signée par les deux titulaires.
   - paragraph: "Dates calculées à partir de ce que vous avez saisi. Vérifiez les conditions de votre contrat : Spend.Up n’envoie rien au fournisseur."
-- status
+- status: Contrat suspendu.
 - alert
+- paragraph: Contrat suspendu.
+- button "Annuler"
+- button "Fermer"

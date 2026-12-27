@@ -35,7 +35,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau" [expanded]
   - navigation "Raccourcis":
     - link "Calendrier":

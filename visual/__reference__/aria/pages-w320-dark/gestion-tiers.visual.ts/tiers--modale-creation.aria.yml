@@ -45,7 +45,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -215,6 +215,7 @@
     - textbox "Site web":
       - /placeholder: exemple.ch
     - text: IBAN
+    - 'button "IBAN : Numéro international d’un compte bancaire, à communiquer pour recevoir un paiement et à saisir pour en faire un."'
     - textbox "IBAN":
       - /placeholder: CH44 3199 9123 0008 8901 2
     - text: Notes

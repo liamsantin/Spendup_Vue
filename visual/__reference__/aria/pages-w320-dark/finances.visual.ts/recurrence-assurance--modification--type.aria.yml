@@ -39,7 +39,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -133,13 +133,17 @@
     - button "Ajouter un changement de tarif":
       - img
       - text: ""
-    - text: Type d’assurance Type d’assurance
+    - text: Type d’assurance
+    - 'button "Assurance obligatoire des soins (LAMal) : Assurance-maladie de base que toute personne domiciliée en Suisse doit avoir, avec les mêmes prestations chez tous les assureurs."'
+    - text: Type d’assurance
     - combobox "Type d’assurance" [expanded]: Assurance maladie de base
     - text: Primes déductibles de vos impôts. Prime brute
     - textbox "Prime brute": /\d+\.\d+/
     - text: Réduction de primes
+    - 'button "Réduction de primes (subside) : Aide publique qui diminue la prime d’assurance-maladie des personnes de condition économique modeste."'
     - textbox "Réduction de primes": /\d+/
     - text: Franchise
+    - 'button "Franchise : Montant que vous payez vous-même chaque année pour vos soins avant que l’assurance-maladie commence à rembourser."'
     - textbox "Franchise": /\d+/
     - text: Contrat
     - link "Assurance maladie (LAMal) →":

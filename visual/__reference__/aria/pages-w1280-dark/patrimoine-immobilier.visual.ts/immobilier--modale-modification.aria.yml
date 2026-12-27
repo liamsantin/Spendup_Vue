@@ -51,7 +51,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -165,6 +165,7 @@
     - text: Garage
     - switch "Garage"
     - text: Valeur fiscale
+    - 'button "Valeur fiscale d’un immeuble : Valeur d’un logement ou d’un terrain retenue par le canton pour calculer l’impôt sur la fortune."'
     - spinbutton "Valeur fiscale": /\d+/
     - text: CHF
     - paragraph: Information seulement, jamais comptée dans le patrimoine.

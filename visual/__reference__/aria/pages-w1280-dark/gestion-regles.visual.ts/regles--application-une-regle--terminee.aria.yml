@@ -54,7 +54,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -113,8 +113,11 @@
     - img
   - button "Supprimer":
     - img
-- status
+- status: Règles appliquées.
 - alert
+- paragraph: Règles appliquées.
+- button "Annuler"
+- button "Fermer"
 - dialog "Appliquer « Courses Migros »":
   - heading "Appliquer « Courses Migros »" [level=2]
   - text: Seules vos propres transactions sont concernées. Par défaut, seuls les champs vides sont remplis.

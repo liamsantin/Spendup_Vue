@@ -26,10 +26,14 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…": z
+  - combobox "Rechercher ou lancer une action" [expanded]: z
   - button "Effacer":
     - img
-  - text: Saisissez au moins 2 caractères pour chercher des personnes.
+  - listbox "Résultats de la recherche":
+    - group "Actions":
+      - text: ""
+      - option "Nouvel événement" [selected]
+  - paragraph: "/Tapez au moins 2 caractères : un nom, un montant \\(\\d+\\.\\d+\\) ou une date \\(\\d+\\.\\d+\\.\\d+\\)\\./"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -174,5 +178,5 @@
   - button "Ajouter"
   - button "Planning"
   - button "Menu"
-- status
+- status: 3 résultats
 - alert

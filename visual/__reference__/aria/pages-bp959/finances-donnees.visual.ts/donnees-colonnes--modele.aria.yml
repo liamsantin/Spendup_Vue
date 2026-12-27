@@ -1,0 +1,120 @@
+- link "Aller au contenu":
+  - /url: "#main-content"
+- navigation "Menu":
+  - button "Ouvrir ou fermer le menu"
+  - list:
+    - listitem:
+      - link "Tableau de bord":
+        - /url: /app
+    - listitem:
+      - button "Finances"
+    - listitem:
+      - button "Récurrences"
+    - listitem:
+      - button "Planification"
+    - listitem:
+      - button "Patrimoine"
+    - listitem:
+      - button "Référentiels"
+    - listitem:
+      - button "Réseau"
+  - list:
+    - listitem:
+      - button "Paramètres"
+- banner:
+  - combobox "Rechercher ou lancer une action"
+  - button "Nouveau"
+  - navigation "Raccourcis":
+    - link "Calendrier":
+      - /url: /app/calendrier
+    - link "Fichiers":
+      - /url: /app/gestion/files
+    - link "Amis":
+      - /url: /app/friends
+    - link "Échanges":
+      - /url: /app/echanges
+  - button "Notifications, 2 nouvelles":
+    - img
+    - status "Badge": "2"
+  - button "Profil utilisateur"
+- main:
+  - status:
+    - paragraph: Démo — rien n’est enregistré sur nos serveurs. Un relevé importé est lu dans votre navigateur et n’est jamais envoyé à nos serveurs.
+    - button "Réinitialiser →"
+    - link "Créer un compte →":
+      - /url: /auth?tab=register
+    - button "Quitter →"
+  - heading "Importer des données" [level=1]
+  - link "Imports":
+    - /url: /app/finances/imports/donnees
+  - navigation "Étapes de l’import":
+    - button "1. Fichier"
+    - button "2. Colonnes"
+    - button "3. Revue" [disabled]
+    - button "4. Résultat" [disabled]
+  - paragraph: Reprenez vos comptes, tiers, catégories, budgets ou transactions depuis un fichier Excel ou CSV.
+  - group "Colonnes":
+    - region "mes-comptes":
+      - heading "mes-comptes" [level=2]
+      - text: 2 lignes Contenu
+      - combobox "Contenu": Comptes
+      - table:
+        - rowgroup:
+          - row "Colonne du fichier Exemples Va dans":
+            - columnheader "Colonne du fichier"
+            - columnheader "Exemples"
+            - columnheader "Va dans"
+        - rowgroup:
+          - row "Compte Poste privé, Caisse Destination de la colonne Compte Nom *":
+            - rowheader "Compte"
+            - cell "Poste privé, Caisse"
+            - cell "Destination de la colonne Compte Nom *":
+              - text: ""
+              - combobox "Destination de la colonne Compte": Nom *
+          - row "Banque perso PostFinance Ne pas importer":
+            - rowheader "Banque perso"
+            - cell "PostFinance"
+            - cell "Ne pas importer":
+              - combobox "Destination de la colonne Banque perso": Ne pas importer
+          - row "Type de compte perso, boîte Ne pas importer":
+            - rowheader "Type de compte"
+            - cell "perso, boîte"
+            - cell "Ne pas importer":
+              - combobox "Destination de la colonne Type de compte": Ne pas importer
+          - row /Montant \d+\.\d+, \d+\.\d+ Ne pas importer/:
+            - rowheader "Montant"
+            - cell /\d+\.\d+, \d+\.\d+/
+            - cell "Ne pas importer":
+              - combobox "Destination de la colonne Montant": Ne pas importer
+      - heading "Colonnes obligatoires absentes" [level=3]
+      - text: Type *
+      - combobox "Type *"
+      - text: Même valeur pour toutes les lignes
+      - button "Options de lecture" [expanded]
+      - button "Enregistrer comme modèle"
+      - textbox "Ligne d’en-tête": "1"
+      - text: Ligne d’en-tête
+      - alert: "Numéro de la ligne dans le tableur. 0 : pas d’en-tête."
+      - text: Format de date
+      - combobox "Format de date": Détection automatique
+      - text: Séparateur décimal
+      - combobox "Séparateur décimal": Détection automatique
+      - text: Encodage
+      - combobox "Encodage": utf-8
+      - text: Séparateur
+      - combobox "Séparateur": Point-virgule
+    - button "Retour"
+    - button "Continuer" [disabled]
+    - paragraph: Choisissez au moins un contenu, et associez ses colonnes obligatoires.
+- status
+- alert
+- dialog "Enregistrer comme modèle":
+  - heading "Enregistrer comme modèle" [level=2]
+  - text: Il sera appliqué aux prochains fichiers qui ont les mêmes colonnes.
+  - button "Fermer"
+  - separator
+  - textbox "Nom": mes-comptes
+  - text: Nom
+  - separator
+  - button "Annuler"
+  - button "Enregistrer"

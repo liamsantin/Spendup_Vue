@@ -22,10 +22,10 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…": zzz
+  - combobox "Rechercher ou lancer une action" [expanded]: zzz
   - button "Effacer":
     - img
-  - text: Aucun résultat
+  - paragraph: Aucun résultat
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -165,5 +165,5 @@
     - listitem:
       - link /Vacances d’été \d+,\d+ % atteint/:
         - /url: /app/planning/objectifs/GOALVAC
-- status
+- status: Aucun résultat
 - alert

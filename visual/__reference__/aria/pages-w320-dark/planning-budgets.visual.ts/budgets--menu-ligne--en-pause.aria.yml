@@ -42,7 +42,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -107,8 +107,11 @@
   - button "Ajouter"
   - button "Planning"
   - button "Menu"
-- status
+- status: Budget mis en pause.
 - alert
+- paragraph: Budget mis en pause.
+- button "Annuler"
+- button "Fermer"
 - button "Réactiver":
   - img
   - text: ""

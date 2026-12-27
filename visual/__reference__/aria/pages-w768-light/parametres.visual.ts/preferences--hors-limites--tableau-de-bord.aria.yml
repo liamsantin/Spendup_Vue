@@ -22,7 +22,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -98,6 +98,8 @@
   - text: jours
   - paragraph: /Jours couverts par « Prochaines échéances » et le total à venir\. Entre 7 et \d+ jours\./
   - paragraph: Widgets affichés
+  - text: Pour bien démarrer
+  - switch "Pour bien démarrer"
   - text: Reste du mois
   - switch "Reste du mois" [checked]
   - text: Transactions récentes

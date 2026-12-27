@@ -22,7 +22,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -69,7 +69,9 @@
     - button /\d+ Pièces \(Pièces attendues\), Étape à faire/
     - button /\d+ Paiements \(Paiements de l'impôt\), Étape à faire/
   - paragraph: Brouillon à recopier dans la déclaration cantonale. Seuls les montants que vous saisissez y entrent.
-  - heading /3e pilier a de l'année \d+/ [level=2]
+  - 'heading /3e pilier a de l''année \d+ 3e pilier \(3a\) : Épargne de retraite privée et facultative, déductible du revenu imposable jusqu’à un maximum annuel, mais en principe bloquée\./ [level=2]':
+    - text: ""
+    - 'button "3e pilier (3a) : Épargne de retraite privée et facultative, déductible du revenu imposable jusqu’à un maximum annuel, mais en principe bloquée."'
   - paragraph: "Information seulement : ce n'est pas une déduction calculée."
   - paragraph: "/Versé : 2 \\d+\\.\\d+ CHF/"
   - list:

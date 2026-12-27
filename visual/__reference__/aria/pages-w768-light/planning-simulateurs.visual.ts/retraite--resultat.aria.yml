@@ -22,7 +22,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -68,12 +68,14 @@
   - text: CHF
   - paragraph: /Montant mensuel de votre extrait de compte AVS\. La 13e rente est ajoutée au calcul \(× \d+ \/ \d+\)\./
   - text: Votre certificat LPP indique
+  - 'button "Certificat de prévoyance : Document que votre caisse de pension vous remet chaque année pour résumer votre situation dans le 2e pilier."'
   - combobox "Votre certificat LPP indique": Une rente annuelle projetée
   - text: Rente LPP annuelle projetée
   - textbox "Rente LPP annuelle projetée": /\d+/
   - text: CHF
   - paragraph: Rente annuelle à l’âge de la retraite, selon votre certificat. Laissez vide si vous n’avez pas de LPP.
   - text: Capital 3e pilier a
+  - 'button "3e pilier (3a) : Épargne de retraite privée et facultative, déductible du revenu imposable jusqu’à un maximum annuel, mais en principe bloquée."'
   - textbox "Capital 3e pilier a": /\d+/
   - text: CHF
   - paragraph: Total de vos avoirs 3a, actuel ou projeté. Laissez vide si vous n’en avez pas.
@@ -105,7 +107,9 @@
   - paragraph: Les montants sont alors exprimés en francs d’aujourd’hui. Laissez vide pour 0 %.
   - heading "3. Le résultat" [level=2]
   - button "Envoyer à un ami"
-  - paragraph: "/Âge de référence AVS : \\d+ ans\\./"
+  - paragraph:
+    - text: "/Âge de référence AVS : \\d+ ans\\./"
+    - 'button /Âge de référence AVS : Âge auquel la rente de vieillesse de l’AVS est versée sans réduction ni supplément : en principe \d+ ans\./'
   - paragraph: Rente totale estimée
   - paragraph: /3’\d+\.\d+ CHF/
   - paragraph: Par mois, AVS + LPP + 3e pilier a réparti.
@@ -115,14 +119,20 @@
   - paragraph: Manque par mois
   - paragraph: /2’\d+\.\d+ CHF/
   - paragraph: /Vos rentes couvrent \d+ % de vos dépenses\./
-  - heading "Détail par mois" [level=3]
+  - 'heading "Détail par mois Système des trois piliers : Organisation de la retraite en Suisse : une rente de l’État, une caisse de pension liée au travail et une épargne privée." [level=3]':
+    - text: ""
+    - 'button "Système des trois piliers : Organisation de la retraite en Suisse : une rente de l’État, une caisse de pension liée au travail et une épargne privée."'
   - table:
     - rowgroup:
-      - row /AVS \(13e rente comprise\) 2’\d+\.\d+ CHF/:
-        - cell "AVS (13e rente comprise)"
+      - 'row /AVS \(13e rente comprise\) 13e rente AVS : Supplément versé une fois par an, avec la rente de décembre, aux personnes qui touchent une rente de vieillesse de l’AVS\. 2’\d+\.\d+ CHF/':
+        - 'cell "AVS (13e rente comprise) 13e rente AVS : Supplément versé une fois par an, avec la rente de décembre, aux personnes qui touchent une rente de vieillesse de l’AVS."':
+          - text: ""
+          - 'button "13e rente AVS : Supplément versé une fois par an, avec la rente de décembre, aux personnes qui touchent une rente de vieillesse de l’AVS."'
         - cell /2’\d+\.\d+ CHF/
-      - row /Caisse de pension \(LPP\) 1’\d+\.\d+ CHF/:
-        - cell "Caisse de pension (LPP)"
+      - 'row /Caisse de pension \(LPP\) 2e pilier \(LPP\) : Prévoyance professionnelle : épargne de retraite constituée avec votre employeur dans une caisse de pension, en plus de l’AVS\. 1’\d+\.\d+ CHF/':
+        - 'cell "Caisse de pension (LPP) 2e pilier (LPP) : Prévoyance professionnelle : épargne de retraite constituée avec votre employeur dans une caisse de pension, en plus de l’AVS."':
+          - text: ""
+          - 'button "2e pilier (LPP) : Prévoyance professionnelle : épargne de retraite constituée avec votre employeur dans une caisse de pension, en plus de l’AVS."'
         - cell /1’\d+\.\d+ CHF/
       - row /3e pilier a, réparti sur \d+ ans \d+\.\d+ CHF/:
         - cell /3e pilier a, réparti sur \d+ ans/

@@ -45,7 +45,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -149,6 +149,7 @@
     - text: Solde initial
     - spinbutton "Solde initial" [required]: "0"
     - text: CHF IBAN
+    - 'button "IBAN : Numéro international d’un compte bancaire, à communiquer pour recevoir un paiement et à saisir pour en faire un."'
     - textbox "IBAN"
     - text: N° de compte
     - textbox "N° de compte"

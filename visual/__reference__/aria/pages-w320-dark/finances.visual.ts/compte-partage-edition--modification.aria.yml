@@ -45,7 +45,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -116,6 +116,7 @@
     - text: La devise ne peut plus être modifiée après la création du compte. Solde initial
     - spinbutton "Solde initial" [disabled] [required]: /\d+/
     - text: CHF IBAN
+    - 'button "IBAN : Numéro international d’un compte bancaire, à communiquer pour recevoir un paiement et à saisir pour en faire un."'
     - textbox "IBAN" [disabled]: /CH56 \d+ \d+ \d+ \d+ 3/
     - text: N° de compte
     - textbox "N° de compte"

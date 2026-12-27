@@ -22,7 +22,7 @@
     - listitem:
       - button "Paramètres"
 - banner:
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - button "Nouveau"
   - navigation "Raccourcis":
     - link "Calendrier":
@@ -73,7 +73,9 @@
   - paragraph: /\d+\.\d+ CHF/
   - paragraph: Intérêts du premier mois
   - paragraph: /\d+\.\d+ CHF/
-  - heading "Tableau d’amortissement" [level=3]
+  - 'heading "Tableau d’amortissement Amortissement direct et indirect : Remboursement d’une partie de l’hypothèque : directement à la banque, ou par une épargne mise en gage." [level=3]':
+    - text: ""
+    - 'button "Amortissement direct et indirect : Remboursement d’une partie de l’hypothèque : directement à la banque, ou par une épargne mise en gage."'
   - table:
     - rowgroup:
       - row "Année Versé Intérêts Capital remboursé Restant dû":

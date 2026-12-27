@@ -42,7 +42,7 @@
         - button "Paramètres"
 - banner:
   - button "Ouvrir ou fermer le menu"
-  - searchbox "Rechercher une page…"
+  - combobox "Rechercher ou lancer une action"
   - navigation "Raccourcis":
     - link "Calendrier":
       - /url: /app/calendrier
@@ -91,7 +91,9 @@
   - button "Lire une attestation"
   - button "Photographier le document →"
   - text: Don, frais de garde, primes d’assurance maladie ou intérêts, lus sur votre appareil.
-  - heading /Frais médicaux \d+/ [level=2]
+  - 'heading /Frais médicaux \d+ Déduction pour frais médicaux : Part de vos frais de maladie et d’accident non remboursés que vous pouvez déduire de votre revenu imposable\./ [level=2]':
+    - text: ""
+    - 'button "Déduction pour frais médicaux : Part de vos frais de maladie et d’accident non remboursés que vous pouvez déduire de votre revenu imposable."'
   - paragraph: "Information seulement : la déduction dépend du seuil de votre canton."
   - paragraph: "/Brut : \\d+\\.\\d+ CHF · Remboursé : \\d+\\.\\d+ CHF · À charge : \\d+\\.\\d+ CHF/"
   - list:
