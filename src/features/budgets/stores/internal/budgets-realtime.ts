@@ -51,7 +51,8 @@ export function createBudgetsRealtime(state: BudgetsState, deps: RealtimeDeps) {
     }
 
     function handleAccountChanged(payload: AccountChangedPayload) {
-        if (!isTransactionAccountChange(payload?.change)) return;
+        // `revoked` : un compte rendu à son auteur emporte ses dépenses du budget du foyer.
+        if (payload?.change !== 'revoked' && !isTransactionAccountChange(payload?.change)) return;
         invalidateAllLists();
         scheduleRefetch();
     }

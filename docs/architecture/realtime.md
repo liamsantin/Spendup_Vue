@@ -1,7 +1,7 @@
 # Realtime (SignalR)
 
 > Implémentation : `features/notifications/hub.ts` · Contrat : `features/notifications/contract.md`  
-> Statut : active · Relu : 2026-12-25
+> Statut : active · Relu : 2026-12-26
 
 ## Hub
 
@@ -43,5 +43,7 @@
 - Le hub reste up pour `sessionEnded` même si les push prefs désactivent les chips.
 - Pas de second hub côté friends.
 - Élément du foyer (tiers, catégorie, budget, objectif, bien, dette, récurrence, contrat) : l’API envoie son événement à chaque membre actif, acteur inclus. Compte du foyer : `accountChanged` à chaque membre sauf l’acteur.
+- Élément du foyer rendu à son auteur : `…Updated` à chaque membre, la liste relue ne le contient plus chez ceux qui le perdent. Un compte : `revoked` à ceux qui le perdent, `transactionUpdated` à qui le reçoit. Le store `budgets` relit donc aussi sur `revoked` (les dépenses partent avec le compte).
+- Écran sans store (« En commun » du foyer, Partages) : `useLiveReload(load, abonnements)` (`features/notifications/composables`) recharge, une fois par rafale d’événements.
 - `accountChanged` n’atteint pas l’acteur : une feature qui écrit en masse (imports) rejoue l’événement via `notifications.dispatchLocalAccountChanged` pour réutiliser le même fan-out. Même principe pour les autres types avec `notifications.dispatchLocal` (import de données).
 - Pas d’événement « patrimoine net » : le store `net-worth` recalcule (`GET /api/net-worth`, débouncé) sur tout événement patrimoine et sur `accountChanged`.

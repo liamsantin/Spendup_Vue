@@ -8,6 +8,8 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
+import { useNotificationsStore } from '@/features/notifications';
+import { useLiveReload } from '@/features/notifications/composables/useLiveReload';
 import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 
 type AccountRow = {
@@ -37,6 +39,7 @@ type Line = {
 
 const { t } = useI18n();
 const router = useRouter();
+const notifications = useNotificationsStore();
 const loading = ref(true);
 const error = ref<string | null>(null);
 const lines = ref<Line[]>([]);
@@ -50,6 +53,17 @@ function roleLabel(role?: string): string {
 
 function describe(line: Line): string {
     return [t(`sharesPage.kinds.${line.kind}`), line.withWhom, line.right].filter(Boolean).join(' · ');
+}
+
+/** L’API n’annonce un compte qu’aux autres : ici, on l’annonce soi-même aux listes de comptes et d’opérations déjà chargées. */
+async function withdrawAccount(accountPublicId: string) {
+    const { isOwned } = (await fetchWrapper.post(`/api/accounts/${accountPublicId}/personal`)) as AccountRow;
+    notifications.dispatchLocalAccountChanged({ change: isOwned ? 'transactionUpdated' : 'revoked', accountPublicId });
+}
+
+async function leaveAccount(accountPublicId: string) {
+    await fetchWrapper.post(`/api/accounts/${accountPublicId}/shares/leave`);
+    notifications.dispatchLocalAccountChanged({ change: 'revoked', accountPublicId });
 }
 
 async function load() {
@@ -75,9 +89,7 @@ async function load() {
                     right: roleLabel(account.myRole),
                     mine: canWithdraw,
                     href: '/app/finances/comptes',
-                    withdraw: canWithdraw
-                        ? () => fetchWrapper.post(`/api/accounts/${account.publicId}/personal`) as Promise<void>
-                        : undefined
+                    withdraw: canWithdraw ? () => withdrawAccount(account.publicId) : undefined
                 });
                 continue;
             }
@@ -90,7 +102,7 @@ async function load() {
                     right: roleLabel(account.myRole),
                     mine: false,
                     href: '/app/finances/comptes',
-                    leave: () => fetchWrapper.post(`/api/accounts/${account.publicId}/shares/leave`) as Promise<void>
+                    leave: () => leaveAccount(account.publicId)
                 });
                 continue;
             }
@@ -140,12 +152,19 @@ async function load() {
     }
 }
 
+// Un autre membre partage ou reprend un élément.
+const reload = useLiveReload(load, [
+    notifications.subscribeToAccountChanged,
+    notifications.subscribeToBudgetChanged,
+    notifications.subscribeToSavingsGoalChanged
+]);
+
 async function act(run: () => Promise<void>, confirmText?: string) {
     if (confirmText && !window.confirm(confirmText)) return;
     error.value = null;
     try {
         await run();
-        await load();
+        await reload();
     } catch (e: unknown) {
         error.value = e instanceof Error ? e.message : String(e);
     }
@@ -159,7 +178,7 @@ onMounted(() => {
 <template>
     <AppPageShell :title="t('sharesPage.title')" :subtitle="t('sharesPage.subtitle')">
         <AppAlert v-if="error" type="error" class="su-alert" closable @dismiss="error = null">{{ error }}</AppAlert>
-        <p v-if="loading" class="shares-page__empty">…</p>
+        <p v-if="loading && lines.length === 0" class="shares-page__empty">…</p>
         <p v-else-if="lines.length === 0" class="shares-page__empty">{{ t('sharesPage.empty') }}</p>
         <template v-else>
             <section>

@@ -61,7 +61,7 @@ Hub `{apiBase}/hubs/realtime` — détails `architecture/realtime.md`.
 
 ## Changements sans temps réel
 
-`dispatchLocal` et `dispatchLocalAccountChanged` rejouent un changement pour la session courante, avec le même fan-out que SignalR. À utiliser quand l’API n’annonce rien à l’auteur (`accountChanged`), n’annonce qu’une fois par type (import de données), ou en démo.
+`dispatchLocal` et `dispatchLocalAccountChanged` rejouent un changement pour la session courante, avec le même fan-out que SignalR. À utiliser quand l’API n’annonce rien à l’auteur (`accountChanged` : compte commun créé, mis en commun, retiré ou quitté compris), n’annonce qu’une fois par type (import de données), ou en démo.
 
 ## Invariants
 

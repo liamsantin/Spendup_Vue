@@ -3,7 +3,7 @@
  * Section « En commun » de /app/foyer (phase 6) : soldes des comptes communs, budgets communs du mois, objectifs communs.
  * Propriétaire et admins : créer un compte, un budget ou un objectif commun, ou mettre en commun un de leurs comptes.
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { bankPayloadFields } from '@/features/accounts/account-form-payload';
@@ -18,6 +18,7 @@ import { useFamilyStore } from '@/features/family/stores/family-store';
 import { savingsGoalsApi } from '@/features/savings-goals/api';
 import type { SavingsGoal } from '@/features/savings-goals/types';
 import { useNotificationsStore } from '@/features/notifications';
+import { useLiveReload } from '@/features/notifications/composables/useLiveReload';
 import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
@@ -27,6 +28,7 @@ type Kind = 'account' | 'budget' | 'goal';
 
 const { t, locale } = useI18n();
 const store = useFamilyStore();
+const notifications = useNotificationsStore();
 
 const accounts = ref<Account[]>([]);
 const budgets = ref<Budget[]>([]);
@@ -90,12 +92,24 @@ async function load() {
     }
 }
 
+// Un autre membre crée, modifie ou alimente une ressource commune.
+const reload = useLiveReload(load, [
+    notifications.subscribeToAccountChanged,
+    notifications.subscribeToBudgetChanged,
+    notifications.subscribeToSavingsGoalChanged
+]);
+
+/** L’API n’annonce un compte qu’aux autres membres : ici, on l’annonce soi-même aux listes de comptes déjà chargées. */
+async function announced(account: Promise<Account>) {
+    notifications.dispatchLocalAccountChanged({ change: 'updated', accountPublicId: (await account).publicId });
+}
+
 async function act(action: () => Promise<unknown>) {
     busy.value = true;
     error.value = null;
     try {
         await action();
-        await load();
+        await reload();
         return true;
     } catch (e: unknown) {
         error.value = getErrorMessage(e);
@@ -111,14 +125,16 @@ async function create() {
     const value = kind.value === 'account' ? parsedAmount.value || 0 : parsedAmount.value;
     const done = await act(() => {
         if (kind.value === 'account') {
-            return accountsApi.create({
-                name: label,
-                type: 'courant',
-                currency: currency.value as Account['currency'],
-                initialBalance: value,
-                ...bankPayloadFields(bank.value),
-                family: true
-            });
+            return announced(
+                accountsApi.create({
+                    name: label,
+                    type: 'courant',
+                    currency: currency.value as Account['currency'],
+                    initialBalance: value,
+                    ...bankPayloadFields(bank.value),
+                    family: true
+                })
+            );
         }
         if (kind.value === 'budget') {
             return budgetsApi.create({ name: label, limitAmount: value, periode: 'mensuel', startDate: firstOfMonth(), family: true });
@@ -158,33 +174,13 @@ async function move() {
         publicId: item.publicId,
         action: item.action as 'convertir' | 'detacher'
     }));
-    if (await act(() => accountsApi.moveToFamily(id, recurrences))) {
+    if (await act(() => announced(accountsApi.moveToFamily(id, recurrences)))) {
         moveId.value = null;
         holding.value = [];
     }
 }
 
-// Temps réel : un autre membre crée, modifie ou alimente une ressource commune → rechargement groupé.
-const notifications = useNotificationsStore();
-let reloadTimer: ReturnType<typeof setTimeout> | null = null;
-function scheduleReload() {
-    if (reloadTimer) clearTimeout(reloadTimer);
-    reloadTimer = setTimeout(() => {
-        reloadTimer = null;
-        if (!busy.value) void load();
-    }, 400);
-}
-const unsubscribers = [
-    notifications.subscribeToAccountChanged(scheduleReload),
-    notifications.subscribeToBudgetChanged(scheduleReload),
-    notifications.subscribeToSavingsGoalChanged(scheduleReload)
-];
-
 onMounted(load);
-onBeforeUnmount(() => {
-    unsubscribers.forEach((unsubscribe) => unsubscribe());
-    if (reloadTimer) clearTimeout(reloadTimer);
-});
 </script>
 
 <template>

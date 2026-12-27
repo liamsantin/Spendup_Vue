@@ -114,7 +114,7 @@ Le menu est rangé en sections que vous ouvrez d'un clic :
 | Patrimoine          | Vue d'ensemble, Actifs, Placements, Immobilier, Dettes                                                                                         |
 | Outils              | Provision d'impôts, Comparateur LAMal, Calculateur de remboursement, Calculateur d'intérêts composés, Catalogue des aides, Simulateur retraite |
 | Référentiels        | Catégories, Tiers, Tags, Fichiers                                                                                                              |
-| Réseau              | Amis, Foyer                                                                                                                                    |
+| Réseau              | Amis, Échanges, Foyer, Partages                                                                                                                |
 | Paramètres (en bas) | Profil, Préférences, Calendrier, Notifications, Confidentialité, Sécurité, Transparence                                                        |
 
 Les entrées grisées avec la mention **Bientôt** ne sont pas encore disponibles.
@@ -770,6 +770,10 @@ Le calendrier réunit vos événements et vos échéances financières : récurr
 
 Ils se trouvent dans **Paramètres › Calendrier** : affichage, création, solde projeté, qui peut vous inviter, résumé quotidien ou hebdomadaire, partage, import et export .ics.
 
+**Sources du calendrier** : chaque type d'échéance se règle à part (affichage, montant minimum, rappel). **Partager avec la famille** montre vos échéances personnelles de ce type aux membres de votre foyer. Celles du foyer, chacun les voit déjà.
+
+**Solde projeté** : il compte vos comptes et ceux du foyer. Un **compte de référence** le limite à ce compte.
+
 **Flux d'abonnement** : il permet de voir votre calendrier dans une autre application.
 
 - Son adresse est secrète : toute personne qui la connaît voit son contenu.
@@ -811,7 +815,8 @@ Un foyer réunit jusqu'à 5 personnes qui partagent leur quotidien, propriétair
 **En commun :** des comptes, des budgets mensuels et des objectifs visibles par tous les membres.
 
 - **Mettre en commun** un de vos comptes le transforme en compte du foyer.
-- Il ne redevient personnel qu'à la dissolution du foyer.
+- Dans **Réseau › Partages**, le propriétaire ou un admin peut le **Retirer** : il redevient personnel, chez la personne qui l'avait mis en commun. La dissolution du foyer fait de même.
+- Les échéances communes (récurrences, objectifs, dettes, contrats…) s'affichent dans le calendrier de chaque membre, avec leurs rappels.
 
 **Ce que les membres voient :** votre nom, votre rôle et votre date d'arrivée. Vos comptes personnels et vos transactions restent privés.
 

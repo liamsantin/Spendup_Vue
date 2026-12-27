@@ -40,9 +40,10 @@ Offre Famille (phase 7) : `POST /api/family` → 403 `PLAN_REQUIRED` (`details.f
 - Pas de foyer : les réglages de partage du calendrier renvoient vers `/app/foyer`.
 - Zone sensible : le propriétaire transfère la propriété (il devient admin, puis peut quitter) ou dissout le foyer (`DELETE /api/family`), chacun après confirmation ; un admin ou un membre quitte.
 
-- Section « En commun » (`FamilySharedResources.vue`) : lit les listes habituelles (comptes, budgets actifs, objectifs) et garde `isFamily` (`pickFamilyResources`) ; création et mise en commun réservées à `canManageResources`. Un membre a le rôle `editor` sur un compte commun mais ne le modifie pas : `rights.ts` lit `familyCanManage` (pas de « Modifier », « Archiver », « Supprimer », « Quitter »). La section se recharge sur les événements temps réel des trois ressources.
+- Section « En commun » (`FamilySharedResources.vue`) : lit les listes habituelles (comptes, budgets actifs, objectifs) et garde `isFamily` (`pickFamilyResources`) ; création et mise en commun réservées à `canManageResources`. Un membre a le rôle `editor` sur un compte commun mais ne le modifie pas : `rights.ts` lit `familyCanManage` (pas de « Modifier », « Archiver », « Supprimer », « Quitter »). La section se recharge sur les événements temps réel des trois ressources (`useLiveReload`), comme la page Partages.
 - Option « commun » des formulaires Comptes, Budgets, Objectifs (création) : `FamilyShareSwitch.vue` + `useFamilySharing` (`sharing.ts`, `store.ensureFamily`), visible si `canManageResources`.
 
+- Calendrier : l’API rend les échéances du foyer à chaque membre, rappels compris (décidé le 2026-12-26). « Partager avec la famille » d’une source (`CalendarSourcesSettings.vue`) ne montre aux autres que ce qui est personnel.
 - Offre (phase 7) : `store.planRequired` (rempli par `planRequirementFrom` sur une erreur `PLAN_REQUIRED`) affiche `PlanUpsell` dans `FamilyStart.vue` ; `familyPlanNotice` affiche le bandeau de grâce ou de lecture seule dans `FamilyOverview.vue`.
 
 ## Persistence
@@ -54,3 +55,5 @@ Mémoire process. Pas de temps réel dédié : les notifications `family*` arriv
 - `src/features/family/__tests__/rules.test.ts` : code, lien, tri des membres, actions par rôle.
 - `src/features/demo/__tests__/family.test.ts` : parcours démo (invitation, rôle, exclusion, `rowVersion`, code, aperçu, création) et store.
 - `src/layouts/shell/composables/__tests__/useShellNav.test.ts` : entrée de navigation.
+- `src/views/app/partages/__tests__/shares-page.test.ts` : page Partages, retrait et changement fait par un autre membre.
+- `src/features/notifications/__tests__/use-live-reload.test.ts` : rechargement groupé.
