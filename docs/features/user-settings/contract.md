@@ -1,7 +1,7 @@
 # User settings — contrat front
 
 > Code : `src/features/user-settings/`  
-> Statut : active · Relu : 2026-12-24  
+> Statut : active · Relu : 2026-12-25  
 > Voir aussi : `patterns/app-tabs-shell.md`, `features/auth/contract.md`
 
 ## Boundaries
@@ -24,6 +24,10 @@ Nav sidebar **Confidentialité** → `SETTINGS_PATHS.privacy` (`/app/parametres/
 - Fichier : `donnees-AAAA-MM-JJ.zip` (ZIP sans compression, écrit à la main) avec `LISEZMOI.txt`, `donnees.json`, `transactions.csv` (`financial_transaction`, `;` + BOM), `documents/` et `documents/index.csv`.
 - PDF (V2, 2026-12-03) : `collectDocuments` charge, un par un, chaque ligne active de `file` (statut `Active`, sans `deleted_at`) par `loadReadablePdf(publicId, { keep: false })` : copie locale de l'app de bureau, sinon `GET /api/files/{id}/content`, puis `vault.decryptPdf`, sans garder de copie dans le dossier synchronisé. Noms sûrs pour Windows, `(2)` en cas de doublon, identifiant public si le nom est illisible. Un échec n'arrête pas l'export : `documents/index.csv` (`;` + BOM) donne pour chaque ligne de `file` le chemin dans l'archive ou la raison (`notActive`, `elsewhere`, `locked`, `missing`, `error`, textes `userSettings.accountExport.documentStatus`). Avancement `Documents n/N` sur le bouton. Au-delà de 65 535 fichiers ou 4 Gio (pas de ZIP64), `ZipTooLargeError`.
 - Mode démo : `buildDemoAccountExport()` (`src/features/demo/account-export.ts`) depuis la base démo, sans API ni Coffre ; collection `files` sortie sous le nom `file`, PDF lus dans `fileBlobs` par le handler démo.
+
+## Première connexion
+
+`onboardingSeen` (faux à l'inscription) : `home-page.ts` ouvre `/app/bienvenue` au lieu de la page d'accueil choisie, une seule fois. Voir `features/onboarding/contract.md`.
 
 ## State
 

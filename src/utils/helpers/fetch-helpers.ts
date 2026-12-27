@@ -17,10 +17,18 @@ export type FetchFormOptions = {
     timeout?: number;
 };
 
-type SendOptions = AxiosRequestConfig & {
-    /** Réponse brute (PDF, image) — pas d’enveloppe JSON. */
-    binary?: boolean;
+type RequestOptions = {
+    /** Action annulable : l’API garde de quoi la défaire sous cet identifiant (`features/undo`). */
+    undoId?: string;
+    /** Au-delà des 30 s habituelles, pour un traitement long. */
+    timeout?: number;
 };
+
+type SendOptions = AxiosRequestConfig &
+    RequestOptions & {
+        /** Réponse brute (PDF, image) — pas d’enveloppe JSON. */
+        binary?: boolean;
+    };
 
 export const fetchWrapper = {
     get: request('GET'),
@@ -51,7 +59,7 @@ export const fetchWrapper = {
 };
 
 function request(method: Method) {
-    return (url: string, body?: unknown) => send(method, url, body);
+    return (url: string, body?: unknown, options?: RequestOptions) => send(method, url, body, options);
 }
 
 async function send(method: Method, url: string, body?: unknown, extra: SendOptions = {}): Promise<unknown> {
@@ -61,11 +69,11 @@ async function send(method: Method, url: string, body?: unknown, extra: SendOpti
         // Banc visuel (build de test) : réponses simulées pour les appels que la démo verrouille.
         if (import.meta.env.VITE_VISUAL_BENCH === 'true') {
             const { handleWithVisualBench } = await import('@/features/demo/visual-bench');
-            return handleWithVisualBench(handleDemoRequest, method, url, body);
+            return handleWithVisualBench((verb, path, data) => handleDemoRequest(verb, path, data, extra.undoId), method, url, body);
         }
-        return handleDemoRequest(method, url, body);
+        return handleDemoRequest(method, url, body, extra.undoId);
     }
-    const { binary = false, ...axiosExtra } = extra;
+    const { binary = false, undoId, ...axiosExtra } = extra;
     const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
 
     const doRequest = async (retried: boolean): Promise<unknown> => {
@@ -73,7 +81,7 @@ async function send(method: Method, url: string, body?: unknown, extra: SendOpti
             url: toRequestUrl(url),
             method,
             data: body,
-            headers: await authHeader(url),
+            headers: { ...(await authHeader(url)), ...(undoId ? { 'X-Undo-Id': undoId } : {}) },
             validateStatus: () => true,
             ...axiosExtra
         };

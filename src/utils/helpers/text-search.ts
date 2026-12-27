@@ -1,6 +1,6 @@
-/** Minuscules sans accents (`Épargne` → `epargne`), pour comparer comme le serveur. */
+/** Minuscules sans accents (`Épargne` → `epargne`), pour comparer comme le serveur ; l'apostrophe tapée vaut l'apostrophe typographique. */
 export function foldSearchText(value: string): string {
-    return value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    return value.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/’/g, "'").toLowerCase();
 }
 
 /**

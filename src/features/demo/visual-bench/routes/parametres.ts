@@ -9,7 +9,6 @@ import type {
     CalendarSourceExclusion,
     CalendarSubscription
 } from '@/features/calendar/types';
-import type { CountriesResult } from '@/features/countries/types';
 import type { VaultStatus } from '@/features/vault/types';
 import { AppError } from '@/utils/errors/app-error';
 
@@ -25,7 +24,6 @@ import { AppError } from '@/utils/errors/app-error';
  * - Import `.ics` : compte rendu fixe (importés, déjà présents, non lus) affiché sous le formulaire.
  *
  * Jeux de données (`replaces`, seulement dans les tests qui les demandent avec `test.use({ benchData: [...] })`) :
- * - `parametres-pays` : liste des pays (la démo la sert vide) ; la Suisse fait apparaître le canton (Profil) ;
  * - `parametres-coffre-ferme` : Coffre actif, clés absentes de l'appareil (Sécurité : périmètre, rappel du code de
  *   récupération, désactivation) ;
  * - `parametres-coffre-verrouille` : emballage par mot de passe perdu, code de récupération enregistré (bandeau global
@@ -73,20 +71,6 @@ const ICS_IMPORT: CalendarIcsImportResult = {
     created: 4,
     skipped: 2,
     errors: ['Événement « Réunion de parents » : date de début manquante.']
-};
-
-/* ───────────────────────────── Profil : pays ───────────────────────────── */
-
-/** Comme l'API : triés par nom. */
-const COUNTRIES: CountriesResult = {
-    items: [
-        { id: 276, code: 'DE', codeAlpha3: 'DEU', name: 'Allemagne' },
-        { id: 40, code: 'AT', codeAlpha3: 'AUT', name: 'Autriche' },
-        { id: 250, code: 'FR', codeAlpha3: 'FRA', name: 'France' },
-        { id: 380, code: 'IT', codeAlpha3: 'ITA', name: 'Italie' },
-        { id: 438, code: 'LI', codeAlpha3: 'LIE', name: 'Liechtenstein' },
-        { id: 756, code: 'CH', codeAlpha3: 'CHE', name: 'Suisse' }
-    ]
 };
 
 /* ───────────────────────────── Sécurité : Coffre et confirmation ───────────────────────────── */
@@ -381,7 +365,6 @@ export const routes: BenchRoute[] = [
     { method: 'POST', pattern: '/api/calendars', respond: (_params, _query, body) => familyCalendar(body) },
     { method: 'POST', pattern: '/api/calendars/:id/ics/import', respond: () => ICS_IMPORT },
 
-    { method: 'GET', pattern: '/api/countries', replaces: 'parametres-pays', respond: () => COUNTRIES },
     { method: 'GET', pattern: '/api/vault', replaces: 'parametres-coffre-ferme', respond: () => ({ ...VAULT_CLOSED }) },
     { method: 'GET', pattern: '/api/vault', replaces: 'parametres-coffre-verrouille', respond: () => ({ ...VAULT_WRAP_LOST }) },
     {

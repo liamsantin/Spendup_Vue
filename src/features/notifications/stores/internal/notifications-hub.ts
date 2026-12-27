@@ -51,7 +51,8 @@ import type {
     PersonalLoanChangedPayload,
     SharedDebtChangedPayload,
     ExchangeChangedPayload,
-    CalendarRsvpChangedPayload
+    CalendarRsvpChangedPayload,
+    UnreadCountResult
 } from '@/features/notifications/types';
 import type { NotificationsState } from '@/features/notifications/stores/internal/notifications-state';
 import type { NotificationsNative } from '@/features/notifications/stores/internal/notifications-native';
@@ -124,6 +125,7 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         const inserted = upsertItem(notification, true);
         if (inserted) {
             totalCount.value = Math.max(items.value.length, totalCount.value + 1);
+            if (notification.snoozedAt) state.forgetSnoozed(notification.id);
         }
         pushLiveFriendChip(notification);
         maybeShowNativeOsNotification(notification);
@@ -266,9 +268,28 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         onAccountChanged(payload);
     }
 
+    /**
+     * Rejoue pour la session courante un changement que l’API n’annonce qu’une fois par type (import de données), ou
+     * que la démo, sans temps réel, n’annonce jamais. Même fan-out que l’événement SignalR.
+     */
+    const dispatchLocal = {
+        category: onCategoryChanged,
+        tag: onTagChanged,
+        tier: onTierChanged,
+        recurringExpense: onRecurringExpenseChanged,
+        recurringIncome: onRecurringIncomeChanged,
+        budget: onBudgetChanged,
+        savingsGoal: onSavingsGoalChanged
+    };
+
     /** SignalR multi-appareils après DELETE /api/notifications. */
     function onInboxCleared(payload: InboxClearedPayload) {
         applyInboxCleared(payload?.unreadCount ?? 0);
+    }
+
+    /** Lecture, report ou suppression faits depuis un autre appareil. */
+    function onUnreadCountChanged(payload: UnreadCountResult) {
+        applyUnreadCount(payload.unreadCount);
     }
 
     /**
@@ -530,6 +551,7 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
             onExchangeChanged,
             onCalendarRsvpChanged,
             onInboxCleared,
+            onUnreadCountChanged,
             onSessionEnded: (payload) => onSessionEnded(payload),
             onReconnected,
             onDisconnected: () => {
@@ -582,7 +604,8 @@ export function createNotificationsHub(state: NotificationsState, deps: HubDeps)
         subscribeToExchangeChanged,
         subscribeToCalendarRsvpChanged,
         subscribeToResync,
-        dispatchLocalAccountChanged
+        dispatchLocalAccountChanged,
+        dispatchLocal
     };
 }
 

@@ -13,6 +13,7 @@ import type {
     SaveProjectionLinePayload,
     UpdateProjectionPayload
 } from '@/features/projections/types';
+import { undoable } from '@/features/undo/undo';
 
 /**
  * Projections : la liste (cartes, au plus 50) et la fiche ouverte. Chaque écriture renvoie la fiche recalculée par
@@ -112,7 +113,7 @@ export const useProjectionsStore = defineStore('projections', () => {
 
     function remove(publicId: string) {
         return act(async () => {
-            await projectionsApi.remove(publicId);
+            await undoable('projectionDeleted', (undoId) => projectionsApi.remove(publicId, undoId), loadList);
             items.value = items.value.filter((item) => item.publicId !== publicId);
             if (detail.value?.publicId === publicId) clearDetail();
         });
@@ -143,7 +144,11 @@ export const useProjectionsStore = defineStore('projections', () => {
     /** Suppression d'une ligne : l'API répond 204, la fiche est relue. */
     function removeLine(publicId: string, linePublicId: string) {
         return act(async () => {
-            await projectionsApi.removeLine(publicId, linePublicId);
+            await undoable(
+                'projectionLineDeleted',
+                (undoId) => projectionsApi.removeLine(publicId, linePublicId, undoId),
+                () => (detail.value?.publicId === publicId ? loadDetail(publicId) : undefined)
+            );
             return show(await projectionsApi.get(publicId));
         });
     }

@@ -12,6 +12,7 @@ import type { TaxHeaderState } from '@/features/tax/identity';
 import { TAX_CIVIL_STATUSES } from '@/features/tax/types';
 import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 const header = defineModel<TaxHeaderState>({ required: true });
 
@@ -89,7 +90,10 @@ const taxationItems = computed(() =>
             </div>
         </div>
         <div class="tax-form__row">
-            <label class="tax-form__label" for="tax-taxation">{{ t('taxPage.taxationMode') }}</label>
+            <div class="su-label-tip">
+                <label class="tax-form__label" for="tax-taxation">{{ t('taxPage.taxationMode') }}</label>
+                <GlossaryTip term="taxAtSource" />
+            </div>
             <div class="tax-form__field">
                 <AppSelect
                     id="tax-taxation"

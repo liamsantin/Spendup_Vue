@@ -18,6 +18,7 @@ import {
     isVaultActiveForWrites
 } from '@/features/accounts/vault-fields';
 import { withFreshPublicId } from '@/features/vault/public-id';
+import { undoable } from '@/features/undo/undo';
 
 function normalizeAccount(account: Account): Account {
     return {
@@ -284,6 +285,13 @@ export function createAccountsCrud(state: AccountsState) {
         }
     }
 
+    function reloadAfterUndo(publicId: string) {
+        return async () => {
+            await loadAccounts(true);
+            bumpDetailData(publicId);
+        };
+    }
+
     /**
      * Archive un compte (soft).
      * @param publicId Identifiant public du compte à archiver.
@@ -295,7 +303,12 @@ export function createAccountsCrud(state: AccountsState) {
         try {
             const local = requireLocalAccount(accounts.value, selectedAccount.value, publicId);
             assertAccountAllowed(canArchiveAccount(local));
-            const account = await prepareAccount(await accountsApi.archive(publicId));
+            const archived = await undoable(
+                'accountArchived',
+                (undoId) => accountsApi.archive(publicId, undoId),
+                reloadAfterUndo(publicId)
+            );
+            const account = await prepareAccount(archived);
             upsertAccount(account);
             bumpDetailData(publicId);
             return account;
@@ -318,7 +331,12 @@ export function createAccountsCrud(state: AccountsState) {
         try {
             const local = requireLocalAccount(accounts.value, selectedAccount.value, publicId);
             assertAccountAllowed(canRestoreAccount(local));
-            const account = await prepareAccount(await accountsApi.restore(publicId));
+            const restored = await undoable(
+                'accountRestored',
+                (undoId) => accountsApi.restore(publicId, undoId),
+                reloadAfterUndo(publicId)
+            );
+            const account = await prepareAccount(restored);
             upsertAccount(account);
             bumpDetailData(publicId);
             return account;

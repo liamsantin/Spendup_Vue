@@ -108,6 +108,8 @@ export type UserSettings = {
     hiddenModules: string[];
     /** Ordre des sections du menu choisi par l'utilisateur ; vide = ordre par défaut. */
     navOrder: string[];
+    /** Accueil guidé déjà ouvert : il ne s'ouvre plus de lui-même après la connexion. */
+    onboardingSeen: boolean;
 };
 
 /** Sous-ensemble pour `PATCH /api/settings` (clés présentes = champs à appliquer). */
@@ -175,7 +177,9 @@ export const USER_SETTINGS_DEFAULTS: UserSettings = {
     defaultBudgetPeriod: 'mensuel',
     calendarHiddenLayers: [],
     hiddenModules: [],
-    navOrder: []
+    navOrder: [],
+    // Réglage absent de la réponse : on n'envoie pas l'utilisateur vers l'accueil guidé.
+    onboardingSeen: true
 };
 
 export const LOCALE_OPTIONS = [
@@ -258,6 +262,7 @@ export type HomePage = (typeof HOME_PAGES)[number];
 
 /** Widgets du tableau de bord que l'utilisateur peut masquer (`dashboardHiddenWidgets`), dans l'ordre d'affichage. */
 export const DASHBOARD_WIDGETS = [
+    'getting-started',
     'remaining',
     'recent',
     'spending',

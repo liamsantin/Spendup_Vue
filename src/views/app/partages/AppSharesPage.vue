@@ -44,6 +44,14 @@ const lines = ref<Line[]>([]);
 const mine = computed(() => lines.value.filter((line) => line.mine));
 const theirs = computed(() => lines.value.filter((line) => !line.mine));
 
+function roleLabel(role?: string): string {
+    return role ? t(`comptesPage.roles.${role}`) : '';
+}
+
+function describe(line: Line): string {
+    return [t(`sharesPage.kinds.${line.kind}`), line.withWhom, line.right].filter(Boolean).join(' · ');
+}
+
 async function load() {
     loading.value = true;
     error.value = null;
@@ -64,7 +72,7 @@ async function load() {
                     kind: 'account',
                     title: account.name,
                     withWhom: t('sharesPage.withFamily'),
-                    right: account.myRole ?? '',
+                    right: roleLabel(account.myRole),
                     mine: canWithdraw,
                     href: '/app/finances/comptes',
                     withdraw: canWithdraw
@@ -78,8 +86,8 @@ async function load() {
                     key: `lent-${account.publicId}`,
                     kind: 'friend',
                     title: account.name,
-                    withWhom: t('sharesPage.kinds.friend'),
-                    right: account.myRole ?? '',
+                    withWhom: '',
+                    right: roleLabel(account.myRole),
                     mine: false,
                     href: '/app/finances/comptes',
                     leave: () => fetchWrapper.post(`/api/accounts/${account.publicId}/shares/leave`) as Promise<void>
@@ -93,7 +101,7 @@ async function load() {
                     kind: 'friend',
                     title: account.name,
                     withWhom: t('sharesPage.withPerson', { name: share.displayName }),
-                    right: share.role,
+                    right: roleLabel(share.role),
                     mine: true,
                     href: '/app/finances/comptes',
                     revoke: () => fetchWrapper.delete(`/api/accounts/${account.publicId}/shares/${share.userPublicId}`) as Promise<void>
@@ -161,10 +169,7 @@ onMounted(() => {
                     <li v-for="line in mine" :key="line.key">
                         <button type="button" class="shares-page__open" @click="router.push(line.href)">
                             <strong>{{ line.title }}</strong>
-                            <span
-                                >{{ t(`sharesPage.kinds.${line.kind}`) }} · {{ line.withWhom
-                                }}<template v-if="line.right"> · {{ line.right }}</template></span
-                            >
+                            <span>{{ describe(line) }}</span>
                         </button>
                         <button v-if="line.withdraw" type="button" @click="act(line.withdraw, t('sharesPage.confirmWithdraw'))">
                             {{ t('sharesPage.withdraw') }}
@@ -182,10 +187,7 @@ onMounted(() => {
                     <li v-for="line in theirs" :key="line.key">
                         <button type="button" class="shares-page__open" @click="router.push(line.href)">
                             <strong>{{ line.title }}</strong>
-                            <span
-                                >{{ t(`sharesPage.kinds.${line.kind}`) }} · {{ line.withWhom
-                                }}<template v-if="line.right"> · {{ line.right }}</template></span
-                            >
+                            <span>{{ describe(line) }}</span>
                         </button>
                         <button v-if="line.leave" type="button" @click="act(line.leave)">{{ t('sharesPage.leave') }}</button>
                     </li>

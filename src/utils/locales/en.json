@@ -143,7 +143,7 @@
     "header": {
         "notifications": {
             "title": "Notifications",
-            "newCount": "{count} new",
+            "newCount": "{count} new | {count} new | {count} new",
             "viewAll": "All notifications",
             "markAllRead": "All read",
             "clearAll": "Delete all",
@@ -171,33 +171,23 @@
             }
         },
         "search": {
-            "placeholder": "Search a page…",
-            "quickLinks": "Quick links",
+            "placeholder": "Search…",
+            "label": "Search or run an action",
+            "results": "Search results",
+            "hint": "Type at least 2 characters: a name, an amount (49.90) or a date (12.03.2026).",
+            "loading": "Searching…",
+            "count": "{count} result | {count} result | {count} results",
+            "more": "Show more",
+            "allTransactions": "See all matching transactions",
+            "inContent": "found in the document",
+            "sectionActions": "Actions",
+            "sectionEvents": "Events",
             "sectionApp": "In the app",
             "sectionSite": "Website",
             "sectionFriends": "People",
             "empty": "No results",
             "clear": "Clear",
-            "friendsHint": "Type at least 2 characters to search for people.",
-            "friendsLoading": "Searching people…",
-            "friendsEmpty": "No people found.",
             "suggestions": {
-                "dashboard": {
-                    "title": "Dashboard",
-                    "subtitle": "Overview of your workspace"
-                },
-                "notifications": {
-                    "title": "Notifications",
-                    "subtitle": "Alerts and messages"
-                },
-                "friends": {
-                    "title": "Friends",
-                    "subtitle": "List, requests and discover"
-                },
-                "preferences": {
-                    "title": "My account",
-                    "subtitle": "Profile, preferences and security"
-                },
                 "home": {
                     "title": "Home",
                     "subtitle": "Spend.Up public homepage"
@@ -209,6 +199,60 @@
                 "about": {
                     "title": "About",
                     "subtitle": "Learn more about the project"
+                }
+            },
+            "actions": {
+                "transaction": {
+                    "title": "New transaction",
+                    "keywords": "expense income transfer purchase payment add enter"
+                },
+                "import": {
+                    "title": "Import a statement",
+                    "keywords": "bank csv excel pdf camt file account"
+                },
+                "budget": {
+                    "title": "New budget",
+                    "keywords": "limit envelope add create"
+                },
+                "event": {
+                    "title": "New event",
+                    "keywords": "calendar appointment reminder add"
+                },
+                "file": {
+                    "title": "Add a file",
+                    "keywords": "document pdf invoice receipt upload"
+                },
+                "recurrence": {
+                    "title": "New recurring item",
+                    "keywords": "subscription rent salary income monthly charge"
+                },
+                "goal": {
+                    "title": "New savings goal",
+                    "keywords": "save project target"
+                },
+                "account": {
+                    "title": "Add an account",
+                    "keywords": "bank savings card cash new"
+                },
+                "tier": {
+                    "title": "New counterparty",
+                    "keywords": "contact merchant person company creditor payee add"
+                },
+                "contract": {
+                    "title": "New contract",
+                    "keywords": "insurance lease cancellation notice add"
+                },
+                "asset": {
+                    "title": "New asset",
+                    "keywords": "wealth vehicle car valuable add"
+                },
+                "debt": {
+                    "title": "New debt",
+                    "keywords": "credit loan mortgage leasing add"
+                },
+                "dataImport": {
+                    "title": "Import data",
+                    "keywords": "migration excel csv spreadsheet accounts counterparties categories budgets recurring goals"
                 }
             }
         },
@@ -229,6 +273,10 @@
                 "security": {
                     "title": "Security",
                     "subtitle": "Password and sign-in"
+                },
+                "help": {
+                    "title": "Help",
+                    "subtitle": "Guided start and glossary"
                 }
             }
         },
@@ -333,6 +381,12 @@
             "addBudget": "Add a budget",
             "addSavingsGoal": "Add a goal"
         },
+        "gettingStarted": {
+            "title": "Getting started",
+            "progress": "{done} of {total}",
+            "complete": "Everything is in place. You can hide this list.",
+            "hide": "Hide this list"
+        },
         "recent": {
             "title": "Latest transactions",
             "subtitle": "Your most recent movements.",
@@ -422,6 +476,145 @@
         },
         "contracts": {
             "title": "Cancel soon"
+        }
+    },
+    "onboarding": {
+        "title": "Welcome",
+        "subtitle": "Five steps to get started. None is required, and you can come back to them.",
+        "later": "Later",
+        "progress": "{done} of {total} steps done",
+        "loadFailed": "Not all your data could be loaded: a step you already completed may show as to do.",
+        "fromFile": {
+            "text": "Already keeping track in Excel or another tool?",
+            "action": "Import my data"
+        },
+        "done": "Done",
+        "skip": "Skip this step",
+        "steps": {
+            "region": {
+                "title": "Language and canton",
+                "text": "The language changes right away. The canton is used for taxes, health insurance premiums and financial aid.",
+                "save": "Save and continue"
+            },
+            "account": {
+                "title": "First account",
+                "text": "Add the account you use every day, with its current balance. The others can follow.",
+                "add": "Add an account",
+                "addOther": "Add another account",
+                "list": "In place: {names}"
+            },
+            "categories": {
+                "title": "Categories",
+                "text": "Pick the areas that apply to you: housing, groceries, transport, taxes… You can rename everything later.",
+                "choose": "Choose categories"
+            },
+            "transactions": {
+                "title": "First transactions",
+                "text": "Import a statement from your bank (CSV, Excel, PDF or camt), or enter a first transaction.",
+                "import": "Import a statement",
+                "create": "Enter a transaction",
+                "needAccount": "You need an account first."
+            },
+            "budget": {
+                "title": "First budget",
+                "text": "Set a limit, for all your spending or for a single category. The app lets you know when you get close.",
+                "create": "Create a budget"
+            }
+        },
+        "end": {
+            "title": "You’re all set",
+            "complete": "Everything is in place.",
+            "partial": "The remaining steps are waiting on your dashboard, under “Getting started”.",
+            "dashboard": "Go to the dashboard",
+            "help": "Help and glossary"
+        }
+    },
+    "help": {
+        "title": "Help",
+        "subtitle": "Resume the guided start, learn a shortcut, look up a term.",
+        "onboarding": {
+            "title": "Guided start",
+            "text": "Pick up where you left off: language and canton, first account, categories, first transactions, first budget.",
+            "open": "Open the guided start"
+        },
+        "shortcuts": {
+            "title": "Keyboard shortcuts",
+            "search": "Search or start an action",
+            "move": "Move between results",
+            "open": "Open the selected result",
+            "close": "Close a menu or the search",
+            "undo": "Undo the last action while the banner is shown",
+            "keys": {
+                "enter": "Enter",
+                "escape": "Esc"
+            }
+        }
+    },
+    "glossary": {
+        "title": "Glossary",
+        "intro": "Swiss terms for insurance, pensions, taxes and banking, in plain words. Each entry links to the official page.",
+        "search": "Look up a term",
+        "searchPlaceholder": "Deductible, 3a, buy-in…",
+        "count": "{count} term | {count} term | {count} terms",
+        "empty": "No matching term.",
+        "tip": "{name}: {text}",
+        "inFrench": "(in French)",
+        "verifiedAt": "page checked on {date}",
+        "related": "See also",
+        "note": "General explanations, not advice. Current amounts and rates are on the official page.",
+        "topics": {
+            "health": "Health",
+            "retirement": "Pensions",
+            "tax": "Taxes",
+            "work": "Work",
+            "housing": "Housing",
+            "banking": "Banking and payments"
+        },
+        "organizations": {
+            "ofsp": "Federal Office of Public Health (FOPH)",
+            "ofas": "Federal Social Insurance Office (FSIO)",
+            "chch": "ch.ch, official information from the Swiss authorities",
+            "afc": "Federal Tax Administration (FTA)",
+            "six": "SIX",
+            "ofl": "Federal Office for Housing (FOH)",
+            "avs-ai": "Information Centre OASI/DI",
+            "fedlex": "Fedlex, federal law",
+            "dff": "Federal Department of Finance (FDF)",
+            "seco": "State Secretariat for Economic Affairs (SECO)",
+            "finma": "Swiss Financial Market Supervisory Authority (FINMA)",
+            "bns": "Swiss National Bank (SNB)"
+        }
+    },
+    "undo": {
+        "action": "Undo",
+        "shortcut": "Undo ({keys})",
+        "close": "Close",
+        "undone": "Undone.",
+        "done": {
+            "transactionDeleted": "Transaction deleted.",
+            "splitRemoved": "Split removed.",
+            "rulesApplied": "Rules applied.",
+            "ruleDeleted": "Rule deleted.",
+            "tierDeleted": "Counterparty deleted.",
+            "aliasDeleted": "Alias deleted.",
+            "categoryDeleted": "Category deleted.",
+            "tagDeleted": "Tag deleted.",
+            "budgetDeleted": "Budget deleted.",
+            "budgetPaused": "Budget paused.",
+            "budgetResumed": "Budget resumed.",
+            "goalDeleted": "Goal deleted.",
+            "paymentMethodDeleted": "Payment method deleted.",
+            "recurringDeleted": "Recurring item deleted.",
+            "contractDeleted": "Contract deleted.",
+            "contractSuspended": "Contract suspended.",
+            "contractResumed": "Contract resumed.",
+            "assetDeleted": "Asset deleted.",
+            "liabilityDeleted": "Liability deleted.",
+            "loanDeleted": "Loan deleted.",
+            "projectionDeleted": "Projection deleted.",
+            "projectionLineDeleted": "Line deleted.",
+            "accountArchived": "Account archived.",
+            "accountRestored": "Account restored."
         }
     },
     "comptesPage": {
@@ -704,8 +897,21 @@
         },
         "unread": "Unread",
         "priority": "Priority",
-        "unreadCount": "{count} unread",
+        "unreadCount": "{count} unread | {count} unread | {count} unread",
         "loadMore": "Load more",
+        "snooze": {
+            "label": "Snooze",
+            "labelFor": "Snooze: {title}",
+            "tomorrow": "Tomorrow",
+            "threeDays": "In 3 days",
+            "nextWeek": "Next week",
+            "done": "Notification snoozed until {date}.",
+            "list": "No snoozed notifications | {count} snoozed notification | {count} snoozed notifications",
+            "back": "Returns on {date}",
+            "restore": "Move back to inbox",
+            "restoreFor": "Move back to inbox: {title}",
+            "returned": "Snoozed on {date}"
+        },
         "clearAllModal": {
             "title": "Delete all notifications?",
             "body": "This cannot be undone. All your notifications will be removed.",
@@ -3594,6 +3800,7 @@
         "tabs": {
             "label": "View",
             "history": "History",
+            "data": "Data",
             "templates": "Templates"
         },
         "filters": {
@@ -3719,7 +3926,8 @@
             "notes": {
                 "noWrite": "Analysis creates no transaction: the balance does not move.",
                 "limits": "2,000 lines and 100 columns max. Dates are read day before month.",
-                "transfers": "Internal transfers: importing both accounts’ statements counts the transfer twice."
+                "transfers": "Internal transfers: importing both accounts’ statements counts the transfer twice.",
+                "camt": "The camt.053 statement is the most complete: choose it if your bank offers it."
             },
             "errors": {
                 "required": "Choose a file.",
@@ -4027,6 +4235,203 @@
             "opening": "Opening on {date}",
             "closing": "Closing on {date}",
             "noBalance": "This file gives no closing balance."
+        }
+    },
+    "dataImport": {
+        "title": "Import data",
+        "subtitle": "Bring in your accounts, counterparties, categories, budgets or transactions from an Excel or CSV file.",
+        "steps": {
+            "label": "Import steps",
+            "files": "File",
+            "columns": "Columns",
+            "review": "Review",
+            "result": "Result"
+        },
+        "files": {
+            "title": "Files",
+            "intro": "Start from your own file: you match its columns during the import. Or fill in a prepared file.",
+            "blank": "Excel file to fill in",
+            "blankHint": "One sheet per type of data, with the possible choices and instructions.",
+            "blankName": "Spend.Up - file to fill in.{ext}",
+            "downloadExcel": "Download",
+            "blankCsv": "CSV file to fill in",
+            "blankCsvHint": "Only one type of data per file.",
+            "downloadCsv": "Choose a type",
+            "export": "My data",
+            "exportHint": "Your current data, except transactions, in the same format. Correct it, then import it.",
+            "exportAction": "Export",
+            "exportName": "Spend.Up - my data.{ext}",
+            "unreadable": "{count} field protected by the Vault was left empty. Unlock the Vault to export it. | {count} fields protected by the Vault were left empty. Unlock the Vault to export them.",
+            "help": {
+                "sheet": "Sheet",
+                "column": "Column",
+                "required": "Required",
+                "content": "Content",
+                "example": "Example",
+                "kinds": {
+                    "text": "Free text.",
+                    "amount": "Amount, without a currency symbol.",
+                    "number": "Number.",
+                    "date": "Date, for example 31.12.2026.",
+                    "expiry": "Date, or month and year, for example 08/27.",
+                    "color": "Colour in the format #336699.",
+                    "iban": "IBAN, with or without spaces.",
+                    "lastFour": "The last 4 digits of the card.",
+                    "link": "Name of an item already in Spend.Up, or on a row of this file.",
+                    "links": "One or more names, separated by commas.",
+                    "bank": "Bank name, BIC or clearing number."
+                }
+            }
+        },
+        "fileErrors": {
+            "empty": "This file is empty.",
+            "tooLarge": "This file is larger than {max} MB.",
+            "unsupported": "Unsupported format. Choose an .xlsx or .csv file.",
+            "macros": "Workbooks with macros are not accepted. Save this one as .xlsx.",
+            "oldExcel": "Old Excel format. Save this file as .xlsx.",
+            "protected": "This file is protected by a password. Remove the protection, then try again.",
+            "damaged": "This file is damaged and cannot be read.",
+            "notText": "This file is not a CSV file.",
+            "encodingMismatch": "This encoding does not match the file.",
+            "tooManyRows": "This file has more than {max} rows per sheet. Split it into several files.",
+            "nothingToRead": "This file contains no rows of data."
+        },
+        "filesStep": {
+            "pick": "Choose a file or drop it here",
+            "pickMore": "Add another file",
+            "reading": "Reading the file…",
+            "formats": ".xlsx, .csv or a .zip of .csv files, up to 5 MB and {max} rows per sheet",
+            "sample": "No file at hand?",
+            "useSample": "Use the sample file",
+            "sampleName": "my-budget.xlsx",
+            "promise": "The file is read on your device. Only the rows you confirm are saved.",
+            "lines": "{count} row | {count} row | {count} rows",
+            "sheets": "{count} sheet | {count} sheets",
+            "remove": "Remove {name}"
+        },
+        "columns": {
+            "content": "Content",
+            "skipSheet": "Do not import",
+            "template": "Template: {name}",
+            "fileColumn": "Column in the file",
+            "samples": "Examples",
+            "target": "Goes to",
+            "targetFor": "Destination of column {name}",
+            "skipColumn": "Do not import",
+            "missing": "Missing required columns",
+            "sameForAll": "Same value for every row",
+            "needsColumn": "“{name}” is required: match a column to it.",
+            "unknown": "Unrecognised values",
+            "unknownHint": "Choose what they stand for. Otherwise, their rows will not be imported.",
+            "leaveEmpty": "Leave empty",
+            "options": "Reading options",
+            "headerRowHint": "Row number in the spreadsheet. 0: no header.",
+            "incomplete": "Choose at least one content, and match its required columns."
+        },
+        "statuses": {
+            "new": "To create",
+            "update": "To change",
+            "present": "Already there",
+            "error": "To correct",
+            "excluded": "Excluded"
+        },
+        "policies": {
+            "ignore": "Leave as is",
+            "fill": "Fill in empty fields",
+            "overwrite": "Replace with the file"
+        },
+        "review": {
+            "all": "All",
+            "allTypes": "All types",
+            "type": "Type",
+            "status": "Status",
+            "policy": "Items already there",
+            "empty": "No rows.",
+            "untitled": "No name",
+            "row": "Row {row}",
+            "knownAs": "Matches “{name}”",
+            "cited": "Created for {count} row that mentions it | Created for {count} rows that mention it",
+            "actionsFor": "Actions for {name}",
+            "edit": "Correct the row",
+            "exclude": "Do not import",
+            "include": "Import",
+            "more": "Show more ({count})",
+            "submit": "Import {count} item | Import {count} items",
+            "nothing": "Nothing to import",
+            "nothingSaved": "Nothing was saved.",
+            "tooMany": "An import holds at most {max} items, not counting transactions. Exclude rows or split the file.",
+            "errorsSkipped": "{count} row to correct will not be imported. | {count} rows to correct will not be imported."
+        },
+        "result": {
+            "done": "Import saved",
+            "reverted": "Import undone",
+            "created": "Created",
+            "updated": "Changed",
+            "history": "See imports",
+            "again": "New import",
+            "statement": {
+                "running": "Saving…",
+                "done": "{count} transactions added | {count} transaction added | {count} transactions added",
+                "duplicates": "{count} duplicate skipped | {count} duplicates skipped",
+                "review": "{count} row awaits your decision. | {count} rows await your decision.",
+                "check": "Check"
+            }
+        },
+        "history": {
+            "title": "Past imports",
+            "empty": "No data imports yet.",
+            "nothing": "No items saved",
+            "pending": "Transactions to check: {name}"
+        },
+        "actions": {
+            "revert": "Undo this import",
+            "remove": "Remove from history",
+            "removeNamed": "Remove {name} from history"
+        },
+        "revertModal": {
+            "title": "Undo this import?",
+            "body": "What “{name}” created will be deleted, and what it changed will go back to how it was. Anything used or changed since then will stay in place."
+        },
+        "removeModal": {
+            "title": "Remove from history?",
+            "body": "The imported data stays in place, but this import can no longer be undone."
+        },
+        "reverted": {
+            "all": "Import undone. Everything is back to how it was.",
+            "partial": "Import undone, but {count} item stayed in place: | Import undone, but {count} items stayed in place:",
+            "used": "used since then",
+            "modified": "changed since then",
+            "more": "and {count} more"
+        },
+        "templates": {
+            "title": "Data import templates",
+            "empty": "No templates. During an import, save your column settings with “Save as template”.",
+            "nameHint": "It will be applied to future files with the same columns.",
+            "active": "Apply template {name}",
+            "rename": "Rename {name}",
+            "delete": "Delete {name}"
+        },
+        "issues": {
+            "required": "Required value.",
+            "amountInvalid": "“{value}” is not an amount.",
+            "numberInvalid": "“{value}” is not a number.",
+            "dateInvalid": "“{value}” is not a recognised date.",
+            "choiceUnknown": "“{value}” is not in the list.",
+            "colorIgnored": "The colour “{value}” is not recognised. The field will stay empty.",
+            "lastFourInvalid": "“{value}” contains no digits.",
+            "duplicateRow": "Same item as row {row}: only the first one counts.",
+            "linkAmbiguous": "Several items are called “{value}”.",
+            "linkRefused": "“{value}” is on a row that is not imported.",
+            "linkMissing": "“{value}” was not found.",
+            "leftEmpty": "The field will stay empty.",
+            "categoryNotIncome": "“{value}” is not an income category.",
+            "categoryNotExpense": "“{value}” is not an expense category.",
+            "dateFuture": "This date is in the future.",
+            "amountZero": "The amount is zero.",
+            "currencyMismatch": "The account is in {currency}, not in {value}.",
+            "valueDateIgnored": "Earlier than the transaction date. The field will stay empty.",
+            "bankUnknown": "“{name}” was not found. Enter its full name or its BIC.",
+            "taxNatureInvalid": "This tax nature does not suit this type of category."
         }
     },
     "sharesPage": {
@@ -5102,7 +5507,8 @@
                 "contracts": "Cancel soon",
                 "accounts": "Accounts",
                 "budgets": "Budgets",
-                "savings-goals": "Savings goals"
+                "savings-goals": "Savings goals",
+                "getting-started": "Getting started"
             },
             "dashboardItemCount": "Items per list",
             "dashboardItemCountHint": "Recent transactions, categories, due items, accounts and calendar. Between {min} and {max}.",

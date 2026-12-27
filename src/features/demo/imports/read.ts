@@ -8,7 +8,7 @@
  */
 import { IMPORT_XML_MAX_BYTES, type ImportMapping } from '@/features/imports/types';
 import { looksLikeCamt } from '@/features/demo/imports/camt';
-import { readCsv, refuse, type ImportTable } from '@/features/demo/imports/csv';
+import { readCsv, refuse, type ImportTable } from '@/features/imports/reading/csv';
 import { interpret, type ImportInterpretation, type ImportMappingSpec } from '@/features/demo/imports/interpreter';
 import { retainedMapping, toMappingSpec } from '@/features/demo/imports/mapping';
 

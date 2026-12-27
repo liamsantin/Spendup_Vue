@@ -9,7 +9,7 @@ const { t } = useI18n();
 const store = useNotificationsStore();
 const clearAllOpen = ref(false);
 
-const unreadLabel = computed(() => t('notificationsPage.unreadCount', { count: store.unreadCount }));
+const unreadLabel = computed(() => t('notificationsPage.unreadCount', { count: store.unreadCount }, store.unreadCount));
 const canClearAll = computed(() => store.hasItems && !store.clearingAll);
 
 async function onMarkAllRead() {

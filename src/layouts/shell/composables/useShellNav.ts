@@ -303,21 +303,14 @@ export function idsFromPath(path: string): { openId: string | null; activeId: st
     return { openId: SHELL_NAV_IDS.dashboard, activeId: SHELL_NAV_IDS.dashboard };
 }
 
-export function useShellNav() {
+function live(id: string, label: string, icon: NavIcon, to: string, group?: string): NavLeaf {
+    return { id, label, icon, to, group };
+}
+
+/** Toutes les pages du menu, sans l'ordre ni les sections masquées de l'utilisateur (menu et recherche globale). */
+export function useNavCatalog() {
     const { t } = useI18n();
-    const route = useRoute();
-    const notifications = useNotificationsStore();
-
-    const open = ref(false);
-    const openId = ref<string | null>(null);
-    const activeId = ref<string | null>(null);
-
-    const unreadCount = computed(() => notifications.unreadCount);
     const soon = computed(() => t('nav.subCaptions.soon'));
-
-    function live(id: string, label: string, icon: NavIcon, to: string, group?: string): NavLeaf {
-        return { id, label, icon, to, group };
-    }
 
     function upcoming(id: string, label: string, icon: NavIcon, group?: string): NavLeaf {
         return { id, label, icon, disabled: true, caption: soon.value, group };
@@ -428,6 +421,26 @@ export function useShellNav() {
         section(SHELL_NAV_IDS.network, t('nav.headers.network'), NetworkNavIcon, networkLeaves.value, false, NetworkActiveNavIcon)
     ]);
 
+    /* Paramètres vit en bas de la sidebar, sous le filet 2 px (header : raccourcis seuls). */
+    const secondaryNav = computed<NavItem[]>(() => [
+        section(SHELL_NAV_IDS.settings, t('nav.headers.settings'), SettingsNavIcon, settingsLeaves.value, false, SettingsActiveNavIcon)
+    ]);
+
+    return { defaultPrimaryNav, secondaryNav };
+}
+
+export function useShellNav() {
+    const { t } = useI18n();
+    const route = useRoute();
+    const notifications = useNotificationsStore();
+    const { defaultPrimaryNav, secondaryNav } = useNavCatalog();
+
+    const open = ref(false);
+    const openId = ref<string | null>(null);
+    const activeId = ref<string | null>(null);
+
+    const unreadCount = computed(() => notifications.unreadCount);
+
     /* L'utilisateur peut réordonner et masquer des sections (réglages `navOrder` / `hiddenModules`, menu seulement :
        les pages restent accessibles) ; Tableau de bord reste en tête et toujours visible. */
     const settingsStore = useUserSettingsStore();
@@ -457,12 +470,7 @@ export function useShellNav() {
         live(SHELL_NAV_IDS.exchanges, t('nav.items.exchanges'), ExchangesNavIcon, '/app/echanges')
     ]);
 
-    /* Paramètres vit en bas de la sidebar, sous le filet 2 px (header : raccourcis seuls). */
     const headerMenus = computed<NavItem[]>(() => []);
-
-    const secondaryNav = computed<NavItem[]>(() => [
-        section(SHELL_NAV_IDS.settings, t('nav.headers.settings'), SettingsNavIcon, settingsLeaves.value, false, SettingsActiveNavIcon)
-    ]);
 
     watch(
         () => route.path,

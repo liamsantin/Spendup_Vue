@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { BuildingBankIcon, BellPlusIcon, PlusIcon } from 'vue-tabler-icons';
+import { useCreateFromQuery } from '@/components/shared/board/useCreateFromQuery';
 import AppTabsShell from '@/components/shared/tabs/AppTabsShell.vue';
 import { AccountsTab, InvitationsTab, accountDetailPath, useAccountsStore } from '@/features/accounts';
 
@@ -18,6 +19,10 @@ const FOCUS_CLEAR_MS = 2800;
 let focusClearTimer: ReturnType<typeof setTimeout> | null = null;
 
 const accountsTabRef = ref<{ openCreate: () => void } | null>(null);
+useCreateFromQuery(
+    () => accountsTabRef.value?.openCreate(),
+    () => !!accountsTabRef.value
+);
 
 function tabFromQuery(): AccountTab {
     const raw = route.query.tab;

@@ -1,7 +1,7 @@
 # Transactions — contrat front
 
 > Code : `src/features/transactions/`  
-> Statut : active · Relu : 2026-12-24  
+> Statut : active · Relu : 2026-12-25  
 > Voir aussi : `features/files/contract.md`, `architecture/realtime.md`, `patterns/app-page-shell.md`
 
 ## Boundaries
@@ -74,6 +74,7 @@ Delete Fichiers d’un PDF encore lié → 400 « Impossible de supprimer un fic
 - Virement interne (lot 1b) : `internalTransferPublicId` = autre jambe reliée (une dépense et un revenu de même montant sur deux comptes du titulaire). Une jambe reliée n'est ni une dépense ni un revenu : hors budgets (`isTransactionCountedInBudget`) et hors « Mon mois ». Routes `GET|POST|DELETE /api/transactions/{id}/internal-transfer` et `POST /api/transactions/internal-transfers/detect` (`{ linked }`) ; section « Virement interne » de la fiche (`TransactionInternalTransfer.vue`), bouton « Repérer les virements internes » de la liste. Démo : `features/demo/flows.ts`.
 - Remboursement relié : sa part reliée n'est pas un revenu ; elle réduit la dépense de la catégorie de la facture le jour où il arrive (API et démo).
 - Ventilation (lot 3b) : `splits[]` = parts **du lecteur** (`categoryPublicId`, `amount`, `note`) d'une dépense, 2 à 10, somme = montant ; `categoryPublicId` est alors la plus grosse part. `PUT /api/transactions/{id}/split` (`{ parts }`) et `DELETE …/split` renvoient `{ publicId, categoryPublicId, splits }` ; le store (`setTransactionSplit`) met le cache à jour. Section « Ventilation » de la fiche (`TransactionSplit.vue`, logique dans `split.ts`) ; la liste affiche « Catégorie +n ». Un autre montant ou une autre catégorie au PUT retire la ventilation (API). Budgets : une part suffit pour compter (`isTransactionCountedInBudget`), pas de « retirer de l'enveloppe » sur une dépense ventilée. Démo : routes refusées (« Disponible avec un compte »).
+- Supprimer une transaction ou retirer sa ventilation s’annule pendant quelques secondes (`features/undo/contract.md`) ; la liste, les soldes et les budgets sont relus après l’annulation.
 
 ## UI
 

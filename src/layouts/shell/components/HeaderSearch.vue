@@ -1,294 +1,191 @@
 <script setup lang="ts">
+/**
+ * Recherche et actions du header (Ctrl+K) : champ sans bordure dans la barre, résultats groupés dans un panneau carré
+ * à bordure noire. Motif « combobox » : le clavier reste dans le champ, les flèches parcourent la liste.
+ */
 defineOptions({ name: 'HeaderSearch' });
 
-import { computed, nextTick, onBeforeUnmount, onMounted, onUnmounted, ref, useId, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRouter } from 'vue-router';
-import {
-    BellIcon,
-    HomeIcon,
-    InfoCircleIcon,
-    LayoutDashboardIcon,
-    SearchIcon,
-    SparklesIcon,
-    UserCircleIcon,
-    UsersIcon,
-    XIcon
-} from 'vue-tabler-icons';
-import { searchSugg } from '@/data/admin/headerData';
-import { friendsApi, getFriendDisplayName, UserPhotoAvatar, useFriendsStore } from '@/features/friends';
-import type { FriendSearchItem } from '@/features/friends';
-import type { searchType } from '@/types/HeaderTypes';
-
-/**
- * Recherche du header, façon Swiss : icône + champ sans bordure dans la barre,
- * résultats dans un panneau carré à bordure noire sous le champ.
- */
-const SEARCH_ICONS = {
-    dashboard: LayoutDashboardIcon,
-    notifications: BellIcon,
-    friends: UsersIcon,
-    account: UserCircleIcon,
-    home: HomeIcon,
-    features: SparklesIcon,
-    about: InfoCircleIcon
-} as const;
-
-const FRIEND_SEARCH_MIN = 2;
-const FRIEND_SEARCH_PAGE_SIZE = 5;
-const FRIEND_SEARCH_DEBOUNCE_MS = 300;
+import { SearchIcon, XIcon } from 'vue-tabler-icons';
+import { UserPhotoAvatar } from '@/features/friends';
+import { SEARCH_MAX, SEARCH_MIN } from '@/features/search/types';
+import { useHeaderSearch, type HeaderSearchOption } from '../composables/useHeaderSearch';
+import ShellNavIcon from './ShellNavIcon.vue';
+import { isAppleKeyboard, shortcutLabel } from '@/utils/helpers/keyboard';
 
 const { t } = useI18n();
-const panelId = useId();
-const router = useRouter();
-const friendsStore = useFriendsStore();
+const { query, trimmed, sections, loading, error, reset } = useHeaderSearch();
 
+const uid = useId();
+const listId = `${uid}-list`;
 const root = ref<HTMLElement | null>(null);
 const input = ref<HTMLInputElement | null>(null);
-const panelOpen = ref(false);
-const query = ref('');
+const open = ref(false);
+const activeKey = ref<string | null>(null);
+/** Élément quitté par le raccourci : Échap y revient. */
+let returnTo: HTMLElement | null = null;
 
-const friendResults = ref<FriendSearchItem[]>([]);
-const friendsLoading = ref(false);
-const friendsError = ref<string | null>(null);
-let friendsSearchTimer: ReturnType<typeof setTimeout> | null = null;
-let friendsSearchRequestId = 0;
+const options = computed(() => sections.value.flatMap((section) => section.options));
+const activeIndex = computed(() => options.value.findIndex((option) => option.key === activeKey.value));
+const optionId = (key: string) => `${uid}-${key}`;
+const tooShort = computed(() => trimmed.value.length > 0 && trimmed.value.length < SEARCH_MIN);
 
-const normalizedQuery = computed(() => query.value.trim().toLocaleLowerCase());
-const trimmedQuery = computed(() => query.value.trim());
-const canSearchFriends = computed(() => trimmedQuery.value.length >= FRIEND_SEARCH_MIN);
-
-const filteredItems = computed(() => {
-    const q = normalizedQuery.value;
-    if (!q) return searchSugg;
-    return searchSugg.filter((item) => {
-        const title = String(t(item.titleKey)).toLocaleLowerCase();
-        const subtitle = String(t(item.subtitleKey)).toLocaleLowerCase();
-        return title.includes(q) || subtitle.includes(q) || item.href.toLocaleLowerCase().includes(q);
-    });
+// La première ligne est prête pour Entrée dès qu'on tape ; elle suit les résultats qui arrivent.
+watch([trimmed, options], ([q], [before]) => {
+    if (q !== before || activeIndex.value < 0) activeKey.value = q ? (options.value[0]?.key ?? null) : null;
 });
 
-const appItems = computed(() => filteredItems.value.filter((item) => item.group === 'app'));
-const siteItems = computed(() => filteredItems.value.filter((item) => item.group === 'site'));
-const hasPageResults = computed(() => filteredItems.value.length > 0);
-const hasFriendResults = computed(() => friendResults.value.length > 0);
-const hasResults = computed(() => hasPageResults.value || hasFriendResults.value || (canSearchFriends.value && friendsLoading.value));
-
-function friendLabel(user: FriendSearchItem): string {
-    return getFriendDisplayName(user);
+function close() {
+    if (!open.value) return;
+    open.value = false;
+    activeKey.value = null;
+    reset();
 }
 
-function friendSubtitle(user: FriendSearchItem): string {
-    const handle = user.username ? `@${user.username}` : user.publicId;
-    if (!user.friendshipStatus) return handle;
-    return `${handle} · ${t(`friendsPage.status.${user.friendshipStatus}`)}`;
-}
-
-function clearFriendResults() {
-    friendsSearchRequestId += 1;
-    friendResults.value = [];
-    friendsLoading.value = false;
-    friendsError.value = null;
-}
-
-function closePanel() {
-    panelOpen.value = false;
-}
-
-function clearQuery() {
+function clear() {
     query.value = '';
-    clearFriendResults();
-    void nextTick(() => input.value?.focus());
+    input.value?.focus();
 }
 
-function iconFor(item: searchType) {
-    return SEARCH_ICONS[item.icon];
-}
-
-async function runFriendsSearch(q: string) {
-    const requestId = ++friendsSearchRequestId;
-    friendsLoading.value = true;
-    friendsError.value = null;
-    try {
-        const result = await friendsApi.search({ q, page: 1, pageSize: FRIEND_SEARCH_PAGE_SIZE });
-        if (requestId !== friendsSearchRequestId) return;
-        friendResults.value = Array.isArray(result?.items) ? result.items : [];
-    } catch (e: unknown) {
-        if (requestId !== friendsSearchRequestId) return;
-        friendResults.value = [];
-        friendsError.value = e instanceof Error ? e.message : String(e);
-    } finally {
-        if (requestId === friendsSearchRequestId) {
-            friendsLoading.value = false;
-        }
-    }
-}
-
-function scheduleFriendsSearch(q: string) {
-    if (friendsSearchTimer) clearTimeout(friendsSearchTimer);
-    if (q.trim().length < FRIEND_SEARCH_MIN) {
-        clearFriendResults();
+async function choose(option: HeaderSearchOption) {
+    if (option.keepOpen) {
+        const index = activeIndex.value;
+        await option.run();
+        // « Afficher plus » laisse sa place à la première ligne ajoutée
+        activeKey.value = options.value[index]?.key ?? options.value.at(-1)?.key ?? null;
         return;
     }
-    friendsLoading.value = true;
-    friendsSearchTimer = setTimeout(() => {
-        void runFriendsSearch(q.trim());
-    }, FRIEND_SEARCH_DEBOUNCE_MS);
-}
-
-async function goTo(item: searchType) {
-    closePanel();
+    returnTo = null;
+    close();
     input.value?.blur();
-    await router.push(item.href);
+    await option.run();
 }
 
-async function goToFriend(user: FriendSearchItem) {
-    closePanel();
-    input.value?.blur();
-    const q = user.username?.trim() || user.publicId;
-    await router.push({ path: '/app/friends', query: { tab: 'Discover' } });
-    try {
-        await friendsStore.searchUsers(q);
-    } catch {
-        // erreur via store.error
-    }
+async function move(step: 1 | -1) {
+    const count = options.value.length;
+    if (!count) return;
+    const from = activeIndex.value < 0 && step === -1 ? 0 : activeIndex.value;
+    activeKey.value = options.value[(from + step + count) % count].key;
+    await nextTick();
+    document.getElementById(optionId(activeKey.value))?.scrollIntoView({ block: 'nearest' });
 }
 
-async function onEnter() {
-    const firstPage = filteredItems.value[0];
-    if (firstPage) {
-        await goTo(firstPage);
-        return;
-    }
-    const firstFriend = friendResults.value[0];
-    if (firstFriend) {
-        await goToFriend(firstFriend);
-    }
-}
-
-function onKeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape') {
-        e.preventDefault();
-        closePanel();
-        input.value?.blur();
-        return;
-    }
-    if (e.key === 'Enter') {
-        e.preventDefault();
-        void onEnter();
+function onKeydown(event: KeyboardEvent) {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        void move(event.key === 'ArrowDown' ? 1 : -1);
+    } else if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        const option = options.value[activeIndex.value];
+        if (option) void choose(option);
+    } else if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+        if (returnTo?.isConnected) returnTo.focus();
+        else input.value?.blur();
+        returnTo = null;
     }
 }
 
-function onPointerDown(event: PointerEvent) {
-    if (!panelOpen.value) return;
-    const target = event.target as Node | null;
-    if (target && root.value?.contains(target)) return;
-    closePanel();
+function onFocusOut(event: FocusEvent) {
+    if (!root.value?.contains(event.relatedTarget as Node | null)) close();
 }
 
-watch(query, (value) => {
-    scheduleFriendsSearch(value);
-});
+/** Ctrl+K, Cmd+K sur Mac : depuis toute l'app, sauf une fenêtre ouverte (elle garde le clavier). */
+function onShortcut(event: KeyboardEvent) {
+    if (event.key.toLowerCase() !== 'k' || event.altKey || event.shiftKey || !(isAppleKeyboard ? event.metaKey : event.ctrlKey)) return;
+    if (document.querySelector('.app-overlay--active[aria-modal="true"]')) return;
+    event.preventDefault();
+    const active = document.activeElement;
+    if (active !== input.value) returnTo = active instanceof HTMLElement && active !== document.body ? active : null;
+    input.value?.focus();
+    input.value?.select();
+}
 
-watch(panelOpen, (open) => {
-    if (open) return;
-    query.value = '';
-    clearFriendResults();
-    if (friendsSearchTimer) {
-        clearTimeout(friendsSearchTimer);
-        friendsSearchTimer = null;
-    }
-});
-
-onMounted(() => document.addEventListener('pointerdown', onPointerDown, true));
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown, true));
-onUnmounted(() => {
-    if (friendsSearchTimer) clearTimeout(friendsSearchTimer);
-    friendsSearchRequestId += 1;
-});
+onMounted(() => window.addEventListener('keydown', onShortcut));
+onBeforeUnmount(() => window.removeEventListener('keydown', onShortcut));
 </script>
 
 <template>
-    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- délégation des touches du champ de recherche -->
-    <div ref="root" class="hsearch" :class="{ 'is-open': panelOpen }" @keydown="onKeydown">
+    <div ref="root" class="hsearch" :class="{ 'is-open': open }" @focusout="onFocusOut">
         <label class="hsearch__field">
             <SearchIcon class="hsearch__icon" :size="18" stroke-width="1.7" aria-hidden="true" />
             <input
                 ref="input"
                 v-model="query"
                 class="hsearch__input"
-                type="search"
-                :placeholder="t('header.search.placeholder')"
-                :aria-label="t('header.search.placeholder')"
+                type="text"
+                inputmode="search"
+                enterkeyhint="go"
+                role="combobox"
                 autocomplete="off"
-                :aria-controls="panelId"
-                @focus="panelOpen = true"
+                autocapitalize="off"
+                spellcheck="false"
+                :maxlength="SEARCH_MAX"
+                :placeholder="t('header.search.placeholder')"
+                :aria-label="t('header.search.label')"
+                aria-autocomplete="list"
+                :aria-expanded="open"
+                :aria-controls="listId"
+                :aria-activedescendant="open && activeKey ? optionId(activeKey) : undefined"
+                :aria-keyshortcuts="isAppleKeyboard ? 'Meta+K' : 'Control+K'"
+                @focus="open = true"
+                @keydown="onKeydown"
             />
-            <button v-if="query" type="button" class="su-orb hsearch__clear" :aria-label="t('header.search.clear')" @click="clearQuery">
+            <kbd v-if="!open" class="hsearch__kbd" aria-hidden="true">{{ shortcutLabel('K') }}</kbd>
+            <button v-if="query" type="button" class="su-orb hsearch__clear" :aria-label="t('header.search.clear')" @click="clear">
                 <XIcon :size="16" stroke-width="1.8" />
             </button>
         </label>
 
-        <!-- panneau de boutons (pas une listbox) : relié au champ par aria-controls -->
-        <div v-show="panelOpen" :id="panelId" class="hsearch__panel">
-            <div v-if="!hasResults" class="hsearch__empty">
-                <template v-if="trimmedQuery.length > 0 && trimmedQuery.length < FRIEND_SEARCH_MIN">
-                    {{ t('header.search.friendsHint') }}
-                </template>
-                <template v-else>
-                    {{ t('header.search.empty') }}
-                </template>
+        <!-- le clic garde le clavier dans le champ -->
+        <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- aucune action, le focus reste au champ -->
+        <div v-show="open" class="hsearch__panel" @mousedown.prevent>
+            <div v-show="options.length" :id="listId" class="hsearch__scroll" role="listbox" :aria-label="t('header.search.results')">
+                <div
+                    v-for="section in sections"
+                    :key="section.id"
+                    class="hsearch__group"
+                    role="group"
+                    :aria-labelledby="`${uid}-${section.id}`"
+                >
+                    <p :id="`${uid}-${section.id}`" class="hsearch__title" role="presentation">{{ section.title }}</p>
+                    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -- clavier dans le champ (Entrée) -->
+                    <div
+                        v-for="option in section.options"
+                        :id="optionId(option.key)"
+                        :key="option.key"
+                        class="su-menu-item hsearch__option"
+                        :class="{ 'is-active': option.key === activeKey }"
+                        role="option"
+                        tabindex="-1"
+                        :aria-selected="option.key === activeKey"
+                        @click="choose(option)"
+                        @pointermove="activeKey = option.key"
+                    >
+                        <UserPhotoAvatar
+                            v-if="option.photo"
+                            :photo-url="option.photo.url"
+                            :fallback-label="option.photo.label"
+                            :size="36"
+                        />
+                        <span v-else-if="option.icon" class="su-menu-item__icon">
+                            <ShellNavIcon :icon="option.icon" :size="18" />
+                        </span>
+                        <span class="hsearch__text">
+                            <span class="su-menu-item__title">{{ option.title }}</span>
+                            <span v-if="option.subtitle" class="su-menu-item__desc">{{ option.subtitle }}</span>
+                        </span>
+                        <span v-if="option.amount" class="hsearch__amount">{{ option.amount }}</span>
+                    </div>
+                </div>
             </div>
 
-            <div v-else class="hsearch__scroll">
-                <section v-if="appItems.length" class="hsearch__group">
-                    <p class="hsearch__title">{{ t('header.search.sectionApp') }}</p>
-                    <button v-for="item in appItems" :key="item.href" type="button" class="su-menu-item" @click="goTo(item)">
-                        <span class="su-menu-item__icon">
-                            <component :is="iconFor(item)" :size="18" stroke-width="1.6" />
-                        </span>
-                        <span class="min-width-0">
-                            <p class="su-menu-item__title">{{ t(item.titleKey) }}</p>
-                            <p class="su-menu-item__desc">{{ t(item.subtitleKey) }}</p>
-                        </span>
-                    </button>
-                </section>
-
-                <section v-if="siteItems.length" class="hsearch__group">
-                    <p class="hsearch__title">{{ t('header.search.sectionSite') }}</p>
-                    <button v-for="item in siteItems" :key="item.href" type="button" class="su-menu-item" @click="goTo(item)">
-                        <span class="su-menu-item__icon">
-                            <component :is="iconFor(item)" :size="18" stroke-width="1.6" />
-                        </span>
-                        <span class="min-width-0">
-                            <p class="su-menu-item__title">{{ t(item.titleKey) }}</p>
-                            <p class="su-menu-item__desc">{{ t(item.subtitleKey) }}</p>
-                        </span>
-                    </button>
-                </section>
-
-                <section v-if="canSearchFriends" class="hsearch__group">
-                    <p class="hsearch__title">{{ t('header.search.sectionFriends') }}</p>
-                    <p v-if="friendsError" class="hsearch__note hsearch__note--error">{{ friendsError }}</p>
-                    <p v-else-if="friendsLoading && !hasFriendResults" class="hsearch__note">{{ t('header.search.friendsLoading') }}</p>
-                    <p v-else-if="!hasFriendResults" class="hsearch__note">{{ t('header.search.friendsEmpty') }}</p>
-                    <template v-else>
-                        <button
-                            v-for="user in friendResults"
-                            :key="user.publicId"
-                            type="button"
-                            class="su-menu-item"
-                            @click="goToFriend(user)"
-                        >
-                            <UserPhotoAvatar :photo-url="user.profilePicture" :fallback-label="friendLabel(user)" :size="36" />
-                            <span class="min-width-0">
-                                <p class="su-menu-item__title">{{ friendLabel(user) }}</p>
-                                <p class="su-menu-item__desc">{{ friendSubtitle(user) }}</p>
-                            </span>
-                        </button>
-                    </template>
-                </section>
-            </div>
+            <p v-if="error" class="hsearch__note hsearch__note--error">{{ error }}</p>
+            <p v-else-if="loading" class="hsearch__note">{{ t('header.search.loading') }}</p>
+            <p v-else-if="!trimmed || tooShort" class="hsearch__note">{{ t('header.search.hint') }}</p>
+            <p v-else-if="!options.length" class="hsearch__note">{{ t('header.search.empty') }}</p>
         </div>
     </div>
 </template>
@@ -338,8 +235,31 @@ onUnmounted(() => {
     color: var(--gray);
 }
 
-.hsearch__input::-webkit-search-cancel-button {
-    display: none;
+.hsearch__kbd {
+    flex: none;
+    color: var(--gray);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* écran tactile : pas de clavier à annoncer */
+@media (hover: none) {
+    .hsearch__kbd {
+        display: none;
+    }
+}
+
+/* menu latéral ouvert sur un petit écran : le texte du champ passe avant le raccourci */
+@media (min-width: 768px) {
+    .hsearch__field {
+        container: hsearch / inline-size;
+    }
+}
+
+@container hsearch (max-width: 169.98px) {
+    .hsearch__kbd {
+        display: none;
+    }
 }
 
 .hsearch__clear {
@@ -352,8 +272,8 @@ onUnmounted(() => {
     top: calc(100% + 16px);
     left: -12px;
     z-index: 20;
-    width: min(420px, calc(100vw - 32px));
-    max-height: min(480px, 70vh);
+    width: min(520px, calc(100vw - 32px));
+    max-height: min(560px, 75vh);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -379,18 +299,40 @@ onUnmounted(() => {
     font-size: 12px;
 }
 
-.hsearch__empty,
-.hsearch__note {
-    margin: 0;
-    padding: 20px 16px;
-    color: var(--gray);
-    font-size: 13.5px;
-    text-align: center;
+.hsearch__option.is-active {
+    background: var(--soft);
+    box-shadow: inset 3px 0 0 var(--blue);
+}
+
+.hsearch__text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+}
+
+.hsearch__text > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hsearch__amount {
+    flex: none;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .hsearch__note {
-    padding: 12px 10px;
-    text-align: left;
+    margin: 0;
+    padding: 12px 18px;
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.hsearch__scroll + .hsearch__note {
+    border-top: 1px solid var(--line);
 }
 
 .hsearch__note--error {
@@ -398,19 +340,37 @@ onUnmounted(() => {
 }
 
 @media (max-width: 767px) {
+    /* le panneau se cale sur la barre, aux marges de la page */
     .hsearch {
+        position: static;
         flex: 1 1 auto;
         max-width: none;
     }
+    .hsearch__kbd {
+        display: none;
+    }
     .hsearch__panel {
-        left: -8px;
-        width: calc(100vw - 16px);
+        top: calc(100% + 8px);
+        right: 16px;
+        left: 16px;
+        width: auto;
     }
 }
 
 /* très petit écran, champ réduit à l'icône (voir AppHeader) : le champ, transparent, couvre toute l'icône
    et reçoit le toucher ; au focus il reprend sa place et la recherche recouvre la barre */
 @media (max-width: 479px) {
+    /* la recherche ouverte est elle-même à 8 px des bords */
+    .hsearch__panel {
+        right: 8px;
+        left: 8px;
+    }
+
+    /* repère du champ transparent : il ne doit couvrir que l'icône */
+    .hsearch:not(:focus-within) {
+        position: relative;
+    }
+
     .hsearch:not(:focus-within) .hsearch__field {
         justify-content: center;
     }

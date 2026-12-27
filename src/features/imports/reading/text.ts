@@ -1,7 +1,7 @@
 /**
- * Lecture locale d'un relevé (mode démo) : normalisations de texte.
+ * Lecture d'un fichier sur l'appareil (relevé en démo, import de données) : normalisations de texte.
  * Portage de `Application/Imports/Parsing/ImportText.cs` de l'API. Les deux lecteurs doivent donner
- * le même résultat sur les mêmes fichiers : voir `__tests__/fixtures/parsing-cases.json`.
+ * le même résultat sur les mêmes fichiers : voir `features/demo/imports/__tests__/fixtures/parsing-cases.json`.
  */
 
 /** Espaces au sens de .NET (`char.IsWhiteSpace`) : `trim()` de JavaScript retire aussi U+FEFF et pas U+0085. */

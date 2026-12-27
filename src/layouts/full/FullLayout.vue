@@ -4,6 +4,7 @@ import { useAppSettingsStore } from '@/app/stores/app-settings-store';
 import { useIdleLogout } from '@/features/auth/composables/useIdleLogout';
 import StepUpDialog from '@/features/auth/components/StepUpDialog.vue';
 import VaultHost from '@/features/vault/components/VaultHost.vue';
+import UndoBar from '@/features/undo/components/UndoBar.vue';
 import PlanSelectorHost from '@/features/subscription/components/PlanSelectorHost.vue';
 import AppShell from '@/layouts/shell/components/AppShell.vue';
 import { useShellNav } from '@/layouts/shell/composables/useShellNav';
@@ -42,6 +43,7 @@ const { open, openId, activeId, primaryNav, secondaryNav, headerLinks, headerMen
             <StepUpDialog />
             <PlanSelectorHost />
             <VaultHost />
+            <UndoBar />
         </AppRoot>
     </AppLocaleProvider>
 </template>

@@ -77,9 +77,11 @@ export const transactionsApi = {
     },
 
     /** `unlockPeriod` confirme la suppression dans une période verrouillée. */
-    remove(publicId: string, unlockPeriod = false) {
+    remove(publicId: string, unlockPeriod = false, undoId?: string) {
         return fetchWrapper.delete(
-            `/api/transactions/${encodeURIComponent(publicId)}${unlockPeriod ? '?unlockPeriod=true' : ''}`
+            `/api/transactions/${encodeURIComponent(publicId)}${unlockPeriod ? '?unlockPeriod=true' : ''}`,
+            undefined,
+            { undoId }
         ) as Promise<void>;
     },
 
@@ -97,8 +99,10 @@ export const transactionsApi = {
     },
 
     /** Retire la ventilation du lecteur ; la transaction garde la catégorie de la plus grosse part. */
-    clearSplit(txPublicId: string) {
-        return fetchWrapper.delete(`/api/transactions/${encodeURIComponent(txPublicId)}/split`) as Promise<TransactionSplitResult>;
+    clearSplit(txPublicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/transactions/${encodeURIComponent(txPublicId)}/split`, undefined, {
+            undoId
+        }) as Promise<TransactionSplitResult>;
     },
 
     reimbursements(txPublicId: string) {

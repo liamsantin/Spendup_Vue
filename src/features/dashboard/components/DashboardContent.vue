@@ -53,6 +53,8 @@
         <!-- ── grille 12 colonnes : 7 | 5 ── -->
         <div class="su-g12 dash-main">
             <div class="dash-col dash-col--main">
+                <DashboardGettingStartedCard v-if="showWidget('getting-started')" />
+
                 <!-- Vue par défaut « transactions » : les transactions récentes passent en tête, le reste du mois dessous. -->
                 <MonthRemainingCard
                     v-if="showWidget('remaining') && defaultDashboardView !== 'transactions'"
@@ -198,6 +200,7 @@ import { DashboardCalendarCard } from '@/features/calendar';
 import { DashboardContractsDeadlineCard } from '@/features/contracts';
 import { BUDGETS_PATHS } from '@/features/budgets/paths';
 import { ConvertedTotalNote } from '@/features/exchange-rates';
+import DashboardGettingStartedCard from '@/features/onboarding/components/DashboardGettingStartedCard.vue';
 import { DashboardSavingsGoalsCard } from '@/features/savings-goals';
 import { SAVINGS_GOALS_PATHS } from '@/features/savings-goals/paths';
 import { RECURRENCES_PATHS } from '@/features/recurring-payments/paths';

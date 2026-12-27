@@ -1,10 +1,10 @@
 /**
- * Lecture locale d'un relevé (mode démo) : fichier CSV.
+ * Lecture d'un fichier CSV sur l'appareil (relevé en démo, import de données).
  * Portage de `Application/Imports/Parsing/CsvTableReader.cs` et `ImportTable.cs` de l'API.
  * Le fichier est lu en mémoire, dans l'onglet : rien n'est envoyé ni écrit sur le poste.
  */
 import { AppError } from '@/utils/errors/app-error';
-import { isBlank, trimNet } from '@/features/demo/imports/text';
+import { isBlank, trimNet } from '@/features/imports/reading/text';
 
 export const ENCODING_UTF8 = 'utf-8';
 export const ENCODING_UTF16 = 'utf-16';
@@ -33,14 +33,15 @@ export interface ImportTable {
     separator: string | null;
 }
 
-export function refuse(message: string): never {
-    throw new AppError(message, 400);
+/** `code` : pour un écran qui traduit lui-même le refus (import de données) ; le message est celui de l'API. */
+export function refuse(message: string, code?: string): never {
+    throw new AppError(message, 400, code);
 }
 
-export function cellFromText(text: string | null | undefined): ImportCell {
+export function cellFromText(text: string | null | undefined, maxLength = MAX_CELL_TEXT_LENGTH): ImportCell {
     if (isBlank(text)) return null;
     const value = text as string;
-    return value.length > MAX_CELL_TEXT_LENGTH ? value.slice(0, MAX_CELL_TEXT_LENGTH) : value;
+    return value.length > maxLength ? value.slice(0, maxLength) : value;
 }
 
 /** Représentation lisible d'une cellule (échantillon, en-têtes, libellés). */
@@ -106,7 +107,7 @@ function decodeStrict(label: string, bytes: Uint8Array, offset: number): string 
     try {
         return new TextDecoder(label, { fatal: true, ignoreBOM: true }).decode(bytes.subarray(offset));
     } catch {
-        return refuse("Le fichier ne correspond pas à l'encodage attendu.");
+        return refuse("Le fichier ne correspond pas à l'encodage attendu.", 'encodingMismatch');
     }
 }
 
@@ -145,12 +146,12 @@ function decode(bytes: Uint8Array, forcedEncoding: string | null | undefined): {
                   : forced === ENCODING_WINDOWS_1252
                     ? new TextDecoder('windows-1252', { ignoreBOM: true }).decode(bytes)
                     : decodeLatin1(bytes);
-        if (decoded.includes('\0')) refuse("Le fichier n'est pas un CSV texte lisible.");
+        if (decoded.includes('\0')) refuse("Le fichier n'est pas un CSV texte lisible.", 'notText');
         return { text: decoded, encoding: forced };
     }
 
     // Un NUL hors UTF-16 trahit un binaire (PDF, image, xlsx renommé en .csv).
-    if (bytes.includes(0)) refuse("Le fichier n'est pas un CSV texte lisible.");
+    if (bytes.includes(0)) refuse("Le fichier n'est pas un CSV texte lisible.", 'notText');
 
     try {
         return { text: new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes), encoding: ENCODING_UTF8 };
@@ -274,13 +275,15 @@ function detectSeparator(text: string): string {
  * @param forcedSeparator Séparateur imposé par le mapping, sinon détection.
  * @param maxRows Plafond de lignes physiques, au-delà le fichier est refusé.
  * @param maxColumns Colonnes conservées par ligne ; les suivantes sont ignorées.
+ * @param maxCellLength Longueur conservée d'une cellule ; la suite est coupée.
  */
 export function readCsv(
     bytes: Uint8Array,
     forcedEncoding: string | null | undefined,
     forcedSeparator: string | null | undefined,
     maxRows: number,
-    maxColumns = 100
+    maxColumns = 100,
+    maxCellLength = MAX_CELL_TEXT_LENGTH
 ): ImportTable {
     const { text, encoding } = decode(bytes, forcedEncoding);
     const separator = forcedSeparator ? parseSeparator(forcedSeparator) : detectSeparator(text);
@@ -289,8 +292,11 @@ export function readCsv(
     let records = 0;
     for (const record of tokenizeCsv(text, separator)) {
         records++;
-        if (records > maxRows) refuse(`Le fichier dépasse ${maxRows} lignes : découpez-le en plusieurs imports.`);
-        rows.push({ rowNumber: record.startLine, cells: record.fields.slice(0, Math.max(1, maxColumns)).map(cellFromText) });
+        if (records > maxRows) refuse(`Le fichier dépasse ${maxRows} lignes : découpez-le en plusieurs imports.`, 'tooManyRows');
+        rows.push({
+            rowNumber: record.startLine,
+            cells: record.fields.slice(0, Math.max(1, maxColumns)).map((field) => cellFromText(field, maxCellLength))
+        });
     }
     return { rows, encoding, separator: separatorToApi(separator) };
 }

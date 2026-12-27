@@ -7,6 +7,7 @@ import { ArrowLeftIcon, FileExportIcon, PencilIcon, PlusIcon, SendIcon } from 'v
 import AppBoard from '@/components/shared/board/AppBoard.vue';
 import AppBoardSearch from '@/components/shared/board/AppBoardSearch.vue';
 import { useBoardSearch } from '@/components/shared/board/useBoardSearch';
+import { useCreateFromQuery } from '@/components/shared/board/useCreateFromQuery';
 import AppChoiceList from '@/components/shared/dropdown-filter/AppChoiceList.vue';
 import AppDropdownFilter from '@/components/shared/dropdown-filter/AppDropdownFilter.vue';
 import AppPageShell from '@/components/shared/page-shell/AppPageShell.vue';
@@ -161,6 +162,8 @@ function onCreate(nature?: TierNature) {
     const resolved = nature ?? (isTierNature(filterNature.value) ? filterNature.value : null);
     directoryRef.value?.openCreate(resolved);
 }
+
+useCreateFromQuery(onCreate, () => !store.acting && !!directoryRef.value);
 </script>
 
 <template>

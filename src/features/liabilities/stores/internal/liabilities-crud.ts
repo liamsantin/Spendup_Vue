@@ -11,6 +11,7 @@ import {
 } from '@/features/liabilities/payload';
 import { LIABILITY_NOT_FOUND_MESSAGE, type Liability, type ListLiabilitiesQuery } from '@/features/liabilities/types';
 import { listCacheKey, type LiabilitiesState } from '@/features/liabilities/stores/internal/liabilities-state';
+import { undoable } from '@/features/undo/undo';
 
 export const LIABILITY_NOT_FOUND_CODE = 'liability_not_found';
 
@@ -232,7 +233,11 @@ export function createLiabilitiesCrud(state: LiabilitiesState) {
         beginActing();
         clearError();
         try {
-            await liabilitiesApi.remove(publicId);
+            await undoable(
+                'liabilityDeleted',
+                (undoId) => liabilitiesApi.remove(publicId, undoId),
+                () => refetchActive()
+            );
             removeItemLocal(publicId);
             touchHydratedListCaches();
             rememberLocalMutation(publicId);

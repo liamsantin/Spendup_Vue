@@ -43,13 +43,13 @@ import {
     refreshGoals,
     type DemoDb
 } from '@/features/demo/db';
-import { cellDisplay, rowIsBlank, type ImportTable } from '@/features/demo/imports/csv';
+import { cellDisplay, rowIsBlank, type ImportTable } from '@/features/imports/reading/csv';
 import { camtAccount, readCamt } from '@/features/demo/imports/camt';
 import { HEADER_SEARCH_ROWS, LABEL_MAX_LENGTH } from '@/features/demo/imports/interpreter';
 import { toMappingSpec } from '@/features/demo/imports/mapping';
 import { demoSourceType, MAX_LINES, readStatement } from '@/features/demo/imports/read';
 import { keepClosingBalance, pointStatementLines } from '@/features/demo/imports/statement-balance';
-import { normalizeText, labelKey } from '@/features/demo/imports/text';
+import { normalizeText, labelKey } from '@/features/imports/reading/text';
 import { balanceAt, movementOn, releaseLockedPeriods, removeSnapshot, touchesOf, type DemoMovement } from '@/features/demo/reconciliation';
 import {
     DemoImportLookups,
@@ -70,6 +70,8 @@ export interface DemoImportJob {
     import: Import;
     lines: DemoImportLine[];
     fileHash: string;
+    /** Import de données dont ce relevé fait partie. */
+    dataImportPublicId: string | null;
 }
 
 type DemoResult = { status: number; body: unknown } | null;
@@ -684,7 +686,8 @@ export async function createDemoImport(body: unknown): Promise<Import> {
             analysis: result.analysis
         },
         lines: [],
-        fileHash
+        fileHash,
+        dataImportPublicId: formText(body, 'dataImportPublicId')
     };
     applyAnalysis(job, result, templatePublicId);
     db.imports.unshift(job);

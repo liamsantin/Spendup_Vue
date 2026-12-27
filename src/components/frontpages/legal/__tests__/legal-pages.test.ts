@@ -120,6 +120,12 @@ describe('pages légales', () => {
         expect(pages.dataProtection).toContain('(jamais si vous utilisez le Coffre)');
     });
 
+    it('annonce la reprise de données : fichier lu sur l’appareil, de quoi l’annuler gardé 90 jours (lot 2)', () => {
+        const text = pages.dataProtection.replace(/\s+/g, ' ');
+        expect(text).toContain('est lu sur votre appareil : seules les lignes que vous validez sont envoyées.');
+        expect(text).toContain('De quoi annuler une reprise de données');
+    });
+
     it('chiffre les durées de conservation des journaux', () => {
         expect(pages.dataProtection).not.toContain('pour une durée limitée');
         for (const duration of ['90 jours', '13 mois', '12 mois', '24 mois', '24 heures']) {

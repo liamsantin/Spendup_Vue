@@ -262,7 +262,10 @@ async function toggleActive(budget: Budget) {
     const fields = budgetToFormFields(budget);
     fields.isActive = !budget.isActive;
     try {
-        await store.updateBudget(budget.publicId, fields, { lockedCurrency: budget.currency });
+        await store.updateBudget(budget.publicId, fields, {
+            lockedCurrency: budget.currency,
+            undo: fields.isActive ? 'budgetResumed' : 'budgetPaused'
+        });
     } catch (e: unknown) {
         const err = AppError.fromUnknown(e);
         localError.value = err.status === 404 ? t('budgetsPage.errors.notFound') : getErrorMessage(e);

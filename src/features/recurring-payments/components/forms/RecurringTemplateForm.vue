@@ -38,6 +38,8 @@ import type { Contract } from '@/features/contracts/types';
 import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
 import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
+import { INCOME_TYPE_TERMS, INSURANCE_TYPE_TERMS, termFor } from '@/features/glossary/placements';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -289,7 +291,10 @@ function openPaymentMethodCreate(name: string) {
             </div>
         </div>
         <div v-if="showTemplate && !isExpense" class="recurring-form__row">
-            <label class="recurring-form__label" for="rec-form-income-type">{{ t('recurrencesPage.form.fields.incomeType') }} *</label>
+            <div class="su-label-tip">
+                <label class="recurring-form__label" for="rec-form-income-type">{{ t('recurrencesPage.form.fields.incomeType') }} *</label>
+                <GlossaryTip :term="termFor(INCOME_TYPE_TERMS, form.incomeType)" />
+            </div>
             <div class="recurring-form__field">
                 <AppSelect
                     id="rec-form-income-type"
@@ -458,7 +463,12 @@ function openPaymentMethodCreate(name: string) {
         </div>
         <template v-if="showTemplate && showInsurance">
             <div class="recurring-form__row">
-                <label class="recurring-form__label" for="rec-form-insurance-type">{{ t('recurrencesPage.form.insurance.type') }}</label>
+                <div class="su-label-tip">
+                    <label class="recurring-form__label" for="rec-form-insurance-type">{{
+                        t('recurrencesPage.form.insurance.type')
+                    }}</label>
+                    <GlossaryTip :term="termFor(INSURANCE_TYPE_TERMS, form.insuranceType)" />
+                </div>
                 <div class="recurring-form__field">
                     <AppSelect
                         id="rec-form-insurance-type"
@@ -490,9 +500,12 @@ function openPaymentMethodCreate(name: string) {
                 </div>
             </div>
             <div class="recurring-form__row">
-                <label class="recurring-form__label" for="rec-form-insurance-subsidy">{{
-                    t('recurrencesPage.form.insurance.premiumSubsidy')
-                }}</label>
+                <div class="su-label-tip">
+                    <label class="recurring-form__label" for="rec-form-insurance-subsidy">{{
+                        t('recurrencesPage.form.insurance.premiumSubsidy')
+                    }}</label>
+                    <GlossaryTip term="premiumReduction" />
+                </div>
                 <div class="recurring-form__field">
                     <AppTextField
                         id="rec-form-insurance-subsidy"
@@ -508,9 +521,12 @@ function openPaymentMethodCreate(name: string) {
                 </div>
             </div>
             <div class="recurring-form__row">
-                <label class="recurring-form__label" for="rec-form-insurance-franchise">{{
-                    t('recurrencesPage.form.insurance.franchise')
-                }}</label>
+                <div class="su-label-tip">
+                    <label class="recurring-form__label" for="rec-form-insurance-franchise">{{
+                        t('recurrencesPage.form.insurance.franchise')
+                    }}</label>
+                    <GlossaryTip term="franchise" />
+                </div>
                 <div class="recurring-form__field">
                     <AppTextField
                         id="rec-form-insurance-franchise"

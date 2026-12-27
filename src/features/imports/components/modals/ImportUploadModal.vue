@@ -23,6 +23,7 @@ import { selectableTemplates } from '@/features/imports/mapping';
 import { useImportsStore } from '@/features/imports/stores/imports-store';
 import { IMPORT_ACCEPT, IMPORT_ACCEPT_DEMO, type Import, type ImportMapping, type ImportSourceType } from '@/features/imports/types';
 import { demoActive } from '@/features/demo/session';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 const props = defineProps<{
     modelValue: boolean;
@@ -404,6 +405,7 @@ async function onSubmit() {
 
             <ul class="import-upload__notes">
                 <li>{{ t('importsPage.upload.notes.noWrite') }}</li>
+                <li>{{ t('importsPage.upload.notes.camt') }}<GlossaryTip term="camt053" /></li>
                 <li>{{ t('importsPage.upload.notes.limits') }}</li>
                 <li>{{ t('importsPage.upload.notes.transfers') }}</li>
                 <li v-if="demoActive">{{ t('importsPage.upload.demo.reload') }}</li>

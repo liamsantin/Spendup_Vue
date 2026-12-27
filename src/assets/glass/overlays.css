@@ -685,8 +685,9 @@
 }
 
 /* Swiss : pas de légende flottante dans la bordure du champ (le libellé vit au-dessus ou à gauche) ;
-   la légende reste dans le DOM pour l'accessibilité. */
-.app-select__legend {
+   la légende reste dans le DOM pour l'accessibilité. Avec `float-label`, c'est le seul intitulé à l'écran :
+   il se pose sur la bordure, comme celui des champs de texte. */
+.app-select:not(.app-select--labelled) .app-select__legend {
     position: absolute !important;
     width: 1px;
     height: 1px;

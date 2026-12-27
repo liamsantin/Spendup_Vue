@@ -7,9 +7,9 @@ import type { Account } from '@/features/accounts/types';
 import type { ImportStatement, ImportWarning } from '@/features/imports/types';
 import { isValidIban, isValidQrr, isValidScor, normalizeIban } from '@/features/ocr/parse/iban';
 import type { DemoDb } from '@/features/demo/db';
-import { refuse } from '@/features/demo/imports/csv';
+import { refuse } from '@/features/imports/reading/csv';
 import { LABEL_MAX_LENGTH, ORIGINAL_LABEL_MAX_LENGTH, type ParsedImportLine } from '@/features/demo/imports/interpreter';
-import { cleanLabel } from '@/features/demo/imports/text';
+import { cleanLabel } from '@/features/imports/reading/text';
 import { roundCents } from '@/features/exchange-rates/convert';
 
 const UNREADABLE = "Le relevé camt n'est pas un XML lisible.";

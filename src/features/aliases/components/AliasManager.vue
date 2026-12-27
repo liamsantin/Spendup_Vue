@@ -17,6 +17,7 @@ import AppSelect from '@/components/shared/select/AppSelect.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { useNotificationsStore } from '@/features/notifications';
+import { undoable } from '@/features/undo/undo';
 import { aliasesApi } from '@/features/aliases/api';
 import {
     aliasToFormFields,
@@ -218,7 +219,7 @@ function confirmDelete() {
     }
     const ownerId = props.ownerPublicId!;
     void run(async () => {
-        await aliasesApi.remove(props.target, ownerId, alias.publicId);
+        await undoable('aliasDeleted', (undoId) => aliasesApi.remove(props.target, ownerId, alias.publicId, undoId), load);
         if (editing.value?.publicId === alias.publicId) resetForm();
         await load();
     });

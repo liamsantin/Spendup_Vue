@@ -12,6 +12,7 @@ import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
+import { undoable } from '@/features/undo/undo';
 import { categorizationRulesApi } from '@/features/categorization-rules/api';
 import { matchesRuleSearch } from '@/features/categorization-rules/payload';
 import type { CategorizationRule } from '@/features/categorization-rules/types';
@@ -126,7 +127,7 @@ async function confirmDelete() {
     acting.value = true;
     error.value = null;
     try {
-        await categorizationRulesApi.remove(target.publicId);
+        await undoable('ruleDeleted', (undoId) => categorizationRulesApi.remove(target.publicId, undoId), load);
         deleteTarget.value = null;
         await load();
     } catch (e: unknown) {

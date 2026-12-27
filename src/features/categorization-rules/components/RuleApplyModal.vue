@@ -11,6 +11,8 @@ import AppModalBase from '@/components/shared/modal/AppModalBase.vue';
 import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { formatOperationDate } from '@/features/transactions/format';
+import { useTransactionsStore } from '@/features/transactions/stores/transactions-store';
+import { undoable } from '@/features/undo/undo';
 import { categorizationRulesApi } from '@/features/categorization-rules/api';
 import type { ApplyCategorizationRulesResult, CategorizationRule } from '@/features/categorization-rules/types';
 
@@ -83,11 +85,15 @@ async function onApply() {
     applying.value = true;
     error.value = null;
     try {
-        const result = await categorizationRulesApi.apply({
-            rulePublicId: props.rule?.publicId ?? null,
-            dryRun: false,
-            overwrite: overwrite.value
-        });
+        const body = { rulePublicId: props.rule?.publicId ?? null, dryRun: false, overwrite: overwrite.value };
+        const result = await undoable(
+            'rulesApplied',
+            (undoId) => categorizationRulesApi.apply(body, undoId),
+            () => {
+                open.value = false;
+                return useTransactionsStore().refetchActive();
+            }
+        );
         done.value = result;
         emit('applied', result);
     } catch (e: unknown) {

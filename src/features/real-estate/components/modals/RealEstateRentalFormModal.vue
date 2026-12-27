@@ -198,6 +198,7 @@ async function onSave() {
             <RealEstateFormRow
                 :label="t('realEstatePage.form.fields.monthlyCharges')"
                 for-id="re-rental-charges"
+                term="chargesStatement"
                 :error="fieldErrors.monthlyCharges"
             >
                 <AppTextField
@@ -213,7 +214,12 @@ async function onSave() {
                     :error="!!fieldErrors.monthlyCharges"
                 />
             </RealEstateFormRow>
-            <RealEstateFormRow :label="t('realEstatePage.form.fields.deposit')" for-id="re-rental-deposit" :error="fieldErrors.deposit">
+            <RealEstateFormRow
+                :label="t('realEstatePage.form.fields.deposit')"
+                for-id="re-rental-deposit"
+                term="rentDeposit"
+                :error="fieldErrors.deposit"
+            >
                 <AppTextField
                     id="re-rental-deposit"
                     v-model="form.deposit"

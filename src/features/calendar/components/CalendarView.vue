@@ -14,6 +14,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { ChevronLeftIcon, ChevronRightIcon, PlusIcon, SettingsIcon, XIcon } from 'vue-tabler-icons';
 import AppAlert from '@/components/shared/alert/AppAlert.vue';
+import { useCreateFromQuery } from '@/components/shared/board/useCreateFromQuery';
 import AppDropdownFilter from '@/components/shared/dropdown-filter/AppDropdownFilter.vue';
 import CalendarAgendaList from '@/features/calendar/components/agenda/CalendarAgendaList.vue';
 import CalendarMonthGrid from '@/features/calendar/components/month/CalendarMonthGrid.vue';
@@ -491,7 +492,9 @@ function openInvitation(eventPublicId: string) {
     formOpen.value = true;
 }
 
-// Lien d'une notification (`?event=…` : budget, bilan) : ouvre l'événement puis retire le paramètre.
+useCreateFromQuery(() => createEvent());
+
+// Lien d'une notification ou de la recherche (`?event=…`) : ouvre l'événement puis retire le paramètre.
 watch(
     () => route.query.event,
     (id) => {

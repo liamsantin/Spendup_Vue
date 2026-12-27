@@ -13,7 +13,7 @@ import type { Tier } from '@/features/tiers/types';
 import type { DemoDb } from '@/features/demo/db';
 import { camtEntryOf } from '@/features/demo/imports/camt';
 import { LABEL_MAX_LENGTH, type ParsedImportLine } from '@/features/demo/imports/interpreter';
-import { duplicateKey, labelKey, normalizeText } from '@/features/demo/imports/text';
+import { duplicateKey, labelKey, normalizeText } from '@/features/imports/reading/text';
 import { movementOn, signedAmount } from '@/features/demo/reconciliation';
 
 /** Plage de `decimal(15,2)` côté API. */

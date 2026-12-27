@@ -26,8 +26,8 @@ export const contractsApi = {
     update(publicId: string, body: ContractPayload) {
         return fetchWrapper.put(one(publicId), body) as Promise<Contract>;
     },
-    remove(publicId: string) {
-        return fetchWrapper.delete(one(publicId)) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(one(publicId), undefined, { undoId }) as Promise<void>;
     },
     cancel(publicId: string, body: ContractCancellationPayload) {
         return fetchWrapper.post(`${one(publicId)}/cancellation`, body) as Promise<Contract>;
@@ -35,11 +35,11 @@ export const contractsApi = {
     uncancel(publicId: string) {
         return fetchWrapper.delete(`${one(publicId)}/cancellation`) as Promise<Contract>;
     },
-    suspend(publicId: string) {
-        return fetchWrapper.post(`${one(publicId)}/suspend`, {}) as Promise<Contract>;
+    suspend(publicId: string, undoId?: string) {
+        return fetchWrapper.post(`${one(publicId)}/suspend`, {}, { undoId }) as Promise<Contract>;
     },
-    resume(publicId: string) {
-        return fetchWrapper.post(`${one(publicId)}/resume`, {}) as Promise<Contract>;
+    resume(publicId: string, undoId?: string) {
+        return fetchWrapper.post(`${one(publicId)}/resume`, {}, { undoId }) as Promise<Contract>;
     },
     returnToPersonal(publicId: string) {
         return fetchWrapper.post(`${one(publicId)}/personal`, {}) as Promise<Contract>;

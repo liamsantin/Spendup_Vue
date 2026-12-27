@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ImportMapping, ImportMappingField } from '@/features/imports/types';
-import { readCsv } from '@/features/demo/imports/csv';
+import { readCsv } from '@/features/imports/reading/csv';
 import { IMPORT_FIELDS } from '@/features/demo/imports/headers';
 import { interpret, type ParsedIssue } from '@/features/demo/imports/interpreter';
 import { retainedMapping, toMappingSpec } from '@/features/demo/imports/mapping';

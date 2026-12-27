@@ -1,4 +1,4 @@
-import type { appsLinkType, profileType, quickLinksType, searchType } from '@/types/HeaderTypes';
+import type { appsLinkType, profileType, quickLinksType } from '@/types/HeaderTypes';
 import { SETTINGS_PATHS } from '@/features/user-settings/settings-paths';
 
 import proUser1 from '@/assets/images/svgs/icon-account.svg';
@@ -24,58 +24,6 @@ const profileDD: profileType[] = [
         titleKey: 'header.profile.menu.friends.title',
         subtitleKey: 'header.profile.menu.friends.subtitle',
         href: '/app/friends'
-    }
-];
-
-const searchSugg: searchType[] = [
-    {
-        titleKey: 'header.search.suggestions.dashboard.title',
-        subtitleKey: 'header.search.suggestions.dashboard.subtitle',
-        href: '/app',
-        icon: 'dashboard',
-        group: 'app'
-    },
-    {
-        titleKey: 'header.search.suggestions.notifications.title',
-        subtitleKey: 'header.search.suggestions.notifications.subtitle',
-        href: '/app/notifications',
-        icon: 'notifications',
-        group: 'app'
-    },
-    {
-        titleKey: 'header.search.suggestions.friends.title',
-        subtitleKey: 'header.search.suggestions.friends.subtitle',
-        href: '/app/friends',
-        icon: 'friends',
-        group: 'app'
-    },
-    {
-        titleKey: 'header.search.suggestions.preferences.title',
-        subtitleKey: 'header.search.suggestions.preferences.subtitle',
-        href: SETTINGS_PATHS.account,
-        icon: 'account',
-        group: 'app'
-    },
-    {
-        titleKey: 'header.search.suggestions.home.title',
-        subtitleKey: 'header.search.suggestions.home.subtitle',
-        href: '/',
-        icon: 'home',
-        group: 'site'
-    },
-    {
-        titleKey: 'header.search.suggestions.features.title',
-        subtitleKey: 'header.search.suggestions.features.subtitle',
-        href: '/fonctionnalites',
-        icon: 'features',
-        group: 'site'
-    },
-    {
-        titleKey: 'header.search.suggestions.about.title',
-        subtitleKey: 'header.search.suggestions.about.subtitle',
-        href: '/a-propos',
-        icon: 'about',
-        group: 'site'
     }
 ];
 
@@ -150,4 +98,4 @@ const quickLink: quickLinksType[] = [
     }
 ];
 
-export { profileDD, searchSugg, appsLink, quickLink };
+export { profileDD, appsLink, quickLink };

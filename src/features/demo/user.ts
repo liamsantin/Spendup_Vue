@@ -2,6 +2,17 @@ import type { Me } from '@/features/auth/types';
 
 export const DEMO_USER_PUBLIC_ID = 'DEMO001';
 
+/** Champs changés pendant la démo, gardés en mémoire. */
+let changes: Partial<Me> = {};
+
+export function updateDemoMe(next: Partial<Me>): void {
+    changes = { ...changes, ...next };
+}
+
+export function resetDemoMe(): void {
+    changes = {};
+}
+
 export function demoMe(): Me {
     return {
         userPublicId: DEMO_USER_PUBLIC_ID,
@@ -20,6 +31,7 @@ export function demoMe(): Me {
         canton: null,
         profilePicture: null,
         hasPassword: false,
-        hasGoogle: false
+        hasGoogle: false,
+        ...changes
     };
 }

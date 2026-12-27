@@ -13,6 +13,7 @@ import {
 } from '@/features/tiers/stores/internal/tiers-state';
 import { decryptTierFields, encryptTierPayload, needsTierVaultWrite } from '@/features/tiers/vault-fields';
 import { withFreshPublicId } from '@/features/vault/public-id';
+import { undoable } from '@/features/undo/undo';
 
 export const TIER_NOT_FOUND_CODE = 'tier_not_found';
 export const TIER_NOT_FOUND_MESSAGE = 'Ce tiers n’est plus disponible.';
@@ -362,7 +363,11 @@ export function createTiersCrud(state: TiersState) {
         beginActing();
         clearError();
         try {
-            await tiersApi.remove(publicId);
+            await undoable(
+                'tierDeleted',
+                (undoId) => tiersApi.remove(publicId, undoId),
+                () => refetchActive()
+            );
             removeItemLocal(publicId);
             touchHydratedListCaches();
             rememberLocalMutation(publicId);

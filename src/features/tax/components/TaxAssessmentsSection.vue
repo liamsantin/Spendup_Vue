@@ -28,6 +28,7 @@ import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import AppSelectField from '@/components/shared/select-field/AppSelectField.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -363,7 +364,7 @@ watch(() => props.publicId, load);
 
 <template>
     <section class="tax-form" data-test="tax-assessments">
-        <h2 class="tax-form__legend">{{ t('taxPage.assessments.heading') }}</h2>
+        <h2 class="tax-form__legend">{{ t('taxPage.assessments.heading') }}<GlossaryTip term="taxAssessment" /></h2>
         <p class="tax-muted">{{ t('taxPage.assessments.hint') }}</p>
         <p v-if="error" class="tax-check is-toCheck" role="alert">{{ error }}</p>
         <p v-if="!filed" class="tax-muted" data-test="tax-assessments-not-filed">{{ t('taxPage.assessments.notFiled') }}</p>
@@ -532,7 +533,10 @@ watch(() => props.publicId, load);
                 </div>
             </div>
             <div class="tax-form__row">
-                <label :for="`${fieldId}-income-label`" class="tax-form__label">{{ t('taxPage.assessments.incomeLabel') }}</label>
+                <div class="su-label-tip">
+                    <label :for="`${fieldId}-income-label`" class="tax-form__label">{{ t('taxPage.assessments.incomeLabel') }}</label
+                    ><GlossaryTip term="taxableIncome" />
+                </div>
                 <div class="tax-form__field">
                     <AppTextField
                         :id="`${fieldId}-income-label`"

@@ -202,18 +202,10 @@ test.describe('Paramètres — profil', () => {
         await expect(page.getByRole('heading', { name: 'Profil', level: 1 })).toBeVisible();
     });
 
-    test('date de naissance, pays, photo refusée et modifications', async ({ page }) => {
+    test('date de naissance, photo refusée et modifications', async ({ page }) => {
         await openAccount(page);
         const content = main(page);
         await snapDatePicker(page, content.getByRole('combobox', { name: 'Date de naissance' }), 'compte--date-naissance');
-
-        // Pays : liste vide en démo (GET /api/countries servi vide) ; le canton n'apparaît qu'avec la Suisse.
-        const country = content.getByRole('combobox', { name: 'Pays', exact: true });
-        await country.click();
-        await expect(page.getByText('Aucun pays disponible')).toBeVisible();
-        await snap(page, 'compte--pays');
-        await page.keyboard.press('Escape');
-        await expect(page.getByText('Aucun pays disponible')).toBeHidden();
 
         // Téléversement d'un fichier qui n'est pas une image : refusé avant tout envoi.
         await content
@@ -308,9 +300,6 @@ test.describe('Paramètres — profil', () => {
 });
 
 test.describe('Paramètres — profil (liste des pays)', () => {
-    // La démo sert une liste de pays vide : jeu de données du banc (pays triés par nom, Suisse comprise).
-    test.use({ benchData: ['parametres-pays'] });
-
     test('pays et canton', async ({ page }) => {
         await openAccount(page);
         const content = main(page);

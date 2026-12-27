@@ -165,31 +165,61 @@ test.describe('Accueil — coquille', () => {
         await closeMenu(page, viewAll);
     });
 
-    test('recherche : focus, saisie, un caractère, aucun résultat', async ({ page }) => {
+    test('recherche : actions, saisie, données, un caractère, aucun résultat @breakpoints', async ({ page }) => {
         await openDemo(page, '/', 'Tableau de bord');
-        const search = page.getByRole('searchbox', { name: 'Rechercher une page…' });
+        const search = page.getByRole('combobox', { name: 'Rechercher ou lancer une action' });
+        const results = page.getByRole('listbox');
 
-        // Focus : suggestions (sous 480 px, le champ réduit à l'icône s'ouvre sur toute la barre).
+        // Focus : actions proposées (sous 480 px, le champ réduit à l'icône s'ouvre sur toute la barre).
         await search.click();
-        await expect(page.getByText('Dans l’application', { exact: true })).toBeVisible();
+        await expect(results.getByRole('option').first()).toBeVisible();
         await snap(page, 'coquille--recherche--suggestions');
 
-        // Saisie : pages et personnes trouvées (recherche des personnes après 300 ms).
+        // Saisie : pages et personnes trouvées (données et personnes après 300 ms).
         await search.fill('am');
         await expect(page.getByText('@adam · Ami', { exact: true })).toBeVisible();
         await snap(page, 'coquille--recherche--saisie');
 
-        // Un seul caractère sans page trouvée : invitation à saisir 2 caractères.
+        // Données : transactions, tiers et règles d'un même commerçant ; première ligne choisie au clavier.
+        await search.fill('migros');
+        await expect(results.getByRole('group', { name: 'Transactions' }).getByRole('option').first()).toBeVisible();
+        await page.keyboard.press('ArrowDown');
+        await snap(page, 'coquille--recherche--donnees');
+
+        // Un seul caractère : invitation à en saisir deux.
         await search.fill('z');
-        await expect(page.getByText('Saisissez au moins 2 caractères pour chercher des personnes.')).toBeVisible();
+        await expect(page.getByText(/^Tapez au moins 2 caractères/)).toBeVisible();
         await snap(page, 'coquille--recherche--un-caractere');
 
+        const panel = page.locator('.hsearch__panel');
         await search.fill('zzz');
-        await expect(page.getByText('Aucun résultat', { exact: true })).toBeVisible();
+        await expect(panel.getByText('Aucun résultat', { exact: true })).toBeVisible();
         await snap(page, 'coquille--recherche--aucun-resultat');
 
         await page.keyboard.press('Escape');
-        await expect(page.getByText('Aucun résultat', { exact: true })).toBeHidden();
+        await expect(panel).toBeHidden();
+    });
+
+    test('bandeau « Annuler » : action faite, puis annulée @breakpoints', async ({ page }) => {
+        await openDemo(page, '/finances/transactions', 'Transactions');
+        const row = page.getByRole('main').locator('.tx-row').first();
+        await row.hover();
+        const more = row.getByRole('button', { name: 'Plus d’actions' });
+        if (await more.isVisible()) await more.click();
+        await page.getByRole('button', { name: 'Supprimer' }).first().click();
+        await page.getByRole('dialog').getByRole('button', { name: 'Supprimer' }).click();
+
+        // Survolé, le bandeau attend : il ne part pas pendant la capture.
+        const bar = page.locator('.undo-bar');
+        const text = bar.locator('.undo-bar__text');
+        await expect(text).toHaveText('Transaction supprimée.');
+        await text.hover();
+        await snap(page, 'coquille--annuler');
+
+        await bar.getByRole('button', { name: 'Annuler' }).click();
+        await expect(text).toHaveText('C’est annulé.');
+        await text.hover();
+        await snap(page, 'coquille--annuler--fait');
     });
 
     test('barre du bas : ajout rapide, pages d’une section', async ({ page }) => {

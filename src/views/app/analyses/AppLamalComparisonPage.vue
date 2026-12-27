@@ -22,6 +22,7 @@ import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToo
 import type { ExchangeToolLine } from '@/features/exchanges/types';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 import AppLoading from '@/components/shared/progress/AppLoading.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 const PRIMINFO_URL = 'https://www.priminfo.admin.ch';
 /** Repères de saisie (exemples, pas des montants légaux). */
@@ -252,7 +253,7 @@ onMounted(() => void load());
                     <header class="su-section__head">
                         <h2>{{ t('lamalComparison.stepPremiums') }}</h2>
                     </header>
-                    <p class="lamal__muted">{{ t('lamalComparison.quotesHint') }}</p>
+                    <p class="lamal__muted">{{ t('lamalComparison.quotesHint') }}<GlossaryTip term="alternativeModels" /></p>
                     <p v-if="context.insuranceName" class="lamal__muted">
                         {{ t('lamalComparison.fromInsurance', { name: context.insuranceName }) }}
                         <RouterLink v-if="insuranceLink" :to="insuranceLink" class="su-link">{{
@@ -266,8 +267,8 @@ onMounted(() => void load());
                             <thead>
                                 <tr>
                                     <th scope="col" class="is-center">{{ t('lamalComparison.colMine') }}</th>
-                                    <th scope="col">{{ t('lamalComparison.colFranchise') }}</th>
-                                    <th scope="col">{{ t('lamalComparison.colPremiumInput') }}</th>
+                                    <th scope="col">{{ t('lamalComparison.colFranchise') }}<GlossaryTip term="franchise" /></th>
+                                    <th scope="col">{{ t('lamalComparison.colPremiumInput') }}<GlossaryTip term="premium" /></th>
                                     <th scope="col" class="is-num">{{ t('lamalComparison.colCost') }}</th>
                                     <th scope="col" class="is-num">{{ t('lamalComparison.colMax') }}</th>
                                     <th scope="col" class="is-num">{{ t('lamalComparison.colSaving') }}</th>
@@ -356,7 +357,8 @@ onMounted(() => void load());
                         </div>
                     </template>
                     <p class="lamal__muted">
-                        {{ t('lamalComparison.formula', { rate: context.quotePartRate, max: money(context.quotePartMax) }) }}
+                        {{ t('lamalComparison.formula', { rate: context.quotePartRate, max: money(context.quotePartMax) })
+                        }}<GlossaryTip term="quotePart" />
                     </p>
 
                     <div class="lamal__presets lamal__save">
@@ -429,6 +431,11 @@ onMounted(() => void load());
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 12px;
+}
+
+/* le « ? » de la ligne du dessus garde sa place au doigt (WCAG 2.5.8) */
+.lamal__save {
+    margin-top: 8px;
 }
 
 /* le libellé d’un long bouton passe à la ligne sur un téléphone */

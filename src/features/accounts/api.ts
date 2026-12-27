@@ -51,12 +51,12 @@ export const accountsApi = {
         return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/primary`) as Promise<Account>;
     },
 
-    archive(publicId: string) {
-        return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/archive`) as Promise<Account>;
+    archive(publicId: string, undoId?: string) {
+        return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/archive`, undefined, { undoId }) as Promise<Account>;
     },
 
-    restore(publicId: string) {
-        return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/restore`) as Promise<Account>;
+    restore(publicId: string, undoId?: string) {
+        return fetchWrapper.post(`/api/accounts/${encodeURIComponent(publicId)}/restore`, undefined, { undoId }) as Promise<Account>;
     },
 
     remove(publicId: string) {

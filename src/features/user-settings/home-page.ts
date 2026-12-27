@@ -1,4 +1,5 @@
 import { BUDGETS_PATHS } from '@/features/budgets/paths';
+import { ONBOARDING_PATH } from '@/features/onboarding/paths';
 import { RECURRENCES_PATHS } from '@/features/recurring-payments/paths';
 import { HOME_PAGES, type HomePage } from '@/features/user-settings/types';
 
@@ -18,15 +19,15 @@ export function homePagePath(page: unknown): string {
 }
 
 /**
- * Page d'accueil de l'utilisateur connecté (réglages chargés au besoin). Réglages indisponibles : le tableau de bord,
- * la connexion n'est jamais bloquée.
+ * Page d'accueil de l'utilisateur connecté (réglages chargés au besoin) : l'accueil guidé la première fois, puis la page
+ * réglée. Réglages indisponibles : le tableau de bord, la connexion n'est jamais bloquée.
  */
 export async function resolveHomePagePath(): Promise<string> {
     try {
         const { useUserSettingsStore } = await import('@/features/user-settings/stores/user-settings-store');
         const store = useUserSettingsStore();
         await store.ensureLoaded();
-        return homePagePath(store.current.homePage);
+        return store.current.onboardingSeen ? homePagePath(store.current.homePage) : ONBOARDING_PATH;
     } catch {
         return HOME_PAGE_PATHS.dashboard;
     }

@@ -124,12 +124,13 @@ const operator = LEGAL_OPERATOR;
                         police d’assurance, décompte de prestations, certificat de salaire ou de prévoyance, document fiscal, relevé de
                         compte, de carte ou de portefeuille, contrat de prêt ou hypothécaire, avis d’exécution, bail ou avis de hausse de
                         loyer. Ni la photo ni le document ne sont envoyés à personne pour cela. D’un relevé en PDF, seules les opérations
-                        lues, que vous revoyez avant de valider, sont envoyées : le PDF lui-même ne l’est pas. Pour reconnaître un document
-                        déposé et le retrouver par un mot qu’il contient, son texte est lu et gardé sur votre appareil seulement : jamais
-                        envoyé, chiffré s’il vient de votre Coffre, effacé avec le document et à la déconnexion. Une page photographiée avec
-                        la caméra pour être lue est redressée sur votre appareil et n’est gardée que si vous l’ajoutez vous-même à vos
-                        documents. Dans l’app de bureau, la lecture peut passer par la reconnaissance de texte du système d’exploitation,
-                        qui travaille elle aussi sur l’appareil.
+                        lues, que vous revoyez avant de valider, sont envoyées : le PDF lui-même ne l’est pas. De même, le fichier Excel ou
+                        CSV dont vous reprenez vos données (comptes, catégories, budgets…) est lu sur votre appareil : seules les lignes que
+                        vous validez sont envoyées. Pour reconnaître un document déposé et le retrouver par un mot qu’il contient, son texte
+                        est lu et gardé sur votre appareil seulement : jamais envoyé, chiffré s’il vient de votre Coffre, effacé avec le
+                        document et à la déconnexion. Une page photographiée avec la caméra pour être lue est redressée sur votre appareil
+                        et n’est gardée que si vous l’ajoutez vous-même à vos documents. Dans l’app de bureau, la lecture peut passer par la
+                        reconnaissance de texte du système d’exploitation, qui travaille elle aussi sur l’appareil.
                     </p>
 
                     <h3 class="text-subtitle-1 font-weight-bold textPrimary mb-3">Les personnes que vous mentionnez</h3>
@@ -436,6 +437,9 @@ const operator = LEGAL_OPERATOR;
                         <li class="mb-2">
                             Fichier et données brutes d’un import : supprimés dès que l’import est validé, annulé ou supprimé ; un import
                             jamais validé expire après 30 jours
+                        </li>
+                        <li class="mb-2">
+                            De quoi annuler une reprise de données (ce qu’elle a créé, et l’état d’avant de ce qu’elle a modifié) : 90 jours
                         </li>
                         <li class="mb-2">Journaux du serveur : 90 jours</li>
                         <li class="mb-2">Sauvegardes : les quotidiennes sont gardées 30 jours et les mensuelles 12 mois, puis effacées</li>

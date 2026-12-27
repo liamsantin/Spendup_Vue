@@ -86,6 +86,7 @@ import { useFilesStore } from '@/features/files/stores/files-store';
 import type { FileDto } from '@/features/files/types';
 import { prepareUploadFile } from '@/features/files/validate-upload';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
+import { saveBlob } from '@/utils/helpers/save-blob';
 import AppMenu from '@/components/shared/menu/AppMenu.vue';
 import AppSheet from '@/components/shared/sheet/AppSheet.vue';
 
@@ -1113,16 +1114,6 @@ async function generateChecklist() {
     } finally {
         saving.value = false;
     }
-}
-
-function saveBlob(blob: Blob, fileName: string) {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = fileName;
-    link.click();
-    // Révocation différée : certains moteurs (Safari / WKWebView) lisent le blob après `click()`.
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 async function downloadPdf(id: string, year: number, canton: string) {

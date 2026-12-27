@@ -126,7 +126,7 @@ describe('usePaymentMethodsStore', () => {
 
         await store.deletePaymentMethod('pm-1', 'acc-1');
         expect(store.items).toHaveLength(0);
-        expect(api.remove).toHaveBeenCalledWith('pm-1');
+        expect(api.remove).toHaveBeenCalledWith('pm-1', expect.any(String));
     });
 
     it('refuse un doublon de libellé côté client', async () => {

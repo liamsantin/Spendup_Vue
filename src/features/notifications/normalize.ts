@@ -397,7 +397,10 @@ export function normalizeAppNotification(raw: unknown): AppNotification | null {
         readAt: typeof n.readAt === 'string' ? n.readAt : n.readAt == null ? null : String(n.readAt),
         link: typeof n.link === 'string' ? n.link : n.link == null ? null : String(n.link),
         photoUrl: typeof n.photoUrl === 'string' ? n.photoUrl : n.photoUrl == null ? null : String(n.photoUrl),
-        createdAt: typeof n.createdAt === 'string' ? n.createdAt : ''
+        createdAt: typeof n.createdAt === 'string' ? n.createdAt : '',
+        snoozedUntil: typeof n.snoozedUntil === 'string' ? n.snoozedUntil : null,
+        snoozedAt: typeof n.snoozedAt === 'string' ? n.snoozedAt : null,
+        canSnooze: n.canSnooze === true
     };
 }
 
@@ -408,6 +411,7 @@ export function normalizeNotificationsListResult(raw: unknown): NotificationsLis
     return {
         items,
         unreadCount: Number(result.unreadCount) || 0,
+        snoozedCount: Number(result.snoozedCount) || 0,
         page: Number(result.page) || 1,
         pageSize: Number(result.pageSize) || items.length || 20,
         totalCount: Number(result.totalCount) || items.length

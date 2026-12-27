@@ -2,6 +2,7 @@ import { AppError } from '@/utils/errors/app-error';
 import { tagsApi } from '@/features/tags/api';
 import { buildCreateTagPayload, buildUpdateTagPayload, type TagFormFields } from '@/features/tags/payload';
 import { KEY_LIST, type TagsState } from '@/features/tags/stores/internal/tags-state';
+import { undoable } from '@/features/undo/undo';
 
 export const TAG_NOT_FOUND_CODE = 'tag_not_found';
 export const TAG_NOT_FOUND_MESSAGE = 'Tag introuvable.';
@@ -157,7 +158,7 @@ export function createTagsCrud(state: TagsState) {
         beginActing();
         clearError();
         try {
-            await tagsApi.remove(publicId);
+            await undoable('tagDeleted', (undoId) => tagsApi.remove(publicId, undoId), refetchList);
             removeItemLocal(publicId);
             cache.touch(KEY_LIST);
             rememberLocalMutation(publicId);

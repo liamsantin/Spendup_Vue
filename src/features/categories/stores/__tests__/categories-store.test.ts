@@ -103,7 +103,7 @@ describe('useCategoriesStore', () => {
 
         await store.deleteCategory('cat-1');
         expect(store.items).toHaveLength(0);
-        expect(api.remove).toHaveBeenCalledWith('cat-1');
+        expect(api.remove).toHaveBeenCalledWith('cat-1', expect.any(String));
     });
 
     it('rafraîchit l’arbre sur 404', async () => {

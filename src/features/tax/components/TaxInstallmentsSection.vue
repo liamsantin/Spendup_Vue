@@ -23,6 +23,7 @@ import { todayInTimeZone } from '@/utils/helpers/today';
 import { resolveFormatLocale } from '@/features/user-settings/display-preferences';
 import AppSelectField from '@/components/shared/select-field/AppSelectField.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 // Ids des champs : chaque <label> visible est relié à son champ (WCAG 1.3.1, 3.3.2).
 const fieldId = useId();
@@ -166,7 +167,7 @@ watch(() => props.publicId, load);
 
 <template>
     <section class="tax-form" data-test="tax-installments">
-        <h2 class="tax-form__legend">{{ t('taxPage.installments.heading') }}</h2>
+        <h2 class="tax-form__legend">{{ t('taxPage.installments.heading') }}<GlossaryTip term="taxInstalments" /></h2>
         <p class="tax-muted">{{ t('taxPage.installments.hint') }}</p>
         <p v-if="error" class="tax-check is-toCheck" role="alert">{{ error }}</p>
 

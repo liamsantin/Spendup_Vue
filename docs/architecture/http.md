@@ -1,7 +1,7 @@
 # Couche HTTP
 
 > Helpers : `utils/helpers/axios-helpers.ts`, `fetch-helpers.ts`  
-> Auth : `features/auth/contract.md` · Statut : active · Relu : 2026-08-13
+> Auth : `features/auth/contract.md` · Statut : active · Relu : 2026-12-26
 
 ## Clients
 
@@ -24,6 +24,10 @@ Toujours lire **HTTP status** + `body.success`. Payload métier = `body.result`.
 **Référence pour le support** : une erreur 5xx porte l'identifiant de la requête (`requestId` du corps, en-tête `X-Request-Id`). `withSupportReference` (`src/utils/errors/support-reference.ts`) l'ajoute au message (`common.supportReference`), dans `fetchWrapper` comme dans l'API d'authentification. Rien sous 500 : l'API n'écrit que ces erreurs dans son journal avec cet identifiant. Le mot « code » reste au code d'assistance, qui ouvre la consultation d'un compte.
 
 Exceptions : réponses **binaires** (`GET /api/files/{id}/content`, avatars uploadés) et **`204`** (pas d’enveloppe).
+
+**Action annulable** : dernier paramètre `{ undoId }` de `delete`, `post` et `put` → en-tête `X-Undo-Id`. Passer par `undoable` (`features/undo/contract.md`), jamais directement.
+
+**Traitement long** : même paramètre, `{ timeout }` en millisecondes, au lieu des 30 s habituelles (import de données : 120 s).
 
 ## Refresh & session
 

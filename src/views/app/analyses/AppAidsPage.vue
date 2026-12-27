@@ -28,6 +28,8 @@ import ExchangeToolShareButton from '@/features/exchanges/components/ExchangeToo
 import { clampToolLines } from '@/features/exchanges/format';
 import type { ExchangeToolLine } from '@/features/exchanges/types';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
+import { AID_AMOUNT_TERMS, termFor } from '@/features/glossary/placements';
 
 const { t, locale } = useI18n();
 const auth = useAuthStore();
@@ -180,7 +182,7 @@ onMounted(() => void loadLegal());
 
                             <div v-if="amountsOf(entry).length" class="aids__amounts">
                                 <div v-for="amount in amountsOf(entry)" :key="amount.key" class="su-kv">
-                                    <span>{{ amount.label }}</span>
+                                    <span>{{ amount.label }}<GlossaryTip :term="termFor(AID_AMOUNT_TERMS, amount.key)" /></span>
                                     <span>{{ amount.value }}</span>
                                 </div>
                             </div>

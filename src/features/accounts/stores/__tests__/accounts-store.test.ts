@@ -1291,12 +1291,12 @@ describe('useAccountsStore', () => {
         await store.loadAccounts();
         await store.archiveAccount('acc-2');
 
-        expect(api.archive).toHaveBeenCalledWith('acc-2');
+        expect(api.archive).toHaveBeenCalledWith('acc-2', expect.any(String));
         expect(store.accounts.find((a) => a.publicId === 'acc-2')?.isActive).toBe(false);
         expect(store.archivedOwnedAccounts.some((a) => a.publicId === 'acc-2')).toBe(true);
 
         await store.restoreAccount('acc-2');
-        expect(api.restore).toHaveBeenCalledWith('acc-2');
+        expect(api.restore).toHaveBeenCalledWith('acc-2', expect.any(String));
         expect(store.accounts.find((a) => a.publicId === 'acc-2')?.isActive).toBe(true);
         expect(store.activeOwnedAccounts.some((a) => a.publicId === 'acc-2')).toBe(true);
     });

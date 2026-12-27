@@ -107,6 +107,7 @@ type HubHandlers = {
     onSessionEnded?: (payload: { reason: string; deviceIdentifier: string | null }) => void;
     onFriendshipChanged?: (payload: { change: string; friendshipPublicId: string }) => void;
     onInboxCleared?: (payload: { unreadCount: number }) => void;
+    onUnreadCountChanged?: (payload: { unreadCount: number }) => void;
     onNotificationReceived?: (payload: {
         notification: {
             id: number;
@@ -371,6 +372,19 @@ describe('useNotificationsStore', () => {
         expect(store.items).toHaveLength(0);
         expect(store.unreadCount).toBe(0);
         expect(store.totalCount).toBe(0);
+    });
+
+    it('unreadCountChanged suit une lecture ou un report faits ailleurs, sans toucher à la liste', async () => {
+        unreadCount.mockResolvedValue({ unreadCount: 3 });
+        const store = useNotificationsStore();
+        await store.onAuthenticatedSession();
+        store.totalCount = 5;
+
+        const handlers = setHandlers.mock.calls.at(-1)?.[0] as HubHandlers;
+        handlers.onUnreadCountChanged?.({ unreadCount: 2 });
+
+        expect(store.unreadCount).toBe(2);
+        expect(store.totalCount).toBe(5);
     });
 
     it('notificationReceived incrémente totalCount et hasItems suit unreadCount', async () => {

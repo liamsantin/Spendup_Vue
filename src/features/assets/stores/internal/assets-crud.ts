@@ -11,6 +11,7 @@ import { ASSET_NOT_FOUND_MESSAGE, type Asset, type ListAssetsQuery } from '@/fea
 import { listCacheKey, type AssetsState } from '@/features/assets/stores/internal/assets-state';
 import { decryptAssetFields, encryptAssetPayload, needsAssetVaultWrite } from '@/features/assets/vault-fields';
 import { withFreshPublicId } from '@/features/vault/public-id';
+import { undoable } from '@/features/undo/undo';
 
 export const ASSET_NOT_FOUND_CODE = 'asset_not_found';
 export const ASSET_SUB_RESOURCE_NOT_FOUND_MESSAGE = 'Élément introuvable.';
@@ -277,7 +278,11 @@ export function createAssetsCrud(state: AssetsState) {
         beginActing();
         clearError();
         try {
-            await assetsApi.remove(publicId);
+            await undoable(
+                'assetDeleted',
+                (undoId) => assetsApi.remove(publicId, undoId),
+                () => refetchActive()
+            );
             removeItemLocal(publicId);
             touchHydratedListCaches();
             rememberLocalMutation(publicId);

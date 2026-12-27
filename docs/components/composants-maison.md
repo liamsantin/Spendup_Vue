@@ -23,7 +23,7 @@ import AppTextField from '@/components/shared/text-field/AppTextField.vue';
 | Boutons, étiquettes | `AppButton`, `AppChip`, `AppBadge`, `AppAvatar`, `AppIcon`, `AppLabel`                                            |
 | Surfaces            | `AppCard`, `AppCardText`, `AppSheet`, `AppAlert`, `AppToolbar`, `AppDivider`, `AppImage`                          |
 | Listes              | `AppList`, `AppListItem`, `AppListItemTitle`, `AppVirtualScroll`                                                  |
-| Surcouches          | `AppMenu`, `AppTooltip`, `AppDialog`, `AppBottomSheet`, `AppOverlay`                                              |
+| Surcouches          | `AppMenu`, `AppTooltip`, `AppHelpTip` (« ? » à côté d'un libellé), `AppDialog`, `AppBottomSheet`, `AppOverlay`    |
 | Navigation          | `AppBaseTabs`, `AppWindow`, `AppWindowItem`, `AppExpansionPanels` et ses pièces, `AppBreadcrumb`                  |
 | Progression         | `AppProgressLinear`, `AppProgressCircular`, `AppLoading` (chargement d'une zone)                                  |
 | Grille              | `AppContainer`, `AppRow`, `AppCol`, `AppSpacer`                                                                   |
@@ -76,6 +76,8 @@ internes, à ne pas utiliser dans les pages.
 - `class` et `style` posés sur un champ (`AppSelect`, `AppTextField`…) vont sur son cadre, les autres attributs sur le champ.
 - Libellé écrit hors du champ (`<label for>` ou `aria-label`) : la liste d'`AppSelect` et d'`AppAutocomplete` prend ce nom à
   l'ouverture (`outerLabel`), rien à lui passer.
+- **Intitulé d'une liste** : `label` seul ne se voit pas (il sert de nom accessible), l'écran l'écrit au-dessus du champ. Sans
+  intitulé au-dessus, ajouter `float-label` : il se pose sur la bordure (`AppSelect`, `TierPicker`).
 - **Colonnes d'une page** : elles suivent la largeur du corps (`container-type: inline-size` et `@container`), pas celle de la
   fenêtre. Menu latéral ouvert, le corps ne fait que 576 px sur un écran de 960 px. Exemples : `DashboardContent.vue`,
   `TransactionsTimeline.vue`, `AppExchangesPage.vue`. Un chiffre clé (`su-fig__num`) se règle seul sur sa case.

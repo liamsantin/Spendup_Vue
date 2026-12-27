@@ -1,8 +1,8 @@
 /**
- * Lecture locale d'un relevé (mode démo) : montants et dates.
+ * Lecture d'un fichier sur l'appareil (relevé en démo, import de données) : montants et dates.
  * Portage de `Application/Imports/Parsing/ImportValueParsers.cs` de l'API.
  */
-import { isBlank, isWhite, trimNet } from '@/features/demo/imports/text';
+import { isBlank, isWhite, trimNet } from '@/features/imports/reading/text';
 
 // ---- Montants -----------------------------------------------------------------------------
 

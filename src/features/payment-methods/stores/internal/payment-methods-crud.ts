@@ -10,6 +10,7 @@ import {
 } from '@/features/payment-methods/payload';
 import { PAYMENT_METHOD_PAGE_SIZE_DEFAULT, type ListPaymentMethodsQuery, type PaymentMethod } from '@/features/payment-methods/types';
 import { KEY_GLOBAL, listCacheKey, type PaymentMethodsState } from '@/features/payment-methods/stores/internal/payment-methods-state';
+import { undoable } from '@/features/undo/undo';
 
 export const PAYMENT_METHOD_NOT_FOUND_CODE = 'payment_method_not_found';
 export const PAYMENT_METHOD_NOT_FOUND_MESSAGE = 'Moyen de paiement introuvable.';
@@ -260,7 +261,11 @@ export function createPaymentMethodsCrud(state: PaymentMethodsState) {
         clearError();
         try {
             if (accountPublicId) assertCanWrite(accountPublicId);
-            await paymentMethodsApi.remove(publicId);
+            await undoable(
+                'paymentMethodDeleted',
+                (undoId) => paymentMethodsApi.remove(publicId, undoId),
+                () => (accountPublicId ? refetchAccount(accountPublicId) : loadList({ force: true }))
+            );
             removeItemLocal(publicId, accountPublicId);
             touchHydratedListCaches(accountPublicId);
         } catch (e: unknown) {

@@ -495,6 +495,7 @@ const categoryDefaultType = computed(() => ((formAmount.value ?? 0) >= 0 ? 'reve
                 <TierPicker
                     v-model="form.tierPublicId"
                     :label="t('importsPage.fields.tier')"
+                    float-label
                     hide-details="auto"
                     :hint="tierHint"
                     :persistent-hint="!!tierHint"

@@ -6,6 +6,9 @@ import { VISUAL_BENCH } from '@/utils/helpers/visual-bench-helpers';
 /** Pages ouvrables dans la démo. Le reste affiche une invitation à créer un compte. */
 const OPEN_DEMO_PATHS = new Set([
     '',
+    'bienvenue',
+    'aide',
+    'notifications',
     'calendrier',
     'parametres/calendrier',
     'parametres/preferences',
@@ -21,6 +24,8 @@ const OPEN_DEMO_PATHS = new Set([
     'planning/previsions',
     'finances/imports',
     'finances/imports/modeles',
+    'finances/imports/donnees',
+    'finances/imports/donnees/nouveau',
     'finances/imports/:publicId',
     'finances/recurrences',
     'finances/recurrences/charges',

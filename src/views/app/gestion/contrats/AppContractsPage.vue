@@ -13,6 +13,7 @@ import AppAlert from '@/components/shared/alert/AppAlert.vue';
 import AppBoard from '@/components/shared/board/AppBoard.vue';
 import AppBoardSearch from '@/components/shared/board/AppBoardSearch.vue';
 import { useBoardSearch } from '@/components/shared/board/useBoardSearch';
+import { useCreateFromQuery } from '@/components/shared/board/useCreateFromQuery';
 import AppChoiceList from '@/components/shared/dropdown-filter/AppChoiceList.vue';
 import AppDropdownFilter from '@/components/shared/dropdown-filter/AppDropdownFilter.vue';
 import AppConfirmationModal from '@/components/shared/modal/AppConfirmationModal.vue';
@@ -179,6 +180,11 @@ function openCreate(fields: Partial<ContractFormFields> | null = null) {
     prefill.value = fields;
     formOpen.value = true;
 }
+
+useCreateFromQuery(
+    () => openCreate(),
+    () => !store.acting && !detailId.value
+);
 
 function openEdit() {
     if (!detail.value) return;

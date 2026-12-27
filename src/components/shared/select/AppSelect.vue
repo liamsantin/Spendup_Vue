@@ -39,7 +39,7 @@ const props = withDefaults(
         searchPlaceholder?: string;
         noResultsLabel?: string;
         searchMax?: number;
-        /** Affiche toujours le `label` sur la bordure (même sans valeur). */
+        /** Affiche le `label` sur la bordure, même sans valeur : pour une liste sans intitulé au-dessus d'elle. */
         floatLabel?: boolean;
     }>(),
     {
@@ -411,6 +411,7 @@ watch(open, (value) => {
                 'app-select--disabled': disabled,
                 'app-select--error': hasError,
                 'app-select--float': showsFloatLabel,
+                'app-select--labelled': floatLabel,
                 'app-select--open': open,
                 'app-select--active': !isPlaceholderValue(modelValue)
             }
@@ -552,7 +553,7 @@ watch(open, (value) => {
     font-family: var(--font-ui);
     font-size: 13px;
     font-weight: 400;
-    line-height: 1;
+    line-height: 1.35;
     letter-spacing: 0;
     white-space: nowrap;
     text-overflow: ellipsis;

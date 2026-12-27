@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { demoSourceType, MAX_CSV_BYTES, readStatement, readStatementFile } from '@/features/demo/imports/read';
 import { toMappingSpec } from '@/features/demo/imports/mapping';
-import { isValidDateFormat, parseAmount, decToCents } from '@/features/demo/imports/values';
+import { isValidDateFormat, parseAmount, decToCents } from '@/features/imports/reading/values';
 import { IMPORT_DATE_FORMATS, IMPORT_XML_MAX_BYTES } from '@/features/imports/types';
 
 const encode = (text: string) => new TextEncoder().encode(text);

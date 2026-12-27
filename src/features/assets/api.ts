@@ -94,8 +94,8 @@ export const assetsApi = {
         ) as Promise<void>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(assetUrl(publicId)) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(assetUrl(publicId), undefined, { undoId }) as Promise<void>;
     },
 
     /* ── valorisations (clé = date) ── */

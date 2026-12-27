@@ -4,7 +4,9 @@ import { seedDemoLegacyContacts, seedDemoLegacyEntrusted, type DemoLegacyContact
 import type { LegacyEntrusted, LegacyTask } from '@/features/legacy/contacts';
 import type { LegacyDossier } from '@/features/legacy/types';
 import type { Alias } from '@/features/aliases/types';
+import type { DataImportTemplate } from '@/features/data-imports/api';
 import type { ImportTemplate } from '@/features/imports/types';
+import type { DemoDataImport } from '@/features/demo/data-imports';
 import type { DemoImportJob } from '@/features/demo/imports/routes';
 import { clearDemoDeviceStorage } from '@/features/demo/device-storage';
 import { internalCounterpart, reimbursementParts } from '@/features/demo/flows';
@@ -54,7 +56,7 @@ import type { Transaction, TransactionMovement, TransactionType } from '@/featur
 import { USER_SETTINGS_DEFAULTS, type UserSettings } from '@/features/user-settings/types';
 import { VISUAL_BENCH, visualBenchSettings } from '@/utils/helpers/visual-bench-helpers';
 import type { NetWorthConverted, NetWorthHousehold, NetWorthOverview, NetWorthSnapshot } from '@/features/net-worth/types';
-import { DEMO_USER_PUBLIC_ID } from '@/features/demo/user';
+import { DEMO_USER_PUBLIC_ID, resetDemoMe } from '@/features/demo/user';
 import { seedDemoCalendarEvents, type DemoCalendarEvent } from '@/features/demo/calendar-events';
 
 const NOW = '2026-11-14T09:00:00.000Z';
@@ -150,6 +152,10 @@ export type DemoDb = {
     imports: DemoImportJob[];
     /** Modèles d'import personnels. */
     importTemplates: ImportTemplate[];
+    /** Imports de données, avec de quoi les annuler. */
+    dataImports: DemoDataImport[];
+    /** Modèles d'import de données. */
+    dataTemplates: DataImportTemplate[];
     /** Octets d'un relevé en revue (relecture), oubliés à la clôture de l'import. Jamais envoyés ni stockés. */
     importFiles: Record<string, Uint8Array>;
     /** Événements d'agenda saisis, posés autour du mois courant (pas décalés avec le reste). */
@@ -320,7 +326,14 @@ export function createDemoDb(): DemoDb {
     };
     return {
         // Banc visuel : thème et langue imposés par le test (vide hors banc).
-        settings: { ...USER_SETTINGS_DEFAULTS, hiddenModules: [], navOrder: [], ...visualBenchSettings() },
+        settings: {
+            ...USER_SETTINGS_DEFAULTS,
+            hiddenModules: [],
+            navOrder: [],
+            // Données déjà complètes : « Pour bien démarrer » n'aurait rien à montrer.
+            dashboardHiddenWidgets: ['getting-started'],
+            ...visualBenchSettings()
+        },
         accounts: [
             account('ACCCOUR', 'Compte courant', 'courant', 4820.4, true, ubs),
             account('ACCSAVE', 'Épargne', 'epargne', 18600, false, ubs),
@@ -983,6 +996,8 @@ export function createDemoDb(): DemoDb {
         balanceSnapshots: [],
         imports: [],
         importTemplates: [],
+        dataImports: [],
+        dataTemplates: [],
         importFiles: {},
         aliases: {
             TIERMIG: [
@@ -1245,6 +1260,8 @@ export function slideDemoDb(source: DemoDb, now?: Date): DemoDb {
         'fileBlobs',
         'imports',
         'importTemplates',
+        'dataImports',
+        'dataTemplates',
         'importFiles',
         'calendarEvents',
         'family',
@@ -1297,6 +1314,7 @@ export function demoDb(): DemoDb {
 
 export function resetDemoDb(): void {
     db = freshDemoDb();
+    resetDemoMe();
     // étapes validées, montants lus d'un PDF… : la démo repart de zéro et ne laisse rien sur l'appareil
     clearDemoDeviceStorage();
 }

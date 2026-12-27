@@ -188,7 +188,7 @@ async function onSave() {
                 searchable
                 :search-placeholder="t('rulesPage.form.categorySearch')"
             />
-            <TierPicker v-model="form.tierPublicId" :label="t('rulesPage.form.tier')" hide-details="auto" />
+            <TierPicker v-model="form.tierPublicId" :label="t('rulesPage.form.tier')" float-label hide-details="auto" />
             <AppSelect
                 v-model="form.taxNature"
                 :items="taxNatureItems"

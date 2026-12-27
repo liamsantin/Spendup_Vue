@@ -23,15 +23,15 @@ import {
     buildUpdateExpensePayload,
     buildUpdateIncomePayload,
     emptyRecurringForm,
+    expenseToForm,
+    incomeToForm,
     isExpenseFormDirty,
-    priceChangeRows,
     isIncomeFormDirty,
     type RecurringPayloadErrorCode,
     type RecurringTemplateFormFields
 } from '@/features/recurring-payments/payload';
 import { canWriteRecurringOnAccount } from '@/features/recurring-payments/rights';
 import { isDueSettled, isExpenseTemplate, todayLocalYmd } from '@/features/recurring-payments/format';
-import { sanitizeTagPublicIds } from '@/features/tags/format';
 import { useTagsStore } from '@/features/tags/stores/tags-store';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import DocumentReadButton from '@/features/ocr/components/DocumentReadButton.vue';
@@ -378,49 +378,6 @@ function clearFieldErrors() {
     fieldErrors.priceChanges = null;
 }
 
-function fillFromExpense(item: RecurringExpense) {
-    Object.assign(form, emptyRecurringForm('expense', item.accountPublicId));
-    form.name = item.name;
-    form.expenseType = item.expenseType as RecurringTemplateFormFields['expenseType'];
-    form.expenseFrequency = item.frequency as RecurringTemplateFormFields['expenseFrequency'];
-    form.plannedAmount = String(item.plannedAmount);
-    form.startDate = item.startDate;
-    form.endDate = item.endDate;
-    form.isActive = item.isActive;
-    form.paymentMethodPublicId = item.paymentMethodPublicId ?? '';
-    form.categoryPublicId = item.categoryPublicId ?? '';
-    form.tierPublicId = item.tierPublicId ?? '';
-    form.tagPublicIds = sanitizeTagPublicIds(item.tagPublicIds);
-    form.notes = item.notes ?? '';
-    const insurance = item.insurance;
-    form.insuranceType = insurance?.insuranceType ?? '';
-    form.insuranceRenewalDate = insurance?.renewalDate ?? null;
-    form.insuranceFranchise = insurance?.franchise == null ? '' : String(insurance.franchise);
-    form.insuranceGrossPremium = insurance?.grossPremium == null ? '' : String(insurance.grossPremium);
-    form.insurancePremiumSubsidy = insurance?.premiumSubsidy == null ? '' : String(insurance.premiumSubsidy);
-    form.insurancePolicyNumber = insurance?.policyNumber ?? '';
-    form.targetAccountPublicId = item.targetAccountPublicId ?? '';
-    form.priceChanges = priceChangeRows(item.priceChanges);
-    form.family = item.isFamily === true;
-}
-
-function fillFromIncome(item: RecurringIncome) {
-    Object.assign(form, emptyRecurringForm('income', item.accountPublicId));
-    form.name = item.name;
-    form.incomeType = item.incomeType as RecurringTemplateFormFields['incomeType'];
-    form.incomeFrequency = item.frequency as RecurringTemplateFormFields['incomeFrequency'];
-    form.plannedAmount = String(item.plannedAmount);
-    form.startDate = item.startDate;
-    form.endDate = item.endDate;
-    form.isActive = item.isActive;
-    form.paymentMethodPublicId = item.paymentMethodPublicId ?? '';
-    form.categoryPublicId = item.categoryPublicId ?? '';
-    form.tierPublicId = item.tierPublicId ?? '';
-    form.notes = item.notes ?? '';
-    form.paymentDay = item.paymentDay == null ? '' : String(item.paymentDay);
-    form.family = item.isFamily === true;
-}
-
 function setFamilyShared(value: boolean) {
     form.family = value;
     if (!writableAccounts.value.some((item) => item.publicId === form.accountPublicId)) {
@@ -475,14 +432,14 @@ async function resetForm() {
     if (expense) {
         resolvedKind.value = 'expense';
         createStep.value = 'form';
-        fillFromExpense(expense);
+        Object.assign(form, expenseToForm(expense));
         await detectAccountLock('expense', expense.publicId);
         return;
     }
     if (income) {
         resolvedKind.value = 'income';
         createStep.value = 'form';
-        fillFromIncome(income);
+        Object.assign(form, incomeToForm(income));
         await detectAccountLock('income', income.publicId);
         return;
     }

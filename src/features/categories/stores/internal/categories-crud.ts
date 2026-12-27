@@ -9,6 +9,7 @@ import {
 } from '@/features/categories/payload';
 import { CATEGORY_TYPES, type Category, type ListCategoriesQuery, type SpendingKind } from '@/features/categories/types';
 import { KEY_TREE, listCacheKey, type CategoriesState } from '@/features/categories/stores/internal/categories-state';
+import { undoable } from '@/features/undo/undo';
 
 export const CATEGORY_NOT_FOUND_CODE = 'category_not_found';
 export const CATEGORY_NOT_FOUND_MESSAGE = 'Catégorie introuvable.';
@@ -208,7 +209,7 @@ export function createCategoriesCrud(state: CategoriesState) {
         beginActing();
         clearError();
         try {
-            await categoriesApi.remove(publicId);
+            await undoable('categoryDeleted', (undoId) => categoriesApi.remove(publicId, undoId), refetchTree);
             removeItemLocal(publicId);
             cache.touch(KEY_TREE);
             rememberLocalMutation(publicId);

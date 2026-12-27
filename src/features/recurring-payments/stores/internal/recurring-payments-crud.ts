@@ -31,6 +31,7 @@ import {
     parseListCacheKey,
     type RecurringPaymentsState
 } from '@/features/recurring-payments/stores/internal/recurring-payments-state';
+import { undoable } from '@/features/undo/undo';
 
 export const RECURRING_NOT_FOUND_CODE = 'recurring_not_found';
 export const RECURRING_NOT_FOUND_MESSAGE = 'Charge/revenu/échéance introuvable.';
@@ -540,7 +541,14 @@ export function createRecurringPaymentsCrud(state: RecurringPaymentsState) {
         clearError();
         try {
             assertCanWriteTemplate('expense', publicId);
-            await recurringExpensesApi.remove(publicId);
+            await undoable(
+                'recurringDeleted',
+                (undoId) => recurringExpensesApi.remove(publicId, undoId),
+                async () => {
+                    await refetchKind('expense');
+                    refreshTagCountersIfLoaded();
+                }
+            );
             removeExpenseLocal(publicId);
             refreshTagCountersIfLoaded();
         } catch (e: unknown) {
@@ -563,7 +571,11 @@ export function createRecurringPaymentsCrud(state: RecurringPaymentsState) {
         clearError();
         try {
             assertCanWriteTemplate('income', publicId);
-            await recurringIncomesApi.remove(publicId);
+            await undoable(
+                'recurringDeleted',
+                (undoId) => recurringIncomesApi.remove(publicId, undoId),
+                () => refetchKind('income')
+            );
             removeIncomeLocal(publicId);
         } catch (e: unknown) {
             const err = AppError.fromUnknown(e);

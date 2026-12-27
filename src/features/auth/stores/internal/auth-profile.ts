@@ -3,6 +3,8 @@ import type { StepUpProof, UpdateProfilePayload } from '@/features/auth/types';
 import { i18n } from '@/plugins/i18n';
 import type { AuthSessionState } from '@/features/auth/stores/internal/auth-session';
 import type { AuthLogout } from '@/features/auth/stores/internal/auth-logout';
+import { isDemoSession } from '@/features/demo/session';
+import { demoMe, updateDemoMe } from '@/features/demo/user';
 import { useVaultStore } from '@/features/vault/stores/vault-store';
 
 function t(key: string) {
@@ -74,6 +76,11 @@ export function createAuthProfile(session: AuthSessionState, deps: ProfileDeps) 
      * @param payload Champs à mettre à jour.
      */
     async function updateProfile(payload: UpdateProfilePayload) {
+        if (isDemoSession()) {
+            updateDemoMe(payload);
+            user.value = demoMe();
+            return;
+        }
         const token = await requireAccessToken();
         await authApi.updateProfile(token, payload);
         await fetchMe();

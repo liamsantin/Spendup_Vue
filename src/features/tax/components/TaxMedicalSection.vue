@@ -5,6 +5,7 @@ defineOptions({ name: 'TaxMedicalSection' });
 import { useI18n } from 'vue-i18n';
 import { useTaxMoney } from '@/features/tax/composables/useTaxMoney';
 import type { TaxMedical } from '@/features/tax/types';
+import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 defineProps<{
     data: TaxMedical;
@@ -16,7 +17,7 @@ const money = useTaxMoney();
 
 <template>
     <section class="tax-form" data-test="tax-medical">
-        <h2 class="tax-form__legend">{{ t('taxPage.medical.title', { year: data.year }) }}</h2>
+        <h2 class="tax-form__legend">{{ t('taxPage.medical.title', { year: data.year }) }}<GlossaryTip term="medicalExpenses" /></h2>
         <p class="tax-muted">{{ t('taxPage.medical.hint') }}</p>
         <p class="tax-fiche__title" data-test="tax-medical-net">
             {{ t('taxPage.medical.summary', { gross: money(data.gross), reimbursed: money(data.reimbursed), net: money(data.net) }) }}

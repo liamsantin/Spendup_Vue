@@ -76,8 +76,8 @@ export const recurringExpensesApi = {
         return fetchWrapper.put(`/api/recurring-expenses/${encodeURIComponent(publicId)}`, body) as Promise<RecurringExpense>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`/api/recurring-expenses/${encodeURIComponent(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/recurring-expenses/${encodeURIComponent(publicId)}`, undefined, { undoId }) as Promise<void>;
     },
 
     listDues(publicId: string, query: ListRecurringDuesQuery = {}) {
@@ -137,8 +137,8 @@ export const recurringIncomesApi = {
         return fetchWrapper.put(`/api/recurring-incomes/${encodeURIComponent(publicId)}`, body) as Promise<RecurringIncome>;
     },
 
-    remove(publicId: string) {
-        return fetchWrapper.delete(`/api/recurring-incomes/${encodeURIComponent(publicId)}`) as Promise<void>;
+    remove(publicId: string, undoId?: string) {
+        return fetchWrapper.delete(`/api/recurring-incomes/${encodeURIComponent(publicId)}`, undefined, { undoId }) as Promise<void>;
     },
 
     listDues(publicId: string, query: ListRecurringDuesQuery = {}) {

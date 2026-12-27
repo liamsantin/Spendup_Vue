@@ -143,7 +143,7 @@
     "header": {
         "notifications": {
             "title": "Benachrichtigungen",
-            "newCount": "{count} neu",
+            "newCount": "{count} neu | {count} neu | {count} neu",
             "viewAll": "Alle Benachrichtigungen",
             "markAllRead": "Alle als gelesen markieren",
             "clearAll": "Alle löschen",
@@ -171,33 +171,23 @@
             }
         },
         "search": {
-            "placeholder": "Seite suchen…",
-            "quickLinks": "Schnellzugriff",
+            "placeholder": "Suchen…",
+            "label": "Suchen oder Aktion starten",
+            "results": "Suchergebnisse",
+            "hint": "Mindestens 2 Zeichen eingeben: ein Name, ein Betrag (49.90) oder ein Datum (12.03.2026).",
+            "loading": "Suche läuft…",
+            "count": "{count} Ergebnis | {count} Ergebnis | {count} Ergebnisse",
+            "more": "Mehr anzeigen",
+            "allTransactions": "Alle gefundenen Transaktionen anzeigen",
+            "inContent": "im Dokument gefunden",
+            "sectionActions": "Aktionen",
+            "sectionEvents": "Termine",
             "sectionApp": "In der App",
             "sectionSite": "Website",
             "sectionFriends": "Personen",
             "empty": "Keine Ergebnisse",
             "clear": "Löschen",
-            "friendsHint": "Geben Sie mindestens 2 Zeichen ein, um Personen zu suchen.",
-            "friendsLoading": "Personen werden gesucht…",
-            "friendsEmpty": "Keine Person gefunden.",
             "suggestions": {
-                "dashboard": {
-                    "title": "Dashboard",
-                    "subtitle": "Übersicht über Ihren Bereich"
-                },
-                "notifications": {
-                    "title": "Benachrichtigungen",
-                    "subtitle": "Warnungen und Mitteilungen"
-                },
-                "friends": {
-                    "title": "Freunde",
-                    "subtitle": "Liste, Anfragen und Entdecken"
-                },
-                "preferences": {
-                    "title": "Mein Konto",
-                    "subtitle": "Profil, Präferenzen und Sicherheit"
-                },
                 "home": {
                     "title": "Start",
                     "subtitle": "Öffentliche Seite von Spend.Up"
@@ -209,6 +199,60 @@
                 "about": {
                     "title": "Über uns",
                     "subtitle": "Mehr über das Projekt erfahren"
+                }
+            },
+            "actions": {
+                "transaction": {
+                    "title": "Neue Transaktion",
+                    "keywords": "Ausgabe Einnahme Überweisung Einkauf Zahlung hinzufügen erfassen"
+                },
+                "import": {
+                    "title": "Kontoauszug importieren",
+                    "keywords": "Bank CSV Excel PDF camt Datei Konto"
+                },
+                "budget": {
+                    "title": "Neues Budget",
+                    "keywords": "Limite Grenze hinzufügen erstellen"
+                },
+                "event": {
+                    "title": "Neuer Termin",
+                    "keywords": "Kalender Erinnerung Ereignis hinzufügen"
+                },
+                "file": {
+                    "title": "Datei hinzufügen",
+                    "keywords": "Dokument PDF Rechnung Beleg hochladen"
+                },
+                "recurrence": {
+                    "title": "Neue wiederkehrende Buchung",
+                    "keywords": "Abo Miete Lohn Einnahme monatlich Ausgabe"
+                },
+                "goal": {
+                    "title": "Neues Sparziel",
+                    "keywords": "sparen Projekt Ziel"
+                },
+                "account": {
+                    "title": "Konto hinzufügen",
+                    "keywords": "Bank Sparen Karte Bargeld neu"
+                },
+                "tier": {
+                    "title": "Neuer Kontakt",
+                    "keywords": "Händler Person Firma Gläubiger Gegenpartei hinzufügen"
+                },
+                "contract": {
+                    "title": "Neuer Vertrag",
+                    "keywords": "Versicherung Mietvertrag Kündigung Frist hinzufügen"
+                },
+                "asset": {
+                    "title": "Neuer Vermögenswert",
+                    "keywords": "Vermögen Fahrzeug Auto Wertsache hinzufügen"
+                },
+                "debt": {
+                    "title": "Neue Schuld",
+                    "keywords": "Kredit Darlehen Hypothek Leasing hinzufügen"
+                },
+                "dataImport": {
+                    "title": "Daten importieren",
+                    "keywords": "Übernahme Excel CSV Tabelle Konten Kontakte Kategorien Budgets Sparziele"
                 }
             }
         },
@@ -229,6 +273,10 @@
                 "security": {
                     "title": "Sicherheit",
                     "subtitle": "Passwort und Anmeldung"
+                },
+                "help": {
+                    "title": "Hilfe",
+                    "subtitle": "Einführung und Glossar"
                 }
             }
         },
@@ -333,6 +381,12 @@
             "addBudget": "Budget hinzufügen",
             "addSavingsGoal": "Sparziel hinzufügen"
         },
+        "gettingStarted": {
+            "title": "Erste Schritte",
+            "progress": "{done} von {total}",
+            "complete": "Alles ist eingerichtet. Diese Liste kann ausgeblendet werden.",
+            "hide": "Liste ausblenden"
+        },
         "recent": {
             "title": "Letzte Transaktionen",
             "subtitle": "Die neuesten Bewegungen.",
@@ -422,6 +476,145 @@
         },
         "contracts": {
             "title": "Bald kündigen"
+        }
+    },
+    "onboarding": {
+        "title": "Willkommen",
+        "subtitle": "Fünf Schritte für den Start. Keiner ist Pflicht, und Sie können jederzeit zurückkommen.",
+        "later": "Später",
+        "progress": "{done} von {total} Schritten erledigt",
+        "loadFailed": "Nicht alle Ihre Daten konnten geladen werden: Ein erledigter Schritt kann als offen erscheinen.",
+        "fromFile": {
+            "text": "Führen Sie Ihr Budget schon in Excel oder einem anderen Programm?",
+            "action": "Meine Daten importieren"
+        },
+        "done": "Erledigt",
+        "skip": "Schritt überspringen",
+        "steps": {
+            "region": {
+                "title": "Sprache und Kanton",
+                "text": "Die Sprache wechselt sofort. Der Kanton wird für Steuern, Krankenkassenprämien und Beihilfen verwendet.",
+                "save": "Speichern und weiter"
+            },
+            "account": {
+                "title": "Erstes Konto",
+                "text": "Erfassen Sie das Konto, das Sie täglich nutzen, mit dem aktuellen Saldo. Weitere können folgen.",
+                "add": "Konto hinzufügen",
+                "addOther": "Weiteres Konto hinzufügen",
+                "list": "Erfasst: {names}"
+            },
+            "categories": {
+                "title": "Kategorien",
+                "text": "Wählen Sie die Bereiche, die Sie betreffen: Wohnen, Einkäufe, Verkehr, Steuern… Alles lässt sich später umbenennen.",
+                "choose": "Kategorien wählen"
+            },
+            "transactions": {
+                "title": "Erste Transaktionen",
+                "text": "Importieren Sie einen Kontoauszug Ihrer Bank (CSV, Excel, PDF oder camt) oder erfassen Sie eine erste Transaktion.",
+                "import": "Kontoauszug importieren",
+                "create": "Transaktion erfassen",
+                "needAccount": "Zuerst braucht es ein Konto."
+            },
+            "budget": {
+                "title": "Erstes Budget",
+                "text": "Legen Sie eine Grenze fest, für alle Ausgaben oder für eine einzelne Kategorie. Die App meldet sich, wenn sie näher rückt.",
+                "create": "Budget erstellen"
+            }
+        },
+        "end": {
+            "title": "Alles bereit",
+            "complete": "Alles ist eingerichtet.",
+            "partial": "Die restlichen Schritte finden Sie auf dem Dashboard unter «Erste Schritte».",
+            "dashboard": "Zum Dashboard",
+            "help": "Hilfe und Glossar"
+        }
+    },
+    "help": {
+        "title": "Hilfe",
+        "subtitle": "Einführung fortsetzen, ein Tastenkürzel lernen, einen Begriff nachschlagen.",
+        "onboarding": {
+            "title": "Einführung",
+            "text": "Machen Sie dort weiter, wo Sie aufgehört haben: Sprache und Kanton, erstes Konto, Kategorien, erste Transaktionen, erstes Budget.",
+            "open": "Einführung öffnen"
+        },
+        "shortcuts": {
+            "title": "Tastenkürzel",
+            "search": "Suchen oder eine Aktion starten",
+            "move": "Zwischen den Ergebnissen wechseln",
+            "open": "Das gewählte Ergebnis öffnen",
+            "close": "Ein Menü oder die Suche schliessen",
+            "undo": "Die letzte Aktion rückgängig machen, solange die Leiste sichtbar ist",
+            "keys": {
+                "enter": "Enter",
+                "escape": "Esc"
+            }
+        }
+    },
+    "glossary": {
+        "title": "Glossar",
+        "intro": "Schweizer Begriffe zu Versicherungen, Vorsorge, Steuern und Bank, einfach erklärt. Jeder Eintrag verweist auf die offizielle Seite.",
+        "search": "Begriff suchen",
+        "searchPlaceholder": "Franchise, 3a, Einkauf…",
+        "count": "{count} Begriff | {count} Begriff | {count} Begriffe",
+        "empty": "Kein passender Begriff.",
+        "tip": "{name}: {text}",
+        "inFrench": "(auf Französisch)",
+        "verifiedAt": "Seite geprüft am {date}",
+        "related": "Siehe auch",
+        "note": "Allgemeine Erklärungen, keine Beratung. Die geltenden Beträge und Sätze stehen auf der offiziellen Seite.",
+        "topics": {
+            "health": "Gesundheit",
+            "retirement": "Vorsorge",
+            "tax": "Steuern",
+            "work": "Arbeit",
+            "housing": "Wohnen",
+            "banking": "Bank und Zahlungen"
+        },
+        "organizations": {
+            "ofsp": "Bundesamt für Gesundheit (BAG)",
+            "ofas": "Bundesamt für Sozialversicherungen (BSV)",
+            "chch": "ch.ch, die offiziellen Informationen der Schweizer Behörden",
+            "afc": "Eidgenössische Steuerverwaltung (ESTV)",
+            "six": "SIX",
+            "ofl": "Bundesamt für Wohnungswesen (BWO)",
+            "avs-ai": "Informationsstelle AHV/IV",
+            "fedlex": "Fedlex, das Bundesrecht",
+            "dff": "Eidgenössisches Finanzdepartement (EFD)",
+            "seco": "Staatssekretariat für Wirtschaft (SECO)",
+            "finma": "Eidgenössische Finanzmarktaufsicht (FINMA)",
+            "bns": "Schweizerische Nationalbank (SNB)"
+        }
+    },
+    "undo": {
+        "action": "Rückgängig",
+        "shortcut": "Rückgängig ({keys})",
+        "close": "Schliessen",
+        "undone": "Rückgängig gemacht.",
+        "done": {
+            "transactionDeleted": "Transaktion gelöscht.",
+            "splitRemoved": "Aufteilung entfernt.",
+            "rulesApplied": "Regeln angewendet.",
+            "ruleDeleted": "Regel gelöscht.",
+            "tierDeleted": "Kontakt gelöscht.",
+            "aliasDeleted": "Alias gelöscht.",
+            "categoryDeleted": "Kategorie gelöscht.",
+            "tagDeleted": "Tag gelöscht.",
+            "budgetDeleted": "Budget gelöscht.",
+            "budgetPaused": "Budget pausiert.",
+            "budgetResumed": "Budget reaktiviert.",
+            "goalDeleted": "Sparziel gelöscht.",
+            "paymentMethodDeleted": "Zahlungsmittel gelöscht.",
+            "recurringDeleted": "Wiederkehrende Buchung gelöscht.",
+            "contractDeleted": "Vertrag gelöscht.",
+            "contractSuspended": "Vertrag pausiert.",
+            "contractResumed": "Vertrag fortgesetzt.",
+            "assetDeleted": "Vermögenswert gelöscht.",
+            "liabilityDeleted": "Verbindlichkeit gelöscht.",
+            "loanDeleted": "Darlehen gelöscht.",
+            "projectionDeleted": "Projektion gelöscht.",
+            "projectionLineDeleted": "Zeile gelöscht.",
+            "accountArchived": "Konto archiviert.",
+            "accountRestored": "Konto wiederhergestellt."
         }
     },
     "comptesPage": {
@@ -704,8 +897,21 @@
         },
         "unread": "Ungelesen",
         "priority": "Priorität",
-        "unreadCount": "{count} ungelesen",
+        "unreadCount": "{count} ungelesen | {count} ungelesen | {count} ungelesen",
         "loadMore": "Mehr laden",
+        "snooze": {
+            "label": "Verschieben",
+            "labelFor": "Verschieben: {title}",
+            "tomorrow": "Morgen",
+            "threeDays": "In 3 Tagen",
+            "nextWeek": "Nächste Woche",
+            "done": "Benachrichtigung verschoben auf {date}.",
+            "list": "Keine verschobenen Benachrichtigungen | {count} verschobene Benachrichtigung | {count} verschobene Benachrichtigungen",
+            "back": "Erscheint wieder am {date}",
+            "restore": "Zurück in den Posteingang",
+            "restoreFor": "Zurück in den Posteingang: {title}",
+            "returned": "Verschoben am {date}"
+        },
         "clearAllModal": {
             "title": "Alle Benachrichtigungen löschen?",
             "body": "Diese Aktion ist endgültig. Alle Ihre Benachrichtigungen werden gelöscht.",
@@ -3603,6 +3809,7 @@
         "tabs": {
             "label": "Ansicht",
             "history": "Verlauf",
+            "data": "Daten",
             "templates": "Vorlagen"
         },
         "filters": {
@@ -3728,7 +3935,8 @@
             "notes": {
                 "noWrite": "Die Analyse erstellt keine Transaktion: Der Saldo ändert sich nicht.",
                 "limits": "Maximal 2 000 Zeilen und 100 Spalten. Datumsangaben werden als Tag vor Monat gelesen.",
-                "transfers": "Interne Überweisungen: Wenn Sie die Auszüge beider Konten importieren, wird die Überweisung doppelt gezählt."
+                "transfers": "Interne Überweisungen: Wenn Sie die Auszüge beider Konten importieren, wird die Überweisung doppelt gezählt.",
+                "camt": "Der Auszug im Format camt.053 ist am vollständigsten: Wählen Sie ihn, wenn Ihre Bank ihn anbietet."
             },
             "errors": {
                 "required": "Wählen Sie eine Datei.",
@@ -4036,6 +4244,203 @@
             "opening": "Eröffnung am {date}",
             "closing": "Abschluss am {date}",
             "noBalance": "Diese Datei enthält keinen Schlusssaldo."
+        }
+    },
+    "dataImport": {
+        "title": "Daten importieren",
+        "subtitle": "Übernehmen Sie Konten, Kontakte, Kategorien, Budgets oder Transaktionen aus einer Excel- oder CSV-Datei.",
+        "steps": {
+            "label": "Schritte des Imports",
+            "files": "Datei",
+            "columns": "Spalten",
+            "review": "Prüfung",
+            "result": "Ergebnis"
+        },
+        "files": {
+            "title": "Dateien",
+            "intro": "Verwenden Sie Ihre eigene Datei: Die Spalten ordnen Sie beim Import zu. Oder füllen Sie eine vorbereitete Datei aus.",
+            "blank": "Excel-Datei zum Ausfüllen",
+            "blankHint": "Ein Blatt pro Datentyp, mit den möglichen Werten und einer Anleitung.",
+            "blankName": "Spend.Up - Datei zum Ausfüllen.{ext}",
+            "downloadExcel": "Herunterladen",
+            "blankCsv": "CSV-Datei zum Ausfüllen",
+            "blankCsvHint": "Nur ein Datentyp pro Datei.",
+            "downloadCsv": "Typ wählen",
+            "export": "Meine Daten",
+            "exportHint": "Ihre aktuellen Daten ohne Transaktionen, im gleichen Format. Korrigieren und danach importieren.",
+            "exportAction": "Exportieren",
+            "exportName": "Spend.Up - meine Daten.{ext}",
+            "unreadable": "{count} durch den Tresor geschütztes Feld blieb leer. Entsperren Sie den Tresor, um es zu exportieren. | {count} durch den Tresor geschützte Felder blieben leer. Entsperren Sie den Tresor, um sie zu exportieren.",
+            "help": {
+                "sheet": "Blatt",
+                "column": "Spalte",
+                "required": "Pflichtfeld",
+                "content": "Inhalt",
+                "example": "Beispiel",
+                "kinds": {
+                    "text": "Freier Text.",
+                    "amount": "Betrag, ohne Währungszeichen.",
+                    "number": "Zahl.",
+                    "date": "Datum, zum Beispiel 31.12.2026.",
+                    "expiry": "Datum oder Monat und Jahr, zum Beispiel 08/27.",
+                    "color": "Farbe im Format #336699.",
+                    "iban": "IBAN, mit oder ohne Leerzeichen.",
+                    "lastFour": "Die letzten 4 Ziffern der Karte.",
+                    "link": "Name eines Elements, das schon in Spend.Up oder in dieser Datei steht.",
+                    "links": "Ein oder mehrere Namen, durch Kommas getrennt.",
+                    "bank": "Name der Bank, BIC oder Clearing-Nummer."
+                }
+            }
+        },
+        "fileErrors": {
+            "empty": "Diese Datei ist leer.",
+            "tooLarge": "Diese Datei ist grösser als {max} MB.",
+            "unsupported": "Format nicht unterstützt. Wählen Sie eine .xlsx- oder .csv-Datei.",
+            "macros": "Arbeitsmappen mit Makros werden nicht angenommen. Speichern Sie diese als .xlsx.",
+            "oldExcel": "Altes Excel-Format. Speichern Sie diese Datei als .xlsx.",
+            "protected": "Diese Datei ist mit einem Passwort geschützt. Entfernen Sie den Schutz und versuchen Sie es erneut.",
+            "damaged": "Diese Datei ist beschädigt und kann nicht gelesen werden.",
+            "notText": "Diese Datei ist keine CSV-Datei.",
+            "encodingMismatch": "Diese Kodierung passt nicht zur Datei.",
+            "tooManyRows": "Diese Datei hat mehr als {max} Zeilen pro Blatt. Teilen Sie sie in mehrere Dateien auf.",
+            "nothingToRead": "Diese Datei enthält keine Datenzeilen."
+        },
+        "filesStep": {
+            "pick": "Datei auswählen oder hier ablegen",
+            "pickMore": "Weitere Datei hinzufügen",
+            "reading": "Datei wird gelesen…",
+            "formats": ".xlsx, .csv oder .zip mit .csv-Dateien, höchstens 5 MB und {max} Zeilen pro Blatt",
+            "sample": "Keine Datei zur Hand?",
+            "useSample": "Beispieldatei verwenden",
+            "sampleName": "mein-budget.xlsx",
+            "promise": "Die Datei wird auf Ihrem Gerät gelesen. Gespeichert werden nur die Zeilen, die Sie bestätigen.",
+            "lines": "{count} Zeilen | {count} Zeile | {count} Zeilen",
+            "sheets": "{count} Blatt | {count} Blätter",
+            "remove": "{name} entfernen"
+        },
+        "columns": {
+            "content": "Inhalt",
+            "skipSheet": "Nicht importieren",
+            "template": "Vorlage: {name}",
+            "fileColumn": "Spalte der Datei",
+            "samples": "Beispiele",
+            "target": "Kommt in",
+            "targetFor": "Ziel der Spalte {name}",
+            "skipColumn": "Nicht importieren",
+            "missing": "Fehlende Pflichtspalten",
+            "sameForAll": "Gleicher Wert für alle Zeilen",
+            "needsColumn": "«{name}» ist ein Pflichtfeld: Ordnen Sie ihm eine Spalte zu.",
+            "unknown": "Nicht erkannte Werte",
+            "unknownHint": "Wählen Sie die Entsprechung. Ohne Auswahl werden diese Zeilen nicht importiert.",
+            "leaveEmpty": "Leer lassen",
+            "options": "Leseoptionen",
+            "headerRowHint": "Zeilennummer in der Tabelle. 0: keine Kopfzeile.",
+            "incomplete": "Wählen Sie mindestens einen Inhalt und ordnen Sie dessen Pflichtspalten zu."
+        },
+        "statuses": {
+            "new": "Neu",
+            "update": "Zu ändern",
+            "present": "Schon vorhanden",
+            "error": "Zu korrigieren",
+            "excluded": "Ausgeschlossen"
+        },
+        "policies": {
+            "ignore": "Unverändert lassen",
+            "fill": "Leere Felder ergänzen",
+            "overwrite": "Durch die Datei ersetzen"
+        },
+        "review": {
+            "all": "Alle",
+            "allTypes": "Alle Typen",
+            "type": "Typ",
+            "status": "Status",
+            "policy": "Schon vorhandene Elemente",
+            "empty": "Keine Zeilen.",
+            "untitled": "Ohne Namen",
+            "row": "Zeile {row}",
+            "knownAs": "Entspricht «{name}»",
+            "cited": "Erstellt für {count} Zeile, die es nennt | Erstellt für {count} Zeilen, die es nennen",
+            "actionsFor": "Aktionen für {name}",
+            "edit": "Zeile korrigieren",
+            "exclude": "Nicht importieren",
+            "include": "Importieren",
+            "more": "Mehr anzeigen ({count})",
+            "submit": "{count} Element importieren | {count} Elemente importieren",
+            "nothing": "Nichts zu importieren",
+            "nothingSaved": "Es wurde nichts gespeichert.",
+            "tooMany": "Ein Import umfasst höchstens {max} Elemente, ohne Transaktionen. Schliessen Sie Zeilen aus oder teilen Sie die Datei auf.",
+            "errorsSkipped": "{count} zu korrigierende Zeile wird nicht importiert. | {count} zu korrigierende Zeilen werden nicht importiert."
+        },
+        "result": {
+            "done": "Import gespeichert",
+            "reverted": "Import rückgängig gemacht",
+            "created": "Erstellt",
+            "updated": "Geändert",
+            "history": "Importe ansehen",
+            "again": "Neuer Import",
+            "statement": {
+                "running": "Wird gespeichert…",
+                "done": "{count} Transaktionen hinzugefügt | {count} Transaktion hinzugefügt | {count} Transaktionen hinzugefügt",
+                "duplicates": "{count} Duplikat übergangen | {count} Duplikate übergangen",
+                "review": "{count} Zeile wartet auf Ihre Entscheidung. | {count} Zeilen warten auf Ihre Entscheidung.",
+                "check": "Prüfen"
+            }
+        },
+        "history": {
+            "title": "Bisherige Importe",
+            "empty": "Noch kein Datenimport.",
+            "nothing": "Keine Elemente gespeichert",
+            "pending": "Zu prüfende Transaktionen: {name}"
+        },
+        "actions": {
+            "revert": "Diesen Import rückgängig machen",
+            "remove": "Aus dem Verlauf entfernen",
+            "removeNamed": "{name} aus dem Verlauf entfernen"
+        },
+        "revertModal": {
+            "title": "Diesen Import rückgängig machen?",
+            "body": "Was «{name}» erstellt hat, wird gelöscht, und was geändert wurde, erhält seinen früheren Stand zurück. Was seither verwendet oder geändert wurde, bleibt bestehen."
+        },
+        "removeModal": {
+            "title": "Aus dem Verlauf entfernen?",
+            "body": "Die importierten Daten bleiben bestehen, aber dieser Import lässt sich nicht mehr rückgängig machen."
+        },
+        "reverted": {
+            "all": "Import rückgängig gemacht. Alles ist wieder wie zuvor.",
+            "partial": "Import rückgängig gemacht, aber {count} Element blieb bestehen: | Import rückgängig gemacht, aber {count} Elemente blieben bestehen:",
+            "used": "seither verwendet",
+            "modified": "seither geändert",
+            "more": "und {count} weitere"
+        },
+        "templates": {
+            "title": "Vorlagen für den Datenimport",
+            "empty": "Keine Vorlagen. Speichern Sie beim Import Ihre Spaltenzuordnung mit «Als Vorlage speichern».",
+            "nameHint": "Sie wird auf künftige Dateien mit den gleichen Spalten angewendet.",
+            "active": "Vorlage {name} anwenden",
+            "rename": "{name} umbenennen",
+            "delete": "{name} löschen"
+        },
+        "issues": {
+            "required": "Pflichtwert.",
+            "amountInvalid": "«{value}» ist kein Betrag.",
+            "numberInvalid": "«{value}» ist keine Zahl.",
+            "dateInvalid": "«{value}» ist kein erkanntes Datum.",
+            "choiceUnknown": "«{value}» steht nicht in der Liste.",
+            "colorIgnored": "Die Farbe «{value}» wird nicht erkannt. Das Feld bleibt leer.",
+            "lastFourInvalid": "«{value}» enthält keine Ziffer.",
+            "duplicateRow": "Gleiches Element wie Zeile {row}: Nur die erste zählt.",
+            "linkAmbiguous": "Mehrere Elemente heissen «{value}».",
+            "linkRefused": "«{value}» steht in einer Zeile, die nicht importiert wird.",
+            "linkMissing": "«{value}» wurde nicht gefunden.",
+            "leftEmpty": "Das Feld bleibt leer.",
+            "categoryNotIncome": "«{value}» ist keine Einnahmenkategorie.",
+            "categoryNotExpense": "«{value}» ist keine Ausgabenkategorie.",
+            "dateFuture": "Dieses Datum liegt in der Zukunft.",
+            "amountZero": "Der Betrag ist null.",
+            "currencyMismatch": "Das Konto wird in {currency} geführt, nicht in {value}.",
+            "valueDateIgnored": "Liegt vor dem Buchungsdatum. Das Feld bleibt leer.",
+            "bankUnknown": "«{name}» wurde nicht gefunden. Geben Sie den vollständigen Namen oder den BIC an.",
+            "taxNatureInvalid": "Diese steuerliche Art passt nicht zu diesem Kategorietyp."
         }
     },
     "sharesPage": {
@@ -5111,7 +5516,8 @@
                 "contracts": "Bald kündigen",
                 "accounts": "Konten",
                 "budgets": "Budgets",
-                "savings-goals": "Sparziele"
+                "savings-goals": "Sparziele",
+                "getting-started": "Erste Schritte"
             },
             "dashboardItemCount": "Einträge pro Liste",
             "dashboardItemCountHint": "Letzte Transaktionen, Kategorien, Fälligkeiten, Konten und Kalender. Zwischen {min} und {max}.",

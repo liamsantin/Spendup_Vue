@@ -1,4 +1,6 @@
 import { notificationsApi } from '@/features/notifications/api';
+import type { AppNotification, SnoozeDelay } from '@/features/notifications/types';
+import { getErrorMessage } from '@/utils/errors/app-error';
 import type { NotificationsState } from '@/features/notifications/stores/internal/notifications-state';
 import type { NotificationsNative } from '@/features/notifications/stores/internal/notifications-native';
 
@@ -11,6 +13,9 @@ import type { NotificationsNative } from '@/features/notifications/stores/intern
 export function createNotificationsInbox(state: NotificationsState, native: NotificationsNative) {
     const {
         items,
+        snoozedItems,
+        snoozedCount,
+        forgetSnoozed,
         page,
         pageSize,
         totalCount,
@@ -38,6 +43,8 @@ export function createNotificationsInbox(state: NotificationsState, native: Noti
         inboxListGen += 1;
         applyUnreadCount(unread);
         items.value = [];
+        snoozedItems.value = [];
+        snoozedCount.value = 0;
         totalCount.value = 0;
         page.value = 1;
         loading.value = false;
@@ -79,6 +86,7 @@ export function createNotificationsInbox(state: NotificationsState, native: Noti
             page.value = result?.page ?? nextPage;
             pageSize.value = result?.pageSize ?? pageSize.value;
             totalCount.value = result?.totalCount ?? nextItems.length;
+            snoozedCount.value = result?.snoozedCount ?? 0;
             if (result?.unreadCount != null) applyUnreadCount(result.unreadCount);
             inboxLoaded.value = true;
         } catch (e: unknown) {
@@ -124,6 +132,43 @@ export function createNotificationsInbox(state: NotificationsState, native: Noti
         return updated;
     }
 
+    /** Notifications reportées, retour le plus proche d'abord (une page suffit : 50). */
+    async function loadSnoozed() {
+        const result = await notificationsApi.list({ snoozed: true, pageSize: 50 });
+        snoozedItems.value = result.items;
+        snoozedCount.value = result.totalCount;
+    }
+
+    /**
+     * Reporte une notification : elle quitte la boîte jusqu'à la date rendue par l'API.
+     * @returns La notification reportée.
+     */
+    async function snooze(id: number, delay: SnoozeDelay): Promise<AppNotification> {
+        error.value = null;
+        try {
+            const snoozed = await notificationsApi.snooze(id, delay);
+            dismissLiveFriendChipsByNotificationId(id);
+            items.value = items.value.filter((item) => item.id !== id);
+            totalCount.value = Math.max(0, totalCount.value - 1);
+            snoozedCount.value += 1;
+            snoozedItems.value = [...snoozedItems.value, snoozed].sort((a, b) =>
+                (a.snoozedUntil ?? '').localeCompare(b.snoozedUntil ?? '')
+            );
+            await fetchUnreadCount().catch(() => undefined);
+            return snoozed;
+        } catch (e: unknown) {
+            error.value = getErrorMessage(e);
+            throw e;
+        }
+    }
+
+    /** Remet tout de suite une notification reportée dans la boîte. */
+    async function unsnooze(id: number) {
+        await notificationsApi.unsnooze(id);
+        forgetSnoozed(id);
+        await openInbox();
+    }
+
     /** Marque toutes les notifications comme lues. */
     async function markAllRead() {
         markingAll.value = true;
@@ -165,6 +210,9 @@ export function createNotificationsInbox(state: NotificationsState, native: Noti
         openInbox,
         loadMore,
         markRead,
+        loadSnoozed,
+        snooze,
+        unsnooze,
         markAllRead,
         clearAll
     };

@@ -4,6 +4,7 @@ import { normalizeListQuery } from '@/features/budgets/format';
 import { buildCreateBudgetPayload, buildUpdateBudgetPayload, type BudgetFormFields } from '@/features/budgets/payload';
 import type { Budget, ListBudgetsQuery } from '@/features/budgets/types';
 import { listCacheKey, UNFILTERED_LIST_KEY, type BudgetsState } from '@/features/budgets/stores/internal/budgets-state';
+import { undoable, type UndoDone } from '@/features/undo/undo';
 
 export const BUDGET_NOT_FOUND_CODE = 'budget_not_found';
 export const BUDGET_NOT_FOUND_MESSAGE = 'Budget introuvable.';
@@ -197,7 +198,12 @@ export function createBudgetsCrud(state: BudgetsState) {
     async function updateBudget(
         publicId: string,
         fields: BudgetFormFields,
-        extra?: { lockedCurrency?: Budget['currency'] | null; categoryTypes?: ReadonlyMap<string, string> }
+        extra?: {
+            lockedCurrency?: Budget['currency'] | null;
+            categoryTypes?: ReadonlyMap<string, string>;
+            /** Changement fait en un clic : bandeau « Annuler ». */
+            undo?: UndoDone;
+        }
     ) {
         beginActing();
         clearError();
@@ -212,7 +218,8 @@ export function createBudgetsCrud(state: BudgetsState) {
             if (!built.ok) {
                 throw new AppError(payloadErrorMessage(built.code), 400, built.code);
             }
-            const updated = await budgetsApi.update(publicId, built.payload);
+            const send = (undoId?: string) => budgetsApi.update(publicId, built.payload, undoId);
+            const updated = await (extra?.undo ? undoable(extra.undo, send, () => refetchActive()) : send());
             upsertItem(updated);
             touchHydratedListCaches();
             rememberLocalMutation(updated.publicId);
@@ -236,7 +243,11 @@ export function createBudgetsCrud(state: BudgetsState) {
         beginActing();
         clearError();
         try {
-            await budgetsApi.remove(publicId);
+            await undoable(
+                'budgetDeleted',
+                (undoId) => budgetsApi.remove(publicId, undoId),
+                () => refetchActive()
+            );
             removeItemLocal(publicId);
             touchHydratedListCaches();
             rememberLocalMutation(publicId);

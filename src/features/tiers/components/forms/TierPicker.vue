@@ -32,6 +32,8 @@ const props = withDefaults(
         noneLabel?: string;
         fallbackLabel?: string;
         searchPlaceholder?: string;
+        /** Affiche le `label` sur la bordure, comme `AppSelect` : pour un champ sans intitulé au-dessus de lui. */
+        floatLabel?: boolean;
     }>(),
     {
         label: undefined,
@@ -43,7 +45,8 @@ const props = withDefaults(
         hideDetails: false,
         noneLabel: undefined,
         fallbackLabel: undefined,
-        searchPlaceholder: undefined
+        searchPlaceholder: undefined,
+        floatLabel: false
     }
 );
 
@@ -158,6 +161,8 @@ onUnmounted(() => {
 
 <template>
     <div class="tier-picker" :class="{ 'tier-picker--disabled': disabled, 'tier-picker--error': hasError }">
+        <!-- Le nom accessible du bouton porte déjà cet intitulé. -->
+        <span v-if="floatLabel && label" class="tier-picker__legend" aria-hidden="true">{{ label }}</span>
         <AppMenu
             v-model="open"
             :close-on-content-click="false"
@@ -258,8 +263,27 @@ onUnmounted(() => {
 
 <style scoped>
 .tier-picker {
+    position: relative;
     width: 100%;
     min-width: 0;
+}
+
+.tier-picker__legend {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 12px;
+    max-width: calc(100% - 28px);
+    padding: 0 4px;
+    overflow: hidden;
+    background: var(--raise);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateY(-50%);
 }
 
 /* champ carré 42 px : bordure fine, focus noir sans halo */

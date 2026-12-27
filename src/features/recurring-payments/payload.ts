@@ -19,8 +19,10 @@ import {
     type CreateRecurringExpensePayload,
     type CreateRecurringIncomePayload,
     type InsuranceInput,
+    type RecurringExpense,
     type RecurringExpenseFrequency,
     type RecurringExpenseType,
+    type RecurringIncome,
     type RecurringIncomeFrequency,
     type RecurringIncomeType,
     type RecurringKind,
@@ -176,6 +178,53 @@ function buildPriceChanges(
 /** Lignes du formulaire depuis les tarifs de l'API. */
 export function priceChangeRows(changes: readonly RecurringPriceChange[] | undefined): RecurringPriceChangeRow[] {
     return (changes ?? []).map((change) => ({ effectiveFrom: change.effectiveFrom, amount: String(change.amount) }));
+}
+
+/** Ce que charges et revenus ont en commun dans le formulaire. */
+function templateToForm(kind: RecurringKind, item: RecurringExpense | RecurringIncome): RecurringTemplateFormFields {
+    return {
+        ...emptyRecurringForm(kind, item.accountPublicId),
+        name: item.name,
+        plannedAmount: String(item.plannedAmount),
+        startDate: item.startDate,
+        endDate: item.endDate,
+        isActive: item.isActive,
+        paymentMethodPublicId: item.paymentMethodPublicId ?? '',
+        categoryPublicId: item.categoryPublicId ?? '',
+        tierPublicId: item.tierPublicId ?? '',
+        notes: item.notes ?? '',
+        family: item.isFamily === true
+    };
+}
+
+/** Formulaire d'une charge existante. */
+export function expenseToForm(item: RecurringExpense): RecurringTemplateFormFields {
+    const insurance = item.insurance;
+    const amountText = (value: number | null | undefined) => (value == null ? '' : String(value));
+    return {
+        ...templateToForm('expense', item),
+        expenseType: item.expenseType as RecurringExpenseType,
+        expenseFrequency: item.frequency as RecurringExpenseFrequency,
+        tagPublicIds: sanitizeTagPublicIds(item.tagPublicIds),
+        insuranceType: insurance?.insuranceType ?? '',
+        insuranceRenewalDate: insurance?.renewalDate ?? null,
+        insuranceFranchise: amountText(insurance?.franchise),
+        insuranceGrossPremium: amountText(insurance?.grossPremium),
+        insurancePremiumSubsidy: amountText(insurance?.premiumSubsidy),
+        insurancePolicyNumber: insurance?.policyNumber ?? '',
+        targetAccountPublicId: item.targetAccountPublicId ?? '',
+        priceChanges: priceChangeRows(item.priceChanges)
+    };
+}
+
+/** Formulaire d'un revenu existant. */
+export function incomeToForm(item: RecurringIncome): RecurringTemplateFormFields {
+    return {
+        ...templateToForm('income', item),
+        incomeType: item.incomeType as RecurringIncomeType,
+        incomeFrequency: item.frequency as RecurringIncomeFrequency,
+        paymentDay: item.paymentDay == null ? '' : String(item.paymentDay)
+    };
 }
 
 /** Montant facultatif : vide donne `null`, illisible ou négatif donne `undefined`. */
