@@ -3483,7 +3483,7 @@
         "subtitle": "Dépenses, revenus et transferts sur vos comptes.",
         "loadMore": "Charger plus",
         "unknownAccount": "Compte",
-        "deletedAccount": "Compte supprimé",
+        "otherAccount": "Autre compte",
         "unknownRecurrence": "Récurrence",
         "unknownBudget": "Budget",
         "empty": {

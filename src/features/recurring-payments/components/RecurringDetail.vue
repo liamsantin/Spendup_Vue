@@ -35,7 +35,7 @@ import { LAMAL_COMPARISON_PATH } from '@/features/insurance/lamal';
 import ContractExpenseBlock from '@/features/contracts/components/ContractExpenseBlock.vue';
 import { groupTransactionsWithFiles, listAllLinkedTransactions } from '@/features/recurring-payments/linked-transaction-files';
 import type { RecurringDetailTab } from '@/features/recurring-payments/paths';
-import { canConfirmRecurringOnAccount } from '@/features/recurring-payments/rights';
+import { canConfirmRecurringOnAccount, canEditRecurring } from '@/features/recurring-payments/rights';
 import { useRecurringPaymentsStore } from '@/features/recurring-payments/stores/recurring-payments-store';
 import type { RecurringDue, RecurringKind } from '@/features/recurring-payments/types';
 import LinkedTransactionFiles from '@/features/transactions/components/LinkedTransactionFiles.vue';
@@ -105,6 +105,7 @@ const account = computed(() =>
     template.value ? (accountsStore.accounts.find((item) => item.publicId === template.value!.accountPublicId) ?? null) : null
 );
 const canConfirm = computed(() => canConfirmRecurringOnAccount(account.value));
+const canEdit = computed(() => !!template.value && canEditRecurring(template.value.accountPublicId, accountsStore.accounts));
 const linkableDues = computed(() => dues.value.filter((due) => isDueLinkable(due, props.kind)));
 const canLinkTransactions = computed(() => canConfirm.value && linkableDues.value.length > 0);
 
@@ -369,14 +370,14 @@ async function openTransaction(due: RecurringDue) {
 }
 
 function openEdit() {
-    if (template.value && canConfirm.value) editOpen.value = true;
+    if (canEdit.value) editOpen.value = true;
 }
 
 function openLink() {
     if (canLinkTransactions.value) linkOpen.value = true;
 }
 
-defineExpose({ openEdit, openLink, reload: loadDetail, canEdit: canConfirm, canLink: canLinkTransactions });
+defineExpose({ openEdit, openLink, reload: loadDetail, canEdit, canLink: canLinkTransactions });
 </script>
 
 <template>

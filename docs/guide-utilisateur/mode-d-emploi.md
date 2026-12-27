@@ -832,6 +832,8 @@ Un foyer réunit jusqu'à 5 personnes qui partagent leur quotidien, propriétair
 - le propriétaire doit d'abord **transférer la propriété** ou **dissoudre** le foyer ;
 - la dissolution est définitive.
 
+D'un virement entre un de vos comptes et un compte commun, chacun garde sa part, y compris quand le compte commun est retiré : aucun solde ne change, et vous pouvez corriger ou supprimer la vôtre. L'autre côté s'affiche « Autre compte ».
+
 ### 15.3 Notifications
 
 - La **cloche** en haut de l'écran affiche les nouvelles notifications. **Tout lire** les marque comme lues.

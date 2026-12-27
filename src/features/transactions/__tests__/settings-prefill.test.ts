@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createTestPinia } from '@/test/pinia';
 import type { Account } from '@/features/accounts/types';
 import type { Tier } from '@/features/tiers/types';
+import type { Transaction } from '@/features/transactions/types';
 import { USER_SETTINGS_DEFAULTS } from '@/features/user-settings/types';
 
 vi.mock('vue-i18n', async (importOriginal) => ({
@@ -20,7 +21,9 @@ vi.mock('@/utils/helpers/fetch-helpers', () => ({
 }));
 const categories = vi.hoisted(() => [
     { publicId: 'CAT', name: 'Courses', type: 'depense', isActive: true, children: [] },
-    { publicId: 'CAT-FOYER', name: 'Courses du ménage', type: 'depense', isActive: true, isFamily: true, children: [] }
+    { publicId: 'CAT-FOYER', name: 'Courses du ménage', type: 'depense', isActive: true, isFamily: true, children: [] },
+    { publicId: 'TRF', name: 'Épargne', type: 'transfert', isActive: true, children: [] },
+    { publicId: 'TRF-FOYER', name: 'Participation', type: 'transfert', isActive: true, isFamily: true, children: [] }
 ]);
 vi.mock('@/features/categories/stores/categories-store', () => ({
     useCategoriesStore: () => ({
@@ -48,12 +51,16 @@ import { fetchWrapper } from '@/utils/helpers/fetch-helpers';
 
 type Form = { type: string; accountPublicId: string; categoryPublicId: string; tierPublicId: string; paymentMethodPublicId: string };
 
-async function open(props: Record<string, unknown>) {
+type Modal = { form: Form; categoryItems: { value: string }[]; accountItems: { title: string }[] };
+
+async function openModal(props: Record<string, unknown>) {
     const wrapper = shallowMount(TransactionFormModal, { props: { modelValue: false, ...props } });
     await wrapper.setProps({ modelValue: true });
     await flushPromises();
-    return (wrapper.vm as unknown as { form: Form }).form;
+    return wrapper.vm as unknown as Modal;
 }
+
+const open = async (props: Record<string, unknown>) => (await openModal(props)).form;
 
 describe('saisie par défaut d’une nouvelle transaction', () => {
     beforeEach(() => {
@@ -115,6 +122,28 @@ describe('compte commun : seulement le plan du foyer', () => {
         form.accountPublicId = 'ACC';
         await flushPromises();
         expect(form).toMatchObject({ categoryPublicId: 'CAT', tierPublicId: '' });
+    });
+
+    it('part reçue d’un virement séparé : le compte qui reste fixe le plan, l’autre n’est plus nommé', async () => {
+        const half = (accountPublicId: string) =>
+            ({
+                publicId: 'TX',
+                type: 'transfert',
+                label: 'Virement',
+                amount: 900,
+                currency: 'CHF',
+                operationDate: '2026-07-01',
+                valueDate: '2026-07-01',
+                movements: [{ accountPublicId, amount: 900, sens: 'credit' }],
+                tagPublicIds: [],
+                files: []
+            }) as unknown as Transaction;
+        const values = async (accountPublicId: string) =>
+            (await openModal({ transaction: half(accountPublicId) })).categoryItems.map((item) => item.value);
+
+        expect(await values('COMMUN')).toEqual(['', 'TRF-FOYER']);
+        expect(await values('ACC')).toEqual(['', 'TRF']);
+        expect((await openModal({ transaction: half('COMMUN') })).accountItems[0].title).toBe('transactionsPage.otherAccount');
     });
 
     it('depuis la page d’un tiers ou d’une catégorie du foyer, le compte proposé est commun', async () => {

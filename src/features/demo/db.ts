@@ -51,7 +51,7 @@ import { seedBalanceSnapshots, type DemoBalanceSnapshot } from '@/features/demo/
 import { demoConvert, demoRate } from '@/features/demo/exchange-rates';
 import type { Tag } from '@/features/tags/types';
 import type { Tier } from '@/features/tiers/types';
-import { movementCurrency } from '@/features/transactions/format';
+import { movementCurrency, signedAmountForSens } from '@/features/transactions/format';
 import type { Transaction, TransactionMovement, TransactionType } from '@/features/transactions/types';
 import { USER_SETTINGS_DEFAULTS, type UserSettings } from '@/features/user-settings/types';
 import { VISUAL_BENCH, visualBenchSettings } from '@/utils/helpers/visual-bench-helpers';
@@ -1135,11 +1135,11 @@ export function refreshBudgets(db: DemoDb): void {
     }
 }
 
-/** Montant compté dans un objectif : celui du mouvement de son compte, s'il est dans sa devise (sinon `null`). */
+/** Montant compté dans un objectif : ce qui entre sur son compte, ou en sort (négatif), dans sa devise (sinon `null`). */
 function goalAmount(tx: Transaction, goal: SavingsGoal): number | null {
     const move = tx.movements.find((item) => item.accountPublicId === goal.accountPublicId);
-    if ((move ? movementCurrency(tx, move) : tx.currency) !== goal.currency) return null;
-    return (move ?? tx).amount ?? 0;
+    if (!move || movementCurrency(tx, move) !== goal.currency) return null;
+    return signedAmountForSens(move.amount, move.sens) ?? 0;
 }
 
 function goalFromTransactions(db: DemoDb, goal: SavingsGoal): void {
@@ -1147,7 +1147,7 @@ function goalFromTransactions(db: DemoDb, goal: SavingsGoal): void {
         const amount = tx.savingsGoalPublicId === goal.publicId ? goalAmount(tx, goal) : null;
         return amount == null ? [] : [{ tx, amount }];
     });
-    const contributed = roundMoney(linked.reduce((sum, { tx, amount }) => sum + (tx.type === 'revenu' ? -amount : amount), 0));
+    const contributed = roundMoney(linked.reduce((sum, { amount }) => sum + amount, 0));
     goal.contributedAmount = contributed;
     goal.currentAmount = roundMoney(goal.openingAmount + contributed);
     goal.remainingAmount = roundMoney(Math.max(0, goal.targetAmount - goal.currentAmount));
@@ -1161,7 +1161,7 @@ function goalFromTransactions(db: DemoDb, goal: SavingsGoal): void {
             transactionPublicId: tx.publicId,
             label: tx.label,
             operationDate: tx.operationDate,
-            amount: tx.type === 'depense' ? -amount : amount
+            amount
         }));
 }
 

@@ -38,7 +38,7 @@ Offre Famille (phase 7) : `POST /api/family` → 403 `PLAN_REQUIRED` (`details.f
 - Un code valide fait entrer **directement** après l'aperçu (P3) ; déjà dans un foyer ou foyer complet → bouton désactivé.
 - Le lien d'invitation passe par le garde d'authentification : connexion ou inscription, puis retour (`returnUrl`).
 - Pas de foyer : les réglages de partage du calendrier renvoient vers `/app/foyer`.
-- Zone sensible : le propriétaire transfère la propriété (il devient admin, puis peut quitter) ou dissout le foyer (`DELETE /api/family`), chacun après confirmation ; un admin ou un membre quitte.
+- Zone sensible : le propriétaire transfère la propriété (il devient admin, puis peut quitter) ou dissout le foyer (`DELETE /api/family`), chacun après confirmation ; un admin ou un membre quitte. D’un virement entre un compte personnel et un compte commun, chacun garde alors sa part (voir `features/transactions/contract.md`).
 
 - Section « En commun » (`FamilySharedResources.vue`) : lit les listes habituelles (comptes, budgets actifs, objectifs) et garde `isFamily` (`pickFamilyResources`) ; création et mise en commun réservées à `canManageResources`. Un membre a le rôle `editor` sur un compte commun mais ne le modifie pas : `rights.ts` lit `familyCanManage` (pas de « Modifier », « Archiver », « Supprimer », « Quitter »). La section se recharge sur les événements temps réel des trois ressources (`useLiveReload`), comme la page Partages.
 - Option « commun » des formulaires de création (comptes, budgets, objectifs, catégories, tiers, règles, récurrences, biens, dettes, contrats) : `FamilyShareSwitch.vue` + `useFamilySharing` (`sharing.ts`, `store.ensureFamily`), visible si `canManageResources`.
@@ -55,7 +55,7 @@ Mémoire process. Pas de temps réel dédié : les notifications `family*` arriv
 ## Tests critiques
 
 - `src/features/family/__tests__/rules.test.ts` : code, lien, tri des membres, actions par rôle.
-- `src/features/demo/__tests__/family.test.ts` : parcours démo (invitation, rôle, exclusion, `rowVersion`, code, aperçu, création) et store.
+- `src/features/demo/__tests__/family.test.ts` : parcours démo (invitation, rôle, exclusion, `rowVersion`, code, aperçu, création, départ, dissolution) et store.
 - `src/layouts/shell/composables/__tests__/useShellNav.test.ts` : entrée de navigation.
 - `src/views/app/partages/__tests__/shares-page.test.ts` : page Partages, retrait et changement fait par un autre membre.
 - `src/features/notifications/__tests__/use-live-reload.test.ts` : rechargement groupé.

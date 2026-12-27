@@ -65,13 +65,13 @@ Confirmable : prévu / généré-pending / retard. Retard recalculé à la lectu
 - Pause (`isActive: false`) : plus de nouvelles dues ; les dues nées restent traitables.
 - Soft-delete template : dues non payées + PDF template disparaissent ; TX déjà créées restent.
 - Delete TX née d’une due : la due **revient** prévue/retard → UI ne doit pas rester « payée » orpheline.
-- Compte figé après 1re due payée/encaissée : changer `accountPublicId` → 400.
+- Compte figé après 1re due payée/encaissée : changer `accountPublicId` → 400. Exception : une récurrence dont le compte n’est plus visible (mis en commun sans elle, partage d’un ami terminé) reste modifiable et supprimable (`canEditRecurring`), et le formulaire laisse choisir un autre compte, dans la même devise.
 - Compte archivé : lecture OK ; create/update cible et confirm → 400.
 - Confirmer à une date d’une période pointée et verrouillée → `409 PERIOD_LOCKED` : `RecurringDueConfirmModal` demande (`usePeriodUnlock`), puis renvoie la même échéance avec `unlockPeriod: true`. Voir `features/accounts/contract.md`.
 - PUT : envoyer **tout** l’état (y compris `isActive`). Omettre `isActive` n’est pas un no-op côté API.
 - PDF charges : `POST /api/files` puis attach. Max **5**. Detach avant delete fichier. Revenus : pas de PJ V1.
 - Catégorie : `depense`/`mixte` charge ; `transfert`/`mixte` virement permanent ; `revenu`/`mixte` revenu.
-- Virement permanent (lot 3c) : `expenseType: virement` + `targetAccountPublicId` (autre compte, même devise ; `null` pour les autres types). Confirmer crée un virement ; pas une sortie prévue de « Mon mois » ni des prévisions. Comptes et nature figés après une échéance payée.
+- Virement permanent (lot 3c) : `expenseType: virement` + `targetAccountPublicId` (autre compte, même devise ; `null` pour les autres types). Confirmer crée un virement ; pas une sortie prévue de « Mon mois » ni des prévisions. Comptes et nature figés après une échéance payée ; chacun des deux comptes se déverrouille s’il n’est plus visible (`accountLocked`, `targetLocked`).
 - Tarifs datés (lot 3c) : `priceChanges: [{ effectiveFrom, amount }]` (charges), toujours envoyés par le formulaire (la liste remplace). Chaque échéance prend le tarif en vigueur à sa date (`recurringAmountAt`, `price-changes.ts`, aussi utilisé par la démo). Formulaire : section « Évolution du tarif » ; fiche : une ligne par tarif.
 - Suivi (lot 3e) : `annualAmount`, `missedDues`, `lastPaidAmount`, `priceIncreased` lus sur chaque charge (`watch.ts` : `computeExpenseWatch` pour la démo, `recurringWatchAlerts`, `recurringAnnualAmount`). Page Récurrences : bloc « À surveiller » (coût sur un an des abonnements actifs, charges en hausse ou non vues depuis au moins `RECURRING_MISSED_DUES_ALERT` = 2 échéances) ; fiche : « Coût sur un an » et une ligne par signal. Absent de la liste des revenus.
 - Tags : `tagPublicIds` sur **charges** seulement (max 10, PUT état complet). Confirm d’échéance copie les tags du template sur la TX. Link d’une TX manuelle : tags inchangés. Revenus : pas de tags. Voir `features/tags/contract.md`.

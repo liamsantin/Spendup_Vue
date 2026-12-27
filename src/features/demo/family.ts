@@ -14,6 +14,7 @@ import type {
     FamilyUserSummary
 } from '@/features/family/types';
 import { createPublicId, demoDb } from '@/features/demo/db';
+import { leaveAll, returnAll } from '@/features/demo/family-return';
 import { DEMO_USER_PUBLIC_ID, demoMe } from '@/features/demo/user';
 import type { DemoFriend } from '@/features/demo/friends';
 import { normalizeFamilyCode } from '@/features/family/rules';
@@ -291,6 +292,7 @@ function removeMember(memberPublicId: string): Result {
 function leave(): Result {
     const family = requireFamily();
     if (me(family).role === 'chef') fail('Le propriétaire ne peut pas quitter son foyer.', 400);
+    leaveAll();
     demoDb().family = null;
     return noContent();
 }
@@ -310,6 +312,7 @@ function transfer(body: { memberPublicId?: string }): Result {
 function dissolve(): Result {
     const family = requireFamily();
     if (me(family).role !== 'chef') fail('Seul le propriétaire peut dissoudre le foyer.', 400);
+    returnAll();
     demoDb().family = null;
     return noContent();
 }

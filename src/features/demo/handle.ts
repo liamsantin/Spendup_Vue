@@ -736,7 +736,11 @@ function updateTransaction(id: string, body: UpdateTransactionPayload) {
     const category = categoryInPlan(body.categoryPublicId, source.isFamily === true);
     const tier = tierInPlan(body.tierPublicId, source.isFamily === true);
     const exchange = resolveDemoExchange(source, counterparty ? findAccount(counterparty) : null, body.amount, body);
-    const movements = buildMovements(tx.type, accountId, body.amount, counterparty, exchange?.counterpartyAmount);
+    const movements =
+        tx.type === 'transfert' && !counterparty
+            ? // part d'un virement dont l'autre compte est resté au foyer
+              [{ accountPublicId: accountId, amount: body.amount, sens: tx.movements[0].sens }]
+            : buildMovements(tx.type, accountId, body.amount, counterparty, exchange?.counterpartyAmount);
     const moved = tx.operationDate !== body.operationDate || movements.some((move, i) => move.amount !== tx.movements[i]?.amount);
     if (moved) {
         const touches = [...touchesOf(tx, tx.operationDate), ...touchesOf({ movements }, body.operationDate)];

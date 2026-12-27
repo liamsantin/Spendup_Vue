@@ -3492,7 +3492,7 @@
         "subtitle": "Ausgaben, Einnahmen und Überträge auf Ihren Konten.",
         "loadMore": "Mehr laden",
         "unknownAccount": "Konto",
-        "deletedAccount": "Gelöschtes Konto",
+        "otherAccount": "Anderes Konto",
         "unknownRecurrence": "Wiederkehrende Zahlung",
         "unknownBudget": "Budget",
         "empty": {

@@ -160,9 +160,9 @@ export function useTransactionRowDisplay(transaction: Ref<Transaction>, statemen
         return accountsStore.accounts.find((a) => a.publicId === publicId)?.name ?? t('transactionsPage.unknownAccount');
     }
 
-    /** Jambe absente d'un transfert : partie avec le compte d'une personne qui a effacé le sien. */
+    /** Jambe absente d'un transfert : celle du compte d'une autre personne (foyer quitté ou dissous, compte rendu ou effacé). */
     function transferAccountName(publicId: string | null): string {
-        return publicId ? accountName(publicId) : t('transactionsPage.deletedAccount');
+        return publicId ? accountName(publicId) : t('transactionsPage.otherAccount');
     }
 
     const accountLine = computed(() => {

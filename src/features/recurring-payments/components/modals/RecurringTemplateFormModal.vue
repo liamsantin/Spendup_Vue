@@ -227,7 +227,11 @@ const editExpense = ref<RecurringExpense | null>(null);
 /** D1 : une charge d'assurance liée à un contrat lit son numéro de police et ses dates sur le contrat. */
 const insuranceContract = computed(() => (editExpense.value ? contractsStore.findForExpense(editExpense.value.publicId) : null));
 const editIncome = ref<RecurringIncome | null>(null);
-const accountLocked = ref(false);
+/** Une échéance réglée fige les comptes, sauf celui que la personne ne voit plus : elle en choisit un autre. */
+const settled = ref(false);
+const isKnownAccount = (publicId?: string | null) => accountsStore.accounts.some((item) => item.publicId === publicId);
+const accountLocked = computed(() => settled.value && isKnownAccount((editExpense.value ?? editIncome.value)?.accountPublicId));
+const targetLocked = computed(() => settled.value && isKnownAccount(editExpense.value?.targetAccountPublicId));
 const resolvedKind = ref<RecurringKind>('expense');
 const createStep = ref<'kind' | 'type' | 'form'>('form');
 const pickingKind = computed(() => !isEdit.value && createStep.value === 'kind');
@@ -398,15 +402,15 @@ function setFamilyShared(value: boolean) {
     form.tierPublicId = '';
 }
 
-async function detectAccountLock(kind: RecurringKind, publicId: string) {
+async function detectSettled(kind: RecurringKind, publicId: string) {
     try {
         const dues = await store.loadDues(kind, publicId, {
             status: kind === 'expense' ? RECURRING_EXPENSE_SETTLED_DUE_STATUS : RECURRING_INCOME_SETTLED_DUE_STATUS,
             pageSize: 1
         });
-        accountLocked.value = dues.some((due) => isDueSettled(due, kind));
+        settled.value = dues.some((due) => isDueSettled(due, kind));
     } catch {
-        accountLocked.value = false;
+        settled.value = false;
     }
 }
 
@@ -434,21 +438,21 @@ async function resetForm() {
     documentReading.clear();
     localError.message = null;
     clearFieldErrors();
-    accountLocked.value = false;
+    settled.value = false;
     const expense = editExpense.value;
     const income = editIncome.value;
     if (expense) {
         resolvedKind.value = 'expense';
         createStep.value = 'form';
         Object.assign(form, expenseToForm(expense));
-        await detectAccountLock('expense', expense.publicId);
+        await detectSettled('expense', expense.publicId);
         return;
     }
     if (income) {
         resolvedKind.value = 'income';
         createStep.value = 'form';
         Object.assign(form, incomeToForm(income));
-        await detectAccountLock('income', income.publicId);
+        await detectSettled('income', income.publicId);
         return;
     }
     if (props.kind) {
@@ -607,6 +611,7 @@ async function onSave() {
                     :category-items="categoryItems"
                     :field-errors="fieldErrors"
                     :account-locked="accountLocked"
+                    :target-locked="targetLocked"
                     :pause-hint="t('recurrencesPage.form.pauseHint')"
                     :insurance-contract="insuranceContract"
                 />

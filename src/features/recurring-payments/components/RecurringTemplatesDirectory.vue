@@ -10,7 +10,7 @@ import { useTagsStore } from '@/features/tags/stores/tags-store';
 import RecurringMonthCalendar from '@/features/recurring-payments/components/RecurringMonthCalendar.vue';
 import RecurringTemplateFormModal from '@/features/recurring-payments/components/modals/RecurringTemplateFormModal.vue';
 import { RECURRENCES_PATHS, recurrenceDetailPath, recurrencesPathForTab } from '@/features/recurring-payments/paths';
-import { canWriteRecurringOnAccount } from '@/features/recurring-payments/rights';
+import { canEditRecurring, canWriteRecurringOnAccount } from '@/features/recurring-payments/rights';
 import RecurringTemplateTable from '@/features/recurring-payments/components/list/RecurringTemplateTable.vue';
 import {
     TEMPLATE_SORT_DEFAULT,
@@ -354,8 +354,7 @@ const visibleCount = computed(() => items.value.length);
 defineExpose({ openCreate, exportCsv, visibleCount });
 
 function canWrite(accountPublicId: string) {
-    const account = accountsStore.accounts.find((item) => item.publicId === accountPublicId);
-    return account ? canWriteRecurringOnAccount(account) : false;
+    return canEditRecurring(accountPublicId, accountsStore.accounts);
 }
 
 async function confirmDelete() {

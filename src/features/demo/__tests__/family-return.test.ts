@@ -163,6 +163,35 @@ describe('retrait d’un partage du foyer (démo)', () => {
         expect(post<SavingsGoal>(`/api/savings-goals/${goal.publicId}/personal`)).toMatchObject({ isFamily: false, accountPublicId: null });
     });
 
+    it.each(['accounts', 'savings-goals'])('laisse son montant à l’objectif séparé de son compte (%s)', (list) => {
+        const joint = account('Commun');
+        const goal = post<SavingsGoal>('/api/savings-goals', {
+            name: 'Voiture',
+            targetAmount: 5000,
+            openingAmount: 50,
+            accountPublicId: joint.publicId,
+            family
+        });
+        const linked = (type: string, amount: number) =>
+            post<Transaction>('/api/transactions', {
+                type,
+                accountPublicId: joint.publicId,
+                label: 'Voiture',
+                amount,
+                operationDate: '2026-07-01',
+                savingsGoalPublicId: goal.publicId
+            }).publicId;
+        const ids = [linked('revenu', 300), linked('depense', 100)];
+        const read = () => get<SavingsGoal>(`/api/savings-goals/${goal.publicId}`);
+        // Comme l'API : ce qui entre sur le compte s'ajoute, ce qui en sort se déduit.
+        expect(read()).toMatchObject({ openingAmount: 50, contributedAmount: 200, currentAmount: 250 });
+
+        post(`/api/${list}/${list === 'accounts' ? joint.publicId : goal.publicId}/personal`);
+
+        expect(read()).toMatchObject({ accountPublicId: null, openingAmount: 250, contributedAmount: 0, currentAmount: 250 });
+        expect(ids.map((id) => get<Transaction>(`/api/transactions/${id}`).savingsGoalPublicId)).toEqual([null, null]);
+    });
+
     it('refuse de retirer ce qui est déjà personnel', () => {
         const own = demoDb().accounts[0];
         expect(() => post(`/api/accounts/${own.publicId}/personal`)).toThrow("Ce compte n'est pas un compte du foyer.");

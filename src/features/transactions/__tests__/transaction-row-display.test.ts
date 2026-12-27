@@ -71,7 +71,7 @@ describe('ligne d’un transfert entre devises', () => {
     });
 });
 
-describe('transfert dont l’autre personne a effacé son compte', () => {
+describe('transfert dont l’autre part est chez une autre personne', () => {
     beforeEach(() => {
         createTestPinia();
         useAccountsStore().accounts = [{ publicId: 'acc-eur', name: 'Compte euros', currency: 'EUR' }] as Account[];
@@ -79,9 +79,9 @@ describe('transfert dont l’autre personne a effacé son compte', () => {
 
     it('nomme la jambe partie, d’un côté comme de l’autre', () => {
         const received = { ...exchange, exchange: null, movements: [exchange.movements[1]] };
-        expect(display(received).accountLine.value).toBe('Compte supprimé → Compte euros');
+        expect(display(received).accountLine.value).toBe('Autre compte → Compte euros');
         const sent = { ...exchange, exchange: null, movements: [{ accountPublicId: 'acc-eur', amount: 105, sens: 'debit' as const }] };
-        expect(display(sent as unknown as Transaction).accountLine.value).toBe('Compte euros → Compte supprimé');
+        expect(display(sent as unknown as Transaction).accountLine.value).toBe('Compte euros → Autre compte');
     });
 
     it('garde « Compte » pour un compte qui existe mais qu’on ne voit pas', () => {

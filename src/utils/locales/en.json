@@ -3483,7 +3483,7 @@
         "subtitle": "Expenses, income and transfers across your accounts.",
         "loadMore": "Load more",
         "unknownAccount": "Account",
-        "deletedAccount": "Deleted account",
+        "otherAccount": "Other account",
         "unknownRecurrence": "Recurrence",
         "unknownBudget": "Budget",
         "empty": {

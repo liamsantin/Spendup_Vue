@@ -70,7 +70,7 @@ export function movementForAccount(
 export function sourceAccountPublicId(transaction: Pick<Transaction, 'type' | 'movements'>): string | null {
     const debit = transaction.movements.find((m) => m.sens === 'debit');
     if (debit) return debit.accountPublicId;
-    // un transfert peut n'avoir plus que sa jambe créditée (compte de l'autre personne effacé) : source inconnue
+    // un transfert peut n'avoir plus que sa jambe créditée (l'autre part est chez une autre personne) : source inconnue
     if (transaction.type === 'transfert') return null;
     return transaction.movements[0]?.accountPublicId ?? null;
 }

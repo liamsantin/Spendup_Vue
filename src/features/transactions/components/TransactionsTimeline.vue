@@ -577,8 +577,8 @@ function exportCsv() {
         const account =
             item.type === 'transfert'
                 ? t('transactionsPage.list.transferLine', {
-                      from: accountNameOf(sourceAccountPublicId(item)) || t('transactionsPage.deletedAccount'),
-                      to: accountNameOf(targetAccountPublicId(item)) || t('transactionsPage.deletedAccount')
+                      from: accountNameOf(sourceAccountPublicId(item)) || t('transactionsPage.otherAccount'),
+                      to: accountNameOf(targetAccountPublicId(item)) || t('transactionsPage.otherAccount')
                   })
                 : accountNameOf(sourceAccountPublicId(item));
         return [

@@ -170,7 +170,7 @@ const writableAccounts = computed(() => accountsStore.accounts.filter((a) => can
 const accountItems = computed(() => {
     if (isEdit.value && editTransaction.value) {
         const id = sourceAccountPublicId(editTransaction.value);
-        if (!id) return [{ title: t('transactionsPage.deletedAccount'), value: '' }];
+        if (!id) return [{ title: t('transactionsPage.otherAccount'), value: '' }];
         const account = accountsStore.accounts.find((a) => a.publicId === id);
         return [{ title: account?.name ?? t('transactionsPage.unknownAccount'), value: id }];
     }
@@ -179,14 +179,16 @@ const accountItems = computed(() => {
 
 const typeItems = computed(() => TRANSACTION_TYPES.map((value) => ({ title: t(`transactionsPage.types.${value}`), value })));
 
-const sourceAccount = computed(() => accountsStore.accounts.find((a) => a.publicId === form.accountPublicId) ?? null);
+/** Compte débité, ou compte crédité quand il ne reste que la part reçue d'un virement : l'opération suit ses règles. */
+const sourceAccountId = computed(() => form.accountPublicId || form.counterpartyAccountPublicId);
+const sourceAccount = computed(() => accountsStore.accounts.find((a) => a.publicId === sourceAccountId.value) ?? null);
 /** Compte commun : l'opération ne prend que les catégories et tiers du foyer. */
 const familyOnly = computed(() => sourceAccount.value?.isFamily === true);
 
 const counterpartyItems = computed(() => {
     if (isEdit.value && editTransaction.value) {
         const id = targetAccountPublicId(editTransaction.value);
-        if (!id) return [{ title: t('transactionsPage.deletedAccount'), value: '' }];
+        if (!id) return [{ title: t('transactionsPage.otherAccount'), value: '' }];
         const account = accountsStore.accounts.find((a) => a.publicId === id);
         return [{ title: account?.name ?? t('transactionsPage.unknownAccount'), value: id }];
     }
@@ -292,7 +294,7 @@ const savingsGoalItems = computed(() => {
 });
 
 const savingsGoalHint = computed(() => {
-    if (!form.accountPublicId) return t('transactionsPage.form.savingsGoalAccountHint');
+    if (!sourceAccountId.value) return t('transactionsPage.form.savingsGoalAccountHint');
     if (savingsGoalItems.value.length <= 1) return t('transactionsPage.form.savingsGoalEmptyHint');
     return t('transactionsPage.form.savingsGoalHint');
 });

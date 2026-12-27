@@ -79,6 +79,7 @@ const props = withDefaults(
         categoryItems: { title: string; value: string; indent?: number }[];
         fieldErrors?: RecurringTemplateFormFieldErrors;
         accountLocked?: boolean;
+        targetLocked?: boolean;
         archivedHint?: string | null;
         pauseHint?: string | null;
         section?: 'template' | 'classification' | 'all';
@@ -88,6 +89,7 @@ const props = withDefaults(
     {
         fieldErrors: () => ({}),
         accountLocked: false,
+        targetLocked: false,
         archivedHint: null,
         pauseHint: null,
         section: 'all',
@@ -252,7 +254,7 @@ function openPaymentMethodCreate(name: string) {
                     id="rec-form-target-account"
                     v-model="form.targetAccountPublicId"
                     :items="targetAccountItems"
-                    :disabled="accountLocked"
+                    :disabled="targetLocked"
                     :label="t('recurrencesPage.form.fields.targetAccount')"
                     :hint="t('recurrencesPage.form.transferHint')"
                     persistent-hint
