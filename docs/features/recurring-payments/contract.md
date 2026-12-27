@@ -93,4 +93,4 @@ Confirm : aussi `accountChanged` / `transactionCreated`. Invalider templates **e
 
 ## Hors scope V1
 
-Génération auto de TX, foyer, fréquence perso, transferts récurrents, fichiers revenus, notifs inbox, endpoint calendrier unique.
+Génération auto de TX, fréquence perso, transferts récurrents, fichiers revenus, notifs inbox, endpoint calendrier unique.

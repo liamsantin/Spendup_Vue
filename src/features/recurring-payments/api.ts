@@ -120,6 +120,13 @@ export const recurringExpensesApi = {
     }
 };
 
+/** Charges puis revenus récurrents payés ou reçus sur un compte : à nommer avant qu'il entre au foyer ou en sorte. */
+export async function recurrencesOnAccount(accountPublicId: string): Promise<(RecurringExpense | RecurringIncome)[]> {
+    const query = { accountPublicId, pageSize: 200 };
+    const [expenses, incomes] = await Promise.all([recurringExpensesApi.list(query), recurringIncomesApi.list(query)]);
+    return [...expenses.items, ...incomes.items];
+}
+
 export const recurringIncomesApi = {
     list(query: ListRecurringTemplatesQuery = {}) {
         return fetchWrapper.get(`/api/recurring-incomes?${listParams(query)}`) as Promise<RecurringTemplateList<RecurringIncome>>;

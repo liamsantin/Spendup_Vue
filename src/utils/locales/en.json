@@ -4445,6 +4445,7 @@
         "revoke": "Revoke",
         "leave": "Leave",
         "confirmWithdraw": "Remove this share? Other members will lose access. The household stays.",
+        "withdrawRecurrences": "This account's recurrences go with it to the person who takes it back: {names}.",
         "withFamily": "Household",
         "familyClass": "The classification is the household's.",
         "withPerson": "With {name}",
@@ -6384,7 +6385,7 @@
             "showDeclined": "Keep declined invitations",
             "showDeclinedHint": "They stay visible in the calendar.",
             "digestLabel": "Calendar summary",
-            "digestHint": "Sent at 7 am: events and payments due today, or for the next 7 days on the first day of the week.",
+            "digestHint": "Sent at the “Reminder time” (Preferences): events and payments due today, or for the next 7 days on the first day of the week.",
             "digest": {
                 "none": "None",
                 "daily": "Every day",

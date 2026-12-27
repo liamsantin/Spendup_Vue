@@ -1,5 +1,6 @@
 import { formatIban, isValidIban, normalizeIban } from '@/features/ocr/parse/iban';
 import { isValidBic, isValidIid, normalizeBic, normalizeIid } from '@/features/banks/format';
+import { inScope } from '@/features/family/scope';
 import { isCipher } from '@/features/vault/crypto';
 import {
     emptyToNull,
@@ -106,6 +107,8 @@ export type TierFormFields = {
     organization: { officialName: string; organizationType: string };
     donationEligible: boolean;
     bank: TierBankFormFields;
+    /** Tier du foyer. Choisi à la création, éteint par défaut ; en édition, celui du tier. */
+    family: boolean;
     /**
      * Valeurs chiffrées que cet appareil ne sait pas lire : leur champ est montré vide, et elles repartent telles quelles
      * tant que rien n’est écrit à leur place.
@@ -136,6 +139,7 @@ export function emptyTierFormFields(nature: TierNature = 'company'): TierFormFie
         organization: { officialName: '', organizationType: '' },
         donationEligible: false,
         bank: emptyTierBankFormFields(),
+        family: false,
         unreadable: {}
     };
 }
@@ -190,6 +194,7 @@ export function tierToFormFields(tier: Tier): TierFormFields {
         },
         donationEligible: tier.donationEligible === true,
         bank: tierBankToFormFields(tier),
+        family: tier.isFamily === true,
         unreadable
     };
 }
@@ -303,7 +308,9 @@ export function buildTierPayload(fields: TierFormFields, context: TierPayloadCon
     const name = normalizeName(fields.name);
     if (!name) return fail('nameRequired', 'name');
     if (name.length > TIER_NAME_MAX) return fail('nameTooLong', 'name');
-    if (isDuplicateTierName(name, context.knownTiers ?? [], context.excludePublicId)) return fail('nameDuplicate', 'name');
+    // Un nom est unique dans son annuaire : le foyer et la personne peuvent avoir chacun leur « Migros ».
+    const directory = (context.knownTiers ?? []).filter((tier) => inScope(tier, fields.family));
+    if (isDuplicateTierName(name, directory, context.excludePublicId)) return fail('nameDuplicate', 'name');
 
     const emailRaw = emptyToNull(fields.email);
     if (emailRaw) {
@@ -364,7 +371,9 @@ export function buildCreateTierPayload(
     fields: TierFormFields,
     context: TierPayloadContext = {}
 ): BuildTierPayloadResult<CreateTierPayload> {
-    return buildTierPayload(fields, context);
+    const built = buildTierPayload(fields, context);
+    if (!built.ok || !fields.family) return built;
+    return { ok: true, payload: { ...built.payload, family: true } };
 }
 
 export function buildUpdateTierPayload(

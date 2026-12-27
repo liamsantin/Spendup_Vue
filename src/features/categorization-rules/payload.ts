@@ -21,6 +21,8 @@ export type RuleFormFields = {
     taxNature: string;
     priority: string;
     isActive: boolean;
+    /** Règle du foyer. Choisie à la création, éteinte par défaut ; en édition, celle de la règle. */
+    family: boolean;
 };
 
 export type RulePayloadErrorCode =
@@ -45,6 +47,8 @@ export type RuleSeed = {
     type: string;
     categoryPublicId: string | null;
     tierPublicId: string | null;
+    /** Transaction d'un compte commun. */
+    family?: boolean;
 };
 
 export function emptyRuleFormFields(): RuleFormFields {
@@ -58,7 +62,8 @@ export function emptyRuleFormFields(): RuleFormFields {
         tierPublicId: '',
         taxNature: '',
         priority: '0',
-        isActive: true
+        isActive: true,
+        family: false
     };
 }
 
@@ -73,7 +78,8 @@ export function ruleToFormFields(rule: CategorizationRule): RuleFormFields {
         tierPublicId: rule.tierPublicId ?? '',
         taxNature: rule.taxNature ?? '',
         priority: String(rule.priority),
-        isActive: rule.isActive
+        isActive: rule.isActive,
+        family: rule.isFamily === true
     };
 }
 
@@ -104,7 +110,8 @@ export function ruleFormFromSeed(seed: RuleSeed): RuleFormFields {
         labelContains: pattern,
         sens: seed.type === 'depense' ? 'debit' : seed.type === 'revenu' ? 'credit' : 'tous',
         categoryPublicId: seed.categoryPublicId ?? '',
-        tierPublicId: seed.tierPublicId ?? ''
+        tierPublicId: seed.tierPublicId ?? '',
+        family: seed.family === true
     };
 }
 
@@ -121,7 +128,7 @@ function parseAmount(raw: string): number | null | undefined {
 }
 
 /** Contrôles locaux ; l’API reste l’arbitre (catégorie, tier, cohérence sens / catégorie / nature). */
-export function buildRulePayload(fields: RuleFormFields): BuildRulePayloadResult {
+export function buildRulePayload(fields: RuleFormFields, options: { create?: boolean } = {}): BuildRulePayloadResult {
     const name = fields.name.trim();
     if (!name) return { ok: false, code: 'nameRequired', field: 'name' };
     if (name.length > RULE_NAME_MAX) return { ok: false, code: 'nameTooLong', field: 'name' };
@@ -163,7 +170,8 @@ export function buildRulePayload(fields: RuleFormFields): BuildRulePayloadResult
             tierPublicId,
             taxNature,
             priority,
-            isActive: fields.isActive
+            isActive: fields.isActive,
+            ...(options.create && fields.family ? { family: true } : {})
         }
     };
 }

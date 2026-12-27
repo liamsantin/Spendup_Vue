@@ -14,7 +14,7 @@
 | API      | `tiersApi` via **`fetchWrapper`**                                                |
 | Realtime | SignalR `tierChanged` (acteur inclus, membres du foyer, sans inbox)              |
 
-Annuaire **personnel** : pas de partage, aucune dépendance à un compte. Un tier s’attache à une transaction via `tierPublicId`.
+Annuaire **personnel**, plus celui du **foyer** (`isFamily`, `family: true` à la création, propriétaire et admins). Aucune dépendance à un compte. Un tier s’attache à une transaction via `tierPublicId`.
 
 ## Modèle
 
@@ -77,7 +77,7 @@ Le formulaire n’affiche qu’un volet, selon la nature. À la création, le ty
 ## Transactions
 
 - `Transaction.tierPublicId: string | null` ; `tierPublicId?` sur create ; **état complet** sur PUT (`null` détache).
-- Sélecteur `TierPicker` : recherche serveur (`search`), création rapide via `TierFormModal` (POST) puis sélection.
+- Sélecteur `TierPicker` : recherche serveur (`search`), création rapide via `TierFormModal` (POST) puis sélection. Prop `family` : `true` = tiers du foyer seulement (création rapide réservée aux responsables), `false` = tiers personnels seulement, absente = les deux.
 - Filtre liste : `GET /api/transactions?tierPublicId=` (`?tier=` dans l’URL). `404` → filtre retiré.
 - Badge « Ma contrepartie : {name} » dans `TransactionListItem`.
 - Compte partagé : la contrepartie est personnelle. `null` reçu d’un co-détenteur ≠ « sans contrepartie » ; on ne peut pas poser le tier d’un autre.

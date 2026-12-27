@@ -21,6 +21,11 @@ export function isSharedAccount(account: Pick<Account, 'isOwned'>, shares: Pick<
     return shares.some((s) => s.role === 'viewer' || s.role === 'editor');
 }
 
+/** Compte actif à soi ou du foyer. Un compte prêté par un ami se consulte, mais ne sert pas à ses propres réglages (l'API le refuse). */
+export function isOwnActiveAccount(account: Partial<Pick<Account, 'isActive' | 'isOwned' | 'isFamily'>>): boolean {
+    return account.isActive !== false && (account.isOwned !== false || account.isFamily === true);
+}
+
 export function canCreateAccount(): boolean {
     return true;
 }

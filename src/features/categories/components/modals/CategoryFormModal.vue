@@ -7,7 +7,7 @@ import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { taxNaturesApi } from '@/features/categories/api';
 import { TAX_NATURE_CODES } from '@/features/categories/tax-natures';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
-import { compatibleParentCandidates } from '@/features/categories/format';
+import { categoriesInScope, compatibleParentCandidates } from '@/features/categories/format';
 import {
     buildCreateCategoryPayload,
     buildUpdateCategoryPayload,
@@ -46,8 +46,8 @@ const hasChildren = computed(() => (editCategory.value?.children?.length ?? 0) >
 
 const parentItems = computed(() => {
     const none = [{ title: t('categoriesPage.form.noParent'), value: '' }];
-    const roots = store.items;
-    const candidates = compatibleParentCandidates(roots, form.type, editCategory.value?.publicId);
+    const family = editCategory.value ? editCategory.value.isFamily === true : form.family;
+    const candidates = compatibleParentCandidates(categoriesInScope(store.items, family), form.type, editCategory.value?.publicId);
     return [...none, ...candidates.map((item) => ({ title: item.name, value: item.publicId }))];
 });
 
@@ -164,7 +164,7 @@ watch(
 );
 
 watch(
-    () => form.type,
+    () => [form.type, form.family],
     () => {
         if (!form.parentPublicId) return;
         const stillValid = parentItems.value.some((item) => item.value === form.parentPublicId);

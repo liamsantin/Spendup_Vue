@@ -107,6 +107,7 @@ const plannedEndDateModel = computed({
                 <TierPicker
                     :id="`${fieldId}-counterpart`"
                     v-model="form.counterpartTierPublicId"
+                    :family="false"
                     :label="t('personalLoansPage.form.fields.counterpart')"
                     :disabled="lockIdentity"
                     hide-details="auto"

@@ -8,6 +8,7 @@
 import { detectInternalTransfers } from '@/features/demo/flows';
 import { AppError } from '@/utils/errors/app-error';
 import type { Account } from '@/features/accounts/types';
+import type { Category } from '@/features/categories/types';
 import type {
     BulkUpdateImportLinesPayload,
     CommitImportOptions,
@@ -50,6 +51,7 @@ import { toMappingSpec } from '@/features/demo/imports/mapping';
 import { demoSourceType, MAX_LINES, readStatement } from '@/features/demo/imports/read';
 import { keepClosingBalance, pointStatementLines } from '@/features/demo/imports/statement-balance';
 import { normalizeText, labelKey } from '@/features/imports/reading/text';
+import { categoryInPlan, tierInPlan } from '@/features/demo/plan';
 import { balanceAt, movementOn, releaseLockedPeriods, removeSnapshot, touchesOf, type DemoMovement } from '@/features/demo/reconciliation';
 import {
     DemoImportLookups,
@@ -804,20 +806,6 @@ function editContext(job: DemoImportJob) {
     return { account: targetAccount(job), today: today() };
 }
 
-function resolveCategory(publicId: string | null | undefined) {
-    if (!publicId || !publicId.trim()) return null;
-    const category = new DemoImportLookups(demoDb(), '', false).categoryById(publicId.trim());
-    if (!category) invalid('Catégorie introuvable.');
-    return category;
-}
-
-function resolveTier(publicId: string | null | undefined): Tier | null {
-    if (!publicId || !publicId.trim()) return null;
-    const tier = demoDb().tiers.find((item) => item.publicId === publicId.trim());
-    if (!tier) invalid('Tier introuvable.');
-    return tier;
-}
-
 /** Contrôles métier d'une ligne corrigée (`ImportLineEditing.ValidateAsync`). */
 function revalidate(line: DemoImportLine, context: { account: Account; today: string }): ImportIssue[] {
     line.type = typeFor(line.amount);
@@ -888,8 +876,9 @@ function updateLine(job: DemoImportJob, linePublicId: string, body: UpdateImport
     const hasEdits = edits.some((key) => has(request, key));
     if (request.reset && hasEdits) invalid('« reset » ne se combine pas avec des corrections.');
 
-    const category = has(request, 'categoryPublicId') ? resolveCategory(request.categoryPublicId) : null;
-    const tier = has(request, 'tierPublicId') ? resolveTier(request.tierPublicId) : null;
+    const common = context.account.isFamily === true;
+    const category = has(request, 'categoryPublicId') ? categoryInPlan(request.categoryPublicId, common) : null;
+    const tier = has(request, 'tierPublicId') ? tierInPlan(request.tierPublicId, common) : null;
     const method = has(request, 'paymentMethodPublicId') ? resolvePaymentMethod(request.paymentMethodPublicId, context.account) : null;
     if (has(request, 'recurringDue') && request.recurringDue) {
         // La démo ne rapproche pas les échéances récurrentes (décision 2 de la roadmap).
@@ -933,7 +922,7 @@ function updateLine(job: DemoImportJob, linePublicId: string, body: UpdateImport
 function applyEdits(
     line: DemoImportLine,
     request: UpdateImportLinePayload,
-    category: ReturnType<typeof resolveCategory>,
+    category: Category | null,
     tier: Tier | null,
     method: PaymentMethod | null
 ) {
@@ -996,8 +985,9 @@ function bulkUpdate(job: DemoImportJob, body: BulkUpdateImportLinesPayload) {
     if (ids.length > MAX_BULK_IDS) invalid(`Trop de lignes sélectionnées (${MAX_BULK_IDS} maximum).`);
     const statusFilter = parseLineStatus(request.status);
 
-    const category = action === 'setCategory' ? resolveCategory(request.categoryPublicId) : null;
-    const tier = action === 'setTier' ? resolveTier(request.tierPublicId) : null;
+    const common = context.account.isFamily === true;
+    const category = action === 'setCategory' ? categoryInPlan(request.categoryPublicId, common) : null;
+    const tier = action === 'setTier' ? tierInPlan(request.tierPublicId, common) : null;
     const method = action === 'setPaymentMethod' ? resolvePaymentMethod(request.paymentMethodPublicId, context.account) : null;
 
     let lines: DemoImportLine[];
@@ -1030,7 +1020,7 @@ function applyBulk(
     line: DemoImportLine,
     action: 'validate' | 'ignore' | 'setCategory' | 'setTier' | 'setPaymentMethod',
     context: { account: Account; today: string },
-    category: ReturnType<typeof resolveCategory>,
+    category: Category | null,
     tier: Tier | null,
     method: PaymentMethod | null
 ): boolean {
@@ -1166,6 +1156,8 @@ function autoCreate(account: Account, lines: DemoImportLine[]) {
             const resolved = tierByKey.get(tierKey);
             if (known) {
                 if (!line.tierPublicId) line.tierPublicId = known.publicId;
+            } else if (!lookups.canAddTiers) {
+                // Il a pu cesser d'être admin depuis l'analyse : la ligne est écrite sans tier.
             } else if (resolved) {
                 if (!line.tierPublicId) line.tierPublicId = resolved.publicId;
             } else if (line.tierPublicId && lookups.tierById(line.tierPublicId)) {
@@ -1187,6 +1179,7 @@ function autoCreate(account: Account, lines: DemoImportLine[]) {
                     company: null,
                     organization: null,
                     bank: null,
+                    isFamily: lookups.family,
                     createdAt: now,
                     updatedAt: null
                 };

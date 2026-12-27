@@ -149,6 +149,21 @@ describe('useCategoriesStore', () => {
         });
     });
 
+    it('pose le plan proposé chez la personne, même si le foyer a déjà une catégorie du même nom', async () => {
+        api.list.mockResolvedValue({ items: [{ ...logement, publicId: 'cat-foyer', isFamily: true }], totalCount: 1 });
+        api.create.mockImplementation(async (body: { name: string }) => ({ ...logement, publicId: `cat-${body.name}`, name: body.name }));
+        const store = useCategoriesStore();
+        await store.loadTree();
+
+        const result = await store.applyCategoryPlan([{ name: 'Logement', type: 'depense', children: [{ name: 'Loyer' }] }]);
+
+        expect(result).toEqual({ created: 2, skipped: 0 });
+        expect(api.create.mock.calls.map(([body]) => [body.name, body.parentPublicId ?? null])).toEqual([
+            ['Logement', null],
+            ['Loyer', 'cat-Logement']
+        ]);
+    });
+
     it('onAuthenticatedSession branche le realtime sans charger', () => {
         const store = useCategoriesStore();
         store.onAuthenticatedSession();

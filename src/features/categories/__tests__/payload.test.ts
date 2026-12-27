@@ -79,6 +79,22 @@ describe('category payload', () => {
         });
     });
 
+    it('plan du foyer et plan personnel : ni les noms ni les parents ne se mélangent', () => {
+        const shared: Category = { ...tree[0], publicId: 'cat-foyer', isFamily: true, children: [] };
+        const both = [...tree, shared];
+        expect(buildCreateCategoryPayload(fields({ family: true }), tree)).toMatchObject({ ok: true, payload: { family: true } });
+        expect(buildCreateCategoryPayload(fields({ family: true }), both)).toMatchObject({ code: 'nameDuplicate' });
+        expect(buildCreateCategoryPayload(fields(), [shared]).ok).toBe(true);
+
+        const child = fields({ name: 'Électricité du chalet', family: true });
+        expect(buildCreateCategoryPayload({ ...child, parentPublicId: 'cat-foyer' }, both).ok).toBe(true);
+        expect(buildCreateCategoryPayload({ ...child, parentPublicId: tree[0].publicId }, both)).toMatchObject({ code: 'parentNotRoot' });
+
+        // en édition, le plan est celui de la catégorie : l'interrupteur n'y est pas
+        const renamed = buildUpdateCategoryPayload(fields({ name: tree[0].name }), [...tree, { ...shared, name: 'Maison' }], 'cat-foyer');
+        expect(renamed.ok).toBe(true);
+    });
+
     it('refuse une couleur invalide et un parent non racine', () => {
         expect(buildCreateCategoryPayload(fields({ color: 'blue' }))).toMatchObject({ ok: false, code: 'colorInvalid' });
         expect(buildCreateCategoryPayload(fields({ parentPublicId: 'cat-2' }), tree)).toMatchObject({

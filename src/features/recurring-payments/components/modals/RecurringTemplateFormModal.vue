@@ -14,6 +14,7 @@ import { useCategoriesStore } from '@/features/categories/stores/categories-stor
 import { categorySelectItems } from '@/features/categories/payload';
 import { usePaymentMethodsStore } from '@/features/payment-methods/stores/payment-methods-store';
 import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
+import { inScope } from '@/features/family/scope';
 import RecurringTemplateForm, {
     type RecurringTemplateFormFieldErrors
 } from '@/features/recurring-payments/components/forms/RecurringTemplateForm.vue';
@@ -166,11 +167,17 @@ const documentProposalText = computed(() => {
 /** Tiers du créancier ou de l'assureur : retrouvé par IBAN ou nom, sinon créé (avec son IBAN) au clic « Appliquer ». */
 async function tierFor(name: string | null, iban: string | null): Promise<string | null> {
     if (!name && !iban) return null;
-    const known =
-        matchTier(await tiersStore.searchForPicker(name ?? ''), name, iban) ?? matchTier(await tiersStore.searchForPicker(''), name, iban);
+    // dans l'annuaire du foyer pour une charge commune, sinon dans le sien
+    const find = async (term: string) =>
+        matchTier(
+            (await tiersStore.searchForPicker(term)).filter((tier) => inScope(tier, form.family)),
+            name,
+            iban
+        );
+    const known = (await find(name ?? '')) ?? (await find(''));
     if (known) return known.publicId;
     if (!name) return null;
-    const created = await tiersStore.createTier({ ...emptyTierFormFields('company'), name, iban: iban ?? '' });
+    const created = await tiersStore.createTier({ ...emptyTierFormFields('company'), name, iban: iban ?? '', family: form.family });
     return created.publicId;
 }
 
@@ -388,6 +395,7 @@ function setFamilyShared(value: boolean) {
     if (form.categoryPublicId && !categoryItems.value.some((item) => item.value === form.categoryPublicId)) {
         form.categoryPublicId = '';
     }
+    form.tierPublicId = '';
 }
 
 async function detectAccountLock(kind: RecurringKind, publicId: string) {

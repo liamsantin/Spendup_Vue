@@ -1,6 +1,7 @@
 import { AppError } from '@/utils/errors/app-error';
 import { transactionsApi } from '@/features/transactions/api';
 import { categoriesApi } from '@/features/categories/api';
+import { categoriesInScope } from '@/features/categories/format';
 import {
     buildCreateCategoryPayload,
     buildUpdateCategoryPayload,
@@ -328,13 +329,15 @@ export function createCategoriesCrud(state: CategoriesState) {
         clearError();
         let created = 0;
         let skipped = 0;
+        // le plan proposé est personnel : une catégorie du foyer du même nom ne le remplace pas
+        const mine = () => categoriesInScope(treeRoots(), false);
         try {
             for (const root of nodes) {
                 const rootType = root.type;
                 let parentPublicId: string | null = null;
 
-                if (isDuplicateName(root.name, rootType, null, treeRoots())) {
-                    const existing = treeRoots().find(
+                if (isDuplicateName(root.name, rootType, null, mine())) {
+                    const existing = mine().find(
                         (item) => item.type === rootType && item.name.trim().toLowerCase() === root.name.trim().toLowerCase()
                     );
                     if (!existing) throw new AppError(payloadErrorMessage('nameDuplicate'), 400, 'nameDuplicate');
@@ -364,7 +367,7 @@ export function createCategoriesCrud(state: CategoriesState) {
 
                 for (const child of root.children ?? []) {
                     const childType = child.type ?? rootType;
-                    if (isDuplicateName(child.name, childType, parentPublicId, treeRoots())) {
+                    if (isDuplicateName(child.name, childType, parentPublicId, mine())) {
                         skipped += 1;
                         continue;
                     }

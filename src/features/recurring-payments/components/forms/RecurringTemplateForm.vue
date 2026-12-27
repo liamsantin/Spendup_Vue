@@ -14,6 +14,7 @@ import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import CategoryFormModal from '@/features/categories/components/modals/CategoryFormModal.vue';
 import type { Category, CategoryType } from '@/features/categories/types';
+import { inScope } from '@/features/family/scope';
 import PaymentMethodFormModal from '@/features/payment-methods/components/modals/PaymentMethodFormModal.vue';
 import { canWritePaymentMethods } from '@/features/payment-methods/rights';
 import type { PaymentMethod } from '@/features/payment-methods/types';
@@ -107,11 +108,11 @@ const showClassification = computed(() => props.section === 'all' || props.secti
 /** Virement permanent : compte crédité parmi les autres comptes de même devise. */
 const isTransfer = computed(() => isExpense.value && props.form.expenseType === 'virement');
 const targetAccountItems = computed(() => {
-    const source = accountsStore.accounts.find((item) => item.publicId === props.form.accountPublicId);
+    const source = account.value;
     return props.accountItems.filter((item) => {
         if (item.value === props.form.accountPublicId) return false;
-        const account = accountsStore.accounts.find((row) => row.publicId === item.value);
-        return !source || !account || account.currency === source.currency;
+        const target = accountsStore.accounts.find((row) => row.publicId === item.value);
+        return !source || !target || target.currency === source.currency;
     });
 });
 
@@ -130,10 +131,10 @@ const categoryCreateName = ref('');
 const paymentMethodCreateOpen = ref(false);
 const paymentMethodCreateLabel = ref('');
 
-const canCreatePaymentMethod = computed(() => {
-    const account = accountsStore.accounts.find((item) => item.publicId === props.form.accountPublicId);
-    return !!account && canWritePaymentMethods(account);
-});
+const account = computed(() => accountsStore.accounts.find((item) => item.publicId === props.form.accountPublicId) ?? null);
+const canCreatePaymentMethod = computed(() => !!account.value && canWritePaymentMethods(account.value));
+/** Récurrence du foyer : ses catégories sont complétées par ses responsables. */
+const canAddCategory = computed(() => !props.form.family || account.value?.familyCanManage === true);
 
 const startDateModel = computed({
     get: () => props.form.startDate || null,
@@ -168,7 +169,7 @@ function onPaymentDayInput(value: string) {
 }
 
 function onCategoryCreated(category: Category) {
-    props.form.categoryPublicId = category.publicId;
+    if (inScope(category, props.form.family)) props.form.categoryPublicId = category.publicId;
 }
 
 function onPaymentMethodCreated(method: PaymentMethod) {
@@ -617,8 +618,8 @@ function openPaymentMethodCreate(name: string) {
                     searchable
                     :label="t('recurrencesPage.form.fields.category')"
                     hide-details="auto"
-                    :create-label="t('recurrencesPage.form.createCategory')"
-                    :create-named-label="t('transactionsPage.form.categoryCreate', { name: '{name}' })"
+                    :create-label="canAddCategory ? t('recurrencesPage.form.createCategory') : undefined"
+                    :create-named-label="canAddCategory ? t('transactionsPage.form.categoryCreate', { name: '{name}' }) : undefined"
                     @create="openCategoryCreate"
                 />
             </div>
@@ -632,7 +633,12 @@ function openPaymentMethodCreate(name: string) {
         <div v-if="showClassification" class="recurring-form__row">
             <label :for="`${fieldId}-tier`" class="recurring-form__label">{{ t('recurrencesPage.form.fields.tier') }}</label>
             <div class="recurring-form__field">
-                <TierPicker :id="`${fieldId}-tier`" v-model="form.tierPublicId" :label="t('recurrencesPage.form.fields.tier')" />
+                <TierPicker
+                    :id="`${fieldId}-tier`"
+                    v-model="form.tierPublicId"
+                    :family="form.family"
+                    :label="t('recurrencesPage.form.fields.tier')"
+                />
             </div>
         </div>
         <div v-if="showClassification" class="recurring-form__row">
@@ -657,6 +663,7 @@ function openPaymentMethodCreate(name: string) {
             v-model="categoryCreateOpen"
             :default-type="categoryDefaultType"
             :default-name="categoryCreateName"
+            :default-family="form.family"
             @saved="onCategoryCreated"
         />
         <PaymentMethodFormModal

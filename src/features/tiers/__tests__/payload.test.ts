@@ -111,6 +111,27 @@ describe('tier payload', () => {
         }
     });
 
+    it('tiers du foyer : annoncé à la création, et un nom n’est pris que dans son annuaire', () => {
+        const mine = tier();
+        const shared = tier({ publicId: 'tier-foyer', isFamily: true });
+        expect(buildCreateTierPayload(fields())).not.toHaveProperty('payload.family');
+        expect(buildCreateTierPayload(fields({ family: true }), { knownTiers: [mine] })).toMatchObject({
+            ok: true,
+            payload: { name: 'Migros', family: true }
+        });
+        expect(buildCreateTierPayload(fields(), { knownTiers: [shared] }).ok).toBe(true);
+        expect(buildCreateTierPayload(fields({ family: true }), { knownTiers: [shared] })).toMatchObject({ code: 'nameDuplicate' });
+
+        // en édition, l'annuaire est celui du tiers et ne part pas
+        const other = tier({ publicId: 'tier-foyer-2', name: 'Coop', isFamily: true });
+        const renamed = { ...tierToFormFields(other), name: 'Migros' };
+        expect(buildUpdateTierPayload(renamed, { knownTiers: [mine, other], excludePublicId: other.publicId })).toMatchObject({ ok: true });
+        expect(buildUpdateTierPayload(renamed, { knownTiers: [mine, other] })).not.toHaveProperty('payload.family');
+        expect(buildUpdateTierPayload(renamed, { knownTiers: [shared, other], excludePublicId: other.publicId })).toMatchObject({
+            code: 'nameDuplicate'
+        });
+    });
+
     it('refuse nom vide / trop long / doublon, e-mail, téléphone et site invalides', () => {
         expect(buildCreateTierPayload(fields({ name: '   ' }))).toMatchObject({ ok: false, code: 'nameRequired', field: 'name' });
         expect(buildCreateTierPayload(fields({ name: 'x'.repeat(201) }))).toMatchObject({ ok: false, code: 'nameTooLong' });

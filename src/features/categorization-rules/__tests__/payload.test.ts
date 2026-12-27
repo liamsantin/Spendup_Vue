@@ -50,6 +50,16 @@ describe('buildRulePayload', () => {
         });
     });
 
+    it('règle du foyer : annoncée à la création seulement', () => {
+        expect(buildRulePayload(fields({ family: true }), { create: true })).toMatchObject({ ok: true, payload: { family: true } });
+        expect(buildRulePayload(fields({}), { create: true })).not.toHaveProperty('payload.family');
+        expect(ruleToFormFields({ ...rule, isFamily: true }).family).toBe(true);
+        expect(buildRulePayload(ruleToFormFields({ ...rule, isFamily: true }))).not.toHaveProperty('payload.family');
+        const seed = { label: 'Régie', type: 'depense', categoryPublicId: 'c', tierPublicId: null };
+        expect(ruleFormFromSeed({ ...seed, family: true }).family).toBe(true);
+        expect(ruleFormFromSeed(seed).family).toBe(false);
+    });
+
     it('refuse une saisie incomplète ou incohérente', () => {
         expect(buildRulePayload(fields({ name: ' ' }))).toMatchObject({ ok: false, code: 'nameRequired' });
         expect(buildRulePayload(fields({ labelContains: ' - ! ' }))).toMatchObject({ ok: false, code: 'labelRequired' });

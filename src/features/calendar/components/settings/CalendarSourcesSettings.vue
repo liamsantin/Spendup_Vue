@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n';
 import AppSelect from '@/components/shared/select/AppSelect.vue';
 import AppSwitch from '@/components/shared/switch/AppSwitch.vue';
 import { accountsApi } from '@/features/accounts/api';
+import { isOwnActiveAccount } from '@/features/accounts/rights';
 import { calendarApi } from '@/features/calendar/api';
 import { categoriesApi } from '@/features/categories/api';
 import { filterCategoryTreeByType } from '@/features/categories/format';
@@ -107,7 +108,7 @@ function previewDate(occurrence: CalendarOccurrence): string {
 async function loadFilterChoices() {
     try {
         const [accountList, categoryList] = await Promise.all([accountsApi.list(), categoriesApi.list()]);
-        accountItems.value = accountList.items.filter((a) => a.isActive !== false).map((a) => ({ title: a.name, value: a.publicId }));
+        accountItems.value = accountList.items.filter(isOwnActiveAccount).map((a) => ({ title: a.name, value: a.publicId }));
         categoryItems.value = Object.fromEntries(
             Object.entries(FILTERABLE_TYPES).map(([key, type]) => [key, flattenCategories(categoryList.items, type)])
         );

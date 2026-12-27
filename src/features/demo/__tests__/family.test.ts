@@ -5,6 +5,7 @@ import { handleDemoRequest } from '@/features/demo/handle';
 import { clearDemoSession, markDemoSession } from '@/features/demo/session';
 import { useFamilyStore } from '@/features/family/stores/family-store';
 import type { Family, FamilyInvitationCode, FamilyJoinPreview, FamilyMembers } from '@/features/family/types';
+import type { Transaction } from '@/features/transactions/types';
 import { AppError } from '@/utils/errors/app-error';
 
 const call = <T>(method: string, url: string, body?: unknown) => handleDemoRequest(method, url, body) as T;
@@ -230,6 +231,38 @@ describe('ressources communes de la démo (phase 6)', () => {
 
         expect(spent(shared.publicId)).toBe(75);
         expect(spent(personal.publicId)).toBe(personalBefore);
+    });
+
+    it('une opération modifiée garde le plan de son compte source', () => {
+        const joint = call<{ publicId: string }>('POST', '/api/accounts', {
+            name: 'Commun',
+            type: 'courant',
+            initialBalance: 0,
+            family: true
+        });
+        const own = demoDb().accounts.find((item) => item.isPrimary)!;
+        const shared = call<{ publicId: string }>('POST', '/api/categories', { name: 'Équilibre', type: 'mixte', family: true });
+        const mine = call<{ publicId: string }>('POST', '/api/categories', { name: 'Ma part', type: 'mixte' });
+        const move = (type: string, accountPublicId: string, counterpartyAccountPublicId?: string) =>
+            call<Transaction>('POST', '/api/transactions', {
+                type,
+                accountPublicId,
+                counterpartyAccountPublicId,
+                label: 'Complément',
+                amount: 50,
+                operationDate: '2026-07-01'
+            });
+        const file = (tx: Transaction, categoryPublicId: string) =>
+            call<Transaction>('PUT', `/api/transactions/${tx.publicId}`, { ...tx, categoryPublicId }).categoryPublicId;
+
+        const sent = move('transfert', own.publicId, joint.publicId);
+        expect(file(sent, mine.publicId)).toBe(mine.publicId);
+        expect(statusOf(() => file(sent, shared.publicId))).toBe(400);
+
+        const spent = move('depense', joint.publicId);
+        expect(file(spent, shared.publicId)).toBe(shared.publicId);
+        expect(statusOf(() => file(spent, mine.publicId))).toBe(400);
+        expect(demoDb().transactions.find((item) => item.publicId === spent.publicId)?.categoryPublicId).toBe(shared.publicId);
     });
 
     it('sans foyer : rien n’est marqué commun et la mise en commun est refusée', () => {

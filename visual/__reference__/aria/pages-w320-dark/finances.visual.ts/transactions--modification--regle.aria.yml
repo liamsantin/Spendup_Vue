@@ -289,6 +289,9 @@
   - button "Fermer"
   - separator
   - region "Nouvelle règle":
+    - switch "Commun au foyer « Famille Démo »"
+    - text: Commun au foyer « Famille Démo »
+    - paragraph: La règle ne s'applique qu'aux comptes du foyer.
     - paragraph: Quand
     - textbox "Le libellé contient *": Migros
     - text: Le libellé contient *

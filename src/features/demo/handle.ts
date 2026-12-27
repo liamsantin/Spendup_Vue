@@ -30,6 +30,8 @@ import { routeExchanges } from '@/features/demo/exchanges';
 import { routeTax } from '@/features/demo/tax';
 import { routeCalendar } from '@/features/demo/calendar';
 import { routeFamily } from '@/features/demo/family';
+import { categoryInPlan, tierInPlan } from '@/features/demo/plan';
+import { inScope } from '@/features/family/scope';
 import { routeLegacy } from '@/features/demo/legacy';
 import { routeDataImports } from '@/features/demo/data-imports';
 import { routeImports } from '@/features/demo/imports/routes';
@@ -75,6 +77,7 @@ import {
     refreshGoals
 } from '@/features/demo/db';
 import { demoExchangeRates, resolveDemoExchange } from '@/features/demo/exchange-rates';
+import { returnAccount, returnBudget, returnGoal } from '@/features/demo/family-return';
 import { demoMonthInsights, demoYearForecast } from '@/features/demo/insights';
 import {
     demoCompoundCreate,
@@ -241,6 +244,7 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (accountAction && method === 'POST' && accountAction.action === 'family') {
         return ok(moveAccountToFamily(accountAction.id, body as { recurrences?: { publicId?: string; action?: string }[] } | null));
     }
+    if (accountAction && method === 'POST' && accountAction.action === 'personal') return ok(returnAccount(accountAction.id));
     if (accountAction && method === 'POST' && (accountAction.action === 'archive' || accountAction.action === 'restore')) {
         return ok(setActive(accountAction.id, accountAction.action === 'restore'));
     }
@@ -253,7 +257,7 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     const reimbursements = routeReimbursements(method, path, body);
     if (reimbursements) return reimbursements;
     if (path === '/api/transactions/receipt-suggestion' && method === 'POST')
-        return ok(receiptSuggestion(body as { merchant?: string; amount?: number | null }));
+        return ok(receiptSuggestion(body as Parameters<typeof receiptSuggestion>[0]));
     if (path === '/api/transactions/internal-transfers/detect' && method === 'POST') {
         const linked = detectInternalTransfers(demoDb());
         refreshBudgets(demoDb());
@@ -359,6 +363,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
 
     if (path === '/api/budgets' && method === 'GET') return ok(listBudgets(query));
     if (path === '/api/budgets' && method === 'POST') return ok(createBudget(body as CreateBudgetPayload));
+    const budgetReturn = match(path, '/api/budgets/:id/personal');
+    if (budgetReturn && method === 'POST') return ok(returnBudget(budgetReturn.id));
     const budgetId = match(path, '/api/budgets/:id');
     if (budgetId && method === 'GET') return ok(findBudget(budgetId.id));
     if (budgetId && method === 'PUT') return ok(updateBudget(budgetId.id, body as UpdateBudgetPayload));
@@ -371,6 +377,8 @@ function dispatch(method: string, target: { path: string; query: URLSearchParams
     if (path === '/api/savings-goals' && method === 'POST') return ok(createGoal(body as CreateSavingsGoalPayload));
     const goalProjection = match(path, '/api/savings-goals/:id/projection');
     if (goalProjection && method === 'GET') return ok(demoSavingsProjection(findGoal(goalProjection.id), query));
+    const goalReturn = match(path, '/api/savings-goals/:id/personal');
+    if (goalReturn && method === 'POST') return ok(returnGoal(goalReturn.id));
     const goalId = match(path, '/api/savings-goals/:id');
     if (goalId && method === 'GET') return ok(findGoal(goalId.id));
     if (goalId && method === 'PUT') return ok(updateGoal(goalId.id, body as UpdateSavingsGoalPayload));
@@ -667,8 +675,8 @@ function createTransaction(body: CreateTransactionPayload) {
         operationDate: body.operationDate,
         valueDate: body.valueDate ?? body.operationDate,
         paymentMethodPublicId: body.paymentMethodPublicId ?? null,
-        categoryPublicId: body.categoryPublicId ?? null,
-        tierPublicId: body.tierPublicId ?? null,
+        categoryPublicId: categoryInPlan(body.categoryPublicId, source.isFamily === true)?.publicId ?? null,
+        tierPublicId: tierInPlan(body.tierPublicId, source.isFamily === true)?.publicId ?? null,
         createdByUserPublicId: DEMO_USER_PUBLIC_ID,
         createdByDisplayName: 'Sacha Démo',
         createdByPhotoUrl: null,
@@ -724,7 +732,10 @@ function updateTransaction(id: string, body: UpdateTransactionPayload) {
     const tx = findTx(id);
     const accountId = tx.movements[0]?.accountPublicId ?? '';
     const counterparty = tx.type === 'transfert' ? tx.movements[1]?.accountPublicId : null;
-    const exchange = resolveDemoExchange(findAccount(accountId), counterparty ? findAccount(counterparty) : null, body.amount, body);
+    const source = findAccount(accountId);
+    const category = categoryInPlan(body.categoryPublicId, source.isFamily === true);
+    const tier = tierInPlan(body.tierPublicId, source.isFamily === true);
+    const exchange = resolveDemoExchange(source, counterparty ? findAccount(counterparty) : null, body.amount, body);
     const movements = buildMovements(tx.type, accountId, body.amount, counterparty, exchange?.counterpartyAmount);
     const moved = tx.operationDate !== body.operationDate || movements.some((move, i) => move.amount !== tx.movements[i]?.amount);
     if (moved) {
@@ -738,8 +749,8 @@ function updateTransaction(id: string, body: UpdateTransactionPayload) {
     tx.operationDate = body.operationDate;
     tx.valueDate = body.valueDate;
     tx.paymentMethodPublicId = body.paymentMethodPublicId;
-    tx.categoryPublicId = body.categoryPublicId;
-    tx.tierPublicId = body.tierPublicId;
+    tx.categoryPublicId = category?.publicId ?? null;
+    tx.tierPublicId = tier?.publicId ?? null;
     tx.recurringExpensePublicId = body.recurringExpensePublicId;
     tx.recurringIncomePublicId = body.recurringIncomePublicId;
     tx.savingsGoalPublicId = body.savingsGoalPublicId;
@@ -1469,22 +1480,26 @@ function listBanks(query: URLSearchParams) {
 }
 
 /** Ticket lu (démo) : alias ou nom du tier dans le commerçant, règle « contient », sinon dernière catégorie du tier. */
-function receiptSuggestion(body: { merchant?: string; amount?: number | null }) {
+function receiptSuggestion(body: { accountPublicId?: string; merchant?: string; amount?: number | null }) {
     const db = demoDb();
+    // compte commun : règles et tiers du foyer seulement, comme à l'import
+    const family = db.accounts.find((item) => item.publicId === body.accountPublicId)?.isFamily === true;
+    const tiers = db.tiers.filter((t) => inScope(t, family));
     const plain = (value: string) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const merchant = plain(body.merchant ?? '');
     if (!merchant.trim()) return { tierPublicId: null, categoryPublicId: null };
     const amount = body.amount == null ? null : Math.abs(body.amount);
     const rule = db.categorizationRules.find(
         (r) =>
+            inScope(r, family) &&
             r.isActive &&
             r.sens !== 'credit' &&
             merchant.includes(plain(r.labelContains)) &&
             (amount === null || ((r.minAmount ?? 0) <= amount && amount <= (r.maxAmount ?? Infinity)))
     );
     const tier =
-        db.tiers.find((t) => (db.aliases[t.publicId] ?? []).some((a) => a.isActive && merchant.includes(plain(a.value)))) ??
-        db.tiers.find((t) => merchant.includes(plain(t.name))) ??
+        tiers.find((t) => (db.aliases[t.publicId] ?? []).some((a) => a.isActive && merchant.includes(plain(a.value)))) ??
+        tiers.find((t) => merchant.includes(plain(t.name))) ??
         null;
     const tierPublicId = tier?.publicId ?? rule?.tierPublicId ?? null;
     const lastOfTier = tierPublicId

@@ -125,6 +125,7 @@ const plannedEndDateModel = computed({
                 <TierPicker
                     :id="`${fieldId}-lender`"
                     v-model="form.lenderTierPublicId"
+                    :family="form.family"
                     :label="t('liabilitiesPage.form.fields.lender')"
                     :none-label="t('liabilitiesPage.form.noLender')"
                     hide-details="auto"

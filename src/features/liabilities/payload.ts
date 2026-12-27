@@ -48,7 +48,7 @@ export type LiabilityFormFields = {
     amortizationPerDue: string;
     /** Édition : interrupteur « Annulé ». */
     cancel: boolean;
-    /** Création : passif du foyer. Ignoré à l'édition. */
+    /** Passif du foyer. Choisi à la création ; en édition, celui du passif, jamais envoyé. */
     family: boolean;
 };
 
@@ -118,7 +118,7 @@ export function liabilityToFormFields(liability: Liability): LiabilityFormFields
         recurringExpensePublicId: liability.recurringExpensePublicId ?? '',
         amortizationPerDue: liability.amortizationPerDue == null ? '' : String(liability.amortizationPerDue),
         cancel: liability.status === 'annule',
-        family: false
+        family: liability.isFamily === true
     };
 }
 

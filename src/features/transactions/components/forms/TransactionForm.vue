@@ -14,6 +14,7 @@ import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
 import type { Currency } from '@/features/accounts/types';
 import CategoryFormModal from '@/features/categories/components/modals/CategoryFormModal.vue';
 import type { Category } from '@/features/categories/types';
+import { inScope } from '@/features/family/scope';
 import { obtainedRate, proposedReceived, useExchangeRate, useExchangeRateText } from '@/features/exchange-rates';
 import PaymentMethodFormModal from '@/features/payment-methods/components/modals/PaymentMethodFormModal.vue';
 import { canWritePaymentMethods } from '@/features/payment-methods/rights';
@@ -112,16 +113,14 @@ const categoryCreateName = ref('');
 const paymentMethodCreateOpen = ref(false);
 const paymentMethodCreateLabel = ref('');
 
-const canCreatePaymentMethod = computed(() => {
-    const account = accountsStore.accounts.find((item) => item.publicId === props.form.accountPublicId);
-    return !!account && canWritePaymentMethods(account);
-});
+const account = computed(() => accountsStore.accounts.find((item) => item.publicId === props.form.accountPublicId) ?? null);
+const canCreatePaymentMethod = computed(() => !!account.value && canWritePaymentMethods(account.value));
+/** Compte commun : seuls les catégories et tiers du foyer valent, et seuls ses responsables les complètent. */
+const common = computed(() => account.value?.isFamily === true);
+const canAddCategory = computed(() => !common.value || account.value?.familyCanManage === true);
 
 /** Devise affichée en suffixe gris du champ montant : celle du compte choisi (CHF par défaut). */
-const amountCurrency = computed(() => {
-    const account = accountsStore.accounts.find((item) => item.publicId === props.form.accountPublicId);
-    return account?.currency ?? userCurrency();
-});
+const amountCurrency = computed(() => account.value?.currency ?? userCurrency());
 
 const recurrenceAmountHint = computed(() => {
     if (props.recurrencePlannedAmount == null) return null;
@@ -203,7 +202,7 @@ function onAmountInput(value: string, field: 'amount' | 'counterpartyAmount' | '
 }
 
 function onCategoryCreated(category: Category) {
-    props.form.categoryPublicId = category.publicId;
+    if (inScope(category, common.value)) props.form.categoryPublicId = category.publicId;
 }
 
 function onPaymentMethodCreated(method: PaymentMethod) {
@@ -466,8 +465,8 @@ function openPaymentMethodCreate(name: string) {
                     searchable
                     :search-placeholder="t('transactionsPage.form.categorySearchPlaceholder')"
                     :no-results-label="t('transactionsPage.form.categoryNoResults')"
-                    :create-label="t('transactionsPage.form.categoryCreateNew')"
-                    :create-named-label="t('transactionsPage.form.categoryCreate', { name: '{name}' })"
+                    :create-label="canAddCategory ? t('transactionsPage.form.categoryCreateNew') : undefined"
+                    :create-named-label="canAddCategory ? t('transactionsPage.form.categoryCreate', { name: '{name}' }) : undefined"
                     @create="openCategoryCreate"
                 />
             </div>
@@ -488,6 +487,7 @@ function openPaymentMethodCreate(name: string) {
                 <TierPicker
                     id="tx-form-tier"
                     v-model="form.tierPublicId"
+                    :family="common"
                     :label="t('transactionsPage.form.fields.tier')"
                     hide-details="auto"
                     :error="!!fieldErrors.tierPublicId"
@@ -545,6 +545,7 @@ function openPaymentMethodCreate(name: string) {
             v-model="categoryCreateOpen"
             :default-type="form.type"
             :default-name="categoryCreateName"
+            :default-family="common"
             @saved="onCategoryCreated"
         />
         <PaymentMethodFormModal

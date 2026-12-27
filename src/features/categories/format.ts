@@ -1,5 +1,6 @@
 import type { Category, CategoryType } from '@/features/categories/types';
 import { CATEGORY_COLOR_RE } from '@/features/categories/types';
+import { inScope } from '@/features/family/scope';
 
 export function emptyToNull(value: string | null | undefined): string | null {
     if (value == null) return null;
@@ -72,6 +73,13 @@ export function filterCategoryTreeByType(roots: readonly Category[], type: Categ
         }
     }
     return sortCategoryTree(result);
+}
+
+/** Arbre d'un seul plan : celui du foyer, ou le plan personnel. */
+export function categoriesInScope(roots: readonly Category[], family: boolean): Category[] {
+    return roots
+        .filter((root) => inScope(root, family))
+        .map((root) => ({ ...root, children: (root.children ?? []).filter((child) => inScope(child, family)) }));
 }
 
 /** Vrai si la catégorie apparaît dans la liste filtrée sur ce type. */

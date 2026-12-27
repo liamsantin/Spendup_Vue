@@ -19,7 +19,7 @@ import { savingsGoalsApi } from '@/features/savings-goals/api';
 import type { SavingsGoal } from '@/features/savings-goals/types';
 import { useNotificationsStore } from '@/features/notifications';
 import { useLiveReload } from '@/features/notifications/composables/useLiveReload';
-import { recurringExpensesApi, recurringIncomesApi } from '@/features/recurring-payments/api';
+import { recurrencesOnAccount } from '@/features/recurring-payments/api';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { resolveFormatLocale, userCurrency } from '@/features/user-settings/display-preferences';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
@@ -152,11 +152,7 @@ watch(moveId, async (id) => {
     holding.value = [];
     if (!id) return;
     try {
-        const [expenses, incomes] = await Promise.all([
-            recurringExpensesApi.list({ accountPublicId: id, pageSize: 200 }),
-            recurringIncomesApi.list({ accountPublicId: id, pageSize: 200 })
-        ]);
-        holding.value = [...expenses.items, ...incomes.items].map((item) => ({
+        holding.value = (await recurrencesOnAccount(id)).map((item) => ({
             publicId: item.publicId,
             name: item.name,
             action: ''

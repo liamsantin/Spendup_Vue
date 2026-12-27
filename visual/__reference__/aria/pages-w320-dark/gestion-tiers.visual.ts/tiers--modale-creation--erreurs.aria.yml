@@ -223,6 +223,9 @@
     - text: Notes
     - textbox "Notes":
       - /placeholder: Informations utiles, horaires, référence client…
+    - switch "Commun au foyer « Famille Démo »"
+    - text: Commun au foyer « Famille Démo »
+    - paragraph: Tiers du foyer, en plus de vos tiers personnels.
   - separator
   - button "Annuler"
   - button "Enregistrer"

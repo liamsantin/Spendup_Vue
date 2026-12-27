@@ -10,6 +10,7 @@ import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { todayYmdInTimeZone } from '@/features/accounts/format';
 import { useAssetsStore } from '@/features/assets';
 import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
+import { inScope } from '@/features/family/scope';
 import { formatLiabilityAmount } from '@/features/liabilities/format';
 import { useLiabilitiesStore } from '@/features/liabilities/stores/liabilities-store';
 import { formatPlannedAmount } from '@/features/recurring-payments/format';
@@ -169,10 +170,16 @@ const documentProposalText = computed(() => {
 /** Prêteur : retrouvé par nom, sinon créé au clic « Appliquer ». */
 async function lenderTierFor(name: string | null): Promise<string | null> {
     if (!name) return null;
-    const known =
-        matchTier(await tiersStore.searchForPicker(name), name, null) ?? matchTier(await tiersStore.searchForPicker(''), name, null);
+    // dans l'annuaire du foyer pour un passif commun, sinon dans le sien
+    const find = async (term: string) =>
+        matchTier(
+            (await tiersStore.searchForPicker(term)).filter((tier) => inScope(tier, form.family)),
+            name,
+            null
+        );
+    const known = (await find(name)) ?? (await find(''));
     if (known) return known.publicId;
-    const created = await tiersStore.createTier({ ...emptyTierFormFields('company'), name });
+    const created = await tiersStore.createTier({ ...emptyTierFormFields('company'), name, family: form.family });
     return created.publicId;
 }
 
@@ -238,6 +245,7 @@ function setFamilyShared(value: boolean) {
     form.family = value;
     if (!assetItems.value.some((item) => item.value === form.assetPublicId)) form.assetPublicId = '';
     if (!expenseItems.value.some((item) => item.value === form.recurringExpensePublicId)) form.recurringExpensePublicId = '';
+    form.lenderTierPublicId = '';
 }
 
 async function onSave() {

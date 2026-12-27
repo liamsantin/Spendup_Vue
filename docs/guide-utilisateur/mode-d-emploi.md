@@ -768,11 +768,11 @@ Le calendrier réunit vos événements et vos échéances financières : récurr
 
 ### 14.3 Les réglages du calendrier
 
-Ils se trouvent dans **Paramètres › Calendrier** : affichage, création, solde projeté, qui peut vous inviter, résumé quotidien ou hebdomadaire, partage, import et export .ics.
+Ils se trouvent dans **Paramètres › Calendrier** : affichage, création, solde projeté, qui peut vous inviter, résumé quotidien ou hebdomadaire (envoyé à l'**Heure d'envoi des rappels** de vos Préférences), partage, import et export .ics.
 
 **Sources du calendrier** : chaque type d'échéance se règle à part (affichage, montant minimum, rappel). **Partager avec la famille** montre vos échéances personnelles de ce type aux membres de votre foyer. Celles du foyer, chacun les voit déjà.
 
-**Solde projeté** : il compte vos comptes et ceux du foyer. Un **compte de référence** le limite à ce compte.
+**Solde projeté** : il compte vos comptes et ceux du foyer. Un **compte de référence**, à vous ou du foyer, le limite à ce compte.
 
 **Flux d'abonnement** : il permet de voir votre calendrier dans une autre application.
 
@@ -815,7 +815,8 @@ Un foyer réunit jusqu'à 5 personnes qui partagent leur quotidien, propriétair
 **En commun :** des comptes, des budgets mensuels et des objectifs visibles par tous les membres.
 
 - **Mettre en commun** un de vos comptes le transforme en compte du foyer.
-- Dans **Réseau › Partages**, le propriétaire ou un admin peut le **Retirer** : il redevient personnel, chez la personne qui l'avait mis en commun. La dissolution du foyer fait de même.
+- Dans **Réseau › Partages**, le propriétaire ou un admin peut le **Retirer** : il redevient personnel, chez la personne qui l'avait mis en commun, avec ses transactions et les récurrences communes payées ou reçues sur ce compte. L'appli les nomme avant de confirmer. La dissolution du foyer fait de même.
+- Le propriétaire et les admins peuvent aussi créer des catégories, des tiers et des règles **communs au foyer** (option à la création). Sur un compte commun, seuls ceux-là sont proposés, à tous les membres.
 - Les échéances communes (récurrences, objectifs, dettes, contrats…) s'affichent dans le calendrier de chaque membre, avec leurs rappels.
 
 **Ce que les membres voient :** votre nom, votre rôle et votre date d'arrivée. Vos comptes personnels et vos transactions restent privés.

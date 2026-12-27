@@ -15,10 +15,11 @@ import AppSharesPage from '@/views/app/partages/AppSharesPage.vue';
 
 const joint = { publicId: 'acc-1', name: 'Compte commun', isOwned: false, isFamily: true, familyCanManage: true, myRole: 'editor' };
 
-function mountPage(accounts: () => unknown[]) {
+function mountPage(accounts: () => unknown[], recurrences: (url: string) => unknown[] = () => []) {
     api.get.mockImplementation(async (url: string) => {
         if (url === '/api/accounts') return { items: accounts() };
         if (url === '/api/family') return { permissions: { canManageResources: true } };
+        if (url.startsWith('/api/recurring-')) return { items: recurrences(url) };
         return { items: [] };
     });
     return mount(AppSharesPage, { global: { plugins: [i18n], stubs: { AppPageShell: { template: '<main><slot /></main>' } } } });
@@ -27,6 +28,7 @@ function mountPage(accounts: () => unknown[]) {
 describe('page Partages', () => {
     beforeEach(() => {
         createTestPinia();
+        api.post.mockReset();
         vi.stubGlobal('confirm', () => true);
     });
     afterEach(() => vi.unstubAllGlobals());
@@ -57,6 +59,46 @@ describe('page Partages', () => {
         await flushPromises();
         expect(api.post).toHaveBeenCalledWith('/api/accounts/acc-1/personal');
         expect(heard).toHaveBeenCalledWith({ change, accountPublicId: 'acc-1' });
+        wrapper.unmount();
+    });
+
+    it('nomme les récurrences qui partent avec le compte avant de confirmer', async () => {
+        const confirm = vi.fn(() => false);
+        vi.stubGlobal('confirm', confirm);
+        const wrapper = mountPage(
+            () => [joint],
+            (url) => {
+                const { pathname, searchParams } = new URL(url, 'http://localhost');
+                if (searchParams.get('accountPublicId') !== 'acc-1') return [];
+                return [{ publicId: url, name: pathname === '/api/recurring-expenses' ? 'Loyer' : 'Allocations' }];
+            }
+        );
+        await flushPromises();
+        await wrapper.findAll('button').at(-1)!.trigger('click');
+        await flushPromises();
+
+        expect(confirm).toHaveBeenCalledTimes(1);
+        expect(confirm).toHaveBeenCalledWith(expect.stringContaining('Loyer, Allocations'));
+        expect(api.post).not.toHaveBeenCalled();
+        wrapper.unmount();
+    });
+
+    it('ne retire rien quand les récurrences du compte ne se lisent pas', async () => {
+        const confirm = vi.fn(() => true);
+        vi.stubGlobal('confirm', confirm);
+        const wrapper = mountPage(
+            () => [joint],
+            () => {
+                throw new Error('Réseau indisponible');
+            }
+        );
+        await flushPromises();
+        await wrapper.findAll('button').at(-1)!.trigger('click');
+        await flushPromises();
+
+        expect(confirm).not.toHaveBeenCalled();
+        expect(api.post).not.toHaveBeenCalled();
+        expect(wrapper.text()).toContain('Réseau indisponible');
         wrapper.unmount();
     });
 });

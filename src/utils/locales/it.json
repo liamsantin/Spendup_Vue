@@ -4454,6 +4454,7 @@
         "revoke": "Revocare",
         "leave": "Lasciare",
         "confirmWithdraw": "Ritirare questa condivisione? Gli altri membri non avranno più accesso. Il nucleo resta.",
+        "withdrawRecurrences": "Le ricorrenze di questo conto lo seguono presso la persona che lo riprende: {names}.",
         "withFamily": "Nucleo",
         "familyClass": "La classificazione è quella del nucleo.",
         "withPerson": "Con {name}",
@@ -6409,7 +6410,7 @@
             "showDeclined": "Conserva gli inviti rifiutati",
             "showDeclinedHint": "Restano visibili nell'agenda.",
             "digestLabel": "Riepilogo del calendario",
-            "digestHint": "Inviato alle 7: eventi e scadenze da pagare della giornata, o dei 7 giorni il primo giorno della settimana.",
+            "digestHint": "Inviato all’«Ora dei promemoria» (Preferenze): eventi e scadenze da pagare della giornata, o dei 7 giorni il primo giorno della settimana.",
             "digest": {
                 "none": "Nessuno",
                 "daily": "Ogni giorno",

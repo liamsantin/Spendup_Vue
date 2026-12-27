@@ -4445,6 +4445,7 @@
         "revoke": "Révoquer",
         "leave": "Quitter",
         "confirmWithdraw": "Retirer ce partage ? Les autres membres n'y auront plus accès. Le foyer reste.",
+        "withdrawRecurrences": "Les récurrences de ce compte partent avec lui, chez la personne qui le récupère : {names}.",
         "withFamily": "Foyer",
         "familyClass": "Le classement est celui du ménage.",
         "withPerson": "Avec {name}",
@@ -6389,7 +6390,7 @@
             "showDeclined": "Garder les invitations refusées",
             "showDeclinedHint": "Elles restent visibles dans l'agenda.",
             "digestLabel": "Résumé du calendrier",
-            "digestHint": "Envoyé à 7 h : événements et échéances à payer de la journée, ou des 7 jours le premier jour de la semaine.",
+            "digestHint": "Envoyé à l’« Heure d’envoi des rappels » (Préférences) : événements et échéances à payer de la journée, ou des 7 jours le premier jour de la semaine.",
             "digest": {
                 "none": "Aucun",
                 "daily": "Chaque jour",

@@ -17,6 +17,9 @@ import AppSelect from '@/components/shared/select/AppSelect.vue';
 import { getErrorMessage } from '@/utils/errors/app-error';
 import { importsApi } from '@/features/imports/api';
 import { parseAccountAmount } from '@/features/accounts/format';
+import { useAccountsStore } from '@/features/accounts/stores/accounts-store';
+import { categoriesInScope } from '@/features/categories/format';
+import { inScope } from '@/features/family/scope';
 import CategoryFormModal from '@/features/categories/components/modals/CategoryFormModal.vue';
 import { useCategoriesStore } from '@/features/categories/stores/categories-store';
 import type { Category } from '@/features/categories/types';
@@ -65,6 +68,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n();
 const store = useImportsStore();
+const accountsStore = useAccountsStore();
 const categoriesStore = useCategoriesStore();
 const paymentMethodsStore = usePaymentMethodsStore();
 const userSettingsStore = useUserSettingsStore();
@@ -107,6 +111,11 @@ const doubt = computed(() => (live.value ? importLineDoubt(live.value) : null));
 const dirty = computed(() => (live.value ? isImportLineFormDirty(live.value, form) : false));
 const maxDate = useTodayYmd(timeZone);
 
+const account = computed(() => accountsStore.accounts.find((item) => item.publicId === props.accountPublicId) ?? null);
+/** Compte commun : ses lignes ne prennent que les catégories et tiers du foyer, que seuls ses responsables complètent. */
+const common = computed(() => account.value?.isFamily === true);
+const canAddCategory = computed(() => !common.value || account.value?.familyCanManage === true);
+
 const formAmount = computed(() => parseAccountAmount(form.amount.trim()) ?? live.value?.amount ?? null);
 
 /** Origine de la catégorie proposée : règle de la personne, sinon historique. */
@@ -120,7 +129,7 @@ const categoryHint = computed(() => {
 const categoryItems = computed(() => {
     const amount = formAmount.value;
     const items: { title: string; value: string; indent?: number }[] = [{ title: t('importsPage.lines.edit.noCategory'), value: '' }];
-    for (const root of categoriesStore.items) {
+    for (const root of categoriesInScope(categoriesStore.items, common.value)) {
         const children = (root.children ?? []).filter(
             (child) => isCategoryCompatibleWithAmount(child.type, amount) && child.type !== 'transfert'
         );
@@ -380,7 +389,7 @@ function onNoCategory() {
 }
 
 function onCategoryCreated(category: Category) {
-    form.categoryPublicId = category.publicId;
+    if (inScope(category, common.value)) form.categoryPublicId = category.publicId;
 }
 
 const categoryDefaultType = computed(() => ((formAmount.value ?? 0) >= 0 ? 'revenu' : 'depense'));
@@ -417,7 +426,13 @@ const categoryDefaultType = computed(() => ((formAmount.value ?? 0) >= 0 ? 'reve
             <AppAlert v-if="live.unmatchedCategoryName" type="warning" class="mb-4">
                 <p class="mb-2">{{ t('importsPage.lines.edit.unknownCategory', { name: live.unmatchedCategoryName }) }}</p>
                 <div class="import-line-edit__inline-actions">
-                    <button type="button" class="su-btn su-btn--ink" :disabled="store.acting" @click="categoryCreateOpen = true">
+                    <button
+                        v-if="canAddCategory"
+                        type="button"
+                        class="su-btn su-btn--ink"
+                        :disabled="store.acting"
+                        @click="categoryCreateOpen = true"
+                    >
                         {{ t('importsPage.lines.edit.createCategory', { name: live.unmatchedCategoryName }) }}
                     </button>
                     <button type="button" class="su-btn su-btn--ghost" :disabled="store.acting" @click="onNoCategory">
@@ -487,13 +502,14 @@ const categoryDefaultType = computed(() => ((formAmount.value ?? 0) >= 0 ? 'reve
                     :persistent-hint="!!categoryHint"
                     searchable
                     :search-placeholder="t('importsPage.lines.edit.categorySearch')"
-                    :create-label="t('importsPage.lines.edit.createCategoryNew')"
-                    :create-named-label="t('importsPage.lines.edit.createCategory', { name: '{name}' })"
+                    :create-label="canAddCategory ? t('importsPage.lines.edit.createCategoryNew') : undefined"
+                    :create-named-label="canAddCategory ? t('importsPage.lines.edit.createCategory', { name: '{name}' }) : undefined"
                     @create="categoryCreateOpen = true"
                 />
 
                 <TierPicker
                     v-model="form.tierPublicId"
+                    :family="common"
                     :label="t('importsPage.fields.tier')"
                     float-label
                     hide-details="auto"
@@ -616,6 +632,7 @@ const categoryDefaultType = computed(() => ((formAmount.value ?? 0) >= 0 ? 'reve
         v-model="categoryCreateOpen"
         :default-type="categoryDefaultType"
         :default-name="live?.unmatchedCategoryName ?? ''"
+        :default-family="common"
         @saved="onCategoryCreated"
     />
 </template>

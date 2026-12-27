@@ -32,6 +32,7 @@ import type { TierFormFields, TierVaultField } from '@/features/tiers/payload';
 import AppCheckboxField from '@/components/shared/checkbox/AppCheckboxField.vue';
 import AppTextarea from '@/components/shared/textarea/AppTextarea.vue';
 import AppTextField from '@/components/shared/text-field/AppTextField.vue';
+import FamilyShareSwitch from '@/features/family/components/FamilyShareSwitch.vue';
 import GlossaryTip from '@/features/glossary/components/GlossaryTip.vue';
 
 export type TierFormFieldErrors = {
@@ -480,6 +481,8 @@ function toggleRole(role: TierRole) {
                 />
             </div>
         </div>
+        <!-- Page Banques : la banque d'un compte est toujours un tier personnel. -->
+        <FamilyShareSwitch v-if="!isEdit && !lockIdentity" v-model="form.family" kind="tier" />
     </div>
 </template>
 

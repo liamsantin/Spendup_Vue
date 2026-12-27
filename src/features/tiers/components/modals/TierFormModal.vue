@@ -33,6 +33,8 @@ const props = defineProps<{
     defaultNature?: TierNature | null;
     /** Rôles pré-cochés à la création (ex. `banque` depuis la page Banques). */
     defaultRoles?: TierRole[];
+    /** Création : interrupteur foyer déjà allumé (sélecteur d'un élément du foyer). */
+    defaultFamily?: boolean;
     /**
      * Page Banques : le tier est forcément une banque. Volet activé et sans interrupteur,
      * création ouverte sur l’onglet « Banque » (choix de l’établissement, qui pré-remplit le nom).
@@ -132,6 +134,7 @@ function applyCreateDefaults(nature: TierNature, name: string) {
     next.name = name;
     next.roles = props.lockBank ? ['banque'] : [...(props.defaultRoles ?? [])];
     next.bank.enabled = !!props.lockBank;
+    next.family = props.defaultFamily === true;
     assignForm(next);
 }
 
@@ -143,6 +146,7 @@ function pickNature(nature: TierNature) {
         website: form.website,
         iban: form.iban,
         notes: form.notes,
+        family: form.family,
         bank: { ...form.bank }
     };
     applyCreateDefaults(nature, kept.name);
@@ -152,6 +156,7 @@ function pickNature(nature: TierNature) {
     form.website = kept.website;
     form.iban = kept.iban;
     form.notes = kept.notes;
+    form.family = kept.family;
     createStep.value = 'form';
 }
 

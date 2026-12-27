@@ -4454,6 +4454,7 @@
         "revoke": "Widerrufen",
         "leave": "Verlassen",
         "confirmWithdraw": "Diese Freigabe zurücknehmen? Die anderen Mitglieder verlieren den Zugang. Der Haushalt bleibt.",
+        "withdrawRecurrences": "Die Wiederholungen dieses Kontos gehen mit ihm an die Person über, die es zurückerhält: {names}.",
         "withFamily": "Haushalt",
         "familyClass": "Die Einordnung ist die des Haushalts.",
         "withPerson": "Mit {name}",
@@ -6409,7 +6410,7 @@
             "showDeclined": "Abgelehnte Einladungen behalten",
             "showDeclinedHint": "Sie bleiben in der Agenda sichtbar.",
             "digestLabel": "Kalenderzusammenfassung",
-            "digestHint": "Wird um 7 Uhr gesendet: Termine und zu bezahlende Fälligkeiten des Tages, oder der 7 Tage am ersten Tag der Woche.",
+            "digestHint": "Wird zur «Uhrzeit der Erinnerungen» (Präferenzen) gesendet: Termine und zu bezahlende Fälligkeiten des Tages, oder der 7 Tage am ersten Tag der Woche.",
             "digest": {
                 "none": "Keine",
                 "daily": "Jeden Tag",

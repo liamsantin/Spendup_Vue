@@ -139,6 +139,12 @@ function permissions(role: FamilyRole): FamilyPermissions {
     };
 }
 
+/** Propriétaire ou admin du foyer : lui seul complète ce qui est commun. */
+export function demoManagesFamily(): boolean {
+    const family = demoDb().family;
+    return family != null && permissions(me(family).role).canManageResources === true;
+}
+
 function ensureManager(family: DemoFamily) {
     const role = me(family).role;
     if (role !== 'chef' && role !== 'admin') fail('Action réservée au propriétaire et aux admins du foyer.', 400);
