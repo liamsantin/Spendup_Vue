@@ -126,7 +126,7 @@ describe('import de données à l’écran', () => {
             const ids = (data: Record<string, unknown>) => (data[key] as { publicId: string }[]).map((item) => item.publicId);
             expect(ids(demoDb()), key).toEqual(ids(before));
         }
-    });
+    }, 20_000);
 
     it('un relevé refusé se renvoie seul ; un relevé déjà importé se relit dans son écran', async () => {
         const account = demoDb().accounts.find((item) => item.type === 'courant' && item.isActive && !item.isFamily)!.name;

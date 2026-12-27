@@ -2905,6 +2905,7 @@
             "delete": "Elimina",
             "seeTransactions": "Vedi le transazioni",
             "seeAccounts": "Vedi i conti",
+            "seeContracts": "Vedi i contratti",
             "search": "Cerca",
             "clearSearch": "Cancella la ricerca"
         },

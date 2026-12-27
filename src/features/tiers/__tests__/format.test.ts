@@ -8,6 +8,7 @@ import {
     normalizeWebsite,
     matchesTierSearch,
     sortTiers,
+    tierDeleteBlocker,
     tierSelectItems
 } from '@/features/tiers/format';
 import type { Tier } from '@/features/tiers/types';
@@ -137,5 +138,30 @@ describe('tiers format', () => {
             { title: 'Aldi', value: 'a' },
             { title: 'Coop', value: 'b' }
         ]);
+    });
+
+    it('suppression refusée : la page à ouvrir suit le message du serveur, dans les quatre langues', () => {
+        for (const message of [
+            'Impossible de supprimer un tier encore institution d’un compte. Déliez-le d’abord.',
+            'A payee that is still the institution of an account cannot be deleted. Unlink it first.',
+            'Ein Partner, der noch Institut eines Kontos ist, kann nicht gelöscht werden. Lösen Sie zuerst die Verknüpfung.',
+            'Una controparte ancora istituto di un conto non può essere eliminata. La scolleghi prima.'
+        ]) {
+            expect(tierDeleteBlocker(message)).toBe('accounts');
+        }
+        for (const message of [
+            'Impossible de supprimer un tier lié à un contrat. Déliez-le d’abord.',
+            'A payee linked to a contract cannot be deleted. Unlink it first.',
+            'Ein mit einem Vertrag verknüpfter Partner kann nicht gelöscht werden. Lösen Sie zuerst die Verknüpfung.',
+            'Una controparte collegata a un contratto non può essere eliminata. La scolleghi prima.'
+        ]) {
+            expect(tierDeleteBlocker(message)).toBe('contracts');
+        }
+        for (const message of [
+            'Impossible de supprimer un tier utilisé par des transactions. Déliez-les d’abord.',
+            'Una controparte usata da transazioni non può essere eliminata. Le scolleghi prima.'
+        ]) {
+            expect(tierDeleteBlocker(message)).toBe('transactions');
+        }
     });
 });

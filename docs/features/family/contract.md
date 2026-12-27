@@ -47,7 +47,7 @@ Offre Famille (phase 7) : `POST /api/family` → 403 `PLAN_REQUIRED` (`details.f
 
 ## Persistence
 
-Mémoire process. Pas de temps réel dédié : les notifications `family*` arrivent dans l'inbox ; la page se recharge à l'ouverture.
+Mémoire process. Pas de temps réel dédié : les notifications `family*` arrivent dans l'inbox ; la page se recharge à l'ouverture. Les éléments du foyer arrivent par leurs propres événements, envoyés à chaque membre (`architecture/realtime.md`).
 
 ## Tests critiques
 

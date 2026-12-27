@@ -8,7 +8,16 @@ import AppLoading from '@/components/shared/progress/AppLoading.vue';
 import { AppError, getErrorMessage } from '@/utils/errors/app-error';
 import { downloadCsv } from '@/utils/helpers/csv';
 import { sensitiveExportValue } from '@/features/vault/display';
-import { isTierNature, isTierRole, matchesTierSearch, parseTierSort, sortTiers, type TierSort } from '@/features/tiers/format';
+import { CONTRACTS_PATH } from '@/features/contracts/paths';
+import {
+    isTierNature,
+    isTierRole,
+    matchesTierSearch,
+    parseTierSort,
+    sortTiers,
+    tierDeleteBlocker,
+    type TierSort
+} from '@/features/tiers/format';
 import { tierDetailPath } from '@/features/tiers/paths';
 import { useTiersStore } from '@/features/tiers/stores/tiers-store';
 import { TIER_PAGE_SIZE_MAX, TIER_SEARCH_MAX, type Tier, type TierNature, type TierRole } from '@/features/tiers/types';
@@ -41,7 +50,20 @@ const createNature = ref<TierNature | null>(null);
 const editTarget = ref<Tier | null>(null);
 const deleteTarget = ref<Tier | null>(null);
 const deleteBlockedMessage = ref<string | null>(null);
-const deleteBlockedByInstitution = computed(() => /institution/i.test(deleteBlockedMessage.value ?? ''));
+/** Page qui permet de délier le tiers, proposée quand la suppression est refusée. */
+const deleteBlockedLink = computed(() => {
+    switch (tierDeleteBlocker(deleteBlockedMessage.value ?? '')) {
+        case 'accounts':
+            return { label: t('tiersPage.actions.seeAccounts'), to: { path: '/app/finances/comptes' } };
+        case 'contracts':
+            return { label: t('tiersPage.actions.seeContracts'), to: { path: CONTRACTS_PATH } };
+        default:
+            return {
+                label: t('tiersPage.actions.seeTransactions'),
+                to: { path: '/app/finances/transactions', query: { tier: deleteTarget.value?.publicId } }
+            };
+    }
+});
 const localError = ref<string | null>(null);
 
 const editOpen = computed({
@@ -183,15 +205,10 @@ function requestDelete(tier: Tier) {
 async function confirmDelete() {
     if (!deleteTarget.value) return;
     if (deleteBlockedMessage.value) {
-        const id = deleteTarget.value.publicId;
-        const goToAccounts = deleteBlockedByInstitution.value;
+        const { to } = deleteBlockedLink.value;
         deleteTarget.value = null;
         deleteBlockedMessage.value = null;
-        if (goToAccounts) {
-            await router.push({ path: '/app/finances/comptes' });
-            return;
-        }
-        await router.push({ path: '/app/finances/transactions', query: { tier: id } });
+        await router.push(to);
         return;
     }
     localError.value = null;
@@ -286,11 +303,7 @@ async function confirmDelete() {
             v-model="deleteOpen"
             :title="deleteBlockedMessage ? t('tiersPage.deleteModal.blockedTitle') : t('tiersPage.deleteModal.title')"
             :message="deleteBlockedMessage || t('tiersPage.deleteModal.body')"
-            :confirm-label="
-                deleteBlockedMessage
-                    ? t(deleteBlockedByInstitution ? 'tiersPage.actions.seeAccounts' : 'tiersPage.actions.seeTransactions')
-                    : t('tiersPage.actions.delete')
-            "
+            :confirm-label="deleteBlockedMessage ? deleteBlockedLink.label : t('tiersPage.actions.delete')"
             :confirm-color="deleteBlockedMessage ? 'primary' : 'error'"
             :loading="store.acting"
             @confirm="confirmDelete"

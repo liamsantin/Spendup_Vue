@@ -67,13 +67,13 @@ Delete Fichiers d’un PDF encore lié → 400 « Impossible de supprimer un fic
 - `movements[].pointed` : opération vue sur un relevé de la banque ; mention « Pointée » sur la ligne, dans la vue d'un compte.
 - `categoryPublicId` / `tierPublicId` personnels (PUT `null` = détacher). Sur un compte partagé, un co-détenteur peut voir `null`.
 - `tagPublicIds: string[]` (jamais `null`) : tes tags seulement, max 10. PUT état complet : omettre ou `[]` détache **tes** tags (ceux d’un co-détenteur restent). Filtre `?tagPublicId=` (un seul, du caller). Voir `features/tags/contract.md`.
-- `savingsGoalPublicId` optionnel (POST / PUT). PUT état complet : omettre = `null` = détacher l’objectif. Renvoyé seulement au propriétaire de l’objectif. 400 si l’objectif n’a pas de compte, devise différente, ou aucun mouvement sur ce compte.
+- `savingsGoalPublicId` optionnel (POST / PUT). PUT état complet : omettre = `null` = détacher l’objectif. Renvoyé au propriétaire de l’objectif, ou à chaque membre pour un objectif du foyer (idem `assetPublicId`) : le formulaire le renvoie tel quel. 400 si l’objectif n’a pas de compte, devise différente, ou aucun mouvement sur ce compte.
 - Montant masqué (`null`) → placeholder `—`, jamais `0`.
 - 404 → message neutre + retrait local. Viewer qui tente une écriture côté store → 403 UI (l’API attache répond 404).
 - `onAuthenticatedSession()` : branche realtime **sans** charger la liste.
 - Virement interne (lot 1b) : `internalTransferPublicId` = autre jambe reliée (une dépense et un revenu de même montant sur deux comptes du titulaire). Une jambe reliée n'est ni une dépense ni un revenu : hors budgets (`isTransactionCountedInBudget`) et hors « Mon mois ». Routes `GET|POST|DELETE /api/transactions/{id}/internal-transfer` et `POST /api/transactions/internal-transfers/detect` (`{ linked }`) ; section « Virement interne » de la fiche (`TransactionInternalTransfer.vue`), bouton « Repérer les virements internes » de la liste. Démo : `features/demo/flows.ts`.
 - Remboursement relié : sa part reliée n'est pas un revenu ; elle réduit la dépense de la catégorie de la facture le jour où il arrive (API et démo).
-- Ventilation (lot 3b) : `splits[]` = parts **du lecteur** (`categoryPublicId`, `amount`, `note`) d'une dépense, 2 à 10, somme = montant ; `categoryPublicId` est alors la plus grosse part. `PUT /api/transactions/{id}/split` (`{ parts }`) et `DELETE …/split` renvoient `{ publicId, categoryPublicId, splits }` ; le store (`setTransactionSplit`) met le cache à jour. Section « Ventilation » de la fiche (`TransactionSplit.vue`, logique dans `split.ts`) ; la liste affiche « Catégorie +n ». Un autre montant ou une autre catégorie au PUT retire la ventilation (API). Budgets : une part suffit pour compter (`isTransactionCountedInBudget`), pas de « retirer de l'enveloppe » sur une dépense ventilée. Démo : routes refusées (« Disponible avec un compte »).
+- Ventilation (lot 3b) : `splits[]` = parts **du lecteur**, ou celles du foyer sur un compte commun (`categoryPublicId`, `amount`, `note`), d'une dépense, 2 à 10, somme = montant ; `categoryPublicId` est alors la plus grosse part. `PUT /api/transactions/{id}/split` (`{ parts }`) et `DELETE …/split` renvoient `{ publicId, categoryPublicId, splits }` ; le store (`setTransactionSplit`) met le cache à jour. Section « Ventilation » de la fiche (`TransactionSplit.vue`, logique dans `split.ts`) ; la liste affiche « Catégorie +n ». Un autre montant ou une autre catégorie au PUT retire la ventilation (API). Budgets : une part suffit pour compter (`isTransactionCountedInBudget`), pas de « retirer de l'enveloppe » sur une dépense ventilée. Démo : routes refusées (« Disponible avec un compte »).
 - Supprimer une transaction ou retirer sa ventilation s’annule pendant quelques secondes (`features/undo/contract.md`) ; la liste, les soldes et les budgets sont relus après l’annulation.
 
 ## UI
@@ -90,6 +90,7 @@ Delete Fichiers d’un PDF encore lié → 400 « Impossible de supprimer un fic
 
 - create TX (y compris pièces à la création) → `transactionCreated`
 - attache / détache → `transactionUpdated` → refetch liste / détail pour rafraîchir `files`
+- ventilation, nature fiscale, règles appliquées, virement interne ou remboursement relié ou défait → `transactionUpdated`, une fois par compte
 - delete TX → `transactionDeleted`
 - commit / revert d’un import → **un seul** `transactionsImported` / `transactionsReverted` par compte (autres co-détenteurs ; l’acteur le rejoue localement)
 - pointage ou verrou d’une période → `reconciliationUpdated` → listes invalidées (mention « Pointée »)

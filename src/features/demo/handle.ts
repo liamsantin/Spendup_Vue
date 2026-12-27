@@ -1354,6 +1354,9 @@ function removeTier(id: string) {
     const used =
         db.transactions.some((tx) => tx.tierPublicId === id) || db.accounts.some((account) => account.institutionTierPublicId === id);
     if (used) throw new AppError('Ce tiers est utilisé par un compte ou une transaction.', 400);
+    if (db.contracts.some((contract) => contract.tierPublicId === id)) {
+        throw new AppError('Impossible de supprimer un tier lié à un contrat. Déliez-le d’abord.', 400);
+    }
     db.tiers = db.tiers.filter((item) => item.publicId !== id);
     delete db.aliases[id];
 }

@@ -3,6 +3,7 @@ import { demoDb, resetDemoDb } from '@/features/demo/db';
 import { handleDemoRequest } from '@/features/demo/handle';
 import { todayYmd } from '@/features/demo/recurring';
 import type { Contract, ContractsListResult, ContractSuggestionsResult } from '@/features/contracts/types';
+import type { Tier } from '@/features/tiers/types';
 import { AppError } from '@/utils/errors/app-error';
 
 const call = <T>(method: string, url: string, body?: unknown) => handleDemoRequest(method, url, body) as T;
@@ -118,6 +119,26 @@ describe('contrats de la démo (API simulée)', () => {
         expect(call<Contract>('POST', '/api/contracts/CTRBAIL/resume').status).toBe('active');
         expect(call('DELETE', '/api/contracts/CTRBAIL')).toBeUndefined();
         expect(() => call('GET', '/api/contracts/CTRBAIL')).toThrow(AppError);
+    });
+
+    it('un tiers lié à un contrat ne se supprime pas ; délié, il se supprime', () => {
+        const tier = call<Tier>('POST', '/api/tiers', { name: 'Salle Fitness', nature: 'company', roles: [] });
+        const payload = {
+            name: 'Fitness',
+            type: 'abonnement',
+            startDate: '2024-01-01',
+            noticeValue: 0,
+            noticeUnit: 'days',
+            noticeTerm: 'anyDay'
+        };
+        const contract = call<Contract>('POST', '/api/contracts', { ...payload, tierPublicId: tier.publicId });
+
+        expect(() => call('DELETE', `/api/tiers/${tier.publicId}`)).toThrow('Impossible de supprimer un tier lié à un contrat.');
+        expect(call<Contract>('GET', `/api/contracts/${contract.publicId}`).tierName).toBe('Salle Fitness');
+
+        call('PUT', `/api/contracts/${contract.publicId}`, { ...payload, tierPublicId: null });
+        call('DELETE', `/api/tiers/${tier.publicId}`);
+        expect(demoDb().tiers.some((t) => t.publicId === tier.publicId)).toBe(false);
     });
 });
 
